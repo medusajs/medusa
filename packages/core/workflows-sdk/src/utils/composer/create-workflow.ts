@@ -1,30 +1,36 @@
 import {
-  TransactionModelOptions,
-  WorkflowHandler,
-  WorkflowManager,
-} from "@medusajs/orchestration"
-import {
   IWorkflowEngineService,
   LoadedModule,
   MedusaContainer,
+  WorkflowConfigOptions,
 } from "@medusajs/types"
 import {
   getCallerFilePath,
   isString,
   MedusaError,
-  Modules,
   OrchestrationUtils,
+  registerDefinedWorkflow,
   registerDevServerResource,
   setWorkflowBeingDefined,
 } from "@medusajs/utils"
 import { ulid } from "ulid"
-import { exportWorkflow, WorkflowResult } from "../../helper"
+import { brandWorkflow } from "../../brand"
+import {
+  getComposerContext,
+  setComposerContext,
+  WorkflowRecorder,
+} from "../../compiler/recorder"
+import { toDefinition } from "../../compiler/to-definition"
+import { WorkflowResult } from "../../helper"
+import {
+  createWorkflowRunner,
+  resolveWorkflowEngine,
+} from "../../helper/runner"
 import { createStep } from "./create-step"
 import { proxify } from "./helpers/proxy"
 import { StepResponse } from "./helpers/step-response"
 import { WorkflowResponse } from "./helpers/workflow-response"
 import {
-  CreateWorkflowComposerContext,
   HookHandler,
   ReturnWorkflow,
   StepExecutionContext,
@@ -32,17 +38,22 @@ import {
   WorkflowData,
 } from "./type"
 
-global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext] = null
-
+// An async child keeps the same id across invoke and compensation, whose
+// attempts are counted separately: a retried attempt starts a new run under it
+// once the failed one has finished. A sync child is retried with a fresh run
+// per attempt and cancelled by its stored id.
 const buildTransactionId = (
   step: { __step__: string },
-  stepContext: StepExecutionContext
+  stepContext: StepExecutionContext,
+  isAsync?: boolean
 ) => {
   return (
     step.__step__ +
     "-" +
     (stepContext.transactionId ?? ulid()) +
-    (stepContext.attempt > 1 ? `-attempt-${stepContext.attempt}` : "")
+    (!isAsync && stepContext.attempt > 1
+      ? `-attempt-${stepContext.attempt}`
+      : "")
   )
 }
 
@@ -105,7 +116,7 @@ export function createWorkflow<TData, TResult, THooks extends any[]>(
   /**
    * The name of the workflow or its configuration.
    */
-  nameOrConfig: string | ({ name: string } & TransactionModelOptions),
+  nameOrConfig: string | ({ name: string } & WorkflowConfigOptions),
   /**
    * The constructor function that is executed when the `run` method in {@link ReturnWorkflow} is used.
    * The function can't be an arrow function or an asynchronus function. It also can't directly manipulate data.
@@ -117,223 +128,201 @@ export function createWorkflow<TData, TResult, THooks extends any[]>(
 ): ReturnWorkflow<TData, TResult, THooks> {
   const fileSourcePath = getCallerFilePath() as string
   const name = isString(nameOrConfig) ? nameOrConfig : nameOrConfig.name
+  const options: WorkflowConfigOptions = isString(nameOrConfig)
+    ? {}
+    : { ...nameOrConfig }
+  delete (options as { name?: string }).name
+
   setWorkflowBeingDefined(name, true)
-  const options = isString(nameOrConfig) ? {} : nameOrConfig
+  try {
+    registerDevServerResource({
+      sourcePath: fileSourcePath,
+      id: name,
+      type: "workflow",
+    })
 
-  registerDevServerResource({
-    sourcePath: fileSourcePath,
-    id: name,
-    type: "workflow",
-  })
+    const recorder = new WorkflowRecorder(name)
+    const outerContext = getComposerContext()
+    setComposerContext(recorder)
 
-  const handlers: WorkflowHandler = new Map()
+    let returned: unknown
+    try {
+      const inputPlaceHolder = proxify<WorkflowData>({
+        __type: OrchestrationUtils.SymbolInputReference,
+        __step__: "",
+        config: () => {
+          throw new Error("Config is not available for the input object.")
+        },
+      })
 
-  let newWorkflow = false
-  if (!WorkflowManager.getWorkflow(name)) {
-    newWorkflow = true
-    WorkflowManager.register(name, undefined, handlers, options)
-  }
-
-  const context: CreateWorkflowComposerContext = {
-    __type: OrchestrationUtils.SymbolMedusaWorkflowComposerContext,
-    workflowId: name,
-    flow: WorkflowManager.getEmptyTransactionDefinition(),
-    isAsync: false,
-    handlers,
-    overriddenHandler: new Map(),
-    hooks_: {
-      declared: [],
-      registered: [],
-    },
-    hooksCallback_: {},
-    stepConditions_: {},
-    hookBinder: (name, fn) => {
-      context.hooks_.declared.push(name)
-      context.hooksCallback_[name] = fn.bind(context)()
-    },
-    stepBinder: (fn) => {
-      return fn.bind(context)()
-    },
-    parallelizeBinder: (fn) => {
-      return fn.bind(context)()
-    },
-  }
-
-  // A workflow can be created while another one is being composed, so keep
-  // the outer composer's context and "when" condition and restore them
-  // afterwards instead of clearing them.
-  const parentContext =
-    global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext]
-  const parentCondition =
-    global[OrchestrationUtils.SymbolMedusaWorkflowComposerCondition]
-  global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext] = context
-  delete global[OrchestrationUtils.SymbolMedusaWorkflowComposerCondition]
-
-  const inputPlaceHolder = proxify<WorkflowData>({
-    __type: OrchestrationUtils.SymbolInputReference,
-    __step__: "",
-    config: () => {
-      // TODO: config default value?
-      throw new Error("Config is not available for the input object.")
-    },
-  })
-
-  const returnedStep = composer.apply(context, [inputPlaceHolder])
-
-  if (parentContext) {
-    global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext] =
-      parentContext
-  } else {
-    delete global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext]
-  }
-  if (parentCondition) {
-    global[OrchestrationUtils.SymbolMedusaWorkflowComposerCondition] =
-      parentCondition
-  }
-
-  if (newWorkflow) {
-    WorkflowManager.update(name, context.flow, handlers, options)
-  } else {
-    WorkflowManager.register(name, context.flow, handlers, options)
-  }
-
-  const workflow = exportWorkflow<TData, TResult>(name, returnedStep, {
-    wrappedInput: true,
-    sourcePath: fileSourcePath,
-  })
-
-  const mainFlow = <TDataOverride = undefined, TResultOverride = undefined>(
-    container?: LoadedModule[] | MedusaContainer
-  ) => {
-    const workflow_ = workflow<TDataOverride, TResultOverride>(container)
-    const expandedFlow: any = workflow_
-    expandedFlow.config = (config) => {
-      workflow_.setOptions(config)
+      returned = composer.apply(recorder, [inputPlaceHolder])
+    } finally {
+      setComposerContext(outerContext)
     }
 
-    return expandedFlow
-  }
+    if (recorder.openConditions) {
+      throw new Error(
+        `Workflow "${name}": ".then" is missing after "when" condition`
+      )
+    }
 
-  mainFlow.hooks = {} as Record<string, HookHandler>
-  for (const hook of context.hooks_.declared) {
-    mainFlow.hooks[hook] = context.hooksCallback_[hook].bind(context)
-  }
+    const definition = toDefinition({
+      recorder,
+      options,
+      returned,
+      hooks: (hookName) => recorder.hookHandlers.get(hookName),
+    })
 
-  mainFlow.getName = () => name
-  mainFlow.run = mainFlow().run
-  setWorkflowBeingDefined(name, false)
-  mainFlow.runAsStep = ({
-    input,
-  }: {
-    input: TData
-  }): ReturnType<StepFunction<TData, TResult>> => {
-    // Get current workflow composition context
-    const workflowCompositionContext =
-      global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext]
+    // Workflow-level options set with `.config()`, applied to every run.
+    const runOptions: WorkflowConfigOptions = {}
+    const runnerFor = (container?: LoadedModule[] | MedusaContainer) => {
+      const runner = createWorkflowRunner(mainFlow, container)
+      if (Object.keys(runOptions).length) {
+        runner.config(runOptions)
+      }
+      return runner
+    }
 
-    const runAsAsync = workflowCompositionContext.isAsync || context.isAsync
-    const step = createStep(
-      {
-        name: `${name}-as-step`,
-        async: runAsAsync,
-        nested: runAsAsync, // if async we flag this is a nested transaction
-      },
-      async (stepInput: TData, stepContext) => {
-        const { container, ...sharedContext } = stepContext
-        const isAsync = stepContext[" stepDefinition"]?.async
+    const mainFlow: any = (container?: LoadedModule[] | MedusaContainer) =>
+      runnerFor(container)
 
-        const workflowEngine = container.resolve(Modules.WORKFLOW_ENGINE, {
-          allowUnregistered: true,
-        }) as IWorkflowEngineService
+    mainFlow.hooks = recorder.hooks as Record<string, HookHandler>
 
-        const executionContext = {
-          ...(sharedContext?.context ?? {}),
-          transactionId: buildTransactionId(step, stepContext),
-          parentStepIdempotencyKey: stepContext.idempotencyKey,
-          preventReleaseEvents: true,
-          runId: stepContext.runId,
-        }
+    mainFlow.getName = () => name
+    mainFlow.run = (args?: any) => runnerFor().run(args)
+    mainFlow.config = (config: WorkflowConfigOptions) => {
+      Object.assign(runOptions, config)
+    }
 
-        let transaction
-        if (workflowEngine && isAsync) {
-          transaction = await workflowEngine.run(name, {
-            input: stepInput as any,
-            transactionId: executionContext.transactionId,
-            context: executionContext,
-            throwOnError: false,
-            logOnError: true,
-          })
-        } else {
-          transaction = await workflow.run({
-            input: stepInput as any,
-            container,
-            context: executionContext,
-          })
-        }
-
-        return new StepResponse(
-          transaction.result,
-          isAsync ? stepContext.transactionId : transaction
+    mainFlow.runAsStep = ({
+      input,
+    }: {
+      input: TData
+    }): ReturnType<StepFunction<TData, TResult>> => {
+      const parentRecorder = getComposerContext()
+      if (!parentRecorder) {
+        throw new Error(
+          "runAsStep must be used inside a createWorkflow definition"
         )
-      },
-      async (transaction, stepContext) => {
-        // The step itself has failed, there is nothing to revert
+      }
 
-        const { container, ...sharedContext } = stepContext
-        const isAsync = stepContext[" stepDefinition"]?.async
+      parentRecorder.children.add(mainFlow)
+      const runAsAsync = parentRecorder.isAsync || recorder.isAsync
+      const step = createStep(
+        {
+          name: `${name}-as-step`,
+          async: runAsAsync,
+          nested: runAsAsync, // if async we flag this is a nested transaction
+        },
+        async (stepInput: TData, stepContext) => {
+          const { container, ...sharedContext } = stepContext
+          const isAsync = stepContext[" stepDefinition"]?.async
 
-        const workflowEngine = container.resolve(Modules.WORKFLOW_ENGINE, {
-          allowUnregistered: true,
-        }) as IWorkflowEngineService
+          const workflowEngine = resolveWorkflowEngine(
+            container,
+            name
+          ) as IWorkflowEngineService
 
-        const executionContext = {
-          ...(sharedContext?.context ?? {}),
-          transactionId: buildTransactionId(step, stepContext),
-          parentStepIdempotencyKey: stepContext.idempotencyKey,
-          preventReleaseEvents: true,
-          cancelingFromParentStep: true,
-        }
+          const executionContext = {
+            ...(sharedContext?.context ?? {}),
+            transactionId: buildTransactionId(step, stepContext, isAsync),
+            parentStepIdempotencyKey: stepContext.idempotencyKey,
+            preventReleaseEvents: true,
+            runId: stepContext.runId,
+          }
 
-        if (workflowEngine && isAsync) {
+          if (isAsync) {
+            // The engine completes this step when the child finishes.
+            try {
+              await workflowEngine.run(mainFlow, {
+                input: stepInput as any,
+                transactionId: executionContext.transactionId,
+                context: executionContext,
+                throwOnError: false,
+                logOnError: true,
+                container,
+              })
+            } catch (error) {
+              // A retried attempt keeps waiting on the child already running.
+              if ((error as MedusaError)?.type !== MedusaError.Types.CONFLICT) {
+                throw error
+              }
+            }
+            return
+          }
+
+          const transaction = (await workflowEngine.run(mainFlow, {
+            input: stepInput as any,
+            context: executionContext,
+            container,
+          })) as WorkflowResult<TResult>
+
+          // Only what cancel needs, since compensation input may be stored.
+          const child = transaction.transaction
+          return new StepResponse(transaction.result, {
+            transactionId:
+              child?.transactionId ?? executionContext.transactionId,
+            snapshot: (child as { snapshot?: unknown } | undefined)?.snapshot,
+          })
+        },
+        async (child, stepContext) => {
+          const { container, ...sharedContext } = stepContext
+          const isAsync = stepContext[" stepDefinition"]?.async
+
+          // A child that failed has already compensated itself.
+          if (!isAsync && !child) {
+            return
+          }
+
+          const workflowEngine = resolveWorkflowEngine(
+            container,
+            name
+          ) as IWorkflowEngineService
+
+          const executionContext = {
+            ...(sharedContext?.context ?? {}),
+            transactionId: buildTransactionId(step, stepContext, isAsync),
+            parentStepIdempotencyKey: stepContext.idempotencyKey,
+            preventReleaseEvents: true,
+          }
+
           try {
-            await workflowEngine.cancel(name, {
-              transactionId: executionContext.transactionId,
+            await workflowEngine.cancel(mainFlow, {
+              transaction:
+                isAsync || !child?.snapshot
+                  ? undefined
+                  : ({ snapshot: child.snapshot } as any),
+              transactionId: isAsync
+                ? executionContext.transactionId
+                : (child?.transactionId ?? executionContext.transactionId),
               context: executionContext,
+              container,
             })
           } catch (error) {
             const isNotFound =
               MedusaError.isMedusaError(error) &&
               error.type === MedusaError.Types.NOT_FOUND
 
-            // A failed sub workflow already reverted itself and isn't stored. With compensateAsync,
-            // the parent would wait forever for that missing sub workflow to report back.
-            if (
-              !isNotFound ||
-              stepContext[" stepDefinition"]?.compensateAsync
-            ) {
+            // A failed child already reverted itself and isn't stored.
+            if (!isNotFound) {
               throw error
             }
           }
-        } else {
-          if (!transaction) {
-            return
-          }
-
-          await workflow(container).cancel({
-            transaction: ((transaction as WorkflowResult<any>) ?? {})
-              ?.transaction,
-            transactionId: executionContext.transactionId,
-            container,
-            context: executionContext,
-          })
         }
+      )(input) as ReturnType<StepFunction<TData, TResult>>
 
-        return
-      }
-    )(input) as ReturnType<StepFunction<TData, TResult>>
+      return step
+    }
 
-    return step
+    brandWorkflow(mainFlow, definition, recorder.children, runOptions)
+
+    registerDefinedWorkflow(name, mainFlow, {
+      file: fileSourcePath,
+      scheduled: !!options.schedule,
+    })
+
+    return mainFlow as ReturnWorkflow<TData, TResult, THooks>
+  } finally {
+    setWorkflowBeingDefined(name, false)
   }
-
-  return mainFlow as ReturnWorkflow<TData, TResult, THooks>
 }

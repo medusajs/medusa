@@ -20,7 +20,9 @@ describe("HmrStatusTracker", () => {
     tracker.beginReload()
     expect(tracker.getSnapshot().status).toBe("reloading")
 
-    tracker.addWarning("src/lib/unused.ts is not imported by any loaded module — skipped")
+    tracker.addWarning(
+      "src/lib/unused.ts is not imported by any loaded module — skipped"
+    )
     tracker.finishSuccess()
 
     const snap = tracker.getSnapshot()
@@ -38,7 +40,10 @@ describe("HmrStatusTracker", () => {
     const tracker = new HmrStatusTracker()
 
     tracker.beginReload()
-    tracker.finishError(new Error("SyntaxError: unexpected token"), "src/api/a/route.ts")
+    tracker.finishError(
+      new Error("SyntaxError: unexpected token"),
+      "src/api/a/route.ts"
+    )
 
     expect(tracker.getSnapshot()).toMatchObject({
       status: "error",
