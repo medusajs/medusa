@@ -57,6 +57,7 @@ function createMikrORMEntity() {
       indexes: entityIndexes = [],
       //params,
       checks,
+      skipDeletedAtIndex,
     } = entity.parse()
 
     const { modelName, tableName } = parseEntityName(entity)
@@ -98,6 +99,7 @@ function createMikrORMEntity() {
         defineProperty(MikroORMEntity, property as PropertyType<any>, {
           propertyName: name,
           tableName,
+          skipDeletedAtIndex,
         })
         applyIndexes(MikroORMEntity, tableName, field)
         applySearchable(MikroORMEntity, field)

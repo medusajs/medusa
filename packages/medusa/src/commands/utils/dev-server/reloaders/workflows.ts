@@ -1,7 +1,7 @@
 import { Logger } from "@medusajs/framework/types"
 import { ModuleCacheManager } from "../module-cache-manager"
 import { ResourceRegistry } from "../resource-registry"
-import { DevServerGlobals, ReloadParams, FileChangeAction } from "../types"
+import { DevWorkflowRegistry, ReloadParams, FileChangeAction } from "../types"
 import { ResourceEntry, ResourceMap } from "@medusajs/framework/utils"
 import { BaseReloader } from "./base"
 
@@ -9,12 +9,10 @@ import { BaseReloader } from "./base"
  * Handles hot reloading of workflow and step files
  */
 export class WorkflowReloader extends BaseReloader {
-  #logSource: string
-  #logger: Logger
   #rootDirectory: string
 
   constructor(
-    private workflowManager: DevServerGlobals["WorkflowManager"],
+    private workflowRegistry: DevWorkflowRegistry,
     cacheManager: ModuleCacheManager,
     private registry: ResourceRegistry,
     private reloadResources: (params: ReloadParams) => Promise<void>,
@@ -23,8 +21,6 @@ export class WorkflowReloader extends BaseReloader {
     rootDirectory: string
   ) {
     super(cacheManager, logSource, logger)
-    this.#logSource = logSource
-    this.#logger = logger
     this.#rootDirectory = rootDirectory
   }
 
@@ -37,20 +33,11 @@ export class WorkflowReloader extends BaseReloader {
     keepCache: boolean = false,
     skipRecovery: boolean = false
   ): Promise<void> {
-    if (!this.workflowManager) {
-      this.#logger.error(
-        `${
-          this.#logSource
-        } WorkflowManager not available - cannot reload workflows`
-      )
-      return
-    }
-
     const requirableWorkflowPaths = new Set<string>()
     const reloaders: Array<() => Promise<void>> = []
 
     // Unregister resources and collect affected workflows
-    this.unregisterResources(absoluteFilePath, requirableWorkflowPaths)
+    await this.unregisterResources(absoluteFilePath, requirableWorkflowPaths)
 
     if (!keepCache) {
       await this.clearParentChildModulesCache(
@@ -66,7 +53,10 @@ export class WorkflowReloader extends BaseReloader {
 
     // Reload workflows that were affected
     if (action !== "unlink") {
-      this.reloadWorkflowModules(requirableWorkflowPaths, absoluteFilePath)
+      await this.reloadWorkflowModules(
+        requirableWorkflowPaths,
+        absoluteFilePath
+      )
     }
 
     // Execute deferred reloaders one at a time, so they don't overlap
@@ -78,10 +68,10 @@ export class WorkflowReloader extends BaseReloader {
   /**
    * Unregister workflow and step resources
    */
-  private unregisterResources(
+  private async unregisterResources(
     absoluteFilePath: string,
     affectedWorkflows: Set<string>
-  ): void {
+  ): Promise<void> {
     const resources = this.registry.getResources(absoluteFilePath)
     if (!resources) {
       return
@@ -90,9 +80,9 @@ export class WorkflowReloader extends BaseReloader {
     for (const [type, resourceList] of resources.entries()) {
       for (const resource of resourceList) {
         if (type === "workflow") {
-          this.workflowManager!.unregister(resource.id)
+          await this.workflowRegistry.unregister(resource.id)
         } else if (type === "step") {
-          this.handleStepUnregister(resource, affectedWorkflows)
+          await this.handleStepUnregister(resource, affectedWorkflows)
         }
       }
     }
@@ -101,10 +91,10 @@ export class WorkflowReloader extends BaseReloader {
   /**
    * Handle unregistering a step and find affected workflows
    */
-  private handleStepUnregister(
+  private async handleStepUnregister(
     stepResource: ResourceEntry,
     affectedWorkflows: Set<string>
-  ): void {
+  ): Promise<void> {
     const workflowSourcePaths = this.registry.getWorkflowSourcePaths(
       stepResource.id
     )
@@ -119,7 +109,7 @@ export class WorkflowReloader extends BaseReloader {
         continue
       }
 
-      this.unregisterWorkflowsInResource(
+      await this.unregisterWorkflowsInResource(
         workflowResources,
         affectedWorkflows,
         sourcePath
@@ -130,18 +120,18 @@ export class WorkflowReloader extends BaseReloader {
   /**
    * Unregister workflows found in a resource and track their paths
    */
-  private unregisterWorkflowsInResource(
+  private async unregisterWorkflowsInResource(
     workflowResources: ResourceMap,
     affectedWorkflows: Set<string>,
     sourcePath: string
-  ): void {
+  ): Promise<void> {
     for (const [type, resourceList] of workflowResources.entries()) {
       if (type !== "workflow") {
         continue
       }
 
       for (const workflow of resourceList) {
-        this.workflowManager!.unregister(workflow.id)
+        await this.workflowRegistry.unregister(workflow.id)
         affectedWorkflows.add(sourcePath)
       }
     }
@@ -150,16 +140,16 @@ export class WorkflowReloader extends BaseReloader {
   /**
    * Reload workflow modules using require
    */
-  private reloadWorkflowModules(
+  private async reloadWorkflowModules(
     workflowPaths: Set<string>,
     mainFilePath: string
-  ): void {
+  ): Promise<void> {
     for (const workflowPath of workflowPaths) {
       // Its workflows were unregistered: run the file again, even if it was
       // loaded since, to register them again
       this.clearModuleCache(workflowPath)
-      require(workflowPath)
+      await this.workflowRegistry.register(require(workflowPath))
     }
-    require(mainFilePath)
+    await this.workflowRegistry.register(require(mainFilePath))
   }
 }

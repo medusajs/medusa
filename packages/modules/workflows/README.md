@@ -1,0 +1,94 @@
+<p align="center">
+  <a href="https://www.medusajs.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/59018053/229103275-b5e482bb-4601-46e6-8142-244f531cebdb.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://user-images.githubusercontent.com/59018053/229103726-e5b529a3-9b3f-4970-8a1f-c6af37f087bf.svg">
+    <img alt="Medusa logo" src="https://user-images.githubusercontent.com/59018053/229103726-e5b529a3-9b3f-4970-8a1f-c6af37f087bf.svg">
+    </picture>
+  </a>
+</p>
+<h1 align="center">
+  @medusajs/workflows
+</h1>
+
+<h4 align="center">
+  <a href="https://docs.medusajs.com">Documentation</a> |
+  <a href="https://www.medusajs.com">Website</a>
+</h4>
+
+<p align="center">
+  Building blocks for digital commerce
+</p>
+<p align="center">
+  <a href="https://github.com/medusajs/medusa/blob/develop/LICENSE">
+    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="Medusa is released under the MIT license." />
+  </a>
+  <a href="https://github.com/medusajs/medusa/blob/develop/CONTRIBUTING.md">
+    <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat" alt="PRs welcome!" />
+  </a>
+  <a href="https://discord.gg/xpCwq3Kfn8">
+    <img src="https://img.shields.io/badge/chat-on%20discord-7289DA.svg" alt="Discord Chat" />
+  </a>
+  <a href="https://twitter.com/intent/follow?screen_name=medusajs">
+    <img src="https://img.shields.io/twitter/follow/medusajs.svg?label=Follow%20@medusajs" alt="Follow @medusajs" />
+  </a>
+</p>
+
+Workflow Engine Module for Medusa: runs your workflows, retries and compensates failed steps, runs scheduled workflows, and keeps a record of their executions. It runs on [`@medusajs/workflow-engine`](../../core/workflow-engine) and stores executions, timers and schedules in your application's PostgreSQL database, so a single instance and a deployment with many server and worker instances use the same module. It ships with `@medusajs/medusa` and is registered by default.
+
+## At a glance
+
+| | |
+| --- | --- |
+| Package | `@medusajs/workflows` |
+| Type | Infrastructure Module |
+| Module key | `Modules.WORKFLOW_ENGINE` (`"workflows"`) |
+| Registered by default | Yes |
+
+## Installation
+
+No installation needed. The module ships with `@medusajs/medusa`.
+
+## Usage
+
+```ts
+import { defineConfig } from "@medusajs/framework/utils"
+
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@medusajs/medusa/workflows",
+      options: {
+        notifier: {
+          type: "redis",
+          url: process.env.REDIS_URL,
+        },
+      },
+    },
+  ],
+})
+```
+
+## Configuration
+
+| Option | Type | Description | Default |
+| --- | --- | --- | --- |
+| `store` | `"postgres" \| "memory"` | Where executions are stored. `"memory"` needs no database and suits a single instance, such as in development: executions are lost on restart and are not recovered after a crash. | `"postgres"` with a database connection, otherwise `"memory"` |
+| `notifier` | `{ type: "redis", url: string }` | Lets a busy instance ask one worker to look for due work, and tells other instances when a run finishes or a step is waiting. | None |
+| `pollIntervalMs` | `number` | How often an idle instance checks for due work. | `1000`, or `30000` with a notifier |
+| `recovery` | `false \| { heartbeatIntervalMs?, leaseTtlMs?, reaperIntervalMs? }` | Resumes executions of instances that stopped, for example after a crash. | `{ heartbeatIntervalMs: 5000, leaseTtlMs: 30000, reaperIntervalMs: 10000 }` |
+| `maxConcurrentRuns` | `number` | Executions one instance takes on at once from timers and schedules. | `50` |
+| `shutdownGraceMs` | `number` | How long shutdown waits for running steps before handing executions over. | `10000` |
+| `preparedStatements` | `boolean` | Sends the engine's statements as named prepared statements, which Postgres plans once per connection. Use it with a direct connection or a pooler that supports protocol-level prepared statements, such as PgBouncer 1.22+ with `max_prepared_statements` set. `defineConfig` turns it on for Medusa Cloud. | `false` |
+
+A stored workflow (`store`, `retentionTime` or `idempotent`) with compensation handlers is saved after every step, so a crashed execution resumes or compensates where it stopped. A workflow that would rather fail when interrupted than pay for a write per step can set `durability: "summary"` in its options: it is then saved only when it starts and when it finishes. That has no effect when a step waits, retries after a delay, times out or runs a nested workflow, since those always need every step saved.
+
+An execution's `updated_at` changes when its status, result, errors or other execution fields change, not when only a step is recorded.
+
+With `store: "postgres"`, checkpoints use a separate pool of 2 to 10 connections (one per 10 `maxConcurrentRuns`) and heartbeats one more connection, opened when the engine needs them and closed on shutdown. Queries made inside a step use the application's pool.
+
+## Resources
+
+- [Workflow Engine Module](https://docs.medusajs.com/resources/infrastructure-modules/workflow-engine)
+- [Long-running workflows](https://docs.medusajs.com/learn/fundamentals/workflows/long-running-workflow)

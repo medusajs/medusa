@@ -30,4 +30,45 @@ describe("parseStringifyIfNecessary", () => {
       parseStringifyIfNecessary({ nested: { hasOwnProperty: 1, b: 2 } })
     ).toEqual({ nested: { hasOwnProperty: 1, b: 2 } })
   })
+
+  it("keeps the message and name of errors, without their stack", () => {
+    const error = Object.assign(new Error("boom"), { code: "E_BOOM" })
+
+    const copy = parseStringifyIfNecessary({ errors: [{ error }] })
+
+    expect(copy.errors[0].error).toEqual({
+      name: "Error",
+      message: "boom",
+      code: "E_BOOM",
+    })
+  })
+
+  it("leaves out an error's properties that can't be serialized", () => {
+    const request: Record<string, unknown> = {}
+    request.self = request
+    const error = Object.assign(new Error("Request failed"), {
+      code: "ERR_BAD_REQUEST",
+      request,
+    })
+
+    expect(parseStringifyIfNecessary(error)).toEqual({
+      name: "Error",
+      message: "Request failed",
+      code: "ERR_BAD_REQUEST",
+    })
+  })
+
+  it("copies an error with its own toJSON as that returns it", () => {
+    const request: Record<string, unknown> = {}
+    request.self = request
+    const error = Object.assign(new Error("Request failed"), {
+      request,
+      toJSON: () => ({ message: "Request failed", code: "ERR_BAD_REQUEST" }),
+    })
+
+    expect(parseStringifyIfNecessary(error)).toEqual({
+      message: "Request failed",
+      code: "ERR_BAD_REQUEST",
+    })
+  })
 })

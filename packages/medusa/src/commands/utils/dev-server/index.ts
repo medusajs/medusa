@@ -7,6 +7,7 @@ import { RouteReloader } from "./reloaders/routes"
 import { SubscriberReloader } from "./reloaders/subscribers"
 import { WorkflowReloader } from "./reloaders/workflows"
 import { ResourceRegistry } from "./resource-registry"
+import { devWorkflowRegistry as workflowRegistry } from "./workflow-registry"
 import {
   DevServerGlobals,
   FileChangeAction,
@@ -21,6 +22,7 @@ import { hmrStatusTracker } from "./hmr-status"
 export { hmrStatusTracker, HmrStatusTracker } from "./hmr-status"
 
 let sharedCacheManager!: ModuleCacheManager
+
 const sharedRegistry = new ResourceRegistry()
 
 const reloaders = {} as {
@@ -59,7 +61,7 @@ function initializeReloaders(logSource: string, rootDirectory: string) {
 
   if (!reloaders.workflowsReloader) {
     const workflowReloader = new WorkflowReloader(
-      globals.WorkflowManager,
+      workflowRegistry,
       sharedCacheManager,
       sharedRegistry,
       reloadResources,
@@ -72,7 +74,7 @@ function initializeReloaders(logSource: string, rootDirectory: string) {
 
   if (!reloaders.jobsReloader) {
     const jobReloader = new JobReloader(
-      globals.WorkflowManager,
+      workflowRegistry,
       sharedCacheManager,
       container,
       sharedRegistry,
