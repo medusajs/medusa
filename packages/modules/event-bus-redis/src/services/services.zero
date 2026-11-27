@@ -1,0 +1,11 @@
+packages/modules/event-bus-redis/src/services in medusajs/medusa
+
+What must hold:
+
+1. When the last configured attempt still has a failing subscriber, the job ends as failed and stays visible
+   in the queue. It is not reported as completed and removed.
+
+What we assume:
+
+2. The job's attempt counter equals the number of the current attempt (1 for the first). The final-attempt
+   check compares it to the configured attempts.

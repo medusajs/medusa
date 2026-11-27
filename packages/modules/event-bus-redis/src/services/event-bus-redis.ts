@@ -534,6 +534,22 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       throw Error(errorMessage)
     }
 
+    if (didSubscribersFail && isRetriesConfigured && isFinalAttempt) {
+      // Throw so BullMQ moves the job to the failed set instead of completing it
+      job.data.completedSubscriberIds = [
+        ...completedSubscribers,
+        ...completedSubscribersInCurrentAttempt,
+      ]
+
+      await job.updateData(job.data)
+
+      const errorMessage = `One or more subscribers of ${name} failed on the final attempt.`
+
+      this.logger_.warn(errorMessage)
+
+      throw Error(errorMessage)
+    }
+
     if (didSubscribersFail && !isFinalAttempt) {
       // If retrying is not configured, we log a warning to allow server admins to recover manually
       this.logger_.warn(
