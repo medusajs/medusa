@@ -1,0 +1,12 @@
+packages/core/workflows-sdk/src/helper in medusajs/medusa
+
+What must hold:
+
+1. The caller's finish handler runs exactly once for every terminal state, including failed and reverted runs
+   whose group is cleared.
+
+What we assume:
+
+2. The transaction engine calls the finish handler once per transaction reaching a terminal state.
+3. The event group id saved in the flow metadata survives checkpointing and is the same on the instance that
+   finishes the run.

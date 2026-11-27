@@ -637,13 +637,16 @@ function attachOnFinishReleaseEvents(
     const failedStatus = [TransactionState.FAILED, TransactionState.REVERTED]
 
     if (failedStatus.includes(transaction.getState())) {
-      return await eventBusService
+      await eventBusService
         .clearGroupedEvents(flowEventGroupId)
         .catch(() => {
           logger.warn(
             `Failed to clear events for eventGroupId - ${flowEventGroupId}`
           )
         })
+
+      await onFinish?.(args)
+      return
     }
 
     await eventBusService.releaseGroupedEvents(flowEventGroupId).catch((e) => {
