@@ -237,6 +237,15 @@ async function main() {
         kept[file] = "middlewares: has an error handler"
         continue
       }
+      // Audit settings can hold functions and are read when the file is
+      // registered: a file that has any is imported at boot
+      if (
+        config.audit !== undefined ||
+        (config.routes ?? []).some((route) => route.audit !== undefined)
+      ) {
+        kept[file] = "middlewares: has audit settings"
+        continue
+      }
       const routes: NonNullable<
         BuildManifest["middlewares"]
       >[string]["routes"] = []
