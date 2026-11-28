@@ -1,6 +1,11 @@
 import { existsSync, readdirSync, readFileSync } from "fs"
 import path from "path"
-import { findPackageRoot, readPackageName, resolveFrom } from "./packages"
+import {
+  findPackageRoot,
+  packageNameOf,
+  readPackageName,
+  resolveFrom,
+} from "./packages"
 import { BUNDLE_FILE_NAME, MAIN_FILE_NAME } from "./constants"
 
 // Packages only `medusa build` and `medusa develop` use (bundlers, compilers,
@@ -30,12 +35,10 @@ export function createBuildOnlyCommandMatcher(medusaDist: string) {
   } catch {
     // Not resolvable from here: nothing of it to stub
   }
-  const buildOnly = { files: new Set(files), dirs }
   return function isBuildOnlyCommand(file: string): boolean {
     return (
-      buildOnly.files.has(file) ||
-      (file.endsWith(".js") &&
-        buildOnly.dirs.some((dir) => file.startsWith(dir)))
+      files.includes(file) ||
+      (file.endsWith(".js") && dirs.some((dir) => file.startsWith(dir)))
     )
   }
 }
@@ -151,8 +154,7 @@ export function createRegistrable({
       return false
     }
     // Build tooling the collection pass happened to load isn't needed to run
-    const root = findPackageRoot(file)
-    const name = root ? readPackageName(root) : undefined
+    const name = packageNameOf(file)
     if (name && BUILD_TOOLING.test(name)) {
       return false
     }

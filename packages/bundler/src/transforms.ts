@@ -313,11 +313,10 @@ export function createTransforms({
             return { path: args.path, external: true }
           }
           if (root && !isApp(result.path) && hasNativeAddon(root)) {
-            const name = packageName
-            if (name) {
+            if (packageName) {
               vendorRoots.add(root)
               return {
-                path: `${EXTERNAL_PREFIX}nm:${name}/${path
+                path: `${EXTERNAL_PREFIX}nm:${packageName}/${path
                   .relative(root, result.path)
                   .split(path.sep)
                   .join("/")}`,

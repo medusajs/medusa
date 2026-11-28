@@ -8,6 +8,7 @@ import {
   findNodeModulesRoot,
   findPackageRoot,
   packageDistOf,
+  packageNameOf,
   readPackageName,
 } from "./packages"
 import { createPathKeys } from "./paths"
@@ -132,7 +133,7 @@ export async function bundleBackend({
     for (const file of files) {
       if (
         !file.endsWith(".js") ||
-        !readPackageName(findPackageRoot(file) ?? "")?.startsWith("@medusajs/")
+        !packageNameOf(file)?.startsWith("@medusajs/")
       ) {
         continue
       }
@@ -231,7 +232,7 @@ export async function bundleBackend({
   const globalSetupFiles = [...registry.values()].filter(
     (file) =>
       file.endsWith(".js") &&
-      readPackageName(findPackageRoot(file) ?? "")?.startsWith("@medusajs/") &&
+      packageNameOf(file)?.startsWith("@medusajs/") &&
       SIDE_EFFECT.test(readFileSync(file, "utf8"))
   )
 
