@@ -2,7 +2,7 @@ import { Logger, MedusaContainer } from "@medusajs/types"
 import {
   ContainerRegistrationKeys,
   dynamicImport,
-  EXCLUDED_RESOURCE_FILES,
+  isExcludedResourceFile,
   promiseAll,
   readDirRecursive,
 } from "@medusajs/utils"
@@ -21,13 +21,6 @@ export abstract class ResourceLoader {
    * @private
    */
   #sourceDir: string | string[]
-
-  /**
-   * The list of file name patterns to exclude from resource scanning.
-   * Excludes: files starting with _, test files (.spec.ts, .test.ts)
-   * @private
-   */
-  #excludes: RegExp[] = [...EXCLUDED_RESOURCE_FILES]
 
   protected logger: Logger
 
@@ -62,7 +55,7 @@ export abstract class ResourceLoader {
         !parsedName.base.endsWith(".d.ts") &&
         !entry.path.includes("__tests__") &&
         [".js", ".ts"].includes(parsedName.ext) &&
-        !this.#excludes.some((exclude) => exclude.test(parsedName.base)) &&
+        !isExcludedResourceFile(parsedName.base) &&
         !exclude.some((exclude) => exclude.test(parsedName.base))
       )
     }
