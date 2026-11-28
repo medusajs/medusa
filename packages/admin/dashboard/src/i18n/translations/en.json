@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Expand {{title}}",
     "numberOfKeys_one": "{{count}} key",
     "numberOfKeys_other": "{{count}} keys",
     "drawer": {
@@ -268,6 +269,7 @@
         "title": "Navigation",
         "description": "Navigation menu for the dashboard."
       },
+      "toggleSidebar": "Toggle sidebar",
       "common": {
         "extensions": "Extensions"
       },
