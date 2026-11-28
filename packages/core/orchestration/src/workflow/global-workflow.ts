@@ -84,7 +84,6 @@ export class GlobalWorkflow extends WorkflowManager {
     idempotencyKey: string,
     response?: unknown
   ): Promise<DistributedTransactionType> {
-    // Goes through the accessor so a workflow a build manifest deferred loads
     const workflow = WorkflowManager.getWorkflow(workflowId)
     if (!workflow) {
       throw new Error(`Workflow with id "${workflowId}" not found.`)
@@ -116,7 +115,6 @@ export class GlobalWorkflow extends WorkflowManager {
     idempotencyKey: string,
     error?: Error | any
   ): Promise<DistributedTransactionType> {
-    // Goes through the accessor so a workflow a build manifest deferred loads
     const workflow = WorkflowManager.getWorkflow(workflowId)
     if (!workflow) {
       throw new Error(`Workflow with id "${workflowId}" not found.`)
