@@ -32,6 +32,7 @@ import {
   WorkerOptions,
 } from "bullmq"
 import Redis from "ioredis"
+import { AsyncLocalStorage } from "node:async_hooks"
 
 enum JobType {
   SCHEDULE = "schedule",
@@ -56,6 +57,18 @@ const doneStates = new Set([
   TransactionStepState.SKIPPED_FAILURE,
   TransactionStepState.TIMEOUT,
 ])
+
+/**
+ * Set while a retry or timeout job runs. These jobs are scheduled by an
+ * existing execution and only continue it: they never start a new one.
+ *
+ * It is shared by every storage instance, because the instance that picks up
+ * a job is not necessarily the one the transaction is saved through.
+ */
+const continuedExecution = new AsyncLocalStorage<{
+  workflowId: string
+  transactionId: string
+}>()
 
 const finishedStates = new Set([
   TransactionState.DONE,
@@ -436,16 +449,38 @@ export class RedisDistributedTransactionStorage
     transactionId: string,
     transactionMetadata: TransactionFlow["metadata"] = {}
   ) {
-    return await this.workflowOrchestratorService_.run(workflowId, {
-      transactionId,
-      logOnError: true,
-      throwOnError: false,
-      context: {
-        eventGroupId: transactionMetadata.eventGroupId,
-        parentStepIdempotencyKey: transactionMetadata.parentStepIdempotencyKey,
-        preventReleaseEvents: transactionMetadata.preventReleaseEvents,
-      },
-    })
+    return await continuedExecution.run({ workflowId, transactionId }, () =>
+      this.workflowOrchestratorService_.run(workflowId, {
+        transactionId,
+        logOnError: true,
+        throwOnError: false,
+        context: {
+          eventGroupId: transactionMetadata.eventGroupId,
+          parentStepIdempotencyKey:
+            transactionMetadata.parentStepIdempotencyKey,
+          preventReleaseEvents: transactionMetadata.preventReleaseEvents,
+        },
+      })
+    )
+  }
+
+  /**
+   * A retry or timeout job can be processed after its execution has finished
+   * and is no longer stored. `run` would then start the workflow from scratch,
+   * so the first checkpoint of a new execution is refused inside such a job.
+   */
+  #preventStartingExecutionFromJob(data: TransactionCheckpoint) {
+    const continued = continuedExecution.getStore()
+
+    if (
+      continued?.workflowId === data.flow.modelId &&
+      continued.transactionId === data.flow.transactionId &&
+      data.flow.state === TransactionState.NOT_STARTED
+    ) {
+      throw new SkipExecutionError(
+        `Transaction ${data.flow.transactionId} has no execution to continue`
+      )
+    }
   }
 
   private async executeScheduledJob(
@@ -501,7 +536,18 @@ export class RedisDistributedTransactionStorage
           }
         )
         .then((trx) => trx[0])
-        .catch(() => undefined),
+        .catch((error) => {
+          // A job must not take a failed read for a finished execution
+          const continued = continuedExecution.getStore()
+          if (
+            continued?.workflowId === workflowId &&
+            continued.transactionId === transactionId
+          ) {
+            throw error
+          }
+
+          return undefined
+        }),
       options?._cachedRawData !== undefined
         ? Promise.resolve(options._cachedRawData)
         : this.redisClient.get(key),
@@ -557,6 +603,8 @@ export class RedisDistributedTransactionStorage
      * Store the retention time only if the transaction is done, failed or reverted.
      */
     const { retentionTime } = options ?? {}
+
+    this.#preventStartingExecutionFromJob(data)
 
     let lockAcquired = false
 

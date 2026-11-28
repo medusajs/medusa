@@ -27,6 +27,7 @@ import {
 } from "@medusajs/framework/utils"
 import { WorkflowOrchestratorService } from "@services"
 import { type CronExpression, CronExpressionParser } from "cron-parser"
+import { AsyncLocalStorage } from "node:async_hooks"
 import { WorkflowExecution } from "../models/workflow-execution"
 
 const THIRTY_MINUTES_IN_MS = 1000 * 60 * 30
@@ -39,6 +40,18 @@ const doneStates = new Set([
   TransactionStepState.SKIPPED_FAILURE,
   TransactionStepState.TIMEOUT,
 ])
+
+/**
+ * Set while a retry or timeout timer runs. These timers are scheduled by an
+ * existing execution and only continue it: they never start a new one.
+ *
+ * It is shared by every storage instance, because the instance that picks up
+ * a timer is not necessarily the one the transaction is saved through.
+ */
+const continuedExecution = new AsyncLocalStorage<{
+  workflowId: string
+  transactionId: string
+}>()
 
 const finishedStates = new Set([
   TransactionState.DONE,
@@ -169,20 +182,42 @@ export class InMemoryDistributedTransactionStorage
     transactionMetadata: TransactionFlow["metadata"] = {}
   ) {
     try {
-      await this.workflowOrchestratorService_.run(workflowId, {
-        transactionId,
-        logOnError: true,
-        throwOnError: false,
-        context: {
-          eventGroupId: transactionMetadata.eventGroupId,
-          parentStepIdempotencyKey: transactionMetadata.parentStepIdempotencyKey,
-          preventReleaseEvents: transactionMetadata.preventReleaseEvents,
-        },
-      })
+      await continuedExecution.run({ workflowId, transactionId }, () =>
+        this.workflowOrchestratorService_.run(workflowId, {
+          transactionId,
+          logOnError: true,
+          throwOnError: false,
+          context: {
+            eventGroupId: transactionMetadata.eventGroupId,
+            parentStepIdempotencyKey:
+              transactionMetadata.parentStepIdempotencyKey,
+            preventReleaseEvents: transactionMetadata.preventReleaseEvents,
+          },
+        })
+      )
     } catch (error) {
       if (!SkipExecutionError.isSkipExecutionError(error)) {
         throw error
       }
+    }
+  }
+
+  /**
+   * A retry or timeout timer can be processed after its execution has finished
+   * and is no longer stored. `run` would then start the workflow from scratch,
+   * so the first checkpoint of a new execution is refused inside such a timer.
+   */
+  #preventStartingExecutionFromTimer(data: TransactionCheckpoint) {
+    const continued = continuedExecution.getStore()
+
+    if (
+      continued?.workflowId === data.flow.modelId &&
+      continued.transactionId === data.flow.transactionId &&
+      data.flow.state === TransactionState.NOT_STARTED
+    ) {
+      throw new SkipExecutionError(
+        `Transaction ${data.flow.transactionId} has no execution to continue`
+      )
     }
   }
 
@@ -353,6 +388,8 @@ export class InMemoryDistributedTransactionStorage
     ttl?: number,
     options?: TransactionOptions
   ): Promise<TransactionCheckpoint> {
+    this.#preventStartingExecutionFromTimer(data)
+
     if (this.isLocked.has(key)) {
       throw new Error("Transaction storage is locked")
     }

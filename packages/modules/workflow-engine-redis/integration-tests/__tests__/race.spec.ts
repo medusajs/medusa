@@ -1,3 +1,4 @@
+import { DistributedTransaction } from "@medusajs/framework/orchestration"
 import { IWorkflowEngineService } from "@medusajs/framework/types"
 import { Modules, TransactionHandlerType } from "@medusajs/framework/utils"
 import {
@@ -458,6 +459,80 @@ moduleIntegrationTestRunner<IWorkflowEngineService>({
         expect(step1CompensateMock.mock.calls.length).toBeGreaterThan(0)
         expect(step2InvokeMock).toHaveBeenCalledTimes(0)
         expect(transformMock).toHaveBeenCalledTimes(0)
+      })
+
+      it("should not start the workflow again when a retry job is processed after the workflow finished", async () => {
+        const runs = { step0: 0, step1: 0, step2: 0 }
+
+        const step0 = createStep(
+          { name: "step0", async: true, backgroundExecution: true },
+          async () => {
+            runs.step0++
+            return new StepResponse("result from step 0")
+          }
+        )
+
+        const step1 = createStep(
+          { name: "step1", async: true, backgroundExecution: true },
+          async () => {
+            runs.step1++
+            return new StepResponse("result from step 1")
+          }
+        )
+
+        const step2 = createStep({ name: "step2" }, async () => {
+          runs.step2++
+          return new StepResponse("result from step 2")
+        })
+
+        const workflowId = "workflow-1" + ulid()
+        createWorkflow({ name: workflowId }, function () {
+          parallelize(step0(), step1())
+          return new WorkflowResponse(step2())
+        })
+
+        // Each background step schedules a retry job to continue the workflow.
+        // Hold both so that the second one is only processed after the first
+        // one has finished the workflow.
+        const storage = (DistributedTransaction as any).keyValueStore
+        const scheduleRetry = storage.scheduleRetry.bind(storage)
+        const heldJobs: (() => Promise<void>)[] = []
+        let onBothHeld!: () => void
+        const bothHeld = new Promise<void>((resolve) => {
+          onBothHeld = resolve
+        })
+
+        storage.scheduleRetry = async (...args) => {
+          if (heldJobs.length >= 2) {
+            return await scheduleRetry(...args)
+          }
+
+          heldJobs.push(() => scheduleRetry(...args))
+          if (heldJobs.length === 2) {
+            onBothHeld()
+          }
+        }
+
+        try {
+          await workflowOrcModule.run(workflowId, {
+            transactionId: ulid(),
+            throwOnError: false,
+            logOnError: true,
+          })
+
+          await bothHeld
+
+          await heldJobs[0]()
+          await setTimeout(1000)
+          expect(runs).toEqual({ step0: 1, step1: 1, step2: 1 })
+
+          await heldJobs[1]()
+          await setTimeout(1000)
+        } finally {
+          storage.scheduleRetry = scheduleRetry
+        }
+
+        expect(runs).toEqual({ step0: 1, step1: 1, step2: 1 })
       })
     })
   },

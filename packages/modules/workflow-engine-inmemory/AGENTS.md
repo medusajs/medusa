@@ -60,5 +60,6 @@ yarn migration:create           # after any change in src/models
 
 - State, timers, and subscribers live in one process: retries, timeouts, and scheduled jobs are lost on restart and are not shared across instances.
 - `save` throws `Transaction storage is locked` on concurrent saves for the same key, and `SkipExecutionError` when a manual (non `auto-`) `transactionId` is already running.
+- Retry and timeout timers only continue an execution. When the execution is no longer stored (it finished meanwhile), the timer does nothing instead of starting the workflow again.
 - `run` JSON-clones its options, so non-serializable values in `options` are dropped.
 - Unlike the Redis engine, `run` copies `options.runId` into the workflow context.
