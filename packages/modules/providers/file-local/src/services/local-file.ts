@@ -261,7 +261,7 @@ export class LocalFileService extends AbstractFileProviderService {
   }
 
   private async ensureDirExists(baseDir: string, dirPath: string) {
-    const relativePath = path.join(baseDir, dirPath)
+    const relativePath = this.getUploadFilePath(baseDir, dirPath)
     try {
       await fs.access(relativePath, fs.constants.F_OK)
     } catch (e) {
