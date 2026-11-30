@@ -19,6 +19,7 @@
   },
   "files": [
     "cli.js",
+    "bundle-flags.js",
     "dist",
     "AGENTS.md",
     "!dist/**/__tests__",
