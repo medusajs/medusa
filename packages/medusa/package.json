@@ -53,6 +53,7 @@
     "test:integration": "../../node_modules/.bin/jest --passWithNoTests --forceExit --testPathPatterns=\"src/.*/integration-tests/__tests__/.*\\.ts\""
   },
   "devDependencies": {
+    "@medusajs/bundler": "2.23.1",
     "@medusajs/framework": "2.23.1"
   },
   "dependencies": {
@@ -70,7 +71,6 @@
     "@medusajs/auth-github": "2.23.1",
     "@medusajs/auth-google": "2.23.1",
     "@medusajs/auth-oidc": "2.23.1",
-    "@medusajs/bundler": "2.23.1",
     "@medusajs/cache-inmemory": "2.23.1",
     "@medusajs/cache-redis": "2.23.1",
     "@medusajs/caching": "2.23.1",
@@ -131,6 +131,7 @@
     "slugify": "^1.6.6"
   },
   "peerDependencies": {
+    "@medusajs/bundler": "2.23.1",
     "@medusajs/framework": "2.23.1",
     "@swc/core": "^1.7.28",
     "posthog-node": "^5.57.0",
@@ -138,6 +139,9 @@
     "yalc": "^1.0.0-pre.53"
   },
   "peerDependenciesMeta": {
+    "@medusajs/bundler": {
+      "optional": true
+    },
     "@swc/core": {
       "optional": true
     },

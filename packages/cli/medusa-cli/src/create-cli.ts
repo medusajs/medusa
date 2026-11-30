@@ -17,11 +17,16 @@ function isMedusaBundle(file: string) {
   const marker = "/* @medusajs/medusa bundle */"
   const fs = require("fs")
   const head = Buffer.alloc(marker.length)
-  const fd = fs.openSync(file, "r")
   try {
-    fs.readSync(fd, head, 0, marker.length, 0)
-  } finally {
-    fs.closeSync(fd)
+    const fd = fs.openSync(file, "r")
+    try {
+      fs.readSync(fd, head, 0, marker.length, 0)
+    } finally {
+      fs.closeSync(fd)
+    }
+  } catch {
+    // Not a readable file: run the command as usual
+    return false
   }
   return head.toString("utf8") === marker
 }

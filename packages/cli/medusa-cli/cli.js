@@ -61,9 +61,17 @@ const runsFromBundle = (() => {
   // Only a bundle written by `medusa build --bundle` (see its first line)
   const marker = "/* @medusajs/medusa bundle */"
   const head = Buffer.alloc(marker.length)
-  const fd = fs.openSync(bundle, "r")
-  fs.readSync(fd, head, 0, marker.length, 0)
-  fs.closeSync(fd)
+  try {
+    const fd = fs.openSync(bundle, "r")
+    try {
+      fs.readSync(fd, head, 0, marker.length, 0)
+    } finally {
+      fs.closeSync(fd)
+    }
+  } catch {
+    // Not a readable file: run the command as usual
+    return false
+  }
   return head.toString("utf8") === marker
 })()
 

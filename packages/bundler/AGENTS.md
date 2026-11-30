@@ -4,7 +4,7 @@ Bundles the compiled backend of a Medusa app (`.medusa/server`) into one file, `
 
 ## Using this package
 
-`@medusajs/medusa`'s `build` command is the only caller (`packages/medusa/src/commands/build.ts`):
+`@medusajs/medusa`'s `build` command is the only caller (`packages/medusa/src/commands/build.ts`). It is an optional peer dependency of `@medusajs/medusa`, so a project that bundles adds `@medusajs/bundler` to its own dependencies, in the same version:
 
 ```ts
 const { bundleBackend } = await import("@medusajs/bundler")
