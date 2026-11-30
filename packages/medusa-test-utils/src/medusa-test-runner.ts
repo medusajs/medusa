@@ -21,8 +21,10 @@ import {
   startApp,
   syncLinks,
 } from "./medusa-test-runner-utils"
+import { getTestBundleDirectory } from "./medusa-test-runner-utils/bundle"
 import { waitWorkflowExecutions } from "./medusa-test-runner-utils/wait-workflow-executions"
 import { ulid } from "ulid"
+import path from "path"
 
 export interface MedusaSuiteOptions {
   dbConnection: any // knex instance
@@ -95,6 +97,17 @@ class MedusaTestRunner {
     this.schema = config.schema ?? "public"
     this.cwd = config.cwd ?? config.medusaConfigFile ?? process.cwd()
     this.modulesConfigPath = config.medusaConfigFile ?? this.cwd
+    const bundleDirectory = getTestBundleDirectory()
+    if (bundleDirectory) {
+      if (!(globalThis as any).__MEDUSA_NATIVE_REQUIRE__) {
+        // Otherwise the suite would silently run unbundled sources
+        throw new Error(
+          "MEDUSA_TEST_BUNDLE is set, but jest isn't using the bundle's test environment and resolver (see getTestBundleDirectory)"
+        )
+      }
+      this.cwd = bundleDirectory
+      this.modulesConfigPath = bundleDirectory
+    }
     this.env = config.env ?? {}
     this.debug = config.debug ?? false
 
@@ -402,6 +415,17 @@ export function medusaIntegrationTestRunner({
   hooks?: TestRunnerConfig["hooks"]
   cwd?: string
 }) {
+  // A prebuilt bundle can't honour a suite that starts another app: skip it
+  const swapsApp =
+    medusaConfigFile !== undefined ||
+    (cwd !== undefined && path.resolve(cwd) !== path.resolve(process.cwd()))
+  if (getTestBundleDirectory() && swapsApp) {
+    return describe.skip(
+      "skipped in bundle mode (MEDUSA_TEST_BUNDLE): the suite uses its own medusaConfigFile or cwd, which a prebuilt bundle can't honour",
+      () => testSuite({} as MedusaSuiteOptions)
+    )
+  }
+
   const runner = new MedusaTestRunner({
     moduleName,
     dbName,

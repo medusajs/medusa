@@ -68,6 +68,10 @@ Docs:
 - https://docs.medusajs.com/learn/debugging-and-testing/testing-tools/modules-tests.md
 - https://docs.medusajs.com/resources/test-tools-reference.md
 
+### Running suites against a bundle
+
+`MEDUSA_TEST_BUNDLE=<dir>` points `medusaIntegrationTestRunner` at a bundled build (`medusa build --bundle`) instead of the app's sources. Jest also needs `testEnvironment: "@medusajs/test-utils/dist/medusa-test-runner-utils/bundle-environment"`, `resolver: ".../bundle-resolver"` and `workerIdleMemoryLimit: "1KB"` (one worker per test file); `integration-tests/http/jest.config.js` sets all three when the variable is set. Build the app with `yarn build && yarn build:bundle` in `integration-tests/http`, then run `MEDUSA_TEST_BUNDLE=true yarn test:integration:bundle` (or `MEDUSA_TEST_BUNDLE=true ../../node_modules/.bin/jest <spec>` there).
+
 ## Architecture
 
 - `medusa-test-runner.ts`: `beforeAll` loads `medusa-config` via `configLoaderOverride` (forces `databaseUrl` to the test DB, sets `admin.disable: true`, adds SSL options when the URL isn't `localhost`), creates the DB, runs core migrations, syncs links, registers search indexes, then `startApp` (`medusa-test-runner-utils/bootstrap-app.ts`) runs `@medusajs/medusa/loaders/index` on an Express app on a free port (or `PORT`).
@@ -83,6 +87,8 @@ Docs:
 - Changes affect every suite in `integration-tests/http`, `integration-tests/modules`, and `packages/**/integration-tests`; run a representative one (e.g. `packages/modules/product`, `yarn test:integration`).
 
 ## Gotchas
+
+- Bundle mode (`MEDUSA_TEST_BUNDLE`): `@medusajs/*` imports in tests resolve to the bundle's copies (`bundle-resolver.ts`), the runner throws if the bundle environment isn't active, and every suite runs the one bundled app. Suites that pass a `medusaConfigFile` or a `cwd` other than `process.cwd()` start another app than the bundle was built from, so `medusaIntegrationTestRunner` skips them (`describe.skip`, reason in the suite name). `@medusajs/<pkg>/package.json` and other file requests (`.json`, `.node`, `.d.ts`) bypass the shims and use jest's default resolver, so tests can locate a package's files. `bundle-environment.ts` keeps the real `fetch` as the sandbox's `fetch` and makes the outer `fetch` call the sandbox's at call time, so `jest.spyOn(global, "fetch")` reaches bundled code; other mocks of globals or of modules the bundle contains don't.
 
 - Default DB name is `medusa-<moduleName or ulid>-integration-<JEST_WORKER_ID>`; parallel workers get separate DBs, but two files with the same explicit `dbName` will collide.
 - Data created in a suite's own `beforeAll` survives across tests (the snapshot is taken in the first `beforeEach`, after it); data created in `beforeEach`/`it` is wiped before the next test. Calling `dbUtils.snapshot()` inside a suite replaces the template and skips the next restore.
