@@ -12,6 +12,7 @@ import {
 } from "../audit"
 import { preloadPathToRegexp, RoutesFinder } from "../routes-finder"
 import { RoutesSorter } from "../routes-sorter"
+import { DeferredSetting } from "../deferred-setting"
 import { AuditConfigRoute, AuditRequest, RouteVerb } from "../types"
 
 describe("Audit route settings", () => {
@@ -44,6 +45,37 @@ describe("Audit route settings", () => {
       { matcher: "/admin/orders/:id", methods: ["DELETE"], config: false },
       { matcher: "/admin/orders", methods: ["POST"], config: action },
     ])
+  })
+
+  it("merges a deferred setting with an object once it loads", async () => {
+    const requestData = () => ({})
+
+    const [merged] = mergeAuditConfigRoutes([
+      {
+        matcher: "/admin/orders",
+        methods: ["POST"],
+        config: new DeferredSetting(async () => ({ action: "order.create" })),
+      },
+      { matcher: "/admin/orders", methods: ["POST"], config: { requestData } },
+    ])
+
+    expect(DeferredSetting.isDeferredSetting(merged.config)).toBe(true)
+    await expect(
+      (merged.config as DeferredSetting<unknown>).load()
+    ).resolves.toEqual({ action: "order.create", requestData })
+  })
+
+  it("lets a later boolean replace a deferred setting", () => {
+    const [merged] = mergeAuditConfigRoutes([
+      {
+        matcher: "/admin/orders",
+        methods: ["POST"],
+        config: new DeferredSetting(async () => ({ action: "order.create" })),
+      },
+      { matcher: "/admin/orders", methods: ["POST"], config: false },
+    ])
+
+    expect(merged.config).toBe(false)
   })
 })
 
@@ -318,6 +350,7 @@ describe("Audit helpers", () => {
 describe("Audit middleware", () => {
   const record = jest.fn()
   const logger = { warn: jest.fn() }
+  const deferredLoads = jest.fn()
   let request: ReturnType<typeof supertest>
 
   const routes: {
@@ -401,6 +434,26 @@ describe("Audit middleware", () => {
       handler: (_req, res) => res.json({ credit: { id: "credit_1" } }),
       audit: true,
     },
+    {
+      method: "GET",
+      path: "/admin/reports",
+      handler: (_req, res) => res.json({ report: { id: "rep_1" } }),
+      audit: new DeferredSetting(async () => {
+        deferredLoads()
+        return {
+          action: "report.read",
+          resource: (_req, body) => ({ type: "report", id: body?.report?.id }),
+        }
+      }),
+    },
+    {
+      method: "POST",
+      path: "/admin/broken",
+      handler: (_req, res) => res.json({}),
+      audit: new DeferredSetting(async () => {
+        throw new Error("missing file")
+      }),
+    },
   ]
 
   // Records are written once the response is finished, which can come after
@@ -471,6 +524,40 @@ describe("Audit middleware", () => {
   beforeEach(() => {
     record.mockReset()
     logger.warn.mockReset()
+    deferredLoads.mockReset()
+  })
+
+  it("records with a deferred setting once it loads, loading it once", async () => {
+    expect(deferredLoads).not.toHaveBeenCalled()
+
+    await request.get("/admin/reports").set({ "x-user": "user_1" }).expect(200)
+    await request.get("/admin/reports").set({ "x-user": "user_1" }).expect(200)
+
+    const entries = await waitForRecords(2)
+    expect(entries).toEqual([
+      expect.objectContaining({
+        action: "report.read",
+        resource_type: "report",
+        resource_id: "rep_1",
+      }),
+      expect.objectContaining({ action: "report.read" }),
+    ])
+    expect(deferredLoads).toHaveBeenCalledTimes(1)
+  })
+
+  it("records the defaults when a deferred setting fails to load", async () => {
+    await request.post("/admin/broken").set({ "x-user": "user_1" }).expect(200)
+
+    const [entry] = await waitForRecords(1)
+    expect(entry).toEqual(
+      expect.objectContaining({
+        action: "broken.create",
+        resource_type: "broken",
+      })
+    )
+    expect(logger.warn).toHaveBeenCalledWith(
+      expect.stringContaining("missing file")
+    )
   })
 
   it("names a route's resource after its namespace", async () => {
