@@ -28,6 +28,7 @@ import { createAuthenticatedCustomer } from "../../../../modules/helpers/create-
 import { medusaTshirtProduct } from "../../../__fixtures__/product"
 import {
   createWorkflow,
+  StepResponse,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
 
@@ -1539,6 +1540,30 @@ medusaIntegrationTestRunner({
 
           describe("with a percentage promotion", () => {
             let percentagePromotion
+            let returnCartLinesFromPromotionContextHook = false
+
+            beforeAll(() => {
+              updateCartPromotionsWorkflow.hooks.setPromotionContext(
+                ({ cart }) => {
+                  if (!returnCartLinesFromPromotionContextHook) {
+                    return
+                  }
+
+                  return new StepResponse({
+                    items: cart.items.map((item) => ({
+                      ...item,
+                      on_sale: "true",
+                    })),
+                    shipping_methods: cart.shipping_methods,
+                  })
+                },
+                () => {}
+              )
+            })
+
+            afterEach(() => {
+              returnCartLinesFromPromotionContextHook = false
+            })
 
             beforeEach(async () => {
               percentagePromotion = (
@@ -1688,6 +1713,43 @@ medusaIntegrationTestRunner({
               expect(response.data.cart).toEqual(
                 expect.objectContaining({
                   item_total: expect.closeTo(3750),
+                  shipping_methods: [
+                    expect.objectContaining({
+                      shipping_option_id: shippingOption.id,
+                      amount: 1000,
+                    }),
+                  ],
+                })
+              )
+            })
+
+            it("should apply a promotion once when the setPromotionContext hook returns the cart lines and shipping is re-priced", async () => {
+              const cartWithShipping = await createCartWithShippingMethod(5, [])
+
+              expect(cartWithShipping.shipping_methods).toEqual([
+                expect.objectContaining({ amount: 0 }),
+              ])
+
+              returnCartLinesFromPromotionContextHook = true
+
+              const response = await api.post(
+                `/store/carts/${cartWithShipping.id}/promotions`,
+                { promo_codes: [percentagePromotion.code] },
+                storeHeaders
+              )
+
+              expect(response.data.cart).toEqual(
+                expect.objectContaining({
+                  item_total: expect.closeTo(3750),
+                  items: [
+                    expect.objectContaining({
+                      adjustments: [
+                        expect.objectContaining({
+                          code: percentagePromotion.code,
+                        }),
+                      ],
+                    }),
+                  ],
                   shipping_methods: [
                     expect.objectContaining({
                       shipping_option_id: shippingOption.id,
