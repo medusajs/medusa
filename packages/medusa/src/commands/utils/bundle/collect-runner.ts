@@ -36,6 +36,7 @@ import { writeFileSync } from "fs"
 import path, { join, parse } from "path"
 import { initializeContainer } from "../../../loaders"
 import { environmentValues, findEnvironmentValue } from "./environment-values"
+import { describeMiddlewareFile, isPlainData } from "./middleware-manifest"
 import { toManifestJoinerConfig } from "./manifest-joiner-config"
 import { buildWorkflowManifest } from "./workflow-manifest"
 
@@ -73,15 +74,6 @@ const EAGER_MODULES: string[] = [
  */
 const FRAMEWORK_FRAME =
   /[\\/](orchestration|workflows-sdk|utils|framework)[\\/]dist[\\/]|node:internal|collect-runner/
-
-const isPlainData = (value: unknown) => {
-  try {
-    const json = JSON.stringify(value)
-    return json !== undefined && JSON.stringify(JSON.parse(json)) === json
-  } catch {
-    return false
-  }
-}
 
 const isSourceFile = (name: string) =>
   /\.(js|ts)$/.test(name) && !name.endsWith(".d.ts")
@@ -232,55 +224,15 @@ async function main() {
     const { name } = parse(file)
 
     if (name === "middlewares" && file.includes(`${path.sep}api${path.sep}`)) {
-      const config = fileExports.default
-      if (!config || config.errorHandler) {
-        kept[file] = "middlewares: has an error handler"
-        continue
-      }
-      // Audit settings can hold functions and are read when the file is
-      // registered: a file that has any is imported at boot
-      if (
-        config.audit !== undefined ||
-        (config.routes ?? []).some((route) => route.audit !== undefined)
-      ) {
-        kept[file] = "middlewares: has audit settings"
-        continue
-      }
-      const routes: NonNullable<
-        BuildManifest["middlewares"]
-      >[string]["routes"] = []
-      let lazy = true
-      for (const route of config.routes ?? []) {
-        if (
-          route.additionalDataValidator !== undefined ||
-          (route.policies !== undefined && !isPlainData(route.policies)) ||
-          (route.bodyParser !== undefined && !isPlainData(route.bodyParser))
-        ) {
-          lazy = false
-          break
-        }
-        routes.push({
-          matcher:
-            route.matcher instanceof RegExp
-              ? { regexp: route.matcher.source, flags: route.matcher.flags }
-              : String(route.matcher),
-          ...(route.methods !== undefined && { methods: route.methods }),
-          ...(route.policies !== undefined && { policies: route.policies }),
-          ...(route.bodyParser !== undefined && {
-            bodyParser: route.bodyParser,
-          }),
-          middlewareArity: (route.middlewares ?? []).map(
-            (fn: Function) => fn.length
-          ),
-        })
-      }
-      const variable = lazy ? environmentValueIn(routes) : undefined
-      if (variable) {
+      const described = describeMiddlewareFile(fileExports.default)
+      const variable =
+        "entry" in described ? environmentValueIn(described.entry) : undefined
+      if ("kept" in described) {
+        kept[file] = described.kept
+      } else if (variable) {
         kept[file] = `middlewares: route config holds the value of ${variable}`
-      } else if (lazy) {
-        manifest.middlewares![file] = { routes }
       } else {
-        kept[file] = "middlewares: route config isn't plain data"
+        manifest.middlewares![file] = described.entry
       }
     } else if (name === "route") {
       manifest.routes![file] = {
