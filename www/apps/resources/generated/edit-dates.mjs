@@ -427,7 +427,7 @@ export const generatedEditDates = {
   "app/lint/rules/widget-zone-must-be-string-literal/page.mdx": "2026-07-28T05:43:12.270Z",
   "app/commerce-modules/cart/sales-channel-availability/page.mdx": "2026-07-31T13:14:07.601Z",
   "app/commerce-modules/order/secure-order-retrieval/page.mdx": "2026-09-24T14:56:28.873Z",
-  "app/commerce-modules/order/secure-return-creation/page.mdx": "2026-09-24T14:56:43.194Z",
+  "app/commerce-modules/order/secure-return-creation/page.mdx": "2026-11-30T07:40:04.471Z",
   "app/commerce-modules/loyalty/gift-cards/page.mdx": "2026-08-13T17:02:02.369Z",
   "app/commerce-modules/loyalty/workflows/page.mdx": "2026-11-27T14:25:18.278Z",
   "app/lint/rules/when-block-must-have-name/page.mdx": "2026-09-01T19:21:07.718Z",
