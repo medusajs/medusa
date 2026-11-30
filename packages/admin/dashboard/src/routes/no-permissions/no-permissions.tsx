@@ -39,15 +39,9 @@ export const NoPermissions = ({
   )
 }
 
-/**
- * Route component for `/no-permissions`. Derives whether the current user has
- * any role assigned from their policy and passes it to `NoPermissions`.
- */
 export const NoPermissionsRoute = () => {
   const { policy, isLoading } = usePermissions()
 
-  // Wait for the policy so users without a role don't see the default message
-  // flash before the "ask an administrator" one.
   if (isLoading) {
     return (
       <div className="flex min-h-[60vh] w-full items-center justify-center">
@@ -56,8 +50,6 @@ export const NoPermissionsRoute = () => {
     )
   }
 
-  // Without a policy (RBAC isn't installed) we can't tell, so keep the
-  // default message.
   const hasRoleAssignment = policy ? !!policy.roles?.length : true
 
   return <NoPermissions hasRoleAssignment={hasRoleAssignment} />
