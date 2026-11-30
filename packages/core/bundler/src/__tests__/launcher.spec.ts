@@ -1,5 +1,5 @@
 import { execFileSync, spawnSync } from "child_process"
-import { mkdtempSync, readFileSync, realpathSync, writeFileSync } from "fs"
+import { mkdtempSync, realpathSync, writeFileSync } from "fs"
 import { tmpdir } from "os"
 import path from "path"
 import { BUNDLE_FILE_NAME, BUNDLE_MARKER } from "../constants"
@@ -122,11 +122,7 @@ function extractTable(source: string, name: string) {
 
 describe("launcher and CLI flag tables", () => {
   it("list the same flags for each command", () => {
-    const cliSource = readFileSync(
-      path.join(__dirname, "../../../cli/medusa-cli/cli.js"),
-      "utf8"
-    )
-    const cliFlags = extractTable(cliSource, "BUNDLE_FLAGS")
+    const cliFlags = require("../../../../cli/medusa-cli/bundle-flags")
     const launcherFlags = extractTable(LAUNCHER, "FLAGS")
 
     expect(Object.keys(launcherFlags).sort()).toEqual(

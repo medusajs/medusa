@@ -81,6 +81,9 @@ export default async function build({
     })
     const { collectBuildManifest } = await import("./utils/bundle/collect.js")
     const backendBuilt = await compiler.buildAppBackend(tsConfig)
+    if (!backendBuilt) {
+      process.exit(1)
+    }
     const bundler = await import("@medusajs/admin-bundler")
     const appBuilt = await compiler.buildApp(tsConfig, bundler, (outDir) =>
       bundleBackend({
@@ -92,7 +95,7 @@ export default async function build({
         collect: () => collectBuildManifest(outDir),
       })
     )
-    process.exit(backendBuilt && appBuilt ? 0 : 1)
+    process.exit(appBuilt ? 0 : 1)
   }
 
   const promises: Promise<boolean>[] = []

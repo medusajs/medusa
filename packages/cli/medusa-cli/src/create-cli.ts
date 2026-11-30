@@ -4,32 +4,11 @@ import path from "path"
 import resolveCwd from "resolve-cwd"
 import { getCodemod, listCodemods } from "./codemods/index"
 import { newStarter } from "./commands/new"
+import { canStartFromBundle } from "./start-bundle"
 import { didYouMean } from "./did-you-mean"
 import reporter from "./reporter"
 
 const yargs = require(`yargs`)
-
-/**
- * Whether a file was written by `medusa build --bundle` (reads its first line
- * only).
- */
-function isMedusaBundle(file: string) {
-  const marker = "/* @medusajs/medusa bundle */"
-  const fs = require("fs")
-  const head = Buffer.alloc(marker.length)
-  try {
-    const fd = fs.openSync(file, "r")
-    try {
-      fs.readSync(fd, head, 0, marker.length, 0)
-    } finally {
-      fs.closeSync(fd)
-    }
-  } catch {
-    // Not a readable file: run the command as usual
-    return false
-  }
-  return head.toString("utf8") === marker
-}
 
 const handlerP =
   (fn) =>
@@ -621,9 +600,10 @@ function buildLocalCommands(cli, isLocalProject) {
       handler: handlerP(
         getCommandHandler(`start`, async (args, cmd) => {
           process.env.NODE_ENV = process.env.NODE_ENV || `production`
-          // A bundled build (`medusa build --bundle`) starts from its bundle
+          // A bundled build (`medusa build --bundle`) starts from its bundle,
+          // unless the command line has flags its launcher doesn't support
           const bundle = path.join(directory, "medusa-bundle.js")
-          if (existsSync(bundle) && isMedusaBundle(bundle)) {
+          if (canStartFromBundle(bundle, process.argv.slice(3))) {
             // The bundle's launcher parses the same command line
             require(bundle)
           } else {

@@ -3341,9 +3341,9 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/bundler@npm:2.23.1, @medusajs/bundler@workspace:packages/bundler":
+"@medusajs/bundler@npm:2.23.1, @medusajs/bundler@workspace:packages/core/bundler":
   version: 0.0.0-use.local
-  resolution: "@medusajs/bundler@workspace:packages/bundler"
+  resolution: "@medusajs/bundler@workspace:packages/core/bundler"
   dependencies:
     "@medusajs/framework": "npm:2.23.1"
     "@vercel/nft": "npm:^1.11.0"

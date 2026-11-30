@@ -64,7 +64,6 @@ const EAGER_MODULES: string[] = [
   Modules.WORKFLOW_ENGINE,
   Modules.SETTINGS,
   Modules.SEARCH,
-  Modules.INDEX,
 ]
 
 /**

@@ -9,7 +9,7 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/medusajs/medusa.git",
-    "directory": "packages/bundler"
+    "directory": "packages/core/bundler"
   },
   "bugs": {
     "url": "https://github.com/medusajs/medusa/issues"
@@ -42,6 +42,6 @@
   "scripts": {
     "build": "yarn run -T rimraf dist && yarn run -T tsc --build",
     "watch": "yarn run -T tsc --build --watch",
-    "test": "../../node_modules/.bin/jest --bail --forceExit"
+    "test": "../../../node_modules/.bin/jest --bail --forceExit"
   }
 }

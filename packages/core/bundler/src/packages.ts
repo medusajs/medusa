@@ -91,3 +91,21 @@ export function findNodeModulesRoot(directory: string) {
     return fallback
   }
 }
+
+/**
+ * Whether a file read at build time may be embedded in the bundle: only files
+ * of installed packages (inside a `node_modules` directory) or of the packages
+ * being bundled. Anything else (e.g. a certificate or secret a configuration
+ * reads while loading) must never end up in the bundle.
+ */
+export function isEmbeddable(file: string, packageRoots: Iterable<string>) {
+  if (file.split(path.sep).includes("node_modules")) {
+    return true
+  }
+  for (const root of packageRoots) {
+    if (file.startsWith(root + path.sep)) {
+      return true
+    }
+  }
+  return false
+}

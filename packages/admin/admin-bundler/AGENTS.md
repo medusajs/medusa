@@ -9,6 +9,7 @@ Not imported by app code. The Medusa CLI calls it:
 - `develop(options)`: Vite dev server in middleware mode, returned as an Express router. Used by `packages/medusa/src/loaders/admin.ts` in development.
 - `serve({ outDir, htmlHeaders })`: serves a prebuilt admin with long-lived cache headers and an SPA fallback. Throws if `index.html` is missing ("run 'medusa build'"). `admin.htmlHeaders` sets any headers on the HTML only, not on the static files, replacing only the ones it names (e.g. `http.securityHeaders`' CSP; the framework's other headers stay); `develop` ignores it.
 - `build(options)`: production build. Called from `packages/core/framework/src/build-tools/compiler.ts` (`medusa build`).
+- `buildApp(options, { buildServer })`: production build of the admin as the client environment of a Vite app, then awaits `buildServer()` to build the backend after it (one at a time, since bundling the backend can need several GB of memory). `options` are the same as `build`'s. Called from `Compiler.buildApp` in `packages/core/framework/src/build-tools/compiler.ts` for `medusa build --bundle`, which passes the backend bundling as `buildServer` (with the admin disabled, `Compiler.buildApp` bundles the backend directly and doesn't call it).
 - `plugin({ root, outDir })`: library build of a plugin's `src/admin` into `<outDir>/src/admin` (`medusa plugin:build`).
 
 `BundlerOptions` come from the app's `admin` config in `medusa-config.ts` (`AdminOptions` in `@medusajs/types`), plus internal `outDir`, `sources`, and `plugins`:

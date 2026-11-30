@@ -20,7 +20,7 @@ await bundleBackend({
 ```
 
 - Public API (`src/index.ts`): `bundleBackend`, `BUNDLE_FILE_NAME` (`medusa-bundle.js`), `BUNDLE_MARKER`, and the types `BundleBackendOptions` and `Collected`. Everything else is internal.
-- `medusa start` and `medusa db:migrate*` only hand over to `medusa-bundle.js` when its first line is `BUNDLE_MARKER` (`packages/cli/medusa-cli/cli.js`).
+- `medusa start` and `medusa db:migrate*` only hand over to `medusa-bundle.js` when its first line is `BUNDLE_MARKER` (`packages/cli/medusa-cli/cli.js`, and `src/create-cli.ts` for `start` when `cli.js` fell back to the full CLI).
 - The collection pass (booting the compiled app without a database to find the manifest, loaded files and file reads) is not here: `@medusajs/medusa` runs it (`commands/utils/bundle/collect.ts`, `collect-runner.ts`) and passes the result as `collect`. `Collected` is the shape it returns.
 - No runtime dependency on any `@medusajs/*` package. `@medusajs/framework` is a dev dependency for `import type` only; anything resolved from Medusa (dotenv, `@medusajs/utils`, `@medusajs/cli`) is resolved from `medusaDist`.
 
@@ -32,9 +32,9 @@ await bundleBackend({
 - `selection.ts`: what goes into the bundle (`createRegistrable`, `scanDirectory`, `findUnusedModuleEntries`, `packagesResolvedByName`, `addPackageExportResolutions`), `BUILD_TOOLING` (never bundled or traced) and the stubs for build-only commands (`createBuildOnlyCommandMatcher`).
 - `transforms.ts`: `createTransforms`, the esbuild plugins: external handling, lazy re-export files, lazy top-level requires (`usedOnlyThroughMembers`), and keeping each file's identity (`__filename`, `defineFileConfig`).
 - `trace.ts`: `copyTracedFiles` (`@vercel/nft`, copied next to the bundle in the same `node_modules` layout) and `vendorPackages` (packages with native addons).
-- `packages.ts`: package lookups (`findPackageRoot`, `readPackageName`, `packageNameOf`, `packageDistOf`, `nearestPackageDir`, `findNodeModulesRoot`, `resolveFrom`).
+- `packages.ts`: package lookups (`findPackageRoot`, `readPackageName`, `packageNameOf`, `packageDistOf`, `nearestPackageDir`, `findNodeModulesRoot`, `resolveFrom`) and `isEmbeddable`, the filter for which build-time file reads are embedded in the bundle.
 - `paths.ts`: the `app:` and `nm:` keys that make paths relocatable, and their run-time counterpart.
-- `manifest.ts`: rewrites the manifest's paths to keys.
+- `manifest.ts`: rewrites the manifest's paths to keys, and `describeManifest`, the build log line (counts the project's own routes and workflows, not `@medusajs/*` ones).
 - `constants.ts`, `types.ts`, `index.ts`.
 - `runtime/`: code generated into the bundle, one template string per file (`entry.ts` builds the entry from the others, `launcher.ts`, `virtual-fs.ts`, `missing-module-hint.ts`).
 
@@ -43,18 +43,19 @@ Everything the code derives from `@medusajs/medusa`'s `dist` comes from `medusaD
 ## Development
 
 ```bash
-cd packages/bundler
+cd packages/core/bundler
 yarn build
 yarn test
 ```
 
-`launcher.spec.ts` reads `packages/cli/medusa-cli/cli.js` to check the launcher's flag table matches its `BUNDLE_FLAGS`.
+`launcher.spec.ts` reads `packages/cli/medusa-cli/bundle-flags.js` (the table `cli.js` and `medusa start` use) to check the launcher's flag table matches it.
 
 ## Gotchas
 
 - To check that a change to `selection.ts`, `transforms.ts` or `runtime/` leaves the bundle alone, build the same app before and after and compare `medusa-bundle.main.js`. The tables embedded in it are written in key order so that two builds of the same input are comparable.
-- The `runtime/` strings are JavaScript in template literals: escaping (`\\n`) and `${...}` matter. The launcher's flag table must stay in sync with `cli.js` `BUNDLE_FLAGS`.
+- The `runtime/` strings are JavaScript in template literals: escaping (`\\n`) and `${...}` matter. The launcher's flag table must stay in sync with `bundle-flags.js` in `@medusajs/cli`.
 - `transforms.ts` rewrites `getCallerFilePath` in `@medusajs/utils`; if the compiled output changes, the build fails on purpose rather than shipping wrong paths.
 - `findPackageRoot` is cached per directory and includes the filesystem root; `nearestPackageDir` is not cached and never checks the root. `isBuildToolingPath` (trace) matches the `node_modules` path, `BUILD_TOOLING` against a package name elsewhere.
 - Add new build-only tooling (anything only `medusa build` or `medusa develop` loads) to `BUILD_TOOLING`, or it is bundled and traced into every app.
+- Files the collection pass saw read outside the app are embedded in the bundle (served by the virtual fs) only when they are inside a `node_modules` directory or a bundled package's root (`isEmbeddable`). A file a configuration reads while loading (a certificate or secret) is never embedded.
 - `esbuild` is loaded lazily inside `bundleBackend` so importing this package costs nothing when no bundle is built.

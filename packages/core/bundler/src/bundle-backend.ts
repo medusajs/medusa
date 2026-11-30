@@ -3,10 +3,11 @@ import { writeFile } from "fs/promises"
 import { createRequire } from "module"
 import path from "path"
 import { BUNDLE_FILE_NAME, MAIN_FILE_NAME } from "./constants"
-import { keyManifest } from "./manifest"
+import { describeManifest, keyManifest } from "./manifest"
 import {
   findNodeModulesRoot,
   findPackageRoot,
+  isEmbeddable,
   packageDistOf,
   packageNameOf,
   readPackageName,
@@ -58,13 +59,7 @@ export async function bundleBackend({
     loaded,
     configured,
   } = await collect()
-  logger.info(
-    `Collected build manifest: ${
-      Object.keys(manifest.routes ?? {}).length
-    } routes, ${Object.keys(manifest.workflows ?? {}).length} workflows, ${
-      Object.keys(manifest.lazyModules ?? {}).length
-    } lazy modules`
-  )
+  logger.info(describeManifest(manifest))
   logger.debug(`Kept eager: ${JSON.stringify(kept)}`)
 
   const nodeModulesRoot = findNodeModulesRoot(directory)
@@ -200,9 +195,20 @@ export async function bundleBackend({
   // same file can be both required and read with fs (a plugin's package.json
   // is required by tooling and read by the plugin resolver), so it is kept
   // as text as well.
+  //
+  // Only files of installed or bundled packages are embedded: the recorder
+  // sees every read outside the app, including files a configuration reads at
+  // load time (certificates, secrets), which must not end up in the bundle.
   const registeredFiles = new Set(registry.values())
+  const embeddableRoots = new Set([
+    ...packageRoots,
+    ...[...bundledPackageJsons].map((file) => path.dirname(file)),
+  ])
   const files: Record<string, string> = {}
   for (const file of [...reads, ...bundledPackageJsons]) {
+    if (!isEmbeddable(file, embeddableRoots)) {
+      continue
+    }
     if (registeredFiles.has(file) && !file.endsWith(".json")) {
       continue
     }

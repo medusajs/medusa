@@ -26,22 +26,7 @@ function getTsNodeCompiler() {
  * launcher parses the same arguments; anything it doesn't support goes through
  * the full CLI.
  */
-const BUNDLE_FLAGS = {
-  start: ["-p", "--port", "-H", "--host", "--cluster", "--workers", "--servers"],
-  "db:migrate": [
-    "--skip-scripts",
-    "--skip-links",
-    "--skip-search",
-    "--execute-all-links",
-    "--execute-safe-links",
-    "--execute-all-search",
-    "--execute-safe-search",
-    "--concurrency",
-    "--all-or-nothing",
-  ],
-  "db:migrate:scripts": [],
-  "db:migrate:search": ["--execute-all-search", "--execute-safe-search"],
-}
+const BUNDLE_FLAGS = require("./bundle-flags")
 
 const runsFromBundle = (() => {
   const [command, ...rest] = process.argv.slice(2)
