@@ -1,3 +1,4 @@
+import { isTokenIssuedBeforeCredentialsUpdate } from "@medusajs/framework/http"
 import {
   AuthContext,
   AuthIdentityDTO,
@@ -25,26 +26,12 @@ export async function validateTokenIssuedAfterCredentialsUpdate(
     (identity) => identity.provider === authProvider
   )
 
-  if (!authProvider || !providerIdentity) {
-    return
-  }
-
-  const credentialsUpdatedAt = await authService.getCredentialsUpdatedAt(
-    authProvider,
-    providerIdentity
-  )
-
-  if (!credentialsUpdatedAt) {
-    return
-  }
-
-  const updatedAtSeconds = Math.floor(
-    new Date(credentialsUpdatedAt).getTime() / 1000
-  )
-
   if (
-    typeof authContext.iat !== "number" ||
-    authContext.iat < updatedAtSeconds
+    await isTokenIssuedBeforeCredentialsUpdate(authService, {
+      authContext,
+      authProvider,
+      providerIdentity,
+    })
   ) {
     throw new MedusaError(
       MedusaError.Types.UNAUTHORIZED,
