@@ -525,5 +525,6 @@ export const generatedEditDates = {
   "app/commerce-modules/user/links-to-other-modules/page.mdx": "2026-11-27T07:40:23.436Z",
   "app/enterprise/audit/js-sdk/page.mdx": "2026-11-27T07:40:23.436Z",
   "app/lint/rules/no-direct-variable-mutation-in-workflow/page.mdx": "2026-11-27T07:40:23.437Z",
-  "app/commerce-modules/store-credit/workflows/page.mdx": "2026-11-27T14:25:19.686Z"
+  "app/commerce-modules/store-credit/workflows/page.mdx": "2026-11-27T14:25:19.686Z",
+  "app/enterprise/rbac/admin-customizations/page.mdx": "2026-11-30T15:48:33.819Z"
 }
