@@ -7,6 +7,7 @@ import {
 import { mkdirSync, mkdtempSync, writeFileSync } from "fs"
 import { tmpdir } from "os"
 import { join } from "path"
+import { DeferredSetting } from "../deferred-setting"
 import { MiddlewareFileLoader } from "../middleware-file-loader"
 import { RoutesLoader } from "../routes-loader"
 
@@ -164,6 +165,119 @@ describe("build manifest stand-ins for routes and middlewares", () => {
       ).resolves.toBe("a:2")
       // The file is imported once for all of them
       expect(loads).toEqual(["middlewares.js"])
+    })
+
+    describe("settings the manifest can't record", () => {
+      const ZOD_KEY = "__FRAMEWORK_MANIFEST_SPEC_ZOD__"
+      const settingsBody = `
+        const z = globalThis.${ZOD_KEY}
+        exports.default = {
+          errorHandler: (err, req, res, next) => res.json({ handled: err.message }),
+          audit: { namespaces: ["/v1"] },
+          routes: [
+            {
+              matcher: "/x",
+              methods: ["POST"],
+              additionalDataValidator: { brand: z.string() },
+              audit: { action: "x.create" },
+            },
+            { matcher: "/y", methods: ["DELETE"], audit: false },
+          ],
+        }
+      `
+      const settingsManifest = (file: string) => ({
+        middlewares: {
+          [file]: {
+            errorHandler: true,
+            auditNamespaces: ["/v1"],
+            routes: [
+              {
+                matcher: "/x",
+                methods: ["POST"],
+                middlewareArity: [],
+                additionalDataValidator: true,
+                audit: "deferred" as const,
+              },
+              {
+                matcher: "/y",
+                methods: ["DELETE"],
+                middlewareArity: [],
+                audit: false,
+              },
+            ],
+          },
+        },
+      })
+      const req = () => ({
+        path: "/x",
+        scope: { resolve: () => ({ error: jest.fn(), info: jest.fn() }) },
+      })
+
+      beforeAll(async () => {
+        ;(globalThis as any)[ZOD_KEY] = (await import("@medusajs/deps/zod")).z
+      })
+      afterAll(() => {
+        delete (globalThis as any)[ZOD_KEY]
+      })
+
+      it("registers them without importing, then loads each from the file once", async () => {
+        const file = writeFile("middlewares.js", settingsBody)
+        setBuildManifest(settingsManifest(file))
+
+        const loader = new MiddlewareFileLoader()
+        await loader.scanDir(dir)
+        expect(loads).toEqual([])
+
+        expect(loader.getAuditNamespaces()).toEqual(["/v1"])
+
+        const [deferredAudit, falseAudit] = loader.getAuditConfigRoutes()
+        expect(falseAudit).toEqual({
+          matcher: "/y",
+          methods: ["DELETE"],
+          config: false,
+        })
+        expect(deferredAudit.matcher).toBe("/x")
+        expect(deferredAudit.methods).toEqual(["POST"])
+        await expect(
+          (deferredAudit.config as DeferredSetting<unknown>).load()
+        ).resolves.toEqual({ action: "x.create" })
+
+        const [validatorRoute] = loader.getAdditionalDataValidatorRoutes()
+        expect(validatorRoute).toEqual(
+          expect.objectContaining({ matcher: "/x", methods: ["POST"] })
+        )
+        const validator = await (validatorRoute as any).deferredValidator.load()
+        expect(validator.safeParse({ brand: "acme" }).success).toBe(true)
+        expect(validator.safeParse({ brand: 1 }).success).toBe(false)
+
+        const handler = loader.getErrorHandler()!
+        expect(handler.length).toBe(4)
+        const response = res()
+        await (handler as any)(new Error("boom"), req(), response, jest.fn())
+        expect(response.json).toHaveBeenCalledWith({ handled: "boom" })
+
+        expect(loads).toEqual(["middlewares.js"])
+      })
+
+      it("answers with the default error handler when the file fails to load", async () => {
+        const file = writeFile("middlewares.js", `throw new Error("gone")`)
+        setBuildManifest(settingsManifest(file))
+
+        const loader = new MiddlewareFileLoader()
+        await loader.scanDir(dir)
+
+        const response = res()
+        await (loader.getErrorHandler() as any)(
+          new Error("boom"),
+          req(),
+          response,
+          jest.fn()
+        )
+        expect(response.status).toHaveBeenCalledWith(500)
+        expect(response.json).toHaveBeenCalledWith(
+          expect.objectContaining({ message: "An unknown error occurred." })
+        )
+      })
     })
 
     it("does not cache a failed load", async () => {

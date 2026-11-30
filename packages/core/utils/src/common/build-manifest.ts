@@ -28,12 +28,30 @@ export interface BuildManifest {
   middlewares?: Record<
     string,
     {
+      /**
+       * The file exports an `errorHandler`. It loads on the first error.
+       */
+      errorHandler?: boolean
+      /**
+       * The file's `audit.namespaces`.
+       */
+      auditNamespaces?: string[]
       routes: {
         matcher: string | { regexp: string; flags: string }
         methods?: string[]
         policies?: unknown
         bodyParser?: unknown
         middlewareArity: number[]
+        /**
+         * The route sets an `additionalDataValidator`. The schema loads on the
+         * first matching request.
+         */
+        additionalDataValidator?: boolean
+        /**
+         * The route's `audit` setting: a boolean as is, or `"deferred"` for an
+         * `AuditRouteConfig` object, which loads on the first audited request.
+         */
+        audit?: boolean | "deferred"
       }[]
     }
   >
