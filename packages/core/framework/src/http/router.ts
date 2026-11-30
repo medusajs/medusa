@@ -447,6 +447,13 @@ export class ApiLoader {
         req.path,
         req.method as MiddlewareVerb
       )
+      if (matchingRoute && "deferredValidator" in matchingRoute) {
+        // A failed load goes to the error handler, like a failed middleware
+        return matchingRoute.deferredValidator.load().then((validator) => {
+          req.additionalDataValidator = validator
+          next()
+        }, next)
+      }
       if (matchingRoute && matchingRoute.validator) {
         logger.debug(
           `Using validator to validate additional data on ${req.method} ${req.path}`

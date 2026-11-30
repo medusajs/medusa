@@ -6,13 +6,13 @@ import type {
 } from "@medusajs/types"
 import { isObject, singularize, toSnakeCase } from "@medusajs/utils"
 import type { NextFunction, Request, Response } from "express"
+import { DeferredSetting } from "./deferred-setting"
 import type { RoutesFinder } from "./routes-finder"
 import type {
   AuditConfigRoute,
   AuditRequest,
   AuditResource,
   AuditRouteConfig,
-  AuditRouteSetting,
   MiddlewareVerb,
   RouteDescriptor,
 } from "./types"
@@ -53,15 +53,37 @@ export function mergeAuditConfigRoutes(
   return [...merged.values()]
 }
 
+type AuditConfigRouteSetting = AuditConfigRoute["config"]
+
+const isConfigObject = (setting: AuditConfigRouteSetting) =>
+  DeferredSetting.isDeferredSetting(setting) || isObject(setting)
+
+const resolveAuditConfig = async (
+  setting: AuditConfigRouteSetting
+): Promise<AuditRouteConfig> =>
+  DeferredSetting.isDeferredSetting(setting)
+    ? await setting.load()
+    : (setting as AuditRouteConfig)
+
 function mergeAuditSettings(
-  previous: AuditRouteSetting,
-  next: AuditRouteSetting
-): AuditRouteSetting {
-  if (isObject(previous) && isObject(next)) {
-    return { ...previous, ...next }
+  previous: AuditConfigRouteSetting,
+  next: AuditConfigRouteSetting
+): AuditConfigRouteSetting {
+  if (!isConfigObject(previous) || !isConfigObject(next)) {
+    return next
   }
 
-  return next
+  if (
+    DeferredSetting.isDeferredSetting(previous) ||
+    DeferredSetting.isDeferredSetting(next)
+  ) {
+    return new DeferredSetting(async () => ({
+      ...(await resolveAuditConfig(previous)),
+      ...(await resolveAuditConfig(next)),
+    }))
+  }
+
+  return { ...(previous as AuditRouteConfig), ...(next as AuditRouteConfig) }
 }
 
 export function isAuditedByDefault(method: string, path: string): boolean {
@@ -337,9 +359,24 @@ export function createAuditMiddleware({
       return
     }
 
-    const config: AuditRouteConfig = isObject(setting)
+    let config: AuditRouteConfig = isObject(setting)
       ? (setting as AuditRouteConfig)
       : {}
+    // A config the build manifest deferred loads while the request runs, and
+    // the record waits for it. If it fails, the defaults are recorded.
+    let configReady: Promise<void> | undefined
+    if (DeferredSetting.isDeferredSetting(setting)) {
+      configReady = setting.load().then(
+        (loaded) => {
+          config = loaded
+        },
+        (error) => {
+          logger.warn(
+            `Audit: failed to load the audit setting of ${method} ${path}, recording the defaults: ${error?.message}`
+          )
+        }
+      )
+    }
     const startedAt = new Date()
 
     // Only a reference is kept, for the ID of a created resource and for the
@@ -358,6 +395,15 @@ export function createAuditMiddleware({
       }
       recorded = true
 
+      const endedAt = new Date()
+      if (configReady) {
+        void configReady.then(() => write(closedEarly, endedAt))
+      } else {
+        write(closedEarly, endedAt)
+      }
+    }
+
+    const write = (closedEarly: boolean, endedAt: Date) => {
       try {
         const auditReq = req as unknown as AuditRequest
         const statusCode = res.statusCode
@@ -424,7 +470,7 @@ export function createAuditMiddleware({
           resource_id: resource?.id ?? null,
           outcome: getAuditOutcome(statusCode),
           started_at: startedAt,
-          ended_at: new Date(),
+          ended_at: endedAt,
           request: {
             method,
             route,
