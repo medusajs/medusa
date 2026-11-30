@@ -46,12 +46,12 @@ export function redactUrlForLog(url: string | undefined) {
     .slice(queryStart + 1, queryEnd)
     .split("&")
     .map((pair) => {
-      const separator = pair.indexOf("=")
-      if (separator === -1) {
+      if (!pair) {
         return pair
       }
 
-      const key = pair.slice(0, separator)
+      const separator = pair.indexOf("=")
+      const key = separator === -1 ? pair : pair.slice(0, separator)
       let decodedKey = key
       try {
         decodedKey = decodeURIComponent(key.replace(/\+/g, " "))
@@ -59,7 +59,11 @@ export function redactUrlForLog(url: string | undefined) {
         // Ignore URI malformed errors and keep the original key
       }
 
-      return LOGGABLE_QUERY_PARAMS.has(decodedKey) ? pair : `${key}=[redacted]`
+      if (LOGGABLE_QUERY_PARAMS.has(decodedKey)) {
+        return pair
+      }
+
+      return separator === -1 ? "[redacted]" : `${key}=[redacted]`
     })
     .join("&")
 

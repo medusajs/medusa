@@ -152,6 +152,15 @@ describe("redactUrlForLog", () => {
     )
   })
 
+  it("redacts parameters without a value unless allow-listed", () => {
+    expect(redactUrlForLog("/app/invite?eyJhbGciOi.eyJpZCI6.sig")).toBe(
+      "/app/invite?[redacted]"
+    )
+    expect(redactUrlForLog("/admin/orders?with_deleted&secret&&limit=5")).toBe(
+      "/admin/orders?with_deleted&[redacted]&&limit=5"
+    )
+  })
+
   it("leaves URLs without a query string and empty values unchanged", () => {
     expect(redactUrlForLog("/admin/products")).toBe("/admin/products")
     expect(redactUrlForLog("-")).toBe("-")
