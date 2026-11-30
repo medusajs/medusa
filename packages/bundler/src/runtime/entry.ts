@@ -2,7 +2,6 @@ import { createRequire } from "module"
 import { BUNDLE_FILE_NAME, EXTERNAL_PREFIX } from "../constants"
 import { resolveFrom } from "../packages"
 import { RUNTIME_PATH_KEYS } from "../paths"
-import { RUNTIME_BOOT_PROFILE } from "./boot-profile"
 import { RUNTIME_MISSING_MODULE_HINT } from "./missing-module-hint"
 import { RUNTIME_VIRTUAL_FS } from "./virtual-fs"
 
@@ -51,8 +50,7 @@ export function createEntry({
     )
     .join("\n")
 
-  return `${RUNTIME_BOOT_PROFILE}
-${RUNTIME_PATH_KEYS}
+  return `${RUNTIME_PATH_KEYS}
 ${RUNTIME_VIRTUAL_FS}
 ${RUNTIME_MISSING_MODULE_HINT}
 // Required directly by another program (e.g. a test runner) rather than run

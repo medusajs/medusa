@@ -36,7 +36,7 @@ await bundleBackend({
 - `paths.ts`: the `app:` and `nm:` keys that make paths relocatable, and their run-time counterpart.
 - `manifest.ts`: rewrites the manifest's paths to keys.
 - `constants.ts`, `types.ts`, `index.ts`.
-- `runtime/`: code generated into the bundle, one template string per file (`entry.ts` builds the entry from the others, `launcher.ts`, `virtual-fs.ts`, `boot-profile.ts`, `missing-module-hint.ts`).
+- `runtime/`: code generated into the bundle, one template string per file (`entry.ts` builds the entry from the others, `launcher.ts`, `virtual-fs.ts`, `missing-module-hint.ts`).
 
 Everything the code derives from `@medusajs/medusa`'s `dist` comes from `medusaDist`: `commands/start.js`, `commands/db/*.js`, the build-only commands (`build`, `develop`, `lint`, `plugin/`, and `@medusajs/cli`'s `dist/commands`), `modules/*.js` entries, and the `commands/utils/bundle/` folder (the collection pass), which is kept out of the bundle and the trace.
 
