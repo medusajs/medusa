@@ -1,20 +1,9 @@
 import { type BuildManifest, isObject } from "@medusajs/framework/utils"
+import { isPlainData } from "./plain-data"
 
 export type MiddlewareManifestEntry = NonNullable<
   BuildManifest["middlewares"]
 >[string]
-
-/**
- * Whether a value survives a JSON round trip unchanged.
- */
-export const isPlainData = (value: unknown) => {
-  try {
-    const json = JSON.stringify(value)
-    return json !== undefined && JSON.stringify(JSON.parse(json)) === json
-  } catch {
-    return false
-  }
-}
 
 /**
  * What the build manifest records about a `middlewares` file, or why the file
