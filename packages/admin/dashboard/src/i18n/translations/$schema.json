@@ -15347,9 +15347,12 @@
             },
             "description": {
               "type": "string"
+            },
+            "noRoleDescription": {
+              "type": "string"
             }
           },
-          "required": ["title", "description"],
+          "required": ["title", "description", "noRoleDescription"],
           "additionalProperties": false
         },
         "requiredPermissions": {
