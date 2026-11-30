@@ -46,7 +46,7 @@ All API Routes are prefixed with `/admin`. So, during development, the API Route
 
 </SectionContainer>
 
-<SectionContainer noTopPadding={true}>
+<SectionContainer slug="authentication" noTopPadding={true}>
 
 <DividedMarkdownLayout>
 
@@ -391,7 +391,7 @@ fetch(`<BACKEND_URL>/admin/products`, {
 
 </SectionContainer>
 
-<SectionContainer noTopPadding={true}>
+<SectionContainer slug="http-compression" noTopPadding={true}>
 
 <DividedMarkdownLayout>
 
@@ -459,7 +459,7 @@ x-no-compression: false
 
 </SectionContainer>
 
-<SectionContainer noTopPadding={true}>
+<SectionContainer slug="manage-metadata" noTopPadding={true}>
 
 <DividedMarkdownLayout>
 
@@ -675,7 +675,7 @@ sdk.admin.product.update("prod_123", {
 
 </SectionContainer>
 
-<SectionContainer noTopPadding={true}>
+<SectionContainer slug="select-fields-and-relations" noTopPadding={true}>
 
 <DividedMarkdownLayout>
 
@@ -1002,7 +1002,7 @@ However, some API routes restrict the fields and relations you can retrieve. To 
 
 </SectionContainer>
 
-<SectionContainer noTopPadding={true}>
+<SectionContainer slug="query-parameter-types" noTopPadding={true}>
 
 <DividedMarkdownLayout>
 
@@ -1371,7 +1371,7 @@ curl -g "http://localhost:9000/admin/products?created_at[$lt]=2023-02-17&created
 
 </SectionContainer>
 
-<SectionContainer noTopPadding={true}>
+<SectionContainer slug="pagination" noTopPadding={true}>
 
 <DividedMarkdownLayout>
 
@@ -1548,7 +1548,7 @@ This sorts the products by their `created_at` field in the descending order.
 
 </SectionContainer>
 
-<SectionContainer noTopPadding>
+<SectionContainer slug="workflows" noTopPadding>
 
 <DividedMarkdownLayout>
 
