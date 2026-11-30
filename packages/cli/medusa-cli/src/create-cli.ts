@@ -4,6 +4,7 @@ import path from "path"
 import resolveCwd from "resolve-cwd"
 import { getCodemod, listCodemods } from "./codemods/index"
 import { newStarter } from "./commands/new"
+import { canStartFromBundle } from "./start-bundle"
 import { didYouMean } from "./did-you-mean"
 import reporter from "./reporter"
 
@@ -599,7 +600,15 @@ function buildLocalCommands(cli, isLocalProject) {
       handler: handlerP(
         getCommandHandler(`start`, async (args, cmd) => {
           process.env.NODE_ENV = process.env.NODE_ENV || `production`
-          cmd(args)
+          // A bundled build (`medusa build --bundle`) starts from its bundle,
+          // unless the command line has flags its launcher doesn't support
+          const bundle = path.join(directory, "medusa-bundle.js")
+          if (canStartFromBundle(bundle, process.argv.slice(3))) {
+            // The bundle's launcher parses the same command line
+            require(bundle)
+          } else {
+            cmd(args)
+          }
           // Return an empty promise to prevent handlerP from exiting early.
           // The development server shouldn't ever exit until the user directly
           // kills it so this is fine.
@@ -620,11 +629,18 @@ function buildLocalCommands(cli, isLocalProject) {
           }),
           "building",
           directory
-        ).option("quiet", {
-          type: "boolean",
-          default: false,
-          describe: "Report lint errors only, suppressing warnings.",
-        }),
+        )
+          .option("quiet", {
+            type: "boolean",
+            default: false,
+            describe: "Report lint errors only, suppressing warnings.",
+          })
+          .option("bundle", {
+            type: "boolean",
+            default: false,
+            describe:
+              "Build the admin and backend as one app, bundling the backend into a single self-contained file (medusa-bundle.js) that boots faster. Also enabled by MEDUSA_BUILD_BUNDLE=true.",
+          }),
       handler: handlerP(
         getCommandHandler(`build`, async (args, cmd) => {
           process.env.NODE_ENV = process.env.NODE_ENV || `development`
