@@ -37,7 +37,7 @@ module.exports = defineConfig({
 
 - `src/core/stripe-base.ts`: abstract `StripeBase extends AbstractPaymentProvider<StripeOptions>` with all logic. Each file in `src/services/` is a tiny subclass that sets `static identifier` (from `PaymentProviderKeys`) and a `paymentIntentOptions` getter (fixed `payment_method_types`, `capture_method: "automatic"` for redirect methods).
 - Implements the full payment provider interface: `initiatePayment`, `authorizePayment`, `capturePayment`, `cancelPayment`, `deletePayment`, `refundPayment`, `retrievePayment`, `updatePayment`, `getPaymentStatus`, `getWebhookActionAndData`, account holders (`create/update/deleteAccountHolder`) and saved methods (`listPaymentMethods`, `savePaymentMethod`, `deletePaymentMethod`). The most complete reference for a custom payment provider.
-- `src/utils/get-smallest-unit.ts`: Medusa amounts are major units; converted to/from Stripe's smallest unit (0-decimal and 3-decimal currencies handled).
+- `src/utils/get-smallest-unit.ts`: Medusa amounts are major units; converted to/from Stripe's smallest unit (0-decimal and 3-decimal currencies handled). ISK and UGX are sent as two-decimal amounts rounded to whole units, per Stripe's special cases.
 - Errors from session creation are mapped in `handleStripeError`: card errors keep the failed intent; connection/rate-limit errors are retried by `executeWithRetry`.
 
 ## Development
