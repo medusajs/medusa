@@ -29,18 +29,34 @@ export interface BuildManifest {
     string,
     {
       /**
-       * The file sets something the manifest can't record and boot needs: a
-       * route's `additionalDataValidator` or `audit`, or the file's
-       * `errorHandler` or `audit.namespaces`. Such a file is imported at boot
-       * as if it had no entry.
+       * Import the file at boot, as if it had no entry. For files the build
+       * can't describe.
        */
       importAtBoot?: boolean
+      /**
+       * The file exports an `errorHandler`. It loads on the first error.
+       */
+      errorHandler?: boolean
+      /**
+       * The file's `audit.namespaces`.
+       */
+      auditNamespaces?: string[]
       routes: {
         matcher: string | { regexp: string; flags: string }
         methods?: string[]
         policies?: unknown
         bodyParser?: unknown
         middlewareArity: number[]
+        /**
+         * The route sets an `additionalDataValidator`. The schema loads on the
+         * first matching request.
+         */
+        additionalDataValidator?: boolean
+        /**
+         * The route's `audit` setting: a boolean as is, or `"deferred"` for an
+         * `AuditRouteConfig` object, which loads on the first audited request.
+         */
+        audit?: boolean | "deferred"
       }[]
     }
   >
