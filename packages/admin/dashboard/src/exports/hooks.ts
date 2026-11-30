@@ -97,4 +97,7 @@ export {
   RoleGuard,
   type RoleGuardProps,
 } from "../components/common/role-guard/role-guard"
-export { NoPermissions } from "../routes/no-permissions/no-permissions"
+export {
+  NoPermissions,
+  type NoPermissionsProps,
+} from "../routes/no-permissions/no-permissions"
