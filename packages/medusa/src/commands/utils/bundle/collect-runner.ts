@@ -388,6 +388,7 @@ async function main() {
       reads: [...diskLookups.reads],
       loaded: Object.keys(require.cache),
       configured: configuredResolves(configModule),
+      include: configModule.bundle?.include ?? [],
     })
   )
 }

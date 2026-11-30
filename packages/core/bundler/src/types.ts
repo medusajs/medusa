@@ -14,6 +14,8 @@ export type Collected = {
   resolutions: Record<string, string>
   reads: string[]
   loaded: string[]
+  /** `bundle.include` from the configuration: files to ship with the bundle */
+  include: string[]
 }
 
 export type BundleBackendOptions = {

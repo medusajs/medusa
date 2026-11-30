@@ -33,6 +33,7 @@ await bundleBackend({
 - `selection.ts`: what goes into the bundle (`createRegistrable`, `scanDirectory`, `findUnusedModuleEntries`, `packagesResolvedByName`, `addPackageExportResolutions`), `BUILD_TOOLING` (never bundled or traced) and the stubs for build-only commands (`createBuildOnlyCommandMatcher`).
 - `transforms.ts`: `createTransforms`, the esbuild plugins: external handling, lazy re-export files, lazy top-level requires (`usedOnlyThroughMembers`), and keeping each file's identity (`__filename`, `defineFileConfig`).
 - `trace.ts`: `copyTracedFiles` (`@vercel/nft`, copied next to the bundle in the same `node_modules` layout) and `vendorPackages` (packages with native addons).
+- `include.ts`: `copyIncludedFiles`, the `bundle.include` files (from `Collected.include`): an app file lands next to the bundle at its project-relative path, a package file under the output's `node_modules` at its real path (the `nm:` layout, so pnpm's `.pnpm` folders and linked packages work); anything already there is kept, a pattern matching nothing warns, `..` and absolute patterns throw.
 - `packages.ts`: package lookups (`findPackageRoot`, `readPackageName`, `packageNameOf`, `packageDistOf`, `nearestPackageDir`, `findNodeModulesRoot`, `resolveFrom`) and `isEmbeddable`, the filter for which build-time file reads are embedded in the bundle.
 - `paths.ts`: the `app:` and `nm:` keys that make paths relocatable, and their run-time counterpart.
 - `manifest.ts`: rewrites the manifest's paths to keys, and `describeManifest`, the build log line (counts the project's own routes and workflows, not `@medusajs/*` ones).
@@ -53,6 +54,7 @@ yarn test
 
 ## Gotchas
 
+- `runtime/virtual-fs.ts` also decorates `ENOENT` errors of `readFile*` and `open*` (and so `createReadStream`) for paths in the bundle's territory with a `bundle.include` hint: message only, on failure only. Not covered: `fs.promises` `FileHandle.readFile`, `opendir`, `copyFile`, and reads made by native code.
 - To check that a change to `selection.ts`, `transforms.ts` or `runtime/` leaves the bundle alone, build the same app before and after and compare `medusa-bundle.main.js`. The tables embedded in it are written in key order so that two builds of the same input are comparable.
 - The `runtime/` strings are JavaScript in template literals: escaping (`\\n`) and `${...}` matter. The launcher's flag table must stay in sync with `bundle-flags.js` in `@medusajs/cli`.
 - `transforms.ts` rewrites `getCallerFilePath` in `@medusajs/utils`; if the compiled output changes, the build fails on purpose rather than shipping wrong paths.

@@ -7,6 +7,7 @@ import {
   PACKAGES_FILE_NAME,
   MAIN_FILE_NAME,
 } from "./constants"
+import { copyIncludedFiles } from "./include"
 import { describeManifest, keyManifest } from "./manifest"
 import {
   findNodeModulesRoot,
@@ -62,6 +63,7 @@ export async function bundleBackend({
     reads,
     loaded,
     configured,
+    include,
   } = await collect()
   logger.info(describeManifest(manifest))
   logger.debug(`Kept eager: ${JSON.stringify(kept)}`)
@@ -350,6 +352,16 @@ export async function bundleBackend({
         traced.bytes / 1e6
       ).toFixed(1)} MB)`
     )
+  }
+
+  if (include.length) {
+    copyIncludedFiles({
+      patterns: include,
+      directory,
+      outDir,
+      nodeModulesRoot,
+      logger,
+    })
   }
 
   await writeFile(

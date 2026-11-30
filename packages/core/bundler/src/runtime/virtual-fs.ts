@@ -105,5 +105,38 @@ function __medusaInstallVirtualFs(directories, files) {
   }
   // fs-extra and others expect the native variant of the callback form too
   fs.realpath.native = fs.realpath;
+  // A file missing from the bundle's own territory (the output folder, the
+  // bundled packages' folders) was most likely read through a path computed at
+  // run time. Only the message of the error gains a hint, and only on failure,
+  // so code probing for optional files behaves as before.
+  var hintMissing = (error, p) => {
+    try {
+      if (!error || error.code !== "ENOENT" || error.syscall !== "open" || typeof error.message !== "string" || error.message.indexOf("bundle.include") !== -1) return error;
+      var file = toPath(p);
+      if (!file || (__medusaPathToKey(file) === file && kindOf(file) !== "missing")) return error;
+      var message = error.message;
+      error.message = message + ". This file is not part of the bundle: files read through a path computed at run time are not found when the app is built. Add it to bundle.include in medusa-config and rebuild.";
+      if (typeof error.stack === "string" && error.stack.indexOf(message) !== -1) error.stack = error.stack.replace(message, error.message);
+    } catch (e) {}
+    return error;
+  };
+  for (const name of ["readFileSync", "openSync"]) {
+    const inner = fs[name];
+    fs[name] = function (p, ...rest) {
+      try { return inner.call(this, p, ...rest); } catch (e) { throw hintMissing(e, p); }
+    };
+  }
+  for (const name of ["readFile", "open"]) {
+    const inner = fs[name];
+    fs[name] = function (p, ...rest) {
+      var last = rest.length - 1;
+      if (typeof rest[last] === "function") { var cb = rest[last]; rest[last] = (error, ...results) => cb(hintMissing(error, p), ...results); }
+      return inner.call(this, p, ...rest);
+    };
+    const promised = fs.promises[name];
+    fs.promises[name] = function (p, ...rest) {
+      return promised.call(this, p, ...rest).catch((e) => { throw hintMissing(e, p); });
+    };
+  }
 }
 `

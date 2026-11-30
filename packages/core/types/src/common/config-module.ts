@@ -1326,6 +1326,29 @@ export type ConfigModule = {
   admin: AdminOptions
 
   /**
+   * Options for bundled builds (`medusa build --bundle`). Ignored by builds without `--bundle`.
+   *
+   * @example
+   * ```ts title="medusa-config.ts"
+   * module.exports = defineConfig({
+   *   bundle: {
+   *     include: ["src/templates/**\/*.html"],
+   *   },
+   *   // ...
+   * })
+   * ```
+   */
+  bundle?: {
+    /**
+     * Files to ship with the bundle, as paths or globs relative to the project root. Use it for files the app reads
+     * from a path computed at run time (e.g. a template picked by name), which the build can't find on its own.
+     * Each file is copied to where the bundle looks for it, including files of installed packages
+     * (e.g. `node_modules/some-package/data/**`). Patterns can't leave the project root.
+     */
+    include?: string[]
+  }
+
+  /**
    * On your Medusa server, you can use [Plugins](https://docs.medusajs.com/learn/fundamentals/plugins) to add re-usable Medusa customizations. Plugins
    * can include modules, workflows, API Routes, and other customizations. Plugins are available starting from [Medusa v2.3.0](https://github.com/medusajs/medusa/releases/tag/v2.3.0).
    *
