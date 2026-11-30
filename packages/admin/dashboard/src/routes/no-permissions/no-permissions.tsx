@@ -1,4 +1,4 @@
-import { ExclamationCircle } from "@medusajs/icons"
+import { ExclamationCircle, Spinner } from "@medusajs/icons"
 import { Container, Heading, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { usePermissions } from "../../providers/permissions-provider"
@@ -44,10 +44,20 @@ export const NoPermissions = ({
  * any role assigned from their policy and passes it to `NoPermissions`.
  */
 export const NoPermissionsRoute = () => {
-  const { policy } = usePermissions()
+  const { policy, isLoading } = usePermissions()
 
-  // Without a policy (still loading, or RBAC isn't installed) we can't tell,
-  // so keep the default message.
+  // Wait for the policy so users without a role don't see the default message
+  // flash before the "ask an administrator" one.
+  if (isLoading) {
+    return (
+      <div className="flex min-h-[60vh] w-full items-center justify-center">
+        <Spinner className="text-ui-fg-interactive animate-spin" />
+      </div>
+    )
+  }
+
+  // Without a policy (RBAC isn't installed) we can't tell, so keep the
+  // default message.
   const hasRoleAssignment = policy ? !!policy.roles?.length : true
 
   return <NoPermissions hasRoleAssignment={hasRoleAssignment} />
