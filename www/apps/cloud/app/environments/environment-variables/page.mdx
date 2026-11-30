@@ -104,6 +104,7 @@ You can also navigate to an environment's variables from the [command palette](.
     - **Manually**:
       - Enter the key and value of the environment variable in the respective fields.
       - Use the **Sensitive** toggle to mark variables containing secrets that should be masked in the interface.
+      - To use a Vault secret as the value instead, click the lock icon in the value field, then search for and select the secret. Learn more in the [Link Environment Variables to Vault Secrets](#link-environment-variables-to-vault-secrets) section.
       - Use the **Build** toggle to make the variable available during build time.
       - Use the **Runtime** toggle to make the variable available during runtime (enabled by default).
       - Click the "Add another" button to add another variable.
@@ -143,11 +144,69 @@ You can also navigate to an environment's variables from the [command palette](.
    - **Sensitive**: Whether the variable contains secrets that should be masked in the interface
    - **Build**: Whether the variable is available during build time
    - **Runtime**: Whether the variable is available during runtime
+   - To link the value to a Vault secret, click the lock icon in the value field, then search for and select the secret. Learn more in the [Link Environment Variables to Vault Secrets](#link-environment-variables-to-vault-secrets) section.
 7. Once you're done, click the "Save" button.
 
 <Note title="Important">
 
 After editing the environment variable, you must [redeploy the environment](../long-lived/page.mdx#redeploy-environment) for the changes to take effect.
+
+</Note>
+
+---
+
+## Link Environment Variables to Vault Secrets
+
+<RolesBadge roles={["developer"]} />
+
+If your organization has Vault, you can link an environment variable's value to a secret stored in your organization's Vault instead of storing the value in the variable itself.
+
+<Note>
+
+Vault isn't available to all organizations yet. If you don't see the lock icon in the value fields, Vault isn't enabled for your organization.
+
+</Note>
+
+A variable linked to a Vault secret is always sensitive. When you link a variable, Cloud turns on its **Sensitive** toggle and disables it.
+
+In the **Environment variables** section, a linked variable's value shows a lock badge with the secret's identifier instead of the value. Click the badge to open the secret in your organization's Vault settings.
+
+### Link a Variable to an Existing Vault Secret
+
+You can link a variable to a Vault secret when you [add](#add-environment-variables-on-cloud) or [edit](#edit-environment-variables-on-cloud) it:
+
+1. Click the lock icon in the variable's value field.
+2. Search for the secret in the picker that opens, and select it.
+3. The value field shows the secret's identifier with a lock icon. To remove the link before you save, click the "×" button next to it.
+4. Click the "Save" button.
+
+### Move a Variable to Vault
+
+You can move the value of a sensitive variable that isn't linked to Vault yet into a new Vault secret. Cloud then links the variable to the new secret.
+
+To move a variable to Vault:
+
+1. In the [environment's dashboard](../long-lived/page.mdx#open-environment-dashboard), click **Environment variables** in the sidebar.
+2. In the "Environment variables" section, find the variable you want to move.
+3. Click the <InlineIcon Icon={EllipsisHorizontal} alt="three-dots" /> icon at the variable's right side, and choose "Move to Vault" from the dropdown menu.
+    - Alternatively, open the variable's edit window and click the **Move to Vault** button below the **Sensitive** toggle.
+4. In the window that opens, enter the secret's details:
+    - **Service**: (Optional) The service that the secret belongs to, such as `stripe.com`.
+    - **Name**: The secret's identifier within the service. It defaults to the variable's key in lowercase, with hyphens instead of underscores.
+5. Check the preview of the secret's full path, which has the format `service/name`.
+6. Click the submit button to move the value into Vault and link the variable to the secret.
+
+### Unlink a Variable from Vault
+
+To stop using a Vault secret as a variable's value while keeping its current value:
+
+1. Open the variable's edit window, as explained in the [Edit Environment Variables on Cloud](#edit-environment-variables-on-cloud) section.
+2. Click the **Unlink (keep value)** button below the secret's identifier.
+3. Click the "Save" button.
+
+<Note title="Important">
+
+After linking, moving, or unlinking an environment variable, you must [redeploy the environment](../long-lived/page.mdx#redeploy-environment) for the changes to take effect.
 
 </Note>
 
