@@ -99,6 +99,6 @@ Respond with these Markdown sections:
 - No `NEXT_PUBLIC_MEDUSA_PAYMENTS_ACCOUNT_ID` variable is left in the storefront, and no code looks up a Medusa Payments provider by a fixed ID.
 - A provider whose ID starts with `pp_medusa-payments_`, including `pp_medusa-payments_default`, shows with the title and icon of `getPaymentInfo` at checkout and in the order's payment details, and renders the Stripe Payment Element.
 - Stripe.js is initialized with the Medusa Payments publishable key and the payment session's `data.stripe_account` for Medusa Payments sessions, and with the Stripe key and no account for Stripe sessions.
-- The checkout takes Medusa Payments payments with the Payment Element and `confirmPayment`, and no code passes a fixed list of payment method types.
+- The checkout takes payment with Medusa Payments using the Payment Element and `confirmPayment`, and no code passes a fixed list of payment method types.
 - A customer returning from a redirect reaches the order confirmation page when the payment succeeds, and the checkout's payment step when it fails.
 - The storefront's other payment providers work as before.
