@@ -600,4 +600,8 @@ export class RedisCachingProvider {
       throw error
     }
   }
+
+  async shutdown(): Promise<void> {
+    this.redisClient.disconnect()
+  }
 }
