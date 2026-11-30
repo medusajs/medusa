@@ -29,11 +29,6 @@ export interface BuildManifest {
     string,
     {
       /**
-       * Import the file at boot, as if it had no entry. For files the build
-       * can't describe.
-       */
-      importAtBoot?: boolean
-      /**
        * The file exports an `errorHandler`. It loads on the first error.
        */
       errorHandler?: boolean

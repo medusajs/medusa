@@ -36,14 +36,13 @@ const MIDDLEWARE_FILE_NAME = "middlewares"
  *
  * Settings the manifest can only record the presence of (a route's
  * `additionalDataValidator` or `audit` object, the file's `errorHandler`) are
- * read from the file the same way, on first use. A file marked `importAtBoot`
- * is imported instead.
+ * read from the file the same way, on first use.
  */
 function middlewareExportsFromBuildManifest(
   absolutePath: string
 ): Record<string, unknown> | undefined {
   const entry = getBuildManifest()?.middlewares?.[absolutePath]
-  if (!entry || entry.importAtBoot) {
+  if (!entry) {
     return
   }
 
