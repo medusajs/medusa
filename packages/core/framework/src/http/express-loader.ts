@@ -17,6 +17,55 @@ import {
 
 const NOISY_ENDPOINTS_CHUNKS = ["@fs", "@id", "@vite", "@react", "node_modules"]
 
+const LOGGABLE_QUERY_PARAMS = new Set([
+  "limit",
+  "offset",
+  "order",
+  "fields",
+  "with_deleted",
+])
+
+/**
+ * Replaces query parameter values in a URL with `[redacted]`, except for
+ * parameters that never carry secrets or personal data.
+ */
+export function redactUrlForLog(url: string | undefined) {
+  if (!url) {
+    return url
+  }
+
+  const queryStart = url.indexOf("?")
+  if (queryStart === -1) {
+    return url
+  }
+
+  const hashStart = url.indexOf("#", queryStart)
+  const queryEnd = hashStart === -1 ? url.length : hashStart
+
+  const query = url
+    .slice(queryStart + 1, queryEnd)
+    .split("&")
+    .map((pair) => {
+      const separator = pair.indexOf("=")
+      if (separator === -1) {
+        return pair
+      }
+
+      const key = pair.slice(0, separator)
+      let decodedKey = key
+      try {
+        decodedKey = decodeURIComponent(key.replace(/\+/g, " "))
+      } catch {
+        // Ignore URI malformed errors and keep the original key
+      }
+
+      return LOGGABLE_QUERY_PARAMS.has(decodedKey) ? pair : `${key}=[redacted]`
+    })
+    .join("&")
+
+  return `${url.slice(0, queryStart)}?${query}`
+}
+
 export const isHealthCheck = (req: MedusaRequest) =>
   req.originalUrl.split("?")[0] === "/health"
 
@@ -201,7 +250,7 @@ export async function expressLoader({
         // Standard HTTP request properties
         http_version: tokens["http-version"](req, res),
         method: tokens.method(req, res),
-        path: tokens.url(req, res),
+        path: redactUrlForLog(tokens.url(req, res)),
 
         // Response details
         status: Number(tokens.status(req, res)),
@@ -210,7 +259,7 @@ export async function expressLoader({
         duration: Number(tokens["response-time"](req, res)),
 
         // Useful headers that might help in debugging or tracing
-        referrer: tokens.referrer(req, res) || "-",
+        referrer: redactUrlForLog(tokens.referrer(req, res)) || "-",
         user_agent: tokens["user-agent"](req, res),
 
         timestamp: new Date().toISOString(),
@@ -223,15 +272,24 @@ export async function expressLoader({
       skip: shouldSkipHttpLog,
     })
   } else {
-    loggingMiddleware = morgan(
-      ":method :url ← :referrer (:status) - :response-time ms",
-      {
-        skip: shouldSkipHttpLog,
-        stream: {
-          write: (message: string) => logger.http(message.trim()),
-        },
-      }
-    )
+    const devFormat = (tokens, req, res) =>
+      [
+        tokens.method(req, res),
+        redactUrlForLog(tokens.url(req, res)),
+        "←",
+        redactUrlForLog(tokens.referrer(req, res)) || "-",
+        `(${tokens.status(req, res) ?? "-"})`,
+        "-",
+        tokens["response-time"](req, res) ?? "-",
+        "ms",
+      ].join(" ")
+
+    loggingMiddleware = morgan(devFormat, {
+      skip: shouldSkipHttpLog,
+      stream: {
+        write: (message: string) => logger.http(message.trim()),
+      },
+    })
   }
 
   app.use(loggingMiddleware)
