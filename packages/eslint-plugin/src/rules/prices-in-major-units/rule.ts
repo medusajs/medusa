@@ -175,12 +175,6 @@ export const rule = createRule<[], MessageIds>({
             continue
           }
           const value = prop.value
-          if (
-            value.type === AST_NODE_TYPES.AssignmentPattern ||
-            value.type === AST_NODE_TYPES.TSEmptyBodyFunctionExpression
-          ) {
-            continue
-          }
           checkAssignment(key, value, value, isZeroDecimal)
         }
       },
