@@ -28,6 +28,13 @@ export interface BuildManifest {
   middlewares?: Record<
     string,
     {
+      /**
+       * The file sets something the manifest can't record and boot needs: a
+       * route's `additionalDataValidator` or `audit`, or the file's
+       * `errorHandler` or `audit.namespaces`. Such a file is imported at boot
+       * as if it had no entry.
+       */
+      importAtBoot?: boolean
       routes: {
         matcher: string | { regexp: string; flags: string }
         methods?: string[]

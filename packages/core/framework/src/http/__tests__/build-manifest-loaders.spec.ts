@@ -166,6 +166,60 @@ describe("build manifest stand-ins for routes and middlewares", () => {
       expect(loads).toEqual(["middlewares.js"])
     })
 
+    it("imports a file marked importAtBoot, keeping the settings a stand-in can't carry", async () => {
+      const file = writeFile(
+        "middlewares.js",
+        `
+        const a = (req, res, next) => "a:" + req.id
+        const errorHandler = (err, req, res, next) => {}
+        exports.default = {
+          errorHandler,
+          audit: { namespaces: ["/v1"] },
+          routes: [
+            {
+              matcher: "/x",
+              methods: ["POST"],
+              additionalDataValidator: {},
+              audit: false,
+              middlewares: [a],
+            },
+          ],
+        }
+        `
+      )
+      setBuildManifest({
+        middlewares: {
+          [file]: {
+            importAtBoot: true,
+            routes: [
+              { matcher: "/x", methods: ["POST"], middlewareArity: [3] },
+            ],
+          },
+        },
+      })
+
+      const loader = new MiddlewareFileLoader()
+      await loader.scanDir(dir)
+
+      expect(loads).toEqual(["middlewares.js"])
+      expect(loader.getErrorHandler()).toBeInstanceOf(Function)
+      expect(loader.getAuditNamespaces()).toEqual(["/v1"])
+      expect(loader.getAdditionalDataValidatorRoutes()).toEqual([
+        expect.objectContaining({ matcher: "/x", methods: ["POST"] }),
+      ])
+      expect(loader.getAuditConfigRoutes()).toEqual([
+        expect.objectContaining({
+          matcher: "/x",
+          methods: ["POST"],
+          config: false,
+        }),
+      ])
+      // The real middleware, not an async stand-in
+      expect(
+        (loader.getMiddlewares()[0].handler as any)({ id: 1 }, res(), jest.fn())
+      ).toBe("a:1")
+    })
+
     it("does not cache a failed load", async () => {
       // Fails to import (a missing package) until the flag is cleared
       ;(globalThis as any)[FAIL_KEY] = true

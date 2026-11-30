@@ -30,12 +30,16 @@ const MIDDLEWARE_FILE_NAME = "middlewares"
  * Exports for a middleware file described in the build manifest, without
  * importing it: each middleware imports the file on its first request and
  * delegates to the middleware at the same position.
+ *
+ * The stand-in only carries the matcher, methods, policies, body parser and
+ * middlewares. A file marked `importAtBoot` sets more than that (validators,
+ * audit settings, an error handler), so it is imported instead.
  */
 function middlewareExportsFromBuildManifest(
   absolutePath: string
 ): Record<string, unknown> | undefined {
   const entry = getBuildManifest()?.middlewares?.[absolutePath]
-  if (!entry) {
+  if (!entry || entry.importAtBoot) {
     return
   }
 
