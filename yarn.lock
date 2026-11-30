@@ -3829,9 +3829,9 @@ __metadata:
   resolution: "@medusajs/eslint-plugin@workspace:packages/eslint-plugin"
   dependencies:
     "@types/eslint": "npm:^9.6.1"
-    "@typescript-eslint/parser": "npm:^8.72.0"
-    "@typescript-eslint/rule-tester": "npm:^8.72.0"
-    "@typescript-eslint/utils": "npm:^8.72.0"
+    "@typescript-eslint/parser": "npm:^8.74.0"
+    "@typescript-eslint/rule-tester": "npm:^8.74.0"
+    "@typescript-eslint/utils": "npm:^8.74.0"
     cron-parser: "npm:^5.10.2"
     eslint: "npm:^10.13.0"
     typescript: "npm:@typescript/typescript6@^6.0.2"
@@ -9415,7 +9415,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/eslint-plugin@npm:^8.72.0":
+"@typescript-eslint/eslint-plugin@npm:^8.74.0":
   version: 8.74.0
   resolution: "@typescript-eslint/eslint-plugin@npm:8.74.0"
   dependencies:
@@ -9435,7 +9435,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/parser@npm:8.74.0, @typescript-eslint/parser@npm:^8.72.0":
+"@typescript-eslint/parser@npm:8.74.0, @typescript-eslint/parser@npm:^8.74.0":
   version: 8.74.0
   resolution: "@typescript-eslint/parser@npm:8.74.0"
   dependencies:
@@ -9464,7 +9464,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/rule-tester@npm:^8.72.0":
+"@typescript-eslint/rule-tester@npm:^8.74.0":
   version: 8.74.0
   resolution: "@typescript-eslint/rule-tester@npm:8.74.0"
   dependencies:
@@ -9547,7 +9547,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@typescript-eslint/utils@npm:8.74.0, @typescript-eslint/utils@npm:^8.72.0":
+"@typescript-eslint/utils@npm:8.74.0, @typescript-eslint/utils@npm:^8.74.0":
   version: 8.74.0
   resolution: "@typescript-eslint/utils@npm:8.74.0"
   dependencies:
@@ -19769,9 +19769,9 @@ __metadata:
     "@types/react-dom": "npm:^19.3.0"
     "@types/wait-on": "npm:^5.3.1"
     "@types/yargs": "npm:^17.0.35"
-    "@typescript-eslint/eslint-plugin": "npm:^8.72.0"
-    "@typescript-eslint/parser": "npm:^8.72.0"
-    "@typescript-eslint/rule-tester": "npm:^8.72.0"
+    "@typescript-eslint/eslint-plugin": "npm:^8.74.0"
+    "@typescript-eslint/parser": "npm:^8.74.0"
+    "@typescript-eslint/rule-tester": "npm:^8.74.0"
     "@typescript/native": "npm:typescript@^7.0.2"
     "@vitejs/plugin-react": "npm:^6.3.0"
     "@vitest/coverage-v8": "npm:^5.0.5"
