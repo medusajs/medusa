@@ -81,7 +81,7 @@ export const generatedEditDates = {
   "app/learn/fundamentals/data-models/infer-type/page.mdx": "2025-03-18T07:41:01.936Z",
   "app/learn/fundamentals/custom-cli-scripts/seed-data/page.mdx": "2026-08-21T06:05:37.189Z",
   "app/learn/fundamentals/environment-variables/page.mdx": "2026-11-17T09:31:55.490Z",
-  "app/learn/build/page.mdx": "2026-11-17T09:32:21.117Z",
+  "app/learn/build/page.mdx": "2026-11-30T19:53:55.382Z",
   "app/learn/deployment/general/page.mdx": "2026-11-26T13:09:40.996Z",
   "app/learn/fundamentals/workflows/multiple-step-usage/page.mdx": "2025-08-01T14:59:59.501Z",
   "app/learn/fundamentals/data-models/check-constraints/page.mdx": "2025-07-25T13:50:21.065Z",

@@ -111,6 +111,23 @@ Refer to the [Build Medusa Application](!docs!/learn/build) guide for next steps
 
       </Table.Cell>
     </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--bundle` (v2.23.2+)
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Build the admin and backend together, and bundle the backend into a single self-contained file, `medusa-bundle.js`, that boots faster. Setting the `MEDUSA_BUILD_BUNDLE` environment variable to `true` also enables this option. Learn more in the [Bundled Build](#bundled-build) section.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `false`
+
+      </Table.Cell>
+    </Table.Row>
   </Table.Body>
 </Table>
 
@@ -137,3 +154,70 @@ module.exports = defineConfig({
 ```
 
 The admin will now run at `/` of your application. For example, at `acme.com`.
+
+---
+
+## Bundled Build
+
+<Note type="warning" title="Experimental">
+
+Bundled builds are available since [Medusa v2.23.2](https://github.com/medusajs/medusa/releases/tag/v2.23.2) and are experimental. Their behavior may change in future releases.
+
+</Note>
+
+By default, the `build` command compiles your source files, and the built application loads its code and dependencies from disk when it starts.
+
+The `--bundle` option builds the admin dashboard and the backend as one application, then bundles the backend into a single self-contained file that boots faster:
+
+```bash npx2yarn
+npx medusa build --bundle
+```
+
+### Install the Bundler Package
+
+Bundled builds require the `@medusajs/bundler` package. Install it in your Medusa application, in the same version as your `@medusajs/medusa` package:
+
+```bash npm2yarn
+npm install @medusajs/bundler
+```
+
+If the package isn't installed, the `build` command exits with an error asking you to install it.
+
+### Enable Bundling with an Environment Variable
+
+Instead of passing the `--bundle` option, you can set the `MEDUSA_BUILD_BUNDLE` environment variable to `true` in the environment that runs the build. This is useful when you can't change the build script.
+
+In Cloud, add the variable in your environment's [Environment variables settings](!cloud!/environments/environment-variables#add-environment-variables-on-cloud), and enable the **Build** toggle, since the `build` command reads it.
+
+### Bundled Build Output
+
+In addition to the usual build output, a bundled build adds the following to the `.medusa/server` directory:
+
+- `medusa-bundle.js`: The bundle's launcher, which runs the bundled backend.
+- `medusa-bundle.main.js`: The bundled backend code.
+- `node_modules`: A small directory with the files that the bundle loads from disk, such as packages that can't be bundled.
+
+When `medusa-bundle.js` exists in the build output, the [start](../start/page.mdx) command runs the application from the bundle. The `db:migrate`, `db:migrate:scripts`, and `db:migrate:search` commands also run from the bundle. You can also run the launcher directly with Node.js, passing the command and its options:
+
+```bash title=".medusa/server"
+node medusa-bundle.js start --port 9000
+node medusa-bundle.js db:migrate
+```
+
+If you pass the Medusa CLI command an option that the bundle doesn't support, the command runs without the bundle instead. If you run the launcher directly with an unsupported option, it exits with an error. The bundle supports the following options:
+
+- `start`: `--host` (`-H`), `--port` (`-p`), `--cluster`, `--workers`, and `--servers`.
+- `db:migrate`: `--skip-scripts`, `--skip-links`, `--skip-search`, `--execute-all-links`, `--execute-safe-links`, `--execute-all-search`, `--execute-safe-search`, `--concurrency`, and `--all-or-nothing`.
+- `db:migrate:search`: `--execute-all-search` and `--execute-safe-search`.
+
+### Build with the Same Module Configuration
+
+The `build` command decides what to bundle by loading your compiled application with the configuration in `medusa-config.ts`, without connecting to the database. So, the build must see the same module configuration that your application runs with.
+
+Modules and providers that your configuration only enables at runtime, such as those enabled by an environment variable that isn't set during the build, aren't bundled. If the application tries to load such a module, it fails with an error asking you to enable the module in the configuration that the build sees and build again.
+
+<Note>
+
+In Cloud, enable the **Build** toggle for environment variables that `medusa-config.ts` reads to enable modules or providers, so that the build sees them.
+
+</Note>
