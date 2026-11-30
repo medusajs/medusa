@@ -1,9 +1,18 @@
-import { z } from "@medusajs/deps/zod"
-import { dynamicImport, FileSystem, isFileSkipped } from "@medusajs/utils"
+import { z, type ZodRawShape } from "@medusajs/deps/zod"
+import {
+  deferredLoad,
+  dynamicImport,
+  FileSystem,
+  getBuildManifest,
+  isFileSkipped,
+  isObject,
+} from "@medusajs/utils"
 import { join } from "path"
 
 import { logger } from "../logger"
 import { mergeAuditConfigRoutes } from "./audit"
+import { DeferredSetting } from "./deferred-setting"
+import { errorHandler as createErrorHandler } from "./middlewares/error-handler"
 import {
   type AdditionalDataValidatorRoute,
   type AuditConfigRoute,
@@ -19,6 +28,111 @@ import {
  * File name that is used to indicate that the file is a middleware file
  */
 const MIDDLEWARE_FILE_NAME = "middlewares"
+
+/**
+ * Exports for a middleware file described in the build manifest, without
+ * importing it: each middleware imports the file on its first request and
+ * delegates to the middleware at the same position.
+ *
+ * Settings the manifest can only record the presence of (a route's
+ * `additionalDataValidator` or `audit` object, the file's `errorHandler`) are
+ * read from the file the same way, on first use.
+ */
+function middlewareExportsFromBuildManifest(
+  absolutePath: string
+): Record<string, unknown> | undefined {
+  const entry = getBuildManifest()?.middlewares?.[absolutePath]
+  if (!entry) {
+    return
+  }
+
+  let config: Promise<MiddlewaresConfig> | undefined
+  const loadConfig = () => {
+    if (!config) {
+      const loading = deferredLoad(
+        { kind: "middleware", target: absolutePath, file: absolutePath },
+        async () => (await dynamicImport(absolutePath)).default
+      )
+      config = loading
+      // A failed load is not remembered: the next request tries again
+      loading.catch(() => {
+        if (config === loading) {
+          config = undefined
+        }
+      })
+    }
+    return config
+  }
+
+  const loadRoute = async (routeIndex: number) =>
+    (await loadConfig()).routes![routeIndex]
+
+  const routes = entry.routes.map((route, routeIndex) => {
+    const middlewares = route.middlewareArity.map((arity, middlewareIndex) => {
+      const delegate = async (...args: unknown[]) => {
+        const real = (await loadRoute(routeIndex)).middlewares![
+          middlewareIndex
+        ] as Function
+        return real(...args)
+      }
+      // Express tells error middlewares apart by their arity
+      return arity === 4
+        ? (err, req, res, next) => delegate(err, req, res, next)
+        : (req, res, next) => delegate(req, res, next)
+    })
+
+    const standIn: Record<string, unknown> = {
+      matcher:
+        typeof route.matcher === "string"
+          ? route.matcher
+          : new RegExp(route.matcher.regexp, route.matcher.flags),
+      methods: route.methods,
+      policies: route.policies,
+      bodyParser: route.bodyParser,
+      middlewares,
+    }
+
+    if (route.additionalDataValidator) {
+      standIn.additionalDataValidator = new DeferredSetting(
+        async () => (await loadRoute(routeIndex)).additionalDataValidator
+      )
+    }
+
+    if (route.audit === "deferred") {
+      standIn.audit = new DeferredSetting(async () => {
+        const audit = (await loadRoute(routeIndex)).audit
+        return isObject(audit) ? audit : {}
+      })
+    } else if (route.audit !== undefined) {
+      standIn.audit = route.audit
+    }
+
+    return standIn
+  })
+
+  const fileExports: Record<string, unknown> = { routes }
+
+  if (entry.auditNamespaces) {
+    fileExports.audit = { namespaces: entry.auditNamespaces }
+  }
+
+  if (entry.errorHandler) {
+    const defaultErrorHandler = createErrorHandler()
+    // Arity 4, so Express treats it as an error handler
+    fileExports.errorHandler = (err, req, res, next) =>
+      loadConfig().then(
+        (loaded) =>
+          typeof loaded.errorHandler === "function"
+            ? loaded.errorHandler(err, req, res, next)
+            : defaultErrorHandler(err, req, res, next),
+        // Logged by deferredLoad: answer the original error as if the app had
+        // no error handler
+        () => defaultErrorHandler(err, req, res, next)
+      )
+  }
+
+  return { default: fileExports }
+}
 
 /**
  * Exposes the API to scan a directory and load the `middleware.ts` file. This file contains
@@ -63,7 +177,9 @@ export class MiddlewareFileLoader {
    * routes config exported by it.
    */
   async #processMiddlewareFile(absolutePath: string): Promise<void> {
-    const middlewareExports = await dynamicImport(absolutePath)
+    const middlewareExports =
+      middlewareExportsFromBuildManifest(absolutePath) ??
+      (await dynamicImport(absolutePath))
 
     if (isFileSkipped(middlewareExports)) {
       return
@@ -142,12 +258,23 @@ export class MiddlewareFileLoader {
             `assigning additionalData validator on matcher ${methods}:${route.matcher}`
           )
 
-          result.additionalDataValidatorRoutes.push({
-            matcher: matcher,
-            methods,
-            schema: route.additionalDataValidator,
-            validator: z.object(route.additionalDataValidator).nullish(),
-          })
+          const schema: unknown = route.additionalDataValidator
+          result.additionalDataValidatorRoutes.push(
+            DeferredSetting.isDeferredSetting(schema)
+              ? {
+                  matcher: matcher,
+                  methods,
+                  deferredValidator: new DeferredSetting(async () =>
+                    z.object((await schema.load()) as ZodRawShape).nullish()
+                  ),
+                }
+              : {
+                  matcher: matcher,
+                  methods,
+                  schema: route.additionalDataValidator,
+                  validator: z.object(route.additionalDataValidator).nullish(),
+                }
+          )
         }
 
         if (route.audit !== undefined) {
