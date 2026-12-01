@@ -56,7 +56,7 @@ module.exports = defineConfig({
 
 ### Events and links
 
-- The module defines no event constants. `auth.password_reset` and `auth.verification_requested` (`AuthWorkflowEvents`) are emitted by core-flows workflows (`generate-reset-password-token.ts`, `request-verification.ts`).
+- The module defines no event constants. `auth.password_reset` and `auth.verification_requested` (`AuthWorkflowEvents`) are emitted by core-flows workflows (`generate-reset-password-token.ts`, `request-verification.ts`). `auth.credentials_updated` (`AuthEvents.CREDENTIALS_UPDATED`) is emitted by the `POST /auth/:actor_type/:auth_provider/update` route after `updateProvider` succeeds.
 - No module links in `link-modules`; actors are associated through `app_metadata.<actor_type>_id`.
 
 ### Docs
