@@ -128,6 +128,23 @@ Refer to the [Build Medusa Application](!docs!/learn/build) guide for next steps
 
       </Table.Cell>
     </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--check-bundle` (v2.23.2+)
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Use with `--bundle`. After bundling, load everything that the bundle defers to first use, and fail the build if something can't be loaded. Learn more in the [Check the Bundle](#check-the-bundle) section.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `false`
+
+      </Table.Cell>
+    </Table.Row>
   </Table.Body>
 </Table>
 
@@ -201,6 +218,38 @@ If you pass the Medusa CLI command an option that the bundle doesn't support, th
 - `start`: `--host` (`-H`), `--port` (`-p`), `--cluster`, `--workers`, and `--servers`.
 - `db:migrate`: `--skip-scripts`, `--skip-links`, `--skip-search`, `--execute-all-links`, `--execute-safe-links`, `--execute-all-search`, `--execute-safe-search`, `--concurrency`, and `--all-or-nothing`.
 - `db:migrate:search`: `--execute-all-search` and `--execute-safe-search`.
+
+### Check the Bundle
+
+The bundle defers loading some files until the application first uses them, such as API route, middleware, subscriber, and workflow files. So, a missing file or package may only cause an error after the application starts.
+
+Since [Medusa v2.23.2](https://github.com/medusajs/medusa/releases/tag/v2.23.2), you can check that the bundle loads everything it deferred by passing the `--check-bundle` option with the `--bundle` option:
+
+```bash npx2yarn
+npx medusa build --bundle --check-bundle
+```
+
+After bundling, the `build` command runs the bundle's load check on the build output. The build fails if anything fails to load, and it prints one line for each failure. Without the `--check-bundle` option, the `build` command doesn't run the check.
+
+You can also run the check directly on a bundled build, for example, after removing files from it during deployment:
+
+```bash title=".medusa/server"
+node medusa-bundle.js check
+```
+
+The check doesn't need a database or network connection. It does the following:
+
+- Loads the API route, middleware, subscriber, workflow, and workflow hook files that the bundle deferred.
+- Loads the code of the modules that the bundle loads on first use, without running their loaders.
+- Verifies that the packages copied into the bundle's `node_modules` directory still exist on disk.
+
+The command exits with code `1` if anything fails, and with code `0` otherwise.
+
+<Note>
+
+The check doesn't cover files that your code requires inside functions at runtime, files that your code reads from disk, or the loaders of modules.
+
+</Note>
 
 ### Build with the Same Module Configuration
 

@@ -168,6 +168,12 @@ npx medusa build --bundle
 
 When the bundle exists, the `start` and `db:migrate` commands run the application from it. The build only bundles the modules that your configuration enables during the build, so make sure the build sees the same module configuration that your application runs with.
 
+To catch files or packages that the bundle can't load before you deploy it, pass the `--check-bundle` option with `--bundle`. The build then loads everything the bundle defers to first use and fails if something can't be loaded:
+
+```bash npx2yarn
+npx medusa build --bundle --check-bundle
+```
+
 Learn more in the [build command reference](!resources!/medusa-cli/commands/build#bundled-build).
 
 ---
