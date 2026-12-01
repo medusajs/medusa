@@ -173,15 +173,7 @@ The `--bundle` option builds the admin dashboard and the backend as one applicat
 npx medusa build --bundle
 ```
 
-### Install the Bundler Package
-
-Bundled builds require the `@medusajs/bundler` package. Install it in your Medusa application, in the same version as your `@medusajs/medusa` package:
-
-```bash npm2yarn
-npm install @medusajs/bundler
-```
-
-If the package isn't installed, the `build` command exits with an error asking you to install it.
+You don't need to install any additional packages. The `@medusajs/medusa` package installs the `@medusajs/bundler` package that performs the bundling, and the `build` command only loads it when you create a bundled build.
 
 ### Enable Bundling with an Environment Variable
 
