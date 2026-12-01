@@ -71,6 +71,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "展開 {{title}}",
     "numberOfKeys_one": "{{count}} 個鍵",
     "numberOfKeys_other": "{{count}} 個鍵",
     "drawer": {
@@ -282,6 +283,7 @@
         "title": "導覽",
         "description": "儀表板的導覽選單。"
       },
+      "toggleSidebar": "切換側邊欄",
       "common": {
         "extensions": "擴充功能"
       },
@@ -4002,7 +4004,8 @@
     },
     "noPermissions": {
       "title": "尚無權限",
-      "description": "您尚未被指派任何權限。請聯絡您的管理員，以請求存取您所需的區域。"
+      "description": "您尚未被指派任何權限。請聯絡您的管理員，以請求存取您所需的區域。",
+      "noRoleDescription": "您尚未被指派任何角色。請聯絡管理員以為您指派角色。"
     },
     "requiredPermissions": {
       "title": "所需權限",

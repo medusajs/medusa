@@ -71,6 +71,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "展开 {{title}}",
     "numberOfKeys_one": "{{count}} 个键",
     "numberOfKeys_other": "{{count}} 个键",
     "drawer": {
@@ -282,6 +283,7 @@
         "title": "导航",
         "description": "仪表板的导航菜单。"
       },
+      "toggleSidebar": "切换侧边栏",
       "common": {
         "extensions": "扩展"
       },
@@ -4003,7 +4005,8 @@
     },
     "noPermissions": {
       "title": "暂无权限",
-      "description": "您尚未分配任何权限。请联系您的管理员申请访问所需区域的权限。"
+      "description": "您尚未分配任何权限。请联系您的管理员申请访问所需区域的权限。",
+      "noRoleDescription": "您尚未分配角色。请联系管理员为您分配角色。"
     },
     "requiredPermissions": {
       "title": "所需权限",
