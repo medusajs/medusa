@@ -6,6 +6,11 @@
 export const BUNDLE_FILE_NAME = "medusa-bundle.js"
 export const BUNDLE_MARKER = "/* @medusajs/medusa bundle */"
 export const MAIN_FILE_NAME = "medusa-bundle.main.js"
+/**
+ * The packages copied next to the bundle (the `nm:` keys of their
+ * `package.json`), for the bundle's load check to verify they are still there.
+ */
+export const PACKAGES_FILE_NAME = "medusa-bundle.packages.json"
 
 /**
  * Requires of external files resolved at build time are written as this
