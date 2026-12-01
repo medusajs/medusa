@@ -103,7 +103,7 @@ You can also navigate to an environment's variables from the [command palette](.
 3. In the "Add new environment variables" section, you can add environment variables either for the backend or storefront. There are different ways you can add environment variables:
     - **Manually**:
       - Enter the key and value of the environment variable in the respective fields.
-      - Use the **Sensitive** toggle to mark variables containing secrets that should be masked in the interface.
+      - Use the **Sensitive** toggle to mark variables containing secrets that should be masked in the interface. After you save a sensitive variable, you can't reveal its value in the dashboard.
       - Use the **Build** toggle to make the variable available during build time.
       - Use the **Runtime** toggle to make the variable available during runtime (enabled by default).
       - Click the "Add another" button to add another variable.
@@ -144,6 +144,12 @@ You can also navigate to an environment's variables from the [command palette](.
    - **Build**: Whether the variable is available during build time
    - **Runtime**: Whether the variable is available during runtime
 7. Once you're done, click the "Save" button.
+
+<Note type="warning">
+
+The dashboard can't read back the value of a sensitive variable. If you turn off **Sensitive** for a variable without entering a new value, saving clears the variable's current value, and the form shows a warning about it. Enter the value again before saving to keep it.
+
+</Note>
 
 <Note title="Important">
 
@@ -200,4 +206,10 @@ You can also navigate to an environment's variables from the [command palette](.
 A file download will start with the name `env.txt`, which contains the environment variables in `.env` format.
 
 You can rename the file to `.env` and use it in your local development.
+
+<Note>
+
+The exported file includes sensitive variables with empty values, since the dashboard can't reveal their values. Fill in those values manually before using the file.
+
+</Note>
 
