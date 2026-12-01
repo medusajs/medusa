@@ -1,7 +1,7 @@
 export const generatedEditDates = {
   "app/commerce-modules/auth/auth-providers/emailpass/page.mdx": "2026-11-27T07:40:23.432Z",
   "app/commerce-modules/auth/auth-providers/page.mdx": "2026-11-13T14:27:35.766Z",
-  "app/commerce-modules/auth/authentication-route/page.mdx": "2026-11-27T07:40:23.434Z",
+  "app/commerce-modules/auth/authentication-route/page.mdx": "2026-12-01T13:48:06.272Z",
   "app/commerce-modules/auth/module-options/page.mdx": "2026-06-09T08:32:58.240Z",
   "app/commerce-modules/auth/page.mdx": "2026-06-09T08:33:36.509Z",
   "app/commerce-modules/cart/concepts/page.mdx": "2026-09-04T06:48:32.013Z",
@@ -192,7 +192,7 @@ export const generatedEditDates = {
   "app/admin-components/components/json-view-section/page.mdx": "2026-09-10T14:46:12.073Z",
   "app/admin-components/components/section-row/page.mdx": "2026-09-10T14:46:12.073Z",
   "app/admin-components/page.mdx": "2026-09-11T08:33:07.623Z",
-  "app/commerce-modules/auth/reset-password/page.mdx": "2026-11-27T07:40:23.435Z",
+  "app/commerce-modules/auth/reset-password/page.mdx": "2026-12-01T13:48:33.767Z",
   "app/storefront-development/customers/reset-password/page.mdx": "2025-08-15T10:52:54.220Z",
   "app/commerce-modules/api-key/links-to-other-modules/page.mdx": "2025-04-17T15:39:39.374Z",
   "app/commerce-modules/cart/extend/page.mdx": "2026-01-12T12:16:51.506Z",
