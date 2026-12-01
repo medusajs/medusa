@@ -104,6 +104,10 @@ export async function bundleBackend({
   ])
   const addDir = (dir: string) => scanDirectory(dir, add)
   dirs.forEach(addDir)
+  // A plugin's folders are scanned at run time (jobs, migration scripts, ...)
+  // and the collection pass doesn't load everything in them: bundle them
+  // whole, as the app and first-party packages are
+  pluginDirs.filter((dir) => existsSync(dir)).forEach(addDir)
   loaded.forEach(add)
 
   // Packages first-party code loads or resolves by name only under some
