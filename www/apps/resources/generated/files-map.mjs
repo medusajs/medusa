@@ -2340,6 +2340,10 @@ export const filesMap = [
     "pathname": "/troubleshooting/medusa-admin/build-error"
   },
   {
+    "filePath": "/www/apps/resources/app/troubleshooting/medusa-admin/error-occurred/page.mdx",
+    "pathname": "/troubleshooting/medusa-admin/error-occurred"
+  },
+  {
     "filePath": "/www/apps/resources/app/troubleshooting/medusa-admin/no-widget-route/page.mdx",
     "pathname": "/troubleshooting/medusa-admin/no-widget-route"
   },

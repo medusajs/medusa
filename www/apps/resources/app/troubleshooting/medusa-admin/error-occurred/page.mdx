@@ -1,0 +1,78 @@
+export const metadata = {
+  title: `"An error occurred" in Medusa Admin`,
+}
+
+# {metadata.title}
+
+This troubleshooting guide explains why the Medusa Admin shows a page with the following message, and how to find the code that causes it:
+
+```text
+An error occurred
+An unexpected error occurred while rendering this page.
+```
+
+## Why this Error Occurs
+
+The Medusa Admin is a React application that uses React Router. Every admin page, including your custom UI routes, has an error boundary that catches errors thrown while loading or rendering the page. The error boundary then shows an error screen in place of the page.
+
+The error boundary shows a specific message for some errors:
+
+- A request to the Medusa backend that fails with a `401` status redirects you to the login page.
+- A request that fails with a `403` status, or a missing permission, shows an access denied message.
+- A request that fails with a `400`, `404`, or `500` status shows a message for that status.
+
+Any other error shows the generic "An error occurred" message. This includes:
+
+- A JavaScript exception thrown while rendering the page. For example, accessing a property of an `undefined` value.
+- An exception thrown by an [admin widget](!docs!/learn/fundamentals/admin/widgets) injected into the page, or by a [UI route](!docs!/learn/fundamentals/admin/ui-routes). Widgets render as part of the page, so an error in a widget replaces the whole page with the error screen.
+- A request to the Medusa backend that fails with a status other than `400`, `401`, `403`, `404`, or `500`. For example, a `409` or `422` status.
+
+---
+
+## Empty Server Logs
+
+The error usually happens in the browser, not in the Medusa backend. So, it's expected that the Medusa backend's logs, such as your Cloud environment's [logs](!cloud!/logs), show no error for it.
+
+If the error comes from a failed request, the backend logs may show that request. Otherwise, look for the error in the browser.
+
+---
+
+## How to Find the Cause
+
+### Check the Browser Console
+
+1. Open the admin page that shows the error.
+2. Open your browser's developer tools and go to the Console tab.
+3. Reload the page.
+
+When the error happens while rendering the page, the console shows a message similar to `React Router caught the following error during render`, followed by the error and its stack trace. Use the stack trace to find the component that threw the error, such as a widget or UI route in your application's `src/admin` directory or in a plugin.
+
+### Check the Network Tab
+
+If the console doesn't show a rendering error, the error may come from a failed request:
+
+1. In your browser's developer tools, go to the Network tab.
+2. Reload the page.
+3. Look for failed requests to the Medusa backend, and check their status code and response body.
+
+### Reproduce in Local Development
+
+When you run the Medusa application locally with the `develop` command, the error screen also shows the error's message and stack trace under "Error Details (Development Mode)". Click the copy icon to copy the details:
+
+```bash npm2yarn
+npm run dev
+```
+
+This is useful when the deployed admin only shows the generic message. Refer to the [Set Up Medusa Locally](!cloud!/setup-locally) guide to clone your Cloud project and run it locally.
+
+---
+
+## Fix the Error
+
+After you find the throwing code, fix it based on the error. Common fixes for admin customizations include:
+
+- Check that data exists before you access its properties. For example, a widget's `data` prop or the response of a request may not have the fields you expect.
+- Handle loading and error states of requests in your widgets and UI routes.
+- Check that your widget or UI route follows the [Admin Development Constraints](!docs!/learn/fundamentals/admin/constraints).
+
+To find out whether a customization causes the error, temporarily remove a widget or UI route, or disable a plugin, and check whether the error persists.
