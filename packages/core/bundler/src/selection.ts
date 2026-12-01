@@ -11,9 +11,10 @@ import { BUNDLE_FILE_NAME, MAIN_FILE_NAME } from "./constants"
 // Packages only `medusa build` and `medusa develop` use (bundlers, compilers,
 // the linter the build runs). The commands that require them stay in the
 // bundle, since they are reachable from the package entry, but never run from
-// one.
+// one. Of the `@swc` scope only the compiler is tooling: `@swc/helpers` is
+// what the code it compiles requires at run time.
 export const BUILD_TOOLING =
-  /^(vite|rollup|esbuild|ts-node|typescript|tailwindcss|postcss|autoprefixer|lightningcss|eslint|jiti|@medusajs\/admin-vite-plugin|@medusajs\/eslint-plugin|@medusajs\/bundler|@vercel\/nft)(\/|$)|^(@vitejs|@rollup|@esbuild|@swc|@tailwindcss|@eslint|@eslint-community|@typescript-eslint)\//
+  /^(vite|rollup|esbuild|ts-node|typescript|tailwindcss|postcss|autoprefixer|lightningcss|eslint|jiti|@medusajs\/admin-vite-plugin|@medusajs\/eslint-plugin|@medusajs\/bundler|@vercel\/nft)(\/|$)|^(@vitejs|@rollup|@esbuild|@tailwindcss|@eslint|@eslint-community|@typescript-eslint)\/|^@swc\/(core|cli|jest|wasm)(-[^/]+)?(\/|$)/
 
 /**
  * Commands that build or scaffold a project. They are reachable from the
@@ -191,6 +192,8 @@ export function scanDirectory(dir: string, add: (file: string) => void) {
     if (
       !SKIP_DIR.test(absolute.slice(dir.length)) &&
       !ADMIN_EXTENSIONS.test(absolute.slice(dir.length)) &&
+      // A plugin scanned from its `.medusa/server/src` folder
+      !ADMIN_EXTENSIONS.test(absolute) &&
       ![BUNDLE_FILE_NAME, MAIN_FILE_NAME].includes(path.basename(absolute))
     ) {
       add(absolute)
