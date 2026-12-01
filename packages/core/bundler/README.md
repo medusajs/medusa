@@ -53,11 +53,7 @@ Bundles the compiled backend of a Medusa application into a single file for fast
 
 ## Installation
 
-Bundled builds are experimental, so the bundler is an optional dependency. Install it in your Medusa application, in the same version as `@medusajs/medusa`, before building with `--bundle`:
-
-```bash
-yarn add @medusajs/bundler
-```
+No separate installation is needed in a Medusa application. It's installed with `@medusajs/medusa`.
 
 ## Resources
 

@@ -75,13 +75,7 @@ export default async function build({
     process.env.GOGC ??= "50"
     // The bundle is built from the compiled backend, so compile it first,
     // then build the admin and bundle the backend as one app
-    // An optional peer dependency while bundled builds are experimental
-    const { bundleBackend } = await import("@medusajs/bundler").catch(() => {
-      logger.error(
-        "Bundled builds need the @medusajs/bundler package. Install it as a dependency of your project, in the same version as @medusajs/medusa."
-      )
-      return process.exit(1)
-    })
+    const { bundleBackend } = await import("@medusajs/bundler")
     const { collectBuildManifest } = await import("./utils/bundle/collect.js")
     const backendBuilt = await compiler.buildAppBackend(tsConfig)
     if (!backendBuilt) {
