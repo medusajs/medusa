@@ -176,3 +176,15 @@ describe("translation schema validation", () => {
     expect(errors).toEqual([])
   })
 })
+
+describe("date sorting labels", () => {
+  // Ascending (desc: false) sends ?order=created_at, which the API sorts oldest first
+  test("en.json maps dateAsc to oldest first and dateDesc to newest first", () => {
+    const en = JSON.parse(
+      fs.readFileSync(path.join(translationsDir, "en.json"), "utf-8")
+    )
+    expect(en.filters.sorting.dateAsc).toBe("Oldest first")
+    expect(en.filters.sorting.dateDesc).toBe("Newest first")
+  })
+})
+
