@@ -56,6 +56,7 @@ yarn test
 - The `runtime/` strings are JavaScript in template literals: escaping (`\\n`) and `${...}` matter. The launcher's flag table must stay in sync with `bundle-flags.js` in `@medusajs/cli`.
 - `transforms.ts` rewrites `getCallerFilePath` in `@medusajs/utils`; if the compiled output changes, the build fails on purpose rather than shipping wrong paths.
 - `findPackageRoot` is cached per directory and includes the filesystem root; `nearestPackageDir` is not cached and never checks the root. `isBuildToolingPath` (trace) matches the `node_modules` path, `BUILD_TOOLING` against a package name elsewhere.
-- Add new build-only tooling (anything only `medusa build` or `medusa develop` loads) to `BUILD_TOOLING`, or it is bundled and traced into every app.
+- A plugin's `.medusa/server/src` folder is bundled whole (`pluginDirs`), like the app and first-party packages: its loaders scan folders at run time (jobs, migration scripts) that the collection pass doesn't import.
+- Add new build-only tooling (anything only `medusa build` or `medusa develop` loads) to `BUILD_TOOLING`, or it is bundled and traced into every app. Only list packages nothing needs at run time: `@swc/helpers` is required by code swc compiled, so the `@swc` scope is not excluded as a whole.
 - Files the collection pass saw read outside the app are embedded in the bundle (served by the virtual fs) only when they are inside a `node_modules` directory or a bundled package's root (`isEmbeddable`). A file a configuration reads while loading (a certificate or secret) is never embedded.
 - `esbuild` is loaded lazily inside `bundleBackend` so importing this package costs nothing when no bundle is built.
