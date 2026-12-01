@@ -15,6 +15,7 @@ export function createEntry({
   manifest,
   registry,
   startFile,
+  checkFile,
   migrateFiles,
   globalSetupFiles,
   directories,
@@ -26,6 +27,8 @@ export function createEntry({
   manifest: unknown
   registry: Map<string, string>
   startFile: string
+  /** The `check` command's module: loads everything the manifest deferred */
+  checkFile: string
   /** The `db:migrate*` commands' modules, by command name */
   migrateFiles: Record<string, string>
   globalSetupFiles: string[]
@@ -217,7 +220,10 @@ ${Object.entries(migrateFiles)
   )
   .join("\n")}
 };
-if (__migrateFiles[__command.name]) {
+if (__command.name === "check") {
+  process.env.NODE_ENV = process.env.NODE_ENV || "production";
+  require(${JSON.stringify(checkFile)}).default({ directory: process.cwd() });
+} else if (__migrateFiles[__command.name]) {
   process.env.NODE_ENV = process.env.NODE_ENV || "development";
   __migrateFiles[__command.name]().default(Object.assign({ directory: process.cwd() }, __args));
 } else {

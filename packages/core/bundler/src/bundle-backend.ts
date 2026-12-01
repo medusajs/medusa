@@ -2,7 +2,11 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "fs"
 import { writeFile } from "fs/promises"
 import { createRequire } from "module"
 import path from "path"
-import { BUNDLE_FILE_NAME, MAIN_FILE_NAME } from "./constants"
+import {
+  BUNDLE_FILE_NAME,
+  PACKAGES_FILE_NAME,
+  MAIN_FILE_NAME,
+} from "./constants"
 import { describeManifest, keyManifest } from "./manifest"
 import {
   findNodeModulesRoot,
@@ -24,7 +28,7 @@ import {
   packagesResolvedByName,
   scanDirectory,
 } from "./selection"
-import { copyTracedFiles, vendorPackages } from "./trace"
+import { copyTracedFiles, listCopiedPackages, vendorPackages } from "./trace"
 import { createTransforms, SIDE_EFFECT } from "./transforms"
 import type { BundleBackendOptions } from "./types"
 
@@ -234,6 +238,7 @@ export async function bundleBackend({
   )
 
   const startFile = path.join(medusaDist, "commands/start.js")
+  const checkFile = path.join(medusaDist, "commands/check-bundle.js")
   const migrateFiles = {
     "db:migrate": path.join(medusaDist, "commands/db/migrate.js"),
     "db:migrate:scripts": path.join(medusaDist, "commands/db/run-scripts.js"),
@@ -260,6 +265,7 @@ export async function bundleBackend({
       manifest: keyManifest(manifest, toKey),
       registry,
       startFile,
+      checkFile,
       migrateFiles,
       globalSetupFiles,
       // In key order: the collection pass loads modules concurrently, so the
@@ -346,6 +352,14 @@ export async function bundleBackend({
     )
   }
 
+  await writeFile(
+    path.join(outDir, PACKAGES_FILE_NAME),
+    JSON.stringify(
+      listCopiedPackages(path.join(outDir, "node_modules")).map(
+        (file) => "nm:" + file
+      )
+    )
+  )
   await writeFile(path.join(outDir, BUNDLE_FILE_NAME), LAUNCHER)
 
   logger.info(

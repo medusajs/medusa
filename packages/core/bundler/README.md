@@ -49,6 +49,7 @@ Bundles the compiled backend of a Medusa application into a single file for fast
 - Bundles the compiled backend (`.medusa/server`) with esbuild into `medusa-bundle.main.js`, plus a launcher, `medusa-bundle.js`, that `medusa start` and `medusa db:migrate*` hand over to.
 - Loads routes, middlewares, subscribers, workflows and re-export files lazily, so boot evaluates less code.
 - Copies what the bundle still loads from disk (native addons, files read at runtime) next to it, traced with `@vercel/nft`.
+- `node medusa-bundle.js check` loads everything the build deferred and reports what fails to load; `medusa build --bundle --check-bundle` runs it after bundling and fails the build when it fails.
 
 ## Installation
 

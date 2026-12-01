@@ -4,6 +4,7 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
+  readdirSync,
   readFileSync,
   readlinkSync,
   realpathSync,
@@ -188,4 +189,35 @@ export function vendorPackages(roots: Iterable<string>, outDir: string) {
     }
   }
   return [...copied.keys()]
+}
+
+/**
+ * The `package.json` of every package under a `node_modules` folder (including
+ * the ones nested in a package's own `node_modules`), relative to it, sorted.
+ */
+export function listCopiedPackages(nodeModules: string): string[] {
+  const found: string[] = []
+  const walk = (dir: string) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      // Links point into the same tree: their targets are listed themselves
+      if (!entry.isDirectory()) {
+        continue
+      }
+      const child = path.join(dir, entry.name)
+      if (existsSync(path.join(child, "package.json"))) {
+        found.push(path.relative(nodeModules, path.join(child, "package.json")))
+        // Inside a package, only its own node_modules hold more packages
+        const nested = path.join(child, "node_modules")
+        if (existsSync(nested)) {
+          walk(nested)
+        }
+      } else {
+        walk(child)
+      }
+    }
+  }
+  if (existsSync(nodeModules)) {
+    walk(nodeModules)
+  }
+  return found.sort()
 }

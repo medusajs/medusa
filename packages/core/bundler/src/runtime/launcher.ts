@@ -2,9 +2,10 @@ import { BUNDLE_MARKER, MAIN_FILE_NAME } from "../constants"
 
 /**
  * The bundle's entry point: parses the command and loads the bundle.
- * Commands: `start` (default) and the `db:migrate` commands, with their CLI
- * flags. `db:migrate` runs the other two in child processes, through this
- * launcher (see `__MEDUSA_BUNDLE_LAUNCHER__`).
+ * Commands: `start` (default), `check` (loads everything the build deferred)
+ * and the `db:migrate` commands, with their CLI flags. `db:migrate` runs the
+ * other two in child processes, through this launcher (see
+ * `__MEDUSA_BUNDLE_LAUNCHER__`).
  */
 export const LAUNCHER = `${BUNDLE_MARKER}
 "use strict";
@@ -12,6 +13,7 @@ export const LAUNCHER = `${BUNDLE_MARKER}
 var FLAGS = {
   start: { "-p": "port", "--port": "port", "-H": "host", "--host": "host", "--cluster": "cluster", "--workers": "workers", "--servers": "servers" },
   "db:migrate": { "--skip-scripts": "skipScripts", "--skip-links": "skipLinks", "--skip-search": "skipSearch", "--execute-all-links": "executeAllLinks", "--execute-safe-links": "executeSafeLinks", "--execute-all-search": "executeAllSearch", "--execute-safe-search": "executeSafeSearch", "--concurrency": "concurrency", "--all-or-nothing": "allOrNothing" },
+  check: {},
   "db:migrate:scripts": {},
   "db:migrate:search": { "--execute-all-search": "executeAllSearch", "--execute-safe-search": "executeSafeSearch" },
 };
