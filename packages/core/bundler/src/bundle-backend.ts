@@ -2,8 +2,10 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "fs"
 import { writeFile } from "fs/promises"
 import { createRequire } from "module"
 import path from "path"
+import { writeCodeCache } from "./code-cache"
 import {
   BUNDLE_FILE_NAME,
+  CODE_CACHE_FILE_NAME,
   PACKAGES_FILE_NAME,
   MAIN_FILE_NAME,
 } from "./constants"
@@ -361,6 +363,22 @@ export async function bundleBackend({
     )
   )
   await writeFile(path.join(outDir, BUNDLE_FILE_NAME), LAUNCHER)
+
+  // The bundle runs without it, only with more memory
+  try {
+    const bytes = writeCodeCache(
+      path.join(outDir, MAIN_FILE_NAME),
+      path.join(outDir, CODE_CACHE_FILE_NAME)
+    )
+    logger.info(
+      `Wrote the bundle's code cache (${(bytes / 1e6).toFixed(1)} MB)`
+    )
+  } catch (error) {
+    rmSync(path.join(outDir, CODE_CACHE_FILE_NAME), { force: true })
+    logger.warn(
+      `Could not write the bundle's code cache, so it will use more memory at boot: ${error.message}`
+    )
+  }
 
   logger.info(
     `Bundled backend into ${BUNDLE_FILE_NAME}: ${registry.size} modules (${(
