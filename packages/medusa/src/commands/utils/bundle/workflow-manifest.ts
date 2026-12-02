@@ -13,6 +13,8 @@ export type HookRegistration = { workflowId: string; file?: string }
  *     decided at runtime, and the loader unregisters disabled workflows
  *   - ones defining scheduled workflows, which schedule themselves when
  *     defined
+ *   - ones that threw while the collection pass loaded them: what they
+ *     registered before that isn't recorded, they register it all at boot
  */
 export function buildWorkflowManifest({
   workflowFiles,
@@ -20,6 +22,7 @@ export function buildWorkflowManifest({
   hookRegistrations,
   workflowDirs,
   hasFileConfig,
+  failedFiles = [],
 }: {
   /** Workflow id -> the file defining it */
   workflowFiles: Map<string, string>
@@ -28,14 +31,22 @@ export function buildWorkflowManifest({
   /** The folders workflows are loaded from */
   workflowDirs: string[]
   hasFileConfig: (file: string) => boolean
+  /** Files that threw while they were loaded */
+  failedFiles?: string[]
 }) {
   const workflows: Record<string, string> = {}
   const lazyWorkflowFiles = new Set<string>()
   const workflowHooks: Record<string, string[]> = {}
   const kept: Record<string, string> = {}
 
-  const eagerFiles = new Set<string>()
+  const eagerFiles = new Set<string>(failedFiles)
+  for (const file of failedFiles) {
+    kept[file] = "failed to load during the build"
+  }
   for (const [workflowId, file] of workflowFiles) {
+    if (eagerFiles.has(file)) {
+      continue
+    }
     if (hasFileConfig(file)) {
       kept[file] = "workflow: has a file config"
       eagerFiles.add(file)
@@ -60,7 +71,8 @@ export function buildWorkflowManifest({
     if (
       !file ||
       workflowFiles.get(workflowId) === file ||
-      hasFileConfig(file)
+      hasFileConfig(file) ||
+      failedFiles.includes(file)
     ) {
       continue
     }

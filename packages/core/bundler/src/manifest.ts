@@ -1,4 +1,5 @@
 import type { BuildManifest } from "@medusajs/framework/utils"
+import path from "path"
 import { packageNameOf } from "./packages"
 
 /**
@@ -52,4 +53,28 @@ export function describeManifest(manifest: BuildManifest) {
     isProject
   ).length
   return `Collected build manifest: ${routes} routes, ${workflows} workflows`
+}
+
+/**
+ * The build warning for resource files that threw while the collection pass
+ * loaded them, with paths relative to the build output.
+ */
+export function describeFailedLoads(
+  failed: Record<string, string>,
+  outDir: string
+): string {
+  const files = Object.keys(failed).sort()
+  const shown = files.slice(0, 20)
+  return [
+    `${files.length} ${
+      files.length === 1 ? "file" : "files"
+    } could not be loaded while building the bundle:`,
+    ...shown.map((file) => `- ${path.relative(outDir, file)}: ${failed[file]}`),
+    ...(files.length > shown.length
+      ? [`- and ${files.length - shown.length} more`]
+      : []),
+    `${
+      files.length === 1 ? "It loads" : "They load"
+    } when the app starts instead of on first use, as in a build without --bundle. A common cause is a file that reads an environment variable while it loads (e.g. to create a client outside of a function): make the variable available to the build, or read it inside the function that uses it.`,
+  ].join("\n")
 }

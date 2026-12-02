@@ -1,7 +1,7 @@
 import { mkdirSync, mkdtempSync, writeFileSync } from "fs"
 import os from "os"
 import path from "path"
-import { describeManifest } from "../manifest"
+import { describeFailedLoads, describeManifest } from "../manifest"
 
 describe("describeManifest", () => {
   const dir = mkdtempSync(path.join(os.tmpdir(), "bundler-manifest-"))
@@ -34,5 +34,57 @@ describe("describeManifest", () => {
     const line = describeManifest(manifest)
     expect(line).toBe("Collected build manifest: 2 routes, 1 workflows")
     expect(line).not.toContain("lazy")
+  })
+})
+
+describe("describeFailedLoads", () => {
+  const outDir = path.join(os.tmpdir(), "app", ".medusa", "server")
+
+  it("lists the files with what they threw, relative to the build output", () => {
+    const message = describeFailedLoads(
+      {
+        [path.join(outDir, "src/subscribers/order-placed.js")]:
+          "The Mixpanel Client needs a Mixpanel token: `init(token)`",
+        [path.join(outDir, "src/api/store/custom/route.js")]: "boom",
+      },
+      outDir
+    )
+
+    expect(message.split("\n")).toEqual([
+      "2 files could not be loaded while building the bundle:",
+      "- src/api/store/custom/route.js: boom",
+      "- src/subscribers/order-placed.js: The Mixpanel Client needs a Mixpanel token: `init(token)`",
+      expect.stringContaining(
+        "They load when the app starts instead of on first use, as in a build without --bundle."
+      ),
+    ])
+    expect(message).toContain("make the variable available to the build")
+  })
+
+  it("caps a long list", () => {
+    const failed = Object.fromEntries(
+      Array.from({ length: 25 }, (_, i) => [
+        path.join(outDir, `src/api/r${String(i).padStart(2, "0")}/route.js`),
+        "boom",
+      ])
+    )
+
+    const lines = describeFailedLoads(failed, outDir).split("\n")
+
+    expect(lines[0]).toBe(
+      "25 files could not be loaded while building the bundle:"
+    )
+    expect(lines).toHaveLength(23)
+    expect(lines[21]).toBe("- and 5 more")
+  })
+
+  it("speaks of one file as one", () => {
+    const message = describeFailedLoads(
+      { [path.join(outDir, "src/api/a/route.js")]: "boom" },
+      outDir
+    )
+
+    expect(message).toContain("1 file could not be loaded")
+    expect(message).toContain("It loads when the app starts")
   })
 })

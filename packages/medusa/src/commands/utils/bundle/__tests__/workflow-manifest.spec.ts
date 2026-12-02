@@ -7,11 +7,13 @@ function build({
   scheduled = [],
   hooks = [],
   configured = [],
+  failed = [],
 }: {
   workflowFiles?: Record<string, string>
   scheduled?: string[]
   hooks?: { workflowId: string; file: string }[]
   configured?: string[]
+  failed?: string[]
 }) {
   return buildWorkflowManifest({
     workflowFiles: new Map(Object.entries(workflowFiles)),
@@ -19,6 +21,7 @@ function build({
     hookRegistrations: hooks,
     workflowDirs: [dir],
     hasFileConfig: (file) => configured.includes(file),
+    failedFiles: failed,
   })
 }
 
@@ -101,5 +104,31 @@ describe("buildWorkflowManifest", () => {
 
     expect(manifest.workflows).toEqual({ a: "/app/src/lib/a.js" })
     expect(manifest.lazyWorkflowFiles).toEqual([])
+  })
+
+  it("keeps files that threw while loading at boot, with what they registered before", () => {
+    const manifest = build({
+      workflowFiles: {
+        a: `${dir}/a.js`,
+        // Defined before the file threw
+        b: `${dir}/throws.js`,
+      },
+      hooks: [
+        { workflowId: "a", file: `${dir}/throws.js` },
+        { workflowId: "a", file: `${dir}/hooks.js` },
+      ],
+      failed: [`${dir}/throws.js`, `${dir}/throws-early.js`],
+    })
+
+    expect(manifest.workflows).toEqual({ a: `${dir}/a.js` })
+    expect(manifest.workflowHooks).toEqual({ a: [`${dir}/hooks.js`] })
+    expect(manifest.lazyWorkflowFiles.sort()).toEqual([
+      `${dir}/a.js`,
+      `${dir}/hooks.js`,
+    ])
+    expect(manifest.kept).toEqual({
+      [`${dir}/throws.js`]: "failed to load during the build",
+      [`${dir}/throws-early.js`]: "failed to load during the build",
+    })
   })
 })

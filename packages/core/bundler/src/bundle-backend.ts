@@ -10,7 +10,7 @@ import {
   MAIN_FILE_NAME,
 } from "./constants"
 import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
-import { describeManifest, keyManifest } from "./manifest"
+import { describeFailedLoads, describeManifest, keyManifest } from "./manifest"
 import {
   findNodeModulesRoot,
   findPackageRoot,
@@ -59,6 +59,7 @@ export async function bundleBackend({
   const {
     manifest,
     kept,
+    failed,
     moduleDirs,
     pluginDirs,
     resolutions,
@@ -68,6 +69,9 @@ export async function bundleBackend({
   } = await collect()
   logger.info(describeManifest(manifest))
   logger.debug(`Kept eager: ${JSON.stringify(kept)}`)
+  if (failed && Object.keys(failed).length) {
+    logger.warn(describeFailedLoads(failed, outDir))
+  }
 
   const nodeModulesRoot = findNodeModulesRoot(directory)
   const toKey = createPathKeys({ appRoot: outDir, nodeModulesRoot })

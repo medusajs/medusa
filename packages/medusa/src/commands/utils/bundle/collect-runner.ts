@@ -178,6 +178,19 @@ async function main() {
   ]
   const workflowDirs = plugins.map((p) => join(p.resolve, "workflows"))
 
+  // A file that throws while loading (typically one reading a variable that
+  // is only set at run time, e.g. to create a client) doesn't stop the
+  // build: it is left out of the manifest, so it loads at boot as it would
+  // unbundled, with the run-time environment.
+  const failed: Record<string, string> = {}
+  const importResource = async (file: string) => {
+    try {
+      await dynamicImport(file)
+    } catch (error) {
+      failed[file] = describeLoadError(error)
+    }
+  }
+
   for (const dir of apiDirs) {
     for (const file of await listFiles(dir)) {
       const { name } = parse(file)
@@ -186,7 +199,7 @@ async function main() {
         name === "route" && !segments.some((segment) => segment.startsWith("_"))
       const isMiddlewares = name === "middlewares" && path.dirname(file) === dir
       if (isRoute || isMiddlewares) {
-        await dynamicImport(file)
+        await importResource(file)
       }
     }
   }
@@ -195,7 +208,7 @@ async function main() {
       if (!dir.endsWith("workflows") && parse(file).name === "index") {
         continue
       }
-      await dynamicImport(file)
+      await importResource(file)
     }
   }
 
@@ -270,6 +283,7 @@ async function main() {
     workflowFiles,
     scheduledWorkflows,
     hookRegistrations: (global as any)[HOOK_REGISTRATIONS_KEY],
+    failedFiles: Object.keys(failed),
     workflowDirs,
     hasFileConfig: (file) => !!getDefinedFileConfig(file),
   })
@@ -382,6 +396,7 @@ async function main() {
     JSON.stringify({
       manifest,
       kept,
+      failed,
       moduleDirs,
       pluginDirs: plugins.map((plugin) => plugin.resolve),
       resolutions: diskLookups.resolutions,
@@ -399,6 +414,13 @@ main().then(
     process.exit(1)
   }
 )
+
+/** The first line of what a file threw while loading */
+function describeLoadError(error: unknown): string {
+  const message =
+    error instanceof Error ? error.message : String(error ?? "unknown error")
+  return message.split("\n")[0].slice(0, 300)
+}
 
 /**
  * Every `resolve` the configuration names (modules, their providers,

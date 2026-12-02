@@ -7,6 +7,12 @@ import type { BuildManifest } from "@medusajs/framework/utils"
 export type Collected = {
   manifest: BuildManifest
   kept: Record<string, string>
+  /**
+   * Resource files (routes, middlewares, subscribers, workflows) that threw
+   * while the collection pass loaded them, with the error's first line. They
+   * are left out of the manifest, so they load at boot.
+   */
+  failed?: Record<string, string>
   moduleDirs: string[]
   /** Every `resolve` named in the app's configuration */
   configured: string[]
