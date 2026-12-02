@@ -5,6 +5,7 @@ export type DeferredLoadKind =
   | "workflow"
   | "workflow-hook"
   | "module"
+  | "file"
 
 export type DeferredLoadTarget = {
   kind: DeferredLoadKind
@@ -18,6 +19,7 @@ export type DeferredLoadTarget = {
 
 type DeferredLoadLogger = {
   error: (message: string, error?: Error) => void
+  warn?: (message: string) => void
 }
 
 const DEFERRED_LOAD_ERROR_MARKER = "__medusaDeferredLoadError"
@@ -31,6 +33,17 @@ const failureCounts = new Map<string, number>()
  */
 export function setDeferredLoadLogger(logger: DeferredLoadLogger) {
   deferredLoadLogger = logger
+}
+
+/**
+ * Logs a warning about the deferred loading to the same logger as failures.
+ */
+export function warnDeferredLoad(message: string) {
+  if (deferredLoadLogger.warn) {
+    deferredLoadLogger.warn(message)
+  } else {
+    console.warn(message)
+  }
 }
 
 /**
