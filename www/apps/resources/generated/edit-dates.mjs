@@ -214,7 +214,7 @@ export const generatedEditDates = {
   "app/commerce-modules/stock-location/links-to-other-modules/page.mdx": "2025-04-17T16:02:51.467Z",
   "app/commerce-modules/store/links-to-other-modules/page.mdx": "2025-12-16T06:36:58.256Z",
   "app/examples/page.mdx": "2026-07-28T05:43:12.326Z",
-  "app/medusa-cli/commands/build/page.mdx": "2026-12-01T17:41:14.074Z",
+  "app/medusa-cli/commands/build/page.mdx": "2026-12-02T13:05:49.939Z",
   "app/js-sdk/page.mdx": "2026-10-08T08:38:15.819Z",
   "app/integrations/guides/sanity/page.mdx": "2026-07-28T05:43:12.317Z",
   "app/integrations/guides/resend/page.mdx": "2025-10-21T11:08:19.352Z",

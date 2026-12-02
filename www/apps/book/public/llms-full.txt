@@ -64377,7 +64377,10 @@ In addition to the usual build output, a bundled build adds the following to the
 
 - `medusa-bundle.js`: The bundle's launcher, which runs the bundled backend.
 - `medusa-bundle.main.js`: The bundled backend code.
+- `medusa-bundle.main.cache`: The V8 code cache of the bundled backend code. The launcher uses it to skip parsing `medusa-bundle.main.js` when the application starts, which reduces the memory that the application uses. If the build can't create the code cache, it logs a warning and the bundle still runs without it.
 - `node_modules`: A small directory with the files that the bundle loads from disk, such as packages that can't be bundled.
+
+The code cache only applies when you run the bundle with the same Node.js version and CPU architecture as the build, and without different V8 flags. Otherwise, the bundle ignores the cache and parses the backend code as usual, which uses more memory when the application starts. So, build the application in the same environment that runs it.
 
 When `medusa-bundle.js` exists in the build output, the [start](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/medusa-cli/commands/start) command runs the application from the bundle. The `db:migrate`, `db:migrate:scripts`, and `db:migrate:search` commands also run from the bundle. You can also run the launcher directly with Node.js, passing the command and its options:
 
@@ -65011,7 +65014,10 @@ In addition to the usual build output, a bundled build adds the following to the
 
 - `medusa-bundle.js`: The bundle's launcher, which runs the bundled backend.
 - `medusa-bundle.main.js`: The bundled backend code.
+- `medusa-bundle.main.cache`: The V8 code cache of the bundled backend code. The launcher uses it to skip parsing `medusa-bundle.main.js` when the application starts, which reduces the memory that the application uses. If the build can't create the code cache, it logs a warning and the bundle still runs without it.
 - `node_modules`: A small directory with the files that the bundle loads from disk, such as packages that can't be bundled.
+
+The code cache only applies when you run the bundle with the same Node.js version and CPU architecture as the build, and without different V8 flags. Otherwise, the bundle ignores the cache and parses the backend code as usual, which uses more memory when the application starts. So, build the application in the same environment that runs it.
 
 When `medusa-bundle.js` exists in the build output, the [start](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/medusa-cli/commands/start) command runs the application from the bundle. The `db:migrate`, `db:migrate:scripts`, and `db:migrate:search` commands also run from the bundle. You can also run the launcher directly with Node.js, passing the command and its options:
 
