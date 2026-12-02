@@ -9,6 +9,7 @@ import {
   PACKAGES_FILE_NAME,
   MAIN_FILE_NAME,
 } from "./constants"
+import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
 import { describeManifest, keyManifest } from "./manifest"
 import {
   findNodeModulesRoot,
@@ -190,6 +191,12 @@ export async function bundleBackend({
       .map((dir) => findPackageRoot(path.join(dir, "x")) ?? dir)
   )
   packageRoots.forEach(snapshotTree)
+
+  // The app runs the same way unbundled, so this doesn't stop the build
+  const duplicates = findDuplicatePackages(registry.values())
+  if (duplicates.length) {
+    logger.warn(describeDuplicatePackages(duplicates, directory))
+  }
 
   // Small files read at runtime, plus the package.json of every bundled
   // package (read for versions, e.g. by instrumentation)
