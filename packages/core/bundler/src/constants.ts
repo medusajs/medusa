@@ -17,3 +17,20 @@ export const PACKAGES_FILE_NAME = "medusa-bundle.packages.json"
  * prefix plus the file's key; the entry maps them to where they're deployed.
  */
 export const EXTERNAL_PREFIX = "medusa-key:"
+
+/**
+ * V8's code cache for the main file, made by the build. The launcher loads
+ * the main file with it, which skips parsing the whole file at boot.
+ */
+export const CODE_CACHE_FILE_NAME = "medusa-bundle.main.cache"
+/**
+ * The parameters the main file's code is compiled with: those of Node's
+ * CommonJS wrapper. The code cache is only valid for the same list.
+ */
+export const MAIN_PARAMETERS = [
+  "exports",
+  "require",
+  "module",
+  "__filename",
+  "__dirname",
+]

@@ -29,10 +29,11 @@ await bundleBackend({
 
 `src/` by job:
 
-- `bundle-backend.ts`: `bundleBackend`, the orchestration. Collects, selects the files, snapshots what boot reads from disk, writes the entry, runs esbuild, traces what is still loaded from disk, writes the launcher.
+- `bundle-backend.ts`: `bundleBackend`, the orchestration. Collects, selects the files, snapshots what boot reads from disk, writes the entry, runs esbuild, traces what is still loaded from disk, writes the launcher and the code cache.
 - `selection.ts`: what goes into the bundle (`createRegistrable`, `scanDirectory`, `findUnusedModuleEntries`, `packagesResolvedByName`, `addPackageExportResolutions`), `BUILD_TOOLING` (never bundled or traced) and the stubs for build-only commands (`createBuildOnlyCommandMatcher`).
 - `transforms.ts`: `createTransforms`, the esbuild plugins: external handling, lazy re-export files, lazy top-level requires (`usedOnlyThroughMembers`), and keeping each file's identity (`__filename`, `defineFileConfig`).
 - `trace.ts`: `copyTracedFiles` (`@vercel/nft`, copied next to the bundle in the same `node_modules` layout) and `vendorPackages` (packages with native addons).
+- `code-cache.ts`: `writeCodeCache`, V8's code cache for the main file (`medusa-bundle.main.cache`), made in a child process without running the file. The launcher compiles the main file with it (`vm.compileFunction`) and runs it as a CommonJS module, like `require` would.
 - `packages.ts`: package lookups (`findPackageRoot`, `readPackageName`, `packageNameOf`, `packageDistOf`, `nearestPackageDir`, `findNodeModulesRoot`, `resolveFrom`) and `isEmbeddable`, the filter for which build-time file reads are embedded in the bundle.
 - `paths.ts`: the `app:` and `nm:` keys that make paths relocatable, and their run-time counterpart.
 - `manifest.ts`: rewrites the manifest's paths to keys, and `describeManifest`, the build log line (counts the project's own routes and workflows, not `@medusajs/*` ones).
@@ -60,4 +61,5 @@ yarn test
 - A plugin's `.medusa/server/src` folder is bundled whole (`pluginDirs`), like the app and first-party packages: its loaders scan folders at run time (jobs, migration scripts) that the collection pass doesn't import.
 - Add new build-only tooling (anything only `medusa build` or `medusa develop` loads) to `BUILD_TOOLING`, or it is bundled and traced into every app. Only list packages nothing needs at run time: `@swc/helpers` is required by code swc compiled, so the `@swc` scope is not excluded as a whole.
 - Files the collection pass saw read outside the app are embedded in the bundle (served by the virtual fs) only when they are inside a `node_modules` directory or a bundled package's root (`isEmbeddable`). A file a configuration reads while loading (a certificate or secret) is never embedded.
+- The code cache exists for memory: parsing the whole main file at boot takes several times its size (about 180 MB for a 24 MB bundle), which the process then holds on to. V8 silently ignores a cache made by another Node version, on another architecture or with other V8 flags (`--expose-gc`, `--stack-trace-limit`, `--no-opt`, `--jitless`; heap size flags and `--inspect` are fine) and parses the file as before, so a missing or rejected cache only costs memory. The cache must be compiled with the same parameter list the launcher uses (`MAIN_PARAMETERS`). A build that can't write it warns and goes on.
 - `esbuild` is loaded lazily inside `bundleBackend` so importing this package costs nothing when no bundle is built.
