@@ -13,8 +13,6 @@ import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
 import {
   describeManifest,
   describeUnreadable,
-  describeVerification,
-  describeVerificationProblems,
   keyManifest,
   listUnreadable,
 } from "./manifest"
@@ -73,7 +71,6 @@ export async function bundleBackend({
     loaded,
     configured,
     unreadable,
-    verification,
   } = await collect()
   logger.info(describeManifest(manifest))
   const unreadableMessage = describeUnreadable(unreadable)
@@ -82,14 +79,6 @@ export async function bundleBackend({
     logger.debug(
       `Files that could not be described:\n${listUnreadable(unreadable).join("\n")}`
     )
-  }
-  const verificationMessage = describeVerification(verification)
-  if (verificationMessage) {
-    logger.info(verificationMessage)
-  }
-  const verificationProblems = describeVerificationProblems(verification)
-  if (verificationProblems) {
-    logger.warn(verificationProblems)
   }
   logger.debug(`Kept eager: ${JSON.stringify(kept)}`)
 

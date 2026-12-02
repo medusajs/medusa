@@ -3,9 +3,7 @@
  * from the compiled application (`node collect-runner.js <output.json>` with
  * the build output as cwd), without a database: modules load schema-only, as
  * for type generation, and resource files (routes, subscribers, workflows,
- * hooks) are read from their source, not loaded. With
- * `MEDUSA_BUNDLE_VERIFY_MANIFEST=true` they are also loaded, to compare what
- * reading found with what loading finds.
+ * hooks) are read from their source, not loaded.
  */
 // Must load first: records lookups made while the framework itself loads
 import "./record-disk-lookups"
@@ -29,14 +27,11 @@ import {
   HOOK_REGISTRATIONS_KEY,
   mergePluginModules,
   Modules,
-  resolveExports,
-  setModuleLoader,
 } from "@medusajs/framework/utils"
 import { writeFileSync } from "fs"
 import { createRequire } from "module"
 import path, { join } from "path"
 import { initializeContainer } from "../../../loaders"
-import { collectByLoading } from "./collect-by-loading"
 import { environmentValues, findEnvironmentValue } from "./environment-values"
 import { isPlainData } from "./plain-data"
 import { toManifestJoinerConfig } from "./manifest-joiner-config"
@@ -45,7 +40,6 @@ import {
   loadTypeScript,
   readResources,
 } from "./resource-reader"
-import { compareDiscoveries, ManifestVerification } from "./verify-manifest"
 import { buildWorkflowManifest } from "./workflow-manifest"
 
 /**
@@ -80,22 +74,6 @@ async function main() {
     reads: Set<string>
   }
 
-  // Verifying the manifest also loads the resource files, as collection did
-  // before they were read: record every file the framework imports, with its
-  // exports
-  const verify = process.env.MEDUSA_BUNDLE_VERIFY_MANIFEST === "true"
-  const imported = new Map<string, Record<string, any>>()
-  if (verify) {
-    setModuleLoader({
-      canLoad: (file) => path.isAbsolute(file),
-      import: async (file) => {
-        const fileExports = resolveExports(require(file))
-        imported.set(file, fileExports)
-        return fileExports
-      },
-    })
-  }
-
   // Scheduled workflows register their schedule when defined: nothing is
   // scheduled during collection, which only records them
   WorkflowScheduler.setStorage({
@@ -104,7 +82,8 @@ async function main() {
     removeAll: async () => {},
   } as any)
 
-  // Record which file defines each workflow, and which registers each hook
+  // Record which file defines each workflow, and which registers each hook,
+  // for the ones registered while the modules load
   const workflowFiles = new Map<string, string>()
   const scheduledWorkflows = new Set<string>()
   const originalRegister = WorkflowManager.register
@@ -357,28 +336,6 @@ async function main() {
     reads: [...diskLookups.reads],
     loaded: [...loaded],
     configured: configuredResolves(configModule),
-    verification: undefined as VerificationOutput | undefined,
-  }
-
-  if (verify) {
-    // Load the files too, as collection did before reading them, and compare.
-    // The manifest written is always the one from reading.
-    const { discovered, errors } = await collectByLoading({
-      imported,
-      apiDirs,
-      subscriberDirs,
-      workflowDirs,
-      workflowFiles,
-      scheduledWorkflows,
-    })
-    output.verification = {
-      ...compareDiscoveries({
-        reading: manifest,
-        loading: discovered,
-        explained: kept,
-      }),
-      failedToLoad: errors,
-    }
   }
 
   writeFileSync(outputFile, JSON.stringify(output))
@@ -414,11 +371,6 @@ function configuredResolves(config: unknown): string[] {
   }
   walk(config)
   return [...found]
-}
-
-type VerificationOutput = ManifestVerification & {
-  /** Files that threw when loaded, with the first line of the message */
-  failedToLoad: string[]
 }
 
 /**

@@ -13,7 +13,7 @@ import {
 
 export { loadTypeScript } from "./source-reader"
 
-export const HTTP_METHODS = [
+const HTTP_METHODS = [
   "GET",
   "POST",
   "PUT",

@@ -12,22 +12,6 @@ export type Collected = {
    * They load at boot (also listed in `kept`).
    */
   unreadable?: Record<string, string>
-  /**
-   * Set when the collection pass also loaded the resource files and compared
-   * what that finds with what reading found (`MEDUSA_BUNDLE_VERIFY_MANIFEST`).
-   */
-  verification?: {
-    /** Both recorded it and the values differ */
-    different: string[]
-    /** Found by loading, not by reading, and no unreadable file explains it */
-    onlyByLoading: string[]
-    /** Found by reading, not by loading */
-    onlyByReading: string[]
-    /** Found only by loading and explained by an unreadable file */
-    expected: number
-    /** Files that threw when loaded for the comparison */
-    failedToLoad?: string[]
-  }
   moduleDirs: string[]
   /** Every `resolve` named in the app's configuration */
   configured: string[]
