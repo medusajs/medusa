@@ -18,6 +18,7 @@ describe("defineConfig", function () {
     "MEDUSA_CLOUD_EMAILS_ENDPOINT",
     "MEDUSA_CLOUD_PAYMENTS_ENDPOINT",
     "MEDUSA_CLOUD_SEARCH_ENDPOINT",
+    "MEDUSA_CLOUD_SEARCH_SEED_ON_START",
     "MEDUSA_CLOUD_AUDIT_ENDPOINT",
     "MEDUSA_CLOUD_OAUTH_AUTHORIZE_ENDPOINT",
     "MEDUSA_CLOUD_OAUTH_TOKEN_ENDPOINT",
@@ -3175,6 +3176,7 @@ describe("defineConfig", function () {
             ],
             "paymentsEndpoint": "test-payments-endpoint",
             "searchEndpoint": undefined,
+            "searchSeedOnStart": undefined,
             "webhookSecret": "test-webhook-secret",
           },
           "databaseUrl": "postgres://localhost/medusa-starter-default",
@@ -3493,6 +3495,7 @@ describe("defineConfig", function () {
             "paymentAccounts": undefined,
             "paymentsEndpoint": "overriden-payments-endpoint",
             "searchEndpoint": undefined,
+            "searchSeedOnStart": undefined,
             "webhookSecret": "overriden-webhook-secret",
           },
           "databaseUrl": "postgres://localhost/medusa-starter-default",
@@ -3566,6 +3569,26 @@ describe("defineConfig", function () {
     })
     expect(config.projectConfig.cloud?.searchEndpoint).toBe(
       "https://search.medusa.cloud"
+    )
+  })
+
+  it("should turn off seeding on start when MEDUSA_CLOUD_SEARCH_SEED_ON_START is false", function () {
+    const originalEnv = { ...process.env }
+
+    process.env.EXECUTION_CONTEXT = "medusa-cloud"
+    process.env.MEDUSA_CLOUD_ENVIRONMENT_HANDLE = "test-environment"
+    process.env.MEDUSA_CLOUD_API_KEY = "test-api-key"
+    process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT = "https://search.medusa.cloud"
+    process.env.MEDUSA_CLOUD_SEARCH_SEED_ON_START = "false"
+
+    const config = defineConfig()
+
+    process.env = { ...originalEnv }
+
+    expect(config.modules!["search"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({ seed_on_start: false }),
+      })
     )
   })
 
