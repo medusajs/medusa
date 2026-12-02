@@ -1,4 +1,4 @@
-import { deferredLoadSync } from "./deferred-load"
+import { deferredLoadSync, warnDeferredLoad } from "./deferred-load"
 
 /**
  * Facts about the application collected at build time, so they don't have to
@@ -91,7 +91,35 @@ export interface BuildManifest {
 
 const BUILD_MANIFEST_KEY = "__MEDUSA_BUILD_MANIFEST__"
 
+const STATE_KEY = "__MEDUSA_BUILD_MANIFEST_STATE__"
+
+type ManifestState = {
+  /**
+   * Set before the deferred files load, so re-entrant lookups don't start a
+   * second pass.
+   */
+  deferredFilesLoaded: boolean
+  loadingWorkflows: Set<string>
+}
+
+/**
+ * Kept on `globalThis`: a project can end up with two copies of this package
+ * in one process, and module-level state would then be split.
+ */
+function getState(): ManifestState {
+  const g = globalThis as any
+  return (g[STATE_KEY] ??= {
+    deferredFilesLoaded: false,
+    loadingWorkflows: new Set<string>(),
+  })
+}
+
+/**
+ * Installs the manifest. Installing one starts over: the deferred files count
+ * as not loaded yet.
+ */
 export function setBuildManifest(manifest: BuildManifest | undefined) {
+  getState().deferredFilesLoaded = false
   ;(globalThis as any)[BUILD_MANIFEST_KEY] = manifest
 }
 
@@ -99,13 +127,12 @@ export function getBuildManifest(): BuildManifest | undefined {
   return (globalThis as any)[BUILD_MANIFEST_KEY]
 }
 
-const loadingWorkflows = new Set<string>()
-
 /**
  * Loads the file defining a workflow that hasn't been registered yet. Returns
  * whether a file was loaded. Synchronous, so registry lookups can use it.
  */
 export function loadWorkflowFromManifest(workflowId: string): boolean {
+  const loadingWorkflows = getState().loadingWorkflows
   const file = getBuildManifest()?.workflows?.[workflowId]
   // While the file evaluates it registers the workflow itself, which looks
   // the id up again: don't recurse.
@@ -120,6 +147,52 @@ export function loadWorkflowFromManifest(workflowId: string): boolean {
     )
   } finally {
     loadingWorkflows.delete(workflowId)
+  }
+  return true
+}
+
+/**
+ * Safety net for a workflow id that is looked up to be used (run or resolved
+ * by an engine) and is neither registered nor loadable through
+ * {@link loadWorkflowFromManifest}: the manifest can't tie every workflow to
+ * its id (e.g. a helper that builds the id at runtime), so this loads every
+ * file the manifest still defers, once per process, in this order: routes,
+ * subscribers, lazy workflow files, workflow hook files, workflow files.
+ * A file that fails to load is logged and skipped.
+ *
+ * Returns whether it loaded files: false when there is no manifest or it
+ * already ran. Never call it for a lookup made while defining a workflow.
+ */
+export function loadDeferredFilesOnce(workflowId?: string): boolean {
+  const manifest = getBuildManifest()
+  const state = getState()
+  if (!manifest || state.deferredFilesLoaded) {
+    return false
+  }
+  state.deferredFilesLoaded = true
+
+  const files = new Set<string>([
+    ...Object.keys(manifest.routes ?? {}),
+    ...Object.keys(manifest.subscribers ?? {}),
+    ...(manifest.lazyWorkflowFiles ?? []),
+    ...Object.values(manifest.workflowHooks ?? {}).flat(),
+    ...Object.values(manifest.workflows ?? {}),
+  ])
+
+  warnDeferredLoad(
+    `Workflow "${workflowId ?? "unknown"}" was not found and is not in the ` +
+      `build manifest, so the ${files.size} deferred files were loaded to ` +
+      `look for it.`
+  )
+
+  for (const file of files) {
+    try {
+      deferredLoadSync({ kind: "file", target: file, file }, () =>
+        require(file)
+      )
+    } catch {
+      // Already logged by deferredLoadSync, keep loading the others
+    }
   }
   return true
 }

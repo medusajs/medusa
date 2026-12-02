@@ -1,5 +1,6 @@
 import type { BuildManifest } from "@medusajs/framework/utils"
 import { packageNameOf } from "./packages"
+import type { Collected } from "./types"
 
 /**
  * Rewrites every file path in the manifest to its relocatable key.
@@ -52,4 +53,25 @@ export function describeManifest(manifest: BuildManifest) {
     isProject
   ).length
   return `Collected build manifest: ${routes} routes, ${workflows} workflows`
+}
+
+/**
+ * The log line for files that couldn't be described from their source (they
+ * load at boot). Nothing when every file could be.
+ */
+export function describeUnreadable(unreadable?: Collected["unreadable"]) {
+  const count = Object.keys(unreadable ?? {}).length
+  if (!count) {
+    return undefined
+  }
+  return `${count} ${
+    count === 1 ? "file" : "files"
+  } could not be described from their source and load at boot (the list is logged at debug level)`
+}
+
+/** The unreadable files with why, one per line, for the debug log */
+export function listUnreadable(unreadable?: Collected["unreadable"]) {
+  return Object.entries(unreadable ?? {}).map(
+    ([file, reason]) => `${file}: ${reason}`
+  )
 }
