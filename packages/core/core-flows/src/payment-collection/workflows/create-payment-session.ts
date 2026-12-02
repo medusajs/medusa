@@ -94,6 +94,7 @@ export const createPaymentSessionsWorkflow = createWorkflow(
       ],
       variables: { id: input.payment_collection_id },
       list: false,
+      throw_if_key_not_found: true,
     }).config({ name: "get-payment-collection" })
 
     validatePaymentProviderInRegionStep({
