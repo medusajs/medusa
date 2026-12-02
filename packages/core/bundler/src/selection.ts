@@ -12,9 +12,12 @@ import { BUNDLE_FILE_NAME, MAIN_FILE_NAME } from "./constants"
 // the linter the build runs). The commands that require them stay in the
 // bundle, since they are reachable from the package entry, but never run from
 // one. Of the `@swc` scope only the compiler is tooling: `@swc/helpers` is
-// what the code it compiles requires at run time.
+// what the code it compiles requires at run time. `ts-node` and
+// `tsconfig-paths` are the loaders the CLI registers to run an application
+// that isn't bundled: the collection pass registers them too, so they show
+// up among the files it loaded.
 export const BUILD_TOOLING =
-  /^(vite|rollup|esbuild|ts-node|typescript|tailwindcss|postcss|autoprefixer|lightningcss|eslint|jiti|@medusajs\/admin-vite-plugin|@medusajs\/eslint-plugin|@medusajs\/bundler|@vercel\/nft)(\/|$)|^(@vitejs|@rollup|@esbuild|@tailwindcss|@eslint|@eslint-community|@typescript-eslint)\/|^@swc\/(core|cli|jest|wasm)(-[^/]+)?(\/|$)/
+  /^(vite|rollup|esbuild|ts-node|tsconfig-paths|typescript|tailwindcss|postcss|autoprefixer|lightningcss|eslint|jiti|@medusajs\/admin-vite-plugin|@medusajs\/eslint-plugin|@medusajs\/bundler|@vercel\/nft)(\/|$)|^(@vitejs|@rollup|@esbuild|@tailwindcss|@eslint|@eslint-community|@typescript-eslint)\/|^@swc\/(core|cli|jest|wasm)(-[^/]+)?(\/|$)/
 
 /**
  * Commands that build or scaffold a project. They are reachable from the
