@@ -40,7 +40,11 @@ import { collectByLoading } from "./collect-by-loading"
 import { environmentValues, findEnvironmentValue } from "./environment-values"
 import { isPlainData } from "./plain-data"
 import { toManifestJoinerConfig } from "./manifest-joiner-config"
-import { loadTypeScript, ReadResources, readResources } from "./resource-reader"
+import {
+  emptyResources,
+  loadTypeScript,
+  readResources,
+} from "./resource-reader"
 import { compareDiscoveries, ManifestVerification } from "./verify-manifest"
 import { buildWorkflowManifest } from "./workflow-manifest"
 
@@ -161,8 +165,9 @@ async function main() {
 
   // Workflows and hooks are defined by Medusa's own workflows and by plugins
   // and the app
+  const coreFlows = coreFlowsEntry(medusaDist)
   const workflowScanDirs = [
-    ...coreFlowsDirs(medusaDist),
+    ...coreFlows.map((entry) => path.dirname(entry)),
     ...plugins.map((plugin) => plugin.resolve),
   ]
 
@@ -181,17 +186,9 @@ async function main() {
       'The application\'s routes, subscribers and workflows could not be read, so they all load when the app starts: no TypeScript compiler API was found. Install "typescript" below version 7, or "@typescript/typescript6" next to TypeScript 7.'
     )
   }
-  const read: ReadResources = ts
+  const read = ts
     ? readResources({ ts, apiDirs, subscriberDirs, workflowScanDirs })
-    : {
-        routes: {},
-        subscribers: {},
-        workflowFiles: new Map(),
-        scheduledWorkflows: new Set(),
-        hookRegistrations: [],
-        fileConfigured: new Set(),
-        unreadable: {},
-      }
+    : emptyResources()
 
   const manifest: BuildManifest = {
     routes: read.routes,
@@ -340,7 +337,7 @@ async function main() {
   const loaded = new Set(Object.keys(require.cache))
   for (const file of [
     // Medusa's own workflows, also when nothing in them could be read
-    ...coreFlowsEntries(medusaDist),
+    ...coreFlows,
     ...Object.keys(manifest.routes ?? {}),
     ...Object.keys(manifest.subscribers ?? {}),
     ...Object.values(manifest.workflows ?? {}),
@@ -425,14 +422,11 @@ type VerificationOutput = ManifestVerification & {
 }
 
 /**
- * The folder of `@medusajs/core-flows`' compiled files, where Medusa's own
- * workflows and the hooks it registers are defined.
+ * The entry file of `@medusajs/core-flows`, in a list that is empty when it
+ * isn't installed. Medusa's own workflows, and the hooks it registers, are
+ * defined in its folder.
  */
-function coreFlowsDirs(medusaDist: string): string[] {
-  return coreFlowsEntries(medusaDist).map((entry) => path.dirname(entry))
-}
-
-function coreFlowsEntries(medusaDist: string): string[] {
+function coreFlowsEntry(medusaDist: string): string[] {
   try {
     return [
       createRequire(path.join(medusaDist, "index.js")).resolve(

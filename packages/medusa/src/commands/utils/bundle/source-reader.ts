@@ -46,7 +46,6 @@ export type Kind = "function" | "other" | "unknown"
  */
 export type Described = {
   file: string
-  text: string
   source?: TypeScript.SourceFile
   /** Why the file can't be described (set when nothing in it can be trusted) */
   failed?: string
@@ -57,13 +56,10 @@ export type Described = {
   exported: Map<string, Node | undefined>
   /** Top-level names -> declaration or initializer */
   locals: Map<string, Node>
-  /** Names destructured from a `require` -> the module and export they are */
-  imports: Map<string, { spec: string; prop: string }>
-  /** Specifiers of `__exportStar(require("x"), exports)` re-exports */
-  stars: string[]
-  /** A re-export whose module can't be told */
-  unknownStars: boolean
-  calls?: TypeScript.CallExpression[]
+  /** Destructured names -> what they are destructured from, and the property */
+  imports: Map<string, { source: Node; prop: string }>
+  /** What `__exportStar(<module>, exports)` calls re-export */
+  stars: Node[]
 }
 
 const MAX_DEPTH = 10
@@ -101,12 +97,10 @@ export class SourceReader {
 
     const info: Described = {
       file,
-      text: "",
       exported: new Map(),
       locals: new Map(),
       imports: new Map(),
       stars: [],
-      unknownStars: false,
     }
     this.described.set(file, info)
 
@@ -115,7 +109,6 @@ export class SourceReader {
       info.failed = "can't be read"
       return info
     }
-    info.text = content
 
     try {
       const source = this.ts.createSourceFile(
@@ -137,21 +130,19 @@ export class SourceReader {
     return info
   }
 
+  /** Every call in the file, at any depth */
   callsOf(info: Described): TypeScript.CallExpression[] {
-    if (!info.calls) {
-      const calls: TypeScript.CallExpression[] = []
-      const visit = (node: Node) => {
-        if (this.ts.isCallExpression(node)) {
-          calls.push(node)
-        }
-        this.ts.forEachChild(node, visit)
+    const calls: TypeScript.CallExpression[] = []
+    const visit = (node: Node) => {
+      if (this.ts.isCallExpression(node)) {
+        calls.push(node)
       }
-      if (info.source) {
-        visit(info.source)
-      }
-      info.calls = calls
+      this.ts.forEachChild(node, visit)
     }
-    return info.calls
+    if (info.source) {
+      visit(info.source)
+    }
+    return calls
   }
 
   /**
@@ -218,16 +209,18 @@ export class SourceReader {
     if (info.exported.has(name)) {
       return this.resolve(info.exported.get(name), info, depth + 1)
     }
+    // A star re-export never carries `default`
     if (name === "default") {
-      return info.unknownStars ? undefined : MISSING
+      return MISSING
     }
 
-    let complete = !info.unknownStars
-    for (const spec of info.stars) {
-      const starFile = this.resolveSpec(spec, file)
-      const found = starFile
-        ? this.lookupExport(starFile, name, depth + 1, visited)
-        : undefined
+    let complete = true
+    for (const star of info.stars) {
+      const target = this.resolve(star, info, depth + 1)
+      const found =
+        target && "module" in target
+          ? this.lookupExport(target.module, name, depth + 1, visited)
+          : undefined
       if (found === undefined) {
         complete = false
       } else if (found !== MISSING) {
@@ -256,11 +249,9 @@ export class SourceReader {
     if (ts.isIdentifier(node)) {
       const imported = info.imports.get(node.text)
       if (imported) {
-        const file = this.resolveSpec(imported.spec, info.file)
-        const found = file
-          ? this.lookupExport(file, imported.prop, depth + 1)
-          : undefined
-        return found === MISSING ? undefined : found
+        // `const { a: b } = x` makes `b` what `x.a` is
+        const base = this.resolve(imported.source, info, depth + 1)
+        return this.property(base, imported.prop, depth)
       }
       if (info.locals.has(node.text)) {
         return this.resolve(info.locals.get(node.text), info, depth + 1)
@@ -287,18 +278,31 @@ export class SourceReader {
           : { node, info }
       }
       const base = this.resolve(member.object, info, depth + 1)
-      if (base && "module" in base) {
-        const found = this.lookupExport(base.module, member.name, depth + 1)
-        return found === MISSING ? undefined : found
-      }
-      if (base && ts.isObjectLiteralExpression(base.node)) {
-        const value = this.objectProperty(base.node, member.name)
-        return value ? this.resolve(value, base.info, depth + 1) : undefined
-      }
-      return { node, info }
+      const followable =
+        base && ("module" in base || ts.isObjectLiteralExpression(base.node))
+      return followable
+        ? this.property(base, member.name, depth)
+        : { node, info }
     }
 
     return { node, info }
+  }
+
+  /** The property of a module (an export) or of an object literal */
+  private property(
+    base: Resolved | undefined,
+    name: string,
+    depth: number
+  ): Resolved | undefined {
+    if (base && "module" in base) {
+      const found = this.lookupExport(base.module, name, depth + 1)
+      return found === MISSING ? undefined : found
+    }
+    if (base && this.ts.isObjectLiteralExpression(base.node)) {
+      const value = this.objectProperty(base.node, name)
+      return value ? this.resolve(value, base.info, depth + 1) : undefined
+    }
+    return undefined
   }
 
   /** Whether a value is a function (a class is one too), provably not, or unknown */
@@ -620,31 +624,6 @@ export class SourceReader {
     return !!name && INTEROP_HELPERS.has(name)
   }
 
-  /** The specifier of `require("x")`, also wrapped in an interop helper */
-  private specOf(
-    node: Node | undefined,
-    info: Described,
-    depth = 0
-  ): string | undefined {
-    const ts = this.ts
-    node = this.unwrap(node)
-    if (!node || depth > 5) {
-      return undefined
-    }
-    if (ts.isCallExpression(node)) {
-      if (this.isRequire(node)) {
-        return this.requireArgument(node)
-      }
-      if (this.isInteropHelper(node) && node.arguments.length >= 1) {
-        return this.specOf(node.arguments[0], info, depth + 1)
-      }
-    }
-    if (ts.isIdentifier(node) && info.locals.has(node.text)) {
-      return this.specOf(info.locals.get(node.text), info, depth + 1)
-    }
-    return undefined
-  }
-
   private returnedExpression(prop: Node): Node | undefined {
     const ts = this.ts
     let fn: Node | undefined
@@ -711,10 +690,7 @@ export class SourceReader {
             info.locals.set(declaration.name.text, declaration.initializer)
           } else if (ts.isObjectBindingPattern(declaration.name)) {
             // const { a, b: c } = require("x")
-            const spec = this.specOf(declaration.initializer, info)
-            if (spec === undefined) {
-              continue
-            }
+            const source = declaration.initializer
             for (const element of declaration.name.elements) {
               if (element.dotDotDotToken || !ts.isIdentifier(element.name)) {
                 continue
@@ -726,7 +702,7 @@ export class SourceReader {
                   : undefined
                 : element.name.text
               if (prop !== undefined) {
-                info.imports.set(element.name.text, { spec, prop })
+                info.imports.set(element.name.text, { source, prop })
               }
             }
           }
@@ -836,12 +812,7 @@ export class SourceReader {
       args.length >= 2 &&
       this.isExportsObject(args[1])
     ) {
-      const spec = this.specOf(args[0], info)
-      if (spec === undefined) {
-        info.unknownStars = true
-      } else {
-        info.stars.push(spec)
-      }
+      info.stars.push(args[0])
     }
   }
 }

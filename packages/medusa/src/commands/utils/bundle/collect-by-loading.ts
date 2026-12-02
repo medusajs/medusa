@@ -7,18 +7,9 @@ import {
 } from "@medusajs/framework/utils"
 import path, { join, parse } from "path"
 import { isPlainData } from "./plain-data"
+import { HTTP_METHODS } from "./resource-reader"
 import type { DiscoveredResources } from "./verify-manifest"
 import { buildWorkflowManifest } from "./workflow-manifest"
-
-const HTTP_METHODS = [
-  "GET",
-  "POST",
-  "PUT",
-  "PATCH",
-  "DELETE",
-  "OPTIONS",
-  "HEAD",
-]
 
 const isSourceFile = (name: string) =>
   /\.(js|ts)$/.test(name) && !name.endsWith(".d.ts")

@@ -1,3 +1,4 @@
+import { isExcludedResourceFile } from "@medusajs/framework/utils"
 import { readdirSync } from "fs"
 import path from "path"
 import type * as TypeScript from "typescript"
@@ -12,7 +13,7 @@ import {
 
 export { loadTypeScript } from "./source-reader"
 
-const HTTP_METHODS = [
+export const HTTP_METHODS = [
   "GET",
   "POST",
   "PUT",
@@ -34,12 +35,7 @@ const WORKFLOW_SCAN_SKIPPED_DIRS = new Set([
   "migration-scripts",
 ])
 
-/** Same exclusions as the runtime's resource discovery */
-const EXCLUDED_RESOURCE_FILES = [
-  /^_[^/\\]*(\.[^/\\]+)?$/,
-  /\.spec\.[jt]s$/,
-  /\.test\.[jt]s$/,
-]
+const RESOURCE_SKIPPED_DIRS = new Set(["__tests__"])
 
 export type ReadResources = {
   routes: Record<
@@ -94,8 +90,18 @@ function listFiles(
   return out
 }
 
-const isCompiledFile = (name: string) =>
-  name.endsWith(".js") && !name.endsWith(".d.ts")
+const isCompiledFile = (name: string) => name.endsWith(".js")
+
+/** What is read when there is nothing to read, or nothing to read it with */
+export const emptyResources = (): ReadResources => ({
+  routes: {},
+  subscribers: {},
+  workflowFiles: new Map(),
+  scheduledWorkflows: new Set(),
+  hookRegistrations: [],
+  fileConfigured: new Set(),
+  unreadable: {},
+})
 
 /**
  * Describes an application's routes, subscribers, workflows and workflow
@@ -112,15 +118,7 @@ export function readResources({
   workflowScanDirs,
 }: ReadOptions): ReadResources {
   const reader = new SourceReader(ts)
-  const result: ReadResources = {
-    routes: {},
-    subscribers: {},
-    workflowFiles: new Map(),
-    scheduledWorkflows: new Set(),
-    hookRegistrations: [],
-    fileConfigured: new Set(),
-    unreadable: {},
-  }
+  const result = emptyResources()
   const markUnreadable = (file: string, reason: string) => {
     result.unreadable[file] ??= reason
   }
@@ -135,10 +133,8 @@ export function readResources({
   for (const dir of apiDirs) {
     const files = listFiles(
       dir,
-      new Set(["__tests__"]),
-      (name) =>
-        name === "route.js" &&
-        !EXCLUDED_RESOURCE_FILES.some((exclude) => exclude.test(name))
+      RESOURCE_SKIPPED_DIRS,
+      (name) => name === "route.js"
     )
     for (const file of files) {
       const segments = file.slice(dir.length).split(path.sep)
@@ -149,12 +145,11 @@ export function readResources({
   }
 
   for (const dir of subscriberDirs) {
+    // Same exclusions as the runtime's resource discovery
     const files = listFiles(
       dir,
-      new Set(["__tests__"]),
-      (name) =>
-        isCompiledFile(name) &&
-        !EXCLUDED_RESOURCE_FILES.some((exclude) => exclude.test(name))
+      RESOURCE_SKIPPED_DIRS,
+      (name) => isCompiledFile(name) && !isExcludedResourceFile(name)
     )
     for (const file of files) {
       if (path.parse(file).name !== "index") {
