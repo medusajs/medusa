@@ -287,6 +287,49 @@ const _handlers = /*#__PURE__*/ _interop_require_wildcard(require("./handlers"))
 
     expect(read().unreadable[route]).toContain("module.exports")
   })
+
+  it.each([
+    ["Object.assign", `Object.assign(exports, { DELETE: async () => {} })`],
+    [
+      "a computed name",
+      `const name = "DELETE";\nexports[name] = async () => {}`,
+    ],
+    ["a condition", `if (process.env.X) { exports.DELETE = async () => {} }`],
+    ["a helper given the object", `register(exports)`],
+    ["module.exports", `Object.assign(module.exports, { DELETE() {} })`],
+  ])("can't read a file that sets exports through %s", (_, statement) => {
+    const { file, read } = project()
+    const route = file(
+      "api/a/route.js",
+      tsc(`exports.GET = void 0;
+const GET = async (req, res) => {};
+exports.GET = GET;
+${statement};`)
+    )
+
+    const result = read()
+
+    expect(result.unreadable[route]).toContain("sets its exports")
+    expect(result.routes[route]).toBeUndefined()
+  })
+
+  it("reads a file that only reads its exports, or sets them inside functions", () => {
+    const { file, read } = project()
+    const route = file(
+      "api/a/route.js",
+      tsc(`exports.POST = exports.GET = void 0;
+var __helper = function (m, exports) { exports.x = m; };
+const GET = async (req, res) => {};
+exports.GET = GET;
+exports.POST = exports.GET;
+console.log(exports.GET.name, module.exports.POST);`)
+    )
+
+    const result = read()
+
+    expect(result.unreadable).toEqual({})
+    expect(result.routes[route].methods.sort()).toEqual(["GET", "POST"])
+  })
 })
 
 describe("readResources: workflows", () => {

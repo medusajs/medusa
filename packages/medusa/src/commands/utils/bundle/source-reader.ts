@@ -60,6 +60,8 @@ export type Described = {
   imports: Map<string, { source: Node; prop: string }>
   /** What `__exportStar(<module>, exports)` calls re-export */
   stars: Node[]
+  /** The uses of the exports object that were read into the fields above */
+  understood: Set<Node>
 }
 
 const MAX_DEPTH = 10
@@ -101,6 +103,7 @@ export class SourceReader {
       locals: new Map(),
       imports: new Map(),
       stars: [],
+      understood: new Set(),
     }
     this.described.set(file, info)
 
@@ -124,6 +127,9 @@ export class SourceReader {
         return info
       }
       this.collect(info, source)
+      if (!info.failed && this.setsExportsUnseen(info, source)) {
+        info.failed = "sets its exports in a way that can't be read"
+      }
     } catch {
       info.failed = "can't be parsed"
     }
@@ -660,6 +666,53 @@ export class SourceReader {
     )
   }
 
+  /**
+   * Whether top-level code uses the exports object in a way `collect` didn't
+   * read (`Object.assign(exports, ...)`, `exports[name] = ...`, an assignment
+   * inside an `if`): the file may then export more than was found. Reading
+   * `exports.X` is fine. Functions aren't entered: what they do when called
+   * isn't known either way, and the compilers' own helpers are functions.
+   */
+  private setsExportsUnseen(info: Described, source: Node): boolean {
+    const ts = this.ts
+    const isWritten = (node: Node) => {
+      const parent = node.parent
+      return (
+        (ts.isBinaryExpression(parent) &&
+          parent.left === node &&
+          parent.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+          parent.operatorToken.kind <= ts.SyntaxKind.LastAssignment) ||
+        ts.isDeleteExpression(parent) ||
+        ts.isPrefixUnaryExpression(parent) ||
+        ts.isPostfixUnaryExpression(parent)
+      )
+    }
+    const visit = (node: Node): boolean => {
+      if (ts.isFunctionLike(node) || ts.isClassLike(node)) {
+        return false
+      }
+      const parent = node.parent
+      const isExports =
+        this.isModuleExports(node) ||
+        (ts.isIdentifier(node) &&
+          node.text === "exports" &&
+          !(
+            (ts.isPropertyAccessExpression(parent) ||
+              ts.isPropertyAssignment(parent)) &&
+            parent.name === node
+          ))
+      if (isExports) {
+        if (info.understood.has(node)) {
+          return false
+        }
+        const member = this.memberOf(parent)
+        return !(member && member.object === node && !isWritten(parent))
+      }
+      return !!ts.forEachChild(node, (child) => visit(child) || undefined)
+    }
+    return visit(source)
+  }
+
   private collect(info: Described, source: TypeScript.SourceFile) {
     const ts = this.ts
     for (const statement of source.statements) {
@@ -748,9 +801,7 @@ export class SourceReader {
       targets.push(current.left)
       current = this.unwrap(current.right)
     }
-    if (!current || ts.isVoidExpression(current)) {
-      return
-    }
+    const declares = !current || ts.isVoidExpression(current)
     for (const target of targets) {
       if (this.isModuleExports(target)) {
         info.failed = "assigns module.exports"
@@ -758,7 +809,10 @@ export class SourceReader {
       }
       const member = this.memberOf(target)
       if (member && this.isExportsObject(member.object)) {
-        info.exported.set(member.name, current)
+        info.understood.add(this.unwrap(member.object)!)
+        if (!declares) {
+          info.exported.set(member.name, current)
+        }
       }
     }
   }
@@ -778,6 +832,7 @@ export class SourceReader {
       ts.isStringLiteral(args[1]) &&
       ts.isObjectLiteralExpression(args[2])
     ) {
+      info.understood.add(this.unwrap(args[0])!)
       for (const prop of args[2].properties) {
         const name = this.propertyName(prop)
         if (name === "get") {
@@ -797,6 +852,7 @@ export class SourceReader {
       this.isExportsObject(args[0]) &&
       ts.isObjectLiteralExpression(args[1])
     ) {
+      info.understood.add(this.unwrap(args[0])!)
       for (const prop of args[1].properties) {
         const exportName = this.propertyName(prop)
         if (exportName !== undefined) {
@@ -812,6 +868,7 @@ export class SourceReader {
       args.length >= 2 &&
       this.isExportsObject(args[1])
     ) {
+      info.understood.add(this.unwrap(args[1])!)
       info.stars.push(args[0])
     }
   }
