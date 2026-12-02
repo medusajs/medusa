@@ -10,7 +10,14 @@ import {
   MAIN_FILE_NAME,
 } from "./constants"
 import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
-import { describeManifest, keyManifest } from "./manifest"
+import {
+  describeManifest,
+  describeUnreadable,
+  describeVerification,
+  describeVerificationProblems,
+  keyManifest,
+  listUnreadable,
+} from "./manifest"
 import {
   findNodeModulesRoot,
   findPackageRoot,
@@ -65,8 +72,25 @@ export async function bundleBackend({
     reads,
     loaded,
     configured,
+    unreadable,
+    verification,
   } = await collect()
   logger.info(describeManifest(manifest))
+  const unreadableMessage = describeUnreadable(unreadable)
+  if (unreadableMessage) {
+    logger.info(unreadableMessage)
+    logger.debug(
+      `Files that could not be described:\n${listUnreadable(unreadable).join("\n")}`
+    )
+  }
+  const verificationMessage = describeVerification(verification)
+  if (verificationMessage) {
+    logger.info(verificationMessage)
+  }
+  const verificationProblems = describeVerificationProblems(verification)
+  if (verificationProblems) {
+    logger.warn(verificationProblems)
+  }
   logger.debug(`Kept eager: ${JSON.stringify(kept)}`)
 
   const nodeModulesRoot = findNodeModulesRoot(directory)
