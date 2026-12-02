@@ -9,11 +9,37 @@ import {
   DeferredLoadTarget,
 } from "./deferred-load"
 import { dynamicImport } from "./dynamic-import"
+import { isDeepStrictEqual } from "util"
+
+const HTTP_METHODS = [
+  "GET",
+  "POST",
+  "PUT",
+  "PATCH",
+  "DELETE",
+  "OPTIONS",
+  "HEAD",
+]
+
+/**
+ * A file loaded, and what it exports is not what the build manifest recorded
+ * for it.
+ */
+class ManifestMismatch extends Error {}
+
+/** `AUTHENTICATE` and `CORS`, as the manifest records them */
+const routeFlag = (fileExports: Record<string, any>, name: string) =>
+  name in fileExports ? !!fileExports[name] : undefined
 
 export type DeferredLoadFailure = {
   kind: DeferredLoadKind | "package"
   target: string
   reason: string
+  /**
+   * The file loaded, and the build manifest describes it wrongly: the running
+   * app would register it as the manifest says, not as the file is.
+   */
+  mismatch?: boolean
 }
 
 export type DeferredLoadCheck = {
@@ -33,12 +59,13 @@ export function formatDeferredLoadCheck({
   failures,
 }: DeferredLoadCheck) {
   return [
-    ...failures.map(
-      ({ kind, target, reason }) =>
-        `Failed to load ${kind} ${target}: ${reason}`
+    ...failures.map(({ kind, target, reason, mismatch }) =>
+      mismatch
+        ? `The build manifest is wrong about ${kind} ${target}: ${reason}`
+        : `Failed to load ${kind} ${target}: ${reason}`
     ),
     failures.length
-      ? `${failures.length} of ${total} deferred resources failed to load`
+      ? `${failures.length} of ${total} deferred resources failed to load or don't match the build manifest`
       : `Loaded ${total} deferred resources`,
   ].join("\n")
 }
@@ -66,6 +93,15 @@ export async function checkDeferredLoads(
     try {
       await load()
     } catch (err) {
+      if (err instanceof ManifestMismatch) {
+        failures.push({
+          kind: what.kind,
+          target: what.target,
+          reason: err.message,
+          mismatch: true,
+        })
+        return
+      }
       // Nested loads (a workflow's step files) may already be wrapped
       const { kind, target, hint, cause } =
         DeferredLoadError.isDeferredLoadError(err)
@@ -102,9 +138,26 @@ export async function checkDeferredLoads(
     "route",
     Object.keys(manifest.routes ?? {}),
     (file, fileExports) => {
-      for (const method of manifest.routes![file].methods) {
-        if (typeof fileExports[method] !== "function") {
-          throw new Error(`the file does not export a ${method} handler`)
+      // The app registers the methods the manifest lists, and applies its
+      // AUTHENTICATE and CORS, without loading the file
+      const recorded = manifest.routes![file]
+      const exported = HTTP_METHODS.filter(
+        (method) => typeof fileExports[method] === "function"
+      )
+      if (!isDeepStrictEqual(exported, [...recorded.methods].sort(byMethod))) {
+        throw new ManifestMismatch(
+          `it records the methods ${list(recorded.methods)}, the file exports ${list(exported)}`
+        )
+      }
+      for (const [flag, key] of [
+        ["AUTHENTICATE", "authenticate"],
+        ["CORS", "cors"],
+      ] as const) {
+        const actual = routeFlag(fileExports, flag)
+        if (actual !== recorded[key]) {
+          throw new ManifestMismatch(
+            `it records ${flag} as ${recorded[key]}, the file exports ${actual}`
+          )
         }
       }
     }
@@ -115,7 +168,14 @@ export async function checkDeferredLoads(
     Object.keys(manifest.subscribers ?? {}),
     (file, fileExports) => {
       if (typeof fileExports.default !== "function") {
-        throw new Error("the file does not export a default handler")
+        throw new ManifestMismatch("the file does not export a default handler")
+      }
+      // The handler's name isn't compared: the bundle may have renamed it
+      const recorded = manifest.subscribers![file].config
+      if (!isDeepStrictEqual(fileExports.config, recorded)) {
+        throw new ManifestMismatch(
+          `it records the config ${JSON.stringify(recorded)}, the file exports ${JSON.stringify(fileExports.config)}`
+        )
       }
     }
   )
@@ -143,3 +203,8 @@ export async function checkDeferredLoads(
 
   return { total, failures }
 }
+
+const byMethod = (a: string, b: string) =>
+  HTTP_METHODS.indexOf(a) - HTTP_METHODS.indexOf(b)
+
+const list = (values: string[]) => (values.length ? values.join(", ") : "none")
