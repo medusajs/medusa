@@ -168,6 +168,8 @@ npx medusa build --bundle
 
 When the bundle exists, the `start` and `db:migrate` commands run the application from it. The build only bundles the modules that your configuration enables during the build, so make sure the build sees the same module configuration that your application runs with.
 
+The build reads your API route, subscriber, and workflow files with your project's TypeScript compiler instead of loading them, so it defers loading them until first use. Files it can't read load when the application starts. If your project uses TypeScript 7, install the `@typescript/typescript6` package next to it.
+
 To catch files or packages that the bundle can't load before you deploy it, pass the `--check-bundle` option with `--bundle`. The build then loads everything the bundle defers to first use and fails if something can't be loaded:
 
 ```bash npx2yarn

@@ -270,6 +270,28 @@ In Cloud, enable the **Build** toggle for environment variables that `medusa-con
 
 </Note>
 
+### How the Build Reads Resource Files
+
+Since [Medusa v2.23.2](https://github.com/medusajs/medusa/releases/tag/v2.23.2), the `build` command reads your compiled API route, subscriber, workflow, and workflow hook files to describe them, instead of loading them. So, code that runs when a file loads, such as code with side effects or code that fails without a database, doesn't affect the build.
+
+The `build` command parses the files with the TypeScript compiler installed in your project. If your project uses TypeScript 7, which doesn't provide a compiler API, install the `@typescript/typescript6` package next to it. If the build can't find a TypeScript compiler, it logs a warning, and the bundle loads all routes, subscribers, and workflows when the application starts.
+
+The bundle loads a file when the application starts, instead of on first use, in the following cases:
+
+- The file is a `middlewares` file, or it calls `defineFileConfig`.
+- An API route handler is wrapped in a function call, such as `export const GET = wrap(handler)`, or the route's `AUTHENTICATE` or `CORS` export is computed at runtime.
+- A subscriber's `config` isn't written out as plain data in the file, or the build can't tell the name of the subscriber's handler function.
+- The build can't read a workflow's ID or the workflow that a hook is registered on, for example, when you build the workflow ID at runtime. Files that import such a workflow file, directly or through other relative imports, also load at startup.
+- The file sets its exports in a way that the build can't follow, such as with `Object.assign(exports, ...)`, `module.exports =`, or inside a condition, or it uses ES module syntax or has a syntax error.
+
+The build logs how many files load at startup for these reasons. To see each file and the reason, run the build with the debug log level.
+
+<Note>
+
+If the application uses a workflow that the build couldn't attribute to a file, the first lookup of that workflow loads every file that the bundle deferred and logs a warning. The application still finds the workflow, but it loses the benefit of deferring those files.
+
+</Note>
+
 ### Duplicate Medusa Packages Warning
 
 When you create a bundled build, the `build` command checks whether your project has more than one copy of a Medusa package (`@medusajs/*`) installed, even if every copy has the same version. If it finds duplicates, the build logs a warning that lists each package, the version and location of each copy, and the peer dependencies whose different versions caused the duplicate installation. For example:
