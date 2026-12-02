@@ -64431,6 +64431,21 @@ Modules and providers that your configuration only enables at runtime, such as t
 
 In Cloud, enable the **Build** toggle for environment variables that `medusa-config.ts` reads to enable modules or providers, so that the build sees them.
 
+### Duplicate Medusa Packages Warning
+
+When you create a bundled build, the `build` command checks whether your project has more than one copy of a Medusa package (`@medusajs/*`) installed, even if every copy has the same version. If it finds duplicates, the build logs a warning that lists each package, the version and location of each copy, and the peer dependencies whose different versions caused the duplicate installation. For example:
+
+```text
+More than one copy of a Medusa package is installed:
+- @medusajs/utils: 2.23.2 in node_modules/@medusajs/utils, ...
+```
+
+Each copy keeps its own state, which causes errors that are hard to trace, whether you run the application bundled or not. A package manager usually installs a second copy when one of your project's dependencies conflicts with a version that Medusa needs, such as a different major version of a peer dependency.
+
+To resolve the warning, use the version of the conflicting dependency that Medusa needs, or remove the dependency from your project. Then, install the dependencies again.
+
+The warning doesn't fail the build, since the application runs the same way without bundling.
+
 
 # codemod Command - Medusa CLI Reference
 
@@ -65067,6 +65082,21 @@ The `build` command decides what to bundle by loading your compiled application 
 Modules and providers that your configuration only enables at runtime, such as those enabled by an environment variable that isn't set during the build, aren't bundled. If the application tries to load such a module, it fails with an error asking you to enable the module in the configuration that the build sees and build again.
 
 In Cloud, enable the **Build** toggle for environment variables that `medusa-config.ts` reads to enable modules or providers, so that the build sees them.
+
+### Duplicate Medusa Packages Warning
+
+When you create a bundled build, the `build` command checks whether your project has more than one copy of a Medusa package (`@medusajs/*`) installed, even if every copy has the same version. If it finds duplicates, the build logs a warning that lists each package, the version and location of each copy, and the peer dependencies whose different versions caused the duplicate installation. For example:
+
+```text
+More than one copy of a Medusa package is installed:
+- @medusajs/utils: 2.23.2 in node_modules/@medusajs/utils, ...
+```
+
+Each copy keeps its own state, which causes errors that are hard to trace, whether you run the application bundled or not. A package manager usually installs a second copy when one of your project's dependencies conflicts with a version that Medusa needs, such as a different major version of a peer dependency.
+
+To resolve the warning, use the version of the conflicting dependency that Medusa needs, or remove the dependency from your project. Then, install the dependencies again.
+
+The warning doesn't fail the build, since the application runs the same way without bundling.
 
 
 # codemod Command - Medusa CLI Reference
