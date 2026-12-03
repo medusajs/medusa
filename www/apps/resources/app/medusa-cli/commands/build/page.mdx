@@ -247,10 +247,15 @@ node medusa-bundle.js check
 The check doesn't need a database or network connection. It does the following:
 
 - Loads the API route, middleware, subscriber, workflow, and workflow hook files that the bundle deferred.
+- Compares what each API route and subscriber file exports with what the bundle's build manifest records for it. The bundled application registers routes and subscribers from the manifest without loading their files, so a mismatch means the application wouldn't behave as the file defines. The check compares:
+  - For API routes: the exported HTTP method handlers, such as `GET` and `POST`, and the `AUTHENTICATE` and `CORS` exports.
+  - For subscribers: the default export, which must be a function, and the `config` export.
 - Loads the code of the modules that the bundle loads on first use, without running their loaders.
 - Verifies that the packages copied into the bundle's `node_modules` directory still exist on disk.
 
-The command exits with code `1` if anything fails, and with code `0` otherwise.
+The command exits with code `1` if anything fails, and with code `0` otherwise. It prints a `Failed to load` line for a file or package that fails to load, and a `The build manifest is wrong about` line for a route or subscriber file whose exports don't match the manifest. The mismatch line shows what the manifest records and what the file exports, such as the recorded and exported HTTP methods of a route.
+
+If the check reports a manifest mismatch, build the application again.
 
 <Note>
 
