@@ -31,13 +31,20 @@ import { LAUNCHER } from "./runtime/launcher"
 import {
   addPackageExportResolutions,
   createBuildOnlyCommandMatcher,
+  createLeftOut,
   createRegistrable,
   findUnusedModuleEntries,
-  FIRST_PARTY_TEST_FILE,
   packagesResolvedByName,
   scanDirectory,
 } from "./selection"
-import { copyTracedFiles, listCopiedPackages, vendorPackages } from "./trace"
+import {
+  copyTracedFiles,
+  listCopiedPackages,
+  isTraceOutdated,
+  startTrace,
+  traceFiles,
+  vendorPackages,
+} from "./trace"
 import { createTransforms, SIDE_EFFECT } from "./transforms"
 import type { BundleBackendOptions } from "./types"
 
@@ -331,6 +338,24 @@ export async function bundleBackend({
       bundledFiles.add(path.resolve(input))
     }
   }
+  // What the bundle still loads from disk is traced from the same files
+  // esbuild bundles, while it bundles them
+  const leftOutInput = {
+    unusedModules: Object.keys(unusedModules),
+    bundleDir,
+    medusaDist,
+  }
+  const leftOut = createLeftOut(leftOutInput)
+  const traceInput = {
+    entries: [...registry.values()].filter(
+      (file) => /\.(c|m)?js$/.test(file) && !leftOut(file)
+    ),
+    outDir,
+    nodeModulesRoot,
+    directory,
+    leftOut: leftOutInput,
+  }
+  const tracing = startTrace(traceInput)
   try {
     collectInputs(
       await esbuild.build({
@@ -340,33 +365,37 @@ export async function bundleBackend({
         plugins: [transform.externals(), transform.sources],
       })
     )
+  } catch (error) {
+    tracing.stop()
+    throw error
   } finally {
     rmSync(entryFile, { force: true })
   }
 
+  // The trace reads the output folder as it was before anything is copied
+  // into it
+  let trace = await tracing.result
   const vendored = vendorPackages(transform.vendorRoots, outDir)
-  if (vendored.length) {
-    logger.info(`Copied packages that can't be bundled: ${vendored.join(", ")}`)
+  if (vendored.size) {
+    logger.info(
+      `Copied packages that can't be bundled: ${[...vendored.keys()].join(
+        ", "
+      )}`
+    )
+    // The app itself loads one of them: traced again, now that the app finds
+    // the copy next to the bundle
+    if (isTraceOutdated(trace, [...vendored.values()])) {
+      trace = await traceFiles(traceInput)
+    }
   }
 
-  // Left out on purpose: not traced either, or the trace would copy them (and
-  // everything they import) next to the bundle as plain files
-  const leftOut = (file: string) =>
-    file in unusedModules ||
-    file.startsWith(bundleDir) ||
-    isBuildOnlyCommand(file) ||
-    FIRST_PARTY_TEST_FILE.test(file)
-  const traced = await copyTracedFiles({
-    entries: [...registry.values()].filter(
-      (file) => /\.(c|m)?js$/.test(file) && !leftOut(file)
-    ),
-    leftOut,
+  const traced = copyTracedFiles({
+    trace,
     bundled: bundledFiles,
     // Every module the build compiled is in the registry, by key
     addressable: new Set(registry.values()),
     outDir,
     nodeModulesRoot,
-    directory,
   })
   if (traced.files) {
     logger.info(

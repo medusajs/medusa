@@ -11,40 +11,48 @@ import {
   Stats,
   symlinkSync,
 } from "fs"
+import { fork } from "child_process"
 import { createRequire } from "module"
 import path from "path"
 import { findPackageRoot, nearestPackageDir, readPackageName } from "./packages"
-import { BUILD_TOOLING } from "./selection"
+import { BUILD_TOOLING, createLeftOut, type LeftOutInput } from "./selection"
+
+/**
+ * What the trace needs, as plain data: it runs in another process.
+ */
+export type TraceInput = {
+  /** The bundled files to trace from */
+  entries: string[]
+  outDir: string
+  nodeModulesRoot: string
+  directory: string
+  /** What the build deliberately keeps out of the bundle (see createLeftOut) */
+  leftOut: LeftOutInput
+}
+
+export type Trace = {
+  /** Every file and link the entries can load, as absolute paths */
+  files: string[]
+  /** The ones reached other than through a plain require or import */
+  dynamic: string[]
+  /** The ones a file of the app (not of a package) loads */
+  fromApp: string[]
+}
 
 /**
  * What bundled code can still load from disk that the bundle doesn't contain:
  * native binaries, files read with fs, targets of requires esbuild can't
- * follow. Traced with @vercel/nft (as Next.js's standalone output is) and
- * copied next to the bundle in the same node_modules layout, symlinks
- * included, so lookups resolve as they would unbundled (see the requires
- * rewritten in `keepIdentity`).
+ * follow. Traced with @vercel/nft (as Next.js's standalone output is).
  */
-export async function copyTracedFiles({
+export async function traceFiles({
   entries,
-  leftOut,
-  bundled,
-  addressable,
   outDir,
   nodeModulesRoot,
   directory,
-}: {
-  entries: string[]
-  /** Files the build deliberately keeps out of the bundle */
-  leftOut: (file: string) => boolean
-  /** Files compiled into the bundle */
-  bundled: Set<string>
-  /** Bundled files the bundle can load by path at runtime */
-  addressable: Set<string>
-  outDir: string
-  nodeModulesRoot: string
-  directory: string
-}): Promise<{ files: number; bytes: number }> {
+  leftOut: leftOutInput,
+}: TraceInput): Promise<Trace> {
   const { nodeFileTrace } = require("@vercel/nft")
+  const leftOut = createLeftOut(leftOutInput)
   // Only the project, its packages and linked ones: paths built at runtime
   // (e.g. from os.homedir()) would otherwise pull in unrelated folders
   const roots = new Set([nodeModulesRoot, outDir, directory])
@@ -56,24 +64,132 @@ export async function copyTracedFiles({
       }
     }
   }
+  const rootList = [...roots]
   const withinRoots = (file: string) =>
-    [...roots].some((root) => file === root || file.startsWith(root + path.sep))
+    rootList.some((root) => file === root || file.startsWith(root + path.sep))
+  // Asked about the same path for each file that reaches it
+  const ignored = new Map<string, boolean>()
   const { fileList, reasons } = await nodeFileTrace(entries, {
     base: "/",
     processCwd: directory,
     mixedModules: true,
     ignore: (relative: string) => {
-      const file = path.join("/", relative)
-      return !withinRoots(file) || isBuildToolingPath(file) || leftOut(file)
+      let result = ignored.get(relative)
+      if (result === undefined) {
+        const file = path.join("/", relative)
+        result = !withinRoots(file) || isBuildToolingPath(file) || leftOut(file)
+        ignored.set(relative, result)
+      }
+      return result
     },
   })
 
+  const appPrefix = path.relative("/", outDir) + path.sep
+  const isAppFile = (relative: string) =>
+    relative.startsWith(appPrefix) &&
+    !relative.includes(`${path.sep}node_modules${path.sep}`)
+  const files: string[] = []
+  const dynamic: string[] = []
+  const fromApp: string[] = []
+  for (const relative of fileList as Set<string>) {
+    const file = path.join("/", relative)
+    const reason = reasons.get(relative)
+    files.push(file)
+    if (
+      (reason?.type ?? []).some(
+        (type: string) => !STATIC_TRACE_REASONS.has(type)
+      )
+    ) {
+      dynamic.push(file)
+    }
+    if (!isAppFile(relative) && [...(reason?.parents ?? [])].some(isAppFile)) {
+      fromApp.push(file)
+    }
+  }
+  return { files, dynamic, fromApp }
+}
+
+/**
+ * Runs the trace in a process of its own, so it goes on while esbuild
+ * bundles: the two take about as long and neither needs the other's result.
+ * (A worker thread runs it a third slower than a process does.)
+ */
+export function startTrace(input: TraceInput): {
+  result: Promise<Trace>
+  stop: () => void
+} {
+  const processFile = path.join(__dirname, "trace-process.js")
+  // Run from the TypeScript sources (tests): there is no compiled file to run
+  if (!existsSync(processFile)) {
+    return { result: traceFiles(input), stop: () => {} }
+  }
+  const child = fork(processFile, {
+    stdio: ["ignore", "inherit", "inherit", "ipc"],
+  })
+  const result = new Promise<Trace>((resolve, reject) => {
+    child.once("message", (message: { trace?: Trace; error?: string }) => {
+      if (message.trace) {
+        resolve(message.trace)
+      } else {
+        reject(
+          new Error(`Unable to trace the bundle's files: ${message.error}`)
+        )
+      }
+    })
+    child.once("error", reject)
+    child.once("exit", (code, signal) => {
+      reject(
+        new Error(
+          `Unable to trace the bundle's files: the trace stopped (${
+            signal ?? `exit code ${code}`
+          })`
+        )
+      )
+    })
+  })
+  // The caller awaits it once the bundle is written: a failure before that
+  // must not count as unhandled
+  result.catch(() => {})
+  child.send(input)
+  return { result, stop: () => void child.kill() }
+}
+
+/**
+ * Whether a trace made before packages were copied into the output's
+ * node_modules (`vendorPackages`) differs from one made after: a file of the
+ * app that loads one of those packages finds the copy in the output first,
+ * which isn't traced, instead of the installed package.
+ */
+export function isTraceOutdated(trace: Trace, vendoredRoots: string[]) {
+  return trace.fromApp.some((file) =>
+    vendoredRoots.some((root) => file.startsWith(root + path.sep))
+  )
+}
+
+/**
+ * Copies what the trace found and the bundle doesn't contain next to the
+ * bundle, in the same node_modules layout, symlinks included, so lookups
+ * resolve as they would unbundled (see the requires rewritten in
+ * `keepIdentity`).
+ */
+export function copyTracedFiles({
+  trace,
+  bundled,
+  addressable,
+  outDir,
+  nodeModulesRoot,
+}: {
+  trace: Trace
+  /** Files compiled into the bundle */
+  bundled: Set<string>
+  /** Bundled files the bundle can load by path at runtime */
+  addressable: Set<string>
+  outDir: string
+  nodeModulesRoot: string
+}): { files: number; bytes: number } {
   // Compiled in, but loadable only if nothing reaches it other than through
   // requires esbuild followed too
-  const reachedDynamically = (file: string) =>
-    (reasons.get(file)?.type ?? []).some(
-      (type: string) => !STATIC_TRACE_REASONS.has(type)
-    )
+  const reachedDynamically = new Set(trace.dynamic)
 
   const candidates: { file: string; stat: Stats }[] = []
   // Packages with something to copy besides their manifest and links: only
@@ -81,14 +197,13 @@ export async function copyTracedFiles({
   // leave nothing behind, or lookups would find a package without its code
   // (instead of resolving it from the bundle).
   const withContent = new Set<string>()
-  for (const relative of fileList as Set<string>) {
-    const file = path.join("/", relative)
+  for (const file of trace.files) {
     if (
       !file.startsWith(nodeModulesRoot + path.sep) ||
       file.startsWith(outDir + path.sep) ||
       /\.(d\.ts|map)$/.test(file) ||
       addressable.has(file) ||
-      (bundled.has(file) && !reachedDynamically(relative))
+      (bundled.has(file) && !reachedDynamically.has(file))
     ) {
       continue
     }
@@ -149,6 +264,7 @@ function isBuildToolingPath(file: string): boolean {
 
 /**
  * Copies packages into `<outDir>/node_modules`, with their dependencies.
+ * Returns where each copied package is installed, by name.
  */
 export function vendorPackages(roots: Iterable<string>, outDir: string) {
   const target = path.join(outDir, "node_modules")
@@ -188,7 +304,7 @@ export function vendorPackages(roots: Iterable<string>, outDir: string) {
       }
     }
   }
-  return [...copied.keys()]
+  return copied
 }
 
 /**

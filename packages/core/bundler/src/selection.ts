@@ -119,6 +119,38 @@ export function findUnusedModuleEntries({
 export const FIRST_PARTY_TEST_FILE =
   /[\\/]@medusajs[\\/][^\\/]+[\\/].*[\\/](__tests__|__fixtures__|__mocks__|integration-tests)[\\/]/
 
+/**
+ * What a build deliberately keeps out of the bundle, as plain data (the file
+ * trace gets it in another process).
+ */
+export type LeftOutInput = {
+  /** The module entry files left out (see findUnusedModuleEntries) */
+  unusedModules: string[]
+  /** The folder (with a trailing separator) holding the collection pass */
+  bundleDir: string
+  /** `@medusajs/medusa`'s dist folder */
+  medusaDist: string
+}
+
+/**
+ * Files left out of the bundle on purpose. They aren't traced either, or the
+ * trace would copy them (and everything they import) next to the bundle as
+ * plain files.
+ */
+export function createLeftOut({
+  unusedModules,
+  bundleDir,
+  medusaDist,
+}: LeftOutInput) {
+  const unused = new Set(unusedModules)
+  const isBuildOnlyCommand = createBuildOnlyCommandMatcher(medusaDist)
+  return (file: string) =>
+    unused.has(file) ||
+    file.startsWith(bundleDir) ||
+    isBuildOnlyCommand(file) ||
+    FIRST_PARTY_TEST_FILE.test(file)
+}
+
 // `dynamicImport("pkg")` (or `(0, utils_1.dynamicImport)("pkg")` once
 // compiled) with a package name, not a relative or absolute path
 const DYNAMIC_IMPORT_OF_PACKAGE =
