@@ -10,6 +10,7 @@ import {
   MAIN_FILE_NAME,
 } from "./constants"
 import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
+import { copyIncludedFiles } from "./include"
 import {
   describeManifest,
   describeUnreadable,
@@ -70,6 +71,7 @@ export async function bundleBackend({
     reads,
     loaded,
     configured,
+    include,
     unreadable,
   } = await collect()
   logger.info(describeManifest(manifest))
@@ -372,6 +374,16 @@ export async function bundleBackend({
         traced.bytes / 1e6
       ).toFixed(1)} MB)`
     )
+  }
+
+  if (include.length) {
+    copyIncludedFiles({
+      patterns: include,
+      directory,
+      outDir,
+      nodeModulesRoot,
+      logger,
+    })
   }
 
   await writeFile(
