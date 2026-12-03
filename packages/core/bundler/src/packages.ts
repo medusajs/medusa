@@ -26,19 +26,32 @@ export function findPackageRoot(file: string): string | null {
 }
 
 // Asked for every import the build resolves: read each package.json once
-const packageNames = new Map<string, string | undefined>()
-export function readPackageName(root: string): string | undefined {
-  if (packageNames.has(root)) {
-    return packageNames.get(root)
+const packages = new Map<string, { name?: string; type?: string }>()
+function readPackage(root: string): { name?: string; type?: string } {
+  let found = packages.get(root)
+  if (!found) {
+    found = {}
+    try {
+      const { name, type } = JSON.parse(
+        readFileSync(path.join(root, "package.json"), "utf8")
+      )
+      found = { name, type }
+    } catch {}
+    packages.set(root, found)
   }
-  let name: string | undefined
-  try {
-    name = JSON.parse(
-      readFileSync(path.join(root, "package.json"), "utf8")
-    ).name
-  } catch {}
-  packageNames.set(root, name)
-  return name
+  return found
+}
+
+export function readPackageName(root: string): string | undefined {
+  return readPackage(root).name
+}
+
+/**
+ * Whether the files of a package are ES modules unless their extension says
+ * otherwise (`"type": "module"`).
+ */
+export function isModulePackage(root: string): boolean {
+  return readPackage(root).type === "module"
 }
 
 /**

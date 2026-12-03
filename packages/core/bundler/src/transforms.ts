@@ -1,9 +1,14 @@
-import { readdirSync, readFileSync } from "fs"
+import { existsSync, readdirSync, readFileSync, statSync } from "fs"
 import { readFile } from "fs/promises"
 import Module, { createRequire } from "module"
 import path from "path"
 import { EXTERNAL_PREFIX } from "./constants"
-import { findPackageRoot, packageNameOf, readPackageName } from "./packages"
+import {
+  findPackageRoot,
+  isModulePackage,
+  packageNameOf,
+  readPackageName,
+} from "./packages"
 import { BUILD_ONLY_COMMAND_STUB, BUILD_TOOLING } from "./selection"
 
 const LAZY_HELPER = `var __lazyReq = (load) => { let m; const get = () => (m ??= load()); return new Proxy({}, { get: (_, k) => get()[k], has: (_, k) => k in get(), ownKeys: () => Reflect.ownKeys(get()), getOwnPropertyDescriptor: (_, k) => { const d = Reflect.getOwnPropertyDescriptor(get(), k); if (d) d.configurable = true; return d; }, set: (_, k, v) => { get()[k] = v; return true; } }); };`
@@ -29,6 +34,37 @@ export const SIDE_EFFECT = /^global(This)?\.[A-Za-z_]+ *(\?\?=|=)/m
 // `OrderChangeProcessing.registerActionType(...)`
 const TOP_LEVEL_CALL =
   /^(?!Object\.defineProperty\(exports|exports\.|module\.exports|__exportStar\(|__setModuleDefault\(|__createBinding\(|__decorate\(|__metadata\()(?:\(0, )?[A-Za-z_$][\w$]*(?:\.[\w$]+)*\)?\s*\(/m
+// What esbuild compiles into the bundle
+const CODE_FILE = /\.(c|m)?(js|ts)x?$|\.json$|\.node$/
+const SCOPE_MARKERS = [
+  "node_modules",
+  "package.json",
+  "tsconfig.json",
+  "jsconfig.json",
+]
+const isPathSpecifier = (specifier: string) =>
+  /^\.\.?(\/|$)/.test(specifier) || path.isAbsolute(specifier)
+const isFile = (file: string) =>
+  !!statSync(file, { throwIfNoEntry: false })?.isFile()
+const hasCodeExtension = (file: string) =>
+  [".tsx", ".ts", ".jsx", ".js"].some((extension) => isFile(file + extension))
+// The package's own files only, not its nested dependencies (which aren't
+// read at all: they can be most of what is in the folder)
+function containsNativeAddon(dir: string): boolean {
+  const folders: string[] = []
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name.includes("node_modules")) {
+      continue
+    }
+    if (entry.name.endsWith(".node")) {
+      return true
+    }
+    if (entry.isDirectory()) {
+      folders.push(path.join(dir, entry.name))
+    }
+  }
+  return folders.some(containsNativeAddon)
+}
 const ES_MODULE_MARKER =
   'Object.defineProperty(exports, "__esModule", { value: true });'
 
@@ -236,14 +272,51 @@ export function createTransforms({
     }
     let found = false
     try {
-      // The package's own files only, not its nested dependencies
-      found = readdirSync(dir, { recursive: true } as any).some(
-        (f: any) =>
-          String(f).endsWith(".node") && !String(f).includes("node_modules")
-      )
+      found = containsNativeAddon(dir)
     } catch {}
     nativePackages.set(dir, found)
     return found
+  }
+  // Whether an import by path names a file esbuild compiles in, looked up in
+  // esbuild's order: the file itself, the first one found by adding an
+  // extension (.tsx, .ts, .jsx, .js, then .css and .json), then the index
+  // file of a folder that isn't a package. Anything else (a missing file, a
+  // folder with a package.json, a .css or extensionless .json file) is for
+  // esbuild to say.
+  const codeFiles = new Map<string, boolean>()
+  const resolvesToCodeFile = (target: string): boolean => {
+    let result = codeFiles.get(target)
+    if (result === undefined) {
+      const stat = statSync(target, { throwIfNoEntry: false })
+      result = stat?.isFile()
+        ? CODE_FILE.test(target)
+        : hasCodeExtension(target) ||
+          (!!stat?.isDirectory() &&
+            !isFile(target + ".css") &&
+            !isFile(target + ".json") &&
+            !isFile(path.join(target, "package.json")) &&
+            hasCodeExtension(path.join(target, "index")))
+      codeFiles.set(target, result)
+    }
+    return result
+  }
+  // The closest directory that changes how a package name resolves: one with
+  // a node_modules folder, a package.json (its "imports") or a tsconfig (its
+  // "paths"). Every directory below it, up to the next such one, resolves a
+  // package name the same way.
+  const scopes = new Map<string, string>()
+  const resolutionScope = (dir: string): string => {
+    let scope = scopes.get(dir)
+    if (scope === undefined) {
+      const parent = path.dirname(dir)
+      scope =
+        parent === dir ||
+        SCOPE_MARKERS.some((name) => existsSync(path.join(dir, name)))
+          ? dir
+          : resolutionScope(parent)
+      scopes.set(dir, scope)
+    }
+    return scope
   }
   // The build resolves many of the same imports: each is resolved by esbuild
   // once
@@ -277,7 +350,40 @@ export function createTransforms({
           if (args.path.endsWith(".node")) {
             return { path: args.path, external: true }
           }
-          const cacheKey = `${args.kind}\0${args.resolveDir}\0${args.path}`
+          // Node's own modules are never bundled
+          if (Module.isBuiltin(args.path)) {
+            return { path: args.path, external: true }
+          }
+          // Asking esbuild to resolve an import from here costs far more than
+          // the resolution itself, and a build has tens of thousands of them.
+          // An import by path of a file that is there (most of them) is
+          // decided from the path alone and left to esbuild to resolve on its
+          // own. Not in a `"type": "module"` package: esbuild then knows the
+          // file is an ES module for Node and compiles its imports of
+          // CommonJS modules differently than for a path returned from here.
+          if (isPathSpecifier(args.path) && !/[\\/]$/.test(args.path)) {
+            const target = path.resolve(args.resolveDir, args.path)
+            const root = findPackageRoot(target)
+            if (
+              !(root && isModulePackage(root)) &&
+              resolvesToCodeFile(target)
+            ) {
+              const packageName = root ? readPackageName(root) : undefined
+              if (packageName && BUILD_TOOLING.test(packageName)) {
+                return { path: args.path, external: true }
+              }
+              if (!root || isApp(target) || !hasNativeAddon(root)) {
+                return
+              }
+            }
+          }
+          // A package resolves to the same file from every directory that
+          // looks it up in the same place: resolved once for all of them
+          const cacheKey = `${args.kind}\0${
+            isPathSpecifier(args.path)
+              ? args.resolveDir
+              : resolutionScope(args.resolveDir)
+          }\0${args.path}`
           let resolving = resolved.get(cacheKey)
           if (!resolving) {
             resolving = build.resolve(args.path, {
@@ -297,7 +403,7 @@ export function createTransforms({
           // Files that aren't code (e.g. a package requiring an .html file)
           // can't be compiled in: left as runtime requires, of the traced
           // files copied next to the bundle
-          if (!/\.(c|m)?(js|ts)x?$|\.json$|\.node$/.test(result.path)) {
+          if (!CODE_FILE.test(result.path)) {
             return { path: args.path, external: true }
           }
           // Build tooling (Vite and friends) is only used by the admin's dev
