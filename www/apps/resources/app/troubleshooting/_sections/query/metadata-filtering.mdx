@@ -1,123 +1,67 @@
-Currently, Query doesn't support filtering by nested JSON properties in metadata fields using `query.graph`.
+If filtering records by a key in their `metadata` or another JSON property doesn't return the expected results, make sure you pass the filter as a nested object.
 
-## Why This Limitation Exists
+## Filter by a JSON Property's Key
 
-Metadata fields in Medusa are stored as JSON/JSONB columns in PostgreSQL. While PostgreSQL supports querying JSON fields, Query's abstraction layer doesn't currently expose this functionality through the standard filtering interface.
-
-For example, this won't work:
+Query passes JSON property filters to the module's `listX` or `listAndCountX` method. To match a key in the JSON property, pass an object whose keys are the JSON keys to match:
 
 ```ts
 const { data: orders } = await query.graph({
   entity: "order",
   fields: ["id", "metadata"],
   filters: {
-    // ❌ This doesn't work
     metadata: {
       carePlanId: "123",
     },
-    // ❌ Neither does this
-    "metadata.carePlanId": "123",
   },
 })
 ```
 
+In the example above, you retrieve orders whose `metadata` has a `carePlanId` key with the value `123`.
+
 ---
 
-## Workarounds
+## JSON Key Matches Another Module's Data Model
 
-### Option 1: Filter After Retrieval
+If a key in the JSON filter has the same name as a data model of another module, such as `customer` or `product`, Query treats it as a [filter on a linked data model](!docs!/learn/fundamentals/query#filter-by-linked-data-models-property) instead of a JSON key.
 
-For infrequent queries, retrieve the data with Query first, then filter the results in memory:
+In that case, use the module's `listX` method to filter by the JSON key. For example, to filter orders by a `customer` key in their `metadata`, create a step that uses the Order Module's service:
 
-```ts
-const { data: orders } = await query.graph({
-  entity: "order",
-  fields: ["id", "metadata"],
-})
+```ts title="src/workflows/steps/get-orders-by-metadata.ts"
+import {
+  createStep,
+  StepResponse,
+} from "@medusajs/framework/workflows-sdk"
+import { Modules } from "@medusajs/framework/utils"
 
-const filteredOrders = orders.filter(
-  (order) => order.metadata?.carePlanId === "123"
+export const getOrdersByMetadataStep = createStep(
+  "get-orders-by-metadata",
+  async (customer: string, { container }) => {
+    const orderModuleService = container.resolve(
+      Modules.ORDER
+    )
+
+    const orders = await orderModuleService.listOrders(
+      {
+        metadata: {
+          customer,
+        },
+      },
+      {
+        select: ["id"],
+      }
+    )
+
+    return new StepResponse(orders)
+  }
 )
 ```
 
-This approach is less efficient for large datasets since all records are loaded into memory first.
-
-### Option 2: Use Module Service Directly
-
-You can also bypass Query and use the module service directly to leverage PostgreSQL's JSONB querying capabilities. The downside to this approach is that you can't retrieve data across modules.
-
-For example, to filter orders by metadata using the Order Module Service:
-
-```ts title="src/api/orders/custom-metadata-search/route.ts"
-import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import { Modules } from "@medusajs/framework/utils"
-import { IOrderModuleService } from "@medusajs/framework/types"
-
-export const GET = async (
-  req: MedusaRequest,
-  res: MedusaResponse
-) => {
-  const orderModuleService: IOrderModuleService = req.scope.resolve(
-    Modules.ORDER
-  )
-
-  const orders = await orderModuleService.listOrders({
-    metadata: {
-      carePlanId: "123",
-    },
-  })
-
-  res.json({ orders })
-}
-```
-
-You can also combine this with Query to retrieve related data across modules. For example:
-
-```ts title="src/api/orders/custom-metadata-search/route.ts"
-import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import {
-  Modules,
-  ContainerRegistrationKeys,
-} from "@medusajs/framework/utils"
-import { IOrderModuleService } from "@medusajs/framework/types"
-
-export const GET = async (
-  req: MedusaRequest,
-  res: MedusaResponse
-) => {
-  const orderModuleService: IOrderModuleService = req.scope.resolve(
-    Modules.ORDER
-  )
-  const query = req.scope.resolve(
-    ContainerRegistrationKeys.QUERY
-  )
-
-  // Step 1: Use the module service to get order IDs matching the metadata filter
-  const orderIds = await orderModuleService.listOrders({
-    metadata: {
-      carePlanId: "123",
-    },
-  }, {
-    select: ["id"],
-  })
-
-  // Step 2: Use Query to get related data for those orders
-  const { data: orders } = await query.graph({
-    entity: "order",
-    fields: ["id", "metadata", "customer.id"],
-    filters: {
-      id: orderIds.map((o) => o.id),
-    },
-  })
-
-  res.json({ orders })
-}
-```
+Then, use the step in a workflow, and pass the retrieved IDs as a filter to Query to retrieve the orders with their linked data.
 
 ---
 
 ## Related Resources
 
 - [Query Documentation](!docs!/learn/fundamentals/query)
-- [Data Models Guide](!docs!/learn/fundamentals/data-models)
+- [JSON Properties](!docs!/learn/fundamentals/data-models/json-properties)
 - [Service Factory Reference - Filtering](../../../service-factory-reference/tips/filtering/page.mdx)
