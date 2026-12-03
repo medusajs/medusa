@@ -4,12 +4,7 @@ import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import jwt from "jsonwebtoken"
 import path from "path"
 import { generateTotpCode } from "../../../../../packages/modules/auth/src/utils/totp"
-
-// A TOTP code is accepted once, so enrollment uses the previous time step's
-// code (still inside the default window) and leaves the current one for the
-// MFA challenge that follows.
-const enrollmentCode = (secret: string) =>
-  generateTotpCode({ secret, timestamp: Date.now() - 30_000 })
+import { enrollmentCode } from "../../../../helpers/totp"
 
 jest.setTimeout(100000)
 
