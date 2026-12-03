@@ -151,8 +151,8 @@ working principles for agents. Never guess a flag.
   `mcloud logs --search "error"` to find a failed seed.
 - Run `mcloud variables list --json` to read an
   environment's variables, and
-  `mcloud variables set <key> <value>` to add one. Pass
-  `--reveal` only when the user asks for secret values.
+  `mcloud variables set <key> <value>` to add one. The CLI
+  masks secret values, so ask the user for them when needed.
 - Run `mcloud environments redeploy` after changing a
   variable, and `mcloud environments trigger-build` to build
   the latest commit of the environment's branch.
