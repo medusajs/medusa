@@ -33,6 +33,7 @@ await bundleBackend({
 - `selection.ts`: what goes into the bundle (`createRegistrable`, `scanDirectory`, `findUnusedModuleEntries`, `packagesResolvedByName`, `addPackageExportResolutions`), `BUILD_TOOLING` (never bundled or traced) and the stubs for build-only commands (`createBuildOnlyCommandMatcher`).
 - `transforms.ts`: `createTransforms`, the esbuild plugins: external handling, lazy re-export files, lazy top-level requires (`usedOnlyThroughMembers`), and keeping each file's identity (`__filename`, `defineFileConfig`).
 - `trace.ts`: `copyTracedFiles` (`@vercel/nft`, copied next to the bundle in the same `node_modules` layout) and `vendorPackages` (packages with native addons).
+- `include.ts`: `copyIncludedFiles`, the `bundle.include` files (from `Collected.include`): an app file lands next to the bundle at its project-relative path, a package file under the output's `node_modules` at its real path (the `nm:` layout, so pnpm's `.pnpm` folders and linked packages work); anything already there is kept, a pattern matching nothing warns, `..` and absolute patterns throw.
 - `code-cache.ts`: `writeCodeCache`, V8's code cache for the main file (`medusa-bundle.main.cache`), made in a child process without running the file. The launcher compiles the main file with it (`vm.compileFunction`) and runs it as a CommonJS module, like `require` would.
 - `duplicates.ts`: `findDuplicatePackages` and `describeDuplicatePackages`, the build warning for `@medusajs/*` packages installed in more than one place among the bundled files.
 - `packages.ts`: package lookups (`findPackageRoot`, `readPackageName`, `packageNameOf`, `packageDistOf`, `nearestPackageDir`, `findNodeModulesRoot`, `resolveFrom`) and `isEmbeddable`, the filter for which build-time file reads are embedded in the bundle.
@@ -55,6 +56,8 @@ yarn test
 
 ## Gotchas
 
+- The virtual fs answers `readFile*` only for files whose content is embedded. A file a snapshotted listing names but the bundle doesn't embed is read from the disk, which is how a `bundle.include` file inside a plugin or module package is found.
+- `runtime/virtual-fs.ts` also decorates `ENOENT` errors of `readFile*` and `open*` (and so `createReadStream`) for paths in the bundle's territory with a `bundle.include` hint: message only, on a failed read only (an open for writing, appending or `r+` is left alone). Not covered: `fs.promises` `FileHandle.readFile`, `opendir`, `copyFile`, and reads made by native code.
 - To check that a change to `selection.ts`, `transforms.ts` or `runtime/` leaves the bundle alone, build the same app before and after and compare `medusa-bundle.main.js`. The tables embedded in it are written in key order so that two builds of the same input are comparable.
 - The `runtime/` strings are JavaScript in template literals: escaping (`\\n`) and `${...}` matter. The launcher's flag table must stay in sync with `bundle-flags.js` in `@medusajs/cli`.
 - `transforms.ts` rewrites `getCallerFilePath` in `@medusajs/utils`; if the compiled output changes, the build fails on purpose rather than shipping wrong paths.

@@ -104,6 +104,7 @@ export function defineConfig(config: InputConfig = {}): ConfigModule {
     projectConfig,
     featureFlags: (config.featureFlags ?? {}) as ConfigModule["featureFlags"],
     admin: adminConfig,
+    ...(config.bundle && { bundle: config.bundle }),
     modules: modules,
     logger: config.logger,
     plugins,

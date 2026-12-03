@@ -336,6 +336,7 @@ async function main() {
     reads: [...diskLookups.reads],
     loaded: [...loaded],
     configured: configuredResolves(configModule),
+    include: configModule.bundle?.include ?? [],
   }
 
   writeFileSync(outputFile, JSON.stringify(output))
