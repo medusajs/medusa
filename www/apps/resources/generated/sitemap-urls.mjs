@@ -584,6 +584,7 @@ export const sitemapUrls = [
   "/troubleshooting/general-errors",
   "/troubleshooting/medusa-admin/blocked-request",
   "/troubleshooting/medusa-admin/build-error",
+  "/troubleshooting/medusa-admin/error-occurred",
   "/troubleshooting/medusa-admin/no-widget-route",
   "/troubleshooting/modules/resolve-path",
   "/troubleshooting/nextjs-build-404",

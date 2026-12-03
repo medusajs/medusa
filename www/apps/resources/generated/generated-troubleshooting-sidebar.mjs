@@ -286,6 +286,13 @@ const generatedgeneratedTroubleshootingSidebarSidebar = {
         {
           "loaded": true,
           "type": "link",
+          "path": "/troubleshooting/medusa-admin/error-occurred",
+          "title": "An error occurred",
+          "children": []
+        },
+        {
+          "loaded": true,
+          "type": "link",
           "path": "/troubleshooting/medusa-admin/build-error",
           "title": "index.html Error",
           "children": []

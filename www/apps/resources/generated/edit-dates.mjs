@@ -524,5 +524,6 @@ export const generatedEditDates = {
   "app/enterprise/audit/record-custom-audit-logs/page.mdx": "2026-11-27T07:40:23.436Z",
   "app/commerce-modules/user/links-to-other-modules/page.mdx": "2026-11-27T07:40:23.436Z",
   "app/enterprise/audit/js-sdk/page.mdx": "2026-11-27T07:40:23.436Z",
-  "app/lint/rules/no-direct-variable-mutation-in-workflow/page.mdx": "2026-11-27T07:40:23.437Z"
+  "app/lint/rules/no-direct-variable-mutation-in-workflow/page.mdx": "2026-11-27T07:40:23.437Z",
+  "app/troubleshooting/medusa-admin/error-occurred/page.mdx": "2026-12-01T10:10:51.936Z"
 }
