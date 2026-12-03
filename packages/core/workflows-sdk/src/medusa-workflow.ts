@@ -1,6 +1,9 @@
 import { LocalWorkflow } from "@medusajs/orchestration"
 import { LoadedModule, MedusaContainer } from "@medusajs/types"
-import { loadWorkflowFromManifest } from "@medusajs/utils"
+import {
+  loadDeferredFilesOnce,
+  loadWorkflowFromManifest,
+} from "@medusajs/utils"
 import { ExportedWorkflow } from "./helper"
 
 class MedusaWorkflow {
@@ -28,9 +31,14 @@ class MedusaWorkflow {
   }
 
   static getWorkflow(workflowId): ExportedWorkflow {
-    // Workflows listed in the build manifest are loaded on first use
+    // Workflows listed in the build manifest are loaded on first use. This is
+    // only called to use a workflow (the engines), never while defining one,
+    // so an id still missing loads the deferred files before giving up.
     if (!(workflowId in MedusaWorkflow.workflows)) {
       loadWorkflowFromManifest(workflowId)
+      if (!(workflowId in MedusaWorkflow.workflows)) {
+        loadDeferredFilesOnce(workflowId)
+      }
     }
     return MedusaWorkflow.workflows[workflowId] as unknown as ExportedWorkflow
   }

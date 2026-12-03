@@ -1,4 +1,9 @@
-import { BUNDLE_MARKER, MAIN_FILE_NAME } from "../constants"
+import {
+  BUNDLE_MARKER,
+  CODE_CACHE_FILE_NAME,
+  MAIN_FILE_NAME,
+  MAIN_PARAMETERS,
+} from "../constants"
 
 /**
  * The bundle's entry point: parses the command and loads the bundle.
@@ -43,5 +48,33 @@ for (var i = 0; i < argv.length; i++) {
 
 globalThis.__MEDUSA_BUNDLE_COMMAND__ = { name: name, args: args };
 globalThis.__MEDUSA_BUNDLE_LAUNCHER__ = __filename;
-require("./${MAIN_FILE_NAME}");
+
+var path = require("path");
+var mainFile = path.join(__dirname, "${MAIN_FILE_NAME}");
+var codeCache;
+try {
+  codeCache = require("fs").readFileSync(path.join(__dirname, "${CODE_CACHE_FILE_NAME}"));
+} catch (e) {}
+if (!codeCache) {
+  require(mainFile);
+} else {
+  // V8 ignores a cache it can't use (made by another Node version, on another
+  // architecture or with other V8 flags) and parses the file as usual
+  var Module = require("module");
+  var vm = require("vm");
+  var compiled = vm.compileFunction(require("fs").readFileSync(mainFile, "utf8"), ${JSON.stringify(
+    MAIN_PARAMETERS
+  )}, {
+    filename: mainFile,
+    cachedData: codeCache,
+    importModuleDynamically: vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER,
+  });
+  codeCache = undefined;
+  var main = new Module(mainFile, module);
+  main.filename = mainFile;
+  main.paths = Module._nodeModulePaths(__dirname);
+  require.cache[mainFile] = main;
+  compiled.call(main.exports, main.exports, Module.createRequire(mainFile), main, mainFile, __dirname);
+  main.loaded = true;
+}
 `

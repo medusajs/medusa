@@ -374,6 +374,11 @@ export type MedusaCloudOptions = {
    */
   searchEndpoint?: string
   /**
+   * Whether the Search Module fills indexes when the application starts. Set to `false`
+   * with `MEDUSA_CLOUD_SEARCH_SEED_ON_START=false`, for example on preview environments.
+   */
+  searchSeedOnStart?: boolean
+  /**
    * The endpoint of the Medusa Cloud audit log service. In Medusa Cloud, the Audit Module
    * is added by default when this is set and the license covers the `audit` feature.
    */
