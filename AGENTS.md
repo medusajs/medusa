@@ -122,9 +122,13 @@ cd packages/admin/dashboard && yarn i18n:schema
 
 Skipping this leaves `Property <key> is not allowed` warnings on `en.json`, since `translations/$schema.json` is generated from `en.json` and lists every key in both `properties` and `required`. Commit the regenerated `$schema.json` with the translation change.
 
+**Bundled builds:**
+
+- Tooling that only `medusa build` or `medusa develop` loads (a new build-only dependency reachable from `@medusajs/medusa`'s package entry) must be added to `BUILD_TOOLING` in `packages/core/bundler/src/selection.ts`, or it is bundled and traced into every bundled app.
+
 **Changesets:**
 
-Every change to a published package needs a changeset. Generate it from the repo root with `yarn changeset`. If you can't answer the interactive prompts, write the equivalent file directly in `.changeset/<kebab-case-name>.md`:
+Every change to a published package needs a changeset, except changes that only touch TSDoc comments. Generate it from the repo root with `yarn changeset`. If you can't answer the interactive prompts, write the equivalent file directly in `.changeset/<kebab-case-name>.md`:
 
 ```md
 ---

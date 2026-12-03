@@ -65,6 +65,14 @@ export type SearchModuleOptions = Partial<ModuleServiceInitializeOptions> & {
     // @default 100
     batch_size?: number
   }
+
+  /**
+   * Whether a worker fills new, empty, failed or changed indexes when the
+   * application starts. When `false`, indexes are only filled by a manual
+   * reindex; events still keep the documents they touch up to date.
+   * @default true
+   */
+  seed_on_start?: boolean
 }
 
 declare module "@medusajs/types" {

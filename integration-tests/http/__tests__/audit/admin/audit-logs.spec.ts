@@ -1,3 +1,4 @@
+import { generateResetPasswordTokenWorkflow } from "@medusajs/core-flows"
 import { IAuditModuleService } from "@medusajs/framework/types"
 import { ApiKeyType, Modules } from "@medusajs/framework/utils"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
@@ -150,7 +151,7 @@ medusaIntegrationTestRunner({
         ])
       })
 
-      it("records who logged in, and a failed login as anonymous", async () => {
+      it("records who logged in in the metadata of an anonymous login, and a failed login as anonymous", async () => {
         await api.post("/auth/user/emailpass", {
           email: "admin@medusa.js",
           password: "somepassword",
@@ -169,16 +170,53 @@ medusaIntegrationTestRunner({
 
         expect(audit_logs).toEqual([
           expect.objectContaining({
-            actor_type: "user",
-            actor_id: adminId,
+            actor_type: "anonymous",
+            actor_id: null,
             outcome: "succeeded",
             resource_type: "auth",
             resource_id: "emailpass",
+            metadata: expect.objectContaining({
+              logged_in_actor_type: "user",
+              logged_in_actor_id: adminId,
+              auth_identity_id: expect.any(String),
+            }),
           }),
           expect.objectContaining({
             actor_type: "anonymous",
             actor_id: null,
             outcome: "denied",
+          }),
+        ])
+        expect(JSON.stringify(audit_logs)).not.toContain("admin@medusa.js")
+      })
+
+      it("records the actor, not the email, of a password update with a reset token", async () => {
+        const { result: token } = await generateResetPasswordTokenWorkflow(
+          getContainer()
+        ).run({
+          input: {
+            entityId: "admin@medusa.js",
+            actorType: "user",
+            provider: "emailpass",
+            secret: "test",
+          },
+        })
+
+        await api.post(
+          "/auth/user/emailpass/update",
+          { password: "new_password" },
+          { headers: { authorization: `Bearer ${token}` } }
+        )
+
+        const { audit_logs } = await listAuditLogs({ action: "auth.update" })
+
+        expect(audit_logs).toEqual([
+          expect.objectContaining({
+            actor_type: "user",
+            actor_id: adminId,
+            outcome: "succeeded",
+            resource_type: "auth",
+            resource_id: "emailpass",
           }),
         ])
         expect(JSON.stringify(audit_logs)).not.toContain("admin@medusa.js")

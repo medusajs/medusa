@@ -1,7 +1,7 @@
 export const generatedSidebars = [
   {
     "sidebar_id": "user-guide",
-    "title": "User Guide",
+    "title": "Merchant Guide",
     "items": [
       {
         "loaded": true,
@@ -493,6 +493,13 @@ export const generatedSidebars = [
             "type": "link",
             "title": "Policies",
             "path": "/settings/policies",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "Audit Logs",
+            "path": "/settings/audit-logs",
             "children": []
           },
           {

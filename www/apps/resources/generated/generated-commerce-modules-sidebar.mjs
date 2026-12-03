@@ -70,7 +70,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+apiKey",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -587,7 +587,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+auth",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -713,6 +713,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "title": "setAuthAppMetadataWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/setAuthAppMetadataWorkflow",
                       "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "validateAuthCallbackWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/validateAuthCallbackWorkflow",
+                      "children": []
                     }
                   ]
                 },
@@ -750,6 +757,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "setAuthAppMetadataStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/setAuthAppMetadataStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "validateAuthCallbackStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateAuthCallbackStep",
                       "children": []
                     }
                   ]
@@ -953,6 +967,14 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "link",
                       "path": "/references/auth/generateAuthMfaRecoveryCodes",
                       "title": "generateAuthMfaRecoveryCodes",
+                      "description": "",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "link",
+                      "path": "/references/auth/getCredentialsUpdatedAt",
+                      "title": "getCredentialsUpdatedAt",
                       "description": "",
                       "children": []
                     },
@@ -1550,6 +1572,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "ref",
+                      "title": "refreshCartPromotionAdjustmentsWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/refreshCartPromotionAdjustmentsWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
                       "title": "refreshCartShippingMethodsWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/refreshCartShippingMethodsWorkflow",
                       "children": []
@@ -1716,6 +1745,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "updateShippingMethodsStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/updateShippingMethodsStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "validateLineItemsInCartStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateLineItemsInCartStep",
                       "children": []
                     }
                   ]
@@ -2359,7 +2395,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+currency",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -2664,7 +2700,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+customer",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -3497,7 +3533,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "fulfillment+userGuide",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -3664,6 +3700,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "createAndCompleteReturnOrderWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/createAndCompleteReturnOrderWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "createCartWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/createCartWorkflow",
                       "children": []
                     },
                     {
@@ -3888,6 +3931,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "transferCartCustomerWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/transferCartCustomerWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "updateCartPromotionsWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/updateCartPromotionsWorkflow",
                       "children": []
                     },
                     {
@@ -5103,7 +5153,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+inventory",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -5998,7 +6048,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+loyalty",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -6485,7 +6535,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+order",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -9324,7 +9374,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+payment",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -9660,6 +9710,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "title": "updateRegionsWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/updateRegionsWorkflow",
                       "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "updateTaxLinesWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/updateTaxLinesWorkflow",
+                      "children": []
                     }
                   ]
                 },
@@ -9709,13 +9766,6 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "ref",
-                      "title": "createPaymentSessionStep",
-                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createPaymentSessionStep",
-                      "children": []
-                    },
-                    {
-                      "loaded": true,
-                      "type": "ref",
                       "title": "createRefundReasonStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createRefundReasonStep",
                       "children": []
@@ -9751,8 +9801,22 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "ref",
+                      "title": "replacePaymentAccountHolderStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/replacePaymentAccountHolderStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
                       "title": "setRegionsPaymentProvidersStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/setRegionsPaymentProvidersStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "tryCreatePaymentSessionStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/tryCreatePaymentSessionStep",
                       "children": []
                     },
                     {
@@ -10437,7 +10501,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+pricing",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -11629,7 +11693,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+product",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -13235,7 +13299,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+promotion",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -13486,6 +13550,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "refreshCartItemsWorkflow",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/refreshCartItemsWorkflow",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "refreshCartPromotionAdjustmentsWorkflow",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/refreshCartPromotionAdjustmentsWorkflow",
                       "children": []
                     },
                     {
@@ -14226,7 +14297,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+region",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -14674,7 +14745,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+salesChannel",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -15067,7 +15138,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+settings",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -15745,7 +15816,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+stockLocation",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -16102,7 +16173,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+store",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -16436,7 +16507,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+storeCredit",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -16867,7 +16938,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+tax",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -17675,7 +17746,7 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+translation",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
@@ -18173,12 +18244,19 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
-          "title": "Admin User Guides",
+          "title": "Merchant Guides",
           "autogenerate_tags": "userGuide+user",
           "autogenerate_as_ref": true,
           "sort_sidebar": "alphabetize",
           "description": "Learn how to utilize and manage User features in the Medusa Admin dashboard.",
           "children": [
+            {
+              "loaded": true,
+              "type": "ref",
+              "title": "Audit Logs",
+              "path": "https://docs.medusajs.com/user-guide/settings/audit-logs",
+              "children": []
+            },
             {
               "loaded": true,
               "type": "ref",

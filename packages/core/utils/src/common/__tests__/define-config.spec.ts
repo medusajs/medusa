@@ -18,6 +18,7 @@ describe("defineConfig", function () {
     "MEDUSA_CLOUD_EMAILS_ENDPOINT",
     "MEDUSA_CLOUD_PAYMENTS_ENDPOINT",
     "MEDUSA_CLOUD_SEARCH_ENDPOINT",
+    "MEDUSA_CLOUD_SEARCH_SEED_ON_START",
     "MEDUSA_CLOUD_AUDIT_ENDPOINT",
     "MEDUSA_CLOUD_OAUTH_AUTHORIZE_ENDPOINT",
     "MEDUSA_CLOUD_OAUTH_TOKEN_ENDPOINT",
@@ -236,7 +237,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "sessionOptions": {},
         },
@@ -597,7 +603,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "sessionOptions": {},
         },
@@ -812,7 +823,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "sessionOptions": {},
         },
@@ -1028,7 +1044,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "sessionOptions": {},
         },
@@ -1234,7 +1255,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "sessionOptions": {},
         },
@@ -1443,7 +1469,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "sessionOptions": {},
         },
@@ -1659,7 +1690,7 @@ describe("defineConfig", function () {
           "workflows": {
             "options": {
               "redis": {
-                "url": "redis://localhost:6379",
+                "redisUrl": "redis://localhost:6379",
               },
             },
             "resolve": "@medusajs/medusa/workflow-engine-redis",
@@ -1704,7 +1735,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "redisUrl": "redis://localhost:6379",
           "sessionOptions": {},
@@ -1925,7 +1961,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "redisUrl": undefined,
           "sessionOptions": {},
@@ -2143,7 +2184,7 @@ describe("defineConfig", function () {
           "workflows": {
             "options": {
               "redis": {
-                "url": "redis://localhost:6379",
+                "redisUrl": "redis://localhost:6379",
               },
             },
             "resolve": "@medusajs/medusa/workflow-engine-redis",
@@ -2188,7 +2229,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "redisUrl": "redis://localhost:6379",
           "sessionOptions": {
@@ -2422,7 +2468,7 @@ describe("defineConfig", function () {
           "workflows": {
             "options": {
               "redis": {
-                "url": "redis://localhost:6379",
+                "redisUrl": "redis://localhost:6379",
               },
             },
             "resolve": "@medusajs/medusa/workflow-engine-redis",
@@ -2467,7 +2513,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "redisUrl": "redis://localhost:6379",
           "sessionOptions": {
@@ -2870,7 +2921,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "sessionOptions": {
             "dynamodbOptions": {
@@ -3120,6 +3176,7 @@ describe("defineConfig", function () {
             ],
             "paymentsEndpoint": "test-payments-endpoint",
             "searchEndpoint": undefined,
+            "searchSeedOnStart": undefined,
             "webhookSecret": "test-webhook-secret",
           },
           "databaseUrl": "postgres://localhost/medusa-starter-default",
@@ -3146,12 +3203,62 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "sessionOptions": {},
         },
       }
     `)
+  })
+
+  it("should merge custom redisOptions.socket with the default reconnectStrategy", function () {
+    const config = defineConfig({
+      projectConfig: {
+        http: {} as any,
+        redisOptions: { name: "medusa", socket: { connectTimeout: 10000 } },
+      },
+    })
+
+    expect(config.projectConfig.redisOptions).toEqual({
+      name: "medusa",
+      commandOptions: { timeout: 60000 },
+      socket: {
+        connectTimeout: 10000,
+        reconnectStrategy: expect.any(Function),
+      },
+    })
+  })
+
+  it("should allow overriding the default redisOptions reconnectStrategy", function () {
+    const reconnectStrategy = () => false as const
+    const config = defineConfig({
+      projectConfig: {
+        http: {} as any,
+        redisOptions: { socket: { reconnectStrategy } },
+      },
+    })
+
+    expect(config.projectConfig.redisOptions?.socket?.reconnectStrategy).toBe(
+      reconnectStrategy
+    )
+  })
+
+  it("should allow overriding the default redisOptions command timeout", function () {
+    const config = defineConfig({
+      projectConfig: {
+        http: {} as any,
+        redisOptions: { commandOptions: { timeout: 5000 } },
+      },
+    })
+
+    expect(config.projectConfig.redisOptions?.commandOptions).toEqual({
+      timeout: 5000,
+    })
   })
 
   it("should merge custom projectConfig.cloud", function () {
@@ -3388,6 +3495,7 @@ describe("defineConfig", function () {
             "paymentAccounts": undefined,
             "paymentsEndpoint": "overriden-payments-endpoint",
             "searchEndpoint": undefined,
+            "searchSeedOnStart": undefined,
             "webhookSecret": "overriden-webhook-secret",
           },
           "databaseUrl": "postgres://localhost/medusa-starter-default",
@@ -3414,7 +3522,12 @@ describe("defineConfig", function () {
             "storeCors": "http://localhost:8000",
           },
           "redisOptions": {
-            "retryStrategy": [Function],
+            "commandOptions": {
+              "timeout": 60000,
+            },
+            "socket": {
+              "reconnectStrategy": [Function],
+            },
           },
           "sessionOptions": {},
         },
@@ -3456,6 +3569,26 @@ describe("defineConfig", function () {
     })
     expect(config.projectConfig.cloud?.searchEndpoint).toBe(
       "https://search.medusa.cloud"
+    )
+  })
+
+  it("should turn off seeding on start when MEDUSA_CLOUD_SEARCH_SEED_ON_START is false", function () {
+    const originalEnv = { ...process.env }
+
+    process.env.EXECUTION_CONTEXT = "medusa-cloud"
+    process.env.MEDUSA_CLOUD_ENVIRONMENT_HANDLE = "test-environment"
+    process.env.MEDUSA_CLOUD_API_KEY = "test-api-key"
+    process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT = "https://search.medusa.cloud"
+    process.env.MEDUSA_CLOUD_SEARCH_SEED_ON_START = "false"
+
+    const config = defineConfig()
+
+    process.env = { ...originalEnv }
+
+    expect(config.modules!["search"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({ seed_on_start: false }),
+      })
     )
   })
 

@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.22.7
+  version: 2.23.1
   title: Medusa Storefront API
   license:
     name: MIT
@@ -10934,7 +10934,7 @@ paths:
         Initialize and add a payment session to a payment collection. This is used during checkout, where you create a payment collection for the cart, then initialize a payment session for the payment provider that the customer chooses.
         It's highly recommended to have an amount greater than `0` in the payment collection, as some payment providers, such as Stripe, require a non-zero amount to create a payment session. Otherwise, an error will be thrown on the payment provider's side.
         In cases where you want to create a payment session for a payment collection with an amount of `0`, you can use the Manual System Payment Provider instead of third-party payment providers. The Manual System Payment Provider is built into Medusa and allows you to create payment sessions without interacting with an external payment provider.
-        Make sure to configure the Manual System Payment Provider in your store's region. Learn more in the [Manage Region](https://docs.medusajs.com/user-guide/settings/regions#edit-region-details) user guide.
+        Make sure to configure the Manual System Payment Provider in your store's region. Learn more in the [Manage Region](https://docs.medusajs.com/user-guide/settings/regions#edit-region-details) Merchant Guide.
       externalDocs:
         url: https://docs.medusajs.com/resources/storefront-development/checkout/payment
         description: 'Storefront guide: How to implement payment during checkout.'
@@ -19929,6 +19929,151 @@ components:
                 type: string
                 title: scope_id
                 description: The ID of the scope's entity, such as `org_123`. Must be passed with `scope`.
+    AdminAuditLog:
+      type: object
+      description: 'An audit log: one action, who performed it, on which resource, and how it ended.'
+      x-schemaName: AdminAuditLog
+      required:
+        - id
+        - started_at
+        - ended_at
+        - actor_type
+        - actor_id
+        - impersonator_id
+        - action
+        - resource_type
+        - resource_id
+        - outcome
+        - request
+        - request_data
+        - response_data
+        - metadata
+      properties:
+        id:
+          type: string
+          title: id
+          description: The audit log's ID.
+        started_at:
+          type: string
+          title: started_at
+          description: When the action started, such as when the request arrived.
+        ended_at:
+          type: string
+          title: ended_at
+          description: When the action ended, such as when the response was sent.
+        actor_type:
+          type: string
+          title: actor_type
+          description: The type of actor that performed the action.
+        actor_id:
+          type: string
+          title: actor_id
+          description: The ID of the user, API key, or customer that performed the action.
+        impersonator_id:
+          type: string
+          title: impersonator_id
+          description: The ID of the Medusa staff member that performed the action while acting as the actor, on Cloud.
+        action:
+          type: string
+          title: action
+          description: The name of the action, such as `order.cancel` or `POST /admin/orders/:id/cancel`.
+        resource_type:
+          type: string
+          title: resource_type
+          description: The type of resource acted on, such as `order`.
+        resource_id:
+          type: string
+          title: resource_id
+          description: The ID of the resource acted on. It's `null` when the action acts on several resources.
+        outcome:
+          type: string
+          description: How the action ended. `denied` is a `401` or `403` response, and `failed` is any other `4xx` or `5xx` response.
+          enum:
+            - succeeded
+            - denied
+            - failed
+        request:
+          $ref: '#/components/schemas/AdminAuditLogRequest'
+        request_data:
+          type: object
+          description: The request fields that the route chose to keep.
+        response_data:
+          type: object
+          description: The response fields that the route chose to keep.
+        metadata:
+          type: object
+          description: Any other data attached to the audit log.
+    AdminAuditLogDateRange:
+      type: object
+      description: A date range filter, with dates as ISO 8601 strings.
+      x-schemaName: AdminAuditLogDateRange
+      properties:
+        $gt:
+          type: string
+          title: $gt
+          description: Filter by values greater than this parameter. Useful for numbers and dates only.
+        $gte:
+          type: string
+          title: $gte
+          description: Filter by values greater than or equal to this parameter. Useful for numbers and dates only.
+        $lt:
+          type: string
+          title: $lt
+          description: Filter by values less than this parameter. Useful for numbers and dates only.
+        $lte:
+          type: string
+          title: $lte
+          description: Filter by values less than or equal to this parameter. Useful for numbers and dates only.
+    AdminAuditLogRequest:
+      type: object
+      description: The HTTP details of an audit log written for an API request.
+      x-schemaName: AdminAuditLogRequest
+      required:
+        - method
+        - route
+        - path
+        - status_code
+        - request_id
+        - ip_address
+        - user_agent
+      properties:
+        method:
+          type: string
+          title: method
+          description: The HTTP method, such as `POST`.
+        route:
+          type: string
+          title: route
+          description: The route pattern, such as `/admin/orders/:id/cancel`.
+        path:
+          type: string
+          title: path
+          description: The request path without the query string.
+        status_code:
+          type: number
+          title: status_code
+          description: The response status code.
+        request_id:
+          type: string
+          title: request_id
+          description: The request ID, the same one that appears in the application logs.
+        ip_address:
+          type: string
+          title: ip_address
+          description: The client IP address.
+        user_agent:
+          type: string
+          title: user_agent
+          description: The client user agent.
+    AdminAuditLogResponse:
+      type: object
+      description: The audit log's details.
+      x-schemaName: AdminAuditLogResponse
+      required:
+        - audit_log
+      properties:
+        audit_log:
+          $ref: '#/components/schemas/AdminAuditLog'
     AdminAuthorizeOrderPaymentSession:
       type: object
       description: The details for authorizing a payment session for an order.

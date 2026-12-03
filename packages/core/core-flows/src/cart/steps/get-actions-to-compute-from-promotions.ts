@@ -1,6 +1,8 @@
 import {
   ComputeActionContext,
+  ComputeActionItemLine,
   ComputeActionOptions,
+  ComputeActionShippingLine,
   IPromotionModuleService,
 } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
@@ -33,6 +35,8 @@ export interface GetActionsToComputeFromPromotionsStepInput {
    */
   additional_promotion_context?: Record<string, unknown>
 }
+
+type CurrentLine = ComputeActionItemLine | ComputeActionShippingLine
 
 export const getActionsToComputeFromPromotionsStepId =
   "get-actions-to-compute-from-promotions"
@@ -71,6 +75,27 @@ export const getActionsToComputeFromPromotionsStep = createStep(
     const mergedContext: ComputeActionContext = {
       ...computeActionContext,
       ...(setPromotionContextResult ?? {}),
+    }
+
+    // The additional context can be computed before adjustments were last
+    // updated, so keep the current adjustments of the lines it returns.
+    for (const key of ["items", "shipping_methods"] as const) {
+      const contextLines = setPromotionContextResult?.[key]
+      if (!Array.isArray(contextLines)) {
+        continue
+      }
+
+      const currentLines: CurrentLine[] = computeActionContext[key] ?? []
+      const currentLinesById = new Map(
+        currentLines.map((line) => [line.id, line])
+      )
+
+      mergedContext[key] = contextLines.map((line) => {
+        const currentLine = currentLinesById.get(line?.id)
+        return currentLine
+          ? { ...line, adjustments: currentLine.adjustments }
+          : line
+      })
     }
 
     const actionsToCompute = await promotionService.computeActions(

@@ -220,6 +220,35 @@ moduleIntegrationTestRunner<SearchService>({
           })
         })
 
+        it("does not seed on start when seed_on_start is false", async () => {
+          const version = await activeVersion(service, "product")
+          await updateVersionRecords(service, {
+            selector: { id: version.id },
+            data: { status: "pending" },
+          })
+          const syncsBefore = await syncRecords(service, {})
+
+          const moduleOptions = (service as any).moduleOptions_
+          moduleOptions.seed_on_start = false
+          try {
+            await boot(service)
+          } finally {
+            delete moduleOptions.seed_on_start
+          }
+
+          expect((await activeVersion(service, "product")).status).toBe(
+            "pending"
+          )
+          expect(await syncRecords(service, {})).toHaveLength(
+            syncsBefore.length
+          )
+
+          await updateVersionRecords(service, {
+            selector: { id: version.id },
+            data: { status: "ready" },
+          })
+        })
+
         it("does not hold the application hook until seeding finishes", async () => {
           const index = definition(service, "product")!
           const originalSeed = index.seed
