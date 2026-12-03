@@ -13,6 +13,8 @@ export type HookRegistration = { workflowId: string; file?: string }
  *     decided at runtime, and the loader unregisters disabled workflows
  *   - ones defining scheduled workflows, which schedule themselves when
  *     defined
+ * - `eagerFiles` are files that can't be described (their workflow ids or
+ *   hooks aren't known): they load at boot, so nothing is recorded for them
  */
 export function buildWorkflowManifest({
   workflowFiles,
@@ -20,6 +22,7 @@ export function buildWorkflowManifest({
   hookRegistrations,
   workflowDirs,
   hasFileConfig,
+  eagerFiles: forcedEagerFiles = [],
 }: {
   /** Workflow id -> the file defining it */
   workflowFiles: Map<string, string>
@@ -28,14 +31,23 @@ export function buildWorkflowManifest({
   /** The folders workflows are loaded from */
   workflowDirs: string[]
   hasFileConfig: (file: string) => boolean
+  /**
+   * Files that must load at boot: the workflows they define are not recorded,
+   * the hooks they register are dropped and they are never lazy.
+   */
+  eagerFiles?: string[]
 }) {
   const workflows: Record<string, string> = {}
   const lazyWorkflowFiles = new Set<string>()
   const workflowHooks: Record<string, string[]> = {}
   const kept: Record<string, string> = {}
 
-  const eagerFiles = new Set<string>()
+  const forced = new Set(forcedEagerFiles)
+  const eagerFiles = new Set<string>(forced)
   for (const [workflowId, file] of workflowFiles) {
+    if (forced.has(file)) {
+      continue
+    }
     if (hasFileConfig(file)) {
       kept[file] = "workflow: has a file config"
       eagerFiles.add(file)
@@ -59,6 +71,7 @@ export function buildWorkflowManifest({
     // A file registering a hook on a workflow it defines loads with it
     if (
       !file ||
+      forced.has(file) ||
       workflowFiles.get(workflowId) === file ||
       hasFileConfig(file)
     ) {

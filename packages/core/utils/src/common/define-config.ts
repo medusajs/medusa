@@ -560,6 +560,10 @@ function normalizeProjectConfig(
       .map((handle) => handle.trim())
       .filter(Boolean),
     searchEndpoint: process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT,
+    searchSeedOnStart:
+      process.env.MEDUSA_CLOUD_SEARCH_SEED_ON_START === "false"
+        ? false
+        : undefined,
     auditEndpoint: process.env.MEDUSA_CLOUD_AUDIT_ENDPOINT,
     oauthAuthorizeEndpoint: process.env.MEDUSA_CLOUD_OAUTH_AUTHORIZE_ENDPOINT,
     oauthTokenEndpoint: process.env.MEDUSA_CLOUD_OAUTH_TOKEN_ENDPOINT,
@@ -731,6 +735,9 @@ function applyCloudOptionsToModules(
             endpoint: config.searchEndpoint,
             environment_handle: config.environmentHandle,
           },
+          ...(config.searchSeedOnStart === false
+            ? { seed_on_start: false }
+            : {}),
           ...(module.options ?? {}),
         }
         break

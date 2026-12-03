@@ -2,13 +2,21 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "fs"
 import { writeFile } from "fs/promises"
 import { createRequire } from "module"
 import path from "path"
+import { writeCodeCache } from "./code-cache"
 import {
   BUNDLE_FILE_NAME,
+  CODE_CACHE_FILE_NAME,
   PACKAGES_FILE_NAME,
   MAIN_FILE_NAME,
 } from "./constants"
+import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
 import { copyIncludedFiles } from "./include"
-import { describeManifest, keyManifest } from "./manifest"
+import {
+  describeManifest,
+  describeUnreadable,
+  keyManifest,
+  listUnreadable,
+} from "./manifest"
 import {
   findNodeModulesRoot,
   findPackageRoot,
@@ -64,8 +72,16 @@ export async function bundleBackend({
     loaded,
     configured,
     include,
+    unreadable,
   } = await collect()
   logger.info(describeManifest(manifest))
+  const unreadableMessage = describeUnreadable(unreadable)
+  if (unreadableMessage) {
+    logger.info(unreadableMessage)
+    logger.debug(
+      `Files that could not be described:\n${listUnreadable(unreadable).join("\n")}`
+    )
+  }
   logger.debug(`Kept eager: ${JSON.stringify(kept)}`)
 
   const nodeModulesRoot = findNodeModulesRoot(directory)
@@ -190,6 +206,12 @@ export async function bundleBackend({
       .map((dir) => findPackageRoot(path.join(dir, "x")) ?? dir)
   )
   packageRoots.forEach(snapshotTree)
+
+  // The app runs the same way unbundled, so this doesn't stop the build
+  const duplicates = findDuplicatePackages(registry.values())
+  if (duplicates.length) {
+    logger.warn(describeDuplicatePackages(duplicates, directory))
+  }
 
   // Small files read at runtime, plus the package.json of every bundled
   // package (read for versions, e.g. by instrumentation)
@@ -373,6 +395,22 @@ export async function bundleBackend({
     )
   )
   await writeFile(path.join(outDir, BUNDLE_FILE_NAME), LAUNCHER)
+
+  // The bundle runs without it, only with more memory
+  try {
+    const bytes = writeCodeCache(
+      path.join(outDir, MAIN_FILE_NAME),
+      path.join(outDir, CODE_CACHE_FILE_NAME)
+    )
+    logger.info(
+      `Wrote the bundle's code cache (${(bytes / 1e6).toFixed(1)} MB)`
+    )
+  } catch (error) {
+    rmSync(path.join(outDir, CODE_CACHE_FILE_NAME), { force: true })
+    logger.warn(
+      `Could not write the bundle's code cache, so it will use more memory at boot: ${error.message}`
+    )
+  }
 
   logger.info(
     `Bundled backend into ${BUNDLE_FILE_NAME}: ${registry.size} modules (${(
