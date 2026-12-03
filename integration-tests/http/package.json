@@ -7,7 +7,9 @@
   "scripts": {
     "test:integration": "jest --no-cache --bail --detectOpenHandles --forceExit --logHeapUsage",
     "test:integration:chunk": "jest --silent --no-cache --bail --forceExit",
-    "build": "yarn run -T tsc --allowJs --outDir ./dist"
+    "build": "yarn run -T tsc --allowJs --outDir ./dist",
+    "build:bundle": "node ./build-bundle.js",
+    "test:integration:bundle": "MEDUSA_TEST_BUNDLE=true jest --no-cache --bail --detectOpenHandles --forceExit --logHeapUsage"
   },
   "dependencies": {
     "@medusajs/api-key": "workspace:^",
