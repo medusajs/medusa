@@ -1,6 +1,6 @@
 import { ICacheService } from "@medusajs/framework/types"
 import { isDefined, MedusaError } from "@medusajs/framework/utils"
-import type { TokenEndpointResponse } from "oauth4webapi" with {
+import type { ClientAuth, TokenEndpointResponse } from "oauth4webapi" with {
   "resolution-mode": "import",
 }
 import type { Configuration, ServerMetadata } from "openid-client" with {
@@ -15,7 +15,7 @@ import {
   OidcExchangeCodeResult,
   OidcMappedClaims,
 } from "./types"
-import { assertSecureUrl } from "../utils"
+import { assertSecureUrl, buildBasicAuthorization } from "../utils"
 
 const DEFAULT_SCOPES = ["openid", "email", "profile"]
 const DEFAULT_CLOCK_TOLERANCE_SECONDS = 5
@@ -51,6 +51,17 @@ function loadOpenIdClient(): OpenIdClient {
 function loadOAuth(): OAuth {
   oauth ??= require("oauth4webapi") as OAuth
   return oauth
+}
+
+// The libraries' ClientSecretBasic always form-urlencodes the credentials, which
+// Google and Okta don't decode: any "-", "_" or "." in them fails client authentication.
+function clientSecretBasic(clientSecret: string): ClientAuth {
+  return (_as, client, _body, headers) => {
+    headers.set(
+      "authorization",
+      buildBasicAuthorization(client.client_id, clientSecret)
+    )
+  }
 }
 
 // openid-client throws generic messages ("something went wrong") with the actual reason as the cause,
@@ -212,9 +223,7 @@ export class OidcEngine {
       const response = await oauth.authorizationCodeGrantRequest(
         authorizationServer,
         client,
-        this.options_.client_secret
-          ? oauth.ClientSecretPost(this.options_.client_secret)
-          : oauth.None(),
+        this.clientAuth_(oauth),
         callbackParams,
         redirectUri,
         input.codeVerifier,
@@ -376,9 +385,7 @@ export class OidcEngine {
           this.options_.clock_tolerance_seconds ??
           DEFAULT_CLOCK_TOLERANCE_SECONDS,
       },
-      this.options_.client_secret
-        ? client.ClientSecretPost(this.options_.client_secret)
-        : client.None()
+      this.clientAuth_(client)
     )
 
     config.timeout = this.httpTimeoutMs_ / 1000
@@ -387,6 +394,17 @@ export class OidcEngine {
     }
 
     return config
+  }
+
+  // oauth4webapi and openid-client export the same client authentication helpers
+  protected clientAuth_(lib: OAuth | OpenIdClient) {
+    const { client_secret, token_endpoint_auth_method } = this.options_
+    if (!client_secret) {
+      return lib.None()
+    }
+    return token_endpoint_auth_method === "client_secret_basic"
+      ? clientSecretBasic(client_secret)
+      : lib.ClientSecretPost(client_secret)
   }
 
   // assertSecureUrl already limits http:// to localhost outside production
