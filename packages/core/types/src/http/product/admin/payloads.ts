@@ -779,6 +779,20 @@ export interface AdminUpdateProductOptionValues {
    * The IDs of specific option values to remove.
    */
   remove?: string[]
+  /**
+   * The rank for each option value. The keys are the option values,
+   * and the values are their respective ranks. Only allowed for exclusive
+   * options: the values of global options are ranked by updating the option itself.
+   *
+   * @since 2.23.3
+   *
+   * @example
+   * {
+   *   "S": 0,
+   *   "M": 1
+   * }
+   */
+  ranks?: Record<string, number>
 }
 
 export interface AdminLinkProductOptions {
@@ -789,6 +803,8 @@ export interface AdminLinkProductOptions {
    * 2. An object with `id` and `value_ids` to add an existing product option with specific values. This
    * is useful when you want to associate only specific option values of an option to the product.
    * 3. An object to create a new product option.
+   *
+   * Added options are placed after the product's existing options, unless `ranks` places them.
    */
   add?: (string | AdminCreateProductOption | AdminLinkProductOptionWithValues)[]
   /**
@@ -799,6 +815,20 @@ export interface AdminLinkProductOptions {
    * The list of product option value updates for existing product options.
    */
   update?: AdminUpdateProductOptionValues[]
+  /**
+   * The rank of each of the product's options, applied after the options are added
+   * and removed. The keys are the options' titles, and the values are their
+   * respective ranks. Options left out keep their current position as their rank.
+   *
+   * @since 2.23.3
+   *
+   * @example
+   * {
+   *   "Size": 0,
+   *   "Color": 1
+   * }
+   */
+  ranks?: Record<string, number>
 }
 
 export interface AdminUpdateVariantPrice {
