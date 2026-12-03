@@ -145,6 +145,35 @@ medusaIntegrationTestRunner({
       })
     })
 
+    describe("GET /store/product-categories/:id", () => {
+      it("returns 404 when the category does not exist", async () => {
+        const response = await api
+          .get(`/store/product-categories/pcat_doesnotexist`, storeHeaders)
+          .catch((e) => e.response)
+
+        expect(response.status).toEqual(404)
+        expect(response.data.message).toEqual(
+          "Product category with id: pcat_doesnotexist was not found"
+        )
+      })
+
+      it.each([
+        ["inactive", { is_active: false, is_internal: false }],
+        ["internal", { is_active: true, is_internal: true }],
+      ])("returns 404 for an %s category", async (_, flags) => {
+        const category = await createCategory({ name: "hidden", ...flags }, [])
+
+        const response = await api
+          .get(`/store/product-categories/${category.id}`, storeHeaders)
+          .catch((e) => e.response)
+
+        expect(response.status).toEqual(404)
+        expect(response.data.message).toEqual(
+          `Product category with id: ${category.id} was not found`
+        )
+      })
+    })
+
     describe("published products", () => {
       const createProduct = async (title, status) =>
         (

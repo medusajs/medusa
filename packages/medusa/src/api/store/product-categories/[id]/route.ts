@@ -16,7 +16,7 @@ export const GET = async (
 ) => {
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
 
-  const { data: category } = await query.graph(
+  const { data: categories } = await query.graph(
     {
       entity: "product_category",
       filters: { id: req.params.id, ...req.filterableFields },
@@ -28,6 +28,8 @@ export const GET = async (
     }
   )
 
+  const category = categories[0]
+
   if (!category) {
     throw new MedusaError(
       MedusaError.Types.NOT_FOUND,
@@ -35,5 +37,5 @@ export const GET = async (
     )
   }
 
-  res.json({ product_category: category[0] })
+  res.json({ product_category: category })
 }
