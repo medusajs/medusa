@@ -125,6 +125,42 @@ The next time you start the Medusa application, it will run this job every day a
 
 ---
 
+## How Medusa Runs Scheduled Jobs
+
+This section explains how Medusa discovers and runs scheduled jobs, and what you need to handle in your job's implementation.
+
+### Scheduled Jobs in Plugins
+
+Medusa loads scheduled jobs from the `src/jobs` directory of your Medusa application and of every [plugin](../plugins/page.mdx) registered in `medusa-config.ts`. So, a plugin can ship scheduled jobs in its `src/jobs` directory, and the Medusa application that installs the plugin runs them without extra configuration.
+
+### Worker Mode
+
+Medusa only registers scheduled jobs in instances whose [worker mode](../../production/worker-mode/page.mdx) is `worker` or `shared`. Instances running in `server` mode don't run scheduled jobs.
+
+### Scheduled Jobs are Workflows
+
+Medusa wraps each scheduled job's function in a [workflow](../workflows/page.mdx) named `job-{name}`, where `{name}` is the job's configured `name`. The [Workflow Engine Module](!resources!/infrastructure-modules/workflow-engine) schedules and runs this workflow. So, the Workflow Engine Module in use determines how the job runs:
+
+- [In-Memory Workflow Engine Module](!resources!/infrastructure-modules/workflow-engine/in-memory): Each Medusa instance schedules the job with in-process timers. If you run multiple worker instances, each of them runs the job. Medusa doesn't store the schedule, so the job doesn't run while the application is stopped, and Medusa doesn't run missed executions when it starts again. Use this module for local development only.
+- [Redis Workflow Engine Module](!resources!/infrastructure-modules/workflow-engine/redis): Medusa stores the job's schedule in Redis and runs each scheduled execution in one worker instance, even if you run multiple worker instances. On Cloud, Medusa configures this module for you.
+
+### Failures and Retries
+
+If a scheduled job's function throws an error, Medusa logs the error and runs the job again at its next scheduled time. Medusa doesn't retry the failed execution.
+
+To retry or roll back individual operations within a job, execute a workflow in the job, as shown in the [previous example](#example-sync-products-once-a-day). Then, [configure retries](../workflows/retry-failed-steps/page.mdx) on the workflow's steps, and implement [compensation functions](../workflows/compensation-function/page.mdx) to undo changes when a step fails.
+
+### Overlapping Executions and Idempotency
+
+Medusa doesn't guarantee that a job's executions never overlap or that each scheduled execution runs exactly once. For example, a long-running execution may still be in progress when the next one starts.
+
+So, implement your scheduled job so that running it more than once is safe. For example:
+
+- Store the state of the records the job processes in your module's data models, and skip records that the job already processed.
+- Use [locks](../workflows/locks/page.mdx) in the workflow that the job executes to prevent concurrent executions from processing the same data.
+
+---
+
 ## Check the Scheduled Time of a Job
 
 Medusa runs scheduled jobs at the pattern you specify in the `schedule` property of the job's configurations. During a run, you can check the exact date and time the job was scheduled to run at using the `context` parameter of the scheduled job function.
