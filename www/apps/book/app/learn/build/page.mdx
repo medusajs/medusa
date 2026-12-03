@@ -176,6 +176,8 @@ To catch files or packages that the bundle can't load before you deploy it, pass
 npx medusa build --bundle --check-bundle
 ```
 
+If your application reads files from a path that it computes at runtime, such as a template that it picks by name, the build can't find them. List such files in the [bundle.include](../configurations/medusa-config/page.mdx#include) option of `medusa-config.ts` so that the build copies them into the bundle.
+
 Learn more in the [build command reference](!resources!/medusa-cli/commands/build#bundled-build).
 
 ---
