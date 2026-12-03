@@ -5959,9 +5959,12 @@
               "properties": {
                 "quantityNotAllocated": {
                   "type": "string"
+                },
+                "quantityExceedsAvailable": {
+                  "type": "string"
                 }
               },
-              "required": ["quantityNotAllocated"],
+              "required": ["quantityNotAllocated", "quantityExceedsAvailable"],
               "additionalProperties": false
             }
           },

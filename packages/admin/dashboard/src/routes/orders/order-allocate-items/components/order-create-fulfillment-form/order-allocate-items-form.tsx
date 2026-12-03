@@ -3,11 +3,7 @@ import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import * as zod from "zod"
 
-import {
-  AdminOrder,
-  AdminInventoryItem,
-  AdminOrderLineItem,
-} from "@medusajs/types"
+import { AdminOrder, AdminInventoryItem } from "@medusajs/types"
 import { Alert, Button, Heading, Input, Select, toast } from "@medusajs/ui"
 import { useForm, useWatch } from "react-hook-form"
 
@@ -22,18 +18,19 @@ import { useCreateReservationItem } from "../../../../../hooks/api/reservations"
 import { useStockLocations } from "../../../../../hooks/api/stock-locations"
 import { multiplyDecimal } from "../../../../../lib/number-helper"
 import { queryClient } from "../../../../../lib/query-client"
+import {
+  AllocationLineItem,
+  getOverAllocatedKeys,
+} from "./allocation-validation"
 import { AllocateItemsSchema } from "./constants"
 import { OrderAllocateItemsItem } from "./order-allocate-items-item"
 import { checkInventoryKit } from "./utils"
 import { useDocumentDirection } from "../../../../../hooks/use-document-direction"
-import { ExtendedVariant } from "../../../../product-variants/product-variant-detail/constants"
 
 /**
  * This extended type is based on expanded fields in packages/admin/dashboard/src/routes/orders/order-allocate-items/order-allocate-items.tsx
  */
-export type ExtendedLineItem = AdminOrderLineItem & {
-  variant?: ExtendedVariant
-}
+export type ExtendedLineItem = AllocationLineItem
 
 type OrderAllocateItemsFormProps = {
   order: AdminOrder
@@ -45,7 +42,6 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
   const { t } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const direction = useDocumentDirection()
-  const [disableSubmit, setDisableSubmit] = useState(false)
   const [filterTerm, setFilterTerm] = useState("")
 
   const { mutateAsync: allocateItems, isPending: isMutating } =
@@ -85,6 +81,21 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
 
   const handleSubmit = form.handleSubmit(async (data) => {
     try {
+      const invalidKeys = getOverAllocatedKeys({
+        items: itemsToAllocate,
+        quantities: data.quantity,
+        locationId: data.location_id,
+      })
+
+      if (invalidKeys.length > 0) {
+        form.setError("root.quantityExceedsAvailable", {
+          type: "manual",
+          message: t("orders.allocateItems.error.quantityExceedsAvailable"),
+        })
+
+        return
+      }
+
       const payload = Object.entries(data.quantity)
         .filter(([key]) => !key.endsWith("-"))
         .map(([key, quantity]) => [...key.split("-"), quantity])
@@ -148,28 +159,12 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
     value: number | null,
     isRoot?: boolean
   ) => {
-    let shouldDisableSubmit = false
-
     const key =
       isRoot && hasInventoryKit
         ? `quantity.${lineItem.id}-`
         : `quantity.${lineItem.id}-${inventoryItem.id}`
 
     form.setValue(key as keyof AllocateItemsSchemaType, `${value ?? ""}`)
-
-    // For a kit root, `value` is the line item quantity rather than a demand on
-    // any single inventory item. The per-item demand is derived below, once the
-    // line quantity has been multiplied by each item's required_quantity.
-    if (value && !(isRoot && hasInventoryKit)) {
-      const location = inventoryItem.location_levels?.find(
-        (l) => l.location_id === selectedLocationId
-      )
-      if (location) {
-        if ((location.available_quantity ?? 0) < value) {
-          shouldDisableSubmit = true
-        }
-      }
-    }
 
     if (hasInventoryKit && !isRoot) {
       // changed subitem in the kit -> we need to set parent to "-"
@@ -182,30 +177,22 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
       const item = itemsToAllocate.find((i) => i.id === lineItem.id)
 
       item?.variant?.inventory_items?.forEach((ii, ind: number) => {
-        const num = value || 0
+        const num = value ?? 0
         const inventory = item.variant?.inventory?.[ind]
+        if (!inventory?.id) {
+          return
+        }
+
         const requiredQuantity = multiplyDecimal(num, ii.required_quantity ?? 1)
 
         form.setValue(
-          `quantity.${lineItem.id}-${inventory?.id}`,
+          `quantity.${lineItem.id}-${inventory.id}`,
           requiredQuantity
         )
-
-        if (value) {
-          const location = inventory?.location_levels?.find(
-            (l) => l.location_id === selectedLocationId
-          )
-          if (location) {
-            if ((location.available_quantity ?? 0) < requiredQuantity) {
-              shouldDisableSubmit = true
-            }
-          }
-        }
       })
     }
 
-    form.clearErrors("root.quantityNotAllocated")
-    setDisableSubmit(shouldDisableSubmit)
+    form.clearErrors("root")
   }
 
   const selectedLocationId = useWatch({
@@ -213,14 +200,31 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
     control: form.control,
   })
 
+  const watchedQuantities = useWatch({
+    name: "quantity",
+    control: form.control,
+  })
+
+  const overAllocatedKeys = useMemo(
+    () =>
+      getOverAllocatedKeys({
+        items: itemsToAllocate,
+        quantities: watchedQuantities ?? {},
+        locationId: selectedLocationId,
+      }),
+    [itemsToAllocate, watchedQuantities, selectedLocationId]
+  )
+
   useEffect(() => {
     if (selectedLocationId) {
       form.setValue("quantity", defaultAllocations(itemsToAllocate))
+      form.clearErrors("root")
     }
   }, [selectedLocationId])
 
   const allocationError =
-    form.formState.errors?.root?.quantityNotAllocated?.message
+    form.formState.errors?.root?.quantityNotAllocated?.message ||
+    form.formState.errors?.root?.quantityExceedsAvailable?.message
 
   return (
     <RouteFocusModal.Form form={form}>
@@ -333,7 +337,7 @@ export function OrderAllocateItemsForm({ order }: OrderAllocateItemsFormProps) {
               size="small"
               type="submit"
               isLoading={isMutating}
-              disabled={!selectedLocationId || disableSubmit}
+              disabled={!selectedLocationId || overAllocatedKeys.length > 0}
             >
               {t("orders.allocateItems.action")}
             </Button>

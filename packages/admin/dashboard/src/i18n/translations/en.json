@@ -1535,7 +1535,8 @@
         "error": "Failed to allocate following items: {{items}}"
       },
       "error": {
-        "quantityNotAllocated": "There are unallocated items."
+        "quantityNotAllocated": "There are unallocated items.",
+        "quantityExceedsAvailable": "One or more items exceed the available quantity."
       }
     },
     "shipment": {

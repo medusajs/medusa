@@ -14,6 +14,7 @@ import { Thumbnail } from "../../../../../components/common/thumbnail"
 import { divideDecimal } from "../../../../../lib/number-helper"
 import { getFulfillableQuantity } from "../../../../../lib/order-item"
 import { Form } from "../../../../../components/common/form"
+import { getOverAllocatedKeys } from "./allocation-validation"
 import { AllocateItemsSchema } from "./constants"
 import { checkInventoryKit } from "./utils"
 import { ExtendedVariant } from "../../../../product-variants/product-variant-detail/constants"
@@ -75,13 +76,19 @@ export function OrderAllocateItemsItem({
     }
   }, [variant, locationId])
 
+  const overAllocatedKeys = useMemo(
+    () =>
+      getOverAllocatedKeys({
+        items: [item],
+        quantities: quantityField ?? {},
+        locationId,
+      }),
+    [item, quantityField, locationId]
+  )
+
   const hasQuantityError =
     !hasInventoryKit &&
-    availableQuantity &&
-    quantityField[`${item.id}-${item.variant?.inventory?.[0].id}`] &&
-    ((quantityField[
-      `${item.id}-${item.variant?.inventory?.[0].id}`
-    ] as number) ?? 0) > availableQuantity
+    overAllocatedKeys.includes(`${item.id}-${item.variant?.inventory?.[0]?.id}`)
 
   const minValue = 0
 
@@ -93,7 +100,7 @@ export function OrderAllocateItemsItem({
 
   const maxValue = Math.min(
     getFulfillableQuantity(item),
-    availableQuantity
+    availableQuantity != null
       ? Math.floor(divideDecimal(availableQuantity, rootRequiredQuantity))
       : Number.MAX_SAFE_INTEGER
   )
@@ -145,12 +152,14 @@ export function OrderAllocateItemsItem({
                     {t("labels.available")}
                   </span>
                   <span className="text-ui-fg-muted">
-                    {availableQuantity || "-"}
-                    {availableQuantity &&
+                    {availableQuantity ?? "-"}
+                    {availableQuantity != null &&
                       !hasInventoryKit &&
-                      quantityField[
-                        `${item.id}-${item.variant?.inventory?.[0].id}`
-                      ] && (
+                      Number(
+                        quantityField?.[
+                          `${item.id}-${item.variant?.inventory?.[0].id}`
+                        ]
+                      ) > 0 && (
                         <span className="txt-small ml-1 text-ui-fg-error">
                           -
                           {
@@ -172,7 +181,7 @@ export function OrderAllocateItemsItem({
                     {t("labels.inStock")}
                   </span>
                   <span className="text-ui-fg-muted">
-                    {inStockQuantity || "-"}
+                    {inStockQuantity ?? "-"}
                   </span>
                 </div>
               </div>
@@ -259,15 +268,14 @@ export function OrderAllocateItemsItem({
             (l) => l.location_id === locationId
           )
 
-          const hasQuantityError =
-            !!quantityField[`${item.id}-${i.id}`] &&
-            (quantityField[`${item.id}-${i.id}`] as number) >
-              (location?.available_quantity ?? 0)
+          const hasComponentError = overAllocatedKeys.includes(
+            `${item.id}-${i.id}`
+          )
 
           return (
             <div key={i.id} className="txt-small flex items-center gap-x-3 p-4">
               <div className="flex flex-1 flex-row items-center gap-3">
-                {hasQuantityError && (
+                {hasComponentError && (
                   <ExclamationCircleSolid className="text-ui-fg-error" />
                 )}
                 <div className="flex flex-col">
@@ -289,9 +297,9 @@ export function OrderAllocateItemsItem({
                       {t("labels.available")}
                     </span>
                     <span className="text-ui-fg-muted">
-                      {location?.available_quantity || "-"}
-                      {location?.available_quantity &&
-                        quantityField[`${item.id}-${i.id}`] && (
+                      {location?.available_quantity ?? "-"}
+                      {location?.available_quantity != null &&
+                        Number(quantityField?.[`${item.id}-${i.id}`]) > 0 && (
                           <span className="txt-small ml-1 text-ui-fg-error">
                             -{quantityField[`${item.id}-${i.id}`]}
                           </span>
@@ -308,7 +316,7 @@ export function OrderAllocateItemsItem({
                       {t("labels.inStock")}
                     </span>
                     <span className="text-ui-fg-muted">
-                      {location?.stocked_quantity || "-"}
+                      {location?.stocked_quantity ?? "-"}
                     </span>
                   </div>
                 </div>
