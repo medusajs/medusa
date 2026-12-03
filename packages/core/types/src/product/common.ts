@@ -693,6 +693,10 @@ export interface ProductOptionValueDTO {
    */
   option_id?: string | null
   /**
+   * The rank of the value among its option's values.
+   */
+  rank?: number | null
+  /**
    * Holds custom data in key-value pairs.
    */
   metadata?: MetadataType
@@ -1794,7 +1798,8 @@ export interface UpdateProductDTO {
    */
   category_ids?: string[]
   /**
-   * The product options to associate with the product.
+   * The product options to associate with the product. Their order is the
+   * order of the options on the product.
    */
   option_ids?: string[]
   /**
@@ -1888,4 +1893,14 @@ export type ProductOptionProductValueUpdate = {
    * The IDs of specific option values to remove from the product option.
    */
   remove?: string[]
+
+  /**
+   * The rank of each of the option's values. The keys are the option values,
+   * and the values are their respective ranks. Only exclusive options can have
+   * their values ranked through a product. The values of global options are
+   * ranked by updating the option itself.
+   *
+   * @since 2.23.3
+   */
+  ranks?: Record<string, number>
 }

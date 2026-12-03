@@ -15,6 +15,12 @@ const ProductProductOption = model.define("ProductProductOption", {
   product_option: model.belongsTo(() => ProductOption, {
     mappedBy: "products",
   }),
+  /**
+   * The option's position among the product's options.
+   *
+   * @since 2.23.3
+   */
+  rank: model.number().default(0),
   values: model.manyToMany(() => ProductOptionValue, {
     pivotEntity: () => ProductProductOptionValue,
   }),

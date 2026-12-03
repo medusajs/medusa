@@ -13,6 +13,7 @@ import {
   SqlEntityManager,
   wrap,
 } from "@medusajs/framework/mikro-orm/postgresql"
+import { ProductOptionOrder } from "../types"
 import { resolveAllowedOptionValues } from "../utils/resolve-allowed-option-values"
 
 export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
@@ -527,6 +528,77 @@ export class ProductRepository extends DALUtils.mikroOrmBaseRepositoryFactory(
     })
 
     return allowedValueIdsByProduct
+  }
+
+  /**
+   * Returns, for each product, the position of its linked options and of the
+   * option values it links, keyed by option id and option value id.
+   *
+   * Options are ordered by the rank of their link to the product, and values by
+   * their own rank (unranked values last). Ties fall back to creation order.
+   * Only values linked to the product are part of the result.
+   */
+  async getOptionOrderByProductIds(
+    productIds: string[],
+    context: Context = {}
+  ): Promise<Map<string, ProductOptionOrder>> {
+    const orderByProduct = new Map<string, ProductOptionOrder>()
+
+    if (!productIds.length) {
+      return orderByProduct
+    }
+
+    const manager = this.getActiveManager<SqlEntityManager>(context)
+    // Use the transaction-bound knex so we see pivot rows written earlier in
+    // the same transaction (e.g. by addProductOptionToProduct_).
+    const knex = manager.getTransactionContext() ?? manager.getKnex()
+
+    const rows: {
+      product_id: string
+      product_option_id: string
+      product_option_value_id: string | null
+    }[] = await knex("product_product_option as ppo")
+      .select(
+        "ppo.product_id",
+        "ppo.product_option_id",
+        "ppov.product_option_value_id"
+      )
+      .leftJoin("product_product_option_value as ppov", function (this: any) {
+        this.on("ppov.product_product_option_id", "ppo.id").andOnNull(
+          "ppov.deleted_at"
+        )
+      })
+      .leftJoin(
+        "product_option_value as pov",
+        "pov.id",
+        "ppov.product_option_value_id"
+      )
+      .whereIn("ppo.product_id", productIds)
+      .whereNull("ppo.deleted_at")
+      .orderByRaw(
+        "ppo.rank asc, ppo.created_at asc, ppo.id asc, pov.rank asc nulls last, pov.created_at asc, pov.id asc"
+      )
+
+    rows.forEach((row, position) => {
+      if (!orderByProduct.has(row.product_id)) {
+        orderByProduct.set(row.product_id, {
+          options: new Map(),
+          values: new Map(),
+        })
+      }
+
+      const order = orderByProduct.get(row.product_id)!
+
+      if (!order.options.has(row.product_option_id)) {
+        order.options.set(row.product_option_id, position)
+      }
+
+      if (row.product_option_value_id) {
+        order.values.set(row.product_option_value_id, position)
+      }
+    })
+
+    return orderByProduct
   }
 
   /**
