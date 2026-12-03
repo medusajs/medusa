@@ -1051,6 +1051,42 @@ medusaIntegrationTestRunner({
         ])
       })
 
+      it("should return the options and option values of a product in their ranked order", async () => {
+        const size = product.options.find((o) => o.title === "size")
+        const color = product.options.find((o) => o.title === "color")
+
+        await api.post(
+          `/admin/products/${product.id}/options/batch`,
+          {
+            update: [
+              { product_option_id: size.id, ranks: { small: 0, large: 1 } },
+            ],
+            ranks: { color: 0, size: 1 },
+          },
+          adminHeaders
+        )
+
+        const response = await api.get(
+          `/store/products?id=${product.id}&fields=options.title,options.values.value,options.values.rank`,
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        expect(response.data.products[0].options).toEqual([
+          expect.objectContaining({
+            title: "color",
+            values: [expect.objectContaining({ value: "green", rank: 0 })],
+          }),
+          expect.objectContaining({
+            title: "size",
+            values: [
+              expect.objectContaining({ value: "small", rank: 0 }),
+              expect.objectContaining({ value: "large", rank: 1 }),
+            ],
+          }),
+        ])
+      })
+
       it("should return a list of products filtered by option value ids", async () => {
         const sizeLargeId = getOptionValueId(product, "size", "large")
         expect(sizeLargeId).toBeDefined()

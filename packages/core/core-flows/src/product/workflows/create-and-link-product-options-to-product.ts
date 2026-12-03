@@ -9,7 +9,7 @@ import {
 import { isString, ProductWorkflowEvents } from "@medusajs/framework/utils"
 
 import { emitEventStep } from "../../common"
-import { createProductOptionsStep } from "../steps"
+import { createProductOptionsStep, setProductOptionRanksStep } from "../steps"
 import { setProductProductOptionsWorkflow } from "./set-product-product-options"
 
 /**
@@ -71,7 +71,23 @@ export type LinkProductOptionsToProductWorkflowInput = {
      * The IDs of the product option values to remove.
      */
     remove?: string[]
+    /**
+     * The rank of each of the option's values. The keys are the option values,
+     * and the values are their respective ranks. Only allowed for exclusive
+     * options: the values of global options are ranked by updating the option itself.
+     *
+     * @since 2.23.3
+     */
+    ranks?: Record<string, number>
   }>
+  /**
+   * The rank of each of the product's options, applied after the options are added
+   * and removed. The keys are the options' titles, and the values are their
+   * respective ranks. Options left out keep their current position as their rank.
+   *
+   * @since 2.23.3
+   */
+  ranks?: Record<string, number>
 }
 
 export const createAndLinkProductOptionsToProductWorkflowId =
@@ -117,7 +133,9 @@ export const createAndLinkProductOptionsToProductWorkflowId =
  *         ],
  *         remove: ["optval_1"]
  *       }
- *     ]
+ *     ],
+ *     // the rank of the product's options, by title
+ *     ranks: { Size: 0, Color: 1 }
  *   }
  * })
  *
@@ -212,6 +230,17 @@ export const createAndLinkProductOptionsToProductWorkflow = createWorkflow(
         remove: toRemoveOptions,
         update: toUpdateOptions,
       },
+    })
+
+    when(
+      "ranking-product-options",
+      { input },
+      ({ input }) => !!input.ranks
+    ).then(() => {
+      setProductOptionRanksStep({
+        product_id: input.product_id,
+        ranks: input.ranks as Record<string, number>,
+      })
     })
 
     const eventData = transform(input, ({ product_id }) => ({ id: product_id }))
