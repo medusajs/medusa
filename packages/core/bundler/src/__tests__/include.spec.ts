@@ -89,13 +89,18 @@ describe("copyIncludedFiles", () => {
 })
 
 describe("missing file hint", () => {
-  const run = (code: string) => {
+  const run = (
+    code: string,
+    snapshot: Record<string, [string, boolean][]> = {},
+    prepare: (root: string) => void = () => {}
+  ) => {
     const root = realpathSync(mkdtempSync(path.join(tmpdir(), "medusa-hint-")))
+    prepare(root)
     const script = `
       var __dirname = ${JSON.stringify(root)};
       ${RUNTIME_PATH_KEYS}
       ${RUNTIME_VIRTUAL_FS}
-      __medusaInstallVirtualFs({}, {});
+      __medusaInstallVirtualFs(${JSON.stringify(snapshot)}, {});
       var fs = require("fs");
       ${code}
     `
@@ -127,6 +132,61 @@ describe("missing file hint", () => {
       ...Array(4).fill('["ENOENT",-2,"open",true,true]'),
       "false",
       "false",
+    ])
+  })
+
+  it("reads an included file of a snapshotted package from the disk", () => {
+    const { out, err } = run(
+      `
+      var file = __dirname + "/node_modules/pkg/data/one.json";
+      var gone = __dirname + "/node_modules/pkg/data/two.json";
+      var lines = [fs.readFileSync(file, "utf8")];
+      try { fs.readFileSync(gone) } catch (e) { lines.push(e.code + " " + /bundle\\.include/.test(e.message)) }
+      fs.readFile(file, "utf8", (e, data) => { lines.push(data);
+        fs.promises.readFile(file, "utf8").then((data) => { lines.push(data);
+          console.log(lines.join("\\n"));
+        });
+      });
+    `,
+      {
+        "nm:pkg": [["data", true]],
+        "nm:pkg/data": [
+          ["one.json", false],
+          ["two.json", false],
+        ],
+      },
+      (root) => {
+        mkdirSync(path.join(root, "node_modules/pkg/data"), { recursive: true })
+        writeFileSync(path.join(root, "node_modules/pkg/data/one.json"), "one")
+      }
+    )
+    expect(err).toBe("")
+    expect(out.split("\n")).toEqual(["one", "ENOENT true", "one", "one"])
+  })
+
+  it("leaves writes and other open modes without the hint", () => {
+    const { out, err } = run(`
+      var inside = __dirname + "/static/uploads/a.png";
+      var hinted = (e) => e.code + " " + /bundle\\.include/.test(e.message);
+      var lines = [];
+      try { fs.writeFileSync(inside, "x") } catch (e) { lines.push(hinted(e)) }
+      try { fs.openSync(inside, "w") } catch (e) { lines.push(hinted(e)) }
+      try { fs.openSync(inside, "r+") } catch (e) { lines.push(hinted(e)) }
+      try { fs.openSync(inside, fs.constants.O_WRONLY | fs.constants.O_CREAT) } catch (e) { lines.push(hinted(e)) }
+      try { fs.openSync(inside, "r") } catch (e) { lines.push(hinted(e)) }
+      fs.open(inside, "a", (e) => { lines.push(hinted(e));
+        fs.promises.open(inside, "w").catch((e) => { lines.push(hinted(e));
+          fs.createWriteStream(inside).on("error", (e) => { lines.push(hinted(e));
+            console.log(lines.join("\\n"));
+          });
+        });
+      });
+    `)
+    expect(err).toBe("")
+    expect(out.split("\n")).toEqual([
+      ...Array(4).fill("ENOENT false"),
+      "ENOENT true",
+      ...Array(3).fill("ENOENT false"),
     ])
   })
 })
