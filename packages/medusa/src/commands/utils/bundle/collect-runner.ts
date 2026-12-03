@@ -2,7 +2,8 @@
  * Collects the build manifest for a bundled build. Runs in its own process
  * from the compiled application (`node collect-runner.js <output.json>` with
  * the build output as cwd), without a database: modules load schema-only, as
- * for type generation, and resource files are imported to read their exports.
+ * for type generation, and resource files (routes, subscribers, workflows,
+ * hooks) are read from their source, not loaded.
  */
 // Must load first: records lookups made while the framework itself loads
 import "./record-disk-lookups"
@@ -20,36 +21,26 @@ import {
 import {
   BuildManifest,
   ContainerRegistrationKeys,
-  dynamicImport,
   getDefinedFileConfig,
   getResolvedPlugins,
   GraphQLUtils,
   HOOK_REGISTRATIONS_KEY,
-  isExcludedResourceFile,
   mergePluginModules,
   Modules,
-  readDirRecursive,
-  resolveExports,
-  setModuleLoader,
 } from "@medusajs/framework/utils"
 import { writeFileSync } from "fs"
-import path, { join, parse } from "path"
+import { createRequire } from "module"
+import path, { join } from "path"
 import { initializeContainer } from "../../../loaders"
 import { environmentValues, findEnvironmentValue } from "./environment-values"
-import { describeMiddlewareFile } from "./middleware-manifest"
 import { isPlainData } from "./plain-data"
 import { toManifestJoinerConfig } from "./manifest-joiner-config"
+import {
+  emptyResources,
+  loadTypeScript,
+  readResources,
+} from "./resource-reader"
 import { buildWorkflowManifest } from "./workflow-manifest"
-
-const HTTP_METHODS = [
-  "GET",
-  "POST",
-  "PUT",
-  "PATCH",
-  "DELETE",
-  "OPTIONS",
-  "HEAD",
-]
 
 /**
  * Modules that always load at boot:
@@ -75,23 +66,6 @@ const EAGER_MODULES: string[] = [
 const FRAMEWORK_FRAME =
   /[\\/](orchestration|workflows-sdk|utils|framework)[\\/]dist[\\/]|node:internal|collect-runner/
 
-const isSourceFile = (name: string) =>
-  /\.(js|ts)$/.test(name) && !name.endsWith(".d.ts")
-
-async function listFiles(dir: string) {
-  const entries = await readDirRecursive(dir, { ignoreMissing: true })
-  return entries
-    .filter(
-      (entry) =>
-        !entry.isDirectory() &&
-        isSourceFile(entry.name) &&
-        // Same exclusions as the runtime's resource discovery
-        !isExcludedResourceFile(entry.name)
-    )
-    .map((entry) => join(entry.path, entry.name))
-    .filter((file) => !file.includes("__tests__"))
-}
-
 async function main() {
   const [outputFile] = process.argv.slice(2)
   const directory = process.cwd()
@@ -99,17 +73,6 @@ async function main() {
     resolutions: Record<string, string>
     reads: Set<string>
   }
-
-  // Record every file the framework imports, with its exports
-  const imported = new Map<string, Record<string, any>>()
-  setModuleLoader({
-    canLoad: (file) => path.isAbsolute(file),
-    import: async (file) => {
-      const fileExports = resolveExports(require(file))
-      imported.set(file, fileExports)
-      return fileExports
-    },
-  })
 
   // Scheduled workflows register their schedule when defined: nothing is
   // scheduled during collection, which only records them
@@ -119,7 +82,8 @@ async function main() {
     removeAll: async () => {},
   } as any)
 
-  // Record which file defines each workflow, and which registers each hook
+  // Record which file defines each workflow, and which registers each hook,
+  // for the ones registered while the modules load
   const workflowFiles = new Map<string, string>()
   const scheduledWorkflows = new Set<string>()
   const originalRegister = WorkflowManager.register
@@ -166,7 +130,7 @@ async function main() {
     schemaOnly: true,
   })
 
-  // Import the resources the loaders would: core first, then plugins/app
+  // The resources the loaders would load: core first, then plugins/app
   const medusaDist = path.resolve(__dirname, "../../..")
   const apiDirs = [
     join(medusaDist, "api"),
@@ -178,100 +142,70 @@ async function main() {
   ]
   const workflowDirs = plugins.map((p) => join(p.resolve, "workflows"))
 
-  for (const dir of apiDirs) {
-    for (const file of await listFiles(dir)) {
-      const { name } = parse(file)
-      const segments = file.slice(dir.length).split(path.sep)
-      const isRoute =
-        name === "route" && !segments.some((segment) => segment.startsWith("_"))
-      const isMiddlewares = name === "middlewares" && path.dirname(file) === dir
-      if (isRoute || isMiddlewares) {
-        await dynamicImport(file)
-      }
-    }
+  // Workflows and hooks are defined by Medusa's own workflows and by plugins
+  // and the app
+  const coreFlows = coreFlowsEntry(medusaDist)
+  const workflowScanDirs = [
+    ...coreFlows.map((entry) => path.dirname(entry)),
+    ...plugins.map((plugin) => plugin.resolve),
+  ]
+
+  // Workflows and hooks registered while the modules loaded are known as is
+  const moduleHookRegistrations: { workflowId: string; file?: string }[] = [
+    ...(global as any)[HOOK_REGISTRATIONS_KEY],
+  ]
+
+  // Read the resource files instead of loading them: code in them that fails
+  // or has side effects when loaded doesn't matter. Middlewares and files
+  // that can't be read load at boot.
+  const ts = loadTypeScript()
+  if (!ts) {
+    // stderr reaches the build's output; the logger's stdout doesn't
+    console.warn(
+      'The application\'s routes, subscribers and workflows could not be read, so they all load when the app starts: no TypeScript compiler API was found. Install "typescript" below version 7, or "@typescript/typescript6" next to TypeScript 7.'
+    )
   }
-  for (const dir of [...subscriberDirs, ...workflowDirs]) {
-    for (const file of await listFiles(dir)) {
-      if (!dir.endsWith("workflows") && parse(file).name === "index") {
-        continue
-      }
-      await dynamicImport(file)
-    }
-  }
+  const read = ts
+    ? readResources({ ts, apiDirs, subscriberDirs, workflowScanDirs })
+    : emptyResources()
 
   const manifest: BuildManifest = {
-    routes: {},
-    subscribers: {},
+    routes: read.routes,
+    subscribers: read.subscribers,
     middlewares: {},
     workflows: {},
     lazyWorkflowFiles: [],
     workflowHooks: {},
     lazyModules: {},
   }
-  const kept: Record<string, string> = {}
-  // What the manifest copies out of evaluated files was computed with the
+  const kept: Record<string, string> = { ...read.unreadable }
+  // What the manifest copies out of evaluated modules was computed with the
   // build's environment. Anything holding one of its values is not stored:
-  // the file or module then loads at boot as it would unbundled, reading the
+  // the module then loads at boot as it would unbundled, reading the
   // run-time environment, and the value stays out of the bundle.
   const fromEnvironment = environmentValues()
   const environmentValueIn = (data: unknown) =>
     findEnvironmentValue(data, fromEnvironment)?.name
 
-  for (const [file, fileExports] of imported) {
-    if (getDefinedFileConfig(file)) {
-      continue
-    }
-    const { name } = parse(file)
-
-    if (name === "middlewares" && file.includes(`${path.sep}api${path.sep}`)) {
-      const described = describeMiddlewareFile(fileExports.default)
-      const variable =
-        "entry" in described ? environmentValueIn(described.entry) : undefined
-      if ("kept" in described) {
-        kept[file] = described.kept
-      } else if (variable) {
-        kept[file] = `middlewares: route config holds the value of ${variable}`
-      } else {
-        manifest.middlewares![file] = described.entry
-      }
-    } else if (name === "route") {
-      manifest.routes![file] = {
-        methods: Object.keys(fileExports).filter(
-          (key) =>
-            HTTP_METHODS.includes(key) && typeof fileExports[key] === "function"
-        ),
-        ...("AUTHENTICATE" in fileExports && {
-          authenticate: !!fileExports.AUTHENTICATE,
-        }),
-        ...("CORS" in fileExports && { cors: !!fileExports.CORS }),
-      }
-    } else if (
-      file.includes(`${path.sep}subscribers${path.sep}`) &&
-      typeof fileExports.default === "function" &&
-      fileExports.config
-    ) {
-      const variable = environmentValueIn(fileExports.config)
-      if (variable) {
-        kept[file] = `subscriber: config holds the value of ${variable}`
-      } else if (isPlainData(fileExports.config)) {
-        manifest.subscribers![file] = {
-          config: fileExports.config,
-          handlerName: fileExports.default.name,
-        }
-      } else {
-        kept[file] = "subscriber: config isn't plain data"
-      }
-    }
-  }
-
   // Workflows load on first use; files that define them aren't imported at
   // boot. Files that only register hooks load before the workflow first runs.
+  const allWorkflowFiles = new Map(workflowFiles)
+  for (const [id, file] of read.workflowFiles) {
+    if (!allWorkflowFiles.has(id)) {
+      allWorkflowFiles.set(id, file)
+    }
+  }
   const workflowManifest = buildWorkflowManifest({
-    workflowFiles,
-    scheduledWorkflows,
-    hookRegistrations: (global as any)[HOOK_REGISTRATIONS_KEY],
+    workflowFiles: allWorkflowFiles,
+    scheduledWorkflows: new Set([
+      ...scheduledWorkflows,
+      ...read.scheduledWorkflows,
+    ]),
+    hookRegistrations: [...moduleHookRegistrations, ...read.hookRegistrations],
     workflowDirs,
-    hasFileConfig: (file) => !!getDefinedFileConfig(file),
+    hasFileConfig: (file) =>
+      read.fileConfigured.has(file) || !!getDefinedFileConfig(file),
+    eagerFiles: Object.keys(read.unreadable),
   })
   manifest.workflows = workflowManifest.workflows
   manifest.lazyWorkflowFiles = workflowManifest.lazyWorkflowFiles
@@ -377,20 +311,35 @@ async function main() {
     })
     .filter(Boolean)
 
-  writeFileSync(
-    outputFile,
-    JSON.stringify({
-      manifest,
-      kept,
-      moduleDirs,
-      pluginDirs: plugins.map((plugin) => plugin.resolve),
-      resolutions: diskLookups.resolutions,
-      reads: [...diskLookups.reads],
-      loaded: Object.keys(require.cache),
-      configured: configuredResolves(configModule),
-      include: configModule.bundle?.include ?? [],
-    })
-  )
+  // Every file the manifest points at: the bundler finds the packages to
+  // scan into the bundle from the files loaded
+  const loaded = new Set(Object.keys(require.cache))
+  for (const file of [
+    // Medusa's own workflows, also when nothing in them could be read
+    ...coreFlows,
+    ...Object.keys(manifest.routes ?? {}),
+    ...Object.keys(manifest.subscribers ?? {}),
+    ...Object.values(manifest.workflows ?? {}),
+    ...Object.values(manifest.workflowHooks ?? {}).flat(),
+    ...(manifest.lazyWorkflowFiles ?? []),
+  ]) {
+    loaded.add(file)
+  }
+
+  const output = {
+    manifest,
+    kept,
+    unreadable: read.unreadable,
+    moduleDirs,
+    pluginDirs: plugins.map((plugin) => plugin.resolve),
+    resolutions: diskLookups.resolutions,
+    reads: [...diskLookups.reads],
+    loaded: [...loaded],
+    configured: configuredResolves(configModule),
+    include: configModule.bundle?.include ?? [],
+  }
+
+  writeFileSync(outputFile, JSON.stringify(output))
 }
 
 main().then(
@@ -423,4 +372,21 @@ function configuredResolves(config: unknown): string[] {
   }
   walk(config)
   return [...found]
+}
+
+/**
+ * The entry file of `@medusajs/core-flows`, in a list that is empty when it
+ * isn't installed. Medusa's own workflows, and the hooks it registers, are
+ * defined in its folder.
+ */
+function coreFlowsEntry(medusaDist: string): string[] {
+  try {
+    return [
+      createRequire(path.join(medusaDist, "index.js")).resolve(
+        "@medusajs/core-flows"
+      ),
+    ]
+  } catch {
+    return []
+  }
 }

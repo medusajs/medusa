@@ -65,10 +65,16 @@ function __medusaInstallVirtualFs(directories, files) {
     var encoding = typeof options === "string" ? options : options && options.encoding;
     return encoding ? data : Buffer.from(data);
   };
+  // A listed file whose content wasn't embedded is read from the disk, where
+  // bundle.include may have copied it
+  var virtualKind = (p, op) => {
+    var kind = kindOf(p);
+    return kind === "file" && op.indexOf("readFile") === 0 && !contents.has(__medusaPathToKey(toPath(p))) ? null : kind;
+  };
   var syncVariant = (name, run) => {
     var original = fs[name];
     fs[name] = function (p, ...rest) {
-      var kind = kindOf(p);
+      var kind = virtualKind(p, name);
       return kind ? run(kind, p, rest, name) : original.call(this, p, ...rest);
     };
   };
@@ -79,7 +85,7 @@ function __medusaInstallVirtualFs(directories, files) {
       case "stat": case "lstat": if (kind === "missing") throw enoent(op, p); return stats(kind);
       case "access": if (kind === "missing") throw enoent("access", p); return undefined;
       case "realpath": if (kind === "missing") throw enoent("realpath", p); return toPath(p);
-      case "readFile": if (kind !== "file" || !contents.has(__medusaPathToKey(toPath(p)))) throw enoent("open", p); return read(p, rest[0]);
+      case "readFile": if (kind !== "file") throw enoent("open", p); return read(p, rest[0]);
     }
   };
   for (var name of ["readdirSync", "statSync", "lstatSync", "accessSync", "realpathSync", "readFileSync"]) syncVariant(name, answer);
@@ -90,14 +96,14 @@ function __medusaInstallVirtualFs(directories, files) {
     (function (name) {
       var original = fs[name];
       fs[name] = function (p, ...rest) {
-        var kind = kindOf(p);
+        var kind = virtualKind(p, name);
         if (!kind) return original.call(this, p, ...rest);
         var cb = rest.pop();
         try { var result = answer(kind, p, rest, name); process.nextTick(() => cb(null, result)); } catch (e) { process.nextTick(() => cb(e)); }
       };
       var promised = fs.promises[name];
       fs.promises[name] = function (p, ...rest) {
-        var kind = kindOf(p);
+        var kind = virtualKind(p, name);
         if (!kind) return promised.call(this, p, ...rest);
         try { return Promise.resolve(answer(kind, p, rest, name)); } catch (e) { return Promise.reject(e); }
       };
@@ -106,16 +112,22 @@ function __medusaInstallVirtualFs(directories, files) {
   // fs-extra and others expect the native variant of the callback form too
   fs.realpath.native = fs.realpath;
   // A file missing from the bundle's own territory (the output folder, the
-  // bundled packages' folders) was most likely read through a path computed at
-  // run time. Only the message of the error gains a hint, and only on failure,
-  // so code probing for optional files behaves as before.
-  var hintMissing = (error, p) => {
+  // bundled packages' folders) may have been read through a path computed at
+  // run time. Only the message of the error gains a hint, and only on a failed
+  // read, so code probing for optional files behaves as before.
+  var isRead = (name, arg) => {
+    var flags = name.indexOf("readFile") === 0 ? arg && typeof arg === "object" ? arg.flag : undefined : arg;
+    if (flags == null || typeof flags === "function") return true;
+    return typeof flags === "number" ? (flags & 3) === 0 : String(flags).indexOf("r") !== -1 && String(flags).indexOf("+") === -1;
+  };
+  var hintMissing = (error, p, name, arg) => {
     try {
+      if (!isRead(name, arg)) return error;
       if (!error || error.code !== "ENOENT" || error.syscall !== "open" || typeof error.message !== "string" || error.message.indexOf("bundle.include") !== -1) return error;
       var file = toPath(p);
       if (!file || (__medusaPathToKey(file) === file && kindOf(file) !== "missing")) return error;
       var message = error.message;
-      error.message = message + ". This file is not part of the bundle: files read through a path computed at run time are not found when the app is built. Add it to bundle.include in medusa-config and rebuild.";
+      error.message = message + ". If this file ships with your app and is read through a path computed at run time, add it to bundle.include in medusa-config and rebuild: the build doesn't find such files on its own.";
       if (typeof error.stack === "string" && error.stack.indexOf(message) !== -1) error.stack = error.stack.replace(message, error.message);
     } catch (e) {}
     return error;
@@ -123,19 +135,19 @@ function __medusaInstallVirtualFs(directories, files) {
   for (const name of ["readFileSync", "openSync"]) {
     const inner = fs[name];
     fs[name] = function (p, ...rest) {
-      try { return inner.call(this, p, ...rest); } catch (e) { throw hintMissing(e, p); }
+      try { return inner.call(this, p, ...rest); } catch (e) { throw hintMissing(e, p, name, rest[0]); }
     };
   }
   for (const name of ["readFile", "open"]) {
     const inner = fs[name];
     fs[name] = function (p, ...rest) {
       var last = rest.length - 1;
-      if (typeof rest[last] === "function") { var cb = rest[last]; rest[last] = (error, ...results) => cb(hintMissing(error, p), ...results); }
+      if (typeof rest[last] === "function") { var cb = rest[last]; var arg = rest[0]; rest[last] = (error, ...results) => cb(hintMissing(error, p, name, arg), ...results); }
       return inner.call(this, p, ...rest);
     };
     const promised = fs.promises[name];
     fs.promises[name] = function (p, ...rest) {
-      return promised.call(this, p, ...rest).catch((e) => { throw hintMissing(e, p); });
+      return promised.call(this, p, ...rest).catch((e) => { throw hintMissing(e, p, name, rest[0]); });
     };
   }
 }
