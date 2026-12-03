@@ -5456,6 +5456,77 @@ medusaIntegrationTestRunner({
           ).data.region
         })
 
+        describe("with a publishable key scoped to sales channels", () => {
+          let otherSalesChannel
+          let scopedStoreHeaders
+
+          beforeEach(async () => {
+            otherSalesChannel = (
+              await api.post(
+                "/admin/sales-channels",
+                { name: "Wholesale", description: "channel" },
+                adminHeaders
+              )
+            ).data.sales_channel
+
+            const scopedKey = await generatePublishableKey(appContainer)
+            scopedStoreHeaders = generateStoreHeaders({
+              publishableKey: scopedKey,
+            })
+
+            await api.post(
+              `/admin/api-keys/${scopedKey.id}/sales-channels`,
+              { add: [salesChannel.id] },
+              adminHeaders
+            )
+          })
+
+          it("should fail to update the sales channel to one that isn't associated with the publishable key", async () => {
+            const response = await api
+              .post(
+                `/store/carts/${cart.id}`,
+                { sales_channel_id: otherSalesChannel.id },
+                scopedStoreHeaders
+              )
+              .catch((e) => e.response)
+
+            expect(response.status).toEqual(400)
+            expect(response.data.errors).toEqual([
+              `Sales channel ID in payload ${otherSalesChannel.id} is not associated with the Publishable API Key in the header.`,
+            ])
+
+            const unchanged = (
+              await api.get(
+                `/store/carts/${cart.id}?fields=+sales_channel_id`,
+                scopedStoreHeaders
+              )
+            ).data.cart
+
+            expect(unchanged.sales_channel_id).toEqual(salesChannel.id)
+          })
+
+          it("should update the cart when the sales channel is associated with the publishable key or isn't passed", async () => {
+            const withChannel = await api.post(
+              `/store/carts/${cart.id}`,
+              { sales_channel_id: salesChannel.id },
+              scopedStoreHeaders
+            )
+
+            expect(withChannel.status).toEqual(200)
+
+            const withoutChannel = await api.post(
+              `/store/carts/${cart.id}`,
+              { email: "tony@stark-industries.com" },
+              scopedStoreHeaders
+            )
+
+            expect(withoutChannel.status).toEqual(200)
+            expect(withoutChannel.data.cart.email).toEqual(
+              "tony@stark-industries.com"
+            )
+          })
+        })
+
         it("should update prices when region is changed", async () => {
           let updated = await api.post(
             `/store/carts/${cart.id}/line-items`,
