@@ -307,7 +307,7 @@ export const sendPasswordChangedEmailWorkflow = createWorkflow(
 )
 ```
 
-The workflow retrieves the auth identity with its provider identities using [Query](!docs!/learn/fundamentals/module-links/query). Then, it finds the provider identity of the provider that updated the credentials. When using the `emailpass` provider, the provider identity's `entity_id` is the user's email.
+The workflow retrieves the auth identity with its provider identities using [Query](!docs!/learn/fundamentals/query). Then, it finds the provider identity of the provider that updated the credentials. When using the `emailpass` provider, the provider identity's `entity_id` is the user's email.
 
 Finally, the workflow sends an email notification to the user with the `sendNotificationsStep`.
 
