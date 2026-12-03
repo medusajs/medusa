@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 0,
+	"id": 383,
 	"name": "audit",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 120,
+			"id": 503,
 			"name": "AuditOutcome",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -38,7 +38,7 @@
 			},
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 					"line": 13,
 					"character": 12
 				}
@@ -62,7 +62,7 @@
 			}
 		},
 		{
-			"id": 121,
+			"id": 504,
 			"name": "AuditLogRequest",
 			"variant": "declaration",
 			"kind": 256,
@@ -77,7 +77,7 @@
 			},
 			"children": [
 				{
-					"id": 122,
+					"id": 505,
 					"name": "method",
 					"variant": "declaration",
 					"kind": 1024,
@@ -100,7 +100,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 22,
 							"character": 2
 						}
@@ -111,7 +111,7 @@
 					}
 				},
 				{
-					"id": 123,
+					"id": 506,
 					"name": "route",
 					"variant": "declaration",
 					"kind": 1024,
@@ -134,7 +134,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 27,
 							"character": 2
 						}
@@ -145,7 +145,7 @@
 					}
 				},
 				{
-					"id": 124,
+					"id": 507,
 					"name": "path",
 					"variant": "declaration",
 					"kind": 1024,
@@ -160,7 +160,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 32,
 							"character": 2
 						}
@@ -171,7 +171,7 @@
 					}
 				},
 				{
-					"id": 125,
+					"id": 508,
 					"name": "status_code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -186,7 +186,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 37,
 							"character": 2
 						}
@@ -197,7 +197,7 @@
 					}
 				},
 				{
-					"id": 126,
+					"id": 509,
 					"name": "request_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -212,7 +212,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 42,
 							"character": 2
 						}
@@ -232,7 +232,7 @@
 					}
 				},
 				{
-					"id": 127,
+					"id": 510,
 					"name": "ip_address",
 					"variant": "declaration",
 					"kind": 1024,
@@ -247,7 +247,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 47,
 							"character": 2
 						}
@@ -267,7 +267,7 @@
 					}
 				},
 				{
-					"id": 128,
+					"id": 511,
 					"name": "user_agent",
 					"variant": "declaration",
 					"kind": 1024,
@@ -282,7 +282,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 52,
 							"character": 2
 						}
@@ -306,26 +306,26 @@
 				{
 					"title": "Properties",
 					"children": [
-						122,
-						123,
-						124,
-						125,
-						126,
-						127,
-						128
+						505,
+						506,
+						507,
+						508,
+						509,
+						510,
+						511
 					]
 				}
 			],
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 					"line": 18,
 					"character": 17
 				}
 			]
 		},
 		{
-			"id": 78,
+			"id": 461,
 			"name": "AuditLogDTO",
 			"variant": "declaration",
 			"kind": 256,
@@ -340,7 +340,7 @@
 			},
 			"children": [
 				{
-					"id": 79,
+					"id": 462,
 					"name": "id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -363,7 +363,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 63,
 							"character": 2
 						}
@@ -374,7 +374,7 @@
 					}
 				},
 				{
-					"id": 80,
+					"id": 463,
 					"name": "started_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -389,7 +389,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 68,
 							"character": 2
 						}
@@ -406,7 +406,7 @@
 					}
 				},
 				{
-					"id": 81,
+					"id": 464,
 					"name": "ended_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -421,7 +421,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 73,
 							"character": 2
 						}
@@ -438,7 +438,7 @@
 					}
 				},
 				{
-					"id": 82,
+					"id": 465,
 					"name": "actor_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -453,7 +453,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 78,
 							"character": 2
 						}
@@ -464,7 +464,7 @@
 					}
 				},
 				{
-					"id": 83,
+					"id": 466,
 					"name": "actor_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -479,7 +479,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 83,
 							"character": 2
 						}
@@ -499,7 +499,7 @@
 					}
 				},
 				{
-					"id": 84,
+					"id": 467,
 					"name": "impersonator_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -514,7 +514,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 88,
 							"character": 2
 						}
@@ -534,7 +534,7 @@
 					}
 				},
 				{
-					"id": 85,
+					"id": 468,
 					"name": "action",
 					"variant": "declaration",
 					"kind": 1024,
@@ -565,7 +565,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 93,
 							"character": 2
 						}
@@ -576,7 +576,7 @@
 					}
 				},
 				{
-					"id": 86,
+					"id": 469,
 					"name": "resource_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -599,7 +599,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 98,
 							"character": 2
 						}
@@ -619,7 +619,7 @@
 					}
 				},
 				{
-					"id": 87,
+					"id": 470,
 					"name": "resource_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -642,7 +642,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 103,
 							"character": 2
 						}
@@ -662,7 +662,7 @@
 					}
 				},
 				{
-					"id": 88,
+					"id": 471,
 					"name": "outcome",
 					"variant": "declaration",
 					"kind": 1024,
@@ -677,20 +677,20 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 108,
 							"character": 2
 						}
 					],
 					"type": {
 						"type": "reference",
-						"target": 120,
+						"target": 503,
 						"name": "AuditOutcome",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 89,
+					"id": 472,
 					"name": "request",
 					"variant": "declaration",
 					"kind": 1024,
@@ -713,7 +713,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 113,
 							"character": 2
 						}
@@ -723,7 +723,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 121,
+								"target": 504,
 								"name": "AuditLogRequest",
 								"package": "@medusajs/types"
 							},
@@ -735,7 +735,7 @@
 					}
 				},
 				{
-					"id": 90,
+					"id": 473,
 					"name": "request_data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -750,7 +750,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 118,
 							"character": 2
 						}
@@ -786,7 +786,7 @@
 					}
 				},
 				{
-					"id": 91,
+					"id": 474,
 					"name": "response_data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -801,7 +801,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 123,
 							"character": 2
 						}
@@ -837,7 +837,7 @@
 					}
 				},
 				{
-					"id": 92,
+					"id": 475,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -852,7 +852,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 128,
 							"character": 2
 						}
@@ -892,33 +892,33 @@
 				{
 					"title": "Properties",
 					"children": [
-						79,
-						80,
-						81,
-						82,
-						83,
-						84,
-						85,
-						86,
-						87,
-						88,
-						89,
-						90,
-						91,
-						92
+						462,
+						463,
+						464,
+						465,
+						466,
+						467,
+						468,
+						469,
+						470,
+						471,
+						472,
+						473,
+						474,
+						475
 					]
 				}
 			],
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 					"line": 59,
 					"character": 17
 				}
 			]
 		},
 		{
-			"id": 129,
+			"id": 512,
 			"name": "AuditLogDateRange",
 			"variant": "declaration",
 			"kind": 256,
@@ -941,7 +941,7 @@
 			},
 			"children": [
 				{
-					"id": 130,
+					"id": 513,
 					"name": "$gt",
 					"variant": "declaration",
 					"kind": 1024,
@@ -958,7 +958,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 138,
 							"character": 2
 						}
@@ -984,7 +984,7 @@
 					}
 				},
 				{
-					"id": 131,
+					"id": 514,
 					"name": "$gte",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1001,7 +1001,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 143,
 							"character": 2
 						}
@@ -1027,7 +1027,7 @@
 					}
 				},
 				{
-					"id": 132,
+					"id": 515,
 					"name": "$lt",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1044,7 +1044,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 148,
 							"character": 2
 						}
@@ -1070,7 +1070,7 @@
 					}
 				},
 				{
-					"id": 133,
+					"id": 516,
 					"name": "$lte",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1087,7 +1087,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 153,
 							"character": 2
 						}
@@ -1117,23 +1117,23 @@
 				{
 					"title": "Properties",
 					"children": [
-						130,
-						131,
-						132,
-						133
+						513,
+						514,
+						515,
+						516
 					]
 				}
 			],
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 					"line": 134,
 					"character": 17
 				}
 			]
 		},
 		{
-			"id": 60,
+			"id": 443,
 			"name": "FilterableAuditLogProps",
 			"variant": "declaration",
 			"kind": 256,
@@ -1148,7 +1148,7 @@
 			},
 			"children": [
 				{
-					"id": 61,
+					"id": 444,
 					"name": "id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1165,7 +1165,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 164,
 							"character": 2
 						}
@@ -1188,7 +1188,7 @@
 					}
 				},
 				{
-					"id": 62,
+					"id": 445,
 					"name": "actor_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1205,7 +1205,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 169,
 							"character": 2
 						}
@@ -1228,7 +1228,7 @@
 					}
 				},
 				{
-					"id": 63,
+					"id": 446,
 					"name": "actor_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1245,7 +1245,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 174,
 							"character": 2
 						}
@@ -1268,7 +1268,7 @@
 					}
 				},
 				{
-					"id": 64,
+					"id": 447,
 					"name": "action",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1285,7 +1285,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 179,
 							"character": 2
 						}
@@ -1308,7 +1308,7 @@
 					}
 				},
 				{
-					"id": 65,
+					"id": 448,
 					"name": "resource_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1325,7 +1325,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 184,
 							"character": 2
 						}
@@ -1348,7 +1348,7 @@
 					}
 				},
 				{
-					"id": 66,
+					"id": 449,
 					"name": "resource_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1365,7 +1365,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 189,
 							"character": 2
 						}
@@ -1388,7 +1388,7 @@
 					}
 				},
 				{
-					"id": 67,
+					"id": 450,
 					"name": "outcome",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1405,7 +1405,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 194,
 							"character": 2
 						}
@@ -1415,7 +1415,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 120,
+								"target": 503,
 								"name": "AuditOutcome",
 								"package": "@medusajs/types"
 							},
@@ -1423,7 +1423,7 @@
 								"type": "array",
 								"elementType": {
 									"type": "reference",
-									"target": 120,
+									"target": 503,
 									"name": "AuditOutcome",
 									"package": "@medusajs/types"
 								}
@@ -1432,7 +1432,7 @@
 					}
 				},
 				{
-					"id": 68,
+					"id": 451,
 					"name": "started_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1449,20 +1449,20 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 199,
 							"character": 2
 						}
 					],
 					"type": {
 						"type": "reference",
-						"target": 129,
+						"target": 512,
 						"name": "AuditLogDateRange",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 69,
+					"id": 452,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1495,7 +1495,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 205,
 							"character": 2
 						}
@@ -1522,7 +1522,7 @@
 					}
 				},
 				{
-					"id": 70,
+					"id": 453,
 					"name": "q",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1539,7 +1539,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 211,
 							"character": 2
 						}
@@ -1554,29 +1554,29 @@
 				{
 					"title": "Properties",
 					"children": [
-						61,
-						62,
-						63,
-						64,
-						65,
-						66,
-						67,
-						68,
-						69,
-						70
+						444,
+						445,
+						446,
+						447,
+						448,
+						449,
+						450,
+						451,
+						452,
+						453
 					]
 				}
 			],
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 					"line": 160,
 					"character": 17
 				}
 			]
 		},
 		{
-			"id": 71,
+			"id": 454,
 			"name": "AuditLogFindConfig",
 			"variant": "declaration",
 			"kind": 256,
@@ -1591,7 +1591,7 @@
 			},
 			"children": [
 				{
-					"id": 72,
+					"id": 455,
 					"name": "select",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1616,7 +1616,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 221,
 							"character": 2
 						}
@@ -1628,7 +1628,7 @@
 							"operator": "keyof",
 							"target": {
 								"type": "reference",
-								"target": 78,
+								"target": 461,
 								"name": "AuditLogDTO",
 								"package": "@medusajs/types"
 							}
@@ -1636,7 +1636,7 @@
 					}
 				},
 				{
-					"id": 73,
+					"id": 456,
 					"name": "skip",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1653,7 +1653,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 226,
 							"character": 2
 						}
@@ -1673,7 +1673,7 @@
 					}
 				},
 				{
-					"id": 74,
+					"id": 457,
 					"name": "take",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1701,7 +1701,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 233,
 							"character": 2
 						}
@@ -1721,7 +1721,7 @@
 					}
 				},
 				{
-					"id": 75,
+					"id": 458,
 					"name": "order",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1749,7 +1749,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 							"line": 240,
 							"character": 2
 						}
@@ -1757,14 +1757,14 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 76,
+							"id": 459,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 77,
+									"id": 460,
 									"name": "started_at",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1773,7 +1773,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 											"line": 241,
 											"character": 4
 										}
@@ -1805,7 +1805,7 @@
 								{
 									"title": "Properties",
 									"children": [
-										77
+										460
 									]
 								}
 							]
@@ -1817,23 +1817,23 @@
 				{
 					"title": "Properties",
 					"children": [
-						72,
-						73,
-						74,
-						75
+						455,
+						456,
+						457,
+						458
 					]
 				}
 			],
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/common.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/common.ts",
 					"line": 217,
 					"character": 17
 				}
 			]
 		},
 		{
-			"id": 46,
+			"id": 429,
 			"name": "CreateAuditLogDTO",
 			"variant": "declaration",
 			"kind": 256,
@@ -1848,7 +1848,7 @@
 			},
 			"children": [
 				{
-					"id": 47,
+					"id": 430,
 					"name": "action",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1871,7 +1871,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 10,
 							"character": 2
 						}
@@ -1882,7 +1882,7 @@
 					}
 				},
 				{
-					"id": 48,
+					"id": 431,
 					"name": "actor_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1910,7 +1910,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 17,
 							"character": 2
 						}
@@ -1921,7 +1921,7 @@
 					}
 				},
 				{
-					"id": 49,
+					"id": 432,
 					"name": "actor_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1938,7 +1938,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 22,
 							"character": 2
 						}
@@ -1958,7 +1958,7 @@
 					}
 				},
 				{
-					"id": 50,
+					"id": 433,
 					"name": "impersonator_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1975,7 +1975,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 27,
 							"character": 2
 						}
@@ -1995,7 +1995,7 @@
 					}
 				},
 				{
-					"id": 51,
+					"id": 434,
 					"name": "resource_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2020,7 +2020,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 32,
 							"character": 2
 						}
@@ -2040,7 +2040,7 @@
 					}
 				},
 				{
-					"id": 52,
+					"id": 435,
 					"name": "resource_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2057,7 +2057,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 37,
 							"character": 2
 						}
@@ -2077,7 +2077,7 @@
 					}
 				},
 				{
-					"id": 53,
+					"id": 436,
 					"name": "outcome",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2105,20 +2105,20 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 44,
 							"character": 2
 						}
 					],
 					"type": {
 						"type": "reference",
-						"target": 120,
+						"target": 503,
 						"name": "AuditOutcome",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 54,
+					"id": 437,
 					"name": "started_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2162,7 +2162,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 51,
 							"character": 2
 						}
@@ -2188,7 +2188,7 @@
 					}
 				},
 				{
-					"id": 55,
+					"id": 438,
 					"name": "ended_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2232,7 +2232,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 58,
 							"character": 2
 						}
@@ -2258,7 +2258,7 @@
 					}
 				},
 				{
-					"id": 56,
+					"id": 439,
 					"name": "request",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2275,7 +2275,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 63,
 							"character": 2
 						}
@@ -2285,7 +2285,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 121,
+								"target": 504,
 								"name": "AuditLogRequest",
 								"package": "@medusajs/types"
 							},
@@ -2297,7 +2297,7 @@
 					}
 				},
 				{
-					"id": 57,
+					"id": 440,
 					"name": "request_data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2314,7 +2314,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 68,
 							"character": 2
 						}
@@ -2350,7 +2350,7 @@
 					}
 				},
 				{
-					"id": 58,
+					"id": 441,
 					"name": "response_data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2367,7 +2367,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 73,
 							"character": 2
 						}
@@ -2403,7 +2403,7 @@
 					}
 				},
 				{
-					"id": 59,
+					"id": 442,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2420,7 +2420,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 							"line": 78,
 							"character": 2
 						}
@@ -2460,32 +2460,32 @@
 				{
 					"title": "Properties",
 					"children": [
-						47,
-						48,
-						49,
-						50,
-						51,
-						52,
-						53,
-						54,
-						55,
-						56,
-						57,
-						58,
-						59
+						430,
+						431,
+						432,
+						433,
+						434,
+						435,
+						436,
+						437,
+						438,
+						439,
+						440,
+						441,
+						442
 					]
 				}
 			],
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/audit/mutations.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/audit/mutations.ts",
 					"line": 6,
 					"character": 17
 				}
 			]
 		},
 		{
-			"id": 1,
+			"id": 384,
 			"name": "IAuditModuleService",
 			"variant": "declaration",
 			"kind": 256,
@@ -2500,7 +2500,7 @@
 			},
 			"children": [
 				{
-					"id": 2,
+					"id": 385,
 					"name": "createAuditLogs",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2510,12 +2510,12 @@
 							"fileName": "audit/service.ts",
 							"line": 30,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/types/src/audit/service.ts#L30"
+							"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/types/src/audit/service.ts#L30"
 						}
 					],
 					"signatures": [
 						{
-							"id": 3,
+							"id": 386,
 							"name": "createAuditLogs",
 							"variant": "signature",
 							"kind": 4096,
@@ -2560,12 +2560,12 @@
 									"fileName": "audit/service.ts",
 									"line": 30,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/types/src/audit/service.ts#L30"
+									"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/types/src/audit/service.ts#L30"
 								}
 							],
 							"parameters": [
 								{
-									"id": 4,
+									"id": 387,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -2583,7 +2583,7 @@
 										"types": [
 											{
 												"type": "reference",
-												"target": 46,
+												"target": 429,
 												"name": "CreateAuditLogDTO",
 												"package": "@medusajs/types"
 											},
@@ -2591,7 +2591,7 @@
 												"type": "array",
 												"elementType": {
 													"type": "reference",
-													"target": 46,
+													"target": 429,
 													"name": "CreateAuditLogDTO",
 													"package": "@medusajs/types"
 												}
@@ -2608,7 +2608,7 @@
 					]
 				},
 				{
-					"id": 5,
+					"id": 388,
 					"name": "listAuditLogs",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2618,12 +2618,12 @@
 							"fileName": "audit/service.ts",
 							"line": 45,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/types/src/audit/service.ts#L45"
+							"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/types/src/audit/service.ts#L45"
 						}
 					],
 					"signatures": [
 						{
-							"id": 6,
+							"id": 389,
 							"name": "listAuditLogs",
 							"variant": "signature",
 							"kind": 4096,
@@ -2661,12 +2661,12 @@
 									"fileName": "audit/service.ts",
 									"line": 45,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/types/src/audit/service.ts#L45"
+									"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/types/src/audit/service.ts#L45"
 								}
 							],
 							"parameters": [
 								{
-									"id": 7,
+									"id": 390,
 									"name": "filters",
 									"variant": "param",
 									"kind": 32768,
@@ -2683,13 +2683,13 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 60,
+										"target": 443,
 										"name": "FilterableAuditLogProps",
 										"package": "@medusajs/types"
 									}
 								},
 								{
-									"id": 8,
+									"id": 391,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -2706,7 +2706,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71,
+										"target": 454,
 										"name": "AuditLogFindConfig",
 										"package": "@medusajs/types"
 									}
@@ -2724,7 +2724,7 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 78,
+											"target": 461,
 											"name": "AuditLogDTO",
 											"package": "@medusajs/types"
 										}
@@ -2737,7 +2737,7 @@
 					]
 				},
 				{
-					"id": 9,
+					"id": 392,
 					"name": "listAndCountAuditLogs",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2747,12 +2747,12 @@
 							"fileName": "audit/service.ts",
 							"line": 64,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/types/src/audit/service.ts#L64"
+							"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/types/src/audit/service.ts#L64"
 						}
 					],
 					"signatures": [
 						{
-							"id": 10,
+							"id": 393,
 							"name": "listAndCountAuditLogs",
 							"variant": "signature",
 							"kind": 4096,
@@ -2790,12 +2790,12 @@
 									"fileName": "audit/service.ts",
 									"line": 64,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/types/src/audit/service.ts#L64"
+									"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/types/src/audit/service.ts#L64"
 								}
 							],
 							"parameters": [
 								{
-									"id": 11,
+									"id": 394,
 									"name": "filters",
 									"variant": "param",
 									"kind": 32768,
@@ -2812,13 +2812,13 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 60,
+										"target": 443,
 										"name": "FilterableAuditLogProps",
 										"package": "@medusajs/types"
 									}
 								},
 								{
-									"id": 12,
+									"id": 395,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -2835,7 +2835,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71,
+										"target": 454,
 										"name": "AuditLogFindConfig",
 										"package": "@medusajs/types"
 									}
@@ -2856,7 +2856,7 @@
 												"type": "array",
 												"elementType": {
 													"type": "reference",
-													"target": 78,
+													"target": 461,
 													"name": "AuditLogDTO",
 													"package": "@medusajs/types"
 												}
@@ -2875,7 +2875,7 @@
 					]
 				},
 				{
-					"id": 13,
+					"id": 396,
 					"name": "retrieveAuditLog",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2885,12 +2885,12 @@
 							"fileName": "audit/service.ts",
 							"line": 80,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/types/src/audit/service.ts#L80"
+							"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/types/src/audit/service.ts#L80"
 						}
 					],
 					"signatures": [
 						{
-							"id": 14,
+							"id": 397,
 							"name": "retrieveAuditLog",
 							"variant": "signature",
 							"kind": 4096,
@@ -2936,12 +2936,12 @@
 									"fileName": "audit/service.ts",
 									"line": 80,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/types/src/audit/service.ts#L80"
+									"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/types/src/audit/service.ts#L80"
 								}
 							],
 							"parameters": [
 								{
-									"id": 15,
+									"id": 398,
 									"name": "id",
 									"variant": "param",
 									"kind": 32768,
@@ -2960,7 +2960,7 @@
 									}
 								},
 								{
-									"id": 16,
+									"id": 399,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -2977,7 +2977,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71,
+										"target": 454,
 										"name": "AuditLogFindConfig",
 										"package": "@medusajs/types"
 									}
@@ -2993,7 +2993,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 78,
+										"target": 461,
 										"name": "AuditLogDTO",
 										"package": "@medusajs/types"
 									}
@@ -3005,7 +3005,7 @@
 					]
 				},
 				{
-					"id": 17,
+					"id": 400,
 					"name": "flush",
 					"variant": "declaration",
 					"kind": 2048,
@@ -3015,12 +3015,12 @@
 							"fileName": "audit/service.ts",
 							"line": 95,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/types/src/audit/service.ts#L95"
+							"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/types/src/audit/service.ts#L95"
 						}
 					],
 					"signatures": [
 						{
-							"id": 18,
+							"id": 401,
 							"name": "flush",
 							"variant": "signature",
 							"kind": 4096,
@@ -3049,7 +3049,7 @@
 									"fileName": "audit/service.ts",
 									"line": 95,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/types/src/audit/service.ts#L95"
+									"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/types/src/audit/service.ts#L95"
 								}
 							],
 							"type": {
@@ -3076,11 +3076,11 @@
 				{
 					"title": "Methods",
 					"children": [
-						2,
-						5,
-						9,
-						13,
-						17
+						385,
+						388,
+						392,
+						396,
+						400
 					]
 				}
 			],
@@ -3089,20 +3089,20 @@
 					"fileName": "audit/service.ts",
 					"line": 12,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/types/src/audit/service.ts#L12"
+					"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/types/src/audit/service.ts#L12"
 				}
 			],
 			"extendedTypes": [
 				{
 					"type": "reference",
-					"target": 32,
+					"target": 415,
 					"name": "IModuleService",
 					"package": "@medusajs/types"
 				}
 			]
 		},
 		{
-			"id": 176,
+			"id": 559,
 			"name": "JoinerRelationship",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -3117,7 +3117,7 @@
 			},
 			"children": [
 				{
-					"id": 178,
+					"id": 561,
 					"name": "alias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3132,7 +3132,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 10,
 							"character": 2
 						}
@@ -3143,7 +3143,7 @@
 					}
 				},
 				{
-					"id": 179,
+					"id": 562,
 					"name": "foreignKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3158,7 +3158,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 14,
 							"character": 2
 						}
@@ -3169,7 +3169,7 @@
 					}
 				},
 				{
-					"id": 180,
+					"id": 563,
 					"name": "primaryKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3184,7 +3184,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 18,
 							"character": 2
 						}
@@ -3195,7 +3195,7 @@
 					}
 				},
 				{
-					"id": 181,
+					"id": 564,
 					"name": "serviceName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3210,7 +3210,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 22,
 							"character": 2
 						}
@@ -3221,7 +3221,7 @@
 					}
 				},
 				{
-					"id": 182,
+					"id": 565,
 					"name": "entity",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3238,7 +3238,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 26,
 							"character": 2
 						}
@@ -3249,7 +3249,7 @@
 					}
 				},
 				{
-					"id": 183,
+					"id": 566,
 					"name": "inverse",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3266,7 +3266,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 30,
 							"character": 2
 						}
@@ -3277,7 +3277,7 @@
 					}
 				},
 				{
-					"id": 184,
+					"id": 567,
 					"name": "isList",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3294,7 +3294,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 34,
 							"character": 2
 						}
@@ -3305,7 +3305,7 @@
 					}
 				},
 				{
-					"id": 185,
+					"id": 568,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3322,7 +3322,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 38,
 							"character": 2
 						}
@@ -3353,27 +3353,27 @@
 				{
 					"title": "Properties",
 					"children": [
-						178,
-						179,
-						180,
-						181,
-						182,
-						183,
-						184,
-						185
+						561,
+						562,
+						563,
+						564,
+						565,
+						566,
+						567,
+						568
 					]
 				}
 			],
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 					"line": 6,
 					"character": 12
 				}
 			]
 		},
 		{
-			"id": 160,
+			"id": 543,
 			"name": "JoinerServiceConfigAlias",
 			"variant": "declaration",
 			"kind": 256,
@@ -3388,7 +3388,7 @@
 			},
 			"children": [
 				{
-					"id": 161,
+					"id": 544,
 					"name": "name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3403,7 +3403,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 48,
 							"character": 2
 						}
@@ -3426,7 +3426,7 @@
 					}
 				},
 				{
-					"id": 162,
+					"id": 545,
 					"name": "entity",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3443,7 +3443,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 52,
 							"character": 2
 						}
@@ -3454,7 +3454,7 @@
 					}
 				},
 				{
-					"id": 163,
+					"id": 546,
 					"name": "filterable",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3471,7 +3471,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 56,
 							"character": 2
 						}
@@ -3485,7 +3485,7 @@
 					}
 				},
 				{
-					"id": 164,
+					"id": 547,
 					"name": "__internal",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3505,7 +3505,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 62,
 							"character": 2
 						}
@@ -3513,14 +3513,14 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 165,
+							"id": 548,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 166,
+									"id": 549,
 									"name": "crossjoinable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3537,7 +3537,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 											"line": 68,
 											"character": 4
 										}
@@ -3551,7 +3551,7 @@
 									}
 								},
 								{
-									"id": 167,
+									"id": 550,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3568,7 +3568,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 											"line": 73,
 											"character": 4
 										}
@@ -3579,7 +3579,7 @@
 									}
 								},
 								{
-									"id": 168,
+									"id": 551,
 									"name": "schema",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3596,7 +3596,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 											"line": 77,
 											"character": 4
 										}
@@ -3607,7 +3607,7 @@
 									}
 								},
 								{
-									"id": 169,
+									"id": 552,
 									"name": "relations",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3624,7 +3624,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 											"line": 83,
 											"character": 4
 										}
@@ -3644,14 +3644,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 170,
+													"id": 553,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 171,
+															"id": 554,
 															"name": "entity",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3666,7 +3666,7 @@
 															},
 															"sources": [
 																{
-																	"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+																	"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 																	"line": 89,
 																	"character": 8
 																}
@@ -3677,7 +3677,7 @@
 															}
 														},
 														{
-															"id": 172,
+															"id": 555,
 															"name": "foreignKey",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3692,7 +3692,7 @@
 															},
 															"sources": [
 																{
-																	"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+																	"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 																	"line": 93,
 																	"character": 8
 																}
@@ -3703,7 +3703,7 @@
 															}
 														},
 														{
-															"id": 173,
+															"id": 556,
 															"name": "foreignKeyOwner",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3734,7 +3734,7 @@
 															},
 															"sources": [
 																{
-																	"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+																	"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 																	"line": 98,
 																	"character": 8
 																}
@@ -3754,7 +3754,7 @@
 															}
 														},
 														{
-															"id": 174,
+															"id": 557,
 															"name": "isList",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3763,7 +3763,7 @@
 															},
 															"sources": [
 																{
-																	"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+																	"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 																	"line": 99,
 																	"character": 8
 																}
@@ -3778,10 +3778,10 @@
 														{
 															"title": "Properties",
 															"children": [
-																171,
-																172,
-																173,
-																174
+																554,
+																555,
+																556,
+																557
 															]
 														}
 													]
@@ -3797,10 +3797,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										166,
-										167,
-										168,
-										169
+										549,
+										550,
+										551,
+										552
 									]
 								}
 							]
@@ -3808,7 +3808,7 @@
 					}
 				},
 				{
-					"id": 175,
+					"id": 558,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3825,7 +3825,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 106,
 							"character": 2
 						}
@@ -3856,24 +3856,24 @@
 				{
 					"title": "Properties",
 					"children": [
-						161,
-						162,
-						163,
-						164,
-						175
+						544,
+						545,
+						546,
+						547,
+						558
 					]
 				}
 			],
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 					"line": 44,
 					"character": 17
 				}
 			]
 		},
 		{
-			"id": 134,
+			"id": 517,
 			"name": "JoinerServiceConfig",
 			"variant": "declaration",
 			"kind": 256,
@@ -3888,7 +3888,7 @@
 			},
 			"children": [
 				{
-					"id": 135,
+					"id": 518,
 					"name": "serviceName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3903,7 +3903,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 116,
 							"character": 2
 						}
@@ -3914,7 +3914,7 @@
 					}
 				},
 				{
-					"id": 136,
+					"id": 519,
 					"name": "alias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3931,7 +3931,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 120,
 							"character": 2
 						}
@@ -3941,7 +3941,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 160,
+								"target": 543,
 								"name": "JoinerServiceConfigAlias",
 								"package": "@medusajs/types"
 							},
@@ -3949,7 +3949,7 @@
 								"type": "array",
 								"elementType": {
 									"type": "reference",
-									"target": 160,
+									"target": 543,
 									"name": "JoinerServiceConfigAlias",
 									"package": "@medusajs/types"
 								}
@@ -3958,7 +3958,7 @@
 					}
 				},
 				{
-					"id": 137,
+					"id": 520,
 					"name": "fieldAlias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3975,7 +3975,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 124,
 							"character": 2
 						}
@@ -4002,21 +4002,21 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 138,
+											"id": 521,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 139,
+													"id": 522,
 													"name": "path",
 													"variant": "declaration",
 													"kind": 1024,
 													"flags": {},
 													"sources": [
 														{
-															"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+															"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 															"line": 128,
 															"character": 8
 														}
@@ -4027,14 +4027,14 @@
 													}
 												},
 												{
-													"id": 140,
+													"id": 523,
 													"name": "forwardArgumentsOnPath",
 													"variant": "declaration",
 													"kind": 1024,
 													"flags": {},
 													"sources": [
 														{
-															"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+															"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 															"line": 129,
 															"character": 8
 														}
@@ -4052,8 +4052,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														139,
-														140
+														522,
+														523
 													]
 												}
 											]
@@ -4067,7 +4067,7 @@
 					}
 				},
 				{
-					"id": 141,
+					"id": 524,
 					"name": "primaryKeys",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4082,7 +4082,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 135,
 							"character": 2
 						}
@@ -4096,7 +4096,7 @@
 					}
 				},
 				{
-					"id": 142,
+					"id": 525,
 					"name": "relationships",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4113,7 +4113,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 139,
 							"character": 2
 						}
@@ -4122,14 +4122,14 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 176,
+							"target": 559,
 							"name": "JoinerRelationship",
 							"package": "@medusajs/types"
 						}
 					}
 				},
 				{
-					"id": 143,
+					"id": 526,
 					"name": "extends",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4146,7 +4146,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 143,
 							"character": 2
 						}
@@ -4156,21 +4156,21 @@
 						"elementType": {
 							"type": "reflection",
 							"declaration": {
-								"id": 144,
+								"id": 527,
 								"name": "__type",
 								"variant": "declaration",
 								"kind": 65536,
 								"flags": {},
 								"children": [
 									{
-										"id": 145,
+										"id": 528,
 										"name": "serviceName",
 										"variant": "declaration",
 										"kind": 1024,
 										"flags": {},
 										"sources": [
 											{
-												"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+												"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 												"line": 144,
 												"character": 4
 											}
@@ -4181,7 +4181,7 @@
 										}
 									},
 									{
-										"id": 146,
+										"id": 529,
 										"name": "entity",
 										"variant": "declaration",
 										"kind": 1024,
@@ -4190,7 +4190,7 @@
 										},
 										"sources": [
 											{
-												"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+												"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 												"line": 145,
 												"character": 4
 											}
@@ -4201,21 +4201,21 @@
 										}
 									},
 									{
-										"id": 147,
+										"id": 530,
 										"name": "relationship",
 										"variant": "declaration",
 										"kind": 1024,
 										"flags": {},
 										"sources": [
 											{
-												"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+												"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 												"line": 146,
 												"character": 4
 											}
 										],
 										"type": {
 											"type": "reference",
-											"target": 176,
+											"target": 559,
 											"name": "JoinerRelationship",
 											"package": "@medusajs/types"
 										}
@@ -4225,9 +4225,9 @@
 									{
 										"title": "Properties",
 										"children": [
-											145,
-											146,
-											147
+											528,
+											529,
+											530
 										]
 									}
 								]
@@ -4236,7 +4236,7 @@
 					}
 				},
 				{
-					"id": 148,
+					"id": 531,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4253,7 +4253,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 							"line": 151,
 							"character": 2
 						}
@@ -4284,33 +4284,33 @@
 				{
 					"title": "Properties",
 					"children": [
-						135,
-						136,
-						137,
-						141,
-						142,
-						143,
-						148
+						518,
+						519,
+						520,
+						524,
+						525,
+						526,
+						531
 					]
 				}
 			],
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/joiner/index.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/joiner/index.ts",
 					"line": 112,
 					"character": 17
 				}
 			]
 		},
 		{
-			"id": 154,
+			"id": 537,
 			"name": "LinkModulesExtraFields",
 			"variant": "declaration",
 			"kind": 2097152,
 			"flags": {},
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 					"line": 136,
 					"character": 12
 				}
@@ -4330,21 +4330,21 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 155,
+							"id": 538,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 156,
+									"id": 539,
 									"name": "type",
 									"variant": "declaration",
 									"kind": 1024,
 									"flags": {},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 139,
 											"character": 4
 										}
@@ -4440,7 +4440,7 @@
 									}
 								},
 								{
-									"id": 157,
+									"id": 540,
 									"name": "defaultValue",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4449,7 +4449,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 161,
 											"character": 4
 										}
@@ -4460,7 +4460,7 @@
 									}
 								},
 								{
-									"id": 158,
+									"id": 541,
 									"name": "nullable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4469,7 +4469,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 162,
 											"character": 4
 										}
@@ -4480,7 +4480,7 @@
 									}
 								},
 								{
-									"id": 159,
+									"id": 542,
 									"name": "options",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4497,7 +4497,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 166,
 											"character": 4
 										}
@@ -4528,10 +4528,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										156,
-										157,
-										158,
-										159
+										539,
+										540,
+										541,
+										542
 									]
 								}
 							]
@@ -4543,14 +4543,14 @@
 			}
 		},
 		{
-			"id": 93,
+			"id": 476,
 			"name": "ModuleJoinerConfig",
 			"variant": "declaration",
 			"kind": 2097152,
 			"flags": {},
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 					"line": 184,
 					"character": 12
 				}
@@ -4568,7 +4568,7 @@
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 134,
+								"target": 517,
 								"name": "JoinerServiceConfig",
 								"package": "@medusajs/types"
 							},
@@ -4600,14 +4600,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 94,
+							"id": 477,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 95,
+									"id": 478,
 									"name": "schema",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4624,7 +4624,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 191,
 											"character": 2
 										}
@@ -4635,7 +4635,7 @@
 									}
 								},
 								{
-									"id": 96,
+									"id": 479,
 									"name": "idPrefixToEntityName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4644,7 +4644,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 192,
 											"character": 2
 										}
@@ -4671,7 +4671,7 @@
 									}
 								},
 								{
-									"id": 97,
+									"id": 480,
 									"name": "relationships",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4680,7 +4680,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 193,
 											"character": 2
 										}
@@ -4689,14 +4689,14 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 149,
+											"target": 532,
 											"name": "ModuleJoinerRelationship",
 											"package": "@medusajs/types"
 										}
 									}
 								},
 								{
-									"id": 98,
+									"id": 481,
 									"name": "extends",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4705,7 +4705,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 194,
 											"character": 2
 										}
@@ -4715,21 +4715,21 @@
 										"elementType": {
 											"type": "reflection",
 											"declaration": {
-												"id": 99,
+												"id": 482,
 												"name": "__type",
 												"variant": "declaration",
 												"kind": 65536,
 												"flags": {},
 												"children": [
 													{
-														"id": 100,
+														"id": 483,
 														"name": "serviceName",
 														"variant": "declaration",
 														"kind": 1024,
 														"flags": {},
 														"sources": [
 															{
-																"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+																"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 																"line": 195,
 																"character": 4
 															}
@@ -4740,7 +4740,7 @@
 														}
 													},
 													{
-														"id": 101,
+														"id": 484,
 														"name": "entity",
 														"variant": "declaration",
 														"kind": 1024,
@@ -4749,7 +4749,7 @@
 														},
 														"sources": [
 															{
-																"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+																"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 																"line": 196,
 																"character": 4
 															}
@@ -4760,7 +4760,7 @@
 														}
 													},
 													{
-														"id": 102,
+														"id": 485,
 														"name": "fieldAlias",
 														"variant": "declaration",
 														"kind": 1024,
@@ -4769,7 +4769,7 @@
 														},
 														"sources": [
 															{
-																"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+																"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 																"line": 197,
 																"character": 4
 															}
@@ -4796,21 +4796,21 @@
 																		{
 																			"type": "reflection",
 																			"declaration": {
-																				"id": 103,
+																				"id": 486,
 																				"name": "__type",
 																				"variant": "declaration",
 																				"kind": 65536,
 																				"flags": {},
 																				"children": [
 																					{
-																						"id": 104,
+																						"id": 487,
 																						"name": "path",
 																						"variant": "declaration",
 																						"kind": 1024,
 																						"flags": {},
 																						"sources": [
 																							{
-																								"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+																								"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 																								"line": 201,
 																								"character": 10
 																							}
@@ -4821,7 +4821,7 @@
 																						}
 																					},
 																					{
-																						"id": 105,
+																						"id": 488,
 																						"name": "forwardArgumentsOnPath",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -4830,7 +4830,7 @@
 																						},
 																						"sources": [
 																							{
-																								"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+																								"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 																								"line": 202,
 																								"character": 10
 																							}
@@ -4844,7 +4844,7 @@
 																						}
 																					},
 																					{
-																						"id": 106,
+																						"id": 489,
 																						"name": "isList",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -4853,7 +4853,7 @@
 																						},
 																						"sources": [
 																							{
-																								"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+																								"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 																								"line": 203,
 																								"character": 10
 																							}
@@ -4868,9 +4868,9 @@
 																					{
 																						"title": "Properties",
 																						"children": [
-																							104,
-																							105,
-																							106
+																							487,
+																							488,
+																							489
 																						]
 																					}
 																				]
@@ -4884,14 +4884,14 @@
 														}
 													},
 													{
-														"id": 107,
+														"id": 490,
 														"name": "relationship",
 														"variant": "declaration",
 														"kind": 1024,
 														"flags": {},
 														"sources": [
 															{
-																"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+																"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 																"line": 206,
 																"character": 4
 															}
@@ -4906,7 +4906,7 @@
 															"typeArguments": [
 																{
 																	"type": "reference",
-																	"target": 149,
+																	"target": 532,
 																	"name": "ModuleJoinerRelationship",
 																	"package": "@medusajs/types"
 																},
@@ -4924,10 +4924,10 @@
 													{
 														"title": "Properties",
 														"children": [
-															100,
-															101,
-															102,
-															107
+															483,
+															484,
+															485,
+															490
 														]
 													}
 												]
@@ -4936,7 +4936,7 @@
 									}
 								},
 								{
-									"id": 108,
+									"id": 491,
 									"name": "serviceName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4945,7 +4945,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 208,
 											"character": 2
 										}
@@ -4956,7 +4956,7 @@
 									}
 								},
 								{
-									"id": 109,
+									"id": 492,
 									"name": "primaryKeys",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4965,7 +4965,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 209,
 											"character": 2
 										}
@@ -4979,7 +4979,7 @@
 									}
 								},
 								{
-									"id": 110,
+									"id": 493,
 									"name": "isLink",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4996,7 +4996,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 213,
 											"character": 2
 										}
@@ -5007,7 +5007,7 @@
 									}
 								},
 								{
-									"id": 111,
+									"id": 494,
 									"name": "linkableKeys",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5024,7 +5024,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 217,
 											"character": 2
 										}
@@ -5051,7 +5051,7 @@
 									}
 								},
 								{
-									"id": 112,
+									"id": 495,
 									"name": "isReadOnlyLink",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5068,7 +5068,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 221,
 											"character": 2
 										}
@@ -5079,7 +5079,7 @@
 									}
 								},
 								{
-									"id": 113,
+									"id": 496,
 									"name": "extraDataFields",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5096,7 +5096,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 226,
 											"character": 2
 										}
@@ -5110,7 +5110,7 @@
 									}
 								},
 								{
-									"id": 114,
+									"id": 497,
 									"name": "databaseClientUrl",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5130,7 +5130,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 232,
 											"character": 2
 										}
@@ -5141,7 +5141,7 @@
 									}
 								},
 								{
-									"id": 115,
+									"id": 498,
 									"name": "databaseConfig",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5150,7 +5150,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 233,
 											"character": 2
 										}
@@ -5158,14 +5158,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 116,
+											"id": 499,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 117,
+													"id": 500,
 													"name": "tableName",
 													"variant": "declaration",
 													"kind": 1024,
@@ -5182,7 +5182,7 @@
 													},
 													"sources": [
 														{
-															"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+															"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 															"line": 237,
 															"character": 4
 														}
@@ -5193,7 +5193,7 @@
 													}
 												},
 												{
-													"id": 118,
+													"id": 501,
 													"name": "idPrefix",
 													"variant": "declaration",
 													"kind": 1024,
@@ -5210,7 +5210,7 @@
 													},
 													"sources": [
 														{
-															"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+															"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 															"line": 241,
 															"character": 4
 														}
@@ -5221,7 +5221,7 @@
 													}
 												},
 												{
-													"id": 119,
+													"id": 502,
 													"name": "extraFields",
 													"variant": "declaration",
 													"kind": 1024,
@@ -5230,14 +5230,14 @@
 													},
 													"sources": [
 														{
-															"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+															"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 															"line": 242,
 															"character": 4
 														}
 													],
 													"type": {
 														"type": "reference",
-														"target": 154,
+														"target": 537,
 														"name": "LinkModulesExtraFields",
 														"package": "@medusajs/types"
 													}
@@ -5247,9 +5247,9 @@
 												{
 													"title": "Properties",
 													"children": [
-														117,
-														118,
-														119
+														500,
+														501,
+														502
 													]
 												}
 											]
@@ -5261,18 +5261,18 @@
 								{
 									"title": "Properties",
 									"children": [
-										95,
-										96,
-										97,
-										98,
-										108,
-										109,
-										110,
-										111,
-										112,
-										113,
-										114,
-										115
+										478,
+										479,
+										480,
+										481,
+										491,
+										492,
+										493,
+										494,
+										495,
+										496,
+										497,
+										498
 									]
 								}
 							]
@@ -5282,14 +5282,14 @@
 			}
 		},
 		{
-			"id": 149,
+			"id": 532,
 			"name": "ModuleJoinerRelationship",
 			"variant": "declaration",
 			"kind": 2097152,
 			"flags": {},
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 					"line": 246,
 					"character": 20
 				}
@@ -5299,21 +5299,21 @@
 				"types": [
 					{
 						"type": "reference",
-						"target": 176,
+						"target": 559,
 						"name": "JoinerRelationship",
 						"package": "@medusajs/types"
 					},
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 150,
+							"id": 533,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 151,
+									"id": 534,
 									"name": "deleteCascade",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5330,7 +5330,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 250,
 											"character": 2
 										}
@@ -5341,7 +5341,7 @@
 									}
 								},
 								{
-									"id": 152,
+									"id": 535,
 									"name": "filterable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5358,7 +5358,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 255,
 											"character": 2
 										}
@@ -5372,7 +5372,7 @@
 									}
 								},
 								{
-									"id": 153,
+									"id": 536,
 									"name": "hasMany",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5389,7 +5389,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 260,
 											"character": 2
 										}
@@ -5404,9 +5404,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										151,
-										152,
-										153
+										534,
+										535,
+										536
 									]
 								}
 							]
@@ -5416,14 +5416,14 @@
 			}
 		},
 		{
-			"id": 32,
+			"id": 415,
 			"name": "IModuleService",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 33,
+					"id": 416,
 					"name": "__joinerConfig",
 					"variant": "declaration",
 					"kind": 2048,
@@ -5432,14 +5432,14 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 							"line": 328,
 							"character": 2
 						}
 					],
 					"signatures": [
 						{
-							"id": 34,
+							"id": 417,
 							"name": "__joinerConfig",
 							"variant": "signature",
 							"kind": 4096,
@@ -5452,14 +5452,14 @@
 							},
 							"sources": [
 								{
-									"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+									"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 									"line": 328,
 									"character": 2
 								}
 							],
 							"type": {
 								"type": "reference",
-								"target": 93,
+								"target": 476,
 								"name": "ModuleJoinerConfig",
 								"package": "@medusajs/types"
 							}
@@ -5467,7 +5467,7 @@
 					]
 				},
 				{
-					"id": 35,
+					"id": 418,
 					"name": "__hooks",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5482,7 +5482,7 @@
 					},
 					"sources": [
 						{
-							"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 							"line": 333,
 							"character": 2
 						}
@@ -5490,14 +5490,14 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 36,
+							"id": 419,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 37,
+									"id": 420,
 									"name": "onApplicationStart",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5506,7 +5506,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 334,
 											"character": 4
 										}
@@ -5514,14 +5514,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 38,
+											"id": 421,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 39,
+													"id": 422,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -5548,7 +5548,7 @@
 									}
 								},
 								{
-									"id": 40,
+									"id": 423,
 									"name": "onApplicationShutdown",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5557,7 +5557,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 335,
 											"character": 4
 										}
@@ -5565,14 +5565,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 41,
+											"id": 424,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 42,
+													"id": 425,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -5599,7 +5599,7 @@
 									}
 								},
 								{
-									"id": 43,
+									"id": 426,
 									"name": "onApplicationPrepareShutdown",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5608,7 +5608,7 @@
 									},
 									"sources": [
 										{
-											"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 											"line": 336,
 											"character": 4
 										}
@@ -5616,14 +5616,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 44,
+											"id": 427,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 45,
+													"id": 428,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -5654,9 +5654,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										37,
-										40,
-										43
+										420,
+										423,
+										426
 									]
 								}
 							]
@@ -5668,19 +5668,19 @@
 				{
 					"title": "Properties",
 					"children": [
-						35
+						418
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						33
+						416
 					]
 				}
 			],
 			"sources": [
 				{
-					"fileName": "/Users/shahednasser/medusa/packages/core/types/src/modules-sdk/index.ts",
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/modules-sdk/index.ts",
 					"line": 324,
 					"character": 17
 				}
@@ -5688,7 +5688,7 @@
 			"extendedBy": [
 				{
 					"type": "reference",
-					"target": 1,
+					"target": 384,
 					"name": "IAuditModuleService"
 				}
 			]
@@ -5698,887 +5698,887 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				121,
-				78,
-				129,
-				60,
-				71,
-				46,
-				1,
-				160,
-				134,
-				32
+				504,
+				461,
+				512,
+				443,
+				454,
+				429,
+				384,
+				543,
+				517,
+				415
 			]
 		},
 		{
 			"title": "Type Aliases",
 			"children": [
-				120,
-				176,
-				154,
-				93,
-				149
+				503,
+				559,
+				537,
+				476,
+				532
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"0": {
+		"383": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": ""
 		},
-		"1": {
+		"384": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService"
 		},
-		"2": {
+		"385": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService.createAuditLogs"
 		},
-		"3": {
+		"386": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService.createAuditLogs"
 		},
-		"4": {
+		"387": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "data"
 		},
-		"5": {
+		"388": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService.listAuditLogs"
 		},
-		"6": {
+		"389": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService.listAuditLogs"
 		},
-		"7": {
+		"390": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "filters"
 		},
-		"8": {
+		"391": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "config"
 		},
-		"9": {
+		"392": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService.listAndCountAuditLogs"
 		},
-		"10": {
+		"393": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService.listAndCountAuditLogs"
 		},
-		"11": {
+		"394": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "filters"
 		},
-		"12": {
+		"395": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "config"
 		},
-		"13": {
+		"396": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService.retrieveAuditLog"
 		},
-		"14": {
+		"397": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService.retrieveAuditLog"
 		},
-		"15": {
+		"398": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "id"
 		},
-		"16": {
+		"399": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "config"
 		},
-		"17": {
+		"400": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService.flush"
 		},
-		"18": {
+		"401": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService.flush"
 		},
-		"32": {
+		"415": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService"
 		},
-		"33": {
+		"416": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService.__joinerConfig"
 		},
-		"34": {
+		"417": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService.__joinerConfig"
 		},
-		"35": {
+		"418": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService.__hooks"
 		},
-		"36": {
+		"419": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"37": {
+		"420": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.onApplicationStart"
 		},
-		"38": {
+		"421": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"39": {
+		"422": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"40": {
+		"423": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.onApplicationShutdown"
 		},
-		"41": {
+		"424": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"42": {
+		"425": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"43": {
+		"426": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.onApplicationPrepareShutdown"
 		},
-		"44": {
+		"427": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"45": {
+		"428": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"46": {
+		"429": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO"
 		},
-		"47": {
+		"430": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.action"
 		},
-		"48": {
+		"431": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.actor_type"
 		},
-		"49": {
+		"432": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.actor_id"
 		},
-		"50": {
+		"433": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.impersonator_id"
 		},
-		"51": {
+		"434": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.resource_type"
 		},
-		"52": {
+		"435": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.resource_id"
 		},
-		"53": {
+		"436": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.outcome"
 		},
-		"54": {
+		"437": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.started_at"
 		},
-		"55": {
+		"438": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.ended_at"
 		},
-		"56": {
+		"439": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.request"
 		},
-		"57": {
+		"440": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.request_data"
 		},
-		"58": {
+		"441": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.response_data"
 		},
-		"59": {
+		"442": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
 			"qualifiedName": "CreateAuditLogDTO.metadata"
 		},
-		"60": {
+		"443": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "FilterableAuditLogProps"
 		},
-		"61": {
+		"444": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "FilterableAuditLogProps.id"
 		},
-		"62": {
+		"445": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "FilterableAuditLogProps.actor_type"
 		},
-		"63": {
+		"446": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "FilterableAuditLogProps.actor_id"
 		},
-		"64": {
+		"447": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "FilterableAuditLogProps.action"
 		},
-		"65": {
+		"448": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "FilterableAuditLogProps.resource_type"
 		},
-		"66": {
+		"449": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "FilterableAuditLogProps.resource_id"
 		},
-		"67": {
+		"450": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "FilterableAuditLogProps.outcome"
 		},
-		"68": {
+		"451": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "FilterableAuditLogProps.started_at"
 		},
-		"69": {
+		"452": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "FilterableAuditLogProps.metadata"
 		},
-		"70": {
+		"453": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "FilterableAuditLogProps.q"
 		},
-		"71": {
+		"454": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogFindConfig"
 		},
-		"72": {
+		"455": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogFindConfig.select"
 		},
-		"73": {
+		"456": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogFindConfig.skip"
 		},
-		"74": {
+		"457": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogFindConfig.take"
 		},
-		"75": {
+		"458": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogFindConfig.order"
 		},
-		"76": {
+		"459": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "__type"
 		},
-		"77": {
+		"460": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "__type.started_at"
 		},
-		"78": {
+		"461": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO"
 		},
-		"79": {
+		"462": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.id"
 		},
-		"80": {
+		"463": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.started_at"
 		},
-		"81": {
+		"464": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.ended_at"
 		},
-		"82": {
+		"465": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.actor_type"
 		},
-		"83": {
+		"466": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.actor_id"
 		},
-		"84": {
+		"467": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.impersonator_id"
 		},
-		"85": {
+		"468": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.action"
 		},
-		"86": {
+		"469": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.resource_type"
 		},
-		"87": {
+		"470": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.resource_id"
 		},
-		"88": {
+		"471": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.outcome"
 		},
-		"89": {
+		"472": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.request"
 		},
-		"90": {
+		"473": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.request_data"
 		},
-		"91": {
+		"474": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.response_data"
 		},
-		"92": {
+		"475": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDTO.metadata"
 		},
-		"93": {
+		"476": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "ModuleJoinerConfig"
 		},
-		"94": {
+		"477": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"95": {
+		"478": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.schema"
 		},
-		"96": {
+		"479": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.idPrefixToEntityName"
 		},
-		"97": {
+		"480": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.relationships"
 		},
-		"98": {
+		"481": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.extends"
 		},
-		"99": {
+		"482": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"100": {
+		"483": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.serviceName"
 		},
-		"101": {
+		"484": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"102": {
+		"485": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.fieldAlias"
 		},
-		"103": {
+		"486": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"104": {
+		"487": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.path"
 		},
-		"105": {
+		"488": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.forwardArgumentsOnPath"
 		},
-		"106": {
+		"489": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.isList"
 		},
-		"107": {
+		"490": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.relationship"
 		},
-		"108": {
+		"491": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.serviceName"
 		},
-		"109": {
+		"492": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.primaryKeys"
 		},
-		"110": {
+		"493": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.isLink"
 		},
-		"111": {
+		"494": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.linkableKeys"
 		},
-		"112": {
+		"495": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.isReadOnlyLink"
 		},
-		"113": {
+		"496": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.extraDataFields"
 		},
-		"114": {
+		"497": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.databaseClientUrl"
 		},
-		"115": {
+		"498": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.databaseConfig"
 		},
-		"116": {
+		"499": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"117": {
+		"500": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.tableName"
 		},
-		"118": {
+		"501": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.idPrefix"
 		},
-		"119": {
+		"502": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.extraFields"
 		},
-		"120": {
+		"503": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditOutcome"
 		},
-		"121": {
+		"504": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogRequest"
 		},
-		"122": {
+		"505": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogRequest.method"
 		},
-		"123": {
+		"506": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogRequest.route"
 		},
-		"124": {
+		"507": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogRequest.path"
 		},
-		"125": {
+		"508": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogRequest.status_code"
 		},
-		"126": {
+		"509": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogRequest.request_id"
 		},
-		"127": {
+		"510": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogRequest.ip_address"
 		},
-		"128": {
+		"511": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogRequest.user_agent"
 		},
-		"129": {
+		"512": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDateRange"
 		},
-		"130": {
+		"513": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDateRange.$gt"
 		},
-		"131": {
+		"514": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDateRange.$gte"
 		},
-		"132": {
+		"515": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDateRange.$lt"
 		},
-		"133": {
+		"516": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
 			"qualifiedName": "AuditLogDateRange.$lte"
 		},
-		"134": {
+		"517": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig"
 		},
-		"135": {
+		"518": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.serviceName"
 		},
-		"136": {
+		"519": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.alias"
 		},
-		"137": {
+		"520": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.fieldAlias"
 		},
-		"138": {
+		"521": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type"
 		},
-		"139": {
+		"522": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.path"
 		},
-		"140": {
+		"523": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.forwardArgumentsOnPath"
 		},
-		"141": {
+		"524": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.primaryKeys"
 		},
-		"142": {
+		"525": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.relationships"
 		},
-		"143": {
+		"526": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.extends"
 		},
-		"144": {
+		"527": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type"
 		},
-		"145": {
+		"528": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.serviceName"
 		},
-		"146": {
+		"529": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"147": {
+		"530": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.relationship"
 		},
-		"148": {
+		"531": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.args"
 		},
-		"149": {
+		"532": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "ModuleJoinerRelationship"
 		},
-		"150": {
+		"533": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"151": {
+		"534": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.deleteCascade"
 		},
-		"152": {
+		"535": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.filterable"
 		},
-		"153": {
+		"536": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.hasMany"
 		},
-		"154": {
+		"537": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "LinkModulesExtraFields"
 		},
-		"155": {
+		"538": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"156": {
+		"539": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.type"
 		},
-		"157": {
+		"540": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.defaultValue"
 		},
-		"158": {
+		"541": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.nullable"
 		},
-		"159": {
+		"542": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.options"
 		},
-		"160": {
+		"543": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias"
 		},
-		"161": {
+		"544": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias.name"
 		},
-		"162": {
+		"545": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias.entity"
 		},
-		"163": {
+		"546": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias.filterable"
 		},
-		"164": {
+		"547": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias.__internal"
 		},
-		"165": {
+		"548": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type"
 		},
-		"166": {
+		"549": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.crossjoinable"
 		},
-		"167": {
+		"550": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.tableName"
 		},
-		"168": {
+		"551": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.schema"
 		},
-		"169": {
+		"552": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.relations"
 		},
-		"170": {
+		"553": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type"
 		},
-		"171": {
+		"554": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"172": {
+		"555": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.foreignKey"
 		},
-		"173": {
+		"556": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.foreignKeyOwner"
 		},
-		"174": {
+		"557": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.isList"
 		},
-		"175": {
+		"558": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias.args"
 		},
-		"176": {
+		"559": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerRelationship"
 		},
-		"178": {
+		"561": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.alias"
 		},
-		"179": {
+		"562": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.foreignKey"
 		},
-		"180": {
+		"563": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.primaryKey"
 		},
-		"181": {
+		"564": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.serviceName"
 		},
-		"182": {
+		"565": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"183": {
+		"566": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.inverse"
 		},
-		"184": {
+		"567": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.isList"
 		},
-		"185": {
+		"568": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.args"
@@ -6589,7 +6589,7 @@
 			"1": "../../../../packages/core/types/src/audit/service.ts"
 		},
 		"reflections": {
-			"1": 0
+			"1": 383
 		}
 	}
 }
