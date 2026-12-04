@@ -3976,7 +3976,8 @@
     },
     "noPermissions": {
       "title": "No permissions yet",
-      "description": "You don't have any permissions assigned yet. Reach out to your administrator to request access to the areas you need."
+      "description": "You don't have any permissions assigned yet. Reach out to your administrator to request access to the areas you need.",
+      "noRoleDescription": "You don't have a role assigned yet. Ask an administrator to assign a role to you."
     },
     "requiredPermissions": {
       "title": "Required permissions",

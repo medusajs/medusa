@@ -73,7 +73,7 @@ export const generatedEditDates = {
   "app/tips/table-views/page.mdx": "2026-11-17T14:55:29.968Z",
   "app/inventory/export/page.mdx": "2026-07-28T15:35:53.767Z",
   "app/settings/search/page.mdx": "2026-11-17T14:55:25.784Z",
-  "app/settings/roles/page.mdx": "2026-11-24T08:41:03.950Z",
+  "app/settings/roles/page.mdx": "2026-11-30T15:48:28.663Z",
   "app/settings/announcements/page.mdx": "2026-11-13T07:37:39.112Z",
   "app/settings/policies/page.mdx": "2026-11-24T08:41:03.950Z",
   "app/settings/roles/common-roles/page.mdx": "2026-11-24T08:41:03.950Z",

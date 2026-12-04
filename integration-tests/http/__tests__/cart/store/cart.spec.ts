@@ -28,6 +28,7 @@ import { createAuthenticatedCustomer } from "../../../../modules/helpers/create-
 import { medusaTshirtProduct } from "../../../__fixtures__/product"
 import {
   createWorkflow,
+  StepResponse,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
 
@@ -1539,6 +1540,30 @@ medusaIntegrationTestRunner({
 
           describe("with a percentage promotion", () => {
             let percentagePromotion
+            let returnCartLinesFromPromotionContextHook = false
+
+            beforeAll(() => {
+              updateCartPromotionsWorkflow.hooks.setPromotionContext(
+                ({ cart }) => {
+                  if (!returnCartLinesFromPromotionContextHook) {
+                    return
+                  }
+
+                  return new StepResponse({
+                    items: cart.items.map((item) => ({
+                      ...item,
+                      on_sale: "true",
+                    })),
+                    shipping_methods: cart.shipping_methods,
+                  })
+                },
+                () => {}
+              )
+            })
+
+            afterEach(() => {
+              returnCartLinesFromPromotionContextHook = false
+            })
 
             beforeEach(async () => {
               percentagePromotion = (
@@ -1688,6 +1713,43 @@ medusaIntegrationTestRunner({
               expect(response.data.cart).toEqual(
                 expect.objectContaining({
                   item_total: expect.closeTo(3750),
+                  shipping_methods: [
+                    expect.objectContaining({
+                      shipping_option_id: shippingOption.id,
+                      amount: 1000,
+                    }),
+                  ],
+                })
+              )
+            })
+
+            it("should apply a promotion once when the setPromotionContext hook returns the cart lines and shipping is re-priced", async () => {
+              const cartWithShipping = await createCartWithShippingMethod(5, [])
+
+              expect(cartWithShipping.shipping_methods).toEqual([
+                expect.objectContaining({ amount: 0 }),
+              ])
+
+              returnCartLinesFromPromotionContextHook = true
+
+              const response = await api.post(
+                `/store/carts/${cartWithShipping.id}/promotions`,
+                { promo_codes: [percentagePromotion.code] },
+                storeHeaders
+              )
+
+              expect(response.data.cart).toEqual(
+                expect.objectContaining({
+                  item_total: expect.closeTo(3750),
+                  items: [
+                    expect.objectContaining({
+                      adjustments: [
+                        expect.objectContaining({
+                          code: percentagePromotion.code,
+                        }),
+                      ],
+                    }),
+                  ],
                   shipping_methods: [
                     expect.objectContaining({
                       shipping_option_id: shippingOption.id,
@@ -5392,6 +5454,77 @@ medusaIntegrationTestRunner({
               adminHeaders
             )
           ).data.region
+        })
+
+        describe("with a publishable key scoped to sales channels", () => {
+          let otherSalesChannel
+          let scopedStoreHeaders
+
+          beforeEach(async () => {
+            otherSalesChannel = (
+              await api.post(
+                "/admin/sales-channels",
+                { name: "Wholesale", description: "channel" },
+                adminHeaders
+              )
+            ).data.sales_channel
+
+            const scopedKey = await generatePublishableKey(appContainer)
+            scopedStoreHeaders = generateStoreHeaders({
+              publishableKey: scopedKey,
+            })
+
+            await api.post(
+              `/admin/api-keys/${scopedKey.id}/sales-channels`,
+              { add: [salesChannel.id] },
+              adminHeaders
+            )
+          })
+
+          it("should fail to update the sales channel to one that isn't associated with the publishable key", async () => {
+            const response = await api
+              .post(
+                `/store/carts/${cart.id}`,
+                { sales_channel_id: otherSalesChannel.id },
+                scopedStoreHeaders
+              )
+              .catch((e) => e.response)
+
+            expect(response.status).toEqual(400)
+            expect(response.data.errors).toEqual([
+              `Sales channel ID in payload ${otherSalesChannel.id} is not associated with the Publishable API Key in the header.`,
+            ])
+
+            const unchanged = (
+              await api.get(
+                `/store/carts/${cart.id}?fields=+sales_channel_id`,
+                scopedStoreHeaders
+              )
+            ).data.cart
+
+            expect(unchanged.sales_channel_id).toEqual(salesChannel.id)
+          })
+
+          it("should update the cart when the sales channel is associated with the publishable key or isn't passed", async () => {
+            const withChannel = await api.post(
+              `/store/carts/${cart.id}`,
+              { sales_channel_id: salesChannel.id },
+              scopedStoreHeaders
+            )
+
+            expect(withChannel.status).toEqual(200)
+
+            const withoutChannel = await api.post(
+              `/store/carts/${cart.id}`,
+              { email: "tony@stark-industries.com" },
+              scopedStoreHeaders
+            )
+
+            expect(withoutChannel.status).toEqual(200)
+            expect(withoutChannel.data.cart.email).toEqual(
+              "tony@stark-industries.com"
+            )
+          })
         })
 
         it("should update prices when region is changed", async () => {

@@ -157,7 +157,7 @@ Adyen is configured separately in your Medusa application, so you can use it alo
       </Table.Cell>
       <Table.Cell>
 
-        Click **Use this account** on the account's card in an environment's **Payments** page. An environment uses one account at a time.
+        Click **Use this account** on the account's card in an environment's **Payments** page. An environment can use several connected Stripe accounts at the same time.
 
       </Table.Cell>
       <Table.Cell>
@@ -363,7 +363,7 @@ A payment account's payment methods decide how customers can pay at checkout, su
 How you manage payment methods depends on the account's type:
 
 - **Medusa Payments account**: You turn payment methods on or off from the Cloud dashboard, as explained below.
-- **Your own Stripe account**: You manage payment methods in your Stripe dashboard.
+- **Your own Stripe account**: You manage payment methods in your Stripe dashboard. The account's **Payments** > **Payment methods** page shows that Stripe manages its payment methods, with an **Open in Stripe** button that opens the payment methods settings of the connected Stripe account. The **Payments** > **Reports** page shows the same message for these accounts.
 
 To manage a Medusa Payments account's payment methods:
 
@@ -384,7 +384,7 @@ Payment methods that complete days after checkout, such as bank debits, bank tra
 
 Your storefront shows the payment methods you turn on when it takes payments with the Stripe Payment Element, without a fixed list of payment method types. All Medusa starters do this. Learn how to set it up in a custom storefront in the [Add Medusa Payments to Your Storefront](../storefront/page.mdx#step-4-take-payments-with-the-payment-element) guide.
 
-Apple Pay and Google Pay only show on domains registered with the payment account. Medusa registers the domains of the storefronts you deploy on Cloud, which are the storefront's default domain and its verified custom domains, after each deployment and when a custom domain is verified. Storefronts hosted outside Cloud don't show Apple Pay and Google Pay yet.
+Apple Pay and Google Pay only show on domains registered with the payment account. Medusa registers the domains of the storefronts you deploy on Cloud, which are the storefront's default domain and its verified custom domains, after each deployment and when a custom domain is verified. For a storefront you host outside Cloud, add its domains in the **Storefront domains** section of the environment's **Payments** page. Add each subdomain, including `www`, separately. Each domain shows whether Apple Pay and Google Pay are active on it, and you can hover over an inactive status to see why.
 
 ---
 

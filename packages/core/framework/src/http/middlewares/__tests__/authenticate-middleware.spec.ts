@@ -7,6 +7,10 @@ import { MedusaRequest, MedusaResponse } from "../../types"
 type ResolveOverrides = {
   jwtSecret?: string
   apiKeyModule?: { authenticate: jest.Mock }
+  authModule?: {
+    listProviderIdentities: jest.Mock
+    getCredentialsUpdatedAt: jest.Mock
+  }
 }
 
 const createRequest = (
@@ -34,6 +38,10 @@ const createRequest = (
           authenticate: jest.fn().mockResolvedValue(null),
         }
       )
+    }
+
+    if (key === Modules.AUTH) {
+      return overrides.authModule
     }
 
     return undefined
@@ -332,6 +340,75 @@ describe("authenticate middleware", () => {
     expect((req as any).auth_context).toEqual(
       expect.objectContaining({ actor_id: "apk_1", actor_type: "api-key" })
     )
+  })
+
+  describe("session issued before the credentials were updated", () => {
+    const issuedAt = Math.floor(Date.now() / 1000)
+
+    const createSession = () =>
+      ({
+        auth_context: {
+          actor_id: "user_1",
+          actor_type: "user",
+          auth_identity_id: "authid_1",
+          auth_provider: "emailpass",
+          app_metadata: {},
+          user_metadata: {},
+          iat: issuedAt,
+        },
+      }) as unknown as MedusaRequest["session"]
+
+    const createAuthModule = (credentialsUpdatedAt: Date | null) => ({
+      listProviderIdentities: jest
+        .fn()
+        .mockResolvedValue([{ id: "provid_1", provider: "emailpass" }]),
+      getCredentialsUpdatedAt: jest
+        .fn()
+        .mockResolvedValue(credentialsUpdatedAt),
+    })
+
+    it("rejects the session and removes its auth context", async () => {
+      const session = createSession()
+      const authModule = createAuthModule(new Date((issuedAt + 10) * 1000))
+      const req = createRequest({ session }, { authModule })
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["session", "bearer"])(req, res, next)
+
+      expect(authModule.listProviderIdentities).toHaveBeenCalledWith(
+        { auth_identity_id: "authid_1", provider: "emailpass" },
+        { take: 1 }
+      )
+      expect(next).not.toHaveBeenCalled()
+      expect(res.status).toHaveBeenCalledWith(401)
+      expect(session.auth_context).toBeUndefined()
+    })
+
+    it("allows the session when the credentials were updated before it was issued", async () => {
+      const session = createSession()
+      const authModule = createAuthModule(new Date((issuedAt - 10) * 1000))
+      const req = createRequest({ session }, { authModule })
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["session"])(req, res, next)
+
+      expect(next).toHaveBeenCalled()
+      expect(session.auth_context).toBeDefined()
+    })
+
+    it("allows the session when the credentials were never updated", async () => {
+      const session = createSession()
+      const authModule = createAuthModule(null)
+      const req = createRequest({ session }, { authModule })
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["session"])(req, res, next)
+
+      expect(next).toHaveBeenCalled()
+    })
   })
 
   describe("prototype pollution", () => {

@@ -1,5 +1,14 @@
 # @medusajs/payment
 
+## 2.23.2
+
+### Patch Changes
+
+- [#18069](https://github.com/medusajs/medusa/pull/18069) [`ffe8dce`](https://github.com/medusajs/medusa/commit/ffe8dce9ab2b40cf3e38913b750c6eb9a765b2a8) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(payment-stripe,payment): send UGX amounts to Stripe in two-decimal form and round UGX and ISK to whole units
+
+- Updated dependencies [[`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e), [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07), [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317), [`0b525be`](https://github.com/medusajs/medusa/commit/0b525bed4665d255fbea4928f8d8f2bc4e411ddf), [`2055da4`](https://github.com/medusajs/medusa/commit/2055da4a7b373df1433a35abbf863a9defec2d0c)]:
+  - @medusajs/framework@2.23.2
+
 ## 2.23.1
 
 ### Patch Changes

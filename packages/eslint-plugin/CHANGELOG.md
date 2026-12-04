@@ -1,5 +1,11 @@
 # @medusajs/eslint-plugin
 
+## 2.23.2
+
+### Patch Changes
+
+- [#18062](https://github.com/medusajs/medusa/pull/18062) [`2e38201`](https://github.com/medusajs/medusa/commit/2e382017f92712c830fb9f430a7b4162f80f7c2e) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(eslint-plugin): remove dead node-type comparisons that no longer type-check against @typescript-eslint/utils 8.74
+
 ## 2.23.1
 
 ### Patch Changes

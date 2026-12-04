@@ -121,7 +121,7 @@ const AddressPrint = ({
           : t("addresses.billingAddress.label")}
       </Text>
       {address ? (
-        <div className="grid grid-cols-[1fr_20px] items-start gap-x-2">
+        <div className="grid grid-cols-[minmax(0,1fr)_20px] items-start gap-x-2">
           <Text size="small" leading="compact">
             {getFormattedAddress({ address }).map((line, i) => {
               return (

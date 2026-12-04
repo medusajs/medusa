@@ -1,5 +1,6 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
-import { Modules } from "@medusajs/framework/utils"
+import { updateProductsWorkflow } from "@medusajs/core-flows"
+import { MedusaError, Modules } from "@medusajs/framework/utils"
 import {
   adminHeaders,
   createAdminUser,
@@ -2326,6 +2327,73 @@ medusaIntegrationTestRunner({
               ]),
             }),
           ])
+        })
+
+        describe("when a productsUpdated hook fails after the variant prices were updated", () => {
+          let rejectUpdates = false
+
+          // hook handlers cannot be deregistered, so the handler is registered
+          // once and gated on a flag each test resets
+          updateProductsWorkflow.hooks.productsUpdated(() => {
+            if (rejectUpdates) {
+              throw new MedusaError(
+                MedusaError.Types.NOT_ALLOWED,
+                "Product update rejected"
+              )
+            }
+          })
+
+          afterEach(() => {
+            rejectUpdates = false
+          })
+
+          const retrievePrices = async (variantId: string) => {
+            const { variants } = (
+              await api.get(
+                `/admin/products/${baseProduct.id}?fields=*variants,*variants.prices`,
+                adminHeaders
+              )
+            ).data.product
+
+            return variants
+              .find((variant) => variant.id === variantId)
+              .prices.map(({ currency_code, amount }) => ({
+                currency_code,
+                amount,
+              }))
+          }
+
+          it("restores the previous variant prices", async () => {
+            const variantId = baseProduct.variants[0].id
+            const pricesBefore = await retrievePrices(variantId)
+            expect(pricesBefore.length).toBeGreaterThan(1)
+
+            rejectUpdates = true
+
+            const error = await api
+              .post(
+                `/admin/products/${baseProduct.id}`,
+                {
+                  variants: [
+                    {
+                      id: variantId,
+                      prices: [{ currency_code: "usd", amount: 999 }],
+                    },
+                  ],
+                },
+                adminHeaders
+              )
+              .catch((e) => e)
+
+            expect(error.response.status).toEqual(400)
+            expect(error.response.data.message).toEqual(
+              "Product update rejected"
+            )
+
+            const pricesAfter = await retrievePrices(variantId)
+            expect(pricesAfter).toHaveLength(pricesBefore.length)
+            expect(pricesAfter).toEqual(expect.arrayContaining(pricesBefore))
+          })
         })
 
         it("updates a product by deleting a field from metadata", async () => {
