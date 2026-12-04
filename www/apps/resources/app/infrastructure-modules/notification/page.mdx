@@ -73,6 +73,49 @@ Find a full example of sending a notification in the [Send Notification guide](.
 
 ---
 
+## Prevent Duplicate Notifications with Idempotency Keys
+
+When you send a notification with `createNotifications`, you can pass an `idempotency_key` property to make sure the same notification isn't sent more than once. For example, use a key that combines the notification's purpose and the related record's ID:
+
+```ts
+await notificationModuleService.createNotifications({
+  to: "customer@gmail.com",
+  channel: "email",
+  template: "order-placed",
+  data,
+  idempotency_key: `order-placed-${order.id}`,
+})
+```
+
+The `idempotency_key` is unique across notifications. The Notification Module checks it before sending a notification, based on the stored notification's `status`:
+
+| Stored notification with the same key | What `createNotifications` does |
+| --- | --- |
+| None | Creates the notification and sends it. |
+| `status` is `pending` or `success` | Skips the notification. It doesn't create or send it, and it doesn't throw an error. |
+| `status` is `failure` | Sends the notification again and updates the existing notification instead of creating a new one. |
+
+Keep in mind that:
+
+- The module only compares the `idempotency_key`. It skips a notification with an existing key even if its other properties, such as `to`, `template`, or `data`, are different.
+- `createNotifications` only returns notifications that it created in the current call. If it skips a notification or re-sends a failed one, the notification isn't in the returned array. When you pass a single object, the method returns `undefined` in these cases.
+- A notification is saved with the `pending` status before it's sent. If the provider sends it successfully, its status changes to `success`. If no enabled provider handles the notification's channel or the provider fails to send it, its status changes to `failure` and `createNotifications` throws an error.
+- The module doesn't retry failed notifications automatically. To retry a failed notification, call `createNotifications` again with the same `idempotency_key`.
+
+To check whether a notification with an idempotency key exists, and what its status is, retrieve it with [Query](!docs!/learn/fundamentals/module-links/query):
+
+```ts
+const { data: notifications } = await query.graph({
+  entity: "notification",
+  fields: ["id", "status", "idempotency_key"],
+  filters: {
+    idempotency_key: `order-placed-${order.id}`,
+  },
+})
+```
+
+---
+
 ## What is a Notification Module Provider?
 
 A Notification Module Provider implements the underlying logic of sending notification. It either integrates a third-party service or uses custom logic to send the notification.

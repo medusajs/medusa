@@ -745,6 +745,53 @@ const { data: posts } = useQueryGraphStep({
 
 In the example above, only posts that have the word `My` in their title are retrieved.
 
+#### Filter by JSON Property
+
+<CodeTabs group="query">
+  <CodeTab label="query.graph" value="query.graph">
+
+```ts highlights={[["4"], ["5"], ["6"], ["7"], ["8"]]}
+const { data: posts } = await query.graph({
+  entity: "post",
+  fields: ["id", "title", "metadata"],
+  filters: {
+    metadata: {
+      category: "news",
+    },
+  },
+})
+```
+
+  </CodeTab>
+  <CodeTab label="useQueryGraphStep" value="useQueryGraphStep">
+
+```ts highlights={[["4"], ["5"], ["6"], ["7"], ["8"]]}
+const { data: posts } = useQueryGraphStep({
+  entity: "post",
+  fields: ["id", "title", "metadata"],
+  filters: {
+    metadata: {
+      category: "news",
+    },
+  },
+})
+```
+
+  </CodeTab>
+</CodeTabs>
+
+To filter by a key in a [JSON property](../data-models/json-properties/page.mdx), such as `metadata`, pass an object as the JSON property's filter. Its keys are the JSON keys to match, and its values are the values to match.
+
+In the example above, only posts whose `metadata` has a `category` key with the value `news` are retrieved.
+
+Query passes the filter to the module's `listX` or `listAndCountX` method, so you can use the same filter when you call the method directly. For example, `postModuleService.listPosts({ metadata: { category: "news" } })`.
+
+<Note type="warning">
+
+If a key in the JSON filter has the same name as a data model of another module, such as `customer`, Query treats it as a [linked data model's filter](#filter-by-linked-data-models-property) instead of a JSON key. In that case, use the module's `listX` method to filter by the JSON key.
+
+</Note>
+
 #### Filter a Relation's Property
 
 <CodeTabs group="query">

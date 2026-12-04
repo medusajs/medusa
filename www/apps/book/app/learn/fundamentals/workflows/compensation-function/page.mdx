@@ -43,7 +43,7 @@ const step1 = createStep(
 )
 ```
 
-Each step can have a compensation function. The compensation function only runs if an error occurs throughout the workflow.
+Each step can have a compensation function. The compensation function only runs if an error occurs throughout the workflow. Learn more in the [When Do Compensation Functions Run?](#when-do-compensation-functions-run) section.
 
 ---
 
@@ -118,6 +118,52 @@ In the console, you'll see:
 
 - `Hello from step one!` logged in the terminal, indicating that the first step ran successfully.
 - `Oops! Rolling back my changes...` logged in the terminal, indicating that the second step failed and the compensation function of the first step ran consequently.
+
+---
+
+## When Do Compensation Functions Run?
+
+When a step throws an error, the workflow stops executing. The steps after the failing step don't run. Then, the workflow engine rolls back the workflow as follows:
+
+1. It runs the compensation function of the failing step itself, not only the compensation functions of the steps that completed before it.
+2. It runs the compensation functions of the completed steps in reverse order of execution. So, the last step that ran is compensated first. Steps that ran in parallel are compensated together.
+3. It skips steps that don't have a compensation function.
+
+Once the workflow finishes compensating, the workflow's `run` method throws the error, or returns it in the `errors` property if you set `throwOnError` to `false`. Learn more in the [Handling Errors chapter](../errors/page.mdx).
+
+### Compensation Input of the Failing Step
+
+The compensation function of a step receives the data the step passed to its `StepResponse`. Since a failing step throws before it returns a `StepResponse`, its compensation function receives `undefined` as an input.
+
+So, always check that the compensation function received an input before using it:
+
+```ts highlights={[["14"]]}
+import { 
+  createStep,
+  StepResponse,
+} from "@medusajs/framework/workflows-sdk"
+
+const step1 = createStep(
+  "step-1",
+  async () => {
+    const id = "123"
+    // create a record...
+    return new StepResponse(id, id)
+  },
+  async (id) => {
+    if (!id) {
+      return
+    }
+    // delete the record...
+  }
+)
+```
+
+If a step makes changes before it fails, such as creating records in a loop, use `StepResponse.permanentFailure` to pass the data of the partial changes to the step's compensation function. Learn more in the [Handle Step Errors in Loops](#handle-step-errors-in-loops) section.
+
+### Errors in Compensation Functions
+
+If a compensation function throws an error, the workflow engine still runs the compensation functions of the remaining steps. Then, the workflow fails with the compensation error added to its errors. The error's `handlerType` property is `compensate`.
 
 ---
 
