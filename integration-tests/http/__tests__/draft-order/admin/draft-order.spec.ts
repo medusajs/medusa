@@ -1370,6 +1370,19 @@ medusaIntegrationTestRunner({
             expect.objectContaining({ code: promotion.code }),
           ])
         })
+
+        it("should not return null promotions when a linked promotion is deleted", async () => {
+          await api.delete(`/admin/promotions/${promotion.id}`, adminHeaders)
+
+          const draftOrder = (
+            await api.get(
+              `/admin/draft-orders/${testDraftOrder.id}?fields=+promotions.code`,
+              adminHeaders
+            )
+          ).data.draft_order
+
+          expect(draftOrder.promotions).toEqual([])
+        })
       })
 
       describe("with promotion rules", () => {
