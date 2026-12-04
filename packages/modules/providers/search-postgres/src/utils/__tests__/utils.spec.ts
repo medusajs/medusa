@@ -353,6 +353,16 @@ describe("postgres search utils", () => {
       }
     })
 
+    it("keeps small epoch values as-is instead of reading them as dates", () => {
+      const plan = buildIndexPlan(baseDefinition())
+
+      // `Date.parse("0")` and `Date.parse("2024")` succeed as month/year.
+      for (const value of [0, "0", 1, "1", 2024, "2024"]) {
+        const where = toWhereClause({ deleted_at: { $gte: value } }, plan)
+        expect(where?.params).toEqual([Number(value)])
+      }
+    })
+
     it("rejects unparseable date filter values", () => {
       const plan = buildIndexPlan(baseDefinition())
       expect(() =>

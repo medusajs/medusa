@@ -42,9 +42,12 @@ function castScalar(
 
   switch (planned.kind) {
     case "number": {
+      // Plain numbers first: `Date.parse("0")` or `Date.parse("2024")` would
+      // read epoch values as a month or year. Dates and ISO strings fall
+      // through, since `Number()` of an ISO string is NaN.
       const num =
-        (planned.is_date ? searchValueToNumber(value, true) : undefined) ??
-        searchValueToNumber(value, false)
+        searchValueToNumber(value, false) ??
+        (planned.is_date ? searchValueToNumber(value, true) : undefined)
       if (num === undefined) {
         fail(`Cannot cast filter value for "${planned.path}" to a number`)
       }
