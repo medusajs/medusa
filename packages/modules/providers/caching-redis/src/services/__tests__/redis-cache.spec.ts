@@ -71,10 +71,7 @@ describe("RedisCachingProvider connection errors", () => {
 
   it("logs instead of throwing when a clear times out", async () => {
     const provider = createProvider({
-      pipeline: () => ({
-        set: jest.fn(),
-        exec: jest.fn().mockRejectedValue(timeoutError()),
-      }),
+      rotateTagVersions: jest.fn().mockRejectedValue(timeoutError()),
     })
 
     await expect(provider.clear({ tags: ["tag"] })).resolves.toBeUndefined()

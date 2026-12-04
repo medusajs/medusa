@@ -12,11 +12,12 @@ import { createGunzip, createGzip } from "zlib"
 const ENTRY_FORMAT = "2"
 
 /**
- * A tag version key lives at least this long (in seconds), so tags shared by
- * many short-lived entries are not recreated, and their entries dropped, on
- * every entry TTL.
+ * A tag version key lives at least this long (in seconds), plus random jitter
+ * up to TAG_VERSION_TTL_JITTER, so tags created together don't expire at the
+ * same second and trigger synchronized cache misses.
  */
-const TAG_VERSION_MIN_TTL = 24 * 60 * 60
+const TAG_VERSION_MIN_TTL = 7 * 24 * 60 * 60
+const TAG_VERSION_TTL_JITTER = 24 * 60 * 60
 
 /**
  * An entry stops skipping the tag check this many seconds before its earliest
@@ -25,28 +26,62 @@ const TAG_VERSION_MIN_TTL = 24 * 60 * 60
 const VERSION_EXPIRY_MARGIN = 60
 
 /**
- * How many registry members `get({ tags })` reads per round trip.
+ * How many keys `get({ tags })` scans per round trip.
  */
-const REGISTRY_SCAN_BATCH_SIZE = 500
+const ENTRY_SCAN_BATCH_SIZE = 500
 
 /**
- * Minimum interval between two removals of expired members from the registry.
+ * Sentinel generation stored when `{prefix}gen` was missing during `set()`
+ * while other tag version keys already existed (so the read was not a single
+ * snapshot). Never matches a real generation token, so the next read
+ * revalidates once. Empty string is reserved for untagged entries.
  */
-const REGISTRY_PRUNE_INTERVAL_MS = 60 * 1000
+const UNVALIDATED_GENERATION = "_"
 
 /**
- * KEYS[1] is an entry, ARGV[1] a generation. Records the generation only if the
- * entry still exists, so a concurrent delete can't leave a hash with no data
- * and no TTL behind.
+ * KEYS[1] is an entry, ARGV[1] a generation, ARGV[2] the write nonce (`w`)
+ * observed when the entry was read. Records the generation only if the entry
+ * still holds that exact write, so a concurrent delete can't leave a partial
+ * hash behind and a slower concurrent `set()` with older versions can't be
+ * stamped with the new generation.
  */
 const RECORD_ENTRY_GENERATION_SCRIPT = `
-if redis.call('EXISTS', KEYS[1]) == 1 then
+if redis.call('HGET', KEYS[1], 'w') == ARGV[2] then
   redis.call('HSET', KEYS[1], 'gen', ARGV[1])
 end
 `
 
+/**
+ * KEYS[1] is the generation key, KEYS[2..n] are tag version keys.
+ * ARGV[1] is the new generation token, ARGV[2] is the new version token,
+ * ARGV[3] is the version key TTL in seconds.
+ * Rotates existing version keys and, if at least one existed, replaces the
+ * generation atomically so a partial failure can never rotate versions without
+ * also rotating the generation.
+ */
+const ROTATE_TAG_VERSIONS_SCRIPT = `
+local rotated = 0
+for i = 2, #KEYS do
+  if redis.call('SET', KEYS[i], ARGV[2], 'EX', ARGV[3], 'XX') then
+    rotated = 1
+  end
+end
+if rotated == 1 then
+  redis.call('SET', KEYS[1], ARGV[1])
+end
+return rotated
+`
+
 type CustomCommands = {
-  recordEntryGeneration(keyName: string, generation: string): Promise<unknown>
+  recordEntryGeneration(
+    keyName: string,
+    generation: string,
+    writeNonce: string
+  ): Promise<unknown>
+  rotateTagVersions(
+    numberOfKeys: number,
+    ...keysAndArgs: (string | number)[]
+  ): Promise<number>
 }
 
 type EntryMetadata = {
@@ -98,8 +133,6 @@ export class RedisCachingProvider {
   protected hasher: (key: string) => string
   protected logger: Logger
 
-  #lastRegistryPrune = 0
-
   constructor(
     {
       redisClient,
@@ -115,11 +148,14 @@ export class RedisCachingProvider {
     options?: RedisCacheModuleOptions
   ) {
     this.redisClient = redisClient as Redis & CustomCommands
-    // Registered once so ioredis runs it through EVALSHA instead of sending the
-    // script body on every call
+    // Registered once so ioredis runs them through EVALSHA instead of sending
+    // the script bodies on every call
     this.redisClient.defineCommand("recordEntryGeneration", {
       numberOfKeys: 1,
       lua: RECORD_ENTRY_GENERATION_SCRIPT,
+    })
+    this.redisClient.defineCommand("rotateTagVersions", {
+      lua: ROTATE_TAG_VERSIONS_SCRIPT,
     })
     this.keyNamePrefix = prefix
     this.defaultTTL = options?.ttl ?? 3600 // 1 hour default
@@ -176,12 +212,12 @@ export class RedisCachingProvider {
     )
   }
 
-  /**
-   * Sorted set of every entry key, scored by its expiry time in ms (`+inf` for
-   * no expiry). Only `get({ tags })` reads it.
-   */
-  #getRegistryKey(): string {
-    return `${this.keyNamePrefix}entries`
+  #isInternalKey(keyName: string): boolean {
+    return (
+      keyName === this.#getGenerationKey() ||
+      keyName.startsWith(`${this.keyNamePrefix}tv:`) ||
+      keyName.startsWith(`${this.keyNamePrefix}tvm:`)
+    )
   }
 
   /**
@@ -195,6 +231,20 @@ export class RedisCachingProvider {
 
   #newToken(): string {
     return randomBytes(6).toString("base64url")
+  }
+
+  /**
+   * TTL for a tag version key in seconds, with random jitter so version keys
+   * created together do not all expire at the exact same second.
+   */
+  #getVersionTTL(entryTTL: number): number {
+    if (!entryTTL) {
+      return 0
+    }
+
+    const base = Math.max(entryTTL + 60, TAG_VERSION_MIN_TTL)
+    const jitter = Math.floor(Math.random() * TAG_VERSION_TTL_JITTER)
+    return base + jitter
   }
 
   /**
@@ -325,12 +375,7 @@ export class RedisCachingProvider {
       return
     }
 
-    this.redisClient
-      .pipeline()
-      .unlink(...keyNames)
-      .zrem(this.#getRegistryKey(), ...keyNames)
-      .exec()
-      .catch(() => {})
+    this.redisClient.unlink(...keyNames).catch(() => {})
   }
 
   /**
@@ -350,31 +395,31 @@ export class RedisCachingProvider {
       ...this.#getVersionKeys(hashedTags, autoInvalidate),
     ]
     const values = await this.redisClient.mget(...keys)
+    const generationWasMissing = values[0] === null
 
     const missing = keys
       .map((_, index) => (values[index] === null ? index : -1))
       .filter((index) => index !== -1)
 
     if (missing.length) {
-      const versionTTL = entryTTL
-        ? Math.max(entryTTL + 60, TAG_VERSION_MIN_TTL)
-        : 0
-
       const pipeline = this.redisClient.pipeline()
       missing.forEach((index) => {
         if (keys[index] === generationKey) {
           // A single shared key that never expires
           pipeline.set(keys[index], this.#newToken(), "NX")
-        } else if (versionTTL) {
-          pipeline.set(
-            keys[index],
-            this.#newVersionToken(versionTTL),
-            "EX",
-            versionTTL,
-            "NX"
-          )
         } else {
-          pipeline.set(keys[index], this.#newVersionToken(0), "NX")
+          const versionTTL = this.#getVersionTTL(entryTTL)
+          if (versionTTL) {
+            pipeline.set(
+              keys[index],
+              this.#newVersionToken(versionTTL),
+              "EX",
+              versionTTL,
+              "NX"
+            )
+          } else {
+            pipeline.set(keys[index], this.#newVersionToken(0), "NX")
+          }
         }
       })
       // Read back in the same round trip: a concurrent writer may have won the NX
@@ -396,19 +441,17 @@ export class RedisCachingProvider {
       return null
     }
 
-    const [generation, ...versions] = values as string[]
+    const [resolvedGeneration, ...versions] = values as string[]
+    // If `gen` was created/read in the second MGET while some version keys were
+    // read in the first MGET, a concurrent clear could have rotated one of
+    // those versions and bumped `gen` in between. Never pair a later `gen` with
+    // earlier versions: force the next read to revalidate once.
+    const generation =
+      generationWasMissing && missing.length < keys.length
+        ? UNVALIDATED_GENERATION
+        : resolvedGeneration
+
     return { generation, versions }
-  }
-
-  #pruneRegistryIfDue(pipeline: ReturnType<Redis["pipeline"]>): void {
-    const now = Date.now()
-
-    if (now - this.#lastRegistryPrune < REGISTRY_PRUNE_INTERVAL_MS) {
-      return
-    }
-
-    this.#lastRegistryPrune = now
-    pipeline.zremrangebyscore(this.#getRegistryKey(), "-inf", `(${now}`)
   }
 
   async #compressData(data: string): Promise<Buffer> {
@@ -508,7 +551,7 @@ export class RedisCachingProvider {
   async #getByKey(keyName: string): Promise<any> {
     const results = await this.redisClient
       .pipeline()
-      .hmgetBuffer(keyName, "data", "fmt", "gen", "until")
+      .hmgetBuffer(keyName, "data", "fmt", "gen", "until", "w")
       .get(this.#getGenerationKey())
       .exec()
 
@@ -517,7 +560,7 @@ export class RedisCachingProvider {
       throw failed[0]
     }
 
-    const [data, format, entryGeneration, freshUntil] =
+    const [data, format, entryGeneration, freshUntil, entryWriteNonce] =
       results![0][1] as (Buffer | null)[]
     const generation = results![1][1] as string | null
 
@@ -553,10 +596,13 @@ export class RedisCachingProvider {
       }
 
       // Its tag versions were current after `generation` was read, so the entry
-      // is valid at that generation and later reads can skip the check
-      if (generation !== null) {
+      // is valid at that generation and later reads can skip the check.
+      // Skip the write if `gen` already matched (i.e. revalidation ran only
+      // because `until` passed) or if the write nonce is missing.
+      const writeNonce = entryWriteNonce?.toString("utf8") ?? null
+      if (generation !== null && recorded !== generation && writeNonce) {
         this.redisClient
-          .recordEntryGeneration(keyName, generation)
+          .recordEntryGeneration(keyName, generation, writeNonce)
           .catch(() => {})
       }
     }
@@ -565,34 +611,31 @@ export class RedisCachingProvider {
   }
 
   /**
-   * There is no index of entries per tag, so this walks the registry of all
-   * entries in batches. Its cost grows with the number of cached entries.
+   * There is no index of entries per tag, so this scans all keys under the
+   * prefix in batches. Its cost grows with the number of cached entries.
    */
   async #getByTags(tags: string[]): Promise<any[]> {
     const wantedTags = new Set(tags.map((tag) => this.hasher(tag)))
-    const registryKey = this.#getRegistryKey()
+    const pattern = `${this.keyNamePrefix}*`
     const seen = new Set<string>()
     const results: any[] = []
     let cursor = "0"
 
     do {
-      const [nextCursor, membersAndScores] = await this.redisClient.zscan(
-        registryKey,
+      const [nextCursor, scannedKeys] = await this.redisClient.scan(
         cursor,
+        "MATCH",
+        pattern,
         "COUNT",
-        REGISTRY_SCAN_BATCH_SIZE
+        ENTRY_SCAN_BATCH_SIZE
       )
       cursor = nextCursor
 
-      const now = Date.now()
       const keyNames: string[] = []
 
-      for (let i = 0; i < membersAndScores.length; i += 2) {
-        const keyName = membersAndScores[i]
-        const expiresAt = Number(membersAndScores[i + 1])
-
-        // ZSCAN can return a member more than once
-        if (expiresAt > now && !seen.has(keyName)) {
+      for (const keyName of scannedKeys) {
+        // SCAN can return a key more than once; skip version and generation keys
+        if (!this.#isInternalKey(keyName) && !seen.has(keyName)) {
           seen.add(keyName)
           keyNames.push(keyName)
         }
@@ -717,7 +760,6 @@ export class RedisCachingProvider {
         return
       }
 
-      const expiresAt = effectiveTTL ? Date.now() + effectiveTTL * 1000 : null
       const pipeline = this.redisClient.pipeline()
 
       // One HSET replaces every field, so a rewrite never keeps the previous
@@ -727,6 +769,7 @@ export class RedisCachingProvider {
         fmt: ENTRY_FORMAT,
         gen: resolved.generation,
         until: this.#getFreshUntil(resolved.versions),
+        w: this.#newToken(),
         tags: JSON.stringify(hashedTags),
         versions: JSON.stringify(resolved.versions),
         options:
@@ -738,9 +781,6 @@ export class RedisCachingProvider {
       } else {
         pipeline.persist(keyName)
       }
-
-      pipeline.zadd(this.#getRegistryKey(), expiresAt ?? "+inf", keyName)
-      this.#pruneRegistryIfDue(pipeline)
 
       await pipeline.exec()
     } catch (error) {
@@ -769,12 +809,7 @@ export class RedisCachingProvider {
   }): Promise<void> {
     try {
       if (key) {
-        const keyName = this.#getKeyName(key)
-        await this.redisClient
-          .pipeline()
-          .unlink(keyName)
-          .zrem(this.#getRegistryKey(), keyName)
-          .exec()
+        await this.redisClient.unlink(this.#getKeyName(key))
         return
       }
 
@@ -793,44 +828,29 @@ export class RedisCachingProvider {
         // by auto-invalidating entries. An explicit clear (no options) rotates
         // both, so it also invalidates entries that opted out.
         // The token carries its key's expiry, so the key gets a new TTL instead
-        // of keeping one the token doesn't describe
-        const token = this.#newVersionToken(TAG_VERSION_MIN_TTL)
-        const pipeline = this.redisClient.pipeline()
+        // of keeping one the token doesn't describe.
+        const versionTTL = this.#getVersionTTL(TAG_VERSION_MIN_TTL)
+        const token = this.#newVersionToken(versionTTL)
+        const versionKeys: string[] = []
 
         new Set(tags.map((tag) => this.hasher(tag))).forEach((hashedTag) => {
-          // XX: a missing version key already invalidates every entry using it,
-          // so there's nothing to rotate and no key to create
-          pipeline.set(
-            this.#getAutoVersionKey(hashedTag),
-            token,
-            "EX",
-            TAG_VERSION_MIN_TTL,
-            "XX"
-          )
+          versionKeys.push(this.#getAutoVersionKey(hashedTag))
           if (!options) {
-            pipeline.set(
-              this.#getManualVersionKey(hashedTag),
-              token,
-              "EX",
-              TAG_VERSION_MIN_TTL,
-              "XX"
-            )
+            versionKeys.push(this.#getManualVersionKey(hashedTag))
           }
         })
 
-        const results = await pipeline.exec()
-        const failed = results?.find(([error]) => error)
-        if (failed) {
-          throw failed[0]
-        }
-
-        // Entries that recorded the current generation skip the tag check, so
-        // it must change whenever a version they may depend on changed. It is
-        // replaced after the versions, so a read that still sees the old
-        // generation can only have been concurrent with this clear.
-        if (results?.some(([, reply]) => reply === "OK")) {
-          await this.redisClient.set(this.#getGenerationKey(), this.#newToken())
-        }
+        // Atomically rotate existing version keys (XX) and, if at least one
+        // existed, replace the generation token so entries can't skip the check
+        // after a partial failure.
+        await this.redisClient.rotateTagVersions(
+          versionKeys.length + 1,
+          this.#getGenerationKey(),
+          ...versionKeys,
+          this.#newToken(),
+          token,
+          versionTTL
+        )
       }
     } catch (error) {
       if (this.isConnectionError(error)) {
@@ -848,7 +868,7 @@ export class RedisCachingProvider {
   async flush(): Promise<void> {
     try {
       // Use SCAN to find ALL keys with our prefix and delete them
-      // This includes entries, tag version keys and the entry registry
+      // This includes entries, tag version keys and the generation key
       const pattern = `${this.keyNamePrefix}*`
       let cursor = "0"
 

@@ -244,12 +244,57 @@ describe("RedisCachingProvider tag versions", () => {
       expect(await redis.exists(`${PREFIX}tvm:Product:never-cached`)).toBe(0)
     })
 
-    it("gives version keys an expiry of at least a day for entries with a TTL", async () => {
+    it("gives version keys an expiry of at least 7 days for entries with a TTL", async () => {
       await provider.set({ key: "a", data: {}, ttl: 60, tags: [LIST_TAG] })
 
-      expect(await redis.ttl(`${PREFIX}tv:${LIST_TAG}`)).toBeGreaterThan(
-        24 * 60 * 60 - 5
+      const ttl = await redis.ttl(`${PREFIX}tv:${LIST_TAG}`)
+      expect(ttl).toBeGreaterThan(7 * 24 * 60 * 60 - 5)
+      expect(ttl).toBeLessThanOrEqual(8 * 24 * 60 * 60)
+    })
+
+    it("does not trust a newly created generation paired with pre-existing tag versions", async () => {
+      await provider.set({ key: "first", data: { v: 1 }, tags: [LIST_TAG] })
+      // Simulate generation key being lost while tag version keys still exist
+      await redis.unlink(`${PREFIX}gen`)
+
+      await provider.set({ key: "second", data: { v: 2 }, tags: [LIST_TAG] })
+
+      // Stored generation must not match the newly created global generation
+      // until a read revalidates it once
+      expect(await redis.hget(`${PREFIX}second`, "gen")).toBe("_")
+      expect(await provider.get({ key: "second" })).toEqual({ v: 2 })
+
+      await new Promise((resolve) => setTimeout(resolve, 50))
+      expect(await redis.hget(`${PREFIX}second`, "gen")).toEqual(
+        await redis.get(`${PREFIX}gen`)
       )
+    })
+
+    it("does not stamp a new generation onto a concurrent overwrite with a different nonce", async () => {
+      await provider.set({ key: "a", data: { v: 1 }, tags: ["Product:prod_1"] })
+      const originalNonce = (await redis.hget(`${PREFIX}a`, "w"))!
+
+      // Simulate a concurrent overwrite with an older generation and a new nonce
+      await redis.hset(`${PREFIX}a`, { gen: "old-gen", w: "new-nonce" })
+
+      await (redis as any).recordEntryGeneration(
+        `${PREFIX}a`,
+        "new-gen",
+        originalNonce
+      )
+
+      expect(await redis.hget(`${PREFIX}a`, "gen")).toBe("old-gen")
+    })
+
+    it("skips recordEntryGeneration when revalidating only because until passed", async () => {
+      await provider.set({ key: "a", data: { v: 1 }, tags: [LIST_TAG] })
+      const spy = jest.spyOn(redis as any, "recordEntryGeneration")
+      // Force until into the past while keeping gen matching
+      await redis.hset(`${PREFIX}a`, "until", "0")
+
+      expect(await provider.get({ key: "a" })).toEqual({ v: 1 })
+      expect(spy).not.toHaveBeenCalled()
+      spy.mockRestore()
     })
 
     it("removes outdated entries when they're read", async () => {
@@ -283,7 +328,7 @@ describe("RedisCachingProvider tag versions", () => {
 
       expect(await provider.get({ key: "a" })).toBeNull()
       expect(await provider.get({ key: "b" })).toEqual({ v: 2 })
-      expect(await redis.zscore(`${PREFIX}entries`, `${PREFIX}a`)).toBeNull()
+      expect(await redis.exists(`${PREFIX}a`)).toBe(0)
     })
   })
 
@@ -383,12 +428,12 @@ describe("RedisCachingProvider tag versions", () => {
           })
         )
 
-        // MGET versions, HSET, EXPIRE, ZADD (+ a periodic registry prune)
-        expect(setCommands).toBeLessThanOrEqual(5)
+        // MGET versions, HSET, EXPIRE
+        expect(setCommands).toBe(3)
         // HMGET entry, GET generation
         expect(getCommands).toBe(2)
-        // The tag isn't used by any entry: nothing to rotate
-        expect(clearCommands).toBe(1)
+        // EVALSHA + SET XX on the unused tag (nothing to rotate, gen untouched)
+        expect(clearCommands).toBeLessThanOrEqual(3)
       }
     })
 
@@ -400,8 +445,8 @@ describe("RedisCachingProvider tag versions", () => {
       const clearCommands = await countCommands(() =>
         provider.clear({ tags: [LIST_TAG], options: { autoInvalidate: true } })
       )
-      // SET XX on the version key, SET generation
-      expect(clearCommands).toBe(2)
+      // EVALSHA + SET XX on the version key + SET generation
+      expect(clearCommands).toBeLessThanOrEqual(3)
 
       const revalidation = await countCommands(async () => {
         await provider.get({ key: "entry" })
