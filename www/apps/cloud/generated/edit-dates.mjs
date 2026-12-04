@@ -46,15 +46,15 @@ export const generatedEditDates = {
   "app/cli/page.mdx": "2026-05-05T10:42:00.594Z",
   "app/cli/commands/deployments/page.mdx": "2026-11-24T07:52:25.661Z",
   "app/cli/commands/use/page.mdx": "2026-04-29T08:11:05.829Z",
-  "app/cli/commands/variables/page.mdx": "2026-11-24T07:52:25.661Z",
+  "app/cli/commands/variables/page.mdx": "2026-12-03T15:01:09.903Z",
   "app/cli/commands/version/page.mdx": "2026-04-29T08:21:59.586Z",
   "app/cli/commands/whoami/page.mdx": "2026-07-15T14:44:20.960Z",
   "app/access-keys/page.mdx": "2026-11-24T07:54:59.920Z",
-  "app/cli/agents/page.mdx": "2026-11-24T07:52:46.342Z",
+  "app/cli/agents/page.mdx": "2026-12-03T15:01:19.239Z",
   "app/deployments/fix-with-ai/page.mdx": "2026-11-24T07:54:16.923Z",
   "app/first-project/page.mdx": "2026-11-24T07:54:59.923Z",
-  "app/cli/commands/local/page.mdx": "2026-11-24T07:52:25.662Z",
-  "app/cli/changelog/page.mdx": "2026-07-28T10:28:43.318Z",
+  "app/cli/commands/local/page.mdx": "2026-12-03T15:01:13.026Z",
+  "app/cli/changelog/page.mdx": "2026-12-03T15:01:30.199Z",
   "app/webhooks/endpoints/page.mdx": "2026-11-24T07:53:15.476Z",
   "app/webhooks/events/page.mdx": "2026-11-24T07:53:15.477Z",
   "app/webhooks/changelog/page.mdx": "2026-10-23T16:10:25.872Z",
@@ -91,5 +91,6 @@ export const generatedEditDates = {
   "app/payments/accounts/medusa-payments/page.mdx": "2026-11-30T14:17:21.443Z",
   "app/payments/accounts/stripe/page.mdx": "2026-11-27T07:40:23.428Z",
   "app/enterprise/page.mdx": "2026-11-27T07:41:14.821Z",
-  "app/ai-toolkit/medusa-mcp/page.mdx": "2026-11-27T10:58:15.840Z"
+  "app/ai-toolkit/medusa-mcp/page.mdx": "2026-11-27T10:58:15.840Z",
+  "app/setup-locally/page.mdx": "2026-12-03T15:01:24.236Z"
 }
