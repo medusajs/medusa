@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 0,
+	"id": 68114,
 	"name": "audit-provider",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 1,
+			"id": 68115,
 			"name": "AbstractAuditProviderService",
 			"variant": "declaration",
 			"kind": 128,
@@ -26,7 +26,7 @@
 			},
 			"children": [
 				{
-					"id": 2,
+					"id": 68116,
 					"name": "identifier",
 					"variant": "declaration",
 					"kind": 1024,
@@ -57,7 +57,7 @@
 							"fileName": "abstract-audit-provider.ts",
 							"line": 62,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/utils/src/audit/abstract-audit-provider.ts#L62"
+							"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/utils/src/audit/abstract-audit-provider.ts#L62"
 						}
 					],
 					"type": {
@@ -66,21 +66,21 @@
 					}
 				},
 				{
-					"id": 3,
+					"id": 68117,
 					"name": "constructor",
 					"variant": "declaration",
 					"kind": 512,
 					"flags": {},
 					"signatures": [
 						{
-							"id": 4,
+							"id": 68118,
 							"name": "AbstractAuditProviderService",
 							"variant": "signature",
 							"kind": 16384,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 1,
+								"target": 68115,
 								"name": "AbstractAuditProviderService",
 								"package": "@medusajs/utils"
 							}
@@ -88,7 +88,7 @@
 					]
 				},
 				{
-					"id": 9,
+					"id": 68123,
 					"name": "write",
 					"variant": "declaration",
 					"kind": 2048,
@@ -98,12 +98,12 @@
 							"fileName": "abstract-audit-provider.ts",
 							"line": 96,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/utils/src/audit/abstract-audit-provider.ts#L96"
+							"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/utils/src/audit/abstract-audit-provider.ts#L96"
 						}
 					],
 					"signatures": [
 						{
-							"id": 10,
+							"id": 68124,
 							"name": "write",
 							"variant": "signature",
 							"kind": 4096,
@@ -141,12 +141,12 @@
 									"fileName": "abstract-audit-provider.ts",
 									"line": 96,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/utils/src/audit/abstract-audit-provider.ts#L96"
+									"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/utils/src/audit/abstract-audit-provider.ts#L96"
 								}
 							],
 							"parameters": [
 								{
-									"id": 11,
+									"id": 68125,
 									"name": "_entries",
 									"variant": "param",
 									"kind": 32768,
@@ -204,7 +204,7 @@
 					}
 				},
 				{
-					"id": 12,
+					"id": 68126,
 					"name": "list",
 					"variant": "declaration",
 					"kind": 2048,
@@ -214,12 +214,12 @@
 							"fileName": "abstract-audit-provider.ts",
 							"line": 119,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/utils/src/audit/abstract-audit-provider.ts#L119"
+							"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/utils/src/audit/abstract-audit-provider.ts#L119"
 						}
 					],
 					"signatures": [
 						{
-							"id": 13,
+							"id": 68127,
 							"name": "list",
 							"variant": "signature",
 							"kind": 4096,
@@ -265,12 +265,12 @@
 									"fileName": "abstract-audit-provider.ts",
 									"line": 119,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/utils/src/audit/abstract-audit-provider.ts#L119"
+									"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/utils/src/audit/abstract-audit-provider.ts#L119"
 								}
 							],
 							"parameters": [
 								{
-									"id": 14,
+									"id": 68128,
 									"name": "_filters",
 									"variant": "param",
 									"kind": 32768,
@@ -295,7 +295,7 @@
 									}
 								},
 								{
-									"id": 15,
+									"id": 68129,
 									"name": "_config",
 									"variant": "param",
 									"kind": 32768,
@@ -359,7 +359,7 @@
 					}
 				},
 				{
-					"id": 16,
+					"id": 68130,
 					"name": "listAndCount",
 					"variant": "declaration",
 					"kind": 2048,
@@ -369,12 +369,12 @@
 							"fileName": "abstract-audit-provider.ts",
 							"line": 146,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/utils/src/audit/abstract-audit-provider.ts#L146"
+							"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/utils/src/audit/abstract-audit-provider.ts#L146"
 						}
 					],
 					"signatures": [
 						{
-							"id": 17,
+							"id": 68131,
 							"name": "listAndCount",
 							"variant": "signature",
 							"kind": 4096,
@@ -412,12 +412,12 @@
 									"fileName": "abstract-audit-provider.ts",
 									"line": 146,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/utils/src/audit/abstract-audit-provider.ts#L146"
+									"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/utils/src/audit/abstract-audit-provider.ts#L146"
 								}
 							],
 							"parameters": [
 								{
-									"id": 18,
+									"id": 68132,
 									"name": "_filters",
 									"variant": "param",
 									"kind": 32768,
@@ -442,7 +442,7 @@
 									}
 								},
 								{
-									"id": 19,
+									"id": 68133,
 									"name": "_config",
 									"variant": "param",
 									"kind": 32768,
@@ -515,7 +515,7 @@
 					}
 				},
 				{
-					"id": 20,
+					"id": 68134,
 					"name": "retrieve",
 					"variant": "declaration",
 					"kind": 2048,
@@ -525,12 +525,12 @@
 							"fileName": "abstract-audit-provider.ts",
 							"line": 168,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/utils/src/audit/abstract-audit-provider.ts#L168"
+							"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/utils/src/audit/abstract-audit-provider.ts#L168"
 						}
 					],
 					"signatures": [
 						{
-							"id": 21,
+							"id": 68135,
 							"name": "retrieve",
 							"variant": "signature",
 							"kind": 4096,
@@ -576,12 +576,12 @@
 									"fileName": "abstract-audit-provider.ts",
 									"line": 168,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/utils/src/audit/abstract-audit-provider.ts#L168"
+									"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/utils/src/audit/abstract-audit-provider.ts#L168"
 								}
 							],
 							"parameters": [
 								{
-									"id": 22,
+									"id": 68136,
 									"name": "_id",
 									"variant": "param",
 									"kind": 32768,
@@ -600,7 +600,7 @@
 									}
 								},
 								{
-									"id": 23,
+									"id": 68137,
 									"name": "_config",
 									"variant": "param",
 									"kind": 32768,
@@ -674,22 +674,22 @@
 				{
 					"title": "Constructors",
 					"children": [
-						3
+						68117
 					]
 				},
 				{
 					"title": "Properties",
 					"children": [
-						2
+						68116
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						9,
-						12,
-						16,
-						20
+						68123,
+						68126,
+						68130,
+						68134
 					]
 				}
 			],
@@ -698,7 +698,7 @@
 					"fileName": "abstract-audit-provider.ts",
 					"line": 52,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/core/utils/src/audit/abstract-audit-provider.ts#L52"
+					"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/core/utils/src/audit/abstract-audit-provider.ts#L52"
 				}
 			],
 			"implementedTypes": [
@@ -719,98 +719,98 @@
 		{
 			"title": "Classes",
 			"children": [
-				1
+				68115
 			]
 		}
 	],
 	"packageName": "@medusajs/utils",
 	"symbolIdMap": {
-		"0": {
+		"68114": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": ""
 		},
-		"1": {
+		"68115": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "AbstractAuditProviderService"
 		},
-		"2": {
+		"68116": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "AbstractAuditProviderService.identifier"
 		},
-		"9": {
+		"68123": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "AbstractAuditProviderService.write"
 		},
-		"10": {
+		"68124": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "AbstractAuditProviderService.write"
 		},
-		"11": {
+		"68125": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "_entries"
 		},
-		"12": {
+		"68126": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "AbstractAuditProviderService.list"
 		},
-		"13": {
+		"68127": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "AbstractAuditProviderService.list"
 		},
-		"14": {
+		"68128": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "_filters"
 		},
-		"15": {
+		"68129": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "_config"
 		},
-		"16": {
+		"68130": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "AbstractAuditProviderService.listAndCount"
 		},
-		"17": {
+		"68131": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "AbstractAuditProviderService.listAndCount"
 		},
-		"18": {
+		"68132": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "_filters"
 		},
-		"19": {
+		"68133": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "_config"
 		},
-		"20": {
+		"68134": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "AbstractAuditProviderService.retrieve"
 		},
-		"21": {
+		"68135": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "AbstractAuditProviderService.retrieve"
 		},
-		"22": {
+		"68136": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "_id"
 		},
-		"23": {
+		"68137": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/audit/abstract-audit-provider.ts",
 			"qualifiedName": "_config"
@@ -821,7 +821,7 @@
 			"1": "../../../../packages/core/utils/src/audit/abstract-audit-provider.ts"
 		},
 		"reflections": {
-			"1": 0
+			"1": 68114
 		}
 	}
 }

@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 186,
+	"id": 569,
 	"name": "audit-models",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 187,
+			"id": 570,
 			"name": "AuditLog",
 			"variant": "declaration",
 			"kind": 32,
@@ -19,7 +19,7 @@
 					"fileName": "audit-log.ts",
 					"line": 3,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L3"
 				}
 			],
 			"type": {
@@ -41,14 +41,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 188,
+									"id": 571,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 189,
+											"id": 572,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -66,7 +66,7 @@
 													"fileName": "audit-log.ts",
 													"line": 5,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L5"
 												}
 											],
 											"type": {
@@ -94,7 +94,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 190,
+											"id": 573,
 											"name": "started_at",
 											"variant": "declaration",
 											"kind": 1024,
@@ -112,7 +112,7 @@
 													"fileName": "audit-log.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L6"
 												}
 											],
 											"type": {
@@ -128,7 +128,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 191,
+											"id": 574,
 											"name": "ended_at",
 											"variant": "declaration",
 											"kind": 1024,
@@ -146,7 +146,7 @@
 													"fileName": "audit-log.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L7"
 												}
 											],
 											"type": {
@@ -162,7 +162,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 192,
+											"id": 575,
 											"name": "actor_type",
 											"variant": "declaration",
 											"kind": 1024,
@@ -180,7 +180,7 @@
 													"fileName": "audit-log.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L8"
 												}
 											],
 											"type": {
@@ -196,7 +196,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 193,
+											"id": 576,
 											"name": "actor_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -216,7 +216,7 @@
 													"fileName": "audit-log.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L9"
 												}
 											],
 											"type": {
@@ -232,7 +232,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 194,
+											"id": 577,
 											"name": "impersonator_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -252,7 +252,7 @@
 													"fileName": "audit-log.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L10"
 												}
 											],
 											"type": {
@@ -268,7 +268,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 195,
+											"id": 578,
 											"name": "action",
 											"variant": "declaration",
 											"kind": 1024,
@@ -286,7 +286,7 @@
 													"fileName": "audit-log.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L11"
 												}
 											],
 											"type": {
@@ -302,7 +302,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 196,
+											"id": 579,
 											"name": "resource_type",
 											"variant": "declaration",
 											"kind": 1024,
@@ -322,7 +322,7 @@
 													"fileName": "audit-log.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L12"
 												}
 											],
 											"type": {
@@ -338,7 +338,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 197,
+											"id": 580,
 											"name": "resource_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -358,7 +358,7 @@
 													"fileName": "audit-log.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L13"
 												}
 											],
 											"type": {
@@ -374,7 +374,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 198,
+											"id": 581,
 											"name": "outcome",
 											"variant": "declaration",
 											"kind": 1024,
@@ -392,7 +392,7 @@
 													"fileName": "audit-log.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L14"
 												}
 											],
 											"type": {
@@ -427,7 +427,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 199,
+											"id": 582,
 											"name": "request",
 											"variant": "declaration",
 											"kind": 1024,
@@ -447,7 +447,7 @@
 													"fileName": "audit-log.ts",
 													"line": 15,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L15"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L15"
 												}
 											],
 											"type": {
@@ -497,7 +497,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 200,
+											"id": 583,
 											"name": "request_data",
 											"variant": "declaration",
 											"kind": 1024,
@@ -517,7 +517,7 @@
 													"fileName": "audit-log.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L16"
 												}
 											],
 											"type": {
@@ -567,7 +567,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 201,
+											"id": 584,
 											"name": "response_data",
 											"variant": "declaration",
 											"kind": 1024,
@@ -587,7 +587,7 @@
 													"fileName": "audit-log.ts",
 													"line": 17,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L17"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L17"
 												}
 											],
 											"type": {
@@ -637,7 +637,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 202,
+											"id": 585,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -657,7 +657,7 @@
 													"fileName": "audit-log.ts",
 													"line": 18,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/bfe6632a059d1ecceb093bea68b867f4a626d147/packages/modules/audit/src/models/audit-log.ts#L18"
+													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/audit/src/models/audit-log.ts#L18"
 												}
 											],
 											"type": {
@@ -711,20 +711,20 @@
 										{
 											"title": "Properties",
 											"children": [
-												189,
-												190,
-												191,
-												192,
-												193,
-												194,
-												195,
-												196,
-												197,
-												198,
-												199,
-												200,
-												201,
-												202
+												572,
+												573,
+												574,
+												575,
+												576,
+												577,
+												578,
+												579,
+												580,
+												581,
+												582,
+												583,
+												584,
+												585
 											]
 										}
 									]
@@ -749,93 +749,93 @@
 		{
 			"title": "Variables",
 			"children": [
-				187
+				570
 			]
 		}
 	],
 	"packageName": "@medusajs/audit",
 	"symbolIdMap": {
-		"186": {
+		"569": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"187": {
+		"570": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "AuditLog"
 		},
-		"188": {
+		"571": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object"
 		},
-		"189": {
+		"572": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.id"
 		},
-		"190": {
+		"573": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.started_at"
 		},
-		"191": {
+		"574": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.ended_at"
 		},
-		"192": {
+		"575": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.actor_type"
 		},
-		"193": {
+		"576": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.actor_id"
 		},
-		"194": {
+		"577": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.impersonator_id"
 		},
-		"195": {
+		"578": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.action"
 		},
-		"196": {
+		"579": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.resource_type"
 		},
-		"197": {
+		"580": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.resource_id"
 		},
-		"198": {
+		"581": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.outcome"
 		},
-		"199": {
+		"582": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.request"
 		},
-		"200": {
+		"583": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.request_data"
 		},
-		"201": {
+		"584": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.response_data"
 		},
-		"202": {
+		"585": {
 			"packageName": "@medusajs/audit",
 			"packagePath": "src/models/audit-log.ts",
 			"qualifiedName": "__object.metadata"
@@ -846,7 +846,7 @@
 			"1": "../../../../packages/modules/audit/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 186
+			"1": 569
 		}
 	}
 }
