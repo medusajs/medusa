@@ -495,7 +495,7 @@ export const generatedEditDates = {
   "app/infrastructure-modules/search/reindexing/page.mdx": "2026-12-02T12:57:10.307Z",
   "app/infrastructure-modules/search/admin-search/page.mdx": "2026-09-14T12:59:00.139Z",
   "app/infrastructure-modules/search/index-definitions/linked-data/page.mdx": "2026-09-22T11:09:25.271Z",
-  "app/infrastructure-modules/search/index-definitions/fields/page.mdx": "2026-09-22T11:09:25.271Z",
+  "app/infrastructure-modules/search/index-definitions/fields/page.mdx": "2026-12-04T22:37:55.818Z",
   "app/infrastructure-modules/search/providers/page.mdx": "2026-09-14T13:05:27.554Z",
   "app/instantsearch/examples/filtering-sorting-pagination/page.mdx": "2026-09-22T11:42:26.583Z",
   "app/instantsearch/page.mdx": "2026-09-28T09:21:08.926Z",
