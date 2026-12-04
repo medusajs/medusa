@@ -1,11 +1,12 @@
 import { HttpTypes } from "@medusajs/types"
-import { Button, Hint, Label, toast, Tooltip } from "@medusajs/ui"
+import { Button, Hint, Label, Text, toast, Tooltip } from "@medusajs/ui"
 import { InformationCircle } from "@medusajs/icons"
 import { useEffect, useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import * as zod from "zod"
 
 import { Form } from "../../../../../components/common/form"
+import { SortableList } from "../../../../../components/common/sortable-list"
 import { Combobox } from "../../../../../components/inputs/combobox"
 import { RouteDrawer, useRouteModal } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
@@ -90,6 +91,14 @@ export const ProductOptionsManageForm = ({
 
   const watchedOptions = form.watch("options")
   const formOptions = useMemo(() => watchedOptions ?? [], [watchedOptions])
+  const sortableOptions = useMemo(
+    () =>
+      formOptions.filter(
+        (option): option is ManageOptionFormOption & { id: string } =>
+          !!option.id
+      ),
+    [formOptions]
+  )
   const selectedOptionIds = useMemo(
     () =>
       formOptions.map((option) => option.id).filter((id): id is string => !!id),
@@ -304,6 +313,21 @@ export const ProductOptionsManageForm = ({
     )
   }
 
+  const handleValueOrderChange = (
+    optionId: string,
+    values: ManageOptionFormValue[]
+  ) => {
+    const currentOptions = form.getValues("options") || []
+
+    form.setValue(
+      "options",
+      currentOptions.map((entry) => {
+        return entry.id === optionId ? { ...entry, values } : entry
+      }),
+      { shouldDirty: true, shouldTouch: true }
+    )
+  }
+
   const handleSubmit = form.handleSubmit(async (data) => {
     const currentOptions = product.options || []
     const currentOptionIds = new Set(currentOptions.map((opt) => opt.id))
@@ -330,6 +354,12 @@ export const ProductOptionsManageForm = ({
         optionsToRemove.push(currentId)
       }
     }
+
+    // The order of the options in the form is their order on the product.
+    // Options are ranked by title, as options created on save have no ID yet.
+    const isOrderChanged =
+      submittedOptions.map((option) => option.id).join() !==
+      currentOptions.map((option) => option.id).join()
 
     // Check for new options or options with changed values
     for (const option of submittedOptions) {
@@ -427,11 +457,24 @@ export const ProductOptionsManageForm = ({
         )
         const addEntries = [...valuesToAdd, ...newValueEntries] // link new values to PPO and create new values if needed
 
-        if (addEntries.length || valuesToRemove.length) {
+        // Only the values of exclusive options are ranked from the product.
+        // The values of global options are ranked from the option itself.
+        const submittedValues = option.values.map((value) => value.value)
+        const isValueOrderChanged =
+          isExclusive &&
+          submittedValues.join() !==
+            (currentOption?.values ?? []).map((value) => value.value).join()
+
+        if (addEntries.length || valuesToRemove.length || isValueOrderChanged) {
           optionsToUpdate.push({
             product_option_id: optionId,
             add: addEntries.length ? addEntries : undefined,
             remove: valuesToRemove.length ? valuesToRemove : undefined,
+            ranks: isValueOrderChanged
+              ? Object.fromEntries(
+                  submittedValues.map((value, index) => [value, index])
+                )
+              : undefined,
           })
         }
       }
@@ -442,6 +485,11 @@ export const ProductOptionsManageForm = ({
         add: optionsToAdd,
         remove: optionsToRemove,
         update: optionsToUpdate,
+        ranks: isOrderChanged
+          ? Object.fromEntries(
+              submittedOptions.map((option, index) => [option.title, index])
+            )
+          : undefined,
       },
       {
         onSuccess: ({ product }) => {
@@ -559,12 +607,15 @@ export const ProductOptionsManageForm = ({
                   <Label weight="plus">{t("fields.values")}</Label>
                   <Hint>{t("products.create.variants.selectValuesHint")}</Hint>
                 </div>
-                <div className="flex flex-col gap-y-3">
-                  {formOptions.map((option) => {
-                    if (!option.id) {
-                      return null
-                    }
-
+                <SortableList
+                  items={sortableOptions}
+                  onChange={(options) =>
+                    form.setValue("options", options, {
+                      shouldDirty: true,
+                      shouldTouch: true,
+                    })
+                  }
+                  renderItem={(option) => {
                     const optionDetails = optionDetailsById.get(option.id)
                     const isExclusive =
                       optionDetails?.is_exclusive ??
@@ -601,49 +652,102 @@ export const ProductOptionsManageForm = ({
                         )
                       ).values(),
                     ]
-                    const mergedValues = selectedValues.map(
+                    // The values of a global option are shown in the
+                    // option's order, rather than in the order they were picked
+                    const rankIndex = new Map(
+                      valueOptions.map((value, index) => [value.value, index])
+                    )
+                    const orderedValues = isExclusive
+                      ? selectedValues
+                      : [...selectedValues].sort(
+                          (a, b) =>
+                            (rankIndex.get(a.id ?? "") ?? Number.MAX_VALUE) -
+                            (rankIndex.get(b.id ?? "") ?? Number.MAX_VALUE)
+                        )
+                    const mergedValues = orderedValues.map(
                       (value) => value.id ?? value.value
                     )
 
                     return (
-                      <div key={option.id} className="flex flex-col gap-y-2">
-                        <Label
-                          className="flex items-center gap-x-1"
-                          size="small"
-                          weight="plus"
-                        >
-                          {optionDetails?.title ?? option.title}
-                          {isExclusive && (
-                            <Tooltip
-                              content={t(
-                                "productOptions.manage.exclusiveOption"
-                              )}
+                      <SortableList.Item id={option.id} className="pb-3">
+                        <div className="flex min-w-0 flex-1 items-start gap-x-1">
+                          <SortableList.DragHandle />
+                          <div className="flex min-w-0 flex-1 flex-col gap-y-2">
+                            <Label
+                              className="flex h-7 items-center gap-x-1"
+                              size="small"
+                              weight="plus"
                             >
-                              <InformationCircle className="pt-px text-ui-fg-subtle" />
-                            </Tooltip>
-                          )}
-                        </Label>
-                        <Combobox
-                          value={mergedValues}
-                          onChange={(value) =>
-                            handleValueChange(
-                              option,
-                              optionDetails,
-                              value as string[]
-                            )
-                          }
-                          shouldAlwaysShowCreateOption
-                          onCreateOption={isExclusive ? () => {} : undefined}
-                          options={mergedOptions}
-                          placeholder={t(
-                            "products.fields.options.variantionsPlaceholder"
-                          )}
-                          displayMode="chips"
-                        />
-                      </div>
+                              {optionDetails?.title ?? option.title}
+                              <Tooltip
+                                content={t(
+                                  isExclusive
+                                    ? "productOptions.manage.exclusiveOption"
+                                    : "productOptions.manage.globalOption"
+                                )}
+                              >
+                                <InformationCircle className="text-ui-fg-subtle pt-px" />
+                              </Tooltip>
+                            </Label>
+                            <Combobox
+                              value={mergedValues}
+                              onChange={(value) =>
+                                handleValueChange(
+                                  option,
+                                  optionDetails,
+                                  value as string[]
+                                )
+                              }
+                              shouldAlwaysShowCreateOption
+                              onCreateOption={
+                                isExclusive ? () => {} : undefined
+                              }
+                              options={mergedOptions}
+                              placeholder={t(
+                                "products.fields.options.variantionsPlaceholder"
+                              )}
+                              displayMode="chips"
+                            />
+                            {isExclusive && selectedValues.length > 1 && (
+                              <SortableList
+                                items={selectedValues.map((value) => ({
+                                  id: value.id ?? value.value,
+                                  valueId: value.id,
+                                  value: value.value,
+                                }))}
+                                onChange={(values) =>
+                                  handleValueOrderChange(
+                                    option.id,
+                                    values.map(({ valueId, value }) => ({
+                                      id: valueId,
+                                      value,
+                                    }))
+                                  )
+                                }
+                                renderItem={(value) => (
+                                  <SortableList.Item
+                                    id={value.id}
+                                    className="border-ui-border-base border-b last:border-b-0"
+                                  >
+                                    <div className="flex min-w-0 flex-1 items-center gap-x-2 py-1">
+                                      <SortableList.DragHandle />
+                                      <Text
+                                        size="small"
+                                        className="min-w-0 wrap-break-word"
+                                      >
+                                        {value.value}
+                                      </Text>
+                                    </div>
+                                  </SortableList.Item>
+                                )}
+                              />
+                            )}
+                          </div>
+                        </div>
+                      </SortableList.Item>
                     )
-                  })}
-                </div>
+                  }}
+                />
               </div>
             )}
           </div>

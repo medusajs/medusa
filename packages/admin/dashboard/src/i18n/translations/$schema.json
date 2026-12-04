@@ -3666,9 +3666,12 @@
           "properties": {
             "exclusiveOption": {
               "type": "string"
+            },
+            "globalOption": {
+              "type": "string"
             }
           },
-          "required": ["exclusiveOption"],
+          "required": ["exclusiveOption", "globalOption"],
           "additionalProperties": false
         },
         "edit": {
