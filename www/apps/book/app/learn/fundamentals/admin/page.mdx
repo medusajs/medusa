@@ -47,7 +47,13 @@ The next chapters will cover these two topics in detail.
 
 ### What You Can't Customize in the Medusa Admin
 
-You can't customize the admin dashboard's layout, design, or the content of the existing pages (aside from injecting widgets). You also can't change the Medusa logo used in the admin dashboard.
+You can't customize the admin dashboard's layout, design, or the content of the existing pages (aside from injecting widgets). This includes the dashboard's branding:
+
+- **Logo**: You can't replace the Medusa logo used in the admin dashboard.
+- **Fonts**: You can't change the fonts used across the admin dashboard.
+- **Themes and colors**: You can't create a custom theme or change the dashboard's global colors and styles. The Medusa Admin only provides light and dark themes, which admin users switch between from their profile menu. Learn more in the [Merchant Guide](!user-guide!#change-admin-theme).
+
+Medusa doesn't provide a configuration option or supported override, such as global CSS or a Vite plugin, to change these. Your styling only applies within your own [widgets](./widgets/page.mdx) and [UI routes](./ui-routes/page.mdx), where you can use Tailwind CSS classes and [Medusa UI](!ui!) components. Use Medusa UI components to keep your customizations consistent with the dashboard's design in both light and dark themes.
 
 If your use case requires heavy customization of the admin dashboard, you can build a custom admin dashboard using Medusa's [Admin API routes](!api!/admin).
 
