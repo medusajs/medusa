@@ -1,5 +1,23 @@
 # @medusajs/framework
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18009](https://github.com/medusajs/medusa/pull/18009) [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(telemetry,framework,medusa,create-medusa-app): fix install crash as root, hang without DATABASE_URL, and wrong db:setup default database name
+
+- [#18072](https://github.com/medusajs/medusa/pull/18072) [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework): redact query values in HTTP request logs
+
+- Updated dependencies [[`9740f13`](https://github.com/medusajs/medusa/commit/9740f13866cbb663ea3063c8997917ea6a1fae3c), [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b)]:
+  - @medusajs/modules-sdk@2.24.0
+  - @medusajs/telemetry@2.24.0
+  - @medusajs/types@2.24.0
+  - @medusajs/workflows-sdk@2.24.0
+  - @medusajs/cli@2.24.0
+  - @medusajs/orchestration@2.24.0
+  - @medusajs/utils@2.24.0
+  - @medusajs/deps@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

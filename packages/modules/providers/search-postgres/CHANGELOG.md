@@ -1,5 +1,14 @@
 # @medusajs/search-postgres
 
+## 2.24.0
+
+### Patch Changes
+
+- [#17969](https://github.com/medusajs/medusa/pull/17969) [`05d3fd9`](https://github.com/medusajs/medusa/commit/05d3fd902d14ce08f0aeef3acdf819df1d3471da) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(search-postgres): accept ISO date strings in date field filters
+
+- Updated dependencies [[`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40)]:
+  - @medusajs/framework@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

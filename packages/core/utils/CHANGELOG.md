@@ -1,5 +1,12 @@
 # @medusajs/utils
 
+## 2.24.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/deps@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

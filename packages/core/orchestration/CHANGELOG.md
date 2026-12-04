@@ -1,5 +1,13 @@
 # @medusajs/orchestration
 
+## 2.24.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/utils@2.24.0
+  - @medusajs/deps@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes
