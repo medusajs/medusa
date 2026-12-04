@@ -206,11 +206,17 @@ export async function bundleBackend({
     }
   }
   // Bundled first-party packages and plugins (their folders are scanned for
-  // resources), outside the app itself
+  // resources), outside the app and project root itself
+  const isProjectOrAppDir = (dir: string) =>
+    dir === outDir ||
+    dir.startsWith(outDir + path.sep) ||
+    dir === directory ||
+    outDir.startsWith(dir + path.sep)
   const packageRoots = new Set(
     [...dirs, ...pluginDirs]
-      .filter((dir) => dir !== outDir && !dir.startsWith(outDir + path.sep))
+      .filter((dir) => !isProjectOrAppDir(dir))
       .map((dir) => findPackageRoot(path.join(dir, "x")) ?? dir)
+      .filter((root) => !isProjectOrAppDir(root))
   )
   packageRoots.forEach(snapshotTree)
 
@@ -225,7 +231,7 @@ export async function bundleBackend({
   const bundledPackageJsons = new Set<string>()
   for (const file of registry.values()) {
     const root = findPackageRoot(file)
-    if (root && !root.startsWith(outDir)) {
+    if (root && !isProjectOrAppDir(root)) {
       bundledPackageJsons.add(path.join(root, "package.json"))
     }
   }

@@ -127,6 +127,9 @@ export class SourceReader {
         return info
       }
       this.collect(info, source)
+      if (!info.failed) {
+        this.dropMutatedLocals(info, source)
+      }
       if (!info.failed && this.setsExportsUnseen(info, source)) {
         info.failed = "sets its exports in a way that can't be read"
       }
@@ -649,9 +652,11 @@ export class SourceReader {
         ts.isArrowFunction(fn) ||
         ts.isMethodDeclaration(fn)) &&
       fn.body &&
-      ts.isBlock(fn.body)
+      ts.isBlock(fn.body) &&
+      fn.body.statements.length === 1 &&
+      ts.isReturnStatement(fn.body.statements[0])
     ) {
-      return fn.body.statements.find(ts.isReturnStatement)?.expression
+      return fn.body.statements[0].expression
     }
     return undefined
   }
@@ -664,6 +669,61 @@ export class SourceReader {
         .getModifiers(statement)
         ?.some((modifier) => modifier.kind === ts.SyntaxKind.ExportKeyword)
     )
+  }
+
+  /**
+   * Drops local bindings that are reassigned or mutated outside their
+   * initializer (including inside top-level `if`/`try` blocks), so exports
+   * referencing them are treated as unknown instead of using the initial value.
+   */
+  private dropMutatedLocals(info: Described, source: TypeScript.SourceFile) {
+    const ts = this.ts
+    const rootIdentifier = (node: Node): string | undefined => {
+      let current = this.unwrap(node)
+      while (
+        current &&
+        (ts.isPropertyAccessExpression(current) ||
+          ts.isElementAccessExpression(current))
+      ) {
+        current = this.unwrap(current.expression)
+      }
+      return current && ts.isIdentifier(current) ? current.text : undefined
+    }
+    const drop = (name: string | undefined) => {
+      if (name) {
+        info.locals.delete(name)
+        info.imports.delete(name)
+      }
+    }
+    const visit = (node: Node) => {
+      if (ts.isFunctionLike(node) || ts.isClassLike(node)) {
+        return
+      }
+      if (
+        ts.isBinaryExpression(node) &&
+        node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
+        node.operatorToken.kind <= ts.SyntaxKind.LastAssignment
+      ) {
+        drop(rootIdentifier(node.left))
+      } else if (
+        ts.isPostfixUnaryExpression(node) ||
+        (ts.isPrefixUnaryExpression(node) &&
+          (node.operator === ts.SyntaxKind.PlusPlusToken ||
+            node.operator === ts.SyntaxKind.MinusMinusToken))
+      ) {
+        drop(rootIdentifier(node.operand))
+      } else if (ts.isDeleteExpression(node)) {
+        drop(rootIdentifier(node.expression))
+      } else if (
+        ts.isVariableDeclaration(node) &&
+        ts.isIdentifier(node.name) &&
+        node.parent.parent.parent !== source
+      ) {
+        drop(node.name.text)
+      }
+      ts.forEachChild(node, visit)
+    }
+    visit(source)
   }
 
   /**

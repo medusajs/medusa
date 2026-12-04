@@ -112,11 +112,25 @@ export function findNodeModulesRoot(directory: string) {
  * reads while loading) must never end up in the bundle.
  */
 export function isEmbeddable(file: string, packageRoots: Iterable<string>) {
-  if (file.split(path.sep).includes("node_modules")) {
+  let resolved = path.resolve(file)
+  let real = false
+  try {
+    resolved = realpathSync(resolved)
+    real = true
+  } catch {
+    // Non-existent path: check the normalized path as is
+  }
+  if (resolved.split(path.sep).includes("node_modules")) {
     return true
   }
   for (const root of packageRoots) {
-    if (file.startsWith(root + path.sep)) {
+    let targetRoot = path.resolve(root)
+    if (real) {
+      try {
+        targetRoot = realpathSync(targetRoot)
+      } catch {}
+    }
+    if (resolved.startsWith(targetRoot + path.sep)) {
       return true
     }
   }

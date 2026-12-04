@@ -1,4 +1,4 @@
-import { mkdirSync, mkdtempSync, writeFileSync } from "fs"
+import { mkdirSync, mkdtempSync, symlinkSync, writeFileSync } from "fs"
 import os from "os"
 import path from "path"
 import { isEmbeddable } from "../packages"
@@ -41,5 +41,26 @@ describe("files embedded in the bundle", () => {
     expect(isEmbeddable(linkedPlugin + "-other/secret", [linkedPlugin])).toBe(
       false
     )
+  })
+
+  it("doesn't embed paths traversing out of node_modules or a package root", () => {
+    expect(
+      isEmbeddable(
+        path.join(dir, "node_modules", "..", "secrets", "db-ca.pem"),
+        []
+      )
+    ).toBe(false)
+    expect(
+      isEmbeddable(
+        path.join(linkedPlugin, "..", "secrets", "db-ca.pem"),
+        [linkedPlugin]
+      )
+    ).toBe(false)
+  })
+
+  it("doesn't embed a symlink pointing outside a package root", () => {
+    const link = path.join(linkedPlugin, "escaped.pem")
+    symlinkSync(secret, link)
+    expect(isEmbeddable(link, [linkedPlugin])).toBe(false)
   })
 })
