@@ -42,14 +42,18 @@ module.exports = defineConfig({
 
 - `src/services/redis-cache.ts`: `RedisCachingProvider`, `static identifier = "cache-redis"` (not `caching-redis`). Plain class implementing the `ICachingProviderService` shape: `get({ key?, tags? })`, `set({ key, data, ttl?, tags?, options? })`, `clear({ key?, tags?, options? })`, `flush()`.
 - `src/loaders/connection.ts` creates the ioredis client and registers `redisClient`, `prefix`, `logger` in the provider container; `src/loaders/hash.ts` registers an `xxhash-wasm` `hasher` for tag keys.
-- Each entry is a Redis hash (`data`, optional `options`) at `{prefix}{key}`, plus a forward index `{prefix}tag:{hash}` and reverse index `{prefix}tags:{key}`. The reverse index expires `ttl + 60` s; a forward tag set is shared by many entries, so its expiry is only ever extended (to the longest `ttl + 60` of its entries, none if an entry has no TTL).
-- Redis expiry leaves an entry's key in its forward tag sets. `clear({ tags })` removes those dead members per SSCAN batch with a Lua script (atomic, so a concurrent `set()` is never unindexed) before clearing the live ones.
+- Each entry is a Redis hash at `{prefix}{key}` with `data`, `fmt` (`"2"`), `options`, `tags` (JSON array of hashed tags), `versions` (the token each tag had when the entry was written), `gen` (the generation it was last validated at, `""` for entries without tags) and `until` (epoch seconds until which it may skip the tag check).
+- Tag invalidation uses version tokens, not an index of entries per tag. Each tag has a version key holding a random token: `{prefix}tv:{hash}`, checked by entries that auto-invalidate, and `{prefix}tvm:{hash}`, checked by entries saved with `autoInvalidate: false`. `clear({ tags })` replaces the tokens (`tv:` only for strategy clears, both for explicit clears), and `get({ key })` treats an entry as a miss when any recorded token differs. Outdated entries aren't deleted by the clear: they're removed when next read, or expire with their TTL.
+- `{prefix}gen` is a generation token, replaced by every clear that rotated at least one existing version key. `get({ key })` reads the entry and `gen` in one round trip; if the entry recorded the current generation and `until` hasn't passed, it's served without reading its tag versions. Otherwise it reads the tags, checks them with one MGET, and if still current records the new generation (`recordEntryGeneration` Lua script, which skips entries deleted meanwhile). Without this, every read would transfer the whole tag list and its versions.
+- Version tokens are `{expiry}~{random}` (expiry in epoch seconds, `0` = none). `until` is the earliest tag key expiry minus 60s, so an entry stops skipping the check before one of its version keys can expire: a clear can't rotate a key that's gone, so it wouldn't change the generation.
+- This keeps Redis commands per operation constant, whatever the number of tags: `get({ key })` is 2 (5-7 the first time after a relevant clear), `set` about 4, a tag clear 1 per tag plus 1 for the generation. Entries computed from product lists carry hundreds of tags, and managed Redis (e.g. Upstash) throttles on commands per second and counts every command inside a Lua script.
+- `{prefix}entries` is a sorted set of entry keys scored by expiry time (ms). Only `get({ tags })` reads it, scanning every cached entry in batches, so that call's cost grows with the cache size. Expired members are pruned from `set` at most once a minute per process.
 - Stored values carry a 1-byte header: `0` raw, `1` gzip (used when the payload exceeds `compressionThreshold`).
 
 ## Development
 
-- `yarn build` (also runs `resolve:aliases` for `@types` path alias), `yarn test` (unit tests in `src/**/__tests__`, Redis is mocked).
-- `yarn test:integration` also runs `integration-tests/__tests__`, which need a real Redis at `localhost:6379`.
+- `yarn build` (also runs `resolve:aliases` for `@types` path alias), `yarn test` (unit tests in `src/**/__tests__`, Redis is stubbed; they cover connection-error handling).
+- `yarn test:integration` also runs `integration-tests/__tests__`, which need a real Redis at `localhost:6379`. `tag-versions.spec.ts` asserts the command count of `get`, `set` and `clear` with 1 and 600 tags and the bytes of a read (read from `INFO stats`), so run it without other clients on that Redis.
 
 ## Gotchas
 
@@ -57,4 +61,8 @@ module.exports = defineConfig({
 - Passing ioredis options at the top level of `options` still works but is deprecated and logs a warning; use `redisOptions`.
 - Connection errors are swallowed: `get` returns `null` and `set` is a no-op with a warning, so a down Redis degrades to cache misses rather than failing requests. A failed initial `ping` only logs a warning.
 - `clear({ tags: ["*"] })` clears everything; with `options.autoInvalidate` set (strategy-driven clears), entries saved with `autoInvalidate: false` are kept.
+- A missing version key never matches a stored token. Version keys expire after `max(ttl + 60, 1 day)` when created (no expiry for entries with `ttl: 0`) and after 1 day when rotated; once one expires, every entry using that tag becomes a miss. A version key evicted under memory pressure before it expires can leave entries that skip the check served until the generation changes or `until` passes, as evicting a tag set could with the earlier tag index.
+- `set` transfers the entry's tag list and one MGET over its tag version keys (about 60KB for 600 tags), so writes on cache misses are heavier than reads.
+- Entries written before the tag version format (no `fmt` field) are treated as misses. Their old `tag:*`/`tags:*` index keys expire on their own, or are removed by `flush()`.
+- A tag clear between a request reading the database and `set()` storing the result still lets that result be cached, as with any cache-aside setup.
 - `flush()` SCANs and deletes every key under `prefix`; use a distinct `prefix` if the Redis instance is shared.

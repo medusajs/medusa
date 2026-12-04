@@ -1,68 +1,93 @@
 import { Logger } from "@medusajs/framework/types"
 import { RedisCacheModuleOptions } from "@types"
-import { ChainableCommander, ClientContext, Redis, Result } from "ioredis"
+import { randomBytes } from "crypto"
+import { Redis } from "ioredis"
 import { createGunzip, createGzip } from "zlib"
 
-const CLEAR_BATCH_SIZE = 1000
+/**
+ * Written to every entry's `fmt` field. Entries without it were written by an
+ * earlier version of this provider, are not tracked by tag versions, and are
+ * treated as cache misses.
+ */
+const ENTRY_FORMAT = "2"
 
 /**
- * KEYS[1] is a tag set, KEYS[2..n] are members read from it. Removes the
- * members whose entry no longer exists (expired by TTL) and returns the live ones.
- * Runs as a script so a concurrent `set()` cannot recreate an entry between the
- * existence check and the SREM, which would leave a live entry unindexed.
+ * A tag version key lives at least this long (in seconds), so tags shared by
+ * many short-lived entries are not recreated, and their entries dropped, on
+ * every entry TTL.
  */
-const PRUNE_EXPIRED_TAG_MEMBERS_SCRIPT = `
-local live = {}
-for i = 2, #KEYS do
-  if redis.call('EXISTS', KEYS[i]) == 1 then
-    live[#live + 1] = KEYS[i]
-  else
-    redis.call('SREM', KEYS[1], KEYS[i])
-  end
-end
-return live
-`
+const TAG_VERSION_MIN_TTL = 24 * 60 * 60
 
 /**
- * KEYS are tag sets, ARGV[1] the entry key to index, ARGV[2] the expiry the
- * sets need for this entry in seconds (0 = the entry never expires).
- * A tag set is shared by entries with different TTLs and must outlive all of
- * them, so its expiry is only ever extended: a plain EXPIRE would let a
- * short-lived entry expire the set while longer-lived entries still rely on it
- * for tag invalidation.
+ * An entry stops skipping the tag check this many seconds before its earliest
+ * tag version key expires, to absorb clock differences between instances.
  */
-const INDEX_ENTRY_IN_TAG_SETS_SCRIPT = `
-local ttl = tonumber(ARGV[2])
-for i = 1, #KEYS do
-  local existed = redis.call('EXISTS', KEYS[i]) == 1
-  redis.call('SADD', KEYS[i], ARGV[1])
-  if ttl == 0 then
-    redis.call('PERSIST', KEYS[i])
-  else
-    local current = redis.call('TTL', KEYS[i])
-    if not existed or (current >= 0 and current < ttl) then
-      redis.call('EXPIRE', KEYS[i], ttl)
-    end
-  end
+const VERSION_EXPIRY_MARGIN = 60
+
+/**
+ * How many registry members `get({ tags })` reads per round trip.
+ */
+const REGISTRY_SCAN_BATCH_SIZE = 500
+
+/**
+ * Minimum interval between two removals of expired members from the registry.
+ */
+const REGISTRY_PRUNE_INTERVAL_MS = 60 * 1000
+
+/**
+ * KEYS[1] is an entry, ARGV[1] a generation. Records the generation only if the
+ * entry still exists, so a concurrent delete can't leave a hash with no data
+ * and no TTL behind.
+ */
+const RECORD_ENTRY_GENERATION_SCRIPT = `
+if redis.call('EXISTS', KEYS[1]) == 1 then
+  redis.call('HSET', KEYS[1], 'gen', ARGV[1])
 end
 `
 
-/**
- * Lua scripts registered on the client with `defineCommand`. `Context` makes a
- * command return a promise on the client and the pipeline on a pipeline.
- * Both scripts take a variable number of keys, so the key count is the first argument.
- */
-type CustomCommands<Context extends ClientContext = { type: "default" }> = {
-  pruneExpiredTagMembers(
-    numberOfKeys: number,
-    ...keys: string[]
-  ): Result<string[], Context>
-  indexEntryInTagSets(
-    numberOfKeys: number,
-    ...keysAndArgs: (string | number)[]
-  ): Result<null, Context>
+type CustomCommands = {
+  recordEntryGeneration(keyName: string, generation: string): Promise<unknown>
 }
 
+type EntryMetadata = {
+  format: string | null
+  tags: string[]
+  versions: string[]
+  autoInvalidate: boolean
+}
+
+/**
+ * Caching provider backed by Redis.
+ *
+ * Tag invalidation uses version tokens instead of an index of entries per tag:
+ *
+ * - Every tag has a version key holding a random token. An entry stores its tags
+ *   and the token each tag had when the entry was written.
+ * - Clearing a tag replaces its token, which invalidates every entry that
+ *   recorded the old one. Entries are not deleted; they are treated as misses
+ *   and expire with their TTL (or are removed when next read).
+ * - A missing version key (expired or evicted) never matches a stored token, so
+ *   losing one can only cause misses, never serve stale data.
+ *
+ * Checking every tag on every read would make reads as large as the entry's tag
+ * list, so a global generation token sits in front of the tag versions. A clear
+ * that rotates at least one existing tag version also replaces the generation.
+ * An entry records the generation it was last validated at: while it still
+ * matches, no tag version has changed and the entry is served without reading
+ * them. Otherwise the read checks the tag versions once and, if the entry is
+ * still current, records the new generation.
+ *
+ * This keeps the number of Redis commands per operation constant: a read is
+ * 2 commands (5 the first time after a relevant clear) and a write about 4,
+ * however many tags an entry has. Indexing every entry under every tag cost one
+ * or more commands per tag, and an entry computed from a product list carries
+ * hundreds of tags.
+ *
+ * Each tag has two version keys, because entries saved with
+ * `autoInvalidate: false` must survive strategy-driven clears but not explicit
+ * ones. Entries that auto-invalidate check `tv:{tag}`, rotated by every clear.
+ * Entries that opted out check `tvm:{tag}`, rotated only by explicit clears.
+ */
 export class RedisCachingProvider {
   static identifier = "cache-redis"
 
@@ -72,6 +97,8 @@ export class RedisCachingProvider {
   protected compressionThreshold: number
   protected hasher: (key: string) => string
   protected logger: Logger
+
+  #lastRegistryPrune = 0
 
   constructor(
     {
@@ -88,13 +115,11 @@ export class RedisCachingProvider {
     options?: RedisCacheModuleOptions
   ) {
     this.redisClient = redisClient as Redis & CustomCommands
-    // Registered once so ioredis runs them through EVALSHA instead of sending
-    // the script body on every call
-    this.redisClient.defineCommand("pruneExpiredTagMembers", {
-      lua: PRUNE_EXPIRED_TAG_MEMBERS_SCRIPT,
-    })
-    this.redisClient.defineCommand("indexEntryInTagSets", {
-      lua: INDEX_ENTRY_IN_TAG_SETS_SCRIPT,
+    // Registered once so ioredis runs it through EVALSHA instead of sending the
+    // script body on every call
+    this.redisClient.defineCommand("recordEntryGeneration", {
+      numberOfKeys: 1,
+      lua: RECORD_ENTRY_GENERATION_SCRIPT,
     })
     this.keyNamePrefix = prefix
     this.defaultTTL = options?.ttl ?? 3600 // 1 hour default
@@ -130,75 +155,260 @@ export class RedisCachingProvider {
   }
 
   /**
-   * Forward index: tag -> set of cache entry keys
+   * Version key checked by entries that auto-invalidate (the default).
    */
-  #getTagKey(
-    tag: string,
-    { isHashed = false }: { isHashed?: boolean } = {}
-  ): string {
-    return `${this.keyNamePrefix}tag:${isHashed ? tag : this.hasher(tag)}`
+  #getAutoVersionKey(hashedTag: string): string {
+    return `${this.keyNamePrefix}tv:${hashedTag}`
   }
 
   /**
-   * Reverse index: cache entry key -> set of hashed tags
+   * Version key checked by entries saved with `autoInvalidate: false`.
    */
-  #getTagsKey(key: string): string {
-    return `${this.keyNamePrefix}tags:${key}`
+  #getManualVersionKey(hashedTag: string): string {
+    return `${this.keyNamePrefix}tvm:${hashedTag}`
   }
 
-  #getLogicalKey(keyName: string): string {
-    return keyName.replace(this.keyNamePrefix, "")
-  }
-
-  /**
-   * Remove keys from forward tag sets and drop their reverse indexes.
-   * Prefer running this before deleting entries so a failed/interrupted clear
-   * cannot leave entries that still exist but are unreachable for tag invalidation.
-   */
-  async #removeTagIndexes(keyNames: string[]): Promise<void> {
-    if (!keyNames.length) {
-      return
-    }
-
-    const tagsKeys = keyNames.map((keyName) =>
-      this.#getTagsKey(this.#getLogicalKey(keyName))
+  #getVersionKeys(hashedTags: string[], autoInvalidate: boolean): string[] {
+    return hashedTags.map((hashedTag) =>
+      autoInvalidate
+        ? this.#getAutoVersionKey(hashedTag)
+        : this.#getManualVersionKey(hashedTag)
     )
-
-    const readPipeline = this.redisClient.pipeline()
-    tagsKeys.forEach((tagsKey) => {
-      readPipeline.smembers(tagsKey)
-    })
-    const tagResults = await readPipeline.exec()
-
-    const cleanupPipeline = this.redisClient.pipeline()
-    keyNames.forEach((keyName, index) => {
-      const hashedTags = (tagResults?.[index]?.[1] as string[]) ?? []
-      hashedTags.forEach((hashedTag) => {
-        cleanupPipeline.srem(
-          this.#getTagKey(hashedTag, { isHashed: true }),
-          keyName
-        )
-      })
-      cleanupPipeline.unlink(tagsKeys[index])
-    })
-    await cleanupPipeline.exec()
   }
 
   /**
-   * Drop tag indexes first, then delete entry hashes.
+   * Sorted set of every entry key, scored by its expiry time in ms (`+inf` for
+   * no expiry). Only `get({ tags })` reads it.
    */
-  async #deleteEntries(keyNames: string[]): Promise<void> {
+  #getRegistryKey(): string {
+    return `${this.keyNamePrefix}entries`
+  }
+
+  /**
+   * Token replaced by every clear that rotates an existing tag version. An
+   * entry that recorded the current token can be served without checking its
+   * tag versions.
+   */
+  #getGenerationKey(): string {
+    return `${this.keyNamePrefix}gen`
+  }
+
+  #newToken(): string {
+    return randomBytes(6).toString("base64url")
+  }
+
+  /**
+   * A tag version token: `{expiry}~{random}`, where expiry is when its key
+   * expires in epoch seconds (0 = never). Entries use it to know when the key
+   * may be gone, since a clear can't rotate a key that no longer exists.
+   */
+  #newVersionToken(ttl: number): string {
+    const expiresAt = ttl ? Math.floor(Date.now() / 1000) + ttl : 0
+    return `${expiresAt}~${this.#newToken()}`
+  }
+
+  /**
+   * Epoch seconds until which an entry with these version tokens may skip the
+   * tag check: just before the first of its tag version keys expires.
+   */
+  #getFreshUntil(versions: string[]): string {
+    let earliest = Infinity
+
+    for (const version of versions) {
+      const expiresAt = Number(version.split("~")[0])
+      if (!Number.isFinite(expiresAt)) {
+        return "0"
+      }
+      if (expiresAt > 0) {
+        earliest = Math.min(earliest, expiresAt)
+      }
+    }
+
+    return earliest === Infinity
+      ? "inf"
+      : String(earliest - VERSION_EXPIRY_MARGIN)
+  }
+
+  #isBefore(freshUntil: string | null): boolean {
+    if (freshUntil === "inf") {
+      return true
+    }
+
+    const until = Number(freshUntil)
+    return Number.isFinite(until) && Date.now() / 1000 < until
+  }
+
+  #parseJsonArray(value: string | null): string[] {
+    if (!value) {
+      return []
+    }
+
+    try {
+      const parsed = JSON.parse(value)
+      return Array.isArray(parsed) ? parsed : []
+    } catch {
+      return []
+    }
+  }
+
+  #parseMetadata(
+    format: string | null,
+    tags: string | null,
+    versions: string | null,
+    options: string | null
+  ): EntryMetadata {
+    let autoInvalidate = true
+
+    if (options) {
+      try {
+        autoInvalidate = JSON.parse(options).autoInvalidate ?? true
+      } catch {
+        // Unparseable options fall back to the default
+      }
+    }
+
+    return {
+      format,
+      tags: this.#parseJsonArray(tags),
+      versions: this.#parseJsonArray(versions),
+      autoInvalidate,
+    }
+  }
+
+  /**
+   * Whether every tag of each entry still has the version the entry recorded.
+   * Reads the version keys of all entries with one MGET.
+   */
+  async #areCurrent(entries: EntryMetadata[]): Promise<boolean[]> {
+    const versionKeys = new Set<string>()
+
+    entries.forEach((entry) => {
+      this.#getVersionKeys(entry.tags, entry.autoInvalidate).forEach((key) =>
+        versionKeys.add(key)
+      )
+    })
+
+    const keys = Array.from(versionKeys)
+    const currentVersions = new Map<string, string | null>()
+
+    if (keys.length) {
+      const values = await this.redisClient.mget(...keys)
+      keys.forEach((key, index) => currentVersions.set(key, values[index]))
+    }
+
+    return entries.map((entry) => {
+      if (entry.format !== ENTRY_FORMAT) {
+        return false
+      }
+
+      if (entry.tags.length !== entry.versions.length) {
+        return false
+      }
+
+      const versionKeys_ = this.#getVersionKeys(
+        entry.tags,
+        entry.autoInvalidate
+      )
+
+      return versionKeys_.every(
+        (key, index) => currentVersions.get(key) === entry.versions[index]
+      )
+    })
+  }
+
+  /**
+   * Delete entries found to be outdated, so they don't hold memory until their
+   * TTL. Failures are ignored: the entries are already treated as misses.
+   */
+  #discardEntries(keyNames: string[]): void {
     if (!keyNames.length) {
       return
     }
 
-    await this.#removeTagIndexes(keyNames)
+    this.redisClient
+      .pipeline()
+      .unlink(...keyNames)
+      .zrem(this.#getRegistryKey(), ...keyNames)
+      .exec()
+      .catch(() => {})
+  }
 
-    const deletePipeline = this.redisClient.pipeline()
-    keyNames.forEach((keyName) => {
-      deletePipeline.unlink(keyName)
-    })
-    await deletePipeline.exec()
+  /**
+   * Current generation and version token of each tag, read in one MGET so they
+   * are a consistent snapshot. Creates the keys that don't exist yet. Returns
+   * null if a value could not be read, in which case the entry must not be
+   * written.
+   */
+  async #resolveVersions(
+    hashedTags: string[],
+    autoInvalidate: boolean,
+    entryTTL: number
+  ): Promise<{ generation: string; versions: string[] } | null> {
+    const generationKey = this.#getGenerationKey()
+    const keys = [
+      generationKey,
+      ...this.#getVersionKeys(hashedTags, autoInvalidate),
+    ]
+    const values = await this.redisClient.mget(...keys)
+
+    const missing = keys
+      .map((_, index) => (values[index] === null ? index : -1))
+      .filter((index) => index !== -1)
+
+    if (missing.length) {
+      const versionTTL = entryTTL
+        ? Math.max(entryTTL + 60, TAG_VERSION_MIN_TTL)
+        : 0
+
+      const pipeline = this.redisClient.pipeline()
+      missing.forEach((index) => {
+        if (keys[index] === generationKey) {
+          // A single shared key that never expires
+          pipeline.set(keys[index], this.#newToken(), "NX")
+        } else if (versionTTL) {
+          pipeline.set(
+            keys[index],
+            this.#newVersionToken(versionTTL),
+            "EX",
+            versionTTL,
+            "NX"
+          )
+        } else {
+          pipeline.set(keys[index], this.#newVersionToken(0), "NX")
+        }
+      })
+      // Read back in the same round trip: a concurrent writer may have won the NX
+      pipeline.mget(...missing.map((index) => keys[index]))
+
+      const results = await pipeline.exec()
+      const [error, created] = results?.[results.length - 1] ?? []
+
+      if (error || !Array.isArray(created)) {
+        return null
+      }
+
+      missing.forEach((index, i) => {
+        values[index] = created[i]
+      })
+    }
+
+    if (values.some((value) => value === null)) {
+      return null
+    }
+
+    const [generation, ...versions] = values as string[]
+    return { generation, versions }
+  }
+
+  #pruneRegistryIfDue(pipeline: ReturnType<Redis["pipeline"]>): void {
+    const now = Date.now()
+
+    if (now - this.#lastRegistryPrune < REGISTRY_PRUNE_INTERVAL_MS) {
+      return
+    }
+
+    this.#lastRegistryPrune = now
+    pipeline.zremrangebyscore(this.#getRegistryKey(), "-inf", `(${now}`)
   }
 
   async #compressData(data: string): Promise<Buffer> {
@@ -272,97 +482,204 @@ export class RedisCachingProvider {
       return null
     }
 
-    if (key) {
-      try {
-        const keyName = this.#getKeyName(key)
-        const buffer = await this.redisClient.hgetBuffer(keyName, "data")
-        if (!buffer) {
-          return null
-        }
-
-        const finalData = await this.#decompressData(buffer)
-        return JSON.parse(finalData)
-      } catch (error) {
-        if (this.isConnectionError(error)) {
-          this.logger.warn(
-            `[redis-cache] Redis connection error during get operation, returning empty array to trigger fallback to original data source. Error: ${
-              error?.message ?? error
-            }`
-          )
-          return null
-        }
-        throw error
+    try {
+      if (key) {
+        return await this.#getByKey(this.#getKeyName(key))
       }
-    }
 
-    if (tags?.length) {
-      try {
-        // Get all keys associated with the tags
-        const pipeline = this.redisClient.pipeline()
-        tags.forEach((tag) => {
-          const tagKey = this.#getTagKey(tag)
-          pipeline.smembers(tagKey)
-        })
-
-        const tagResults = await pipeline.exec()
-        const allKeys = new Set<string>()
-
-        tagResults?.forEach((result, index) => {
-          if (result && result[1]) {
-            ;(result[1] as string[]).forEach((key) => allKeys.add(key))
-          }
-        })
-
-        if (allKeys.size === 0) {
-          return []
-        }
-
-        // Get all hash data for the keys
-        const valuePipeline = this.redisClient.pipeline()
-        Array.from(allKeys).forEach((key) => {
-          valuePipeline.hgetBuffer(key, "data")
-        })
-
-        const valueResults = await valuePipeline.exec()
-        const results: any[] = []
-
-        const decompressionPromises = (valueResults || []).map(
-          async (result) => {
-            if (result && result[1]) {
-              const buffer = result[1] as Buffer
-              try {
-                const finalData = await this.#decompressData(buffer)
-                return JSON.parse(finalData)
-              } catch (e) {
-                // If JSON parsing fails, skip this entry (corrupted data)
-                this.logger.warn(
-                  `[redis-cache] Skipping corrupted cache entry: ${e.message}`
-                )
-                return null
-              }
-            }
-            return null
-          }
+      if (tags?.length) {
+        return await this.#getByTags(tags)
+      }
+    } catch (error) {
+      if (this.isConnectionError(error)) {
+        this.logger.warn(
+          `[redis-cache] Redis connection error during get operation, returning empty array to trigger fallback to original data source. Error: ${
+            error?.message ?? error
+          }`
         )
-
-        const decompressionResults = await Promise.all(decompressionPromises)
-        results.push(...decompressionResults.filter(Boolean))
-
-        return results
-      } catch (error) {
-        if (this.isConnectionError(error)) {
-          this.logger.warn(
-            `[redis-cache] Redis connection error during get operation, returning empty array to trigger fallback to original data source. Error: ${
-              error?.message ?? error
-            }`
-          )
-          return null
-        }
-        throw error
+        return null
       }
+      throw error
     }
 
     return null
+  }
+
+  async #getByKey(keyName: string): Promise<any> {
+    const results = await this.redisClient
+      .pipeline()
+      .hmgetBuffer(keyName, "data", "fmt", "gen", "until")
+      .get(this.#getGenerationKey())
+      .exec()
+
+    const failed = results?.find(([error]) => error)
+    if (failed) {
+      throw failed[0]
+    }
+
+    const [data, format, entryGeneration, freshUntil] =
+      results![0][1] as (Buffer | null)[]
+    const generation = results![1][1] as string | null
+
+    if (!data || format?.toString("utf8") !== ENTRY_FORMAT) {
+      return null
+    }
+
+    // An empty generation marks an entry without tags, which nothing
+    // invalidates. Otherwise the tag check can be skipped while no clear has
+    // happened since the entry was validated and none of its tag version keys
+    // can have expired yet.
+    const recorded = entryGeneration?.toString("utf8") ?? null
+    const isFresh =
+      recorded === "" ||
+      (generation !== null &&
+        recorded === generation &&
+        this.#isBefore(freshUntil?.toString("utf8") ?? null))
+
+    if (!isFresh) {
+      const [tags, versions, options] = await this.redisClient.hmget(
+        keyName,
+        "tags",
+        "versions",
+        "options"
+      )
+      const [isCurrent] = await this.#areCurrent([
+        this.#parseMetadata(ENTRY_FORMAT, tags, versions, options),
+      ])
+
+      if (!isCurrent) {
+        this.#discardEntries([keyName])
+        return null
+      }
+
+      // Its tag versions were current after `generation` was read, so the entry
+      // is valid at that generation and later reads can skip the check
+      if (generation !== null) {
+        this.redisClient
+          .recordEntryGeneration(keyName, generation)
+          .catch(() => {})
+      }
+    }
+
+    return JSON.parse(await this.#decompressData(data))
+  }
+
+  /**
+   * There is no index of entries per tag, so this walks the registry of all
+   * entries in batches. Its cost grows with the number of cached entries.
+   */
+  async #getByTags(tags: string[]): Promise<any[]> {
+    const wantedTags = new Set(tags.map((tag) => this.hasher(tag)))
+    const registryKey = this.#getRegistryKey()
+    const seen = new Set<string>()
+    const results: any[] = []
+    let cursor = "0"
+
+    do {
+      const [nextCursor, membersAndScores] = await this.redisClient.zscan(
+        registryKey,
+        cursor,
+        "COUNT",
+        REGISTRY_SCAN_BATCH_SIZE
+      )
+      cursor = nextCursor
+
+      const now = Date.now()
+      const keyNames: string[] = []
+
+      for (let i = 0; i < membersAndScores.length; i += 2) {
+        const keyName = membersAndScores[i]
+        const expiresAt = Number(membersAndScores[i + 1])
+
+        // ZSCAN can return a member more than once
+        if (expiresAt > now && !seen.has(keyName)) {
+          seen.add(keyName)
+          keyNames.push(keyName)
+        }
+      }
+
+      if (!keyNames.length) {
+        continue
+      }
+
+      const metadataPipeline = this.redisClient.pipeline()
+      keyNames.forEach((keyName) => {
+        metadataPipeline.hmget(keyName, "fmt", "tags", "versions", "options")
+      })
+      const metadataResults = (await metadataPipeline.exec()) ?? []
+
+      const candidates: { keyName: string; metadata: EntryMetadata }[] = []
+
+      keyNames.forEach((keyName, index) => {
+        const [error, fields] = metadataResults[index] ?? []
+        if (error || !fields) {
+          return
+        }
+
+        const [format, entryTags, versions, options] = fields as (
+          string | null
+        )[]
+        const metadata = this.#parseMetadata(
+          format,
+          entryTags,
+          versions,
+          options
+        )
+
+        if (metadata.tags.some((tag) => wantedTags.has(tag))) {
+          candidates.push({ keyName, metadata })
+        }
+      })
+
+      if (!candidates.length) {
+        continue
+      }
+
+      const current = await this.#areCurrent(
+        candidates.map(({ metadata }) => metadata)
+      )
+      const currentKeyNames = candidates
+        .filter((_, index) => current[index])
+        .map(({ keyName }) => keyName)
+
+      this.#discardEntries(
+        candidates
+          .filter((_, index) => !current[index])
+          .map(({ keyName }) => keyName)
+      )
+
+      if (!currentKeyNames.length) {
+        continue
+      }
+
+      const dataPipeline = this.redisClient.pipeline()
+      currentKeyNames.forEach((keyName) => {
+        dataPipeline.hgetBuffer(keyName, "data")
+      })
+      const dataResults = (await dataPipeline.exec()) ?? []
+
+      const decoded = await Promise.all(
+        dataResults.map(async ([error, buffer]) => {
+          if (error || !buffer) {
+            return null
+          }
+
+          try {
+            return JSON.parse(await this.#decompressData(buffer as Buffer))
+          } catch (e) {
+            // If JSON parsing fails, skip this entry (corrupted data)
+            this.logger.warn(
+              `[redis-cache] Skipping corrupted cache entry: ${e.message}`
+            )
+            return null
+          }
+        })
+      )
+
+      results.push(...decoded.filter(Boolean))
+    } while (cursor !== "0")
+
+    return results
   }
 
   async set({
@@ -382,45 +699,50 @@ export class RedisCachingProvider {
   }): Promise<void> {
     try {
       const keyName = this.#getKeyName(key)
-      const serializedData = JSON.stringify(data)
       const effectiveTTL = ttl ?? this.defaultTTL
+      const autoInvalidate = options?.autoInvalidate ?? true
+      const hashedTags = Array.from(
+        new Set(tags?.map((tag) => this.hasher(tag)) ?? [])
+      )
 
-      const finalData = await this.#compressData(serializedData)
-      const hashedTags = tags?.map((tag) => this.hasher(tag)) ?? []
+      const [finalData, resolved] = await Promise.all([
+        this.#compressData(JSON.stringify(data)),
+        // An entry without tags records an empty generation: it is always fresh
+        hashedTags.length
+          ? this.#resolveVersions(hashedTags, autoInvalidate, effectiveTTL)
+          : Promise.resolve({ generation: "", versions: [] as string[] }),
+      ])
 
-      const setPipeline = this.redisClient.pipeline() as ChainableCommander &
-        CustomCommands<{ type: "pipeline" }>
-
-      // Main data with conditional operations
-      setPipeline.hset(keyName, "data", finalData)
-      if (options && Object.keys(options).length) {
-        setPipeline.hset(keyName, "options", JSON.stringify(options))
+      if (!resolved) {
+        return
       }
+
+      const expiresAt = effectiveTTL ? Date.now() + effectiveTTL * 1000 : null
+      const pipeline = this.redisClient.pipeline()
+
+      // One HSET replaces every field, so a rewrite never keeps the previous
+      // entry's tags or options
+      pipeline.hset(keyName, {
+        data: finalData,
+        fmt: ENTRY_FORMAT,
+        gen: resolved.generation,
+        until: this.#getFreshUntil(resolved.versions),
+        tags: JSON.stringify(hashedTags),
+        versions: JSON.stringify(resolved.versions),
+        options:
+          options && Object.keys(options).length ? JSON.stringify(options) : "",
+      })
+
       if (effectiveTTL) {
-        setPipeline.expire(keyName, effectiveTTL)
+        pipeline.expire(keyName, effectiveTTL)
+      } else {
+        pipeline.persist(keyName)
       }
 
-      // Bidirectional tag indexes (tag -> keys, key -> tags)
-      if (hashedTags.length) {
-        const tagsKey = this.#getTagsKey(key)
+      pipeline.zadd(this.#getRegistryKey(), expiresAt ?? "+inf", keyName)
+      this.#pruneRegistryIfDue(pipeline)
 
-        setPipeline.sadd(tagsKey, ...hashedTags)
-        if (effectiveTTL) {
-          setPipeline.expire(tagsKey, effectiveTTL + 60)
-        }
-
-        const tagKeys = hashedTags.map((hashedTag) =>
-          this.#getTagKey(hashedTag, { isHashed: true })
-        )
-        setPipeline.indexEntryInTagSets(
-          tagKeys.length,
-          ...tagKeys,
-          keyName,
-          effectiveTTL ? effectiveTTL + 60 : 0
-        )
-      }
-
-      await setPipeline.exec()
+      await pipeline.exec()
     } catch (error) {
       if (this.isConnectionError(error)) {
         this.logger.warn(
@@ -447,7 +769,12 @@ export class RedisCachingProvider {
   }): Promise<void> {
     try {
       if (key) {
-        await this.#deleteEntries([this.#getKeyName(key)])
+        const keyName = this.#getKeyName(key)
+        await this.redisClient
+          .pipeline()
+          .unlink(keyName)
+          .zrem(this.#getRegistryKey(), keyName)
+          .exec()
         return
       }
 
@@ -462,26 +789,47 @@ export class RedisCachingProvider {
           return
         }
 
-        // Iterate tag members in batches so memory stays bounded for large tags
-        for (const tag of tags) {
-          const tagKey = this.#getTagKey(tag)
-          let cursor = "0"
+        // A strategy clear (autoInvalidate) only rotates the versions checked
+        // by auto-invalidating entries. An explicit clear (no options) rotates
+        // both, so it also invalidates entries that opted out.
+        // The token carries its key's expiry, so the key gets a new TTL instead
+        // of keeping one the token doesn't describe
+        const token = this.#newVersionToken(TAG_VERSION_MIN_TTL)
+        const pipeline = this.redisClient.pipeline()
 
-          do {
-            const [nextCursor, keyNames] = await this.redisClient.sscan(
-              tagKey,
-              cursor,
-              "COUNT",
-              CLEAR_BATCH_SIZE
+        new Set(tags.map((tag) => this.hasher(tag))).forEach((hashedTag) => {
+          // XX: a missing version key already invalidates every entry using it,
+          // so there's nothing to rotate and no key to create
+          pipeline.set(
+            this.#getAutoVersionKey(hashedTag),
+            token,
+            "EX",
+            TAG_VERSION_MIN_TTL,
+            "XX"
+          )
+          if (!options) {
+            pipeline.set(
+              this.#getManualVersionKey(hashedTag),
+              token,
+              "EX",
+              TAG_VERSION_MIN_TTL,
+              "XX"
             )
-            cursor = nextCursor
+          }
+        })
 
-            const liveKeyNames = await this.#pruneExpiredTagMembers(
-              tagKey,
-              keyNames
-            )
-            await this.#clearTaggedEntries(liveKeyNames, options)
-          } while (cursor !== "0")
+        const results = await pipeline.exec()
+        const failed = results?.find(([error]) => error)
+        if (failed) {
+          throw failed[0]
+        }
+
+        // Entries that recorded the current generation skip the tag check, so
+        // it must change whenever a version they may depend on changed. It is
+        // replaced after the versions, so a read that still sees the old
+        // generation can only have been concurrent with this clear.
+        if (results?.some(([, reply]) => reply === "OK")) {
+          await this.redisClient.set(this.#getGenerationKey(), this.#newToken())
         }
       }
     } catch (error) {
@@ -497,79 +845,10 @@ export class RedisCachingProvider {
     }
   }
 
-  /**
-   * Redis expiry deletes an entry but leaves its key in the forward tag sets.
-   * Drop those members here, otherwise every clear of the tag walks them again.
-   */
-  async #pruneExpiredTagMembers(
-    tagKey: string,
-    keyNames: string[]
-  ): Promise<string[]> {
-    if (!keyNames.length) {
-      return keyNames
-    }
-
-    return await this.redisClient.pruneExpiredTagMembers(
-      keyNames.length + 1,
-      tagKey,
-      ...keyNames
-    )
-  }
-
-  async #clearTaggedEntries(
-    keyNames: string[],
-    options?: { autoInvalidate?: boolean }
-  ): Promise<void> {
-    if (!keyNames.length) {
-      return
-    }
-
-    // If no options provided (user explicit call), clear everything
-    if (!options) {
-      await this.#deleteEntries(keyNames)
-      return
-    }
-
-    // autoInvalidate is true (strategy call), only clear entries with autoInvalidate=true (default)
-    const optionsPipeline = this.redisClient.pipeline()
-
-    keyNames.forEach((key) => {
-      optionsPipeline.hget(key, "options")
-    })
-
-    const optionsResults = await optionsPipeline.exec()
-    const keysToDelete: string[] = []
-
-    keyNames.forEach((key, index) => {
-      const optionsResult = optionsResults?.[index]
-
-      if (optionsResult && optionsResult[1]) {
-        try {
-          const entryOptions = JSON.parse(optionsResult[1] as string)
-
-          // Delete if entry has autoInvalidate=true or no setting (default true)
-          const shouldAutoInvalidate = entryOptions.autoInvalidate ?? true
-
-          if (shouldAutoInvalidate) {
-            keysToDelete.push(key)
-          }
-        } catch (e) {
-          // If can't parse options, assume it's safe to delete (default true)
-          keysToDelete.push(key)
-        }
-      } else {
-        // No options stored, default to true
-        keysToDelete.push(key)
-      }
-    })
-
-    await this.#deleteEntries(keysToDelete)
-  }
-
   async flush(): Promise<void> {
     try {
       // Use SCAN to find ALL keys with our prefix and delete them
-      // This includes main cache keys, tag keys (tag:*), and tags keys (tags:*)
+      // This includes entries, tag version keys and the entry registry
       const pattern = `${this.keyNamePrefix}*`
       let cursor = "0"
 
