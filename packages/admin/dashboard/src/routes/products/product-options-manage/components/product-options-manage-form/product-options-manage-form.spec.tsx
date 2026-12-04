@@ -33,7 +33,17 @@ vi.mock("@medusajs/ui", () => {
     Hint: Passthrough,
     Label: Passthrough,
     Text: Passthrough,
-    Tooltip: Passthrough,
+    Tooltip: ({
+      children,
+      content,
+    }: {
+      children: React.ReactNode
+      content: string
+    }) => (
+      <span data-testid="tooltip" title={content}>
+        {children}
+      </span>
+    ),
     toast: {
       success: vi.fn(),
       error: vi.fn(),
@@ -100,7 +110,9 @@ vi.mock("../../../../../components/common/sortable-list", () => {
 })
 
 vi.mock("../../../../../components/inputs/combobox", () => ({
-  Combobox: () => null,
+  Combobox: ({ value }: { value?: string[] }) => (
+    <div data-testid="combobox">{(value ?? []).join(",")}</div>
+  ),
 }))
 
 vi.mock("../../../../../components/modals", () => ({
@@ -176,9 +188,10 @@ const product = {
       id: "opt_color",
       title: "Color",
       is_exclusive: false,
+      // Selected in an order that isn't the option's
       values: [
-        { id: "optval_green", value: "green" },
-        { id: "optval_blue", value: "blue" },
+        { id: "optval_green", value: "green", rank: 1 },
+        { id: "optval_blue", value: "blue", rank: 0 },
       ],
     },
   ],
@@ -246,5 +259,23 @@ describe("ProductOptionsManageForm", () => {
       update: [],
       ranks: undefined,
     })
+  })
+
+  it("should show the values of a global option in the option's order", () => {
+    render(<ProductOptionsManageForm product={product} />)
+
+    // The first combobox picks the options, then one per option
+    expect(screen.getAllByTestId("combobox").at(-1)?.textContent).toBe(
+      "optval_blue,optval_green"
+    )
+  })
+
+  it("should explain whether an option is exclusive or global", () => {
+    render(<ProductOptionsManageForm product={product} />)
+
+    expect(screen.getAllByTestId("tooltip").map((t) => t.title)).toEqual([
+      "productOptions.manage.exclusiveOption",
+      "productOptions.manage.globalOption",
+    ])
   })
 })

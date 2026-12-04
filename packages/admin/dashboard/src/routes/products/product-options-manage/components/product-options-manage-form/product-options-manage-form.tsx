@@ -652,7 +652,19 @@ export const ProductOptionsManageForm = ({
                         )
                       ).values(),
                     ]
-                    const mergedValues = selectedValues.map(
+                    // The values of a global option are shown in the
+                    // option's order, rather than in the order they were picked
+                    const rankIndex = new Map(
+                      valueOptions.map((value, index) => [value.value, index])
+                    )
+                    const orderedValues = isExclusive
+                      ? selectedValues
+                      : [...selectedValues].sort(
+                          (a, b) =>
+                            (rankIndex.get(a.id ?? "") ?? Number.MAX_VALUE) -
+                            (rankIndex.get(b.id ?? "") ?? Number.MAX_VALUE)
+                        )
+                    const mergedValues = orderedValues.map(
                       (value) => value.id ?? value.value
                     )
 
@@ -667,15 +679,15 @@ export const ProductOptionsManageForm = ({
                               weight="plus"
                             >
                               {optionDetails?.title ?? option.title}
-                              {isExclusive && (
-                                <Tooltip
-                                  content={t(
-                                    "productOptions.manage.exclusiveOption"
-                                  )}
-                                >
-                                  <InformationCircle className="text-ui-fg-subtle pt-px" />
-                                </Tooltip>
-                              )}
+                              <Tooltip
+                                content={t(
+                                  isExclusive
+                                    ? "productOptions.manage.exclusiveOption"
+                                    : "productOptions.manage.globalOption"
+                                )}
+                              >
+                                <InformationCircle className="text-ui-fg-subtle pt-px" />
+                              </Tooltip>
                             </Label>
                             <Combobox
                               value={mergedValues}
