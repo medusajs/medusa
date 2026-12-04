@@ -15,12 +15,30 @@ medusaIntegrationTestRunner({
     let baseCollection1
     let baseCollection2
     let storeHeaders
+    let retailChannel
+    let wholesaleChannel
 
     beforeAll(async () => {
       const container = getContainer()
       const publishableKey = await generatePublishableKey(container)
       storeHeaders = generateStoreHeaders({ publishableKey })
       await createAdminUser(dbConnection, adminHeaders, container)
+
+      retailChannel = (
+        await api.post("/admin/sales-channels", { name: "retail" }, adminHeaders)
+      ).data.sales_channel
+      wholesaleChannel = (
+        await api.post(
+          "/admin/sales-channels",
+          { name: "wholesale" },
+          adminHeaders
+        )
+      ).data.sales_channel
+      await api.post(
+        `/admin/api-keys/${publishableKey.id}/sales-channels`,
+        { add: [retailChannel.id] },
+        adminHeaders
+      )
 
       baseCollection = (
         await api.post(
@@ -122,13 +140,14 @@ medusaIntegrationTestRunner({
 
     describe("published products", () => {
       const seed = async (collectionId) => {
-        const create = async (title, status) =>
+        const create = async (title, status, channelId = retailChannel.id) =>
           (
             await api.post(
               "/admin/products",
               {
                 title,
                 status,
+                sales_channels: [{ id: channelId }],
                 options: [{ title: "size", values: ["one"] }],
                 variants: [
                   {
@@ -144,10 +163,15 @@ medusaIntegrationTestRunner({
 
         const draft = await create("draft product", "draft")
         const published = await create("published product", "published")
+        const otherChannel = await create(
+          "wholesale product",
+          "published",
+          wholesaleChannel.id
+        )
 
         await api.post(
           `/admin/collections/${collectionId}/products`,
-          { add: [draft.id, published.id] },
+          { add: [draft.id, published.id, otherChannel.id] },
           adminHeaders
         )
       }
@@ -181,6 +205,20 @@ medusaIntegrationTestRunner({
           (c) => c.id === baseCollection.id
         )
         expect(titlesOf(collection)).toEqual(["published product"])
+      })
+
+      it("does not expand products outside the publishable key's sales channels", async () => {
+        await seed(baseCollection.id)
+
+        const response = await api.get(
+          `/store/collections/${baseCollection.id}?fields=*products`,
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        expect(titlesOf(response.data.collection)).toEqual([
+          "published product",
+        ])
       })
     })
   },
