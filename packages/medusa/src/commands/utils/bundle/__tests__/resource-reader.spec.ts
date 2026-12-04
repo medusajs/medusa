@@ -330,6 +330,44 @@ console.log(exports.GET.name, module.exports.POST);`)
     expect(result.unreadable).toEqual({})
     expect(result.routes[route].methods.sort()).toEqual(["GET", "POST"])
   })
+
+  it("can't read AUTHENTICATE when a local variable is reassigned", () => {
+    const { file, read } = project()
+    const route = file(
+      "api/a/route.js",
+      tsc(`let AUTHENTICATE = false;
+if (process.env.NODE_ENV === "production") {
+  AUTHENTICATE = true;
+}
+exports.AUTHENTICATE = AUTHENTICATE;
+exports.GET = async () => {};`)
+    )
+
+    const result = read()
+
+    expect(result.routes[route]).toBeUndefined()
+    expect(result.unreadable[route]).toContain("AUTHENTICATE")
+  })
+
+  it("can't read a getter with control flow before its return", () => {
+    const { file, read } = project()
+    const route = file(
+      "api/a/route.js",
+      tsc(`Object.defineProperty(exports, "AUTHENTICATE", {
+  enumerable: true,
+  get: function () {
+    if (process.env.NODE_ENV === "production") return true;
+    return false;
+  },
+});
+exports.GET = async () => {};`)
+    )
+
+    const result = read()
+
+    expect(result.routes[route]).toBeUndefined()
+    expect(result.unreadable[route]).toContain("AUTHENTICATE")
+  })
 })
 
 describe("readResources: workflows", () => {
@@ -815,5 +853,21 @@ const config = { event: "swc.event" };
       config: { event: "swc.event" },
       handlerName: "handler",
     })
+  })
+
+  it("can't read a subscriber config whose object is mutated", () => {
+    const { file, read } = project()
+    const subscriber = file(
+      "subscribers/a.js",
+      tsc(`const config = { event: "a" };
+config.event = "b";
+exports.config = config;
+exports.default = async function handler() {};`)
+    )
+
+    const result = read()
+
+    expect(result.subscribers[subscriber]).toBeUndefined()
+    expect(result.unreadable[subscriber]).toContain("config")
   })
 })
