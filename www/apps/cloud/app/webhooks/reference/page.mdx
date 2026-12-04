@@ -262,10 +262,10 @@ For example:
       .digest("hex")
 
     if (
-      expected.length !== signature.length ||
+      !/^[0-9a-f]{64}$/.test(signature) ||
       !crypto.timingSafeEqual(
-        Buffer.from(expected),
-        Buffer.from(signature)
+        Buffer.from(expected, "hex"),
+        Buffer.from(signature, "hex")
       )
     ) {
       return res.sendStatus(401)
@@ -326,13 +326,13 @@ For example:
       .update(`${timestamp}.${rawBody}`, "utf8")
       .digest("hex")
 
-    if (expected.length !== signature.length) {
+    if (!/^[0-9a-f]{64}$/.test(signature)) {
       return false
     }
 
     return crypto.timingSafeEqual(
-      Buffer.from(expected),
-      Buffer.from(signature)
+      Buffer.from(expected, "hex"),
+      Buffer.from(signature, "hex")
     )
   }
   ```
