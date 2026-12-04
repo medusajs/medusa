@@ -83,6 +83,8 @@ class FakeRedisClient {
 
   public readonly defineCommand = jest.fn()
 
+  public readonly disconnect = jest.fn()
+
   // Mirrors PRUNE_EXPIRED_TAG_MEMBERS_SCRIPT
   public readonly pruneExpiredTagMembers = jest.fn(
     async (_numKeys: number, tagKey: string, ...keyNames: string[]) => {
@@ -315,5 +317,16 @@ describe("RedisCachingProvider clear", () => {
     expect(sremIdx).toBeGreaterThanOrEqual(0)
     expect(reverseUnlinkIdx).toBeGreaterThan(sremIdx)
     expect(entryUnlinkIdx).toBeGreaterThan(reverseUnlinkIdx)
+  })
+})
+
+describe("RedisCachingProvider shutdown", () => {
+  it("disconnects the Redis client", async () => {
+    const redisClient = new FakeRedisClient()
+    const provider = createProvider(redisClient)
+
+    await provider.shutdown()
+
+    expect(redisClient.disconnect).toHaveBeenCalledTimes(1)
   })
 })
