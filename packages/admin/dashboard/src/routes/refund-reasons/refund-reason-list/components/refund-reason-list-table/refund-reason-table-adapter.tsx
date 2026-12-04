@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { RefundReasonListTableActions } from "./refund-reason-list-table-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 export function createRefundReasonTableAdapter({
   t,
@@ -30,14 +31,7 @@ export function createRefundReasonTableAdapter({
         useRefundReasons(
           { fields, ...params },
           {
-            placeholderData: (previousData, previousQuery: any) => {
-              const prevFields =
-                previousQuery?.[previousQuery?.length - 1]?.query?.fields
-              if (prevFields && prevFields !== fields) {
-                return undefined
-              }
-              return previousData
-            },
+            placeholderData: keepPreviousDataForFields(fields),
           }
         )
       return { data: refund_reasons, count, isLoading, isError, error }
