@@ -1,5 +1,14 @@
 # @medusajs/workflow-engine-redis
 
+## 2.24.0
+
+### Patch Changes
+
+- [#17855](https://github.com/medusajs/medusa/pull/17855) [`ce0c4a9`](https://github.com/medusajs/medusa/commit/ce0c4a999ee5654658d4f19ae2afbaa2dfbe149a) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(workflow-engine-redis): skip overlapping scheduled runs when concurrency is forbid
+
+- Updated dependencies [[`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40)]:
+  - @medusajs/framework@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

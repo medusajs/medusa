@@ -1,5 +1,14 @@
 # @medusajs/caching-redis
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18084](https://github.com/medusajs/medusa/pull/18084) [`9740f13`](https://github.com/medusajs/medusa/commit/9740f13866cbb663ea3063c8997917ea6a1fae3c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(caching-redis,modules-sdk): close Redis clients when the app shuts down
+
+- Updated dependencies [[`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40)]:
+  - @medusajs/framework@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

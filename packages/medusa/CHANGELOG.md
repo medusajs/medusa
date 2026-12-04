@@ -1,5 +1,77 @@
 # Change Log
 
+## 2.24.0
+
+### Minor Changes
+
+- [#18030](https://github.com/medusajs/medusa/pull/18030) [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b) Thanks [@peterlgh7](https://github.com/peterlgh7)! - fix(medusa,auth,types,js-sdk,dashboard): harden MFA against old tokens, attempt-limit resets and code reuse. Token refresh and session creation read the MFA state from the database, an MFA challenge only accepts the token of the login that created it and rejects one issued before a password update before checking its code, failed code checks are counted per auth identity, a TOTP code is accepted only once, and replacing recovery codes requires a current MFA code (the first set is returned when a factor is enabled)
+
+### Patch Changes
+
+- [#18009](https://github.com/medusajs/medusa/pull/18009) [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(telemetry,framework,medusa,create-medusa-app): fix install crash as root, hang without DATABASE_URL, and wrong db:setup default database name
+
+- Updated dependencies [[`8f182e9`](https://github.com/medusajs/medusa/commit/8f182e9af10a78ab1ed2ec9b3694ab51c981da9d), [`9740f13`](https://github.com/medusajs/medusa/commit/9740f13866cbb663ea3063c8997917ea6a1fae3c), [`4b745ab`](https://github.com/medusajs/medusa/commit/4b745ab6e5a7f122cbbf615a02b55783bbf1436f), [`504f16e`](https://github.com/medusajs/medusa/commit/504f16e3259b845e9169c6a47822e40b18f70b93), [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b), [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40), [`ccb098b`](https://github.com/medusajs/medusa/commit/ccb098bb6606fb46cf9f0c5ac46797f52ffca1ed), [`ce0c4a9`](https://github.com/medusajs/medusa/commit/ce0c4a999ee5654658d4f19ae2afbaa2dfbe149a), [`05d3fd9`](https://github.com/medusajs/medusa/commit/05d3fd902d14ce08f0aeef3acdf819df1d3471da)]:
+  - @medusajs/core-flows@2.24.0
+  - @medusajs/caching-redis@2.24.0
+  - @medusajs/file-local@2.24.0
+  - @medusajs/locking@2.24.0
+  - @medusajs/telemetry@2.24.0
+  - @medusajs/framework@2.24.0
+  - @medusajs/auth@2.24.0
+  - @medusajs/workflow-engine-redis@2.24.0
+  - @medusajs/search-postgres@2.24.0
+  - @medusajs/bundler@2.24.0
+  - @medusajs/analytics@2.24.0
+  - @medusajs/api-key@2.24.0
+  - @medusajs/audit@2.24.0
+  - @medusajs/cache-inmemory@2.24.0
+  - @medusajs/cache-redis@2.24.0
+  - @medusajs/caching@2.24.0
+  - @medusajs/cart@2.24.0
+  - @medusajs/currency@2.24.0
+  - @medusajs/customer@2.24.0
+  - @medusajs/event-bus-local@2.24.0
+  - @medusajs/event-bus-redis@2.24.0
+  - @medusajs/file@2.24.0
+  - @medusajs/fulfillment@2.24.0
+  - @medusajs/index@2.24.0
+  - @medusajs/inventory@2.24.0
+  - @medusajs/link-modules@2.24.0
+  - @medusajs/notification@2.24.0
+  - @medusajs/order@2.24.0
+  - @medusajs/payment@2.24.0
+  - @medusajs/pricing@2.24.0
+  - @medusajs/product@2.24.0
+  - @medusajs/promotion@2.24.0
+  - @medusajs/analytics-local@2.24.0
+  - @medusajs/analytics-posthog@2.24.0
+  - @medusajs/auth-emailpass@2.24.0
+  - @medusajs/auth-github@2.24.0
+  - @medusajs/auth-google@2.24.0
+  - @medusajs/auth-oidc@2.24.0
+  - @medusajs/file-s3@2.24.0
+  - @medusajs/fulfillment-manual@2.24.0
+  - @medusajs/locking-postgres@2.24.0
+  - @medusajs/locking-redis@2.24.0
+  - @medusajs/notification-local@2.24.0
+  - @medusajs/notification-sendgrid@2.24.0
+  - @medusajs/payment-adyen@2.24.0
+  - @medusajs/payment-stripe@2.24.0
+  - @medusajs/rbac@2.24.0
+  - @medusajs/region@2.24.0
+  - @medusajs/sales-channel@2.24.0
+  - @medusajs/search@2.24.0
+  - @medusajs/settings@2.24.0
+  - @medusajs/stock-location@2.24.0
+  - @medusajs/store@2.24.0
+  - @medusajs/tax@2.24.0
+  - @medusajs/translation@2.24.0
+  - @medusajs/user@2.24.0
+  - @medusajs/workflow-engine-inmemory@2.24.0
+  - @medusajs/cloud@2.24.0
+  - @medusajs/draft-order@2.24.0
+  - @medusajs/admin-bundler@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

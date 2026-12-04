@@ -1,5 +1,15 @@
 # @medusajs/query
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18089](https://github.com/medusajs/medusa/pull/18089) [`e49faa8`](https://github.com/medusajs/medusa/commit/e49faa87aedd1cfd60ea387bad1d0d13d3061c30) Thanks [@medusa-agents](https://github.com/apps/medusa-agents)! - fix(query): don't return null entries for missing linked entities in list field aliases
+
+- Updated dependencies []:
+  - @medusajs/utils@2.24.0
+  - @medusajs/deps@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes
