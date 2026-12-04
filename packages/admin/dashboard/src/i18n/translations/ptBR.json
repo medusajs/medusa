@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Expandir {{title}}",
     "numberOfKeys_one": "{{count}} chave",
     "numberOfKeys_other": "{{count}} chaves",
     "drawer": {
@@ -283,6 +284,7 @@
         "title": "Navegação",
         "description": "Menu de navegação para o painel."
       },
+      "toggleSidebar": "Alternar barra lateral",
       "common": {
         "extensions": "Extensões"
       },
@@ -4011,7 +4013,8 @@
     },
     "noPermissions": {
       "title": "Nenhuma permissão ainda",
-      "description": "Você não tem nenhuma permissão atribuída ainda. Entre em contato com seu administrador para solicitar acesso às áreas necessárias."
+      "description": "Você não tem nenhuma permissão atribuída ainda. Entre em contato com seu administrador para solicitar acesso às áreas necessárias.",
+      "noRoleDescription": "Você ainda não tem uma função atribuída. Peça a um administrador para atribuir uma função a você."
     },
     "requiredPermissions": {
       "title": "Permissões necessárias",

@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Espandi {{title}}",
     "numberOfKeys_one": "{{count}} chiave",
     "numberOfKeys_other": "{{count}} chiavi",
     "drawer": {
@@ -283,6 +284,7 @@
         "title": "Navigazione",
         "description": "Menu di navigazione per la dashboard."
       },
+      "toggleSidebar": "Mostra/nascondi barra laterale",
       "common": {
         "extensions": "Estensioni"
       },
@@ -4018,7 +4020,8 @@
     },
     "noPermissions": {
       "title": "Nessun permesso",
-      "description": "Non hai ancora nessun permesso assegnato. Contatta il tuo amministratore per richiedere l'accesso alle aree di cui hai bisogno."
+      "description": "Non hai ancora nessun permesso assegnato. Contatta il tuo amministratore per richiedere l'accesso alle aree di cui hai bisogno.",
+      "noRoleDescription": "Non hai ancora un ruolo assegnato. Chiedi a un amministratore di assegnarti un ruolo."
     },
     "requiredPermissions": {
       "title": "Permessi richiesti",
