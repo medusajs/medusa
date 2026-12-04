@@ -1,7 +1,7 @@
 import { mkdtemp, rm, writeFile } from "fs/promises"
 import { tmpdir } from "os"
 import { join } from "path"
-import { canGetOidcToken, clearOidcTokens, getOidcToken } from "../index"
+import { clearOidcTokens, getOidcToken } from "../index"
 
 const TOKEN_ENDPOINT = "https://cloud.example.com/oidc/org_1/token"
 const AUDIENCE = "https://search.example.com"
@@ -117,14 +117,9 @@ describe("getOidcToken", () => {
   it("throws without the settings Medusa Cloud gives an environment", async () => {
     delete process.env.MEDUSA_CLOUD_ENVIRONMENT_ID
 
-    expect(canGetOidcToken()).toBe(false)
     await expect(getOidcToken({ audience: AUDIENCE })).rejects.toThrow(
       "MEDUSA_CLOUD_ENVIRONMENT_ID"
     )
     expect(fetchMock).not.toHaveBeenCalled()
-  })
-
-  it("can get a token with the settings Medusa Cloud gives an environment", () => {
-    expect(canGetOidcToken()).toBe(true)
   })
 })

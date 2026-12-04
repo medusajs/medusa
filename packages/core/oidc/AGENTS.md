@@ -5,17 +5,14 @@ Gets Medusa OIDC tokens for code running in Medusa Cloud. A token names the envi
 ## Using this package
 
 ```ts
-import { canGetOidcToken, getOidcToken } from "@medusajs/oidc"
+import { getOidcToken } from "@medusajs/oidc"
 
-if (canGetOidcToken()) {
-  const token = await getOidcToken({ audience: "https://search.example.com" })
-  // send it as `Authorization: Bearer ${token}`
-}
+const token = await getOidcToken({ audience: "https://search.example.com" })
+// send it as `Authorization: Bearer ${token}`
 ```
 
-- `canGetOidcToken()` is `true` when Medusa Cloud set `MEDUSA_CLOUD_OIDC_TOKEN_ENDPOINT`, `MEDUSA_CLOUD_IDENTITY_TOKEN_FILE` and `MEDUSA_CLOUD_ENVIRONMENT_ID`. Elsewhere, keep using the configured key.
-- `getOidcToken({ audience })` exchanges the identity token in the file for a Medusa OIDC token (RFC 8693 token exchange) and keeps it per audience until a minute before it expires. Call it before each request instead of storing the token. Calls for the same audience share one exchange.
-- A refused exchange throws an `Error` with Medusa Cloud's `error_description`.
+- `getOidcToken({ audience })` exchanges the environment's identity token for a Medusa OIDC token (RFC 8693 token exchange) and keeps it per audience until a minute before it expires. Call it before each request instead of storing the token. Calls for the same audience share one exchange.
+- It reads `MEDUSA_CLOUD_OIDC_TOKEN_ENDPOINT`, `MEDUSA_CLOUD_IDENTITY_TOKEN_FILE` and `MEDUSA_CLOUD_ENVIRONMENT_ID`, which Medusa Cloud sets, and throws without them. A refused exchange throws an `Error` with Medusa Cloud's `error_description`.
 
 ## Development
 

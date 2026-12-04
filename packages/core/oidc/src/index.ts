@@ -1,1 +1,1 @@
-export { canGetOidcToken, clearOidcTokens, getOidcToken } from "./get-oidc-token"
+export { clearOidcTokens, getOidcToken } from "./get-oidc-token"

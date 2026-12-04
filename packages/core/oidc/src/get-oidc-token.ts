@@ -16,15 +16,6 @@ const settings = () => ({
 })
 
 /**
- * Whether this environment can get Medusa OIDC tokens: Medusa Cloud gave it an
- * identity token file, the token endpoint and its environment's ID.
- */
-export function canGetOidcToken(): boolean {
-  const { tokenEndpoint, identityTokenFile, environmentId } = settings()
-  return !!tokenEndpoint && !!identityTokenFile && !!environmentId
-}
-
-/**
  * A Medusa OIDC token naming this environment, for the one `audience` that
  * will check it. Exchanges the environment's identity token at Medusa Cloud's
  * token endpoint and reuses the token until shortly before it expires.

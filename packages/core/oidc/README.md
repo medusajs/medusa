@@ -34,7 +34,7 @@
   </a>
 </p>
 
-Medusa OIDC tokens for code running in Medusa Cloud, such as Medusa's own Cloud providers. Without a Medusa Cloud environment there is nothing to exchange, and `canGetOidcToken` is `false`.
+Medusa OIDC tokens for code running in Medusa Cloud, such as Medusa's own Cloud providers. Outside Medusa Cloud there is nothing to exchange, and `getOidcToken` throws.
 
 ## At a glance
 
@@ -51,14 +51,12 @@ Gets Medusa OIDC tokens for code running in Medusa Cloud. A token names the envi
 ## Usage
 
 ```ts
-import { canGetOidcToken, getOidcToken } from "@medusajs/oidc"
+import { getOidcToken } from "@medusajs/oidc"
 
-if (canGetOidcToken()) {
-  const token = await getOidcToken({ audience: "https://search.example.com" })
-  await fetch("https://search.example.com/...", {
-    headers: { Authorization: `Bearer ${token}` },
-  })
-}
+const token = await getOidcToken({ audience: "https://search.example.com" })
+await fetch("https://search.example.com/...", {
+  headers: { Authorization: `Bearer ${token}` },
+})
 ```
 
 `getOidcToken` reuses a token until shortly before it expires, so call it before every request rather than keeping the token.
