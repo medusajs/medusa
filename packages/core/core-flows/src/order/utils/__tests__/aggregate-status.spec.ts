@@ -179,6 +179,51 @@ describe("Aggregate Order Status", () => {
     ).toEqual("canceled")
   })
 
+  it("should not count a canceled 0-amount payment collection as captured", () => {
+    expect(
+      getLastPaymentStatus({
+        currency_code: "eur",
+        payment_collections: [
+          {
+            status: "not_paid",
+            amount: 0,
+            captured_amount: null,
+            refunded_amount: null,
+          },
+        ],
+      } as any)
+    ).toEqual("captured")
+
+    expect(
+      getLastPaymentStatus({
+        currency_code: "eur",
+        payment_collections: [
+          {
+            status: "canceled",
+            amount: 0,
+            captured_amount: null,
+            refunded_amount: null,
+          },
+        ],
+      } as any)
+    ).toEqual("canceled")
+
+    expect(
+      getLastPaymentStatus({
+        currency_code: "eur",
+        payment_collections: [
+          { status: "completed", captured_amount: 10, amount: 10 },
+          {
+            status: "canceled",
+            amount: 0,
+            captured_amount: null,
+            refunded_amount: null,
+          },
+        ],
+      } as any)
+    ).toEqual("captured")
+  })
+
   it("should return aggregated fulfillment status", () => {
     expect(
       getLastFulfillmentStatus({
