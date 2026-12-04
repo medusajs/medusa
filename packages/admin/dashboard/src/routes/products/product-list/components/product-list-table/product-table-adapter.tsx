@@ -6,6 +6,7 @@ import {
 } from "../../../../../lib/table/table-adapters"
 import { useMemo } from "react"
 import { ProductActions } from "./product-list-table-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 // eslint-disable-next-line max-len
 export function createProductTableAdapter(): TableAdapter<HttpTypes.AdminProduct> {
@@ -21,17 +22,7 @@ export function createProductTableAdapter(): TableAdapter<HttpTypes.AdminProduct
           is_giftcard: false, // Exclude gift cards from product list
         },
         {
-          placeholderData: (previousData, previousQuery: any) => {
-            // Only keep placeholder data if the fields haven't changed
-            const prevFields =
-              previousQuery?.[previousQuery?.length - 1]?.query?.fields
-            if (prevFields && prevFields !== fields) {
-              // Fields changed, don't use placeholder data
-              return undefined
-            }
-            // Fields are the same, keep previous data for smooth transitions
-            return previousData
-          },
+          placeholderData: keepPreviousDataForFields(fields),
         }
       )
       return { data: products, count, isLoading, isError, error }

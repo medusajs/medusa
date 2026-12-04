@@ -9,6 +9,7 @@ import {
   TableAdapter,
 } from "../../../../lib/table/table-adapters"
 import { SalesChannelListTableActions } from "./sales-channel-list-table-actions"
+import { keepPreviousDataForFields } from "../../../../lib/keep-previous-data-for-fields"
 // Registers the `sales_channel_status` renderer.
 import "./sales-channel-table-renderers"
 
@@ -38,14 +39,7 @@ export function createSalesChannelTableAdapter({
         useSalesChannels(
           { fields, ...params },
           {
-            placeholderData: (previousData: any, previousQuery: any) => {
-              const prevFields =
-                previousQuery?.[previousQuery?.length - 1]?.query?.fields
-              if (prevFields && prevFields !== fields) {
-                return undefined
-              }
-              return previousData
-            },
+            placeholderData: keepPreviousDataForFields(fields),
           }
         )
 
