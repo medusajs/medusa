@@ -398,11 +398,31 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
   }
 
   async deletePayment(input: DeletePaymentInput): Promise<DeletePaymentOutput> {
-    // A succeeded PaymentIntent can't be canceled, but its session can still be deleted.
-    return await this.cancelPaymentIntent(input, [
+    const result = await this.cancelPaymentIntent(input, [
       ErrorIntentStatus.CANCELED,
       ErrorIntentStatus.SUCCEEDED,
     ])
+    if (result.data?.status !== ErrorIntentStatus.SUCCEEDED) {
+      return result
+    }
+
+    // A succeeded PaymentIntent can't be canceled. Its session may only be deleted once the
+    // money was refunded (e.g. the refund-and-recreate compensation). Otherwise the succeeded
+    // webhook may still be in flight, and the session is the only link to the payment.
+    const id = input.data?.id as string
+    const intent = await this.stripe_.paymentIntents.retrieve(id, {
+      expand: ["latest_charge"],
+    })
+    if ((intent.latest_charge as Stripe.Charge | null)?.refunded) {
+      return { data: intent as unknown as Record<string, unknown> }
+    }
+
+    throw this.buildError(
+      "An error occurred in deletePayment",
+      new Error(
+        `PaymentIntent ${id} succeeded and wasn't refunded, so its payment session can't be deleted`
+      )
+    )
   }
 
   async refundPayment({
