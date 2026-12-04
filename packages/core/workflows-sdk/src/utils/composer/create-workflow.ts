@@ -11,9 +11,11 @@ import {
 import {
   getCallerFilePath,
   isString,
+  MedusaError,
   Modules,
   OrchestrationUtils,
   registerDevServerResource,
+  setWorkflowBeingDefined,
 } from "@medusajs/utils"
 import { ulid } from "ulid"
 import { exportWorkflow, WorkflowResult } from "../../helper"
@@ -115,6 +117,7 @@ export function createWorkflow<TData, TResult, THooks extends any[]>(
 ): ReturnWorkflow<TData, TResult, THooks> {
   const fileSourcePath = getCallerFilePath() as string
   const name = isString(nameOrConfig) ? nameOrConfig : nameOrConfig.name
+  setWorkflowBeingDefined(name, true)
   const options = isString(nameOrConfig) ? {} : nameOrConfig
 
   registerDevServerResource({
@@ -156,7 +159,15 @@ export function createWorkflow<TData, TResult, THooks extends any[]>(
     },
   }
 
+  // A workflow can be created while another one is being composed, so keep
+  // the outer composer's context and "when" condition and restore them
+  // afterwards instead of clearing them.
+  const parentContext =
+    global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext]
+  const parentCondition =
+    global[OrchestrationUtils.SymbolMedusaWorkflowComposerCondition]
   global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext] = context
+  delete global[OrchestrationUtils.SymbolMedusaWorkflowComposerCondition]
 
   const inputPlaceHolder = proxify<WorkflowData>({
     __type: OrchestrationUtils.SymbolInputReference,
@@ -169,7 +180,16 @@ export function createWorkflow<TData, TResult, THooks extends any[]>(
 
   const returnedStep = composer.apply(context, [inputPlaceHolder])
 
-  delete global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext]
+  if (parentContext) {
+    global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext] =
+      parentContext
+  } else {
+    delete global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext]
+  }
+  if (parentCondition) {
+    global[OrchestrationUtils.SymbolMedusaWorkflowComposerCondition] =
+      parentCondition
+  }
 
   if (newWorkflow) {
     WorkflowManager.update(name, context.flow, handlers, options)
@@ -201,6 +221,7 @@ export function createWorkflow<TData, TResult, THooks extends any[]>(
 
   mainFlow.getName = () => name
   mainFlow.run = mainFlow().run
+  setWorkflowBeingDefined(name, false)
   mainFlow.runAsStep = ({
     input,
   }: {
@@ -274,11 +295,30 @@ export function createWorkflow<TData, TResult, THooks extends any[]>(
         }
 
         if (workflowEngine && isAsync) {
-          await workflowEngine.cancel(name, {
-            transactionId: executionContext.transactionId,
-            context: executionContext,
-          })
+          try {
+            await workflowEngine.cancel(name, {
+              transactionId: executionContext.transactionId,
+              context: executionContext,
+            })
+          } catch (error) {
+            const isNotFound =
+              MedusaError.isMedusaError(error) &&
+              error.type === MedusaError.Types.NOT_FOUND
+
+            // A failed sub workflow already reverted itself and isn't stored. With compensateAsync,
+            // the parent would wait forever for that missing sub workflow to report back.
+            if (
+              !isNotFound ||
+              stepContext[" stepDefinition"]?.compensateAsync
+            ) {
+              throw error
+            }
+          }
         } else {
+          if (!transaction) {
+            return
+          }
+
           await workflow(container).cancel({
             transaction: ((transaction as WorkflowResult<any>) ?? {})
               ?.transaction,

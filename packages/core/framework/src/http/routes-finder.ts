@@ -1,5 +1,5 @@
 import type { MiddlewareVerb, RouteVerb } from "./types"
-import { isString } from "@medusajs/utils"
+import { toExpressPath } from "./utils/to-express-path"
 
 type PathToRegexp = typeof import("path-to-regexp", {
   with: { "resolution-mode": "import" },
@@ -21,13 +21,15 @@ function loadPathToRegexp(): PathToRegexp {
   return pathToRegexpModule
 }
 
+const MAX_CACHED_MATCHES = 1000
+
 export class RoutesFinder<
   T extends
     | { matcher: string | RegExp; methods: MiddlewareVerb | MiddlewareVerb[] }
     | { matcher: string | RegExp; method: RouteVerb },
 > {
   /**
-   * Cache of existing matches to avoid regex tests on every
+   * LRU cache of existing matches to avoid regex tests on every
    * single HTTP request
    */
   #existingMatches: Map<
@@ -67,17 +69,10 @@ export class RoutesFinder<
       return
     }
 
-    // Doing a replacement for backwards compatibility with the old path-to-regexp with express 4
-    let normalizedPath = route.matcher
-    if (isString(route.matcher)) {
-      // Replace /* with {*splat} (wildcard matches zero or more path segments)
-      normalizedPath = normalizedPath.replace(/\/\*/g, "{*splat}")
-      // Replace /path* (no slash before asterisk) with /path{*splat}
-      normalizedPath = normalizedPath.replace(/(\w)\*/g, "$1{*splat}")
-    }
     this.#routes.push({
       ...route,
-      matchRegex: loadPathToRegexp().pathToRegexp(normalizedPath).regexp,
+      matchRegex: loadPathToRegexp().pathToRegexp(toExpressPath(route.matcher))
+        .regexp,
     })
   }
 
@@ -86,8 +81,11 @@ export class RoutesFinder<
    */
   find(url: string, method: MiddlewareVerb) {
     const key = `${method}:${url}`
-    if (this.#existingMatches.has(key)) {
-      return this.#existingMatches.get(key)
+    const cached = this.#existingMatches.get(key)
+    if (cached !== undefined) {
+      this.#existingMatches.delete(key)
+      this.#existingMatches.set(key, cached)
+      return cached
     }
 
     const result =
@@ -98,6 +96,9 @@ export class RoutesFinder<
         return route.method === method && route.matchRegex.test(url)
       }) ?? null
 
+    if (this.#existingMatches.size >= MAX_CACHED_MATCHES) {
+      this.#existingMatches.delete(this.#existingMatches.keys().next().value!)
+    }
     this.#existingMatches.set(key, result)
     return result
   }

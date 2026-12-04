@@ -182,7 +182,8 @@ export const Breadcrumbs = () => {
   )
 }
 
-const ToggleSidebar = () => {
+export const ToggleSidebar = () => {
+  const { t } = useTranslation()
   const { toggle } = useSidebar()
 
   return (
@@ -192,6 +193,7 @@ const ToggleSidebar = () => {
         variant="transparent"
         onClick={() => toggle("desktop")}
         size="small"
+        aria-label={t("app.nav.toggleSidebar")}
       >
         <SidebarLeft className="text-ui-fg-muted rtl:rotate-180" />
       </IconButton>
@@ -200,6 +202,7 @@ const ToggleSidebar = () => {
         variant="transparent"
         onClick={() => toggle("mobile")}
         size="small"
+        aria-label={t("app.nav.toggleSidebar")}
       >
         <SidebarLeft className="text-ui-fg-muted rtl:rotate-180" />
       </IconButton>
@@ -267,7 +270,7 @@ const MobileSidebarContainer = ({ children }: PropsWithChildren) => {
         />
         <RadixDialog.Content
           className={clx(
-            "fixed inset-y-2 start-2 flex w-full max-w-[304px] flex-col overflow-hidden rounded-lg border-r bg-ui-bg-subtle shadow-elevation-modal",
+            "fixed inset-y-2 inset-s-2 flex w-full max-w-[304px] flex-col overflow-hidden rounded-lg border-r bg-ui-bg-subtle shadow-elevation-modal",
             "data-[state=closed]:slide-out-to-start-1/2 data-[state=open]:slide-in-from-start-1/2 duration-200 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0"
           )}
         >

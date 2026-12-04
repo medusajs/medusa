@@ -2,7 +2,7 @@
 export const sidebar = [
   {
     sidebar_id: "user-guide",
-    title: "User Guide",
+    title: "Merchant Guide",
     items: [
       {
         type: "link",
@@ -337,6 +337,11 @@ export const sidebar = [
             type: "link",
             title: "Policies",
             path: "/settings/policies",
+          },
+          {
+            type: "link",
+            title: "Audit Logs",
+            path: "/settings/audit-logs",
           },
           {
             type: "link",

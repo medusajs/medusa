@@ -1,5 +1,38 @@
 # Change Log
 
+## 2.23.2
+
+### Patch Changes
+
+- Updated dependencies [[`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e), [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07), [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07), [`fae4a8c`](https://github.com/medusajs/medusa/commit/fae4a8c99414c6ae07902451d8c746040df0b030), [`9383640`](https://github.com/medusajs/medusa/commit/9383640d39a2e2e6be121913d2b33ba31a5265c1), [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317), [`6791517`](https://github.com/medusajs/medusa/commit/6791517b41d3c8e1d39c6abd7763482a03f3a48d), [`ce261a9`](https://github.com/medusajs/medusa/commit/ce261a92153ffae8b2ecb12e62b519b1dc3761c7), [`a5c7165`](https://github.com/medusajs/medusa/commit/a5c7165c11e060a06034c92d40c556c4e92eecc8), [`0b525be`](https://github.com/medusajs/medusa/commit/0b525bed4665d255fbea4928f8d8f2bc4e411ddf), [`1646894`](https://github.com/medusajs/medusa/commit/164689460f63161a9ceedc11399f6e90b88dd41b), [`e5f9062`](https://github.com/medusajs/medusa/commit/e5f9062e297e8d9945c5c9649f37e54f309a0319), [`c95c17b`](https://github.com/medusajs/medusa/commit/c95c17b538b3a3fd2b5079792f2df6f8a999dafb), [`d27125a`](https://github.com/medusajs/medusa/commit/d27125a05542293f7344dff749adcbdfccbad712), [`782d82d`](https://github.com/medusajs/medusa/commit/782d82d322e49cfe3626ab614511e2ca8ab575e6), [`2055da4`](https://github.com/medusajs/medusa/commit/2055da4a7b373df1433a35abbf863a9defec2d0c), [`a8d77d5`](https://github.com/medusajs/medusa/commit/a8d77d59ddb11c55d94885efce4893d34a1de446)]:
+  - @medusajs/framework@2.23.2
+  - @medusajs/medusa@2.23.2
+  - @medusajs/core-flows@2.23.2
+
+## 2.23.1
+
+### Patch Changes
+
+- Updated dependencies [[`bfe6632`](https://github.com/medusajs/medusa/commit/bfe6632a059d1ecceb093bea68b867f4a626d147), [`1606882`](https://github.com/medusajs/medusa/commit/1606882ea2ed144ebe87a4d43f3fd4eff5cfd8a3), [`de30abe`](https://github.com/medusajs/medusa/commit/de30abeb8882f7f3add21321fedfb194a667a962), [`d017c01`](https://github.com/medusajs/medusa/commit/d017c01981a48d9b5da8d6171a0347573aa032a2), [`e710607`](https://github.com/medusajs/medusa/commit/e710607c1d1f9d086bee8c3574f2f2978181bebd), [`36f0723`](https://github.com/medusajs/medusa/commit/36f0723258038e550d7a98eb6de74d3d16f46ed6), [`575d91c`](https://github.com/medusajs/medusa/commit/575d91c1c7da0bbec6d3c3023e6be2476ff70382), [`d0cf9a1`](https://github.com/medusajs/medusa/commit/d0cf9a1c0b443422bde97039755ee5d68e269d5d), [`c43459b`](https://github.com/medusajs/medusa/commit/c43459ba3eb5bce92da937f7867b8311325b229d), [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450), [`6f84e7e`](https://github.com/medusajs/medusa/commit/6f84e7ed6314db48679f27a0bd1646b051c17eae)]:
+  - @medusajs/core-flows@2.23.1
+  - @medusajs/medusa@2.23.1
+  - @medusajs/framework@2.23.1
+
+## 2.23.0
+
+### Minor Changes
+
+- [#17614](https://github.com/medusajs/medusa/pull/17614) [`6d76b3b`](https://github.com/medusajs/medusa/commit/6d76b3b55154896d732d4f8ac6fc948bd36d958c) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(medusa,framework,utils,types,test-utils,admin-bundler,cli,loyalty-plugin): update express to v5
+
+### Patch Changes
+
+- [#17588](https://github.com/medusajs/medusa/pull/17588) [`45ab5b6`](https://github.com/medusajs/medusa/commit/45ab5b68c954ea7c000952a5e3263c60deadfa99) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(test-utils): add a Jest resolver to the preset that resolves packages exporting only an `import` condition, such as `connect-redis` v11
+
+- Updated dependencies [[`a80733d`](https://github.com/medusajs/medusa/commit/a80733d0aa30dd1b15428b9c52c92eac4723f2b2), [`00516a1`](https://github.com/medusajs/medusa/commit/00516a135a621293c224594378122d2e2e070c3a), [`542caef`](https://github.com/medusajs/medusa/commit/542caefc231959d2f98fefcea4291521b9aef94a), [`00516a1`](https://github.com/medusajs/medusa/commit/00516a135a621293c224594378122d2e2e070c3a), [`015dd2a`](https://github.com/medusajs/medusa/commit/015dd2a5733cdf1396f1f412c8a936946eeb397b), [`6df0683`](https://github.com/medusajs/medusa/commit/6df0683abc1c363ce2bbcb101a345792fe006af8), [`45ab5b6`](https://github.com/medusajs/medusa/commit/45ab5b68c954ea7c000952a5e3263c60deadfa99), [`2086f3d`](https://github.com/medusajs/medusa/commit/2086f3d573a1357815007c53f6a842227731898f), [`6d76b3b`](https://github.com/medusajs/medusa/commit/6d76b3b55154896d732d4f8ac6fc948bd36d958c), [`b1911eb`](https://github.com/medusajs/medusa/commit/b1911ebf3aef01dfebe897133dd8c4a320d297a1), [`840b266`](https://github.com/medusajs/medusa/commit/840b266aaff7fa425a59a28fe154e7aef8409f50), [`750659a`](https://github.com/medusajs/medusa/commit/750659aff00ee82bcdf232754a2c4010aed0fad2), [`9f30e68`](https://github.com/medusajs/medusa/commit/9f30e68d9eec3ee718091ca35a61e898cb5ff110), [`43a1935`](https://github.com/medusajs/medusa/commit/43a1935a7fe9773863f8b0803132cfee903b9983), [`5b70bd6`](https://github.com/medusajs/medusa/commit/5b70bd653423ef532b318266b35447f3ef3028a7), [`065a336`](https://github.com/medusajs/medusa/commit/065a3364a13369c7dbae23a518e4140d62d08a53), [`e4388b6`](https://github.com/medusajs/medusa/commit/e4388b665257736ca1a2f2736c8a8807f257ef15), [`0f9793f`](https://github.com/medusajs/medusa/commit/0f9793fbc26f6b9ecf32fc67e6a6084723c08f7a)]:
+  - @medusajs/medusa@2.23.0
+  - @medusajs/framework@2.23.0
+  - @medusajs/core-flows@2.23.0
+
 ## 2.22.7
 
 ### Patch Changes

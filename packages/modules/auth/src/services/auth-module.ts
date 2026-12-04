@@ -7,6 +7,7 @@ import {
   DAL,
   FindConfig,
   ICacheService,
+  ILockingModule,
   InferEntityType,
   InternalModuleDeclaration,
   Logger,
@@ -49,6 +50,7 @@ type InjectedDependencies = {
   authVerificationProviderService: AuthVerificationProviderService
   logger?: Logger
   cache?: ICacheService
+  locking?: ILockingModule
 }
 
 export default class AuthModuleService
@@ -82,6 +84,7 @@ export default class AuthModuleService
   protected readonly authMfaProviderService_: AuthMfaProviderService
   protected readonly authVerificationProviderService_: AuthVerificationProviderService
   protected readonly cache_: ICacheService | undefined
+  protected readonly locking_: ILockingModule | undefined
   protected readonly moduleOptions_: AuthModuleOptions
 
   constructor(
@@ -97,6 +100,7 @@ export default class AuthModuleService
       authVerificationProviderService,
       baseRepository,
       cache,
+      locking,
     }: InjectedDependencies,
     moduleOptions: AuthModuleOptions = {},
     protected readonly moduleDeclaration?: InternalModuleDeclaration
@@ -115,6 +119,7 @@ export default class AuthModuleService
     this.authVerificationProviderService_ = authVerificationProviderService
     this.providerIdentityService_ = providerIdentityService
     this.cache_ = cache
+    this.locking_ = locking
     this.moduleOptions_ = moduleOptions
   }
 
@@ -285,6 +290,16 @@ export default class AuthModuleService
     } catch (error) {
       return { success: false, error: error.message }
     }
+  }
+
+  async getCredentialsUpdatedAt(
+    provider: string,
+    providerIdentity: AuthTypes.ProviderIdentityDTO
+  ): Promise<Date | null> {
+    return await this.authProviderService_.getCredentialsUpdatedAt(
+      provider,
+      providerIdentity
+    )
   }
 
   async authenticate(
@@ -477,53 +492,59 @@ export default class AuthModuleService
     data: AuthTypes.VerifyAuthMfaChallengeDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<AuthTypes.AuthMfaChallengeDTO> {
-    const challenge = await this.retrieveMfaChallenge_(data.id)
+    const { auth_identity_id } = await this.retrieveMfaChallenge_(data.id)
 
-    if (
-      data.auth_identity_id &&
-      challenge.auth_identity_id !== data.auth_identity_id
-    ) {
+    if (data.auth_identity_id && auth_identity_id !== data.auth_identity_id) {
       throw new MedusaError(
         MedusaError.Types.NOT_FOUND,
         `MFA challenge with id "${data.id}" was not found`
       )
     }
 
-    this.assertMfaChallengeCanBeVerified_(challenge, data.method)
+    // Locked per auth identity, not per challenge, so parallel requests on
+    // different challenges can't race the identity's failed attempt count.
+    return await this.getLocking_().execute(
+      this.getMfaIdentityLockKey_(auth_identity_id!),
+      async () => {
+        const challenge = await this.retrieveMfaChallenge_(data.id)
 
-    const valid = await this.authMfaProviderService_.verify(
-      data.method,
-      {
-        auth_identity_id: challenge.auth_identity_id!,
-        code: data.code,
-      },
-      sharedContext
+        this.assertMfaChallengeCanBeVerified_(challenge, data.method)
+
+        const valid = await this.verifyMfaCode_(
+          {
+            auth_identity_id: challenge.auth_identity_id!,
+            method: data.method,
+            code: data.code,
+          },
+          sharedContext
+        )
+
+        if (!valid) {
+          const attempts = challenge.attempts + 1
+
+          await this.setMfaChallenge_({
+            ...challenge,
+            attempts,
+          })
+
+          throw new MedusaError(
+            MedusaError.Types.NOT_ALLOWED,
+            attempts >= challenge.max_attempts
+              ? "MFA challenge has too many failed attempts"
+              : "Invalid MFA challenge code"
+          )
+        }
+
+        const completedChallenge: AuthTypes.AuthMfaChallengeDTO = {
+          ...challenge,
+          completed_at: new Date(),
+        }
+
+        await this.setMfaChallenge_(completedChallenge)
+
+        return completedChallenge
+      }
     )
-
-    if (!valid) {
-      const attempts = challenge.attempts + 1
-
-      await this.setMfaChallenge_({
-        ...challenge,
-        attempts,
-      })
-
-      throw new MedusaError(
-        MedusaError.Types.NOT_ALLOWED,
-        attempts >= challenge.max_attempts
-          ? "MFA challenge has too many failed attempts"
-          : "Invalid MFA challenge code"
-      )
-    }
-
-    const completedChallenge: AuthTypes.AuthMfaChallengeDTO = {
-      ...challenge,
-      completed_at: new Date(),
-    }
-
-    await this.setMfaChallenge_(completedChallenge)
-
-    return completedChallenge
   }
 
   @InjectManager()
@@ -548,21 +569,14 @@ export default class AuthModuleService
         )
       }
 
-      const valid = await this.authMfaProviderService_.verify(
-        data.method,
+      await this.assertValidMfaCode_(
         {
           auth_identity_id: factor.auth_identity_id,
+          method: data.method,
           code: data.code,
         },
         sharedContext
       )
-
-      if (!valid) {
-        throw new MedusaError(
-          MedusaError.Types.NOT_ALLOWED,
-          "Invalid MFA verification code"
-        )
-      }
     }
 
     const disabledFactor = await this.authMfaFactorService_.update(
@@ -654,6 +668,17 @@ export default class AuthModuleService
       sharedContext
     )
 
+    if (data.method || data.code) {
+      await this.assertValidMfaCode_(
+        {
+          auth_identity_id: data.auth_identity_id,
+          method: data.method,
+          code: data.code,
+        },
+        sharedContext
+      )
+    }
+
     const codes = await this.authMfaProviderService_.generateCodes(
       "recovery_code",
       {
@@ -712,7 +737,7 @@ export default class AuthModuleService
     )
   }
 
-  @InjectManager()
+  @InjectTransactionManager()
   async confirmAuthVerification(
     data: AuthTypes.ConfirmAuthVerificationDTO,
     @MedusaContext() sharedContext: Context = {}
@@ -751,6 +776,7 @@ export default class AuthModuleService
       success: true,
       mfaChallenge: mfaChallenge,
       authIdentity: response.authIdentity,
+      providerData: response.providerData,
     }
   }
 
@@ -957,10 +983,16 @@ export default class AuthModuleService
       throw new MedusaError(MedusaError.Types.UNAUTHORIZED, "Invalid token")
     }
 
-    await this.authPasswordResetTokenService_.delete(
+    // Concurrent requests can all read the token before one deletes it, so only
+    // the request whose delete removed the row may use it.
+    const deletedIds = await this.authPasswordResetTokenService_.delete(
       resetToken.id,
       sharedContext
     )
+
+    if (!deletedIds.length) {
+      throw new MedusaError(MedusaError.Types.UNAUTHORIZED, "Invalid token")
+    }
 
     return {
       auth_identity_id: resetToken.auth_identity_id!,
@@ -997,6 +1029,113 @@ export default class AuthModuleService
 
   protected hashVerificationToken_(token: string): string {
     return crypto.createHash("sha256").update(token).digest("hex")
+  }
+
+  protected async assertValidMfaCode_(
+    data: {
+      auth_identity_id: string
+      method?: AuthTypes.AuthMfaChallengeMethod
+      code?: string
+    },
+    sharedContext: Context = {}
+  ): Promise<void> {
+    const { method, code } = data
+
+    const valid =
+      !!method &&
+      !!code &&
+      (await this.getLocking_().execute(
+        this.getMfaIdentityLockKey_(data.auth_identity_id),
+        async () =>
+          await this.verifyMfaCode_(
+            { auth_identity_id: data.auth_identity_id, method, code },
+            sharedContext
+          )
+      ))
+
+    if (!valid) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        "Invalid MFA verification code"
+      )
+    }
+  }
+
+  // Callers must hold the auth identity's lock, see getMfaIdentityLockKey_.
+  protected async verifyMfaCode_(
+    data: {
+      auth_identity_id: string
+      method: AuthTypes.AuthMfaChallengeMethod
+      code: string
+    },
+    sharedContext: Context = {}
+  ): Promise<boolean> {
+    const { maxFailedAttempts, failedAttemptsTtlSeconds } =
+      this.getMfaIdentityLimitConfig_()
+    const failedAttemptsKey = `auth:mfa:failed_attempts:${data.auth_identity_id}`
+    const failedAttempts =
+      (await this.getCache_().get<number>(failedAttemptsKey)) ?? 0
+
+    if (failedAttempts >= maxFailedAttempts) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        "Too many failed MFA attempts. Try again later."
+      )
+    }
+
+    const valid = await this.authMfaProviderService_.verify(
+      data.method,
+      {
+        auth_identity_id: data.auth_identity_id,
+        code: data.code,
+      },
+      sharedContext
+    )
+
+    if (!valid) {
+      await this.getCache_().set(
+        failedAttemptsKey,
+        failedAttempts + 1,
+        failedAttemptsTtlSeconds
+      )
+    } else if (failedAttempts > 0) {
+      await this.getCache_().invalidate(failedAttemptsKey)
+    }
+
+    return valid
+  }
+
+  protected getMfaIdentityLockKey_(authIdentityId: string): string {
+    return `auth:mfa:identity:${authIdentityId}`
+  }
+
+  protected getMfaIdentityLimitConfig_(): {
+    maxFailedAttempts: number
+    failedAttemptsTtlSeconds: number
+  } {
+    const maxFailedAttempts =
+      this.moduleOptions_.mfa?.identity_max_failed_attempts ?? 10
+    const failedAttemptsTtlSeconds =
+      this.moduleOptions_.mfa?.identity_failed_attempts_ttl_seconds ?? 900
+
+    if (!Number.isInteger(maxFailedAttempts) || maxFailedAttempts < 1) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        "MFA identity max failed attempts must be a positive integer"
+      )
+    }
+
+    if (
+      !Number.isInteger(failedAttemptsTtlSeconds) ||
+      failedAttemptsTtlSeconds < 1
+    ) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        "MFA identity failed attempts TTL must be a positive integer"
+      )
+    }
+
+    return { maxFailedAttempts, failedAttemptsTtlSeconds }
   }
 
   protected getMfaChallengeConfig_(): {
@@ -1094,6 +1233,17 @@ export default class AuthModuleService
     }
 
     return this.cache_
+  }
+
+  protected getLocking_(): ILockingModule {
+    if (!this.locking_) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_ARGUMENT,
+        "Locking module dependency is required when using MFA challenges"
+      )
+    }
+
+    return this.locking_
   }
 
   getAuthIdentityProviderService(

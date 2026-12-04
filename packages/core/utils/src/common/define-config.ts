@@ -104,6 +104,7 @@ export function defineConfig(config: InputConfig = {}): ConfigModule {
     projectConfig,
     featureFlags: (config.featureFlags ?? {}) as ConfigModule["featureFlags"],
     admin: adminConfig,
+    ...(config.bundle && { bundle: config.bundle }),
     modules: modules,
     logger: config.logger,
     plugins,
@@ -434,7 +435,7 @@ function resolveModules(
           resolve:
             TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE],
           options: {
-            redis: { url: process.env.REDIS_URL },
+            redis: { redisUrl: process.env.REDIS_URL },
           },
         },
         {
@@ -559,6 +560,10 @@ function normalizeProjectConfig(
       .map((handle) => handle.trim())
       .filter(Boolean),
     searchEndpoint: process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT,
+    searchSeedOnStart:
+      process.env.MEDUSA_CLOUD_SEARCH_SEED_ON_START === "false"
+        ? false
+        : undefined,
     auditEndpoint: process.env.MEDUSA_CLOUD_AUDIT_ENDPOINT,
     oauthAuthorizeEndpoint: process.env.MEDUSA_CLOUD_OAUTH_AUTHORIZE_ENDPOINT,
     oauthTokenEndpoint: process.env.MEDUSA_CLOUD_OAUTH_TOKEN_ENDPOINT,
@@ -595,21 +600,28 @@ function normalizeProjectConfig(
       ...http,
     },
     redisOptions: {
-      retryStrategy(retries) {
-        /**
-         * Exponentially increase delay with every retry
-         * attempt. Max to 4s
-         */
-        const delay = Math.min(Math.pow(2, retries) * 50, 4000)
-
-        /**
-         * Add a random jitter to not choke the server when multiple
-         * clients are retrying at the same time
-         */
-        const jitter = Math.floor(Math.random() * 200)
-        return delay + jitter
-      },
       ...redisOptions,
+      socket: {
+        reconnectStrategy(retries) {
+          /**
+           * Exponentially increase delay with every retry
+           * attempt. Max to 4s
+           */
+          const delay = Math.min(Math.pow(2, retries) * 50, 4000)
+
+          /**
+           * Add a random jitter to not choke the server when multiple
+           * clients are retrying at the same time
+           */
+          const jitter = Math.floor(Math.random() * 200)
+          return delay + jitter
+        },
+        ...redisOptions?.socket,
+      },
+      commandOptions: {
+        timeout: 60 * 1000,
+        ...redisOptions?.commandOptions,
+      },
     },
     sessionOptions: {
       ...(isCloud && process.env.SESSION_STORE === "dynamodb"
@@ -723,6 +735,9 @@ function applyCloudOptionsToModules(
             endpoint: config.searchEndpoint,
             environment_handle: config.environmentHandle,
           },
+          ...(config.searchSeedOnStart === false
+            ? { seed_on_start: false }
+            : {}),
           ...(module.options ?? {}),
         }
         break

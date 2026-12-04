@@ -12,6 +12,7 @@ import {
 } from "../audit"
 import { preloadPathToRegexp, RoutesFinder } from "../routes-finder"
 import { RoutesSorter } from "../routes-sorter"
+import { DeferredSetting } from "../deferred-setting"
 import { AuditConfigRoute, AuditRequest, RouteVerb } from "../types"
 
 describe("Audit route settings", () => {
@@ -44,6 +45,37 @@ describe("Audit route settings", () => {
       { matcher: "/admin/orders/:id", methods: ["DELETE"], config: false },
       { matcher: "/admin/orders", methods: ["POST"], config: action },
     ])
+  })
+
+  it("merges a deferred setting with an object once it loads", async () => {
+    const requestData = () => ({})
+
+    const [merged] = mergeAuditConfigRoutes([
+      {
+        matcher: "/admin/orders",
+        methods: ["POST"],
+        config: new DeferredSetting(async () => ({ action: "order.create" })),
+      },
+      { matcher: "/admin/orders", methods: ["POST"], config: { requestData } },
+    ])
+
+    expect(DeferredSetting.isDeferredSetting(merged.config)).toBe(true)
+    await expect(
+      (merged.config as DeferredSetting<unknown>).load()
+    ).resolves.toEqual({ action: "order.create", requestData })
+  })
+
+  it("lets a later boolean replace a deferred setting", () => {
+    const [merged] = mergeAuditConfigRoutes([
+      {
+        matcher: "/admin/orders",
+        methods: ["POST"],
+        config: new DeferredSetting(async () => ({ action: "order.create" })),
+      },
+      { matcher: "/admin/orders", methods: ["POST"], config: false },
+    ])
+
+    expect(merged.config).toBe(false)
   })
 })
 
@@ -182,6 +214,50 @@ describe("Audit helpers", () => {
     expect(action("POST", "/:id")).toBe("POST /:id")
   })
 
+  it("leaves the longest declared namespace out of the resource", () => {
+    const namespaces = ["/v1", "/v1/admin"]
+    const action = (method: string, pattern: string) =>
+      getDefaultAuditAction(method, pattern, namespaces)
+
+    expect(action("POST", "/v1/admin/credits")).toBe("credit.create")
+    expect(action("POST", "/v1/admin/organizations/deprovision")).toBe(
+      "organization.deprovision"
+    )
+    expect(action("POST", "/v1/admin/auth/impersonate")).toBe(
+      "auth.impersonate"
+    )
+    expect(action("POST", "/v1/projects")).toBe("project.create")
+    expect(action("POST", "/v1/projects/:id/environments/:env_id")).toBe(
+      "environment.update"
+    )
+    expect(action("DELETE", "/v1/admin/organizations/:id")).toBe(
+      "organization.delete"
+    )
+    expect(action("POST", "/V1/ADMIN/credits")).toBe("credit.create")
+    expect(action("POST", "/v1/:id")).toBe("POST /v1/:id")
+    expect(action("POST", "/v1/admin")).toBe("POST /v1/admin")
+    expect(action("POST", "/v10/credits")).toBe("credit.create")
+    expect(action("POST", "/admin/products")).toBe("product.create")
+    expect(action("POST", "/admin/products/batch")).toBe("product.batch")
+
+    expect(
+      getDefaultAuditResource(
+        "/v1/admin/credits",
+        {},
+        { credit: { id: "credit_1" } },
+        namespaces
+      )
+    ).toEqual({ type: "credit", id: "credit_1" })
+    expect(
+      getDefaultAuditResource(
+        "/v1/admin/organizations/:id",
+        { id: "org_1" },
+        undefined,
+        namespaces
+      )
+    ).toEqual({ type: "organization", id: "org_1" })
+  })
+
   it("maps status codes to outcomes", () => {
     expect(getAuditOutcome(200)).toBe("succeeded")
     expect(getAuditOutcome(302)).toBe("succeeded")
@@ -198,16 +274,27 @@ describe("Audit helpers", () => {
     expect(actor({})).toEqual({
       actor_type: "anonymous",
       actor_id: null,
+      impersonator_id: null,
       metadata: {},
     })
     expect(
       actor({ auth_context: { actor_id: "user_1", actor_type: "user" } as any })
-    ).toEqual({ actor_type: "user", actor_id: "user_1", metadata: {} })
+    ).toEqual({
+      actor_type: "user",
+      actor_id: "user_1",
+      impersonator_id: null,
+      metadata: {},
+    })
     expect(
       actor({
         auth_context: { actor_id: "cus_1", actor_type: "customer" } as any,
       })
-    ).toEqual({ actor_type: "customer", actor_id: "cus_1", metadata: {} })
+    ).toEqual({
+      actor_type: "customer",
+      actor_id: "cus_1",
+      impersonator_id: null,
+      metadata: {},
+    })
     expect(
       actor({
         auth_context: { actor_id: "apk_1", actor_type: "api-key" } as any,
@@ -216,6 +303,7 @@ describe("Audit helpers", () => {
     ).toEqual({
       actor_type: "api-key",
       actor_id: "apk_1",
+      impersonator_id: null,
       metadata: { api_key_created_by: "user_1" },
     })
     expect(
@@ -225,6 +313,7 @@ describe("Audit helpers", () => {
     ).toEqual({
       actor_type: "vendor",
       actor_id: "ven_1",
+      impersonator_id: null,
       metadata: {},
     })
     expect(
@@ -238,7 +327,22 @@ describe("Audit helpers", () => {
     ).toEqual({
       actor_type: "anonymous",
       actor_id: null,
+      impersonator_id: null,
       metadata: { auth_identity_id: "authid_1" },
+    })
+    expect(
+      actor({
+        auth_context: {
+          actor_id: "endusr_1",
+          actor_type: "end_user",
+          impersonator_id: "user_staff",
+        } as any,
+      })
+    ).toEqual({
+      actor_type: "end_user",
+      actor_id: "endusr_1",
+      impersonator_id: "user_staff",
+      metadata: {},
     })
   })
 })
@@ -246,6 +350,7 @@ describe("Audit helpers", () => {
 describe("Audit middleware", () => {
   const record = jest.fn()
   const logger = { warn: jest.fn() }
+  const deferredLoads = jest.fn()
   let request: ReturnType<typeof supertest>
 
   const routes: {
@@ -311,6 +416,44 @@ describe("Audit middleware", () => {
       path: "/hooks",
       handler: (_req, res) => res.json({ ok: true }),
     },
+    {
+      method: "POST",
+      path: "/admin/projects/:id",
+      handler: (_req, res) => res.json({ project: { region: "eu" } }),
+      audit: {
+        metadata: (req, body) => ({
+          organization_id: (req as Request).get("x-organization"),
+          region: body?.project?.region,
+          api_key_created_by: "spoofed",
+        }),
+      },
+    },
+    {
+      method: "POST",
+      path: "/v1/admin/credits",
+      handler: (_req, res) => res.json({ credit: { id: "credit_1" } }),
+      audit: true,
+    },
+    {
+      method: "GET",
+      path: "/admin/reports",
+      handler: (_req, res) => res.json({ report: { id: "rep_1" } }),
+      audit: new DeferredSetting(async () => {
+        deferredLoads()
+        return {
+          action: "report.read",
+          resource: (_req, body) => ({ type: "report", id: body?.report?.id }),
+        }
+      }),
+    },
+    {
+      method: "POST",
+      path: "/admin/broken",
+      handler: (_req, res) => res.json({}),
+      audit: new DeferredSetting(async () => {
+        throw new Error("missing file")
+      }),
+    },
   ]
 
   // Records are written once the response is finished, which can come after
@@ -351,6 +494,7 @@ describe("Audit middleware", () => {
             "global",
           ])
         ),
+        auditNamespaces: ["/v1/admin"],
         getAuditService: () => ({ createAuditLogs: record }) as any,
         logger: logger as any,
       })
@@ -364,6 +508,10 @@ describe("Audit middleware", () => {
         return
       }
       ;(req as any).auth_context = { actor_id: actorId, actor_type: "user" }
+      const keyCreator = req.get("x-key-creator")
+      if (keyCreator) {
+        ;(req as any).secret_key_context = { created_by: keyCreator }
+      }
       next()
     })
     routes.forEach((route) =>
@@ -376,6 +524,53 @@ describe("Audit middleware", () => {
   beforeEach(() => {
     record.mockReset()
     logger.warn.mockReset()
+    deferredLoads.mockReset()
+  })
+
+  it("records with a deferred setting once it loads, loading it once", async () => {
+    expect(deferredLoads).not.toHaveBeenCalled()
+
+    await request.get("/admin/reports").set({ "x-user": "user_1" }).expect(200)
+    await request.get("/admin/reports").set({ "x-user": "user_1" }).expect(200)
+
+    const entries = await waitForRecords(2)
+    expect(entries).toEqual([
+      expect.objectContaining({
+        action: "report.read",
+        resource_type: "report",
+        resource_id: "rep_1",
+      }),
+      expect.objectContaining({ action: "report.read" }),
+    ])
+    expect(deferredLoads).toHaveBeenCalledTimes(1)
+  })
+
+  it("records the defaults when a deferred setting fails to load", async () => {
+    await request.post("/admin/broken").set({ "x-user": "user_1" }).expect(200)
+
+    const [entry] = await waitForRecords(1)
+    expect(entry).toEqual(
+      expect.objectContaining({
+        action: "broken.create",
+        resource_type: "broken",
+      })
+    )
+    expect(logger.warn).toHaveBeenCalledWith(
+      expect.stringContaining("missing file")
+    )
+  })
+
+  it("names a route's resource after its namespace", async () => {
+    await request.post("/v1/admin/credits").expect(200)
+
+    const [entry] = await waitForRecords(1)
+    expect(entry).toEqual(
+      expect.objectContaining({
+        action: "credit.create",
+        resource_type: "credit",
+        resource_id: "credit_1",
+      })
+    )
   })
 
   it("records a mutation with the route's settings", async () => {
@@ -392,6 +587,7 @@ describe("Audit middleware", () => {
       action: "product.create",
       actor_type: "user",
       actor_id: "user_1",
+      impersonator_id: null,
       resource_type: "product",
       resource_id: "prod_new",
       outcome: "succeeded",
@@ -501,6 +697,42 @@ describe("Audit middleware", () => {
         response_data: { cart_id: "cart_new" },
       })
     )
+  })
+
+  it("adds the route's metadata to the record, below the framework's own values", async () => {
+    const res = await request.post("/admin/projects/proj_1").set({
+      "x-user": "user_1",
+      "x-organization": "org_1",
+      "x-key-creator": "user_9",
+    })
+    expect(res.status).toBe(200)
+
+    const [entry] = await waitForRecords(1)
+    expect(entry).toEqual(
+      expect.objectContaining({
+        resource_type: "project",
+        resource_id: "proj_1",
+        metadata: {
+          organization_id: "org_1",
+          region: "eu",
+          api_key_created_by: "user_9",
+        },
+      })
+    )
+  })
+
+  it("passes no body to the metadata function of a failed request", async () => {
+    const res = await request
+      .post("/admin/projects/proj_1")
+      .set("x-organization", "org_1")
+    expect(res.status).toBe(401)
+
+    const [entry] = await waitForRecords(1)
+    expect(entry.metadata).toEqual({
+      organization_id: "org_1",
+      region: undefined,
+      api_key_created_by: "spoofed",
+    })
   })
 
   it("ignores a throwing setting function and falls back to the defaults", async () => {

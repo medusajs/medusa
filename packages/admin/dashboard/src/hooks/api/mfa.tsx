@@ -1,8 +1,8 @@
 import type {
   AuthMfaFactorResponse,
   AuthMfaListResponse,
-  AuthMfaRecoveryCodesResponse,
   AuthMfaSetupResponse,
+  AuthMfaVerifyResponse,
   FetchError,
 } from "@medusajs/js-sdk"
 import type { AuthTypes } from "@medusajs/types"
@@ -60,9 +60,9 @@ export const useStartAuthMfa = (
   return useMutation({
     mutationFn: (payload) => sdk.auth.mfa.start(payload),
     ...options,
-    onSuccess: (data, variables, context) => {
+    onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: mfaQueryKeys.lists() })
-      options?.onSuccess?.(data, variables, context)
+      options?.onSuccess?.(data, variables, onMutateResult, context)
     },
   })
 }
@@ -70,7 +70,7 @@ export const useStartAuthMfa = (
 export const useVerifyAuthMfa = (
   id: string,
   options?: UseMutationOptions<
-    AuthMfaFactorResponse,
+    AuthMfaVerifyResponse,
     FetchError,
     { code: string }
   >
@@ -78,9 +78,9 @@ export const useVerifyAuthMfa = (
   return useMutation({
     mutationFn: (payload) => sdk.auth.mfa.verify(id, payload),
     ...options,
-    onSuccess: (data, variables, context) => {
+    onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: mfaQueryKeys.lists() })
-      options?.onSuccess?.(data, variables, context)
+      options?.onSuccess?.(data, variables, onMutateResult, context)
     },
   })
 }
@@ -96,23 +96,10 @@ export const useDisableAuthMfa = (
   return useMutation({
     mutationFn: (payload) => sdk.auth.mfa.disable(id, payload ?? {}),
     ...options,
-    onSuccess: (data, variables, context) => {
+    onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({ queryKey: mfaQueryKeys.lists() })
-      options?.onSuccess?.(data, variables, context)
+      options?.onSuccess?.(data, variables, onMutateResult, context)
     },
-  })
-}
-
-export const useGenerateAuthMfaRecoveryCodes = (
-  options?: UseMutationOptions<
-    AuthMfaRecoveryCodesResponse,
-    FetchError,
-    { count?: number } | void
-  >
-) => {
-  return useMutation({
-    mutationFn: (payload) => sdk.auth.mfa.generateRecoveryCodes(payload ?? {}),
-    ...options,
   })
 }
 

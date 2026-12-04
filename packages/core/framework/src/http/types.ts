@@ -12,6 +12,7 @@ import type {
   MedusaRequestHandler,
   MedusaResponse,
 } from "@medusajs/types"
+import type { DeferredSetting } from "./deferred-setting"
 
 /**
  * The HTTP request/response types were moved to`@medusajs/types`.
@@ -135,6 +136,16 @@ export type AuditRouteConfig<TResponseBody = any> = {
     req: AuditRequest,
     body: TResponseBody | undefined
   ) => Record<string, unknown> | undefined
+  /**
+   * Returns values to add to the record's `metadata`, such as the tenant the
+   * request belongs to. The values the framework sets itself, such as
+   * `auth_identity_id`, take precedence. `body` is the JSON response body,
+   * passed only for a successful response.
+   */
+  metadata?: (
+    req: AuditRequest,
+    body: TResponseBody | undefined
+  ) => Record<string, unknown> | undefined
 }
 
 /**
@@ -162,9 +173,22 @@ export type MiddlewareRoute = {
   middlewares?: MiddlewareFunction[]
 }
 
+/**
+ * Audit settings for every route.
+ */
+export type AuditMiddlewaresConfig = {
+  /**
+   * Path prefixes that are never the resource, such as `/v1/admin`. With it,
+   * `POST /v1/admin/credits` is recorded as `credit.create`. By default, only
+   * the first segment is skipped (`/admin`).
+   */
+  namespaces?: string[]
+}
+
 export type MiddlewaresConfig = {
   errorHandler?: false | MedusaErrorHandlerFunction
   routes?: MiddlewareRoute[]
+  audit?: AuditMiddlewaresConfig
 }
 
 /**
@@ -202,17 +226,35 @@ export type BodyParserConfigRoute = {
   config: ParserConfig
 }
 
+export type AdditionalDataValidator = ZodOptional<
+  ZodNullable<ZodObject<any, any>>
+>
+
 export type AdditionalDataValidatorRoute = {
   matcher: string | RegExp
   methods: MiddlewareVerb | MiddlewareVerb[]
-  schema: ZodRawShape
-  validator: ZodOptional<ZodNullable<ZodObject<any, any>>>
-}
+} & (
+  | {
+      schema: ZodRawShape
+      validator: AdditionalDataValidator
+    }
+  | {
+      /**
+       * Set instead of `validator` when the build manifest deferred the
+       * schema: it loads on the first matching request.
+       */
+      deferredValidator: DeferredSetting<AdditionalDataValidator>
+    }
+)
 
 export type AuditConfigRoute = {
   matcher: string | RegExp
   methods: MiddlewareVerb[]
-  config: AuditRouteSetting
+  /**
+   * A `DeferredSetting` when the build manifest deferred an
+   * `AuditRouteConfig` object: it loads on the first audited request.
+   */
+  config: AuditRouteSetting | DeferredSetting<AuditRouteConfig>
 }
 
 export type GlobalMiddlewareDescriptor = {

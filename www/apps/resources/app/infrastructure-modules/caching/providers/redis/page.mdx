@@ -16,9 +16,25 @@ The Caching Module and its providers are available starting [Medusa v2.11.0](htt
 
 ---
 
+## Set Up on Cloud
+
+Cloud provides [Medusa Cache](!cloud!/cache), which configures the Redis Caching Module Provider with a managed [Redis](!cloud!/redis) instance for each environment. So, you don't configure the provider or set up Redis yourself.
+
+To deploy your application with the managed Redis Caching Module Provider:
+
+1. Remove the Redis Caching Module Provider from `medusa-config.ts` if you registered it. A registration that runs during the Cloud build conflicts with the provider that Cloud configures and fails the deployment.
+2. Enable the `caching` feature flag in `medusa-config.ts`, as explained in the [Medusa Cache](!cloud!/cache#enable-medusa-cache) Cloud guide.
+3. Commit your changes and push them to the branch that your Cloud environment tracks. Cloud then [creates a deployment](!cloud!/deployments#how-are-deployments-created) that uses Medusa Cache.
+
+---
+
 ## Register the Redis Caching Module
 
 <Prerequisites items={[
+  {
+    text: "Medusa application set up locally",
+    link: "!cloud!/setup-locally",
+  },
   {
     text: "Redis installed and Redis server running",
     link: "https://redis.io/docs/getting-started/installation/"
@@ -59,9 +75,11 @@ Notice that you pass an `id` property to the provider. The provider will be regi
 
 ### Environment Variables
 
-Make sure to add the following environment variable:
+On Cloud, you don't need to set any environment variables, since Cloud manages the Redis instance for you.
 
-```bash
+For local development, add the `CACHE_REDIS_URL` environment variable to your `.env` file with your Redis server's URL:
+
+```bash title=".env"
 CACHE_REDIS_URL=redis://localhost:6379
 ```
 
@@ -142,6 +160,28 @@ CACHE_REDIS_URL=redis://localhost:6379
 
 ---
 
+## Cache Tags and TTL
+
+The Redis Caching Module Provider stores a tag index in Redis for every [cache tag](../../concepts/page.mdx#cache-tags). The tag index is a set of the keys of all cache entries that use the tag. The provider uses it to find and remove the entries when the tag is invalidated.
+
+All entries that share a tag also share that tag's index. Every time you cache an entry, the provider makes sure each of the entry's tag indexes lives at least as long as the entry's TTL plus 60 seconds. The provider only extends a tag index's expiration and never shortens it. If you cache an entry without a TTL, its tag indexes don't expire.
+
+So, a tag index outlives all the entries that use it, even if you cache them with different TTLs. For example:
+
+1. You cache entry A with the `Product:list:*` tag and a TTL of one hour.
+2. You then cache entry B with the same tag and a TTL of one minute.
+3. The `Product:list:*` tag index keeps its expiration of one hour and one minute, so invalidating the `Product:list:*` tag still clears entry A.
+
+<Note title="Medusa versions before v2.23.0">
+
+Before Medusa v2.23.0, the provider reset the expiration of each tag index to the TTL of the most recently cached entry plus 60 seconds. In the example above, the `Product:list:*` tag index would expire after two minutes, and invalidating the tag would no longer clear entry A, so the cache could serve stale data until entry A expired.
+
+If you're using an older version, use the same TTL for all cache entries that share a tag. If you need a shorter TTL for some data, cache it under different tags, or [clear](/references/caching-service#clear) it by its key.
+
+</Note>
+
+---
+
 ## Test the Redis Caching Module
 
 You can test the Redis Caching Module by caching data using the Query or Index Module, or by directly using the Caching Module's service, as described in the [Caching Module guide](../page.mdx#how-to-use-the-caching-module).
@@ -196,7 +236,9 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
 }
 ```
 
-Finally, start your Medusa server with the following command:
+### Test Locally
+
+Start your Medusa server with the following command:
 
 ```bash npm2yarn
 npm run dev
@@ -209,3 +251,15 @@ curl http://localhost:9000/cache-product
 ```
 
 You should receive a response with the list of products. The first time you make this request, the products will be fetched from the database and cached in Redis. Subsequent requests will retrieve the products from the cache, resulting in improved performance.
+
+### Test on Cloud
+
+To test the provider in a deployed environment, commit your changes and push them to the branch that your Cloud environment tracks. Cloud then [creates a deployment](!cloud!/deployments#how-are-deployments-created) with your changes.
+
+Once the deployment finishes, send the same request to your environment's URL. For example:
+
+```bash
+curl https://acme.medusajs.app/cache-product
+```
+
+Where `acme.medusajs.app` is your environment's backend URL. Learn how to find it in the [Access Deployed Environment](!cloud!/environments/long-lived#access-deployed-environment) Cloud guide.
