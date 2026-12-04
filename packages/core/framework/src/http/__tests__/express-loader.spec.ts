@@ -1,10 +1,14 @@
 import express from "express"
+import fs from "fs/promises"
 import { AddressInfo } from "net"
+import os from "os"
+import path from "path"
 import { HttpSecurityHeadersOptions } from "../../config"
 import {
   applySecurityHeaders,
   isHealthCheck,
   resolveSessionCookieSecurity,
+  serveStaticFiles,
 } from "../express-loader"
 import { MedusaRequest } from "../types"
 
@@ -89,6 +93,54 @@ describe("applySecurityHeaders", () => {
     expect(headers.get("x-content-type-options")).toBeNull()
     expect(headers.get("x-frame-options")).toBeNull()
     expect(headers.get("content-security-policy")).toBeNull()
+  })
+})
+
+describe("serveStaticFiles", () => {
+  let staticDir: string
+
+  beforeAll(async () => {
+    staticDir = await fs.mkdtemp(path.join(os.tmpdir(), "medusa-static-"))
+    await fs.writeFile(
+      path.join(staticDir, "page.html"),
+      "<script>alert(1)</script>"
+    )
+  })
+
+  afterAll(async () => {
+    await fs.rm(staticDir, { recursive: true, force: true })
+  })
+
+  async function getHeaders(options?: HttpSecurityHeadersOptions) {
+    const app = express()
+    applySecurityHeaders(app, options)
+    serveStaticFiles(app, staticDir)
+
+    const server = app.listen(0)
+    try {
+      const { port } = server.address() as AddressInfo
+      const response = await fetch(`http://127.0.0.1:${port}/static/page.html`)
+      expect(response.status).toBe(200)
+      return response.headers
+    } finally {
+      server.close()
+    }
+  }
+
+  it("serves files in a sandbox so uploaded HTML can't run scripts", async () => {
+    const headers = await getHeaders()
+
+    expect(headers.get("content-security-policy")).toBe(
+      "frame-ancestors 'self', default-src 'none'; style-src 'unsafe-inline'; sandbox"
+    )
+  })
+
+  it("sandboxes files when the security headers are disabled", async () => {
+    const headers = await getHeaders({ enabled: false })
+
+    expect(headers.get("content-security-policy")).toBe(
+      "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+    )
   })
 })
 
