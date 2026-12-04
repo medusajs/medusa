@@ -3234,6 +3234,40 @@ medusaIntegrationTestRunner({
             ])
           )
         })
+
+        it("should return the product's options in the order they were created and append linked options", async () => {
+          expect(baseProduct.options.map((option) => option.title)).toEqual([
+            "size",
+            "color",
+          ])
+          expect(
+            baseProduct.options[0].values.map((value) => value.value)
+          ).toEqual(["large", "small"])
+
+          const response = await api.post(
+            `/admin/products/${baseProduct.id}/options/batch`,
+            { add: [colorOption.id, { title: "new", values: ["A", "B"] }] },
+            adminHeaders
+          )
+
+          expect(
+            response.data.product.options.map((option) => option.title)
+          ).toEqual(["size", "color", "Color", "new"])
+        })
+
+        it("should order the product's options as their ids are passed on update", async () => {
+          const [baseSize, baseColor] = baseProduct.options
+
+          const response = await api.post(
+            `/admin/products/${baseProduct.id}`,
+            { option_ids: [baseColor.id, baseSize.id] },
+            adminHeaders
+          )
+
+          expect(
+            response.data.product.options.map((option) => option.id)
+          ).toEqual([baseColor.id, baseSize.id])
+        })
       })
 
       describe("testing for soft-deletion + uniqueness on handles, collection and variant properties", () => {
