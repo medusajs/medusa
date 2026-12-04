@@ -1,5 +1,14 @@
 # @medusajs/auth-emailpass
 
+## 2.23.2
+
+### Patch Changes
+
+- [#18036](https://github.com/medusajs/medusa/pull/18036) [`c0a157f`](https://github.com/medusajs/medusa/commit/c0a157f566d2a05bf9fdc69cefcd9f5aad1c6bd0) Thanks [@peterlgh7](https://github.com/peterlgh7)! - fix(auth-emailpass): take as long to refuse a login for an unknown email as for a wrong password
+
+- Updated dependencies [[`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e), [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07), [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317), [`0b525be`](https://github.com/medusajs/medusa/commit/0b525bed4665d255fbea4928f8d8f2bc4e411ddf), [`2055da4`](https://github.com/medusajs/medusa/commit/2055da4a7b373df1433a35abbf863a9defec2d0c)]:
+  - @medusajs/framework@2.23.2
+
 ## 2.23.1
 
 ### Patch Changes

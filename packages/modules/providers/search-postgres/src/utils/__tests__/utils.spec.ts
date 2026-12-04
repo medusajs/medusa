@@ -342,6 +342,34 @@ describe("postgres search utils", () => {
       expect(existsPart).toContain("IS NULL OR")
     })
 
+    it("casts date filter values from Date, ISO string, or epoch ms", () => {
+      const plan = buildIndexPlan(baseDefinition())
+      const iso = "2026-12-01T00:00:00Z"
+      const epoch = Date.parse(iso)
+
+      for (const value of [new Date(iso), iso, epoch, String(epoch)]) {
+        const where = toWhereClause({ deleted_at: { $gte: value } }, plan)
+        expect(where?.params).toEqual([epoch])
+      }
+    })
+
+    it("keeps small epoch values as-is instead of reading them as dates", () => {
+      const plan = buildIndexPlan(baseDefinition())
+
+      // `Date.parse("0")` and `Date.parse("2024")` succeed as month/year.
+      for (const value of [0, "0", 1, "1", 2024, "2024"]) {
+        const where = toWhereClause({ deleted_at: { $gte: value } }, plan)
+        expect(where?.params).toEqual([Number(value)])
+      }
+    })
+
+    it("rejects unparseable date filter values", () => {
+      const plan = buildIndexPlan(baseDefinition())
+      expect(() =>
+        toWhereClause({ deleted_at: { $gte: "not-a-date" } }, plan)
+      ).toThrow(/Cannot cast/)
+    })
+
     it("rejects range operators on array fields", () => {
       const plan = buildIndexPlan(baseDefinition())
       expect(() => toWhereClause({ tags: { $gt: "a" } }, plan)).toThrow(

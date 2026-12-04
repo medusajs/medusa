@@ -16,16 +16,16 @@ An environment's **Payments** page only covers the payment accounts that Cloud i
 
 ## How Payments Work in an Environment
 
-An environment takes payments with one account at a time: its own test account, or one of your organization's live payment accounts. Every environment gets a test account, so you can test payments before you set up a payment account. To take live payments, your organization must [set up a payment account](../accounts/page.mdx), and the environment must use it once it's active.
+An environment takes payments either with its own test account, or with one or more of your organization's live payment accounts, such as several connected Stripe accounts. Every environment gets a test account, so you can test payments before you set up a payment account. To take live payments, your organization must [set up a payment account](../accounts/page.mdx), and the environment must use it once it's active.
 
 To view an environment's payments, in the [environment's dashboard](../../environments/long-lived/page.mdx#open-environment-dashboard), click **Payments** in the sidebar.
 
 The **Account** section of the **Payments** page lists the accounts the environment can use:
 
-- **Live**: your organization's live payment accounts. An account that can't take payments yet shows its status and a button to finish setting it up, such as **Continue setup**, **View account**, or **Open in Stripe**.
+- **Live**: your organization's live payment accounts. An account that can't take payments yet shows its status and a button to finish setting it up, such as **Continue setup** or **View account**. To open a connected Stripe account in Stripe, click the account's icon button with the **Open in Stripe** tooltip.
 - **Test**: the environment's test account.
 
-The account that the environment uses is highlighted and shows the **Active** badge. While the environment uses its test account, it's in test mode and nothing is charged. While it uses a live account, it's in live mode and takes real payments from your customers.
+The accounts that the environment uses are highlighted and show the **Active** badge. While the environment uses its test account, it's in test mode and nothing is charged. While it uses one or more live accounts, it's in live mode and takes real payments from your customers. The description under the **Account** heading shows when the environment uses several live accounts.
 
 ---
 
@@ -68,7 +68,7 @@ To use a live account in an environment:
 
 1. In the [environment's dashboard](../../environments/long-lived/page.mdx#open-environment-dashboard), click **Payments** in the sidebar.
 2. In the **Account** section, find the account under **Live**, and click **Use this account**. The button only shows on active accounts.
-3. Confirm the switch.
+3. Confirm the change. The confirmation's title and action describe what happens, such as switching the environment from test mode to live mode.
 4. [Redeploy the environment](../../environments/long-lived/page.mdx#redeploy-environment). You can also redeploy from the notification shown after the switch.
 5. In the environment's Medusa Admin, enable the payment provider in the regions where customers can pay with it. Learn how in the [Regions](!user-guide!/settings/regions#edit-region-details) Merchant Guide. The provider's name is:
    - **Medusa Payments** if you use a Medusa Payments account.
@@ -76,13 +76,28 @@ To use a live account in an environment:
 
 Once the deployment finishes, customers can pay with the live account at checkout.
 
-If your organization has more than one live account, such as several connected Stripe accounts, follow the same steps to switch the environment to another one. The environment stops taking payments with the account it used before.
-
 <Note type="warning">
 
-Payments move to the other account within a few minutes, and checkout fails until you redeploy the environment. Payments that aren't captured yet can't be captured after you switch accounts.
+When you switch from the test account to a live account, payments move to the live account within a few minutes, and checkout fails until you redeploy the environment. Payments that aren't captured yet can't be captured after you switch accounts.
 
 </Note>
+
+### Use Multiple Live Accounts
+
+An environment can take payments with several of your organization's live accounts at the same time, such as several connected Stripe accounts.
+
+To add another live account to an environment that already uses a live account, follow the steps in the [Use a Live Account](#use-a-live-account) section on another active account. Medusa adds the account alongside the accounts the environment already uses, instead of replacing them.
+
+### Stop Using a Live Account
+
+To stop taking payments with one of the live accounts that an environment uses:
+
+1. In the [environment's dashboard](../../environments/long-lived/page.mdx#open-environment-dashboard), click **Payments** in the sidebar.
+2. In the **Account** section, find the account under **Live**, and click **Stop Using**. The button only shows on accounts that the environment uses.
+3. Confirm the removal.
+4. [Redeploy the environment](../../environments/long-lived/page.mdx#redeploy-environment).
+
+The environment keeps taking payments with its other live accounts.
 
 ### Switch Back to the Test Account
 
@@ -90,7 +105,7 @@ To switch an environment back to its test account:
 
 1. In the [environment's dashboard](../../environments/long-lived/page.mdx#open-environment-dashboard), click **Payments** in the sidebar.
 2. In the **Account** section, find the account under **Test**, and click **Use this account**.
-3. Confirm the switch.
+3. Confirm switching back to test mode.
 4. [Redeploy the environment](../../environments/long-lived/page.mdx#redeploy-environment). You can also redeploy from the notification shown after the switch.
 5. In the environment's Medusa Admin, enable the **Medusa Payments** payment provider in the regions where customers can pay with it. Learn how in the [Regions](!user-guide!/settings/regions#edit-region-details) Merchant Guide.
 
@@ -195,7 +210,9 @@ To manage the payment methods of an environment's test account:
 1. In the [environment's dashboard](../../environments/long-lived/page.mdx#open-environment-dashboard), click **Payments** in the sidebar.
 2. Scroll down to the **Transactions** section at the bottom of the page.
 3. If the environment uses a live account, choose the test account from the selector next to the section's title.
-4. Click the **Payment methods** tab.
+4. Click the **Payment Methods** tab, next to the **Payments** and **Reports** tabs.
 5. Turn the payment methods you want to test on, and the ones you don't want to test off.
+
+The **Payment Methods** tab only shows for test accounts. For a live account, the section only shows the **Payments** tab, since you manage a live account's payment methods in your organization's payment settings.
 
 To manage your live account's payment methods, refer to the [Manage Payment Methods](../accounts/page.mdx#manage-payment-methods) section of the Payment Accounts guide.

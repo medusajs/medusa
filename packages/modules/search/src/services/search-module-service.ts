@@ -486,7 +486,11 @@ export default class SearchModuleService
    * (e.g. `db:migrate`), not something a booting worker invents.
    */
   protected async onApplicationStart_(): Promise<void> {
-    if (!this.indexes_.size || !this.isWorkerMode) {
+    if (
+      !this.indexes_.size ||
+      !this.isWorkerMode ||
+      this.moduleOptions_.seed_on_start === false
+    ) {
       return
     }
 

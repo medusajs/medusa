@@ -3125,15 +3125,32 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@medusajs/admin-bundler@npm:2.23.1, @medusajs/admin-bundler@workspace:packages/admin/admin-bundler":
+"@mapbox/node-pre-gyp@npm:^2.0.0":
+  version: 2.0.3
+  resolution: "@mapbox/node-pre-gyp@npm:2.0.3"
+  dependencies:
+    consola: "npm:^3.2.3"
+    detect-libc: "npm:^2.0.0"
+    https-proxy-agent: "npm:^7.0.5"
+    node-fetch: "npm:^2.6.7"
+    nopt: "npm:^8.0.0"
+    semver: "npm:^7.5.3"
+    tar: "npm:^7.4.0"
+  bin:
+    node-pre-gyp: bin/node-pre-gyp
+  checksum: 10c0/6243c60f0d7327772c679aad20f17bcbf771b362fb7fbf1ae6dcf8dd379bb852e5af26180ab1e987a75dffa7cd5445414dc47e2acbcfe820cb08374deebecbc3
+  languageName: node
+  linkType: hard
+
+"@medusajs/admin-bundler@npm:2.23.2, @medusajs/admin-bundler@workspace:packages/admin/admin-bundler":
   version: 0.0.0-use.local
   resolution: "@medusajs/admin-bundler@workspace:packages/admin/admin-bundler"
   dependencies:
-    "@medusajs/admin-shared": "npm:2.23.1"
-    "@medusajs/admin-vite-plugin": "npm:2.23.1"
-    "@medusajs/dashboard": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/ui-preset": "npm:2.23.1"
+    "@medusajs/admin-shared": "npm:2.23.2"
+    "@medusajs/admin-vite-plugin": "npm:2.23.2"
+    "@medusajs/dashboard": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/ui-preset": "npm:2.23.2"
     "@tailwindcss/vite": "npm:^4.3.5"
     "@vitejs/plugin-react": "npm:^6.3.0"
     compression: "npm:^1.8.2"
@@ -3146,29 +3163,29 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/admin-sdk@npm:2.23.1, @medusajs/admin-sdk@workspace:packages/admin/admin-sdk":
+"@medusajs/admin-sdk@npm:2.23.2, @medusajs/admin-sdk@workspace:packages/admin/admin-sdk":
   version: 0.0.0-use.local
   resolution: "@medusajs/admin-sdk@workspace:packages/admin/admin-sdk"
   dependencies:
-    "@medusajs/admin-shared": "npm:2.23.1"
+    "@medusajs/admin-shared": "npm:2.23.2"
     zod: "npm:4.6.7"
   languageName: unknown
   linkType: soft
 
-"@medusajs/admin-shared@npm:2.23.1, @medusajs/admin-shared@workspace:packages/admin/admin-shared":
+"@medusajs/admin-shared@npm:2.23.2, @medusajs/admin-shared@workspace:packages/admin/admin-shared":
   version: 0.0.0-use.local
   resolution: "@medusajs/admin-shared@workspace:packages/admin/admin-shared"
   languageName: unknown
   linkType: soft
 
-"@medusajs/admin-vite-plugin@npm:2.23.1, @medusajs/admin-vite-plugin@workspace:packages/admin/admin-vite-plugin":
+"@medusajs/admin-vite-plugin@npm:2.23.2, @medusajs/admin-vite-plugin@workspace:packages/admin/admin-vite-plugin":
   version: 0.0.0-use.local
   resolution: "@medusajs/admin-vite-plugin@workspace:packages/admin/admin-vite-plugin"
   dependencies:
     "@babel/parser": "npm:8.0.10"
     "@babel/traverse": "npm:8.0.10"
     "@babel/types": "npm:8.0.10"
-    "@medusajs/admin-shared": "npm:2.23.1"
+    "@medusajs/admin-shared": "npm:2.23.2"
     fdir: "npm:6.5.0"
     magic-string: "npm:1.4.3"
     outdent: "npm:^0.8.0"
@@ -3179,112 +3196,112 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/analytics-local@npm:2.23.1, @medusajs/analytics-local@workspace:packages/modules/providers/analytics-local":
+"@medusajs/analytics-local@npm:2.23.2, @medusajs/analytics-local@workspace:packages/modules/providers/analytics-local":
   version: 0.0.0-use.local
   resolution: "@medusajs/analytics-local@workspace:packages/modules/providers/analytics-local"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/analytics-posthog@npm:2.23.1, @medusajs/analytics-posthog@workspace:packages/modules/providers/analytics-posthog":
+"@medusajs/analytics-posthog@npm:2.23.2, @medusajs/analytics-posthog@workspace:packages/modules/providers/analytics-posthog":
   version: 0.0.0-use.local
   resolution: "@medusajs/analytics-posthog@workspace:packages/modules/providers/analytics-posthog"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
     posthog-node: "npm:^5.57.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
     posthog-node: ^5.57.0
   languageName: unknown
   linkType: soft
 
-"@medusajs/analytics@npm:2.23.1, @medusajs/analytics@workspace:packages/modules/analytics":
+"@medusajs/analytics@npm:2.23.2, @medusajs/analytics@workspace:packages/modules/analytics":
   version: 0.0.0-use.local
   resolution: "@medusajs/analytics@workspace:packages/modules/analytics"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/api-key@npm:2.23.1, @medusajs/api-key@workspace:^, @medusajs/api-key@workspace:packages/modules/api-key":
+"@medusajs/api-key@npm:2.23.2, @medusajs/api-key@workspace:^, @medusajs/api-key@workspace:packages/modules/api-key":
   version: 0.0.0-use.local
   resolution: "@medusajs/api-key@workspace:packages/modules/api-key"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/audit@npm:2.23.1, @medusajs/audit@workspace:packages/modules/audit":
+"@medusajs/audit@npm:2.23.2, @medusajs/audit@workspace:packages/modules/audit":
   version: 0.0.0-use.local
   resolution: "@medusajs/audit@workspace:packages/modules/audit"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/auth-emailpass@npm:2.23.1, @medusajs/auth-emailpass@workspace:packages/modules/providers/auth-emailpass":
+"@medusajs/auth-emailpass@npm:2.23.2, @medusajs/auth-emailpass@workspace:packages/modules/providers/auth-emailpass":
   version: 0.0.0-use.local
   resolution: "@medusajs/auth-emailpass@workspace:packages/modules/providers/auth-emailpass"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
     scrypt-kdf: "npm:^4.0.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/auth-github@npm:2.23.1, @medusajs/auth-github@workspace:packages/modules/providers/auth-github":
+"@medusajs/auth-github@npm:2.23.2, @medusajs/auth-github@workspace:packages/modules/providers/auth-github":
   version: 0.0.0-use.local
   resolution: "@medusajs/auth-github@workspace:packages/modules/providers/auth-github"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/auth-google@npm:2.23.1, @medusajs/auth-google@workspace:packages/modules/providers/auth-google":
+"@medusajs/auth-google@npm:2.23.2, @medusajs/auth-google@workspace:packages/modules/providers/auth-google":
   version: 0.0.0-use.local
   resolution: "@medusajs/auth-google@workspace:packages/modules/providers/auth-google"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
     jsonwebtoken: "npm:^9.0.2"
     jwks-rsa: "npm:^4.1.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/auth-oidc@npm:2.23.1, @medusajs/auth-oidc@workspace:packages/modules/providers/auth-oidc":
+"@medusajs/auth-oidc@npm:2.23.2, @medusajs/auth-oidc@workspace:packages/modules/providers/auth-oidc":
   version: 0.0.0-use.local
   resolution: "@medusajs/auth-oidc@workspace:packages/modules/providers/auth-oidc"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
     oauth4webapi: "npm:^3.8.8"
     openid-client: "npm:^6.8.8"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/auth@npm:2.23.1, @medusajs/auth@workspace:*, @medusajs/auth@workspace:packages/modules/auth":
+"@medusajs/auth@npm:2.23.2, @medusajs/auth@workspace:*, @medusajs/auth@workspace:packages/modules/auth":
   version: 0.0.0-use.local
   resolution: "@medusajs/auth@workspace:packages/modules/auth"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
     "@otplib/core": "npm:^13.5.0"
     "@otplib/plugin-crypto-node": "npm:^13.5.0"
     "@otplib/totp": "npm:^13.5.0"
@@ -3293,77 +3310,87 @@ __metadata:
     jwks-rsa: "npm:^4.1.0"
     scrypt-kdf: "npm:^4.0.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/cache-inmemory@npm:2.23.1, @medusajs/cache-inmemory@workspace:*, @medusajs/cache-inmemory@workspace:packages/modules/cache-inmemory":
+"@medusajs/bundler@npm:2.23.2, @medusajs/bundler@workspace:packages/core/bundler":
+  version: 0.0.0-use.local
+  resolution: "@medusajs/bundler@workspace:packages/core/bundler"
+  dependencies:
+    "@medusajs/framework": "npm:2.23.2"
+    "@vercel/nft": "npm:^1.11.0"
+    esbuild: "npm:^0.28.2"
+  languageName: unknown
+  linkType: soft
+
+"@medusajs/cache-inmemory@npm:2.23.2, @medusajs/cache-inmemory@workspace:*, @medusajs/cache-inmemory@workspace:packages/modules/cache-inmemory":
   version: 0.0.0-use.local
   resolution: "@medusajs/cache-inmemory@workspace:packages/modules/cache-inmemory"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/cache-redis@npm:2.23.1, @medusajs/cache-redis@workspace:packages/modules/cache-redis":
+"@medusajs/cache-redis@npm:2.23.2, @medusajs/cache-redis@workspace:packages/modules/cache-redis":
   version: 0.0.0-use.local
   resolution: "@medusajs/cache-redis@workspace:packages/modules/cache-redis"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
     ioredis: "npm:^6.0.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/caching-redis@npm:2.23.1, @medusajs/caching-redis@workspace:packages/modules/providers/caching-redis":
+"@medusajs/caching-redis@npm:2.23.2, @medusajs/caching-redis@workspace:packages/modules/providers/caching-redis":
   version: 0.0.0-use.local
   resolution: "@medusajs/caching-redis@workspace:packages/modules/providers/caching-redis"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
     ioredis: "npm:^6.0.0"
     xxhash-wasm: "npm:^1.1.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/caching@npm:2.23.1, @medusajs/caching@workspace:*, @medusajs/caching@workspace:packages/modules/caching":
+"@medusajs/caching@npm:2.23.2, @medusajs/caching@workspace:*, @medusajs/caching@workspace:packages/modules/caching":
   version: 0.0.0-use.local
   resolution: "@medusajs/caching@workspace:packages/modules/caching"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
     awilix: "npm:^13.0.5"
     fast-json-stable-stringify: "npm:^2.1.0"
     node-cache: "npm:^5.1.2"
     xxhash-wasm: "npm:^1.1.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
     awilix: ^13.0.5
   languageName: unknown
   linkType: soft
 
-"@medusajs/cart@npm:2.23.1, @medusajs/cart@workspace:packages/modules/cart":
+"@medusajs/cart@npm:2.23.2, @medusajs/cart@workspace:packages/modules/cart":
   version: 0.0.0-use.local
   resolution: "@medusajs/cart@workspace:packages/modules/cart"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/cli@npm:2.23.1, @medusajs/cli@workspace:packages/cli/medusa-cli":
+"@medusajs/cli@npm:2.23.2, @medusajs/cli@workspace:packages/cli/medusa-cli":
   version: 0.0.0-use.local
   resolution: "@medusajs/cli@workspace:packages/cli/medusa-cli"
   dependencies:
-    "@medusajs/deps": "npm:2.23.1"
-    "@medusajs/telemetry": "npm:2.23.1"
-    "@medusajs/utils": "npm:2.23.1"
+    "@medusajs/deps": "npm:2.23.2"
+    "@medusajs/telemetry": "npm:2.23.2"
+    "@medusajs/utils": "npm:2.23.2"
     "@types/express": "npm:^5.0.6"
     configstore: "npm:^8.0.0"
     dotenv: "npm:^18.0.9"
@@ -3392,19 +3419,19 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/cloud@npm:2.23.1, @medusajs/cloud@workspace:^, @medusajs/cloud@workspace:packages/plugins/cloud":
+"@medusajs/cloud@npm:2.23.2, @medusajs/cloud@workspace:^, @medusajs/cloud@workspace:packages/plugins/cloud":
   version: 0.0.0-use.local
   resolution: "@medusajs/cloud@workspace:packages/plugins/cloud"
   dependencies:
-    "@medusajs/admin-sdk": "npm:2.23.1"
-    "@medusajs/cli": "npm:2.23.1"
-    "@medusajs/dashboard": "npm:2.23.1"
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/icons": "npm:2.23.1"
-    "@medusajs/js-sdk": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/ui": "npm:4.3.1"
-    "@medusajs/ui-preset": "npm:2.23.1"
+    "@medusajs/admin-sdk": "npm:2.23.2"
+    "@medusajs/cli": "npm:2.23.2"
+    "@medusajs/dashboard": "npm:2.23.2"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/icons": "npm:2.23.2"
+    "@medusajs/js-sdk": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/ui": "npm:4.3.2"
+    "@medusajs/ui-preset": "npm:2.23.2"
     "@swc/core": "npm:^1.16.20"
     "@tanstack/react-query": "npm:5.107.1"
     "@types/node": "npm:^22.20.5"
@@ -3412,13 +3439,13 @@ __metadata:
     dompurify: "npm:3.4.17"
     typescript: "npm:@typescript/typescript6@^6.0.2"
   peerDependencies:
-    "@medusajs/admin-sdk": 2.23.1
-    "@medusajs/cli": 2.23.1
-    "@medusajs/dashboard": 2.23.1
-    "@medusajs/framework": 2.23.1
-    "@medusajs/icons": 2.23.1
-    "@medusajs/test-utils": 2.23.1
-    "@medusajs/ui": 4.3.1
+    "@medusajs/admin-sdk": 2.23.2
+    "@medusajs/cli": 2.23.2
+    "@medusajs/dashboard": 2.23.2
+    "@medusajs/framework": 2.23.2
+    "@medusajs/icons": 2.23.2
+    "@medusajs/test-utils": 2.23.2
+    "@medusajs/ui": 4.3.2
     react: ^19.3.1
     react-dom: ^19.3.1
     react-router-dom: ^6.30.4 || ^7.0.0
@@ -3444,42 +3471,42 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/core-flows@npm:2.23.1, @medusajs/core-flows@workspace:*, @medusajs/core-flows@workspace:^, @medusajs/core-flows@workspace:packages/core/core-flows":
+"@medusajs/core-flows@npm:2.23.2, @medusajs/core-flows@workspace:*, @medusajs/core-flows@workspace:^, @medusajs/core-flows@workspace:packages/core/core-flows":
   version: 0.0.0-use.local
   resolution: "@medusajs/core-flows@workspace:packages/core/core-flows"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
     csv-parse: "npm:^7.0.2"
     deeks: "npm:^3.2.1"
     json-2-csv: "npm:^5.6.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/currency@npm:2.23.1, @medusajs/currency@workspace:^, @medusajs/currency@workspace:packages/modules/currency":
+"@medusajs/currency@npm:2.23.2, @medusajs/currency@workspace:^, @medusajs/currency@workspace:packages/modules/currency":
   version: 0.0.0-use.local
   resolution: "@medusajs/currency@workspace:packages/modules/currency"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/customer@npm:2.23.1, @medusajs/customer@workspace:^, @medusajs/customer@workspace:packages/modules/customer":
+"@medusajs/customer@npm:2.23.2, @medusajs/customer@workspace:^, @medusajs/customer@workspace:packages/modules/customer":
   version: 0.0.0-use.local
   resolution: "@medusajs/customer@workspace:packages/modules/customer"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/dashboard@npm:2.23.1, @medusajs/dashboard@workspace:packages/admin/dashboard":
+"@medusajs/dashboard@npm:2.23.2, @medusajs/dashboard@workspace:packages/admin/dashboard":
   version: 0.0.0-use.local
   resolution: "@medusajs/dashboard@workspace:packages/admin/dashboard"
   dependencies:
@@ -3490,13 +3517,13 @@ __metadata:
     "@dnd-kit/utilities": "npm:^3.2.2"
     "@hookform/error-message": "npm:^2.0.1"
     "@hookform/resolvers": "npm:6.0.0"
-    "@medusajs/admin-shared": "npm:2.23.1"
-    "@medusajs/admin-vite-plugin": "npm:2.23.1"
-    "@medusajs/icons": "npm:2.23.1"
-    "@medusajs/js-sdk": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/ui": "npm:4.3.1"
-    "@medusajs/ui-preset": "npm:2.23.1"
+    "@medusajs/admin-shared": "npm:2.23.2"
+    "@medusajs/admin-vite-plugin": "npm:2.23.2"
+    "@medusajs/icons": "npm:2.23.2"
+    "@medusajs/js-sdk": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/ui": "npm:4.3.2"
+    "@medusajs/ui-preset": "npm:2.23.2"
     "@radix-ui/react-dialog": "npm:1.3.1"
     "@radix-ui/react-dismissable-layer": "npm:1.2.1"
     "@tanstack/react-query": "npm:5.107.1"
@@ -3532,7 +3559,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/deps@npm:2.23.1, @medusajs/deps@workspace:packages/deps":
+"@medusajs/deps@npm:2.23.2, @medusajs/deps@workspace:packages/deps":
   version: 0.0.0-use.local
   resolution: "@medusajs/deps@workspace:packages/deps"
   dependencies:
@@ -3552,23 +3579,23 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/draft-order@npm:2.23.1, @medusajs/draft-order@workspace:packages/plugins/draft-order":
+"@medusajs/draft-order@npm:2.23.2, @medusajs/draft-order@workspace:packages/plugins/draft-order":
   version: 0.0.0-use.local
   resolution: "@medusajs/draft-order@workspace:packages/plugins/draft-order"
   dependencies:
     "@ariakit/react": "npm:^0.4.15"
     "@babel/runtime": "npm:^8.0.10"
     "@hookform/resolvers": "npm:6.0.0"
-    "@medusajs/admin-sdk": "npm:2.23.1"
-    "@medusajs/cli": "npm:2.23.1"
-    "@medusajs/dashboard": "npm:2.23.1"
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/icons": "npm:2.23.1"
-    "@medusajs/js-sdk": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/ui": "npm:4.3.1"
-    "@medusajs/ui-preset": "npm:2.23.1"
+    "@medusajs/admin-sdk": "npm:2.23.2"
+    "@medusajs/cli": "npm:2.23.2"
+    "@medusajs/dashboard": "npm:2.23.2"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/icons": "npm:2.23.2"
+    "@medusajs/js-sdk": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/ui": "npm:4.3.2"
+    "@medusajs/ui-preset": "npm:2.23.2"
     "@tanstack/react-query": "npm:5.107.1"
     "@uiw/react-json-view": "npm:^2.0.0-alpha.17"
     cross-env: "npm:^10.1.0"
@@ -3580,13 +3607,13 @@ __metadata:
     react-hook-form: "npm:7.92.0"
     zod: "npm:4.6.7"
   peerDependencies:
-    "@medusajs/admin-sdk": 2.23.1
-    "@medusajs/cli": 2.23.1
-    "@medusajs/dashboard": 2.23.1
-    "@medusajs/framework": 2.23.1
-    "@medusajs/icons": 2.23.1
-    "@medusajs/test-utils": 2.23.1
-    "@medusajs/ui": 4.3.1
+    "@medusajs/admin-sdk": 2.23.2
+    "@medusajs/cli": 2.23.2
+    "@medusajs/dashboard": 2.23.2
+    "@medusajs/framework": 2.23.2
+    "@medusajs/icons": 2.23.2
+    "@medusajs/test-utils": 2.23.2
+    "@medusajs/ui": 4.3.2
     react: ^19.3.1
     react-dom: ^19.3.1
     react-router-dom: ^6.30.4 || ^7.0.0
@@ -3629,79 +3656,79 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/event-bus-local@npm:2.23.1, @medusajs/event-bus-local@workspace:*, @medusajs/event-bus-local@workspace:packages/modules/event-bus-local":
+"@medusajs/event-bus-local@npm:2.23.2, @medusajs/event-bus-local@workspace:*, @medusajs/event-bus-local@workspace:packages/modules/event-bus-local":
   version: 0.0.0-use.local
   resolution: "@medusajs/event-bus-local@workspace:packages/modules/event-bus-local"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/event-bus-redis@npm:2.23.1, @medusajs/event-bus-redis@workspace:*, @medusajs/event-bus-redis@workspace:packages/modules/event-bus-redis":
+"@medusajs/event-bus-redis@npm:2.23.2, @medusajs/event-bus-redis@workspace:*, @medusajs/event-bus-redis@workspace:packages/modules/event-bus-redis":
   version: 0.0.0-use.local
   resolution: "@medusajs/event-bus-redis@workspace:packages/modules/event-bus-redis"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/utils": "npm:2.23.2"
     bullmq: "npm:6.7.6"
     ioredis: "npm:^6.0.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/file-local@npm:2.23.1, @medusajs/file-local@workspace:packages/modules/providers/file-local":
+"@medusajs/file-local@npm:2.23.2, @medusajs/file-local@workspace:packages/modules/providers/file-local":
   version: 0.0.0-use.local
   resolution: "@medusajs/file-local@workspace:packages/modules/providers/file-local"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/file-s3@npm:2.23.1, @medusajs/file-s3@workspace:packages/modules/providers/file-s3":
+"@medusajs/file-s3@npm:2.23.2, @medusajs/file-s3@workspace:packages/modules/providers/file-s3":
   version: 0.0.0-use.local
   resolution: "@medusajs/file-s3@workspace:packages/modules/providers/file-s3"
   dependencies:
     "@aws-sdk/client-s3": "npm:^3.1156.0"
     "@aws-sdk/lib-storage": "npm:^3.1156.0"
     "@aws-sdk/s3-request-presigner": "npm:^3.1156.0"
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
     ulid: "npm:^3.0.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/file@npm:2.23.1, @medusajs/file@workspace:packages/modules/file":
+"@medusajs/file@npm:2.23.2, @medusajs/file@workspace:packages/modules/file":
   version: 0.0.0-use.local
   resolution: "@medusajs/file@workspace:packages/modules/file"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/framework@npm:2.23.1, @medusajs/framework@workspace:*, @medusajs/framework@workspace:packages/core/framework":
+"@medusajs/framework@npm:2.23.2, @medusajs/framework@workspace:*, @medusajs/framework@workspace:packages/core/framework":
   version: 0.0.0-use.local
   resolution: "@medusajs/framework@workspace:packages/core/framework"
   dependencies:
     "@aws-sdk/client-dynamodb": "npm:^3.1156.0"
     "@jercle/yargonaut": "npm:^1.1.5"
-    "@medusajs/cli": "npm:2.23.1"
-    "@medusajs/deps": "npm:2.23.1"
-    "@medusajs/modules-sdk": "npm:2.23.1"
-    "@medusajs/orchestration": "npm:2.23.1"
-    "@medusajs/telemetry": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/utils": "npm:2.23.1"
-    "@medusajs/workflows-sdk": "npm:2.23.1"
+    "@medusajs/cli": "npm:2.23.2"
+    "@medusajs/deps": "npm:2.23.2"
+    "@medusajs/modules-sdk": "npm:2.23.2"
+    "@medusajs/orchestration": "npm:2.23.2"
+    "@medusajs/telemetry": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/utils": "npm:2.23.2"
+    "@medusajs/workflows-sdk": "npm:2.23.2"
     "@types/express": "npm:^5.0.6"
     chokidar: "npm:^6.0.0"
     compression: "npm:^1.8.2"
@@ -3721,30 +3748,30 @@ __metadata:
     tsconfig-paths: "npm:^4.2.0"
     zod-validation-error: "npm:5.0.0"
   peerDependencies:
-    "@medusajs/cli": 2.23.1
+    "@medusajs/cli": 2.23.2
   bin:
     medusa-mikro-orm: dist/mikro-orm-cli/bin.js
   languageName: unknown
   linkType: soft
 
-"@medusajs/fulfillment-manual@npm:2.23.1, @medusajs/fulfillment-manual@workspace:^, @medusajs/fulfillment-manual@workspace:packages/modules/providers/fulfillment-manual":
+"@medusajs/fulfillment-manual@npm:2.23.2, @medusajs/fulfillment-manual@workspace:^, @medusajs/fulfillment-manual@workspace:packages/modules/providers/fulfillment-manual":
   version: 0.0.0-use.local
   resolution: "@medusajs/fulfillment-manual@workspace:packages/modules/providers/fulfillment-manual"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/fulfillment@npm:2.23.1, @medusajs/fulfillment@workspace:^, @medusajs/fulfillment@workspace:packages/modules/fulfillment":
+"@medusajs/fulfillment@npm:2.23.2, @medusajs/fulfillment@workspace:^, @medusajs/fulfillment@workspace:packages/modules/fulfillment":
   version: 0.0.0-use.local
   resolution: "@medusajs/fulfillment@workspace:packages/modules/fulfillment"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
@@ -3764,25 +3791,25 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/icons@npm:2.23.1, @medusajs/icons@workspace:packages/design-system/icons":
+"@medusajs/icons@npm:2.23.2, @medusajs/icons@workspace:packages/design-system/icons":
   version: 0.0.0-use.local
   resolution: "@medusajs/icons@workspace:packages/design-system/icons"
   dependencies:
-    "@medusajs/toolbox": "npm:2.23.1"
+    "@medusajs/toolbox": "npm:2.23.2"
     react: "npm:^19.3.1"
   peerDependencies:
     react: ^18.3.1 || ^19.0.0
   languageName: unknown
   linkType: soft
 
-"@medusajs/index@npm:2.23.1, @medusajs/index@workspace:packages/modules/index":
+"@medusajs/index@npm:2.23.2, @medusajs/index@workspace:packages/modules/index":
   version: 0.0.0-use.local
   resolution: "@medusajs/index@workspace:packages/modules/index"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
@@ -3792,68 +3819,68 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/inventory@npm:2.23.1, @medusajs/inventory@workspace:^, @medusajs/inventory@workspace:packages/modules/inventory":
+"@medusajs/inventory@npm:2.23.2, @medusajs/inventory@workspace:^, @medusajs/inventory@workspace:packages/modules/inventory":
   version: 0.0.0-use.local
   resolution: "@medusajs/inventory@workspace:packages/modules/inventory"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/js-sdk@npm:2.23.1, @medusajs/js-sdk@workspace:packages/core/js-sdk":
+"@medusajs/js-sdk@npm:2.23.2, @medusajs/js-sdk@workspace:packages/core/js-sdk":
   version: 0.0.0-use.local
   resolution: "@medusajs/js-sdk@workspace:packages/core/js-sdk"
   dependencies:
-    "@medusajs/types": "npm:2.23.1"
+    "@medusajs/types": "npm:2.23.2"
     fetch-event-stream: "npm:^0.1.5"
     qs: "npm:^6.16.1"
   languageName: unknown
   linkType: soft
 
-"@medusajs/link-modules@npm:2.23.1, @medusajs/link-modules@workspace:^, @medusajs/link-modules@workspace:packages/modules/link-modules":
+"@medusajs/link-modules@npm:2.23.2, @medusajs/link-modules@workspace:^, @medusajs/link-modules@workspace:packages/modules/link-modules":
   version: 0.0.0-use.local
   resolution: "@medusajs/link-modules@workspace:packages/modules/link-modules"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
     cross-env: "npm:^10.1.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/locking-postgres@npm:2.23.1, @medusajs/locking-postgres@workspace:packages/modules/providers/locking-postgres":
+"@medusajs/locking-postgres@npm:2.23.2, @medusajs/locking-postgres@workspace:packages/modules/providers/locking-postgres":
   version: 0.0.0-use.local
   resolution: "@medusajs/locking-postgres@workspace:packages/modules/providers/locking-postgres"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/locking-redis@npm:2.23.1, @medusajs/locking-redis@workspace:packages/modules/providers/locking-redis":
+"@medusajs/locking-redis@npm:2.23.2, @medusajs/locking-redis@workspace:packages/modules/providers/locking-redis":
   version: 0.0.0-use.local
   resolution: "@medusajs/locking-redis@workspace:packages/modules/providers/locking-redis"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
     ioredis: "npm:^6.0.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/locking@npm:2.23.1, @medusajs/locking@workspace:packages/modules/locking":
+"@medusajs/locking@npm:2.23.2, @medusajs/locking@workspace:packages/modules/locking":
   version: 0.0.0-use.local
   resolution: "@medusajs/locking@workspace:packages/modules/locking"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
@@ -3861,16 +3888,16 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@medusajs/loyalty-plugin@workspace:packages/plugins/loyalty"
   dependencies:
-    "@medusajs/admin-sdk": "npm:2.23.1"
-    "@medusajs/cli": "npm:2.23.1"
-    "@medusajs/dashboard": "npm:2.23.1"
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/icons": "npm:2.23.1"
-    "@medusajs/medusa": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/ui": "npm:4.3.1"
-    "@medusajs/ui-preset": "npm:2.23.1"
+    "@medusajs/admin-sdk": "npm:2.23.2"
+    "@medusajs/cli": "npm:2.23.2"
+    "@medusajs/dashboard": "npm:2.23.2"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/icons": "npm:2.23.2"
+    "@medusajs/medusa": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/ui": "npm:4.3.2"
+    "@medusajs/ui-preset": "npm:2.23.2"
     "@swc/core": "npm:^1.16.20"
     "@tanstack/react-table": "npm:9.3.1"
     "@types/node": "npm:^22.20.5"
@@ -3878,14 +3905,14 @@ __metadata:
     ts-node: "npm:^10.9.2"
     typescript: "npm:@typescript/typescript6@^6.0.2"
   peerDependencies:
-    "@medusajs/admin-sdk": 2.23.1
-    "@medusajs/cli": 2.23.1
-    "@medusajs/dashboard": 2.23.1
-    "@medusajs/framework": 2.23.1
-    "@medusajs/icons": 2.23.1
-    "@medusajs/medusa": 2.23.1
-    "@medusajs/test-utils": 2.23.1
-    "@medusajs/ui": 4.3.1
+    "@medusajs/admin-sdk": 2.23.2
+    "@medusajs/cli": 2.23.2
+    "@medusajs/dashboard": 2.23.2
+    "@medusajs/framework": 2.23.2
+    "@medusajs/icons": 2.23.2
+    "@medusajs/medusa": 2.23.2
+    "@medusajs/test-utils": 2.23.2
+    "@medusajs/ui": 4.3.2
     "@tanstack/react-table": ^9.3.1
     react: ^19.3.1
     react-dom: ^19.3.1
@@ -3912,13 +3939,13 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/medusa-oas-cli@npm:2.23.1, @medusajs/medusa-oas-cli@workspace:packages/cli/oas/medusa-oas-cli":
+"@medusajs/medusa-oas-cli@npm:2.23.2, @medusajs/medusa-oas-cli@workspace:packages/cli/oas/medusa-oas-cli":
   version: 0.0.0-use.local
   resolution: "@medusajs/medusa-oas-cli@workspace:packages/cli/oas/medusa-oas-cli"
   dependencies:
-    "@medusajs/medusa": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/utils": "npm:2.23.1"
+    "@medusajs/medusa": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/utils": "npm:2.23.2"
     "@readme/openapi-parser": "npm:^10.0.0"
     "@redocly/cli": "npm:2.71.0"
     commander: "npm:^15.0.0"
@@ -3932,72 +3959,73 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/medusa@npm:2.23.1, @medusajs/medusa@workspace:*, @medusajs/medusa@workspace:packages/medusa":
+"@medusajs/medusa@npm:2.23.2, @medusajs/medusa@workspace:*, @medusajs/medusa@workspace:packages/medusa":
   version: 0.0.0-use.local
   resolution: "@medusajs/medusa@workspace:packages/medusa"
   dependencies:
     "@inquirer/checkbox": "npm:^5.2.7"
     "@inquirer/confirm": "npm:^6.3.4"
     "@inquirer/input": "npm:^5.1.8"
-    "@medusajs/admin-bundler": "npm:2.23.1"
-    "@medusajs/analytics": "npm:2.23.1"
-    "@medusajs/analytics-local": "npm:2.23.1"
-    "@medusajs/analytics-posthog": "npm:2.23.1"
-    "@medusajs/api-key": "npm:2.23.1"
-    "@medusajs/audit": "npm:2.23.1"
-    "@medusajs/auth": "npm:2.23.1"
-    "@medusajs/auth-emailpass": "npm:2.23.1"
-    "@medusajs/auth-github": "npm:2.23.1"
-    "@medusajs/auth-google": "npm:2.23.1"
-    "@medusajs/auth-oidc": "npm:2.23.1"
-    "@medusajs/cache-inmemory": "npm:2.23.1"
-    "@medusajs/cache-redis": "npm:2.23.1"
-    "@medusajs/caching": "npm:2.23.1"
-    "@medusajs/caching-redis": "npm:2.23.1"
-    "@medusajs/cart": "npm:2.23.1"
-    "@medusajs/cloud": "npm:2.23.1"
-    "@medusajs/core-flows": "npm:2.23.1"
-    "@medusajs/currency": "npm:2.23.1"
-    "@medusajs/customer": "npm:2.23.1"
-    "@medusajs/draft-order": "npm:2.23.1"
-    "@medusajs/event-bus-local": "npm:2.23.1"
-    "@medusajs/event-bus-redis": "npm:2.23.1"
-    "@medusajs/file": "npm:2.23.1"
-    "@medusajs/file-local": "npm:2.23.1"
-    "@medusajs/file-s3": "npm:2.23.1"
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/fulfillment": "npm:2.23.1"
-    "@medusajs/fulfillment-manual": "npm:2.23.1"
-    "@medusajs/index": "npm:2.23.1"
-    "@medusajs/inventory": "npm:2.23.1"
-    "@medusajs/link-modules": "npm:2.23.1"
-    "@medusajs/locking": "npm:2.23.1"
-    "@medusajs/locking-postgres": "npm:2.23.1"
-    "@medusajs/locking-redis": "npm:2.23.1"
-    "@medusajs/notification": "npm:2.23.1"
-    "@medusajs/notification-local": "npm:2.23.1"
-    "@medusajs/notification-sendgrid": "npm:2.23.1"
-    "@medusajs/order": "npm:2.23.1"
-    "@medusajs/payment": "npm:2.23.1"
-    "@medusajs/payment-adyen": "npm:2.23.1"
-    "@medusajs/payment-stripe": "npm:2.23.1"
-    "@medusajs/pricing": "npm:2.23.1"
-    "@medusajs/product": "npm:2.23.1"
-    "@medusajs/promotion": "npm:2.23.1"
-    "@medusajs/rbac": "npm:2.23.1"
-    "@medusajs/region": "npm:2.23.1"
-    "@medusajs/sales-channel": "npm:2.23.1"
-    "@medusajs/search": "npm:2.23.1"
-    "@medusajs/search-postgres": "npm:2.23.1"
-    "@medusajs/settings": "npm:2.23.1"
-    "@medusajs/stock-location": "npm:2.23.1"
-    "@medusajs/store": "npm:2.23.1"
-    "@medusajs/tax": "npm:2.23.1"
-    "@medusajs/telemetry": "npm:2.23.1"
-    "@medusajs/translation": "npm:2.23.1"
-    "@medusajs/user": "npm:2.23.1"
-    "@medusajs/workflow-engine-inmemory": "npm:2.23.1"
-    "@medusajs/workflow-engine-redis": "npm:2.23.1"
+    "@medusajs/admin-bundler": "npm:2.23.2"
+    "@medusajs/analytics": "npm:2.23.2"
+    "@medusajs/analytics-local": "npm:2.23.2"
+    "@medusajs/analytics-posthog": "npm:2.23.2"
+    "@medusajs/api-key": "npm:2.23.2"
+    "@medusajs/audit": "npm:2.23.2"
+    "@medusajs/auth": "npm:2.23.2"
+    "@medusajs/auth-emailpass": "npm:2.23.2"
+    "@medusajs/auth-github": "npm:2.23.2"
+    "@medusajs/auth-google": "npm:2.23.2"
+    "@medusajs/auth-oidc": "npm:2.23.2"
+    "@medusajs/bundler": "npm:2.23.2"
+    "@medusajs/cache-inmemory": "npm:2.23.2"
+    "@medusajs/cache-redis": "npm:2.23.2"
+    "@medusajs/caching": "npm:2.23.2"
+    "@medusajs/caching-redis": "npm:2.23.2"
+    "@medusajs/cart": "npm:2.23.2"
+    "@medusajs/cloud": "npm:2.23.2"
+    "@medusajs/core-flows": "npm:2.23.2"
+    "@medusajs/currency": "npm:2.23.2"
+    "@medusajs/customer": "npm:2.23.2"
+    "@medusajs/draft-order": "npm:2.23.2"
+    "@medusajs/event-bus-local": "npm:2.23.2"
+    "@medusajs/event-bus-redis": "npm:2.23.2"
+    "@medusajs/file": "npm:2.23.2"
+    "@medusajs/file-local": "npm:2.23.2"
+    "@medusajs/file-s3": "npm:2.23.2"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/fulfillment": "npm:2.23.2"
+    "@medusajs/fulfillment-manual": "npm:2.23.2"
+    "@medusajs/index": "npm:2.23.2"
+    "@medusajs/inventory": "npm:2.23.2"
+    "@medusajs/link-modules": "npm:2.23.2"
+    "@medusajs/locking": "npm:2.23.2"
+    "@medusajs/locking-postgres": "npm:2.23.2"
+    "@medusajs/locking-redis": "npm:2.23.2"
+    "@medusajs/notification": "npm:2.23.2"
+    "@medusajs/notification-local": "npm:2.23.2"
+    "@medusajs/notification-sendgrid": "npm:2.23.2"
+    "@medusajs/order": "npm:2.23.2"
+    "@medusajs/payment": "npm:2.23.2"
+    "@medusajs/payment-adyen": "npm:2.23.2"
+    "@medusajs/payment-stripe": "npm:2.23.2"
+    "@medusajs/pricing": "npm:2.23.2"
+    "@medusajs/product": "npm:2.23.2"
+    "@medusajs/promotion": "npm:2.23.2"
+    "@medusajs/rbac": "npm:2.23.2"
+    "@medusajs/region": "npm:2.23.2"
+    "@medusajs/sales-channel": "npm:2.23.2"
+    "@medusajs/search": "npm:2.23.2"
+    "@medusajs/search-postgres": "npm:2.23.2"
+    "@medusajs/settings": "npm:2.23.2"
+    "@medusajs/stock-location": "npm:2.23.2"
+    "@medusajs/store": "npm:2.23.2"
+    "@medusajs/tax": "npm:2.23.2"
+    "@medusajs/telemetry": "npm:2.23.2"
+    "@medusajs/translation": "npm:2.23.2"
+    "@medusajs/user": "npm:2.23.2"
+    "@medusajs/workflow-engine-inmemory": "npm:2.23.2"
+    "@medusajs/workflow-engine-redis": "npm:2.23.2"
     boxen: "npm:^9.0.0"
     chokidar: "npm:^6.0.0"
     compression: "npm:^1.8.2"
@@ -4010,7 +4038,7 @@ __metadata:
     request-ip: "npm:^3.3.0"
     slugify: "npm:^1.6.6"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
     "@swc/core": ^1.7.28
     posthog-node: ^5.57.0
     react-dom: ^19.3.1
@@ -4027,46 +4055,46 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/modules-sdk@npm:2.23.1, @medusajs/modules-sdk@workspace:^, @medusajs/modules-sdk@workspace:packages/core/modules-sdk":
+"@medusajs/modules-sdk@npm:2.23.2, @medusajs/modules-sdk@workspace:^, @medusajs/modules-sdk@workspace:packages/core/modules-sdk":
   version: 0.0.0-use.local
   resolution: "@medusajs/modules-sdk@workspace:packages/core/modules-sdk"
   dependencies:
-    "@medusajs/deps": "npm:2.23.1"
-    "@medusajs/query": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/utils": "npm:2.23.1"
+    "@medusajs/deps": "npm:2.23.2"
+    "@medusajs/query": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/utils": "npm:2.23.2"
   languageName: unknown
   linkType: soft
 
-"@medusajs/notification-local@npm:2.23.1, @medusajs/notification-local@workspace:packages/modules/providers/notification-local":
+"@medusajs/notification-local@npm:2.23.2, @medusajs/notification-local@workspace:packages/modules/providers/notification-local":
   version: 0.0.0-use.local
   resolution: "@medusajs/notification-local@workspace:packages/modules/providers/notification-local"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/notification-sendgrid@npm:2.23.1, @medusajs/notification-sendgrid@workspace:packages/modules/providers/notification-sendgrid":
+"@medusajs/notification-sendgrid@npm:2.23.2, @medusajs/notification-sendgrid@workspace:packages/modules/providers/notification-sendgrid":
   version: 0.0.0-use.local
   resolution: "@medusajs/notification-sendgrid@workspace:packages/modules/providers/notification-sendgrid"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
     "@sendgrid/mail": "npm:^8.1.6"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/notification@npm:2.23.1, @medusajs/notification@workspace:packages/modules/notification":
+"@medusajs/notification@npm:2.23.2, @medusajs/notification@workspace:packages/modules/notification":
   version: 0.0.0-use.local
   resolution: "@medusajs/notification@workspace:packages/modules/notification"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
@@ -4074,210 +4102,210 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@medusajs/oas-github-ci@workspace:packages/cli/oas/oas-github-ci"
   dependencies:
-    "@medusajs/medusa-oas-cli": "npm:2.23.1"
+    "@medusajs/medusa-oas-cli": "npm:2.23.2"
     execa: "npm:^10.2.1"
   languageName: unknown
   linkType: soft
 
-"@medusajs/orchestration@npm:2.23.1, @medusajs/orchestration@workspace:packages/core/orchestration":
+"@medusajs/orchestration@npm:2.23.2, @medusajs/orchestration@workspace:packages/core/orchestration":
   version: 0.0.0-use.local
   resolution: "@medusajs/orchestration@workspace:packages/core/orchestration"
   dependencies:
-    "@medusajs/deps": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/utils": "npm:2.23.1"
+    "@medusajs/deps": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/utils": "npm:2.23.2"
     ulid: "npm:^3.0.2"
   languageName: unknown
   linkType: soft
 
-"@medusajs/order@npm:2.23.1, @medusajs/order@workspace:packages/modules/order":
+"@medusajs/order@npm:2.23.2, @medusajs/order@workspace:packages/modules/order":
   version: 0.0.0-use.local
   resolution: "@medusajs/order@workspace:packages/modules/order"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/payment-adyen@npm:2.23.1, @medusajs/payment-adyen@workspace:packages/modules/providers/payment-adyen":
+"@medusajs/payment-adyen@npm:2.23.2, @medusajs/payment-adyen@workspace:packages/modules/providers/payment-adyen":
   version: 0.0.0-use.local
   resolution: "@medusajs/payment-adyen@workspace:packages/modules/providers/payment-adyen"
   dependencies:
     "@adyen/api-library": "npm:^32.2.0"
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/payment-stripe@npm:2.23.1, @medusajs/payment-stripe@workspace:packages/modules/providers/payment-stripe":
+"@medusajs/payment-stripe@npm:2.23.2, @medusajs/payment-stripe@workspace:packages/modules/providers/payment-stripe":
   version: 0.0.0-use.local
   resolution: "@medusajs/payment-stripe@workspace:packages/modules/providers/payment-stripe"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
     stripe: "npm:^23.1.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/payment@npm:2.23.1, @medusajs/payment@workspace:^, @medusajs/payment@workspace:packages/modules/payment":
+"@medusajs/payment@npm:2.23.2, @medusajs/payment@workspace:^, @medusajs/payment@workspace:packages/modules/payment":
   version: 0.0.0-use.local
   resolution: "@medusajs/payment@workspace:packages/modules/payment"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
     stripe: "npm:^23.1.0"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/pricing@npm:2.23.1, @medusajs/pricing@workspace:^, @medusajs/pricing@workspace:packages/modules/pricing":
+"@medusajs/pricing@npm:2.23.2, @medusajs/pricing@workspace:^, @medusajs/pricing@workspace:packages/modules/pricing":
   version: 0.0.0-use.local
   resolution: "@medusajs/pricing@workspace:packages/modules/pricing"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/product@npm:2.23.1, @medusajs/product@workspace:^, @medusajs/product@workspace:packages/modules/product":
+"@medusajs/product@npm:2.23.2, @medusajs/product@workspace:^, @medusajs/product@workspace:packages/modules/product":
   version: 0.0.0-use.local
   resolution: "@medusajs/product@workspace:packages/modules/product"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/promotion@npm:2.23.1, @medusajs/promotion@workspace:^, @medusajs/promotion@workspace:packages/modules/promotion":
+"@medusajs/promotion@npm:2.23.2, @medusajs/promotion@workspace:^, @medusajs/promotion@workspace:packages/modules/promotion":
   version: 0.0.0-use.local
   resolution: "@medusajs/promotion@workspace:packages/modules/promotion"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/query@npm:2.23.1, @medusajs/query@workspace:packages/core/query":
+"@medusajs/query@npm:2.23.2, @medusajs/query@workspace:packages/core/query":
   version: 0.0.0-use.local
   resolution: "@medusajs/query@workspace:packages/core/query"
   dependencies:
-    "@medusajs/deps": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/utils": "npm:2.23.1"
+    "@medusajs/deps": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/utils": "npm:2.23.2"
   languageName: unknown
   linkType: soft
 
-"@medusajs/rbac@npm:2.23.1, @medusajs/rbac@workspace:packages/modules/rbac":
+"@medusajs/rbac@npm:2.23.2, @medusajs/rbac@workspace:packages/modules/rbac":
   version: 0.0.0-use.local
   resolution: "@medusajs/rbac@workspace:packages/modules/rbac"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/region@npm:2.23.1, @medusajs/region@workspace:^, @medusajs/region@workspace:packages/modules/region":
+"@medusajs/region@npm:2.23.2, @medusajs/region@workspace:^, @medusajs/region@workspace:packages/modules/region":
   version: 0.0.0-use.local
   resolution: "@medusajs/region@workspace:packages/modules/region"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/sales-channel@npm:2.23.1, @medusajs/sales-channel@workspace:packages/modules/sales-channel":
+"@medusajs/sales-channel@npm:2.23.2, @medusajs/sales-channel@workspace:packages/modules/sales-channel":
   version: 0.0.0-use.local
   resolution: "@medusajs/sales-channel@workspace:packages/modules/sales-channel"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/search-postgres@npm:2.23.1, @medusajs/search-postgres@workspace:packages/modules/providers/search-postgres":
+"@medusajs/search-postgres@npm:2.23.2, @medusajs/search-postgres@workspace:packages/modules/providers/search-postgres":
   version: 0.0.0-use.local
   resolution: "@medusajs/search-postgres@workspace:packages/modules/providers/search-postgres"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/search@npm:2.23.1, @medusajs/search@workspace:packages/modules/search":
+"@medusajs/search@npm:2.23.2, @medusajs/search@workspace:packages/modules/search":
   version: 0.0.0-use.local
   resolution: "@medusajs/search@workspace:packages/modules/search"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/settings@npm:2.23.1, @medusajs/settings@workspace:packages/modules/settings":
+"@medusajs/settings@npm:2.23.2, @medusajs/settings@workspace:packages/modules/settings":
   version: 0.0.0-use.local
   resolution: "@medusajs/settings@workspace:packages/modules/settings"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/stock-location@npm:2.23.1, @medusajs/stock-location@workspace:^, @medusajs/stock-location@workspace:packages/modules/stock-location":
+"@medusajs/stock-location@npm:2.23.2, @medusajs/stock-location@workspace:^, @medusajs/stock-location@workspace:packages/modules/stock-location":
   version: 0.0.0-use.local
   resolution: "@medusajs/stock-location@workspace:packages/modules/stock-location"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/store@npm:2.23.1, @medusajs/store@workspace:^, @medusajs/store@workspace:packages/modules/store":
+"@medusajs/store@npm:2.23.2, @medusajs/store@workspace:^, @medusajs/store@workspace:packages/modules/store":
   version: 0.0.0-use.local
   resolution: "@medusajs/store@workspace:packages/modules/store"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/tax@npm:2.23.1, @medusajs/tax@workspace:^, @medusajs/tax@workspace:packages/modules/tax":
+"@medusajs/tax@npm:2.23.2, @medusajs/tax@workspace:^, @medusajs/tax@workspace:packages/modules/tax":
   version: 0.0.0-use.local
   resolution: "@medusajs/tax@workspace:packages/modules/tax"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/telemetry@npm:2.23.1, @medusajs/telemetry@workspace:packages/medusa-telemetry":
+"@medusajs/telemetry@npm:2.23.2, @medusajs/telemetry@workspace:packages/medusa-telemetry":
   version: 0.0.0-use.local
   resolution: "@medusajs/telemetry@workspace:packages/medusa-telemetry"
   dependencies:
@@ -4292,20 +4320,20 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/test-utils@npm:2.23.1, @medusajs/test-utils@workspace:*, @medusajs/test-utils@workspace:packages/medusa-test-utils":
+"@medusajs/test-utils@npm:2.23.2, @medusajs/test-utils@workspace:*, @medusajs/test-utils@workspace:packages/medusa-test-utils":
   version: 0.0.0-use.local
   resolution: "@medusajs/test-utils@workspace:packages/medusa-test-utils"
   dependencies:
-    "@medusajs/core-flows": "npm:2.23.1"
-    "@medusajs/framework": "npm:2.23.1"
+    "@medusajs/core-flows": "npm:2.23.2"
+    "@medusajs/framework": "npm:2.23.2"
     "@types/express": "npm:^5.0.6"
     axios: "npm:^1.20.0"
     express: "npm:^5.3.0"
     ulid: "npm:^3.0.2"
   peerDependencies:
-    "@medusajs/core-flows": 2.23.1
-    "@medusajs/framework": 2.23.1
-    "@medusajs/medusa": 2.23.1
+    "@medusajs/core-flows": 2.23.2
+    "@medusajs/framework": 2.23.2
+    "@medusajs/medusa": 2.23.2
   peerDependenciesMeta:
     "@medusajs/core-flows":
       optional: true
@@ -4314,7 +4342,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/toolbox@npm:2.23.1, @medusajs/toolbox@workspace:packages/design-system/toolbox":
+"@medusajs/toolbox@npm:2.23.2, @medusajs/toolbox@workspace:packages/design-system/toolbox":
   version: 0.0.0-use.local
   resolution: "@medusajs/toolbox@workspace:packages/design-system/toolbox"
   dependencies:
@@ -4333,22 +4361,22 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/translation@npm:2.23.1, @medusajs/translation@workspace:*, @medusajs/translation@workspace:packages/modules/translation":
+"@medusajs/translation@npm:2.23.2, @medusajs/translation@workspace:*, @medusajs/translation@workspace:packages/modules/translation":
   version: 0.0.0-use.local
   resolution: "@medusajs/translation@workspace:packages/modules/translation"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/types@npm:2.23.1, @medusajs/types@workspace:^, @medusajs/types@workspace:packages/core/types":
+"@medusajs/types@npm:2.23.2, @medusajs/types@workspace:^, @medusajs/types@workspace:packages/core/types":
   version: 0.0.0-use.local
   resolution: "@medusajs/types@workspace:packages/core/types"
   dependencies:
-    "@medusajs/deps": "npm:2.23.1"
+    "@medusajs/deps": "npm:2.23.2"
     bignumber.js: "npm:^11.1.5"
   peerDependencies:
     express: ^5.3.0
@@ -4364,11 +4392,11 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/ui-preset@npm:2.23.1, @medusajs/ui-preset@workspace:packages/design-system/ui-preset":
+"@medusajs/ui-preset@npm:2.23.2, @medusajs/ui-preset@workspace:packages/design-system/ui-preset":
   version: 0.0.0-use.local
   resolution: "@medusajs/ui-preset@workspace:packages/design-system/ui-preset"
   dependencies:
-    "@medusajs/toolbox": "npm:2.23.1"
+    "@medusajs/toolbox": "npm:2.23.2"
     tailwindcss: "npm:^4.3.5"
     tailwindcss-animate: "npm:^1.0.6"
     tw-animate-css: "npm:^1.4.0"
@@ -4377,7 +4405,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/ui@npm:4.3.1, @medusajs/ui@workspace:packages/design-system/ui":
+"@medusajs/ui@npm:4.3.2, @medusajs/ui@workspace:packages/design-system/ui":
   version: 0.0.0-use.local
   resolution: "@medusajs/ui@workspace:packages/design-system/ui"
   dependencies:
@@ -4385,8 +4413,8 @@ __metadata:
     "@dnd-kit/sortable": "npm:^10.0.0"
     "@dnd-kit/utilities": "npm:^3.2.2"
     "@internationalized/date": "npm:^3.12.4"
-    "@medusajs/icons": "npm:2.23.1"
-    "@medusajs/ui-preset": "npm:2.23.1"
+    "@medusajs/icons": "npm:2.23.2"
+    "@medusajs/ui-preset": "npm:2.23.2"
     "@radix-ui/react-dialog": "npm:1.3.1"
     "@radix-ui/react-dismissable-layer": "npm:1.2.1"
     "@tailwindcss/node": "npm:^4.3.5"
@@ -4415,19 +4443,19 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/user@npm:2.23.1, @medusajs/user@workspace:^, @medusajs/user@workspace:packages/modules/user":
+"@medusajs/user@npm:2.23.2, @medusajs/user@workspace:^, @medusajs/user@workspace:packages/modules/user":
   version: 0.0.0-use.local
   resolution: "@medusajs/user@workspace:packages/modules/user"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
     jsonwebtoken: "npm:^9.0.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/utils@npm:2.23.1, @medusajs/utils@workspace:^, @medusajs/utils@workspace:packages/core/utils":
+"@medusajs/utils@npm:2.23.2, @medusajs/utils@workspace:^, @medusajs/utils@workspace:packages/core/utils":
   version: 0.0.0-use.local
   resolution: "@medusajs/utils@workspace:packages/core/utils"
   dependencies:
@@ -4435,8 +4463,8 @@ __metadata:
     "@graphql-codegen/typescript": "npm:^7.0.1"
     "@graphql-tools/merge": "npm:^10.0.6"
     "@graphql-tools/schema": "npm:^11.0.6"
-    "@medusajs/deps": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
+    "@medusajs/deps": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
     "@types/pluralize": "npm:^0.0.33"
     bignumber.js: "npm:^11.1.5"
     dotenv: "npm:^18.0.9"
@@ -4452,42 +4480,42 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/workflow-engine-inmemory@npm:2.23.1, @medusajs/workflow-engine-inmemory@workspace:*, @medusajs/workflow-engine-inmemory@workspace:packages/modules/workflow-engine-inmemory":
+"@medusajs/workflow-engine-inmemory@npm:2.23.2, @medusajs/workflow-engine-inmemory@workspace:*, @medusajs/workflow-engine-inmemory@workspace:packages/modules/workflow-engine-inmemory":
   version: 0.0.0-use.local
   resolution: "@medusajs/workflow-engine-inmemory@workspace:packages/modules/workflow-engine-inmemory"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
     cron-parser: "npm:^5.10.2"
     ulid: "npm:^3.0.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/workflow-engine-redis@npm:2.23.1, @medusajs/workflow-engine-redis@workspace:packages/modules/workflow-engine-redis":
+"@medusajs/workflow-engine-redis@npm:2.23.2, @medusajs/workflow-engine-redis@workspace:packages/modules/workflow-engine-redis":
   version: 0.0.0-use.local
   resolution: "@medusajs/workflow-engine-redis@workspace:packages/modules/workflow-engine-redis"
   dependencies:
-    "@medusajs/framework": "npm:2.23.1"
-    "@medusajs/test-utils": "npm:2.23.1"
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
     bullmq: "npm:6.7.6"
     ioredis: "npm:^6.0.0"
     ulid: "npm:^3.0.2"
   peerDependencies:
-    "@medusajs/framework": 2.23.1
+    "@medusajs/framework": 2.23.2
   languageName: unknown
   linkType: soft
 
-"@medusajs/workflows-sdk@npm:2.23.1, @medusajs/workflows-sdk@workspace:packages/core/workflows-sdk":
+"@medusajs/workflows-sdk@npm:2.23.2, @medusajs/workflows-sdk@workspace:packages/core/workflows-sdk":
   version: 0.0.0-use.local
   resolution: "@medusajs/workflows-sdk@workspace:packages/core/workflows-sdk"
   dependencies:
-    "@medusajs/deps": "npm:2.23.1"
-    "@medusajs/modules-sdk": "npm:2.23.1"
-    "@medusajs/orchestration": "npm:2.23.1"
-    "@medusajs/types": "npm:2.23.1"
-    "@medusajs/utils": "npm:2.23.1"
+    "@medusajs/deps": "npm:2.23.2"
+    "@medusajs/modules-sdk": "npm:2.23.2"
+    "@medusajs/orchestration": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/utils": "npm:2.23.2"
     ulid: "npm:^3.0.2"
   languageName: unknown
   linkType: soft
@@ -7386,9 +7414,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@rollup/pluginutils@npm:^5.0.1, @rollup/pluginutils@npm:^5.0.2":
-  version: 5.3.0
-  resolution: "@rollup/pluginutils@npm:5.3.0"
+"@rollup/pluginutils@npm:^5.0.1, @rollup/pluginutils@npm:^5.0.2, @rollup/pluginutils@npm:^5.1.3":
+  version: 5.5.1
+  resolution: "@rollup/pluginutils@npm:5.5.1"
   dependencies:
     "@types/estree": "npm:^1.0.0"
     estree-walker: "npm:^2.0.2"
@@ -7398,7 +7426,7 @@ __metadata:
   peerDependenciesMeta:
     rollup:
       optional: true
-  checksum: 10c0/001834bf62d7cf5bac424d2617c113f7f7d3b2bf3c1778cbcccb72cdc957b68989f8e7747c782c2b911f1dde8257f56f8ac1e779e29e74e638e3f1e2cac2bcd0
+  checksum: 10c0/c65d8ca919416be0eae8147474118d2bcf7408d39c90dedc09d2fe1a5e8336ea592f06bd526d40febf62bc1ca5cfb93c275d0ebe8014b0e1a4917ef2213ffb6d
   languageName: node
   linkType: hard
 
@@ -9747,6 +9775,28 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@vercel/nft@npm:^1.11.0":
+  version: 1.11.16
+  resolution: "@vercel/nft@npm:1.11.16"
+  dependencies:
+    "@mapbox/node-pre-gyp": "npm:^2.0.0"
+    "@rollup/pluginutils": "npm:^5.1.3"
+    acorn: "npm:^8.6.0"
+    acorn-import-attributes: "npm:^1.9.5"
+    async-sema: "npm:^3.1.1"
+    bindings: "npm:^1.4.0"
+    estree-walker: "npm:2.0.2"
+    glob: "npm:^14.0.6"
+    graceful-fs: "npm:^4.2.9"
+    node-gyp-build: "npm:^4.2.2"
+    picomatch: "npm:^4.0.4"
+    resolve-from: "npm:^5.0.0"
+  bin:
+    nft: out/cli.js
+  checksum: 10c0/428b7447aecbd15e742e5dc911000fc5cc5acbb8dddb4377f9b7b1654996b7d8d06d2b1e55049cb86cd7df1116edd0114b5cd61ee9d09e91e00e0a3a673c0e85
+  languageName: node
+  linkType: hard
+
 "@vitejs/devtools-kit@npm:^0.7.6":
   version: 0.7.6
   resolution: "@vitejs/devtools-kit@npm:0.7.6"
@@ -9939,6 +9989,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"abbrev@npm:^3.0.0":
+  version: 3.0.1
+  resolution: "abbrev@npm:3.0.1"
+  checksum: 10c0/21ba8f574ea57a3106d6d35623f2c4a9111d9ee3e9a5be47baed46ec2457d2eac46e07a5c4a60186f88cb98abbe3e24f2d4cca70bc2b12f1692523e2209a9ccf
+  languageName: node
+  linkType: hard
+
 "abbrev@npm:^4.0.0":
   version: 4.0.0
   resolution: "abbrev@npm:4.0.0"
@@ -9983,7 +10040,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"acorn@npm:^8.11.0, acorn@npm:^8.15.0, acorn@npm:^8.16.0, acorn@npm:^8.4.1":
+"acorn@npm:^8.11.0, acorn@npm:^8.15.0, acorn@npm:^8.16.0, acorn@npm:^8.4.1, acorn@npm:^8.6.0":
   version: 8.19.0
   resolution: "acorn@npm:8.19.0"
   bin:
@@ -10367,6 +10424,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"async-sema@npm:^3.1.1":
+  version: 3.1.1
+  resolution: "async-sema@npm:3.1.1"
+  checksum: 10c0/a16da9f7f2dbdd00a969bf264b7ad331b59df3eac2b38f529b881c5cc8662594e68ed096d927ec2aabdc13454379cdc6d677bcdb0a3d2db338fb4be17957832b
+  languageName: node
+  linkType: hard
+
 "async@npm:^3.2.3":
   version: 3.2.6
   resolution: "async@npm:3.2.6"
@@ -10605,6 +10669,15 @@ __metadata:
   version: 2.3.0
   resolution: "binary-extensions@npm:2.3.0"
   checksum: 10c0/75a59cafc10fb12a11d510e77110c6c7ae3f4ca22463d52487709ca7f18f69d886aa387557cc9864fbdb10153d0bdb4caacabf11541f55e89ed6e18d12ece2b5
+  languageName: node
+  linkType: hard
+
+"bindings@npm:^1.4.0":
+  version: 1.5.0
+  resolution: "bindings@npm:1.5.0"
+  dependencies:
+    file-uri-to-path: "npm:1.0.0"
+  checksum: 10c0/3dab2491b4bb24124252a91e656803eac24292473e56554e35bbfe3cc1875332cfa77600c3bac7564049dc95075bf6fcc63a4609920ff2d64d0fe405fcf0d4ba
   languageName: node
   linkType: hard
 
@@ -11501,7 +11574,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"consola@npm:^3.4.2":
+"consola@npm:^3.2.3, consola@npm:^3.4.2":
   version: 3.4.2
   resolution: "consola@npm:3.4.2"
   checksum: 10c0/7cebe57ecf646ba74b300bcce23bff43034ed6fbec9f7e39c27cee1dc00df8a21cd336b466ad32e304ea70fba04ec9e890c200270de9a526ce021ba8a7e4c11a
@@ -11626,8 +11699,8 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "create-medusa-app@workspace:packages/cli/create-medusa-app"
   dependencies:
-    "@medusajs/deps": "npm:2.23.1"
-    "@medusajs/telemetry": "npm:2.23.1"
+    "@medusajs/deps": "npm:2.23.2"
+    "@medusajs/telemetry": "npm:2.23.2"
     boxen: "npm:^9.0.0"
     chalk: "npm:^6.0.1"
     commander: "npm:^15.0.0"
@@ -12078,7 +12151,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"detect-libc@npm:^2.0.1, detect-libc@npm:^2.0.3":
+"detect-libc@npm:^2.0.0, detect-libc@npm:^2.0.1, detect-libc@npm:^2.0.3":
   version: 2.1.2
   resolution: "detect-libc@npm:2.1.2"
   checksum: 10c0/acc675c29a5649fa1fb6e255f993b8ee829e510b6b56b0910666949c80c364738833417d0edb5f90e4e46be17228b0f2b66a010513984e18b15deeeac49369c4
@@ -13000,7 +13073,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"estree-walker@npm:^2.0.2":
+"estree-walker@npm:2.0.2, estree-walker@npm:^2.0.2":
   version: 2.0.2
   resolution: "estree-walker@npm:2.0.2"
   checksum: 10c0/53a6c54e2019b8c914dc395890153ffdc2322781acf4bd7d1a32d7aedc1710807bdcd866ac133903d5629ec601fbb50abe8c2e5553c7f5a0afdd9b6af6c945af
@@ -13342,6 +13415,13 @@ __metadata:
   dependencies:
     flat-cache: "npm:^6.1.23"
   checksum: 10c0/d05eca8794b27824d79a0f1a0bc76b81ca7232b6c9634bc086f365a6d9ddac749c4826b2b2d36bb7ef9ed84fdf0097f34979527daeb9255b4f17673a4ae50fc5
+  languageName: node
+  linkType: hard
+
+"file-uri-to-path@npm:1.0.0":
+  version: 1.0.0
+  resolution: "file-uri-to-path@npm:1.0.0"
+  checksum: 10c0/3b545e3a341d322d368e880e1c204ef55f1d45cdea65f7efc6c6ce9e0c4d22d802d5629320eb779d006fe59624ac17b0e848d83cc5af7cd101f206cb704f5519
   languageName: node
   linkType: hard
 
@@ -13816,7 +13896,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:^14.0.3":
+"glob@npm:^14.0.3, glob@npm:^14.0.6":
   version: 14.0.6
   resolution: "glob@npm:14.0.6"
   dependencies:
@@ -13879,10 +13959,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"graceful-fs@npm:^4.1.2, graceful-fs@npm:^4.1.5, graceful-fs@npm:^4.1.6, graceful-fs@npm:^4.2.0, graceful-fs@npm:^4.2.11, graceful-fs@npm:^4.2.4, graceful-fs@npm:^4.2.6":
-  version: 4.2.11
-  resolution: "graceful-fs@npm:4.2.11"
-  checksum: 10c0/386d011a553e02bc594ac2ca0bd6d9e4c22d7fa8cfbfc448a6d148c59ea881b092db9dbe3547ae4b88e55f1b01f7c4a2ecc53b310c042793e63aa44cf6c257f2
+"graceful-fs@npm:^4.1.2, graceful-fs@npm:^4.1.5, graceful-fs@npm:^4.1.6, graceful-fs@npm:^4.2.0, graceful-fs@npm:^4.2.11, graceful-fs@npm:^4.2.4, graceful-fs@npm:^4.2.6, graceful-fs@npm:^4.2.9":
+  version: 4.2.12
+  resolution: "graceful-fs@npm:4.2.12"
+  checksum: 10c0/a4e2ccd9fe7ed384ed0d466363028978c1b1537f0719db826dfa6a850abd8fc418596f14d9a9609f830ba8137df3da1acc1132a6afd635d8633fbe53530c3e6d
   languageName: node
   linkType: hard
 
@@ -14160,7 +14240,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"https-proxy-agent@npm:^7.0.1":
+"https-proxy-agent@npm:^7.0.1, https-proxy-agent@npm:^7.0.5":
   version: 7.0.6
   resolution: "https-proxy-agent@npm:7.0.6"
   dependencies:
@@ -17067,6 +17147,20 @@ __metadata:
   languageName: node
   linkType: hard
 
+"node-fetch@npm:^2.6.7":
+  version: 2.7.0
+  resolution: "node-fetch@npm:2.7.0"
+  dependencies:
+    whatwg-url: "npm:^5.0.0"
+  peerDependencies:
+    encoding: ^0.1.0
+  peerDependenciesMeta:
+    encoding:
+      optional: true
+  checksum: 10c0/b55786b6028208e6fbe594ccccc213cab67a72899c9234eb59dba51062a299ea853210fcf526998eaa2867b0963ad72338824450905679ff0fa304b8c5093ae8
+  languageName: node
+  linkType: hard
+
 "node-fetch@npm:^3.3.2":
   version: 3.3.2
   resolution: "node-fetch@npm:3.3.2"
@@ -17088,6 +17182,17 @@ __metadata:
     node-gyp-build-optional-packages-optional: optional.js
     node-gyp-build-optional-packages-test: build-test.js
   checksum: 10c0/c81128c6f91873381be178c5eddcbdf66a148a6a89a427ce2bcd457593ce69baf2a8662b6d22cac092d24aa9c43c230dec4e69b3a0da604503f4777cd77e282b
+  languageName: node
+  linkType: hard
+
+"node-gyp-build@npm:^4.2.2":
+  version: 4.8.4
+  resolution: "node-gyp-build@npm:4.8.4"
+  bin:
+    node-gyp-build: bin.js
+    node-gyp-build-optional: optional.js
+    node-gyp-build-test: build-test.js
+  checksum: 10c0/444e189907ece2081fe60e75368784f7782cfddb554b60123743dfb89509df89f1f29c03bbfa16b3a3e0be3f48799a4783f487da6203245fa5bed239ba7407e1
   languageName: node
   linkType: hard
 
@@ -17133,6 +17238,17 @@ __metadata:
     long-timeout: "npm:0.1.1"
     sorted-array-functions: "npm:^1.3.0"
   checksum: 10c0/10323d0d93947a5e6b1a75f582eda83ef9cf4ee596a85b16fccc3ce25f1eafeba0ad25b3f80e69fa825ff8ace5debb26988353a5a6ccb2b30aaadcc2fec0ae77
+  languageName: node
+  linkType: hard
+
+"nopt@npm:^8.0.0":
+  version: 8.1.0
+  resolution: "nopt@npm:8.1.0"
+  dependencies:
+    abbrev: "npm:^3.0.0"
+  bin:
+    nopt: bin/nopt.js
+  checksum: 10c0/62e9ea70c7a3eb91d162d2c706b6606c041e4e7b547cbbb48f8b3695af457dd6479904d7ace600856bf923dd8d1ed0696f06195c8c20f02ac87c1da0e1d315ef
   languageName: node
   linkType: hard
 
@@ -20732,16 +20848,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tar@npm:^7.5.2":
-  version: 7.5.22
-  resolution: "tar@npm:7.5.22"
+"tar@npm:^7.4.0, tar@npm:^7.5.2":
+  version: 7.5.24
+  resolution: "tar@npm:7.5.24"
   dependencies:
     "@isaacs/fs-minipass": "npm:^4.0.0"
     chownr: "npm:^3.0.0"
     minipass: "npm:^7.1.2"
     minizlib: "npm:^3.1.0"
     yallist: "npm:^5.0.0"
-  checksum: 10c0/1311f6be85a8157ac4c9147bae43e13923d2a1aae15e4aa1bd5239e4e03d2cf53cfe103dde7f35832fbb4c938b042856bc8e9a0afd29abd05e2d1608788c4fea
+  checksum: 10c0/6e9b955e6af05fdabf0400cd166f45795c7595657906a9afb1a86fe94a491936e1a7c1d068ec9ab8145db0fea66f0294db0a23f2e0183124d110df450f154275
   languageName: node
   linkType: hard
 
@@ -20943,6 +21059,13 @@ __metadata:
   dependencies:
     punycode: "npm:^2.3.1"
   checksum: 10c0/0491b14c41f62e420ce5115fde5eafe5dca33249a32b98794ad56056c726ea2ad393b3c7b00f1b14c69217c41f29b1a0f53c90bb5fb1f4324fddd455428cd22e
+  languageName: node
+  linkType: hard
+
+"tr46@npm:~0.0.3":
+  version: 0.0.3
+  resolution: "tr46@npm:0.0.3"
+  checksum: 10c0/047cb209a6b60c742f05c9d3ace8fa510bff609995c129a37ace03476a9b12db4dbf975e74600830ef0796e18882b2381fb5fb1f6b4f96b832c374de3ab91a11
   languageName: node
   linkType: hard
 
@@ -21890,6 +22013,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"webidl-conversions@npm:^3.0.0":
+  version: 3.0.1
+  resolution: "webidl-conversions@npm:3.0.1"
+  checksum: 10c0/5612d5f3e54760a797052eb4927f0ddc01383550f542ccd33d5238cfd65aeed392a45ad38364970d0a0f4fea32e1f4d231b3d8dac4a3bdd385e5cf802ae097db
+  languageName: node
+  linkType: hard
+
 "webidl-conversions@npm:^8.0.1":
   version: 8.0.1
   resolution: "webidl-conversions@npm:8.0.1"
@@ -21912,6 +22042,16 @@ __metadata:
     tr46: "npm:^7.0.0"
     webidl-conversions: "npm:^8.0.1"
   checksum: 10c0/865502309e64e3e46c6e68307da4e517b45630752479d4a117ea5c3bd6ce97be5d2a36072ae0e4ad5dc5fe80e1f00c5dc665e1f9a99c3bc9fd5b7d1127e965c8
+  languageName: node
+  linkType: hard
+
+"whatwg-url@npm:^5.0.0":
+  version: 5.0.0
+  resolution: "whatwg-url@npm:5.0.0"
+  dependencies:
+    tr46: "npm:~0.0.3"
+    webidl-conversions: "npm:^3.0.0"
+  checksum: 10c0/1588bed84d10b72d5eec1d0faa0722ba1962f1821e7539c535558fb5398d223b0c50d8acab950b8c488b4ba69043fd833cc2697056b167d8ad46fac3995a55d5
   languageName: node
   linkType: hard
 
