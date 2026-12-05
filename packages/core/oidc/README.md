@@ -34,7 +34,7 @@
   </a>
 </p>
 
-Medusa OIDC tokens for code running in Medusa Cloud, such as Medusa's own Cloud providers. Outside Medusa Cloud there is nothing to exchange, and `getOidcToken` throws.
+Medusa OIDC tokens for Medusa Cloud's services, used by Medusa's own Cloud providers in Medusa Cloud and in local development.
 
 ## At a glance
 
@@ -46,20 +46,22 @@ Medusa OIDC tokens for code running in Medusa Cloud, such as Medusa's own Cloud 
 
 ## Overview
 
-Gets Medusa OIDC tokens for code running in Medusa Cloud. A token names the environment it was issued to and the one audience that will check it, such as a Medusa Cloud service. Services trust it in place of a long-lived key.
+Gets Medusa OIDC tokens. A token names the environment it was issued to and works for every Medusa Cloud service the environment has on. Services trust it in place of a long-lived key.
 
 ## Usage
 
 ```ts
 import { getOidcToken } from "@medusajs/oidc"
 
-const token = await getOidcToken({ audience: "https://search.example.com" })
+const token = await getOidcToken()
 await fetch("https://search.example.com/...", {
   headers: { Authorization: `Bearer ${token}` },
 })
 ```
 
-`getOidcToken` reuses a token until shortly before it expires, so call it before every request rather than keeping the token.
+In Medusa Cloud, `getOidcToken` exchanges the identity token Cloud gives the environment and reuses the result until half its lifetime has passed, so call it before every request rather than keeping the token. Locally, it returns `MEDUSA_OIDC_TOKEN`, which the Medusa Cloud CLI writes; get a new one when it expires.
+
+Each setting can be passed instead of read from the environment: `getOidcToken({ token, identityTokenFile, apiUrl })`.
 
 ## Resources
 
