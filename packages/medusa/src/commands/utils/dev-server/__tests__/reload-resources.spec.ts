@@ -4,6 +4,7 @@ const mockApiLoader = {
 }
 
 const mockCacheManager = {
+  isCached: jest.fn(() => true),
   // Reports every file in `mockClearedFiles` as cleared
   clear: jest.fn(async (_path, _logger, onClear) => {
     for (const file of mockClearedFiles) {
@@ -70,6 +71,7 @@ const reload = (absoluteFilePath: string) =>
 describe("reloadResources", () => {
   beforeEach(() => {
     jest.clearAllMocks()
+    mockCacheManager.isCached.mockReturnValue(true)
     mockClearedFiles = []
   })
 
@@ -78,6 +80,41 @@ describe("reloadResources", () => {
 
     expect(mockApiLoader.clearAllResources).toHaveBeenCalledTimes(1)
     expect(mockApiLoader.load).toHaveBeenCalledTimes(1)
+  })
+
+  it("should reload the API once when a file used by several routes changes", async () => {
+    mockClearedFiles = [
+      "/project/src/lib/client.ts",
+      "/project/src/api/store/a/route.ts",
+      "/project/src/api/store/b/route.ts",
+    ]
+
+    await reload("/project/src/lib/client.ts")
+
+    expect(mockApiLoader.load).toHaveBeenCalledTimes(1)
+  })
+
+  it("should fail, so the server restarts, when a loaded file isn't used by anything it reloads", async () => {
+    mockClearedFiles = [
+      "/project/src/lib/link-helper.ts",
+      "/project/src/links/product-brand.ts",
+    ]
+
+    await expect(
+      reload("/project/src/lib/link-helper.ts")
+    ).rejects.toMatchObject({
+      name: "HMRReloadError",
+    })
+    expect(mockApiLoader.load).not.toHaveBeenCalled()
+  })
+
+  it("should do nothing for a file nothing loaded", async () => {
+    mockCacheManager.isCached.mockReturnValue(false)
+
+    await reload("/project/src/lib/unused.ts")
+
+    expect(mockCacheManager.clear).not.toHaveBeenCalled()
+    expect(mockApiLoader.load).not.toHaveBeenCalled()
   })
 
   it("should reload the API once when a step used by several routes changes", async () => {
