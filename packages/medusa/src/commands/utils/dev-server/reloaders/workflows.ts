@@ -69,9 +69,9 @@ export class WorkflowReloader extends BaseReloader {
       this.reloadWorkflowModules(requirableWorkflowPaths, absoluteFilePath)
     }
 
-    // Execute deferred reloaders
-    if (reloaders.length) {
-      await Promise.all(reloaders.map(async (reloader) => reloader()))
+    // Execute deferred reloaders one at a time, so they don't overlap
+    for (const reloader of reloaders) {
+      await reloader()
     }
   }
 
@@ -155,6 +155,9 @@ export class WorkflowReloader extends BaseReloader {
     mainFilePath: string
   ): void {
     for (const workflowPath of workflowPaths) {
+      // Its workflows were unregistered: run the file again, even if it was
+      // loaded since, to register them again
+      this.clearModuleCache(workflowPath)
       require(workflowPath)
     }
     require(mainFilePath)
