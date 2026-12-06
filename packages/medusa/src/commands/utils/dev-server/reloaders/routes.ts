@@ -12,7 +12,7 @@ export class RouteReloader extends BaseReloader {
   #cacheManager: ModuleCacheManager
   #logSource: string
   #logger: Logger
-  #apiReloadNeeded = false
+  #pendingChanges = new Map<string, FileChangeAction>()
 
   constructor(
     private apiLoader: ApiLoader | undefined,
@@ -27,38 +27,51 @@ export class RouteReloader extends BaseReloader {
   }
 
   /**
-   * Clears a changed API file from the cache. The API itself is reloaded once
-   * all the files a change affects are handled, by `reloadApiIfNeeded`, so a
-   * change that affects several API files reloads it once.
+   * Clears a changed API file and its importers from the cache, queueing them
+   * for `reloadApiIfNeeded`. The API itself is reloaded once after all files
+   * in a batch have been handled.
    */
   async reload(
-    _action: FileChangeAction,
+    action: FileChangeAction,
     absoluteFilePath: string
   ): Promise<void> {
     this.#logger.info(
       `${this.#logSource} API change detected: ${absoluteFilePath}`
     )
 
+    this.#pendingChanges.set(absoluteFilePath, action)
+
     await this.#cacheManager.clear(
       absoluteFilePath,
       this.#logger,
-      undefined,
+      async (modulePath) => {
+        if (!this.#pendingChanges.has(modulePath)) {
+          this.#pendingChanges.set(modulePath, "change")
+        }
+      },
       false // Don't track as broken since we're intentionally reloading
     )
+  }
 
-    this.#apiReloadNeeded = true
+  clearPending(): void {
+    this.#pendingChanges.clear()
   }
 
   /**
-   * Reload ALL API resources if an API file changed since the last reload.
-   * This clears all Express routes/middleware and reloads everything from scratch
+   * Reload affected API resources if any API file changed since the last reload.
+   * Uses `ApiLoader.reloadFiles` for incremental / in-place updates when
+   * available, falling back to a full reload otherwise.
    */
   async reloadApiIfNeeded(): Promise<void> {
-    if (!this.#apiReloadNeeded) {
+    if (!this.#pendingChanges.size) {
       return
     }
 
-    this.#apiReloadNeeded = false
+    const changes = Array.from(this.#pendingChanges, ([file, action]) => ({
+      action,
+      file,
+    }))
+    this.#pendingChanges.clear()
 
     if (!this.apiLoader) {
       throw new HMRReloadError(
@@ -66,9 +79,12 @@ export class RouteReloader extends BaseReloader {
       )
     }
 
-    this.apiLoader.clearAllResources()
-
-    await this.apiLoader.load()
+    if (typeof this.apiLoader.reloadFiles === "function") {
+      await this.apiLoader.reloadFiles(changes)
+    } else {
+      this.apiLoader.clearAllResources()
+      await this.apiLoader.load()
+    }
     this.#logger.info(`${this.#logSource} API resources reloaded successfully`)
   }
 }

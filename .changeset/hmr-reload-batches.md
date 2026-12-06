@@ -1,5 +1,7 @@
 ---
 "@medusajs/medusa": patch
+"@medusajs/framework": patch
+"@medusajs/cli": patch
 ---
 
-fix(medusa): make backend HMR reload the files that import a changed helper, and reload each batch of changes together, one batch at a time
+fix(medusa,framework,cli): make backend HMR reload helper importers, batch reloads, hot-swap routes in place, and transpile faster in HMR mode

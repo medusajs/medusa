@@ -105,17 +105,23 @@ export async function reloadChangedFiles({
 }: Pick<ReloadParams, "logSource" | "logger" | "rootDirectory"> & {
   changes: { action: FileChangeAction; file: string }[]
 }): Promise<void> {
-  for (const { action, file } of changes) {
-    await reloadFile({
-      logSource,
-      action,
-      absoluteFilePath: file,
-      logger,
-      rootDirectory,
-    })
-  }
+  try {
+    for (const { action, file } of changes) {
+      await reloadFile({
+        logSource,
+        action,
+        absoluteFilePath: file,
+        logger,
+        rootDirectory,
+      })
+    }
 
-  await finishReload({ logSource, logger, rootDirectory })
+    await finishReload({ logSource, logger, rootDirectory })
+  } catch (error) {
+    reloaders.routesReloader?.clearPending()
+    reloaders.modulesReloader?.clearPending()
+    throw error
+  }
 }
 
 /**
@@ -187,13 +193,16 @@ async function reloadFile({
 }
 
 /**
- * Recovers broken modules, and reloads the API if a reloaded file needs it
+ * Reloads affected modules once, recovers broken modules, and reloads the API
+ * if a reloaded file needs it
  */
 async function finishReload({
   logSource,
   logger,
   rootDirectory,
 }: Pick<ReloadParams, "logSource" | "logger" | "rootDirectory">) {
+  await reloaders.modulesReloader?.reloadModulesIfNeeded()
+
   const recoveryService = new RecoveryService(
     sharedCacheManager,
     reloadResources,

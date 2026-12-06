@@ -14,63 +14,60 @@ export class ModuleCacheManager {
    * Check if a module path should be excluded from cache operations
    */
   private shouldExcludePath(modulePath: string): boolean {
-    return CONFIG.EXCLUDED_PATH_PATTERNS.some((pattern) =>
-      modulePath.includes(pattern)
-    )
+    for (let i = 0; i < CONFIG.EXCLUDED_PATH_PATTERNS.length; i++) {
+      if (modulePath.includes(CONFIG.EXCLUDED_PATH_PATTERNS[i])) {
+        return true
+      }
+    }
+    return false
   }
 
   /**
-   * Clear cache for descendant modules recursively
+   * Build a reverse dependency map (childId -> parentIds) in a single pass
+   * over `require.cache`, skipping excluded paths such as `node_modules`.
    */
-  private async clearDescendantModules(
-    modulePath: string,
-    visitedModules: Set<string>,
-    logger?: Logger,
-    onClear?: (path: string) => Promise<void>
-  ): Promise<void> {
-    if (this.shouldExcludePath(modulePath) || visitedModules.has(modulePath)) {
-      return
-    }
+  private buildParentMap(): Map<string, string[]> {
+    const parentMap = new Map<string, string[]>()
 
-    visitedModules.add(modulePath)
+    for (const modulePath in require.cache) {
+      if (this.shouldExcludePath(modulePath)) {
+        continue
+      }
 
-    const moduleEntry = require.cache[modulePath]
-    if (!moduleEntry) {
-      return
-    }
+      const children = require.cache[modulePath]?.children
+      if (!children?.length) {
+        continue
+      }
 
-    // Recursively clear children first
-    if (moduleEntry.children) {
-      for (const child of moduleEntry.children) {
-        await this.clearDescendantModules(
-          child.id,
-          visitedModules,
-          logger,
-          onClear
-        )
+      for (let i = 0; i < children.length; i++) {
+        const childId = children[i].id
+        let parents = parentMap.get(childId)
+        if (!parents) {
+          parents = []
+          parentMap.set(childId, parents)
+        }
+        parents.push(modulePath)
       }
     }
 
-    delete require.cache[modulePath]
-
-    if (onClear) {
-      await onClear(modulePath)
-    }
-
-    this.logCacheClear(modulePath, logger, "Cleared cache")
+    return parentMap
   }
 
   /**
-   * Clear cache for parent modules recursively
+   * Clear cache for parent modules (importers) recursively
    */
   private async clearParentModules(
     targetPath: string,
+    parentMap: Map<string, string[]>,
     visitedModules: Set<string>,
     logger?: Logger,
     onClear?: (path: string) => Promise<void>,
     trackBroken: boolean = true
   ): Promise<void> {
-    const parentsToCheck = this.findParentModules(targetPath)
+    const parentsToCheck = parentMap.get(targetPath)
+    if (!parentsToCheck) {
+      return
+    }
 
     for (const modulePath of parentsToCheck) {
       if (visitedModules.has(modulePath)) {
@@ -82,6 +79,7 @@ export class ModuleCacheManager {
       // Recursively clear parents first
       await this.clearParentModules(
         modulePath,
+        parentMap,
         visitedModules,
         logger,
         onClear,
@@ -104,25 +102,6 @@ export class ModuleCacheManager {
   }
 
   /**
-   * Find all parent modules that depend on the target path
-   */
-  private findParentModules(targetPath: string): Set<string> {
-    const parents = new Set<string>()
-
-    for (const [modulePath, moduleEntry] of Object.entries(require.cache)) {
-      if (this.shouldExcludePath(modulePath)) {
-        continue
-      }
-
-      if (moduleEntry?.children?.some((child) => child.id === targetPath)) {
-        parents.add(modulePath)
-      }
-    }
-
-    return parents
-  }
-
-  /**
    * Log cache clearing operation
    */
   private logCacheClear(
@@ -137,7 +116,8 @@ export class ModuleCacheManager {
   }
 
   /**
-   * Clear require cache for a file and all its parent/descendant modules
+   * Clear require cache for a file and all modules that import it (parents).
+   * Unchanged dependencies imported by the file (descendants) stay cached.
    */
   async clear(
     filePath: string,
@@ -147,22 +127,32 @@ export class ModuleCacheManager {
   ): Promise<number> {
     const absolutePath = path.resolve(filePath)
     const visitedModules = new Set<string>()
+    const parentMap = this.buildParentMap()
 
-    // Clear parents first, then descendants
+    // Clear parents (importers) first, then the target file itself
     await this.clearParentModules(
       absolutePath,
+      parentMap,
       visitedModules,
       logger,
       onClear,
       trackBroken
     )
 
-    await this.clearDescendantModules(
-      absolutePath,
-      visitedModules,
-      logger,
-      onClear
-    )
+    if (
+      !this.shouldExcludePath(absolutePath) &&
+      !visitedModules.has(absolutePath) &&
+      require.cache[absolutePath]
+    ) {
+      visitedModules.add(absolutePath)
+      delete require.cache[absolutePath]
+
+      if (onClear) {
+        await onClear(absolutePath)
+      }
+
+      this.logCacheClear(absolutePath, logger, "Cleared cache")
+    }
 
     if (logger) {
       const relativePath = path.relative(process.cwd(), filePath)

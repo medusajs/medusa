@@ -187,4 +187,37 @@ describe("reloadResources", () => {
     ).rejects.toMatchObject({ name: "HMRReloadError" })
     expect(mockApiLoader.load).not.toHaveBeenCalled()
   })
+
+  it("should use apiLoader.reloadFiles with changed and cleared API files when available", async () => {
+    const reloadFiles = jest.fn(async () => {})
+    ;(mockApiLoader as any).reloadFiles = reloadFiles
+    mockClearedFiles = [
+      "/project/src/api/store/a/route.ts",
+      "/project/src/api/middlewares.ts",
+    ]
+
+    try {
+      await reloadChangedFiles({
+        logSource: "[HMR]",
+        changes: [
+          { action: "change", file: "/project/src/api/store/a/validators.ts" },
+          { action: "add", file: "/project/src/api/store/b/route.ts" },
+        ],
+        logger: logger as any,
+        rootDirectory: "/project",
+      })
+
+      expect(reloadFiles).toHaveBeenCalledTimes(1)
+      expect(reloadFiles).toHaveBeenCalledWith([
+        { action: "change", file: "/project/src/api/store/a/validators.ts" },
+        { action: "change", file: "/project/src/api/store/a/route.ts" },
+        { action: "change", file: "/project/src/api/middlewares.ts" },
+        { action: "add", file: "/project/src/api/store/b/route.ts" },
+      ])
+      expect(mockApiLoader.clearAllResources).not.toHaveBeenCalled()
+      expect(mockApiLoader.load).not.toHaveBeenCalled()
+    } finally {
+      delete (mockApiLoader as any).reloadFiles
+    }
+  })
 })
