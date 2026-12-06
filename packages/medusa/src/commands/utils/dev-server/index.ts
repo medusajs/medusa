@@ -1,5 +1,6 @@
 import { container } from "@medusajs/framework"
 import { logger } from "@medusajs/framework/logger"
+import path from "path"
 import { ModuleCacheManager } from "./module-cache-manager"
 import { RecoveryService } from "./recovery-service"
 import { RouteReloader } from "./reloaders/routes"
@@ -128,10 +129,20 @@ export async function reloadResources({
     case "job":
       await reloaders.jobsReloader?.reload(action, absoluteFilePath)
       break
+    default:
+      // A nested call gets files its caller already cleared
+      if (!skipRecovery) {
+        await reloadImporters({
+          logSource,
+          absoluteFilePath,
+          logger,
+          rootDirectory,
+        })
+      }
   }
 
-  // The outermost call (not a deferred reload, nor recovery) finishes the
-  // reload
+  // The outermost call (not one reloading a file's importers, nor recovery)
+  // finishes the reload
   if (!skipRecovery) {
     const recoveryService = new RecoveryService(
       sharedCacheManager,
@@ -145,5 +156,64 @@ export async function reloadResources({
 
     // Once, however many API files the change affected
     await reloaders.routesReloader.reloadApiIfNeeded()
+  }
+}
+
+/**
+ * Reloads a file that isn't a route, workflow, subscriber, job or module file
+ * itself, such as a helper in `src/lib`, by reloading the files of those kinds
+ * that import it, directly or not.
+ *
+ * Throws, so the server restarts, when the file was loaded but none of those
+ * files import it: then something the dev server doesn't reload loaded it,
+ * such as a module link, and would keep running its old code.
+ */
+async function reloadImporters({
+  logSource,
+  absoluteFilePath,
+  logger,
+  rootDirectory,
+}: Pick<
+  ReloadParams,
+  "logSource" | "absoluteFilePath" | "logger" | "rootDirectory"
+>): Promise<void> {
+  // Nothing loaded the file, so no code is running from it
+  if (!sharedCacheManager.isCached(absoluteFilePath)) {
+    return
+  }
+
+  const clearedFiles: string[] = []
+  await sharedCacheManager.clear(
+    absoluteFilePath,
+    logger,
+    async (modulePath) => {
+      clearedFiles.push(modulePath)
+    },
+    false
+  )
+
+  const resourceFiles = clearedFiles.filter((file) =>
+    getResourceType(file, rootDirectory)
+  )
+
+  if (!resourceFiles.length) {
+    throw new HMRReloadError(
+      `${path.relative(
+        rootDirectory,
+        absoluteFilePath
+      )} isn't used by any route, workflow, subscriber, job or module file. Server restart may be required.`
+    )
+  }
+
+  for (const file of resourceFiles) {
+    await reloadResources({
+      logSource,
+      action: "change",
+      absoluteFilePath: file,
+      keepCache: true,
+      logger,
+      skipRecovery: true,
+      rootDirectory,
+    })
   }
 }
