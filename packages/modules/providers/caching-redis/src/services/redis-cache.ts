@@ -31,19 +31,27 @@ const VERSION_EXPIRY_MARGIN = 60
 const ENTRY_SCAN_BATCH_SIZE = 500
 
 /**
- * Sentinel generation stored when `{prefix}gen` was missing during `set()`
+ * Number of fixed generation buckets in `{prefix}gens`. Tag scopes (the prefix
+ * before `:`, e.g. `Product`, `Price`) are hashed into these buckets so the
+ * hash stays bounded (~1.5KB max) and a clear of one entity type doesn't force
+ * unrelated cached entries to revalidate.
+ */
+const GENERATION_BUCKETS = 64
+
+/**
+ * Sentinel generation stored for a bucket that was missing during `set()`
  * while other tag version keys already existed (so the read was not a single
  * snapshot). Never matches a real generation token, so the next read
- * revalidates once. Empty string is reserved for untagged entries.
+ * revalidates once.
  */
 const UNVALIDATED_GENERATION = "_"
 
 /**
- * KEYS[1] is an entry, ARGV[1] a generation, ARGV[2] the write nonce (`w`)
- * observed when the entry was read. Records the generation only if the entry
- * still holds that exact write, so a concurrent delete can't leave a partial
- * hash behind and a slower concurrent `set()` with older versions can't be
- * stamped with the new generation.
+ * KEYS[1] is an entry, ARGV[1] a serialized generation map, ARGV[2] the write
+ * nonce (`w`) observed when the entry was read. Records the generation only if
+ * the entry still holds that exact write, so a concurrent delete can't leave a
+ * partial hash behind and a slower concurrent `set()` with older versions
+ * can't be stamped with the new generation.
  */
 const RECORD_ENTRY_GENERATION_SCRIPT = `
 if redis.call('HGET', KEYS[1], 'w') == ARGV[2] then
@@ -52,22 +60,25 @@ end
 `
 
 /**
- * KEYS[1] is the generation key, KEYS[2..n] are tag version keys.
- * ARGV[1] is the new generation token, ARGV[2] is the new version token,
- * ARGV[3] is the version key TTL in seconds.
- * Rotates existing version keys and, if at least one existed, replaces the
- * generation atomically so a partial failure can never rotate versions without
- * also rotating the generation.
+ * KEYS[1] is the generations hash (`{prefix}gens`), KEYS[2..n] are tag version
+ * keys. ARGV[1] is the new generation token, ARGV[2] is the new version token,
+ * ARGV[3] is the version key TTL in seconds, and ARGV[4..n+2] is the bucket id
+ * for each corresponding key in KEYS[2..n].
+ * Rotates existing version keys and, for each bucket that had a key rotated,
+ * updates that bucket in `{prefix}gens` atomically.
  */
 const ROTATE_TAG_VERSIONS_SCRIPT = `
 local rotated = 0
+local bumped = {}
 for i = 2, #KEYS do
   if redis.call('SET', KEYS[i], ARGV[2], 'EX', ARGV[3], 'XX') then
     rotated = 1
+    local bucket = ARGV[i + 2]
+    if not bumped[bucket] then
+      bumped[bucket] = true
+      redis.call('HSET', KEYS[1], bucket, ARGV[1])
+    end
   end
-end
-if rotated == 1 then
-  redis.call('SET', KEYS[1], ARGV[1])
 end
 return rotated
 `
@@ -214,19 +225,36 @@ export class RedisCachingProvider {
 
   #isInternalKey(keyName: string): boolean {
     return (
-      keyName === this.#getGenerationKey() ||
+      keyName === this.#getGenerationsKey() ||
       keyName.startsWith(`${this.keyNamePrefix}tv:`) ||
       keyName.startsWith(`${this.keyNamePrefix}tvm:`)
     )
   }
 
   /**
-   * Token replaced by every clear that rotates an existing tag version. An
-   * entry that recorded the current token can be served without checking its
-   * tag versions.
+   * Hash of generation tokens keyed by bucket id (`0..63`). A clear only
+   * updates the bucket(s) of tags whose version actually rotated, so unrelated
+   * cached entries keep taking the fast path.
    */
-  #getGenerationKey(): string {
-    return `${this.keyNamePrefix}gen`
+  #getGenerationsKey(): string {
+    return `${this.keyNamePrefix}gens`
+  }
+
+  /**
+   * Maps a tag's scope (prefix before `:`, e.g. `Product`, `Price`) into one
+   * of `GENERATION_BUCKETS` fixed buckets so `{prefix}gens` stays bounded.
+   */
+  #getGenerationBucket(tag: string): string {
+    const colon = tag.indexOf(":")
+    const scope = colon === -1 ? tag : tag.slice(0, colon)
+    const hashed = this.hasher(scope)
+    let acc = 0
+
+    for (let i = 0; i < hashed.length; i++) {
+      acc = (acc * 31 + hashed.charCodeAt(i)) >>> 0
+    }
+
+    return String(acc % GENERATION_BUCKETS)
   }
 
   #newToken(): string {
@@ -298,6 +326,34 @@ export class RedisCachingProvider {
       return Array.isArray(parsed) ? parsed : []
     } catch {
       return []
+    }
+  }
+
+  #parseGenerationMap(value: string | null): Record<string, string> | null {
+    if (!value) {
+      return null
+    }
+
+    try {
+      const parsed = JSON.parse(value)
+      if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+        return null
+      }
+
+      const entries = Object.entries(parsed)
+      if (!entries.length) {
+        return null
+      }
+
+      for (const [, token] of entries) {
+        if (typeof token !== "string") {
+          return null
+        }
+      }
+
+      return parsed as Record<string, string>
+    } catch {
+      return null
     }
   }
 
@@ -379,79 +435,147 @@ export class RedisCachingProvider {
   }
 
   /**
-   * Current generation and version token of each tag, read in one MGET so they
-   * are a consistent snapshot. Creates the keys that don't exist yet. Returns
-   * null if a value could not be read, in which case the entry must not be
-   * written.
+   * Current bucket generations and version token of each tag, read in one
+   * pipeline so they are a consistent snapshot. Creates any missing bucket
+   * fields or version keys. Returns null if a value could not be read, in
+   * which case the entry must not be written.
    */
   async #resolveVersions(
+    buckets: string[],
     hashedTags: string[],
     autoInvalidate: boolean,
     entryTTL: number
   ): Promise<{ generation: string; versions: string[] } | null> {
-    const generationKey = this.#getGenerationKey()
-    const keys = [
-      generationKey,
-      ...this.#getVersionKeys(hashedTags, autoInvalidate),
-    ]
-    const values = await this.redisClient.mget(...keys)
-    const generationWasMissing = values[0] === null
+    const generationsKey = this.#getGenerationsKey()
+    const versionKeys = this.#getVersionKeys(hashedTags, autoInvalidate)
 
-    const missing = keys
-      .map((_, index) => (values[index] === null ? index : -1))
-      .filter((index) => index !== -1)
+    const readResults = await this.redisClient
+      .pipeline()
+      .hmget(generationsKey, ...buckets)
+      .mget(...versionKeys)
+      .exec()
 
-    if (missing.length) {
-      const pipeline = this.redisClient.pipeline()
-      missing.forEach((index) => {
-        if (keys[index] === generationKey) {
-          // A single shared key that never expires
-          pipeline.set(keys[index], this.#newToken(), "NX")
-        } else {
-          const versionTTL = this.#getVersionTTL(entryTTL)
-          if (versionTTL) {
-            pipeline.set(
-              keys[index],
-              this.#newVersionToken(versionTTL),
-              "EX",
-              versionTTL,
-              "NX"
-            )
-          } else {
-            pipeline.set(keys[index], this.#newVersionToken(0), "NX")
-          }
-        }
-      })
-      // Read back in the same round trip: a concurrent writer may have won the NX
-      pipeline.mget(...missing.map((index) => keys[index]))
-
-      const results = await pipeline.exec()
-      const [error, created] = results?.[results.length - 1] ?? []
-
-      if (error || !Array.isArray(created)) {
-        return null
-      }
-
-      missing.forEach((index, i) => {
-        values[index] = created[i]
-      })
+    const readFailed = readResults?.find(([error]) => error)
+    if (readFailed) {
+      throw readFailed[0]
     }
 
-    if (values.some((value) => value === null)) {
+    const genValues = (readResults?.[0]?.[1] as (string | null)[]) ?? []
+    const versionValues = (readResults?.[1]?.[1] as (string | null)[]) ?? []
+
+    if (
+      genValues.length !== buckets.length ||
+      versionValues.length !== versionKeys.length
+    ) {
       return null
     }
 
-    const [resolvedGeneration, ...versions] = values as string[]
-    // If `gen` was created/read in the second MGET while some version keys were
-    // read in the first MGET, a concurrent clear could have rotated one of
-    // those versions and bumped `gen` in between. Never pair a later `gen` with
-    // earlier versions: force the next read to revalidate once.
-    const generation =
-      generationWasMissing && missing.length < keys.length
-        ? UNVALIDATED_GENERATION
-        : resolvedGeneration
+    const missingBucketIndices = buckets
+      .map((_, index) => (genValues[index] === null ? index : -1))
+      .filter((index) => index !== -1)
+    const missingVersionIndices = versionKeys
+      .map((_, index) => (versionValues[index] === null ? index : -1))
+      .filter((index) => index !== -1)
 
-    return { generation, versions }
+    const anyVersionExisted =
+      missingVersionIndices.length < versionKeys.length
+
+    if (missingBucketIndices.length || missingVersionIndices.length) {
+      const pipeline = this.redisClient.pipeline()
+
+      missingBucketIndices.forEach((index) => {
+        pipeline.hsetnx(generationsKey, buckets[index], this.#newToken())
+      })
+
+      missingVersionIndices.forEach((index) => {
+        const versionTTL = this.#getVersionTTL(entryTTL)
+        if (versionTTL) {
+          pipeline.set(
+            versionKeys[index],
+            this.#newVersionToken(versionTTL),
+            "EX",
+            versionTTL,
+            "NX"
+          )
+        } else {
+          pipeline.set(versionKeys[index], this.#newVersionToken(0), "NX")
+        }
+      })
+
+      // Read back in the same round trip: a concurrent writer may have won NX
+      const genReadIndex = missingBucketIndices.length
+        ? missingBucketIndices.length + missingVersionIndices.length
+        : -1
+      if (missingBucketIndices.length) {
+        pipeline.hmget(
+          generationsKey,
+          ...missingBucketIndices.map((index) => buckets[index])
+        )
+      }
+
+      const versionReadIndex = missingVersionIndices.length
+        ? missingBucketIndices.length +
+          missingVersionIndices.length +
+          (missingBucketIndices.length ? 1 : 0)
+        : -1
+      if (missingVersionIndices.length) {
+        pipeline.mget(
+          ...missingVersionIndices.map((index) => versionKeys[index])
+        )
+      }
+
+      const results = await pipeline.exec()
+      const writeFailed = results?.find(([error]) => error)
+      if (writeFailed) {
+        throw writeFailed[0]
+      }
+
+      if (genReadIndex !== -1) {
+        const createdGens = results?.[genReadIndex]?.[1]
+        if (!Array.isArray(createdGens)) {
+          return null
+        }
+        missingBucketIndices.forEach((index, i) => {
+          genValues[index] = createdGens[i]
+        })
+      }
+
+      if (versionReadIndex !== -1) {
+        const createdVersions = results?.[versionReadIndex]?.[1]
+        if (!Array.isArray(createdVersions)) {
+          return null
+        }
+        missingVersionIndices.forEach((index, i) => {
+          versionValues[index] = createdVersions[i]
+        })
+      }
+    }
+
+    if (
+      genValues.some((value) => value === null) ||
+      versionValues.some((value) => value === null)
+    ) {
+      return null
+    }
+
+    const missingBucketSet = new Set(missingBucketIndices)
+    const generationMap: Record<string, string> = {}
+
+    buckets.forEach((bucket, index) => {
+      // If this bucket was created/read in the second round trip while some
+      // version keys were read in the first, a concurrent clear could have
+      // rotated one of those versions and bumped this bucket in between.
+      // Force the next read to revalidate once instead of trusting it.
+      generationMap[bucket] =
+        anyVersionExisted && missingBucketSet.has(index)
+          ? UNVALIDATED_GENERATION
+          : (genValues[index] as string)
+    })
+
+    return {
+      generation: JSON.stringify(generationMap),
+      versions: versionValues as string[],
+    }
   }
 
   async #compressData(data: string): Promise<Buffer> {
@@ -552,7 +676,7 @@ export class RedisCachingProvider {
     const results = await this.redisClient
       .pipeline()
       .hmgetBuffer(keyName, "data", "fmt", "gen", "until", "w")
-      .get(this.#getGenerationKey())
+      .hgetall(this.#getGenerationsKey())
       .exec()
 
     const failed = results?.find(([error]) => error)
@@ -562,22 +686,28 @@ export class RedisCachingProvider {
 
     const [data, format, entryGeneration, freshUntil, entryWriteNonce] =
       results![0][1] as (Buffer | null)[]
-    const generation = results![1][1] as string | null
+    const currentGenerations =
+      (results![1][1] as Record<string, string> | null) ?? {}
 
     if (!data || format?.toString("utf8") !== ENTRY_FORMAT) {
       return null
     }
 
     // An empty generation marks an entry without tags, which nothing
-    // invalidates. Otherwise the tag check can be skipped while no clear has
-    // happened since the entry was validated and none of its tag version keys
-    // can have expired yet.
+    // invalidates. Otherwise the tag check can be skipped while every bucket
+    // this entry depends on still matches `{prefix}gens` and none of its tag
+    // version keys can have expired yet.
     const recorded = entryGeneration?.toString("utf8") ?? null
+    const recordedMap =
+      recorded === "" ? null : this.#parseGenerationMap(recorded)
+    const bucketsMatch =
+      recordedMap !== null &&
+      Object.entries(recordedMap).every(
+        ([bucket, token]) => currentGenerations[bucket] === token
+      )
     const isFresh =
       recorded === "" ||
-      (generation !== null &&
-        recorded === generation &&
-        this.#isBefore(freshUntil?.toString("utf8") ?? null))
+      (bucketsMatch && this.#isBefore(freshUntil?.toString("utf8") ?? null))
 
     if (!isFresh) {
       const [tags, versions, options] = await this.redisClient.hmget(
@@ -595,15 +725,23 @@ export class RedisCachingProvider {
         return null
       }
 
-      // Its tag versions were current after `generation` was read, so the entry
-      // is valid at that generation and later reads can skip the check.
-      // Skip the write if `gen` already matched (i.e. revalidation ran only
-      // because `until` passed) or if the write nonce is missing.
+      // Its tag versions were current after `{prefix}gens` was read, so the
+      // entry is valid at those bucket generations and later reads can skip
+      // the check. Skip the write if every bucket already matched (i.e.
+      // revalidation ran only because `until` passed) or if any bucket is
+      // missing from `{prefix}gens`.
       const writeNonce = entryWriteNonce?.toString("utf8") ?? null
-      if (generation !== null && recorded !== generation && writeNonce) {
-        this.redisClient
-          .recordEntryGeneration(keyName, generation, writeNonce)
-          .catch(() => {})
+      if (recordedMap && !bucketsMatch && writeNonce) {
+        const buckets = Object.keys(recordedMap)
+        if (buckets.every((bucket) => currentGenerations[bucket] !== undefined)) {
+          const nextMap: Record<string, string> = {}
+          buckets.forEach((bucket) => {
+            nextMap[bucket] = currentGenerations[bucket]
+          })
+          this.redisClient
+            .recordEntryGeneration(keyName, JSON.stringify(nextMap), writeNonce)
+            .catch(() => {})
+        }
       }
     }
 
@@ -744,15 +882,24 @@ export class RedisCachingProvider {
       const keyName = this.#getKeyName(key)
       const effectiveTTL = ttl ?? this.defaultTTL
       const autoInvalidate = options?.autoInvalidate ?? true
+      const rawTags = tags ?? []
       const hashedTags = Array.from(
-        new Set(tags?.map((tag) => this.hasher(tag)) ?? [])
+        new Set(rawTags.map((tag) => this.hasher(tag)))
+      )
+      const buckets = Array.from(
+        new Set(rawTags.map((tag) => this.#getGenerationBucket(tag)))
       )
 
       const [finalData, resolved] = await Promise.all([
         this.#compressData(JSON.stringify(data)),
         // An entry without tags records an empty generation: it is always fresh
         hashedTags.length
-          ? this.#resolveVersions(hashedTags, autoInvalidate, effectiveTTL)
+          ? this.#resolveVersions(
+              buckets,
+              hashedTags,
+              autoInvalidate,
+              effectiveTTL
+            )
           : Promise.resolve({ generation: "", versions: [] as string[] }),
       ])
 
@@ -832,24 +979,35 @@ export class RedisCachingProvider {
         const versionTTL = this.#getVersionTTL(TAG_VERSION_MIN_TTL)
         const token = this.#newVersionToken(versionTTL)
         const versionKeys: string[] = []
+        const keyBuckets: string[] = []
+        const seenHashed = new Set<string>()
 
-        new Set(tags.map((tag) => this.hasher(tag))).forEach((hashedTag) => {
+        tags.forEach((tag) => {
+          const hashedTag = this.hasher(tag)
+          if (seenHashed.has(hashedTag)) {
+            return
+          }
+          seenHashed.add(hashedTag)
+
+          const bucket = this.#getGenerationBucket(tag)
           versionKeys.push(this.#getAutoVersionKey(hashedTag))
+          keyBuckets.push(bucket)
           if (!options) {
             versionKeys.push(this.#getManualVersionKey(hashedTag))
+            keyBuckets.push(bucket)
           }
         })
 
-        // Atomically rotate existing version keys (XX) and, if at least one
-        // existed, replace the generation token so entries can't skip the check
-        // after a partial failure.
+        // Atomically rotate existing version keys (XX) and, for each bucket
+        // that had a key rotated, update that bucket in `{prefix}gens`.
         await this.redisClient.rotateTagVersions(
           versionKeys.length + 1,
-          this.#getGenerationKey(),
+          this.#getGenerationsKey(),
           ...versionKeys,
           this.#newToken(),
           token,
-          versionTTL
+          versionTTL,
+          ...keyBuckets
         )
       }
     } catch (error) {

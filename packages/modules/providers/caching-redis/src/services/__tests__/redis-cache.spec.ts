@@ -41,7 +41,7 @@ describe("RedisCachingProvider connection errors", () => {
       pipeline: () => {
         const chain = {
           hmgetBuffer: () => chain,
-          get: () => chain,
+          hgetall: () => chain,
           exec: jest.fn().mockRejectedValue(timeoutError()),
         }
         return chain
@@ -55,15 +55,22 @@ describe("RedisCachingProvider connection errors", () => {
   })
 
   it("skips the write when reading tag versions times out", async () => {
-    const pipeline = jest.fn()
+    const hset = jest.fn()
     const provider = createProvider({
-      mget: jest.fn().mockRejectedValue(timeoutError()),
-      pipeline,
+      pipeline: () => {
+        const chain = {
+          hmget: () => chain,
+          mget: () => chain,
+          hset,
+          exec: jest.fn().mockRejectedValue(timeoutError()),
+        }
+        return chain
+      },
     })
 
     await provider.set({ key: "a", data: {}, tags: ["tag"] })
 
-    expect(pipeline).not.toHaveBeenCalled()
+    expect(hset).not.toHaveBeenCalled()
     expect(loggerMock.warn).toHaveBeenCalledWith(
       expect.stringContaining("during set operation")
     )
@@ -85,7 +92,7 @@ describe("RedisCachingProvider connection errors", () => {
       pipeline: () => {
         const chain = {
           hmgetBuffer: () => chain,
-          get: () => chain,
+          hgetall: () => chain,
           exec: jest.fn().mockRejectedValue(new Error("WRONGTYPE")),
         }
         return chain

@@ -200,36 +200,52 @@ describe("RedisCachingProvider tag versions", () => {
       expect(await provider.get({ key: "a" })).toBeNull()
     })
 
-    it("revalidates entries after a clear of another tag and serves them", async () => {
+    it("revalidates entries in the same scope bucket after a clear and serves them", async () => {
       await provider.set({ key: "a", data: { v: 1 }, tags: ["Product:prod_1"] })
       await provider.set({ key: "b", data: { v: 2 }, tags: ["Product:prod_2"] })
-      const generation = await redis.get(`${PREFIX}gen`)
+      const generationsBefore = await redis.hgetall(`${PREFIX}gens`)
 
       await provider.clear({ tags: ["Product:prod_2"] })
-      expect(await redis.get(`${PREFIX}gen`)).not.toEqual(generation)
+      const generationsAfter = await redis.hgetall(`${PREFIX}gens`)
+      expect(generationsAfter).not.toEqual(generationsBefore)
 
       expect(await provider.get({ key: "a" })).toEqual({ v: 1 })
       expect(await provider.get({ key: "b" })).toBeNull()
 
-      // The revalidated entry records the new generation
+      // The revalidated entry records the updated bucket generation
       await new Promise((resolve) => setTimeout(resolve, 50))
-      expect(await redis.hget(`${PREFIX}a`, "gen")).toEqual(
-        await redis.get(`${PREFIX}gen`)
-      )
+      const recorded = JSON.parse((await redis.hget(`${PREFIX}a`, "gen"))!)
+      const [bucket, token] = Object.entries(recorded)[0]
+      expect(token).toEqual(generationsAfter[bucket])
     })
 
-    it("keeps the generation when a clear rotates nothing", async () => {
+    it("keeps unrelated scope entries on the fast path when another scope is cleared", async () => {
+      await provider.set({ key: "region", data: { v: 1 }, tags: ["Region:reg_1"] })
+      await provider.set({ key: "price", data: { v: 2 }, tags: ["Price:price_1"] })
+
+      const regionGenBefore = await redis.hget(`${PREFIX}region`, "gen")
+      await provider.clear({ tags: ["Price:price_1"] })
+
+      const spy = jest.spyOn(redis, "hmget")
+      expect(await provider.get({ key: "region" })).toEqual({ v: 1 })
+      // Fast path never calls hmget for tags/versions
+      expect(spy).not.toHaveBeenCalled()
+      expect(await redis.hget(`${PREFIX}region`, "gen")).toEqual(regionGenBefore)
+      spy.mockRestore()
+    })
+
+    it("keeps generations when a clear rotates nothing", async () => {
       await provider.set({ key: "a", data: { v: 1 }, tags: [LIST_TAG] })
-      const generation = await redis.get(`${PREFIX}gen`)
+      const generations = await redis.hgetall(`${PREFIX}gens`)
 
       await provider.clear({ tags: ["Cart:cart_1"] })
 
-      expect(await redis.get(`${PREFIX}gen`)).toEqual(generation)
+      expect(await redis.hgetall(`${PREFIX}gens`)).toEqual(generations)
     })
 
-    it("serves entries again after the generation key is lost", async () => {
+    it("serves entries again after the generations hash is lost", async () => {
       await provider.set({ key: "a", data: { v: 1 }, tags: [LIST_TAG] })
-      await redis.unlink(`${PREFIX}gen`)
+      await redis.unlink(`${PREFIX}gens`)
 
       expect(await provider.get({ key: "a" })).toEqual({ v: 1 })
 
@@ -254,20 +270,20 @@ describe("RedisCachingProvider tag versions", () => {
 
     it("does not trust a newly created generation paired with pre-existing tag versions", async () => {
       await provider.set({ key: "first", data: { v: 1 }, tags: [LIST_TAG] })
-      // Simulate generation key being lost while tag version keys still exist
-      await redis.unlink(`${PREFIX}gen`)
+      // Simulate generations hash being lost while tag version keys still exist
+      await redis.unlink(`${PREFIX}gens`)
 
       await provider.set({ key: "second", data: { v: 2 }, tags: [LIST_TAG] })
 
-      // Stored generation must not match the newly created global generation
-      // until a read revalidates it once
-      expect(await redis.hget(`${PREFIX}second`, "gen")).toBe("_")
+      // Stored bucket generation must be the sentinel until a read revalidates
+      const stored = JSON.parse((await redis.hget(`${PREFIX}second`, "gen"))!)
+      const [bucket, token] = Object.entries(stored)[0]
+      expect(token).toBe("_")
       expect(await provider.get({ key: "second" })).toEqual({ v: 2 })
 
       await new Promise((resolve) => setTimeout(resolve, 50))
-      expect(await redis.hget(`${PREFIX}second`, "gen")).toEqual(
-        await redis.get(`${PREFIX}gen`)
-      )
+      const updated = JSON.parse((await redis.hget(`${PREFIX}second`, "gen"))!)
+      expect(updated[bucket]).toEqual(await redis.hget(`${PREFIX}gens`, bucket))
     })
 
     it("does not stamp a new generation onto a concurrent overwrite with a different nonce", async () => {
@@ -428,24 +444,31 @@ describe("RedisCachingProvider tag versions", () => {
           })
         )
 
-        // MGET versions, HSET, EXPIRE
-        expect(setCommands).toBe(3)
-        // HMGET entry, GET generation
+        // HMGET gens, MGET versions, HSET, EXPIRE
+        expect(setCommands).toBe(4)
+        // HMGET entry, HGETALL gens
         expect(getCommands).toBe(2)
-        // EVALSHA + SET XX on the unused tag (nothing to rotate, gen untouched)
+        // EVALSHA + SET XX on the unused tag (nothing to rotate, gens untouched)
         expect(clearCommands).toBeLessThanOrEqual(3)
       }
     })
 
-    it("checks tag versions once after a relevant clear, then skips them again", async () => {
+    it("checks tag versions once after a same-scope clear, then skips them again", async () => {
       const tags = tagsFor(600)
       await provider.set({ key: "entry", data: { v: 1 }, tags })
-      await provider.set({ key: "other", data: { v: 2 }, tags: [LIST_TAG] })
+      await provider.set({
+        key: "other",
+        data: { v: 2 },
+        tags: ["ProductVariant:list:*"],
+      })
 
       const clearCommands = await countCommands(() =>
-        provider.clear({ tags: [LIST_TAG], options: { autoInvalidate: true } })
+        provider.clear({
+          tags: ["ProductVariant:list:*"],
+          options: { autoInvalidate: true },
+        })
       )
-      // EVALSHA + SET XX on the version key + SET generation
+      // EVALSHA + SET XX on the version key + HSET bucket generation
       expect(clearCommands).toBeLessThanOrEqual(3)
 
       const revalidation = await countCommands(async () => {
