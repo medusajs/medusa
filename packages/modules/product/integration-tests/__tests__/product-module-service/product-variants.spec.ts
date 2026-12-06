@@ -118,7 +118,7 @@ moduleIntegrationTestRunner<IProductModuleService>({
             options: { size: "small", color: "blue" },
           } as CreateProductVariantDTO)
 
-          await service.addImageToVariant([
+          const imageAssociations = await service.addImageToVariant([
             // Associate first image with variant1 only
             {
               image_id: productWithMultipleImages.images[1].id,
@@ -130,6 +130,20 @@ moduleIntegrationTestRunner<IProductModuleService>({
               variant_id: variant2.id,
             },
           ])
+
+          const repeatedAssociation = await service.addImageToVariant([
+            {
+              image_id: productWithMultipleImages.images[1].id,
+              variant_id: variant1.id,
+            },
+            {
+              image_id: productWithMultipleImages.images[1].id,
+              variant_id: variant1.id,
+            },
+          ])
+
+          expect(repeatedAssociation).toHaveLength(1)
+          expect(repeatedAssociation[0].id).toBe(imageAssociations[0].id)
 
           const variant1Results = await service.listProductVariants(
             {

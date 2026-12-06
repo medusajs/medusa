@@ -3916,17 +3916,45 @@ export default class ProductModuleService
   protected async addImageToVariant_(
     data: VariantImageInputArray,
     @MedusaContext() sharedContext: Context = {}
-  ): Promise<{ id: string } | { id: string }[]> {
+  ): Promise<{ id: string }[]> {
     // TODO: consider validation that image and variant are on the same product
 
-    const productVariantProductImage =
-      await this.productVariantProductImageService_.create(data, sharedContext)
+    const wanted = new Map<string, { variant_id: string; image_id: string }>()
+    for (const { variant_id, image_id } of data) {
+      wanted.set(`${variant_id}:${image_id}`, { variant_id, image_id })
+    }
 
-    return (
-      productVariantProductImage as unknown as InferEntityType<
-        typeof ProductVariantProductImage
-      >[]
-    ).map((vi) => ({ id: vi.id }))
+    if (!wanted.size) {
+      return []
+    }
+
+    const existing = await this.productVariantProductImageService_.list(
+      { $or: Array.from(wanted.values()) },
+      { select: ["id", "variant_id", "image_id"] },
+      sharedContext
+    )
+
+    const result: { id: string }[] = []
+    for (const row of existing) {
+      if (wanted.delete(`${row.variant_id}:${row.image_id}`)) {
+        result.push({ id: row.id })
+      }
+    }
+
+    if (wanted.size) {
+      const created = await this.productVariantProductImageService_.create(
+        Array.from(wanted.values()),
+        sharedContext
+      )
+
+      result.push(
+        ...(created as unknown as InferEntityType<
+          typeof ProductVariantProductImage
+        >[]).map((vi) => ({ id: vi.id }))
+      )
+    }
+
+    return result
   }
 
   @InjectManager()
