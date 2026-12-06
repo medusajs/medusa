@@ -588,12 +588,17 @@ export class RedisCachingProvider {
       (bucketsMatch && this.#isBefore(freshUntil?.toString("utf8") ?? null))
 
     if (!isFresh) {
-      const [tags, versions, auto] = await this.redisClient.hmget(
-        keyName,
-        "tags",
-        "versions",
-        "auto"
-      )
+      const writeNonce = entryWriteNonce?.toString("utf8") ?? null
+      const [tags, versions, auto, currentWriteNonce] =
+        await this.redisClient.hmget(keyName, "tags", "versions", "auto", "w")
+
+      // A concurrent set() rewrote the key between the two round trips, so the
+      // data from the first read no longer matches these tags/versions. Treat
+      // as a miss without discarding the newer entry.
+      if (!writeNonce || currentWriteNonce !== writeNonce) {
+        return null
+      }
+
       const [isCurrent] = await this.#areCurrent([
         this.#parseMetadata(ENTRY_FORMAT, tags, versions, auto),
       ])
@@ -603,8 +608,7 @@ export class RedisCachingProvider {
         return null
       }
 
-      const writeNonce = entryWriteNonce?.toString("utf8") ?? null
-      if (recordedMap && !bucketsMatch && writeNonce) {
+      if (recordedMap && !bucketsMatch) {
         const buckets = Object.keys(recordedMap)
         if (buckets.every((b) => currentGenerations[b] !== undefined)) {
           const nextMap = Object.fromEntries(

@@ -302,6 +302,28 @@ describe("RedisCachingProvider tag versions", () => {
       expect(await redis.hget(`${PREFIX}a`, "gen")).toBe("old-gen")
     })
 
+    it("returns null without discarding when a concurrent set() rewrites the key during revalidation", async () => {
+      await provider.set({ key: "a", data: { v: "stale" }, tags: [LIST_TAG] })
+      await provider.clear({ tags: [LIST_TAG] })
+
+      // Intercept the second HMGET (tags/versions/auto/w) and run a concurrent
+      // set() before it executes, so the first read saw stale data while the
+      // second read sees the newer entry's valid tags/versions.
+      const originalHmget = redis.hmget.bind(redis)
+      const spy = jest.spyOn(redis, "hmget").mockImplementationOnce((async (
+        ...args: Parameters<typeof redis.hmget>
+      ) => {
+        await provider.set({ key: "a", data: { v: "fresh" }, tags: [LIST_TAG] })
+        return originalHmget(...args)
+      }) as typeof redis.hmget)
+
+      expect(await provider.get({ key: "a" })).toBeNull()
+      spy.mockRestore()
+
+      // The newer write must still be intact and served on the next read
+      expect(await provider.get({ key: "a" })).toEqual({ v: "fresh" })
+    })
+
     it("skips recordEntryGeneration when revalidating only because until passed", async () => {
       await provider.set({ key: "a", data: { v: 1 }, tags: [LIST_TAG] })
       const spy = jest.spyOn(redis as any, "recordEntryGeneration")
