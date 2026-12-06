@@ -21,6 +21,7 @@ import {
   findNodeModulesRoot,
   findPackageRoot,
   isEmbeddable,
+  isProjectOrAppDir,
   packageDistOf,
   packageNameOf,
   readPackageName,
@@ -207,16 +208,13 @@ export async function bundleBackend({
   }
   // Bundled first-party packages and plugins (their folders are scanned for
   // resources), outside the app and project root itself
-  const isProjectOrAppDir = (dir: string) =>
-    dir === outDir ||
-    dir.startsWith(outDir + path.sep) ||
-    dir === directory ||
-    outDir.startsWith(dir + path.sep)
+  const isProjectOrApp = (dir: string) =>
+    isProjectOrAppDir(dir, { outDir, directory })
   const packageRoots = new Set(
     [...dirs, ...pluginDirs]
-      .filter((dir) => !isProjectOrAppDir(dir))
+      .filter((dir) => !isProjectOrApp(dir))
       .map((dir) => findPackageRoot(path.join(dir, "x")) ?? dir)
-      .filter((root) => !isProjectOrAppDir(root))
+      .filter((root) => !isProjectOrApp(root))
   )
   packageRoots.forEach(snapshotTree)
 
@@ -231,7 +229,7 @@ export async function bundleBackend({
   const bundledPackageJsons = new Set<string>()
   for (const file of registry.values()) {
     const root = findPackageRoot(file)
-    if (root && !isProjectOrAppDir(root)) {
+    if (root && !isProjectOrApp(root)) {
       bundledPackageJsons.add(path.join(root, "package.json"))
     }
   }

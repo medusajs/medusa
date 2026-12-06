@@ -6,6 +6,38 @@ import type * as TypeScript from "typescript"
 export type TS = typeof TypeScript
 type Node = TypeScript.Node
 
+// Calls that write to their first argument
+const OBJECT_WRITERS: Record<string, Set<string>> = {
+  Object: new Set([
+    "assign",
+    "defineProperty",
+    "defineProperties",
+    "setPrototypeOf",
+  ]),
+  Reflect: new Set([
+    "set",
+    "defineProperty",
+    "deleteProperty",
+    "setPrototypeOf",
+  ]),
+}
+// Methods that change the array, Map or Set they are called on
+const COLLECTION_WRITERS = new Set([
+  "push",
+  "pop",
+  "shift",
+  "unshift",
+  "splice",
+  "sort",
+  "reverse",
+  "fill",
+  "copyWithin",
+  "set",
+  "add",
+  "delete",
+  "clear",
+])
+
 /**
  * Loads a TypeScript compiler with a programmatic API, or `undefined` when
  * none is installed. TypeScript is a dev dependency of the project being
@@ -672,9 +704,13 @@ export class SourceReader {
   }
 
   /**
-   * Drops local bindings that are reassigned or mutated outside their
-   * initializer (including inside top-level `if`/`try` blocks), so exports
-   * referencing them are treated as unknown instead of using the initial value.
+   * Drops local bindings that are reassigned or mutated anywhere in the file
+   * after their initializer, so exports referencing them are treated as
+   * unknown instead of using the initial value. Functions and classes are
+   * entered too (a function called at the top level, an IIFE): whether and
+   * when they run isn't known, and dropping too much only means the file loads
+   * at boot. A name a function declares itself (a parameter, a variable) is
+   * that function's own, not the top-level one.
    */
   private dropMutatedLocals(info: Described, source: TypeScript.SourceFile) {
     const ts = this.ts
@@ -689,22 +725,134 @@ export class SourceReader {
       }
       return current && ts.isIdentifier(current) ? current.text : undefined
     }
-    const drop = (name: string | undefined) => {
-      if (name) {
-        info.locals.delete(name)
-        info.imports.delete(name)
+    // The names an assignment's left side writes to: one for `a.b = 1`,
+    // several for a destructuring assignment (`[a, { b: c }] = value`)
+    const assigned = (node: Node): (string | undefined)[] => {
+      const target = this.unwrap(node)
+      if (!target) {
+        return []
+      }
+      if (ts.isArrayLiteralExpression(target)) {
+        return target.elements.flatMap(assigned)
+      }
+      if (ts.isObjectLiteralExpression(target)) {
+        return target.properties.flatMap((property) =>
+          ts.isShorthandPropertyAssignment(property)
+            ? [property.name.text]
+            : ts.isPropertyAssignment(property)
+              ? assigned(property.initializer)
+              : ts.isSpreadAssignment(property)
+                ? assigned(property.expression)
+                : []
+        )
+      }
+      if (ts.isSpreadElement(target)) {
+        return assigned(target.expression)
+      }
+      // A default: `[a = 1] = value`
+      if (
+        ts.isBinaryExpression(target) &&
+        target.operatorToken.kind === ts.SyntaxKind.EqualsToken
+      ) {
+        return assigned(target.left)
+      }
+      return [rootIdentifier(target)]
+    }
+    const bound = (name: TypeScript.BindingName, into: Set<string>) => {
+      if (ts.isIdentifier(name)) {
+        into.add(name.text)
+      } else {
+        for (const element of name.elements) {
+          if (ts.isBindingElement(element)) {
+            bound(element.name, into)
+          }
+        }
       }
     }
-    const visit = (node: Node) => {
-      if (ts.isFunctionLike(node) || ts.isClassLike(node)) {
-        return
+    const isBlockScoped = (list: TypeScript.VariableDeclarationList) =>
+      !!(list.flags & (ts.NodeFlags.Let | ts.NodeFlags.Const))
+    // What `var` declares anywhere in a function, nested functions aside
+    const hoisted = (node: Node, into: Set<string>) => {
+      ts.forEachChild(node, function walk(child: Node) {
+        if (ts.isFunctionLike(child) || ts.isClassLike(child)) {
+          return
+        }
+        if (ts.isVariableDeclarationList(child) && !isBlockScoped(child)) {
+          child.declarations.forEach((declaration) =>
+            bound(declaration.name, into)
+          )
+        }
+        ts.forEachChild(child, walk)
+      })
+    }
+    // What a block declares for itself: `let`, `const`, classes and functions
+    const declared = (statements: Iterable<Node>, into: Set<string>) => {
+      for (const statement of statements) {
+        if (
+          ts.isVariableStatement(statement) &&
+          isBlockScoped(statement.declarationList)
+        ) {
+          statement.declarationList.declarations.forEach((declaration) =>
+            bound(declaration.name, into)
+          )
+        } else if (
+          (ts.isFunctionDeclaration(statement) ||
+            ts.isClassDeclaration(statement)) &&
+          statement.name
+        ) {
+          into.add(statement.name.text)
+        }
       }
+    }
+    const visit = (node: Node, shadowed: Set<string>, inFunction: boolean) => {
+      const drop = (name: string | undefined) => {
+        if (name && !shadowed.has(name)) {
+          info.locals.delete(name)
+          info.imports.delete(name)
+        }
+      }
+      let scope = shadowed
+      if (ts.isFunctionLike(node)) {
+        scope = new Set(shadowed)
+        node.parameters.forEach((parameter) => bound(parameter.name, scope))
+        if (ts.isFunctionExpression(node) && node.name) {
+          scope.add(node.name.text)
+        }
+        hoisted(node, scope)
+        inFunction = true
+      } else if (ts.isClassExpression(node) && node.name) {
+        scope = new Set(shadowed).add(node.name.text)
+      } else if (inFunction) {
+        if (ts.isBlock(node)) {
+          scope = new Set(shadowed)
+          declared(node.statements, scope)
+        } else if (ts.isCaseBlock(node)) {
+          scope = new Set(shadowed)
+          node.clauses.forEach((clause) => declared(clause.statements, scope))
+        } else if (
+          (ts.isForStatement(node) ||
+            ts.isForInStatement(node) ||
+            ts.isForOfStatement(node)) &&
+          node.initializer &&
+          ts.isVariableDeclarationList(node.initializer) &&
+          isBlockScoped(node.initializer)
+        ) {
+          scope = new Set(shadowed)
+          node.initializer.declarations.forEach((declaration) =>
+            bound(declaration.name, scope)
+          )
+        } else if (ts.isCatchClause(node) && node.variableDeclaration) {
+          scope = new Set(shadowed)
+          bound(node.variableDeclaration.name, scope)
+        }
+      }
+
       if (
         ts.isBinaryExpression(node) &&
         node.operatorToken.kind >= ts.SyntaxKind.FirstAssignment &&
         node.operatorToken.kind <= ts.SyntaxKind.LastAssignment
       ) {
-        drop(rootIdentifier(node.left))
+        assigned(node.left).forEach(drop)
       } else if (
         ts.isPostfixUnaryExpression(node) ||
         (ts.isPrefixUnaryExpression(node) &&
@@ -715,15 +863,47 @@ export class SourceReader {
       } else if (ts.isDeleteExpression(node)) {
         drop(rootIdentifier(node.expression))
       } else if (
+        (ts.isForInStatement(node) || ts.isForOfStatement(node)) &&
+        !ts.isVariableDeclarationList(node.initializer)
+      ) {
+        // `for (name of values)` assigns on every turn
+        assigned(node.initializer).forEach(drop)
+      } else if (ts.isCallExpression(node)) {
+        const callee = this.unwrap(node.expression)
+        if (callee && ts.isPropertyAccessExpression(callee)) {
+          const object = this.unwrap(callee.expression)
+          const method = callee.name.text
+          if (
+            object &&
+            ts.isIdentifier(object) &&
+            OBJECT_WRITERS[object.text]?.has(method) &&
+            node.arguments.length
+          ) {
+            // `Object.assign(config, ...)` writes to its first argument
+            drop(rootIdentifier(node.arguments[0]))
+          } else if (COLLECTION_WRITERS.has(method)) {
+            // `events.push("b")` on a value read from this file. Not on an
+            // import: `utils_1.registry.set(...)` says nothing about what
+            // this file exports
+            const name = rootIdentifier(callee.expression)
+            if (name && info.locals.has(name)) {
+              drop(name)
+            }
+          }
+        }
+      } else if (
+        !inFunction &&
         ts.isVariableDeclaration(node) &&
         ts.isIdentifier(node.name) &&
         node.parent.parent.parent !== source
       ) {
+        // Declared again inside a top-level block (`if`, `try`): a `var`
+        // there is the top-level one
         drop(node.name.text)
       }
-      ts.forEachChild(node, visit)
+      ts.forEachChild(node, (child) => visit(child, scope, inFunction))
     }
-    visit(source)
+    visit(source, new Set(), false)
   }
 
   /**

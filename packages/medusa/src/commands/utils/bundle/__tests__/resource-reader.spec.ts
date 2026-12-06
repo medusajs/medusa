@@ -349,6 +349,111 @@ exports.GET = async () => {};`)
     expect(result.unreadable[route]).toContain("AUTHENTICATE")
   })
 
+  it.each([
+    [
+      "a function called at the top level",
+      `let AUTHENTICATE = false;
+function configure() { AUTHENTICATE = process.env.NODE_ENV === "production"; }
+configure();`,
+    ],
+    [
+      "an arrow function",
+      `let AUTHENTICATE = false;
+const configure = () => { if (process.env.OPEN) { AUTHENTICATE = true; } };
+configure();`,
+    ],
+    [
+      "an IIFE",
+      `let AUTHENTICATE = false;
+(function () { AUTHENTICATE = true; })();`,
+    ],
+    [
+      "a class's static block",
+      `let AUTHENTICATE = false;
+class Setup { static { AUTHENTICATE = true; } }`,
+    ],
+    [
+      "a function nested in another",
+      `let AUTHENTICATE = false;
+function outer() { return () => { AUTHENTICATE = true; }; }
+outer()();`,
+    ],
+    [
+      "a function declaring the name in another block",
+      `let AUTHENTICATE = false;
+function configure() { { let AUTHENTICATE = 1; } AUTHENTICATE = true; }
+configure();`,
+    ],
+    [
+      "an array destructuring assignment",
+      `let AUTHENTICATE = false;
+[AUTHENTICATE] = [true];`,
+    ],
+    [
+      "an object destructuring assignment",
+      `let AUTHENTICATE = false;
+({ enabled: AUTHENTICATE = true } = process.env);`,
+    ],
+    [
+      "a for...of loop",
+      `let AUTHENTICATE = false;
+for (AUTHENTICATE of [true]) {}`,
+    ],
+  ])("can't read AUTHENTICATE when it is reassigned in %s", (_, code) => {
+    const { file, read } = project()
+    const route = file(
+      "api/a/route.js",
+      tsc(`${code}
+exports.AUTHENTICATE = AUTHENTICATE;
+exports.GET = async () => {};`)
+    )
+
+    const result = read()
+
+    expect(result.routes[route]).toBeUndefined()
+    expect(result.unreadable[route]).toContain("AUTHENTICATE")
+  })
+
+  it.each([
+    [
+      "a parameter",
+      `function configure(AUTHENTICATE) { AUTHENTICATE = true; return AUTHENTICATE; }`,
+    ],
+    [
+      "a variable",
+      `function configure() { var AUTHENTICATE; AUTHENTICATE = true; return AUTHENTICATE; }`,
+    ],
+    [
+      "a variable declared after its use",
+      `function configure() { AUTHENTICATE = true; if (true) { var AUTHENTICATE; } }`,
+    ],
+    [
+      "a block's constant",
+      `function configure() { for (let AUTHENTICATE = 0; AUTHENTICATE < 1; AUTHENTICATE++) {} try {} catch (AUTHENTICATE) { AUTHENTICATE = 1; } }`,
+    ],
+    [
+      "a destructured parameter",
+      `const configure = ({ AUTHENTICATE }) => { AUTHENTICATE = true; };`,
+    ],
+  ])(
+    "reads AUTHENTICATE when a function assigns its own %s of that name",
+    (_, code) => {
+      const { file, read } = project()
+      const route = file(
+        "api/a/route.js",
+        tsc(`const AUTHENTICATE = false;
+${code}
+exports.AUTHENTICATE = AUTHENTICATE;
+exports.GET = async () => {};`)
+      )
+
+      const result = read()
+
+      expect(result.unreadable).toEqual({})
+      expect(result.routes[route].authenticate).toBe(false)
+    }
+  )
+
   it("can't read a getter with control flow before its return", () => {
     const { file, read } = project()
     const route = file(
@@ -853,6 +958,30 @@ const config = { event: "swc.event" };
       config: { event: "swc.event" },
       handlerName: "handler",
     })
+  })
+
+  it.each([
+    ["Object.assign", `Object.assign(config, { event: "b" });`],
+    [
+      "Object.defineProperty",
+      `Object.defineProperty(config, "event", { value: "b" });`,
+    ],
+    ["a function", `function rename() { config.event = "b"; } rename();`],
+    ["a method of its array", `config.event.push("b");`],
+  ])("can't read a subscriber config changed through %s", (_, code) => {
+    const { file, read } = project()
+    const subscriber = file(
+      "subscribers/a.js",
+      tsc(`const config = { event: ["a"] };
+${code}
+exports.config = config;
+exports.default = async function handler() {};`)
+    )
+
+    const result = read()
+
+    expect(result.subscribers[subscriber]).toBeUndefined()
+    expect(result.unreadable[subscriber]).toContain("config")
   })
 
   it("can't read a subscriber config whose object is mutated", () => {

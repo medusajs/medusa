@@ -106,6 +106,24 @@ export function findNodeModulesRoot(directory: string) {
 }
 
 /**
+ * Whether a folder is the compiled app (or inside it), the project, or a
+ * folder above the compiled app. None of them is a package whose files may be
+ * embedded in the bundle: the project holds what a configuration reads while
+ * loading (certificates, secrets, `.env` files).
+ */
+export function isProjectOrAppDir(
+  dir: string,
+  { outDir, directory }: { outDir: string; directory: string }
+) {
+  return (
+    dir === outDir ||
+    dir.startsWith(outDir + path.sep) ||
+    dir === directory ||
+    outDir.startsWith(dir + path.sep)
+  )
+}
+
+/**
  * Whether a file read at build time may be embedded in the bundle: only files
  * of installed packages (inside a `node_modules` directory) or of the packages
  * being bundled. Anything else (e.g. a certificate or secret a configuration
