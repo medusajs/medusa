@@ -57,7 +57,7 @@ import { logger } from "@medusajs/framework/logger"
 import fs from "fs"
 import os from "os"
 import path from "path"
-import { reloadResources } from "../index"
+import { reloadChangedFiles, reloadResources } from "../index"
 
 const reload = (absoluteFilePath: string) =>
   reloadResources({
@@ -150,5 +150,41 @@ describe("reloadResources", () => {
 
     expect(mockApiLoader.clearAllResources).toHaveBeenCalledTimes(1)
     expect(mockApiLoader.load).toHaveBeenCalledTimes(1)
+  })
+
+  it("should reload the API once for a batch of changes", async () => {
+    mockClearedFiles = [
+      "/project/src/lib/client.ts",
+      "/project/src/api/store/c/route.ts",
+    ]
+
+    await reloadChangedFiles({
+      logSource: "[HMR]",
+      changes: [
+        { action: "change", file: "/project/src/api/store/a/route.ts" },
+        { action: "change", file: "/project/src/api/store/b/route.ts" },
+        { action: "change", file: "/project/src/lib/client.ts" },
+      ],
+      logger: logger as any,
+      rootDirectory: "/project",
+    })
+
+    expect(mockApiLoader.clearAllResources).toHaveBeenCalledTimes(1)
+    expect(mockApiLoader.load).toHaveBeenCalledTimes(1)
+  })
+
+  it("should fail the whole batch, so the server restarts, when one file can't be reloaded", async () => {
+    await expect(
+      reloadChangedFiles({
+        logSource: "[HMR]",
+        changes: [
+          { action: "change", file: "/project/src/api/store/a/route.ts" },
+          { action: "change", file: "/project/medusa-config.ts" },
+        ],
+        logger: logger as any,
+        rootDirectory: "/project",
+      })
+    ).rejects.toMatchObject({ name: "HMRReloadError" })
+    expect(mockApiLoader.load).not.toHaveBeenCalled()
   })
 })

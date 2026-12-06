@@ -13,6 +13,8 @@ import { initializeContainer } from "../loaders"
 import { promptClaudeCodePlugin } from "../utils/claude-code-plugin"
 import { runLintStep } from "./utils/lint-project"
 
+type FileChange = { action: "add" | "change" | "unlink"; file: string }
+
 const defaultConfig = {
   padding: 5,
   borderColor: `blue`,
@@ -87,34 +89,31 @@ export default async function ({ types, directory, lint, fix }) {
   const cliPath = path.resolve(MEDUSA_CLI_PATH, "..", "..", "cli.js")
 
   /**
-   * Reloads the dev server for a file change, and returns whether it
-   * restarted it.
+   * Reloads the dev server for a batch of file changes
    */
-  async function handleFileChange(
-    action: "add" | "change" | "unlink",
-    file: string
-  ): Promise<boolean> {
-    const actionVerb =
-      action === "add"
-        ? "created"
-        : action === "change"
-          ? "modified"
-          : "removed"
-
+  async function handleFileChanges(changes: FileChange[]) {
     const now = performance.now()
-    logger.info(
-      `${logSource} ${actionVerb} ${path.relative(
-        directory,
-        file
-      )} ${actionVerb}: ${reloadActionVerb} dev server`
-    )
 
-    const restarted = await devServer.restart(action, file)
+    for (const { action, file } of changes) {
+      const actionVerb =
+        action === "add"
+          ? "created"
+          : action === "change"
+            ? "modified"
+            : "removed"
+
+      logger.info(
+        `${logSource} ${actionVerb} ${path.relative(
+          directory,
+          file
+        )} ${actionVerb}: ${reloadActionVerb} dev server`
+      )
+    }
+
+    await devServer.restart(changes)
 
     const duration = performance.now() - now
     logger.info(`${logSource} Reloaded in ${duration.toFixed(2)}ms`)
-
-    return restarted
   }
 
   const devServer = {
@@ -177,13 +176,11 @@ export default async function ({ types, directory, lint, fix }) {
     },
 
     /**
-     * Sends an HMR reload request to the child process and waits for result.
-     * Returns true if reload succeeded, false if it failed.
+     * Sends an HMR reload request for a batch of changes to the child process
+     * and waits for result. Returns true if reload succeeded, false if it
+     * failed.
      */
-    async sendHmrReload(
-      action: "add" | "change" | "unlink",
-      file: string
-    ): Promise<boolean> {
+    async sendHmrReload(changes: FileChange[]): Promise<boolean> {
       return new Promise((resolve) => {
         const child = this.childProcess
         if (!child) {
@@ -213,8 +210,10 @@ export default async function ({ types, directory, lint, fix }) {
         child.once("exit", exitHandler)
         child.send({
           type: "hmr-reload",
-          action,
-          file: path.resolve(directory, file),
+          changes: changes.map(({ action, file }) => ({
+            action,
+            file: path.resolve(directory, file),
+          })),
           rootDirectory: directory,
         })
       })
@@ -223,19 +222,15 @@ export default async function ({ types, directory, lint, fix }) {
     /**
      * Restarts the development server by cleaning up the existing
      * child process and forking a new one. In HMR mode, it asks the child
-     * process to reload the file instead, and restarts only if that fails.
-     *
-     * Returns whether it restarted the server.
+     * process to reload the changed files instead, and restarts only if that
+     * fails.
      */
-    async restart(
-      action: "add" | "change" | "unlink",
-      file: string
-    ): Promise<boolean> {
+    async restart(changes: FileChange[]) {
       if (isBackendHmrEnabled && this.childProcess && this.childReady) {
-        const success = await this.sendHmrReload(action, file)
+        const success = await this.sendHmrReload(changes)
 
         if (success) {
-          return false
+          return
         }
 
         // HMR reload failed, kill the process and restart
@@ -255,13 +250,11 @@ export default async function ({ types, directory, lint, fix }) {
         }
       }
       await this.start()
-      return true
     },
 
     /**
-     * Queues a file change. Changes are handled one at a time, and the ones
-     * made while one is handled are handled together after it, so reloads
-     * never overlap.
+     * Queues a file change. The changes made while a batch is handled are
+     * handled together after it, in one reload, so reloads never overlap.
      */
     queueChange(action: "add" | "change" | "unlink", file: string) {
       this.pendingChanges.set(file, action)
@@ -276,17 +269,13 @@ export default async function ({ types, directory, lint, fix }) {
 
       try {
         while (this.pendingChanges.size) {
-          const changes = [...this.pendingChanges]
+          const changes = [...this.pendingChanges].map(([file, action]) => ({
+            action,
+            file,
+          }))
           this.pendingChanges.clear()
 
-          for (const [file, action] of changes) {
-            const restarted = await handleFileChange(action, file)
-
-            // The new server loads the rest of the changed files as they are
-            if (restarted) {
-              break
-            }
-          }
+          await handleFileChanges(changes)
         }
       } finally {
         this.handlingChanges = false

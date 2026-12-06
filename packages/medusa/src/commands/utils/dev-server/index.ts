@@ -7,7 +7,12 @@ import { RouteReloader } from "./reloaders/routes"
 import { SubscriberReloader } from "./reloaders/subscribers"
 import { WorkflowReloader } from "./reloaders/workflows"
 import { ResourceRegistry } from "./resource-registry"
-import { DevServerGlobals, getResourceType, ReloadParams } from "./types"
+import {
+  DevServerGlobals,
+  FileChangeAction,
+  getResourceType,
+  ReloadParams,
+} from "./types"
 import { JobReloader } from "./reloaders/jobs"
 import { ModuleReloader } from "./reloaders/modules"
 import { HMRReloadError } from "./errors"
@@ -88,10 +93,49 @@ function initializeReloaders(logSource: string, rootDirectory: string) {
 const unmanagedFiles = ["medusa-config", ".env"]
 
 /**
- * Main entry point for reloading resources (routes, subscribers, workflows, and modules)
- * Orchestrates the reload process and handles recovery of broken modules
+ * Reloads the changed files of one batch of changes, one at a time, then
+ * finishes the reload once: so however many files changed, broken modules
+ * are recovered once and the API is reloaded at most once.
  */
-export async function reloadResources({
+export async function reloadChangedFiles({
+  changes,
+  logSource,
+  logger,
+  rootDirectory,
+}: Pick<ReloadParams, "logSource" | "logger" | "rootDirectory"> & {
+  changes: { action: FileChangeAction; file: string }[]
+}): Promise<void> {
+  for (const { action, file } of changes) {
+    await reloadFile({
+      logSource,
+      action,
+      absoluteFilePath: file,
+      logger,
+      rootDirectory,
+    })
+  }
+
+  await finishReload({ logSource, logger, rootDirectory })
+}
+
+/**
+ * Reloads one changed file, and finishes the reload unless it's a nested
+ * call (`skipRecovery`), such as one reloading a file's importers, or
+ * recovery's
+ */
+export async function reloadResources(params: ReloadParams): Promise<void> {
+  await reloadFile(params)
+
+  if (!params.skipRecovery) {
+    await finishReload(params)
+  }
+}
+
+/**
+ * Reloads the resources (routes, subscribers, workflows, jobs and modules)
+ * that a changed file is, or that import it
+ */
+async function reloadFile({
   logSource,
   action,
   absoluteFilePath,
@@ -140,23 +184,28 @@ export async function reloadResources({
         })
       }
   }
+}
 
-  // The outermost call (not one reloading a file's importers, nor recovery)
-  // finishes the reload
-  if (!skipRecovery) {
-    const recoveryService = new RecoveryService(
-      sharedCacheManager,
-      reloadResources,
-      logSource,
-      logger,
-      rootDirectory
-    )
+/**
+ * Recovers broken modules, and reloads the API if a reloaded file needs it
+ */
+async function finishReload({
+  logSource,
+  logger,
+  rootDirectory,
+}: Pick<ReloadParams, "logSource" | "logger" | "rootDirectory">) {
+  const recoveryService = new RecoveryService(
+    sharedCacheManager,
+    reloadResources,
+    logSource,
+    logger,
+    rootDirectory
+  )
 
-    await recoveryService.recoverBrokenModules()
+  await recoveryService.recoverBrokenModules()
 
-    // Once, however many API files the change affected
-    await reloaders.routesReloader.reloadApiIfNeeded()
-  }
+  // Once, however many API files the changes affected
+  await reloaders.routesReloader.reloadApiIfNeeded()
 }
 
 /**

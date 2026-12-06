@@ -25,7 +25,7 @@ import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import { Logger, MedusaContainer } from "@medusajs/framework/types"
 import { parse } from "url"
 import loaders, { initializeContainer } from "../loaders"
-import { reloadResources } from "./utils/dev-server"
+import { reloadChangedFiles } from "./utils/dev-server"
 import { startLicenseRemoteCheck } from "./utils/license-check"
 import { HMRReloadError } from "./utils/dev-server/errors"
 
@@ -173,12 +173,11 @@ function handleHMRReload(logger: Logger) {
 
     process.on("message", async (msg: any) => {
       if (msg?.type === "hmr-reload") {
-        const { action, file, rootDirectory } = msg
+        const { changes, rootDirectory } = msg
 
-        const success = await reloadResources({
+        const success = await reloadChangedFiles({
           logSource: "[HMR]",
-          action,
-          absoluteFilePath: file,
+          changes,
           logger,
           rootDirectory,
         })

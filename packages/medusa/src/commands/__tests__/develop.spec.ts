@@ -142,16 +142,22 @@ describe("develop command", () => {
       return mockFork.mock.results[0].value
     }
 
-    it("should send reloads one at a time, and the changes made during one after it", async () => {
+    it("should send reloads one at a time, and the changes made during one together after it", async () => {
       const child = await startHmrServer()
       child.emit("message", { type: "hmr-ready" })
 
       mockWatcher.emit("change", "src/api/a/route.ts")
       await flushPromises()
       expect(child.send).toHaveBeenCalledTimes(1)
+      expect(child.send).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          changes: [{ action: "change", file: "/project/src/api/a/route.ts" }],
+        })
+      )
 
       mockWatcher.emit("change", "src/api/b/route.ts")
-      mockWatcher.emit("change", "src/api/c/route.ts")
+      mockWatcher.emit("unlink", "src/api/c/route.ts")
+      mockWatcher.emit("change", "src/api/b/route.ts")
       await flushPromises()
       // Still waiting for the first reload
       expect(child.send).toHaveBeenCalledTimes(1)
@@ -160,18 +166,17 @@ describe("develop command", () => {
       await flushPromises()
       expect(child.send).toHaveBeenCalledTimes(2)
       expect(child.send).toHaveBeenLastCalledWith(
-        expect.objectContaining({ file: "/project/src/api/b/route.ts" })
+        expect.objectContaining({
+          changes: [
+            { action: "change", file: "/project/src/api/b/route.ts" },
+            { action: "unlink", file: "/project/src/api/c/route.ts" },
+          ],
+        })
       )
 
       child.emit("message", { type: "hmr-result", success: true })
       await flushPromises()
-      expect(child.send).toHaveBeenCalledTimes(3)
-      expect(child.send).toHaveBeenLastCalledWith(
-        expect.objectContaining({ file: "/project/src/api/c/route.ts" })
-      )
-
-      child.emit("message", { type: "hmr-result", success: true })
-      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(2)
       expect(mockFork).toHaveBeenCalledTimes(1)
     })
 
