@@ -1,12 +1,7 @@
 import { Logger } from "@medusajs/framework/types"
 import { ModuleCacheManager } from "../module-cache-manager"
 import { ResourceRegistry } from "../resource-registry"
-import {
-  CONFIG,
-  DevServerGlobals,
-  ReloadParams,
-  FileChangeAction,
-} from "../types"
+import { DevServerGlobals, ReloadParams, FileChangeAction } from "../types"
 import { ResourceEntry, ResourceMap } from "@medusajs/framework/utils"
 import { BaseReloader } from "./base"
 
@@ -34,13 +29,6 @@ export class WorkflowReloader extends BaseReloader {
   }
 
   /**
-   * Check if a file path represents a workflow
-   */
-  private isWorkflowPath(filePath: string): boolean {
-    return filePath.includes(CONFIG.RESOURCE_PATH_PATTERNS.workflow)
-  }
-
-  /**
    * Reload a workflow file if necessary
    */
   async reload(
@@ -49,10 +37,6 @@ export class WorkflowReloader extends BaseReloader {
     keepCache: boolean = false,
     skipRecovery: boolean = false
   ): Promise<void> {
-    if (!this.isWorkflowPath(absoluteFilePath)) {
-      return
-    }
-
     if (!this.workflowManager) {
       this.#logger.error(
         `${

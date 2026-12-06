@@ -1,6 +1,6 @@
 import { ApiLoader } from "@medusajs/framework"
 import { Logger } from "@medusajs/framework/types"
-import { CONFIG, FileChangeAction } from "../types"
+import { FileChangeAction } from "../types"
 import { ModuleCacheManager } from "../module-cache-manager"
 import { BaseReloader } from "./base"
 
@@ -25,13 +25,6 @@ export class RouteReloader extends BaseReloader {
   }
 
   /**
-   * Check if a file path is in the API directory
-   */
-  private isApiPath(filePath: string): boolean {
-    return filePath.includes(CONFIG.RESOURCE_PATH_PATTERNS.route)
-  }
-
-  /**
    * Reload ALL API resources when any API file changes
    * This clears all Express routes/middleware and reloads everything from scratch
    */
@@ -39,10 +32,6 @@ export class RouteReloader extends BaseReloader {
     _action: FileChangeAction,
     absoluteFilePath: string
   ): Promise<void> {
-    if (!this.isApiPath(absoluteFilePath)) {
-      return
-    }
-
     if (!this.apiLoader) {
       this.#logger.error(
         `${this.#logSource} ApiLoader not available - cannot reload API`
