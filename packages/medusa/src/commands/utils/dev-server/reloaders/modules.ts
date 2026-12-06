@@ -4,7 +4,7 @@ import {
   ContainerRegistrationKeys,
   dynamicImport,
 } from "@medusajs/framework/utils"
-import { join, relative } from "path"
+import { join, relative, sep } from "path"
 import { ModuleCacheManager } from "../module-cache-manager"
 import { CONFIG, FileChangeAction } from "../types"
 import { BaseReloader } from "./base"
@@ -31,26 +31,12 @@ export class ModuleReloader extends BaseReloader {
   }
 
   /**
-   * Check if a file path is within a module directory
-   */
-  private isModulePath(filePath: string): boolean {
-    return filePath.includes("modules/")
-  }
-
-  /**
    * Extract module name from file path
-   * e.g., "/path/to/project/modules/contact-us/service.ts" -> "contact-us"
+   * e.g., "/path/to/project/src/modules/contact-us/service.ts" -> "contact-us"
    */
   private getModuleNameFromPath(filePath: string): string | null {
-    const modulesPattern = "modules/"
-    const parts = filePath.split(modulesPattern)
-
-    if (parts.length < 2) {
-      return null
-    }
-
-    const afterModules = parts[1]
-    const moduleName = afterModules.split("/")[0]
+    // [ "src", "modules", "<name>", ... ]
+    const moduleName = relative(this.#rootDirectory, filePath).split(sep)[2]
 
     return moduleName || null
   }
@@ -172,10 +158,6 @@ export class ModuleReloader extends BaseReloader {
     action: FileChangeAction,
     absoluteFilePath: string
   ): Promise<void> {
-    if (!this.isModulePath(absoluteFilePath)) {
-      return
-    }
-
     const moduleName = this.getModuleNameFromPath(absoluteFilePath)
     if (!moduleName) {
       this.#logger.warn(

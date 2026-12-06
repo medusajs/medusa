@@ -196,6 +196,13 @@ export class ModuleCacheManager {
   }
 
   /**
+   * Whether a module is in the require cache, that is, whether it was loaded
+   */
+  isCached(modulePath: string): boolean {
+    return !!require.cache[modulePath]
+  }
+
+  /**
    * Clear a specific module from require cache
    */
   clearSingleModule(modulePath: string): void {

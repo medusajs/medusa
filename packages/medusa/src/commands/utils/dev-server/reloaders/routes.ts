@@ -1,7 +1,8 @@
 import { ApiLoader } from "@medusajs/framework"
 import { Logger } from "@medusajs/framework/types"
-import { CONFIG, FileChangeAction } from "../types"
+import { HMRReloadError } from "../errors"
 import { ModuleCacheManager } from "../module-cache-manager"
+import { FileChangeAction } from "../types"
 import { BaseReloader } from "./base"
 
 /**
@@ -11,6 +12,7 @@ export class RouteReloader extends BaseReloader {
   #cacheManager: ModuleCacheManager
   #logSource: string
   #logger: Logger
+  #apiReloadNeeded = false
 
   constructor(
     private apiLoader: ApiLoader | undefined,
@@ -25,31 +27,14 @@ export class RouteReloader extends BaseReloader {
   }
 
   /**
-   * Check if a file path is in the API directory
-   */
-  private isApiPath(filePath: string): boolean {
-    return filePath.includes(CONFIG.RESOURCE_PATH_PATTERNS.route)
-  }
-
-  /**
-   * Reload ALL API resources when any API file changes
-   * This clears all Express routes/middleware and reloads everything from scratch
+   * Clears a changed API file from the cache. The API itself is reloaded once
+   * all the files a change affects are handled, by `reloadApiIfNeeded`, so a
+   * change that affects several API files reloads it once.
    */
   async reload(
     _action: FileChangeAction,
     absoluteFilePath: string
   ): Promise<void> {
-    if (!this.isApiPath(absoluteFilePath)) {
-      return
-    }
-
-    if (!this.apiLoader) {
-      this.#logger.error(
-        `${this.#logSource} ApiLoader not available - cannot reload API`
-      )
-      return
-    }
-
     this.#logger.info(
       `${this.#logSource} API change detected: ${absoluteFilePath}`
     )
@@ -60,6 +45,26 @@ export class RouteReloader extends BaseReloader {
       undefined,
       false // Don't track as broken since we're intentionally reloading
     )
+
+    this.#apiReloadNeeded = true
+  }
+
+  /**
+   * Reload ALL API resources if an API file changed since the last reload.
+   * This clears all Express routes/middleware and reloads everything from scratch
+   */
+  async reloadApiIfNeeded(): Promise<void> {
+    if (!this.#apiReloadNeeded) {
+      return
+    }
+
+    this.#apiReloadNeeded = false
+
+    if (!this.apiLoader) {
+      throw new HMRReloadError(
+        "ApiLoader not available - cannot reload API. Server restart may be required."
+      )
+    }
 
     this.apiLoader.clearAllResources()
 

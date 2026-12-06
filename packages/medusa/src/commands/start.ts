@@ -194,6 +194,9 @@ function handleHMRReload(logger: Logger) {
         process.send!({ type: "hmr-result", success })
       }
     })
+
+    // Tell the develop command it can send reloads
+    process.send({ type: "hmr-ready" })
   }
 }
 

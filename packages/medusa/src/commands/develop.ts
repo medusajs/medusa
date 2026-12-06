@@ -86,9 +86,50 @@ export default async function ({ types, directory, lint, fix }) {
 
   const cliPath = path.resolve(MEDUSA_CLI_PATH, "..", "..", "cli.js")
 
+  /**
+   * Reloads the dev server for a file change, and returns whether it
+   * restarted it.
+   */
+  async function handleFileChange(
+    action: "add" | "change" | "unlink",
+    file: string
+  ): Promise<boolean> {
+    const actionVerb =
+      action === "add"
+        ? "created"
+        : action === "change"
+          ? "modified"
+          : "removed"
+
+    const now = performance.now()
+    logger.info(
+      `${logSource} ${actionVerb} ${path.relative(
+        directory,
+        file
+      )} ${actionVerb}: ${reloadActionVerb} dev server`
+    )
+
+    const restarted = await devServer.restart(action, file)
+
+    const duration = performance.now() - now
+    logger.info(`${logSource} Reloaded in ${duration.toFixed(2)}ms`)
+
+    return restarted
+  }
+
   const devServer = {
     childProcess: null as ChildProcess | null,
     watcher: null as FSWatcher | null,
+    /**
+     * Whether the child process handles HMR reloads yet: it doesn't until it
+     * has started, and a reload sent before that would get no answer
+     */
+    childReady: false,
+    /**
+     * File changes waiting to be handled, by file
+     */
+    pendingChanges: new Map<string, "add" | "change" | "unlink">(),
+    handlingChanges: false,
 
     /**
      * Start the development server by forking a new process.
@@ -115,7 +156,16 @@ export default async function ({ types, directory, lint, fix }) {
         forkOptions.stdio = ["inherit", "inherit", "inherit", "ipc"]
       }
 
+      this.childReady = false
       this.childProcess = fork(cliPath, ["start", ...startArgs], forkOptions)
+
+      if (isBackendHmrEnabled) {
+        this.childProcess.on("message", (msg: any) => {
+          if (msg?.type === "hmr-ready") {
+            this.childReady = true
+          }
+        })
+      }
 
       this.childProcess.on("error", (error) => {
         // @ts-ignore
@@ -135,25 +185,33 @@ export default async function ({ types, directory, lint, fix }) {
       file: string
     ): Promise<boolean> {
       return new Promise((resolve) => {
-        if (!this.childProcess) {
+        const child = this.childProcess
+        if (!child) {
           resolve(false)
           return
         }
 
-        const timeout = setTimeout(() => {
-          resolve(false)
-        }, 30000) // 30s timeout
+        const finish = (success: boolean) => {
+          clearTimeout(timeout)
+          child.off("message", messageHandler)
+          child.off("exit", exitHandler)
+          resolve(success)
+        }
+
+        const timeout = setTimeout(() => finish(false), 30000) // 30s timeout
 
         const messageHandler = (msg: any) => {
           if (msg?.type === "hmr-result") {
-            clearTimeout(timeout)
-            this.childProcess?.off("message", messageHandler)
-            resolve(msg.success === true)
+            finish(msg.success === true)
           }
         }
 
-        this.childProcess.on("message", messageHandler)
-        this.childProcess.send({
+        // The child crashed while reloading: no answer is coming
+        const exitHandler = () => finish(false)
+
+        child.on("message", messageHandler)
+        child.once("exit", exitHandler)
+        child.send({
           type: "hmr-reload",
           action,
           file: path.resolve(directory, file),
@@ -164,14 +222,20 @@ export default async function ({ types, directory, lint, fix }) {
 
     /**
      * Restarts the development server by cleaning up the existing
-     * child process and forking a new one
+     * child process and forking a new one. In HMR mode, it asks the child
+     * process to reload the file instead, and restarts only if that fails.
+     *
+     * Returns whether it restarted the server.
      */
-    async restart(action: "add" | "change" | "unlink", file: string) {
-      if (isBackendHmrEnabled && this.childProcess) {
+    async restart(
+      action: "add" | "change" | "unlink",
+      file: string
+    ): Promise<boolean> {
+      if (isBackendHmrEnabled && this.childProcess && this.childReady) {
         const success = await this.sendHmrReload(action, file)
 
         if (success) {
-          return
+          return false
         }
 
         // HMR reload failed, kill the process and restart
@@ -191,6 +255,42 @@ export default async function ({ types, directory, lint, fix }) {
         }
       }
       await this.start()
+      return true
+    },
+
+    /**
+     * Queues a file change. Changes are handled one at a time, and the ones
+     * made while one is handled are handled together after it, so reloads
+     * never overlap.
+     */
+    queueChange(action: "add" | "change" | "unlink", file: string) {
+      this.pendingChanges.set(file, action)
+
+      if (!this.handlingChanges) {
+        void this.handleChanges()
+      }
+    },
+
+    async handleChanges() {
+      this.handlingChanges = true
+
+      try {
+        while (this.pendingChanges.size) {
+          const changes = [...this.pendingChanges]
+          this.pendingChanges.clear()
+
+          for (const [file, action] of changes) {
+            const restarted = await handleFileChange(action, file)
+
+            // The new server loads the rest of the changed files as they are
+            if (restarted) {
+              break
+            }
+          }
+        }
+      } finally {
+        this.handlingChanges = false
+      }
     },
 
     /**
@@ -217,41 +317,9 @@ export default async function ({ types, directory, lint, fix }) {
         ],
       })
 
-      async function handleFileChange(
-        this: typeof devServer,
-        action: "add" | "change" | "unlink",
-        file: string
-      ) {
-        const actionVerb =
-          action === "add"
-            ? "created"
-            : action === "change"
-              ? "modified"
-              : "removed"
-
-        const now = performance.now()
-        logger.info(
-          `${logSource} ${actionVerb} ${path.relative(
-            directory,
-            file
-          )} ${actionVerb}: ${reloadActionVerb} dev server`
-        )
-
-        await this.restart(action, file)
-
-        const duration = performance.now() - now
-        logger.info(`${logSource} Reloaded in ${duration.toFixed(2)}ms`)
-      }
-
-      this.watcher.on("add", async (file) => {
-        handleFileChange.call(this, "add", file)
-      })
-      this.watcher.on("change", async (file) => {
-        handleFileChange.call(this, "change", file)
-      })
-      this.watcher.on("unlink", async (file) => {
-        handleFileChange.call(this, "unlink", file)
-      })
+      this.watcher.on("add", (file) => this.queueChange("add", file))
+      this.watcher.on("change", (file) => this.queueChange("change", file))
+      this.watcher.on("unlink", (file) => this.queueChange("unlink", file))
 
       this.watcher.on("ready", function () {
         logger.info(
