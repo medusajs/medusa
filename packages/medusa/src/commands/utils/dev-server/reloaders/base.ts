@@ -36,8 +36,8 @@ export class BaseReloader {
       this.logger,
       async (modulePath) => {
         // Create deferred reloader for each cleared module
-        reloaders.push(async () =>
-          reloadResources({
+        reloaders.push(async () => {
+          await reloadResources({
             logSource: this.logSource,
             action: "change",
             absoluteFilePath: modulePath,
@@ -46,7 +46,10 @@ export class BaseReloader {
             logger: this.logger,
             rootDirectory,
           })
-        )
+
+          // Reloaded, so recovery doesn't need to reload it again
+          this.cacheManager.removeBrokenModule(modulePath)
+        })
       },
       !skipRecovery // Track broken modules unless we're in recovery mode
     )
