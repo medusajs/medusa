@@ -2,4 +2,4 @@
 "@medusajs/oidc": patch
 ---
 
-feat(oidc): add @medusajs/oidc to get Medusa OIDC tokens in Medusa Cloud. `getOidcToken({ audience })` exchanges the environment's identity token for a token for one audience and reuses it until a minute before it expires
+feat(oidc): add @medusajs/oidc to get Medusa OIDC tokens. `getMedusaOidcToken()` reads the token Medusa Cloud keeps in `MEDUSA_OIDC_TOKEN_FILE`, else `MEDUSA_OIDC_TOKEN`, else asks the Medusa Cloud CLI for one

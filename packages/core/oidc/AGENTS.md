@@ -5,16 +5,18 @@ Gets Medusa OIDC tokens. A token names the environment it was issued to and work
 ## Using this package
 
 ```ts
-import { getOidcToken } from "@medusajs/oidc"
+import { getMedusaOidcToken } from "@medusajs/oidc"
 
-const token = await getOidcToken()
+const token = await getMedusaOidcToken()
 // send it as `Authorization: Bearer ${token}`
 ```
 
-- `getOidcToken(options?)` takes `token`, `identityTokenFile` and `apiUrl`, which default to `MEDUSA_OIDC_TOKEN`, `MEDUSA_CLOUD_IDENTITY_TOKEN_FILE` and `MEDUSA_CLOUD_API_URL` (then `https://api.prod.medusajs.cloud`). Call it before each request instead of storing the token.
-- In Medusa Cloud, which sets `MEDUSA_CLOUD_IDENTITY_TOKEN_FILE`, it exchanges the identity token at `{apiUrl}/oidc/token` (RFC 8693 token exchange) and keeps the result per API and file until half its lifetime has passed. Calls at the same time share one exchange. If a refresh fails, it keeps returning the old token until 30 seconds before it expires. A refused exchange throws an `Error` with Medusa Cloud's `error_description`.
-- Locally, it returns `MEDUSA_OIDC_TOKEN`, which the Medusa Cloud CLI writes, and throws once its `exp` has passed: local tokens aren't refreshed.
-- The identity token file wins over `MEDUSA_OIDC_TOKEN`; a `token` passed wins over the file from the environment.
+- Call `getMedusaOidcToken()` before each request instead of storing the token. It takes no options and looks, in order, at:
+  1. the file in `MEDUSA_OIDC_TOKEN_FILE`, read on every call. Medusa Cloud sets it and keeps the token in it fresh, so the package never refreshes it;
+  2. `MEDUSA_OIDC_TOKEN`;
+  3. if neither is set, or that token has expired, the Medusa Cloud CLI: it runs `mcloud oidc-token --json`, expects `{ "token": "..." }`, and keeps the token in `MEDUSA_OIDC_TOKEN`. Calls at the same time share one CLI run.
+- It throws for an unreadable or empty file, an expired token in the file, a CLI that isn't installed or fails (with its stderr), or CLI output that isn't a valid token. A token counts as expired 30 seconds before its `exp`.
+- The package doesn't exchange tokens and doesn't know Medusa Cloud's API: Medusa Cloud and the CLI do that.
 
 ## Development
 
@@ -23,9 +25,4 @@ yarn build
 yarn test
 ```
 
-- Tests in `src/__tests__/` mock `fetch` and write the identity token to a temporary file.
-
-## Gotchas
-
-- The identity token file is read on every exchange: Medusa Cloud replaces the token in it before it expires.
-- Tokens are kept in memory per process; `clearOidcTokens()` forgets them (tests use it).
+- Tests in `src/__tests__/` write the token file to a temporary folder and mock `child_process.execFile`, so no real `mcloud` runs.
