@@ -74,6 +74,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Proširi {{title}}",
     "numberOfKeys_one": "{{count}} ključ",
     "numberOfKeys_other": "{{count}} ključeva",
     "drawer": {
@@ -273,6 +274,7 @@
         "title": "Navigacija",
         "description": "Navigacijski izbornik za nadzornu ploču."
       },
+      "toggleSidebar": "Preklopi bočnu traku",
       "common": {
         "extensions": "Ekstenzije"
       },
@@ -4051,7 +4053,8 @@
     },
     "noPermissions": {
       "title": "Još nema ovlasti",
-      "description": "Nemate dodijeljenih ovlasti. Obratite se svom administratoru kako biste zatražili pristup područjima koja su vam potrebna."
+      "description": "Nemate dodijeljenih ovlasti. Obratite se svom administratoru kako biste zatražili pristup područjima koja su vam potrebna.",
+      "noRoleDescription": "Još vam nije dodijeljena uloga. Zamolite administratora da vam dodijeli ulogu."
     },
     "requiredPermissions": {
       "title": "Potrebne ovlasti",

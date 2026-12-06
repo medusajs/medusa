@@ -80,6 +80,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "توسيع {{title}}",
     "numberOfKeys_zero": "{{count}} مفاتيح",
     "numberOfKeys_one": "{{count}} مفتاح",
     "numberOfKeys_two": "مفتاحان ({{count}})",
@@ -303,6 +304,7 @@
         "title": "التنقل",
         "description": "قائمة التنقل للوحة التحكم."
       },
+      "toggleSidebar": "تبديل الشريط الجانبي",
       "common": {
         "extensions": "الملحقات"
       },
@@ -4237,7 +4239,8 @@
     },
     "noPermissions": {
       "title": "لا توجد أذونات بعد",
-      "description": "لم يتم تعيين أي أذونات لك بعد. تواصل مع المسؤول لطلب الوصول إلى المناطق التي تحتاجها."
+      "description": "لم يتم تعيين أي أذونات لك بعد. تواصل مع المسؤول لطلب الوصول إلى المناطق التي تحتاجها.",
+      "noRoleDescription": "لم يتم تعيين دور لك بعد. اطلب من المسؤول تعيين دور لك."
     },
     "requiredPermissions": {
       "title": "الأذونات المطلوبة",

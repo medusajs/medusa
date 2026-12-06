@@ -4,6 +4,7 @@ import { HttpSecurityHeadersOptions } from "../../config"
 import {
   applySecurityHeaders,
   isHealthCheck,
+  redactUrlForLog,
   resolveSessionCookieSecurity,
 } from "../express-loader"
 import { MedusaRequest } from "../types"
@@ -113,5 +114,56 @@ describe("isHealthCheck", () => {
     ]) {
       expect(isHealthCheck({ originalUrl } as MedusaRequest)).toBe(false)
     }
+  })
+})
+
+describe("redactUrlForLog", () => {
+  it("redacts query values that may hold secrets or personal data", () => {
+    expect(redactUrlForLog("/app/invite?token=eyJhbGciOi.eyJpZCI6.sig")).toBe(
+      "/app/invite?token=[redacted]"
+    )
+    expect(
+      redactUrlForLog("/app/reset-password?token=abc&email=user%40example.com")
+    ).toBe("/app/reset-password?token=[redacted]&email=[redacted]")
+    expect(redactUrlForLog("/admin/customers?q=user@example.com")).toBe(
+      "/admin/customers?q=[redacted]"
+    )
+  })
+
+  it("redacts absolute referrer URLs", () => {
+    expect(
+      redactUrlForLog("https://admin.example.com/app/invite?token=abc#top")
+    ).toBe("https://admin.example.com/app/invite?token=[redacted]")
+  })
+
+  it("keeps allow-listed query values", () => {
+    expect(
+      redactUrlForLog(
+        "/admin/products?limit=20&offset=40&order=-created_at&fields=id,title&with_deleted=true&q=shirt"
+      )
+    ).toBe(
+      "/admin/products?limit=20&offset=40&order=-created_at&fields=id,title&with_deleted=true&q=[redacted]"
+    )
+  })
+
+  it("doesn't let an encoded key bypass redaction", () => {
+    expect(redactUrlForLog("/app/invite?%74oken=abc")).toBe(
+      "/app/invite?%74oken=[redacted]"
+    )
+  })
+
+  it("redacts parameters without a value unless allow-listed", () => {
+    expect(redactUrlForLog("/app/invite?eyJhbGciOi.eyJpZCI6.sig")).toBe(
+      "/app/invite?[redacted]"
+    )
+    expect(redactUrlForLog("/admin/orders?with_deleted&secret&&limit=5")).toBe(
+      "/admin/orders?with_deleted&[redacted]&&limit=5"
+    )
+  })
+
+  it("leaves URLs without a query string and empty values unchanged", () => {
+    expect(redactUrlForLog("/admin/products")).toBe("/admin/products")
+    expect(redactUrlForLog("-")).toBe("-")
+    expect(redactUrlForLog(undefined)).toBeUndefined()
   })
 })

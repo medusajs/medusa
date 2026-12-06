@@ -155,7 +155,7 @@ export class LocalFileService extends AbstractFileProviderService {
 
     await Promise.all(
       files.map(async (file) => {
-        const baseDir = file.fileKey.startsWith("private-")
+        const baseDir = path.basename(file.fileKey).startsWith("private-")
           ? this.privateUploadDir_
           : this.uploadDir_
 
@@ -178,7 +178,7 @@ export class LocalFileService extends AbstractFileProviderService {
   async getDownloadStream(
     file: FileTypes.ProviderGetFileDTO
   ): Promise<Readable> {
-    const baseDir = file.fileKey.startsWith("private-")
+    const baseDir = path.basename(file.fileKey).startsWith("private-")
       ? this.privateUploadDir_
       : this.uploadDir_
 
@@ -187,7 +187,7 @@ export class LocalFileService extends AbstractFileProviderService {
   }
 
   async getAsBuffer(file: FileTypes.ProviderGetFileDTO): Promise<Buffer> {
-    const baseDir = file.fileKey.startsWith("private-")
+    const baseDir = path.basename(file.fileKey).startsWith("private-")
       ? this.privateUploadDir_
       : this.uploadDir_
 
@@ -199,7 +199,7 @@ export class LocalFileService extends AbstractFileProviderService {
   async getPresignedDownloadUrl(
     file: FileTypes.ProviderGetFileDTO
   ): Promise<string> {
-    const isPrivate = file.fileKey.startsWith("private-")
+    const isPrivate = path.basename(file.fileKey).startsWith("private-")
     const baseDir = isPrivate ? this.privateUploadDir_ : this.uploadDir_
 
     const filePath = this.getUploadFilePath(baseDir, file.fileKey)
