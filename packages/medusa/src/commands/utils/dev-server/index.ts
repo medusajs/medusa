@@ -130,7 +130,8 @@ export async function reloadResources({
       break
   }
 
-  // Attempt recovery of broken modules (unless we're already in recovery mode)
+  // The outermost call (not a deferred reload, nor recovery) finishes the
+  // reload
   if (!skipRecovery) {
     const recoveryService = new RecoveryService(
       sharedCacheManager,
@@ -141,5 +142,8 @@ export async function reloadResources({
     )
 
     await recoveryService.recoverBrokenModules()
+
+    // Once, however many API files the change affected
+    await reloaders.routesReloader.reloadApiIfNeeded()
   }
 }
