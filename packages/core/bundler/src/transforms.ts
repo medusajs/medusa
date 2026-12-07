@@ -373,7 +373,11 @@ export function createTransforms({
                 return { path: args.path, external: true }
               }
               if (!root || isApp(target) || !hasNativeAddon(root)) {
-                return
+                // esbuild reads a `*` in an import as a pattern and can't
+                // resolve the file itself (a route folder named `*`)
+                return args.path.includes("*") && isFile(target)
+                  ? { path: target }
+                  : undefined
               }
             }
           }
