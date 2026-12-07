@@ -28,6 +28,12 @@ export const MedusaErrorCodes = {
    * database was copied from a setup that uses another provider account.
    */
   ACCOUNT_HOLDER_NOT_FOUND: "account_holder_not_found",
+  /**
+   * Thrown by payment providers when a payment session can't be deleted because its payment already succeeded
+   * with the provider, eg. the provider's webhook completed the cart before the customer returned to the storefront.
+   * Retrieve the order of the cart instead of creating a new payment session.
+   */
+  PAYMENT_SESSION_ALREADY_PAID: "payment_session_already_paid",
 }
 
 /**
