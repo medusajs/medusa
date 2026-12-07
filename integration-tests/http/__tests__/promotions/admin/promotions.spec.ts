@@ -319,7 +319,7 @@ medusaIntegrationTestRunner({
           )
         })
 
-        it("should create and update a promotion with min_quantity", async () => {
+        it("should create and update a promotion with line_item_min_quantity", async () => {
           const created = await api.post(
             `/admin/promotions`,
             {
@@ -328,7 +328,7 @@ medusaIntegrationTestRunner({
                 ...standardPromotionPayload.application_method,
                 type: "percentage",
                 value: 5,
-                min_quantity: 3,
+                line_item_min_quantity: 3,
               },
             },
             adminHeaders
@@ -336,22 +336,22 @@ medusaIntegrationTestRunner({
 
           expect(created.status).toEqual(200)
           expect(created.data.promotion.application_method).toEqual(
-            expect.objectContaining({ min_quantity: 3 })
+            expect.objectContaining({ line_item_min_quantity: 3 })
           )
 
           const updated = await api.post(
             `/admin/promotions/${created.data.promotion.id}`,
-            { application_method: { min_quantity: null } },
+            { application_method: { line_item_min_quantity: null } },
             adminHeaders
           )
 
           expect(updated.status).toEqual(200)
           expect(updated.data.promotion.application_method).toEqual(
-            expect.objectContaining({ min_quantity: null })
+            expect.objectContaining({ line_item_min_quantity: null })
           )
         })
 
-        it("should throw an error if min_quantity is passed for a non-items target type", async () => {
+        it("should throw an error if line_item_min_quantity is passed for a non-items target type", async () => {
           const { response } = await api
             .post(
               `/admin/promotions`,
@@ -362,7 +362,7 @@ medusaIntegrationTestRunner({
                   target_type: "order",
                   allocation: "across",
                   value: 5,
-                  min_quantity: 3,
+                  line_item_min_quantity: 3,
                 },
               },
               adminHeaders
@@ -371,12 +371,12 @@ medusaIntegrationTestRunner({
 
           expect(response.status).toEqual(400)
           expect(response.data.message).toContain(
-            "application_method.min_quantity is only allowed when application_method.target_type is 'items'"
+            "application_method.line_item_min_quantity is only allowed when application_method.target_type is 'items'"
           )
         })
 
         it.each([0, 1.5])(
-          "should throw an error if min_quantity is %s",
+          "should throw an error if line_item_min_quantity is %s",
           async (minQuantity) => {
             const { response } = await api
               .post(
@@ -385,7 +385,7 @@ medusaIntegrationTestRunner({
                   ...standardPromotionPayload,
                   application_method: {
                     ...standardPromotionPayload.application_method,
-                    min_quantity: minQuantity,
+                    line_item_min_quantity: minQuantity,
                   },
                 },
                 adminHeaders
@@ -393,7 +393,7 @@ medusaIntegrationTestRunner({
               .catch((e) => e)
 
             expect(response.status).toEqual(400)
-            expect(response.data.message).toContain("min_quantity")
+            expect(response.data.message).toContain("line_item_min_quantity")
           }
         )
 

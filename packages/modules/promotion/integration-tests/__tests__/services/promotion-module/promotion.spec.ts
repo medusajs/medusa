@@ -574,7 +574,7 @@ moduleIntegrationTestRunner({
           )
         })
 
-        it("should create a promotion with min_quantity", async () => {
+        it("should create a promotion with line_item_min_quantity", async () => {
           const promotion = await createDefaultPromotion(service, {
             application_method: {
               type: "percentage",
@@ -582,39 +582,39 @@ moduleIntegrationTestRunner({
               allocation: "each",
               value: 5,
               max_quantity: 100,
-              min_quantity: 3,
+              line_item_min_quantity: 3,
             } as any,
           })
 
           expect(promotion.application_method).toEqual(
-            expect.objectContaining({ min_quantity: 3 })
+            expect.objectContaining({ line_item_min_quantity: 3 })
           )
         })
 
-        it("should throw an error when min_quantity is set and target_type is not items", async () => {
+        it("should throw an error when line_item_min_quantity is set and target_type is not items", async () => {
           const error = await createDefaultPromotion(service, {
             application_method: {
               type: "percentage",
               target_type: "order",
               allocation: "across",
               value: 5,
-              min_quantity: 3,
+              line_item_min_quantity: 3,
             } as any,
           }).catch((e) => e)
 
           expect(error.message).toContain(
-            "application_method.min_quantity is only allowed when application_method.target_type is 'items'"
+            "application_method.line_item_min_quantity is only allowed when application_method.target_type is 'items'"
           )
         })
 
-        it("should throw an error when min_quantity is set for a buyget promotion", async () => {
+        it("should throw an error when line_item_min_quantity is set for a buyget promotion", async () => {
           const error = await createDefaultPromotion(service, {
             type: PromotionType.BUYGET,
             application_method: {
               apply_to_quantity: 1,
               buy_rules_min_quantity: 1,
               max_quantity: 1,
-              min_quantity: 3,
+              line_item_min_quantity: 3,
               allocation: "each",
               buy_rules: [
                 {
@@ -634,12 +634,37 @@ moduleIntegrationTestRunner({
           }).catch((e) => e)
 
           expect(error.message).toContain(
-            "application_method.min_quantity is not allowed for Promotion type of buyget"
+            "application_method.line_item_min_quantity is not allowed for Promotion type of buyget"
           )
         })
 
+        it.each([
+          { allocation: "once", max_quantity: 1 },
+          { allocation: "across" },
+        ])(
+          "should create a promotion with line_item_min_quantity and $allocation allocation",
+          async (allocationData) => {
+            const promotion = await createDefaultPromotion(service, {
+              application_method: {
+                type: "percentage",
+                target_type: "items",
+                value: 5,
+                line_item_min_quantity: 3,
+                ...allocationData,
+              } as any,
+            })
+
+            expect(promotion.application_method).toEqual(
+              expect.objectContaining({
+                ...allocationData,
+                line_item_min_quantity: 3,
+              })
+            )
+          }
+        )
+
         it.each([0, -1, 2.5])(
-          "should throw an error when min_quantity is %s",
+          "should throw an error when line_item_min_quantity is %s",
           async (minQuantity) => {
             const error = await createDefaultPromotion(service, {
               application_method: {
@@ -648,12 +673,12 @@ moduleIntegrationTestRunner({
                 allocation: "each",
                 value: 5,
                 max_quantity: 100,
-                min_quantity: minQuantity,
+                line_item_min_quantity: minQuantity,
               } as any,
             }).catch((e) => e)
 
             expect(error.message).toContain(
-              "application_method.min_quantity should be an integer greater than or equal to 1"
+              "application_method.line_item_min_quantity should be an integer greater than or equal to 1"
             )
           }
         )
@@ -768,7 +793,7 @@ moduleIntegrationTestRunner({
           )
         })
 
-        it("should set and clear min_quantity of an application method", async () => {
+        it("should set and clear line_item_min_quantity of an application method", async () => {
           const createdPromotion = await createDefaultPromotion(service, {
             application_method: {
               type: "percentage",
@@ -782,12 +807,15 @@ moduleIntegrationTestRunner({
           const [withMinQuantity] = await service.updatePromotions([
             {
               id: createdPromotion.id,
-              application_method: { id: applicationMethodId, min_quantity: 3 },
+              application_method: {
+                id: applicationMethodId,
+                line_item_min_quantity: 3,
+              },
             },
           ])
 
           expect(withMinQuantity.application_method).toEqual(
-            expect.objectContaining({ min_quantity: 3 })
+            expect.objectContaining({ line_item_min_quantity: 3 })
           )
 
           const [cleared] = await service.updatePromotions([
@@ -795,13 +823,73 @@ moduleIntegrationTestRunner({
               id: createdPromotion.id,
               application_method: {
                 id: applicationMethodId,
-                min_quantity: null,
+                line_item_min_quantity: null,
               },
             },
           ])
 
           expect(cleared.application_method).toEqual(
-            expect.objectContaining({ min_quantity: null })
+            expect.objectContaining({ line_item_min_quantity: null })
+          )
+        })
+
+        it("should keep line_item_min_quantity when only the allocation changes", async () => {
+          const createdPromotion = await createDefaultPromotion(service, {
+            application_method: {
+              type: "percentage",
+              allocation: "each",
+              value: 5,
+              max_quantity: 1,
+              line_item_min_quantity: 3,
+            },
+          } as any)
+
+          const [updatedPromotion] = await service.updatePromotions([
+            {
+              id: createdPromotion.id,
+              application_method: {
+                id: createdPromotion.application_method?.id!,
+                allocation: "once",
+              },
+            },
+          ])
+
+          expect(updatedPromotion.application_method).toEqual(
+            expect.objectContaining({
+              allocation: "once",
+              line_item_min_quantity: 3,
+            })
+          )
+        })
+
+        it("should clear line_item_min_quantity when target_type is changed to order", async () => {
+          const createdPromotion = await createDefaultPromotion(service, {
+            application_method: {
+              type: "percentage",
+              allocation: "each",
+              value: 5,
+              max_quantity: 100,
+              line_item_min_quantity: 3,
+            },
+          } as any)
+
+          const [updatedPromotion] = await service.updatePromotions([
+            {
+              id: createdPromotion.id,
+              application_method: {
+                id: createdPromotion.application_method?.id!,
+                target_type: "order",
+                allocation: "across",
+              },
+            },
+          ])
+
+          expect(updatedPromotion.application_method).toEqual(
+            expect.objectContaining({
+              target_type: "order",
+              allocation: "across",
+              line_item_min_quantity: null,
+            })
           )
         })
 

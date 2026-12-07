@@ -42,7 +42,6 @@ import {
 } from "../../../../../lib/data/currencies"
 import { DEFAULT_CAMPAIGN_VALUES } from "../../../../campaigns/common/constants"
 import { RulesFormField } from "../../../common/edit-rules/components/rules-form-field"
-import { MinQuantityField } from "../../../common/min-quantity-field"
 import { AddCampaignPromotionFields } from "../../../promotion-add-campaign/components/add-campaign-promotion-form"
 import { Tab } from "./constants"
 import { CreatePromotionSchema } from "./form-schema"
@@ -67,7 +66,7 @@ const defaultValues = {
     max_quantity: 1,
     target_selection_strategy:
       "most_expensive_first" as ApplicationMethodTargetSelectionStrategyValues,
-    min_quantity: null,
+    line_item_min_quantity: null,
     target_rules: [],
     buy_rules: [],
   },
@@ -323,13 +322,13 @@ export const CreatePromotionForm = () => {
   })
 
   const isTargetTypeOrder = targetType === "order"
-  const isTargetTypeItems = targetType === "items"
+  const showMinQuantity = isTypeStandard && targetType === "items"
 
   useEffect(() => {
-    if (!isTypeStandard || !isTargetTypeItems) {
-      setValue("application_method.min_quantity", null)
+    if (!showMinQuantity) {
+      setValue("application_method.line_item_min_quantity", null)
     }
-  }, [isTypeStandard, isTargetTypeItems, setValue])
+  }, [showMinQuantity, setValue])
 
   const watchCampaignChoice = useWatch({
     control: form.control,
@@ -951,11 +950,49 @@ export const CreatePromotionForm = () => {
                     />
                   )}
 
-                  {isTypeStandard && isTargetTypeItems && (
-                    <MinQuantityField
+                  {showMinQuantity && (
+                    <Form.Field
                       control={form.control}
-                      name="application_method.min_quantity"
-                      className="basis-1/2"
+                      name="application_method.line_item_min_quantity"
+                      render={() => {
+                        return (
+                          <Form.Item className="basis-1/2">
+                            <Form.Label optional>
+                              {t(
+                                "promotions.form.line_item_min_quantity.title"
+                              )}
+                            </Form.Label>
+
+                            <Form.Control>
+                              <Input
+                                {...form.register(
+                                  "application_method.line_item_min_quantity",
+                                  {
+                                    setValueAs: (value) =>
+                                      value === "" || value === null
+                                        ? null
+                                        : Number(value),
+                                  }
+                                )}
+                                type="number"
+                                min={1}
+                                placeholder="3"
+                              />
+                            </Form.Control>
+
+                            <Text
+                              size="small"
+                              leading="compact"
+                              className="text-ui-fg-subtle"
+                            >
+                              {t(
+                                "promotions.form.line_item_min_quantity.description"
+                              )}
+                            </Text>
+                            <Form.ErrorMessage />
+                          </Form.Item>
+                        )
+                      }}
                     />
                   )}
 

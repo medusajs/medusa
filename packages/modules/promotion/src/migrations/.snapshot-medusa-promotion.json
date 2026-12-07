@@ -1006,8 +1006,8 @@
           "enumItems": [],
           "mappedType": "integer"
         },
-        "min_quantity": {
-          "name": "min_quantity",
+        "line_item_min_quantity": {
+          "name": "line_item_min_quantity",
           "type": "integer",
           "unsigned": false,
           "autoincrement": false,

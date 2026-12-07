@@ -9153,7 +9153,7 @@
               "required": ["title", "description"],
               "additionalProperties": false
             },
-            "min_quantity": {
+            "line_item_min_quantity": {
               "type": "object",
               "properties": {
                 "title": {
@@ -9360,7 +9360,7 @@
             "status",
             "method",
             "max_quantity",
-            "min_quantity",
+            "line_item_min_quantity",
             "type",
             "allocation",
             "target_selection_strategy",

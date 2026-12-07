@@ -242,9 +242,9 @@ function getValidItemsForPromotion(
 
     if (
       !isTargetShippingMethod &&
-      !meetsMinQuantity(
+      !meetsLineItemMinQuantity(
         item as PromotionTypes.ComputeActionItemLine,
-        promotion.application_method?.min_quantity
+        promotion.application_method?.line_item_min_quantity
       )
     ) {
       return false
@@ -264,16 +264,16 @@ function getValidItemsForPromotion(
 
 /**
  * Whether the line item's own quantity reaches the application method's
- * `min_quantity`. Quantities of other line items are not taken into account,
- * so two lines of 2 don't satisfy a `min_quantity` of 3.
+ * `line_item_min_quantity`. Quantities of other line items are not taken into account,
+ * so two lines of 2 don't satisfy a `line_item_min_quantity` of 3.
  */
-function meetsMinQuantity(
+function meetsLineItemMinQuantity(
   item: PromotionTypes.ComputeActionItemLine,
-  minQuantity: BigNumberInput | null | undefined
+  lineItemMinQuantity: BigNumberInput | null | undefined
 ): boolean {
-  if (minQuantity === null || minQuantity === undefined) {
+  if (lineItemMinQuantity === null || lineItemMinQuantity === undefined) {
     return true
   }
 
-  return MathBN.gte(item.quantity, minQuantity)
+  return MathBN.gte(item.quantity, lineItemMinQuantity)
 }

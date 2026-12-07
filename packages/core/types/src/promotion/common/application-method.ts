@@ -70,9 +70,11 @@ export interface ApplicationMethodDTO {
 
   /**
    * The minimum quantity a single line item must have for the associated
-   * promotion to apply to it.
+   * promotion to apply to it. Only allowed on `standard` promotions with
+   * `target_type` `items`. Lines below it are excluded before the
+   * `allocation` distributes the discount.
    */
-  min_quantity?: number | null
+  line_item_min_quantity?: number | null
 
   /**
    * The minimum quantity required for a `buyget` promotion to be applied.
@@ -151,9 +153,11 @@ export interface CreateApplicationMethodDTO {
 
   /**
    * The minimum quantity a single line item must have for the associated
-   * promotion to apply to it.
+   * promotion to apply to it. Only allowed on `standard` promotions with
+   * `target_type` `items`. Lines below it are excluded before the
+   * `allocation` distributes the discount.
    */
-  min_quantity?: number | null
+  line_item_min_quantity?: number | null
 
   /**
    * The minimum quantity required for a `buyget` promotion to be applied.
@@ -237,9 +241,11 @@ export interface UpdateApplicationMethodDTO {
 
   /**
    * The minimum quantity a single line item must have for the associated
-   * promotion to apply to it.
+   * promotion to apply to it. Only allowed on `standard` promotions with
+   * `target_type` `items`. Lines below it are excluded before the
+   * `allocation` distributes the discount.
    */
-  min_quantity?: number | null
+  line_item_min_quantity?: number | null
 
   /**
    * The minimum quantity required for a `buyget` promotion to be applied.
