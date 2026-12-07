@@ -730,6 +730,14 @@ export const Products: CollectionConfig = {
           return "Variants cannot be changed in number"
         }
         
+        // option_values is a relationship field, so each value is
+        // either an option value's ID or a populated document
+        const getOptionValueId = (optionValue: any) => {
+          return typeof optionValue === "object" && optionValue !== null
+            ? optionValue.id
+            : optionValue
+        }
+
         const changedOptionValues = value.some((variant: any) => {
           if (!Array.isArray(variant.option_values)) {
             return true // Invalid structure
@@ -739,11 +747,13 @@ export const Products: CollectionConfig = {
             (v: any) => v.medusa_id === variant.medusa_id
           ) as Record<string, any> | undefined
 
-          return variant.option_values.length !== previousVariant?.option_values.length || 
+          const previousIds = (previousVariant?.option_values || [])
+            .map(getOptionValueId)
+
+          return variant.option_values.length !== previousIds.length || 
             variant.option_values.some((optionValue: any) => {
-              return !optionValue.medusa_id || !previousVariant?.option_values.some(
-                (prevOptionValue: any) => prevOptionValue.medusa_id === optionValue.medusa_id
-              )
+              const id = getOptionValueId(optionValue)
+              return !id || !previousIds.includes(id)
             })
         })
 
@@ -761,7 +771,7 @@ Otherwise, the function validates that:
 - The number of variants is the same as the previous value.
 - Each variant has a `medusa_id` that matches an existing variant in the previous value.
 - The number of option values for each variant is the same as the previous value.
-- Each option value has a `medusa_id` that matches an existing option value in the previous value.
+- Each option value references the same option value as the previous value. Since `option_values` is a relationship field, you compare the IDs of the referenced option values. A value is either the option value's Payload ID or a populated option value document, so the `getOptionValueId` function handles both cases.
 
 If any of these validations fail, an error message is returned, preventing the update.
 
@@ -2151,6 +2161,7 @@ export const createPayloadProductsWorkflow = createWorkflow(
             createdAt: product.created_at as string,
             updatedAt: product.updated_at as string,
             title: product.title,
+            handle: product.handle,
             subtitle: product.subtitle,
             description: product.description || "",
             options: productOptionIds,
