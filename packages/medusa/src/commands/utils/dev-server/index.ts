@@ -6,7 +6,7 @@ import { RouteReloader } from "./reloaders/routes"
 import { SubscriberReloader } from "./reloaders/subscribers"
 import { WorkflowReloader } from "./reloaders/workflows"
 import { ResourceRegistry } from "./resource-registry"
-import { DevServerGlobals, ReloadParams } from "./types"
+import { DevServerGlobals, getResourceType, ReloadParams } from "./types"
 import { JobReloader } from "./reloaders/jobs"
 import { ModuleReloader } from "./reloaders/modules"
 import { HMRReloadError } from "./errors"
@@ -107,20 +107,28 @@ export async function reloadResources({
 
   initializeReloaders(logSource, rootDirectory)
 
-  // Reload modules first as other resources might depend on them
-  await reloaders.modulesReloader?.reload?.(action, absoluteFilePath)
-
-  // Reload in dependency order: workflows → routes → subscribers → jobs
-  // Jobs depend on workflows, so workflows must be reloaded first
-  await reloaders.workflowsReloader.reload(
-    action,
-    absoluteFilePath,
-    keepCache,
-    skipRecovery
-  )
-  await reloaders.routesReloader.reload(action, absoluteFilePath)
-  await reloaders.subscribersReloader?.reload?.(action, absoluteFilePath)
-  await reloaders.jobsReloader?.reload?.(action, absoluteFilePath)
+  switch (getResourceType(absoluteFilePath, rootDirectory)) {
+    case "module":
+      await reloaders.modulesReloader?.reload(action, absoluteFilePath)
+      break
+    case "workflow":
+      await reloaders.workflowsReloader.reload(
+        action,
+        absoluteFilePath,
+        keepCache,
+        skipRecovery
+      )
+      break
+    case "route":
+      await reloaders.routesReloader.reload(action, absoluteFilePath)
+      break
+    case "subscriber":
+      await reloaders.subscribersReloader?.reload(action, absoluteFilePath)
+      break
+    case "job":
+      await reloaders.jobsReloader?.reload(action, absoluteFilePath)
+      break
+  }
 
   // Attempt recovery of broken modules (unless we're already in recovery mode)
   if (!skipRecovery) {
