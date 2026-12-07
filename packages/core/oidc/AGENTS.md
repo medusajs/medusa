@@ -14,8 +14,8 @@ const token = await getMedusaOidcToken()
 - Call `getMedusaOidcToken()` before each request instead of storing the token. It takes no options and looks, in order, at:
   1. the file in `MEDUSA_OIDC_TOKEN_FILE`, read on every call. Medusa Cloud sets it and keeps the token in it fresh, so the package never refreshes it;
   2. `MEDUSA_OIDC_TOKEN`;
-  3. if neither is set, or that token has expired, the Medusa Cloud CLI: it runs `mcloud oidc-token --json`, expects `{ "token": "..." }`, and keeps the token in `MEDUSA_OIDC_TOKEN`. Calls at the same time share one CLI run.
-- It throws for an unreadable or empty file, an expired token in the file, a CLI that isn't installed or fails (with its stderr), or CLI output that isn't a valid token. A token counts as expired 30 seconds before its `exp`.
+  3. if neither is set, or that token has expired, the Medusa Cloud CLI: it runs `mcloud env token --json` (for the environment `mcloud link` saved in `.medusa/project.json`), expects `{ "token": "..." }`, and keeps the token in `MEDUSA_OIDC_TOKEN`. Calls at the same time share one CLI run.
+- It throws for an unreadable or empty file, an expired token in the file, a CLI that isn't installed or fails (with the `error.message` that `--json` prints to stdout, else its stderr), or CLI output that isn't a valid token. A token counts as expired 30 seconds before its `exp`.
 - The package doesn't exchange tokens and doesn't know Medusa Cloud's API: Medusa Cloud and the CLI do that.
 
 ## Development

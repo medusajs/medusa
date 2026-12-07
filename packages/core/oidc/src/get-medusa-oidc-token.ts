@@ -15,7 +15,8 @@ let cliToken: Promise<string> | undefined
  *    sets it and keeps the token in it fresh.
  * 2. Else `MEDUSA_OIDC_TOKEN`.
  * 3. Else, or once that token has expired, a new token from the Medusa Cloud
- *    CLI (`mcloud oidc-token --json`), kept in `MEDUSA_OIDC_TOKEN`.
+ *    CLI (`mcloud env token --json`) for the environment `mcloud link` made
+ *    for this project, kept in `MEDUSA_OIDC_TOKEN`.
  */
 export async function getMedusaOidcToken(): Promise<string> {
   const file = process.env.MEDUSA_OIDC_TOKEN_FILE
@@ -57,7 +58,7 @@ const readTokenFile = async (file: string) => {
 const getTokenFromCli = async () => {
   let stdout: string
   try {
-    stdout = await runCli(["oidc-token", "--json"])
+    stdout = await runCli(["env", "token", "--json"])
   } catch (error) {
     throw new Error(
       `No Medusa OIDC token: set MEDUSA_OIDC_TOKEN, or log in and link this project with the Medusa Cloud CLI. ${describeCliError(error)}`
@@ -72,7 +73,7 @@ const getTokenFromCli = async () => {
   }
   if (typeof token !== "string" || !token || isExpired(token)) {
     throw new Error(
-      "`mcloud oidc-token --json` didn't print a Medusa OIDC token that's still valid"
+      "`mcloud env token --json` didn't print a Medusa OIDC token that's still valid"
     )
   }
   process.env.MEDUSA_OIDC_TOKEN = token
@@ -88,7 +89,12 @@ const runCli = (args: string[]) =>
       { timeout: CLI_TIMEOUT_MS, shell: process.platform === "win32" },
       (error, stdout, stderr) => {
         if (error) {
-          reject(Object.assign(error, { stderr: String(stderr).trim() }))
+          reject(
+            Object.assign(error, {
+              stdout: String(stdout),
+              stderr: String(stderr).trim(),
+            })
+          )
         } else {
           resolve(String(stdout))
         }
@@ -97,15 +103,26 @@ const runCli = (args: string[]) =>
   })
 
 const describeCliError = (error: unknown) => {
-  const { code, stderr, message } = error as {
+  const { code, stdout, stderr, message } = error as {
     code?: unknown
+    stdout?: string
     stderr?: string
     message?: string
   }
   if (code === "ENOENT") {
     return "The Medusa Cloud CLI (mcloud) isn't installed."
   }
-  return `\`mcloud oidc-token\` failed: ${stderr || message}`
+  return `\`mcloud env token\` failed: ${jsonErrorMessage(stdout) || stderr || message}`
+}
+
+// With --json, the CLI prints its error to stdout as { "error": { "message" } }
+const jsonErrorMessage = (stdout?: string) => {
+  try {
+    const message = JSON.parse(stdout ?? "").error?.message
+    return typeof message === "string" ? message : undefined
+  } catch {
+    return undefined
+  }
 }
 
 const expiresAt = (token: string) => {

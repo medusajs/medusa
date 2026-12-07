@@ -59,7 +59,7 @@ await fetch("https://search.example.com/...", {
 })
 ```
 
-Call `getMedusaOidcToken` before every request rather than keeping the token. In Medusa Cloud, it reads the file in `MEDUSA_OIDC_TOKEN_FILE`, which Medusa Cloud keeps fresh. Locally, it returns `MEDUSA_OIDC_TOKEN`, and when that is missing or expired it asks the Medusa Cloud CLI for a new one (`mcloud oidc-token`).
+Call `getMedusaOidcToken` before every request rather than keeping the token. In Medusa Cloud, it reads the file in `MEDUSA_OIDC_TOKEN_FILE`, which Medusa Cloud keeps fresh. Locally, it returns `MEDUSA_OIDC_TOKEN`, and when that is missing or expired it asks the Medusa Cloud CLI for a new one (`mcloud env token`). Run `mcloud link` in the project first, and `mcloud env token` to save a token in `.env`.
 
 ## Resources
 

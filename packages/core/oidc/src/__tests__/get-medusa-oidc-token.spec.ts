@@ -102,7 +102,7 @@ describe("getMedusaOidcToken", () => {
       expect(execFileMock).toHaveBeenCalledTimes(1)
       expect(execFileMock.mock.calls[0].slice(0, 2)).toEqual([
         "mcloud",
-        ["oidc-token", "--json"],
+        ["env", "token", "--json"],
       ])
       expect(process.env.MEDUSA_OIDC_TOKEN).toBe(token("new"))
     })
@@ -132,14 +132,29 @@ describe("getMedusaOidcToken", () => {
       )
     })
 
-    it("passes on why the CLI refused", async () => {
+    it("passes on why the CLI refused, which --json prints to stdout", async () => {
       cliAnswers({
         error: Object.assign(new Error("Command failed"), { code: "1" }),
-        stderr: "No API token found. Run `mcloud login` first.\n",
+        stdout: JSON.stringify({
+          error: {
+            message: "No .medusa/project.json here. Run `mcloud link` first.",
+          },
+        }),
       })
 
       await expect(getMedusaOidcToken()).rejects.toThrow(
-        "`mcloud oidc-token` failed: No API token found. Run `mcloud login` first."
+        "`mcloud env token` failed: No .medusa/project.json here. Run `mcloud link` first."
+      )
+    })
+
+    it("passes on what the CLI wrote to stderr", async () => {
+      cliAnswers({
+        error: Object.assign(new Error("Command failed"), { code: "1" }),
+        stderr: "Unexpected failure\n",
+      })
+
+      await expect(getMedusaOidcToken()).rejects.toThrow(
+        "`mcloud env token` failed: Unexpected failure"
       )
     })
 
@@ -151,7 +166,7 @@ describe("getMedusaOidcToken", () => {
       ]) {
         cliAnswers({ stdout })
         await expect(getMedusaOidcToken()).rejects.toThrow(
-          "`mcloud oidc-token --json` didn't print a Medusa OIDC token that's still valid"
+          "`mcloud env token --json` didn't print a Medusa OIDC token that's still valid"
         )
       }
       expect(process.env.MEDUSA_OIDC_TOKEN).toBeUndefined()
