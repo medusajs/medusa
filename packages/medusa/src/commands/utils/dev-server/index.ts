@@ -16,6 +16,9 @@ import {
 import { JobReloader } from "./reloaders/jobs"
 import { ModuleReloader } from "./reloaders/modules"
 import { HMRReloadError } from "./errors"
+import { hmrStatusTracker } from "./hmr-status"
+
+export { hmrStatusTracker, HmrStatusTracker } from "./hmr-status"
 
 let sharedCacheManager!: ModuleCacheManager
 const sharedRegistry = new ResourceRegistry()
@@ -237,6 +240,10 @@ async function reloadImporters({
 >): Promise<void> {
   // Nothing loaded the file, so no code is running from it
   if (!sharedCacheManager.isCached(absoluteFilePath)) {
+    const relativePath = path.relative(rootDirectory, absoluteFilePath)
+    const warning = `${relativePath} is not imported by any loaded module — skipped`
+    hmrStatusTracker.addWarning(warning)
+    logger.debug(`${logSource} ${warning}`)
     return
   }
 

@@ -57,7 +57,11 @@ import { logger } from "@medusajs/framework/logger"
 import fs from "fs"
 import os from "os"
 import path from "path"
-import { reloadChangedFiles, reloadResources } from "../index"
+import {
+  hmrStatusTracker,
+  reloadChangedFiles,
+  reloadResources,
+} from "../index"
 
 const reload = (absoluteFilePath: string) =>
   reloadResources({
@@ -108,13 +112,17 @@ describe("reloadResources", () => {
     expect(mockApiLoader.load).not.toHaveBeenCalled()
   })
 
-  it("should do nothing for a file nothing loaded", async () => {
+  it("should do nothing for a file nothing loaded and record a warning", async () => {
     mockCacheManager.isCached.mockReturnValue(false)
+    hmrStatusTracker.beginReload()
 
     await reload("/project/src/lib/unused.ts")
 
     expect(mockCacheManager.clear).not.toHaveBeenCalled()
     expect(mockApiLoader.load).not.toHaveBeenCalled()
+    expect(hmrStatusTracker.getSnapshot().warnings).toEqual([
+      "src/lib/unused.ts is not imported by any loaded module — skipped",
+    ])
   })
 
   it("should reload the API once when a step used by several routes changes", async () => {

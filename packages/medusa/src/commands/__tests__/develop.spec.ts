@@ -31,9 +31,11 @@ jest.mock("../../feature-flags/backend-hmr", () => ({
   default: { key: "backend_hmr" },
 }))
 
+const mockLogger = { info: jest.fn(), error: jest.fn() }
+
 jest.mock("../../loaders", () => ({
   initializeContainer: jest.fn(async () => ({
-    resolve: () => ({ info: jest.fn(), error: jest.fn() }),
+    resolve: () => mockLogger,
   })),
 }))
 
@@ -203,6 +205,57 @@ describe("develop command", () => {
       await flushPromises()
 
       expect(mockFork).toHaveBeenCalledTimes(2)
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        "[HMR] Restarting server: dev server exited during reload"
+      )
+    })
+
+    it("should log the failure reason when HMR reload fails and restarts", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "medusa-config.ts")
+      await flushPromises()
+
+      child.emit("message", {
+        type: "hmr-result",
+        success: false,
+        reason: "File medusa-config.ts is not managed by the dev server HMR.",
+      })
+      await flushPromises()
+
+      expect(mockFork).toHaveBeenCalledTimes(2)
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        "[HMR] Restarting server: File medusa-config.ts is not managed by the dev server HMR."
+      )
+    })
+
+    it("should summarize multi-file batches on a single log line", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "src/api/a/route.ts")
+      await flushPromises()
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        "[HMR] modified src/api/a/route.ts: reloading dev server"
+      )
+
+      // Queue 5 changes while the first reload is in flight
+      mockWatcher.emit("change", "src/api/1/route.ts")
+      mockWatcher.emit("change", "src/api/2/route.ts")
+      mockWatcher.emit("change", "src/api/3/route.ts")
+      mockWatcher.emit("change", "src/api/4/route.ts")
+      mockWatcher.emit("change", "src/api/5/route.ts")
+
+      child.emit("message", { type: "hmr-result", success: true })
+      await flushPromises()
+
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        "[HMR] 5 files changed (src/api/1/route.ts, src/api/2/route.ts, src/api/3/route.ts, +2 more): reloading dev server"
+      )
+
+      child.emit("message", { type: "hmr-result", success: true })
+      await flushPromises()
     })
   })
 })
