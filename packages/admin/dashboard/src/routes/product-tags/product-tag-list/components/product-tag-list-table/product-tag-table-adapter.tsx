@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { ProductTagListTableActions } from "./product-tag-list-table-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 export function createProductTagTableAdapter({
   t,
@@ -29,14 +30,7 @@ export function createProductTagTableAdapter({
       const { product_tags, count, isError, error, isLoading } = useProductTags(
         { fields, ...params },
         {
-          placeholderData: (previousData, previousQuery: any) => {
-            const prevFields =
-              previousQuery?.[previousQuery?.length - 1]?.query?.fields
-            if (prevFields && prevFields !== fields) {
-              return undefined
-            }
-            return previousData
-          },
+          placeholderData: keepPreviousDataForFields(fields),
         }
       )
       return { data: product_tags, count, isLoading, isError, error }
