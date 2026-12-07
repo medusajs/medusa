@@ -96,7 +96,7 @@ export function isContextValid(
  * @param rule
  */
 export function validateRule(rule: Record<string, unknown>): boolean {
-  if (!rule.attribute || !rule.operator || !rule.value) {
+  if (!rule.attribute || !rule.operator || rule.value == null) {
     throw new MedusaError(
       MedusaError.Types.INVALID_DATA,
       "Rule must have an attribute, an operator and a value"

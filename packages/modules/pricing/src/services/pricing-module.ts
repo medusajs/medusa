@@ -549,16 +549,28 @@ export default class PricingModuleService
           id: calculatedPrice?.id || null,
           price_list_id: calculatedPrice?.price_list_id || null,
           price_list_type: calculatedPrice?.price_list_type || null,
-          min_quantity: parseFloat(calculatedPrice?.min_quantity || "") || null,
-          max_quantity: parseFloat(calculatedPrice?.max_quantity || "") || null,
+          min_quantity:
+            calculatedPrice?.min_quantity != null
+              ? parseFloat(calculatedPrice.min_quantity as string)
+              : null,
+          max_quantity:
+            calculatedPrice?.max_quantity != null
+              ? parseFloat(calculatedPrice.max_quantity as string)
+              : null,
         },
 
         original_price: {
           id: originalPrice?.id || null,
           price_list_id: originalPrice?.price_list_id || null,
           price_list_type: originalPrice?.price_list_type || null,
-          min_quantity: parseFloat(originalPrice?.min_quantity || "") || null,
-          max_quantity: parseFloat(originalPrice?.max_quantity || "") || null,
+          min_quantity:
+            originalPrice?.min_quantity != null
+              ? parseFloat(originalPrice.min_quantity as string)
+              : null,
+          max_quantity:
+            originalPrice?.max_quantity != null
+              ? parseFloat(originalPrice.max_quantity as string)
+              : null,
         },
       }
 
