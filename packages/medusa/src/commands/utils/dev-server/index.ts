@@ -1,12 +1,18 @@
 import { container } from "@medusajs/framework"
 import { logger } from "@medusajs/framework/logger"
+import path from "path"
 import { ModuleCacheManager } from "./module-cache-manager"
 import { RecoveryService } from "./recovery-service"
 import { RouteReloader } from "./reloaders/routes"
 import { SubscriberReloader } from "./reloaders/subscribers"
 import { WorkflowReloader } from "./reloaders/workflows"
 import { ResourceRegistry } from "./resource-registry"
-import { DevServerGlobals, getResourceType, ReloadParams } from "./types"
+import {
+  DevServerGlobals,
+  FileChangeAction,
+  getResourceType,
+  ReloadParams,
+} from "./types"
 import { JobReloader } from "./reloaders/jobs"
 import { ModuleReloader } from "./reloaders/modules"
 import { HMRReloadError } from "./errors"
@@ -87,10 +93,55 @@ function initializeReloaders(logSource: string, rootDirectory: string) {
 const unmanagedFiles = ["medusa-config", ".env"]
 
 /**
- * Main entry point for reloading resources (routes, subscribers, workflows, and modules)
- * Orchestrates the reload process and handles recovery of broken modules
+ * Reloads the changed files of one batch of changes, one at a time, then
+ * finishes the reload once: so however many files changed, broken modules
+ * are recovered once and the API is reloaded at most once.
  */
-export async function reloadResources({
+export async function reloadChangedFiles({
+  changes,
+  logSource,
+  logger,
+  rootDirectory,
+}: Pick<ReloadParams, "logSource" | "logger" | "rootDirectory"> & {
+  changes: { action: FileChangeAction; file: string }[]
+}): Promise<void> {
+  try {
+    for (const { action, file } of changes) {
+      await reloadFile({
+        logSource,
+        action,
+        absoluteFilePath: file,
+        logger,
+        rootDirectory,
+      })
+    }
+
+    await finishReload({ logSource, logger, rootDirectory })
+  } catch (error) {
+    reloaders.routesReloader?.clearPending()
+    reloaders.modulesReloader?.clearPending()
+    throw error
+  }
+}
+
+/**
+ * Reloads one changed file, and finishes the reload unless it's a nested
+ * call (`skipRecovery`), such as one reloading a file's importers, or
+ * recovery's
+ */
+export async function reloadResources(params: ReloadParams): Promise<void> {
+  await reloadFile(params)
+
+  if (!params.skipRecovery) {
+    await finishReload(params)
+  }
+}
+
+/**
+ * Reloads the resources (routes, subscribers, workflows, jobs and modules)
+ * that a changed file is, or that import it
+ */
+async function reloadFile({
   logSource,
   action,
   absoluteFilePath,
@@ -128,22 +179,99 @@ export async function reloadResources({
     case "job":
       await reloaders.jobsReloader?.reload(action, absoluteFilePath)
       break
+    default:
+      // A nested call gets files its caller already cleared
+      if (!skipRecovery) {
+        await reloadImporters({
+          logSource,
+          absoluteFilePath,
+          logger,
+          rootDirectory,
+        })
+      }
+  }
+}
+
+/**
+ * Reloads affected modules once, recovers broken modules, and reloads the API
+ * if a reloaded file needs it
+ */
+async function finishReload({
+  logSource,
+  logger,
+  rootDirectory,
+}: Pick<ReloadParams, "logSource" | "logger" | "rootDirectory">) {
+  await reloaders.modulesReloader?.reloadModulesIfNeeded()
+
+  const recoveryService = new RecoveryService(
+    sharedCacheManager,
+    reloadResources,
+    logSource,
+    logger,
+    rootDirectory
+  )
+
+  await recoveryService.recoverBrokenModules()
+
+  // Once, however many API files the changes affected
+  await reloaders.routesReloader.reloadApiIfNeeded()
+}
+
+/**
+ * Reloads a file that isn't a route, workflow, subscriber, job or module file
+ * itself, such as a helper in `src/lib`, by reloading the files of those kinds
+ * that import it, directly or not.
+ *
+ * Throws, so the server restarts, when the file was loaded but none of those
+ * files import it: then something the dev server doesn't reload loaded it,
+ * such as a module link, and would keep running its old code.
+ */
+async function reloadImporters({
+  logSource,
+  absoluteFilePath,
+  logger,
+  rootDirectory,
+}: Pick<
+  ReloadParams,
+  "logSource" | "absoluteFilePath" | "logger" | "rootDirectory"
+>): Promise<void> {
+  // Nothing loaded the file, so no code is running from it
+  if (!sharedCacheManager.isCached(absoluteFilePath)) {
+    return
   }
 
-  // The outermost call (not a deferred reload, nor recovery) finishes the
-  // reload
-  if (!skipRecovery) {
-    const recoveryService = new RecoveryService(
-      sharedCacheManager,
-      reloadResources,
-      logSource,
-      logger,
-      rootDirectory
+  const clearedFiles: string[] = []
+  await sharedCacheManager.clear(
+    absoluteFilePath,
+    logger,
+    async (modulePath) => {
+      clearedFiles.push(modulePath)
+    },
+    false
+  )
+
+  const resourceFiles = clearedFiles.filter((file) =>
+    getResourceType(file, rootDirectory)
+  )
+
+  if (!resourceFiles.length) {
+    throw new HMRReloadError(
+      `${path.relative(
+        rootDirectory,
+        absoluteFilePath
+      )} isn't used by any route, workflow, subscriber, job or module file. Server restart may be required.`
     )
+  }
 
-    await recoveryService.recoverBrokenModules()
-
-    // Once, however many API files the change affected
-    await reloaders.routesReloader.reloadApiIfNeeded()
+  for (const file of resourceFiles) {
+    await reloadResources({
+      logSource,
+      action: "change",
+      absoluteFilePath: file,
+      keepCache: true,
+      logger,
+      skipRecovery: true,
+      rootDirectory,
+    })
   }
 }

@@ -289,10 +289,24 @@ export class RoutesLoader {
   }
 
   /**
-   * Reload a single route file
-   * This is used by HMR to reload routes when files change
+   * Checks whether `absolutePath` is a route file (`route.ts` or `route.js`)
+   * inside `sourceDir` and not under a `_`-prefixed segment.
    */
-  async reloadRouteFile(
+  static isRouteFile(absolutePath: string, sourceDir: string): boolean {
+    const { name, ext } = parse(absolutePath)
+    if (name !== ROUTE_NAME || ![".js", ".ts"].includes(ext)) {
+      return false
+    }
+
+    const segments = absolutePath.replace(sourceDir, "").split(sep)
+    return !segments.some((segment) => segment.startsWith("_"))
+  }
+
+  /**
+   * Loads route descriptors from a single route file without scanning
+   * the directory or mutating this loader's internal route table.
+   */
+  async loadRouteFile(
     absolutePath: string,
     sourceDir: string
   ): Promise<RouteDescriptor[]> {
@@ -300,19 +314,26 @@ export class RoutesLoader {
     const route = this.createRoutePath(relativePath)
     const routes = await this.#getRoutesForFile(route, absolutePath)
 
-    // Register the new routes (will overwrite existing)
-    routes.forEach((routeConfig) => {
-      this.registerRoute({
-        absolutePath,
-        relativePath,
-        ...routeConfig,
-      })
-    })
-
     return routes.map((routeConfig) => ({
       absolutePath,
       relativePath,
       ...routeConfig,
     }))
+  }
+
+  /**
+   * Reload a single route file
+   * This is used by HMR to reload routes when files change
+   */
+  async reloadRouteFile(
+    absolutePath: string,
+    sourceDir: string
+  ): Promise<RouteDescriptor[]> {
+    const routes = await this.loadRouteFile(absolutePath, sourceDir)
+
+    // Register the new routes (will overwrite existing)
+    this.registerRoutes(routes)
+
+    return routes
   }
 }
