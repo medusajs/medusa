@@ -45209,6 +45209,18 @@ When you set up the webhook in Stripe, choose the following events to listen to:
 
 ***
 
+## Payment Sessions of Succeeded Payments
+
+This behavior is available since Medusa [v2.23.3](https://github.com/medusajs/medusa/releases/tag/v2.23.3).
+
+The Stripe Module Provider doesn't delete a payment session whose PaymentIntent already succeeded in Stripe, unless the PaymentIntent's charge was refunded. This keeps the link between the cart and the payment, for example, when the `payment_intent.succeeded` webhook completes the cart before the customer returns to the storefront.
+
+In that case, the provider throws a `MedusaError` with the `MedusaError.Codes.PAYMENT_SESSION_ALREADY_PAID` code. So, if the storefront initializes a new payment session for a cart whose previous session was paid, the request fails with a `400` response whose `code` is `payment_session_already_paid`. Retrieve the cart's order instead of creating a new payment session. Learn more in the [Payment Step troubleshooting](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/storefront-development/checkout/payment#payment-session-already-paid-error) guide.
+
+If your custom payment provider has the same constraint, throw a `MedusaError` with the `MedusaError.Codes.PAYMENT_SESSION_ALREADY_PAID` code in its `deletePayment` method. Medusa then fails the request with that error instead of logging it and replacing the session.
+
+***
+
 ## Useful Guides
 
 - [Storefront guide: Add Stripe payment method during checkout](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/storefront-development/checkout/payment/stripe).
