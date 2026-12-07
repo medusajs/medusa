@@ -49574,11 +49574,13 @@ The following table lists the supported attributes for each rule scope:
 
 |Rule Scope|Set On|Attributes|
 |---|---|---|
-|Cart|The promotion's `rules` property.|`customer.groups.id`, `region.id`, `shipping_address.country_code`, `sales_channel_id`, `currency_code`|
+|Cart|The promotion's `rules` property.|`customer.id`, `customer.groups.id`, `region.id`, `shipping_address.country_code`, `sales_channel_id`, `currency_code`|
 |Cart items|The application method's `target_rules` and `buy_rules` properties, when `target_type` is `items`.|`items.product.id`, `items.product.categories.id`, `items.product.collection_id`, `items.product.type_id`, `items.product.tags.id`|
 |Shipping methods|The application method's `target_rules` and `buy_rules` properties, when `target_type` is `shipping_methods`.|`shipping_methods.shipping_option.shipping_option_type_id`|
 
 To retrieve the supported attributes programmatically, use the [listRuleAttributes](undefined/references/js_sdk/admin/Promotion/methods/js_sdk.admin.Promotion.listRuleAttributes) JS SDK method or the [List Rule Attribute Options](undefined/api/admin/promotions/list-potential-rule-attributes) Admin API route.
+
+When you use [RBAC](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/enterprise/rbac), an admin user needs the `customer:read` policy, along with `promotion:read`, to use the `customer.id` attribute. Without it, the List Rule Attribute Options route doesn't return the attribute, the List Rule Value Options route returns a `403` error for it, and the values of existing `customer.id` rules show customer IDs instead of customer emails.
 
 ### Restrict a Promotion by Order Value
 
