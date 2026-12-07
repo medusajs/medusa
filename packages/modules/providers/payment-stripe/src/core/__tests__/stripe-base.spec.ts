@@ -183,7 +183,11 @@ describe("StripeBase", () => {
 
       await expect(
         service.deletePayment({ data: { id: "pi_123" } })
-      ).rejects.toThrow("An error occurred in deletePayment")
+      ).rejects.toMatchObject({
+        type: MedusaError.Types.NOT_ALLOWED,
+        code: MedusaError.Codes.PAYMENT_SESSION_ALREADY_PAID,
+        message: expect.stringContaining("An error occurred in deletePayment"),
+      })
     })
 
     it("still throws other cancelation errors", async () => {

@@ -199,6 +199,45 @@ medusaIntegrationTestRunner({
         )
       })
 
+      it("rejects replacing a session the provider reports as already paid, and keeps it", async () => {
+        const paymentCollection = await createPaymentCollection()
+        const paymentModule = getContainer().resolve(Modules.PAYMENT)
+
+        const {
+          payment_sessions: [paymentSession],
+        } = await initPaymentSession(
+          paymentCollection.id,
+          pendingAuthProviderId
+        )
+
+        // The payment succeeded with the provider, but its webhook hasn't arrived yet
+        await paymentModule.updatePaymentSession({
+          id: paymentSession.id,
+          currency_code: "usd",
+          amount: paymentCollection.amount,
+          data: { payment_received: true },
+        })
+
+        const error = await initPaymentSession(paymentCollection.id).catch(
+          (e) => e
+        )
+
+        expect(error.response.status).toEqual(400)
+        expect(error.response.data).toEqual(
+          expect.objectContaining({
+            type: "not_allowed",
+            code: "payment_session_already_paid",
+          })
+        )
+
+        const sessions = await paymentModule.listPaymentSessions({
+          payment_collection_id: paymentCollection.id,
+        })
+        expect(sessions).toEqual([
+          expect.objectContaining({ id: paymentSession.id }),
+        ])
+      })
+
       it("replaces a session with a fully refunded payment", async () => {
         const { paymentCollection, paymentSession, payment } =
           await createAuthorizedPayment()

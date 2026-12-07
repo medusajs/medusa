@@ -419,8 +419,10 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
 
     throw this.buildError(
       "An error occurred in deletePayment",
-      new Error(
-        `PaymentIntent ${id} succeeded and wasn't refunded, so its payment session can't be deleted`
+      new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        `PaymentIntent ${id} succeeded and wasn't refunded, so its payment session can't be deleted`,
+        MedusaError.Codes.PAYMENT_SESSION_ALREADY_PAID
       )
     )
   }
@@ -891,11 +893,15 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
     const errorDetails =
       "raw" in error ? (error.raw as Stripe.StripeRawError) : error
 
-    return new Error(
-      `${message}: ${error.message}. ${
-        "detail" in errorDetails ? errorDetails.detail : ""
-      }`.trim()
-    )
+    const fullMessage = `${message}: ${error.message}. ${
+      "detail" in errorDetails ? errorDetails.detail : ""
+    }`.trim()
+
+    if (MedusaError.isMedusaError(error)) {
+      return new MedusaError(error.type, fullMessage, error.code)
+    }
+
+    return new Error(fullMessage)
   }
 }
 
