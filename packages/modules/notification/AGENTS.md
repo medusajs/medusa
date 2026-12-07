@@ -50,7 +50,7 @@ Docs: https://docs.medusajs.com/resources/infrastructure-modules/notification.md
 ## Architecture
 
 - `src/loaders/providers.ts`: registers each provider as `np_<id>` and syncs the `notification_provider` table (`id`/`handle`/`name` = config `id`, `channels` from `options.channels`); DB providers not in config are set `is_enabled: false`.
-- If no configured provider declares the `email` channel and `cloud` has `api_key`, `endpoint` and `environment_handle`, the Medusa Cloud email provider (`src/providers/medusa-cloud-email.ts`) is added with id `cloud` and `channels: ["email"]`.
+- If no configured provider declares the `email` channel and `cloud` has an `endpoint`, plus `environment_handle` when it has an `api_key`, the Medusa Cloud email provider (`src/providers/medusa-cloud-email.ts`) is added with id `cloud` and `channels: ["email"]`. Without an `api_key` it sends a Medusa OIDC token from `@medusajs/oidc`.
 - `src/services/notification-provider.ts` resolves the provider for each channel and calls its `send`.
 
 ## Development

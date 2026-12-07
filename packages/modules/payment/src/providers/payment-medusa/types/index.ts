@@ -1,20 +1,22 @@
 export interface MedusaPaymentsOptions {
   /**
-   * The API key for the Stripe account
+   * The Medusa Cloud key. Without it, the provider sends a Medusa OIDC token
+   * from `@medusajs/oidc`.
    */
-  api_key: string
+  api_key?: string
   /**
-   * The webhook secret used to verify webhooks
+   * The webhook secret used to verify webhooks. Required with `api_key`.
    */
-  webhook_secret: string
+  webhook_secret?: string
   /**
    * The endpoint to use for the payments
    */
   endpoint: string
   /**
-   * The handle of the cloud environment
+   * The handle of the cloud environment. Required with `api_key`; a Medusa
+   * OIDC token names the environment.
    */
-  environment_handle: string
+  environment_handle?: string
   /**
    * The handle of the Medusa Payments account the provider processes payments with
    */

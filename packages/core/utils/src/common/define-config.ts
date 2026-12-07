@@ -803,11 +803,12 @@ function isLicensed(feature: LicenseFeature): boolean {
 }
 
 /**
- * The Cloud provider throws without the API key and environment handle, so
- * those are required on top of the license.
+ * The Cloud provider throws without an endpoint, or with an API key but no
+ * environment handle, so those are required on top of the license. Without a
+ * key it sends a Medusa OIDC token.
  */
 function shouldAddCloudAuditModule(cloud?: MedusaCloudOptions): boolean {
-  if (!cloud?.auditEndpoint || !cloud.apiKey || !cloud.environmentHandle) {
+  if (!cloud?.auditEndpoint || (cloud.apiKey && !cloud.environmentHandle)) {
     return false
   }
 

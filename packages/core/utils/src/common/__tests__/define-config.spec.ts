@@ -3725,10 +3725,20 @@ describe("defineConfig", function () {
       expect(defineConfig().modules![Modules.AUDIT]).toBeUndefined()
     })
 
-    it("should not add the audit module in cloud without the API key", function () {
+    it("should add the audit module in cloud without the API key, for a Medusa OIDC token", function () {
       setCloud()
       setLicense(["audit"])
       delete process.env.MEDUSA_CLOUD_API_KEY
+
+      expect(defineConfig().modules![Modules.AUDIT]).toEqual(
+        expect.objectContaining({ resolve: "@medusajs/medusa/audit" })
+      )
+    })
+
+    it("should not add the audit module in cloud with the API key but no environment handle", function () {
+      setCloud()
+      setLicense(["audit"])
+      delete process.env.MEDUSA_CLOUD_ENVIRONMENT_HANDLE
 
       expect(defineConfig().modules![Modules.AUDIT]).toBeUndefined()
     })

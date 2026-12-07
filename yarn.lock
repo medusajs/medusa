@@ -3330,6 +3330,7 @@ __metadata:
   resolution: "@medusajs/audit@workspace:packages/modules/audit"
   dependencies:
     "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/oidc": "npm:2.23.2"
     "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
     "@medusajs/framework": 2.23.2
@@ -4177,6 +4178,7 @@ __metadata:
   resolution: "@medusajs/notification@workspace:packages/modules/notification"
   dependencies:
     "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/oidc": "npm:2.23.2"
     "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
     "@medusajs/framework": 2.23.2
@@ -4192,7 +4194,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"@medusajs/oidc@workspace:packages/core/oidc":
+"@medusajs/oidc@npm:2.23.2, @medusajs/oidc@workspace:packages/core/oidc":
   version: 0.0.0-use.local
   resolution: "@medusajs/oidc@workspace:packages/core/oidc"
   languageName: unknown
@@ -4247,6 +4249,7 @@ __metadata:
   resolution: "@medusajs/payment@workspace:packages/modules/payment"
   dependencies:
     "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/oidc": "npm:2.23.2"
     "@medusajs/test-utils": "npm:2.23.2"
     stripe: "npm:^23.1.0"
   peerDependencies:
@@ -4346,6 +4349,7 @@ __metadata:
   resolution: "@medusajs/search@workspace:packages/modules/search"
   dependencies:
     "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/oidc": "npm:2.23.2"
     "@medusajs/test-utils": "npm:2.23.2"
   peerDependencies:
     "@medusajs/framework": 2.23.2

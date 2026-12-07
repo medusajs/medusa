@@ -6,8 +6,9 @@ import type {
 
 export type MedusaSearchProviderOptions = {
   /**
-   * Bearer token for authenticating with Medusa Cloud search. Used only when
-   * the endpoint is not a basic auth-protected URL.
+   * Key for authenticating with Medusa Cloud search. Used only when the
+   * endpoint is not a basic auth-protected URL. Without a key on either, the
+   * provider sends a Medusa OIDC token from `@medusajs/oidc`.
    */
   api_key?: string
   /**
@@ -19,7 +20,7 @@ export type MedusaSearchProviderOptions = {
    * Cloud environment handle. Cloud scopes physical storage from this
    * handle — the provider sends Medusa index names as-is. Used only when the
    * endpoint is not a basic auth-protected URL, which carries the handle as
-   * the user.
+   * the user. Optional with a Medusa OIDC token, which names the environment.
    */
   environment_handle?: string
   /**
@@ -31,11 +32,7 @@ export type MedusaSearchProviderOptions = {
   fetch?: typeof fetch
 }
 
-export type ResolvedMedusaSearchProviderOptions =
-  MedusaSearchProviderOptions & {
-    api_key: string
-    environment_handle: string
-  }
+export type ResolvedMedusaSearchProviderOptions = MedusaSearchProviderOptions
 
 export type MedusaSearchIndexOptions = {
   distance_metric?: DistanceMetric
