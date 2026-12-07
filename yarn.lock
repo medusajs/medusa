@@ -4107,6 +4107,12 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@medusajs/oidc@workspace:packages/core/oidc":
+  version: 0.0.0-use.local
+  resolution: "@medusajs/oidc@workspace:packages/core/oidc"
+  languageName: unknown
+  linkType: soft
+
 "@medusajs/orchestration@npm:2.23.2, @medusajs/orchestration@workspace:packages/core/orchestration":
   version: 0.0.0-use.local
   resolution: "@medusajs/orchestration@workspace:packages/core/orchestration"

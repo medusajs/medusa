@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Développer {{title}}",
     "numberOfKeys_one": "{{count}} clé",
     "numberOfKeys_other": "{{count}} clés",
     "drawer": {
@@ -283,6 +284,7 @@
         "title": "Navigation",
         "description": "Menu de navigation pour le tableau de bord."
       },
+      "toggleSidebar": "Afficher/masquer la barre latérale",
       "common": {
         "extensions": "Extensions"
       },
@@ -4018,7 +4020,8 @@
     },
     "noPermissions": {
       "title": "Aucune permission pour l'instant",
-      "description": "Aucune permission ne vous a encore été attribuée. Contactez votre administrateur pour demander l'accès aux sections dont vous avez besoin."
+      "description": "Aucune permission ne vous a encore été attribuée. Contactez votre administrateur pour demander l'accès aux sections dont vous avez besoin.",
+      "noRoleDescription": "Aucun rôle ne vous a encore été attribué. Demandez à un administrateur de vous attribuer un rôle."
     },
     "requiredPermissions": {
       "title": "Permissions requises",

@@ -102,3 +102,14 @@ describe("RedisCachingProvider connection errors", () => {
     await expect(provider.get({ key: "a" })).rejects.toThrow("WRONGTYPE")
   })
 })
+
+describe("RedisCachingProvider shutdown", () => {
+  it("disconnects the Redis client", async () => {
+    const disconnect = jest.fn()
+    const provider = createProvider({ disconnect })
+
+    await provider.shutdown()
+
+    expect(disconnect).toHaveBeenCalledTimes(1)
+  })
+})
