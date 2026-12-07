@@ -15,8 +15,9 @@ let cliToken: Promise<string> | undefined
  *    sets it and keeps the token in it fresh.
  * 2. Else `MEDUSA_OIDC_TOKEN`.
  * 3. Else, or once that token has expired, a new token from the Medusa Cloud
- *    CLI (`mcloud env token --json`) for the environment `mcloud link` made
- *    for this project, kept in `MEDUSA_OIDC_TOKEN`.
+ *    CLI (`mcloud agent-env token --json`) for the environment
+ *    `mcloud agent-env create` made for this project, kept in
+ *    `MEDUSA_OIDC_TOKEN`.
  */
 export async function getMedusaOidcToken(): Promise<string> {
   const file = process.env.MEDUSA_OIDC_TOKEN_FILE
@@ -58,10 +59,10 @@ const readTokenFile = async (file: string) => {
 const getTokenFromCli = async () => {
   let stdout: string
   try {
-    stdout = await runCli(["env", "token", "--json"])
+    stdout = await runCli(["agent-env", "token", "--json"])
   } catch (error) {
     throw new Error(
-      `No Medusa OIDC token: set MEDUSA_OIDC_TOKEN, or log in and link this project with the Medusa Cloud CLI. ${describeCliError(error)}`
+      `No Medusa OIDC token: set MEDUSA_OIDC_TOKEN, or log in, link this project and create its environment with the Medusa Cloud CLI. ${describeCliError(error)}`
     )
   }
 
@@ -73,7 +74,7 @@ const getTokenFromCli = async () => {
   }
   if (typeof token !== "string" || !token || isExpired(token)) {
     throw new Error(
-      "`mcloud env token --json` didn't print a Medusa OIDC token that's still valid"
+      "`mcloud agent-env token --json` didn't print a Medusa OIDC token that's still valid"
     )
   }
   process.env.MEDUSA_OIDC_TOKEN = token
@@ -112,7 +113,7 @@ const describeCliError = (error: unknown) => {
   if (code === "ENOENT") {
     return "The Medusa Cloud CLI (mcloud) isn't installed."
   }
-  return `\`mcloud env token\` failed: ${jsonErrorMessage(stdout) || stderr || message}`
+  return `\`mcloud agent-env token\` failed: ${jsonErrorMessage(stdout) || stderr || message}`
 }
 
 // With --json, the CLI prints its error to stdout as { "error": { "message" } }

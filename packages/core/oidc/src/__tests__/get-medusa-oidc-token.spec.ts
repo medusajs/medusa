@@ -102,7 +102,7 @@ describe("getMedusaOidcToken", () => {
       expect(execFileMock).toHaveBeenCalledTimes(1)
       expect(execFileMock.mock.calls[0].slice(0, 2)).toEqual([
         "mcloud",
-        ["env", "token", "--json"],
+        ["agent-env", "token", "--json"],
       ])
       expect(process.env.MEDUSA_OIDC_TOKEN).toBe(token("new"))
     })
@@ -128,7 +128,7 @@ describe("getMedusaOidcToken", () => {
       })
 
       await expect(getMedusaOidcToken()).rejects.toThrow(
-        "No Medusa OIDC token: set MEDUSA_OIDC_TOKEN, or log in and link this project with the Medusa Cloud CLI. The Medusa Cloud CLI (mcloud) isn't installed."
+        "No Medusa OIDC token: set MEDUSA_OIDC_TOKEN, or log in, link this project and create its environment with the Medusa Cloud CLI. The Medusa Cloud CLI (mcloud) isn't installed."
       )
     })
 
@@ -143,7 +143,7 @@ describe("getMedusaOidcToken", () => {
       })
 
       await expect(getMedusaOidcToken()).rejects.toThrow(
-        "`mcloud env token` failed: No .medusa/project.json here. Run `mcloud link` first."
+        "`mcloud agent-env token` failed: No .medusa/project.json here. Run `mcloud link` first."
       )
     })
 
@@ -154,7 +154,7 @@ describe("getMedusaOidcToken", () => {
       })
 
       await expect(getMedusaOidcToken()).rejects.toThrow(
-        "`mcloud env token` failed: Unexpected failure"
+        "`mcloud agent-env token` failed: Unexpected failure"
       )
     })
 
@@ -166,7 +166,7 @@ describe("getMedusaOidcToken", () => {
       ]) {
         cliAnswers({ stdout })
         await expect(getMedusaOidcToken()).rejects.toThrow(
-          "`mcloud env token --json` didn't print a Medusa OIDC token that's still valid"
+          "`mcloud agent-env token --json` didn't print a Medusa OIDC token that's still valid"
         )
       }
       expect(process.env.MEDUSA_OIDC_TOKEN).toBeUndefined()
