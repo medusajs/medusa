@@ -45,15 +45,18 @@ jest.mock("../utils/lint-project", () => ({
   runLintStep: jest.fn(),
 }))
 
+import { FeatureFlag } from "@medusajs/framework/utils"
 import develop from "../develop"
 
 const createChildProcess = (pid: number) => {
   const child = new EventEmitter() as EventEmitter & {
     pid: number
     kill: jest.Mock
+    send: jest.Mock
   }
   child.pid = pid
   child.kill = jest.fn()
+  child.send = jest.fn()
   return child
 }
 
@@ -122,5 +125,84 @@ describe("develop command", () => {
 
     expect(firstChild.kill).toHaveBeenCalledWith("SIGINT")
     expect(mockFork).toHaveBeenCalledTimes(2)
+  })
+
+  describe("with backend HMR", () => {
+    const startHmrServer = async () => {
+      Object.defineProperty(process, "platform", { value: "linux" })
+      jest.mocked(FeatureFlag.isFeatureEnabled).mockReturnValueOnce(true)
+
+      await develop({
+        types: false,
+        directory: "/project",
+        lint: false,
+        fix: false,
+      })
+
+      return mockFork.mock.results[0].value
+    }
+
+    it("should send reloads one at a time, and the changes made during one together after it", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "src/api/a/route.ts")
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(1)
+      expect(child.send).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          changes: [{ action: "change", file: "/project/src/api/a/route.ts" }],
+        })
+      )
+
+      mockWatcher.emit("change", "src/api/b/route.ts")
+      mockWatcher.emit("unlink", "src/api/c/route.ts")
+      mockWatcher.emit("change", "src/api/b/route.ts")
+      await flushPromises()
+      // Still waiting for the first reload
+      expect(child.send).toHaveBeenCalledTimes(1)
+
+      child.emit("message", { type: "hmr-result", success: true })
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(2)
+      expect(child.send).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          changes: [
+            { action: "change", file: "/project/src/api/b/route.ts" },
+            { action: "unlink", file: "/project/src/api/c/route.ts" },
+          ],
+        })
+      )
+
+      child.emit("message", { type: "hmr-result", success: true })
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(2)
+      expect(mockFork).toHaveBeenCalledTimes(1)
+    })
+
+    it("should restart the server when a change comes before it can reload", async () => {
+      const child = await startHmrServer()
+
+      mockWatcher.emit("change", "src/api/route.ts")
+      await flushPromises()
+
+      expect(child.send).not.toHaveBeenCalled()
+      expect(child.kill).toHaveBeenCalledWith("SIGINT")
+      expect(mockFork).toHaveBeenCalledTimes(2)
+    })
+
+    it("should restart the server when it exits during a reload", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "src/api/route.ts")
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(1)
+
+      child.emit("exit", 1)
+      await flushPromises()
+
+      expect(mockFork).toHaveBeenCalledTimes(2)
+    })
   })
 })

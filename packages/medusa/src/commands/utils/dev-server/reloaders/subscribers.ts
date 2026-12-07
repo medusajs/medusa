@@ -6,7 +6,7 @@ import {
 } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
 import { ResourceRegistry } from "../resource-registry"
-import { CONFIG, FileChangeAction } from "../types"
+import { FileChangeAction } from "../types"
 import { BaseReloader } from "./base"
 import { ModuleCacheManager } from "../module-cache-manager"
 
@@ -39,13 +39,6 @@ export class SubscriberReloader extends BaseReloader {
     this.#eventBusService = container.resolve(Modules.EVENT_BUS, {
       allowUnregistered: true,
     }) as IEventBusModuleService
-  }
-
-  /**
-   * Check if a file path represents a subscriber
-   */
-  private isSubscriberPath(filePath: string): boolean {
-    return filePath.includes(CONFIG.RESOURCE_PATH_PATTERNS.subscriber)
   }
 
   /**
@@ -114,10 +107,6 @@ export class SubscriberReloader extends BaseReloader {
     action: FileChangeAction,
     absoluteFilePath: string
   ): Promise<void> {
-    if (!this.isSubscriberPath(absoluteFilePath)) {
-      return
-    }
-
     if (!this.#eventBusService) {
       this.#logger.error(
         `${

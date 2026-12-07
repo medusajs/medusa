@@ -1,7 +1,8 @@
 import { ApiLoader } from "@medusajs/framework"
 import { Logger } from "@medusajs/framework/types"
-import { CONFIG, FileChangeAction } from "../types"
+import { HMRReloadError } from "../errors"
 import { ModuleCacheManager } from "../module-cache-manager"
+import { FileChangeAction } from "../types"
 import { BaseReloader } from "./base"
 
 /**
@@ -11,6 +12,7 @@ export class RouteReloader extends BaseReloader {
   #cacheManager: ModuleCacheManager
   #logSource: string
   #logger: Logger
+  #pendingChanges = new Map<string, FileChangeAction>()
 
   constructor(
     private apiLoader: ApiLoader | undefined,
@@ -25,45 +27,64 @@ export class RouteReloader extends BaseReloader {
   }
 
   /**
-   * Check if a file path is in the API directory
-   */
-  private isApiPath(filePath: string): boolean {
-    return filePath.includes(CONFIG.RESOURCE_PATH_PATTERNS.route)
-  }
-
-  /**
-   * Reload ALL API resources when any API file changes
-   * This clears all Express routes/middleware and reloads everything from scratch
+   * Clears a changed API file and its importers from the cache, queueing them
+   * for `reloadApiIfNeeded`. The API itself is reloaded once after all files
+   * in a batch have been handled.
    */
   async reload(
-    _action: FileChangeAction,
+    action: FileChangeAction,
     absoluteFilePath: string
   ): Promise<void> {
-    if (!this.isApiPath(absoluteFilePath)) {
-      return
-    }
-
-    if (!this.apiLoader) {
-      this.#logger.error(
-        `${this.#logSource} ApiLoader not available - cannot reload API`
-      )
-      return
-    }
-
     this.#logger.info(
       `${this.#logSource} API change detected: ${absoluteFilePath}`
     )
 
+    this.#pendingChanges.set(absoluteFilePath, action)
+
     await this.#cacheManager.clear(
       absoluteFilePath,
       this.#logger,
-      undefined,
+      async (modulePath) => {
+        if (!this.#pendingChanges.has(modulePath)) {
+          this.#pendingChanges.set(modulePath, "change")
+        }
+      },
       false // Don't track as broken since we're intentionally reloading
     )
+  }
 
-    this.apiLoader.clearAllResources()
+  clearPending(): void {
+    this.#pendingChanges.clear()
+  }
 
-    await this.apiLoader.load()
+  /**
+   * Reload affected API resources if any API file changed since the last reload.
+   * Uses `ApiLoader.reloadFiles` for incremental / in-place updates when
+   * available, falling back to a full reload otherwise.
+   */
+  async reloadApiIfNeeded(): Promise<void> {
+    if (!this.#pendingChanges.size) {
+      return
+    }
+
+    const changes = Array.from(this.#pendingChanges, ([file, action]) => ({
+      action,
+      file,
+    }))
+    this.#pendingChanges.clear()
+
+    if (!this.apiLoader) {
+      throw new HMRReloadError(
+        "ApiLoader not available - cannot reload API. Server restart may be required."
+      )
+    }
+
+    if (typeof this.apiLoader.reloadFiles === "function") {
+      await this.apiLoader.reloadFiles(changes)
+    } else {
+      this.apiLoader.clearAllResources()
+      await this.apiLoader.load()
+    }
     this.#logger.info(`${this.#logSource} API resources reloaded successfully`)
   }
 }
