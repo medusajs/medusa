@@ -25,7 +25,7 @@ import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import { Logger, MedusaContainer } from "@medusajs/framework/types"
 import { parse } from "url"
 import loaders, { initializeContainer } from "../loaders"
-import { reloadChangedFiles } from "./utils/dev-server"
+import { hmrStatusTracker, reloadChangedFiles } from "./utils/dev-server"
 import { startLicenseRemoteCheck } from "./utils/license-check"
 import { HMRReloadError } from "./utils/dev-server/errors"
 
@@ -175,22 +175,29 @@ function handleHMRReload(logger: Logger) {
       if (msg?.type === "hmr-reload") {
         const { changes, rootDirectory } = msg
 
-        const success = await reloadChangedFiles({
+        hmrStatusTracker.beginReload()
+
+        const result = await reloadChangedFiles({
           logSource: "[HMR]",
           changes,
           logger,
           rootDirectory,
         })
-          .then(() => true)
+          .then(() => {
+            hmrStatusTracker.finishSuccess()
+            return { success: true as const }
+          })
           .catch((error) => {
-            if (HMRReloadError.isHMRReloadError(error)) {
-              return false
+            hmrStatusTracker.finishError(error)
+            const reason =
+              error instanceof Error ? error.message : String(error)
+            if (!HMRReloadError.isHMRReloadError(error)) {
+              logger.error("[HMR] Reload failed with unexpected error", error)
             }
-            logger.error("[HMR] Reload failed with unexpected error", error)
-            return false
+            return { success: false as const, reason }
           })
 
-        process.send!({ type: "hmr-result", success })
+        process.send!({ type: "hmr-result", ...result })
       }
     })
 
@@ -314,6 +321,12 @@ async function start(args: {
       app.get("/health", (_, res) => {
         res.status(200).send("OK")
       })
+
+      if (process.env.MEDUSA_HMR_ENABLED === "true") {
+        app.get("/__hmr", (_, res) => {
+          res.status(200).json(hmrStatusTracker.getSnapshot())
+        })
+      }
 
       const server = GracefulShutdownServer.create(
         http_.listen(port, host).on("listening", () => {

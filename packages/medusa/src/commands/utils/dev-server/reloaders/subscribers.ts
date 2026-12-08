@@ -97,6 +97,7 @@ export class SubscriberReloader extends BaseReloader {
           this.#logSource
         } Failed to register subscriber from ${absoluteFilePath}: ${error}`
       )
+      throw error
     }
   }
 
