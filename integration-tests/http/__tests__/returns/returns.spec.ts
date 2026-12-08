@@ -1072,6 +1072,45 @@ medusaIntegrationTestRunner({
           ).data.inventory_levels
           expect(inventoryLevel[0].stocked_quantity).toEqual(1)
         })
+
+        it("should receive the return in two batches", async () => {
+          const item = order.items[0]
+
+          const receiveOneItem = async () => {
+            await api.post(
+              `/admin/returns/${returnId}/receive`,
+              {},
+              adminHeaders
+            )
+            await api.post(
+              `/admin/returns/${returnId}/receive-items`,
+              { items: [{ id: item.id, quantity: 1 }] },
+              adminHeaders
+            )
+            const result = await api.post(
+              `/admin/returns/${returnId}/receive/confirm`,
+              {},
+              adminHeaders
+            )
+            return result.data.return
+          }
+
+          const afterFirstBatch = await receiveOneItem()
+          expect(afterFirstBatch).toEqual(
+            expect.objectContaining({
+              status: "partially_received",
+              items: [expect.objectContaining({ received_quantity: 1 })],
+            })
+          )
+
+          const afterSecondBatch = await receiveOneItem()
+          expect(afterSecondBatch).toEqual(
+            expect.objectContaining({
+              status: "received",
+              items: [expect.objectContaining({ received_quantity: 2 })],
+            })
+          )
+        })
       })
 
       describe("POST /admin/returns/:id/request", () => {
