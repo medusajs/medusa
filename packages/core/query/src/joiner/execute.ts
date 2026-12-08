@@ -445,15 +445,24 @@ async function handleExpands(params: {
         continue
       }
 
-      const byPkField = new Map<string, PathCtx[]>()
+      const byFetchTarget = new Map<string, PathCtx[]>()
       for (const ctx of pathCtx) {
-        if (!byPkField.has(ctx.field)) {
-          byPkField.set(ctx.field, [])
+        const key = JSON.stringify([
+          ctx.field,
+          ctx.expand.serviceConfig.entity,
+          ctx.relationship.entity,
+          ctx.relationship.inverse
+            ? ctx.relationship.foreignKey
+            : ctx.relationship.primaryKey,
+        ])
+        if (!byFetchTarget.has(key)) {
+          byFetchTarget.set(key, [])
         }
-        byPkField.get(ctx.field)!.push(ctx)
+        byFetchTarget.get(key)!.push(ctx)
       }
 
-      for (const [pkField, ctxs] of byPkField.entries()) {
+      for (const ctxs of byFetchTarget.values()) {
+        const pkField = ctxs[0].field
         const unionIds: any[] = Array.from(
           new Set(ctxs.flatMap((c) => Array.from(c.ids)))
         )
