@@ -1,4 +1,8 @@
-import { MathBN, isPresent } from "@medusajs/framework/utils"
+import {
+  MathBN,
+  isPresent,
+  roundToCurrencyPrecision,
+} from "@medusajs/framework/utils"
 import {
   WorkflowData,
   WorkflowResponse,
@@ -127,7 +131,7 @@ export const refreshPaymentCollectionForCartWorkflow = createWorkflow(
       ({ cart, shouldExecute }) => {
         const valueIsEqual = MathBN.eq(
           cart.payment_collection?.raw_amount ?? -1,
-          cart.raw_total
+          roundToCurrencyPrecision(cart.raw_total, cart.currency_code)
         )
 
         if (valueIsEqual) {
@@ -157,7 +161,10 @@ export const refreshPaymentCollectionForCartWorkflow = createWorkflow(
         return {
           selector: { id: cart.payment_collection.id },
           update: {
-            amount: cart.raw_total,
+            amount: roundToCurrencyPrecision(
+              cart.raw_total,
+              cart.currency_code
+            ),
             currency_code: cart.currency_code,
           },
         }

@@ -59,6 +59,7 @@ import {
   PaymentSessionStatus,
   promiseAll,
   RefundStatus,
+  roundToCurrencyPrecision as roundToCurrencyPrecisionUtil,
   SoftDeletableFilterKey,
 } from "@medusajs/framework/utils"
 import { SqlEntityManager } from "@medusajs/framework/mikro-orm/postgresql"
@@ -173,17 +174,7 @@ export default class PaymentModuleService
     amount: BigNumberInput,
     currencyCode: string
   ): BigNumberInput {
-    let precision: number | undefined = undefined
-    try {
-      precision = Intl.NumberFormat(undefined, {
-        style: "currency",
-        currency: currencyCode,
-      }).resolvedOptions().maximumFractionDigits
-    } catch {
-      // Unknown currency, keep the full precision
-    }
-
-    return MathBN.convert(amount, precision)
+    return roundToCurrencyPrecisionUtil(amount, currencyCode)
   }
 
   // @ts-expect-error

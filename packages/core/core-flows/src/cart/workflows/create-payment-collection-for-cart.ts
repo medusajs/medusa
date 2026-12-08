@@ -3,7 +3,10 @@ import {
   CreatePaymentCollectionForCartWorkflowInputDTO,
   PaymentCollectionDTO,
 } from "@medusajs/framework/types"
-import { Modules } from "@medusajs/framework/utils"
+import {
+  Modules,
+  roundToCurrencyPrecision,
+} from "@medusajs/framework/utils"
 import {
   createStep,
   createWorkflow,
@@ -118,7 +121,7 @@ export const createPaymentCollectionForCartWorkflow = createWorkflow(
     const paymentData = transform({ cart }, ({ cart }) => {
       return {
         currency_code: cart.currency_code,
-        amount: cart.raw_total,
+        amount: roundToCurrencyPrecision(cart.raw_total, cart.currency_code),
       }
     })
 
