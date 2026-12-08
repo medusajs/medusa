@@ -80,6 +80,27 @@ You can also set up a custom domain for your storefront to use a branded URL. Fo
 
 ---
 
+## Configure Image Transformation
+
+<RolesBadge roles={["developer"]} />
+
+Each environment's **Storefront** settings include an **Image Transformation** section, where you enable image transformation for the environment's storefront and configure the images it can generate.
+
+To configure image transformation:
+
+1. In the [environment's dashboard](../environments/long-lived/page.mdx#open-environment-dashboard), open the **Storefront** settings.
+2. In the **Image Transformation** section, turn on the toggle. Medusa saves the change immediately and shows the configuration form.
+3. Optionally, fill in the following fields:
+    - **Allowed Origins**: The origins of the images that are eligible for transformation, one origin URL per line.
+    - **Widths**: The image widths to generate, in pixels, separated by commas or spaces.
+    - **Qualities**: The image quality values to generate, separated by commas or spaces.
+    - **Formats**: The output formats to generate. You can select **AVIF**, **WebP**, or both.
+4. Click **Save**.
+
+To disable image transformation, turn off the toggle in the **Image Transformation** section. Medusa saves the change immediately.
+
+---
+
 ## Storefront Considerations
 
 The following section covers considerations to keep in mind when deploying your storefront to Cloud.
