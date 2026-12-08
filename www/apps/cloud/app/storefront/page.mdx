@@ -48,6 +48,7 @@ Cloud's storefront hosting includes the following features:
 5. **Custom domains**: Set up custom domains for your storefronts to use branded URLs for your customers.
 6. **SSL Certificates**: Cloud automatically provisions and renews SSL certificates for your custom domains, ensuring secure connections for your customers.
 8. **Environment-specific configurations**: Each environment (production, staging, previews) has its own configuration, allowing you to test changes without affecting the live storefront.
+9. **Performance settings**: Serve your storefront's pages from a CDN, run your storefront close to your Medusa backend, and more. Learn more in the [Storefront Settings](./settings/page.mdx) guide.
 
 ---
 
@@ -110,6 +111,9 @@ The cache works as follows:
 - On-demand revalidation with `revalidatePath` and `revalidateTag` clears the cached page for all instances.
 - The cache is scoped to a deployment. After a new deployment, your storefront renders each page again on its first request.
 - Cached pages expire one day after they're generated. Your storefront renders an expired page again on its next request.
+- `revalidatePath` and `revalidateTag` don't clear pages that the CDN cached with [edge caching](./settings/page.mdx#edge-caching). To remove them, [purge the CDN cache](./settings/page.mdx#purge-the-cdn-cache).
+
+For new projects, Medusa stores this cache in the project's region, close to your Medusa backend.
 
 <Note title="Tip">
 

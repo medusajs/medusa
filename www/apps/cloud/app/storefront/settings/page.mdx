@@ -1,0 +1,146 @@
+import { Note } from "docs-ui"
+
+export const metadata = {
+  title: `Storefront Settings`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how to make your storefront on Cloud faster with edge caching, Smart Placement, and tag cache regional replication.
+
+## Storefront Settings Overview
+
+Each environment that has a [storefront](../page.mdx) has a **Storefront** page in the Cloud dashboard. On that page, you can turn on the following settings for the environment's storefront:
+
+- [Edge caching](#edge-caching): Serve your storefront's pages from the CDN when their `Cache-Control` headers allow it.
+- [Smart Placement](#smart-placement): Run your storefront close to your Medusa backend instead of close to your visitors.
+- [Tag cache regional replication](#tag-cache-regional-replication): Keep copies of your Next.js storefront's cache tags in every region.
+
+Edge caching and tag cache regional replication are on by default for new storefront environments, and Smart Placement is off. Storefront environments that existed before these settings keep them off until you turn them on.
+
+You set these settings separately for each environment. So, you can try a setting in a staging environment before turning it on in Production.
+
+---
+
+## Change Storefront Settings
+
+<RolesBadge roles={["developer"]} />
+
+To change an environment's storefront settings:
+
+1. [Go to the environment's dashboard](../../environments/page.mdx#view-projects-environments-on-cloud).
+2. Click **Storefront** in the sidebar.
+3. Click the switch next to the setting to turn it on or off.
+
+A change applies from the next storefront deployment, which Medusa creates when you [push a new commit](../../deployments/page.mdx#how-are-deployments-created) to the environment's branch.
+
+---
+
+## Edge Caching
+
+Edge caching is on by default for new storefront environments. With edge caching on, the CDN serves your storefront's responses whenever their `Cache-Control` headers allow it. The CDN returns a cached page to visitors without running your storefront's code, so cached pages load faster.
+
+Edge caching works as follows:
+
+- The CDN keeps a page cached for as long as its `Cache-Control` header says.
+- The CDN never caches responses that set cookies, or responses whose `Cache-Control` header has `private` or `no-store`.
+- You choose what to cache with standard `Cache-Control` headers. There's no other configuration.
+
+Edge caching also benefits storefronts that already cache pages and `fetch` requests, such as with [Next.js ISR](../page.mdx#nextjs-isr-caching). Those caches still run your storefront's code on every request, while the CDN skips it entirely.
+
+<Note type="warning">
+
+Revalidating with Next.js's `revalidateTag` or `revalidatePath` doesn't clear the CDN cache. To remove pages from the CDN cache when your data changes, [purge the CDN cache](#purge-the-cdn-cache) from your storefront's code.
+
+</Note>
+
+### Purge the CDN Cache
+
+To remove cached pages when your data changes, use the `@medusajs/cloud-storefront` package in your storefront. For example, you can purge the cache when your storefront receives a webhook that a product was updated.
+
+First, install the package in your storefront:
+
+```bash npm2yarn
+npm install @medusajs/cloud-storefront
+```
+
+Then, call `ctx.cache.purge()` while your storefront handles a request:
+
+```ts
+import { ctx } from "@medusajs/cloud-storefront"
+
+// purge responses whose Cache-Tag header has this tag
+await ctx.cache.purge({ tags: ["product-123"] })
+
+// purge responses for paths starting with /products/
+await ctx.cache.purge({ pathPrefixes: ["/products/"] })
+
+// purge every cached response of the storefront
+await ctx.cache.purge({ purgeEverything: true })
+```
+
+The `purge` method accepts an object with the following properties:
+
+- `tags`: Purge responses whose `Cache-Tag` response header has any of these tags. To tag a page, set the `Cache-Tag` header in its response, such as `Cache-Tag: product-123`.
+- `pathPrefixes`: Purge responses for request paths that start with any of these prefixes.
+- `purgeEverything`: Purge every cached response of the storefront.
+
+You can pass `tags` and `pathPrefixes` in the same call. The CDN then purges responses that match any of them.
+
+The method returns an object with a `success` boolean and an `errors` array. Purges are rate limited, so check `success` and log the `errors` of a purge that the CDN didn't accept:
+
+```ts
+const result = await ctx.cache.purge({
+  tags: ["product-123"],
+})
+
+if (!result.success) {
+  console.error("Cache purge failed", result.errors)
+}
+```
+
+<Note title="Tip">
+
+Outside Cloud, such as in local development, `ctx.cache.purge()` does nothing and returns `{ success: true, errors: [] }`. So, you don't need to change your code between environments.
+
+</Note>
+
+### Mark Cached Pages as Stale
+
+To revalidate cached pages instead of deleting them, use `ctx.cache.invalidate()`. It accepts the same options and returns the same result as `ctx.cache.purge()`:
+
+```ts
+import { ctx } from "@medusajs/cloud-storefront"
+
+await ctx.cache.invalidate({ tags: ["product-123"] })
+```
+
+`ctx.cache.invalidate()` marks the matching responses as stale, so the next request for them revalidates with your storefront.
+
+---
+
+## Smart Placement
+
+By default, your storefront runs on the edge, close to your visitors. With Smart Placement on, your storefront can run close to your Medusa backend instead. This speeds up pages that send several sequential requests to your Medusa backend.
+
+Medusa decides where your storefront runs from its traffic. So, your storefront keeps running close to your visitors when that's faster.
+
+---
+
+## Tag Cache Regional Replication
+
+<Note>
+
+Tag cache regional replication only applies to Next.js storefronts.
+
+</Note>
+
+Next.js uses a tag cache to [revalidate](../page.mdx#nextjs-isr-caching) cached pages and `fetch` responses. Before serving a cached page, your storefront checks its tags in the tag cache. When a tag isn't available close to the visitor, your storefront retrieves it from a central storage, which slows down the request.
+
+Tag cache regional replication is on by default for new storefront environments. With it on, Medusa keeps a copy of your storefront's cache tags in every region. Your storefront then checks tags close to your visitors, which speeds up cached pages on busy storefronts with visitors around the world.
+
+<Note title="Good to Know">
+
+When you revalidate a tag or a path, Medusa updates every copy of the tag cache. This writes more data, so your storefront consumes more compute hours.
+
+</Note>
