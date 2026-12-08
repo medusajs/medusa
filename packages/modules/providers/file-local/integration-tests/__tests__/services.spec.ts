@@ -117,6 +117,29 @@ describe("Local File Plugin", () => {
     await expect(fs.access(filePath)).rejects.toThrow()
   })
 
+  it("doesn't create directories outside the upload directory", async () => {
+    const escapedDir = path.join(uploadDir, "../../escaped-dir")
+
+    await expect(
+      localService.upload({
+        filename: "../../escaped-dir/evil.svg",
+        mimeType: "image/svg+xml",
+        content: "<svg></svg>",
+        access: "public",
+      })
+    ).rejects.toThrow("Invalid file key")
+
+    await expect(
+      localService.getUploadStream({
+        filename: "../../escaped-dir/evil.svg",
+        mimeType: "image/svg+xml",
+        access: "public",
+      })
+    ).rejects.toThrow("Invalid file key")
+
+    await expect(fs.access(escapedDir)).rejects.toThrow()
+  })
+
   describe("with a separate private upload dir", () => {
     const publicDir = path.join(uploadDir, "public")
     const privateDir = path.join(uploadDir, "private")
