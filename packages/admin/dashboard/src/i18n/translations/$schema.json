@@ -13904,9 +13904,6 @@
         "providerLabel": {
           "type": "string"
         },
-        "lastSyncedAtLabel": {
-          "type": "string"
-        },
         "reindex": {
           "type": "string"
         },
@@ -13978,7 +13975,6 @@
         "subtitle",
         "fieldsLabel",
         "providerLabel",
-        "lastSyncedAtLabel",
         "reindex",
         "reindexConfirmationTitle",
         "reindexConfirmation",
