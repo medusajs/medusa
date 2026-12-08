@@ -201,7 +201,20 @@ async function finishReload({
   logger,
   rootDirectory,
 }: Pick<ReloadParams, "logSource" | "logger" | "rootDirectory">) {
-  await reloaders.modulesReloader?.reloadModulesIfNeeded()
+  const affectedModuleImporters =
+    (await reloaders.modulesReloader?.reloadModulesIfNeeded()) ?? []
+
+  for (const file of affectedModuleImporters) {
+    await reloadResources({
+      logSource,
+      action: "change",
+      absoluteFilePath: file,
+      keepCache: true,
+      logger,
+      skipRecovery: true,
+      rootDirectory,
+    })
+  }
 
   const recoveryService = new RecoveryService(
     sharedCacheManager,
