@@ -228,4 +228,45 @@ describe("reloadResources", () => {
       delete (mockApiLoader as any).reloadFiles
     }
   })
+
+  it("should reload routes that import from a changed custom module", async () => {
+    const { container, MedusaAppLoader } = require("@medusajs/framework")
+    const { dynamicImport } = require("@medusajs/framework/utils")
+
+    const moduleIndex = "/project/src/modules/blog/index.ts"
+    const importingRoute = "/project/src/api/store/blog/route.ts"
+
+    container.resolve.mockImplementation((key: string) => {
+      if (key === "configModule") {
+        return { modules: { blog: { resolve: "./src/modules/blog" } } }
+      }
+      return {}
+    })
+
+    dynamicImport.mockResolvedValue({
+      default: {
+        service: {
+          prototype: { __joinerConfig: () => ({ serviceName: "blog" }) },
+        },
+      },
+    })
+
+    MedusaAppLoader.mockImplementation(() => ({
+      reloadSingleModule: jest.fn(async () => ({})),
+    }))
+
+    mockClearedFiles = [importingRoute, moduleIndex]
+
+    await reloadChangedFiles({
+      logSource: "[HMR]",
+      changes: [
+        { action: "change", file: "/project/src/modules/blog/index.ts" },
+      ],
+      logger: logger as any,
+      rootDirectory: "/project",
+    })
+
+    expect(mockApiLoader.clearAllResources).toHaveBeenCalledTimes(1)
+    expect(mockApiLoader.load).toHaveBeenCalledTimes(1)
+  })
 })
