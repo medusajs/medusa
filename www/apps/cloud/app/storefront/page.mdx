@@ -72,6 +72,31 @@ If you're using a different framework for your storefront, contact support to re
 
 ---
 
+## Manage Storefront Settings
+
+<RolesBadge roles={["developer"]} />
+
+Each environment's storefront has settings that you can manage from the environment's dashboard. These settings are available only if the environment has a storefront.
+
+<Note>
+
+The Storefront settings page may not be available to all organizations yet.
+
+</Note>
+
+To manage an environment's storefront settings:
+
+1. In the [environment's dashboard](../environments/long-lived/page.mdx#open-environment-dashboard), click **Storefront** in the sidebar.
+2. Use the toggles on the page to enable or disable the following settings:
+   - **Edge Cache**: Enable or disable edge caching for the environment's storefront.
+   - **Smart Placement**: Enable or disable smart placement for the environment's storefront.
+
+Medusa saves the change as soon as you toggle a setting, and shows a notification confirming the change.
+
+If the environment doesn't have a storefront, the page shows a message instead of the settings. To add a storefront, refer to the [Add Storefront to Existing Project](../projects/page.mdx#add-storefront-to-existing-project) guide.
+
+---
+
 ## Storefront Custom Domain
 
 By default, storefronts are deployed at the `medusajs.site` subdomain. The domain prefix is the same as the Medusa application's subdomain. For example, if your Medusa application is at `my-store.medusajs.app`, your storefront will be at `my-store.medusajs.site`.
