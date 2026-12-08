@@ -730,11 +730,15 @@ function applyCloudOptionsToModules(
         break
       case Modules.SEARCH:
         module.options = {
-          cloud: {
-            api_key: config.apiKey,
-            endpoint: config.searchEndpoint,
-            environment_handle: config.environmentHandle,
-          },
+          // An endpoint with its own credentials, like local search's, takes the place of the shared ones, which the
+          // provider refuses alongside it.
+          cloud: hasUrlCredentials(config.searchEndpoint)
+            ? { endpoint: config.searchEndpoint }
+            : {
+                api_key: config.apiKey,
+                endpoint: config.searchEndpoint,
+                environment_handle: config.environmentHandle,
+              },
           ...(config.searchSeedOnStart === false
             ? { seed_on_start: false }
             : {}),
@@ -774,6 +778,19 @@ function applyCloudOptionsToModules(
       default:
         break
     }
+  }
+}
+
+function hasUrlCredentials(url?: string): boolean {
+  if (!url) {
+    return false
+  }
+
+  try {
+    const { username, password } = new URL(url)
+    return !!(username || password)
+  } catch {
+    return false
   }
 }
 
