@@ -13,7 +13,7 @@ const mockCacheManager = {
     return mockClearedFiles.length
   }),
   getBrokenModuleCount: jest.fn(() => 0),
-  getBrokenModules: jest.fn(() => []),
+  getBrokenModules: jest.fn((): string[] => []),
   addBrokenModule: jest.fn(),
   removeBrokenModule: jest.fn(),
 }
