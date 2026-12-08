@@ -63832,9 +63832,9 @@ An index drifts from the database for one of the following reasons:
 |`consume` throws|The Event Bus Module logs the failure. The change never lands in the index.|
 |A filtered rebuild left documents behind|A rebuild that passes `filters` writes over the documents its seed produces and keeps the rest, since it never clears the index. Documents outside the filtered slice keep whatever they held. Refer to [Reindex Strategies](#reindex-strategies).|
 
-### Check When an Index Last Synced
+### Check an Index's Status
 
-The `listIndexes` method of the Search Module's service returns every registered index with its status, its fields, and when it was last synced. Use it to decide whether an index needs a reindex.
+The `listIndexes` method of the Search Module's service returns every registered index with its status and its fields. Use it to decide whether an index needs a reindex.
 
 For example:
 
@@ -63866,9 +63866,6 @@ export const listSearchIndexesStep = createStep(
 - provider: (\`string\`) The identifier of the provider that stores the index.
 - status: (\`"pending"\` \\| \`"building"\` \\| \`"ready"\` \\| \`"error"\`) The index's status. \`pending\` means the index isn't filled yet, \`building\` means a seed or reindex is running, \`ready\` means the index serves documents, and \`error\` means the last seed or reindex failed.
 - fields: (\`object\[]\`) The leaf fields stored in the index. Each object has the field's dotted \`name\`, such as \`variants.sku\`, its \`type\`, and the \`searchable\`, \`filterable\`, \`sortable\`, and \`facetable\` flags.
-- last\_synced\_at: (\`Date\` \\| \`null\`) When the last seed or reindex of the index's active version finished, or \`null\` if none has finished yet. Available since \[Medusa v2.23.3]\(https://github.com/medusajs/medusa/releases/tag/v2.23.3).
-
-The `last_synced_at` property only reflects full and partial seed runs. Document writes that the module makes when it consumes events don't change it, so an index can have changes newer than `last_synced_at`.
 
 The `GET /admin/search-indexes` API route returns the same details in its `search_indexes` array, and the Medusa Admin dashboard shows them in the [Search settings](undefined/user-guide/settings/search).
 
