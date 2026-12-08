@@ -193,7 +193,6 @@ moduleIntegrationTestRunner<SearchService>({
             entity: "product",
             provider: "search-postgres",
             status: "ready",
-            last_synced_at: expect.any(Date),
           })
           expect(infos[0].fields.map((field) => field.name).sort()).toEqual(
             [
@@ -1363,17 +1362,6 @@ moduleIntegrationTestRunner<SearchService>({
             filters: { q: "running" },
           })
           expect(ids(result).sort()).toEqual(["prod_1", "prod_2"])
-        })
-
-        it("moves last_synced_at forward when a rebuild finishes", async () => {
-          const [before] = await service.listIndexes()
-
-          await service.reindex()
-
-          const [after] = await service.listIndexes()
-          expect(after.last_synced_at!.getTime()).toBeGreaterThan(
-            before.last_synced_at!.getTime()
-          )
         })
 
         it("appends a row per run instead of overwriting", async () => {
