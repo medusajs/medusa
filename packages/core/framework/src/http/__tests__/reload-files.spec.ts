@@ -235,4 +235,41 @@ describe("ApiLoader.reloadFiles (HMR incremental reload)", () => {
 
     await supertest(app).get("/store/mw-test").expect(200, { header: "v2" })
   })
+
+  it("should serve 500 on a broken route while keeping other routes alive, and hot-swap back on fix", async () => {
+    const goodRoute = path.join(appApiDir, "store", "good", "route.js")
+    const flakyRoute = path.join(appApiDir, "store", "flaky", "route.js")
+    writeFile(
+      goodRoute,
+      `exports.AUTHENTICATE = false; exports.GET = (_req, res) => res.json({ ok: true });`
+    )
+    writeFile(
+      flakyRoute,
+      `exports.AUTHENTICATE = false; exports.GET = (_req, res) => res.json({ v: 1 });`
+    )
+
+    const { app, apiLoader } = createApp([appApiDir])
+    await apiLoader.load()
+
+    await supertest(app).get("/store/flaky").expect(200, { v: 1 })
+
+    // Introduce a syntax error in flakyRoute
+    writeFile(flakyRoute, `exports.GET = (`)
+    await expect(
+      apiLoader.reloadFiles([{ action: "change", file: flakyRoute }])
+    ).rejects.toThrow()
+
+    // Unrelated route keeps working; broken route returns 500 instead of stale v1
+    await supertest(app).get("/store/good").expect(200, { ok: true })
+    await supertest(app).get("/store/flaky").expect(500)
+
+    // Fix the syntax error -> hot-swaps back to 200 immediately
+    writeFile(
+      flakyRoute,
+      `exports.AUTHENTICATE = false; exports.GET = (_req, res) => res.json({ v: 2 });`
+    )
+    await apiLoader.reloadFiles([{ action: "change", file: flakyRoute }])
+
+    await supertest(app).get("/store/flaky").expect(200, { v: 2 })
+  })
 })

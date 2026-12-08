@@ -985,7 +985,23 @@ export class ApiLoader {
         continue
       }
 
-      const newDescriptors = await routesLoader.loadRouteFile(file, sourceDir)
+      let newDescriptors: RouteDescriptor[]
+      try {
+        newDescriptors = await routesLoader.loadRouteFile(file, sourceDir)
+      } catch (error) {
+        // Keep the server alive, but replace any active handlers for this route
+        // so hitting it surfaces the reload error instead of silently serving stale code.
+        const existingSlots = this.#liveRouteSlots.get(file)
+        if (existingSlots) {
+          const brokenHandler: RouteHandler = () => {
+            throw error
+          }
+          for (const slot of existingSlots.values()) {
+            slot.fn = brokenHandler
+          }
+        }
+        throw error
+      }
       const existingSlots =
         action === "change" ? this.#liveRouteSlots.get(file) : undefined
 

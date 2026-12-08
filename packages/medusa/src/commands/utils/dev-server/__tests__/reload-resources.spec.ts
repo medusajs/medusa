@@ -14,6 +14,7 @@ const mockCacheManager = {
   }),
   getBrokenModuleCount: jest.fn(() => 0),
   getBrokenModules: jest.fn(() => []),
+  addBrokenModule: jest.fn(),
   removeBrokenModule: jest.fn(),
 }
 
@@ -268,5 +269,31 @@ describe("reloadResources", () => {
 
     expect(mockApiLoader.clearAllResources).toHaveBeenCalledTimes(1)
     expect(mockApiLoader.load).toHaveBeenCalledTimes(1)
+  })
+
+  it("should track a route as broken when reloadFiles throws a syntax/import error", async () => {
+    const reloadFiles = jest.fn(async () => {
+      throw new SyntaxError("Unexpected end of input")
+    })
+    ;(mockApiLoader as any).reloadFiles = reloadFiles
+
+    try {
+      await expect(
+        reloadChangedFiles({
+          logSource: "[HMR]",
+          changes: [
+            { action: "change", file: "/project/src/api/store/broken/route.ts" },
+          ],
+          logger: logger as any,
+          rootDirectory: "/project",
+        })
+      ).rejects.toThrow("Unexpected end of input")
+
+      expect(mockCacheManager.addBrokenModule).toHaveBeenCalledWith(
+        "/project/src/api/store/broken/route.ts"
+      )
+    } finally {
+      delete (mockApiLoader as any).reloadFiles
+    }
   })
 })

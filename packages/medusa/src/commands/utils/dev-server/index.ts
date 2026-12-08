@@ -110,13 +110,28 @@ export async function reloadChangedFiles({
 }): Promise<void> {
   try {
     for (const { action, file } of changes) {
-      await reloadFile({
-        logSource,
-        action,
-        absoluteFilePath: file,
-        logger,
-        rootDirectory,
-      })
+      if (action === "unlink") {
+        sharedCacheManager?.removeBrokenModule(file)
+      }
+
+      try {
+        await reloadFile({
+          logSource,
+          action,
+          absoluteFilePath: file,
+          logger,
+          rootDirectory,
+        })
+      } catch (error) {
+        if (
+          !HMRReloadError.isHMRReloadError(error) &&
+          action !== "unlink" &&
+          getResourceType(file, rootDirectory)
+        ) {
+          sharedCacheManager?.addBrokenModule(file)
+        }
+        throw error
+      }
     }
 
     await finishReload({ logSource, logger, rootDirectory })

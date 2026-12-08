@@ -107,6 +107,7 @@ export default async function ({ types, directory, lint, fix }) {
       return `${actionVerb} ${toRelative(file)}`
     }
 
+<<<<<<< HEAD
     const maxListed = 3
     const listed = changes
       .slice(0, maxListed)
@@ -127,10 +128,16 @@ export default async function ({ types, directory, lint, fix }) {
       `${logSource} ${formatChangesSummary(changes)}: ${reloadActionVerb} dev server`
     )
 
-    await devServer.restart(changes)
+    const reloaded = await devServer.restart(changes)
 
     const duration = performance.now() - now
-    logger.info(`${logSource} Reloaded in ${duration.toFixed(2)}ms`)
+    if (reloaded) {
+      logger.info(`${logSource} Reloaded in ${duration.toFixed(2)}ms`)
+    } else {
+      logger.info(
+        `${logSource} Reload failed in ${duration.toFixed(2)}ms — fix the error and save to retry`
+      )
+    }
   }
 
   const devServer = {
@@ -194,20 +201,26 @@ export default async function ({ types, directory, lint, fix }) {
 
     /**
      * Sends an HMR reload request for a batch of changes to the child process
-     * and waits for result. Returns `{ success: true }` if reload succeeded,
-     * or `{ success: false, reason }` if it failed.
+     * and waits for result. Returns `{ success, restart, reason }`: when
+     * `success` is false and `restart` is false (e.g. a syntax or
+     * missing-import error in user code), the child stays running so the next
+     * save recovers instantly.
      */
     async sendHmrReload(
       changes: FileChange[]
-    ): Promise<{ success: boolean; reason?: string }> {
+    ): Promise<{ success: boolean; restart: boolean; reason?: string }> {
       return new Promise((resolve) => {
         const child = this.childProcess
         if (!child) {
-          resolve({ success: false })
+          resolve({ success: false, restart: true })
           return
         }
 
-        const finish = (result: { success: boolean; reason?: string }) => {
+        const finish = (result: {
+          success: boolean
+          restart: boolean
+          reason?: string
+        }) => {
           clearTimeout(timeout)
           child.off("message", messageHandler)
           child.off("exit", exitHandler)
@@ -215,7 +228,12 @@ export default async function ({ types, directory, lint, fix }) {
         }
 
         const timeout = setTimeout(
-          () => finish({ success: false, reason: "reload timed out after 30s" }),
+          () =>
+            finish({
+              success: false,
+              restart: true,
+              reason: "reload timed out after 30s",
+            }),
           30000
         ) // 30s timeout
 
@@ -223,6 +241,7 @@ export default async function ({ types, directory, lint, fix }) {
           if (msg?.type === "hmr-result") {
             finish({
               success: msg.success === true,
+              restart: msg.restart !== false,
               reason: typeof msg.reason === "string" ? msg.reason : undefined,
             })
           }
@@ -232,6 +251,7 @@ export default async function ({ types, directory, lint, fix }) {
         const exitHandler = () =>
           finish({
             success: false,
+            restart: true,
             reason: "dev server exited during reload",
           })
 
@@ -251,18 +271,22 @@ export default async function ({ types, directory, lint, fix }) {
     /**
      * Restarts the development server by cleaning up the existing
      * child process and forking a new one. In HMR mode, it asks the child
-     * process to reload the changed files instead, and restarts only if that
-     * fails.
+     * process to reload the changed files instead, keeping the server alive
+     * on recoverable syntax/import errors and restarting only when required.
      */
-    async restart(changes: FileChange[]) {
+    async restart(changes: FileChange[]): Promise<boolean> {
       if (isBackendHmrEnabled && this.childProcess && this.childReady) {
-        const { success, reason } = await this.sendHmrReload(changes)
+        const { success, restart, reason } = await this.sendHmrReload(changes)
 
         if (success) {
-          return
+          return true
         }
 
-        // HMR reload failed, kill the process and restart
+        if (!restart) {
+          return false
+        }
+
+        // HMR reload requires a full restart, kill the process and restart
         logger.info(
           reason
             ? `${logSource} Restarting server: ${reason}`
@@ -283,6 +307,7 @@ export default async function ({ types, directory, lint, fix }) {
         }
       }
       await this.start()
+      return true
     },
 
     /**

@@ -185,16 +185,20 @@ function handleHMRReload(logger: Logger) {
         })
           .then(() => {
             hmrStatusTracker.finishSuccess()
-            return { success: true as const }
+            return { success: true as const, restart: false }
           })
           .catch((error) => {
             hmrStatusTracker.finishError(error)
             const reason =
               error instanceof Error ? error.message : String(error)
-            if (!HMRReloadError.isHMRReloadError(error)) {
-              logger.error("[HMR] Reload failed with unexpected error", error)
+            if (HMRReloadError.isHMRReloadError(error)) {
+              return { success: false as const, restart: true, reason }
             }
-            return { success: false as const, reason }
+            logger.error(
+              "[HMR] Reload failed — fix the error and save to retry",
+              error
+            )
+            return { success: false as const, restart: false, reason }
           })
 
         process.send!({ type: "hmr-result", ...result })
