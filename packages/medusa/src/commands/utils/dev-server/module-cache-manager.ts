@@ -165,6 +165,13 @@ export class ModuleCacheManager {
   }
 
   /**
+   * Mark a module as broken so RecoveryService retries it on the next reload
+   */
+  addBrokenModule(modulePath: string): void {
+    this.brokenModules.add(modulePath)
+  }
+
+  /**
    * Remove a module from the broken modules set
    */
   removeBrokenModule(modulePath: string): void {

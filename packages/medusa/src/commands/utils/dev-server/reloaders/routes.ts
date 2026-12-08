@@ -39,6 +39,10 @@ export class RouteReloader extends BaseReloader {
       `${this.#logSource} API change detected: ${absoluteFilePath}`
     )
 
+    if (action === "unlink") {
+      this.#cacheManager.removeBrokenModule(absoluteFilePath)
+    }
+
     this.#pendingChanges.set(absoluteFilePath, action)
 
     await this.#cacheManager.clear(
@@ -79,11 +83,22 @@ export class RouteReloader extends BaseReloader {
       )
     }
 
-    if (typeof this.apiLoader.reloadFiles === "function") {
-      await this.apiLoader.reloadFiles(changes)
-    } else {
-      this.apiLoader.clearAllResources()
-      await this.apiLoader.load()
+    try {
+      if (typeof this.apiLoader.reloadFiles === "function") {
+        await this.apiLoader.reloadFiles(changes)
+      } else {
+        this.apiLoader.clearAllResources()
+        await this.apiLoader.load()
+      }
+    } catch (error) {
+      if (!HMRReloadError.isHMRReloadError(error)) {
+        for (const { action, file } of changes) {
+          if (action !== "unlink") {
+            this.#cacheManager.addBrokenModule(file)
+          }
+        }
+      }
+      throw error
     }
     this.#logger.info(`${this.#logSource} API resources reloaded successfully`)
   }
