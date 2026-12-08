@@ -172,7 +172,7 @@ export const generatedEditDates = {
   "app/infrastructure-modules/event/create/page.mdx": "2025-03-27T14:53:13.309Z",
   "app/troubleshooting/medusa-admin/no-widget-route/page.mdx": "2026-07-28T05:43:12.313Z",
   "app/medusa-cli/commands/db/page.mdx": "2026-11-30T19:53:51.413Z",
-  "app/medusa-cli/commands/develop/page.mdx": "2026-12-08T09:32:08.751Z",
+  "app/medusa-cli/commands/develop/page.mdx": "2026-12-08T09:55:32.262Z",
   "app/medusa-cli/commands/exec/page.mdx": "2026-09-11T07:40:12.216Z",
   "app/medusa-cli/commands/new/page.mdx": "2026-09-11T07:40:12.216Z",
   "app/medusa-cli/commands/start/page.mdx": "2026-11-30T19:53:49.160Z",

@@ -64905,13 +64905,31 @@ When backend HMR is enabled, the `develop` command reloads the following resourc
 - Scheduled jobs
 - Custom modules
 
-If you change `medusa-config.ts` or the `.env` file, or if a reload fails, the command restarts the server. The terminal logs the reason of the restart. For example:
+If you change `medusa-config.ts` or the `.env` file, or if the reload can't finish, such as when it times out or the server exits during the reload, the command restarts the server. The terminal logs the reason of the restart. For example:
 
 ```bash
 [HMR] Restarting server: dev server exited during reload
 ```
 
 When several files change at once, the command logs a single line that lists up to three of the changed files and the number of the remaining ones.
+
+### Errors in Changed Files
+
+Keeping the server running on syntax and import errors is available since [Medusa v2.23.3](https://github.com/medusajs/medusa/releases/tag/v2.23.3).
+
+If a changed file has an error, such as a syntax error or an import of a missing file, the command keeps the server running instead of restarting it. The terminal logs the error and a message similar to the following:
+
+```bash
+[HMR] Reload failed in 15.32ms — fix the error and save to retry
+```
+
+While the error isn't fixed:
+
+- The command still reloads the other files that changed with the broken file.
+- Sending a request to an API route whose file failed to reload returns the reload error, instead of running the route's previous code.
+- If the broken file is a helper that a resource imports, such as a workflow, the command marks that resource as broken too.
+
+Once you fix the error and save the file, the command reloads the broken files without restarting the server.
 
 ### Check HMR Status
 
@@ -64949,7 +64967,7 @@ The object has the following properties:
 - `lastError`: An object holding the `message` of the latest reload's error, or `null` if the latest reload succeeded. The next successful reload clears it.
 - `warnings`: Up to five warnings from the latest reload. For example, the reload logs a warning for a changed file that no loaded resource imports, since the server skips reloading it.
 
-A failed reload restarts the server, which resets the status to `ready` and the `generation` to `0`.
+When a changed file has a syntax or import error, the server keeps running, so the status is `error` and `lastError` holds the error until you fix the file. A reload that restarts the server, such as after changing `medusa-config.ts`, resets the status to `ready` and the `generation` to `0`.
 
 
 # exec Command - Medusa CLI Reference
@@ -65693,13 +65711,31 @@ When backend HMR is enabled, the `develop` command reloads the following resourc
 - Scheduled jobs
 - Custom modules
 
-If you change `medusa-config.ts` or the `.env` file, or if a reload fails, the command restarts the server. The terminal logs the reason of the restart. For example:
+If you change `medusa-config.ts` or the `.env` file, or if the reload can't finish, such as when it times out or the server exits during the reload, the command restarts the server. The terminal logs the reason of the restart. For example:
 
 ```bash
 [HMR] Restarting server: dev server exited during reload
 ```
 
 When several files change at once, the command logs a single line that lists up to three of the changed files and the number of the remaining ones.
+
+### Errors in Changed Files
+
+Keeping the server running on syntax and import errors is available since [Medusa v2.23.3](https://github.com/medusajs/medusa/releases/tag/v2.23.3).
+
+If a changed file has an error, such as a syntax error or an import of a missing file, the command keeps the server running instead of restarting it. The terminal logs the error and a message similar to the following:
+
+```bash
+[HMR] Reload failed in 15.32ms — fix the error and save to retry
+```
+
+While the error isn't fixed:
+
+- The command still reloads the other files that changed with the broken file.
+- Sending a request to an API route whose file failed to reload returns the reload error, instead of running the route's previous code.
+- If the broken file is a helper that a resource imports, such as a workflow, the command marks that resource as broken too.
+
+Once you fix the error and save the file, the command reloads the broken files without restarting the server.
 
 ### Check HMR Status
 
@@ -65737,7 +65773,7 @@ The object has the following properties:
 - `lastError`: An object holding the `message` of the latest reload's error, or `null` if the latest reload succeeded. The next successful reload clears it.
 - `warnings`: Up to five warnings from the latest reload. For example, the reload logs a warning for a changed file that no loaded resource imports, since the server skips reloading it.
 
-A failed reload restarts the server, which resets the status to `ready` and the `generation` to `0`.
+When a changed file has a syntax or import error, the server keeps running, so the status is `error` and `lastError` holds the error until you fix the file. A reload that restarts the server, such as after changing `medusa-config.ts`, resets the status to `ready` and the `generation` to `0`.
 
 
 # exec Command - Medusa CLI Reference
