@@ -1080,6 +1080,66 @@ medusaIntegrationTestRunner({
           ).data.inventory_levels
           expect(inventoryLevel[0].stocked_quantity).toEqual(1)
         })
+
+        it("should receive the return in multiple batches", async () => {
+          const item = order.items[0]
+
+          await api.post(`/admin/returns/${returnId}/receive`, {}, adminHeaders)
+          await api.post(
+            `/admin/returns/${returnId}/receive-items`,
+            { items: [{ id: item.id, quantity: 1 }] },
+            adminHeaders
+          )
+          let result = await api.post(
+            `/admin/returns/${returnId}/receive/confirm`,
+            {},
+            adminHeaders
+          )
+
+          expect(result.data.return).toEqual(
+            expect.objectContaining({
+              status: "partially_received",
+              items: [
+                expect.objectContaining({
+                  received_quantity: 1,
+                  damaged_quantity: 0,
+                }),
+              ],
+            })
+          )
+
+          await api.post(`/admin/returns/${returnId}/receive`, {}, adminHeaders)
+          await api.post(
+            `/admin/returns/${returnId}/receive-items`,
+            { items: [{ id: item.id, quantity: 1 }] },
+            adminHeaders
+          )
+          result = await api.post(
+            `/admin/returns/${returnId}/receive/confirm`,
+            {},
+            adminHeaders
+          )
+
+          expect(result.data.return).toEqual(
+            expect.objectContaining({
+              status: "received",
+              items: [
+                expect.objectContaining({
+                  received_quantity: 2,
+                  damaged_quantity: 0,
+                }),
+              ],
+            })
+          )
+
+          const inventoryLevel = (
+            await api.get(
+              `/admin/inventory-items/${inventoryItem.id}/location-levels?location_id[]=${location.id}`,
+              adminHeaders
+            )
+          ).data.inventory_levels
+          expect(inventoryLevel[0].stocked_quantity).toEqual(2)
+        })
       })
 
       describe("POST /admin/returns/:id/request", () => {
