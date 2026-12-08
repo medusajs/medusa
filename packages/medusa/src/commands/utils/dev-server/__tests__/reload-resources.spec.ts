@@ -57,7 +57,11 @@ import { logger } from "@medusajs/framework/logger"
 import fs from "fs"
 import os from "os"
 import path from "path"
-import { reloadChangedFiles, reloadResources } from "../index"
+import {
+  hmrStatusTracker,
+  reloadChangedFiles,
+  reloadResources,
+} from "../index"
 
 const reload = (absoluteFilePath: string) =>
   reloadResources({
@@ -108,13 +112,17 @@ describe("reloadResources", () => {
     expect(mockApiLoader.load).not.toHaveBeenCalled()
   })
 
-  it("should do nothing for a file nothing loaded", async () => {
+  it("should do nothing for a file nothing loaded and record a warning", async () => {
     mockCacheManager.isCached.mockReturnValue(false)
+    hmrStatusTracker.beginReload()
 
     await reload("/project/src/lib/unused.ts")
 
     expect(mockCacheManager.clear).not.toHaveBeenCalled()
     expect(mockApiLoader.load).not.toHaveBeenCalled()
+    expect(hmrStatusTracker.getSnapshot().warnings).toEqual([
+      "src/lib/unused.ts is not imported by any loaded module — skipped",
+    ])
   })
 
   it("should reload the API once when a step used by several routes changes", async () => {
@@ -219,5 +227,46 @@ describe("reloadResources", () => {
     } finally {
       delete (mockApiLoader as any).reloadFiles
     }
+  })
+
+  it("should reload routes that import from a changed custom module", async () => {
+    const { container, MedusaAppLoader } = require("@medusajs/framework")
+    const { dynamicImport } = require("@medusajs/framework/utils")
+
+    const moduleIndex = "/project/src/modules/blog/index.ts"
+    const importingRoute = "/project/src/api/store/blog/route.ts"
+
+    container.resolve.mockImplementation((key: string) => {
+      if (key === "configModule") {
+        return { modules: { blog: { resolve: "./src/modules/blog" } } }
+      }
+      return {}
+    })
+
+    dynamicImport.mockResolvedValue({
+      default: {
+        service: {
+          prototype: { __joinerConfig: () => ({ serviceName: "blog" }) },
+        },
+      },
+    })
+
+    MedusaAppLoader.mockImplementation(() => ({
+      reloadSingleModule: jest.fn(async () => ({})),
+    }))
+
+    mockClearedFiles = [importingRoute, moduleIndex]
+
+    await reloadChangedFiles({
+      logSource: "[HMR]",
+      changes: [
+        { action: "change", file: "/project/src/modules/blog/index.ts" },
+      ],
+      logger: logger as any,
+      rootDirectory: "/project",
+    })
+
+    expect(mockApiLoader.clearAllResources).toHaveBeenCalledTimes(1)
+    expect(mockApiLoader.load).toHaveBeenCalledTimes(1)
   })
 })

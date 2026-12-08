@@ -89,26 +89,43 @@ export default async function ({ types, directory, lint, fix }) {
   const cliPath = path.resolve(MEDUSA_CLI_PATH, "..", "..", "cli.js")
 
   /**
-   * Reloads the dev server for a batch of file changes
+   * Formats a concise single-line summary for a batch of file changes so
+   * multi-file operations don't flood stdout.
    */
-  async function handleFileChanges(changes: FileChange[]) {
-    const now = performance.now()
+  function formatChangesSummary(changes: FileChange[]): string {
+    const toRelative = (file: string) =>
+      path.relative(directory, path.resolve(directory, file))
 
-    for (const { action, file } of changes) {
+    if (changes.length === 1) {
+      const { action, file } = changes[0]
       const actionVerb =
         action === "add"
           ? "created"
           : action === "change"
             ? "modified"
             : "removed"
-
-      logger.info(
-        `${logSource} ${actionVerb} ${path.relative(
-          directory,
-          file
-        )} ${actionVerb}: ${reloadActionVerb} dev server`
-      )
+      return `${actionVerb} ${toRelative(file)}`
     }
+
+    const maxListed = 3
+    const listed = changes
+      .slice(0, maxListed)
+      .map(({ file }) => toRelative(file))
+    const remaining = changes.length - listed.length
+    const suffix = remaining > 0 ? `, +${remaining} more` : ""
+
+    return `${changes.length} files changed (${listed.join(", ")}${suffix})`
+  }
+
+  /**
+   * Reloads the dev server for a batch of file changes
+   */
+  async function handleFileChanges(changes: FileChange[]) {
+    const now = performance.now()
+
+    logger.info(
+      `${logSource} ${formatChangesSummary(changes)}: ${reloadActionVerb} dev server`
+    )
 
     await devServer.restart(changes)
 
@@ -177,34 +194,46 @@ export default async function ({ types, directory, lint, fix }) {
 
     /**
      * Sends an HMR reload request for a batch of changes to the child process
-     * and waits for result. Returns true if reload succeeded, false if it
-     * failed.
+     * and waits for result. Returns `{ success: true }` if reload succeeded,
+     * or `{ success: false, reason }` if it failed.
      */
-    async sendHmrReload(changes: FileChange[]): Promise<boolean> {
+    async sendHmrReload(
+      changes: FileChange[]
+    ): Promise<{ success: boolean; reason?: string }> {
       return new Promise((resolve) => {
         const child = this.childProcess
         if (!child) {
-          resolve(false)
+          resolve({ success: false })
           return
         }
 
-        const finish = (success: boolean) => {
+        const finish = (result: { success: boolean; reason?: string }) => {
           clearTimeout(timeout)
           child.off("message", messageHandler)
           child.off("exit", exitHandler)
-          resolve(success)
+          resolve(result)
         }
 
-        const timeout = setTimeout(() => finish(false), 30000) // 30s timeout
+        const timeout = setTimeout(
+          () => finish({ success: false, reason: "reload timed out after 30s" }),
+          30000
+        ) // 30s timeout
 
         const messageHandler = (msg: any) => {
           if (msg?.type === "hmr-result") {
-            finish(msg.success === true)
+            finish({
+              success: msg.success === true,
+              reason: typeof msg.reason === "string" ? msg.reason : undefined,
+            })
           }
         }
 
         // The child crashed while reloading: no answer is coming
-        const exitHandler = () => finish(false)
+        const exitHandler = () =>
+          finish({
+            success: false,
+            reason: "dev server exited during reload",
+          })
 
         child.on("message", messageHandler)
         child.once("exit", exitHandler)
@@ -227,14 +256,18 @@ export default async function ({ types, directory, lint, fix }) {
      */
     async restart(changes: FileChange[]) {
       if (isBackendHmrEnabled && this.childProcess && this.childReady) {
-        const success = await this.sendHmrReload(changes)
+        const { success, reason } = await this.sendHmrReload(changes)
 
         if (success) {
           return
         }
 
         // HMR reload failed, kill the process and restart
-        logger.info(`${logSource} HMR reload failed, restarting server...`)
+        logger.info(
+          reason
+            ? `${logSource} Restarting server: ${reason}`
+            : `${logSource} HMR reload failed, restarting server...`
+        )
       }
 
       if (this.childProcess) {
