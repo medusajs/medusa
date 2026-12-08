@@ -3387,6 +3387,7 @@ __metadata:
   resolution: "@medusajs/auth@workspace:packages/modules/auth"
   dependencies:
     "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/oidc": "npm:2.23.2"
     "@medusajs/test-utils": "npm:2.23.2"
     "@otplib/core": "npm:^13.5.0"
     "@otplib/plugin-crypto-node": "npm:^13.5.0"

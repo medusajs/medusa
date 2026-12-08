@@ -47,6 +47,7 @@
     "@medusajs/test-utils": "2.23.2"
   },
   "dependencies": {
+    "@medusajs/oidc": "2.23.2",
     "@otplib/core": "^13.5.0",
     "@otplib/plugin-crypto-node": "^13.5.0",
     "@otplib/totp": "^13.5.0",
