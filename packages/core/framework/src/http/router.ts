@@ -948,6 +948,7 @@ export class ApiLoader {
     }
 
     let needsRouterRebuild = false
+    let firstError: unknown
     const routesLoader = new RoutesLoader()
 
     for (const { action, file } of changes) {
@@ -960,11 +961,15 @@ export class ApiLoader {
         file === join(sourceDir, "middlewares.ts") ||
         file === join(sourceDir, "middlewares.js")
       ) {
-        this.#dirMiddlewareCache.set(
-          sourceDir,
-          await this.#scanMiddlewareDir(sourceDir)
-        )
-        needsRouterRebuild = true
+        try {
+          this.#dirMiddlewareCache.set(
+            sourceDir,
+            await this.#scanMiddlewareDir(sourceDir)
+          )
+          needsRouterRebuild = true
+        } catch (error) {
+          firstError ??= error
+        }
         continue
       }
 
@@ -1000,7 +1005,8 @@ export class ApiLoader {
             slot.fn = brokenHandler
           }
         }
-        throw error
+        firstError ??= error
+        continue
       }
       const existingSlots =
         action === "change" ? this.#liveRouteSlots.get(file) : undefined
@@ -1037,6 +1043,10 @@ export class ApiLoader {
       this.#router.stack.splice(0)
       this.#liveRouteSlots.clear()
       this.#registerFromResources(this.#assembleCachedResources())
+    }
+
+    if (firstError) {
+      throw firstError
     }
   }
 

@@ -296,4 +296,140 @@ describe("reloadResources", () => {
       delete (mockApiLoader as any).reloadFiles
     }
   })
+
+  it("should mark a workflow broken when an imported helper fails, and recover when the helper is fixed", async () => {
+    const rootDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "hmr-wf-"))
+    const helperFile = path.join(rootDirectory, "src", "lib", "helper.js")
+    const workflowFile = path.join(rootDirectory, "src", "workflows", "wf.js")
+    fs.mkdirSync(path.dirname(helperFile), { recursive: true })
+    fs.mkdirSync(path.dirname(workflowFile), { recursive: true })
+
+    const flagFile = path.join(rootDirectory, "fixed.flag")
+    fs.writeFileSync(
+      helperFile,
+      `if (!require("fs").existsSync(${JSON.stringify(flagFile)})) { throw new SyntaxError("broken helper") }\nmodule.exports = { ok: true }\n`
+    )
+    fs.writeFileSync(
+      workflowFile,
+      `const h = require(${JSON.stringify(helperFile)}); module.exports = { h }`
+    )
+
+    const brokenSet = new Set<string>()
+    mockCacheManager.addBrokenModule.mockImplementation((p: string) =>
+      brokenSet.add(p)
+    )
+    mockCacheManager.removeBrokenModule.mockImplementation((p: string) =>
+      brokenSet.delete(p)
+    )
+    mockCacheManager.getBrokenModuleCount.mockImplementation(
+      () => brokenSet.size
+    )
+    mockCacheManager.getBrokenModules.mockImplementation(() =>
+      Array.from(brokenSet)
+    )
+    ;(mockCacheManager as any).clearSingleModule = jest.fn((p: string) => {
+      delete require.cache[p]
+    })
+
+    mockClearedFiles = [helperFile, workflowFile]
+
+    let isolatedReloadChangedFiles!: typeof reloadChangedFiles
+    jest.isolateModules(() => {
+      isolatedReloadChangedFiles = require("../index").reloadChangedFiles
+    })
+
+    try {
+      // 1. Broken helper fails to reload the workflow and marks the workflow broken
+      await expect(
+        isolatedReloadChangedFiles({
+          logSource: "[HMR]",
+          changes: [{ action: "change", file: helperFile }],
+          logger: logger as any,
+          rootDirectory,
+        })
+      ).rejects.toThrow()
+
+      expect(brokenSet.has(workflowFile)).toBe(true)
+
+      // 2. Fix the helper; helper is no longer in require.cache, so reloadImporters
+      //    returns early, and RecoveryService retries and recovers the workflow
+      fs.writeFileSync(flagFile, "ok")
+      delete require.cache[helperFile]
+      delete require.cache[workflowFile]
+      mockCacheManager.isCached.mockReturnValue(false)
+      mockClearedFiles = []
+
+      await isolatedReloadChangedFiles({
+        logSource: "[HMR]",
+        changes: [{ action: "change", file: helperFile }],
+        logger: logger as any,
+        rootDirectory,
+      })
+
+      expect(brokenSet.size).toBe(0)
+    } finally {
+      delete require.cache[helperFile]
+      delete require.cache[workflowFile]
+      mockCacheManager.addBrokenModule.mockReset()
+      mockCacheManager.removeBrokenModule.mockReset()
+      mockCacheManager.getBrokenModuleCount.mockReturnValue(0)
+      mockCacheManager.getBrokenModules.mockReturnValue([])
+      fs.rmSync(rootDirectory, { recursive: true, force: true })
+    }
+  })
+
+  it("should still reload later files in a batch when an earlier file has a recoverable error", async () => {
+    const rootDirectory = fs.mkdtempSync(path.join(os.tmpdir(), "hmr-batch-"))
+    const badSubscriber = path.join(
+      rootDirectory,
+      "src",
+      "subscribers",
+      "bad.js"
+    )
+    const goodRoute = path.join(
+      rootDirectory,
+      "src",
+      "api",
+      "store",
+      "good",
+      "route.ts"
+    )
+    fs.mkdirSync(path.dirname(badSubscriber), { recursive: true })
+    fs.writeFileSync(badSubscriber, "module.exports = (")
+
+    const reloadFiles = jest.fn(async () => {})
+    ;(mockApiLoader as any).reloadFiles = reloadFiles
+
+    let isolatedReloadChangedFiles!: typeof reloadChangedFiles
+    jest.isolateModules(() => {
+      isolatedReloadChangedFiles = require("../index").reloadChangedFiles
+    })
+
+    try {
+      await expect(
+        isolatedReloadChangedFiles({
+          logSource: "[HMR]",
+          changes: [
+            { action: "change", file: badSubscriber },
+            { action: "change", file: goodRoute },
+          ],
+          logger: logger as any,
+          rootDirectory,
+        })
+      ).rejects.toThrow()
+
+      // First file was marked broken, AND second file was still reloaded
+      expect(mockCacheManager.addBrokenModule).toHaveBeenCalledWith(
+        badSubscriber
+      )
+      expect(reloadFiles).toHaveBeenCalledTimes(1)
+      expect(reloadFiles).toHaveBeenCalledWith([
+        { action: "change", file: goodRoute },
+      ])
+    } finally {
+      delete (mockApiLoader as any).reloadFiles
+      delete require.cache[badSubscriber]
+      fs.rmSync(rootDirectory, { recursive: true, force: true })
+    }
+  })
 })

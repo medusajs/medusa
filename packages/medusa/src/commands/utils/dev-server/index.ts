@@ -108,6 +108,8 @@ export async function reloadChangedFiles({
 }: Pick<ReloadParams, "logSource" | "logger" | "rootDirectory"> & {
   changes: { action: FileChangeAction; file: string }[]
 }): Promise<void> {
+  let firstError: unknown
+
   try {
     for (const { action, file } of changes) {
       if (action === "unlink") {
@@ -123,22 +125,32 @@ export async function reloadChangedFiles({
           rootDirectory,
         })
       } catch (error) {
-        if (
-          !HMRReloadError.isHMRReloadError(error) &&
-          action !== "unlink" &&
-          getResourceType(file, rootDirectory)
-        ) {
+        if (HMRReloadError.isHMRReloadError(error)) {
+          throw error
+        }
+        if (action !== "unlink" && getResourceType(file, rootDirectory)) {
           sharedCacheManager?.addBrokenModule(file)
         }
-        throw error
+        firstError ??= error
       }
     }
 
-    await finishReload({ logSource, logger, rootDirectory })
+    try {
+      await finishReload({ logSource, logger, rootDirectory })
+    } catch (error) {
+      if (HMRReloadError.isHMRReloadError(error)) {
+        throw error
+      }
+      firstError ??= error
+    }
   } catch (error) {
     reloaders.routesReloader?.clearPending()
     reloaders.modulesReloader?.clearPending()
     throw error
+  }
+
+  if (firstError) {
+    throw firstError
   }
 }
 
@@ -298,15 +310,28 @@ async function reloadImporters({
     )
   }
 
+  let firstError: unknown
   for (const file of resourceFiles) {
-    await reloadResources({
-      logSource,
-      action: "change",
-      absoluteFilePath: file,
-      keepCache: true,
-      logger,
-      skipRecovery: true,
-      rootDirectory,
-    })
+    try {
+      await reloadResources({
+        logSource,
+        action: "change",
+        absoluteFilePath: file,
+        keepCache: true,
+        logger,
+        skipRecovery: true,
+        rootDirectory,
+      })
+    } catch (error) {
+      if (HMRReloadError.isHMRReloadError(error)) {
+        throw error
+      }
+      sharedCacheManager.addBrokenModule(file)
+      firstError ??= error
+    }
+  }
+
+  if (firstError) {
+    throw firstError
   }
 }
