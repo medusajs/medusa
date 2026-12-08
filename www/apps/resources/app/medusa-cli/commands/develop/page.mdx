@@ -106,3 +106,98 @@ npx medusa develop
     </Table.Row>
   </Table.Body>
 </Table>
+
+---
+
+## Backend Hot Module Replacement (Experimental)
+
+By default, the `develop` command restarts the Medusa application whenever a file changes. With the experimental backend Hot Module Replacement (HMR), the command instead reloads the changed resources in the running server, keeping database connections and container state across reloads.
+
+<Note title="Experimental Feature">
+
+Backend HMR is experimental and disabled by default. It may change in future releases.
+
+</Note>
+
+To enable backend HMR, enable the `backend_hmr` feature flag. For example, set the following environment variable:
+
+```bash
+MEDUSA_FF_BACKEND_HMR=true
+```
+
+Alternatively, set the feature flag in `medusa-config.ts`:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  featureFlags: {
+    backend_hmr: true,
+  },
+  // ...
+})
+```
+
+Learn more about feature flags in the [Feature Flags](!docs!/learn/debugging-and-testing/feature-flags) chapter.
+
+### Reloaded Resources
+
+When backend HMR is enabled, the `develop` command reloads the following resources without restarting the server:
+
+- API routes and middlewares
+- Subscribers
+- Workflows and steps
+- Scheduled jobs
+- Custom modules
+
+If you change `medusa-config.ts` or the `.env` file, or if a reload fails, the command restarts the server. The terminal logs the reason of the restart. For example:
+
+```bash
+[HMR] Restarting server: dev server exited during reload
+```
+
+When several files change at once, the command logs a single line that lists up to three of the changed files and the number of the remaining ones.
+
+### Check HMR Status
+
+<Note>
+
+The `GET /__hmr` route is available since [Medusa v2.23.3](https://github.com/medusajs/medusa/releases/tag/v2.23.3).
+
+</Note>
+
+When backend HMR is enabled, the Medusa application exposes a `GET /__hmr` route that returns the status of the latest reload. Development tools and AI agents can use it to check whether a reload finished, and whether it failed, without parsing the terminal logs.
+
+For example, with the application running on the default port:
+
+```bash
+curl http://localhost:9000/__hmr
+```
+
+The route returns a JSON object similar to the following:
+
+```json
+{
+  "status": "ready",
+  "generation": 3,
+  "lastReloadMs": 12.47,
+  "lastReloadAt": "2026-12-08T10:15:30.000Z",
+  "lastError": null,
+  "warnings": [
+    "src/lib/unused.ts is not imported by any loaded module — skipped"
+  ]
+}
+```
+
+The object has the following properties:
+
+- `status`: The HMR status. It's `ready` when no reload is in progress, `reloading` while the server reloads changed files, and `error` if the latest reload failed.
+- `generation`: The number of reloads that finished since the server started. Compare it before and after a file change to know when the reload of that change finished.
+- `lastReloadMs`: The duration of the latest reload in milliseconds, or `null` if no reload happened yet.
+- `lastReloadAt`: The date and time the latest reload finished as an ISO string, or `null` if no reload happened yet.
+- `lastError`: An object holding the `message` of the latest reload's error, or `null` if the latest reload succeeded. The next successful reload clears it.
+- `warnings`: Up to five warnings from the latest reload. For example, the reload logs a warning for a changed file that no loaded resource imports, since the server skips reloading it.
+
+<Note title="Tip">
+
+A failed reload restarts the server, which resets the status to `ready` and the `generation` to `0`.
+
+</Note>
