@@ -4,6 +4,7 @@ import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import jwt from "jsonwebtoken"
 import path from "path"
 import { generateTotpCode } from "../../../../../packages/modules/auth/src/utils/totp"
+import { enrollmentCode } from "../../../../helpers/totp"
 
 jest.setTimeout(100000)
 
@@ -48,7 +49,7 @@ const createUserWithMfa = async (
     authHeader
   )
 
-  const code = generateTotpCode({ secret: setup.data.secret })
+  const code = enrollmentCode(setup.data.secret)
   await api.post(
     `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
     { code },

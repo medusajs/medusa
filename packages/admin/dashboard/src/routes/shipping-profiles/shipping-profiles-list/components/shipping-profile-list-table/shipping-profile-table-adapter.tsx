@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { ShippingOptionsRowActions } from "./shipping-options-row-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 type ShippingProfile =
   HttpTypes.AdminShippingProfileResponse["shipping_profile"]
@@ -33,14 +34,7 @@ export function createShippingProfileTableAdapter({
         useShippingProfiles(
           { fields, ...params },
           {
-            placeholderData: (previousData, previousQuery: any) => {
-              const prevFields =
-                previousQuery?.[previousQuery?.length - 1]?.query?.fields
-              if (prevFields && prevFields !== fields) {
-                return undefined
-              }
-              return previousData
-            },
+            placeholderData: keepPreviousDataForFields(fields),
           }
         )
       return { data: shipping_profiles, count, isLoading, isError, error }

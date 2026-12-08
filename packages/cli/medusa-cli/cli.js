@@ -64,7 +64,27 @@ if (runsFromBundle) {
   require(require("path").resolve("medusa-bundle.js"))
 } else {
   try {
-    require("ts-node").register({ compiler: getTsNodeCompiler() })
+    const tsNode = require("ts-node")
+    if (process.env.MEDUSA_HMR_ENABLED === "true") {
+      // In HMR dev mode, skip full type-checking and prefer SWC (~0.1ms/file)
+      // when installed so every reload transpiles almost instantaneously.
+      let registeredWithSwc = false
+      try {
+        require.resolve("@swc/core", { paths: [process.cwd(), __dirname] })
+        tsNode.register({ transpileOnly: true, swc: true })
+        registeredWithSwc = true
+      } catch {
+        // @swc/core not installed or incompatible tsconfig; fall back to transpileOnly
+      }
+      if (!registeredWithSwc) {
+        tsNode.register({
+          compiler: getTsNodeCompiler(),
+          transpileOnly: true,
+        })
+      }
+    } else {
+      tsNode.register({ compiler: getTsNodeCompiler() })
+    }
     require("tsconfig-paths").register({})
   } catch (e) {
     const isProduction = process.env.NODE_ENV === "production"

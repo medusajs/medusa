@@ -62,7 +62,7 @@ The steps in this guide use the Next.js Starter Storefront as an example. If you
 
 Medusa Payments is powered by Stripe, so your storefront takes card details with [Stripe.js](https://docs.stripe.com/js) and the Stripe Payment Element. It differs from a Stripe integration in the following ways:
 
-- **Publishable key**: Your storefront initializes Stripe.js with the environment's Medusa Payments publishable key. Storefronts deployed on Cloud get it automatically after their next deployment in the `NEXT_PUBLIC_MEDUSA_PAYMENTS_PUBLISHABLE_KEY` and `VITE_MEDUSA_PAYMENTS_PUBLISHABLE_KEY` environment variables.
+- **Publishable key**: Your storefront initializes Stripe.js with the environment's Medusa Payments publishable key. Storefronts deployed on Cloud get it automatically after their next deployment in the `NEXT_PUBLIC_MEDUSA_PAYMENTS_PUBLISHABLE_KEY` and `VITE_MEDUSA_PAYMENTS_PUBLISHABLE_KEY` environment variables. Storefronts hosted elsewhere and storefronts running locally need it set in their `.env` file.
 - **Payment provider IDs**: Medusa Payments registers the `pp_medusa-payments_default` payment provider in every environment, which takes payments with the environment's test account in test mode and its main live account in live mode. If the environment uses more than one live account, Medusa Payments also registers a `pp_medusa-payments_<account ID>` provider for each of the other accounts. So, your storefront must match payment providers by the `pp_medusa-payments_` prefix rather than by a fixed ID.
 - **Payment methods**: Customers can pay with the payment methods turned on for the payment account, such as cards, Apple Pay, Google Pay, and iDEAL. Your storefront shows them with the Stripe Payment Element, without a fixed list of payment method types. Learn how to manage them in the [Manage Payment Methods](../accounts/page.mdx#manage-payment-methods) section of the Payment Accounts guide.
 - **Stripe account**: Medusa Payments creates each payment on a Stripe connected account. The payment session's `data.stripe_account` property holds that account's ID, and your storefront must pass it as the `stripeAccount` option when it initializes Stripe.js. Don't derive the account from the provider ID, since environments in test mode take payments with their test account.
@@ -77,9 +77,9 @@ Starters older than v2.22.3 only recognize the `pp_medusa-payments_default` prov
 
 ## Step 1: Set the Publishable Key for Local Development
 
-As mentioned earlier, Medusa sets your publishable key for Medusa Payments automatically in all your environments. You only need to set it locally for testing and development.
+As mentioned earlier, Medusa sets your publishable key for Medusa Payments automatically in storefronts deployed on Cloud. You only need to set it locally for testing and development, and in storefronts you host elsewhere, as explained in the [Storefronts Hosted Elsewhere](../environments/page.mdx#storefronts-hosted-elsewhere) section of the Set up Medusa Payments in Environments guide.
 
-To get the key, turn on local development for the environment you test with. Learn how in the [Local Development](../environments/page.mdx#turn-on-local-development) section of the Set up Medusa Payments in Environments guide. The key is in the **Storefront** tab of the section's code block:
+To get the key for local development, turn on local development for the environment you test with. Learn how in the [Local Development](../environments/page.mdx#turn-on-local-development) section of the Set up Medusa Payments in Environments guide. The key is in the **Storefront** tab of the section's code block:
 
 ```bash title=".env"
 NEXT_PUBLIC_MEDUSA_PAYMENTS_PUBLISHABLE_KEY=pk_test_...

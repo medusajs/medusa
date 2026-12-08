@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "{{title}} öğesini genişlet",
     "numberOfKeys_one": "{{count}} anahtar",
     "numberOfKeys_other": "{{count}} anahtar",
     "drawer": {
@@ -283,6 +284,7 @@
         "title": "Navigasyon",
         "description": "Gösterge paneli için navigasyon menüsü."
       },
+      "toggleSidebar": "Kenar çubuğunu aç/kapat",
       "common": {
         "extensions": "Eklentiler"
       },
@@ -4016,7 +4018,8 @@
     },
     "noPermissions": {
       "title": "Henüz izin yok",
-      "description": "Henüz herhangi bir izniniz atanmamış. İhtiyacınız olan alanlara erişim talep etmek için yöneticinize başvurun."
+      "description": "Henüz herhangi bir izniniz atanmamış. İhtiyacınız olan alanlara erişim talep etmek için yöneticinize başvurun.",
+      "noRoleDescription": "Henüz bir rol atanmamış. Bir rol atanması için yöneticinizle iletişime geçin."
     },
     "requiredPermissions": {
       "title": "Gerekli izinler",
