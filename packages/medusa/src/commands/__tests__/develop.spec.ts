@@ -257,5 +257,50 @@ describe("develop command", () => {
       child.emit("message", { type: "hmr-result", success: true })
       await flushPromises()
     })
+
+    it("should keep the server alive when reload fails with restart: false", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "src/api/broken/route.ts")
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(1)
+
+      child.emit("message", {
+        type: "hmr-result",
+        success: false,
+        restart: false,
+      })
+      await flushPromises()
+
+      expect(child.kill).not.toHaveBeenCalled()
+      expect(mockFork).toHaveBeenCalledTimes(1)
+
+      // Next save goes to the same running child
+      mockWatcher.emit("change", "src/api/broken/route.ts")
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(2)
+
+      child.emit("message", { type: "hmr-result", success: true })
+      await flushPromises()
+    })
+
+    it("should restart the server when reload fails with restart: true", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "medusa-config.ts")
+      await flushPromises()
+
+      child.emit("message", {
+        type: "hmr-result",
+        success: false,
+        restart: true,
+      })
+      await flushPromises()
+
+      expect(child.kill).toHaveBeenCalledWith("SIGINT")
+      expect(mockFork).toHaveBeenCalledTimes(2)
+    })
   })
 })

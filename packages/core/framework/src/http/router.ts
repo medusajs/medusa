@@ -948,6 +948,7 @@ export class ApiLoader {
     }
 
     let needsRouterRebuild = false
+    let firstError: unknown
     const routesLoader = new RoutesLoader()
 
     for (const { action, file } of changes) {
@@ -960,11 +961,15 @@ export class ApiLoader {
         file === join(sourceDir, "middlewares.ts") ||
         file === join(sourceDir, "middlewares.js")
       ) {
-        this.#dirMiddlewareCache.set(
-          sourceDir,
-          await this.#scanMiddlewareDir(sourceDir)
-        )
-        needsRouterRebuild = true
+        try {
+          this.#dirMiddlewareCache.set(
+            sourceDir,
+            await this.#scanMiddlewareDir(sourceDir)
+          )
+          needsRouterRebuild = true
+        } catch (error) {
+          firstError ??= error
+        }
         continue
       }
 
@@ -985,7 +990,24 @@ export class ApiLoader {
         continue
       }
 
-      const newDescriptors = await routesLoader.loadRouteFile(file, sourceDir)
+      let newDescriptors: RouteDescriptor[]
+      try {
+        newDescriptors = await routesLoader.loadRouteFile(file, sourceDir)
+      } catch (error) {
+        // Keep the server alive, but replace any active handlers for this route
+        // so hitting it surfaces the reload error instead of silently serving stale code.
+        const existingSlots = this.#liveRouteSlots.get(file)
+        if (existingSlots) {
+          const brokenHandler: RouteHandler = () => {
+            throw error
+          }
+          for (const slot of existingSlots.values()) {
+            slot.fn = brokenHandler
+          }
+        }
+        firstError ??= error
+        continue
+      }
       const existingSlots =
         action === "change" ? this.#liveRouteSlots.get(file) : undefined
 
@@ -1021,6 +1043,10 @@ export class ApiLoader {
       this.#router.stack.splice(0)
       this.#liveRouteSlots.clear()
       this.#registerFromResources(this.#assembleCachedResources())
+    }
+
+    if (firstError) {
+      throw firstError
     }
   }
 
