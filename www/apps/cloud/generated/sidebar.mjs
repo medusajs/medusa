@@ -994,6 +994,48 @@ export const generatedSidebars = [
           {
             "loaded": true,
             "type": "link",
+            "title": "domains",
+            "path": "/cli/commands/domains",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "security",
+            "path": "/cli/commands/security",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "payments",
+            "path": "/cli/commands/payments",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "audit-logs",
+            "path": "/cli/commands/audit-logs",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "usage",
+            "path": "/cli/commands/usage",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "billing",
+            "path": "/cli/commands/billing",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
             "title": "version",
             "path": "/cli/commands/version",
             "children": []

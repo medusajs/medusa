@@ -162,7 +162,9 @@ Anyone with the key can take test payments with the environment's test account. 
 
 ### Local Development Limitations
 
-Stripe doesn't send payment events, such as payment updates and disputes, to local applications. So, your local Medusa application doesn't receive updates that Stripe sends after the checkout.
+Stripe doesn't send payment events, such as payment updates and disputes, to local applications. So, by default, your local Medusa application doesn't receive updates that Stripe sends after the checkout.
+
+To receive these events locally, run the [`mcloud payments listen`](../../cli/commands/payments/page.mdx) command. It forwards the webhook events of test payments to your local Medusa application while it runs.
 
 ### Regenerate the Local Development Key
 

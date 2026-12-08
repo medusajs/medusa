@@ -1,0 +1,195 @@
+import { Table, Note } from "docs-ui"
+
+export const metadata = {
+  title: `payments Command - Medusa Cloud CLI Reference`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how to forward [Medusa Payments](../../../payments/page.mdx) webhook events to a Medusa application that you run locally using the CLI.
+
+## payments listen
+
+Forward Medusa Payments webhook events for test payments to a local Medusa application. This lets your local application receive payment updates, such as payment status changes and disputes, while you test your checkout.
+
+```bash
+mcloud payments listen
+```
+
+The command keeps running and forwards events as they arrive. It stops automatically after 30 minutes without events.
+
+<Note title="Prerequisites">
+
+Turn on [local development](../../../payments/environments/page.mdx#use-medusa-payments-in-local-development) for the environment, and add its environment variables to your Medusa application's `.env` file.
+
+</Note>
+
+`mcloud payments listen` doesn't require you to log in with [`mcloud login`](../login/page.mdx). Instead, it reads the following credentials from your Medusa application's `.env` file:
+
+- `MEDUSA_CLOUD_PAYMENTS_ENDPOINT`
+- `MEDUSA_CLOUD_API_KEY`
+- `MEDUSA_CLOUD_WEBHOOK_SECRET`
+- `MEDUSA_CLOUD_ENVIRONMENT_HANDLE`
+
+Run the command from your Medusa application's directory, or point it to the `.env` file with `--env-file`. If your Medusa application doesn't run on `http://localhost:9000`, pass its URL with `--forward-to`:
+
+```bash
+mcloud payments listen \
+  --env-file ./apps/backend/.env \
+  --forward-to http://localhost:9001
+```
+
+### Options
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Option
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Required
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Default
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `--forward-to <url>`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The URL of the local Medusa application to forward events to.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `http://localhost:9000`
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--env-file <path>`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The path to the `.env` file that holds the local development keys.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `./.env`
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--endpoint <url>`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Overrides `MEDUSA_CLOUD_PAYMENTS_ENDPOINT` from the `.env` file.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      \-
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--api-key <key>`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Overrides `MEDUSA_CLOUD_API_KEY` from the `.env` file.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      \-
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--webhook-secret <secret>`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Overrides `MEDUSA_CLOUD_WEBHOOK_SECRET` from the `.env` file.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      \-
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--environment-handle <handle>`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Overrides `MEDUSA_CLOUD_ENVIRONMENT_HANDLE` from the `.env` file.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      \-
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
