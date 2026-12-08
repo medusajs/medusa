@@ -455,6 +455,81 @@ An index drifts from the database for one of the following reasons:
   </Table.Body>
 </Table>
 
+### Check When an Index Last Synced
+
+The `listIndexes` method of the Search Module's service returns every registered index with its status, its fields, and when it was last synced. Use it to decide whether an index needs a reindex.
+
+For example:
+
+```ts title="src/workflows/steps/list-search-indexes.ts"
+import { Modules } from "@medusajs/framework/utils"
+import {
+  createStep,
+  StepResponse,
+} from "@medusajs/framework/workflows-sdk"
+
+export const listSearchIndexesStep = createStep(
+  "list-search-indexes",
+  async (_, { container }) => {
+    const searchModuleService = container.resolve(
+      Modules.SEARCH
+    )
+
+    const indexes = await searchModuleService.listIndexes()
+
+    return new StepResponse(indexes)
+  }
+)
+```
+
+`listIndexes` returns an array of objects, each having the following properties:
+
+<TypeList
+  types={[
+    {
+      name: "name",
+      type: "`string`",
+      optional: false,
+      description: "The index's unique name, as used in `query.search({ entity })`."
+    },
+    {
+      name: "entity",
+      type: "`string`",
+      optional: false,
+      description: "The `query.graph` entry point that Query uses to retrieve fields that aren't in the index."
+    },
+    {
+      name: "provider",
+      type: "`string`",
+      optional: false,
+      description: "The identifier of the provider that stores the index."
+    },
+    {
+      name: "status",
+      type: "`\"pending\"` \\| `\"building\"` \\| `\"ready\"` \\| `\"error\"`",
+      optional: false,
+      description: "The index's status. `pending` means the index isn't filled yet, `building` means a seed or reindex is running, `ready` means the index serves documents, and `error` means the last seed or reindex failed."
+    },
+    {
+      name: "fields",
+      type: "`object[]`",
+      optional: false,
+      description: "The leaf fields stored in the index. Each object has the field's dotted `name`, such as `variants.sku`, its `type`, and the `searchable`, `filterable`, `sortable`, and `facetable` flags."
+    },
+    {
+      name: "last_synced_at",
+      type: "`Date` \\| `null`",
+      optional: false,
+      description: "When the last seed or reindex of the index's active version finished, or `null` if none has finished yet. Available since [Medusa v2.23.3](https://github.com/medusajs/medusa/releases/tag/v2.23.3)."
+    }
+  ]}
+  sectionTitle="Check When an Index Last Synced"
+/>
+
+The `last_synced_at` property only reflects full and partial seed runs. Document writes that the module makes when it consumes events don't change it, so an index can have changes newer than `last_synced_at`.
+
+The `GET /admin/search-indexes` API route returns the same details in its `search_indexes` array, and the Medusa Admin dashboard shows them in the [Search settings](!user-guide!/settings/search).
+
 ### Recover with a Reindex
 
 A reindex is the repair path for a diverged index, since it rebuilds documents from the definition's `seed` function rather than from an event. Refer to [Seeding on Demand](#seeding-on-demand) for how to call it.
