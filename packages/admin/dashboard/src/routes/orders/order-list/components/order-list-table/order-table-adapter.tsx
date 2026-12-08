@@ -5,6 +5,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { useOrders } from "../../../../../hooks/api/orders"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 /**
  * Create the order table adapter with all order-specific logic
@@ -58,18 +59,7 @@ export function createOrderTableAdapter(): TableAdapter<HttpTypes.AdminOrder> {
           ...params,
         },
         {
-          placeholderData: (previousData, previousQuery) => {
-            // Only keep placeholder data if the fields haven't changed
-            const prevFields =
-              // @ts-ignore not sure what the expected type here is
-              previousQuery?.[previousQuery?.length - 1]?.query?.fields
-            if (prevFields && prevFields !== fields) {
-              // Fields changed, don't use placeholder data
-              return undefined
-            }
-            // Fields are the same, keep previous data for smooth transitions
-            return previousData
-          },
+          placeholderData: keepPreviousDataForFields(fields),
         }
       )
 

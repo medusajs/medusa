@@ -3572,6 +3572,30 @@ describe("defineConfig", function () {
     )
   })
 
+  it("should only pass the endpoint's own credentials to Medusa Cloud search", function () {
+    const originalEnv = { ...process.env }
+
+    process.env.MEDUSA_CLOUD_ENVIRONMENT_HANDLE = "test-environment"
+    process.env.MEDUSA_CLOUD_API_KEY = "sk_local_payments"
+    process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT =
+      "https://test-environment:sk_search_key@search.medusa.cloud"
+
+    const config = defineConfig()
+
+    process.env = { ...originalEnv }
+
+    expect(config.modules!["search"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({
+          cloud: {
+            endpoint:
+              "https://test-environment:sk_search_key@search.medusa.cloud",
+          },
+        }),
+      })
+    )
+  })
+
   it("should turn off seeding on start when MEDUSA_CLOUD_SEARCH_SEED_ON_START is false", function () {
     const originalEnv = { ...process.env }
 

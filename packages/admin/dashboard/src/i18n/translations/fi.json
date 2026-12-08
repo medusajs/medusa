@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Laajenna {{title}}",
     "numberOfKeys_one": "{{count}} avain",
     "numberOfKeys_other": "{{count}} avainta",
     "drawer": {
@@ -268,6 +269,7 @@
         "title": "Navigointi",
         "description": "Hallintapaneelin navigointivalikko."
       },
+      "toggleSidebar": "Vaihda sivupalkin tila",
       "common": {
         "extensions": "Laajennukset"
       },
@@ -3996,7 +3998,8 @@
     },
     "noPermissions": {
       "title": "Ei lupia vielä",
-      "description": "Sinulle ei ole vielä määritetty lupia. Ota yhteyttä järjestelmänvalvojaan pyytääksesi pääsyä tarvitsemiisi alueisiin."
+      "description": "Sinulle ei ole vielä määritetty lupia. Ota yhteyttä järjestelmänvalvojaan pyytääksesi pääsyä tarvitsemiisi alueisiin.",
+      "noRoleDescription": "Sinulle ei ole vielä määritetty roolia. Pyydä ylläpitäjää määrittämään rooli sinulle."
     },
     "requiredPermissions": {
       "title": "Vaaditut luvat",

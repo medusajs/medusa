@@ -76,6 +76,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Išskleisti {{title}}",
     "numberOfKeys_one": "{{count}} įrašas",
     "numberOfKeys_few": "{{count}} raktai",
     "numberOfKeys_many": "{{count}} raktų",
@@ -293,6 +294,7 @@
         "title": "Navigacija",
         "description": "Darbastalio meniu."
       },
+      "toggleSidebar": "Perjungti šoninę juostą",
       "common": {
         "extensions": "Plėtiniai"
       },
@@ -4127,7 +4129,8 @@
     },
     "noPermissions": {
       "title": "Nėra leidimų",
-      "description": "Jums dar nėra priskirta jokių leidimų. Susisiekite su administratoriumi, kad gautumėte prieigą prie jums reikalingų sričių."
+      "description": "Jums dar nėra priskirta jokių leidimų. Susisiekite su administratoriumi, kad gautumėte prieigą prie jums reikalingų sričių.",
+      "noRoleDescription": "Jums dar nėra priskirta rolė. Paprašykite administratoriaus priskirti jums rolę."
     },
     "requiredPermissions": {
       "title": "Reikalingi leidimai",

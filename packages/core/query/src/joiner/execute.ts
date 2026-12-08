@@ -537,7 +537,9 @@ function applyShortcuts(params: {
 
   const getChildren = (item: any, prop: string) => {
     if (Array.isArray(item)) {
-      return item.flatMap((currentItem) => currentItem[prop])
+      return item
+        .flatMap((currentItem) => currentItem[prop])
+        .filter((child) => child != null)
     }
     return item[prop]
   }
