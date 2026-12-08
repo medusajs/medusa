@@ -27,6 +27,8 @@ describe("defineConfig", function () {
     "MEDUSA_CLOUD_OAUTH_JWKS_ENDPOINT",
     "MEDUSA_CLOUD_OAUTH_AUDIENCE",
     "MEDUSA_CLOUD_OAUTH_CLIENT_SECRET",
+    "MEDUSA_OIDC_TOKEN",
+    "MEDUSA_OIDC_TOKEN_FILE",
   ]
   const savedCloudEnv: Record<string, string | undefined> = {}
 
@@ -3616,6 +3618,66 @@ describe("defineConfig", function () {
     )
   })
 
+  it("should use Medusa Cloud's search and payments hostnames with a Medusa OIDC token", function () {
+    process.env.MEDUSA_OIDC_TOKEN = "medusa-oidc-token"
+
+    const config = defineConfig()
+
+    expect(config.projectConfig.cloud).toEqual(
+      expect.objectContaining({
+        searchEndpoint: "https://search.medusajs.cloud",
+        paymentsEndpoint: "https://pay.medusajs.cloud",
+        paymentAccounts: ["default"],
+      })
+    )
+    expect(config.modules!["search"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({
+          default_provider: "search-medusa",
+        }),
+      })
+    )
+    expect(config.modules!["payment"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({
+          cloud: expect.objectContaining({
+            endpoint: "https://pay.medusajs.cloud",
+            payment_accounts: ["default"],
+          }),
+        }),
+      })
+    )
+  })
+
+  it("should prefer the endpoint and payment account variables over the OIDC defaults", function () {
+    const originalEnv = { ...process.env }
+
+    process.env.MEDUSA_OIDC_TOKEN_FILE = "/var/run/medusa/token"
+    process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT = "https://search.staging.test"
+    process.env.MEDUSA_CLOUD_PAYMENTS_ENDPOINT = "https://pay.staging.test"
+    process.env.MEDUSA_CLOUD_PAYMENT_ACCOUNTS = "eu"
+
+    const config = defineConfig()
+
+    process.env = { ...originalEnv }
+
+    expect(config.projectConfig.cloud).toEqual(
+      expect.objectContaining({
+        searchEndpoint: "https://search.staging.test",
+        paymentsEndpoint: "https://pay.staging.test",
+        paymentAccounts: ["eu"],
+      })
+    )
+  })
+
+  it("should not default to Medusa Cloud's hostnames without a Medusa OIDC token", function () {
+    const config = defineConfig()
+
+    expect(config.projectConfig.cloud?.searchEndpoint).toBeUndefined()
+    expect(config.projectConfig.cloud?.paymentsEndpoint).toBeUndefined()
+    expect(config.projectConfig.cloud?.paymentAccounts).toBeUndefined()
+  })
+
   describe("licensed module defaults", function () {
     const { publicKey, privateKey } = generateKeyPairSync("ed25519")
     const AUDIT_ENV_VARS = [
@@ -3725,10 +3787,20 @@ describe("defineConfig", function () {
       expect(defineConfig().modules![Modules.AUDIT]).toBeUndefined()
     })
 
-    it("should not add the audit module in cloud without the API key", function () {
+    it("should add the audit module in cloud without the API key, for a Medusa OIDC token", function () {
       setCloud()
       setLicense(["audit"])
       delete process.env.MEDUSA_CLOUD_API_KEY
+
+      expect(defineConfig().modules![Modules.AUDIT]).toEqual(
+        expect.objectContaining({ resolve: "@medusajs/medusa/audit" })
+      )
+    })
+
+    it("should not add the audit module in cloud with the API key but no environment handle", function () {
+      setCloud()
+      setLicense(["audit"])
+      delete process.env.MEDUSA_CLOUD_ENVIRONMENT_HANDLE
 
       expect(defineConfig().modules![Modules.AUDIT]).toBeUndefined()
     })

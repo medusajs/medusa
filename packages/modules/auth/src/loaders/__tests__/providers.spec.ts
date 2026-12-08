@@ -3,6 +3,7 @@ import { createMedusaContainer } from "@medusajs/utils"
 import loadProviders from "../providers"
 import AuthMfaProviderService from "../../services/mfa-provider"
 import AuthVerificationProviderService from "../../services/verification-provider"
+import { AuthProviderRegistrationPrefix } from "@types"
 
 class MfaProviderWithoutIdentifier {
   readonly method = "missing_identifier"
@@ -71,6 +72,34 @@ describe("providers loader - MFA", () => {
       expect.stringContaining("AwilixResolutionError"),
       expect.any(Error)
     )
+  })
+})
+
+describe("providers loader - Medusa Cloud", () => {
+  const cloud = {
+    oauth_authorize_endpoint: "https://cloud.test/oauth/authorize",
+    oauth_token_endpoint: "https://cloud.test/oauth/token",
+    oauth_jwks_uri: "https://cloud.test/.well-known/jwks.json",
+    oauth_audience: "env-handle",
+    environment_handle: "env-handle",
+    callback_url: "https://backend.test/app/login?auth_provider=cloud",
+  }
+
+  const registersCloud = async (options: Record<string, unknown>) => {
+    const container = createMedusaContainer()
+    container.register({ logger: asValue({ error: jest.fn() }) })
+    await loadProviders({ container, options: { cloud: options } } as any)
+    return container.hasRegistration(AuthProviderRegistrationPrefix + "cloud")
+  }
+
+  it("registers the Cloud login with an API key, or without one for a Medusa OIDC token", async () => {
+    expect(await registersCloud({ ...cloud, api_key: "key" })).toBe(true)
+    expect(await registersCloud(cloud)).toBe(true)
+  })
+
+  it("leaves the Cloud login out without its endpoints", async () => {
+    const { oauth_token_endpoint, ...withoutTokenEndpoint } = cloud
+    expect(await registersCloud(withoutTokenEndpoint)).toBe(false)
   })
 })
 
