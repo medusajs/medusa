@@ -330,6 +330,9 @@ export function setFindMethods<T>(klass: Constructor<T>, entity: any) {
     config.where ??= {}
 
     if (strategy === LoadStrategy.SELECT_IN) {
+      if (!config.options.fields?.length) {
+        config.options.fields = ["*"]
+      }
       ensureOrderItemFieldsSelection(config, isRelatedEntity)
       ensureOrderShippingMethodFieldsSelection(config, isRelatedEntity)
       MikroOrmBaseRepository.compensateRelationFieldsSelectionFromLoadStrategy({
@@ -479,6 +482,9 @@ export function setFindMethods<T>(klass: Constructor<T>, entity: any) {
     }
 
     if (strategy === LoadStrategy.SELECT_IN) {
+      if (!config.options.fields?.length) {
+        config.options.fields = ["*"]
+      }
       ensureOrderItemFieldsSelection(config, isRelatedEntity)
       ensureOrderShippingMethodFieldsSelection(config, isRelatedEntity)
       MikroOrmBaseRepository.compensateRelationFieldsSelectionFromLoadStrategy({
