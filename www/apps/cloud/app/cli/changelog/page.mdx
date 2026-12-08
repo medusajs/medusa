@@ -6,6 +6,45 @@ export const metadata = {
 
 In this guide, you'll find the notable changes to the Cloud CLI (`mcloud`) for each release, with the newest version listed first.
 
+## 0.1.18 (December 8, 2026)
+
+### Audit Logs
+
+- `mcloud audit-logs list` — new command to list actions taken in the organization through the Cloud API or dashboard, newest first. Supports filtering by actor, action, resource type, resource ID, outcome, search query, and time range (`--from` / `--to`). Supports `--json`.
+- `mcloud audit-logs get <audit-log-id>` — new command to show a single audit log entry with full request details (method, path, status code, IP address, user agent). Supports `--json`.
+
+### Billing & Usage
+
+- `mcloud billing` — new command to show the organization's next invoice broken down into line items and a total. Supports `--json`.
+- `mcloud usage` — new command to show resource usage and charges per billing cycle. Filter by project with `--project`, or by time range with `--from` / `--to`. Supports `--json`.
+
+### Custom Domains
+
+- `mcloud domains list` — new command to list the organization's custom domains and DNS verification status. Filter by type (`backend`, `storefront`, or `email`) with `--type`. Supports `--json`.
+- `mcloud domains get <domain>` — new command to show DNS check details for a custom domain, including expected and found DNS records. Accepts a domain name or domain ID. Supports `--json`.
+
+### Environments
+
+- `mcloud environments metrics` — new command to show CPU usage, memory usage, or restart count for an environment over a time window. Required `--metric` flag (`cpu`, `memory`, or `restarts`). Optional `--from` / `--to` time range. Supports `--json`.
+
+### Security
+
+- `mcloud security analytics` — new command to show how many requests were blocked by a security feature over time, broken down by feature. Supports filtering by environment and target (`backend` or `storefront`). Supports `--json`.
+- `mcloud security events` — new command to list requests that a security feature acted on. Look up a specific request with `--ray-id`, or browse recent events with optional time range and target filters. Supports `--json`.
+
+### Payments
+
+- `mcloud payments listen` — new command to forward Medusa Payments webhook events for test payments to a local Medusa application. Reads credentials from a local `.env` file (configurable with `--env-file`). Does not require `mcloud login`. Stops automatically after 30 minutes of inactivity.
+
+### Local Development (Link / Unlink)
+
+- `mcloud link` — new command to link the current directory to a Medusa Cloud project, saved in `.medusa/project.json`. Interactively picks a project if `--project` is not passed.
+- `mcloud unlink` — new command to remove the project link and delete the associated local agent environment (including its database and search). Prompts for confirmation unless `--yes` / `-y` is passed.
+- `mcloud agent-env create` — new command to create a personal cloud environment for running the linked project locally, with its own database and search copy.
+- `mcloud agent-env token` — new command to fetch a Medusa OIDC token for the local agent environment and save it to `.env` as `MEDUSA_OIDC_TOKEN`. Pass `--json` to print the token instead of writing the file.
+
+---
+
 ## 0.1.12 (July 28, 2026)
 
 ### Deployments
