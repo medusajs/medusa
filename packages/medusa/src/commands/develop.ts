@@ -107,7 +107,6 @@ export default async function ({ types, directory, lint, fix }) {
       return `${actionVerb} ${toRelative(file)}`
     }
 
-<<<<<<< HEAD
     const maxListed = 3
     const listed = changes
       .slice(0, maxListed)
