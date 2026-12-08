@@ -6,6 +6,25 @@ export const metadata = {
 
 In this guide, you'll find the notable changes to the Cloud CLI (`mcloud`) for each release, with the newest version listed first.
 
+## 0.1.19 (December 8, 2026)
+
+### Link / Unlink
+
+- `mcloud link` now operates from the git repository root instead of the current directory, and saves the link file there
+- `mcloud link` now verifies that one of the repository's git remotes matches the project's configured repository before linking
+- `mcloud link` has a new optional `--force` flag to skip the remote-matching check
+- `mcloud link` now automatically adds `.medusa` to `.gitignore` if it isn't already ignored, and prints a note when it does
+- `mcloud unlink` now operates from the git repository root
+
+### Agent Environments
+
+- `mcloud agent-env create` now operates from the git repository root
+- `mcloud agent-env token` now places the token in the `.env` at the project's configured root path within the repository, rather than `.env` in the current directory
+- `mcloud agent-env token` now automatically adds the relevant `.env` file to `.gitignore` if it isn't already ignored, replacing the previous hard error when `.env` was committable
+- `mcloud agent-env token` now validates that the project's configured root path exists and is within the repository checkout
+
+---
+
 ## 0.1.12 (July 28, 2026)
 
 ### Deployments

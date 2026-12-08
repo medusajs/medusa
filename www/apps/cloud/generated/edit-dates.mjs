@@ -54,7 +54,7 @@ export const generatedEditDates = {
   "app/deployments/fix-with-ai/page.mdx": "2026-11-24T07:54:16.923Z",
   "app/first-project/page.mdx": "2026-11-24T07:54:59.923Z",
   "app/cli/commands/local/page.mdx": "2026-11-24T07:52:25.662Z",
-  "app/cli/changelog/page.mdx": "2026-07-28T10:28:43.318Z",
+  "app/cli/changelog/page.mdx": "2026-12-08T11:32:48.489Z",
   "app/webhooks/endpoints/page.mdx": "2026-11-24T07:53:15.476Z",
   "app/webhooks/events/page.mdx": "2026-11-24T07:53:15.477Z",
   "app/webhooks/changelog/page.mdx": "2026-10-23T16:10:25.872Z",
