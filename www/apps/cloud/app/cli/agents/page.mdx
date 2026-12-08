@@ -487,7 +487,7 @@ mcloud deployments list --environment env_123 --limit 5 --json \
 
 <RolesBadge roles={["developer"]} />
 
-Environment variables are scoped to a single environment. AI agents should pass `--reveal` to print plaintext secret values only when the user has explicitly asked to see them.
+Environment variables are scoped to a single environment. The CLI can't read secret values, so it always masks them. If a task needs a secret value, ask the user to provide it.
 
 ```bash
 # List all variables (secrets masked)
@@ -498,23 +498,12 @@ mcloud variables get DATABASE_URL --json
 
 # Get a single variable by ID (works without project/environment context)
 mcloud variables get var_01XYZ --json
-
-# Reveal a secret value when explicitly requested
-mcloud variables get STRIPE_SECRET_KEY --reveal --json | jq -r '.value'
 ```
 
-<Note type="warning">
-
-Avoid passing `--reveal` unless the user explicitly asked to see the secret value. The plaintext value is captured by terminal scrollback, log aggregators, and process listings.
-
-</Note>
-
-To replicate a Cloud environment's variables locally, export them to a `.env` file:
+To replicate a Cloud environment's variables locally, export them to a `.env` file, then ask the user to fill in the masked secret values:
 
 ```bash
-mcloud variables list --reveal --json \
-  | jq -r '.[] | "\(.key)=\(.value)"' \
-  > .env
+mcloud variables list --dotenv > .env
 ```
 
 ---
