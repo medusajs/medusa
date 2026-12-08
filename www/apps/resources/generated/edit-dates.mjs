@@ -162,7 +162,7 @@ export const generatedEditDates = {
   "app/infrastructure-modules/workflow-engine/in-memory/page.mdx": "2024-11-19T16:37:47.262Z",
   "app/infrastructure-modules/cache/in-memory/page.mdx": "2026-09-11T07:40:12.302Z",
   "app/infrastructure-modules/notification/local/page.mdx": "2026-11-20T07:57:15.207Z",
-  "app/infrastructure-modules/file/local/page.mdx": "2026-09-11T07:40:12.303Z",
+  "app/infrastructure-modules/file/local/page.mdx": "2026-12-08T20:39:25.253Z",
   "app/infrastructure-modules/notification/send-notification/page.mdx": "2025-05-20T07:51:40.714Z",
   "app/infrastructure-modules/file/page.mdx": "2025-04-17T08:29:00.672Z",
   "app/infrastructure-modules/event/page.mdx": "2025-12-04T13:39:18.058Z",
