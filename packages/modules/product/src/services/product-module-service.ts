@@ -3919,14 +3919,48 @@ export default class ProductModuleService
   ): Promise<{ id: string } | { id: string }[]> {
     // TODO: consider validation that image and variant are on the same product
 
-    const productVariantProductImage =
-      await this.productVariantProductImageService_.create(data, sharedContext)
+    // De-duplicate the input itself so the same pair is not created twice.
+    const pairs = Array.isArray(data) ? data : [data]
+    const wanted = new Map<string, { variant_id: string; image_id: string }>()
+    for (const { variant_id, image_id } of pairs) {
+      wanted.set(`${variant_id}:${image_id}`, { variant_id, image_id })
+    }
 
-    return (
-      productVariantProductImage as unknown as InferEntityType<
-        typeof ProductVariantProductImage
-      >[]
-    ).map((vi) => ({ id: vi.id }))
+    if (!wanted.size) {
+      return []
+    }
+
+    // Skip pairs that already have a link row, so repeated adds are a no-op
+    // instead of piling up duplicate rows for the same pair.
+    const existing = await this.productVariantProductImageService_.list(
+      { $or: Array.from(wanted.values()) },
+      {},
+      sharedContext
+    )
+
+    const result: { id: string }[] = []
+    for (const row of existing) {
+      if (wanted.delete(`${row.variant_id}:${row.image_id}`)) {
+        result.push({ id: row.id })
+      }
+    }
+
+    if (wanted.size) {
+      const created = await this.productVariantProductImageService_.create(
+        Array.from(wanted.values()),
+        sharedContext
+      )
+
+      result.push(
+        ...(
+          created as unknown as InferEntityType<
+            typeof ProductVariantProductImage
+          >[]
+        ).map((vi) => ({ id: vi.id }))
+      )
+    }
+
+    return result
   }
 
   @InjectManager()
