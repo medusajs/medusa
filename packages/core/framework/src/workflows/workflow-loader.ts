@@ -1,6 +1,11 @@
 import { IWorkflowEngineService, MedusaContainer } from "@medusajs/types"
-import { getBuildManifest, isFileSkipped, Modules } from "@medusajs/utils"
-import { isWorkflow } from "@medusajs/workflows-sdk"
+import {
+  getBuildManifest,
+  isFileSkipped,
+  Modules,
+  unregisterDefinedWorkflow,
+} from "@medusajs/utils"
+import { isWorkflow, MedusaWorkflow } from "@medusajs/workflows-sdk"
 import { logger } from "../logger"
 import { ResourceLoader } from "../utils/resource-loader"
 
@@ -25,10 +30,15 @@ export async function registerWorkflows(
     Modules.WORKFLOW_ENGINE,
     { allowUnregistered: true }
   )
-  if (!workflowEngine?.registerWorkflows) {
+  if (!workflowEngine) {
     logger.warn(
       `The workflow engine module is not registered; ${workflows.length} workflows were not registered.`
     )
+    return
+  }
+  // The legacy workflow engine modules run every workflow defined in the
+  // process; only the workflows module registers them.
+  if (!workflowEngine.registerWorkflows) {
     return
   }
   await workflowEngine.registerWorkflows(workflows)
@@ -58,8 +68,14 @@ export class WorkflowLoader extends ResourceLoader {
     fileExports: Record<string, unknown>
   ) {
     // A skipped file (for example behind a disabled feature flag) is imported
-    // but its workflows are not registered.
+    // but its workflows are not registered, and the workflows module cannot
+    // find them by id.
     if (isFileSkipped(fileExports)) {
+      for (const workflow of collectWorkflows(fileExports)) {
+        const workflowId = (workflow as any).getName()
+        MedusaWorkflow.unregisterWorkflow(workflowId)
+        unregisterDefinedWorkflow(workflowId)
+      }
       return
     }
 

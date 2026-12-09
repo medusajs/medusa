@@ -4,9 +4,10 @@
  * and worker mode), with the fixture workflows registered. The controller
  * drives it over IPC.
  *
- * Environment: NODE_NAME, MODE (shared | server | worker), DATABASE_URL (through
- * the fault proxy), JOURNAL_URL (direct), REDIS_URL (through the node's proxy,
- * empty for no notifier), FIXTURES, TIMINGS (JSON).
+ * Environment: MEDUSA_FF_WORKFLOW_ENGINE_V2 (always on), NODE_NAME, MODE
+ * (shared | server | worker), DATABASE_URL (through the fault proxy),
+ * JOURNAL_URL (direct), REDIS_URL (through the node's proxy, empty for no
+ * notifier), FIXTURES, TIMINGS (JSON).
  */
 import { MedusaApp, MedusaModule } from "@medusajs/framework/modules-sdk"
 import {

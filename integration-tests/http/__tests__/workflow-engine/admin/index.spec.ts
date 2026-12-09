@@ -54,7 +54,7 @@ medusaIntegrationTestRunner({
         )
         await container
           .resolve(Modules.WORKFLOW_ENGINE)
-          .registerWorkflows([workflow1])
+          .registerWorkflows?.([workflow1])
 
         const engine = container.resolve(Modules.WORKFLOW_ENGINE)
 
@@ -125,7 +125,7 @@ medusaIntegrationTestRunner({
         )
         await container
           .resolve(Modules.WORKFLOW_ENGINE)
-          .registerWorkflows([workflow2])
+          .registerWorkflows?.([workflow2])
 
         const transactionId =
           "trx_123_f" + Math.random().toString(36).substring(2, 15)
@@ -200,7 +200,7 @@ medusaIntegrationTestRunner({
         )
         await container
           .resolve(Modules.WORKFLOW_ENGINE)
-          .registerWorkflows([workflow3])
+          .registerWorkflows?.([workflow3])
 
         const transactionId =
           "trx_123_s" + Math.random().toString(36).substring(2, 15)
@@ -271,7 +271,7 @@ medusaIntegrationTestRunner({
         })
         await container
           .resolve(Modules.WORKFLOW_ENGINE)
-          .registerWorkflows([workflow4])
+          .registerWorkflows?.([workflow4])
 
         const step1_1 = createStep({ name: "step1_1" }, async () => {
           return new StepResponse("step1_1")
@@ -292,7 +292,7 @@ medusaIntegrationTestRunner({
         })
         await container
           .resolve(Modules.WORKFLOW_ENGINE)
-          .registerWorkflows([workflow5])
+          .registerWorkflows?.([workflow5])
 
         const transactionId =
           "trx_123" + Math.random().toString(36).substring(2, 15)

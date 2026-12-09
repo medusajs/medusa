@@ -37,6 +37,7 @@
       "default": "./dist/types/index.js"
     },
     "./build-tools": "./dist/build-tools/index.js",
+    "./orchestration": "./dist/orchestration/index.js",
     "./workflows-sdk": "./dist/workflows-sdk/index.js",
     "./workflows-sdk/composer": "./dist/workflows-sdk/composer.js",
     "./modules-sdk": "./dist/modules-sdk/index.js",
@@ -86,6 +87,7 @@
     "@jercle/yargonaut": "^1.1.5",
     "@medusajs/deps": "2.23.2",
     "@medusajs/modules-sdk": "2.23.2",
+    "@medusajs/orchestration": "2.23.2",
     "@medusajs/telemetry": "2.23.2",
     "@medusajs/types": "2.23.2",
     "@medusajs/utils": "2.23.2",

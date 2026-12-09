@@ -279,12 +279,13 @@ jobs:
 
   integration-tests-http-matrix:
     needs: setup
-    name: HTTP Integration Tests - Shard ${{ matrix.shard_index }}
+    name: HTTP Integration Tests (${{ matrix.workflow_engine }} workflow engine) - Shard ${{ matrix.shard_index }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: true
       matrix:
         shard_index: [1, 2, 3, 4]
+        workflow_engine: [legacy, v2]
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
@@ -340,6 +341,7 @@ jobs:
           DB_USERNAME: postgres
           DB_PASSWORD: postgres
           NODE_OPTIONS: "--max_old_space_size=4096"
+          MEDUSA_FF_WORKFLOW_ENGINE_V2: ${{ matrix.workflow_engine == 'v2' }}
 
   integration-tests-http:
     if: ${{ !cancelled() }}

@@ -1,3 +1,4 @@
+import { WORKFLOW_ENGINE_V2_FLAG } from "@medusajs/utils"
 import {
   createHook,
   createStep,
@@ -18,6 +19,14 @@ const shape = (workflow: unknown) =>
 
 let id = 0
 const nextId = () => `compiler-${++id}`
+
+// The workflows SDK fails a definition only for the engine the flag picks.
+beforeAll(() => {
+  process.env[WORKFLOW_ENGINE_V2_FLAG.env_key] = "true"
+})
+afterAll(() => {
+  delete process.env[WORKFLOW_ENGINE_V2_FLAG.env_key]
+})
 
 describe("compiling a composer function", () => {
   it("chains steps in declaration order", () => {

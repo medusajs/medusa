@@ -65,9 +65,10 @@ export default defineLink(ProductModule.linkable.product, {
 
 - `src/modules-sdk/`: `medusa-service.ts` (service factory), `medusa-internal-service.ts` (per-model CRUD service used inside modules), `module.ts` / `module-provider.ts`, `define-link.ts`, `definition.ts` (`Modules`, `MODULE_PACKAGE_NAMES`), `joiner-config-builder.ts`, `decorators/`, `migration-scripts/`.
 - `src/dml/`: `entity-builder.ts` (`model`), `entity.ts` (`DmlEntity`: `.indexes()`, `.checks()`, `.cascades()`), `properties/`, `relations/`, `helpers/create-mikro-orm-entity.ts` (DML -> MikroORM entity).
-- `src/common/define-config.ts`: `defineConfig` and the default module list (local vs. Medusa Cloud via `EXECUTION_CONTEXT=medusa-cloud`). `projectConfig.cloud` is read from `MEDUSA_CLOUD_*` env vars and `applyCloudOptionsToModules` passes it to the notification, payment, search, audit, and auth modules as `options.cloud` (user module options win).
+- `src/common/define-config.ts`: `defineConfig` and the default module list (local vs. Medusa Cloud via `EXECUTION_CONTEXT=medusa-cloud`). `projectConfig.cloud` is read from `MEDUSA_CLOUD_*` env vars and `applyCloudOptionsToModules` passes it to the notification, payment, search, audit, and auth modules as `options.cloud` (user module options win). The `workflow_engine_v2` flag is read with `isWorkflowEngineV2Enabled` (`src/feature-flags/workflow-engine-v2.ts`): its env var first, then the config's `featureFlags` when passed (as `defineConfig` does, before the flags are loaded), else the loaded flags.
 - `src/core-flows/events.ts`: event name constants emitted by core workflows.
 - `src/dal/`: MikroORM repository factories and PostgreSQL helpers.
+- `src/event-bus/grouping-event-bus.ts`: `withEventGrouping`, which the modules SDK wraps the event bus with when the `workflow_engine_v2` flag is on, so the workflows module can stage a run's grouped events (`SET_EVENT_GROUP_ROUTER`). Its emits and releases run inside `deliverEvents`, so code a bus calls back from them (local event bus subscribers) can tell, with `isDeliveringEvents`, that it is not the emitting step's own code.
 
 ## Development
 

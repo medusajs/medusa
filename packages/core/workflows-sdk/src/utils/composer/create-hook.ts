@@ -4,6 +4,10 @@ import {
   OrchestrationUtils,
 } from "@medusajs/utils"
 import { getComposerContext } from "../../compiler/recorder"
+import {
+  createHook as legacyCreateHook,
+  isComposingLegacyWorkflow,
+} from "../../legacy"
 import { CompensateFn, createStep, InvokeFn } from "./create-step"
 import { StepResponse } from "./helpers"
 
@@ -77,6 +81,10 @@ export function createHook<Name extends string, TInvokeInput, TInvokeOutput>(
     resultValidator?: ZodLike<TInvokeOutput>
   } = {}
 ): Hook<Name, TInvokeInput, TInvokeOutput> {
+  if (isComposingLegacyWorkflow()) {
+    return legacyCreateHook(name, hookInput, options as any) as any
+  }
+
   const context = getComposerContext()
   if (!context) {
     throw new Error(
@@ -138,6 +146,8 @@ export function createHook<Name extends string, TInvokeInput, TInvokeOutput>(
       hook: name,
       file: getCallerFilePath(),
     })
+
+    context.legacyHooks?.[name]?.(invokeFn, compensateFn)
   }
 
   return {

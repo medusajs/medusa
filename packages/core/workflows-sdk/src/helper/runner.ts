@@ -21,7 +21,7 @@ type ContainerInput = LoadedModule[] | MedusaContainer | undefined
  * Turns what a caller passed as the container into one. Without one, the
  * modules loaded in this process are used.
  */
-function toContainer(input?: ContainerInput): MedusaContainer {
+export function toContainer(input?: ContainerInput): MedusaContainer {
   if (input && !Array.isArray(input)) {
     return "cradle" in input
       ? input

@@ -1,5 +1,6 @@
 import { IWorkflowEngineService } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
+import { MedusaWorkflow } from "@medusajs/framework/workflows-sdk"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import path from "path"
 import { setTimeout as setTimeoutPromise } from "timers/promises"
@@ -10,12 +11,19 @@ jest.setTimeout(100000)
 medusaIntegrationTestRunner({
   cwd: path.join(__dirname, "../../__fixtures__/feature-flag"),
   testSuite: ({ api, dbConnection, getContainer }) => {
-    const registeredWorkflow = async (id: string) =>
-      (
-        await getContainer()
-          .resolve<IWorkflowEngineService>(Modules.WORKFLOW_ENGINE)
-          .listRegisteredWorkflows()
-      ).find((workflow) => workflow.id === id)
+    // The legacy workflow engine modules run the workflows of the legacy SDK's
+    // registry; the workflows module registers its own.
+    const registeredWorkflow = async (id: string) => {
+      const engine = getContainer().resolve<IWorkflowEngineService>(
+        Modules.WORKFLOW_ENGINE
+      )
+      if (!engine.listRegisteredWorkflows) {
+        return MedusaWorkflow.getWorkflow(id)
+      }
+      return (await engine.listRegisteredWorkflows()).find(
+        (workflow) => workflow.id === id
+      )
+    }
 
     describe("Resources loaded without feature flags", () => {
       it("should not load migration when feature flag is disabled and not run job", async () => {

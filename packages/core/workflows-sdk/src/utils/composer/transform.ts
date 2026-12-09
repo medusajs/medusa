@@ -1,5 +1,9 @@
 import { OrchestrationUtils } from "@medusajs/utils"
 import { getComposerContext } from "../../compiler/recorder"
+import {
+  isComposingLegacyWorkflow,
+  transform as legacyTransform,
+} from "../../legacy"
 import { memoisedInProcess } from "../../compiler/values"
 import { resolveValue } from "./helpers"
 import { proxify } from "./helpers/proxy"
@@ -163,6 +167,10 @@ export function transform(
   values: any | any[],
   ...functions: Function[]
 ): unknown {
+  if (isComposingLegacyWorkflow()) {
+    return (legacyTransform as Function)(values, ...functions)
+  }
+
   const id =
     getComposerContext()?.nextTransformId() ??
     `detached-transform-${++detachedTransformIds}`

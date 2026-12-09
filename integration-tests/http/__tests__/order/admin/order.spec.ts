@@ -4639,7 +4639,7 @@ medusaIntegrationTestRunner({
         })
         await container
           .resolve(Modules.WORKFLOW_ENGINE)
-          .registerWorkflows([workflow])
+          .registerWorkflows?.([workflow])
 
         const { result } = await workflow(container).run()
 

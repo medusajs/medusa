@@ -1,5 +1,11 @@
-import { isDefined, isObject, OrchestrationUtils } from "@medusajs/utils"
+import {
+  isDefined,
+  isObject,
+  isWorkflowEngineV2Enabled,
+  OrchestrationUtils,
+} from "@medusajs/utils"
 import { getComposerContext } from "../../compiler/recorder"
+import { isComposingLegacyWorkflow, when as legacyWhen } from "../../legacy"
 import { createStep } from "./create-step"
 import { StepResponse } from "./helpers/step-response"
 import { TransformContext, WorkflowData } from "./type"
@@ -83,6 +89,10 @@ export function when<T extends object | WorkflowData, Then extends Function>(
  * @internal
  */
 export function when(...args) {
+  if (isComposingLegacyWorkflow()) {
+    return (legacyWhen as Function)(...args)
+  }
+
   let [name, input, condition] = args
   if (args.length === 2) {
     condition = input
@@ -118,10 +128,13 @@ export function when(...args) {
       ) {
         if (!isDefined(name)) {
           name = context.nextUnnamedWhen()
-          console.warn(
-            `${context.workflowId}: "when" name should be defined. "${name}" will be assigned to it, which changes when "when" blocks are added or removed.\n`,
-            condition.toString()
-          )
+          // The legacy composer warns for the legacy engine.
+          if (isWorkflowEngineV2Enabled()) {
+            console.warn(
+              `${context.workflowId}: "when" name should be defined. "${name}" will be assigned to it, which changes when "when" blocks are added or removed.\n`,
+              condition.toString()
+            )
+          }
         }
 
         const retStep = createStep(

@@ -3727,6 +3727,7 @@ __metadata:
     "@medusajs/cli": "npm:2.23.2"
     "@medusajs/deps": "npm:2.23.2"
     "@medusajs/modules-sdk": "npm:2.23.2"
+    "@medusajs/orchestration": "npm:2.23.2"
     "@medusajs/telemetry": "npm:2.23.2"
     "@medusajs/types": "npm:2.23.2"
     "@medusajs/utils": "npm:2.23.2"
@@ -4027,6 +4028,8 @@ __metadata:
     "@medusajs/telemetry": "npm:2.23.2"
     "@medusajs/translation": "npm:2.23.2"
     "@medusajs/user": "npm:2.23.2"
+    "@medusajs/workflow-engine-inmemory": "npm:2.23.2"
+    "@medusajs/workflow-engine-redis": "npm:2.23.2"
     "@medusajs/workflows": "npm:2.23.2"
     boxen: "npm:^9.0.0"
     chokidar: "npm:^6.0.0"
@@ -4113,6 +4116,17 @@ __metadata:
 "@medusajs/oidc@npm:2.23.2, @medusajs/oidc@workspace:packages/core/oidc":
   version: 0.0.0-use.local
   resolution: "@medusajs/oidc@workspace:packages/core/oidc"
+  languageName: unknown
+  linkType: soft
+
+"@medusajs/orchestration@npm:2.23.2, @medusajs/orchestration@workspace:packages/core/orchestration":
+  version: 0.0.0-use.local
+  resolution: "@medusajs/orchestration@workspace:packages/core/orchestration"
+  dependencies:
+    "@medusajs/deps": "npm:2.23.2"
+    "@medusajs/types": "npm:2.23.2"
+    "@medusajs/utils": "npm:2.23.2"
+    ulid: "npm:^3.0.2"
   languageName: unknown
   linkType: soft
 
@@ -4480,6 +4494,33 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@medusajs/workflow-engine-inmemory@npm:2.23.2, @medusajs/workflow-engine-inmemory@workspace:packages/modules/workflow-engine-inmemory":
+  version: 0.0.0-use.local
+  resolution: "@medusajs/workflow-engine-inmemory@workspace:packages/modules/workflow-engine-inmemory"
+  dependencies:
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
+    cron-parser: "npm:^5.10.2"
+    ulid: "npm:^3.0.2"
+  peerDependencies:
+    "@medusajs/framework": 2.23.2
+  languageName: unknown
+  linkType: soft
+
+"@medusajs/workflow-engine-redis@npm:2.23.2, @medusajs/workflow-engine-redis@workspace:packages/modules/workflow-engine-redis":
+  version: 0.0.0-use.local
+  resolution: "@medusajs/workflow-engine-redis@workspace:packages/modules/workflow-engine-redis"
+  dependencies:
+    "@medusajs/framework": "npm:2.23.2"
+    "@medusajs/test-utils": "npm:2.23.2"
+    bullmq: "npm:6.7.6"
+    ioredis: "npm:^6.0.0"
+    ulid: "npm:^3.0.2"
+  peerDependencies:
+    "@medusajs/framework": 2.23.2
+  languageName: unknown
+  linkType: soft
+
 "@medusajs/workflow-engine@npm:2.23.2, @medusajs/workflow-engine@workspace:*, @medusajs/workflow-engine@workspace:packages/core/workflow-engine":
   version: 0.0.0-use.local
   resolution: "@medusajs/workflow-engine@workspace:packages/core/workflow-engine"
@@ -4498,6 +4539,7 @@ __metadata:
   dependencies:
     "@medusajs/deps": "npm:2.23.2"
     "@medusajs/modules-sdk": "npm:2.23.2"
+    "@medusajs/orchestration": "npm:2.23.2"
     "@medusajs/types": "npm:2.23.2"
     "@medusajs/utils": "npm:2.23.2"
     "@medusajs/workflow-engine": "npm:2.23.2"

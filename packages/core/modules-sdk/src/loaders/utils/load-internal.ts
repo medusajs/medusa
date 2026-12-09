@@ -25,6 +25,7 @@ import {
   getProviderRegistrationKey,
   isFileSkipped,
   isString,
+  isWorkflowEngineV2Enabled,
   License,
   LicenseFeature,
   MedusaModuleProviderType,
@@ -455,9 +456,9 @@ export async function loadInternalModule(args: {
           resolution.options,
           resolution.moduleDeclaration
         )
-        // Every module gets the event bus through this registration, so a
-        // workflow engine can take over grouped events later.
-        return keyName === Modules.EVENT_BUS
+        // Every module gets the event bus through this registration, so the
+        // workflows module can take over grouped events later.
+        return keyName === Modules.EVENT_BUS && isWorkflowEngineV2Enabled()
           ? withEventGrouping(service)
           : service
       }).singleton(),

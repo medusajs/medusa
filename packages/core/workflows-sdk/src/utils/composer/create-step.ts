@@ -7,6 +7,7 @@ import {
   registerDevServerResource,
 } from "@medusajs/utils"
 import { getComposerContext, WorkflowRecorder } from "../../compiler/recorder"
+import { composeLegacyStep, isComposingLegacyWorkflow } from "../../legacy"
 import { StepResponse } from "./helpers"
 import { proxify } from "./helpers/proxy"
 import {
@@ -271,6 +272,16 @@ export function createStep<
         }
       | undefined
   ): WorkflowData<TInvokeResultOutput> {
+    if (isComposingLegacyWorkflow()) {
+      return composeLegacyStep({
+        stepName,
+        stepConfig: config,
+        input,
+        invokeFn,
+        compensateFn,
+      })
+    }
+
     const context = getComposerContext()
 
     if (!context) {

@@ -9,6 +9,7 @@ import type {
   WorkflowDefinition,
   WorkflowOptions,
 } from "@medusajs/workflow-engine"
+import { isWorkflowEngineV2Enabled } from "@medusajs/utils"
 import { resolveValue } from "../utils/composer/helpers/resolve-value"
 import { buildCompensate, buildInvoke, HookLookup } from "./handlers"
 import type { WorkflowRecorder } from "./recorder"
@@ -65,11 +66,13 @@ export function normalizeLegacyOptions(
   for (const option of IGNORED_STEP_OPTIONS) {
     const value = normalized[option]
     delete normalized[option]
+    // The legacy workflow engines still apply them.
     if (
       value === undefined ||
       value === false ||
       !WARNED_STEP_OPTIONS.has(option) ||
-      warnedOptions.has(option)
+      warnedOptions.has(option) ||
+      !isWorkflowEngineV2Enabled()
     ) {
       continue
     }
