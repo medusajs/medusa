@@ -58,18 +58,33 @@ const normalizeQuery = (req: MedusaRequest) => {
 }
 
 /**
- * Omit the non filterable config from the validated object
+ * Omit the non filterable config, and the `additional_data` meant for workflow
+ * hooks, from the validated object
  * @param obj
  */
 const getFilterableFields = <T extends RequestQueryFields>(obj: T): T => {
-  const { limit, offset, fields, order, ...result } = obj
+  const { limit, offset, fields, order, additional_data, ...result } =
+    obj as T & { additional_data?: unknown }
   return removeUndefinedProperties(result) as T
 }
 
 const consumedAllowedFields = new WeakMap<MedusaRequest, string[]>()
 
+/**
+ * Validates and transforms the request's query parameters.
+ *
+ * Pass a factory function as the schema to support the `additional_data` query
+ * parameter: it receives the `additionalDataValidator` that an application set for
+ * the route in `defineMiddlewares`, if any. `additional_data` is kept in
+ * `req.validatedQuery` but never added to `req.filterableFields`.
+ */
 export function validateAndTransformQuery<TEntity extends BaseEntity>(
-  zodSchema: z.ZodObject<any, any> | z.ZodType<any, any, any>,
+  zodSchema:
+    | z.ZodObject<any, any>
+    | z.ZodType<any, any, any>
+    | ((
+        customSchema?: z.ZodOptional<z.ZodNullable<z.ZodObject<any, any>>>
+      ) => z.ZodObject<any, any> | z.ZodType<any, any, any>),
   queryConfig: QueryConfig<TEntity>
 ): (
   req: MedusaRequest,
@@ -104,7 +119,12 @@ export function validateAndTransformQuery<TEntity extends BaseEntity>(
 
       const query = normalizeQuery(req) as Record<string, any>
 
-      const validated = await zodValidator(zodSchema, query)
+      const schema =
+        typeof zodSchema === "function"
+          ? zodSchema(req.additionalDataValidator)
+          : zodSchema
+
+      const validated = await zodValidator(schema, query)
 
       const cnf = queryConfig.isList
         ? await prepareListQuery(

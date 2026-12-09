@@ -241,4 +241,83 @@ describe("validateAndTransformQuery", () => {
       expect(secondReq.queryConfig.fields).toEqual(["id"])
     })
   })
+
+  describe("additional_data", () => {
+    const schemaFactory = (
+      additionalDataValidator?: z.ZodOptional<
+        z.ZodNullable<z.ZodObject<any, any>>
+      >
+    ) =>
+      schema.extend({
+        region_id: z.string().optional(),
+        additional_data:
+          additionalDataValidator ??
+          z.record(z.string(), z.unknown()).nullish(),
+      })
+
+    const runWithFactory = async (req: MedusaRequest) => {
+      const next = jest.fn()
+      await validateAndTransformQuery(schemaFactory, queryConfig)(
+        req,
+        {} as MedusaResponse,
+        next
+      )
+      return next
+    }
+
+    it("validates additional_data with the route's additionalDataValidator", async () => {
+      // The shape qs parses `additional_data[tier]=gold&additional_data[count]=3` into
+      const req = createRequest({
+        region_id: "reg_1",
+        additional_data: { tier: "gold", count: "3" },
+      })
+      req.additionalDataValidator = z
+        .object({ tier: z.string(), count: z.coerce.number() })
+        .nullish()
+
+      expect(await runWithFactory(req)).toHaveBeenCalledWith()
+      expect(req.validatedQuery.additional_data).toEqual({
+        tier: "gold",
+        count: 3,
+      })
+    })
+
+    it("rejects additional_data that fails the route's additionalDataValidator", async () => {
+      const req = createRequest({ additional_data: { count: "abc" } })
+      req.additionalDataValidator = z
+        .object({ count: z.coerce.number() })
+        .nullish()
+
+      const next = await runWithFactory(req)
+
+      expect(next).toHaveBeenCalledWith(
+        expect.objectContaining({ type: "invalid_data" })
+      )
+    })
+
+    it("passes undefined to the factory when the route has no additionalDataValidator", async () => {
+      const req = createRequest({ additional_data: { anything: "goes" } })
+
+      expect(await runWithFactory(req)).toHaveBeenCalledWith()
+      expect(req.validatedQuery.additional_data).toEqual({ anything: "goes" })
+    })
+
+    it("supports dot notation for additional_data keys", async () => {
+      const req = createRequest({ "additional_data.tier": "gold" })
+
+      expect(await runWithFactory(req)).toHaveBeenCalledWith()
+      expect(req.validatedQuery.additional_data).toEqual({ tier: "gold" })
+    })
+
+    it("never adds additional_data to the filterable fields", async () => {
+      const req = createRequest({
+        region_id: "reg_1",
+        additional_data: { tier: "gold" },
+      })
+
+      await runWithFactory(req)
+
+      expect(req.filterableFields).toEqual({ region_id: "reg_1" })
+    })
+  })
 })
