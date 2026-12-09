@@ -145,6 +145,50 @@ medusaIntegrationTestRunner({
       })
     })
 
+    describe("missing or hidden product category", () => {
+      it("returns 404 for a missing id", async () => {
+        const err = await api
+          .get(`/store/product-categories/pcat_doesnotexist`, storeHeaders)
+          .catch((e) => e)
+
+        expect(err.response.status).toEqual(404)
+      })
+
+      it("returns 404 for an inactive category", async () => {
+        const category = await createCategory(
+          {
+            name: "inactive",
+            is_internal: false,
+            is_active: false,
+          },
+          []
+        )
+
+        const err = await api
+          .get(`/store/product-categories/${category.id}`, storeHeaders)
+          .catch((e) => e)
+
+        expect(err.response.status).toEqual(404)
+      })
+
+      it("returns 404 for an internal category", async () => {
+        const category = await createCategory(
+          {
+            name: "internal",
+            is_internal: true,
+            is_active: true,
+          },
+          []
+        )
+
+        const err = await api
+          .get(`/store/product-categories/${category.id}`, storeHeaders)
+          .catch((e) => e)
+
+        expect(err.response.status).toEqual(404)
+      })
+    })
+
     describe("published products", () => {
       const createProduct = async (title, status) =>
         (
