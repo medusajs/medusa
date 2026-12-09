@@ -25,6 +25,16 @@ const server = setupServer(
       statusText: "Internal Server Error",
     })
   }),
+  http.get(`${baseUrl}/throw-json`, () => {
+    return HttpResponse.json(
+      {
+        code: "insufficient_inventory",
+        type: "not_allowed",
+        message: "Variant does not have the required inventory",
+      },
+      { status: 400, statusText: "Bad Request" }
+    )
+  }),
   http.get(`${baseUrl}/header`, ({ request }) => {
     if (
       request.headers.get("X-custom-header") === "test" &&
@@ -239,6 +249,20 @@ describe("Client", () => {
       const err: FetchError = await client.fetch<any>("throw").catch((e) => e)
       expect(err.status).toEqual(500)
       expect(err.message).toEqual("Internal Server Error")
+      expect(err.code).toBeUndefined()
+      expect(err.type).toBeUndefined()
+    })
+
+    it("should keep the code and type of the JSON error response on the thrown error", async () => {
+      const err: FetchError = await client
+        .fetch<any>("throw-json")
+        .catch((e) => e)
+      expect(err).toBeInstanceOf(FetchError)
+      expect(err.status).toEqual(400)
+      expect(err.statusText).toEqual("Bad Request")
+      expect(err.message).toEqual("Variant does not have the required inventory")
+      expect(err.code).toEqual("insufficient_inventory")
+      expect(err.type).toEqual("not_allowed")
     })
   })
 
