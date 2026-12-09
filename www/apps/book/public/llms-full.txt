@@ -44744,6 +44744,17 @@ When you pass an `idempotency_key`, the Payment Module handles a retry with the 
 
 You can also pass the `idempotency_key` in the request body of the [Refund Payment API route](undefined/api/admin/payments/refund-payment).
 
+#### Refunds of Order Payments
+
+This behavior is available since Medusa v2.23.3.
+
+When the payment belongs to an order, the `refundPaymentWorkflow` creates the order's refund credit line before it refunds the payment at the payment provider, since the workflow can't undo a provider refund:
+
+- If the workflow can't create the credit line, it throws an error before it sends the refund to the payment provider. For example, this happens when the order is canceled or has an active order change, such as an unconfirmed order edit, return, claim, or exchange.
+- If the payment provider fails to refund the payment, the workflow rolls back the credit line.
+
+The workflow also holds a lock on the order while it runs. So, concurrent refunds or order changes on the same order wait until the workflow finishes.
+
 Since Medusa v2.22.0, a refund has a `status` property whose value is `pending` while the payment provider processes the refund, `succeeded` once the provider confirms it, or `failed` if the provider doesn't confirm it. Medusa soft-deletes failed refunds, so they don't count toward the payment's refunded amount.
 
 The `refundPaymentWorkflow` returns the payment, which it retrieves before issuing the refund. So, the payment's `refunds` property doesn't include the new refund. To get the new refund, retrieve the payment again after the workflow finishes.
