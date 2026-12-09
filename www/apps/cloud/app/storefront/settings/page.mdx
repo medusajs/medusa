@@ -56,18 +56,18 @@ Revalidating with Next.js's `revalidateTag` or `revalidatePath` doesn't clear th
 
 ### Purge the CDN Cache
 
-To remove cached pages when your data changes, use the `@medusajs/cloud-storefront` package in your storefront. For example, you can purge the cache when your storefront receives a webhook that a product was updated.
+To remove cached pages when your data changes, use the `@medusajs/storefront` package in your storefront. For example, you can purge the cache when your storefront receives a webhook that a product was updated.
 
 First, install the package in your storefront:
 
 ```bash npm2yarn
-npm install @medusajs/cloud-storefront
+npm install @medusajs/storefront
 ```
 
 Then, call `ctx.cache.purge()` while your storefront handles a request:
 
 ```ts
-import { ctx } from "@medusajs/cloud-storefront"
+import { ctx } from "@medusajs/storefront"
 
 // purge responses whose Cache-Tag header has this tag
 await ctx.cache.purge({ tags: ["product-123"] })
@@ -110,7 +110,7 @@ Outside Cloud, such as in local development, `ctx.cache.purge()` does nothing an
 To revalidate cached pages instead of deleting them, use `ctx.cache.invalidate()`. It accepts the same options and returns the same result as `ctx.cache.purge()`:
 
 ```ts
-import { ctx } from "@medusajs/cloud-storefront"
+import { ctx } from "@medusajs/storefront"
 
 await ctx.cache.invalidate({ tags: ["product-123"] })
 ```
