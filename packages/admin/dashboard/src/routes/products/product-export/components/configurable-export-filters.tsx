@@ -5,6 +5,7 @@ import { useEntityColumns } from "../../../../hooks/api/views"
 import { parseFilterParam } from "../../../../hooks/table/query"
 import { useColumnFilters } from "../../../../hooks/table/use-column-filters"
 import { useDate } from "../../../../hooks/use-date"
+import { TableAdapter } from "../../../../lib/table/table-adapters"
 import { useProductTableAdapter } from "../../product-list/components/product-list-table/product-table-adapter"
 
 const OPERATOR_LABELS: Record<string, string> = {
@@ -15,8 +16,15 @@ const OPERATOR_LABELS: Record<string, string> = {
   $lte: "≤",
 }
 
-export const ConfigurableExportFilters = () => {
-  const adapter = useProductTableAdapter()
+type ConfigurableExportFiltersProps = {
+  adapter?: TableAdapter<any>
+}
+
+export const ConfigurableExportFilters = ({
+  adapter: adapterProp,
+}: ConfigurableExportFiltersProps) => {
+  const productAdapter = useProductTableAdapter()
+  const adapter = adapterProp ?? productAdapter
   const [searchParams] = useSearchParams()
   const { getFullDate } = useDate()
 

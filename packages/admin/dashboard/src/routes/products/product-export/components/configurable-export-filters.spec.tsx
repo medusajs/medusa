@@ -66,4 +66,23 @@ describe("ConfigurableExportFilters", () => {
     expect(html).toContain("Summer")
     expect(html).not.toContain("Handle")
   })
+
+  it("should display the applied filters of the given table adapter", () => {
+    const params = new URLSearchParams({
+      o_status: JSON.stringify(["draft"]),
+      p_handle: JSON.stringify("shirt"),
+    })
+
+    const html = renderToString(
+      <MemoryRouter initialEntries={[`/orders/export?${params.toString()}`]}>
+        <ConfigurableExportFilters
+          adapter={{ entity: "orders", queryPrefix: "o" } as any}
+        />
+      </MemoryRouter>
+    )
+
+    expect(html).toContain("Status")
+    expect(html).toContain("Draft")
+    expect(html).not.toContain("Handle")
+  })
 })

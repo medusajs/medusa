@@ -1,8 +1,14 @@
+import { HttpTypes } from "@medusajs/types"
 import { Button, Heading, toast } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
+import { useSearchParams } from "react-router-dom"
 import { RouteDrawer, useRouteModal } from "../../../components/modals"
 import { useExportOrders } from "../../../hooks/api"
-import { useOrderTableQuery } from "../../../hooks/table/query"
+import {
+  parsePrefixedQueryParams,
+  useOrderTableQuery,
+} from "../../../hooks/table/query"
+import { useFeatureFlag } from "../../../providers/feature-flag-provider"
 import { ExportFilters } from "./components/export-filters"
 
 export const OrderExport = () => {
@@ -25,13 +31,13 @@ export const OrderExport = () => {
 
 const OrderExportContent = () => {
   const { t } = useTranslation()
-  const { searchParams } = useOrderTableQuery({})
+  const exportQuery = useExportQuery()
 
-  const { mutateAsync } = useExportOrders(searchParams)
+  const { mutateAsync } = useExportOrders(exportQuery)
   const { handleSuccess } = useRouteModal()
 
   const handleExportRequest = async () => {
-    await mutateAsync(searchParams, {
+    await mutateAsync(exportQuery, {
       onSuccess: () => {
         toast.info(t("orders.export.success.title"), {
           description: t("orders.export.success.description"),
@@ -63,4 +69,18 @@ const OrderExportContent = () => {
       </RouteDrawer.Footer>
     </>
   )
+}
+
+const ORDER_TABLE_QUERY_PREFIX = "o"
+
+const useExportQuery = (): HttpTypes.AdminOrderFilters => {
+  const isViewConfigEnabled = useFeatureFlag("view_configurations")
+  const [urlSearchParams] = useSearchParams()
+  const { searchParams } = useOrderTableQuery({})
+
+  if (isViewConfigEnabled) {
+    return parsePrefixedQueryParams(urlSearchParams, ORDER_TABLE_QUERY_PREFIX)
+  }
+
+  return searchParams
 }
