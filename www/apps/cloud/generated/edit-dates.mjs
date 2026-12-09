@@ -84,7 +84,7 @@ export const generatedEditDates = {
   "app/security/analytics/page.mdx": "2026-11-24T07:53:15.476Z",
   "app/organizations/audit-logs/page.mdx": "2026-11-27T07:40:23.425Z",
   "app/payments/accounts/page.mdx": "2026-11-30T17:09:59.424Z",
-  "app/payments/environments/page.mdx": "2026-11-30T17:09:58.474Z",
+  "app/payments/environments/page.mdx": "2026-12-09T14:18:54.651Z",
   "app/payments/page.mdx": "2026-11-27T07:40:23.429Z",
   "app/payments/storefront/page.mdx": "2026-11-27T13:33:10.019Z",
   "app/payments/accounts/adyen/page.mdx": "2026-11-23T16:12:35.686Z",
