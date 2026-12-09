@@ -85,9 +85,22 @@ export const setTaxLinesForItemsStep = createStep(
     const shippingTaxLinesData =
       normalizeShippingTaxLinesForCart(shipping_tax_lines)
 
+    const shouldSetItemTaxLines =
+      itemsTaxLinesData.length > 0 ||
+      !Array.isArray(cart?.items) ||
+      cart.items.length > 0
+    const shouldSetShippingTaxLines =
+      shippingTaxLinesData.length > 0 ||
+      !Array.isArray(cart?.shipping_methods) ||
+      cart.shipping_methods.length > 0
+
     await promiseAll([
-      cartService.setLineItemTaxLines(cart.id, itemsTaxLinesData),
-      cartService.setShippingMethodTaxLines(cart.id, shippingTaxLinesData),
+      shouldSetItemTaxLines
+        ? cartService.setLineItemTaxLines(cart.id, itemsTaxLinesData)
+        : [],
+      shouldSetShippingTaxLines
+        ? cartService.setShippingMethodTaxLines(cart.id, shippingTaxLinesData)
+        : [],
     ])
 
     return new StepResponse(null, {

@@ -220,15 +220,25 @@ export const updateCartWorkflow = createWorkflow(
       }
     )
 
-    const [salesChannel, customer] = parallelize(
+    const [salesChannel, foundCustomer] = parallelize(
       findSalesChannelStep({
         salesChannelId: cartDataInput.sales_channel_id,
       }),
-      findOrCreateCustomerStep({
-        customerId: cartDataInput.customer_id,
-        email: cartDataInput.email,
-        hasAccount: false,
+      when("should-find-or-create-customer", { input }, ({ input }) => {
+        return isDefined(input.email)
+      }).then(() => {
+        return findOrCreateCustomerStep({
+          customerId: cartDataInput.customer_id,
+          email: cartDataInput.email,
+          hasAccount: false,
+        })
       })
+    )
+
+    const customer = transform(
+      { foundCustomer },
+      ({ foundCustomer }) =>
+        foundCustomer ?? { customer: undefined, email: undefined }
     )
 
     validateSalesChannelStep({ salesChannel })
@@ -398,8 +408,8 @@ export const updateCartWorkflow = createWorkflow(
         return {
           cart_id: cartInput.id,
           promo_codes: input.promo_codes,
-          force_refresh:
-            !!newRegion || !!newLocaleCode || taxRelevantAddressChanged,
+          force_refresh: !!newRegion || !!newLocaleCode,
+          force_refresh_tax_lines: taxRelevantAddressChanged,
           locale: newLocaleCode || undefined,
           additional_data: input.additional_data,
         }

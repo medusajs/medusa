@@ -69,9 +69,11 @@ export const updateCartsStep = createStep(
         return false
       }
     )
-    const addressesBeforeUpdate = await cartModule.listAddresses({
-      id: addressesToUpdate.map((address) => address.id),
-    })
+    const addressesBeforeUpdate = addressesToUpdate.length
+      ? await cartModule.listAddresses({
+          id: addressesToUpdate.map((address) => address.id),
+        })
+      : []
     if (addressesToUpdate.length) {
       await cartModule.updateAddresses(addressesToUpdate)
     }

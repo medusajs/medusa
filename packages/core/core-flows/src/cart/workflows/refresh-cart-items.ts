@@ -42,6 +42,12 @@ export type RefreshCartItemsWorkflowInput = {
   force_refresh?: boolean
 
   /**
+   * Force recomputing tax lines for all items and shipping methods without
+   * recalculating variant prices (for example, when only the shipping address changed).
+   */
+  force_refresh_tax_lines?: boolean
+
+  /**
    * The items to refresh.
    */
   items?: any[]
@@ -234,7 +240,7 @@ export const refreshCartItemsWorkflow = createWorkflow(
     }).config({ name: "refetch-cart" })
 
     when("force-refresh-update-tax-lines", { input }, ({ input }) => {
-      return !!input.force_refresh
+      return !!input.force_refresh || !!input.force_refresh_tax_lines
     }).then(() => {
       updateTaxLinesWorkflow.runAsStep({
         input: { cart_id: input.cart_id },
@@ -244,6 +250,7 @@ export const refreshCartItemsWorkflow = createWorkflow(
     when("force-refresh-upsert-tax-lines", { input }, ({ input }) => {
       return (
         !input.force_refresh &&
+        !input.force_refresh_tax_lines &&
         (!!input.items?.length || !!input.shipping_methods?.length)
       )
     }).then(() => {
