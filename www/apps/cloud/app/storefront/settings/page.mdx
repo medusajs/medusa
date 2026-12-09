@@ -6,17 +6,17 @@ export const metadata = {
 
 # {metadata.title}
 
-In this guide, you'll learn how to make your storefront on Cloud faster with edge caching, Smart Placement, and tag cache regional replication.
+In this guide, you'll learn how to make your storefront on Cloud faster with the Storefront CDN, Smart Placement, and tag cache regional replication.
 
 ## Storefront Settings Overview
 
 Each environment that has a [storefront](../page.mdx) has a **Storefront** page in the Cloud dashboard. On that page, you can turn on the following settings for the environment's storefront:
 
-- [Edge caching](#edge-caching): Serve your storefront's pages from the CDN when their `Cache-Control` headers allow it.
+- [Storefront CDN](#storefront-cdn): Serve your storefront's pages from the CDN when their `Cache-Control` headers allow it.
 - [Smart Placement](#smart-placement): Run your storefront close to your Medusa backend instead of close to your visitors.
 - [Tag cache regional replication](#tag-cache-regional-replication): Keep copies of your Next.js storefront's cache tags in every region.
 
-Edge caching and tag cache regional replication are on by default for new storefront environments, and Smart Placement is off. Storefront environments that existed before these settings keep them off until you turn them on.
+The Storefront CDN and tag cache regional replication are on by default for new storefront environments, and Smart Placement is off. Storefront environments that existed before these settings keep them off until you turn them on.
 
 You set these settings separately for each environment. So, you can try a setting in a staging environment before turning it on in Production.
 
@@ -36,17 +36,17 @@ A change applies from the next storefront deployment, which Medusa creates when 
 
 ---
 
-## Edge Caching
+## Storefront CDN
 
-Edge caching is on by default for new storefront environments. With edge caching on, the CDN serves your storefront's responses whenever their `Cache-Control` headers allow it. The CDN returns a cached page to visitors without running your storefront's code, so cached pages load faster.
+The Storefront CDN is on by default for new storefront environments. With the Storefront CDN on, the CDN serves your storefront's responses whenever their `Cache-Control` headers allow it. The CDN returns a cached page to visitors without running your storefront's code, so cached pages load faster.
 
-Edge caching works as follows:
+The Storefront CDN works as follows:
 
 - The CDN keeps a page cached for as long as its `Cache-Control` header says.
 - The CDN never caches responses that set cookies, or responses whose `Cache-Control` header has `private` or `no-store`.
 - You choose what to cache with standard `Cache-Control` headers. There's no other configuration.
 
-Edge caching also benefits storefronts that already cache pages and `fetch` requests, such as with [Next.js ISR](../page.mdx#nextjs-isr-caching). Those caches still run your storefront's code on every request, while the CDN skips it entirely.
+The Storefront CDN also benefits storefronts that already cache pages and `fetch` requests, such as with [Next.js ISR](../page.mdx#nextjs-isr-caching). Those caches still run your storefront's code on every request, while the CDN skips it entirely.
 
 <Note type="warning">
 
