@@ -244,6 +244,16 @@ function getValidItemsForPromotion(
       return false
     }
 
+    if (
+      !isTargetShippingMethod &&
+      !meetsLineItemMinQuantity(
+        item as PromotionTypes.ComputeActionItemLine,
+        promotion.application_method?.line_item_min_quantity
+      )
+    ) {
+      return false
+    }
+
     if (!hasTargetRules) {
       return true
     }
@@ -254,4 +264,20 @@ function getValidItemsForPromotion(
       ApplicationMethodTargetType.ITEMS
     )
   })
+}
+
+/**
+ * Whether the line item's own quantity reaches the application method's
+ * `line_item_min_quantity`. Quantities of other line items are not taken into account,
+ * so two lines of 2 don't satisfy a `line_item_min_quantity` of 3.
+ */
+function meetsLineItemMinQuantity(
+  item: PromotionTypes.ComputeActionItemLine,
+  lineItemMinQuantity: BigNumberInput | null | undefined
+): boolean {
+  if (lineItemMinQuantity === null || lineItemMinQuantity === undefined) {
+    return true
+  }
+
+  return MathBN.gte(item.quantity, lineItemMinQuantity)
 }

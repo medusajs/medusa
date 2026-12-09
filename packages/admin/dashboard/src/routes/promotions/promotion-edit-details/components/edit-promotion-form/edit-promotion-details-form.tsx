@@ -35,6 +35,7 @@ const EditPromotionSchema = zod.object({
   target_selection_strategy: zod
     .enum(["most_expensive_first", "cheapest_first"])
     .optional(),
+  line_item_min_quantity: zod.number().int().min(1).optional().nullable(),
 })
 
 export const EditPromotionDetailsForm = ({
@@ -56,6 +57,8 @@ export const EditPromotionDetailsForm = ({
       max_quantity: promotion.application_method!.max_quantity,
       target_selection_strategy:
         promotion.application_method!.target_selection_strategy,
+      line_item_min_quantity:
+        promotion.application_method!.line_item_min_quantity ?? null,
     },
     resolver: zodResolver(EditPromotionSchema),
   })
@@ -71,6 +74,9 @@ export const EditPromotionDetailsForm = ({
   })
 
   const isFixedValueType = watchValueType === "fixed"
+  const showMinQuantity =
+    promotion.type === "standard" &&
+    promotion.application_method!.target_type === "items"
   const originalAllocation = promotion.application_method!.allocation
 
   const { mutateAsync, isPending } = useUpdatePromotion(promotion.id)
@@ -96,6 +102,9 @@ export const EditPromotionDetailsForm = ({
           max_quantity: data.max_quantity,
           ...(promotion.type === "buyget" && {
             target_selection_strategy: data.target_selection_strategy,
+          }),
+          ...(showMinQuantity && {
+            line_item_min_quantity: data.line_item_min_quantity ?? null,
           }),
         },
       },
@@ -432,6 +441,46 @@ export const EditPromotionDetailsForm = ({
                               i18nKey="promotions.form.max_quantity.description"
                               components={[<br key="break" />]}
                             />
+                          </Text>
+                          <Form.ErrorMessage />
+                        </Form.Item>
+                      )
+                    }}
+                  />
+                )}
+                {showMinQuantity && (
+                  <Form.Field
+                    control={form.control}
+                    name="line_item_min_quantity"
+                    render={() => {
+                      return (
+                        <Form.Item>
+                          <Form.Label optional>
+                            {t("promotions.form.line_item_min_quantity.title")}
+                          </Form.Label>
+
+                          <Form.Control>
+                            <Input
+                              {...form.register("line_item_min_quantity", {
+                                setValueAs: (value) =>
+                                  value === "" || value === null
+                                    ? null
+                                    : Number(value),
+                              })}
+                              type="number"
+                              min={1}
+                              placeholder="3"
+                            />
+                          </Form.Control>
+
+                          <Text
+                            size="small"
+                            leading="compact"
+                            className="text-ui-fg-subtle"
+                          >
+                            {t(
+                              "promotions.form.line_item_min_quantity.description"
+                            )}
                           </Text>
                           <Form.ErrorMessage />
                         </Form.Item>
