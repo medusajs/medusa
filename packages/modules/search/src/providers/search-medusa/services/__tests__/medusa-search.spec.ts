@@ -32,7 +32,7 @@ const createService = () =>
   )
 
 describe("MedusaSearchService", () => {
-  it("requires Cloud credentials from provider options", () => {
+  it("requires an endpoint, and a handle with a key", () => {
     expect(() => new MedusaSearchService({}, {} as any)).toThrow(
       /explicit "endpoint"/
     )
@@ -41,7 +41,7 @@ describe("MedusaSearchService", () => {
         new MedusaSearchService({}, {
           endpoint: "https://search.medusa.example",
         } as any)
-    ).toThrow(/explicit "api_key"/)
+    ).not.toThrow()
     expect(
       () =>
         new MedusaSearchService({}, {

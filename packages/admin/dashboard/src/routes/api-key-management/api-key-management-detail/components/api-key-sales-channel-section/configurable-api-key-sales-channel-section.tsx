@@ -9,6 +9,7 @@ import { ConfigurableDataTable } from "../../../../../components/table/configura
 import { useBatchRemoveSalesChannelsFromApiKey } from "../../../../../hooks/api/api-keys"
 import { useSalesChannels } from "../../../../../hooks/api/sales-channels"
 import { createTableAdapter } from "../../../../../lib/table/table-adapters"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 // Registers the `sales_channel_status` renderer for the is_disabled pill.
 import "../../../../sales-channels/sales-channel-list/components/sales-channel-table-renderers"
 
@@ -149,14 +150,7 @@ export const ConfigurableApiKeySalesChannelSection = ({
                 publishable_key_id: apiKey.id,
               },
               {
-                placeholderData: (previousData: any, previousQuery: any) => {
-                  const prevFields =
-                    previousQuery?.[previousQuery?.length - 1]?.query?.fields
-                  if (prevFields && prevFields !== fields) {
-                    return undefined
-                  }
-                  return previousData
-                },
+                placeholderData: keepPreviousDataForFields(fields),
               }
             )
           return { data: sales_channels, count, isLoading, isError, error }

@@ -50,6 +50,7 @@
     "@medusajs/framework": "2.23.2"
   },
   "dependencies": {
+    "@medusajs/oidc": "2.23.2",
     "stripe": "^23.1.0"
   }
 }

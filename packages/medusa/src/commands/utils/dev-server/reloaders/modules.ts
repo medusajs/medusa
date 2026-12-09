@@ -4,9 +4,9 @@ import {
   ContainerRegistrationKeys,
   dynamicImport,
 } from "@medusajs/framework/utils"
-import { join, relative } from "path"
+import { join, relative, sep } from "path"
 import { ModuleCacheManager } from "../module-cache-manager"
-import { CONFIG, FileChangeAction } from "../types"
+import { CONFIG, FileChangeAction, getResourceType } from "../types"
 import { BaseReloader } from "./base"
 import { HMRReloadError } from "../errors"
 
@@ -14,9 +14,14 @@ import { HMRReloadError } from "../errors"
  * Handles hot reloading of custom modules in the /modules directory
  */
 export class ModuleReloader extends BaseReloader {
+  #cacheManager: ModuleCacheManager
   #logSource: string
   #logger: Logger
   #rootDirectory: string
+  #pendingModules = new Map<
+    string,
+    { relativePath: string; files: Set<string> }
+  >()
 
   constructor(
     cacheManager: ModuleCacheManager,
@@ -25,32 +30,19 @@ export class ModuleReloader extends BaseReloader {
     logger: Logger
   ) {
     super(cacheManager, logSource, logger)
+    this.#cacheManager = cacheManager
     this.#logSource = logSource
     this.#logger = logger
     this.#rootDirectory = rootDirectory
   }
 
   /**
-   * Check if a file path is within a module directory
-   */
-  private isModulePath(filePath: string): boolean {
-    return filePath.includes("modules/")
-  }
-
-  /**
    * Extract module name from file path
-   * e.g., "/path/to/project/modules/contact-us/service.ts" -> "contact-us"
+   * e.g., "/path/to/project/src/modules/contact-us/service.ts" -> "contact-us"
    */
   private getModuleNameFromPath(filePath: string): string | null {
-    const modulesPattern = "modules/"
-    const parts = filePath.split(modulesPattern)
-
-    if (parts.length < 2) {
-      return null
-    }
-
-    const afterModules = parts[1]
-    const moduleName = afterModules.split("/")[0]
+    // [ "src", "modules", "<name>", ... ]
+    const moduleName = relative(this.#rootDirectory, filePath).split(sep)[2]
 
     return moduleName || null
   }
@@ -146,36 +138,57 @@ export class ModuleReloader extends BaseReloader {
   }
 
   /**
-   * Clear all module files from require cache
+   * Clear all module files and their parent importers from require cache,
+   * returning cleared non-module resource files that should be reloaded.
    */
-  private clearModuleFilesCache(moduleDirectory: string): void {
+  private async clearModuleFilesCache(
+    moduleDirectory: string,
+    changedFiles: Iterable<string>
+  ): Promise<string[]> {
     const relativeModuleDirectory = relative(
       this.#rootDirectory,
       moduleDirectory
     )
-    Object.keys(require.cache).forEach((cachedPath) => {
+    const moduleFiles = new Set<string>(changedFiles)
+    for (const cachedPath of Object.keys(require.cache)) {
       if (
         !CONFIG.EXCLUDED_PATH_PATTERNS.some((pattern) =>
           cachedPath.includes(pattern)
         ) &&
         cachedPath.includes(relativeModuleDirectory)
       ) {
-        delete require.cache[cachedPath]
+        moduleFiles.add(cachedPath)
       }
+    }
+
+    const clearedImporters = new Set<string>()
+    for (const cachedPath of moduleFiles) {
+      await this.#cacheManager.clear(
+        cachedPath,
+        this.#logger,
+        async (clearedPath) => {
+          if (!clearedPath.includes(relativeModuleDirectory)) {
+            clearedImporters.add(clearedPath)
+          }
+        },
+        false
+      )
+    }
+
+    return Array.from(clearedImporters).filter((file) => {
+      const resourceType = getResourceType(file, this.#rootDirectory)
+      return resourceType && resourceType !== "module"
     })
   }
 
   /**
-   * Reload a module when its files change
+   * Queue a module for reload when one of its files changes. Multiple file
+   * changes in the same module within one batch reload the module once.
    */
   async reload(
     action: FileChangeAction,
     absoluteFilePath: string
   ): Promise<void> {
-    if (!this.isModulePath(absoluteFilePath)) {
-      return
-    }
-
     const moduleName = this.getModuleNameFromPath(absoluteFilePath)
     if (!moduleName) {
       this.#logger.warn(
@@ -209,13 +222,58 @@ export class ModuleReloader extends BaseReloader {
       return
     }
 
+    const existing = this.#pendingModules.get(moduleName)
+    if (existing) {
+      existing.relativePath = relativePath
+      existing.files.add(absoluteFilePath)
+    } else {
+      this.#pendingModules.set(moduleName, {
+        relativePath,
+        files: new Set([absoluteFilePath]),
+      })
+    }
+  }
+
+  clearPending(): void {
+    this.#pendingModules.clear()
+  }
+
+  /**
+   * Reload each module that had file changes since the last reload, once per
+   * module. Returns non-module resource files (routes, workflows, subscribers,
+   * jobs) that imported from the reloaded modules and should be reloaded too.
+   */
+  async reloadModulesIfNeeded(): Promise<string[]> {
+    if (!this.#pendingModules.size) {
+      return []
+    }
+
+    const modulesToReload = Array.from(this.#pendingModules.entries())
+    this.#pendingModules.clear()
+
+    const affectedImporters = new Set<string>()
+    for (const [moduleName, { relativePath, files }] of modulesToReload) {
+      const importers = await this.reloadModule(moduleName, relativePath, files)
+      for (const file of importers) {
+        affectedImporters.add(file)
+      }
+    }
+
+    return Array.from(affectedImporters)
+  }
+
+  private async reloadModule(
+    moduleName: string,
+    relativePath: string,
+    changedFiles: Set<string>
+  ): Promise<string[]> {
     // Get the module information
     const moduleInfo = await this.getModuleInfo(moduleName)
     if (!moduleInfo) {
       this.#logger.warn(
         `${this.#logSource} Could not find module config for: ${moduleName}`
       )
-      return
+      return []
     }
 
     const { moduleKey, serviceName } = moduleInfo
@@ -236,7 +294,10 @@ export class ModuleReloader extends BaseReloader {
       }
 
       const moduleDirectory = this.getModuleDirectory(moduleName)
-      this.clearModuleFilesCache(moduleDirectory)
+      const affectedImporters = await this.clearModuleFilesCache(
+        moduleDirectory,
+        changedFiles
+      )
 
       const medusaAppLoader = new MedusaAppLoader()
       const newModuleInstance = (await medusaAppLoader.reloadSingleModule({
@@ -251,6 +312,8 @@ export class ModuleReloader extends BaseReloader {
       this.#logger.info(
         `${this.#logSource} Successfully reloaded module "${serviceName}"`
       )
+
+      return affectedImporters
     } catch (error: any) {
       this.#logger.error(
         `${this.#logSource} Failed to reload module "${serviceName}": ${

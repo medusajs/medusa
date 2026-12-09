@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../../lib/table/table-adapters"
 import { CampaignListTableActions } from "./campaign-list-table-actions"
+import { keepPreviousDataForFields } from "../../../../lib/keep-previous-data-for-fields"
 
 export function createCampaignTableAdapter({
   t,
@@ -35,14 +36,7 @@ export function createCampaignTableAdapter({
           ...params,
         },
         {
-          placeholderData: (previousData, previousQuery: any) => {
-            const prevFields =
-              previousQuery?.[previousQuery?.length - 1]?.query?.fields
-            if (prevFields && prevFields !== fields) {
-              return undefined
-            }
-            return previousData
-          },
+          placeholderData: keepPreviousDataForFields(fields),
         }
       )
       return { data: campaigns, count, isLoading, isError, error }

@@ -87,6 +87,28 @@ describe("the build's import resolution", () => {
     expect(resolved).toEqual([])
   })
 
+  it("compiles in a file whose path has a folder named *", async () => {
+    const root = createApp({
+      "app/api/*/route.js": `require("./helper"); require("../../shared");`,
+      "app/api/*/helper.js": "",
+      "app/shared.js": "",
+    })
+    writeFileSync(
+      path.join(root, "app/index.js"),
+      `require(${JSON.stringify(path.join(root, "app/api/*/route.js"))});`
+    )
+
+    const { inputs, externals } = await bundle(root)
+
+    expect(inputs.sort()).toEqual([
+      "app/api/*/helper.js",
+      "app/api/*/route.js",
+      "app/index.js",
+      "app/shared.js",
+    ])
+    expect(externals).toEqual([])
+  })
+
   it("leaves what can't be compiled in as a require", async () => {
     const root = createApp({
       "app/index.js": `require("./missing"); require("./page.html"); require("./styles"); require("not-installed"); require("fs"); require("node:path"); require("./addon.node");`,

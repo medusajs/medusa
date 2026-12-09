@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "{{title}} uitvouwen",
     "numberOfKeys_one": "{{count}} sleutel",
     "numberOfKeys_other": "{{count}} sleutels",
     "drawer": {
@@ -283,6 +284,7 @@
         "title": "Navigatie",
         "description": "Navigatiemenu voor het dashboard."
       },
+      "toggleSidebar": "Zijbalk in-/uitschakelen",
       "common": {
         "extensions": "Extensies"
       },
@@ -4016,7 +4018,8 @@
     },
     "noPermissions": {
       "title": "Nog geen machtigingen",
-      "description": "U heeft nog geen machtigingen toegewezen gekregen. Neem contact op met uw beheerder om toegang te vragen tot de gebieden die u nodig heeft."
+      "description": "U heeft nog geen machtigingen toegewezen gekregen. Neem contact op met uw beheerder om toegang te vragen tot de gebieden die u nodig heeft.",
+      "noRoleDescription": "U heeft nog geen rol toegewezen gekregen. Vraag uw beheerder om een rol aan u toe te wijzen."
     },
     "requiredPermissions": {
       "title": "Vereiste machtigingen",

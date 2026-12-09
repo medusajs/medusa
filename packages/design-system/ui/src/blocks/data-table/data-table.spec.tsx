@@ -4,7 +4,9 @@ import {
   render,
   renderHook,
   screen,
+  waitFor,
 } from "@testing-library/react"
+import userEvent from "@testing-library/user-event"
 import * as React from "react"
 import { describe, expect, it, vi } from "vitest"
 
@@ -160,5 +162,75 @@ describe("DataTable", () => {
 
     act(() => result.current.removeFilter("name"))
     expect(onFilteringChange).toHaveBeenLastCalledWith({})
+  })
+
+  describe("cell tooltip", () => {
+    const ActionTable = () => {
+      const instance = useDataTable({
+        data: [data[0]],
+        columns: [
+          helper.accessor("name", { header: "Name" }),
+          helper.action({ actions: [{ label: "Edit", onClick: () => {} }] }),
+        ],
+        getRowId: (r) => r.id,
+        rowCount: 1,
+      })
+      return (
+        <TooltipProvider delayDuration={0}>
+          <DataTable instance={instance}>
+            <DataTable.Table />
+          </DataTable>
+        </TooltipProvider>
+      )
+    }
+
+    const mockOverflow = () => {
+      const scroll = vi
+        .spyOn(HTMLElement.prototype, "scrollWidth", "get")
+        .mockReturnValue(58)
+      const client = vi
+        .spyOn(HTMLElement.prototype, "clientWidth", "get")
+        .mockReturnValue(26)
+      return () => {
+        scroll.mockRestore()
+        client.mockRestore()
+      }
+    }
+
+    const getTooltipContent = () =>
+      document.querySelector<HTMLElement>(".max-w-\\[360px\\]")
+
+    it("shows the cell text in a tooltip when an overflowing cell is hovered", async () => {
+      const restore = mockOverflow()
+      try {
+        render(<ActionTable />)
+        const user = userEvent.setup()
+        await user.hover(screen.getByText("Alpha"))
+
+        await waitFor(() => expect(getTooltipContent()).not.toBeNull())
+        expect(getTooltipContent()!.hasAttribute("hidden")).toBe(false)
+        expect(getTooltipContent()!.textContent).toContain("Alpha")
+      } finally {
+        restore()
+      }
+    })
+
+    it("doesn't show an empty tooltip when an overflowing cell has no text", async () => {
+      const restore = mockOverflow()
+      try {
+        render(<ActionTable />)
+        const user = userEvent.setup()
+        const actionCell = screen
+          .getAllByRole("row")[1]
+          .querySelectorAll("td")[1]
+          .querySelector<HTMLElement>(".truncate")!
+        await user.hover(actionCell)
+
+        await waitFor(() => expect(getTooltipContent()).not.toBeNull())
+        expect(getTooltipContent()!.hasAttribute("hidden")).toBe(true)
+      } finally {
+        restore()
+      }
+    })
   })
 })
