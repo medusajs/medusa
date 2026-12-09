@@ -49219,6 +49219,7 @@ The [ApplicationMethod data model](undefined/references/promotion/models/Applica
 |`value`|How much is discounted? Its meaning depends on the `type`: a fixed amount when `type` is `fixed`, or a percentage between `0` and `100` when `type` is `percentage`.|A number, such as `10`.|
 |`currency_code`|Which currency does the promotion apply to? Only carts whose currency matches receive the discount. Required for `fixed` promotions, as explained in the [Discount Value and Currency section](#discount-value-and-currency).|A currency code, such as `usd`.|
 |`target_selection_strategy`|Which eligible items does a `buyget` promotion discount? Learn more in the [Target Selection Strategy section](#target-selection-strategy).|`most_expensive_first` (default), `cheapest_first`|
+|`line_item_min_quantity`|What's the minimum quantity a single line item must have for a `standard` promotion to apply to it? Learn more in the [Minimum Line Item Quantity section](#minimum-line-item-quantity).|An integer greater than or equal to `1`, or `null`.|
 
 ***
 
@@ -49469,6 +49470,61 @@ The Promotion Module will try to apply the promotion to the item with the lowest
 ```
 
 The promotion is applied to all `3` quantities of the item with the lowest price. Since the `max_quantity` is `5`, the promotion is applied to `2` quantities of the other item, reaching the `max_quantity` limit.
+
+***
+
+## Minimum Line Item Quantity
+
+The `line_item_min_quantity` property is available from [Medusa v2.23.3](https://github.com/medusajs/medusa/releases/tag/v2.23.3).
+
+You can set the `line_item_min_quantity` property of `ApplicationMethod` to apply the promotion only to line items whose quantity reaches a minimum. For example, set it to `3` to create a "10% off when you buy 3 or more of the same item" promotion.
+
+The Promotion Module checks each line item's own quantity. It doesn't add up the quantities of different line items. So, two line items with a quantity of `2` each don't meet a `line_item_min_quantity` of `3`.
+
+```json title="Example Cart"
+{
+  "cart": {
+    "items": [
+      {
+        "id": "item_1",
+        "quantity": 3 // The promotion is applied to this item
+      },
+      {
+        "id": "item_2",
+        "quantity": 2 // The promotion is NOT applied to this item
+      },
+      {
+        "id": "item_3",
+        "quantity": 2 // The promotion is NOT applied to this item
+      }
+    ]
+  }
+}
+```
+
+The Promotion Module excludes line items below the minimum quantity before it applies the `allocation`. For example, when the `allocation` is `across`, the discount is split only between the line items that meet the minimum quantity.
+
+The `line_item_min_quantity` property has the following restrictions:
+
+- It must be an integer greater than or equal to `1`. Set it to `null` to remove the restriction.
+- It's only allowed when the `target_type` is `items`. If you update an application method's `target_type` to another value, the Promotion Module resets `line_item_min_quantity` to `null`.
+- It's not allowed for `buyget` promotions. Use the `buy_rules_min_quantity` property instead.
+
+For example, to create a promotion that discounts `10%` from line items with a quantity of at least `3`:
+
+```ts
+const promotion = await promotionModuleService.createPromotions({
+  code: "BULK10",
+  type: "standard",
+  application_method: {
+    type: "percentage",
+    target_type: "items",
+    allocation: "each",
+    value: 10,
+    line_item_min_quantity: 3,
+  },
+})
+```
 
 
 # Campaign
