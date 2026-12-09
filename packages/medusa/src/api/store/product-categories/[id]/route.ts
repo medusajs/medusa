@@ -28,7 +28,7 @@ export const GET = async (
     }
   )
 
-  if (!category) {
+  if (!category.length) {
     throw new MedusaError(
       MedusaError.Types.NOT_FOUND,
       `Product category with id: ${req.params.id} was not found`
