@@ -63,4 +63,10 @@ export interface SearchIndexDetails {
    * Leaf fields stored in the index.
    */
   fields: SearchIndexFieldInfo[]
+  /**
+   * When the active version last finished a seed or reindex (that run's
+   * `completed_at`), or `null` if it never has. Document writes from events
+   * don't change it.
+   */
+  last_synced_at: Date | null
 }

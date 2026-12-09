@@ -7,20 +7,23 @@ import {
   AbstractAuditProviderService,
   MedusaError,
 } from "@medusajs/framework/utils"
+import { getMedusaOidcToken } from "@medusajs/oidc"
 
 export type MedusaAuditProviderOptions = {
   /**
-   * The Medusa Cloud API key.
+   * The Medusa Cloud API key. Without it, the provider sends a Medusa OIDC
+   * token from `@medusajs/oidc`.
    */
-  api_key: string
+  api_key?: string
   /**
    * The base URL of the Medusa Cloud audit service.
    */
   endpoint: string
   /**
    * The handle of the Medusa Cloud environment the audit logs belong to.
+   * Required with `api_key`; a Medusa OIDC token names the environment.
    */
-  environment_handle: string
+  environment_handle?: string
   /**
    * @ignore
    *
@@ -60,7 +63,10 @@ export class MedusaAuditService extends AbstractAuditProviderService {
   constructor(_: unknown, options: MedusaAuditProviderOptions) {
     super()
 
-    for (const key of ["endpoint", "api_key", "environment_handle"] as const) {
+    const required = options?.api_key
+      ? (["endpoint", "environment_handle"] as const)
+      : (["endpoint"] as const)
+    for (const key of required) {
       if (!options?.[key]) {
         throw new MedusaError(
           MedusaError.Types.INVALID_ARGUMENT,
@@ -167,8 +173,12 @@ export class MedusaAuditService extends AbstractAuditProviderService {
         method,
         headers: {
           "Content-Type": "application/json",
-          Authorization: `Basic ${this.options_.api_key}`,
-          "x-medusa-environment-handle": this.options_.environment_handle,
+          Authorization: this.options_.api_key
+            ? `Basic ${this.options_.api_key}`
+            : `Bearer ${await getMedusaOidcToken()}`,
+          ...(this.options_.environment_handle && {
+            "x-medusa-environment-handle": this.options_.environment_handle,
+          }),
         },
         body: payload ? JSON.stringify(payload) : undefined,
       }

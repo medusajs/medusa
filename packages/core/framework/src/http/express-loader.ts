@@ -3,7 +3,7 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { dynamicImport } from "@medusajs/utils"
 import compression from "compression"
 import cookieParser from "cookie-parser"
-import express, { Express, RequestHandler } from "express"
+import express, { Express, RequestHandler, Response } from "express"
 import session from "express-session"
 import morgan from "morgan"
 import path from "path"
@@ -16,6 +16,59 @@ import {
 } from "./utils/http-compression"
 
 const NOISY_ENDPOINTS_CHUNKS = ["@fs", "@id", "@vite", "@react", "node_modules"]
+
+const LOGGABLE_QUERY_PARAMS = new Set([
+  "limit",
+  "offset",
+  "order",
+  "fields",
+  "with_deleted",
+])
+
+/**
+ * Replaces query parameter values in a URL with `[redacted]`, except for
+ * parameters that never carry secrets or personal data.
+ */
+export function redactUrlForLog(url: string | undefined) {
+  if (!url) {
+    return url
+  }
+
+  const queryStart = url.indexOf("?")
+  if (queryStart === -1) {
+    return url
+  }
+
+  const hashStart = url.indexOf("#", queryStart)
+  const queryEnd = hashStart === -1 ? url.length : hashStart
+
+  const query = url
+    .slice(queryStart + 1, queryEnd)
+    .split("&")
+    .map((pair) => {
+      if (!pair) {
+        return pair
+      }
+
+      const separator = pair.indexOf("=")
+      const key = separator === -1 ? pair : pair.slice(0, separator)
+      let decodedKey = key
+      try {
+        decodedKey = decodeURIComponent(key.replace(/\+/g, " "))
+      } catch {
+        // Ignore URI malformed errors and keep the original key
+      }
+
+      if (LOGGABLE_QUERY_PARAMS.has(decodedKey)) {
+        return pair
+      }
+
+      return separator === -1 ? "[redacted]" : `${key}=[redacted]`
+    })
+    .join("&")
+
+  return `${url.slice(0, queryStart)}?${query}`
+}
 
 export const isHealthCheck = (req: MedusaRequest) =>
   req.originalUrl.split("?")[0] === "/health"
@@ -62,6 +115,27 @@ export function applySecurityHeaders(
     res.setHeader("Content-Security-Policy", contentSecurityPolicy)
     next()
   })
+}
+
+export const STATIC_FILES_CONTENT_SECURITY_POLICY =
+  "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+
+/**
+ * Serves files under `/static` with a sandboxed Content Security Policy.
+ */
+export function serveStaticFiles(app: Express, dir: string) {
+  // Currently we don't allow configuration of static files, but this can be revisited as needed.
+  app.use(
+    "/static",
+    express.static(dir, {
+      setHeaders: (res: Response) => {
+        res.append(
+          "Content-Security-Policy",
+          STATIC_FILES_CONTENT_SECURITY_POLICY
+        )
+      },
+    })
+  )
 }
 
 export async function expressLoader({
@@ -201,7 +275,7 @@ export async function expressLoader({
         // Standard HTTP request properties
         http_version: tokens["http-version"](req, res),
         method: tokens.method(req, res),
-        path: tokens.url(req, res),
+        path: redactUrlForLog(tokens.url(req, res)),
 
         // Response details
         status: Number(tokens.status(req, res)),
@@ -210,7 +284,7 @@ export async function expressLoader({
         duration: Number(tokens["response-time"](req, res)),
 
         // Useful headers that might help in debugging or tracing
-        referrer: tokens.referrer(req, res) || "-",
+        referrer: redactUrlForLog(tokens.referrer(req, res)) || "-",
         user_agent: tokens["user-agent"](req, res),
 
         timestamp: new Date().toISOString(),
@@ -223,23 +297,31 @@ export async function expressLoader({
       skip: shouldSkipHttpLog,
     })
   } else {
-    loggingMiddleware = morgan(
-      ":method :url ← :referrer (:status) - :response-time ms",
-      {
-        skip: shouldSkipHttpLog,
-        stream: {
-          write: (message: string) => logger.http(message.trim()),
-        },
-      }
-    )
+    const devFormat = (tokens, req, res) =>
+      [
+        tokens.method(req, res),
+        redactUrlForLog(tokens.url(req, res)),
+        "←",
+        redactUrlForLog(tokens.referrer(req, res)) || "-",
+        `(${tokens.status(req, res) ?? "-"})`,
+        "-",
+        tokens["response-time"](req, res) ?? "-",
+        "ms",
+      ].join(" ")
+
+    loggingMiddleware = morgan(devFormat, {
+      skip: shouldSkipHttpLog,
+      stream: {
+        write: (message: string) => logger.http(message.trim()),
+      },
+    })
   }
 
   app.use(loggingMiddleware)
   app.use(cookieParser())
   app.use(session(sessionOpts))
 
-  // Currently we don't allow configuration of static files, but this can be revisited as needed.
-  app.use("/static", express.static(path.join(baseDir, "static")))
+  serveStaticFiles(app, path.join(baseDir, "static"))
 
   const shutdown = async () => {
     redisClient?.destroy()

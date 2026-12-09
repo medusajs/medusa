@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Expandera {{title}}",
     "numberOfKeys_one": "{{count}} nyckel",
     "numberOfKeys_other": "{{count}} nycklar",
     "drawer": {
@@ -268,6 +269,7 @@
         "title": "Navigering",
         "description": "Navigeringsmeny för adminpanelen."
       },
+      "toggleSidebar": "Växla sidofält",
       "common": {
         "extensions": "Tillägg"
       },
@@ -3996,7 +3998,8 @@
     },
     "noPermissions": {
       "title": "Inga behörigheter ännu",
-      "description": "Du har inga behörigheter tilldelade ännu. Kontakta din administratör för att begära åtkomst till de områden du behöver."
+      "description": "Du har inga behörigheter tilldelade ännu. Kontakta din administratör för att begära åtkomst till de områden du behöver.",
+      "noRoleDescription": "Du har inte tilldelats en roll ännu. Be en administratör att tilldela dig en roll."
     },
     "requiredPermissions": {
       "title": "Obligatoriska behörigheter",
