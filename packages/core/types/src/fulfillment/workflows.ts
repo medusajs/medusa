@@ -282,4 +282,12 @@ export type ListShippingOptionsForOrderWorkflowInput = {
    * Whether to retrieve the shipping option's enabled in the store, which is the default.
    */
   enabled_in_store?: boolean
+  /**
+   * Only retrieve the shipping options of this stock location.
+   */
+  stock_location_id?: string
+  /**
+   * Only retrieve the shipping options of this shipping profile.
+   */
+  shipping_profile_id?: string
 }
