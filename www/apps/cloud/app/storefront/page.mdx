@@ -111,7 +111,7 @@ The cache works as follows:
 - On-demand revalidation with `revalidatePath` and `revalidateTag` clears the cached page for all instances.
 - The cache is scoped to a deployment. After a new deployment, your storefront renders each page again on its first request.
 - Cached pages expire one day after they're generated. Your storefront renders an expired page again on its next request.
-- `revalidatePath` and `revalidateTag` don't clear pages cached by the [Storefront CDN](./settings/page.mdx#storefront-cdn). To remove them, [purge the CDN cache](./settings/page.mdx#purge-the-cdn-cache).
+- `revalidatePath` and `revalidateTag` don't clear pages cached with [CDN caching](./settings/page.mdx#cdn-caching). To remove them, [purge the CDN cache](./settings/page.mdx#purge-the-cdn-cache).
 
 For new projects, Medusa stores this cache in the project's region, close to your Medusa backend.
 
