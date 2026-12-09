@@ -37,24 +37,9 @@ const { sdk } = require("../../../../../lib/queries/sdk")
 const { ShippingOptionField } = require("../page")
 
 describe("ShippingOptionField", () => {
-  it("loads order shipping options and shows choices for the location and profile", async () => {
-    const option = (name: string, location: string, profile: string) => ({
-      id: name,
-      name,
-      shipping_profile_id: profile,
-      service_zone: { fulfillment_set: { location: { id: location } } },
-      rules: [],
-    })
+  it("requests the order's shipping options for the location and profile", async () => {
     const result = {
-      shipping_options: [
-        option("US shipping", "location_1", "profile_1"),
-        option("Other location", "location_2", "profile_1"),
-        option("Other profile", "location_1", "profile_2"),
-        {
-          ...option("Return shipping", "location_1", "profile_1"),
-          rules: [{ attribute: "is_return", value: "true" }],
-        },
-      ],
+      shipping_options: [{ id: "so_1", name: "US shipping" }],
     }
     sdk.admin.order.listShippingOptions.mockResolvedValue(result)
     useQuery.mockReturnValue({ data: result, isFetching: false })
@@ -68,10 +53,10 @@ describe("ShippingOptionField", () => {
     )
     await useQuery.mock.calls[0][0].queryFn()
 
-    expect(sdk.admin.order.listShippingOptions).toHaveBeenCalledWith("order_1")
+    expect(sdk.admin.order.listShippingOptions).toHaveBeenCalledWith(
+      "order_1",
+      { stock_location_id: "location_1", shipping_profile_id: "profile_1" }
+    )
     expect(html).toContain("US shipping")
-    expect(html).not.toContain("Other location")
-    expect(html).not.toContain("Other profile")
-    expect(html).not.toContain("Return shipping")
   })
 })

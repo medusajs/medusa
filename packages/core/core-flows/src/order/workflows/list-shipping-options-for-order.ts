@@ -92,11 +92,18 @@ export const listShippingOptionsForOrderWorkflow = createWorkflow(
     )
 
     const { fulfillmentSetIds } = transform(
-      { scFulfillmentSets },
-      ({ scFulfillmentSets }) => {
+      { scFulfillmentSets, input },
+      ({ scFulfillmentSets, input }) => {
         const fulfillmentSetIds = new Set<string>()
 
         scFulfillmentSets.stock_locations.forEach((stockLocation) => {
+          if (
+            input.stock_location_id &&
+            stockLocation.id !== input.stock_location_id
+          ) {
+            return
+          }
+
           stockLocation.fulfillment_sets.forEach((fulfillmentSet) => {
             fulfillmentSetIds.add(fulfillmentSet.id)
           })
@@ -109,11 +116,14 @@ export const listShippingOptionsForOrderWorkflow = createWorkflow(
     )
 
     const queryVariables = transform(
-      { fulfillmentSetIds, order },
-      ({ fulfillmentSetIds, order }) => {
+      { fulfillmentSetIds, order, input },
+      ({ fulfillmentSetIds, order, input }) => {
         return {
           filters: {
             fulfillment_set_id: fulfillmentSetIds,
+            ...(input.shipping_profile_id
+              ? { shipping_profile_id: input.shipping_profile_id }
+              : {}),
 
             address: {
               country_code: order.shipping_address?.country_code,
@@ -157,8 +167,22 @@ export const listShippingOptionsForOrderWorkflow = createWorkflow(
       ],
     }).config({ name: "shipping-options-query" })
 
+    const filteredShippingOptions = transform(
+      { shippingOptions, input },
+      ({ shippingOptions, input }) =>
+        // Not filtered through the fulfillment module's `context`: it requires
+        // every rule to match, which would drop options with an
+        // `enabled_in_store` rule.
+        shippingOptions.filter((shippingOption) => {
+          const isReturn = !!shippingOption.rules?.some(
+            (rule) => rule.attribute === "is_return" && rule.value === "true"
+          )
+          return isReturn === !!input.is_return
+        })
+    )
+
     const shippingOptionsWithInventory = transform(
-      { shippingOptions, order },
+      { shippingOptions: filteredShippingOptions, order },
       ({ shippingOptions, order }) =>
         shippingOptions.map((shippingOption) => {
           const locationId =

@@ -928,8 +928,17 @@ export const ShippingOptionField = ({
   const locationId = useWatch({ control, name: "location_id" })
 
   const { data, error, isFetching } = useQuery({
-    queryKey: ["order-shipping-options", preview.id],
-    queryFn: () => sdk.admin.order.listShippingOptions(preview.id),
+    queryKey: [
+      "order-shipping-options",
+      preview.id,
+      locationId,
+      shippingProfileId,
+    ],
+    queryFn: () =>
+      sdk.admin.order.listShippingOptions(preview.id, {
+        stock_location_id: locationId,
+        shipping_profile_id: shippingProfileId,
+      }),
     enabled: !!locationId && !!shippingProfileId,
   })
 
@@ -937,16 +946,10 @@ export const ShippingOptionField = ({
     throw error
   }
 
-  const shippingOptions = (data?.shipping_options ?? [])
-    .filter(
-      (option) =>
-        option.shipping_profile_id === shippingProfileId &&
-        option.service_zone?.fulfillment_set?.location?.id === locationId &&
-        !option.rules?.some(
-          (rule) => rule.attribute === "is_return" && rule.value === "true"
-        )
-    )
-    .map((option) => ({ label: option.name, value: option.id }))
+  const shippingOptions = (data?.shipping_options ?? []).map((option) => ({
+    label: option.name,
+    value: option.id,
+  }))
 
   const tooltipContent =
     !locationId && !shippingProfileId
