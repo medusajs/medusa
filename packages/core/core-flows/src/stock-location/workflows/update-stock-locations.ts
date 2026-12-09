@@ -92,17 +92,67 @@ export const updateStockLocationsWorkflow = createWorkflow(
         return {
           stockLocationInput: {
             selector: input.selector,
-            update: stockLocationInput,
+            update: {
+              ...stockLocationInput,
+              // Keep an explicitly passed address_id. It is a valid update
+              // field and was previously dropped silently.
+              ...(address_id ? { address_id } : {}),
+            },
           },
           addressesInput,
         }
       }
     )
 
-    upsertStockLocationAddressesStep(normalizedData.addressesInput)
+    const upsertedAddresses = upsertStockLocationAddressesStep(
+      normalizedData.addressesInput
+    )
+
+    const stockLocationUpdateInput = transform(
+      {
+        stockLocationInput: normalizedData.stockLocationInput,
+        stockLocations,
+        upsertedAddresses,
+      },
+      ({ stockLocationInput, stockLocations, upsertedAddresses }) => {
+        const existingAddressIds = new Set(
+          stockLocations
+            .map((stockLocation) => stockLocation.address?.id)
+            .filter(Boolean)
+        )
+        const createdAddresses = (upsertedAddresses ?? []).filter(
+          (address) => !existingAddressIds.has(address.id)
+        )
+
+        // Link a newly created address to the location. Only do this when
+        // every matched location lacked an address, so a shared update never
+        // re-points a location that already had its own address.
+        const allLackedAddress =
+          stockLocations.length > 0 &&
+          stockLocations.every(
+            (stockLocation) => !stockLocation.address?.id
+          )
+
+        if (
+          createdAddresses.length &&
+          allLackedAddress &&
+          !stockLocationInput.update.address_id
+        ) {
+          return {
+            selector: stockLocationInput.selector,
+            update: {
+              ...stockLocationInput.update,
+              address_id: createdAddresses[0].id,
+            },
+          }
+        }
+
+        return stockLocationInput
+      }
+    )
 
     return new WorkflowResponse(
-      updateStockLocationsStep(normalizedData.stockLocationInput)
+      updateStockLocationsStep(stockLocationUpdateInput)
     )
   }
 )
