@@ -3650,6 +3650,7 @@
     "subtitle": "Ver os índices de pesquisa registados e reconstrui-los a partir dos dados de origem.",
     "fieldsLabel": "Campos indexados",
     "providerLabel": "Fornecedor",
+    "lastSyncedAtLabel": "Última sincronização",
     "reindex": "Reindexar",
     "reindexConfirmationTitle": "Reindexar {{name}}?",
     "reindexConfirmation": "Isto reconstrói o índice \"{{name}}\" a partir dos seus dados de origem. Os resultados de pesquisa para este índice podem estar incompletos até a reconstrução terminar.",

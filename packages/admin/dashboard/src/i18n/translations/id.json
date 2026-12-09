@@ -3642,6 +3642,7 @@
     "subtitle": "Lihat indeks pencarian yang terdaftar dan bangun ulang dari data sumber.",
     "fieldsLabel": "Kolom yang diindeks",
     "providerLabel": "Penyedia",
+    "lastSyncedAtLabel": "Terakhir disinkronkan",
     "reindex": "Indeks ulang",
     "reindexConfirmationTitle": "Indeks ulang {{name}}?",
     "reindexConfirmation": "Ini membangun ulang indeks \"{{name}}\" dari data sumbernya. Hasil pencarian untuk indeks ini mungkin tidak lengkap sampai pembangunan ulang selesai.",

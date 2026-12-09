@@ -3657,6 +3657,7 @@
     "subtitle": "Registrierte Suchindizes anzeigen und aus Quelldaten neu aufbauen.",
     "fieldsLabel": "Indizierte Felder",
     "providerLabel": "Anbieter",
+    "lastSyncedAtLabel": "Zuletzt synchronisiert",
     "reindex": "Neu indizieren",
     "reindexConfirmationTitle": "{{name}} neu indizieren?",
     "reindexConfirmation": "Dies baut den Index \"{{name}}\" aus seinen Quelldaten neu auf. Suchergebnisse für diesen Index können unvollständig sein, bis der Neuaufbau abgeschlossen ist.",
