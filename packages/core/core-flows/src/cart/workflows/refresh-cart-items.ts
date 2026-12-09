@@ -32,6 +32,11 @@ export type RefreshCartItemsWorkflowInput = {
    */
   cart_id: string
   /**
+   * The cart reference, if already retrieved. Used to avoid redundant cart
+   * fetches when upserting tax lines.
+   */
+  cart?: any
+  /**
    * The promotion codes applied on the cart.
    * These promotion codes will replace previously applied codes.
    */
@@ -226,13 +231,6 @@ export const refreshCartItemsWorkflow = createWorkflow(
       })
     })
 
-    const { data: refetchedCart } = useQueryGraphStep({
-      entity: "cart",
-      fields: cartFieldsForRefreshSteps,
-      filters: { id: input.cart_id },
-      options: { isList: false },
-    }).config({ name: "refetch-cart" })
-
     when("force-refresh-update-tax-lines", { input }, ({ input }) => {
       return !!input.force_refresh
     }).then(() => {
@@ -248,27 +246,41 @@ export const refreshCartItemsWorkflow = createWorkflow(
       )
     }).then(() => {
       upsertTaxLinesWorkflow.runAsStep({
-        input: transform(
-          { refetchedCart, input },
-          ({ refetchedCart, input }) => {
-            return {
-              cart: refetchedCart,
-              items: input.items ?? [],
-              shipping_methods: input.shipping_methods ?? [],
-              force_tax_calculation: input.force_tax_calculation,
-            }
+        input: transform({ input }, ({ input }) => {
+          return {
+            cart_id: input.cart_id,
+            cart: input.cart,
+            items: input.items ?? [],
+            shipping_methods: input.shipping_methods ?? [],
+            force_tax_calculation: input.force_tax_calculation,
           }
-        ),
+        }),
       })
     })
 
-    const cartPromoCodes = transform(
+    const { data: refetchedCart } = useQueryGraphStep({
+      entity: "cart",
+      fields: cartFieldsForRefreshSteps,
+      filters: { id: input.cart_id },
+      options: { isList: false },
+    }).config({ name: "refetch-cart" })
+
+    const { cartPromoCodes, skipShippingMethodsRefresh } = transform(
       { refetchedCart, input },
       ({ refetchedCart, input }) => {
-        if (isDefined(input.promo_codes)) {
-          return input.promo_codes
-        } else {
-          return refetchedCart.promotions.map((p) => p?.code).filter(Boolean)
+        const promoCodes = isDefined(input.promo_codes)
+          ? input.promo_codes
+          : refetchedCart.promotions.map((p) => p?.code).filter(Boolean)
+
+        const skipShippingMethodsRefresh =
+          !input.force_refresh &&
+          !input.items?.length &&
+          !isDefined(input.promo_codes) &&
+          !!input.shipping_methods?.length
+
+        return {
+          cartPromoCodes: promoCodes,
+          skipShippingMethodsRefresh,
         }
       }
     )
@@ -276,9 +288,11 @@ export const refreshCartItemsWorkflow = createWorkflow(
     updateCartPromotionsWorkflow.runAsStep({
       input: {
         cart_id: input.cart_id,
+        cart: refetchedCart,
         promo_codes: cartPromoCodes,
         action: PromotionActions.REPLACE,
         force_refresh_payment_collection: false,
+        skip_shipping_methods_refresh: skipShippingMethodsRefresh,
         additional_data: input.additional_data,
       },
     })

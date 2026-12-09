@@ -115,6 +115,7 @@ export const addShippingMethodToCartWorkflow = createWorkflow(
         input: {
           options: input.options,
           cart_id: cart.id,
+          cart,
           is_return: false,
           additional_data: input.additional_data,
         },
@@ -224,12 +225,43 @@ export const addShippingMethodToCartWorkflow = createWorkflow(
       })
     )
 
-    refreshCartItemsWorkflow.runAsStep({
-      input: {
-        cart_id: cart.id,
-        shipping_methods: createdShippingMethods,
-        additional_data: input.additional_data,
+    const refreshCartInput = transform(
+      {
+        cart,
+        createdShippingMethods,
+        currentCollidingShippingProfileMethodIds,
+        input,
       },
+      ({
+        cart,
+        createdShippingMethods,
+        currentCollidingShippingProfileMethodIds,
+        input,
+      }) => {
+        const removedIds = new Set(
+          currentCollidingShippingProfileMethodIds ?? []
+        )
+        const updatedShippingMethods = [
+          ...(cart.shipping_methods ?? []).filter(
+            (sm) => !removedIds.has(sm.id)
+          ),
+          ...(createdShippingMethods ?? []),
+        ]
+
+        return {
+          cart_id: cart.id,
+          cart: {
+            ...cart,
+            shipping_methods: updatedShippingMethods,
+          },
+          shipping_methods: createdShippingMethods,
+          additional_data: input.additional_data,
+        }
+      }
+    )
+
+    refreshCartItemsWorkflow.runAsStep({
+      input: refreshCartInput,
     })
 
     parallelize(

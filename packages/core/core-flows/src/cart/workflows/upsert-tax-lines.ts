@@ -21,6 +21,7 @@ import { taxLineContextResult } from "../utils/schemas"
 
 const cartFields = [
   "id",
+  "completed_at",
   "locale",
   "currency_code",
   "email",
@@ -29,7 +30,7 @@ const cartFields = [
   "items.id",
   "items.variant_id",
   "items.product_id",
-  "items.product.is_giftcard",
+  "items.is_giftcard",
   "items.product_title",
   "items.product_description",
   "items.product_subtitle",
@@ -48,6 +49,8 @@ const cartFields = [
   "items.tax_lines.code",
   "items.tax_lines.rate",
   "items.tax_lines.provider_id",
+  "shipping_methods.id",
+  "shipping_methods.name",
   "shipping_methods.tax_lines.id",
   "shipping_methods.tax_lines.description",
   "shipping_methods.tax_lines.code",
