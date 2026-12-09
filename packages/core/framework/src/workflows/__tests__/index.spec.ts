@@ -1,11 +1,14 @@
 import {
   ContainerRegistrationKeys,
   createMedusaContainer,
+  getDefinedWorkflow,
   Modules,
 } from "@medusajs/utils"
+import { MedusaWorkflow } from "@medusajs/workflows-sdk"
 import { join } from "path"
 import { asValue } from "../../deps/awilix"
 import { logger } from "../../logger"
+import { disabledWorkflowId } from "../__fixtures__/disabled-workflows/disabled-workflow"
 import { productWorkflowId } from "../__fixtures__/workflows/deep-workflows/product-updater"
 import { orderWorkflowId } from "../__fixtures__/workflows/order-notifier"
 import { WorkflowLoader } from "../workflow-loader"
@@ -40,5 +43,33 @@ describe("WorkflowLoader", () => {
     expect(registered.has(orderWorkflowId)).toBe(true)
     expect(registered.has(productWorkflowId)).toBe(true)
     expect(registered.has(indexFileWorkflowId)).toBe(true)
+  })
+})
+
+describe("WorkflowLoader with a disabled file", () => {
+  const rootDir = join(__dirname, "../__fixtures__", "disabled-workflows")
+  const registered = new Set<string>()
+
+  beforeAll(async () => {
+    const container = createMedusaContainer()
+    container.register(ContainerRegistrationKeys.LOGGER, asValue(logger))
+    container.register(
+      Modules.WORKFLOW_ENGINE,
+      asValue({
+        registerWorkflows: async (workflows: any[]) => {
+          for (const workflow of workflows) {
+            registered.add(workflow.getName())
+          }
+        },
+      })
+    )
+
+    await new WorkflowLoader(rootDir, container).load()
+  })
+
+  it("does not register its workflows, nor leave them to be found by id", async () => {
+    expect(registered.has(disabledWorkflowId)).toBe(false)
+    expect(MedusaWorkflow.getWorkflow(disabledWorkflowId)).toBeUndefined()
+    expect(getDefinedWorkflow(disabledWorkflowId)).toBeUndefined()
   })
 })

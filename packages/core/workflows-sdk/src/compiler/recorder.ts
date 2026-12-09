@@ -58,6 +58,11 @@ export class WorkflowRecorder {
    * are registered with it.
    */
   readonly children = new Set<object>()
+  /**
+   * The hooks of the same workflow composed for the legacy SDK. A handler
+   * attached to a hook is attached to both.
+   */
+  legacyHooks?: Record<string, (...args: any[]) => void>
 
   #frontier: RecordedStep[] = []
   #conditions: ConditionBlock[] = []

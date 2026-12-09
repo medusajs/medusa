@@ -197,7 +197,7 @@ describe("defineConfig", function () {
             "resolve": "@medusajs/medusa/user",
           },
           "workflows": {
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-inmemory",
           },
         },
         "plugins": [
@@ -563,7 +563,7 @@ describe("defineConfig", function () {
             "resolve": "@medusajs/medusa/user",
           },
           "workflows": {
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-inmemory",
           },
         },
         "plugins": [
@@ -783,7 +783,7 @@ describe("defineConfig", function () {
             "resolve": "@medusajs/medusa/user",
           },
           "workflows": {
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-inmemory",
           },
         },
         "plugins": [
@@ -1004,7 +1004,7 @@ describe("defineConfig", function () {
             "resolve": "@medusajs/medusa/user",
           },
           "workflows": {
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-inmemory",
           },
         },
         "plugins": [
@@ -1215,7 +1215,7 @@ describe("defineConfig", function () {
             "resolve": "@medusajs/medusa/user",
           },
           "workflows": {
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-inmemory",
           },
         },
         "plugins": [
@@ -1429,7 +1429,7 @@ describe("defineConfig", function () {
             "resolve": "@medusajs/medusa/user",
           },
           "workflows": {
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-inmemory",
           },
         },
         "plugins": [
@@ -1685,13 +1685,11 @@ describe("defineConfig", function () {
           },
           "workflows": {
             "options": {
-              "notifier": {
-                "type": "redis",
-                "url": "redis://localhost:6379",
+              "redis": {
+                "redisUrl": "redis://localhost:6379",
               },
-              "preparedStatements": true,
             },
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-redis",
           },
         },
         "plugins": [
@@ -1917,7 +1915,7 @@ describe("defineConfig", function () {
             "resolve": "@medusajs/medusa/user",
           },
           "workflows": {
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-inmemory",
           },
         },
         "plugins": [
@@ -2175,13 +2173,11 @@ describe("defineConfig", function () {
           },
           "workflows": {
             "options": {
-              "notifier": {
-                "type": "redis",
-                "url": "redis://localhost:6379",
+              "redis": {
+                "redisUrl": "redis://localhost:6379",
               },
-              "preparedStatements": true,
             },
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-redis",
           },
         },
         "plugins": [
@@ -2455,13 +2451,11 @@ describe("defineConfig", function () {
           },
           "workflows": {
             "options": {
-              "notifier": {
-                "type": "redis",
-                "url": "redis://localhost:6379",
+              "redis": {
+                "redisUrl": "redis://localhost:6379",
               },
-              "preparedStatements": true,
             },
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-redis",
           },
         },
         "plugins": [
@@ -2869,7 +2863,7 @@ describe("defineConfig", function () {
             "resolve": "@medusajs/medusa/user",
           },
           "workflows": {
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-inmemory",
           },
         },
         "plugins": [
@@ -3130,7 +3124,7 @@ describe("defineConfig", function () {
             "resolve": "@medusajs/medusa/user",
           },
           "workflows": {
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-inmemory",
           },
         },
         "plugins": [
@@ -3452,7 +3446,7 @@ describe("defineConfig", function () {
             "resolve": "@medusajs/medusa/user",
           },
           "workflows": {
-            "resolve": "@medusajs/medusa/workflows",
+            "resolve": "@medusajs/medusa/workflow-engine-inmemory",
           },
         },
         "plugins": [
@@ -4097,15 +4091,17 @@ describe("defineConfig", function () {
     })
   })
 
-  describe("legacy workflow engine modules", () => {
+  describe("legacy workflow engine modules with the workflow_engine_v2 flag", () => {
     let warn: jest.SpyInstance
 
     beforeEach(() => {
       warn = jest.spyOn(console, "warn").mockImplementation(() => {})
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "true"
     })
 
     afterEach(() => {
       warn.mockRestore()
+      delete process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2
     })
 
     it.each([
@@ -4205,6 +4201,65 @@ describe("defineConfig", function () {
         options: { notifier: { type: "redis", url: "redis://new" } },
       })
       expect(warn).not.toHaveBeenCalled()
+    })
+  })
+
+  describe("the workflow_engine_v2 flag", () => {
+    afterEach(() => {
+      delete process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2
+      delete process.env.REDIS_URL
+      delete process.env.EXECUTION_CONTEXT
+    })
+
+    const workflowEngineOf = (config: ReturnType<typeof defineConfig>) =>
+      (config.modules as Record<string, any>)[Modules.WORKFLOW_ENGINE]
+
+    it("keeps a legacy workflow engine module when the flag is off", () => {
+      const config = defineConfig({
+        modules: [{ resolve: "@medusajs/medusa/workflow-engine-redis" }],
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflow-engine-redis"
+      )
+    })
+
+    it("uses the workflows module when the flag is on in the config", () => {
+      const config = defineConfig({
+        featureFlags: { workflow_engine_v2: true },
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflows"
+      )
+    })
+
+    it("takes the environment variable over the config", () => {
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "false"
+      const config = defineConfig({
+        featureFlags: { workflow_engine_v2: true },
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflow-engine-inmemory"
+      )
+    })
+
+    it("uses the workflows module with a Redis notifier on cloud", () => {
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "true"
+      process.env.REDIS_URL = "redis://localhost:6379"
+      process.env.EXECUTION_CONTEXT = "medusa-cloud"
+      const config = defineConfig({})
+
+      expect(workflowEngineOf(config)).toEqual(
+        expect.objectContaining({
+          resolve: "@medusajs/medusa/workflows",
+          options: {
+            notifier: { type: "redis", url: "redis://localhost:6379" },
+            preparedStatements: true,
+          },
+        })
+      )
     })
   })
 })

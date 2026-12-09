@@ -8,6 +8,7 @@ import { ApiLoader, getHttpResponseFromError } from "@medusajs/framework/http"
 import { Span, SpanStatusCode } from "@medusajs/framework/opentelemetry/api"
 import type { NodeSDKConfiguration } from "@medusajs/framework/opentelemetry/sdk-node"
 import type { SpanExporter } from "@medusajs/framework/opentelemetry/sdk-trace"
+import { TransactionOrchestrator } from "@medusajs/framework/orchestration"
 import { Tracer } from "@medusajs/framework/telemetry"
 import { ICachingModuleService } from "@medusajs/framework/types"
 import { camelToSnakeCase, FeatureFlag } from "@medusajs/framework/utils"
@@ -340,7 +341,7 @@ export function instrumentWorkflows() {
     "2.0.0"
   )
 
-  configureWorkflowTracing({
+  const tracing: Parameters<typeof configureWorkflowTracing>[0] = {
     traceRun: async (run, metadata) => {
       return await WorkflowsTracer.trace(
         `workflow:${camelToSnakeCase(metadata.model_id)}`,
@@ -374,7 +375,12 @@ export function instrumentWorkflows() {
         }
       )
     },
-  })
+  }
+
+  configureWorkflowTracing(tracing)
+  // The legacy workflow engine modules run workflows on the orchestrator.
+  TransactionOrchestrator.traceTransaction = tracing.traceRun as any
+  TransactionOrchestrator.traceStep = tracing.traceStep as any
 }
 
 export function instrumentCache() {

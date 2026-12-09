@@ -289,8 +289,8 @@ class MedusaTestRunner {
   public async beforeAll(): Promise<void> {
     try {
       this.setupProcessHandlers()
-      await configLoaderOverride(this.cwd, this.dbConfig)
       this.restoreEnvVars = applyEnvVarsToProcess(this.env)
+      await configLoaderOverride(this.cwd, this.dbConfig)
       await this.setupApplication()
     } catch (error) {
       await this.cleanup()

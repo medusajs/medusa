@@ -1,6 +1,6 @@
 # @medusajs/workflows-sdk
 
-Composition API for Medusa workflows (`createWorkflow`, `createStep`, `transform`, `when`, `parallelize`, `createHook`). Each workflow is compiled once, when it is defined, into a `@medusajs/workflow-engine` definition; the Workflow Engine Module (`@medusajs/workflows`) runs it.
+Composition API for Medusa workflows (`createWorkflow`, `createStep`, `transform`, `when`, `parallelize`, `createHook`). Each workflow is compiled once, when it is defined, into a `@medusajs/workflow-engine` definition; the Workflow Engine Module (`@medusajs/workflows`) runs it. Until the `workflow_engine_v2` feature flag is the default, every workflow is also composed for the legacy SDK (`src/legacy/`), which the legacy workflow engine modules (`workflow-engine-inmemory`, `workflow-engine-redis`) run; see "Legacy SDK" below.
 
 ## Using this package
 
@@ -96,7 +96,7 @@ myWorkflow.hooks.productCreated(async ({ product }, { container }) => {
 
 - `workflow(container).run({ input, context, throwOnError, resultFrom, logOnError })`. `throwOnError` defaults to `true`; with `false`, inspect `errors` on the returned `{ result, errors, transaction }`.
 - Exported workflow also has `registerStepSuccess`, `registerStepFailure`, `retryStep`, `cancel` (`src/helper/runner.ts`), all through the Workflow Engine Module.
-- Only registered workflows run. The framework registers those exported from `src/workflows` files of the app and its plugins, and core flows; others need `registerWorkflows` on the module.
+- On the workflows module, only registered workflows run. The framework registers those exported from `src/workflows` files of the app and its plugins, and core flows; others need `registerWorkflows` on the module. The legacy engine modules have no `registerWorkflows`: they run any workflow defined in the process.
 
 ## Architecture
 
@@ -106,6 +106,15 @@ myWorkflow.hooks.productCreated(async ({ product }, { container }) => {
 - `src/brand.ts`: marks a workflow with its compiled definition (`isWorkflow`, `getWorkflowDefinition`), which is how loaders find workflows among a file's exports.
 - The active recorder is kept on `global` (`Symbol.for("medusa.workflow.recorder")`), so duplicate package copies share it; steps attach to whatever recorder is current.
 - Subpath export `@medusajs/workflows-sdk/composer` (re-exported as `@medusajs/framework/workflows-sdk/composer`).
+
+### Legacy SDK
+
+- `src/legacy/` is the SDK from before the workflows module, run by `@medusajs/orchestration` and the legacy engine modules. `defineConfig` picks the engine module from the `workflow_engine_v2` feature flag (`MEDUSA_FF_WORKFLOW_ENGINE_V2`); off by default.
+- `createWorkflow` composes every workflow twice: first for the legacy SDK (registered in `WorkflowManager` and `MedusaWorkflow`), then for the new one. The public `createStep`, `transform`, `when`, `parallelize`, `createHook` and `runAsStep` hand over to the legacy ones while a legacy workflow is being composed (`isComposingLegacyWorkflow`). A hook handler is attached to both.
+- A run takes the legacy path unless the engine in its container has `registerWorkflows` (`usesLegacyWorkflowEngine`), so the workflows module's own tests run on the new SDK without the flag.
+- Only the SDK of the engine the flag picks (`isWorkflowEngineV2Enabled` from `@medusajs/utils`) fails a definition. With the flag on, a workflow the legacy SDK can't compose (e.g. nested `when` blocks) or register (an id already defined with other steps, which the new SDK allows) is still defined, and running it on a legacy engine throws. With the flag off, a workflow the new SDK can't compile is defined, and running it on the workflows module throws. Deprecated-option and unnamed-`when` warnings also come only from the SDK the flag picks.
+- The legacy engine modules import the legacy SDK's `resolveValue` and types through the `LegacyWorkflowsSdk` namespace export; `MedusaWorkflow` and `exportWorkflow` are exported at the top level as before.
+- `src/legacy/__tests__/` are the legacy SDK's tests, run through the public API with no engine registered, so they cover the legacy path.
 
 ## Development
 

@@ -7,6 +7,7 @@ import {
 import {
   getCallerFilePath,
   isString,
+  isWorkflowEngineV2Enabled,
   MedusaError,
   OrchestrationUtils,
   registerDefinedWorkflow,
@@ -26,6 +27,12 @@ import {
   createWorkflowRunner,
   resolveWorkflowEngine,
 } from "../../helper/runner"
+import {
+  createWorkflow as createLegacyWorkflow,
+  isComposingLegacyWorkflow,
+  outsideLegacyComposer,
+  usesLegacyWorkflowEngine,
+} from "../../legacy"
 import { createStep } from "./create-step"
 import { proxify } from "./helpers/proxy"
 import { StepResponse } from "./helpers/step-response"
@@ -133,49 +140,104 @@ export function createWorkflow<TData, TResult, THooks extends any[]>(
     : { ...nameOrConfig }
   delete (options as { name?: string }).name
 
-  setWorkflowBeingDefined(name, true)
+  // Composed for both SDKs; each run picks one, see `usesLegacyWorkflowEngine`.
+  // Only the SDK of the engine the "workflow_engine_v2" flag picks fails the
+  // definition. The other one's error is thrown when a run uses it, for
+  // example a workflow the legacy SDK can't compose (nested `when` blocks).
+  const engineV2 = isWorkflowEngineV2Enabled()
+
+  // Legacy steps register against their workflow's dev-server resource.
+  registerDevServerResource({
+    sourcePath: fileSourcePath,
+    id: name,
+    type: "workflow",
+  })
+
+  let legacyWorkflow: any
+  let legacyError: unknown
   try {
-    registerDevServerResource({
-      sourcePath: fileSourcePath,
-      id: name,
-      type: "workflow",
-    })
-
-    const recorder = new WorkflowRecorder(name)
-    const outerContext = getComposerContext()
-    setComposerContext(recorder)
-
-    let returned: unknown
-    try {
-      const inputPlaceHolder = proxify<WorkflowData>({
-        __type: OrchestrationUtils.SymbolInputReference,
-        __step__: "",
-        config: () => {
-          throw new Error("Config is not available for the input object.")
-        },
-      })
-
-      returned = composer.apply(recorder, [inputPlaceHolder])
-    } finally {
-      setComposerContext(outerContext)
+    legacyWorkflow = createLegacyWorkflow(
+      nameOrConfig as any,
+      composer as any,
+      fileSourcePath
+    )
+  } catch (error) {
+    setWorkflowBeingDefined(name, false)
+    if (!engineV2) {
+      throw error
     }
-
-    if (recorder.openConditions) {
-      throw new Error(
-        `Workflow "${name}": ".then" is missing after "when" condition`
+    legacyError = error
+  }
+  const legacy = () => {
+    if (legacyError) {
+      throw Object.assign(
+        new Error(
+          `Workflow "${name}" can't run on the legacy workflow engine: ${
+            (legacyError as Error)?.message ?? legacyError
+          }`
+        ),
+        { cause: legacyError }
       )
     }
+    return legacyWorkflow
+  }
 
-    const definition = toDefinition({
-      recorder,
-      options,
-      returned,
-      hooks: (hookName) => recorder.hookHandlers.get(hookName),
-    })
+  setWorkflowBeingDefined(name, true)
+  try {
+    const recorder = new WorkflowRecorder(name)
+    recorder.legacyHooks = legacyWorkflow?.hooks
+    const outerContext = getComposerContext()
+
+    let definition: ReturnType<typeof toDefinition> | undefined
+    let error: unknown
+    try {
+      setComposerContext(recorder)
+      let returned: unknown
+      try {
+        const inputPlaceHolder = proxify<WorkflowData>({
+          __type: OrchestrationUtils.SymbolInputReference,
+          __step__: "",
+          config: () => {
+            throw new Error("Config is not available for the input object.")
+          },
+        })
+
+        returned = outsideLegacyComposer(() =>
+          composer.apply(recorder, [inputPlaceHolder])
+        )
+      } finally {
+        setComposerContext(outerContext)
+      }
+
+      if (recorder.openConditions) {
+        throw new Error(
+          `Workflow "${name}": ".then" is missing after "when" condition`
+        )
+      }
+
+      definition = toDefinition({
+        recorder,
+        options,
+        returned,
+        hooks: (hookName) => recorder.hookHandlers.get(hookName),
+      })
+    } catch (compileError) {
+      if (engineV2) {
+        throw compileError
+      }
+      error = compileError
+    }
+    const compiled = (): any => {
+      if (error) {
+        throw error
+      }
+      return definition
+    }
 
     // Workflow-level options set with `.config()`, applied to every run.
     const runOptions: WorkflowConfigOptions = {}
     const runnerFor = (container?: LoadedModule[] | MedusaContainer) => {
+      compiled()
       const runner = createWorkflowRunner(mainFlow, container)
       if (Object.keys(runOptions).length) {
         runner.config(runOptions)
@@ -183,13 +245,28 @@ export function createWorkflow<TData, TResult, THooks extends any[]>(
       return runner
     }
 
-    const mainFlow: any = (container?: LoadedModule[] | MedusaContainer) =>
-      runnerFor(container)
+    const legacyFor = (container?: LoadedModule[] | MedusaContainer) => {
+      const flow = legacy()(container)
+      if (Object.keys(runOptions).length) {
+        flow.config(runOptions)
+      }
+      return flow
+    }
 
-    mainFlow.hooks = recorder.hooks as Record<string, HookHandler>
+    const mainFlow: any = (container?: LoadedModule[] | MedusaContainer) =>
+      usesLegacyWorkflowEngine(container)
+        ? legacyFor(container)
+        : runnerFor(container)
+
+    mainFlow.hooks = (
+      definition ? recorder.hooks : legacyWorkflow.hooks
+    ) as Record<string, HookHandler>
 
     mainFlow.getName = () => name
-    mainFlow.run = (args?: any) => runnerFor().run(args)
+    mainFlow.run = async (args?: any) =>
+      usesLegacyWorkflowEngine(args?.container)
+        ? legacyFor(args?.container).run(args)
+        : runnerFor().run(args)
     mainFlow.config = (config: WorkflowConfigOptions) => {
       Object.assign(runOptions, config)
     }
@@ -199,6 +276,11 @@ export function createWorkflow<TData, TResult, THooks extends any[]>(
     }: {
       input: TData
     }): ReturnType<StepFunction<TData, TResult>> => {
+      if (isComposingLegacyWorkflow()) {
+        return legacy().runAsStep({ input })
+      }
+
+      compiled()
       const parentRecorder = getComposerContext()
       if (!parentRecorder) {
         throw new Error(
@@ -314,7 +396,12 @@ export function createWorkflow<TData, TResult, THooks extends any[]>(
       return step
     }
 
-    brandWorkflow(mainFlow, definition, recorder.children, runOptions)
+    brandWorkflow(
+      mainFlow,
+      definition ?? compiled,
+      recorder.children,
+      runOptions
+    )
 
     registerDefinedWorkflow(name, mainFlow, {
       file: fileSourcePath,

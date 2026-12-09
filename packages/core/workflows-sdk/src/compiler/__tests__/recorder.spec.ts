@@ -1,3 +1,4 @@
+import { WORKFLOW_ENGINE_V2_FLAG } from "@medusajs/utils"
 import { hashDefinition } from "@medusajs/workflow-engine"
 import { getWorkflowDefinition, getWorkflowRunOptions } from "../../brand"
 import {
@@ -47,6 +48,14 @@ const record = (composer: () => void) => {
   }
   return recorder
 }
+
+// The workflows SDK fails a definition only for the engine the flag picks.
+beforeAll(() => {
+  process.env[WORKFLOW_ENGINE_V2_FLAG.env_key] = "true"
+})
+afterAll(() => {
+  delete process.env[WORKFLOW_ENGINE_V2_FLAG.env_key]
+})
 
 describe("workflow recorder", () => {
   let warn: jest.SpyInstance

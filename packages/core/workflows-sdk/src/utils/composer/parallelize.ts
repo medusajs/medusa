@@ -1,4 +1,8 @@
 import { getComposerContext } from "../../compiler/recorder"
+import {
+  isComposingLegacyWorkflow,
+  parallelize as legacyParallelize,
+} from "../../legacy"
 import { WorkflowData } from "./type"
 /**
  * This function is used to run multiple steps in parallel. The result of each step will be returned as part of the result array.
@@ -43,6 +47,10 @@ import { WorkflowData } from "./type"
 export function parallelize<TResult extends (WorkflowData | undefined)[]>(
   ...steps: TResult
 ): TResult {
+  if (isComposingLegacyWorkflow()) {
+    return legacyParallelize(...(steps as any)) as TResult
+  }
+
   const context = getComposerContext()
   if (!context) {
     throw new Error(

@@ -1,5 +1,6 @@
 import { IWorkflowEngineService } from "@medusajs/framework/types"
 import { Modules } from "@medusajs/framework/utils"
+import { MedusaWorkflow } from "@medusajs/framework/workflows-sdk"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import path from "path"
 import { setTimeout as setTimeoutPromise } from "timers/promises"
@@ -13,12 +14,19 @@ medusaIntegrationTestRunner({
     CUSTOM_FF: true,
   },
   testSuite: ({ api, dbConnection, getContainer }) => {
-    const registeredWorkflow = async (id: string) =>
-      (
-        await getContainer()
-          .resolve<IWorkflowEngineService>(Modules.WORKFLOW_ENGINE)
-          .listRegisteredWorkflows()
-      ).find((workflow) => workflow.id === id)
+    // The legacy workflow engine modules run the workflows of the legacy SDK's
+    // registry; the workflows module registers its own.
+    const registeredWorkflow = async (id: string) => {
+      const engine = getContainer().resolve<IWorkflowEngineService>(
+        Modules.WORKFLOW_ENGINE
+      )
+      if (!engine.listRegisteredWorkflows) {
+        return MedusaWorkflow.getWorkflow(id)
+      }
+      return (await engine.listRegisteredWorkflows()).find(
+        (workflow) => workflow.id === id
+      )
+    }
 
     describe("Resources loaded with feature flags", () => {
       it("should load migration when feature flag is enabled and run job", async () => {

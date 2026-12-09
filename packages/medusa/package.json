@@ -116,6 +116,8 @@
     "@medusajs/telemetry": "2.24.1",
     "@medusajs/translation": "2.24.1",
     "@medusajs/user": "2.24.1",
+    "@medusajs/workflow-engine-inmemory": "2.24.1",
+    "@medusajs/workflow-engine-redis": "2.24.1",
     "@medusajs/workflows": "2.24.1",
     "boxen": "^9.0.0",
     "chokidar": "^6.0.0",

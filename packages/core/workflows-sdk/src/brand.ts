@@ -11,14 +11,24 @@ const DEFINITION = Symbol.for("medusa.workflow.definition")
 const CHILDREN = Symbol.for("medusa.workflow.children")
 const RUN_OPTIONS = Symbol.for("medusa.workflow.runOptions")
 
+/**
+ * `definition` is a function for a workflow that failed to compile: it throws
+ * that error when the workflow is registered.
+ */
 export function brandWorkflow(
   workflow: object,
-  definition: WorkflowDefinition,
+  definition: WorkflowDefinition | (() => WorkflowDefinition),
   children: Iterable<object> = [],
   runOptions: WorkflowConfigOptions = {}
 ): void {
   Object.defineProperty(workflow, WORKFLOW_BRAND, { value: true })
-  Object.defineProperty(workflow, DEFINITION, { value: definition })
+  Object.defineProperty(
+    workflow,
+    DEFINITION,
+    typeof definition === "function"
+      ? { get: definition }
+      : { value: definition }
+  )
   Object.defineProperty(workflow, CHILDREN, { value: [...children] })
   Object.defineProperty(workflow, RUN_OPTIONS, { value: runOptions })
 }

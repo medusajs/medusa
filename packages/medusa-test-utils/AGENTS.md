@@ -25,7 +25,7 @@ medusaIntegrationTestRunner({
 jest.setTimeout(60 * 1000)
 ```
 
-- Options: `cwd` / `medusaConfigFile` (dir containing `medusa-config`, default `process.cwd()`), `env` (applied to `process.env` for the suite, then restored), `dbName`, `schema` (`"public"`), `moduleName` (only used in the generated DB name), `debug` (DB logging), `hooks.beforeServerStart(container)`.
+- Options: `cwd` / `medusaConfigFile` (dir containing `medusa-config`, default `process.cwd()`), `env` (applied to `process.env` for the suite before `medusa-config` is loaded, so it can turn feature flags on, then restored), `dbName`, `schema` (`"public"`), `moduleName` (only used in the generated DB name), `debug` (DB logging), `hooks.beforeServerStart(container)`.
 - Suite options: `api` (axios bound to `http://localhost:<port>`), `getContainer()`, `getMedusaApp()`, `dbConnection` (knex), `dbConfig`, `dbUtils` (`snapshot`, `restore`, `teardown`, ...), `utils.waitWorkflowExecutions()`.
 
 ### Module tests
@@ -70,7 +70,7 @@ Docs:
 
 ## Architecture
 
-- `medusa-test-runner.ts`: `beforeAll` loads `medusa-config` via `configLoaderOverride` (forces `databaseUrl` to the test DB, sets `admin.disable: true`, adds SSL options when the URL isn't `localhost`), creates the DB, runs core migrations, syncs links, registers search indexes, then `startApp` (`medusa-test-runner-utils/bootstrap-app.ts`) runs `@medusajs/medusa/loaders/index` on an Express app on a free port (or `PORT`).
+- `medusa-test-runner.ts`: `beforeAll` applies `env`, then loads `medusa-config` via `configLoaderOverride` (forces `databaseUrl` to the test DB, sets `admin.disable: true`, adds SSL options when the URL isn't `localhost`), creates the DB, runs core migrations, syncs links, registers search indexes, then `startApp` (`medusa-test-runner-utils/bootstrap-app.ts`) runs `@medusajs/medusa/loaders/index` on an Express app on a free port (or `PORT`).
 - DB isolation (full app): the first `beforeEach` snapshots the DB into a Postgres template DB (`<dbName>-template`); every later `beforeEach` restores from it (`medusa-test-runner-utils/postgres-template.ts`) and then calls the workflow engine's `refreshWorkerHeartbeats()` (skipped when the engine doesn't have it) to mark the restored worker heartbeats fresh, so the workflow engine does not take the running app for a dead instance and run its waiting steps again. `afterEach` waits for in-flight workflow executions.
 - `module-test-runner.ts`: one pg connection per suite; each test gets a fresh `initModules()` boot, schema setup in `beforeEach`, `clearDatabase()` + shutdown in `afterEach`. With the shared connection, `initModules`' `shutdown()` does not run the app's shutdown hooks: a module with background work or pools of its own (the workflows module) shuts the app down in its spec's `afterEach` (`medusaApp.onApplicationPrepareShutdown()` / `onApplicationShutdown()`).
 - `database.ts`: `getDatabaseURL`, `getMikroOrmWrapper` (`setupDatabase` / `clearDatabase`), `dbTestUtilFactory`.

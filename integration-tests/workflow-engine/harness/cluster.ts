@@ -360,6 +360,7 @@ export class Cluster {
       execArgv: ["-r", "ts-node/register/transpile-only"],
       env: {
         ...process.env,
+        MEDUSA_FF_WORKFLOW_ENGINE_V2: "true",
         NODE_NAME: spec.name,
         MODE: spec.mode,
         FIXTURES: spec.fixtures ?? "base",
