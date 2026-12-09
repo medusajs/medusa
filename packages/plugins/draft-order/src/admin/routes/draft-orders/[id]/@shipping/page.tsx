@@ -921,7 +921,7 @@ type ShippingOptionFieldProps = {
   control: Control<z.infer<typeof shippingMethodSchema>>
 }
 
-export const ShippingOptionField = ({
+const ShippingOptionField = ({
   shippingProfileId,
   preview,
   control,
