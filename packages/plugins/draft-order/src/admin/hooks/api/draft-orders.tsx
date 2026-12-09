@@ -21,6 +21,11 @@ export const draftOrdersQueryKeys = {
     query ? { query } : undefined,
   ],
   details: () => [DRAFT_ORDERS_QUERY_KEY, "details"],
+  shippingOptions: (id: string, query?: Record<string, any>) => [
+    ...draftOrdersQueryKeys.detail(id).filter((key) => key !== undefined),
+    "shipping-options",
+    query ? { query } : undefined,
+  ],
   list: (query?: Record<string, any>) => [
     DRAFT_ORDERS_QUERY_KEY,
     "lists",

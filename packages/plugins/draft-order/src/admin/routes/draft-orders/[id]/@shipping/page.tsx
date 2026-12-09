@@ -39,6 +39,7 @@ import {
   useStackedModal,
 } from "../../../../components/modals"
 import {
+  draftOrdersQueryKeys,
   useDraftOrderAddShippingMethod,
   useDraftOrderConfirmEdit,
   useDraftOrderRemoveActionShippingMethod,
@@ -928,12 +929,10 @@ export const ShippingOptionField = ({
   const locationId = useWatch({ control, name: "location_id" })
 
   const { data, error, isFetching } = useQuery({
-    queryKey: [
-      "order-shipping-options",
-      preview.id,
-      locationId,
-      shippingProfileId,
-    ],
+    queryKey: draftOrdersQueryKeys.shippingOptions(preview.id, {
+      stock_location_id: locationId,
+      shipping_profile_id: shippingProfileId,
+    }),
     queryFn: () =>
       sdk.admin.order.listShippingOptions(preview.id, {
         stock_location_id: locationId,
