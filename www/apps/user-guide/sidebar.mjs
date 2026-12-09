@@ -2,7 +2,7 @@
 export const sidebar = [
   {
     sidebar_id: "user-guide",
-    title: "User Guide",
+    title: "Merchant Guide",
     items: [
       {
         type: "link",
@@ -340,6 +340,11 @@ export const sidebar = [
           },
           {
             type: "link",
+            title: "Audit Logs",
+            path: "/settings/audit-logs",
+          },
+          {
+            type: "link",
             title: "Regions",
             path: "/settings/regions",
           },
@@ -436,6 +441,11 @@ export const sidebar = [
             type: "link",
             title: "Search Indexes",
             path: "/settings/search",
+          },
+          {
+            type: "link",
+            title: "Announcements",
+            path: "/settings/announcements",
           },
         ],
       },

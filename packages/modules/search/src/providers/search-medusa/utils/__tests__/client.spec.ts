@@ -4,6 +4,10 @@ import {
   resolveMedusaSearchOptions,
 } from "../client"
 
+jest.mock("@medusajs/oidc", () => ({
+  getMedusaOidcToken: jest.fn(async () => "oidc_token"),
+}))
+
 describe("MedusaSearchClient", () => {
   it("should surface a rate limit with the wait Cloud asked for", async () => {
     const fetchImpl = jest.fn(async () => ({
@@ -67,6 +71,29 @@ describe("MedusaSearchClient authentication", () => {
     expect(
       (init.headers as Record<string, string>)["x-medusa-environment-handle"]
     ).toBe("test-env")
+  })
+})
+
+describe("MedusaSearchClient with a Medusa OIDC token", () => {
+  it("should send the token without a key, and no handle unless one is set", async () => {
+    const fetchImpl = jest.fn(async () => ({
+      ok: true,
+      status: 200,
+      headers: { get: () => null },
+      json: async () => ({}),
+    }))
+
+    const client = new MedusaSearchClient(
+      resolveMedusaSearchOptions({ endpoint: "https://search.medusa.example" }),
+      { fetchImpl: fetchImpl as unknown as typeof fetch }
+    )
+
+    await client.index("product").metadata()
+
+    const [, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit]
+    const headers = init.headers as Record<string, string>
+    expect(headers.Authorization).toBe("Bearer oidc_token")
+    expect(headers["x-medusa-environment-handle"]).toBeUndefined()
   })
 })
 

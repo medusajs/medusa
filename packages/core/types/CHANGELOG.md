@@ -1,5 +1,93 @@
 # @medusajs/types
 
+## 2.23.2
+
+### Patch Changes
+
+- [#18023](https://github.com/medusajs/medusa/pull/18023) [`57fa4c3`](https://github.com/medusajs/medusa/commit/57fa4c3ab25fe10acf41943dfc6d01d8029a3022) Thanks [@peterlgh7](https://github.com/peterlgh7)! - feat(admin-bundler,types): add an `admin.htmlHeaders` option that sets headers on the admin's HTML in production, replacing the ones `http.securityHeaders` sets
+
+- [#18060](https://github.com/medusajs/medusa/pull/18060) [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,utils,framework,types,bundler): add a `bundle.include` option that ships extra files with a bundled build, and a hint on reads of files the bundle lacks
+
+- [#18116](https://github.com/medusajs/medusa/pull/18116) [`427722f`](https://github.com/medusajs/medusa/commit/427722fa4b611495659ae7fc29db69217738e7ed) Thanks [@sradevski](https://github.com/sradevski)! - feat(search,utils,types): add a `seed_on_start` option to the Search Module, set to `false` on Medusa Cloud by `MEDUSA_CLOUD_SEARCH_SEED_ON_START=false`
+
+## 2.23.1
+
+### Patch Changes
+
+- [#17999](https://github.com/medusajs/medusa/pull/17999) [`275ea48`](https://github.com/medusajs/medusa/commit/275ea482975fa042d5ff707ea9d166c6d8af4d63) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(types,js-sdk): link to API reference pages by path instead of hash
+
+- [#17980](https://github.com/medusajs/medusa/pull/17980) [`bfe6632`](https://github.com/medusajs/medusa/commit/bfe6632a059d1ecceb093bea68b867f4a626d147) Thanks [@srindom](https://github.com/srindom)! - feat(core-flows,auth): add validateAuthCallbackWorkflow with an authCallbackValidated hook that receives what the provider got back, and a storeTokens option to keep GitHub tokens out of provider_metadata
+
+- [#17923](https://github.com/medusajs/medusa/pull/17923) [`b66d364`](https://github.com/medusajs/medusa/commit/b66d36466bdb215d9cd3d25323e16173fe6201c5) Thanks [@peterlgh7](https://github.com/peterlgh7)! - feat(file-s3): sign the file size into presigned upload URLs when `size` is passed to `getUploadFileUrls`
+
+- [#17779](https://github.com/medusajs/medusa/pull/17779) [`d0cf9a1`](https://github.com/medusajs/medusa/commit/d0cf9a1c0b443422bde97039755ee5d68e269d5d) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,auth,auth-emailpass,utils,types): store when password was updated for refresh and MFA validation
+
+- [#17990](https://github.com/medusajs/medusa/pull/17990) [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore: license core packages under MIT only, limit the Enterprise license to the RBAC, OIDC, and Audit packages
+
+## 2.23.0
+
+### Minor Changes
+
+- [#17588](https://github.com/medusajs/medusa/pull/17588) [`45ab5b6`](https://github.com/medusajs/medusa/commit/45ab5b68c954ea7c000952a5e3263c60deadfa99) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(framework,types,utils): update connect-redis to v11 and use node-redis for the Redis session store. `projectConfig.redisOptions` now takes `redis` (node-redis) client options instead of `ioredis` options.
+
+- [#17614](https://github.com/medusajs/medusa/pull/17614) [`6d76b3b`](https://github.com/medusajs/medusa/commit/6d76b3b55154896d732d4f8ac6fc948bd36d958c) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(medusa,framework,utils,types,test-utils,admin-bundler,cli,loyalty-plugin): update express to v5
+
+### Patch Changes
+
+- [#17872](https://github.com/medusajs/medusa/pull/17872) [`a80733d`](https://github.com/medusajs/medusa/commit/a80733d0aa30dd1b15428b9c52c92eac4723f2b2) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,types,dashboard): guard admin-wide operations with dedicated RBAC policies instead of `*:*`, and require `search_index:read` to list search indexes
+
+- [#17823](https://github.com/medusajs/medusa/pull/17823) [`182cf74`](https://github.com/medusajs/medusa/commit/182cf748cb162ec177df8d9e912319a77ee83111) Thanks [@sradevski](https://github.com/sradevski)! - feat(utils,types,audit,rbac): add `MEDUSA_CLOUD_AUDIT_ENDPOINT`, register the Audit and RBAC Modules by default on Medusa Cloud when the license covers `audit` and `rbac`
+
+- [#17884](https://github.com/medusajs/medusa/pull/17884) [`00516a1`](https://github.com/medusajs/medusa/commit/00516a135a621293c224594378122d2e2e070c3a) Thanks [@sradevski](https://github.com/sradevski)! - feat(framework): record the impersonator from an `impersonator_id` token claim in audit logs
+
+- [#17873](https://github.com/medusajs/medusa/pull/17873) [`a26679b`](https://github.com/medusajs/medusa/commit/a26679b88e5bdbd52111346eaa54e9b2debe9e66) Thanks [@sradevski](https://github.com/sradevski)! - feat(audit): filter audit logs by metadata values
+
+- [#17671](https://github.com/medusajs/medusa/pull/17671) [`22a0676`](https://github.com/medusajs/medusa/commit/22a06766e1ecfbbb210b1e3d630230984c2d2508) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(admin-bundler,admin-vite-plugin,types): update vite to 8.3.8 and @vitejs/plugin-react to 6.3.0, and type the `admin.vite` config with Vite's `InlineConfig`
+
+- [#17869](https://github.com/medusajs/medusa/pull/17869) [`e4388b6`](https://github.com/medusajs/medusa/commit/e4388b665257736ca1a2f2736c8a8807f257ef15) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,core-flows,types): scope admin feed notifications to the requesting user and address export and import notifications to the user who started them
+
+## 2.22.7
+
+### Patch Changes
+
+- [#17795](https://github.com/medusajs/medusa/pull/17795) [`3d9104d`](https://github.com/medusajs/medusa/commit/3d9104d131aa56e2490d14e3ed804d93592305fa) Thanks [@sradevski](https://github.com/sradevski)! - feat(framework,medusa,types,js-sdk,audit): record admin, RBAC, and auth mutations as audit logs, add the `audit` middleware route setting, and add the `GET /admin/audit-logs` API routes
+
+- [#17787](https://github.com/medusajs/medusa/pull/17787) [`b810334`](https://github.com/medusajs/medusa/commit/b810334cbf0c0ba3a401d82182ef06f2432e2716) Thanks [@sradevski](https://github.com/sradevski)! - feat(audit,types,utils,modules-sdk,framework,medusa): add the licensed Audit Module with built-in PostgreSQL and Medusa Cloud storage
+
+- [#17576](https://github.com/medusajs/medusa/pull/17576) [`beca252`](https://github.com/medusajs/medusa/commit/beca2525ebb9298caa9d7ad2266c12961b3470af) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(framework,types): allow additional cors option in project config
+
+- [#17751](https://github.com/medusajs/medusa/pull/17751) [`48b6d2d`](https://github.com/medusajs/medusa/commit/48b6d2d42089f8f4ba846a30a84f2031eca34b0f) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(medusa,types,framework): use cross-module joins instead of the index module
+
+- [#17763](https://github.com/medusajs/medusa/pull/17763) [`db78b61`](https://github.com/medusajs/medusa/commit/db78b61eb2e74218436fe96222f01b93d23dc895) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework, types): set security headers and hide the X-Powered-By header on HTTP responses, configurable with `http.securityHeaders`
+
+- [#17576](https://github.com/medusajs/medusa/pull/17576) [`beca252`](https://github.com/medusajs/medusa/commit/beca2525ebb9298caa9d7ad2266c12961b3470af) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(framework,types): add `http.corsOptions` to configure `maxAge`, `exposedHeaders`, `allowedHeaders`, and `methods` for CORS
+
+- [#17389](https://github.com/medusajs/medusa/pull/17389) [`fd943bf`](https://github.com/medusajs/medusa/commit/fd943bf0ab1079947dd63758933b8adc5b22c114) Thanks [@sradevski](https://github.com/sradevski)! - fix(core-flows): Replace account holders that the payment provider no longer has when creating payment sessions
+
+- [#16892](https://github.com/medusajs/medusa/pull/16892) [`b6c0df0`](https://github.com/medusajs/medusa/commit/b6c0df056e287d00589236b00d07b407817b9f6a) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(types): allow filtering nullable `json` columns and nullable to-many relations in `query.graph`
+
+- [#16960](https://github.com/medusajs/medusa/pull/16960) [`ea7bc2e`](https://github.com/medusajs/medusa/commit/ea7bc2e2068f1cb295dbf4a1c4f0553b4d364eca) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows, types): add is_custom_price to order mutation types, and set the property on cart completion
+
+- [#17792](https://github.com/medusajs/medusa/pull/17792) [`1fbc0f2`](https://github.com/medusajs/medusa/commit/1fbc0f2bd117a4629d195c774b36e474248cbb14) Thanks [@shahednasser](https://github.com/shahednasser)! - docs(core-flows, types): document that updating a product's variants replaces its full variant list
+
+- [#17754](https://github.com/medusajs/medusa/pull/17754) [`93d4cc3`](https://github.com/medusajs/medusa/commit/93d4cc370e1b31be28c9b93b465c5dcf176616fb) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(index,query,medusa,types,utils): deprecate the Index Module
+
+- [#16999](https://github.com/medusajs/medusa/pull/16999) [`c9c8038`](https://github.com/medusajs/medusa/commit/c9c803815766d00f6421edacb2631fa97b61eeb0) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(types): align `Pluralize` type with runtime pluralization for words ending in "o"
+
+- [#17778](https://github.com/medusajs/medusa/pull/17778) [`33af8f3`](https://github.com/medusajs/medusa/commit/33af8f3b4b581aabb4e655307b3055b7263908ef) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,types,js-sdk): remove multiple policies from an RBAC role in one request
+
+- [#17775](https://github.com/medusajs/medusa/pull/17775) [`32ead32`](https://github.com/medusajs/medusa/commit/32ead32128dc07be8301a54e85f79fd813946b67) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(types): allow the `q` free-text filter in `query.graph` filters
+
+## 2.22.6
+
+## 2.22.5
+
+### Patch Changes
+
+- [#17563](https://github.com/medusajs/medusa/pull/17563) [`a639480`](https://github.com/medusajs/medusa/commit/a63948083a6281465d5cf8c66308a1325001b760) Thanks [@kristianjakschnltg](https://github.com/kristianjakschnltg)! - feat(promotion,utils,types,medusa,dashboard): add target selection strategy for buy-get promotions
+
+  Adds `application_method.target_selection_strategy` to choose which eligible items a Buy X Get Y promotion discounts. The default, `most_expensive_first`, keeps the current behaviour. `cheapest_first` discounts the cheapest eligible units across the cart: for "buy 3, get 1 free" with eight units priced 100 to 800, the 100 and 200 units are discounted instead of 100 and 500. The option is available in the admin promotion create and edit forms.
+
 ## 2.22.4
 
 ## 2.22.3

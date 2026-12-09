@@ -1,5 +1,116 @@
 # @medusajs/utils
 
+## 2.23.2
+
+### Patch Changes
+
+- [#17986](https://github.com/medusajs/medusa/pull/17986) [`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(utils,framework,modules-sdk,orchestration,workflows-sdk,medusa,core-flows): load routes, subscribers, workflows and modules on first use from a build manifest
+
+- [#17987](https://github.com/medusajs/medusa/pull/17987) [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,cli,framework,admin-bundler,utils,modules-sdk,bundler): bundled backend builds with medusa build --bundle
+
+- [#18124](https://github.com/medusajs/medusa/pull/18124) [`fae4a8c`](https://github.com/medusajs/medusa/commit/fae4a8c99414c6ae07902451d8c746040df0b030) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(utils,medusa): compare the build manifest with what route and subscriber files export in the bundle's load check
+
+- [#18060](https://github.com/medusajs/medusa/pull/18060) [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,utils,framework,types,bundler): add a `bundle.include` option that ships extra files with a bundled build, and a hint on reads of files the bundle lacks
+
+- [#18059](https://github.com/medusajs/medusa/pull/18059) [`6791517`](https://github.com/medusajs/medusa/commit/6791517b41d3c8e1d39c6abd7763482a03f3a48d) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,utils,bundler): load check for bundled builds (node medusa-bundle.js check), run by medusa build --bundle with --check-bundle
+
+- [#18122](https://github.com/medusajs/medusa/pull/18122) [`ce261a9`](https://github.com/medusajs/medusa/commit/ce261a92153ffae8b2ecb12e62b519b1dc3761c7) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(utils,workflows-sdk,orchestration): load the files a build manifest defers when a workflow to run is not found, once, before reporting it missing
+
+- [#18031](https://github.com/medusajs/medusa/pull/18031) [`e5f9062`](https://github.com/medusajs/medusa/commit/e5f9062e297e8d9945c5c9649f37e54f309a0319) Thanks [@peterlgh7](https://github.com/peterlgh7)! - feat(medusa,utils): emit auth.credentials_updated after an auth provider update
+
+- [#17985](https://github.com/medusajs/medusa/pull/17985) [`54cc9d4`](https://github.com/medusajs/medusa/commit/54cc9d4c73854ca8843e1438fc2edbd684f8f4c5) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(workflows-sdk,utils): keep the outer workflow's composer context when a workflow is defined inside another, and resolve the caller file of code evaluated from a string
+
+- [#18116](https://github.com/medusajs/medusa/pull/18116) [`427722f`](https://github.com/medusajs/medusa/commit/427722fa4b611495659ae7fc29db69217738e7ed) Thanks [@sradevski](https://github.com/sradevski)! - feat(search,utils,types): add a `seed_on_start` option to the Search Module, set to `false` on Medusa Cloud by `MEDUSA_CLOUD_SEARCH_SEED_ON_START=false`
+
+- Updated dependencies []:
+  - @medusajs/deps@2.23.2
+
+## 2.23.1
+
+### Patch Changes
+
+- [#17959](https://github.com/medusajs/medusa/pull/17959) [`50dee3b`](https://github.com/medusajs/medusa/commit/50dee3b8fee83411321b6430fd903ecb2680beff) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(utils): update @graphql-codegen/core to 7.0.0
+
+- [#17960](https://github.com/medusajs/medusa/pull/17960) [`a7b83c0`](https://github.com/medusajs/medusa/commit/a7b83c0c2d22f8b68bc501dc5fca56f384ff8978) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(utils): update @graphql-codegen/typescript to 7.0.1
+
+- [#17993](https://github.com/medusajs/medusa/pull/17993) [`0a70932`](https://github.com/medusajs/medusa/commit/0a70932759cd2da398bc7b7adb23b0c6ef852934) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils): hard delete of link rows fails with an empty RETURNING clause
+
+- [#17779](https://github.com/medusajs/medusa/pull/17779) [`d0cf9a1`](https://github.com/medusajs/medusa/commit/d0cf9a1c0b443422bde97039755ee5d68e269d5d) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,auth,auth-emailpass,utils,types): store when password was updated for refresh and MFA validation
+
+- [#17990](https://github.com/medusajs/medusa/pull/17990) [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore: license core packages under MIT only, limit the Enterprise license to the RBAC, OIDC, and Audit packages
+
+- Updated dependencies []:
+  - @medusajs/deps@2.23.1
+
+## 2.23.0
+
+### Minor Changes
+
+- [#17588](https://github.com/medusajs/medusa/pull/17588) [`45ab5b6`](https://github.com/medusajs/medusa/commit/45ab5b68c954ea7c000952a5e3263c60deadfa99) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(framework,types,utils): update connect-redis to v11 and use node-redis for the Redis session store. `projectConfig.redisOptions` now takes `redis` (node-redis) client options instead of `ioredis` options.
+
+- [#17614](https://github.com/medusajs/medusa/pull/17614) [`6d76b3b`](https://github.com/medusajs/medusa/commit/6d76b3b55154896d732d4f8ac6fc948bd36d958c) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(medusa,framework,utils,types,test-utils,admin-bundler,cli,loyalty-plugin): update express to v5
+
+### Patch Changes
+
+- [#17823](https://github.com/medusajs/medusa/pull/17823) [`182cf74`](https://github.com/medusajs/medusa/commit/182cf748cb162ec177df8d9e912319a77ee83111) Thanks [@sradevski](https://github.com/sradevski)! - feat(utils,types,audit,rbac): add `MEDUSA_CLOUD_AUDIT_ENDPOINT`, register the Audit and RBAC Modules by default on Medusa Cloud when the license covers `audit` and `rbac`
+
+- [#17931](https://github.com/medusajs/medusa/pull/17931) [`a0c4da4`](https://github.com/medusajs/medusa/commit/a0c4da4ddd112d663679d09b7ba759ca006b7314) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils): pass `redisUrl` instead of the deprecated `url` option to the Redis Workflow Engine in `defineConfig`
+
+- [#17580](https://github.com/medusajs/medusa/pull/17580) [`d42343a`](https://github.com/medusajs/medusa/commit/d42343ac7c17f6c79b4999feb49d6574b23cbde3) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(workflow-engine-redis,event-bus-redis,utils,cache-redis,caching-redis,locking-redis): update bullmq to 6.7.6 and ioredis to 6.0.0, move scheduled workflows to job schedulers, and lower `EventPriority.LOWEST` to BullMQ's new maximum
+
+- Updated dependencies [[`2086f3d`](https://github.com/medusajs/medusa/commit/2086f3d573a1357815007c53f6a842227731898f), [`840b266`](https://github.com/medusajs/medusa/commit/840b266aaff7fa425a59a28fe154e7aef8409f50)]:
+  - @medusajs/deps@2.23.0
+
+## 2.22.7
+
+### Patch Changes
+
+- [#17787](https://github.com/medusajs/medusa/pull/17787) [`b810334`](https://github.com/medusajs/medusa/commit/b810334cbf0c0ba3a401d82182ef06f2432e2716) Thanks [@sradevski](https://github.com/sradevski)! - feat(audit,types,utils,modules-sdk,framework,medusa): add the licensed Audit Module with built-in PostgreSQL and Medusa Cloud storage
+
+- [#17136](https://github.com/medusajs/medusa/pull/17136) [`75d8121`](https://github.com/medusajs/medusa/commit/75d81218810f5c8a60951a917d2f899bf3967d2f) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(core-flows,utils): emit events for promotion, promotion rule, and campaign changes
+
+- [#17518](https://github.com/medusajs/medusa/pull/17518) [`b89101c`](https://github.com/medusajs/medusa/commit/b89101ca53b1ab106549df31e0c38a50e755aefc) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(cloud,utils,medusa,admin-shared,dashboard): add Medusa Cloud plugin that shows Cloud announcements in the admin, and a `sidebar.settings.before` injection zone
+
+- [#17521](https://github.com/medusajs/medusa/pull/17521) [`ce6b88a`](https://github.com/medusajs/medusa/commit/ce6b88a3f01f7537dfa734ebf31e650c114a761d) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils,create-medusa-app): escape database names in database creation and existence queries
+
+- [#17488](https://github.com/medusajs/medusa/pull/17488) [`1532c20`](https://github.com/medusajs/medusa/commit/1532c20d65386c4c0b535ec104c6ef309bc176ac) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils): import the Variant Thumbnail column and ignore Variant Image columns in product import
+
+- [#17389](https://github.com/medusajs/medusa/pull/17389) [`fd943bf`](https://github.com/medusajs/medusa/commit/fd943bf0ab1079947dd63758933b8adc5b22c114) Thanks [@sradevski](https://github.com/sradevski)! - fix(core-flows): Replace account holders that the payment provider no longer has when creating payment sessions
+
+- [#17754](https://github.com/medusajs/medusa/pull/17754) [`93d4cc3`](https://github.com/medusajs/medusa/commit/93d4cc370e1b31be28c9b93b465c5dcf176616fb) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(index,query,medusa,types,utils): deprecate the Index Module
+
+- [#17741](https://github.com/medusajs/medusa/pull/17741) [`9db3748`](https://github.com/medusajs/medusa/commit/9db37488d4be757b0139aac1e15fb79ed395fc6c) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - chore: remove the translation feature flag and enable the Translation Module by default
+
+- [#17822](https://github.com/medusajs/medusa/pull/17822) [`a645563`](https://github.com/medusajs/medusa/commit/a645563f7269549feef2265c436c5cdc69ffa1b1) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils): resolve plugins installed as dependencies of `@medusajs/medusa` when they aren't direct project dependencies
+
+- [#16902](https://github.com/medusajs/medusa/pull/16902) [`08c9355`](https://github.com/medusajs/medusa/commit/08c9355d2008a9d04bd885a89d18a602a9d5e37c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils,core-flows): invoke the deepFlatMap callback for an empty terminal array, fixing inventory check for carts and returns
+
+- [#17746](https://github.com/medusajs/medusa/pull/17746) [`90901f3`](https://github.com/medusajs/medusa/commit/90901f39c53ec1ee719dfda825ec576613bf5a1b) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(utils,medusa): invalidate cached localized reads and the admin translation list when a translation is created, updated or deleted
+
+- Updated dependencies []:
+  - @medusajs/deps@2.22.7
+
+## 2.22.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/deps@2.22.6
+
+## 2.22.5
+
+### Patch Changes
+
+- [#17563](https://github.com/medusajs/medusa/pull/17563) [`a639480`](https://github.com/medusajs/medusa/commit/a63948083a6281465d5cf8c66308a1325001b760) Thanks [@kristianjakschnltg](https://github.com/kristianjakschnltg)! - feat(promotion,utils,types,medusa,dashboard): add target selection strategy for buy-get promotions
+
+  Adds `application_method.target_selection_strategy` to choose which eligible items a Buy X Get Y promotion discounts. The default, `most_expensive_first`, keeps the current behaviour. `cheapest_first` discounts the cheapest eligible units across the cart: for "buy 3, get 1 free" with eight units priced 100 to 800, the 100 and 200 units are discounted instead of 100 and 500. The option is available in the admin promotion create and edit forms.
+
+- [#17693](https://github.com/medusajs/medusa/pull/17693) [`9bee47a`](https://github.com/medusajs/medusa/commit/9bee47a20d9d2ee9e1c59f0bf5cf94e1dc745609) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(utils): update dotenv-expand to 13.0.0
+
+- [#17712](https://github.com/medusajs/medusa/pull/17712) [`7dd3c28`](https://github.com/medusajs/medusa/commit/7dd3c28fba6b74aaab84612b696cab597e12c667) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils, query, framework): harden dotted field/filter path handling when building queries
+- Updated dependencies []:
+  - @medusajs/deps@2.22.5
+
 ## 2.22.4
 
 ### Patch Changes

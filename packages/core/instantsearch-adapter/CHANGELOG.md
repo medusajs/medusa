@@ -1,5 +1,23 @@
 # @medusajs/instantsearch-adapter
 
+## 2.23.2
+
+## 2.23.1
+
+### Patch Changes
+
+- [#17990](https://github.com/medusajs/medusa/pull/17990) [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore: license core packages under MIT only, limit the Enterprise license to the RBAC, OIDC, and Audit packages
+
+## 2.23.0
+
+## 2.22.7
+
+## 2.22.6
+
+## 2.22.5
+
+No changes in this release.
+
 ## 2.22.4
 
 ### Patch Changes

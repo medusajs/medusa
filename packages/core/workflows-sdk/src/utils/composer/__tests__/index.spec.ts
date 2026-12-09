@@ -398,6 +398,97 @@ describe("Workflow composer", () => {
       expect(step3Mock).toHaveBeenCalledTimes(1)
     })
 
+    it("should revert the parent workflow when the sub workflow itself fails", async function () {
+      const step1Mock = jest.fn()
+      const step1 = createStep(
+        "step1",
+        async () => {
+          return new StepResponse({ result: "step1" })
+        },
+        step1Mock
+      )
+
+      const subStepWithError = createStep("sub-step-with-error", async () => {
+        throw new Error("Sub step failed")
+      })
+
+      const subWorkflow = createWorkflow(getNewWorkflowId(), function () {
+        subStepWithError()
+        return new WorkflowResponse(void 0)
+      })
+
+      const workflow = createWorkflow(getNewWorkflowId(), function () {
+        step1()
+        subWorkflow.runAsStep({ input: {} })
+        return new WorkflowResponse(void 0)
+      })
+
+      const { errors, transaction } = await workflow.run({
+        throwOnError: false,
+      })
+
+      expect(errors).toEqual([
+        expect.objectContaining({
+          error: expect.objectContaining({
+            message: "Sub step failed",
+          }),
+        }),
+      ])
+      expect(step1Mock).toHaveBeenCalledTimes(1)
+      expect(transaction.getState()).toEqual(TransactionState.REVERTED)
+    })
+
+    it("should compensate the completed sub workflow steps only once when the sub workflow fails", async function () {
+      const step1Mock = jest.fn()
+      const step1 = createStep(
+        "step1",
+        async () => {
+          return new StepResponse({ result: "step1" })
+        },
+        step1Mock
+      )
+
+      const subStep1Mock = jest.fn()
+      const subStep1 = createStep(
+        "sub-step1",
+        async () => {
+          return new StepResponse({ result: "sub-step1" })
+        },
+        subStep1Mock
+      )
+
+      const subStepWithError = createStep("sub-step-with-error", async () => {
+        throw new Error("Sub step failed")
+      })
+
+      const step3Mock = jest.fn()
+      const step3 = createStep("step3", async () => {
+        step3Mock()
+      })
+
+      const subWorkflow = createWorkflow(getNewWorkflowId(), function () {
+        subStep1()
+        subStepWithError()
+        return new WorkflowResponse(void 0)
+      })
+
+      const workflow = createWorkflow(getNewWorkflowId(), function () {
+        step1()
+        subWorkflow.runAsStep({ input: {} })
+        step3()
+        return new WorkflowResponse(void 0)
+      })
+
+      const { transaction } = await workflow.run({
+        throwOnError: false,
+      })
+
+      expect(subStep1Mock).toHaveBeenCalledTimes(1)
+      expect(step1Mock).toHaveBeenCalledTimes(1)
+      expect(step3Mock).not.toHaveBeenCalled()
+      expect(transaction.getState()).toEqual(TransactionState.REVERTED)
+    })
+
     it("should succeed and pass down the transaction id and event group id when provided from the context", async function () {
       let parentContext, childContext
 
@@ -498,6 +589,71 @@ describe("Workflow composer", () => {
 
       expect(parentContext.eventGroupId).toBeTruthy()
       expect(parentContext.eventGroupId).toEqual(childContext.eventGroupId)
+    })
+  })
+
+  describe("when compensating a step renamed with config inside a when condition", () => {
+    const setup = () => {
+      const compensateMock = jest.fn()
+
+      const stepX = createStep(
+        "stepX",
+        async (input: string) => {
+          return new StepResponse(input, `compensate-${input}`)
+        },
+        async (compensateInput) => {
+          compensateMock(compensateInput)
+        }
+      )
+      const failingStep = createStep("failing-step", async () => {
+        throw new Error("failing-step failed")
+      })
+
+      const workflow = createWorkflow(
+        getNewWorkflowId(),
+        function (input: WorkflowData<{ a: boolean; b: boolean }>) {
+          when(input, (data) => data.a).then(() => {
+            stepX("a")
+          })
+          when(input, (data) => data.b).then(() => {
+            stepX("b").config({ name: "x2" })
+          })
+          failingStep()
+
+          return new WorkflowResponse(void 0)
+        }
+      )
+
+      return { workflow, compensateMock }
+    }
+
+    it("should pass the renamed step's own compensate input when the original step was skipped", async function () {
+      const { workflow, compensateMock } = setup()
+
+      const { transaction } = await workflow.run({
+        input: { a: false, b: true },
+        throwOnError: false,
+      })
+
+      expect(transaction.getState()).toEqual(TransactionState.REVERTED)
+      expect(compensateMock).toHaveBeenCalledTimes(1)
+      expect(compensateMock).toHaveBeenCalledWith("compensate-b")
+    })
+
+    it("should pass each step its own compensate input when both the original and renamed steps ran", async function () {
+      const { workflow, compensateMock } = setup()
+
+      const { transaction } = await workflow.run({
+        input: { a: true, b: true },
+        throwOnError: false,
+      })
+
+      expect(transaction.getState()).toEqual(TransactionState.REVERTED)
+      expect(compensateMock).toHaveBeenCalledTimes(2)
+      expect(compensateMock.mock.calls.map(([arg]) => arg).sort()).toEqual([
+        "compensate-a",
+        "compensate-b",
+      ])
     })
   })
 

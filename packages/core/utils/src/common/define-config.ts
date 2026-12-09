@@ -8,13 +8,13 @@ import {
   InternalModuleDeclaration,
   MedusaCloudOptions,
 } from "@medusajs/types"
-import { FeatureFlag } from "../feature-flags/flag-router"
 import {
   MODULE_PACKAGE_NAMES,
   Modules,
   REVERSED_MODULE_PACKAGE_NAMES,
   TEMPORARY_REDIS_MODULE_PACKAGE_NAMES,
 } from "../modules-sdk"
+import { LicenseFeature, loadLicense } from "../license"
 import { isObject } from "./is-object"
 import { isProduction } from "./is-production"
 import { isString } from "./is-string"
@@ -25,6 +25,31 @@ import { tryConvertToNumber } from "./try-convert-to-number"
 
 const MEDUSA_CLOUD_EXECUTION_CONTEXT = "medusa-cloud"
 const DEFAULT_SECRET = "supersecret"
+const MEDUSA_CLOUD_SEARCH_URL = "https://search.medusajs.cloud"
+const MEDUSA_CLOUD_PAYMENTS_URL = "https://pay.medusajs.cloud"
+// With a Medusa OIDC token, the token names the environment, so these
+// services default to Medusa Cloud's hostnames, which route by its region
+const MEDUSA_OIDC_DEFAULT_PAYMENT_ACCOUNT = "default"
+
+const hasMedusaOidcToken = () =>
+  !!(process.env.MEDUSA_OIDC_TOKEN_FILE || process.env.MEDUSA_OIDC_TOKEN)
+
+const medusaCloudSearchEndpoint = () =>
+  process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT ||
+  (hasMedusaOidcToken() ? MEDUSA_CLOUD_SEARCH_URL : undefined)
+
+const medusaCloudPaymentsEndpoint = () =>
+  process.env.MEDUSA_CLOUD_PAYMENTS_ENDPOINT ||
+  (hasMedusaOidcToken() ? MEDUSA_CLOUD_PAYMENTS_URL : undefined)
+
+const medusaCloudPaymentAccounts = () => {
+  const accounts = process.env.MEDUSA_CLOUD_PAYMENT_ACCOUNTS?.split(",")
+    .map((handle) => handle.trim())
+    .filter(Boolean)
+  return !accounts?.length && hasMedusaOidcToken()
+    ? [MEDUSA_OIDC_DEFAULT_PAYMENT_ACCOUNT]
+    : accounts
+}
 
 /**
  * Returns the secret to use for signing tokens/cookies. In production
@@ -94,15 +119,17 @@ export function defineConfig(config: InputConfig = {}): ConfigModule {
     config.modules,
     options,
     config.projectConfig,
-    projectDir
+    projectDir,
+    projectConfig?.cloud
   )
   applyCloudOptionsToModules(modules, projectConfig?.cloud, adminConfig)
-  const plugins = resolvePlugins(config.plugins, options)
+  const plugins = resolvePlugins(config.plugins)
 
   return {
     projectConfig,
     featureFlags: (config.featureFlags ?? {}) as ConfigModule["featureFlags"],
     admin: adminConfig,
+    ...(config.bundle && { bundle: config.bundle }),
     modules: modules,
     logger: config.logger,
     plugins,
@@ -234,13 +261,23 @@ function applyDefaultAuthMfaOptions(
 }
 
 function resolvePlugins(
-  configPlugins: InputConfig["plugins"],
-  { isCloud }: { isCloud: boolean }
+  configPlugins: InputConfig["plugins"]
 ): ConfigModule["plugins"] {
   const defaultPlugins: Map<string, ConfigModule["plugins"][number]> = new Map([
     [
       "@medusajs/draft-order",
       { resolve: "@medusajs/draft-order", options: {} },
+    ],
+    [
+      "@medusajs/cloud",
+      {
+        resolve: "@medusajs/cloud",
+        options: {
+          apiUrl: process.env.MEDUSA_CLOUD_API_URL,
+          organizationId: process.env.MEDUSA_CLOUD_ORGANIZATION_ID,
+          planHandle: process.env.MEDUSA_CLOUD_PLAN_HANDLE,
+        },
+      },
     ],
   ])
 
@@ -254,10 +291,13 @@ function resolvePlugins(
     })
   }
 
-  // We don't have any cloud plugins yet, but we might in the future
-  const cloudPlugins = [...Array.from(defaultPlugins.values())]
+  // The plugin's admin widgets and settings page can only be hidden by not loading it.
+  const cloudPlugin = defaultPlugins.get("@medusajs/cloud")
+  if (typeof cloudPlugin === "object" && cloudPlugin.options?.disabled) {
+    defaultPlugins.delete("@medusajs/cloud")
+  }
 
-  return isCloud ? cloudPlugins : Array.from(defaultPlugins.values())
+  return Array.from(defaultPlugins.values())
 }
 
 /**
@@ -270,7 +310,8 @@ function resolveModules(
   configModules: InputConfig["modules"],
   { isCloud }: { isCloud: boolean },
   projectConfig: InputConfig["projectConfig"],
-  projectDir: string = process.cwd()
+  projectDir: string = process.cwd(),
+  cloudOptions?: MedusaCloudOptions
 ): Exclude<ConfigModule["modules"], undefined> {
   const authMfaEncryptionKey = process.env.AUTH_MFA_ENCRYPTION_KEY
   const authModuleOptions = {
@@ -304,10 +345,7 @@ function resolveModules(
     { resolve: MODULE_PACKAGE_NAMES[Modules.ORDER] },
     { resolve: MODULE_PACKAGE_NAMES[Modules.SETTINGS] },
 
-    {
-      resolve: MODULE_PACKAGE_NAMES[Modules.TRANSLATION],
-      disable: !FeatureFlag.isFeatureEnabled("translation"),
-    },
+    { resolve: MODULE_PACKAGE_NAMES[Modules.TRANSLATION] },
 
     {
       resolve: MODULE_PACKAGE_NAMES[Modules.AUTH],
@@ -365,7 +403,7 @@ function resolveModules(
             options: { engine: isCloud ? "lakebase" : "native" },
           },
         ],
-        ...(process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT
+        ...(medusaCloudSearchEndpoint()
           ? { default_provider: "search-medusa" }
           : {}),
       },
@@ -422,7 +460,7 @@ function resolveModules(
           resolve:
             TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE],
           options: {
-            redis: { url: process.env.REDIS_URL },
+            redis: { redisUrl: process.env.REDIS_URL },
           },
         },
         {
@@ -462,6 +500,14 @@ function resolveModules(
         { resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING] },
       ]
     )
+  }
+
+  if (isLicensed(LicenseFeature.RBAC)) {
+    cloudModules.push({ resolve: MODULE_PACKAGE_NAMES[Modules.RBAC] })
+  }
+
+  if (shouldAddCloudAuditModule(cloudOptions)) {
+    cloudModules.push({ resolve: MODULE_PACKAGE_NAMES[Modules.AUDIT] })
   }
 
   if (process.env.CACHE_REDIS_URL) {
@@ -534,11 +580,14 @@ function normalizeProjectConfig(
     apiKey: process.env.MEDUSA_CLOUD_API_KEY,
     webhookSecret: process.env.MEDUSA_CLOUD_WEBHOOK_SECRET,
     emailsEndpoint: process.env.MEDUSA_CLOUD_EMAILS_ENDPOINT,
-    paymentsEndpoint: process.env.MEDUSA_CLOUD_PAYMENTS_ENDPOINT,
-    paymentAccounts: process.env.MEDUSA_CLOUD_PAYMENT_ACCOUNTS?.split(",")
-      .map((handle) => handle.trim())
-      .filter(Boolean),
-    searchEndpoint: process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT,
+    paymentsEndpoint: medusaCloudPaymentsEndpoint(),
+    paymentAccounts: medusaCloudPaymentAccounts(),
+    searchEndpoint: medusaCloudSearchEndpoint(),
+    searchSeedOnStart:
+      process.env.MEDUSA_CLOUD_SEARCH_SEED_ON_START === "false"
+        ? false
+        : undefined,
+    auditEndpoint: process.env.MEDUSA_CLOUD_AUDIT_ENDPOINT,
     oauthAuthorizeEndpoint: process.env.MEDUSA_CLOUD_OAUTH_AUTHORIZE_ENDPOINT,
     oauthTokenEndpoint: process.env.MEDUSA_CLOUD_OAUTH_TOKEN_ENDPOINT,
     oauthCallbackUrl: process.env.MEDUSA_CLOUD_OAUTH_CALLBACK_URL,
@@ -574,21 +623,28 @@ function normalizeProjectConfig(
       ...http,
     },
     redisOptions: {
-      retryStrategy(retries) {
-        /**
-         * Exponentially increase delay with every retry
-         * attempt. Max to 4s
-         */
-        const delay = Math.min(Math.pow(2, retries) * 50, 4000)
-
-        /**
-         * Add a random jitter to not choke the server when multiple
-         * clients are retrying at the same time
-         */
-        const jitter = Math.floor(Math.random() * 200)
-        return delay + jitter
-      },
       ...redisOptions,
+      socket: {
+        reconnectStrategy(retries) {
+          /**
+           * Exponentially increase delay with every retry
+           * attempt. Max to 4s
+           */
+          const delay = Math.min(Math.pow(2, retries) * 50, 4000)
+
+          /**
+           * Add a random jitter to not choke the server when multiple
+           * clients are retrying at the same time
+           */
+          const jitter = Math.floor(Math.random() * 200)
+          return delay + jitter
+        },
+        ...redisOptions?.socket,
+      },
+      commandOptions: {
+        timeout: 60 * 1000,
+        ...redisOptions?.commandOptions,
+      },
     },
     sessionOptions: {
       ...(isCloud && process.env.SESSION_STORE === "dynamodb"
@@ -697,9 +753,26 @@ function applyCloudOptionsToModules(
         break
       case Modules.SEARCH:
         module.options = {
+          // An endpoint with its own credentials, like local search's, takes the place of the shared ones, which the
+          // provider refuses alongside it.
+          cloud: hasUrlCredentials(config.searchEndpoint)
+            ? { endpoint: config.searchEndpoint }
+            : {
+                api_key: config.apiKey,
+                endpoint: config.searchEndpoint,
+                environment_handle: config.environmentHandle,
+              },
+          ...(config.searchSeedOnStart === false
+            ? { seed_on_start: false }
+            : {}),
+          ...(module.options ?? {}),
+        }
+        break
+      case Modules.AUDIT:
+        module.options = {
           cloud: {
             api_key: config.apiKey,
-            endpoint: config.searchEndpoint,
+            endpoint: config.auditEndpoint,
             environment_handle: config.environmentHandle,
           },
           ...(module.options ?? {}),
@@ -729,4 +802,38 @@ function applyCloudOptionsToModules(
         break
     }
   }
+}
+
+function hasUrlCredentials(url?: string): boolean {
+  if (!url) {
+    return false
+  }
+
+  try {
+    const { username, password } = new URL(url)
+    return !!(username || password)
+  } catch {
+    return false
+  }
+}
+
+/**
+ * Licensed modules refuse to boot without their feature, so on Cloud they're
+ * only a default when the license covers it.
+ */
+function isLicensed(feature: LicenseFeature): boolean {
+  return !!loadLicense()?.features.includes(feature)
+}
+
+/**
+ * The Cloud provider throws without an endpoint, or with an API key but no
+ * environment handle, so those are required on top of the license. Without a
+ * key it sends a Medusa OIDC token.
+ */
+function shouldAddCloudAuditModule(cloud?: MedusaCloudOptions): boolean {
+  if (!cloud?.auditEndpoint || (cloud.apiKey && !cloud.environmentHandle)) {
+    return false
+  }
+
+  return isLicensed(LicenseFeature.AUDIT)
 }

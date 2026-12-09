@@ -1,5 +1,27 @@
 # @medusajs/icons
 
+## 2.23.2
+
+## 2.23.1
+
+## 2.23.0
+
+### Patch Changes
+
+- [#17628](https://github.com/medusajs/medusa/pull/17628) [`b1911eb`](https://github.com/medusajs/medusa/commit/b1911ebf3aef01dfebe897133dd8c4a320d297a1) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(dashboard,ui,icons,medusa,draft-order,loyalty-plugin): update react to v19
+
+## 2.22.7
+
+### Patch Changes
+
+- [#17518](https://github.com/medusajs/medusa/pull/17518) [`b89101c`](https://github.com/medusajs/medusa/commit/b89101ca53b1ab106549df31e0c38a50e755aefc) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(icons): add `src/custom` for icons that are not generated from Figma
+
+## 2.22.6
+
+## 2.22.5
+
+No changes in this release.
+
 ## 2.22.4
 
 ### Patch Changes

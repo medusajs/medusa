@@ -11,6 +11,7 @@ import {
   PromotionType,
 } from "@medusajs/framework/utils"
 import { moduleIntegrationTestRunner, SuiteOptions } from "@medusajs/test-utils"
+import { buildPromotionRuleQueryFilterFromContext } from "../../../../src/utils/compute-actions/build-promotion-rule-query-filter-from-context"
 import { createCampaigns } from "../../../__fixtures__/campaigns"
 import { createDefaultPromotion } from "../../../__fixtures__/promotion"
 
@@ -223,7 +224,146 @@ moduleIntegrationTestRunner({
         expect(actions).toHaveLength(0) // No items to apply to
       })
 
+      it("should keep promotions with only ne rules when context has no attributes", async () => {
+        const promotion = await createDefaultPromotion(service, {
+          code: "NE_RULE_PROMO",
+          is_automatic: true,
+          rules: [
+            {
+              attribute: "customer.groups.id",
+              operator: "ne",
+              values: ["group_excluded"],
+            },
+          ],
+        })
+
+        let prefilteredPromotions: any[] | undefined
+        const originalPromotionServiceList = (service as any).promotionService_
+          .list
+
+        ;(service as any).promotionService_.list = async (...args: any[]) => {
+          const result = await originalPromotionServiceList.bind(
+            (service as any).promotionService_
+          )(...args)
+
+          prefilteredPromotions ??= result
+
+          return []
+        }
+
+        await service.computeActions([], {} as any)
+
+        ;(service as any).promotionService_.list = originalPromotionServiceList
+
+        expect(prefilteredPromotions!.map((p) => p.id)).toEqual([promotion.id])
+      })
+
+      it("should prefilter automatic promotions when context values contain question marks", async () => {
+        await createDefaultPromotion(service, {
+          code: "QUESTION_MARK_PROMO",
+          is_automatic: true,
+          rules: [
+            {
+              attribute: "customer.id",
+              operator: "eq",
+              values: ["cus_?1"],
+            },
+          ],
+          application_method: {
+            type: "fixed",
+            target_type: "items",
+            allocation: "each",
+            value: 10,
+            max_quantity: 1,
+            target_rules: [],
+          } as any,
+        })
+
+        const result = await service.computeActions([], {
+          currency_code: "usd",
+          customer: {
+            id: "cus_?1",
+            email: "o'brien??@example.com",
+          },
+          items: [
+            {
+              id: "item_1",
+              quantity: 1,
+              subtotal: 100,
+              original_total: 100,
+              is_discountable: true,
+            },
+          ],
+        } as any)
+
+        expect(JSON.parse(JSON.stringify(result))).toEqual([
+          {
+            action: "addItemAdjustment",
+            item_id: "item_1",
+            amount: 10,
+            code: "QUESTION_MARK_PROMO",
+            is_tax_inclusive: false,
+          },
+        ])
+      })
+
+      it("should apply an automatic promotion with ne rules on attributes missing from the context", async () => {
+        await createDefaultPromotion(service, {
+          code: "NE_MISSING_ATTRIBUTE_PROMO",
+          is_automatic: true,
+          rules: [
+            {
+              attribute: "customer.groups.id",
+              operator: "ne",
+              values: ["group_excluded"],
+            },
+          ],
+          application_method: {
+            type: "fixed",
+            target_type: "items",
+            allocation: "each",
+            value: 10,
+            max_quantity: 1,
+            target_rules: [
+              {
+                attribute: "items.metadata.bundle_pricing",
+                operator: "ne",
+                values: ["set"],
+              },
+            ],
+          } as any,
+        })
+
+        const result = await service.computeActions([], {
+          currency_code: "usd",
+          items: [
+            {
+              id: "item_1",
+              quantity: 1,
+              subtotal: 100,
+              original_total: 100,
+              is_discountable: true,
+            },
+          ],
+        } as any)
+
+        expect(JSON.parse(JSON.stringify(result))).toEqual([
+          {
+            action: "addItemAdjustment",
+            item_id: "item_1",
+            amount: 10,
+            code: "NE_MISSING_ATTRIBUTE_PROMO",
+            is_tax_inclusive: false,
+          },
+        ])
+      })
+
       it("should prefilter promotions by applicable rules", async () => {
+        await service.updateCampaigns({
+          id: "campaign-id-1",
+          budget: { limit: 10000 },
+        })
+
         // 1. Promotion with NO rules (should always apply if automatic)
         await createDefaultPromotion(service, {
           code: "NO_RULES_PROMO",
@@ -6850,6 +6990,11 @@ moduleIntegrationTestRunner({
         })
 
         it("should compute adjustment when target and buy rules match", async () => {
+          await service.updateCampaigns({
+            id: "campaign-id-1",
+            budget: { limit: 10000 },
+          })
+
           const context = {
             currency_code: "usd",
             customer: {
@@ -7721,6 +7866,11 @@ moduleIntegrationTestRunner({
           })
 
           it("should handle multiple 2+1 free promotions correctly for same product", async () => {
+            await service.updateCampaigns({
+              id: "campaign-id-1",
+              budget: { limit: 10000 },
+            })
+
             // Apply 2+1 free promotion on the same product to a maximum of 2 items
             const firstTwoGetOneFreePromotion = await createDefaultPromotion(
               service,
@@ -7818,7 +7968,7 @@ moduleIntegrationTestRunner({
               },
             ])
 
-            // Test with 6 items - should get 2 free total (2 from first promotion and 1 from second promotion)
+            // Test with 6 items - should get 2 free total, all from the first promotion
             context = {
               currency_code: "usd",
               items: [
@@ -7841,7 +7991,7 @@ moduleIntegrationTestRunner({
               context
             )
 
-            // Both promotions should apply: 6 items allows for 2 applications from first promotion and 1 from second promotion
+            // Only first promotion should apply: it applies twice and uses all 6 items, no items left for second
             expect(JSON.parse(JSON.stringify(result))).toEqual([
               {
                 action: "addItemAdjustment",
@@ -7849,15 +7999,9 @@ moduleIntegrationTestRunner({
                 amount: 1000, // 2 item * (3000/6) = 1000
                 code: "FIRST2PLUS1FREE",
               },
-              {
-                action: "addItemAdjustment",
-                item_id: "item_1",
-                amount: 500, // 1 item * (3000/6) = 500
-                code: "SECOND2PLUS1FREE",
-              },
             ])
 
-            // Test with 7 items - should still get 2 free total (not 3) (2 from first promotion and 1 from second promotion)
+            // Test with 7 items - should still get 2 free total, all from the first promotion
             context = {
               currency_code: "usd",
               items: [
@@ -7880,19 +8024,13 @@ moduleIntegrationTestRunner({
               context
             )
 
-            // 7 items: first promotion uses 3 (2+1), second uses 3 (2+1), 1 item left over (2 from first promotion and 1 from second promotion)
+            // 7 items: first promotion applies twice and uses 6, the 1 item left over is not enough for second
             expect(JSON.parse(JSON.stringify(result))).toEqual([
               {
                 action: "addItemAdjustment",
                 item_id: "item_1",
                 amount: 1000, // 2 item * (3500/7) = 1000
                 code: "FIRST2PLUS1FREE",
-              },
-              {
-                action: "addItemAdjustment",
-                item_id: "item_1",
-                amount: 500, // 1 item * (3500/7) = 500
-                code: "SECOND2PLUS1FREE",
               },
             ])
 
@@ -8185,7 +8323,7 @@ moduleIntegrationTestRunner({
                 },
                 {
                   action: "addItemAdjustment",
-                  item_id: "item_cotton_tshirt",
+                  item_id: "item_cotton_tshirt2",
                   amount: 10,
                   code: "BUY10GET200",
                 },
@@ -8193,7 +8331,112 @@ moduleIntegrationTestRunner({
             )
           })
 
+          describe("when multiple buyget promotions overlap on the same item", () => {
+            const createBuyOneGetOnePromotion = async (code: string) =>
+              await createDefaultPromotion(service, {
+                code,
+                type: PromotionType.BUYGET,
+                campaign_id: undefined,
+                application_method: {
+                  type: "percentage",
+                  target_type: "items",
+                  value: 100,
+                  allocation: "each",
+                  max_quantity: 1,
+                  apply_to_quantity: 1,
+                  buy_rules_min_quantity: 1,
+                  target_rules: [
+                    {
+                      attribute: "items.product.id",
+                      operator: "in",
+                      values: [product1],
+                    },
+                  ],
+                  buy_rules: [
+                    {
+                      attribute: "items.product.id",
+                      operator: "in",
+                      values: [product1],
+                    },
+                  ],
+                } as any,
+              })
+
+            it("should not reuse units consumed by another promotion", async () => {
+              const promotion1 = await createBuyOneGetOnePromotion("BOGO1")
+              const promotion2 = await createBuyOneGetOnePromotion("BOGO2")
+
+              const result = await service.computeActions(
+                [promotion1.code!, promotion2.code!],
+                {
+                  currency_code: "usd",
+                  items: [
+                    {
+                      id: "item_cotton_tshirt",
+                      quantity: 3,
+                      subtotal: 15000,
+                      original_total: 15000,
+                      is_discountable: true,
+                      product: { id: product1 },
+                    },
+                  ],
+                }
+              )
+
+              expect(JSON.parse(JSON.stringify(result))).toEqual([
+                {
+                  action: "addItemAdjustment",
+                  item_id: "item_cotton_tshirt",
+                  amount: 5000,
+                  code: "BOGO1",
+                },
+              ])
+            })
+
+            it("should apply each promotion when there are enough units for both", async () => {
+              const promotion1 = await createBuyOneGetOnePromotion("BOGO1")
+              const promotion2 = await createBuyOneGetOnePromotion("BOGO2")
+
+              const result = await service.computeActions(
+                [promotion1.code!, promotion2.code!],
+                {
+                  currency_code: "usd",
+                  items: [
+                    {
+                      id: "item_cotton_tshirt",
+                      quantity: 4,
+                      subtotal: 20000,
+                      original_total: 20000,
+                      is_discountable: true,
+                      product: { id: product1 },
+                    },
+                  ],
+                }
+              )
+
+              expect(JSON.parse(JSON.stringify(result))).toEqual([
+                {
+                  action: "addItemAdjustment",
+                  item_id: "item_cotton_tshirt",
+                  amount: 5000,
+                  code: "BOGO1",
+                },
+                {
+                  action: "addItemAdjustment",
+                  item_id: "item_cotton_tshirt",
+                  amount: 5000,
+                  code: "BOGO2",
+                },
+              ])
+            })
+          })
+
           it("should apply buyget promotion multiple times until eligible quantity is exhausted", async () => {
+            await service.updateCampaigns({
+              id: "campaign-id-1",
+              budget: { limit: 10000 },
+            })
+
             const buyProductId = "item_cotton_tshirt"
             const getProductId = "item_cotton_tshirt2"
 
@@ -8856,6 +9099,97 @@ moduleIntegrationTestRunner({
             expect(JSON.parse(JSON.stringify(result))).toEqual([])
           })
         })
+
+        describe("when items are not discountable", () => {
+          const createBuyGetPromotion = async (
+            buyCategory: string,
+            targetCategories: string[]
+          ) =>
+            await createDefaultPromotion(service, {
+              type: PromotionType.BUYGET,
+              application_method: {
+                type: "percentage",
+                target_type: "items",
+                value: 100,
+                allocation: "each",
+                max_quantity: 1,
+                apply_to_quantity: 1,
+                buy_rules_min_quantity: 1,
+                buy_rules: [
+                  {
+                    attribute: "items.product_category.id",
+                    operator: "eq",
+                    values: [buyCategory],
+                  },
+                ],
+                target_rules: [
+                  {
+                    attribute: "items.product_category.id",
+                    operator: "in",
+                    values: targetCategories,
+                  },
+                ],
+              } as any,
+            })
+
+          const context = {
+            currency_code: "usd",
+            items: [
+              {
+                id: "item_discountable",
+                quantity: 1,
+                subtotal: 1000,
+                original_total: 1000,
+                is_discountable: true,
+                product_category: { id: "catg_discountable" },
+                product: { id: "prod_discountable" },
+              },
+              {
+                id: "item_not_discountable",
+                quantity: 1,
+                subtotal: 500,
+                original_total: 500,
+                is_discountable: false,
+                product_category: { id: "catg_not_discountable" },
+                product: { id: "prod_not_discountable" },
+              },
+            ],
+          }
+
+          it("should not discount a target item that is not discountable", async () => {
+            const promotion = await createBuyGetPromotion("catg_discountable", [
+              "catg_not_discountable",
+            ])
+
+            const result = await service.computeActions(
+              [promotion.code!],
+              context
+            )
+
+            expect(JSON.parse(JSON.stringify(result))).toEqual([])
+          })
+
+          it("should discount a discountable target bought with an item that is not discountable", async () => {
+            const promotion = await createBuyGetPromotion(
+              "catg_not_discountable",
+              ["catg_discountable", "catg_not_discountable"]
+            )
+
+            const result = await service.computeActions(
+              [promotion.code!],
+              context
+            )
+
+            expect(JSON.parse(JSON.stringify(result))).toEqual([
+              {
+                action: "addItemAdjustment",
+                item_id: "item_discountable",
+                amount: 1000,
+                code: "PROMOTION_TEST",
+              },
+            ])
+          })
+        })
       })
 
       describe("when promotion allocation is once", () => {
@@ -9131,6 +9465,319 @@ moduleIntegrationTestRunner({
               },
             ])
           })
+        })
+      })
+
+      describe("when a spend campaign budget is shared by several adjustments", () => {
+        const item = (id: string, subtotal: number) => ({
+          id,
+          quantity: 1,
+          subtotal,
+          original_total: subtotal,
+          is_discountable: true,
+          product: { id: `prod_${id}` },
+        })
+
+        const shippingMethod = (id: string, subtotal: number) => ({
+          id,
+          subtotal,
+          original_total: subtotal,
+          is_discountable: true,
+        })
+
+        it("should not compute any item adjustment for an across promotion that does not fit in the budget", async () => {
+          await createDefaultPromotion(service, {
+            application_method: {
+              type: "fixed",
+              target_type: "items",
+              allocation: "across",
+              value: 1500,
+            } as any,
+          })
+
+          const result = await service.computeActions(["PROMOTION_TEST"], {
+            currency_code: "usd",
+            items: [item("item_1", 1000), item("item_2", 1000)],
+          })
+
+          expect(JSON.parse(JSON.stringify(result))).toEqual([
+            { action: "campaignBudgetExceeded", code: "PROMOTION_TEST" },
+          ])
+        })
+
+        it("should not compute any item adjustment for an each promotion that does not fit in the budget", async () => {
+          await createDefaultPromotion(service, {
+            application_method: {
+              type: "fixed",
+              target_type: "items",
+              allocation: "each",
+              value: 600,
+              max_quantity: 1,
+            } as any,
+          })
+
+          const result = await service.computeActions(["PROMOTION_TEST"], {
+            currency_code: "usd",
+            items: [item("item_1", 1000), item("item_2", 1000)],
+          })
+
+          expect(JSON.parse(JSON.stringify(result))).toEqual([
+            { action: "campaignBudgetExceeded", code: "PROMOTION_TEST" },
+          ])
+        })
+
+        it("should not compute any shipping method adjustment for a promotion that does not fit in the budget", async () => {
+          await createDefaultPromotion(service, {
+            application_method: {
+              type: "fixed",
+              target_type: "shipping_methods",
+              allocation: "each",
+              value: 600,
+              max_quantity: 1,
+            } as any,
+          })
+
+          const result = await service.computeActions(["PROMOTION_TEST"], {
+            currency_code: "usd",
+            shipping_methods: [
+              shippingMethod("shipping_method_1", 1000),
+              shippingMethod("shipping_method_2", 1000),
+            ],
+          })
+
+          expect(JSON.parse(JSON.stringify(result))).toEqual([
+            { action: "campaignBudgetExceeded", code: "PROMOTION_TEST" },
+          ])
+        })
+
+        it("should account for adjustments of other promotions in the same campaign", async () => {
+          await createDefaultPromotion(service, {
+            code: "PROMOTION_TEST_1",
+            application_method: {
+              type: "fixed",
+              target_type: "items",
+              allocation: "across",
+              value: 600,
+            } as any,
+          })
+
+          await createDefaultPromotion(service, {
+            code: "PROMOTION_TEST_2",
+            application_method: {
+              type: "fixed",
+              target_type: "items",
+              allocation: "across",
+              value: 600,
+            } as any,
+          })
+
+          const result = await service.computeActions(
+            ["PROMOTION_TEST_1", "PROMOTION_TEST_2"],
+            {
+              currency_code: "usd",
+              items: [item("item_1", 2000)],
+            }
+          )
+
+          const actions = JSON.parse(JSON.stringify(result))
+
+          expect(actions).toHaveLength(2)
+          expect(actions).toEqual(
+            expect.arrayContaining([
+              expect.objectContaining({
+                action: "addItemAdjustment",
+                amount: 600,
+              }),
+              expect.objectContaining({ action: "campaignBudgetExceeded" }),
+            ])
+          )
+        })
+
+        it("should leave the budget and item amounts of a skipped promotion to the other promotions", async () => {
+          await createDefaultPromotion(service, {
+            code: "PROMOTION_EACH",
+            application_method: {
+              type: "fixed",
+              target_type: "items",
+              allocation: "each",
+              value: 600,
+              max_quantity: 1,
+            } as any,
+          })
+
+          await createDefaultPromotion(service, {
+            code: "PROMOTION_ACROSS",
+            application_method: {
+              type: "fixed",
+              target_type: "items",
+              allocation: "across",
+              value: 1000,
+            } as any,
+          })
+
+          const result = await service.computeActions(
+            ["PROMOTION_EACH", "PROMOTION_ACROSS"],
+            {
+              currency_code: "usd",
+              items: [item("item_1", 1000), item("item_2", 1000)],
+            }
+          )
+
+          const actions = JSON.parse(JSON.stringify(result))
+
+          expect(actions).toHaveLength(3)
+          expect(actions).toEqual(
+            expect.arrayContaining([
+              { action: "campaignBudgetExceeded", code: "PROMOTION_EACH" },
+              expect.objectContaining({
+                action: "addItemAdjustment",
+                item_id: "item_1",
+                amount: 500,
+                code: "PROMOTION_ACROSS",
+              }),
+              expect.objectContaining({
+                action: "addItemAdjustment",
+                item_id: "item_2",
+                amount: 500,
+                code: "PROMOTION_ACROSS",
+              }),
+            ])
+          )
+
+          await expect(
+            service.registerUsage(
+              result.filter(
+                (action) => action.action === "addItemAdjustment"
+              ) as any,
+              {
+                customer_id: null,
+                customer_email: null,
+              }
+            )
+          ).resolves.not.toThrow()
+        })
+
+        it("should not compute any adjustment that exceeds the per attribute limit for type spend_by_attribute", async () => {
+          const testCampaign = await service.createCampaigns({
+            name: "test",
+            campaign_identifier: "test",
+            budget: {
+              type: CampaignBudgetType.SPEND_BY_ATTRIBUTE,
+              attribute: "customer_email",
+              currency_code: "usd",
+              limit: 100,
+            },
+          })
+
+          await createDefaultPromotion(service, {
+            campaign_id: testCampaign.id,
+            application_method: {
+              type: "fixed",
+              target_type: "items",
+              allocation: "each",
+              value: 60,
+              max_quantity: 1,
+            } as any,
+          })
+
+          const result = await service.computeActions(["PROMOTION_TEST"], {
+            currency_code: "usd",
+            email: "test@test.com",
+            customer: { email: "test@test.com" },
+            items: [item("item_1", 1000), item("item_2", 1000)],
+          })
+
+          expect(JSON.parse(JSON.stringify(result))).toEqual([
+            { action: "campaignBudgetExceeded", code: "PROMOTION_TEST" },
+          ])
+        })
+      })
+
+      describe("automatic promotions prefilter", () => {
+        beforeEach(async () => {
+          const rules = [
+            {
+              attribute: "items.product.id",
+              operator: "in",
+              values: ["prod_tshirt"],
+            },
+          ]
+
+          await service.createPromotions(
+            Array.from({ length: 60 }, (_, index) => {
+              const isBuyGet = index % 3 === 0
+
+              return {
+                code: `PREFILTER_${index}`,
+                type: isBuyGet ? PromotionType.BUYGET : PromotionType.STANDARD,
+                status: PromotionStatus.ACTIVE,
+                is_automatic: index % 2 === 0,
+                application_method: {
+                  type: "fixed",
+                  target_type: "items",
+                  allocation: "each",
+                  value: 10,
+                  max_quantity: 1,
+                  currency_code: "usd",
+                  target_rules: rules,
+                  ...(isBuyGet && {
+                    apply_to_quantity: 1,
+                    buy_rules_min_quantity: 1,
+                    buy_rules: rules,
+                  }),
+                },
+              } as any
+            })
+          )
+        })
+
+        const explainPrefilter = async (context: Record<string, any>) => {
+          const filter = await buildPromotionRuleQueryFilterFromContext(
+            context as any,
+            {}
+          )
+          const manager = MikroOrmWrapper.forkManager()
+          const query = manager
+            .createQueryBuilder("Promotion", "p0")
+            .select("id")
+            .where({ $and: [{ is_automatic: true }, filter!] })
+            .getFormattedQuery()
+
+          return await manager.getKnex().transaction(async (trx) => {
+            await trx.raw(
+              "ANALYZE promotion, promotion_application_method, application_method_target_rules, application_method_buy_rules"
+            )
+            await trx.raw("SET LOCAL enable_seqscan = off")
+            const { rows } = await trx.raw(`EXPLAIN (FORMAT JSON) ${query}`)
+            return rows[0]["QUERY PLAN"][0].Plan
+          })
+        }
+
+        const countApplicationMethodProbes = (node: any): number =>
+          (node["Index Name"] ===
+            "IDX_promotion_application_method_promotion_id_unique" &&
+          node["Index Cond"] === "(promotion_id = p0.id)"
+            ? 1
+            : 0) +
+          (node.Plans ?? []).reduce(
+            (count: number, child: any) =>
+              count + countApplicationMethodProbes(child),
+            0
+          )
+
+        it("should probe the application method of each candidate through the promotion_id index", async () => {
+          const plan = await explainPrefilter({
+            currency_code: "usd",
+            items: [{ id: "item_1", product: { id: "prod_1" } }],
+          })
+
+          expect(countApplicationMethodProbes(plan)).toEqual(2)
+        })
+
+        it("should probe the application method of each candidate through the promotion_id index when the context has no attributes", async () => {
+          const plan = await explainPrefilter({})
+
+          expect(countApplicationMethodProbes(plan)).toEqual(2)
         })
       })
     })

@@ -11,6 +11,7 @@ import {
 import { INVENTORY_ITEM_IDS_KEY } from "../../common/constants"
 import { InventoryActions } from "./inventory-actions"
 import { useInventoryItemPermissions } from "../../../../hooks/use-resource-permissions"
+import { keepPreviousDataForFields } from "../../../../lib/keep-previous-data-for-fields"
 
 export function createInventoryTableAdapter({
   t,
@@ -52,10 +53,15 @@ export function createInventoryTableAdapter({
     ],
     useData: (fields, params) => {
       const { inventory_items, count, isError, error, isPending } =
-        useInventoryItems({
-          fields,
-          ...params,
-        })
+        useInventoryItems(
+          {
+            fields,
+            ...params,
+          },
+          {
+            placeholderData: keepPreviousDataForFields(fields),
+          }
+        )
       return {
         data: inventory_items,
         count,

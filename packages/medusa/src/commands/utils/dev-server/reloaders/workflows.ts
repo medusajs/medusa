@@ -1,12 +1,7 @@
 import { Logger } from "@medusajs/framework/types"
 import { ModuleCacheManager } from "../module-cache-manager"
 import { ResourceRegistry } from "../resource-registry"
-import {
-  CONFIG,
-  DevServerGlobals,
-  ReloadParams,
-  FileChangeAction,
-} from "../types"
+import { DevServerGlobals, ReloadParams, FileChangeAction } from "../types"
 import { ResourceEntry, ResourceMap } from "@medusajs/framework/utils"
 import { BaseReloader } from "./base"
 
@@ -34,13 +29,6 @@ export class WorkflowReloader extends BaseReloader {
   }
 
   /**
-   * Check if a file path represents a workflow
-   */
-  private isWorkflowPath(filePath: string): boolean {
-    return filePath.includes(CONFIG.RESOURCE_PATH_PATTERNS.workflow)
-  }
-
-  /**
    * Reload a workflow file if necessary
    */
   async reload(
@@ -49,10 +37,6 @@ export class WorkflowReloader extends BaseReloader {
     keepCache: boolean = false,
     skipRecovery: boolean = false
   ): Promise<void> {
-    if (!this.isWorkflowPath(absoluteFilePath)) {
-      return
-    }
-
     if (!this.workflowManager) {
       this.#logger.error(
         `${
@@ -85,9 +69,9 @@ export class WorkflowReloader extends BaseReloader {
       this.reloadWorkflowModules(requirableWorkflowPaths, absoluteFilePath)
     }
 
-    // Execute deferred reloaders
-    if (reloaders.length) {
-      await Promise.all(reloaders.map(async (reloader) => reloader()))
+    // Execute deferred reloaders one at a time, so they don't overlap
+    for (const reloader of reloaders) {
+      await reloader()
     }
   }
 
@@ -171,6 +155,9 @@ export class WorkflowReloader extends BaseReloader {
     mainFilePath: string
   ): void {
     for (const workflowPath of workflowPaths) {
+      // Its workflows were unregistered: run the file again, even if it was
+      // loaded since, to register them again
+      this.clearModuleCache(workflowPath)
       require(workflowPath)
     }
     require(mainFilePath)

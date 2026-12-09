@@ -44,6 +44,7 @@ await sdk.auth.logout()
 - `register()` stores the token but does not start a session: the token has no actor yet. Create the actor (e.g. `sdk.store.customer.create`), then call `sdk.auth.login` again or `sdk.auth.refresh()`.
 - OAuth: `sdk.auth.callback(actor, provider, queryParams)` then `sdk.auth.refresh()` once the actor exists.
 - Also: `sdk.auth.resetPassword`, `updateProvider`, `listProviders`, `createUser`, `sdk.auth.mfa.*`, `sdk.auth.verification.*`.
+- `sdk.auth.mfa.verify` returns the first `recovery_codes` when it enables a factor; `sdk.auth.mfa.generateRecoveryCodes` replaces them and needs a current `method` + `code`.
 
 ### Custom routes
 
@@ -86,4 +87,5 @@ cd packages/core/js-sdk && ../../../node_modules/.bin/jest src/__tests__/client.
 - Header precedence: defaults (`content-type`, `accept`, API key, publishable key) < `globalHeaders` < JWT `Authorization` < per-call `headers`.
 - Without `auth.jwtTokenStorageMethod`, the token goes to `localStorage` if available, else `nostore` (not persisted) on the server. `"local"`/`"session"` throw outside the browser; `"custom"` throws without `auth.storage`.
 - `credentials` is only set when `Request.prototype` supports it (omitted on some server runtimes); for `jwt` it is `"omit"`.
+- Some admin namespaces call routes that only exist when an optional module is installed and return `404` otherwise, e.g. `sdk.admin.auditLog` (`/admin/audit-logs`, Audit Module).
 - The Medusa Admin dashboard depends on this package, so changes to `Client`/`Auth` behavior affect it too.

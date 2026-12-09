@@ -24,9 +24,10 @@ Infrastructure module for provider-backed search: free-text queries, filters, so
 - Module options (`SearchModuleOptions`, `src/types/index.ts`):
   - `providers`: `{ resolve, id, options }[]`. Several providers may be registered; each index picks one by provider identifier.
   - `default_provider`: identifier used by indexes that name none. Required when more than one provider is registered.
-  - `cloud`: `{ api_key, endpoint, environment_handle }`. When set, the built-in `search-medusa` provider (`src/providers/search-medusa`) is registered automatically.
+  - `cloud`: `{ api_key, endpoint, environment_handle }`. When `endpoint` is set (with `environment_handle` when it has an `api_key`, or both as basic auth on the endpoint), the built-in `search-medusa` provider (`src/providers/search-medusa`) is registered automatically. Without a key it sends a Medusa OIDC token from `@medusajs/oidc`, which names the environment.
   - `index_prefix`: prepended to every physical index name.
   - `reindex.batch_size`: documents per write request (default `100`).
+  - `seed_on_start`: whether workers fill indexes on application start (default `true`). `defineConfig` sets it to `false` when `MEDUSA_CLOUD_SEARCH_SEED_ON_START=false` (Cloud preview environments).
   - `indexes`: filled by the application, not by hand (see below).
 - Indexes are declared in `src/search/*.ts` of an app or plugin with `defineSearchIndex`, `search.define(...)`, `graphSeed`, and `graphConsume` from `@medusajs/framework/utils`. `packages/medusa/src/loaders/search.ts` imports those files before boot and passes the definitions as the `indexes` option.
 - Events listed in a definition's `events` are routed to `ingest(event)` by the `search-ingestion` subscriber in `packages/medusa/src/subscribers/search-ingestion.ts`.
@@ -83,7 +84,7 @@ yarn migration:create                       # after any change in src/models
 
 - `src/joiner-config.ts` must keep `models: []`; otherwise `defineJoinerConfig` discovers `src/models` from disk and makes the bookkeeping models linkable.
 - Index definitions are resolved once in the constructor; nothing registers an index at runtime.
-- Seeding on application start runs only in worker mode (`worker_mode !== "server"`), is fire-and-forget, and only seeds indexes already migrated. Errors are logged as `[Search] Failed to seed search indexes`.
+- Seeding on application start runs only in worker mode (`worker_mode !== "server"`) and when `seed_on_start` isn't `false`, is fire-and-forget, and only seeds indexes already migrated. Errors are logged as `[Search] Failed to seed search indexes`.
 - `deleteDocuments` throws `INVALID_DATA` without `filters`; use `{ id: [...] }` or a reindex.
 - Registering the same provider identifier twice throws; `default_provider` naming an unregistered provider throws at boot.
 - Reads use a cached active version and retry once on `NOT_FOUND` (`withActiveIndexRetry`); writes resolve it with `fresh: true`.

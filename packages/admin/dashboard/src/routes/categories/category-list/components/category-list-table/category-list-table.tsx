@@ -3,6 +3,7 @@ import { AdminProductCategoryResponse } from "@medusajs/types"
 import { Button, Container, Heading, Text } from "@medusajs/ui"
 import { keepPreviousData } from "@tanstack/react-query"
 import { createColumnHelper } from "@tanstack/react-table"
+import { DataTableFeatures } from "../../../../../components/table/data-table/data-table-features"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 
@@ -21,7 +22,6 @@ import {
   useProductCategoryPermissions,
   useCanOpenTranslations,
 } from "../../../../../hooks/use-resource-permissions"
-import { useFeatureFlag } from "../../../../../providers/feature-flag-provider"
 
 const PAGE_SIZE = 20
 
@@ -116,12 +116,11 @@ const CategoryRowActions = ({
   category: AdminProductCategoryResponse["product_category"]
 }) => {
   const { t } = useTranslation()
-  const isTranslationsEnabled = useFeatureFlag("translation")
   const { canUpdate, canDelete } = useProductCategoryPermissions()
   const canOpenTranslations = useCanOpenTranslations()
   const handleDelete = useDeleteProductCategoryAction(category)
 
-  const canManageTranslations = isTranslationsEnabled && canOpenTranslations
+  const canManageTranslations = canOpenTranslations
 
   const groups: ActionGroup[] = []
 
@@ -168,8 +167,10 @@ const CategoryRowActions = ({
   return <ActionMenu groups={groups} />
 }
 
-const columnHelper =
-  createColumnHelper<AdminProductCategoryResponse["product_category"]>()
+const columnHelper = createColumnHelper<
+  DataTableFeatures,
+  AdminProductCategoryResponse["product_category"]
+>()
 
 const useColumns = () => {
   const base = useCategoryTableColumns()

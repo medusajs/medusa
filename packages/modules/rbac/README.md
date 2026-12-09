@@ -20,8 +20,8 @@
   Building blocks for digital commerce
 </p>
 <p align="center">
-  <a href="https://github.com/medusajs/medusa/blob/develop/LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="Medusa is released under the MIT license." />
+  <a href="https://github.com/medusajs/medusa/blob/develop/packages/modules/rbac/LICENSE">
+    <img src="https://img.shields.io/badge/license-Enterprise-blue.svg" alt="This package is released under the Medusa Enterprise Edition License." />
   </a>
   <a href="https://github.com/medusajs/medusa/blob/develop/CONTRIBUTING.md">
     <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat" alt="PRs welcome!" />
@@ -43,7 +43,7 @@ RBAC (role-based access control) Module for Medusa: manages roles, policies, rol
 | Package | `@medusajs/rbac` |
 | Type | Commerce Module |
 | Module key | `Modules.RBAC` (`"rbac"`) |
-| Registered by default | No |
+| Registered by default | No. On Medusa Cloud, yes when the license covers `rbac` |
 | Import from | `@medusajs/medusa/rbac` |
 
 ## Features

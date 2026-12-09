@@ -1,4 +1,10 @@
-import { dynamicImport, isFileSkipped, readDirRecursive } from "@medusajs/utils"
+import {
+  deferredLoad,
+  dynamicImport,
+  getBuildManifest,
+  isFileSkipped,
+  readDirRecursive,
+} from "@medusajs/utils"
 import { join, parse, sep } from "path"
 import { logger } from "../logger"
 import { HTTP_METHODS, type RouteDescriptor, type RouteVerb } from "./types"
@@ -20,6 +26,41 @@ const AUTHTHENTICATION_FLAG = "AUTHENTICATE"
  * policy.
  */
 const CORS_FLAG = "CORS"
+
+/**
+ * Exports for a route file described in the build manifest, without importing
+ * it: each method handler imports the file on its first request.
+ */
+function routeExportsFromBuildManifest(
+  absolutePath: string
+): Record<string, unknown> | undefined {
+  const entry = getBuildManifest()?.routes?.[absolutePath]
+  if (!entry) {
+    return
+  }
+
+  const routeExports: Record<string, unknown> = {}
+  for (const method of entry.methods) {
+    routeExports[method] = async (req, res, next) => {
+      const fileExports = await deferredLoad(
+        {
+          kind: "route",
+          target: `${method} ${absolutePath}`,
+          file: absolutePath,
+        },
+        () => dynamicImport(absolutePath)
+      )
+      return fileExports[method](req, res, next)
+    }
+  }
+  if (entry.authenticate !== undefined) {
+    routeExports[AUTHTHENTICATION_FLAG] = entry.authenticate
+  }
+  if (entry.cors !== undefined) {
+    routeExports[CORS_FLAG] = entry.cors
+  }
+  return routeExports
+}
 
 /**
  * The matcher to use to convert the dynamic params from the filesystem
@@ -97,7 +138,9 @@ export class RoutesLoader {
     routePath: string,
     absolutePath: string
   ): Promise<RouteDescriptor[]> {
-    const routeExports = await dynamicImport(absolutePath)
+    const routeExports =
+      routeExportsFromBuildManifest(absolutePath) ??
+      (await dynamicImport(absolutePath))
 
     if (isFileSkipped(routeExports)) {
       return []
@@ -246,10 +289,24 @@ export class RoutesLoader {
   }
 
   /**
-   * Reload a single route file
-   * This is used by HMR to reload routes when files change
+   * Checks whether `absolutePath` is a route file (`route.ts` or `route.js`)
+   * inside `sourceDir` and not under a `_`-prefixed segment.
    */
-  async reloadRouteFile(
+  static isRouteFile(absolutePath: string, sourceDir: string): boolean {
+    const { name, ext } = parse(absolutePath)
+    if (name !== ROUTE_NAME || ![".js", ".ts"].includes(ext)) {
+      return false
+    }
+
+    const segments = absolutePath.replace(sourceDir, "").split(sep)
+    return !segments.some((segment) => segment.startsWith("_"))
+  }
+
+  /**
+   * Loads route descriptors from a single route file without scanning
+   * the directory or mutating this loader's internal route table.
+   */
+  async loadRouteFile(
     absolutePath: string,
     sourceDir: string
   ): Promise<RouteDescriptor[]> {
@@ -257,19 +314,26 @@ export class RoutesLoader {
     const route = this.createRoutePath(relativePath)
     const routes = await this.#getRoutesForFile(route, absolutePath)
 
-    // Register the new routes (will overwrite existing)
-    routes.forEach((routeConfig) => {
-      this.registerRoute({
-        absolutePath,
-        relativePath,
-        ...routeConfig,
-      })
-    })
-
     return routes.map((routeConfig) => ({
       absolutePath,
       relativePath,
       ...routeConfig,
     }))
+  }
+
+  /**
+   * Reload a single route file
+   * This is used by HMR to reload routes when files change
+   */
+  async reloadRouteFile(
+    absolutePath: string,
+    sourceDir: string
+  ): Promise<RouteDescriptor[]> {
+    const routes = await this.loadRouteFile(absolutePath, sourceDir)
+
+    // Register the new routes (will overwrite existing)
+    this.registerRoutes(routes)
+
+    return routes
   }
 }

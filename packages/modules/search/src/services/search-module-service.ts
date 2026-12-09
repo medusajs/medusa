@@ -21,6 +21,7 @@ import {
   SearchIndexes,
   SearchIndexRecord,
   SearchIndexSeedAction,
+  SearchIndexSyncRecord,
   SearchModuleOptions,
 } from "@types"
 import {
@@ -36,6 +37,7 @@ import {
   resolveIndexDefinitions,
   retrieveIndexDefinition,
   SearchIndexState,
+  SearchSyncStatus,
   validateFieldUsage,
 } from "@utils"
 import {
@@ -436,6 +438,31 @@ export default class SearchModuleService
       this.context_,
       records.map((record) => record.id)
     )
+    const activeVersionIds = records.flatMap(
+      (record) =>
+        versionsByIndexId
+          .get(record.id)
+          ?.filter((version) => version.version === record.active_version)
+          .map((version) => version.id) ?? []
+    )
+
+    const syncs = (await this.context_.syncService.list(
+      {
+        search_index_version_id: activeVersionIds,
+        status: SearchSyncStatus.DONE,
+      },
+      { order: { completed_at: "DESC" }, take: null }
+    )) as SearchIndexSyncRecord[]
+
+    const lastSyncedAtByVersionId = new Map<string, Date | null>()
+    for (const sync of syncs) {
+      if (!lastSyncedAtByVersionId.has(sync.search_index_version_id)) {
+        lastSyncedAtByVersionId.set(
+          sync.search_index_version_id,
+          sync.completed_at
+        )
+      }
+    }
 
     return definitions.map((definition) => {
       const record = byName.get(definition.name)
@@ -454,6 +481,9 @@ export default class SearchModuleService
         status: (activeVersion?.status ??
           SearchIndexState.PENDING) as SearchTypes.SearchIndexStatus,
         fields: listIndexedFields(definition.fields),
+        last_synced_at: activeVersion
+          ? (lastSyncedAtByVersionId.get(activeVersion.id) ?? null)
+          : null,
       }
     })
   }
@@ -486,7 +516,11 @@ export default class SearchModuleService
    * (e.g. `db:migrate`), not something a booting worker invents.
    */
   protected async onApplicationStart_(): Promise<void> {
-    if (!this.indexes_.size || !this.isWorkerMode) {
+    if (
+      !this.indexes_.size ||
+      !this.isWorkerMode ||
+      this.moduleOptions_.seed_on_start === false
+    ) {
       return
     }
 

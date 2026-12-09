@@ -38,7 +38,7 @@ module.exports = defineConfig({
 - `src/subscribers/create-gift-card.ts`: on `order.placed`, creates one gift card per unit of each line item whose product has `is_giftcard`.
 - `src/workflows/hooks/`: handlers on core hooks: `completeCartWorkflow.hooks.orderCreated` and `.beforePaymentAuthorization`, `createOrderCreditLinesWorkflow.hooks.creditLinesCreated`, `refreshCartItemsWorkflow.hooks.beforeRefreshingPaymentCollection`.
 - `src/links/`: cart and order to gift cards (list links), gift card to store credit account, plus read-only links (account `customer_id` to customer; gift card `line_item_id` to `OrderLineItem`).
-- `src/api/middlewares.ts`: aggregates route middlewares and uses `allowFields` so `gift_cards.*` can be requested on core `/store/carts` and `/store/orders` routes.
+- `src/api/middlewares.ts`: aggregates route middlewares and uses `allowFields` so individual gift card fields (e.g. `gift_cards.code`) can be requested on core `/store/carts` and `/store/orders` routes. `*gift_cards` is deliberately not allowed: it would select `reference_id`, the purchasing order's id.
 - `src/admin/`: routes (Gift Cards, Gift Card Products, Store Credits) and widgets in `customer.details.side.after`, `order.details.side.after`, and `sales_channel.details.after`.
 
 ## Development
@@ -58,7 +58,9 @@ npx medusa plugin:db:generate        # migrations for every src/modules/*; never
 
 - `jest.config.js` ignores `\\.medusa/` (escaped, because the repo path contains `medusa/`); otherwise the built output gets picked up as duplicate suites.
 - The plugin owns the core hook handlers above. A workflow hook allows only one handler (`Cannot define multiple hook handlers`), so an app using this plugin can't register its own handlers for those hooks.
+- Balances are spent at face value, so a credit must be in the cart's currency. `refreshCartGiftCardsWorkflow` drops gift cards and store-credit lines in another currency (e.g. after the cart's region changes), and `confirmCartCreditLinesWorkflow` refuses to debit an account in another currency.
 - `debitAccounts_` locks the account rows (`SELECT ... FOR UPDATE`, sorted ids) before the balance check to prevent double spend. It throws if called outside a transaction; keep debits inside `@InjectTransactionManager` methods.
+- `addGiftCardToCartWorkflow`, `removeGiftCardFromCartWorkflow`, and `addStoreCreditsToCartWorkflow` take the cart lock (`acquireLockStep` on `cart_id`, the key `completeCartWorkflow` uses) and reject completed carts. A new workflow that changes a cart's credit lines must do the same, or it can race with cart completion.
 - `deleteTransactions` is a forwarder to the generated `deleteAccountTransactions`. `MedusaService` names methods after the model, so the interface name doesn't exist unless you implement it.
 - `updateStoreCreditAccounts` throws when a key is in its `["id", "metadata"]` whitelist (the check is inverted), so it currently rejects every update. Don't rely on it without fixing it.
 - New store routes must define `allowed` fields in `query-config.ts` using `buildAllowedFields` from `@medusajs/medusa/api/store/utils/allowed-fields` (see `store/gift-cards/query-config.ts`).

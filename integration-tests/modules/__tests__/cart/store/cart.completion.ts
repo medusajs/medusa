@@ -316,6 +316,138 @@ medusaIntegrationTestRunner({
           )
         })
 
+        it("should carry is_custom_price over to the order's line items", async () => {
+          const salesChannel = await scModuleService.createSalesChannels({
+            name: "Webshop",
+          })
+
+          const location = await stockLocationModule.createStockLocations({
+            name: "Warehouse",
+          })
+
+          const region = await regionModuleService.createRegions({
+            name: "US",
+            currency_code: "usd",
+          })
+
+          await linkRegionPaymentProviders(appContainer, region.id)
+
+          const [product] = await productModule.createProducts([
+            {
+              title: "Test product",
+              status: ProductStatus.PUBLISHED,
+              variants: [
+                {
+                  title: "Test variant",
+                  manage_inventory: false,
+                },
+              ],
+            },
+          ])
+
+          const priceSet = await pricingModule.createPriceSets({
+            prices: [
+              {
+                amount: 3000,
+                currency_code: "usd",
+              },
+            ],
+          })
+
+          await remoteLink.create([
+            {
+              [Modules.PRODUCT]: {
+                variant_id: product.variants[0].id,
+              },
+              [Modules.PRICING]: {
+                price_set_id: priceSet.id,
+              },
+            },
+            {
+              [Modules.SALES_CHANNEL]: {
+                sales_channel_id: salesChannel.id,
+              },
+              [Modules.STOCK_LOCATION]: {
+                stock_location_id: location.id,
+              },
+            },
+          ])
+
+          const cart = await cartModuleService.createCarts({
+            currency_code: "usd",
+            sales_channel_id: salesChannel.id,
+            region_id: region.id,
+          })
+
+          await addToCartWorkflow(appContainer).run({
+            input: {
+              items: [
+                {
+                  title: "Custom price item",
+                  requires_shipping: false,
+                  unit_price: 1500,
+                  quantity: 1,
+                },
+                {
+                  variant_id: product.variants[0].id,
+                  requires_shipping: false,
+                  quantity: 1,
+                },
+              ],
+              cart_id: cart.id,
+            },
+          })
+
+          await createPaymentCollectionForCartWorkflow(appContainer).run({
+            input: {
+              cart_id: cart.id,
+            },
+          })
+
+          const [paymentCollection] =
+            await paymentModule.listPaymentCollections({})
+
+          await createPaymentSessionsWorkflow(appContainer).run({
+            input: {
+              payment_collection_id: paymentCollection.id,
+              provider_id: "pp_system_default",
+              context: {},
+              data: {},
+            },
+          })
+
+          const { result: order } = await completeCartWorkflow(
+            appContainer
+          ).run({
+            input: {
+              id: cart.id,
+            },
+          })
+
+          const { data } = await query.graph({
+            entity: "order",
+            filters: {
+              id: order.id,
+            },
+            fields: ["id", "items.*"],
+          })
+
+          expect(data[0].items).toEqual(
+            expect.arrayContaining([
+              expect.objectContaining({
+                title: "Custom price item",
+                unit_price: 1500,
+                is_custom_price: true,
+              }),
+              expect.objectContaining({
+                title: "Test product",
+                unit_price: 3000,
+                is_custom_price: false,
+              }),
+            ])
+          )
+        })
+
         it("should complete cart reserving inventory from available locations", async () => {
           const salesChannel = await scModuleService.createSalesChannels({
             name: "Webshop",
@@ -1539,6 +1671,154 @@ medusaIntegrationTestRunner({
 
           expect(orders.data).toHaveLength(0)
         })
+
+        it.each(["authorized", "captured"] as const)(
+          "should NOT lock or complete an unrelated cart when a %s payment webhook carries a deleted session_id",
+          async (action) => {
+            const salesChannel = await scModuleService.createSalesChannels({
+              name: "Webshop",
+            })
+
+            const location = await stockLocationModule.createStockLocations({
+              name: "Warehouse",
+            })
+
+            const [product] = await productModule.createProducts([
+              {
+                title: "Test product",
+                status: ProductStatus.PUBLISHED,
+                variants: [
+                  {
+                    title: "Test variant",
+                    manage_inventory: false,
+                  },
+                ],
+              },
+            ])
+
+            const priceSet = await pricingModule.createPriceSets({
+              prices: [
+                {
+                  amount: 3000,
+                  currency_code: "usd",
+                },
+              ],
+            })
+
+            await pricingModule.createPricePreferences({
+              attribute: "currency_code",
+              value: "usd",
+              has_tax_inclusive: true,
+            })
+
+            await remoteLink.create([
+              {
+                [Modules.PRODUCT]: {
+                  variant_id: product.variants[0].id,
+                },
+                [Modules.PRICING]: {
+                  price_set_id: priceSet.id,
+                },
+              },
+              {
+                [Modules.SALES_CHANNEL]: {
+                  sales_channel_id: salesChannel.id,
+                },
+                [Modules.STOCK_LOCATION]: {
+                  stock_location_id: location.id,
+                },
+              },
+            ])
+
+            const createCartWithSession = async () => {
+              const cart = await cartModuleService.createCarts({
+                currency_code: "usd",
+                sales_channel_id: salesChannel.id,
+              })
+
+              await addToCartWorkflow(appContainer).run({
+                input: {
+                  items: [
+                    {
+                      variant_id: product.variants[0].id,
+                      quantity: 1,
+                      requires_shipping: false,
+                    },
+                  ],
+                  cart_id: cart.id,
+                },
+              })
+
+              await createPaymentCollectionForCartWorkflow(appContainer).run({
+                input: {
+                  cart_id: cart.id,
+                },
+              })
+
+              const [payCol] = await remoteQuery(
+                remoteQueryObjectFromString({
+                  entryPoint: "cart_payment_collection",
+                  variables: { filters: { cart_id: cart.id } },
+                  fields: ["payment_collection_id"],
+                })
+              )
+
+              const { result: paymentSession } =
+                await createPaymentSessionsWorkflow(appContainer).run({
+                  input: {
+                    payment_collection_id: payCol.payment_collection_id,
+                    provider_id: "pp_system_default",
+                    context: {},
+                    data: {},
+                  },
+                })
+
+              return { cart, paymentSession }
+            }
+
+            const { cart: unrelatedCart, paymentSession: unrelatedSession } =
+              await createCartWithSession()
+            const { cart: targetCart, paymentSession: deletedSession } =
+              await createCartWithSession()
+
+            await paymentModule.deletePaymentSession(deletedSession.id)
+
+            const lockingModule = appContainer.resolve(Modules.LOCKING)
+            const acquireSpy = jest.spyOn(lockingModule, "acquire")
+
+            await processPaymentWorkflow(appContainer).run({
+              input: {
+                action,
+                data: {
+                  session_id: deletedSession.id,
+                  amount: 3000,
+                },
+              },
+              throwOnError: false,
+            })
+
+            const lockedKeys = acquireSpy.mock.calls.map(([key]) => key)
+            acquireSpy.mockRestore()
+
+            const [unrelatedSessionAfter] =
+              await paymentModule.listPaymentSessions({
+                id: unrelatedSession.id,
+              })
+
+            const orders = await query.graph({
+              entity: "order_cart",
+              fields: ["id"],
+              filters: {
+                cart_id: [unrelatedCart.id, targetCart.id],
+              },
+            })
+
+            expect(orders.data).toHaveLength(0)
+            expect(lockedKeys.flat()).not.toContain(unrelatedCart.id)
+            expect(lockedKeys).toEqual([])
+            expect(unrelatedSessionAfter.status).toBe("pending")
+          }
+        )
       })
     })
   },

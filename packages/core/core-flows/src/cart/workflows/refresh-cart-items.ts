@@ -18,7 +18,6 @@ import {
 import { cartFieldsForRefreshSteps } from "../utils/fields"
 import { pricingContextResult } from "../utils/schemas"
 import { getVariantsAndItemsWithPrices } from "./get-variants-and-items-with-prices"
-import { refreshCartShippingMethodsWorkflow } from "./refresh-cart-shipping-methods"
 import { refreshPaymentCollectionForCartWorkflow } from "./refresh-payment-collection"
 import { updateCartPromotionsWorkflow } from "./update-cart-promotions"
 import { updateTaxLinesWorkflow } from "./update-tax-lines"
@@ -68,7 +67,7 @@ export type RefreshCartItemsWorkflowInput = {
 
 /**
  * The ID of the {@link refreshCartItemsWorkflow}.
- * 
+ *
  * @since 2.13.7
  */
 export const refreshCartItemsWorkflowId = "refresh-cart-items"
@@ -128,6 +127,48 @@ export const refreshCartItemsWorkflowId = "refresh-cart-items"
  * Learn more about prices calculation context in the [Prices Calculation](https://docs.medusajs.com/resources/commerce-modules/pricing/price-calculation) documentation.
  *
  * :::
+ *
+ * @property hooks.afterPromotionsApplied - This hook is executed after the cart's prices, tax lines, and promotion adjustments are
+ * up to date, and before the cart's payment collection is refreshed. It receives the cart's ID, so you can retrieve the cart with
+ * all its line items and the fields your logic needs. You can consume it to apply custom pricing that depends on the whole cart,
+ * such as discounts calculated across several line items.
+ *
+ * Changes made in this hook are not overwritten by the rest of the refresh, and the payment collection is refreshed with the
+ * resulting cart total. Tax amounts are calculated from the cart's tax lines when the cart totals are computed, so they reflect
+ * the line item prices and adjustments set in this hook.
+ *
+ * For example:
+ *
+ * ```ts
+ * import { refreshCartItemsWorkflow } from "@medusajs/medusa/core-flows";
+ * import {
+ *   ContainerRegistrationKeys,
+ *   MedusaError,
+ * } from "@medusajs/framework/utils";
+ *
+ * refreshCartItemsWorkflow.hooks.afterPromotionsApplied(
+ *   async ({ cart_id, additional_data }, { container }) => {
+ *     const query = container.resolve(ContainerRegistrationKeys.QUERY);
+ *     const {
+ *       data: [cart],
+ *     } = await query.graph({
+ *       entity: "cart",
+ *       fields: ["id", "customer_id", "items.*", "items.adjustments.*"],
+ *       filters: { id: cart_id },
+ *     });
+ *
+ *     if (!cart.customer_id) {
+ *       throw new MedusaError(
+ *         MedusaError.Types.NOT_ALLOWED,
+ *         "No price is available for this cart"
+ *       );
+ *     }
+ *
+ *     // Calculate custom pricing for cart.items and persist it,
+ *     // for example as line item adjustments.
+ *   }
+ * );
+ * ```
  *
  */
 export const refreshCartItemsWorkflow = createWorkflow(
@@ -192,13 +233,6 @@ export const refreshCartItemsWorkflow = createWorkflow(
       options: { isList: false },
     }).config({ name: "refetch-cart" })
 
-    refreshCartShippingMethodsWorkflow.runAsStep({
-      input: {
-        cart: refetchedCart, // Pass cart to avoid refetch
-        additional_data: input.additional_data,
-      },
-    })
-
     when("force-refresh-update-tax-lines", { input }, ({ input }) => {
       return !!input.force_refresh
     }).then(() => {
@@ -245,6 +279,7 @@ export const refreshCartItemsWorkflow = createWorkflow(
         promo_codes: cartPromoCodes,
         action: PromotionActions.REPLACE,
         force_refresh_payment_collection: false,
+        additional_data: input.additional_data,
       },
     })
 
@@ -256,6 +291,11 @@ export const refreshCartItemsWorkflow = createWorkflow(
         locale: input.locale!,
         items: refetchedCart.items,
       })
+    })
+
+    const afterPromotionsApplied = createHook("afterPromotionsApplied", {
+      cart_id: input.cart_id,
+      additional_data: input.additional_data,
     })
 
     const beforeRefreshingPaymentCollection = createHook(
@@ -272,7 +312,11 @@ export const refreshCartItemsWorkflow = createWorkflow(
     })
 
     return new WorkflowResponse(refetchedCart, {
-      hooks: [setPricingContext, beforeRefreshingPaymentCollection] as const,
+      hooks: [
+        setPricingContext,
+        afterPromotionsApplied,
+        beforeRefreshingPaymentCollection,
+      ] as const,
     })
   }
 )

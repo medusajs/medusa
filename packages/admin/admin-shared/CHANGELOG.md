@@ -1,5 +1,27 @@
 # @medusajs/admin-shared
 
+## 2.23.2
+
+## 2.23.1
+
+## 2.23.0
+
+### Patch Changes
+
+- [#17919](https://github.com/medusajs/medusa/pull/17919) [`f70d4c7`](https://github.com/medusajs/medusa/commit/f70d4c7bbdcccac69ebf0629fb00e11468f068c1) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard): audit log pages
+
+## 2.22.7
+
+### Patch Changes
+
+- [#17518](https://github.com/medusajs/medusa/pull/17518) [`b89101c`](https://github.com/medusajs/medusa/commit/b89101ca53b1ab106549df31e0c38a50e755aefc) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(cloud,utils,medusa,admin-shared,dashboard): add Medusa Cloud plugin that shows Cloud announcements in the admin, and a `sidebar.settings.before` injection zone
+
+## 2.22.6
+
+## 2.22.5
+
+No changes in this release.
+
 ## 2.22.4
 
 ### Patch Changes

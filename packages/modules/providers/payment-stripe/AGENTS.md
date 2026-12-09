@@ -37,7 +37,7 @@ module.exports = defineConfig({
 
 - `src/core/stripe-base.ts`: abstract `StripeBase extends AbstractPaymentProvider<StripeOptions>` with all logic. Each file in `src/services/` is a tiny subclass that sets `static identifier` (from `PaymentProviderKeys`) and a `paymentIntentOptions` getter (fixed `payment_method_types`, `capture_method: "automatic"` for redirect methods).
 - Implements the full payment provider interface: `initiatePayment`, `authorizePayment`, `capturePayment`, `cancelPayment`, `deletePayment`, `refundPayment`, `retrievePayment`, `updatePayment`, `getPaymentStatus`, `getWebhookActionAndData`, account holders (`create/update/deleteAccountHolder`) and saved methods (`listPaymentMethods`, `savePaymentMethod`, `deletePaymentMethod`). The most complete reference for a custom payment provider.
-- `src/utils/get-smallest-unit.ts`: Medusa amounts are major units; converted to/from Stripe's smallest unit (0-decimal and 3-decimal currencies handled).
+- `src/utils/get-smallest-unit.ts`: Medusa amounts are major units; converted to/from Stripe's smallest unit (0-decimal and 3-decimal currencies handled). ISK and UGX are sent as two-decimal amounts rounded to whole units, per Stripe's special cases.
 - Errors from session creation are mapped in `handleStripeError`: card errors keep the failed intent; connection/rate-limit errors are retried by `executeWithRetry`.
 
 ## Development
@@ -52,4 +52,4 @@ module.exports = defineConfig({
 - Requests use `apiVersion` (default `2024-04-10`), not the SDK's pinned version, and the SDK types describe the pinned version, not the one in use. Payment method types (session `data`, `savePaymentMethod` data, or a variant's defaults) go out as `payment_method_types` before `2026-07-29` and as `allowed_payment_method_types` from then on, because `2026-09-30.endive` rejects `payment_method_types`. Stripe silently drops incompatible `allowed_payment_method_types` instead of erroring.
 - `paymentMethodConfiguration` is ignored whenever `payment_method_types` is set, so it never applies to the fixed-method variants (iDEAL, OXXO, ...).
 - Methods in `asyncPaymentMethodTypes` turn `payment_intent.processing` into `PENDING_AUTHORIZATION`, letting orders be placed while Stripe is still `pending`.
-- `deletePayment` tolerates already-succeeded intents; `cancelPayment` throws for them.
+- `deletePayment` tolerates a succeeded intent only once its charge is fully refunded (refund-and-recreate compensation); otherwise it throws a `NOT_ALLOWED` `MedusaError` with code `payment_session_already_paid` (400 over HTTP) so a paid session whose webhook is still in flight isn't deleted. `buildError` keeps the type and code of a wrapped `MedusaError`; any other error becomes a plain `Error` (500 with a generic message). `cancelPayment` always throws for succeeded intents.

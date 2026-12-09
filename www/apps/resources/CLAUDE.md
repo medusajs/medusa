@@ -3,6 +3,10 @@
 > **Shipping something new?** Add it to the docs homepage's What's New list in
 > `www/apps/book/components/Homepage/WhatsNewSection/data.ts`. See
 > [`www/apps/book/CLAUDE.md`](../book/CLAUDE.md) for the entry format and rules.
+>
+> **Documenting a new feature?** Also add it to the Features page in
+> `www/apps/cloud/app/features/page.mdx`, under the section it belongs to
+> (Cloud, Commerce, or Framework), with a link to its docs page.
 
 This documents how the API **references** (`/references/...`) are generated and
 served. Non-reference pages in this app are ordinary MDX under `app/`; this file
@@ -107,7 +111,7 @@ the doc-model analogue of `getCleanMd`; app pages still use `getCleanMd`.
   read via the `REFERENCES_R2_BUCKET` binding (see `wrangler.jsonc`).
 - `scripts/upload-references-to-r2.mjs` — full or selective (`--upload`/`--remove`)
   upload of `references/` `page.json`.
-- `.github/workflows/sync-resources-references-to-r2.yml` — syncs changed
+- `.github/workflows/sync-docs-to-r2.yml` (`resources` matrix entry) — syncs changed
   `references/**` `page.json` to R2 on push to `develop`.
 - `.github/workflows/generate-public-references.yml` — regenerates references
   and opens the automated PR (commits `references/**`).

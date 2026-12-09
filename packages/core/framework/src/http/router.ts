@@ -1,19 +1,23 @@
+import { MedusaModule } from "@medusajs/modules-sdk"
 import {
   ContainerRegistrationKeys,
   DEFAULT_RBAC_ACTOR_TYPES,
   FeatureFlag,
   isFileDisabled,
+  Modules,
   parseCorsOrigins,
 } from "@medusajs/utils"
 import cors, { CorsOptions } from "cors"
-import type {
-  ErrorRequestHandler,
-  Express,
-  IRouter,
-  RequestHandler,
+import {
+  type ErrorRequestHandler,
+  type Express,
+  type IRouter,
+  type RequestHandler,
+  Router,
 } from "express"
 import type {
   AdditionalDataValidatorRoute,
+  AuditConfigRoute,
   BodyParserConfigRoute,
   MedusaNextFunction,
   MedusaRequest,
@@ -25,9 +29,10 @@ import type {
   RouteHandler,
 } from "./types"
 
-import { Logger, MedusaContainer } from "@medusajs/types"
-import { join } from "path"
+import { IAuditModuleService, Logger, MedusaContainer } from "@medusajs/types"
+import { join, sep } from "path"
 import { configManager } from "../config"
+import { createAuditMiddleware, mergeAuditConfigRoutes } from "./audit"
 import { MiddlewareFileLoader } from "./middleware-file-loader"
 import { applyLocale, authenticate, AuthType } from "./middlewares"
 import { createBodyParserMiddlewaresStack } from "./middlewares/bodyparser"
@@ -37,7 +42,38 @@ import { preloadPathToRegexp, RoutesFinder } from "./routes-finder"
 import { RoutesLoader } from "./routes-loader"
 import { RoutesSorter } from "./routes-sorter"
 import { RestrictedFields } from "./utils/restricted-fields"
+import { toExpressPath } from "./utils/to-express-path"
 import { wrapHandler } from "./utils/wrap-handler"
+
+type CachedMiddlewareDir = {
+  middlewares: MiddlewareDescriptor[]
+  errorHandler?: ErrorRequestHandler
+  bodyParserConfigRoutes: BodyParserConfigRoute[]
+  additionalDataValidatorRoutes: AdditionalDataValidatorRoute[]
+  auditConfigRoutes: AuditConfigRoute[]
+  auditNamespaces: string[]
+}
+
+type LiveRouteSlot = {
+  descriptor: RouteDescriptor
+  fn: RouteHandler
+}
+
+type CachedRouteLayers = {
+  layers: any[]
+  slot?: LiveRouteSlot
+}
+
+type LoadedHttpResources = {
+  routes: RouteDescriptor[]
+  routesFinder: RoutesFinder<RouteDescriptor>
+  middlewares: MiddlewareDescriptor[]
+  errorHandler?: ErrorRequestHandler
+  bodyParserConfigRoutes: BodyParserConfigRoute[]
+  additionalDataValidatorRoutes: AdditionalDataValidatorRoute[]
+  auditConfigRoutes: AuditConfigRoute[]
+  auditNamespaces: string[]
+}
 
 export class ApiLoader {
   /**
@@ -65,12 +101,50 @@ export class ApiLoader {
   readonly #app: Express
 
   /**
+   * Holds every route and middleware registered by this loader, so HMR
+   * can clear them without touching the rest of the app's stack.
+   */
+  readonly #router: IRouter = Router()
+
+  #isRouterMounted = false
+
+  #errorHandler: ErrorRequestHandler = errorHandler()
+
+  #hmrEnabled = false
+
+  /**
+   * Per-sourceDir cache of loaded routes (absolutePath -> descriptors) and
+   * middlewares, populated in HMR mode so reloads only re-read changed files.
+   */
+  readonly #dirRoutesCache = new Map<string, Map<string, RouteDescriptor[]>>()
+  readonly #dirMiddlewareCache = new Map<string, CachedMiddlewareDir>()
+
+  /**
+   * Mutable handler slots for active routes in HMR mode (absolutePath -> method -> slot),
+   * allowing handler-only edits to hot-swap in place without rebuilding the Express router.
+   */
+  readonly #liveRouteSlots = new Map<string, Map<string, LiveRouteSlot>>()
+
+  /**
+   * Cached Express router layers per RouteDescriptor / MiddlewareDescriptor
+   * object identity in HMR mode, so structural rebuilds reuse compiled layers
+   * for unchanged core/plugin/app routes instead of re-running path-to-regexp
+   * over 1,500+ entries.
+   */
+  #layerCache = new WeakMap<
+    MiddlewareDescriptor | RouteDescriptor,
+    CachedRouteLayers
+  >()
+
+  /**
    * Path from where to load the routes from
    * @private
    */
   readonly #sourceDirs: string[]
 
   readonly #logger: Logger
+
+  readonly #container: MedusaContainer
 
   readonly #baseRestrictedFields: string[]
 
@@ -94,13 +168,112 @@ export class ApiLoader {
     this.#baseRestrictedFields = baseRestrictedFields ?? []
     this.#storeRelationsLimit = storeRelationsLimit
     this.#logger = container.resolve(ContainerRegistrationKeys.LOGGER)
+    this.#container = container
+  }
+
+  async #scanMiddlewareDir(dir: string): Promise<CachedMiddlewareDir> {
+    const middlewareLoader = new MiddlewareFileLoader()
+    await middlewareLoader.scanDir(dir)
+    return {
+      middlewares: middlewareLoader.getMiddlewares(),
+      errorHandler: middlewareLoader.getErrorHandler() as
+        | ErrorRequestHandler
+        | undefined,
+      bodyParserConfigRoutes: middlewareLoader.getBodyParserConfigRoutes(),
+      additionalDataValidatorRoutes:
+        middlewareLoader.getAdditionalDataValidatorRoutes(),
+      auditConfigRoutes: middlewareLoader.getAuditConfigRoutes(),
+      auditNamespaces: middlewareLoader.getAuditNamespaces(),
+    }
+  }
+
+  #assembleCachedResources(): LoadedHttpResources {
+    const mergedRoutes = new RoutesLoader()
+    let middlewares: MiddlewareDescriptor[] = []
+    let sourceErrorHandler: ErrorRequestHandler | undefined
+    let bodyParserConfigRoutes: BodyParserConfigRoute[] = []
+    let additionalDataValidatorRoutes: AdditionalDataValidatorRoute[] = []
+    let auditConfigRoutes: AuditConfigRoute[] = []
+    let auditNamespaces: string[] = []
+
+    for (const dir of this.#sourceDirs) {
+      const dirRoutes = this.#dirRoutesCache.get(dir)
+      if (dirRoutes) {
+        for (const descriptors of dirRoutes.values()) {
+          mergedRoutes.registerRoutes(descriptors)
+        }
+      }
+
+      const dirMw = this.#dirMiddlewareCache.get(dir)
+      if (dirMw) {
+        if (dirMw.errorHandler) {
+          sourceErrorHandler = dirMw.errorHandler
+        }
+        if (dirMw.middlewares.length) {
+          middlewares = middlewares.concat(dirMw.middlewares)
+        }
+        if (dirMw.bodyParserConfigRoutes.length) {
+          bodyParserConfigRoutes = bodyParserConfigRoutes.concat(
+            dirMw.bodyParserConfigRoutes
+          )
+        }
+        if (dirMw.additionalDataValidatorRoutes.length) {
+          additionalDataValidatorRoutes = additionalDataValidatorRoutes.concat(
+            dirMw.additionalDataValidatorRoutes
+          )
+        }
+        if (dirMw.auditConfigRoutes.length) {
+          auditConfigRoutes = auditConfigRoutes.concat(dirMw.auditConfigRoutes)
+        }
+        if (dirMw.auditNamespaces.length) {
+          auditNamespaces = auditNamespaces.concat(dirMw.auditNamespaces)
+        }
+      }
+    }
+
+    return {
+      routes: mergedRoutes.getRoutes(),
+      routesFinder: new RoutesFinder<RouteDescriptor>(),
+      middlewares,
+      errorHandler: sourceErrorHandler,
+      bodyParserConfigRoutes,
+      additionalDataValidatorRoutes,
+      auditConfigRoutes: mergeAuditConfigRoutes(auditConfigRoutes),
+      auditNamespaces: [...new Set(auditNamespaces)],
+    }
   }
 
   /**
    * Loads routes, middleware, bodyParserConfig routes, routes that have
    * opted out for Auth and CORS and the error handler.
    */
-  async #loadHttpResources() {
+  async #loadHttpResources(): Promise<LoadedHttpResources> {
+    if (this.#hmrEnabled) {
+      for (const dir of this.#sourceDirs) {
+        if (!this.#dirRoutesCache.has(dir)) {
+          const routesLoader = new RoutesLoader()
+          await routesLoader.scanDir(dir)
+          const byFile = new Map<string, RouteDescriptor[]>()
+          for (const route of routesLoader.getRoutes()) {
+            const key = route.absolutePath ?? route.matcher
+            let list = byFile.get(key)
+            if (!list) {
+              list = []
+              byFile.set(key, list)
+            }
+            list.push(route)
+          }
+          this.#dirRoutesCache.set(dir, byFile)
+        }
+
+        if (!this.#dirMiddlewareCache.has(dir)) {
+          this.#dirMiddlewareCache.set(dir, await this.#scanMiddlewareDir(dir))
+        }
+      }
+
+      return this.#assembleCachedResources()
+    }
+
     const routesLoader = new RoutesLoader()
 
     const middlewareLoader = new MiddlewareFileLoader()
@@ -115,10 +288,13 @@ export class ApiLoader {
       routesFinder: new RoutesFinder<RouteDescriptor>(),
       middlewares: middlewareLoader.getMiddlewares(),
       errorHandler: middlewareLoader.getErrorHandler() as
-        ErrorRequestHandler | undefined,
+        | ErrorRequestHandler
+        | undefined,
       bodyParserConfigRoutes: middlewareLoader.getBodyParserConfigRoutes(),
       additionalDataValidatorRoutes:
         middlewareLoader.getAdditionalDataValidatorRoutes(),
+      auditConfigRoutes: middlewareLoader.getAuditConfigRoutes(),
+      auditNamespaces: middlewareLoader.getAuditNamespaces(),
     }
   }
 
@@ -177,7 +353,30 @@ export class ApiLoader {
           })
         : route.handler
 
-      this.#app[route.method.toLowerCase()](route.matcher, wrapHandler(handler))
+      if (this.#hmrEnabled && route.absolutePath) {
+        const slot: LiveRouteSlot = {
+          descriptor: route,
+          fn: handler,
+        }
+        let slots = this.#liveRouteSlots.get(route.absolutePath)
+        if (!slots) {
+          slots = new Map()
+          this.#liveRouteSlots.set(route.absolutePath, slots)
+        }
+        slots.set(route.method, slot)
+
+        const liveHandler: RouteHandler = (req, res) => slot.fn(req, res)
+        this.#router[route.method.toLowerCase()](
+          toExpressPath(route.matcher),
+          wrapHandler(liveHandler)
+        )
+        return
+      }
+
+      this.#router[route.method.toLowerCase()](
+        toExpressPath(route.matcher),
+        wrapHandler(handler)
+      )
 
       return
     }
@@ -191,7 +390,7 @@ export class ApiLoader {
           }) as RequestHandler)
         : (route.handler as RequestHandler)
 
-      this.#app.use(route.matcher, wrapHandler(handler))
+      this.#router.use(toExpressPath(route.matcher), wrapHandler(handler))
       return
     }
 
@@ -218,7 +417,7 @@ export class ApiLoader {
           }) as RequestHandler)
         : wrapHandler(route.handler)
 
-      this.#app[method.toLowerCase()](route.matcher, handler)
+      this.#router[method.toLowerCase()](toExpressPath(route.matcher), handler)
     })
   }
 
@@ -229,7 +428,7 @@ export class ApiLoader {
     baseRestrictedFields: string[],
     storeRelationsLimit?: number
   ) {
-    this.#app.use(((
+    this.#router.use(((
       req: MedusaRequest,
       _: MedusaResponse,
       next: MedusaNextFunction
@@ -238,7 +437,7 @@ export class ApiLoader {
       next()
     }) as unknown as RequestHandler)
 
-    this.#app.use("/store", ((
+    this.#router.use("/store", ((
       req: MedusaRequest,
       _: MedusaResponse,
       next: MedusaNextFunction
@@ -249,7 +448,7 @@ export class ApiLoader {
       next()
     }) as unknown as RequestHandler)
 
-    this.#app.use("/admin", ((
+    this.#router.use("/admin", ((
       req: MedusaRequest,
       _: MedusaResponse,
       next: MedusaNextFunction
@@ -258,7 +457,7 @@ export class ApiLoader {
       next()
     }) as unknown as RequestHandler)
 
-    this.#app.use("/rbac", ((
+    this.#router.use("/rbac", ((
       req: MedusaRequest,
       _: MedusaResponse,
       next: MedusaNextFunction
@@ -272,7 +471,20 @@ export class ApiLoader {
    * Creates the options for the Cors middleware
    */
   #createCorsOptions(origin: string): CorsOptions {
+    const { maxAge, exposedHeaders, allowedHeaders, methods } =
+      configManager.config.projectConfig.http.corsOptions ?? {}
+
+    const additionalOptions = Object.fromEntries(
+      Object.entries({
+        maxAge,
+        exposedHeaders,
+        allowedHeaders,
+        methods,
+      }).filter(([, value]) => value !== undefined)
+    )
+
     return {
+      ...additionalOptions,
       origin: parseCorsOrigins(origin),
       credentials: true,
       preflightContinue: false,
@@ -314,7 +526,7 @@ export class ApiLoader {
       return next()
     }
 
-    this.#app.use(
+    this.#router.use(
       namespace,
       ApiLoader.traceMiddleware
         ? (ApiLoader.traceMiddleware(corsMiddleware, {
@@ -358,7 +570,7 @@ export class ApiLoader {
       return originalFn(req, res, next)
     }
 
-    this.#app.use(
+    this.#router.use(
       namespace,
       ApiLoader.traceMiddleware
         ? (ApiLoader.traceMiddleware(authMiddleware, {
@@ -378,7 +590,7 @@ export class ApiLoader {
     this.#logger.debug(
       `Registering bodyparser middleware for prefix ${namespace}`
     )
-    this.#app.use(
+    this.#router.use(
       namespace,
       createBodyParserMiddlewaresStack(
         namespace,
@@ -410,6 +622,13 @@ export class ApiLoader {
         req.path,
         req.method as MiddlewareVerb
       )
+      if (matchingRoute && "deferredValidator" in matchingRoute) {
+        // A failed load goes to the error handler, like a failed middleware
+        return matchingRoute.deferredValidator.load().then((validator) => {
+          req.additionalDataValidator = validator
+          next()
+        }, next)
+      }
       if (matchingRoute && matchingRoute.validator) {
         logger.debug(
           `Using validator to validate additional data on ${req.method} ${req.path}`
@@ -419,7 +638,7 @@ export class ApiLoader {
       return next()
     }
 
-    this.#app.use(
+    this.#router.use(
       namespace,
       ApiLoader.traceMiddleware
         ? (ApiLoader.traceMiddleware(additionalDataValidator, {
@@ -443,7 +662,7 @@ export class ApiLoader {
         })
       : ensurePublishableApiKeyMiddleware
 
-    this.#app.use(namespace, middleware as RequestHandler)
+    this.#router.use(namespace, middleware as RequestHandler)
   }
 
   #applyLocaleMiddleware(namespace: string) {
@@ -455,21 +674,69 @@ export class ApiLoader {
           route: namespace,
         })
       : applyLocale
-    this.#app.use(namespace, middleware as RequestHandler)
+    this.#router.use(namespace, middleware as RequestHandler)
+  }
+
+  /**
+   * Registers the middleware recording audited requests. It must be the first
+   * middleware, so that requests rejected by authentication or validation are
+   * recorded too.
+   */
+  #applyAuditMiddleware(
+    routesFinder: RoutesFinder<RouteDescriptor>,
+    auditConfigRoutes: AuditConfigRoute[],
+    auditNamespaces: string[]
+  ) {
+    if (!MedusaModule.isInstalled(Modules.AUDIT)) {
+      return
+    }
+
+    this.#logger.debug("Registering audit middleware")
+
+    let auditService: IAuditModuleService | undefined
+    const auditMiddleware = createAuditMiddleware({
+      routesFinder,
+      auditNamespaces,
+      auditRoutesFinder: auditConfigRoutes.length
+        ? new RoutesFinder<AuditConfigRoute>(
+            new RoutesSorter(auditConfigRoutes).sort([
+              "static",
+              "params",
+              "regex",
+              "wildcard",
+              "global",
+            ])
+          )
+        : undefined,
+      getAuditService: () =>
+        (auditService ??= this.#container.resolve<IAuditModuleService>(
+          Modules.AUDIT
+        )),
+      logger: this.#logger,
+    })
+
+    this.#router.use(
+      ApiLoader.traceMiddleware
+        ? (ApiLoader.traceMiddleware(auditMiddleware, {
+            route: "/",
+          }) as RequestHandler)
+        : auditMiddleware
+    )
   }
 
   async load() {
-    if (FeatureFlag.isFeatureEnabled("backend_hmr")) {
+    this.#hmrEnabled = FeatureFlag.isFeatureEnabled("backend_hmr")
+    if (this.#hmrEnabled) {
       ;(global as any).__MEDUSA_HMR_API_LOADER__ = this
     }
 
-    this.#assignRestrictedFields(
-      this.#baseRestrictedFields,
-      this.#storeRelationsLimit
-    )
-
     await preloadPathToRegexp()
 
+    const resources = await this.#loadHttpResources()
+    this.#registerFromResources(resources)
+  }
+
+  #registerFromResources(resources: LoadedHttpResources) {
     const {
       errorHandler: sourceErrorHandler,
       middlewares,
@@ -477,7 +744,28 @@ export class ApiLoader {
       routesFinder,
       bodyParserConfigRoutes,
       additionalDataValidatorRoutes,
-    } = await this.#loadHttpResources()
+      auditConfigRoutes,
+      auditNamespaces,
+    } = resources
+
+    if (!this.#isRouterMounted) {
+      this.#app.use(this.#router)
+
+      // Kept on the app: Express skips mounted routers when passing errors on,
+      // so errors from middlewares registered before the router would miss it
+      const handleError: ErrorRequestHandler = (err, req, res, next) =>
+        this.#errorHandler(err, req, res, next)
+      this.#app.use(handleError)
+
+      this.#isRouterMounted = true
+    }
+
+    this.#applyAuditMiddleware(routesFinder, auditConfigRoutes, auditNamespaces)
+
+    this.#assignRestrictedFields(
+      this.#baseRestrictedFields,
+      this.#storeRelationsLimit
+    )
 
     /**
      * Parse request body on all the requests and use the routes finder
@@ -599,27 +887,218 @@ export class ApiLoader {
       if ("isRoute" in route) {
         routesFinder.add(route)
       }
+
+      if (this.#hmrEnabled) {
+        const cached = this.#layerCache.get(route)
+        if (cached) {
+          for (let i = 0; i < cached.layers.length; i++) {
+            this.#router.stack.push(cached.layers[i])
+          }
+          if (cached.slot && "isRoute" in route && route.absolutePath) {
+            let slots = this.#liveRouteSlots.get(route.absolutePath)
+            if (!slots) {
+              slots = new Map()
+              this.#liveRouteSlots.set(route.absolutePath, slots)
+            }
+            slots.set(route.method, cached.slot)
+          }
+          return
+        }
+
+        const stackStart = this.#router.stack.length
+        this.#registerExpressHandler(route)
+        const slot =
+          "isRoute" in route && route.absolutePath
+            ? this.#liveRouteSlots.get(route.absolutePath)?.get(route.method)
+            : undefined
+        this.#layerCache.set(route, {
+          layers: this.#router.stack.slice(stackStart),
+          slot,
+        })
+        return
+      }
+
       this.#registerExpressHandler(route)
     })
 
-    /**
-     * Registering error handler as the final handler
-     */
-    this.#app.use(sourceErrorHandler ?? errorHandler())
+    this.#errorHandler = sourceErrorHandler ?? errorHandler()
+  }
+
+  /**
+   * Incrementally reloads only the changed API files in HMR mode.
+   *
+   * - Handler-only edits to an existing route file hot-swap in place without
+   *   touching the Express router or scanning any directories.
+   * - Structural changes (new/deleted routes, added/removed HTTP methods,
+   *   changed AUTHENTICATE/CORS flags, or middlewares.ts edits) update only
+   *   the affected cache entries and rebuild the router from cached descriptors,
+   *   never re-scanning unchanged core or plugin API directories.
+   */
+  async reloadFiles(
+    changes: Array<{ action: "add" | "change" | "unlink"; file: string }>
+  ): Promise<void> {
+    if (!changes.length) {
+      return
+    }
+
+    if (!this.#hmrEnabled || !this.#isRouterMounted) {
+      this.clearAllResources()
+      await this.load()
+      return
+    }
+
+    let needsRouterRebuild = false
+    let firstError: unknown
+    const routesLoader = new RoutesLoader()
+
+    for (const { action, file } of changes) {
+      const sourceDir = this.#findSourceDirForFile(file)
+      if (!sourceDir) {
+        continue
+      }
+
+      if (
+        file === join(sourceDir, "middlewares.ts") ||
+        file === join(sourceDir, "middlewares.js")
+      ) {
+        try {
+          this.#dirMiddlewareCache.set(
+            sourceDir,
+            await this.#scanMiddlewareDir(sourceDir)
+          )
+          needsRouterRebuild = true
+        } catch (error) {
+          firstError ??= error
+        }
+        continue
+      }
+
+      if (!RoutesLoader.isRouteFile(file, sourceDir)) {
+        continue
+      }
+
+      let dirRoutes = this.#dirRoutesCache.get(sourceDir)
+      if (!dirRoutes) {
+        dirRoutes = new Map()
+        this.#dirRoutesCache.set(sourceDir, dirRoutes)
+      }
+
+      if (action === "unlink") {
+        if (dirRoutes.delete(file)) {
+          needsRouterRebuild = true
+        }
+        continue
+      }
+
+      let newDescriptors: RouteDescriptor[]
+      try {
+        newDescriptors = await routesLoader.loadRouteFile(file, sourceDir)
+      } catch (error) {
+        // Keep the server alive, but replace any active handlers for this route
+        // so hitting it surfaces the reload error instead of silently serving stale code.
+        const existingSlots = this.#liveRouteSlots.get(file)
+        if (existingSlots) {
+          const brokenHandler: RouteHandler = () => {
+            throw error
+          }
+          for (const slot of existingSlots.values()) {
+            slot.fn = brokenHandler
+          }
+        }
+        firstError ??= error
+        continue
+      }
+      const existingSlots =
+        action === "change" ? this.#liveRouteSlots.get(file) : undefined
+
+      if (
+        existingSlots &&
+        this.#canHotSwapInPlace(existingSlots, newDescriptors)
+      ) {
+        for (const newDesc of newDescriptors) {
+          const slot = existingSlots.get(newDesc.method)!
+          slot.descriptor.handler = newDesc.handler
+          slot.fn = ApiLoader.traceRoute
+            ? ApiLoader.traceRoute(newDesc.handler, {
+                route: newDesc.matcher,
+                method: newDesc.method,
+              })
+            : newDesc.handler
+        }
+        dirRoutes.set(
+          file,
+          Array.from(existingSlots.values(), (s) => s.descriptor)
+        )
+      } else {
+        if (newDescriptors.length) {
+          dirRoutes.set(file, newDescriptors)
+        } else {
+          dirRoutes.delete(file)
+        }
+        needsRouterRebuild = true
+      }
+    }
+
+    if (needsRouterRebuild) {
+      this.#router.stack.splice(0)
+      this.#liveRouteSlots.clear()
+      this.#registerFromResources(this.#assembleCachedResources())
+    }
+
+    if (firstError) {
+      throw firstError
+    }
+  }
+
+  #findSourceDirForFile(file: string): string | undefined {
+    let best: string | undefined
+    for (const dir of this.#sourceDirs) {
+      const prefix = dir.endsWith(sep) ? dir : `${dir}${sep}`
+      if (file.startsWith(prefix) && (!best || dir.length > best.length)) {
+        best = dir
+      }
+    }
+    return best
+  }
+
+  #canHotSwapInPlace(
+    existingSlots: Map<string, LiveRouteSlot>,
+    newDescriptors: RouteDescriptor[]
+  ): boolean {
+    if (existingSlots.size !== newDescriptors.length) {
+      return false
+    }
+
+    for (const newDesc of newDescriptors) {
+      const slot = existingSlots.get(newDesc.method)
+      if (!slot) {
+        return false
+      }
+      const prev = slot.descriptor
+      if (
+        prev.matcher !== newDesc.matcher ||
+        prev.optedOutOfAuth !== newDesc.optedOutOfAuth ||
+        prev.shouldAppendAdminCors !== newDesc.shouldAppendAdminCors ||
+        prev.shouldAppendAuthCors !== newDesc.shouldAppendAuthCors ||
+        prev.shouldAppendStoreCors !== newDesc.shouldAppendStoreCors ||
+        prev.shouldAppendRbacCors !== newDesc.shouldAppendRbacCors
+      ) {
+        return false
+      }
+    }
+
+    return true
   }
 
   /**
    * Clear all API resources registered by this loader
-   * This removes all routes and middleware added after the initial stack state
    * Used by HMR to reset the API state before reloading
    */
   clearAllResources() {
-    const router = this.#app._router as IRouter
-    const initialStackLength =
-      (global as any).__MEDUSA_HMR_INITIAL_STACK_LENGTH__ ?? 0
-
-    if (router && router.stack) {
-      router.stack.splice(initialStackLength)
-    }
+    this.#router.stack.splice(0)
+    this.#liveRouteSlots.clear()
+    this.#dirRoutesCache.clear()
+    this.#dirMiddlewareCache.clear()
+    this.#layerCache = new WeakMap()
   }
 }

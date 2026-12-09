@@ -103,7 +103,11 @@ export const ModulesDefinition: {
     label: upperCaseFirst(Modules.AUTH),
     isRequired: false,
     isQueryable: true,
-    dependencies: [ContainerRegistrationKeys.LOGGER, Modules.CACHE],
+    dependencies: [
+      ContainerRegistrationKeys.LOGGER,
+      Modules.CACHE,
+      Modules.LOCKING,
+    ],
     defaultModuleDeclaration: {
       scope: MODULE_SCOPE.INTERNAL,
     },
@@ -314,6 +318,17 @@ export const ModulesDefinition: {
       ContainerRegistrationKeys.LOGGER,
       ContainerRegistrationKeys.QUERY,
     ],
+    defaultModuleDeclaration: {
+      scope: MODULE_SCOPE.INTERNAL,
+    },
+  },
+  [Modules.AUDIT]: {
+    key: Modules.AUDIT,
+    defaultPackage: false,
+    label: upperCaseFirst(Modules.AUDIT),
+    isRequired: false,
+    isQueryable: false,
+    dependencies: [ContainerRegistrationKeys.LOGGER],
     defaultModuleDeclaration: {
       scope: MODULE_SCOPE.INTERNAL,
     },

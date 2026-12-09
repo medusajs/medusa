@@ -26,6 +26,8 @@ Medusa also automatically configures the necessary settings for each environment
 
 ### Deploy Storefront with Medusa Application
 
+<RolesBadge roles={["developer"]} />
+
 To deploy a storefront with your Medusa application on Cloud, you can either:
 
 1. [Create a new project](../projects/page.mdx#create-a-project) with a monorepo structure that includes both the Medusa application and storefront code.
@@ -46,6 +48,7 @@ Cloud's storefront hosting includes the following features:
 5. **Custom domains**: Set up custom domains for your storefronts to use branded URLs for your customers.
 6. **SSL Certificates**: Cloud automatically provisions and renews SSL certificates for your custom domains, ensuring secure connections for your customers.
 8. **Environment-specific configurations**: Each environment (production, staging, previews) has its own configuration, allowing you to test changes without affecting the live storefront.
+9. **Performance settings**: Serve your storefront's pages from a CDN, run your storefront close to your Medusa backend, and more. Learn more in the [Storefront Settings](./settings/page.mdx) guide.
 
 ---
 
@@ -108,12 +111,27 @@ The cache works as follows:
 - On-demand revalidation with `revalidatePath` and `revalidateTag` clears the cached page for all instances.
 - The cache is scoped to a deployment. After a new deployment, your storefront renders each page again on its first request.
 - Cached pages expire one day after they're generated. Your storefront renders an expired page again on its next request.
+- `revalidatePath` and `revalidateTag` don't clear pages cached with [CDN caching](./settings/page.mdx#cdn-caching). To remove them, [purge the CDN cache](./settings/page.mdx#purge-the-cdn-cache).
+
+For new projects, Medusa stores this cache in the project's region, close to your Medusa backend.
 
 <Note title="Tip">
 
 If your backend receives more storefront requests than expected, check that your pages are cacheable. Next.js renders a page on every request, without caching it, if the page reads `cookies()`, `headers()`, or `searchParams`, or if it calls `fetch` with `cache: "no-store"`.
 
 </Note>
+
+#### Fetch Requests in Middleware Aren't Cached
+
+The shared cache only stores `fetch` responses made while Next.js renders a page or runs a route handler. Next.js runs middleware in `middleware.ts` before rendering, outside of its data cache. So, Next.js ignores caching options like `next: { revalidate }` on `fetch` requests in middleware, and Medusa never stores their responses in the shared cache.
+
+As a result, every request that runs your middleware sends its `fetch` requests again. This applies to custom routing setups, such as middleware that retrieves regions from your Medusa backend to resolve the country code in the URL.
+
+To reduce the requests your middleware sends:
+
+- Keep middleware `fetch` requests to the minimum your routing logic needs, and limit the paths your middleware runs on with the [matcher](https://nextjs.org/docs/app/api-reference/file-conventions/middleware#matcher) configuration.
+- Move data that doesn't affect routing out of middleware and into your pages or route handlers, where Medusa caches it.
+- Store values your middleware needs on later requests in a cookie, so your middleware only retrieves them on the first request.
 
 ### Next.js Image Optimization
 

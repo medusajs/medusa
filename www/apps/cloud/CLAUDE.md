@@ -4,6 +4,22 @@ Next.js app for the Medusa Cloud docs, served under `/cloud`. Content is MDX
 under `app/`, and the sidebar is `sidebar.mjs`. Load the `writing-docs` skill
 before editing any MDX file.
 
+## Role requirements
+
+Every section that documents an action limited to certain organization roles
+gets a `<RolesBadge />` right below its heading, before any intro or steps. Use
+it instead of a `Note` or prose like "Only members with the Admin role can...".
+
+- It's registered globally in `components/MDXComponents`, so don't import it.
+- Admin is always included. Pass the other roles that can perform the action:
+  `<RolesBadge />` for Admin only, `<RolesBadge roles={["developer"]} />`,
+  `<RolesBadge roles={["billing"]} />`, or
+  `<RolesBadge roles={["developer", "billing"]} />`.
+- Take the roles from the permission the dashboard checks (`can("...")` or the
+  route's `permissions` handle) and the [Roles and Permissions](app/organizations/roles/page.mdx)
+  page, not from guesses.
+- Skip it for actions every member can perform.
+
 ## Changelog entries
 
 Every user-visible dashboard change gets a dated entry in the Cloud changelog.
@@ -53,3 +69,28 @@ When a Cloud feature or notable guide ships, also add it to the docs-wide What's
 New list in `www/apps/book/components/Homepage/WhatsNewSection/data.ts` with the
 `Medusa Cloud` tag. See [`www/apps/book/CLAUDE.md`](../book/CLAUDE.md) for the
 entry format.
+
+## Agent setup prompt (`/start`)
+
+`www/apps/book/app/start/_md-content.mdx` is the prompt AI agents follow to
+create a store on Cloud. It repeats steps from these docs, so update it in the
+same PR when you change any of them:
+
+- Sign-up, login, and organizations (`first-project`, `cli/commands/signup`, `login`)
+- Project creation, starters, and their configuration (`projects`,
+  `first-project`, `projects/prerequisites`), including subdomain rules,
+  regions, and reserved environment variables
+- CLI commands or JSON fields the prompt uses (`organizations`, `projects`,
+  `environments`, `deployments`, `use`, `logs`)
+- Local setup (`setup-locally`) and the AI toolkit (`ai-toolkit/agent-skills`,
+  `ai-toolkit/docs-mcp`, `ai-toolkit/medusa-mcp`)
+
+Also check `www/apps/book/app/start/page.mdx`, the human-facing summary of the
+same flow.
+
+## Features page
+
+When you document a new feature, in this app or any other docs app, also add it
+to the Features page in `app/features/page.mdx`. Add it as a bullet under the
+section it belongs to (Cloud, Commerce, or Framework), with a link to its docs
+page.

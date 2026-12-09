@@ -13,10 +13,10 @@ yarn medusa-oas docs --src-file ./oas/store.oas.json --out-dir ./docs --split
 `oas` options:
 
 - `-t, --type <admin|store|combined>` (required). `combined` merges admin and store.
-- `--local`: build from this repo's `www/utils/generated/oas-output/{operations/<type>,schemas,base}` plus error schemas in `@medusajs/medusa/dist/utils/middlewares`. Without it, the CLI downloads the published spec from `https://docs.medusajs.com/api/download/<type>`.
+- `--local`: build from this repo's `www/utils/generated/oas-output/{operations/<type>,schemas,base}` plus error schemas in `@medusajs/medusa/dist/utils/middlewares`. Without it, the CLI downloads the published spec of the installed `@medusajs/medusa` version from `https://docs.medusajs.com/api/download/<type>?version=<version>`, and falls back (with a warning) to the latest spec at `https://docs.medusajs.com/api/download/<type>` only if that request returns 404. Other download errors (network, timeout, 5xx) fail the command.
 - `-p, --paths <dirs...>`: extra directories to crawl for swagger-inline JSDoc (each must be a directory). `-b, --base <file>`: custom base OAS (default `oas/default.oas.base.yaml`).
 - `-o, --out-dir` (default cwd), `-D, --dry-run`, `-F, --force` (write even if validation fails).
-- Output: `<type>.oas.json`, with `info.version` set to the installed `@medusajs/medusa` version.
+- Output: `<type>.oas.json`, with `info.version` set to the installed `@medusajs/medusa` version, or to the latest spec's own `info.version` when it fell back.
 
 `docs` options: `-s, --src-file` (required), `-o, --out-dir`, `--config <.json|.yaml>` (merged over `redocly/redocly-config.yaml`), `--clean`, `--split`, `--preview`, `--html`, `--main-file-name` (default `openapi.yaml`), `-D, --dry-run`.
 

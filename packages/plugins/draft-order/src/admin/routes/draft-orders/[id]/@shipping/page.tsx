@@ -16,6 +16,7 @@ import { useParams } from "react-router-dom"
 import { z } from "zod"
 
 import { zodResolver } from "@hookform/resolvers/zod"
+import { useQuery } from "@tanstack/react-query"
 import {
   Buildings,
   Channels,
@@ -38,6 +39,7 @@ import {
   useStackedModal,
 } from "../../../../components/modals"
 import {
+  draftOrdersQueryKeys,
   useDraftOrderAddShippingMethod,
   useDraftOrderConfirmEdit,
   useDraftOrderRemoveActionShippingMethod,
@@ -328,7 +330,7 @@ const ShippingForm = ({ preview, order }: ShippingFormProps) => {
                             {!shippingOption ? (
                               <div className="flex items-center gap-x-3">
                                 <div className="shadow-borders-base flex size-7 items-center justify-center rounded-md">
-                                  <div className="bg-ui-bg-component-hover flex size-6 items-center justify-center rounded">
+                                  <div className="bg-ui-bg-component-hover flex size-6 items-center justify-center rounded-sm">
                                     <Shopping className="text-ui-fg-subtle" />
                                   </div>
                                 </div>
@@ -926,38 +928,27 @@ const ShippingOptionField = ({
 }: ShippingOptionFieldProps) => {
   const locationId = useWatch({ control, name: "location_id" })
 
-  const shippingOptions = useComboboxData({
-    queryKey: ["shipping_options", locationId, shippingProfileId],
-    queryFn: async (params) => {
-      return await sdk.admin.shippingOption.list({
-        ...params,
+  const { data, error, isFetching } = useQuery({
+    queryKey: draftOrdersQueryKeys.shippingOptions(preview.id, {
+      stock_location_id: locationId,
+      shipping_profile_id: shippingProfileId,
+    }),
+    queryFn: () =>
+      sdk.admin.order.listShippingOptions(preview.id, {
         stock_location_id: locationId,
         shipping_profile_id: shippingProfileId,
-      })
-    },
-    getOptions: (data) => {
-      return data.shipping_options
-        .map((option) => {
-          // The API does not support filtering out return shipping options,
-          // so we need to do it client side for now.
-          if (
-            option.rules?.find(
-              (r) => r.attribute === "is_return" && r.value === "true"
-            )
-          ) {
-            return undefined
-          }
-
-          return {
-            label: option.name,
-            value: option.id,
-          }
-        })
-        .filter(Boolean) as { label: string; value: string }[]
-    },
+      }),
     enabled: !!locationId && !!shippingProfileId,
-    defaultValue: preview.shipping_methods[0]?.shipping_option_id || undefined,
   })
+
+  if (error) {
+    throw error
+  }
+
+  const shippingOptions = (data?.shipping_options ?? []).map((option) => ({
+    label: option.name,
+    value: option.id,
+  }))
 
   const tooltipContent =
     !locationId && !shippingProfileId
@@ -985,14 +976,10 @@ const ShippingOptionField = ({
                 <div>
                   <Form.Control>
                     <Combobox
-                      options={shippingOptions.options}
-                      fetchNextPage={shippingOptions.fetchNextPage}
-                      isFetchingNextPage={shippingOptions.isFetchingNextPage}
-                      searchValue={shippingOptions.searchValue}
-                      onSearchValueChange={shippingOptions.onSearchValueChange}
+                      options={shippingOptions}
                       placeholder="Select shipping option"
                       {...field}
-                      disabled={!locationId || !shippingProfileId}
+                      disabled={!locationId || !shippingProfileId || isFetching}
                     />
                   </Form.Control>
                 </div>

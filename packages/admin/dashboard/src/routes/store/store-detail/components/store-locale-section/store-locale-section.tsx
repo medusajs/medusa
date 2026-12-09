@@ -1,4 +1,4 @@
-import { Plus, Trash } from "@medusajs/icons"
+import { PencilSquare, Trash } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import {
   Checkbox,
@@ -10,6 +10,7 @@ import {
 } from "@medusajs/ui"
 import { keepPreviousData } from "@tanstack/react-query"
 import { RowSelectionState, createColumnHelper } from "@tanstack/react-table"
+import { DataTableFeatures } from "../../../../../components/table/data-table/data-table-features"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 
@@ -124,8 +125,8 @@ export const StoreLocaleSection = ({ store }: StoreLocaleSectionProps) => {
               {
                 actions: [
                   {
-                    icon: <Plus />,
-                    label: t("actions.add"),
+                    icon: <PencilSquare />,
+                    label: t("actions.edit"),
                     to: "locales",
                   },
                 ],
@@ -230,7 +231,10 @@ const LocaleActions = ({
   )
 }
 
-const columnHelper = createColumnHelper<HttpTypes.AdminLocale>()
+const columnHelper = createColumnHelper<
+  DataTableFeatures,
+  HttpTypes.AdminLocale
+>()
 
 const useColumns = ({ canUpdate }: { canUpdate: boolean }) => {
   const base = useLocalesTableColumns()
@@ -245,6 +249,7 @@ const useColumns = ({ canUpdate }: { canUpdate: boolean }) => {
                 return (
                   <Checkbox
                     checked={
+                      !table.getIsAllPageRowsSelected() &&
                       table.getIsSomePageRowsSelected()
                         ? "indeterminate"
                         : table.getIsAllPageRowsSelected()

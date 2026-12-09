@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { ReservationActions } from "./reservation-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 export function createReservationTableAdapter({
   t,
@@ -27,7 +28,12 @@ export function createReservationTableAdapter({
     },
     useData: (fields, params) => {
       const { reservations, count, isError, error, isLoading } =
-        useReservationItems({ fields, ...params })
+        useReservationItems(
+          { fields, ...params },
+          {
+            placeholderData: keepPreviousDataForFields(fields),
+          }
+        )
       return { data: reservations, count, isLoading, isError, error }
     },
     getRowHref: (row) => `/reservations/${row.id}`,

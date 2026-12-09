@@ -48,6 +48,8 @@ git push origin staging # push branch to remote
 
 ### Steps to Create a Long-Lived Environment
 
+<RolesBadge roles={["developer"]} />
+
 To create a long-lived environment:
 
 <Note title="Tip">
@@ -111,6 +113,8 @@ Learn more about how to access an environment's deployment in the [Access Deploy
 
 ## Open Environment Dashboard
 
+<RolesBadge roles={["developer"]} />
+
 On the environment's dashboard, you can view its details, logs, and settings. You can also manage the environment's variables, deployment rules, and database dump.
 
 To open an environment's dashboard:
@@ -130,16 +134,19 @@ On the environment's dashboard, you can find the following details:
 3. **Medusa Application's Deployment Status**: The current status of the latest Medusa application deployment, such as "Live" or "Deploying". You can find it next to the "Backend" title in the environment's card.
 4. **Storefront's Deployment Status**: The current status of the latest storefront deployment, such as "Live" or "Deploying". You can find it next to the "Storefront" title in the environment's card.
 5. **Environment Deployments**: The list of deployments for the environment, including the latest deployment. You can find it in the "Deployments" section of the environment's dashboard.
+6. **Environment Type and Specs**: The environment's type, such as **Production**, **Long-lived**, or **Preview**, and the plan whose infrastructure specs the environment uses. You can find them as badges next to the environment's name at the top of the environment's dashboard.
 
 <Note title="Why are there two Medusa Backend URLs?">
 
-Aside from the subdomain you set when [creating the environment](../../environments/long-lived/page.mdx#create-a-long-lived-environment-on-cloud), Medusa also provides a unique, randomly generated URL for each environment. Both of these URLs point to the same deployment.
+Aside from the subdomain you set when [creating the environment](./page.mdx#create-a-long-lived-environment-on-cloud), Medusa also provides a unique, randomly generated URL for each environment. Both of these URLs point to the same deployment.
 
 </Note>
 
 ---
 
 ## Promote Environment to Production
+
+<RolesBadge roles={["developer"]} />
 
 You can promote a long-lived environment to Production in Cloud. This is useful when you want to make the environment's deployment the live application for your users, or when you want to switch the Production environment to a different branch.
 
@@ -166,6 +173,8 @@ This will promote the environment's deployment to Production, making it the live
 
 ## View Environment Logs
 
+<RolesBadge roles={["developer"]} />
+
 You can view build and runtime logs for an environment in the "Logs" section of the environment's dashboard. These logs help you debug issues in your Medusa application and storefront.
 
 Learn more in the [Logs guide](../../logs/page.mdx).
@@ -174,6 +183,8 @@ Learn more in the [Logs guide](../../logs/page.mdx).
 
 ## Monitor Environment Performance
 
+<RolesBadge roles={["developer"]} />
+
 You can monitor the performance of your environment in the "Monitoring" section of the environment's dashboard. This includes monitoring HTTP requests, background jobs, and more.
 
 Learn more in the [Monitoring guide](../../monitoring/page.mdx).
@@ -181,6 +192,8 @@ Learn more in the [Monitoring guide](../../monitoring/page.mdx).
 ---
 
 ## Manage Environment Variables
+
+<RolesBadge roles={["developer"]} />
 
 In the environment's **Environment variables** settings, you can manage the environment variables for the environment's Medusa application and storefront. Environment variables are key-value pairs that store sensitive information, such as API keys, or configurations that your application needs to run.
 
@@ -199,6 +212,8 @@ This redeploys the environment's live deployment with the updated environment va
 
 ## Manage Domains
 
+<RolesBadge roles={["developer"]} />
+
 Your long-lived environment has two types of domains:
 
 - **Medusa-provided subdomains**: The default `medusajs.app` (backend) and `medusajs.site` (storefront) subdomains assigned to the environment. For example, `acme.medusajs.app` and `acme.medusajs.site`.
@@ -208,7 +223,25 @@ To update these domains, see the [Subdomains](../subdomains/page.mdx) and [Custo
 
 ---
 
+## Rename an Environment
+
+<RolesBadge roles={["developer"]} />
+
+You can change the name of any environment in your project, including the Production environment.
+
+To rename an environment:
+
+1. In the [environment's dashboard](#open-environment-dashboard), click **Settings** in the sidebar.
+2. In the **Environment name** section, enter the new name of the environment in the **Environment name** field.
+3. Click **Save Changes**.
+
+The environment's new name appears in the project's dashboard and the environment's dashboard.
+
+---
+
 ## Change Environment's Branch
+
+<RolesBadge roles={["developer"]} />
 
 You can't change the branch of preview environments. You can only change it for long-lived environments, such as Production or Staging.
 
@@ -228,6 +261,8 @@ The next time you push a commit to the new branch, Medusa will create a new depl
 
 ## Import and Export Environment's Database Dump
 
+<RolesBadge roles={["developer"]} />
+
 In the environment's **Database** settings, you can export a database dump of the environment. This is useful for backing up the environment's data, debugging issues, or migrating the data to another environment.
 
 You can also import a database dump to use existing data that you have, or to restore the environment to a previous state.
@@ -238,11 +273,7 @@ Learn more in the [Database](../../database/page.mdx) guide.
 
 ## Change Infrastructure Specifications for Long-Lived Environment
 
-<Note>
-
-To change the infrastructure specs of the Production environment, see the [Projects](../../projects/page.mdx#change-project-infrastructure-specifications) guide.
-
-</Note>
+<RolesBadge roles={["developer"]} />
 
 By default, long-lived environments that aren't the Production environment use the specs of the **Develop** plan. This is useful to reduce costs on those environments, but that means it may not be fitting for high-traffic or complex operations.
 
@@ -254,9 +285,21 @@ To change the infrastructure specs for a long-lived environment:
 
 The new specs for the environment will be applied afterward.
 
+### View Production Environment's Specs
+
+<Note>
+
+To change the infrastructure specs of the Production environment, see the [Projects](../../projects/page.mdx#change-project-infrastructure-specifications) guide.
+
+</Note>
+
+The Production environment's specs follow the project's infrastructure specs. To view them, go to the Production environment's dashboard and click **Settings** in the sidebar. The **Configuration** section shows a badge with the plan whose specs the environment uses, along with a link to the project's settings, where you can change them.
+
 ---
 
 ## Delete an Environment
+
+<RolesBadge roles={["developer"]} />
 
 <Note title="Danger" type="warning">
 
