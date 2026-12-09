@@ -255,6 +255,7 @@ export const addShippingMethodToCartWorkflow = createWorkflow(
             shipping_methods: updatedShippingMethods,
           },
           shipping_methods: createdShippingMethods,
+          skip_shipping_methods_refresh: true,
           additional_data: input.additional_data,
         }
       }

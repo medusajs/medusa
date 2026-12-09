@@ -68,6 +68,13 @@ export type RefreshCartItemsWorkflowInput = {
    * When provided, all cart items will be re-translated using this locale.
    */
   locale?: string
+
+  /**
+   * When true, skips refreshing shipping methods if no line-item promotion
+   * adjustments changed (for example, when shipping methods were just priced
+   * and added to the cart).
+   */
+  skip_shipping_methods_refresh?: boolean
 }
 
 /**
@@ -273,10 +280,10 @@ export const refreshCartItemsWorkflow = createWorkflow(
           : refetchedCart.promotions.map((p) => p?.code).filter(Boolean)
 
         const skipShippingMethodsRefresh =
+          !!input.skip_shipping_methods_refresh &&
           !input.force_refresh &&
           !input.items?.length &&
-          !isDefined(input.promo_codes) &&
-          !!input.shipping_methods?.length
+          !isDefined(input.promo_codes)
 
         return {
           cartPromoCodes: promoCodes,

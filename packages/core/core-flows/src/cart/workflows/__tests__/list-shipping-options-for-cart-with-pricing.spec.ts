@@ -117,4 +117,76 @@ describe("listShippingOptionsForCartWithPricingWorkflow", () => {
       }),
     ])
   })
+
+  it("should skip fetching cart and trim extra fields when cart is provided", async () => {
+    const query = container.resolve(
+      ContainerRegistrationKeys.QUERY
+    ) as unknown as {
+      graph: jest.Mock
+    }
+    const remoteQuery = container.resolve(
+      ContainerRegistrationKeys.REMOTE_QUERY
+    ) as unknown as jest.Mock
+
+    const { result } = await listShippingOptionsForCartWithPricingWorkflow(
+      container
+    ).run({
+      input: {
+        cart_id: "cart_1",
+        cart: {
+          id: "cart_1",
+          sales_channel_id: "sc_1",
+          region_id: "reg_1",
+          currency_code: "usd",
+          items: [],
+          customer: { id: "cus_1" },
+          metadata: { secret: true },
+        },
+      },
+    })
+
+    expect(result).toHaveLength(2)
+    expect(query.graph).not.toHaveBeenCalledWith(
+      expect.objectContaining({ entity: "cart" })
+    )
+
+    const flatRateCall = remoteQuery.mock.calls.find(([arg]) =>
+      arg.variables.id.includes("so_flat")
+    )
+    expect(flatRateCall[0].variables.calculated_price.context).toEqual({
+      id: "cart_1",
+      sales_channel_id: "sc_1",
+      region_id: "reg_1",
+      currency_code: "usd",
+      items: [],
+    })
+  })
+
+  it("should skip calculated query when only flat-rate options are returned", async () => {
+    const query = container.resolve(
+      ContainerRegistrationKeys.QUERY
+    ) as unknown as {
+      graph: jest.Mock
+    }
+    const remoteQuery = container.resolve(
+      ContainerRegistrationKeys.REMOTE_QUERY
+    ) as unknown as jest.Mock
+
+    const baseImpl = query.graph.getMockImplementation()!
+    query.graph.mockImplementation(async (args) => {
+      if (args.entity === "shipping_options") {
+        return { data: [{ id: "so_flat", price_type: "flat" }] }
+      }
+      return baseImpl(args)
+    })
+
+    const { result } = await listShippingOptionsForCartWithPricingWorkflow(
+      container
+    ).run({ input: { cart_id: "cart_1" } })
+
+    expect(result).toHaveLength(1)
+    expect(result[0].id).toEqual("so_flat")
+    expect(remoteQuery).toHaveBeenCalledTimes(1)
+    expect(calculateShippingOptionsPrices).toHaveBeenCalledWith([])
+  })
 })

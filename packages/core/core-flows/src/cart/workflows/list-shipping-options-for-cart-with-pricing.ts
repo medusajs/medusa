@@ -70,6 +70,20 @@ const cartFields = [
   "total",
 ]
 
+const allowedCartTopLevelKeys = new Set(
+  cartFields.map((field) => field.split(".")[0])
+)
+
+function pickCartFieldsForPricing(cart: Record<string, any>) {
+  const picked: Record<string, any> = {}
+  for (const key of allowedCartTopLevelKeys) {
+    if (key in cart) {
+      picked[key] = cart[key]
+    }
+  }
+  return picked
+}
+
 export const listShippingOptionsForCartWithPricingWorkflowId =
   "list-shipping-options-for-cart-with-pricing"
 /**
@@ -205,7 +219,7 @@ export const listShippingOptionsForCartWithPricingWorkflow = createWorkflow(
     })
 
     const cart = transform({ fetchedCart, input }, ({ fetchedCart, input }) => {
-      return input.cart ?? fetchedCart
+      return input.cart ? pickCartFieldsForPricing(input.cart) : fetchedCart
     })
 
     validatePresenceOfStep({
