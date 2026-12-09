@@ -1,7 +1,7 @@
-import { BaseFilterable } from "../../dal"
+import { BaseFilterable, OperatorMap } from "../../dal"
 import { BigNumberInput, BigNumberValue } from "../../totals"
 import { PriceListDTO } from "./price-list"
-import { PriceRuleDTO } from "./price-rule"
+import { FilterablePriceRuleProps, PriceRuleDTO } from "./price-rule"
 import { PriceSetDTO } from "./price-set"
 
 /**
@@ -125,7 +125,7 @@ export interface FilterablePriceProps extends BaseFilterable<FilterablePriceProp
   /**
    * The IDs to filter the prices by.
    */
-  id?: string[]
+  id?: string | string[] | OperatorMap<string | string[]>
   /**
    * Currency codes to filter price by.
    */
@@ -138,4 +138,9 @@ export interface FilterablePriceProps extends BaseFilterable<FilterablePriceProp
    * The IDs to filter the price's associated price list.
    */
   price_list_id?: string[]
+  /**
+   * Filters to apply on the price's rules. A price is returned if any of its
+   * rules matches them.
+   */
+  price_rules?: FilterablePriceRuleProps
 }
