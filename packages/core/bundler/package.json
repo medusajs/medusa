@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/bundler",
-  "version": "2.23.2",
+  "version": "2.24.0",
   "description": "Bundles Medusa's compiled backend into a single file (used by medusa build --bundle)",
   "main": "dist/index.js",
   "exports": {
@@ -33,7 +33,7 @@
   "author": "Medusa",
   "license": "MIT",
   "devDependencies": {
-    "@medusajs/framework": "2.23.2"
+    "@medusajs/framework": "2.24.0"
   },
   "dependencies": {
     "@vercel/nft": "^1.11.0",

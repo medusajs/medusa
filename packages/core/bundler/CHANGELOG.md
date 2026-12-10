@@ -1,5 +1,13 @@
 # @medusajs/bundler
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18141](https://github.com/medusajs/medusa/pull/18141) [`e2e021f`](https://github.com/medusajs/medusa/commit/e2e021fa43b28df08ae8329fd06b25e6a4553f6b) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): bundle a route in a folder named `*`
+
+- [#18153](https://github.com/medusajs/medusa/pull/18153) [`a42495c`](https://github.com/medusajs/medusa/commit/a42495cbfac9a9032a96c067afc18aad322c70c8) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler,medusa): harden static resource reader and embedded file checks
+
 ## 2.23.2
 
 ### Patch Changes

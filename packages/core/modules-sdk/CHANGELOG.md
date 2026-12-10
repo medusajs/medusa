@@ -1,5 +1,16 @@
 # @medusajs/modules-sdk
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18084](https://github.com/medusajs/medusa/pull/18084) [`9740f13`](https://github.com/medusajs/medusa/commit/9740f13866cbb663ea3063c8997917ea6a1fae3c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(caching-redis,modules-sdk): close Redis clients when the app shuts down
+
+- Updated dependencies [[`31262d7`](https://github.com/medusajs/medusa/commit/31262d7e096225d0e90730b49733921869685db0), [`93dc694`](https://github.com/medusajs/medusa/commit/93dc6941c0392b27e731c6a86eb031f6b505a435), [`b193885`](https://github.com/medusajs/medusa/commit/b193885e63f140e74d76017287d9630e4360879a), [`51387c4`](https://github.com/medusajs/medusa/commit/51387c47ddcb31799e686d6d59baebcec01a7e62), [`a36c64a`](https://github.com/medusajs/medusa/commit/a36c64aea5bcdf9ff3844fcc7ab8f0d9610a3098), [`bd43a84`](https://github.com/medusajs/medusa/commit/bd43a845efefe885a2a1ceb81af29ceb5e6ef3cf), [`e49faa8`](https://github.com/medusajs/medusa/commit/e49faa87aedd1cfd60ea387bad1d0d13d3061c30), [`1ab8b11`](https://github.com/medusajs/medusa/commit/1ab8b11ae4e9c27780b8346e442185722df9510e), [`86a8608`](https://github.com/medusajs/medusa/commit/86a86085341d79cdc6c99d1c13c5a46f313dd8ca)]:
+  - @medusajs/utils@2.24.0
+  - @medusajs/query@2.24.0
+  - @medusajs/deps@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes
