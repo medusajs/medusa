@@ -138,6 +138,32 @@ In the Medusa application, the [updateCartPromotionsWorkflow](/references/medusa
 
 A shipping method's price can depend on the cart's discounted item total, and a shipping method's adjustments depend on its price. So, after computing the adjustments, the workflow re-prices the cart's shipping methods. If any shipping method's price changes or a shipping method becomes invalid and is removed, the workflow recomputes the adjustments once more so they reflect the new shipping prices.
 
+### Refresh the Payment Collection in Custom Flows
+
+By default, the `updateCartPromotionsWorkflow` doesn't update the cart's payment collection. It only refreshes the payment collection when you set its `force_refresh_payment_collection` input property to `true`. The [Add Promotions](!api!/store/carts/add-promotions) and [Remove Promotions](!api!/store/carts/remove-promotions) API routes set this property.
+
+If you execute the `updateCartPromotionsWorkflow` in your customizations and don't refresh the cart's payment collection yourself, set `force_refresh_payment_collection` to `true`. Otherwise, the payment collection keeps the cart's total before the promotion change, and payment providers charge the customer a different amount than the order's total.
+
+For example:
+
+```ts
+import {
+  updateCartPromotionsWorkflow,
+} from "@medusajs/medusa/core-flows"
+import { PromotionActions } from "@medusajs/framework/utils"
+
+// ...
+
+await updateCartPromotionsWorkflow(container).run({
+  input: {
+    cart_id: "cart_123",
+    promo_codes: ["10OFF"],
+    action: PromotionActions.ADD,
+    force_refresh_payment_collection: true,
+  },
+})
+```
+
 ### Recompute Adjustments in Custom Workflows
 
 <Note>
