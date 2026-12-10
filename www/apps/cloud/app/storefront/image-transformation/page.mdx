@@ -99,7 +99,7 @@ The following table lists the options you can pass in the URL. Your storefront i
       </Table.Cell>
       <Table.Cell>
 
-      The width in pixels, from `1` to `10000`. Your storefront rounds it up to the closest [allowed width](#configure-allowed-widths-qualities-and-formats).
+      The width in pixels, from `1` to `10000`. Your storefront rounds it up to the closest [allowed width](#configure-allowed-widths-and-qualities).
 
       </Table.Cell>
     </Table.Row>
@@ -123,7 +123,7 @@ The following table lists the options you can pass in the URL. Your storefront i
       </Table.Cell>
       <Table.Cell>
 
-      The quality, from `1` to `100`. Your storefront uses the closest [allowed quality](#configure-allowed-widths-qualities-and-formats). If you don't set it, your storefront uses the allowed quality closest to `75`.
+      The quality, from `1` to `100`. Your storefront uses the closest [allowed quality](#configure-allowed-widths-and-qualities). If you don't set it, your storefront uses the allowed quality closest to `75`.
 
       </Table.Cell>
     </Table.Row>
@@ -160,14 +160,13 @@ If an option has an invalid value, your storefront responds with a `400` error.
 
 Your storefront picks the output format of a transformed image as follows:
 
-- With `format=jpeg`, `format=jpg`, or `format=png`, your storefront always uses that format.
-- With `format=avif` or `format=webp`, your storefront uses that format if it's one of the environment's [allowed formats](#configure-allowed-widths-qualities-and-formats).
-- With `format=auto`, or with an AVIF or WebP format that isn't allowed, your storefront uses the first allowed format that the browser accepts, based on the request's `Accept` header.
-- Without a format, or if the browser accepts none of the allowed formats, your storefront keeps the source image's format if it's JPEG, PNG, or GIF. Otherwise, it uses JPEG.
+- With `format=avif`, `format=webp`, `format=jpeg`, `format=jpg`, or `format=png`, your storefront uses that format.
+- With `format=auto`, your storefront uses AVIF if the browser accepts it, based on the request's `Accept` header, and WebP otherwise if the browser accepts it. If the browser accepts neither, your storefront picks the format as if the URL had no format.
+- Without a format, your storefront keeps the source image's format if it's JPEG, PNG, or GIF. Otherwise, it uses JPEG.
 
 <Note title="Tip">
 
-Use `format=auto` to serve WebP or AVIF images to browsers that support them, and the source's format to other browsers.
+Use `format=auto` to serve AVIF or WebP images to browsers that support them, and the source's format to other browsers. Without a format, your storefront doesn't convert images to AVIF or WebP, even for browsers that support them.
 
 </Note>
 
@@ -175,7 +174,9 @@ Use `format=auto` to serve WebP or AVIF images to browsers that support them, an
 
 ## Allowed Image Sources
 
-Your storefront only transforms images from the following sources:
+Your storefront transforms images at its own domain. If it transformed images from any source, anyone could use your storefront to resize images from any website. Your storefront would do the work of those transformations, and your domain would serve images that you don't control.
+
+So, your storefront only transforms images from the following sources:
 
 - **Your storefront's own images**: A source without a protocol, such as `images/hero.png`, refers to a path that your storefront serves. Don't start the source with a `/`.
 - **Your Medusa backend's files**: Files that the environment's Medusa backend stores on Cloud, such as product images uploaded in the Medusa Admin.
@@ -189,6 +190,8 @@ For a source on another domain, pass its full URL, including `https://`. For exa
 ```
 
 Your storefront passes the request's query string to the source. If the source isn't allowed, your storefront responds with a `403` error.
+
+Only add origins that host your own images, such as your content management system's image domain. If the domain hosts images of other accounts too, add a URL with your account's path, so your storefront can't transform other accounts' images. For example, add `https://cdn.sanity.io/images/<project-id>/` instead of `https://cdn.sanity.io/`.
 
 ### Add Allowed Origins
 
@@ -209,11 +212,11 @@ A URL with a path only allows images under that path. For example, `https://cdn.
 
 ---
 
-## Configure Allowed Widths, Qualities, and Formats
+## Configure Allowed Widths and Qualities
 
 <RolesBadge roles={["developer"]} />
 
-Each environment limits the widths, qualities, and formats its storefront transforms images to, similar to the `images` configuration of Next.js. This limits the number of transformed copies of each image.
+Each environment limits the widths and qualities its storefront transforms images to, similar to the `images` configuration of Next.js. This limits the number of transformed copies of each image.
 
 To change the limits:
 
@@ -222,7 +225,6 @@ To change the limits:
 3. In the **Image transformation** section, set the following fields:
    - **Allowed widths**: Up to 50 widths in pixels, separated by commas.
    - **Allowed qualities**: Up to 20 qualities from 1 to 100, separated by commas.
-   - **Formats**: The formats that `format=auto` can pick, besides the source's format. You can select **AVIF**, **WebP**, both, or neither.
 4. Click **Save**.
 
 The change applies from the storefront's next deployment.
@@ -257,14 +259,6 @@ The default limits are the defaults of Next.js:
       </Table.Cell>
       <Table.Cell>
         75
-      </Table.Cell>
-    </Table.Row>
-    <Table.Row>
-      <Table.Cell>
-        Formats
-      </Table.Cell>
-      <Table.Cell>
-        WebP
       </Table.Cell>
     </Table.Row>
   </Table.Body>
