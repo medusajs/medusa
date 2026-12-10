@@ -58,7 +58,7 @@ export const generatedEditDates = {
   "app/webhooks/endpoints/page.mdx": "2026-11-24T07:53:15.476Z",
   "app/webhooks/events/page.mdx": "2026-11-24T07:53:15.477Z",
   "app/webhooks/changelog/page.mdx": "2026-10-23T16:10:25.872Z",
-  "app/webhooks/reference/page.mdx": "2026-08-11T12:41:02.857Z",
+  "app/webhooks/reference/page.mdx": "2026-12-04T10:07:06.267Z",
   "app/changelog/page.mdx": "2026-08-17T06:19:52.836Z",
   "app/projects/log-drains/page.mdx": "2026-11-24T07:54:16.917Z",
   "app/status/page.mdx": "2026-08-19T07:28:02.802Z",
