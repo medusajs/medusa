@@ -3642,6 +3642,7 @@
     "subtitle": "查看已注册的搜索索引并从源数据重建它们。",
     "fieldsLabel": "已索引字段",
     "providerLabel": "提供商",
+    "lastSyncedAtLabel": "上次同步时间",
     "reindex": "重建索引",
     "reindexConfirmationTitle": "重建 {{name}} 的索引？",
     "reindexConfirmation": "这将从源数据重建\"{{name}}\"索引。在重建完成之前，此索引的搜索结果可能不完整。",

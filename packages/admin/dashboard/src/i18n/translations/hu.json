@@ -3655,6 +3655,7 @@
     "subtitle": "Tekintse meg a regisztrált keresési indexeket, és építse újra azokat a forrásadatokból.",
     "fieldsLabel": "Indexelt mezők",
     "providerLabel": "Szolgáltató",
+    "lastSyncedAtLabel": "Utoljára szinkronizálva",
     "reindex": "Újraindexelés",
     "reindexConfirmationTitle": "Újraindexeli a következőt: {{name}}?",
     "reindexConfirmation": "Ez újraépíti a(z) \"{{name}}\" indexet a forrásadatokból. Az index keresési eredményei hiányosak lehetnek az újraépítés befejezéséig.",

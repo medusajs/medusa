@@ -3972,6 +3972,7 @@
     "subtitle": "Kayıtlı arama dizinlerini görüntüleyin ve kaynak verilerden yeniden oluşturun.",
     "fieldsLabel": "Dizinlenen alanlar",
     "providerLabel": "Sağlayıcı",
+    "lastSyncedAtLabel": "Son senkronize edilme zamanı",
     "reindex": "Yeniden dizinle",
     "reindexConfirmationTitle": "{{name}} yeniden dizinlensin mi?",
     "reindexConfirmation": "Bu işlem \"{{name}}\" dizinini kaynak verilerinden yeniden oluşturur. Yeniden oluşturma tamamlanana kadar bu dizine ait arama sonuçları eksik olabilir.",
