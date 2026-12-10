@@ -668,4 +668,71 @@ describe("prepareListQuery", () => {
       expect(result.remoteQueryConfig.fields).toEqual(["id", "orders.email"])
     })
   })
+
+  describe("order field filtering", () => {
+    it("should throw when ordering by a disallowed field", async () => {
+      const validated: RequestQueryFields = {
+        order: "-customer.email",
+        fields: "id",
+      }
+
+      const queryConfig: QueryConfig<any> = {
+        defaults: ["id"],
+        disallowed: ["customer"],
+        isList: true,
+      }
+
+      await expect(prepareListQuery(validated, queryConfig)).rejects.toThrow(
+        "Order field customer.email is not valid"
+      )
+    })
+
+    it("should throw when ordering by a field matching a disallowed pattern", async () => {
+      const validated: RequestQueryFields = {
+        order: "order_link.order.email",
+      }
+
+      const queryConfig: QueryConfig<any> = {
+        disallowed: [/_link$/],
+        isList: true,
+      }
+
+      await expect(prepareListQuery(validated, queryConfig)).rejects.toThrow(
+        "Order field order_link.order.email is not valid"
+      )
+    })
+
+    it("should throw when ordering by a restricted field", async () => {
+      const validated: RequestQueryFields = {
+        order: "secret_cost",
+      }
+
+      const queryConfig = {
+        restricted: ["secret_cost"],
+        isList: true,
+      }
+
+      await expect(prepareListQuery(validated, queryConfig)).rejects.toThrow(
+        "Order field secret_cost is not valid"
+      )
+    })
+
+    it("should allow ordering by a field that is not disallowed or restricted", async () => {
+      const validated: RequestQueryFields = {
+        order: "-created_at",
+      }
+
+      const queryConfig = {
+        disallowed: ["customer"],
+        restricted: ["secret_cost"],
+        isList: true,
+      }
+
+      const result = await prepareListQuery(validated, queryConfig)
+
+      expect(result.remoteQueryConfig.pagination.order).toEqual({
+        created_at: "DESC",
+      })
+    })
+  })
 })
