@@ -889,6 +889,52 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
             )
           })
 
+          it("should pass the session id in the provider context", async () => {
+            const collection = await service.createPaymentCollections({
+              amount: 200,
+              currency_code: "usd",
+            })
+
+            const session = await service.createPaymentSession(collection.id, {
+              provider_id: "pp_system_default",
+              amount: 100,
+              currency_code: "usd",
+              data: { foo: "bar" },
+            })
+
+            const authorizePaymentMock = jest
+              .spyOn(
+                (service as any).paymentProviderService_,
+                "authorizePayment"
+              )
+              .mockResolvedValueOnce({
+                data: { id: "external_payment_id" },
+                status: "authorized",
+              })
+
+            const payment = await service.authorizePaymentSession(
+              session.id,
+              {}
+            )
+
+            expect(authorizePaymentMock).toHaveBeenCalledWith(
+              "pp_system_default",
+              {
+                data: { foo: "bar" },
+                context: { idempotency_key: session.id, session_id: session.id },
+              }
+            )
+            expect(payment.data).toEqual({ id: "external_payment_id" })
+
+            const updatedSession = await service.retrievePaymentSession(
+              session.id
+            )
+            expect(updatedSession.data).toEqual({
+              foo: "bar",
+              id: "external_payment_id",
+            })
+          })
+
           it("should return null and not create payment when provider returns pending_authorization", async () => {
             const collection = await service.createPaymentCollections({
               amount: 200,
