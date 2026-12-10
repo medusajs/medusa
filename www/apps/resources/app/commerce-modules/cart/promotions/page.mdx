@@ -178,3 +178,65 @@ The workflow accepts the following input:
 - `additional_promotion_context`: (optional) Custom context to merge into the cart's context when evaluating promotion rules.
 
 The workflow returns an object with a `skipped_promo_codes` property, which holds the promotion codes that Medusa didn't apply to the cart.
+
+### Apply Custom Pricing After Promotions
+
+<Note>
+
+The `afterPromotionsApplied` hook is available since [Medusa v2.23.3](https://github.com/medusajs/medusa/releases/tag/v2.23.3).
+
+</Note>
+
+When Medusa refreshes a cart, such as after adding a line item, the [refreshCartItemsWorkflow](/references/medusa-workflows/refreshCartItemsWorkflow) updates the cart's prices, tax lines, and promotion adjustments. Then, it runs the `afterPromotionsApplied` hook before it refreshes the cart's payment collection.
+
+Consume the `afterPromotionsApplied` hook to apply custom pricing that depends on the whole cart, such as a discount calculated across several line items. The hook receives the cart's ID and the `additional_data` passed to the workflow.
+
+For example, create the file `src/workflows/hooks/refresh-cart-items.ts` with the following content:
+
+```ts title="src/workflows/hooks/refresh-cart-items.ts"
+import {
+  refreshCartItemsWorkflow,
+} from "@medusajs/medusa/core-flows"
+import {
+  ContainerRegistrationKeys,
+  MedusaError,
+} from "@medusajs/framework/utils"
+
+refreshCartItemsWorkflow.hooks.afterPromotionsApplied(
+  async ({ cart_id, additional_data }, { container }) => {
+    const query = container.resolve(
+      ContainerRegistrationKeys.QUERY
+    )
+    const { data: [cart] } = await query.graph({
+      entity: "cart",
+      fields: [
+        "id",
+        "customer_id",
+        "items.*",
+        "items.adjustments.*",
+      ],
+      filters: { id: cart_id },
+    })
+
+    if (!cart.customer_id) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        "No price is available for this cart"
+      )
+    }
+
+    // Calculate custom pricing for cart.items and
+    // persist it, for example as line item adjustments.
+  }
+)
+```
+
+In the hook, you retrieve the cart with its line items and their adjustments. Then, you calculate and save your custom pricing. Throwing an error in the hook stops the cart refresh.
+
+The rest of the refresh doesn't overwrite the changes you make in this hook, and Medusa refreshes the payment collection with the resulting cart total. Medusa also calculates tax amounts from the cart's tax lines when it computes the cart's totals, so they reflect the line item prices and adjustments you set in the hook.
+
+<Note title="Tip">
+
+Learn more about consuming workflow hooks in the [Workflow Hooks](!docs!/learn/fundamentals/workflows/workflow-hooks) chapter.
+
+</Note>

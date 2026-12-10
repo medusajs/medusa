@@ -162,15 +162,26 @@ CACHE_REDIS_URL=redis://localhost:6379
 
 ## Cache Tags and TTL
 
-The Redis Caching Module Provider stores a tag index in Redis for every [cache tag](../../concepts/page.mdx#cache-tags). The tag index is a set of the keys of all cache entries that use the tag. The provider uses it to find and remove the entries when the tag is invalidated.
+The Redis Caching Module Provider invalidates [cache tags](../../concepts/page.mdx#cache-tags) with version tokens. It stores a version key in Redis for every tag, and the key holds a random token:
 
-All entries that share a tag also share that tag's index. Every time you cache an entry, the provider makes sure each of the entry's tag indexes lives at least as long as the entry's TTL plus 60 seconds. The provider only extends a tag index's expiration and never shortens it. If you cache an entry without a TTL, its tag indexes don't expire.
+- When you cache an entry, the provider records the current token of each of the entry's tags with the entry.
+- When you invalidate a tag, the provider replaces the tag's token. It doesn't delete the entries that use the tag.
+- When you retrieve an entry, the provider compares the entry's recorded tokens with the current ones. If any token changed, the provider treats the entry as a cache miss and removes it. Otherwise, it returns the cached data.
 
-So, a tag index outlives all the entries that use it, even if you cache them with different TTLs. For example:
+So, the number of Redis commands the provider runs for each cache operation stays the same regardless of how many tags an entry has. This matters for entries with hundreds of tags, such as cached product lists, and for managed Redis services that limit the number of commands per second.
 
-1. You cache entry A with the `Product:list:*` tag and a TTL of one hour.
-2. You then cache entry B with the same tag and a TTL of one minute.
-3. The `Product:list:*` tag index keeps its expiration of one hour and one minute, so invalidating the `Product:list:*` tag still clears entry A.
+Entries that share a tag don't depend on each other's TTL. For example, if you cache entry A with the `Product:list:*` tag and a TTL of one hour, then cache entry B with the same tag and a TTL of one minute, invalidating the `Product:list:*` tag still invalidates entry A.
+
+Keep in mind that:
+
+- A tag's version key expires after at least seven days, or after the TTL of the entry that created it plus 60 seconds, whichever is longer. A version key created for an entry without a TTL doesn't expire. Once a tag's version key expires, all entries that use the tag become cache misses and the provider caches them again on the next request.
+- Retrieving cached data by tags, rather than by key, scans all keys under the provider's `prefix`, so its cost grows with the size of the cache.
+
+<Note title="Upgrading to Medusa v2.23.3">
+
+Before Medusa v2.23.3, the provider stored an index of the cache entries that use each tag. After you upgrade, the provider treats entries cached by an older version as cache misses and caches them again. The old index keys expire on their own.
+
+</Note>
 
 <Note title="Medusa versions before v2.23.0">
 

@@ -334,6 +334,20 @@ In those cases, you can either:
     - The Manual System Payment Provider is available by default in Medusa and can be used to handle payments without a third-party provider. It allows you to mark the order as paid without requiring any additional actions from the customer.
     - Make sure to configure the Manual System Payment Provider in your store's region. Learn more in the [Manage Region](!user-guide!/settings/regions#edit-region-details) Merchant Guide.
 
+### Payment Session Already Paid Error
+
+<Note>
+
+This error is available since Medusa [v2.23.3](https://github.com/medusajs/medusa/releases/tag/v2.23.3).
+
+</Note>
+
+When you initialize a payment session, Medusa deletes the cart's existing payment sessions. If the payment of an existing session already succeeded with the provider, the provider can refuse to delete it. For example, Stripe's webhook may complete the cart before the customer returns to the storefront.
+
+In that case, the [Initialize Payment Session API route](!api!/store/payment-collections/initialize-payment-session) fails with a `400` response whose `code` is `payment_session_already_paid`. Don't retry creating a payment session. Instead, retrieve the order that Medusa created for the cart and show the customer the order confirmation.
+
+The Stripe Module Provider throws this error. Learn more in the [Stripe Module Provider](../../../commerce-modules/payment/payment-provider/stripe/page.mdx#payment-sessions-of-succeeded-payments) guide.
+
 ---
 
 ## Stripe Example

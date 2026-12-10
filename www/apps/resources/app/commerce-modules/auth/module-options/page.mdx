@@ -117,6 +117,8 @@ The `mfa` option accepts the following properties:
 - `recovery_code_count`: An optional number indicating the number of recovery codes to generate for each user. The default is `10`.
 - `challenge_ttl_seconds`: An optional number indicating the time-to-live (TTL) of MFA challenges in seconds. The default is `300` seconds (5 minutes).
 - `challenge_max_attempts`: An optional number indicating the maximum number of failed attempts allowed for an MFA challenge. The default is `5`.
+- `identity_max_failed_attempts`: An optional positive integer indicating the maximum number of failed MFA code checks allowed for an auth identity across all its challenges before further checks are refused. The default is `10`. Available since [Medusa v2.23.3](https://github.com/medusajs/medusa/releases/tag/v2.23.3).
+- `identity_failed_attempts_ttl_seconds`: An optional positive integer indicating the number of seconds an auth identity's failed MFA code checks are counted for, starting from its latest failure. The default is `900` seconds (15 minutes). Available since [Medusa v2.23.3](https://github.com/medusajs/medusa/releases/tag/v2.23.3).
 - `disable_policy`: A string indicating the policy for disabling MFA factors. Can be either:
   - `"session"` (default): Only requires a valid session to disable an MFA factor.
   - `"challenge"`: Requires MFA challenge verification to disable an MFA factor.
