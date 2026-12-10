@@ -125,6 +125,30 @@ describe("StripeBase", () => {
       expect(params.payment_method_configuration).toBeUndefined()
       expect(params.capture_method).toBe("manual")
     })
+
+    it("drops an expanded payment method object instead of sending it to Stripe", () => {
+      const service = new StripeProviderService({}, defaultOptions)
+
+      const params = service.normalizePaymentIntentParameters({
+        payment_method: {
+          id: "pm_123",
+          object: "payment_method",
+          billing_details: { name: "Test User" },
+        },
+      } as unknown as Record<string, unknown>)
+
+      expect(params.payment_method).toBeUndefined()
+    })
+
+    it("keeps a payment method id string", () => {
+      const service = new StripeProviderService({}, defaultOptions)
+
+      const params = service.normalizePaymentIntentParameters({
+        payment_method: "pm_123",
+      })
+
+      expect(params.payment_method).toBe("pm_123")
+    })
   })
 
   describe("constructWebhookEvent", () => {
