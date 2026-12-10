@@ -46,7 +46,6 @@ export const compensatePaymentIfNeededStep = createStep(
         "amount",
         "raw_amount",
         "provider_id",
-        "data",
         "payment.id",
         "payment.captured_at",
         "payment.customer.id",
@@ -91,11 +90,14 @@ export const compensatePaymentIfNeededStep = createStep(
       }
 
       try {
+        // The new session is created with empty provider data. The old
+        // session's data describes the refunded payment (e.g. a spent
+        // Stripe PaymentIntent, retrieved with an expanded payment method),
+        // and reusing it makes the provider reject the new session.
         const workflowInput = {
           payment_collection_id: paymentSession.payment_collection_id,
           provider_id: paymentSession.provider_id,
           customer_id: paymentSession.payment?.customer?.id,
-          data: paymentSession.data,
           amount: paymentSession.raw_amount ?? paymentSession.amount,
           payment_id: paymentSession.payment.id,
           note: "Refunded due to cart completion failure",
@@ -106,7 +108,11 @@ export const compensatePaymentIfNeededStep = createStep(
         })
       } catch (e) {
         logger.error(
-          `Error was thrown trying to refund payment - ${paymentSession.payment?.id} - ${e}`
+          `Error was thrown while refunding payment ${
+            paymentSession.payment?.id
+          } or recreating its payment session - ${
+            e instanceof Error ? e.message : JSON.stringify(e)
+          }`
         )
       }
     }
