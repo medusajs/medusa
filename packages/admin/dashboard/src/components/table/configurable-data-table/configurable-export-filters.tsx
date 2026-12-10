@@ -1,12 +1,11 @@
 import { DataTableFilter, Text } from "@medusajs/ui"
 import { useMemo } from "react"
 import { useSearchParams } from "react-router-dom"
-import { useEntityColumns } from "../../../../hooks/api/views"
-import { parseFilterParam } from "../../../../hooks/table/query"
-import { useColumnFilters } from "../../../../hooks/table/use-column-filters"
-import { useDate } from "../../../../hooks/use-date"
-import { TableAdapter } from "../../../../lib/table/table-adapters"
-import { useProductTableAdapter } from "../../product-list/components/product-list-table/product-table-adapter"
+import { useEntityColumns } from "../../../hooks/api/views"
+import { parseFilterParam } from "../../../hooks/table/query"
+import { useColumnFilters } from "../../../hooks/table/use-column-filters"
+import { useDate } from "../../../hooks/use-date"
+import { TableAdapter } from "../../../lib/table/table-adapters"
 
 const OPERATOR_LABELS: Record<string, string> = {
   $eq: "=",
@@ -17,14 +16,16 @@ const OPERATOR_LABELS: Record<string, string> = {
 }
 
 type ConfigurableExportFiltersProps = {
-  adapter?: TableAdapter<any>
+  adapter: TableAdapter<any>
 }
 
+/**
+ * Read-only list of the filters a configurable data table applied, read from
+ * the table's `<queryPrefix>_*` URL params. Used by export drawers.
+ */
 export const ConfigurableExportFilters = ({
-  adapter: adapterProp,
+  adapter,
 }: ConfigurableExportFiltersProps) => {
-  const productAdapter = useProductTableAdapter()
-  const adapter = adapterProp ?? productAdapter
   const [searchParams] = useSearchParams()
   const { getFullDate } = useDate()
 
@@ -61,13 +62,13 @@ export const ConfigurableExportFilters = ({
       {activeFilters.map((filter) => (
         <div
           key={filter.id}
-          className="flex items-stretch overflow-hidden rounded-md bg-ui-bg-field text-ui-fg-subtle shadow-borders-base"
+          className="bg-ui-bg-field text-ui-fg-subtle shadow-borders-base flex items-stretch overflow-hidden rounded-md"
         >
           <Text
             size="small"
             weight="plus"
             leading="compact"
-            className="whitespace-nowrap border-r px-2 py-1"
+            className="border-r px-2 py-1 whitespace-nowrap"
           >
             {filter.label}
           </Text>
