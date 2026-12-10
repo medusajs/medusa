@@ -117,11 +117,16 @@ export const deletePaymentSessionsStep = createStep(
         continue
       }
 
+      // The new session is created with empty provider data. The deleted
+      // session's data describes the old payment (e.g. a spent Stripe
+      // PaymentIntent, retrieved with an expanded payment method), and
+      // reusing it makes the provider reject the new session. Provider
+      // context is carried over separately through `context`.
       const payload = {
         provider_id: paymentSession.provider_id,
         currency_code: paymentSession.currency_code,
         amount: paymentSession.amount,
-        data: paymentSession.data ?? {},
+        data: {},
         context: paymentSession.context,
       }
 
@@ -136,7 +141,11 @@ export const deletePaymentSessionsStep = createStep(
         )
       } catch (e) {
         logger.error(
-          `Encountered an error when trying to recreate a payment session - ${payload} - ${e}`
+          `Encountered an error when trying to recreate payment session ${
+            paymentSession.id
+          } for payment collection ${
+            paymentSession.payment_collection?.id
+          } - ${e instanceof Error ? e.message : JSON.stringify(e)}`
         )
       }
     }
