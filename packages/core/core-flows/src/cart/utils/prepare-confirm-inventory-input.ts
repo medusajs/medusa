@@ -75,6 +75,14 @@ interface ConfirmInventoryPreparationInput {
   }[]
   location_ids: string[]
   stockAvailability: Map<string, Map<string, BigNumberInput>>
+  /**
+   * Stock locations to prefer when ordering the locations to reserve
+   * from, in order. A preferred location is only moved up within the
+   * tier it already belongs to (locations with availability, locations
+   * with a level, all locations); a preferred location without
+   * availability is never surfaced by this preference.
+   */
+  preferred_location_ids: string[]
 }
 
 interface ConfirmInventoryItem {
@@ -94,11 +102,20 @@ interface ConfirmInventoryItem {
  * @throws {MedusaError} INVALID_DATA if any cart item is for a variant that has no inventory items.
  * @throws {MedusaError} INVALID_DATA if any cart item is for a variant with no stock locations in the input.sales_channel_id. An exception is made for variants with allow_backorder set to true.
  *
+ * @param data.preferred_location_ids - Optional stock locations to prefer
+ * when ordering the locations to reserve from, in order. Callers pass the
+ * stock locations of the cart's selected shipping options here, so a cart
+ * is reserved at the warehouse it ships from when that warehouse stocks
+ * the item. Locations without availability are never surfaced by this
+ * preference; the availability tier still decides which locations are
+ * listed.
+ *
  * @returns {ConfirmInventoryPreparationInput}
  * A list of inventory items to confirm. Only inventory items for variants with managed inventory are included.
  */
 export const prepareConfirmInventoryInput = (data: {
   input: ConfirmVariantInventoryWorkflowInputDTO
+  preferred_location_ids?: string[]
 }) => {
   const productVariantInventoryItems = new Map<string, any>()
   const stockLocationIds = new Set<string>()
@@ -239,9 +256,22 @@ export const prepareConfirmInventoryInput = (data: {
     stockAvailability: mapLocationAvailability,
     items: data.input.items,
     variants: Array.from(allVariants.values()),
+    preferred_location_ids: data.preferred_location_ids ?? [],
   })
 
   return { items }
+}
+
+/**
+ * Orders location ids so preferred locations come first, keeping the
+ * relative order of the rest. A preferred location that is not in the
+ * list is never added by this step.
+ */
+const sortByPreference = (locationIds: string[], preferred: string[]) => {
+  const rank = new Map(preferred.map((id, index) => [id, index]))
+  return [...locationIds].sort(
+    (a, b) => (rank.get(a) ?? Infinity) - (rank.get(b) ?? Infinity)
+  )
 }
 
 const formatInventoryInput = ({
@@ -250,6 +280,7 @@ const formatInventoryInput = ({
   items,
   stockAvailability,
   variants,
+  preferred_location_ids,
 }: ConfirmInventoryPreparationInput) => {
   if (!product_variant_inventory_items.length) {
     return []
@@ -302,11 +333,14 @@ const formatInventoryInput = ({
         required_quantity: variantInventoryItem.required_quantity,
         allow_backorder: !!variant.allow_backorder || !!item.allow_backorder,
         quantity: item.quantity,
-        location_ids: locationsWithAvailability.length
-          ? locationsWithAvailability
-          : locationsWithLevel.length
-            ? locationsWithLevel
-            : location_ids,
+        location_ids: sortByPreference(
+          locationsWithAvailability.length
+            ? locationsWithAvailability
+            : locationsWithLevel.length
+              ? locationsWithLevel
+              : location_ids,
+          preferred_location_ids
+        ),
       })
     })
   })
