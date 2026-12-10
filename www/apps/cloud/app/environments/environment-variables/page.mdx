@@ -201,3 +201,34 @@ A file download will start with the name `env.txt`, which contains the environme
 
 You can rename the file to `.env` and use it in your local development.
 
+---
+
+## Set a Requested Environment Variable Value
+
+An organization can ask you to supply the value of a specific environment variable in one of its environments. In that case, you receive a link that opens a page outside the main dashboard navigation, where you can set the variable's value.
+
+The page shows the details of the request:
+
+- The name of the requested variable.
+- The project and environment the variable belongs to.
+- **Applies to**: Whether the variable is used at build time, runtime, or both.
+
+To set the variable's value:
+
+1. Open the link you received, and log in to Cloud with the account the request was sent to. The page shows your account's email address at the bottom of the form, so you can confirm you're using the right account.
+2. In the form, review and change the following fields as needed:
+   - **Mode**: When the variable is available. You can choose **Runtime only**, **Build only**, or **Build and Runtime**. The field is pre-filled based on the requested variable's configuration.
+   - **Secret**: Whether the value contains secrets that should be masked. When enabled, the value is masked as you type it, and you must enter a value.
+   - **Value**: The variable's value. If the request includes a suggested value, the field is pre-filled with it. If the variable replaces an existing one, the page shows a note about it.
+3. Click **Save**.
+
+After you save the value, the page shows a confirmation that the variable is set. If saving fails, the page shows an error below the **Value** field.
+
+### Request Link Errors
+
+The page shows a message instead of the form in the following cases:
+
+- **Expired or not found**: The request has expired or doesn't exist. Ask the organization to send you a new request.
+- **Not for your account**: The link was sent to a different account. Log in with the account the request was sent to.
+- **Revoked**: The organization revoked the request.
+
