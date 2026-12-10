@@ -48,7 +48,7 @@
   "dependencies": {
     "@medusajs/js-sdk": "2.23.2",
     "@tanstack/react-query": "5.107.1",
-    "dompurify": "3.4.17"
+    "dompurify": "^3.5.0"
   },
   "devDependencies": {
     "@medusajs/admin-sdk": "2.23.2",
