@@ -4240,6 +4240,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "title": "validateOrderCreditLinesStep",
                   "description": "",
                   "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/validateReturnShippingOptionStep",
+                  "title": "validateReturnShippingOptionStep",
+                  "description": "",
+                  "children": []
                 }
               ]
             }
