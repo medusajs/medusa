@@ -115,6 +115,7 @@
 - [Set Up Medusa Locally with Docker](http://localhost:3000/cloud/setup-locally/docker)
 - [Cloud Status Page](http://localhost:3000/cloud/status)
 - [Storefront Deployment on Cloud](http://localhost:3000/cloud/storefront)
+- [Storefront Settings](http://localhost:3000/cloud/storefront/settings)
 - [Usage](http://localhost:3000/cloud/usage)
 - [How Compute Hours Accrue](http://localhost:3000/cloud/usage/compute)
 - [Manage User Account on Cloud](http://localhost:3000/cloud/user)
