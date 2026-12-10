@@ -416,7 +416,11 @@ export const completeCartWorkflow = createWorkflow(
 
       const shippingOptionsData = useQueryGraphStep({
         entity: "shipping_option",
-        fields: ["id", "shipping_profile_id"],
+        fields: [
+          "id",
+          "shipping_profile_id",
+          "service_zone.fulfillment_set.location.id",
+        ],
         filters: { id: cartOptionIds },
         options: {
           cache: {
@@ -566,8 +570,36 @@ export const completeCartWorkflow = createWorkflow(
             variants,
             items: reservationItemsData,
           },
+          cart: cartData.data,
+          shippingOptions: shippingOptionsData.data,
         },
-        prepareConfirmInventoryInput
+        (data) => {
+          // Reserve at the stock location of the cart's selected shipping
+          // option when it stocks the item. Without this the reservation
+          // lands at whichever sales-channel location comes first.
+          const optionById = new Map<string, any>(
+            (data.shippingOptions ?? []).map((option) => [
+              option.id,
+              option,
+            ])
+          )
+
+          const preferred_location_ids: string[] = []
+          for (const method of data.cart?.shipping_methods ?? []) {
+            const locationId =
+              optionById.get(method.shipping_option_id)?.service_zone
+                ?.fulfillment_set?.location?.id
+
+            if (locationId && !preferred_location_ids.includes(locationId)) {
+              preferred_location_ids.push(locationId)
+            }
+          }
+
+          return prepareConfirmInventoryInput({
+            input: data.input,
+            preferred_location_ids,
+          })
+        }
       )
 
       const updateCompletedAt = transform(
