@@ -1,5 +1,4 @@
 import { MedusaAppLoader } from "@medusajs/framework"
-import { WorkflowScheduler } from "@medusajs/framework/orchestration"
 import {
   checkDeferredLoads,
   ContainerRegistrationKeys,
@@ -37,14 +36,8 @@ export default async function checkBundle({
   // Failures are collected and printed once below
   setDeferredLoadLogger({ error: () => {} })
 
-  // Loading a scheduled workflow's file registers its schedule: nothing is
-  // scheduled here
-  WorkflowScheduler.setStorage({
-    schedule: async () => {},
-    remove: async () => {},
-    removeAll: async () => {},
-  } as any)
-
+  // Defining a workflow does not schedule it. The engine schedules a workflow
+  // when it is registered, which this check does not do.
   const check = await checkDeferredLoads(manifest)
 
   // Lazy modules: the same schema-only load the build's collection pass does

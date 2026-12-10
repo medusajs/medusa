@@ -279,12 +279,13 @@ jobs:
 
   integration-tests-http-matrix:
     needs: setup
-    name: HTTP Integration Tests - Shard ${{ matrix.shard_index }}
+    name: HTTP Integration Tests (${{ matrix.workflow_engine }} workflow engine) - Shard ${{ matrix.shard_index }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: true
       matrix:
         shard_index: [1, 2, 3, 4]
+        workflow_engine: [legacy, v2]
     env:
       TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
@@ -340,6 +341,7 @@ jobs:
           DB_USERNAME: postgres
           DB_PASSWORD: postgres
           NODE_OPTIONS: "--max_old_space_size=4096"
+          MEDUSA_FF_WORKFLOW_ENGINE_V2: ${{ matrix.workflow_engine == 'v2' }}
 
   integration-tests-http:
     if: ${{ !cancelled() }}
@@ -355,6 +357,135 @@ jobs:
           }}
       - run: exit 0
         if: ${{ contains(needs.integration-tests-http-matrix.result, 'success') }}
+
+  workflow-engine-bench:
+    needs: setup
+    name: Workflow Engine Benchmarks
+    runs-on: ubuntu-latest
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+
+    services:
+      redis:
+        image: redis
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 1s
+          --health-timeout 10s
+          --health-retries 10
+        ports:
+          - 6379:6379
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 1s
+          --health-timeout 10s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
+
+      - name: Install dependencies
+        uses: ./.github/actions/cache-deps
+        with:
+          extension: pipeline
+          skip-build: "true"
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts
+          path: .
+
+      - name: Run workflow engine benchmarks
+        run: yarn bench:workflows
+        env:
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+
+  workflow-engine-e2e:
+    needs: setup
+    name: Workflow Engine E2E Tests
+    runs-on: ubuntu-latest
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+
+    services:
+      redis:
+        image: redis
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 1s
+          --health-timeout 10s
+          --health-retries 10
+        ports:
+          - 6379:6379
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 1s
+          --health-timeout 10s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 100
+
+      - name: Install dependencies
+        uses: ./.github/actions/cache-deps
+        with:
+          extension: pipeline
+          skip-build: "true"
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          name: build-artifacts
+          path: .
+
+      - name: Run workflow engine e2e tests
+        run: yarn test:e2e:workflows
+        env:
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+          REDIS_URL: redis://localhost:6379
+
+      - name: Run workflow engine chaos tests
+        run: yarn test:e2e:workflows:chaos
+        env:
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+          REDIS_URL: redis://localhost:6379
+          E2E_CHAOS_SEEDS: "1,2"
+          E2E_CHAOS_DURATION_MS: "30000"
+
+      - name: Upload artifacts of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflow-engine-e2e-artifacts
+          path: integration-tests/workflow-engine/.artifacts
+          if-no-files-found: ignore
+          retention-days: 7
 
   integration-tests-modules-matrix:
     needs: setup

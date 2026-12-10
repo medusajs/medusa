@@ -36,6 +36,8 @@ export function createPsqlIndexStatementHelper({
   type,
   where,
   unique,
+  nulls,
+  operatorClass,
 }: {
   name?: string
   tableName: string
@@ -43,6 +45,8 @@ export function createPsqlIndexStatementHelper({
   type?: string
   where?: string | null
   unique?: boolean
+  nulls?: "first" | "last"
+  operatorClass?: string
 }) {
   const columnsName = Array.isArray(columns) ? columns.join("_") : columns
   const tokens = qualifiedName.replace(/"/g, "").split(".")
@@ -61,7 +65,14 @@ export function createPsqlIndexStatementHelper({
   }
 
   columns = Array.isArray(columns)
-    ? columns.map((column) => `"${column}"`).join(", ")
+    ? columns
+        .map((column, index) => {
+          const op = operatorClass ? ` ${operatorClass}` : ""
+          const nullsSql =
+            index === 0 && nulls ? ` NULLS ${nulls.toUpperCase()}` : ""
+          return `"${column}"${op}${nullsSql}`
+        })
+        .join(", ")
     : columns
   name = name || `IDX_${tableName}_${columnsName}${unique ? "_unique" : ""}`
 

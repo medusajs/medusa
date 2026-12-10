@@ -4075,4 +4075,176 @@ describe("defineConfig", function () {
       )
     })
   })
+
+  describe("legacy workflow engine modules with the workflow_engine_v2 flag", () => {
+    let warn: jest.SpyInstance
+
+    beforeEach(() => {
+      warn = jest.spyOn(console, "warn").mockImplementation(() => {})
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "true"
+    })
+
+    afterEach(() => {
+      warn.mockRestore()
+      delete process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2
+    })
+
+    it.each([
+      "@medusajs/medusa/workflow-engine-inmemory",
+      "@medusajs/medusa/workflow-engine-redis",
+      "@medusajs/workflow-engine-inmemory",
+      "@medusajs/workflow-engine-redis",
+    ])("replaces %s with the workflows module", (resolve) => {
+      const config = defineConfig({ modules: [{ resolve }] })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: {},
+      })
+      expect(warn).toHaveBeenCalledTimes(1)
+      expect(warn.mock.calls[0][0]).toContain(resolve)
+      expect(warn.mock.calls[0][0]).toContain("@medusajs/medusa/workflows")
+    })
+
+    it("keeps the Redis URL of the old engine as the notifier", () => {
+      const config = defineConfig({
+        modules: [
+          {
+            resolve: "@medusajs/medusa/workflow-engine-redis",
+            options: {
+              redis: { url: "redis://old:6379" },
+              queueName: "medusa-workflows",
+            },
+          },
+        ],
+      })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: {
+          notifier: { type: "redis", url: "redis://old:6379" },
+        },
+      })
+      expect(warn.mock.calls[0][0]).toContain("queue and worker options")
+    })
+
+    it.each([
+      [{ redis: { url: "redis://a", options: { tls: {}, username: "u" } } }],
+      [{ redis: { redisUrl: "redis://a", redisOptions: { tls: {} } } }],
+    ])("warns that the Redis client options in %j are not kept", (options) => {
+      defineConfig({
+        modules: [{ resolve: "@medusajs/workflow-engine-redis", options }],
+      })
+
+      const lost = warn.mock.calls
+        .map((call) => String(call[0]))
+        .find((message) => message.includes("client options"))
+      expect(lost).toContain("tls")
+      expect(lost).not.toContain("redis://a")
+    })
+
+    it.each([
+      [{ redis: { redisUrl: "redis://a" } }, "redis://a"],
+      [{ url: "redis://b" }, "redis://b"],
+    ])("reads the Redis URL from %j", (options, redisUrl) => {
+      const config = defineConfig({
+        modules: [{ resolve: "@medusajs/workflow-engine-redis", options }],
+      })
+
+      expect((config.modules![Modules.WORKFLOW_ENGINE] as any).options).toEqual(
+        { notifier: { type: "redis", url: redisUrl } }
+      )
+    })
+
+    it("replaces an old engine in the object form", () => {
+      const config = defineConfig({
+        modules: {
+          [Modules.WORKFLOW_ENGINE]: {
+            resolve: "@medusajs/medusa/workflow-engine-inmemory",
+          },
+        },
+      })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: {},
+      })
+    })
+
+    it("leaves the workflows module alone", () => {
+      const config = defineConfig({
+        modules: [
+          {
+            resolve: "@medusajs/medusa/workflows",
+            options: { notifier: { type: "redis", url: "redis://new" } },
+          },
+        ],
+      })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: { notifier: { type: "redis", url: "redis://new" } },
+      })
+      expect(warn).not.toHaveBeenCalled()
+    })
+  })
+
+  describe("the workflow_engine_v2 flag", () => {
+    afterEach(() => {
+      delete process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2
+      delete process.env.REDIS_URL
+      delete process.env.EXECUTION_CONTEXT
+    })
+
+    const workflowEngineOf = (config: ReturnType<typeof defineConfig>) =>
+      (config.modules as Record<string, any>)[Modules.WORKFLOW_ENGINE]
+
+    it("keeps a legacy workflow engine module when the flag is off", () => {
+      const config = defineConfig({
+        modules: [{ resolve: "@medusajs/medusa/workflow-engine-redis" }],
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflow-engine-redis"
+      )
+    })
+
+    it("uses the workflows module when the flag is on in the config", () => {
+      const config = defineConfig({
+        featureFlags: { workflow_engine_v2: true },
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflows"
+      )
+    })
+
+    it("takes the environment variable over the config", () => {
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "false"
+      const config = defineConfig({
+        featureFlags: { workflow_engine_v2: true },
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflow-engine-inmemory"
+      )
+    })
+
+    it("uses the workflows module with a Redis notifier on cloud", () => {
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "true"
+      process.env.REDIS_URL = "redis://localhost:6379"
+      process.env.EXECUTION_CONTEXT = "medusa-cloud"
+      const config = defineConfig({})
+
+      expect(workflowEngineOf(config)).toEqual(
+        expect.objectContaining({
+          resolve: "@medusajs/medusa/workflows",
+          options: {
+            notifier: { type: "redis", url: "redis://localhost:6379" },
+            preparedStatements: true,
+          },
+        })
+      )
+    })
+  })
 })

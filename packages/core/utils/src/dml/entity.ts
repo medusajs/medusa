@@ -106,6 +106,7 @@ export class DmlEntity<
 
   #indexes: EntityIndex<Schema>[] = []
   #checks: CheckConstraint<Schema>[] = []
+  #skipDeletedAtIndex = false
 
   constructor(nameOrConfig: TConfig, schema: Schema) {
     const { name, tableName } = extractNameAndTableName(nameOrConfig)
@@ -191,6 +192,7 @@ export class DmlEntity<
     cascades: EntityCascades<string[], string[]>
     indexes: EntityIndex<Schema>[]
     checks: CheckConstraint<Schema>[]
+    skipDeletedAtIndex: boolean
   } {
     return {
       name: this.name,
@@ -199,7 +201,18 @@ export class DmlEntity<
       cascades: this.#cascades,
       indexes: this.#indexes,
       checks: this.#checks,
+      skipDeletedAtIndex: this.#skipDeletedAtIndex,
     }
+  }
+
+  /**
+   * Skips the partial index Medusa adds on `deleted_at`. Tables that are
+   * hard-deleted never look rows up by that column, and the index is then
+   * only write cost.
+   */
+  skipDeletedAtIndex() {
+    this.#skipDeletedAtIndex = true
+    return this
   }
 
   /**

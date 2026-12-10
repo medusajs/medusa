@@ -2,7 +2,7 @@ import { JobLoader } from "@medusajs/framework/jobs"
 import { Logger, MedusaContainer } from "@medusajs/framework/types"
 import { ModuleCacheManager } from "../module-cache-manager"
 import { ResourceRegistry } from "../resource-registry"
-import { DevServerGlobals, FileChangeAction } from "../types"
+import { DevWorkflowRegistry, FileChangeAction } from "../types"
 import { BaseReloader } from "./base"
 
 /**
@@ -18,7 +18,7 @@ export class JobReloader extends BaseReloader {
   #logger: Logger
 
   constructor(
-    private workflowManager: DevServerGlobals["WorkflowManager"],
+    private workflowRegistry: DevWorkflowRegistry,
     cacheManager: ModuleCacheManager,
     private container: MedusaContainer,
     private registry: ResourceRegistry,
@@ -33,8 +33,8 @@ export class JobReloader extends BaseReloader {
   /**
    * Unregister a subscriber from the event-bus
    */
-  private unregisterJob(metadata: JobMetadata): void {
-    this.workflowManager?.unregister(metadata.name)
+  private async unregisterJob(metadata: JobMetadata): Promise<void> {
+    await this.workflowRegistry.unregister(metadata.name)
     this.#logger.debug(`${this.#logSource} Unregistered job ${metadata.name}`)
   }
 
@@ -58,7 +58,7 @@ export class JobReloader extends BaseReloader {
     if (existingResources) {
       for (const [_, resources] of existingResources) {
         for (const resource of resources) {
-          this.unregisterJob({
+          await this.unregisterJob({
             name: resource.id,
             config: resource.config,
           })

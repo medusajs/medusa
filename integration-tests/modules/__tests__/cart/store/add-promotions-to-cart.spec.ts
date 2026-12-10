@@ -1,4 +1,9 @@
 import { updateCartPromotionsWorkflow } from "@medusajs/core-flows"
+import {
+  createStep,
+  createWorkflow,
+  WorkflowResponse,
+} from "@medusajs/framework/workflows-sdk"
 import { RemoteLink } from "@medusajs/modules-sdk"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { ICartModuleService, IPromotionModuleService } from "@medusajs/types"
@@ -425,18 +430,25 @@ medusaIntegrationTestRunner({
         }
 
         const runFailingWorkflow = async (input) => {
-          const workflow = updateCartPromotionsWorkflow(appContainer)
-          workflow.addAction(
-            "throw",
-            {
-              invoke: async function failStep() {
-                throw new Error("Failed to update cart promotions")
-              },
-            },
-            { noCompensation: true }
+          const failStep = createStep("throw", async () => {
+            throw new Error("Failed to update cart promotions")
+          })
+          const failingWorkflow = createWorkflow(
+            "test-update-cart-promotions-then-fail",
+            (input: any) => {
+              const result = updateCartPromotionsWorkflow.runAsStep({ input })
+              failStep(result)
+              return new WorkflowResponse(result)
+            }
           )
+          await appContainer
+            .resolve(Modules.WORKFLOW_ENGINE)
+            .registerWorkflows([failingWorkflow])
 
-          const { errors } = await workflow.run({ input, throwOnError: false })
+          const { errors } = await failingWorkflow(appContainer).run({
+            input,
+            throwOnError: false,
+          })
 
           expect(errors).toHaveLength(1)
           expect(errors[0].error.message).toEqual(

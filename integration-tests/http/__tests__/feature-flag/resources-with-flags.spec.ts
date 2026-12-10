@@ -1,3 +1,5 @@
+import { IWorkflowEngineService } from "@medusajs/framework/types"
+import { Modules } from "@medusajs/framework/utils"
 import { MedusaWorkflow } from "@medusajs/framework/workflows-sdk"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import path from "path"
@@ -11,7 +13,21 @@ medusaIntegrationTestRunner({
   env: {
     CUSTOM_FF: true,
   },
-  testSuite: ({ api, dbConnection }) => {
+  testSuite: ({ api, dbConnection, getContainer }) => {
+    // The legacy workflow engine modules run the workflows of the legacy SDK's
+    // registry; the workflows module registers its own.
+    const registeredWorkflow = async (id: string) => {
+      const engine = getContainer().resolve<IWorkflowEngineService>(
+        Modules.WORKFLOW_ENGINE
+      )
+      if (!engine.listRegisteredWorkflows) {
+        return MedusaWorkflow.getWorkflow(id)
+      }
+      return (await engine.listRegisteredWorkflows()).find(
+        (workflow) => workflow.id === id
+      )
+    }
+
     describe("Resources loaded with feature flags", () => {
       it("should load migration when feature flag is enabled and run job", async () => {
         const migrationNotExecuted = await dbConnection.raw(
@@ -32,12 +48,12 @@ medusaIntegrationTestRunner({
       })
 
       it("should load workflow when feature flag is enabled", async () => {
-        expect(MedusaWorkflow.getWorkflow("test-workflow")).toBeDefined()
+        expect(await registeredWorkflow("test-workflow")).toBeDefined()
       })
 
       it("should load scheduled job when feature flag is enabled", async () => {
         expect(
-          MedusaWorkflow.getWorkflow("job-greeting-every-second")
+          await registeredWorkflow("job-greeting-every-second")
         ).toBeDefined()
       })
 

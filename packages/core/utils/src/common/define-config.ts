@@ -9,10 +9,13 @@ import {
   MedusaCloudOptions,
 } from "@medusajs/types"
 import {
+  LEGACY_WORKFLOW_ENGINE_PACKAGE_NAMES,
   MODULE_PACKAGE_NAMES,
   Modules,
   REVERSED_MODULE_PACKAGE_NAMES,
   TEMPORARY_REDIS_MODULE_PACKAGE_NAMES,
+  WORKFLOW_ENGINE_V2_FLAG,
+  WORKFLOWS_MODULE_PACKAGE_NAME,
 } from "../modules-sdk"
 import { LicenseFeature, loadLicense } from "../license"
 import { isObject } from "./is-object"
@@ -22,6 +25,7 @@ import { normalizeImportPathWithSource } from "./normalize-import-path-with-sour
 import { resolveExports } from "./resolve-exports"
 import { resolveFromProject } from "./resolve-from-project"
 import { tryConvertToNumber } from "./try-convert-to-number"
+import { isWorkflowEngineV2Enabled } from "../feature-flags/workflow-engine-v2"
 
 const MEDUSA_CLOUD_EXECUTION_CONTEXT = "medusa-cloud"
 const DEFAULT_SECRET = "supersecret"
@@ -120,7 +124,8 @@ export function defineConfig(config: InputConfig = {}): ConfigModule {
     options,
     config.projectConfig,
     projectDir,
-    projectConfig?.cloud
+    projectConfig?.cloud,
+    isWorkflowEngineV2Enabled(config.featureFlags ?? {})
   )
   applyCloudOptionsToModules(modules, projectConfig?.cloud, adminConfig)
   const plugins = resolvePlugins(config.plugins)
@@ -311,8 +316,13 @@ function resolveModules(
   { isCloud }: { isCloud: boolean },
   projectConfig: InputConfig["projectConfig"],
   projectDir: string = process.cwd(),
-  cloudOptions?: MedusaCloudOptions
+  cloudOptions?: MedusaCloudOptions,
+  workflowEngineV2: boolean = false
 ): Exclude<ConfigModule["modules"], undefined> {
+  const workflowEngine = workflowEngineV2
+    ? WORKFLOWS_MODULE_PACKAGE_NAME
+    : MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE]
+
   const authMfaEncryptionKey = process.env.AUTH_MFA_ENCRYPTION_KEY
   const authModuleOptions = {
     mfa: {
@@ -414,7 +424,7 @@ function resolveModules(
     ...sharedModules,
     { resolve: MODULE_PACKAGE_NAMES[Modules.CACHE] },
     { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] },
-    { resolve: MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE] },
+    { resolve: workflowEngine },
     { resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING] },
 
     {
@@ -456,13 +466,23 @@ function resolveModules(
   if (process.env.REDIS_URL) {
     cloudModules.push(
       ...[
-        {
-          resolve:
-            TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE],
-          options: {
-            redis: { redisUrl: process.env.REDIS_URL },
-          },
-        },
+        workflowEngineV2
+          ? {
+              resolve: WORKFLOWS_MODULE_PACKAGE_NAME,
+              options: {
+                notifier: { type: "redis", url: process.env.REDIS_URL },
+                // Cloud's database pooler supports protocol-level prepared
+                // statements.
+                preparedStatements: true,
+              },
+            }
+          : {
+              resolve:
+                TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE],
+              options: {
+                redis: { redisUrl: process.env.REDIS_URL },
+              },
+            },
         {
           resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.CACHE],
           options: { redisUrl: process.env.REDIS_URL },
@@ -496,7 +516,7 @@ function resolveModules(
       ...[
         { resolve: MODULE_PACKAGE_NAMES[Modules.CACHE] },
         { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] },
-        { resolve: MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE] },
+        { resolve: workflowEngine },
         { resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING] },
       ]
     )
@@ -565,7 +585,60 @@ function resolveModules(
 
   applyDefaultAuthMfaOptions(modules, authModuleOptions)
 
-  return transformModules(modules, projectDir)
+  return transformModules(
+    workflowEngineV2 ? replaceLegacyWorkflowEngines(modules) : modules,
+    projectDir
+  )
+}
+
+/**
+ * With the "workflow_engine_v2" feature flag on, the in-memory and Redis
+ * workflow engines are replaced by the workflows module. A Redis URL configured for the old engine is kept as the new
+ * module's notifier; its queue and worker options have no equivalent.
+ */
+function replaceLegacyWorkflowEngines(
+  modules: InputConfigModules
+): InputConfigModules {
+  return modules.map((moduleConfig) => {
+    const resolve = "resolve" in moduleConfig ? moduleConfig.resolve : undefined
+    if (
+      !isString(resolve) ||
+      !LEGACY_WORKFLOW_ENGINE_PACKAGE_NAMES.includes(resolve)
+    ) {
+      return moduleConfig
+    }
+
+    const options = asRecord(moduleConfig.options)
+    const redis = asRecord(options.redis)
+    const redisUrl = (redis.url ?? redis.redisUrl ?? options.url) as
+      string | undefined
+    const replacement = WORKFLOWS_MODULE_PACKAGE_NAME
+
+    console.warn(
+      `The "${WORKFLOW_ENGINE_V2_FLAG.key}" feature flag is on, so the workflow engine module "${resolve}" is replaced by "${replacement}". ` +
+        (redisUrl
+          ? "Its Redis URL is used to notify workers; its queue and worker options are ignored. "
+          : "") +
+        "It is used again when the flag is off."
+    )
+    const clientOptions = asRecord(redis.options ?? redis.redisOptions)
+    if (redisUrl && Object.keys(clientOptions).length) {
+      console.warn(
+        `WARNING: the Redis client options of "${resolve}" (${Object.keys(
+          clientOptions
+        ).join(", ")}) are not kept. ` +
+          "The workflows module connects to the same Redis URL without them, which can fail or skip settings such as TLS. " +
+          'Set the workflows module\'s `notifier` option yourself, with a URL that carries what the connection needs (such as "rediss://" for TLS).'
+      )
+    }
+
+    const { key } = moduleConfig as { key?: string }
+    return {
+      ...(key ? { key } : {}),
+      resolve: replacement,
+      options: redisUrl ? { notifier: { type: "redis", url: redisUrl } } : {},
+    } as InputConfigModules[number]
+  })
 }
 
 function normalizeProjectConfig(

@@ -2,7 +2,7 @@ import { mkdtempSync, writeFileSync } from "fs"
 import { tmpdir } from "os"
 import path from "path"
 import { setBuildManifest, setDeferredLoadLogger } from "@medusajs/utils"
-import { MedusaWorkflow } from "../../../medusa-workflow"
+import { getDefinedWorkflow, unregisterDefinedWorkflow } from "@medusajs/utils"
 import { createStep } from "../create-step"
 import { createWorkflow } from "../create-workflow"
 import { StepResponse } from "../helpers"
@@ -42,13 +42,13 @@ describe("workflow lookup with a build manifest", () => {
   afterEach(() => {
     setBuildManifest(undefined)
     setDeferredLoadLogger(console)
-    MedusaWorkflow.unregisterWorkflow("lookup-spec-made-x")
+    unregisterDefinedWorkflow("lookup-spec-made-x")
     delete (globalThis as any)[LOADS_KEY]
     delete (globalThis as any)[DEFINE_KEY]
   })
 
   it("finds a workflow defined by a deferred file the manifest does not tie to its id", () => {
-    expect(MedusaWorkflow.getWorkflow("lookup-spec-made-x")).toBeDefined()
+    expect(getDefinedWorkflow("lookup-spec-made-x")).toBeDefined()
     expect(loads).toEqual(["route"])
     expect(warn).toHaveBeenCalledTimes(1)
   })
@@ -62,8 +62,8 @@ describe("workflow lookup with a build manifest", () => {
   })
 
   it("loads them only once when the id is still missing", () => {
-    expect(MedusaWorkflow.getWorkflow("lookup-spec-missing")).toBeUndefined()
-    expect(MedusaWorkflow.getWorkflow("lookup-spec-missing-2")).toBeUndefined()
+    expect(getDefinedWorkflow("lookup-spec-missing")).toBeUndefined()
+    expect(getDefinedWorkflow("lookup-spec-missing-2")).toBeUndefined()
     expect(loads).toEqual(["route"])
   })
 })

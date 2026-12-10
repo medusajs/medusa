@@ -79,7 +79,8 @@
     "test": "../../../node_modules/.bin/jest --bail --forceExit --testPathPatterns=src"
   },
   "devDependencies": {
-    "@medusajs/cli": "2.23.2"
+    "@medusajs/cli": "2.23.2",
+    "@medusajs/workflow-engine": "2.23.2"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1156.0",
