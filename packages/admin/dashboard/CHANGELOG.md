@@ -1,5 +1,27 @@
 # @medusajs/dashboard
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18154](https://github.com/medusajs/medusa/pull/18154) [`d7e9fa7`](https://github.com/medusajs/medusa/commit/d7e9fa77c47a605d64ea405d15d26e21f8bfc0ab) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(dashboard): drop the previous rows of a configurable table when its fields change
+
+- [#18140](https://github.com/medusajs/medusa/pull/18140) [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416) Thanks [@josipmatichr](https://github.com/josipmatichr)! - fix(draft-order,core-flows,medusa,types,dashboard): filter order shipping options by stock location, shipping profile, and `is_return` in the API.
+
+- [#18030](https://github.com/medusajs/medusa/pull/18030) [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b) Thanks [@peterlgh7](https://github.com/peterlgh7)! - fix(medusa,auth,types,js-sdk,dashboard): harden MFA against old tokens, attempt-limit resets and code reuse. Token refresh and session creation read the MFA state from the database, an MFA challenge only accepts the token of the login that created it and rejects one issued before a password update before checking its code, failed code checks are counted per auth identity, a TOTP code is accepted only once, and replacing recovery codes requires a current MFA code (the first set is returned when a factor is enabled)
+
+- [#18213](https://github.com/medusajs/medusa/pull/18213) [`6201e53`](https://github.com/medusajs/medusa/commit/6201e53cc40357448b8fa01607db95a3866834d5) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): apply the order list filters to order exports with view configurations
+
+- [#18185](https://github.com/medusajs/medusa/pull/18185) [`73fdf6e`](https://github.com/medusajs/medusa/commit/73fdf6ed20b0b7163ba6d5c841f02115ba4e3b65) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(promotion,types,medusa,dashboard): add `line_item_min_quantity` to promotion application methods, so a standard promotion targeting items applies to a line item only once that line item's own quantity reaches the threshold
+
+- [#18206](https://github.com/medusajs/medusa/pull/18206) [`b574d77`](https://github.com/medusajs/medusa/commit/b574d7764ecb390eb2e9f686ffeaea09b522281d) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(search,types,dashboard): show when each search index was last synced
+
+- Updated dependencies [[`992c07b`](https://github.com/medusajs/medusa/commit/992c07b48d53d5292c92caa51db739c7e7b5238d), [`578f13b`](https://github.com/medusajs/medusa/commit/578f13b44aeea7cbe9bd3df07d5f292ffb38192c), [`b71c0ca`](https://github.com/medusajs/medusa/commit/b71c0ca5d53a1c8a1568f24843571dd0b413d9a5), [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b)]:
+  - @medusajs/ui@4.3.3
+  - @medusajs/js-sdk@2.24.0
+  - @medusajs/admin-shared@2.24.0
+  - @medusajs/icons@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

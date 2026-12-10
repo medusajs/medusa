@@ -1,5 +1,22 @@
 # @medusajs/utils
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18180](https://github.com/medusajs/medusa/pull/18180) [`31262d7`](https://github.com/medusajs/medusa/commit/31262d7e096225d0e90730b49733921869685db0) Thanks [@srindom](https://github.com/srindom)! - feat(search,payment,notification,audit,auth,utils): Medusa Cloud providers send a Medusa OIDC token from `@medusajs/oidc` when they have an endpoint but no API key, the Cloud login sends it as a client assertion when it has no secret, and with a token configured, search and payments default to Medusa Cloud's hostnames
+
+- [#18207](https://github.com/medusajs/medusa/pull/18207) [`93dc694`](https://github.com/medusajs/medusa/commit/93dc6941c0392b27e731c6a86eb031f6b505a435) Thanks [@sradevski](https://github.com/sradevski)! - fix(utils): use only the credentials of a Medusa Cloud search endpoint that carries them, so local search works next to local payments
+
+- [#18096](https://github.com/medusajs/medusa/pull/18096) [`b193885`](https://github.com/medusajs/medusa/commit/b193885e63f140e74d76017287d9630e4360879a) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils): set the migration search_path inside the migration's transaction
+
+- [#18203](https://github.com/medusajs/medusa/pull/18203) [`a36c64a`](https://github.com/medusajs/medusa/commit/a36c64aea5bcdf9ff3844fcc7ab8f0d9610a3098) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils): keep credit lines of one currency unit or less in totals
+
+- [#18151](https://github.com/medusajs/medusa/pull/18151) [`86a8608`](https://github.com/medusajs/medusa/commit/86a86085341d79cdc6c99d1c13c5a46f313dd8ca) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(payment-stripe,core-flows): don't delete a payment session whose PaymentIntent succeeded but wasn't refunded, so replacing a session while the succeeded webhook is in flight no longer loses the payment
+
+- Updated dependencies []:
+  - @medusajs/deps@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

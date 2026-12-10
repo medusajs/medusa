@@ -1,0 +1,7 @@
+# @medusajs/oidc
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18149](https://github.com/medusajs/medusa/pull/18149) [`42141ae`](https://github.com/medusajs/medusa/commit/42141aec20db42bd1b963c4d995f4d013c54bf09) Thanks [@srindom](https://github.com/srindom)! - feat(oidc): add @medusajs/oidc to get Medusa OIDC tokens. `getMedusaOidcToken()` reads the token Medusa Cloud keeps in `MEDUSA_OIDC_TOKEN_FILE`, else `MEDUSA_OIDC_TOKEN`, else asks the Medusa Cloud CLI for one
