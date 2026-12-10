@@ -3635,6 +3635,7 @@
     "subtitle": "Visa registrerade sökindex och bygg om dem från källdata.",
     "fieldsLabel": "Indexerade fält",
     "providerLabel": "Leverantör",
+    "lastSyncedAtLabel": "Senast synkroniserad",
     "reindex": "Indexera om",
     "reindexConfirmationTitle": "Indexera om {{name}}?",
     "reindexConfirmation": "Detta bygger om indexet \"{{name}}\" från dess källdata. Sökresultaten för indexet kan vara ofullständiga tills ombyggnaden är klar.",

@@ -3702,6 +3702,7 @@
     "subtitle": "Pregledajte registrirane indekse pretrage i obnovite ih iz izvornih podataka.",
     "fieldsLabel": "Indeksirana polja",
     "providerLabel": "Pružatelj",
+    "lastSyncedAtLabel": "Posljednje sinhronizovano",
     "reindex": "Ponovo indeksiraj",
     "reindexConfirmationTitle": "Ponovo indeksirati {{name}}?",
     "reindexConfirmation": "Ovo obnavlja indeks \"{{name}}\" iz njegovih izvornih podataka. Rezultati pretrage za ovaj indeks mogu biti nepotpuni dok se obnova ne završi.",

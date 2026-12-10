@@ -45,6 +45,12 @@ export type UpdateCartPromotionsWorkflowInput = {
    * you should probably set this property to true.
    */
   force_refresh_payment_collection?: boolean
+  /**
+   * When true, skips refreshing shipping methods if no line item promotion
+   * adjustments changed (for example, when shipping methods were just priced
+   * and added to the cart).
+   */
+  skip_shipping_methods_refresh?: boolean
 }
 
 /**
@@ -188,19 +194,36 @@ export const updateCartPromotionsWorkflow = createWorkflow(
 
     // Shipping prices can depend on the discounted item total, and shipping
     // adjustments on the shipping price, so recompute once if shipping changed.
-    const shippingMethodsRefresh = refreshCartShippingMethodsWorkflow.runAsStep(
-      {
+    const shippingMethodsRefresh = when(
+      "should-refresh-shipping-methods",
+      { cart, input, adjustmentsResult },
+      ({ cart, input, adjustmentsResult }) => {
+        if (!cart.shipping_methods?.length) {
+          return false
+        }
+
+        if (
+          input.skip_shipping_methods_refresh &&
+          !adjustmentsResult?.has_item_adjustment_changes
+        ) {
+          return false
+        }
+
+        return true
+      }
+    ).then(() => {
+      return refreshCartShippingMethodsWorkflow.runAsStep({
         input: {
           cart,
           additional_data: input.additional_data,
         },
-      }
-    )
+      })
+    })
 
     const recomputedAdjustmentsResult = when(
       "should-recompute-promotions-after-shipping-refresh",
       { shippingMethodsRefresh },
-      ({ shippingMethodsRefresh }) => shippingMethodsRefresh.has_changes
+      ({ shippingMethodsRefresh }) => !!shippingMethodsRefresh?.has_changes
     ).then(() => {
       return refreshCartPromotionAdjustmentsWorkflow
         .runAsStep({
