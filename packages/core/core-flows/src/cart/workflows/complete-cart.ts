@@ -416,7 +416,11 @@ export const completeCartWorkflow = createWorkflow(
 
       const shippingOptionsData = useQueryGraphStep({
         entity: "shipping_option",
-        fields: ["id", "shipping_profile_id"],
+        fields: [
+          "id",
+          "shipping_profile_id",
+          "service_zone.fulfillment_set.location.id",
+        ],
         filters: { id: cartOptionIds },
         options: {
           cache: {
@@ -426,6 +430,24 @@ export const completeCartWorkflow = createWorkflow(
       }).config({
         name: "shipping-options-query",
       })
+
+      // The stock locations the cart's selected shipping options ship from.
+      // Inventory is reserved at one of these first, when it stocks the item.
+      const preferredLocationIds = transform(
+        { cart: cartData.data, shippingOptions: shippingOptionsData.data },
+        ({ cart, shippingOptions }) => {
+          const locationByOptionId = new Map(
+            (shippingOptions ?? []).map((shippingOption) => [
+              shippingOption.id,
+              shippingOption.service_zone?.fulfillment_set?.location?.id,
+            ])
+          )
+
+          return (cart.shipping_methods ?? [])
+            .map((method) => locationByOptionId.get(method.shipping_option_id))
+            .filter((locationId): locationId is string => !!locationId)
+        }
+      )
 
       validateShippingStep({
         cart: cartData.data,
@@ -565,6 +587,7 @@ export const completeCartWorkflow = createWorkflow(
             sales_channel_id,
             variants,
             items: reservationItemsData,
+            preferred_location_ids: preferredLocationIds,
           },
         },
         prepareConfirmInventoryInput
