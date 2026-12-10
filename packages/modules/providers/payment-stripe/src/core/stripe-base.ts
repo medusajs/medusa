@@ -175,7 +175,15 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
 
     res.confirm = extra?.confirm as boolean | undefined
 
-    res.payment_method = extra?.payment_method as string | undefined
+    // Only a payment method id string is valid here. Session data of a
+    // paid session can carry the expanded payment method object (see
+    // getPaymentStatus, which retrieves with expand: ["payment_method"]);
+    // passing that object through makes Stripe reject the request with
+    // "Invalid string: {...}".
+    res.payment_method =
+      typeof extra?.payment_method === "string"
+        ? extra.payment_method
+        : undefined
 
     res.return_url = extra?.return_url as string | undefined
 
