@@ -216,7 +216,7 @@ A URL with a path only allows images under that path. For example, `https://cdn.
 
 <RolesBadge roles={["developer"]} />
 
-Each environment limits the widths and qualities its storefront transforms images to, similar to the `images` configuration of Next.js. This limits the number of transformed copies of each image.
+Each environment limits the widths and qualities its storefront transforms images to, similar to the `images` configuration of Next.js. This limits the number of unique transformations per image, and therefore keeps costs predictable.
 
 To change the limits:
 
