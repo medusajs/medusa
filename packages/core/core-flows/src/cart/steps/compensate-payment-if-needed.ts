@@ -46,7 +46,6 @@ export const compensatePaymentIfNeededStep = createStep(
         "amount",
         "raw_amount",
         "provider_id",
-        "data",
         "payment.id",
         "payment.captured_at",
         "payment.customer.id",
@@ -91,11 +90,17 @@ export const compensatePaymentIfNeededStep = createStep(
       }
 
       try {
+        // Do not pass the old session's data through. It holds the paid
+        // session's provider state (for Stripe, the PaymentIntent object
+        // with the payment method expanded), which is not valid input
+        // for creating a new session: Stripe rejects the request with
+        // "Invalid string" for the payment method object, and the old
+        // metadata is carried over into the new PaymentIntent. The new
+        // session starts clean instead.
         const workflowInput = {
           payment_collection_id: paymentSession.payment_collection_id,
           provider_id: paymentSession.provider_id,
           customer_id: paymentSession.payment?.customer?.id,
-          data: paymentSession.data,
           amount: paymentSession.raw_amount ?? paymentSession.amount,
           payment_id: paymentSession.payment.id,
           note: "Refunded due to cart completion failure",
@@ -105,8 +110,19 @@ export const compensatePaymentIfNeededStep = createStep(
           input: workflowInput,
         })
       } catch (e) {
+        // Log only the error message. Interpolating the thrown value
+        // renders "[object Object]" for non-Error values and dumps the
+        // whole payload, including the customer's billing details.
+        const message =
+          e instanceof Error
+            ? e.message
+            : typeof e === "string"
+              ? e
+              : typeof (e as { message?: unknown })?.message === "string"
+                ? (e as { message: string }).message
+                : "Unknown error"
         logger.error(
-          `Error was thrown trying to refund payment - ${paymentSession.payment?.id} - ${e}`
+          `Error was thrown while compensating payment - ${paymentSession.payment?.id} - ${message}`
         )
       }
     }
