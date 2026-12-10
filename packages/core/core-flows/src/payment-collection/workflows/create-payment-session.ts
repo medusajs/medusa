@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto"
 import {
   AccountHolderDTO,
   CustomerDTO,
@@ -11,7 +12,12 @@ import {
   WorkflowData,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import { createRemoteLinkStep, useRemoteQueryStep } from "../../common"
+import {
+  createRemoteLinkStep,
+  useQueryGraphStep,
+  useRemoteQueryStep,
+} from "../../common"
+import { acquireLockStep, releaseLockStep } from "../../locking"
 import {
   createPaymentAccountHolderStep,
   createPaymentSessionStep,
@@ -78,6 +84,34 @@ export const createPaymentSessionsWorkflow = createWorkflow(
   (
     input: WorkflowData<CreatePaymentSessionsWorkflowInput>
   ): WorkflowResponse<PaymentSessionDTO> => {
+    const { data: cartPaymentCollections } = useQueryGraphStep({
+      entity: "cart_payment_collection",
+      fields: ["cart_id"],
+      filters: { payment_collection_id: input.payment_collection_id },
+    }).config({ name: "get-cart-payment-collection" })
+
+    // Cart workflows that change the cart's total refresh the payment collection's amount
+    // and delete its sessions while holding the cart's lock. Holding the same lock while
+    // reading the amount and creating the session keeps a session from being created
+    // with an amount that a concurrent cart update made stale. Noop for order's payment
+    // collections
+    const lockKey = transform(
+      { cartPaymentCollections },
+      ({ cartPaymentCollections }) => cartPaymentCollections[0]?.cart_id
+    )
+
+    const lockOwnerId = transform(
+      {},
+      () => `create-payment-sessions:${randomUUID()}`
+    )
+
+    acquireLockStep({
+      key: lockKey,
+      ownerId: lockOwnerId,
+      timeout: 5,
+      ttl: 10,
+    })
+
     const paymentCollection = useRemoteQueryStep({
       entry_point: "payment_collection",
       fields: [
@@ -267,6 +301,11 @@ export const createPaymentSessionsWorkflow = createWorkflow(
       { attempt, retried },
       (data) => (data.retried ?? data.attempt.session) as PaymentSessionDTO
     )
+
+    releaseLockStep({
+      key: lockKey,
+      ownerId: lockOwnerId,
+    })
 
     return new WorkflowResponse(created)
   }

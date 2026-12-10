@@ -1,7 +1,4 @@
-import type {
-  BigNumberInput,
-  CartWorkflowDTO,
-} from "@medusajs/framework/types"
+import type { CartWorkflowDTO } from "@medusajs/framework/types"
 import {
   isPresent,
   MathBN,
@@ -22,29 +19,11 @@ export interface ValidateCartPaymentsStepInput {
   cart: CartWorkflowDTO
 }
 
-function roundToCurrencyPrecision(
-  amount: BigNumberInput,
-  currencyCode: string
-) {
-  let precision: number | undefined = undefined
-  try {
-    precision = Intl.NumberFormat(undefined, {
-      style: "currency",
-      currency: currencyCode,
-    }).resolvedOptions().maximumFractionDigits
-  } catch {
-    // Unknown currency, keep the full precision
-  }
-
-  return MathBN.convert(amount, precision)
-}
-
 export const validateCartPaymentsStepId = "validate-cart-payments"
 /**
  * This step validates a cart's payment sessions. Their status must
  * be `pending`, `requires_more`, `authorized`, or `captured`, and their payment
- * provider must be enabled in the cart's region. Their currency must match the cart's currency, and
- * their amount must cover the cart's total. If not valid, the step throws an error.
+ * provider must be enabled in the cart's region. If not valid, the step throws an error.
  *
  * :::tip
  *
@@ -68,7 +47,6 @@ export const validateCartPaymentsStep = createStep(
         total,
         credit_line_total,
         region_id: regionId,
-        currency_code: currencyCode,
       },
     } = data
 
@@ -96,32 +74,14 @@ export const validateCartPaymentsStep = createStep(
       PaymentSessionStatus.PENDING_AUTHORIZATION, // E.g. async payment method, authorization is deferred
     ]
 
-    const processableSessions = paymentCollection.payment_sessions?.filter(
-      (ps) =>
-        processablePaymentStatuses.includes(ps.status as PaymentSessionStatus)
+    const paymentsToProcess = paymentCollection.payment_sessions?.filter((ps) =>
+      processablePaymentStatuses.includes(ps.status as PaymentSessionStatus)
     )
 
-    if (!processableSessions?.length) {
+    if (!paymentsToProcess?.length) {
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
         `Payment sessions are required to complete cart`
-      )
-    }
-
-    const roundedTotal = roundToCurrencyPrecision(total, currencyCode)
-    const paymentsToProcess = processableSessions.filter(
-      (ps) =>
-        ps.currency_code === currencyCode &&
-        MathBN.gte(
-          roundToCurrencyPrecision(ps.amount, currencyCode),
-          roundedTotal
-        )
-    )
-
-    if (!paymentsToProcess.length) {
-      throw new MedusaError(
-        MedusaError.Types.INVALID_DATA,
-        `Payment session amount or currency doesn't match the cart. Create a new payment session and try again.`
       )
     }
 
