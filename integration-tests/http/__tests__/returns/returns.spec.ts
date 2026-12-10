@@ -1140,6 +1140,79 @@ medusaIntegrationTestRunner({
           ).data.inventory_levels
           expect(inventoryLevel[0].stocked_quantity).toEqual(2)
         })
+
+        it.each([
+          {
+            name: "damaged then received",
+            batches: ["dismiss-items", "receive-items"],
+            damaged: 1,
+            stocked: 1,
+          },
+          {
+            name: "damaged in both batches",
+            batches: ["dismiss-items", "dismiss-items"],
+            damaged: 2,
+            stocked: 0,
+          },
+        ])(
+          "should accumulate damaged quantity across batches ($name)",
+          async ({ batches, damaged, stocked }) => {
+            const item = order.items[0]
+            let result
+
+            for (const [i, route] of batches.entries()) {
+              await api.post(
+                `/admin/returns/${returnId}/receive`,
+                {},
+                adminHeaders
+              )
+              await api.post(
+                `/admin/returns/${returnId}/${route}`,
+                { items: [{ id: item.id, quantity: 1 }] },
+                adminHeaders
+              )
+              result = await api.post(
+                `/admin/returns/${returnId}/receive/confirm`,
+                {},
+                adminHeaders
+              )
+
+              if (i === 0) {
+                expect(result.data.return).toEqual(
+                  expect.objectContaining({
+                    status: "partially_received",
+                    items: [
+                      expect.objectContaining({
+                        received_quantity: 1,
+                        damaged_quantity: 1,
+                      }),
+                    ],
+                  })
+                )
+              }
+            }
+
+            expect(result.data.return).toEqual(
+              expect.objectContaining({
+                status: "received",
+                items: [
+                  expect.objectContaining({
+                    received_quantity: 2,
+                    damaged_quantity: damaged,
+                  }),
+                ],
+              })
+            )
+
+            const inventoryLevel = (
+              await api.get(
+                `/admin/inventory-items/${inventoryItem.id}/location-levels?location_id[]=${location.id}`,
+                adminHeaders
+              )
+            ).data.inventory_levels
+            expect(inventoryLevel[0].stocked_quantity).toEqual(stocked)
+          }
+        )
       })
 
       describe("POST /admin/returns/:id/request", () => {
