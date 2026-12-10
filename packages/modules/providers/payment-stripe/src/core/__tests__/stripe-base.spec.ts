@@ -55,6 +55,19 @@ describe("StripeBase", () => {
       expect(params.payment_method_configuration).toBe("pmc_option")
     })
 
+    it("uses the id when extra.payment_method is an expanded payment method object", () => {
+      const service = new StripeProviderService({}, defaultOptions)
+
+      const params = service.normalizePaymentIntentParameters({
+        payment_method: {
+          id: "pm_123",
+          object: "payment_method",
+        },
+      })
+
+      expect(params.payment_method).toBe("pm_123")
+    })
+
     it("does not set payment_method_configuration for specialized providers with fixed payment_method_types", () => {
       const service = new IdealProviderService(
         {},
