@@ -79,8 +79,16 @@ export const getOrderDetailWorkflow = createWorkflow(
         "id",
         "status",
         "version",
-        "payment_collections.*",
-        "fulfillments.*",
+        "payment_collections.id",
+        "payment_collections.status",
+        "payment_collections.amount",
+        "payment_collections.captured_amount",
+        "payment_collections.refunded_amount",
+        "fulfillments.id",
+        "fulfillments.packed_at",
+        "fulfillments.shipped_at",
+        "fulfillments.delivered_at",
+        "fulfillments.canceled_at",
       ])
     })
 
