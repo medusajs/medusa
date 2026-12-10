@@ -98,7 +98,15 @@ interface ConfirmInventoryItem {
  * A list of inventory items to confirm. Only inventory items for variants with managed inventory are included.
  */
 export const prepareConfirmInventoryInput = (data: {
-  input: ConfirmVariantInventoryWorkflowInputDTO
+  input: ConfirmVariantInventoryWorkflowInputDTO & {
+    /**
+     * The stock locations to prefer when reserving inventory, e.g. the
+     * locations the cart's selected shipping options ship from. Preferred
+     * locations are tried first; the other locations still back them up
+     * when a preferred location does not stock the item.
+     */
+    preferred_location_ids?: string[]
+  }
 }) => {
   const productVariantInventoryItems = new Map<string, any>()
   const stockLocationIds = new Set<string>()
@@ -231,11 +239,24 @@ export const prepareConfirmInventoryInput = (data: {
     }
   }
 
+  // Preferred locations first, so the reservation is created at the location
+  // the order ships from when it stocks the item. The remaining locations
+  // keep their order and still back up the preferred ones.
+  const preferredLocationIds = Array.from(
+    new Set(data.input.preferred_location_ids ?? [])
+  ).filter((id) => stockLocationIds.has(id))
+  const orderedLocationIds = [
+    ...preferredLocationIds,
+    ...Array.from(stockLocationIds).filter(
+      (id) => !preferredLocationIds.includes(id)
+    ),
+  ]
+
   const items = formatInventoryInput({
     product_variant_inventory_items: Array.from(
       productVariantInventoryItems.values()
     ),
-    location_ids: Array.from(stockLocationIds),
+    location_ids: orderedLocationIds,
     stockAvailability: mapLocationAvailability,
     items: data.input.items,
     variants: Array.from(allVariants.values()),
