@@ -1,15 +1,13 @@
-import { HttpTypes } from "@medusajs/types"
 import { Button, Heading, toast } from "@medusajs/ui"
-import { useSearchParams } from "react-router-dom"
 import { RouteDrawer, useRouteModal } from "../../../components/modals"
 import { useTranslation } from "react-i18next"
 import { ExportFilters } from "./components/export-filters"
 import { useExportProducts } from "../../../hooks/api"
 import {
-  parsePrefixedQueryParams,
   useProductTableQuery,
+  useTableExportQuery,
 } from "../../../hooks/table/query"
-import { useFeatureFlag } from "../../../providers/feature-flag-provider"
+import { useProductTableAdapter } from "../product-list/components/product-list-table/product-table-adapter"
 
 export const ProductExport = () => {
   const { t } = useTranslation()
@@ -31,7 +29,11 @@ export const ProductExport = () => {
 
 const ProductExportContent = () => {
   const { t } = useTranslation()
-  const exportQuery = useExportQuery()
+  const adapter = useProductTableAdapter()
+  const {
+    searchParams: { fields: _fields, ...legacyQuery },
+  } = useProductTableQuery({})
+  const exportQuery = useTableExportQuery(adapter, legacyQuery)
 
   const { mutateAsync } = useExportProducts()
   const { handleSuccess } = useRouteModal()
@@ -76,19 +78,4 @@ const ProductExportContent = () => {
       </RouteDrawer.Footer>
     </>
   )
-}
-
-const PRODUCT_TABLE_QUERY_PREFIX = "p"
-
-const useExportQuery = (): HttpTypes.AdminProductListParams => {
-  const isViewConfigEnabled = useFeatureFlag("view_configurations")
-  const [urlSearchParams] = useSearchParams()
-  const { searchParams } = useProductTableQuery({})
-
-  if (isViewConfigEnabled) {
-    return parsePrefixedQueryParams(urlSearchParams, PRODUCT_TABLE_QUERY_PREFIX)
-  }
-
-  const { fields: _fields, ...query } = searchParams
-  return query
 }
