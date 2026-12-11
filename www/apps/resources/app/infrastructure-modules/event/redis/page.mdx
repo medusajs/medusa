@@ -240,6 +240,33 @@ EVENTS_REDIS_URL=<YOUR_REDIS_URL>
   </Table.Body>
 </Table>
 
+### Retry Failed Subscribers
+
+By default, the Redis Event Module processes each event once. If a subscriber throws an error, the module logs the error and a warning that retrying isn't configured, and it doesn't retry the subscriber.
+
+To retry failed subscribers, set the `attempts` property in the `jobOptions` option to the maximum number of attempts:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@medusajs/medusa/event-bus-redis",
+      options: { 
+        redisUrl: process.env.EVENTS_REDIS_URL,
+        jobOptions: {
+          attempts: 3,
+        },
+      },
+    },
+  ],
+})
+```
+
+When one or more subscribers of an event fail, the module retries the event until it reaches the number of attempts. Only the subscribers that failed run again in a retry. Subscribers that succeeded in a previous attempt don't run again.
+
+Learn more about how Medusa handles subscriber errors in the [Events and Subscribers](!docs!/learn/fundamentals/events-and-subscribers#error-handling-in-subscribers) chapter.
+
 ## Test the Module
 
 ### Test Locally

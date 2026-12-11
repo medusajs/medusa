@@ -189,6 +189,28 @@ So, in the example above, you retrieve posts either not having an author or havi
 
 ---
 
+## Filter by JSON Property
+
+Consider that the `Post` data model has a `metadata` [JSON property](!docs!/learn/fundamentals/data-models/json-properties).
+
+To filter posts by a key in the `metadata` property, pass an object whose keys are the JSON keys to match.
+
+For example:
+
+```ts
+const posts = await postModuleService.listPosts({
+  metadata: {
+    category: "news",
+  },
+})
+```
+
+In the example above, you retrieve posts whose `metadata` has a `category` key with the value `news`.
+
+You can also pass the same filter to `query.graph`, which passes it to the module's `listX` method. Learn more in the [Query](!docs!/learn/fundamentals/query#filter-by-json-property) chapter.
+
+---
+
 ## Apply Range Filters
 
 <Note>
