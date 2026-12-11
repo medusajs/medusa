@@ -245,5 +245,18 @@ export const updateProductsStep = createStep(
       await service.restoreProductOptions(optionIds)
       await service.addProductOptionToProduct(relinkLinks)
     }
+
+    // The update ranked the options it kept, and re-linked options are placed
+    // last: put the products' options back in their prior order.
+    const priorOptionOrders = prevProducts
+      .filter((product) => targetOptionIdsByProductId[product.id])
+      .map((product) => ({
+        id: product.id,
+        option_ids: (product.options ?? []).map((option) => option.id),
+      }))
+
+    if (priorOptionOrders.length) {
+      await service.upsertProducts(priorOptionOrders)
+    }
   }
 )

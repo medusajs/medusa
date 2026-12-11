@@ -245,8 +245,8 @@ moduleIntegrationTestRunner<IProductModuleService>({
           expect(eventBusSpy).toHaveBeenCalledTimes(1)
           const emittedEvents = eventBusSpy.mock.calls[0][0]
 
-          // Total count should include: 1 product update + 1 option linked + 2 option values linked + 1 option unlinked + 1 option value unlinked + 1 variant created + 1 variant updated + 2 images created + 1 image deleted + 1 orphaned exclusive option soft-deleted + 1 of its values soft-deleted = 13 events
-          expect(emittedEvents).toHaveLength(13)
+          // Total count should include: 1 product update + 1 option linked + 2 option values linked + 2 options ranked by `option_ids` + 1 option unlinked + 1 option value unlinked + 1 variant created + 1 variant updated + 2 images created + 1 image deleted + 1 orphaned exclusive option soft-deleted + 1 of its values soft-deleted = 15 events
+          expect(emittedEvents).toHaveLength(15)
 
           // Should emit product update event
           expect(emittedEvents).toEqual(
