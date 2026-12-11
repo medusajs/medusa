@@ -1,0 +1,354 @@
+import { Note, Table } from "docs-ui"
+
+export const metadata = {
+  title: `Storefront Image Transformation`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how to resize and convert your storefront's images on Cloud with image transformation.
+
+## What is Image Transformation?
+
+Image transformation lets your storefront serve resized and converted copies of its images, such as a 640-pixel wide WebP version of a product image. Your storefront serves the transformed images at the `/medusa-cdn/images/<options>/<source>` path of its domain, where:
+
+- `<options>` are the transformations to apply, such as `width=640,format=auto`.
+- `<source>` is the original image, either a path served by your storefront or the full URL of an allowed image.
+
+For example, the following URL serves a 640-pixel wide copy of the `images/hero.png` file that your storefront serves:
+
+```text
+/medusa-cdn/images/width=640/images/hero.png
+```
+
+Image transformation works with every [supported storefront framework](../page.mdx#supported-storefront-frameworks), since you use it through plain image URLs.
+
+<Note title="Next.js Image Component">
+
+The `/_next/image` route of the Next.js `Image` component works whether image transformation is on or off, and it follows the `images` configuration in your `next.config` file. Learn more in the [Next.js Image Optimization](../page.mdx#nextjs-image-optimization) section.
+
+</Note>
+
+---
+
+## Turn Image Transformation On or Off
+
+<RolesBadge roles={["developer"]} />
+
+You manage image transformation separately in each environment that has a storefront. Image transformation is on by default for new storefront environments. Storefront environments that existed before image transformation keep it off until you turn it on.
+
+To turn image transformation on or off:
+
+1. [Go to the environment's dashboard](../../environments/page.mdx#view-projects-environments-on-cloud).
+2. Click **Storefront** in the sidebar.
+3. In the **Image transformation** section, click the switch.
+
+A change applies from the next storefront deployment. When image transformation is off, your storefront handles requests to `/medusa-cdn/images/` like any other path.
+
+---
+
+## Transform an Image
+
+To transform an image, point your image's URL to the `/medusa-cdn/images/` path of your storefront, followed by the transformation options and the image's source.
+
+Separate the options with commas. For example:
+
+```html
+<img
+  src="/medusa-cdn/images/width=640,format=auto/images/hero.png"
+  alt="Hero"
+/>
+```
+
+To serve a different size for each screen width, list one URL per width in the `srcset` attribute:
+
+```html
+<img
+  src="/medusa-cdn/images/width=640/images/hero.png"
+  srcset="
+    /medusa-cdn/images/width=640/images/hero.png 640w,
+    /medusa-cdn/images/width=1080/images/hero.png 1080w,
+    /medusa-cdn/images/width=1920/images/hero.png 1920w
+  "
+  sizes="100vw"
+  alt="Hero"
+/>
+```
+
+### Transformation Options
+
+The following table lists the options you can pass in the URL. Your storefront ignores options that aren't in the table.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Option
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `width` or `w`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The width in pixels, from `1` to `10000`. Your storefront rounds it up to the closest [allowed width](#configure-allowed-widths-and-qualities).
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `height` or `h`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The height in pixels, from `1` to `10000`. Your storefront rounds it up to the closest allowed width, since allowed widths also apply to heights.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `quality` or `q`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The quality, from `1` to `100`. Your storefront uses the closest [allowed quality](#configure-allowed-widths-and-qualities). If you don't set it, your storefront uses the allowed quality closest to `75`.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `fit`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      How to fit the image into the width and height. One of `scale-down`, `contain`, `cover`, `crop`, or `pad`.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `format` or `f`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The output format. One of `auto`, `avif`, `webp`, `jpeg`, `jpg`, or `png`. Learn more in the [Output Format](#output-format) section.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+If an option has an invalid value, your storefront responds with a `400` error.
+
+### Output Format
+
+Your storefront picks the output format of a transformed image as follows:
+
+- With `format=avif`, `format=webp`, `format=jpeg`, `format=jpg`, or `format=png`, your storefront uses that format.
+- With `format=auto`, your storefront uses AVIF if the browser accepts it, based on the request's `Accept` header, and WebP otherwise if the browser accepts it. If the browser accepts neither, your storefront picks the format as if the URL had no format.
+- Without a format, your storefront keeps the source image's format if it's JPEG, PNG, or GIF. Otherwise, it uses JPEG.
+
+<Note title="Tip">
+
+Use `format=auto` to serve AVIF or WebP images to browsers that support them, and the source's format to other browsers. Without a format, your storefront doesn't convert images to AVIF or WebP, even for browsers that support them.
+
+</Note>
+
+---
+
+## Allowed Image Sources
+
+Your storefront transforms images at its own domain. If it transformed images from any source, anyone could use your storefront to resize images from any website. Your storefront would do the work of those transformations, you would pay the cost, and your domain would serve images that you don't control.
+
+So, your storefront only transforms images from the following sources:
+
+- **Your storefront's own images**: A source without a protocol, such as `images/hero.png`, refers to a path that your storefront serves. Don't start the source with a `/`.
+- **Your Medusa backend's files**: Files that the environment's Medusa backend stores on Cloud, such as product images uploaded in the Medusa Admin.
+- **Medusa's demo product images**: The images of the demo products in Medusa's starters.
+- **Additional allowed origins**: The `https` URLs that you add in the environment's image transformation settings.
+
+For a source on another domain, pass its full URL, including `https://`. For example:
+
+```text
+/medusa-cdn/images/width=640/https://cdn.example.com/hero.png
+```
+
+Your storefront passes the request's query string to the source. If the source isn't allowed, your storefront responds with a `403` error.
+
+Only add origins that host your own images, such as your content management system's image domain. If the domain hosts images of other accounts too, add a URL with your account's path, so your storefront can't transform other accounts' images. For example, add `https://cdn.sanity.io/images/<project-id>/` instead of `https://cdn.sanity.io/`.
+
+### Add Allowed Origins
+
+<RolesBadge roles={["developer"]} />
+
+To transform images from other domains, such as your own content delivery network:
+
+1. [Go to the environment's dashboard](../../environments/page.mdx#view-projects-environments-on-cloud).
+2. Click **Storefront** in the sidebar.
+3. In the **Image transformation** section, enter the URLs in the **Additional allowed origins** field, one per line.
+4. Click **Save**.
+
+The change applies from the storefront's next deployment.
+
+Each URL must use `https`, and can't have a query string, a hash, or credentials. You can add up to 20 URLs.
+
+A URL with a path only allows images under that path. For example, `https://cdn.example.com/images/` allows `https://cdn.example.com/images/hero.png`, but not `https://cdn.example.com/hero.png`. A URL without a path allows all images on that domain.
+
+---
+
+## Configure Allowed Widths and Qualities
+
+<RolesBadge roles={["developer"]} />
+
+Each environment limits the widths and qualities its storefront transforms images to, similar to the `images` configuration of Next.js. This limits the number of unique transformations per image, and therefore keeps costs predictable.
+
+To change the limits:
+
+1. [Go to the environment's dashboard](../../environments/page.mdx#view-projects-environments-on-cloud).
+2. Click **Storefront** in the sidebar.
+3. In the **Image transformation** section, set the following fields:
+   - **Allowed widths**: Up to 50 widths in pixels, separated by commas.
+   - **Allowed qualities**: Up to 20 qualities from 1 to 100, separated by commas.
+4. Click **Save**.
+
+The change applies from the storefront's next deployment.
+
+Your storefront rounds the width and height in a URL up to the smallest allowed width that's equal or larger. If the URL's value is larger than all allowed widths, your storefront uses the largest allowed width. It rounds the quality to the closest allowed quality.
+
+The default limits are the defaults of Next.js:
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Setting
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Default
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+        Allowed widths
+      </Table.Cell>
+      <Table.Cell>
+        32, 48, 64, 96, 128, 256, 384, 640, 750, 828, 1080, 1200, 1920, 2048, 3840
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        Allowed qualities
+      </Table.Cell>
+      <Table.Cell>
+        75
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+---
+
+## Transformed Image Caching
+
+Your storefront caches each transformed image for as long as the source image's `Cache-Control` header allows with its `max-age` directive. Requests that round to the same width, quality, and format share the cached image.
+
+Your storefront doesn't cache a transformed image if the source's `Cache-Control` header has no `max-age`, or has `no-store`, `no-cache`, or `private`. Instead, it transforms the image on every request.
+
+Each response has an `X-Medusa-Image-Cache` header that's `HIT` if your storefront served the image from its cache, and `MISS` otherwise.
+
+---
+
+## Image Transformation Errors
+
+Your storefront responds with the following errors when it can't transform an image:
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Status
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Cause
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+        400
+      </Table.Cell>
+      <Table.Cell>
+        The URL is missing the options or the source, has an invalid option, or has an invalid source.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        403
+      </Table.Cell>
+      <Table.Cell>
+
+      The source isn't [allowed](#allowed-image-sources).
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        405
+      </Table.Cell>
+      <Table.Cell>
+        The request method isn't `GET` or `HEAD`.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        413
+      </Table.Cell>
+      <Table.Cell>
+        The source image is larger than 20 MB.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        415
+      </Table.Cell>
+      <Table.Cell>
+        The source isn't an image.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        422
+      </Table.Cell>
+      <Table.Cell>
+        Your storefront couldn't transform the image.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        502
+      </Table.Cell>
+      <Table.Cell>
+        The source responded with an error or a redirect. Your storefront doesn't follow redirects, so use the image's final URL as the source.
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>

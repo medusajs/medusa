@@ -49,6 +49,7 @@ Cloud's storefront hosting includes the following features:
 6. **SSL Certificates**: Cloud automatically provisions and renews SSL certificates for your custom domains, ensuring secure connections for your customers.
 8. **Environment-specific configurations**: Each environment (production, staging, previews) has its own configuration, allowing you to test changes without affecting the live storefront.
 9. **Performance settings**: Serve your storefront's pages from a CDN, run your storefront close to your Medusa backend, and more. Learn more in the [Storefront Settings](./settings/page.mdx) guide.
+10. **Image transformation**: Resize and convert your storefront's images, such as product images, with plain image URLs. Learn more in the [Image Transformation](./image-transformation/page.mdx) guide.
 
 ---
 
@@ -135,9 +136,9 @@ To reduce the requests your middleware sends:
 
 ### Next.js Image Optimization
 
-Cloud currently does not support Next.js image optimization for storefronts. The image optimization feature that uses the Next.js Image component's automatic optimization capabilities will not function as expected when deployed on Cloud.
+Next.js storefronts on Cloud support Next.js image optimization. The `/_next/image` route of the Next.js `Image` component resizes images following the `images` configuration in your `next.config` file, such as `remotePatterns`.
 
-If your storefront relies on Next.js image optimization, you should configure an external image optimization service or disable the feature in your Next.js configuration.
+To resize images in storefronts built with other frameworks, use [image transformation](./image-transformation/page.mdx).
 
 ### Injected Environment Variables
 

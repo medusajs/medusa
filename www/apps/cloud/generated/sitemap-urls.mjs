@@ -109,6 +109,7 @@ export const sitemapUrls = [
   "/setup-locally/docker",
   "/setup-locally",
   "/status",
+  "/storefront/image-transformation",
   "/storefront",
   "/storefront/settings",
   "/usage/compute",
