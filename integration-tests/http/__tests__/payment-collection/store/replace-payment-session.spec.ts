@@ -295,5 +295,60 @@ medusaIntegrationTestRunner({
         ])
       })
     })
+
+    describe("POST /store/payment-collections/:id/payment-sessions (cart lock)", () => {
+      it("creates the session with the amount set while the cart was locked", async () => {
+        const cart = (
+          await api.post(
+            "/store/carts",
+            {
+              region_id: region.id,
+              sales_channel_id: salesChannel.id,
+              items: [{ variant_id: product.variants[0].id, quantity: 1 }],
+            },
+            storeHeaders
+          )
+        ).data.cart
+
+        const paymentCollection = (
+          await api.post(
+            "/store/payment-collections",
+            { cart_id: cart.id },
+            storeHeaders
+          )
+        ).data.payment_collection
+
+        expect(paymentCollection.amount).toEqual(150)
+
+        // Hold the cart's lock the way cart workflows do, and change the
+        // payment collection's amount under it, as a concurrent line item
+        // update refreshing the payment collection would.
+        const locking = getContainer().resolve(Modules.LOCKING)
+        await locking.acquire(cart.id, { expire: 10 })
+
+        const pendingSession = initPaymentSession(paymentCollection.id)
+        await new Promise((resolve) => setTimeout(resolve, 1000))
+
+        await getContainer()
+          .resolve(Modules.PAYMENT)
+          .updatePaymentCollections(paymentCollection.id, { amount: 300 })
+        await locking.release(cart.id)
+
+        const { payment_sessions } = await pendingSession
+
+        expect(payment_sessions).toEqual([
+          expect.objectContaining({ amount: 300 }),
+        ])
+
+        // The workflow released its lock, so the cart can be updated right away
+        const updated = await api.post(
+          `/store/carts/${cart.id}/line-items`,
+          { variant_id: product.variants[0].id, quantity: 1 },
+          storeHeaders
+        )
+
+        expect(updated.status).toEqual(200)
+      })
+    })
   },
 })
