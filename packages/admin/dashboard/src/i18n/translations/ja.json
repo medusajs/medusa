@@ -2406,6 +2406,10 @@
         "title": "最大数量",
         "description": "このプロモーションが適用される商品の最大数量。"
       },
+      "line_item_min_quantity": {
+        "title": "最小数量",
+        "description": "このプロモーションを適用するために、単一の明細項目が必要とする最小数量。"
+      },
       "type": {
         "standard": {
           "title": "標準",

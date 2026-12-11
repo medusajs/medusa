@@ -2337,6 +2337,10 @@
         "title": "Maksimalna količina",
         "description": "Maksimalna količina proizvoda na koju se ova promocija primjenjuje."
       },
+      "line_item_min_quantity": {
+        "title": "Minimalna količina",
+        "description": "Minimalna količina koju jedna stavka narudžbe mora imati da bi se ova promocija primijenila na nju."
+      },
       "type": {
         "standard": {
           "title": "Standardno",

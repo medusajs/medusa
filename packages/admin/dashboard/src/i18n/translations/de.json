@@ -2406,6 +2406,10 @@
         "title": "Maximale Menge",
         "description": "Maximale Anzahl an Artikeln, für die diese Aktion gilt."
       },
+      "line_item_min_quantity": {
+        "title": "Mindestmenge",
+        "description": "Mindestmenge, die ein einzelner Artikel haben muss, damit diese Aktion darauf angewendet wird."
+      },
       "type": {
         "standard": {
           "title": "Standard",

@@ -2390,6 +2390,10 @@
         "title": "Maximális Mennyiség",
         "description": "A tételek maximális mennyisége, amelyre ez a promóció vonatkozik."
       },
+      "line_item_min_quantity": {
+        "title": "Minimális Mennyiség",
+        "description": "Az a minimális mennyiség, amellyel egy tételnek rendelkeznie kell ahhoz, hogy ez a promóció vonatkozzon rá."
+      },
       "type": {
         "standard": {
           "title": "Standard",

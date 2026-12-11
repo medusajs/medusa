@@ -2400,6 +2400,10 @@
         "title": "Kuantitas Maksimum",
         "description": "Kuantitas maksimum item yang berlaku untuk promosi ini."
       },
+      "line_item_min_quantity": {
+        "title": "Kuantitas Minimum",
+        "description": "Kuantitas minimum yang harus dimiliki satu item baris agar promosi ini berlaku untuk item tersebut."
+      },
       "type": {
         "standard": {
           "title": "Standar",
