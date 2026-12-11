@@ -1210,6 +1210,32 @@ export const PaymentEvents = {
    * ```
    */
   REFUNDED: "payment.refunded",
+  /**
+   * Emitted when processing a payment provider's webhook fails. It's emitted
+   * once per failed processing attempt, so a webhook retried with the
+   * `webhook_retries` option may emit it more than once.
+   *
+   * @since 2.24.0
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   provider, // the ID of the payment provider, as passed in the webhook URL
+   *   payload: {
+   *     data, // the parsed webhook body
+   *     rawData, // the raw webhook body
+   *     headers, // the webhook request's headers
+   *   },
+   *   error: {
+   *     name, // the error's name
+   *     message, // the error's message
+   *     type, // the error's type, for Medusa errors
+   *     code, // the error's code, if any
+   *   },
+   * }
+   * ```
+   */
+  WEBHOOK_FAILED: "payment.webhook_failed",
 } as const
 
 /**

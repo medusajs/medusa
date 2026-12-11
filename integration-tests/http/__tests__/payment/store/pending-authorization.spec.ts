@@ -1,6 +1,11 @@
 import { processPaymentWorkflow } from "@medusajs/core-flows"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
-import { Modules, PaymentActions, ProductStatus } from "@medusajs/utils"
+import {
+  Modules,
+  PaymentActions,
+  PaymentEvents,
+  ProductStatus,
+} from "@medusajs/utils"
 import { setTimeout } from "timers/promises"
 import {
   createAdminUser,
@@ -424,6 +429,49 @@ medusaIntegrationTestRunner({
           .catch((error) => error.response)
 
         expect(response.status).toBe(400)
+      })
+
+      it("should emit payment.webhook_failed with the webhook and the error when processing fails", async () => {
+        const paymentModule = appContainer.resolve(Modules.PAYMENT)
+        const eventBus = appContainer.resolve(Modules.EVENT_BUS)
+
+        const failedSubscriber = jest.fn()
+        eventBus.subscribe(PaymentEvents.WEBHOOK_FAILED, failedSubscriber)
+
+        const spy = jest
+          .spyOn(paymentModule, "getWebhookActionAndData")
+          .mockRejectedValue(new Error("Invalid webhook signature"))
+
+        try {
+          const body = { action: PaymentActions.AUTHORIZED, session_id: "x" }
+          const webhookRes = await api.post(
+            `/hooks/payment/${webhookProviderPath}`,
+            body
+          )
+          expect(webhookRes.status).toBe(200)
+
+          // The webhook is processed after a delay (5s by default)
+          const deadline = Date.now() + 15000
+          while (!failedSubscriber.mock.calls.length && Date.now() < deadline) {
+            await setTimeout(500)
+          }
+
+          expect(failedSubscriber).toHaveBeenCalled()
+          expect(failedSubscriber.mock.calls[0][0].data).toEqual({
+            provider: webhookProviderPath,
+            payload: expect.objectContaining({
+              data: body,
+              headers: expect.any(Object),
+            }),
+            error: {
+              name: "Error",
+              message: "Invalid webhook signature",
+            },
+          })
+        } finally {
+          spy.mockRestore()
+          eventBus.unsubscribe(PaymentEvents.WEBHOOK_FAILED, failedSubscriber)
+        }
       })
 
       async function waitForPaymentStatus(
