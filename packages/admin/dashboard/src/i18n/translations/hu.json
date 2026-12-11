@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "{{title}} kibontása",
     "numberOfKeys_one": "{{count}} kulcs",
     "numberOfKeys_other": "{{count}} kulcs",
     "drawer": {
@@ -283,6 +284,7 @@
         "title": "Navigáció",
         "description": "A felület navigációs menüje"
       },
+      "toggleSidebar": "Oldalsáv ki-/bekapcsolása",
       "common": {
         "extensions": "Bővítmények"
       },
@@ -3653,6 +3655,7 @@
     "subtitle": "Tekintse meg a regisztrált keresési indexeket, és építse újra azokat a forrásadatokból.",
     "fieldsLabel": "Indexelt mezők",
     "providerLabel": "Szolgáltató",
+    "lastSyncedAtLabel": "Utoljára szinkronizálva",
     "reindex": "Újraindexelés",
     "reindexConfirmationTitle": "Újraindexeli a következőt: {{name}}?",
     "reindexConfirmation": "Ez újraépíti a(z) \"{{name}}\" indexet a forrásadatokból. Az index keresési eredményei hiányosak lehetnek az újraépítés befejezéséig.",
@@ -4016,7 +4019,8 @@
     },
     "noPermissions": {
       "title": "Még nincsenek jogosultságok",
-      "description": "Még nincs hozzárendelt jogosultsága. Forduljon a rendszergazdához, hogy hozzáférést kérjen a szükséges területekhez."
+      "description": "Még nincs hozzárendelt jogosultsága. Forduljon a rendszergazdához, hogy hozzáférést kérjen a szükséges területekhez.",
+      "noRoleDescription": "Még nem rendeltek hozzád szerepkört. Kérj meg egy rendszergazdát, hogy rendeljen hozzád szerepkört."
     },
     "requiredPermissions": {
       "title": "Szükséges jogosultságok",

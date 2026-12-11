@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "{{title}} uitvouwen",
     "numberOfKeys_one": "{{count}} sleutel",
     "numberOfKeys_other": "{{count}} sleutels",
     "drawer": {
@@ -283,6 +284,7 @@
         "title": "Navigatie",
         "description": "Navigatiemenu voor het dashboard."
       },
+      "toggleSidebar": "Zijbalk in-/uitschakelen",
       "common": {
         "extensions": "Extensies"
       },
@@ -3653,6 +3655,7 @@
     "subtitle": "Bekijk geregistreerde zoekindexen en herbouw ze vanuit brongegevens.",
     "fieldsLabel": "Geïndexeerde velden",
     "providerLabel": "Provider",
+    "lastSyncedAtLabel": "Laatst gesynchroniseerd",
     "reindex": "Herindexeren",
     "reindexConfirmationTitle": "{{name}} herindexeren?",
     "reindexConfirmation": "Dit herbouwt de index \"{{name}}\" vanuit zijn brongegevens. Zoekresultaten voor deze index kunnen onvolledig zijn totdat het herbouwen is voltooid.",
@@ -4016,7 +4019,8 @@
     },
     "noPermissions": {
       "title": "Nog geen machtigingen",
-      "description": "U heeft nog geen machtigingen toegewezen gekregen. Neem contact op met uw beheerder om toegang te vragen tot de gebieden die u nodig heeft."
+      "description": "U heeft nog geen machtigingen toegewezen gekregen. Neem contact op met uw beheerder om toegang te vragen tot de gebieden die u nodig heeft.",
+      "noRoleDescription": "U heeft nog geen rol toegewezen gekregen. Vraag uw beheerder om een rol aan u toe te wijzen."
     },
     "requiredPermissions": {
       "title": "Vereiste machtigingen",

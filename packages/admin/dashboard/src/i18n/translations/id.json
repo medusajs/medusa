@@ -71,6 +71,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Perluas {{title}}",
     "numberOfKeys_one": "{{count}} kunci",
     "numberOfKeys_other": "{{count}} kunci",
     "drawer": {
@@ -282,6 +283,7 @@
         "title": "Navigasi",
         "description": "Menu navigasi untuk dasbor."
       },
+      "toggleSidebar": "Alihkan bilah sisi",
       "common": {
         "extensions": "Ekstensi"
       },
@@ -3640,6 +3642,7 @@
     "subtitle": "Lihat indeks pencarian yang terdaftar dan bangun ulang dari data sumber.",
     "fieldsLabel": "Kolom yang diindeks",
     "providerLabel": "Penyedia",
+    "lastSyncedAtLabel": "Terakhir disinkronkan",
     "reindex": "Indeks ulang",
     "reindexConfirmationTitle": "Indeks ulang {{name}}?",
     "reindexConfirmation": "Ini membangun ulang indeks \"{{name}}\" dari data sumbernya. Hasil pencarian untuk indeks ini mungkin tidak lengkap sampai pembangunan ulang selesai.",
@@ -4003,7 +4006,8 @@
     },
     "noPermissions": {
       "title": "Belum ada izin",
-      "description": "Anda belum memiliki izin yang ditetapkan. Hubungi administrator Anda untuk meminta akses ke area yang Anda butuhkan."
+      "description": "Anda belum memiliki izin yang ditetapkan. Hubungi administrator Anda untuk meminta akses ke area yang Anda butuhkan.",
+      "noRoleDescription": "Anda belum memiliki peran yang ditetapkan. Minta administrator untuk menetapkan peran kepada Anda."
     },
     "requiredPermissions": {
       "title": "Izin yang diperlukan",

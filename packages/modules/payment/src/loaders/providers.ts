@@ -65,7 +65,8 @@ export default async ({
     payment_accounts,
   } = options?.cloud ?? {}
 
-  if (api_key && endpoint && webhook_secret && environment_handle) {
+  // Without a key, the provider sends a Medusa OIDC token
+  if (endpoint && (!api_key || (webhook_secret && environment_handle))) {
     // Each Medusa Payments account (eg. one per region) gets its own provider, so it can be
     // assigned to regions and receives the webhooks for that account.
     for (const payment_account of payment_accounts ?? []) {

@@ -71,6 +71,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "{{title}} 펼치기",
     "numberOfKeys_one": "{{count}}개 키",
     "numberOfKeys_other": "{{count}}개 키",
     "drawer": {
@@ -282,6 +283,7 @@
         "title": "탐색",
         "description": "대시보드의 탐색 메뉴입니다."
       },
+      "toggleSidebar": "사이드바 토글",
       "common": {
         "extensions": "확장 기능"
       },
@@ -3640,6 +3642,7 @@
     "subtitle": "등록된 검색 인덱스를 보고 소스 데이터에서 다시 빌드합니다.",
     "fieldsLabel": "인덱싱된 필드",
     "providerLabel": "공급자",
+    "lastSyncedAtLabel": "마지막 동기화 시간",
     "reindex": "다시 인덱싱",
     "reindexConfirmationTitle": "{{name}}을(를) 다시 인덱싱하시겠습니까?",
     "reindexConfirmation": "소스 데이터에서 \"{{name}}\" 인덱스를 다시 빌드합니다. 빌드가 완료될 때까지 이 인덱스의 검색 결과가 불완전할 수 있습니다.",
@@ -4003,7 +4006,8 @@
     },
     "noPermissions": {
       "title": "아직 권한이 없습니다",
-      "description": "아직 할당된 권한이 없습니다. 필요한 영역에 대한 접근 권한을 요청하려면 관리자에게 문의하세요."
+      "description": "아직 할당된 권한이 없습니다. 필요한 영역에 대한 접근 권한을 요청하려면 관리자에게 문의하세요.",
+      "noRoleDescription": "아직 할당된 역할이 없습니다. 관리자에게 역할을 할당해 달라고 요청하세요."
     },
     "requiredPermissions": {
       "title": "필요한 권한",

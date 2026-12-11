@@ -41,7 +41,7 @@ type JoinerConfigLookupResult = {
 
 export function toRemoteQuery<const TEntity extends string>(
   config: {
-    entity: TEntity
+    entity: RemoteQueryInput<TEntity>["entity"]
     fields: RemoteQueryInput<TEntity>["fields"]
     filters?: RemoteQueryFilters<TEntity>
     pagination?: Partial<RemoteQueryInput<TEntity>["pagination"]>

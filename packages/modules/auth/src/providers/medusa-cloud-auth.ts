@@ -8,6 +8,7 @@ import {
   AbstractAuthModuleProvider,
   MedusaError,
 } from "@medusajs/framework/utils"
+import { getMedusaOidcToken } from "@medusajs/oidc"
 import { MedusaCloudAuthProviderOptions } from "@types"
 import crypto from "crypto"
 import jwt, { type JwtHeader, type JwtPayload } from "jsonwebtoken"
@@ -20,6 +21,9 @@ const verifyJwt = promisify<
   jwt.VerifyOptions,
   JwtPayload | string | undefined
 >(jwt.verify)
+
+const JWT_BEARER_ASSERTION_TYPE =
+  "urn:ietf:params:oauth:client-assertion-type:jwt-bearer"
 
 type InjectedDependencies = {
   logger: Logger
@@ -151,6 +155,7 @@ export class MedusaCloudAuthService extends AbstractAuthModuleProvider {
     }
 
     const clientId = this.getClientId()
+    const clientSecret = this.config_.oauth_client_secret || this.config_.api_key
 
     try {
       const response = await fetch(this.config_.oauth_token_endpoint, {
@@ -160,8 +165,14 @@ export class MedusaCloudAuthService extends AbstractAuthModuleProvider {
         },
         body: new URLSearchParams({
           client_id: clientId,
-          client_secret:
-            this.config_.oauth_client_secret || this.config_.api_key,
+          // Without a secret, such as in an agent environment's sandbox, the
+          // Medusa OIDC token authenticates the environment (RFC 7523)
+          ...(clientSecret
+            ? { client_secret: clientSecret }
+            : {
+                client_assertion_type: JWT_BEARER_ASSERTION_TYPE,
+                client_assertion: await getMedusaOidcToken(),
+              }),
           code,
           redirect_uri: state.callback_url as string,
           grant_type: "authorization_code",

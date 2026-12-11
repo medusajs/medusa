@@ -1,5 +1,25 @@
 # @medusajs/dashboard
 
+## 2.23.2
+
+### Patch Changes
+
+- [#18081](https://github.com/medusajs/medusa/pull/18081) [`95fa0db`](https://github.com/medusajs/medusa/commit/95fa0dbd69a35d187af991cca157c360752074ff) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(dashboard): don't fetch configurable table data until its columns have loaded
+
+- [#18057](https://github.com/medusajs/medusa/pull/18057) [`897f89c`](https://github.com/medusajs/medusa/commit/897f89cf688cb3041a298c88df6ac8161ce86a27) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): give icon-only buttons accessible names and fix German pager
+
+- [#18071](https://github.com/medusajs/medusa/pull/18071) [`f76bece`](https://github.com/medusajs/medusa/commit/f76becedef4349f3e136a7c21a528e430f83818e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(dashboard): ignore invalid keys when parsing table query params
+
+- [#18080](https://github.com/medusajs/medusa/pull/18080) [`fb5354d`](https://github.com/medusajs/medusa/commit/fb5354d050313c514f86ad4909cda02fabf7781d) Thanks [@medusa-agents](https://github.com/apps/medusa-agents)! - feat(dashboard): ask users without a role assignment to request one from an administrator on the no-permissions page
+
+- [#18083](https://github.com/medusajs/medusa/pull/18083) [`0534d31`](https://github.com/medusajs/medusa/commit/0534d31b74b225a0c8267dd0355a8490d22eca57) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): wrap long unbroken words in the order customer section addresses
+
+- Updated dependencies [[`a55de46`](https://github.com/medusajs/medusa/commit/a55de464e0a7787ccac9de7bdea0563637f03bb8)]:
+  - @medusajs/ui@4.3.2
+  - @medusajs/js-sdk@2.23.2
+  - @medusajs/admin-shared@2.23.2
+  - @medusajs/icons@2.23.2
+
 ## 2.23.1
 
 ### Patch Changes

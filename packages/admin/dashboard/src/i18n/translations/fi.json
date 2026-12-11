@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Laajenna {{title}}",
     "numberOfKeys_one": "{{count}} avain",
     "numberOfKeys_other": "{{count}} avainta",
     "drawer": {
@@ -268,6 +269,7 @@
         "title": "Navigointi",
         "description": "Hallintapaneelin navigointivalikko."
       },
+      "toggleSidebar": "Vaihda sivupalkin tila",
       "common": {
         "extensions": "Laajennukset"
       },
@@ -3633,6 +3635,7 @@
     "subtitle": "Näytä rekisteröidyt hakuindeksit ja rakenna ne uudelleen lähdedatasta.",
     "fieldsLabel": "Indeksoidut kentät",
     "providerLabel": "Palveluntarjoaja",
+    "lastSyncedAtLabel": "Viimeksi synkronoitu",
     "reindex": "Uudelleenindeksoi",
     "reindexConfirmationTitle": "Uudelleenindeksoi {{name}}?",
     "reindexConfirmation": "Tämä rakentaa indeksin \"{{name}}\" uudelleen sen lähdedatasta. Tämän indeksin hakutulokset voivat olla puutteellisia, kunnes uudelleenrakennus valmistuu.",
@@ -3996,7 +3999,8 @@
     },
     "noPermissions": {
       "title": "Ei lupia vielä",
-      "description": "Sinulle ei ole vielä määritetty lupia. Ota yhteyttä järjestelmänvalvojaan pyytääksesi pääsyä tarvitsemiisi alueisiin."
+      "description": "Sinulle ei ole vielä määritetty lupia. Ota yhteyttä järjestelmänvalvojaan pyytääksesi pääsyä tarvitsemiisi alueisiin.",
+      "noRoleDescription": "Sinulle ei ole vielä määritetty roolia. Pyydä ylläpitäjää määrittämään rooli sinulle."
     },
     "requiredPermissions": {
       "title": "Vaaditut luvat",

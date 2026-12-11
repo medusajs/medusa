@@ -8,10 +8,13 @@ import path from "path"
 function recordDiskLookups(appRoot: string) {
   const resolutions: Record<string, string> = {}
   const reads = new Set<string>()
-  const outside = (file: unknown) =>
-    typeof file === "string" &&
-    path.isAbsolute(file) &&
-    !file.startsWith(appRoot + path.sep)
+  const outside = (file: unknown): string | undefined => {
+    if (typeof file !== "string" || !path.isAbsolute(file)) {
+      return undefined
+    }
+    const resolved = path.resolve(file)
+    return resolved.startsWith(appRoot + path.sep) ? undefined : resolved
+  }
 
   const Module = require("module")
   const resolveFilename = Module._resolveFilename
@@ -31,8 +34,9 @@ function recordDiskLookups(appRoot: string) {
   ] as const) {
     const original = target[name]
     target[name] = function (file: unknown, ...rest: unknown[]) {
-      if (outside(file)) {
-        reads.add(file as string)
+      const resolved = outside(file)
+      if (resolved) {
+        reads.add(resolved)
       }
       return original.call(this, file, ...rest)
     }

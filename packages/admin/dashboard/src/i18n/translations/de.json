@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "{{title}} erweitern",
     "numberOfKeys_one": "{{count}} Schlüssel",
     "numberOfKeys_other": "{{count}} Schlüssel",
     "drawer": {
@@ -283,6 +284,7 @@
         "title": "Navigation",
         "description": "Navigationsmenü für das Dashboard."
       },
+      "toggleSidebar": "Seitenleiste ein-/ausblenden",
       "common": {
         "extensions": "Erweiterungen"
       },
@@ -3655,6 +3657,7 @@
     "subtitle": "Registrierte Suchindizes anzeigen und aus Quelldaten neu aufbauen.",
     "fieldsLabel": "Indizierte Felder",
     "providerLabel": "Anbieter",
+    "lastSyncedAtLabel": "Zuletzt synchronisiert",
     "reindex": "Neu indizieren",
     "reindexConfirmationTitle": "{{name}} neu indizieren?",
     "reindexConfirmation": "Dies baut den Index \"{{name}}\" aus seinen Quelldaten neu auf. Suchergebnisse für diesen Index können unvollständig sein, bis der Neuaufbau abgeschlossen ist.",
@@ -4018,7 +4021,8 @@
     },
     "noPermissions": {
       "title": "Noch keine Berechtigungen",
-      "description": "Ihnen sind noch keine Berechtigungen zugewiesen. Wenden Sie sich an Ihren Administrator, um Zugang zu den benötigten Bereichen anzufordern."
+      "description": "Ihnen sind noch keine Berechtigungen zugewiesen. Wenden Sie sich an Ihren Administrator, um Zugang zu den benötigten Bereichen anzufordern.",
+      "noRoleDescription": "Ihnen wurde noch keine Rolle zugewiesen. Bitten Sie einen Administrator, Ihnen eine Rolle zuzuweisen."
     },
     "requiredPermissions": {
       "title": "Erforderliche Berechtigungen",

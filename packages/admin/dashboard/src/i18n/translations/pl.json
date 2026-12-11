@@ -76,6 +76,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Rozwiń {{title}}",
     "numberOfKeys_one": "{{count}} klucz",
     "numberOfKeys_few": "{{count}} klucze",
     "numberOfKeys_many": "{{count}} kluczy",
@@ -278,6 +279,7 @@
         "title": "Nawigacja",
         "description": "Menu nawigacyjne dla panelu."
       },
+      "toggleSidebar": "Przełącz pasek boczny",
       "common": {
         "extensions": "Rozszerzenia"
       },
@@ -3729,6 +3731,7 @@
     "subtitle": "Przeglądaj zarejestrowane indeksy wyszukiwania i przebudowuj je na podstawie danych źródłowych.",
     "fieldsLabel": "Indeksowane pola",
     "providerLabel": "Dostawca",
+    "lastSyncedAtLabel": "Ostatnio zsynchronizowano",
     "reindex": "Przebuduj indeks",
     "reindexConfirmationTitle": "Przebudować indeks {{name}}?",
     "reindexConfirmation": "Spowoduje to przebudowanie indeksu „{{name}}” na podstawie jego danych źródłowych. Do czasu zakończenia przebudowy wyniki wyszukiwania dla tego indeksu mogą być niepełne.",
@@ -4106,7 +4109,8 @@
     },
     "noPermissions": {
       "title": "Brak uprawnień",
-      "description": "Nie masz jeszcze przypisanych żadnych uprawnień. Skontaktuj się z administratorem, aby uzyskać dostęp do potrzebnych obszarów."
+      "description": "Nie masz jeszcze przypisanych żadnych uprawnień. Skontaktuj się z administratorem, aby uzyskać dostęp do potrzebnych obszarów.",
+      "noRoleDescription": "Nie masz jeszcze przypisanej roli. Poproś administratora o przypisanie roli."
     },
     "requiredPermissions": {
       "title": "Wymagane uprawnienia",

@@ -31,9 +31,11 @@ jest.mock("../../feature-flags/backend-hmr", () => ({
   default: { key: "backend_hmr" },
 }))
 
+const mockLogger = { info: jest.fn(), error: jest.fn() }
+
 jest.mock("../../loaders", () => ({
   initializeContainer: jest.fn(async () => ({
-    resolve: () => ({ info: jest.fn(), error: jest.fn() }),
+    resolve: () => mockLogger,
   })),
 }))
 
@@ -45,15 +47,18 @@ jest.mock("../utils/lint-project", () => ({
   runLintStep: jest.fn(),
 }))
 
+import { FeatureFlag } from "@medusajs/framework/utils"
 import develop from "../develop"
 
 const createChildProcess = (pid: number) => {
   const child = new EventEmitter() as EventEmitter & {
     pid: number
     kill: jest.Mock
+    send: jest.Mock
   }
   child.pid = pid
   child.kill = jest.fn()
+  child.send = jest.fn()
   return child
 }
 
@@ -122,5 +127,180 @@ describe("develop command", () => {
 
     expect(firstChild.kill).toHaveBeenCalledWith("SIGINT")
     expect(mockFork).toHaveBeenCalledTimes(2)
+  })
+
+  describe("with backend HMR", () => {
+    const startHmrServer = async () => {
+      Object.defineProperty(process, "platform", { value: "linux" })
+      jest.mocked(FeatureFlag.isFeatureEnabled).mockReturnValueOnce(true)
+
+      await develop({
+        types: false,
+        directory: "/project",
+        lint: false,
+        fix: false,
+      })
+
+      return mockFork.mock.results[0].value
+    }
+
+    it("should send reloads one at a time, and the changes made during one together after it", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "src/api/a/route.ts")
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(1)
+      expect(child.send).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          changes: [{ action: "change", file: "/project/src/api/a/route.ts" }],
+        })
+      )
+
+      mockWatcher.emit("change", "src/api/b/route.ts")
+      mockWatcher.emit("unlink", "src/api/c/route.ts")
+      mockWatcher.emit("change", "src/api/b/route.ts")
+      await flushPromises()
+      // Still waiting for the first reload
+      expect(child.send).toHaveBeenCalledTimes(1)
+
+      child.emit("message", { type: "hmr-result", success: true })
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(2)
+      expect(child.send).toHaveBeenLastCalledWith(
+        expect.objectContaining({
+          changes: [
+            { action: "change", file: "/project/src/api/b/route.ts" },
+            { action: "unlink", file: "/project/src/api/c/route.ts" },
+          ],
+        })
+      )
+
+      child.emit("message", { type: "hmr-result", success: true })
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(2)
+      expect(mockFork).toHaveBeenCalledTimes(1)
+    })
+
+    it("should restart the server when a change comes before it can reload", async () => {
+      const child = await startHmrServer()
+
+      mockWatcher.emit("change", "src/api/route.ts")
+      await flushPromises()
+
+      expect(child.send).not.toHaveBeenCalled()
+      expect(child.kill).toHaveBeenCalledWith("SIGINT")
+      expect(mockFork).toHaveBeenCalledTimes(2)
+    })
+
+    it("should restart the server when it exits during a reload", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "src/api/route.ts")
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(1)
+
+      child.emit("exit", 1)
+      await flushPromises()
+
+      expect(mockFork).toHaveBeenCalledTimes(2)
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        "[HMR] Restarting server: dev server exited during reload"
+      )
+    })
+
+    it("should log the failure reason when HMR reload fails and restarts", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "medusa-config.ts")
+      await flushPromises()
+
+      child.emit("message", {
+        type: "hmr-result",
+        success: false,
+        reason: "File medusa-config.ts is not managed by the dev server HMR.",
+      })
+      await flushPromises()
+
+      expect(mockFork).toHaveBeenCalledTimes(2)
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        "[HMR] Restarting server: File medusa-config.ts is not managed by the dev server HMR."
+      )
+    })
+
+    it("should summarize multi-file batches on a single log line", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "src/api/a/route.ts")
+      await flushPromises()
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        "[HMR] modified src/api/a/route.ts: reloading dev server"
+      )
+
+      // Queue 5 changes while the first reload is in flight
+      mockWatcher.emit("change", "src/api/1/route.ts")
+      mockWatcher.emit("change", "src/api/2/route.ts")
+      mockWatcher.emit("change", "src/api/3/route.ts")
+      mockWatcher.emit("change", "src/api/4/route.ts")
+      mockWatcher.emit("change", "src/api/5/route.ts")
+
+      child.emit("message", { type: "hmr-result", success: true })
+      await flushPromises()
+
+      expect(mockLogger.info).toHaveBeenCalledWith(
+        "[HMR] 5 files changed (src/api/1/route.ts, src/api/2/route.ts, src/api/3/route.ts, +2 more): reloading dev server"
+      )
+
+      child.emit("message", { type: "hmr-result", success: true })
+      await flushPromises()
+    })
+
+    it("should keep the server alive when reload fails with restart: false", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "src/api/broken/route.ts")
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(1)
+
+      child.emit("message", {
+        type: "hmr-result",
+        success: false,
+        restart: false,
+      })
+      await flushPromises()
+
+      expect(child.kill).not.toHaveBeenCalled()
+      expect(mockFork).toHaveBeenCalledTimes(1)
+
+      // Next save goes to the same running child
+      mockWatcher.emit("change", "src/api/broken/route.ts")
+      await flushPromises()
+      expect(child.send).toHaveBeenCalledTimes(2)
+
+      child.emit("message", { type: "hmr-result", success: true })
+      await flushPromises()
+    })
+
+    it("should restart the server when reload fails with restart: true", async () => {
+      const child = await startHmrServer()
+      child.emit("message", { type: "hmr-ready" })
+
+      mockWatcher.emit("change", "medusa-config.ts")
+      await flushPromises()
+
+      child.emit("message", {
+        type: "hmr-result",
+        success: false,
+        restart: true,
+      })
+      await flushPromises()
+
+      expect(child.kill).toHaveBeenCalledWith("SIGINT")
+      expect(mockFork).toHaveBeenCalledTimes(2)
+    })
   })
 })

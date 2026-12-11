@@ -1368,6 +1368,31 @@ module.exports = defineConfig({
 
 ---
 
+## Bundle Configurations (`bundle`)
+
+The `bundle` configuration holds options for [bundled builds](!resources!/medusa-cli/commands/build#bundled-build), which you create with the `medusa build --bundle` command. Builds without the `--bundle` option ignore it.
+
+### include
+
+The `bundle.include` configuration is an array of paths or glob patterns, relative to the root of your project, of files to ship with the bundle. It's available since [Medusa v2.23.2](https://github.com/medusajs/medusa/releases/tag/v2.23.2).
+
+Use it for files that your application reads from a path computed at runtime, such as a template that it picks by name. The build can't find such files on its own. The build copies each matched file to where the bundle looks for it, including files of installed packages, such as `node_modules/some-package/data/**`.
+
+Patterns can't be absolute paths or contain `..`.
+
+#### Example
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    include: ["src/templates/**/*.html"],
+  },
+  // ...
+})
+```
+
+---
+
 ## Module Configurations (`modules`)
 
 The `modules` configuration allows you to register and configure the [modules](../../fundamentals/modules/page.mdx) registered in the Medusa application. Medusa's commerce and Infrastructure Modules are configured by default. So, you only need to pass your custom modules, or override the default configurations of the existing modules.

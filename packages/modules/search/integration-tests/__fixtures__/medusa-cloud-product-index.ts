@@ -25,7 +25,12 @@ export const productIndex: SearchTypes.SearchIndexDefinition = {
     id: { type: "keyword", filterable: true },
     title: { type: "text", searchable: true },
     status: { type: "keyword", filterable: true, facetable: true },
-    price: { type: "float", filterable: true, sortable: true },
+    price: {
+      type: "float",
+      filterable: true,
+      sortable: true,
+      facetable: { types: ["stats"] },
+    },
     tags: { type: "keyword", array: true, filterable: true, facetable: true },
   },
   async *seed() {
