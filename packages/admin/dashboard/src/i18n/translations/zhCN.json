@@ -2400,6 +2400,10 @@
         "title": "最大数量",
         "description": "此促销适用的最大商品数量。"
       },
+      "line_item_min_quantity": {
+        "title": "最低数量",
+        "description": "此促销适用的单个行项目所需的最低数量。"
+      },
       "type": {
         "standard": {
           "title": "标准",

@@ -2840,6 +2840,10 @@
         "title": "Maksymalna ilość",
         "description": "Maksymalna ilość artykułów, której dotyczy ta promocja."
       },
+      "line_item_min_quantity": {
+        "title": "Minimalna ilość",
+        "description": "Minimalna ilość, jaką musi mieć pojedynczy element zamówienia, aby ta promocja do niego się stosowała."
+      },
       "type": {
         "standard": {
           "title": "Standard",

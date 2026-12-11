@@ -2400,6 +2400,10 @@
         "title": "Quantidade máxima",
         "description": "Quantidade máxima de itens a que esta promoção se aplica."
       },
+      "line_item_min_quantity": {
+        "title": "Quantidade mínima",
+        "description": "Quantidade mínima que um único item de linha deve ter para esta promoção se aplicar ao mesmo."
+      },
       "type": {
         "standard": {
           "title": "Padrão",
