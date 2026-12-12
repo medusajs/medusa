@@ -111,6 +111,25 @@ describe("bundle launcher", () => {
     expect(result.status).toBe(1)
     expect(result.stderr.toString()).toContain(message)
   })
+
+  it("prints only the error and stack without dumping the minified source line", () => {
+    const crashDir = realpathSync(
+      mkdtempSync(path.join(tmpdir(), "medusa-bundle-crash-"))
+    )
+    writeFileSync(path.join(crashDir, BUNDLE_FILE_NAME), LAUNCHER)
+    const marker = "MINIFIED_SOURCE_LINE_SHOULD_NOT_APPEAR"
+    writeFileSync(
+      path.join(crashDir, "medusa-bundle.main.js"),
+      `var x="${marker}";function boom(){throw new Error("startup failed");}boom();`
+    )
+    const result = spawnSync(process.execPath, [
+      path.join(crashDir, BUNDLE_FILE_NAME),
+    ])
+    expect(result.status).toBe(1)
+    const stderr = result.stderr.toString()
+    expect(stderr).toContain("Error: startup failed")
+    expect(stderr).not.toContain(marker)
+  })
 })
 
 /** Evaluates the object literal assigned to `name` in a source text */
