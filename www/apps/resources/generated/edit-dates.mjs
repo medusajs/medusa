@@ -341,7 +341,7 @@ export const generatedEditDates = {
   "app/commerce-modules/user/invite-user-subscriber/page.mdx": "2025-08-01T12:01:54.551Z",
   "app/how-to-tutorials/tutorials/invoice-generator/page.mdx": "2026-11-04T10:24:25.930Z",
   "app/how-to-tutorials/tutorials/product-builder/page.mdx": "2026-07-28T05:43:12.292Z",
-  "app/integrations/guides/payload/page.mdx": "2026-06-04T06:32:27.301Z",
+  "app/integrations/guides/payload/page.mdx": "2026-12-07T10:07:14.757Z",
   "app/commerce-modules/order/draft-orders/page.mdx": "2026-10-23T08:46:52.273Z",
   "app/troubleshooting/scheduled-job-not-running/page.mdx": "2025-12-04T14:15:34.338Z",
   "app/troubleshooting/pnpm/page.mdx": "2026-03-16T14:36:54.157Z",
