@@ -54,11 +54,11 @@ function create(
 
 function message(
   /**
-- The title of the toast.
+   * The title of the toast.
    */
   title: string,
   /**
-- The props of the toast.
+   * The props of the toast.
    */
   props: ToastProps = {
     position: DEFAULT_TOAST_POSITION,
@@ -69,11 +69,11 @@ function message(
 
 function custom(
   /**
-- Render function to display in the custom toast.
+   * Render function to display in the custom toast.
    */
   jsx: (id: string | number) => React.ReactElement,
   /**
-- The props of the toast.
+   * The props of the toast.
    */
   props: Omit<BaseToastProps, "icon"> = {}
 ) {
@@ -96,10 +96,10 @@ interface VariantToastProps extends Omit<ToastProps, "icon"> {}
 
 function info(
   /**
-- The title of the toast.
+   * The title of the toast.
    */ title: string,
   /**
-- The props of the toast.
+   * The props of the toast.
    */
   props: VariantToastProps = {
     position: DEFAULT_TOAST_POSITION,
@@ -110,10 +110,10 @@ function info(
 
 function error(
   /**
-- The title of the toast.
+   * The title of the toast.
    */ title: string,
   /**
-- The props of the toast.
+   * The props of the toast.
    */
   props: VariantToastProps = {
     position: DEFAULT_TOAST_POSITION,
@@ -124,10 +124,10 @@ function error(
 
 function success(
   /**
-- The title of the toast.
+   * The title of the toast.
    */ title: string,
   /**
-- The props of the toast.
+   * The props of the toast.
    */
   props: VariantToastProps = {
     position: DEFAULT_TOAST_POSITION,
@@ -138,10 +138,10 @@ function success(
 
 function warning(
   /**
-- The title of the toast.
+   * The title of the toast.
    */ title: string,
   /**
-- The props of the toast.
+   * The props of the toast.
    */
   props: VariantToastProps = {
     position: DEFAULT_TOAST_POSITION,
@@ -152,10 +152,10 @@ function warning(
 
 function loading(
   /**
-- The title of the toast.
+   * The title of the toast.
    */ title: string,
   /**
-- The props of the toast.
+   * The props of the toast.
    */
   props: VariantToastProps = {
     position: DEFAULT_TOAST_POSITION,
@@ -186,11 +186,11 @@ function createUniqueID() {
 
 async function promise<TData>(
   /**
-- The promise to be resolved.
+   * The promise to be resolved.
    */
   promise: Promise<TData> | (() => Promise<TData>),
   /**
-- The props of the toast.
+   * The props of the toast.
    */
   props: PromiseToastProps
 ) {
