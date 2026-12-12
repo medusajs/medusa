@@ -1,5 +1,5 @@
 ---
-"@medusajs/ui": minor
+"@medusajs/ui": patch
 ---
 
-Expose toast.custom in public api and forward custom render functions
+fix(ui): expose toast.custom in the public toast API
