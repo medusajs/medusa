@@ -1766,6 +1766,41 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
               expect(payment.refunds).toHaveLength(1)
             })
 
+            it.each([100, 25])(
+              "should update the collection's refunded amount when replaying a succeeded refund of %s whose collection update failed",
+              async (amount) => {
+                await capture()
+
+                const refundPaymentMock = spyOnProviderRefund()
+                jest
+                  .spyOn((service as any).paymentCollectionService_, "update")
+                  .mockRejectedValueOnce(new Error("collection update failed"))
+
+                const input = {
+                  amount,
+                  payment_id: "pay-id-2",
+                  idempotency_key: "rma_42_refund",
+                }
+
+                await expect(service.refundPayment(input)).rejects.toThrow(
+                  "collection update failed"
+                )
+
+                const payment = await service.refundPayment(input)
+
+                expect(refundPaymentMock).toHaveBeenCalledTimes(1)
+                expect(payment.refunds).toEqual([
+                  expect.objectContaining({ amount, status: "succeeded" }),
+                ])
+
+                const collection = await service.retrievePaymentCollection(
+                  "pay-col-id-2"
+                )
+
+                expect(collection.refunded_amount).toEqual(amount)
+              }
+            )
+
             it("should not let a resumed refund exceed the captured amount", async () => {
               await capture()
 
