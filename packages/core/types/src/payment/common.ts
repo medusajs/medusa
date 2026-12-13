@@ -479,7 +479,7 @@ export interface RefundDTO {
    * The refund's status at the payment provider. A refund is `pending` until
    * the provider answers, then `succeeded` or `failed`.
    */
-  status?: "pending" | "succeeded" | "failed"
+  status: "pending" | "succeeded" | "failed"
 
   /**
    * The id of the refund_reason that is associated with the refund
