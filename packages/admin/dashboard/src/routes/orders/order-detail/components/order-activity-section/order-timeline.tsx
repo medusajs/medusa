@@ -1003,7 +1003,7 @@ const ClaimBody = ({
     <div>
       {outboundItems > 0 && (
         <Text size="small" className="text-ui-fg-subtle">
-          {t("orders.activity.events.claim.itemsInbound", {
+          {t("orders.activity.events.claim.itemsOutbound", {
             count: outboundItems,
           })}
         </Text>
@@ -1011,7 +1011,7 @@ const ClaimBody = ({
 
       {inboundItems > 0 && (
         <Text size="small" className="text-ui-fg-subtle">
-          {t("orders.activity.events.claim.itemsOutbound", {
+          {t("orders.activity.events.claim.itemsInbound", {
             count: inboundItems,
           })}
         </Text>
@@ -1082,7 +1082,7 @@ const ExchangeBody = ({
     <div>
       {outboundItems > 0 && (
         <Text size="small" className="text-ui-fg-subtle">
-          {t("orders.activity.events.exchange.itemsInbound", {
+          {t("orders.activity.events.exchange.itemsOutbound", {
             count: outboundItems,
           })}
         </Text>
@@ -1090,7 +1090,7 @@ const ExchangeBody = ({
 
       {inboundItems > 0 && (
         <Text size="small" className="text-ui-fg-subtle">
-          {t("orders.activity.events.exchange.itemsOutbound", {
+          {t("orders.activity.events.exchange.itemsInbound", {
             count: inboundItems,
           })}
         </Text>
