@@ -6,7 +6,8 @@ jobs:
   test-cli-with-database:
     env:
       NODE_ENV: CI
-      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      # Fix Bug workflow PRs run model-written code, so they don't get the remote cache token.
+      TURBO_TOKEN: ${{ !(github.event.pull_request.user.type == 'Bot' && startsWith(github.head_ref, 'fix/')) && secrets.TURBO_TOKEN || '' }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
       REDIS_URL: redis://localhost:6379
       DATABASE_URL: "postgres://postgres:postgres@localhost/cli-test"
