@@ -177,7 +177,7 @@ Anyone with the key can take test payments with the environment's test account. 
 
 ### Receive Webhook Events Locally
 
-Stripe doesn't send payment events, such as payment updates and disputes, to your local Medusa application on its own. To receive the events of the test payments your local application takes, run the following command with the [Cloud CLI](../../cli/page.mdx) in the directory of your Medusa application's `.env` file:
+Stripe doesn't send payment events, such as payment updates and disputes, to your local Medusa application on its own. To receive the events of the test payments your local application takes, run the [`mcloud payments listen`](../../cli/commands/payments/page.mdx) command of the [Cloud CLI](../../cli/page.mdx) in the directory of your Medusa application's `.env` file:
 
 ```bash
 mcloud payments listen
