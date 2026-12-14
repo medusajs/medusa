@@ -217,6 +217,30 @@ describe("the build's import resolution", () => {
     expect([...plain.vendorRoots]).toEqual([])
   })
 
+  it("compiles in the CSS tooling an app uses at run time", async () => {
+    const root = createApp({
+      "app/index.js": `require("tailwindcss"); require("sanitizer"); require("@tailwindcss/vite");`,
+      "node_modules/tailwindcss/package.json": pkg("tailwindcss"),
+      "node_modules/tailwindcss/index.js": `require("postcss")`,
+      "node_modules/postcss/package.json": pkg("postcss"),
+      "node_modules/postcss/index.js": "",
+      "node_modules/sanitizer/package.json": pkg("sanitizer"),
+      "node_modules/sanitizer/index.js": `require("postcss")`,
+      "node_modules/@tailwindcss/vite/package.json": pkg("@tailwindcss/vite"),
+      "node_modules/@tailwindcss/vite/index.js": `require("vite")`,
+    })
+
+    const { inputs, externals } = await bundle(root)
+
+    expect(inputs.sort()).toEqual([
+      "app/index.js",
+      "node_modules/postcss/index.js",
+      "node_modules/sanitizer/index.js",
+      "node_modules/tailwindcss/index.js",
+    ])
+    expect(externals).toEqual(["@tailwindcss/vite"])
+  })
+
   it("asks esbuild to resolve the imports of an ES module package", async () => {
     const root = createApp({
       "app/index.js": `require("esm")`,
