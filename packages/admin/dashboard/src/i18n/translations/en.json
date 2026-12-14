@@ -2385,6 +2385,10 @@
         "title": "Maximum Quantity",
         "description": "Maximum quantity of items this promotion applies to."
       },
+      "line_item_min_quantity": {
+        "title": "Minimum Quantity",
+        "description": "Minimum quantity a single line item must have for this promotion to apply to it."
+      },
       "type": {
         "standard": {
           "title": "Standard",
@@ -3613,6 +3617,7 @@
     "subtitle": "View registered search indexes and rebuild them from source data.",
     "fieldsLabel": "Indexed fields",
     "providerLabel": "Provider",
+    "lastSyncedAtLabel": "Last synced",
     "reindex": "Reindex",
     "reindexConfirmationTitle": "Reindex {{name}}?",
     "reindexConfirmation": "This rebuilds the \"{{name}}\" index from its source data. Search results for this index may be incomplete until the rebuild finishes.",

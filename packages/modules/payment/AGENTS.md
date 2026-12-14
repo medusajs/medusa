@@ -33,7 +33,7 @@ module.exports = defineConfig({
 
 **Custom service methods** (`src/services/payment-module.ts`): `createPaymentSession`, `updatePaymentSession`, `deletePaymentSession`, `authorizePaymentSession`, `capturePayment`, `refundPayment`, `cancelPayment`, `updatePayment`, `completePaymentCollections`, `create/update/deleteAccountHolder`, `list[AndCount]PaymentMethods`, `createPaymentMethods`, `deletePaymentMethods`, `list[AndCount]PaymentProviders`, `getWebhookActionAndData`.
 
-**Events**: `PaymentEvents.CAPTURED` (`payment.captured`) and `PaymentEvents.REFUNDED` (`payment.refunded`) are emitted by core-flows; `POST /hooks/payment/:provider` (`packages/medusa/src/api/hooks/payment/[provider]/route.ts`) emits `payment.webhook_received` (5s delay, 3 attempts by default), handled through `getWebhookActionAndData` + `processPaymentWorkflow`.
+**Events**: `PaymentEvents.CAPTURED` (`payment.captured`) and `PaymentEvents.REFUNDED` (`payment.refunded`) are emitted by core-flows; `POST /hooks/payment/:provider` (`packages/medusa/src/api/hooks/payment/[provider]/route.ts`) emits `payment.webhook_received` (5s delay, 3 attempts by default), handled through `getWebhookActionAndData` + `processPaymentWorkflow`. When that handling throws, the subscriber emits `PaymentEvents.WEBHOOK_FAILED` (`payment.webhook_failed`, payload `{ provider, payload, error: { name, message, type, code } }`) once per failed attempt, then rethrows so the retry still happens.
 
 **Module links** (in `packages/modules/link-modules`): `cart_payment_collection`, `order_payment_collection` (deleting the order cascades to the collection), `region_payment_provider`, `customer_account_holder`. `order_claim_payment_collection` / `order_exchange_payment_collection` definitions exist but are not exported, so they are not loaded.
 
@@ -41,7 +41,7 @@ Docs: https://docs.medusajs.com/resources/commerce-modules/payment.md, https://d
 
 ## Architecture
 
-- `src/loaders/providers.ts`: registers the system provider (`id: "default"`), one Medusa Payments provider (`src/providers/payment-medusa`) per `cloud.payment_accounts` entry when all cloud options are set, then configured providers as `pp_<identifier>_<id>`; upserts all registered IDs into `payment_provider` with `is_enabled: true` and sets `is_enabled: false` on rows no longer registered (never deleted).
+- `src/loaders/providers.ts`: registers the system provider (`id: "default"`), one Medusa Payments provider (`src/providers/payment-medusa`) per `cloud.payment_accounts` entry when `cloud.endpoint` is set with either `api_key`, `webhook_secret` and `environment_handle`, or no `api_key` (it then sends a Medusa OIDC token from `@medusajs/oidc`, which names the environment, and can't take webhooks without `webhook_secret`), then configured providers as `pp_<identifier>_<id>`; upserts all registered IDs into `payment_provider` with `is_enabled: true` and sets `is_enabled: false` on rows no longer registered (never deleted).
 - `src/services/payment-provider.ts` resolves `pp_*` from the container and calls the `AbstractPaymentProvider` methods.
 
 ## Development

@@ -8347,7 +8347,7 @@ __metadata:
     dotenv: "npm:^16.3.1"
     eslint: "npm:8.56.0"
     fdir: "npm:^6.5.0"
-    glob: "npm:14.0.2"
+    glob: "npm:14.0.6"
     minimatch: "npm:^11.0.1"
     openapi-types: "npm:^12.1.3"
     pluralize: "npm:^8.0.0"
@@ -9973,14 +9973,14 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:14.0.2":
-  version: 14.0.2
-  resolution: "glob@npm:14.0.2"
+"glob@npm:14.0.6, glob@npm:^14.0.3":
+  version: 14.0.6
+  resolution: "glob@npm:14.0.6"
   dependencies:
-    minimatch: "npm:^11.0.0"
+    minimatch: "npm:^11.0.5"
     minipass: "npm:^7.1.3"
     path-scurry: "npm:^3.0.0"
-  checksum: 10c0/30e6d02930d281d1879048ac4631648491aa5e60d84fe4195b048f88545f341766a3e2ab05d0a9d59457bd8905720925d20a0491654feeb7fc68568177e8d8e4
+  checksum: 10c0/5b8621a6a363abc630de0a542f0f8d0a919a0a5e154626b5fdf1e97425e8709783b0b27cc1eb9d65a5ce097db84e904fe50f8f1dc8c0579c49583c0ac30f8ac7
   languageName: node
   linkType: hard
 
@@ -9997,17 +9997,6 @@ __metadata:
   bin:
     glob: dist/esm/bin.mjs
   checksum: 10c0/100705eddbde6323e7b35e1d1ac28bcb58322095bd8e63a7d0bef1a2cdafe0d0f7922a981b2b48369a4f8c1b077be5c171804534c3509dfe950dde15fbe6d828
-  languageName: node
-  linkType: hard
-
-"glob@npm:^14.0.3":
-  version: 14.0.6
-  resolution: "glob@npm:14.0.6"
-  dependencies:
-    minimatch: "npm:^11.0.5"
-    minipass: "npm:^7.1.3"
-    path-scurry: "npm:^3.0.0"
-  checksum: 10c0/5b8621a6a363abc630de0a542f0f8d0a919a0a5e154626b5fdf1e97425e8709783b0b27cc1eb9d65a5ce097db84e904fe50f8f1dc8c0579c49583c0ac30f8ac7
   languageName: node
   linkType: hard
 
@@ -11919,7 +11908,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.0, minimatch@npm:^11.0.1":
+"minimatch@npm:^11.0.1":
   version: 11.0.4
   resolution: "minimatch@npm:11.0.4"
   dependencies:
@@ -13557,7 +13546,7 @@ __metadata:
     "@types/node": "npm:^20.12.10"
     chalk: "npm:^5.3.0"
     commander: "npm:^11.1.0"
-    glob: "npm:14.0.2"
+    glob: "npm:14.0.6"
     react-docgen: "npm:^7.0.1"
     resolve: "npm:^1.22.8"
     ts-node: "npm:^10.9.1"
@@ -14051,7 +14040,7 @@ __metadata:
     "@types/node": "npm:^20.12.10"
     "@types/randomcolor": "npm:^0.5.8"
     chalk: "npm:^5.3.0"
-    glob: "npm:14.0.2"
+    glob: "npm:14.0.6"
     randomcolor: "npm:^0.6.2"
     ts-node: "npm:^10.9.1"
     typescript: "npm:^6.0.3"
@@ -15111,7 +15100,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "typedoc-config@workspace:packages/typedoc-config"
   dependencies:
-    glob: "npm:14.0.2"
+    glob: "npm:14.0.6"
     types: "npm:*"
   peerDependencies:
     typedoc: 0.28.x
@@ -15155,7 +15144,7 @@ __metadata:
     "@types/eslint": "npm:^9.6.1"
     "@types/node": "npm:^20.12.10"
     eslint: "npm:^9.13.0"
-    glob: "npm:14.0.2"
+    glob: "npm:14.0.6"
     minimatch: "npm:^11.0.1"
     types: "npm:*"
     typescript: "npm:^6.0.3"
@@ -15207,7 +15196,7 @@ __metadata:
     "@types/eslint": "npm:^8.56.6"
     "@types/node": "npm:^20.12.10"
     eslint: "npm:^8.53.0"
-    glob: "npm:14.0.2"
+    glob: "npm:14.0.6"
     types: "npm:*"
     typescript: "npm:^6.0.3"
     utils: "npm:*"

@@ -37,11 +37,11 @@
   "devDependencies": {
     "@medusajs/framework": "2.23.2",
     "@medusajs/test-utils": "2.23.2",
-    "awilix": "^13.0.5"
+    "awilix": "^14.0.2"
   },
   "peerDependencies": {
     "@medusajs/framework": "2.23.2",
-    "awilix": "^13.0.5"
+    "awilix": "^14.0.2"
   },
   "dependencies": {
     "fast-json-stable-stringify": "^2.1.0",

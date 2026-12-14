@@ -24,6 +24,7 @@ import {
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import { Logger, MedusaContainer } from "@medusajs/framework/types"
 import { parse } from "url"
+import { shutdownOtel } from "../instrumentation"
 import loaders, { initializeContainer } from "../loaders"
 import { hmrStatusTracker, reloadChangedFiles } from "./utils/dev-server"
 import { startLicenseRemoteCheck } from "./utils/license-check"
@@ -342,12 +343,24 @@ async function start(args: {
       )
 
       // Handle graceful shutdown
+      let isShuttingDown = false
       const gracefulShutDown = () => {
+        if (isShuttingDown) {
+          return
+        }
+        isShuttingDown = true
+
         logger.info("Gracefully shutting down server")
         server
           .shutdown()
           .then(async () => {
             await shutdown()
+            await shutdownOtel().catch((e) => {
+              logger.error(
+                "Error received when shutting down OpenTelemetry.",
+                e
+              )
+            })
             process.exit(0)
           })
           .catch((e) => {

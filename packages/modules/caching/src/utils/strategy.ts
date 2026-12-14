@@ -5,6 +5,7 @@ import type {
   ModuleJoinerConfig,
 } from "@medusajs/framework/types"
 import {
+  FeatureFlag,
   type GraphQLSchema,
   Modules,
   toCamelCase,
@@ -47,6 +48,10 @@ export class DefaultCacheStrategy implements ICachingStrategy {
       schema,
       joinerConfigs
     )
+
+    if (!FeatureFlag.isFeatureEnabled("caching")) {
+      return
+    }
 
     const eventBus = this.#container[Modules.EVENT_BUS]
 

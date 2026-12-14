@@ -32,7 +32,7 @@ const createService = () =>
   )
 
 describe("MedusaSearchService", () => {
-  it("requires Cloud credentials from provider options", () => {
+  it("requires an endpoint, and a handle with a key", () => {
     expect(() => new MedusaSearchService({}, {} as any)).toThrow(
       /explicit "endpoint"/
     )
@@ -41,7 +41,7 @@ describe("MedusaSearchService", () => {
         new MedusaSearchService({}, {
           endpoint: "https://search.medusa.example",
         } as any)
-    ).toThrow(/explicit "api_key"/)
+    ).not.toThrow()
     expect(
       () =>
         new MedusaSearchService({}, {
@@ -418,7 +418,7 @@ describe("MedusaSearchService", () => {
     )
   })
 
-  it("maps stats facets from min/max rank queries and packs Count and Sum with the total count", async () => {
+  it("packs stats facet aggregates with the total count into one sub-query", async () => {
     const service = createService()
     const priced: SearchTypes.ResolvedSearchIndexDefinition = {
       ...definition,
@@ -434,9 +434,7 @@ describe("MedusaSearchService", () => {
     const multiQuery = jest.fn().mockResolvedValue({
       results: [
         { rows: [{ id: "prod_1", title: "Red shoe", price: 20 }] },
-        { aggregations: { count: 2, sum: 50 } },
-        { rows: [{ id: "prod_1", price: 10 }] },
-        { rows: [{ id: "prod_2", price: 40 }] },
+        { aggregations: { count: 2, min: 10, max: 40, sum: 50, avg: 25 } },
       ],
       billing: {},
       performance: { server_total_ms: 5 },
@@ -455,26 +453,26 @@ describe("MedusaSearchService", () => {
       })
     ).resolves.toMatchObject({
       facets: {
-        price: { type: "stats", min: 10, max: 40, count: 2, sum: 50 },
+        price: {
+          type: "stats",
+          min: 10,
+          max: 40,
+          count: 2,
+          sum: 50,
+          avg: 25,
+        },
       },
       metadata: { count: 2, processing_time_ms: 5 },
     })
 
     const queries = multiQuery.mock.calls[0][0].queries
-    expect(queries).toHaveLength(4)
+    expect(queries).toHaveLength(2)
     expect(queries[1].aggregate_by).toEqual({
       count: ["Count"],
+      min: ["Min", "price"],
+      max: ["Max", "price"],
       sum: ["Sum", "price"],
-    })
-    expect(queries[2]).toMatchObject({
-      rank_by: ["price", "asc"],
-      limit: 1,
-      include_attributes: ["price"],
-    })
-    expect(queries[2].filters).toEqual(["price", "NotEq", null])
-    expect(queries[3]).toMatchObject({
-      rank_by: ["price", "desc"],
-      limit: 1,
+      avg: ["Avg", "price"],
     })
   })
 
