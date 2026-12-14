@@ -162,6 +162,57 @@ module.exports = defineConfig({
 })
 ```
 
+### token_endpoint_auth_method
+
+<Note title="Version">
+
+This option is available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+</Note>
+
+How Medusa authenticates the client at the identity provider's token endpoint when you set the `client_secret` option. Its possible values are:
+
+- `client_secret_post`: Medusa sends the client ID and secret in the request body. This is the default value.
+- `client_secret_basic`: Medusa sends the client ID and secret in an `Authorization: Basic` header. Use it for identity providers that only accept the credentials in this header.
+
+If you set this option, you must also set the `client_secret` option. Otherwise, Medusa throws an error on startup.
+
+For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@medusajs/medusa/auth",
+      // ...
+      options: {
+        providers: [
+          // ...
+          {
+            resolve: "@medusajs/medusa/auth-oidc",
+            id: "okta",
+            options: {
+              // ...
+              client_secret: process.env.OIDC_CLIENT_SECRET,
+              token_endpoint_auth_method: "client_secret_basic",
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+<Note title="Special characters in the credentials" type="warning">
+
+With `client_secret_basic`, Medusa sends the client ID and secret as-is, unless the secret contains `%`, `+`, or non-ASCII characters, or the client ID contains `%`, `+`, `:`, or non-ASCII characters. In that case, Medusa form-urlencodes the credentials as the OAuth 2.0 specification requires and logs a warning on startup.
+
+Identity providers that don't decode the credentials, such as Google and Okta, reject the encoded credentials with an `invalid_client` error. If that happens, use `client_secret_post` or regenerate the client secret.
+
+</Note>
+
 ### scopes
 
 The OAuth 2.0 and OIDC scopes to request, as an array of strings.

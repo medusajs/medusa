@@ -65,6 +65,56 @@ You can also create your own [subscriber](!docs!/learn/fundamentals/events-and-s
 
 ![A diagram showcasing the steps of how the getWebhookActionAndData method words](https://res.cloudinary.com/dza7lstvk/image/upload/v1711567415/Medusa%20Resources/payment-webhook_seaocg.jpg)
 
+### Handle Failed Webhook Processing
+
+<Note title="Version">
+
+The `payment.webhook_failed` event is available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+</Note>
+
+If processing the webhook event fails, the built-in subscriber emits the `payment.webhook_failed` event, then throws the error so that the Event Module can retry the event based on the `webhook_retries` option. Medusa emits the event once per failed attempt, so a retried webhook may emit it more than once.
+
+The event's data has the following properties:
+
+- `provider`: The provider segment from the webhook route, such as `stripe_stripe`.
+- `payload`: The same `payload` object of the `payment.webhook_received` event, with the parsed body in `data`, the raw body in `rawData`, and the request headers in `headers`.
+- `error`: An object with details about the error, including its `name`, `message`, `type` for Medusa errors, and `code` if available.
+
+You can create a [subscriber](!docs!/learn/fundamentals/events-and-subscribers) that listens to this event to monitor webhook failures, such as alerting your team or logging the failure in a monitoring service. For example:
+
+```ts title="src/subscribers/payment-webhook-failed.ts"
+import type {
+  SubscriberArgs,
+  SubscriberConfig,
+} from "@medusajs/framework"
+
+type WebhookFailedData = {
+  provider: string
+  error: {
+    name?: string
+    message?: string
+    type?: string
+    code?: string
+  }
+}
+
+export default async function paymentWebhookFailedHandler({
+  event: { data },
+  container,
+}: SubscriberArgs<WebhookFailedData>) {
+  const logger = container.resolve("logger")
+
+  logger.warn(
+    `Webhook from ${data.provider} failed: ${data.error.message}`
+  )
+}
+
+export const config: SubscriberConfig = {
+  event: "payment.webhook_failed",
+}
+```
+
 ### How Medusa Processes Authorized and Captured Actions
 
 The `processPaymentWorkflow` performs the following actions based on the returned action:
