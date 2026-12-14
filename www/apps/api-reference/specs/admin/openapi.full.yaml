@@ -34236,28 +34236,28 @@ paths:
             type: string
         - name: is_return
           in: query
-          description: The order's is return.
+          description: Whether to retrieve shipping options for a return.
           required: false
           schema:
             type: boolean
             title: is_return
-            description: The order's is return.
+            description: Whether to retrieve shipping options for a return.
         - name: stock_location_id
           in: query
-          description: The order's stock location id.
+          description: The ID of the stock location to retrieve shipping options for.
           required: false
           schema:
             type: string
             title: stock_location_id
-            description: The order's stock location id.
+            description: The ID of the stock location to retrieve shipping options for.
         - name: shipping_profile_id
           in: query
-          description: The order's shipping profile id.
+          description: The ID of the shipping profile to retrieve shipping options for.
           required: false
           schema:
             type: string
             title: shipping_profile_id
-            description: The order's shipping profile id.
+            description: The ID of the shipping profile to retrieve shipping options for.
       security:
         - api_token: []
         - cookie_auth: []
@@ -75633,7 +75633,7 @@ components:
         line_item_min_quantity:
           type: number
           title: line_item_min_quantity
-          description: The application method's line item min quantity.
+          description: The minimum quantity required for a line item to be eligible for the promotion.
     AdminAssignUserRoles:
       type: object
       description: The RBAC roles to assign to a user.
@@ -88038,7 +88038,7 @@ components:
         last_synced_at:
           type: string
           title: last_synced_at
-          description: The search index's last synced at.
+          description: The timestamp of the last successful synchronization of the search index.
           format: date-time
     AdminSearchIndexDeleteResponse:
       type: object

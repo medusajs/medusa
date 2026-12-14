@@ -86,4 +86,6 @@ properties:
   line_item_min_quantity:
     type: number
     title: line_item_min_quantity
-    description: The application method's line item min quantity.
+    description: >-
+      The minimum quantity required for a line item to be eligible for the
+      promotion.

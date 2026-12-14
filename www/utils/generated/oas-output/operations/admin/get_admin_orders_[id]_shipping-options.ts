@@ -14,28 +14,28 @@
  *       type: string
  *   - name: is_return
  *     in: query
- *     description: The order's is return.
+ *     description: Whether to retrieve shipping options for a return.
  *     required: false
  *     schema:
  *       type: boolean
  *       title: is_return
- *       description: The order's is return.
+ *       description: Whether to retrieve shipping options for a return.
  *   - name: stock_location_id
  *     in: query
- *     description: The order's stock location id.
+ *     description: The ID of the stock location to retrieve shipping options for.
  *     required: false
  *     schema:
  *       type: string
  *       title: stock_location_id
- *       description: The order's stock location id.
+ *       description: The ID of the stock location to retrieve shipping options for.
  *   - name: shipping_profile_id
  *     in: query
- *     description: The order's shipping profile id.
+ *     description: The ID of the shipping profile to retrieve shipping options for.
  *     required: false
  *     schema:
  *       type: string
  *       title: shipping_profile_id
- *       description: The order's shipping profile id.
+ *       description: The ID of the shipping profile to retrieve shipping options for.
  * security:
  *   - api_token: []
  *   - cookie_auth: []

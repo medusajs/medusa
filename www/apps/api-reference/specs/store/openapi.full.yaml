@@ -19906,7 +19906,7 @@ components:
         line_item_min_quantity:
           type: number
           title: line_item_min_quantity
-          description: The application method's line item min quantity.
+          description: The minimum quantity required for a line item to be eligible for the promotion.
     AdminAssignUserRoles:
       type: object
       description: The RBAC roles to assign to a user.
@@ -32311,7 +32311,7 @@ components:
         last_synced_at:
           type: string
           title: last_synced_at
-          description: The search index's last synced at.
+          description: The timestamp of the last successful synchronization of the search index.
           format: date-time
     AdminSearchIndexDeleteResponse:
       type: object

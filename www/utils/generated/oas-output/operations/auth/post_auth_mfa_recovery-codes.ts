@@ -23,11 +23,11 @@
  *           method:
  *             type: string
  *             title: method
- *             description: The mfa's method.
+ *             description: The MFA method to use for generating recovery codes.
  *           code:
  *             type: string
  *             title: code
- *             description: The mfa's code.
+ *             description: The MFA code to use for generating recovery codes.
  *         required:
  *           - method
  *           - code

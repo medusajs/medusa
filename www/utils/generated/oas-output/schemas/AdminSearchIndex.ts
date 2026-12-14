@@ -46,7 +46,7 @@
  *   last_synced_at:
  *     type: string
  *     title: last_synced_at
- *     description: The search index's last synced at.
+ *     description: The timestamp of the last successful synchronization of the search index.
  *     format: date-time
  * 
 */
