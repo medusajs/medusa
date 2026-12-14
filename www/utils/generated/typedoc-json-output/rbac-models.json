@@ -1,6 +1,6 @@
 {
 	"schemaVersion": "2.0",
-	"id": 21400,
+	"id": 21410,
 	"name": "rbac-models",
 	"variant": "project",
 	"kind": 1,
@@ -19,7 +19,7 @@
 	},
 	"children": [
 		{
-			"id": 21401,
+			"id": 21411,
 			"name": "RbacPolicy",
 			"variant": "declaration",
 			"kind": 32,
@@ -31,7 +31,7 @@
 					"fileName": "rbac-policy.ts",
 					"line": 3,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-policy.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-policy.ts#L3"
 				}
 			],
 			"type": {
@@ -53,14 +53,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 21402,
+									"id": 21412,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 21403,
+											"id": 21413,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -78,7 +78,7 @@
 													"fileName": "rbac-policy.ts",
 													"line": 5,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-policy.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-policy.ts#L5"
 												}
 											],
 											"type": {
@@ -106,7 +106,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21404,
+											"id": 21414,
 											"name": "key",
 											"variant": "declaration",
 											"kind": 1024,
@@ -124,7 +124,7 @@
 													"fileName": "rbac-policy.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-policy.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-policy.ts#L6"
 												}
 											],
 											"type": {
@@ -140,7 +140,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21405,
+											"id": 21415,
 											"name": "resource",
 											"variant": "declaration",
 											"kind": 1024,
@@ -158,7 +158,7 @@
 													"fileName": "rbac-policy.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-policy.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-policy.ts#L7"
 												}
 											],
 											"type": {
@@ -174,7 +174,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21406,
+											"id": 21416,
 											"name": "operation",
 											"variant": "declaration",
 											"kind": 1024,
@@ -192,7 +192,7 @@
 													"fileName": "rbac-policy.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-policy.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-policy.ts#L8"
 												}
 											],
 											"type": {
@@ -208,7 +208,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21407,
+											"id": 21417,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -228,7 +228,7 @@
 													"fileName": "rbac-policy.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-policy.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-policy.ts#L9"
 												}
 											],
 											"type": {
@@ -244,7 +244,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21408,
+											"id": 21418,
 											"name": "description",
 											"variant": "declaration",
 											"kind": 1024,
@@ -264,7 +264,7 @@
 													"fileName": "rbac-policy.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-policy.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-policy.ts#L10"
 												}
 											],
 											"type": {
@@ -280,7 +280,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21409,
+											"id": 21419,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -300,7 +300,7 @@
 													"fileName": "rbac-policy.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-policy.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-policy.ts#L11"
 												}
 											],
 											"type": {
@@ -354,13 +354,13 @@
 										{
 											"title": "Properties",
 											"children": [
-												21403,
-												21404,
-												21405,
-												21406,
-												21407,
-												21408,
-												21409
+												21413,
+												21414,
+												21415,
+												21416,
+												21417,
+												21418,
+												21419
 											]
 										}
 									]
@@ -381,7 +381,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 21441,
+			"id": 21451,
 			"name": "RbacRoleAssignment",
 			"variant": "declaration",
 			"kind": 32,
@@ -393,7 +393,7 @@
 					"fileName": "rbac-role-assignment.ts",
 					"line": 4,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-assignment.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-assignment.ts#L4"
 				}
 			],
 			"type": {
@@ -415,14 +415,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 21442,
+									"id": 21452,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 21443,
+											"id": 21453,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -440,7 +440,7 @@
 													"fileName": "rbac-role-assignment.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-assignment.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-assignment.ts#L6"
 												}
 											],
 											"type": {
@@ -468,7 +468,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21444,
+											"id": 21454,
 											"name": "role",
 											"variant": "declaration",
 											"kind": 1024,
@@ -489,7 +489,7 @@
 													"fileName": "rbac-role-assignment.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-assignment.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-assignment.ts#L7"
 												}
 											],
 											"type": {
@@ -502,7 +502,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 21410,
+														"target": 21420,
 														"name": "RbacRole"
 													}
 												],
@@ -512,7 +512,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21458,
+											"id": 21468,
 											"name": "reference",
 											"variant": "declaration",
 											"kind": 1024,
@@ -530,7 +530,7 @@
 													"fileName": "rbac-role-assignment.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-assignment.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-assignment.ts#L8"
 												}
 											],
 											"type": {
@@ -546,7 +546,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21459,
+											"id": 21469,
 											"name": "reference_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -564,7 +564,7 @@
 													"fileName": "rbac-role-assignment.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-assignment.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-assignment.ts#L9"
 												}
 											],
 											"type": {
@@ -580,7 +580,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21460,
+											"id": 21470,
 											"name": "scope",
 											"variant": "declaration",
 											"kind": 1024,
@@ -600,7 +600,7 @@
 													"fileName": "rbac-role-assignment.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-assignment.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-assignment.ts#L10"
 												}
 											],
 											"type": {
@@ -616,7 +616,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21461,
+											"id": 21471,
 											"name": "scope_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -636,7 +636,7 @@
 													"fileName": "rbac-role-assignment.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-assignment.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-assignment.ts#L11"
 												}
 											],
 											"type": {
@@ -652,7 +652,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21462,
+											"id": 21472,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -672,7 +672,7 @@
 													"fileName": "rbac-role-assignment.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-assignment.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-assignment.ts#L12"
 												}
 											],
 											"type": {
@@ -726,13 +726,13 @@
 										{
 											"title": "Properties",
 											"children": [
-												21443,
-												21444,
-												21458,
-												21459,
-												21460,
-												21461,
-												21462
+												21453,
+												21454,
+												21468,
+												21469,
+												21470,
+												21471,
+												21472
 											]
 										}
 									]
@@ -753,7 +753,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 21463,
+			"id": 21473,
 			"name": "RbacRolePolicy",
 			"variant": "declaration",
 			"kind": 32,
@@ -765,7 +765,7 @@
 					"fileName": "rbac-role-policy.ts",
 					"line": 5,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-policy.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-policy.ts#L5"
 				}
 			],
 			"type": {
@@ -787,14 +787,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 21464,
+									"id": 21474,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 21465,
+											"id": 21475,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -812,7 +812,7 @@
 													"fileName": "rbac-role-policy.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-policy.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-policy.ts#L7"
 												}
 											],
 											"type": {
@@ -840,7 +840,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21466,
+											"id": 21476,
 											"name": "role",
 											"variant": "declaration",
 											"kind": 1024,
@@ -861,7 +861,7 @@
 													"fileName": "rbac-role-policy.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-policy.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-policy.ts#L8"
 												}
 											],
 											"type": {
@@ -874,7 +874,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 21410,
+														"target": 21420,
 														"name": "RbacRole"
 													}
 												],
@@ -884,7 +884,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21480,
+											"id": 21490,
 											"name": "policy",
 											"variant": "declaration",
 											"kind": 1024,
@@ -905,7 +905,7 @@
 													"fileName": "rbac-role-policy.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-policy.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-policy.ts#L9"
 												}
 											],
 											"type": {
@@ -918,7 +918,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 21401,
+														"target": 21411,
 														"name": "RbacPolicy"
 													}
 												],
@@ -928,7 +928,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21491,
+											"id": 21501,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -948,7 +948,7 @@
 													"fileName": "rbac-role-policy.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role-policy.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role-policy.ts#L10"
 												}
 											],
 											"type": {
@@ -1002,10 +1002,10 @@
 										{
 											"title": "Properties",
 											"children": [
-												21465,
-												21466,
-												21480,
-												21491
+												21475,
+												21476,
+												21490,
+												21501
 											]
 										}
 									]
@@ -1026,7 +1026,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 21410,
+			"id": 21420,
 			"name": "RbacRole",
 			"variant": "declaration",
 			"kind": 32,
@@ -1038,7 +1038,7 @@
 					"fileName": "rbac-role.ts",
 					"line": 5,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role.ts#L5"
 				}
 			],
 			"type": {
@@ -1060,14 +1060,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 21411,
+									"id": 21421,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 21412,
+											"id": 21422,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1085,7 +1085,7 @@
 													"fileName": "rbac-role.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role.ts#L7"
 												}
 											],
 											"type": {
@@ -1113,7 +1113,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21413,
+											"id": 21423,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1131,7 +1131,7 @@
 													"fileName": "rbac-role.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role.ts#L8"
 												}
 											],
 											"type": {
@@ -1147,7 +1147,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21414,
+											"id": 21424,
 											"name": "description",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1167,7 +1167,7 @@
 													"fileName": "rbac-role.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role.ts#L9"
 												}
 											],
 											"type": {
@@ -1183,7 +1183,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21415,
+											"id": 21425,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1203,7 +1203,7 @@
 													"fileName": "rbac-role.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role.ts#L10"
 												}
 											],
 											"type": {
@@ -1253,7 +1253,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21416,
+											"id": 21426,
 											"name": "policies",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1274,7 +1274,7 @@
 													"fileName": "rbac-role.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role.ts#L11"
 												}
 											],
 											"type": {
@@ -1287,7 +1287,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 21463,
+														"target": 21473,
 														"name": "RbacRolePolicy"
 													}
 												],
@@ -1297,7 +1297,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 21428,
+											"id": 21438,
 											"name": "assignments",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1318,7 +1318,7 @@
 													"fileName": "rbac-role.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/rbac/src/models/rbac-role.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/rbac/src/models/rbac-role.ts#L14"
 												}
 											],
 											"type": {
@@ -1331,7 +1331,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 21441,
+														"target": 21451,
 														"name": "RbacRoleAssignment"
 													}
 												],
@@ -1345,12 +1345,12 @@
 										{
 											"title": "Properties",
 											"children": [
-												21412,
-												21413,
-												21414,
-												21415,
-												21416,
-												21428
+												21422,
+												21423,
+												21424,
+												21425,
+												21426,
+												21438
 											]
 										}
 									]
@@ -1375,239 +1375,189 @@
 		{
 			"title": "Variables",
 			"children": [
-				21401,
-				21441,
-				21463,
-				21410
+				21411,
+				21451,
+				21473,
+				21420
 			]
 		}
 	],
 	"packageName": "@medusajs/rbac",
 	"symbolIdMap": {
-		"21400": {
+		"21410": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"21401": {
+		"21411": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "RbacPolicy"
 		},
-		"21402": {
+		"21412": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object"
 		},
-		"21403": {
+		"21413": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.id"
 		},
-		"21404": {
+		"21414": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.key"
 		},
-		"21405": {
+		"21415": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.resource"
 		},
-		"21406": {
+		"21416": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.operation"
 		},
-		"21407": {
+		"21417": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.name"
 		},
-		"21408": {
+		"21418": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.description"
 		},
-		"21409": {
+		"21419": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"21410": {
+		"21420": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "RbacRole"
 		},
-		"21411": {
+		"21421": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__object"
 		},
-		"21412": {
+		"21422": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__object.id"
 		},
-		"21413": {
+		"21423": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__object.name"
 		},
-		"21414": {
+		"21424": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__object.description"
 		},
-		"21415": {
+		"21425": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"21416": {
+		"21426": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__object.policies"
 		},
-		"21417": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__function"
-		},
-		"21418": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__function"
-		},
-		"21419": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__object"
-		},
-		"21420": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__object.id"
-		},
-		"21421": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__object.role"
-		},
-		"21422": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__function"
-		},
-		"21423": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__function"
-		},
-		"21424": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__object.policy"
-		},
-		"21425": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__function"
-		},
-		"21426": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__function"
-		},
 		"21427": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__object.metadata"
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__function"
 		},
 		"21428": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__object.assignments"
+			"qualifiedName": "__function"
 		},
 		"21429": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__object"
 		},
 		"21430": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__object.id"
 		},
 		"21431": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__object.role"
 		},
 		"21432": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__function"
 		},
 		"21433": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.role"
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__function"
 		},
 		"21434": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__object.policy"
 		},
 		"21435": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
+			"packagePath": "src/models/rbac-role-policy.ts",
 			"qualifiedName": "__function"
 		},
 		"21436": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.reference"
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__function"
 		},
 		"21437": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.reference_id"
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__object.metadata"
 		},
 		"21438": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.scope"
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__object.assignments"
 		},
 		"21439": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.scope_id"
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__function"
 		},
 		"21440": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.metadata"
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__function"
 		},
 		"21441": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "RbacRoleAssignment"
+			"qualifiedName": "__object"
 		},
 		"21442": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.id"
 		},
 		"21443": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.id"
+			"qualifiedName": "__object.role"
 		},
 		"21444": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.role"
+			"qualifiedName": "__function"
 		},
 		"21445": {
 			"packageName": "@medusajs/rbac",
@@ -1617,229 +1567,279 @@
 		"21446": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__function"
+			"qualifiedName": "__object.reference"
 		},
 		"21447": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__object"
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object.reference_id"
 		},
 		"21448": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__object.id"
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object.scope"
 		},
 		"21449": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object.scope_id"
 		},
 		"21450": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__object.description"
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object.metadata"
 		},
 		"21451": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__object.metadata"
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "RbacRoleAssignment"
 		},
 		"21452": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__object.policies"
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object"
 		},
 		"21453": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object.id"
 		},
 		"21454": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__function"
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object.role"
 		},
 		"21455": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__object.assignments"
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__function"
 		},
 		"21456": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
+			"packagePath": "src/models/rbac-role-assignment.ts",
 			"qualifiedName": "__function"
 		},
 		"21457": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__function"
+			"qualifiedName": "__object"
 		},
 		"21458": {
 			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.reference"
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__object.id"
 		},
 		"21459": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.reference_id"
-		},
-		"21460": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.scope"
-		},
-		"21461": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.scope_id"
-		},
-		"21462": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-assignment.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"21463": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "RbacRolePolicy"
-		},
-		"21464": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__object"
-		},
-		"21465": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__object.id"
-		},
-		"21466": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__object.role"
-		},
-		"21467": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__function"
-		},
-		"21468": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role-policy.ts",
-			"qualifiedName": "__function"
-		},
-		"21469": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__object"
-		},
-		"21470": {
-			"packageName": "@medusajs/rbac",
-			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__object.id"
-		},
-		"21471": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__object.name"
 		},
-		"21472": {
+		"21460": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__object.description"
 		},
-		"21473": {
+		"21461": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"21474": {
+		"21462": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__object.policies"
 		},
-		"21475": {
+		"21463": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__function"
 		},
-		"21476": {
+		"21464": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__function"
 		},
-		"21477": {
+		"21465": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
 			"qualifiedName": "__object.assignments"
 		},
-		"21478": {
+		"21466": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__function"
+		},
+		"21467": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__function"
+		},
+		"21468": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object.reference"
+		},
+		"21469": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object.reference_id"
+		},
+		"21470": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object.scope"
+		},
+		"21471": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object.scope_id"
+		},
+		"21472": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role-assignment.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"21473": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "RbacRolePolicy"
+		},
+		"21474": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__object"
+		},
+		"21475": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__object.id"
+		},
+		"21476": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__object.role"
+		},
+		"21477": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role-policy.ts",
+			"qualifiedName": "__function"
+		},
+		"21478": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role-policy.ts",
 			"qualifiedName": "__function"
 		},
 		"21479": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role.ts",
-			"qualifiedName": "__function"
+			"qualifiedName": "__object"
 		},
 		"21480": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__object.id"
+		},
+		"21481": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__object.name"
+		},
+		"21482": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__object.description"
+		},
+		"21483": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"21484": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__object.policies"
+		},
+		"21485": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__function"
+		},
+		"21486": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__function"
+		},
+		"21487": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__object.assignments"
+		},
+		"21488": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__function"
+		},
+		"21489": {
+			"packageName": "@medusajs/rbac",
+			"packagePath": "src/models/rbac-role.ts",
+			"qualifiedName": "__function"
+		},
+		"21490": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role-policy.ts",
 			"qualifiedName": "__object.policy"
 		},
-		"21481": {
+		"21491": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role-policy.ts",
 			"qualifiedName": "__function"
 		},
-		"21482": {
+		"21492": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role-policy.ts",
 			"qualifiedName": "__function"
 		},
-		"21483": {
+		"21493": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object"
 		},
-		"21484": {
+		"21494": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.id"
 		},
-		"21485": {
+		"21495": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.key"
 		},
-		"21486": {
+		"21496": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.resource"
 		},
-		"21487": {
+		"21497": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.operation"
 		},
-		"21488": {
+		"21498": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.name"
 		},
-		"21489": {
+		"21499": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.description"
 		},
-		"21490": {
+		"21500": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-policy.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"21491": {
+		"21501": {
 			"packageName": "@medusajs/rbac",
 			"packagePath": "src/models/rbac-role-policy.ts",
 			"qualifiedName": "__object.metadata"
@@ -1850,7 +1850,7 @@
 			"1": "../../../../packages/modules/rbac/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 21400
+			"1": 21410
 		}
 	}
 }

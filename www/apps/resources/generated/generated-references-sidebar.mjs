@@ -860,6 +860,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/validateCreditAccountsCurrencyStep",
+                  "title": "validateCreditAccountsCurrencyStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/validateCustomerStoreCreditAccountStep",
                   "title": "validateCustomerStoreCreditAccountStep",
                   "description": "",
