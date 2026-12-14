@@ -8,6 +8,7 @@ import * as z from "zod"
 
 import { Form } from "../../../components/common/form"
 import { useSignInWithEmailPass } from "../../../hooks/api"
+import { isBlockedPasswordRequest } from "../../../lib/is-blocked-password-request"
 import { isFetchError } from "../../../lib/is-fetch-error"
 
 const EmailPassSchema = z.object({
@@ -60,7 +61,9 @@ export const EmailPassLogin = ({ onMfaChallenge }: EmailPassLoginProps) => {
 
           form.setError("root.serverError", {
             type: "manual",
-            message: error.message,
+            message: isBlockedPasswordRequest(error)
+              ? t("errors.passwordLoginBlocked")
+              : error.message || t("errors.serverError"),
           })
         },
         onSuccess: (result) => {
@@ -134,7 +137,7 @@ export const EmailPassLogin = ({ onMfaChallenge }: EmailPassLoginProps) => {
         )}
         {serverError && (
           <Alert
-            className="items-center bg-ui-bg-base p-2"
+            className="bg-ui-bg-base items-center p-2"
             dismissible
             variant="error"
           >
