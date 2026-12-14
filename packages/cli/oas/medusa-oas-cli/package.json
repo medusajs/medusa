@@ -28,7 +28,8 @@
   "author": "Medusa",
   "license": "MIT",
   "devDependencies": {
-    "@medusajs/types": "2.23.2"
+    "@medusajs/types": "2.23.2",
+    "@scalar/openapi-types": "^0.9.10"
   },
   "scripts": {
     "build": "yarn run -T tsc --build",
@@ -37,7 +38,7 @@
   "dependencies": {
     "@medusajs/medusa": "2.23.2",
     "@medusajs/utils": "2.23.2",
-    "@readme/openapi-parser": "^10.0.0",
+    "@readme/openapi-parser": "^12.0.0",
     "@redocly/cli": "2.71.0",
     "commander": "^15.0.0",
     "execa": "^10.2.1",
