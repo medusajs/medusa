@@ -6,6 +6,23 @@ export const metadata = {
 
 In this guide, you'll find the notable changes to the Cloud CLI (`mcloud`) for each release, with the newest version listed first.
 
+## 0.1.17 (December 3, 2026)
+
+### Variables
+
+- `mcloud variables get` no longer supports a `--reveal` flag — secret variable values cannot be revealed in plain text through the CLI
+- `mcloud variables list` hint and warning messages updated to reflect that secret values can't be read (references to `--reveal` removed)
+
+### Local Build
+
+- `mcloud local build` no longer auto-reveals secret variable values before building; if sensitive build variables can't be read, a warning is shown listing the affected variable names and suggesting `--var KEY=VALUE` or `--env-file` to supply them manually
+
+### Login
+
+- Browser-based login now shows a descriptive error message when login is cancelled or the authorization server returns an error
+
+---
+
 ## 0.1.12 (July 28, 2026)
 
 ### Deployments
