@@ -21,16 +21,16 @@ Show how many requests to a project a security feature blocked over time. This i
   mcloud security analytics \
     --organization org_123 \
     --project proj_123 \
-    --environment env_123
+    --environment production
   ```
 
   </CodeTab>
   <CodeTab label="Using mcloud use" value="use">
 
   ```bash
-  # Run once: mcloud use --organization org_123 --project proj_123 --environment env_123
+  # Run once: mcloud use --organization org_123 --project proj_123
 
-  mcloud security analytics
+  mcloud security analytics --environment production
   ```
 
   </CodeTab>
@@ -110,7 +110,7 @@ The command prints a table with the `TIME`, `REQUESTS`, `BLOCKED`, and `BLOCKED 
       </Table.Cell>
       <Table.Cell>
 
-      The [handle of the environment](../environments/page.mdx#find-environment-handles) to show analytics for.
+      The [handle of the environment](../environments/page.mdx#find-environment-handles) to show analytics for. The environment in the active context doesn't apply, so pass this option to narrow the results.
 
       </Table.Cell>
       <Table.Cell>
@@ -120,7 +120,7 @@ The command prints a table with the `TIME`, `REQUESTS`, `BLOCKED`, and `BLOCKED 
       </Table.Cell>
       <Table.Cell>
 
-      Falls back to the environment in the [active context](../use/page.mdx#set-the-active-context), if set.
+      All of the project's environments
 
       </Table.Cell>
     </Table.Row>
@@ -154,7 +154,7 @@ The command prints a table with the `TIME`, `REQUESTS`, `BLOCKED`, and `BLOCKED 
       </Table.Cell>
       <Table.Cell>
 
-      Start of the time range as an ISO 8601 timestamp.
+      Start of the time range as an ISO 8601 timestamp. The time range can be at most 7 days.
 
       </Table.Cell>
       <Table.Cell>
@@ -230,16 +230,16 @@ List a sample of requests that a security feature acted on, or look up a single 
   mcloud security events \
     --organization org_123 \
     --project proj_123 \
-    --environment env_123
+    --environment production
   ```
 
   </CodeTab>
   <CodeTab label="Using mcloud use" value="use">
 
   ```bash
-  # Run once: mcloud use --organization org_123 --project proj_123 --environment env_123
+  # Run once: mcloud use --organization org_123 --project proj_123
 
-  mcloud security events
+  mcloud security events --environment production
   ```
 
   </CodeTab>
@@ -325,7 +325,7 @@ mcloud security events --ray-id <ray-id>
       </Table.Cell>
       <Table.Cell>
 
-      The [handle of the environment](../environments/page.mdx#find-environment-handles) to list events for.
+      The [handle of the environment](../environments/page.mdx#find-environment-handles) to list events for. The environment in the active context doesn't apply, so pass this option to narrow the results.
 
       </Table.Cell>
       <Table.Cell>
@@ -335,7 +335,7 @@ mcloud security events --ray-id <ray-id>
       </Table.Cell>
       <Table.Cell>
 
-      Falls back to the environment in the [active context](../use/page.mdx#set-the-active-context), if set.
+      All of the project's environments
 
       </Table.Cell>
     </Table.Row>
@@ -369,7 +369,7 @@ mcloud security events --ray-id <ray-id>
       </Table.Cell>
       <Table.Cell>
 
-      Start of the time range as an ISO 8601 timestamp.
+      Start of the time range as an ISO 8601 timestamp. The time range can be at most 7 days.
 
       </Table.Cell>
       <Table.Cell>
@@ -413,7 +413,7 @@ mcloud security events --ray-id <ray-id>
       </Table.Cell>
       <Table.Cell>
 
-      Look up a single request by its Ray ID. You can't use it with the `--target`, `--from`, or `--to` filters.
+      Look up a single request by its Ray ID. You can't use it with the `--environment`, `--target`, `--from`, or `--to` options.
 
       </Table.Cell>
       <Table.Cell>
