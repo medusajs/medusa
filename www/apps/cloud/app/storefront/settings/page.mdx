@@ -78,14 +78,14 @@ await ctx.cache.purge({ tags: ["product-123"] })
 await ctx.cache.purge({ pathPrefixes: ["/products/"] })
 
 // purge every cached response of the storefront
-await ctx.cache.purge({ purgeEverything: true })
+await ctx.cache.purge({ all: true })
 ```
 
 The `purge` method accepts an object with the following properties:
 
 - `tags`: Purge responses whose `Cache-Tag` response header has any of these tags. To tag a page, set the `Cache-Tag` header in its response, such as `Cache-Tag: product-123`.
 - `pathPrefixes`: Purge responses for request paths that start with any of these prefixes.
-- `purgeEverything`: Purge every cached response of the storefront.
+- `all`: Purge every cached response of the storefront.
 
 You can pass `tags` and `pathPrefixes` in the same call. The CDN then purges responses that match any of them.
 

@@ -278,6 +278,16 @@ Each response has an `X-Medusa-Image-Cache` header that's `HIT` if your storefro
 
 ---
 
+## Monitor Image Transformation
+
+The **Images** monitoring page shows how your storefront serves its images over a time range that you choose. It covers requests to `/medusa-cdn/images/` and to the `/_next/image` route of the Next.js `Image` component.
+
+To view it, go to the environment's **Monitoring** section in the Cloud dashboard and click **Images**.
+
+The page shows the number of image requests and how many your storefront served from its cache, the number of transformations, image sizes, time to first byte, and the transformation options your storefront uses most often.
+
+---
+
 ## Image Transformation Errors
 
 Your storefront responds with the following errors when it can't transform an image:
