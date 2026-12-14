@@ -343,7 +343,13 @@ async function start(args: {
       )
 
       // Handle graceful shutdown
+      let isShuttingDown = false
       const gracefulShutDown = () => {
+        if (isShuttingDown) {
+          return
+        }
+        isShuttingDown = true
+
         logger.info("Gracefully shutting down server")
         server
           .shutdown()
