@@ -198,8 +198,10 @@ Local resources isolate your development work, so you can seed and change data w
 To mirror a deployed environment locally, reuse its variables instead. Either [export the variables](../environments/environment-variables/page.mdx#export-environment-variables-on-cloud) from the environment's dashboard and rename the downloaded `env.txt` file to `.env`, or run the following command with the [Cloud CLI](../cli/page.mdx):
 
 ```bash
-mcloud variables list --reveal --dotenv > .env
+mcloud variables list --dotenv > .env
 ```
+
+The CLI masks secret values, so replace them in the `.env` file with their actual values.
 
 Learn more in the [variables command reference](../cli/commands/variables/page.mdx#export-variables-to-a-env-file).
 
@@ -263,7 +265,7 @@ Use the variable names in the `.env.template` file, since the above are examples
 
 <Note title="Tip">
 
-To reuse a deployed environment's storefront variables, run `mcloud variables list --reveal --dotenv --type storefront > .env` in the storefront's directory, then change the Medusa application's URL and publishable API key to your local ones.
+To reuse a deployed environment's storefront variables, run `mcloud variables list --dotenv --type storefront > .env` in the storefront's directory, replace any masked secret values, then change the Medusa application's URL and publishable API key to your local ones.
 
 </Note>
 
