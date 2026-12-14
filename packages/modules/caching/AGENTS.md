@@ -4,7 +4,7 @@ Caching Module (`Modules.CACHING`, container key `"caching"`). Provider-based, t
 
 ## Using this package
 
-- Not registered by default for self-hosted projects (on Cloud, `defineConfig` adds it with `caching-redis` when `CACHE_REDIS_URL` is set).
+- Registered by default via `defineConfig` as `@medusajs/medusa/caching` (using the built-in in-memory provider when no providers are configured; on Cloud, `defineConfig` adds `caching-redis` when `CACHE_REDIS_URL` or `REDIS_URL` is set).
 
 ```ts
 module.exports = defineConfig({
@@ -74,7 +74,7 @@ yarn test:integration -t "<test name>"
 
 ## Gotchas
 
-- Load fails with "No providers have been configured and the built in memory cache has not been enabled." if there are no providers and `in_memory.enable` is not set.
+- Load fails with "No providers have been configured and the built in memory cache has not been enabled." only if there are no providers and `in_memory.enable` is explicitly set to `false` (otherwise the built-in `cache-memory` provider is enabled automatically as the default).
 - With multiple providers and none marked `is_default`, there is no default unless `in_memory` is enabled (then `cache-memory` is used with a warning).
 - Passing explicit `tags` to `set` disables automatic tag computation unless `computeAutomaticTags: true`.
 - `get`/`clear` throw `INVALID_ARGUMENT` without `key` or `tags`; `set` throws without `key`.
