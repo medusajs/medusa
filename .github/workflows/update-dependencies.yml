@@ -250,6 +250,10 @@ jobs:
       matrix:
         group: ${{ fromJSON(needs.plan.outputs.matrix) }}
     steps:
+      # The subprocess env scrub needs bubblewrap, which can only be installed before harden-runner disables sudo.
+      - name: Install bubblewrap
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq bubblewrap socat
+
       # Sudo must stay disabled, or the agent's test code could flush the egress rules.
       # harden-runner allows the Actions cache/artifact storage hosts by default, so they aren't listed.
       - name: Harden runner
@@ -336,9 +340,7 @@ jobs:
         env:
           # The action runs its own setup-node, defaulting to 18.x
           NODE_VERSION: 22
-          # Scrubbing needs bubblewrap, which isn't on the runner and can't be installed with sudo
-          # disabled. Test code can still read the Anthropic key, but egress is blocked (harden-runner).
-          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "0"
+          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
           CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
           # Headless runs end when the turn ends, so a backgrounded build is never waited on.
           CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
