@@ -147,15 +147,47 @@ describe("StripeBase", () => {
         payment_intent: { id: "pi_123", status },
       })
 
-    it("doesn't throw when the payment intent already succeeded", async () => {
-      const service = new StripeProviderService({}, defaultOptions)
+    const mockSucceeded = (
+      service: StripeProviderService,
+      charge: Record<string, unknown> | null
+    ) => {
       jest
         .spyOn(service["stripe_"].paymentIntents, "cancel")
         .mockRejectedValue(stripeError("succeeded"))
+      return jest
+        .spyOn(service["stripe_"].paymentIntents, "retrieve")
+        .mockResolvedValue({
+          id: "pi_123",
+          status: "succeeded",
+          latest_charge: charge,
+        } as any)
+    }
+
+    it("doesn't throw when the succeeded payment intent was fully refunded", async () => {
+      const service = new StripeProviderService({}, defaultOptions)
+      const retrieve = mockSucceeded(service, { id: "ch_1", refunded: true })
 
       const result = await service.deletePayment({ data: { id: "pi_123" } })
 
-      expect(result.data).toEqual({ id: "pi_123", status: "succeeded" })
+      expect(retrieve).toHaveBeenCalledWith("pi_123", {
+        expand: ["latest_charge"],
+      })
+      expect(result.data).toEqual(
+        expect.objectContaining({ id: "pi_123", status: "succeeded" })
+      )
+    })
+
+    it("throws when the succeeded payment intent wasn't refunded, so a paid session isn't deleted", async () => {
+      const service = new StripeProviderService({}, defaultOptions)
+      mockSucceeded(service, { id: "ch_1", refunded: false })
+
+      await expect(
+        service.deletePayment({ data: { id: "pi_123" } })
+      ).rejects.toMatchObject({
+        type: MedusaError.Types.NOT_ALLOWED,
+        code: MedusaError.Codes.PAYMENT_SESSION_ALREADY_PAID,
+        message: expect.stringContaining("An error occurred in deletePayment"),
+      })
     })
 
     it("still throws other cancelation errors", async () => {

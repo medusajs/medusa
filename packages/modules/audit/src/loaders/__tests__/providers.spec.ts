@@ -70,10 +70,20 @@ describe("audit providers loader", () => {
     expect(container.resolve("audit_default_provider")).toBe("memory")
   })
 
-  it("rejects Cloud options without credentials", async () => {
+  it("registers the Cloud provider without an API key, to send a Medusa OIDC token", async () => {
+    const container = await load({
+      cloud: { endpoint: "https://audit.medusa.example" },
+    })
+
+    expect(container.resolve("audit_default_provider")).toBe("cloud")
+  })
+
+  it("rejects an API key without the environment handle", async () => {
     await expect(
-      load({ cloud: { endpoint: "https://audit.medusa.example" } })
-    ).rejects.toThrow('"api_key"')
+      load({
+        cloud: { api_key: "key", endpoint: "https://audit.medusa.example" },
+      })
+    ).rejects.toThrow('"environment_handle"')
   })
 
   it("lets default_provider override the Cloud default", async () => {

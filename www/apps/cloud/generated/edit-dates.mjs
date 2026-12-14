@@ -9,7 +9,7 @@ export const generatedEditDates = {
   "app/redis/page.mdx": "2026-04-17T09:45:49.836Z",
   "app/s3/page.mdx": "2026-11-24T07:53:15.473Z",
   "app/logs/page.mdx": "2026-11-27T07:40:23.425Z",
-  "app/environments/environment-variables/page.mdx": "2026-11-30T14:17:13.008Z",
+  "app/environments/environment-variables/page.mdx": "2026-12-01T09:33:51.449Z",
   "app/environments/long-lived/page.mdx": "2026-11-24T07:54:16.919Z",
   "app/environments/preview/page.mdx": "2026-11-24T07:54:16.921Z",
   "app/faq/page.mdx": "2026-11-13T12:38:57.879Z",
@@ -26,7 +26,7 @@ export const generatedEditDates = {
   "app/user/page.mdx": "2026-11-30T14:17:30.006Z",
   "app/deployments/access/page.mdx": "2026-11-24T07:54:16.923Z",
   "app/projects/prerequisites/page.mdx": "2026-10-29T10:28:19.290Z",
-  "app/storefront/page.mdx": "2026-11-24T07:54:16.924Z",
+  "app/storefront/page.mdx": "2026-12-08T16:26:08.178Z",
   "app/projects/rename-repo-branch/page.mdx": "2026-11-24T07:54:16.918Z",
   "app/environments/custom-domains/page.mdx": "2026-11-24T07:54:16.920Z",
   "app/command-palette/page.mdx": "2026-11-24T07:54:59.923Z",
@@ -92,5 +92,6 @@ export const generatedEditDates = {
   "app/payments/accounts/stripe/page.mdx": "2026-11-27T07:40:23.428Z",
   "app/enterprise/page.mdx": "2026-11-27T07:41:14.821Z",
   "app/ai-toolkit/medusa-mcp/page.mdx": "2026-11-27T10:58:15.840Z",
-  "app/setup-locally/page.mdx": "2026-12-03T15:01:24.236Z"
+  "app/setup-locally/page.mdx": "2026-12-03T15:01:24.236Z",
+  "app/storefront/settings/page.mdx": "2026-12-08T17:01:15.740Z"
 }

@@ -71,6 +71,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "展开 {{title}}",
     "numberOfKeys_one": "{{count}} 个键",
     "numberOfKeys_other": "{{count}} 个键",
     "drawer": {
@@ -282,6 +283,7 @@
         "title": "导航",
         "description": "仪表板的导航菜单。"
       },
+      "toggleSidebar": "切换侧边栏",
       "common": {
         "extensions": "扩展"
       },
@@ -3640,6 +3642,7 @@
     "subtitle": "查看已注册的搜索索引并从源数据重建它们。",
     "fieldsLabel": "已索引字段",
     "providerLabel": "提供商",
+    "lastSyncedAtLabel": "上次同步时间",
     "reindex": "重建索引",
     "reindexConfirmationTitle": "重建 {{name}} 的索引？",
     "reindexConfirmation": "这将从源数据重建\"{{name}}\"索引。在重建完成之前，此索引的搜索结果可能不完整。",
@@ -4003,7 +4006,8 @@
     },
     "noPermissions": {
       "title": "暂无权限",
-      "description": "您尚未分配任何权限。请联系您的管理员申请访问所需区域的权限。"
+      "description": "您尚未分配任何权限。请联系您的管理员申请访问所需区域的权限。",
+      "noRoleDescription": "您尚未分配角色。请联系管理员为您分配角色。"
     },
     "requiredPermissions": {
       "title": "所需权限",

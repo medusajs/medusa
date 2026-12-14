@@ -11,6 +11,7 @@ import {
 import { INVENTORY_ITEM_IDS_KEY } from "../../common/constants"
 import { InventoryActions } from "./inventory-actions"
 import { useInventoryItemPermissions } from "../../../../hooks/use-resource-permissions"
+import { keepPreviousDataForFields } from "../../../../lib/keep-previous-data-for-fields"
 
 export function createInventoryTableAdapter({
   t,
@@ -58,15 +59,7 @@ export function createInventoryTableAdapter({
             ...params,
           },
           {
-            placeholderData: (previousData, previousQuery: any) => {
-              // Only keep placeholder data if the fields haven't changed
-              const prevFields =
-                previousQuery?.[previousQuery?.length - 1]?.query?.fields
-              if (prevFields && prevFields !== fields) {
-                return undefined
-              }
-              return previousData
-            },
+            placeholderData: keepPreviousDataForFields(fields),
           }
         )
       return {

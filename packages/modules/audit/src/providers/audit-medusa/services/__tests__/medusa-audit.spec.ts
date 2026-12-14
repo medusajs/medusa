@@ -1,6 +1,10 @@
 import { AuditLogDTO } from "@medusajs/framework/types"
 import { MedusaAuditService } from "../medusa-audit"
 
+jest.mock("@medusajs/oidc", () => ({
+  getMedusaOidcToken: jest.fn(async () => "oidc_token"),
+}))
+
 const options = {
   api_key: "medusa_key",
   endpoint: "https://audit.medusa.example/",
@@ -158,13 +162,23 @@ describe("MedusaAuditService", () => {
     expect(new Set(methods)).toEqual(new Set(["POST", "GET"]))
   })
 
-  it.each(["endpoint", "api_key", "environment_handle"])(
-    "requires %s",
-    (key) => {
-      expect(
-        () =>
-          new MedusaAuditService(undefined, { ...options, [key]: undefined })
-      ).toThrow(`"${key}"`)
-    }
-  )
+  it.each(["endpoint", "environment_handle"])("requires %s", (key) => {
+    expect(
+      () => new MedusaAuditService(undefined, { ...options, [key]: undefined })
+    ).toThrow(`"${key}"`)
+  })
+
+  it("sends a Medusa OIDC token without a key, and no handle unless one is set", async () => {
+    const fetchImpl = jest.fn().mockResolvedValue(respond(202, {}))
+    const provider = new MedusaAuditService(undefined, {
+      endpoint: options.endpoint,
+      fetch: fetchImpl as unknown as typeof fetch,
+    })
+
+    await provider.write([record])
+
+    const { headers } = call(fetchImpl)
+    expect(headers.Authorization).toBe("Bearer oidc_token")
+    expect(headers).not.toHaveProperty("x-medusa-environment-handle")
+  })
 })
