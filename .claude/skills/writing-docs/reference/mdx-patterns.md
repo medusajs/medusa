@@ -201,6 +201,41 @@ For deprecated entries:
 </Table.Cell>
 ```
 
+## Tables
+
+Always use the `Table` component from `docs-ui` for tables. Never use Markdown table syntax (`| --- |`).
+
+```mdx
+import { Table } from "docs-ui"
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Column
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+        Value
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+```
+
+Put each cell's content on its own line, indented one level deeper than its tag. When a cell's content uses markdown, such as inline code or a link, surround it with blank lines so MDX parses it:
+
+```mdx
+      <Table.Cell>
+
+      [`deployment.created`](#deploymentcreated)
+
+      </Table.Cell>
+```
+
 ## Prerequisites Component
 
 Use at the top of pages that require existing knowledge or setup:
