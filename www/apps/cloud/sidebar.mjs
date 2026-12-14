@@ -337,6 +337,13 @@ export const sidebar = [
             type: "link",
             title: "Storefront",
             path: "/storefront",
+            children: [
+              {
+                type: "link",
+                title: "Settings",
+                path: "/storefront/settings",
+              },
+            ],
           },
           {
             type: "link",
@@ -754,6 +761,36 @@ export const sidebar = [
             type: "link",
             title: "local",
             path: "/cli/commands/local",
+          },
+          {
+            type: "link",
+            title: "domains",
+            path: "/cli/commands/domains",
+          },
+          {
+            type: "link",
+            title: "security",
+            path: "/cli/commands/security",
+          },
+          {
+            type: "link",
+            title: "payments",
+            path: "/cli/commands/payments",
+          },
+          {
+            type: "link",
+            title: "audit-logs",
+            path: "/cli/commands/audit-logs",
+          },
+          {
+            type: "link",
+            title: "usage",
+            path: "/cli/commands/usage",
+          },
+          {
+            type: "link",
+            title: "billing",
+            path: "/cli/commands/billing",
           },
           {
             type: "link",

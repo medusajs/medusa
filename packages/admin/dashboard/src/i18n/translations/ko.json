@@ -3642,6 +3642,7 @@
     "subtitle": "등록된 검색 인덱스를 보고 소스 데이터에서 다시 빌드합니다.",
     "fieldsLabel": "인덱싱된 필드",
     "providerLabel": "공급자",
+    "lastSyncedAtLabel": "마지막 동기화 시간",
     "reindex": "다시 인덱싱",
     "reindexConfirmationTitle": "{{name}}을(를) 다시 인덱싱하시겠습니까?",
     "reindexConfirmation": "소스 데이터에서 \"{{name}}\" 인덱스를 다시 빌드합니다. 빌드가 완료될 때까지 이 인덱스의 검색 결과가 불완전할 수 있습니다.",

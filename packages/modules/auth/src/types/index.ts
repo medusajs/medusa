@@ -145,7 +145,8 @@ export interface MedusaCloudAuthProviderOptions {
   oauth_audience: string
   oauth_client_secret?: string
   environment_handle: string
-  api_key: string
+  // Without it, the provider authenticates with a Medusa OIDC token
+  api_key?: string
   callback_url: string
   disabled: boolean
 }

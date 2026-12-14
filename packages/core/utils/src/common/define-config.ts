@@ -25,6 +25,31 @@ import { tryConvertToNumber } from "./try-convert-to-number"
 
 const MEDUSA_CLOUD_EXECUTION_CONTEXT = "medusa-cloud"
 const DEFAULT_SECRET = "supersecret"
+const MEDUSA_CLOUD_SEARCH_URL = "https://search.medusajs.cloud"
+const MEDUSA_CLOUD_PAYMENTS_URL = "https://pay.medusajs.cloud"
+// With a Medusa OIDC token, the token names the environment, so these
+// services default to Medusa Cloud's hostnames, which route by its region
+const MEDUSA_OIDC_DEFAULT_PAYMENT_ACCOUNT = "default"
+
+const hasMedusaOidcToken = () =>
+  !!(process.env.MEDUSA_OIDC_TOKEN_FILE || process.env.MEDUSA_OIDC_TOKEN)
+
+const medusaCloudSearchEndpoint = () =>
+  process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT ||
+  (hasMedusaOidcToken() ? MEDUSA_CLOUD_SEARCH_URL : undefined)
+
+const medusaCloudPaymentsEndpoint = () =>
+  process.env.MEDUSA_CLOUD_PAYMENTS_ENDPOINT ||
+  (hasMedusaOidcToken() ? MEDUSA_CLOUD_PAYMENTS_URL : undefined)
+
+const medusaCloudPaymentAccounts = () => {
+  const accounts = process.env.MEDUSA_CLOUD_PAYMENT_ACCOUNTS?.split(",")
+    .map((handle) => handle.trim())
+    .filter(Boolean)
+  return !accounts?.length && hasMedusaOidcToken()
+    ? [MEDUSA_OIDC_DEFAULT_PAYMENT_ACCOUNT]
+    : accounts
+}
 
 /**
  * Returns the secret to use for signing tokens/cookies. In production
@@ -378,7 +403,7 @@ function resolveModules(
             options: { engine: isCloud ? "lakebase" : "native" },
           },
         ],
-        ...(process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT
+        ...(medusaCloudSearchEndpoint()
           ? { default_provider: "search-medusa" }
           : {}),
       },
@@ -555,11 +580,9 @@ function normalizeProjectConfig(
     apiKey: process.env.MEDUSA_CLOUD_API_KEY,
     webhookSecret: process.env.MEDUSA_CLOUD_WEBHOOK_SECRET,
     emailsEndpoint: process.env.MEDUSA_CLOUD_EMAILS_ENDPOINT,
-    paymentsEndpoint: process.env.MEDUSA_CLOUD_PAYMENTS_ENDPOINT,
-    paymentAccounts: process.env.MEDUSA_CLOUD_PAYMENT_ACCOUNTS?.split(",")
-      .map((handle) => handle.trim())
-      .filter(Boolean),
-    searchEndpoint: process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT,
+    paymentsEndpoint: medusaCloudPaymentsEndpoint(),
+    paymentAccounts: medusaCloudPaymentAccounts(),
+    searchEndpoint: medusaCloudSearchEndpoint(),
     searchSeedOnStart:
       process.env.MEDUSA_CLOUD_SEARCH_SEED_ON_START === "false"
         ? false
@@ -730,11 +753,15 @@ function applyCloudOptionsToModules(
         break
       case Modules.SEARCH:
         module.options = {
-          cloud: {
-            api_key: config.apiKey,
-            endpoint: config.searchEndpoint,
-            environment_handle: config.environmentHandle,
-          },
+          // An endpoint with its own credentials, like local search's, takes the place of the shared ones, which the
+          // provider refuses alongside it.
+          cloud: hasUrlCredentials(config.searchEndpoint)
+            ? { endpoint: config.searchEndpoint }
+            : {
+                api_key: config.apiKey,
+                endpoint: config.searchEndpoint,
+                environment_handle: config.environmentHandle,
+              },
           ...(config.searchSeedOnStart === false
             ? { seed_on_start: false }
             : {}),
@@ -777,6 +804,19 @@ function applyCloudOptionsToModules(
   }
 }
 
+function hasUrlCredentials(url?: string): boolean {
+  if (!url) {
+    return false
+  }
+
+  try {
+    const { username, password } = new URL(url)
+    return !!(username || password)
+  } catch {
+    return false
+  }
+}
+
 /**
  * Licensed modules refuse to boot without their feature, so on Cloud they're
  * only a default when the license covers it.
@@ -786,11 +826,12 @@ function isLicensed(feature: LicenseFeature): boolean {
 }
 
 /**
- * The Cloud provider throws without the API key and environment handle, so
- * those are required on top of the license.
+ * The Cloud provider throws without an endpoint, or with an API key but no
+ * environment handle, so those are required on top of the license. Without a
+ * key it sends a Medusa OIDC token.
  */
 function shouldAddCloudAuditModule(cloud?: MedusaCloudOptions): boolean {
-  if (!cloud?.auditEndpoint || !cloud.apiKey || !cloud.environmentHandle) {
+  if (!cloud?.auditEndpoint || (cloud.apiKey && !cloud.environmentHandle)) {
     return false
   }
 

@@ -3635,6 +3635,7 @@
     "subtitle": "Näytä rekisteröidyt hakuindeksit ja rakenna ne uudelleen lähdedatasta.",
     "fieldsLabel": "Indeksoidut kentät",
     "providerLabel": "Palveluntarjoaja",
+    "lastSyncedAtLabel": "Viimeksi synkronoitu",
     "reindex": "Uudelleenindeksoi",
     "reindexConfirmationTitle": "Uudelleenindeksoi {{name}}?",
     "reindexConfirmation": "Tämä rakentaa indeksin \"{{name}}\" uudelleen sen lähdedatasta. Tämän indeksin hakutulokset voivat olla puutteellisia, kunnes uudelleenrakennus valmistuu.",

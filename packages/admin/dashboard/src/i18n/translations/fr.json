@@ -3657,6 +3657,7 @@
     "subtitle": "Afficher les index de recherche enregistrés et les reconstruire depuis les données source.",
     "fieldsLabel": "Champs indexés",
     "providerLabel": "Fournisseur",
+    "lastSyncedAtLabel": "Dernière synchronisation",
     "reindex": "Réindexer",
     "reindexConfirmationTitle": "Réindexer {{name}} ?",
     "reindexConfirmation": "Ceci reconstruit l'index \"{{name}}\" depuis ses données source. Les résultats de recherche pour cet index peuvent être incomplets jusqu'à la fin de la reconstruction.",

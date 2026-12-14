@@ -3,7 +3,7 @@ import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 import { dynamicImport } from "@medusajs/utils"
 import compression from "compression"
 import cookieParser from "cookie-parser"
-import express, { Express, RequestHandler } from "express"
+import express, { Express, RequestHandler, Response } from "express"
 import session from "express-session"
 import morgan from "morgan"
 import path from "path"
@@ -115,6 +115,27 @@ export function applySecurityHeaders(
     res.setHeader("Content-Security-Policy", contentSecurityPolicy)
     next()
   })
+}
+
+export const STATIC_FILES_CONTENT_SECURITY_POLICY =
+  "default-src 'none'; style-src 'unsafe-inline'; sandbox"
+
+/**
+ * Serves files under `/static` with a sandboxed Content Security Policy.
+ */
+export function serveStaticFiles(app: Express, dir: string) {
+  // Currently we don't allow configuration of static files, but this can be revisited as needed.
+  app.use(
+    "/static",
+    express.static(dir, {
+      setHeaders: (res: Response) => {
+        res.append(
+          "Content-Security-Policy",
+          STATIC_FILES_CONTENT_SECURITY_POLICY
+        )
+      },
+    })
+  )
 }
 
 export async function expressLoader({
@@ -300,8 +321,7 @@ export async function expressLoader({
   app.use(cookieParser())
   app.use(session(sessionOpts))
 
-  // Currently we don't allow configuration of static files, but this can be revisited as needed.
-  app.use("/static", express.static(path.join(baseDir, "static")))
+  serveStaticFiles(app, path.join(baseDir, "static"))
 
   const shutdown = async () => {
     redisClient?.destroy()

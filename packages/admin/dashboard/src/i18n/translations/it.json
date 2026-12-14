@@ -3657,6 +3657,7 @@
     "subtitle": "Visualizza gli indici di ricerca registrati e ricostruiscili dai dati sorgente.",
     "fieldsLabel": "Campi indicizzati",
     "providerLabel": "Fornitore",
+    "lastSyncedAtLabel": "Ultima sincronizzazione",
     "reindex": "Reindicizza",
     "reindexConfirmationTitle": "Reindicizza {{name}}?",
     "reindexConfirmation": "Questo ricostruisce l'indice \"{{name}}\" dai suoi dati sorgente. I risultati di ricerca per questo indice potrebbero essere incompleti fino al termine della ricostruzione.",

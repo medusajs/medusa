@@ -3704,6 +3704,7 @@
     "subtitle": "Vizualizați indexurile de căutare înregistrate și reconstruiți-le din datele sursă.",
     "fieldsLabel": "Câmpuri indexate",
     "providerLabel": "Furnizor",
+    "lastSyncedAtLabel": "Ultima sincronizare",
     "reindex": "Reindexați",
     "reindexConfirmationTitle": "Reindexați {{name}}?",
     "reindexConfirmation": "Aceasta reconstruiește indexul \"{{name}}\" din datele sale sursă. Rezultatele de căutare pentru acest index pot fi incomplete până la finalizarea reconstrucției.",
