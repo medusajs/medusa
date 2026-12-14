@@ -4008,6 +4008,7 @@
     },
     "noFields": "Không có trường nào được lập chỉ mục.",
     "providerLabel": "Nhà cung cấp",
+    "lastSyncedAtLabel": "Lần đồng bộ cuối",
     "reindex": "Lập chỉ mục lại",
     "reindexConfirmation": "Thao tác này xây dựng lại chỉ mục \"{{name}}\" từ dữ liệu nguồn của nó. Kết quả tìm kiếm cho chỉ mục này có thể không đầy đủ cho đến khi quá trình xây dựng lại hoàn tất.",
     "reindexConfirmationTitle": "Lập chỉ mục lại {{name}}?",

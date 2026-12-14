@@ -262,6 +262,113 @@ describe("OidcEngine", () => {
     })
   })
 
+  describe("token endpoint client authentication", () => {
+    const tokenRequest = async (options: Partial<OidcEngineOptions>) => {
+      const engine = new OidcEngine(baseOptions(options))
+      const fetchSpy = mockFetch().mockResolvedValue(
+        jsonResponse({ access_token: "access-token", token_type: "Bearer" })
+      )
+
+      await engine
+        .exchangeCode({
+          params: { code: "code-123" },
+          nonce: "nonce",
+          codeVerifier: "verifier",
+        })
+        .catch(() => undefined)
+
+      const [, init] = fetchSpy.mock.calls[0]
+      return {
+        authorization: new Headers(init?.headers).get("authorization"),
+        body: new URLSearchParams(String(init?.body)),
+      }
+    }
+
+    it("sends the client secret in the request body by default (client_secret_post)", async () => {
+      const { authorization, body } = await tokenRequest({})
+
+      expect(authorization).toBeNull()
+      expect(body.get("client_id")).toBe("client-123")
+      expect(body.get("client_secret")).toBe("super-secret")
+    })
+
+    it("sends the client secret in the request body with client_secret_post", async () => {
+      const { authorization, body } = await tokenRequest({
+        token_endpoint_auth_method: "client_secret_post",
+      })
+
+      expect(authorization).toBeNull()
+      expect(body.get("client_secret")).toBe("super-secret")
+    })
+
+    it("sends HTTP Basic credentials and no secret in the body with client_secret_basic", async () => {
+      const { authorization, body } = await tokenRequest({
+        token_endpoint_auth_method: "client_secret_basic",
+      })
+
+      // Unencoded, unlike RFC 6749 section 2.3.1: Google and Okta don't decode it
+      expect(authorization).toBe(
+        `Basic ${Buffer.from("client-123:super-secret").toString("base64")}`
+      )
+      expect(body.has("client_secret")).toBe(false)
+    })
+
+    it("sends credentials made of safe characters unencoded with client_secret_basic", async () => {
+      // Every character here decodes to itself, so raw works for providers that
+      // decode (Keycloak, Spring) and for those that don't (Google, Okta)
+      const { authorization } = await tokenRequest({
+        client_id: "123-abc.apps.example.com",
+        client_secret: "GOCSPX-a_b~c.d/e",
+        token_endpoint_auth_method: "client_secret_basic",
+      })
+
+      expect(authorization).toBe(
+        `Basic ${Buffer.from(
+          "123-abc.apps.example.com:GOCSPX-a_b~c.d/e"
+        ).toString("base64")}`
+      )
+    })
+
+    it.each([
+      ["a '+' in the secret", "client-123", "se+cret"],
+      ["a '%' in the secret", "client-123", "se%41cret"],
+      ["a non-ASCII secret", "client-123", "sécret"],
+      ["a ':' in the client id", "urn:client:123", "super-secret"],
+    ])(
+      "form-urlencodes the credentials per RFC 6749 with %s",
+      async (_, clientId, clientSecret) => {
+        const { authorization } = await tokenRequest({
+          client_id: clientId,
+          client_secret: clientSecret,
+          token_endpoint_auth_method: "client_secret_basic",
+        })
+
+        const decoded = Buffer.from(
+          authorization!.replace(/^Basic /, ""),
+          "base64"
+        ).toString()
+        // Decode like a compliant provider: application/x-www-form-urlencoded
+        const formDecode = (value: string) =>
+          decodeURIComponent(value.replace(/\+/g, " "))
+        const [id, secret] = decoded.split(":")
+        expect(decoded).toMatch(/^[\x21-\x7e]+$/)
+        expect(decoded.split(":")).toHaveLength(2)
+        expect(formDecode(id)).toBe(clientId)
+        expect(formDecode(secret)).toBe(clientSecret)
+      }
+    )
+
+    it("sends only the client_id for a public client", async () => {
+      const { authorization, body } = await tokenRequest({
+        client_secret: undefined,
+      })
+
+      expect(authorization).toBeNull()
+      expect(body.get("client_id")).toBe("client-123")
+      expect(body.has("client_secret")).toBe(false)
+    })
+  })
+
   describe("client caching", () => {
     it("builds the client once and reuses it across calls", async () => {
       const engine = new OidcEngine(baseOptions())

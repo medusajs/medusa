@@ -23,7 +23,7 @@ Compute hours are based on the **CPU allocated to your environment**, not on the
 - Cloud samples the CPU allocated to each of your running environments every hour.
 - Cloud multiplies the allocated CPU by the time the environment runs to calculate the compute hours consumed in that hour.
 - An environment accrues compute hours **even when it's idle**. As long as it's running, its allocated CPU is billable. Traffic levels don't change the accrual, but keeping the environment online does.
-- An environment with no running processes, such as a suspended environment, doesn't accrue compute hours.
+- An environment with no running processes, such as a preview environment scaled to zero after inactivity, doesn't accrue compute hours.
 
 ---
 
@@ -55,6 +55,7 @@ You can monitor your Compute usage over time, along with forecasted usage, in th
 
 To reduce your organization's Compute usage:
 
-- **Suspend environments you don't need running.** Suspended environments don't accrue compute hours.
-- **Right-size your environments.** Since billing follows allocated CPU, an environment with more CPU allocated accrues proportionally more compute hours.
+- **Delete long-lived environments you no longer need.** Cloud doesn't provide an option to pause a long-lived environment, so it accrues compute hours as long as it exists. Deleting an environment also permanently deletes its database and settings, and you can't delete the Production environment. Refer to the [Delete an Environment](../../environments/long-lived/page.mdx#delete-an-environment) section to delete one.
+- **Use preview environments for testing.** Medusa scales [preview environments](../../environments/preview/page.mdx) to zero after ten minutes of inactivity, so they don't accrue compute hours while idle. Close or merge pull requests you no longer need to delete their preview environments.
+- **Right-size your environments.** Since billing follows allocated CPU, an environment with more CPU allocated accrues proportionally more compute hours. Learn how to change a long-lived environment's specs in the [Long-Lived Environments](../../environments/long-lived/page.mdx#change-infrastructure-specifications-for-long-lived-environment) guide.
 - **Consolidate projects.** Each always-on environment in the organization adds to the total Compute usage.

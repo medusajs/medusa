@@ -3655,6 +3655,7 @@
     "subtitle": "Bekijk geregistreerde zoekindexen en herbouw ze vanuit brongegevens.",
     "fieldsLabel": "Geïndexeerde velden",
     "providerLabel": "Provider",
+    "lastSyncedAtLabel": "Laatst gesynchroniseerd",
     "reindex": "Herindexeren",
     "reindexConfirmationTitle": "{{name}} herindexeren?",
     "reindexConfirmation": "Dit herbouwt de index \"{{name}}\" vanuit zijn brongegevens. Zoekresultaten voor deze index kunnen onvolledig zijn totdat het herbouwen is voltooid.",
