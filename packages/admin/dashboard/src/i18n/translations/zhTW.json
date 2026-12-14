@@ -2398,6 +2398,10 @@
         "title": "最大數量",
         "description": "此促銷適用的最大項目數量。"
       },
+      "line_item_min_quantity": {
+        "title": "最低數量",
+        "description": "此促銷適用於單一行項目所需的最低數量。"
+      },
       "type": {
         "standard": {
           "title": "標準",
