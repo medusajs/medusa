@@ -1141,8 +1141,8 @@
       "convertDraftOrderWorkflow",
       "completeCartWorkflow",
       "confirmOrderEditRequestWorkflow",
-      "confirmExchangeRequestWorkflow",
-      "confirmClaimRequestWorkflow"
+      "confirmClaimRequestWorkflow",
+      "confirmExchangeRequestWorkflow"
     ],
     "since": "2.18.0",
     "deprecated": false
@@ -1207,6 +1207,16 @@
     "description": "Emitted when recovery codes are generated for an auth identity.",
     "workflows": [],
     "since": "2.15.5",
+    "deprecated": false
+  },
+  {
+    "name": "auth.credentials_updated",
+    "parentName": "AuthEvents",
+    "propertyName": "CREDENTIALS_UPDATED",
+    "payload": "```ts\n{\n  auth_identity_id, // The ID of the auth identity whose credentials were updated.\n  provider, // The auth provider whose credentials were updated, such as `emailpass`.\n}\n```",
+    "description": "Emitted when an auth identity's credentials are updated with a provider, such as a password reset.",
+    "workflows": [],
+    "since": "2.23.2",
     "deprecated": false
   }
 ]
