@@ -67,6 +67,38 @@ const createService = (
 }
 
 describe("OidcAuthService", () => {
+  describe("client_secret_basic credentials warning", () => {
+    const warnings = (options: Partial<OidcAuthProviderOptions>) => {
+      const logger = createLogger()
+      new OidcAuthService({ logger }, baseOptions(options))
+      return (logger.warn as jest.Mock).mock.calls.map(([message]) => message)
+    }
+
+    it("warns when the credentials must be form-urlencoded, without logging the secret", () => {
+      const messages = warnings({
+        client_secret: "se+cret",
+        token_endpoint_auth_method: "client_secret_basic",
+      })
+
+      expect(messages).toHaveLength(1)
+      expect(messages[0]).toMatch(/client_secret_post/)
+      expect(messages[0]).not.toContain("se+cret")
+    })
+
+    it("doesn't warn for credentials made of safe characters", () => {
+      expect(
+        warnings({
+          client_secret: "GOCSPX-a_b~c.d",
+          token_endpoint_auth_method: "client_secret_basic",
+        })
+      ).toHaveLength(0)
+    })
+
+    it("doesn't warn with client_secret_post", () => {
+      expect(warnings({ client_secret: "se+cret" })).toHaveLength(0)
+    })
+  })
+
   describe("validateOptions", () => {
     it("throws when issuer is missing", () => {
       expect(() =>
@@ -84,6 +116,35 @@ describe("OidcAuthService", () => {
       expect(() =>
         OidcAuthService.validateOptions(baseOptions({ callback_url: "" }))
       ).toThrow(/requires a 'callback_url'/)
+    })
+
+    it("throws when token_endpoint_auth_method is not supported", () => {
+      expect(() =>
+        OidcAuthService.validateOptions(
+          baseOptions({ token_endpoint_auth_method: "private_key_jwt" as any })
+        )
+      ).toThrow(/'token_endpoint_auth_method' must be one of/)
+    })
+
+    it("throws when token_endpoint_auth_method is set without a client_secret", () => {
+      expect(() =>
+        OidcAuthService.validateOptions(
+          baseOptions({
+            client_secret: undefined,
+            token_endpoint_auth_method: "client_secret_basic",
+          })
+        )
+      ).toThrow(/requires a 'client_secret'/)
+    })
+
+    it("accepts client_secret_basic and client_secret_post", () => {
+      for (const method of ["client_secret_basic", "client_secret_post"]) {
+        expect(() =>
+          OidcAuthService.validateOptions(
+            baseOptions({ token_endpoint_auth_method: method as any })
+          )
+        ).not.toThrow()
+      }
     })
 
     it("throws when the issuer is not https and not localhost", () => {
