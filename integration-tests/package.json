@@ -20,7 +20,7 @@
     "scrypt-kdf": "^4.0.0",
     "jsonwebtoken": "^9.0.2",
     "@medusajs/framework": "^1.0.1",
-    "awilix": "^13.0.5",
+    "awilix": "^14.0.2",
     "ioredis": "^6.0.0",
     "pg": "^8.23.1",
     "pg-god": "^1.0.12",
