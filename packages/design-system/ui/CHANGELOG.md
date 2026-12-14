@@ -1,5 +1,14 @@
 # @medusajs/ui
 
+## 4.3.2
+
+### Patch Changes
+
+- [#18056](https://github.com/medusajs/medusa/pull/18056) [`a55de46`](https://github.com/medusajs/medusa/commit/a55de464e0a7787ccac9de7bdea0563637f03bb8) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(ui): give the Drawer and FocusModal header close buttons an accessible name
+
+- Updated dependencies []:
+  - @medusajs/icons@2.23.2
+
 ## 4.3.1
 
 ### Patch Changes

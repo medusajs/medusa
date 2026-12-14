@@ -22,6 +22,17 @@ function loadPathToRegexp(): PathToRegexp {
 }
 
 const MAX_CACHED_MATCHES = 1000
+const compiledRegexCache = new Map<string, RegExp>()
+
+function getCompiledRegex(matcher: string): RegExp {
+  const expressPath = toExpressPath(matcher)
+  let regex = compiledRegexCache.get(expressPath)
+  if (!regex) {
+    regex = loadPathToRegexp().pathToRegexp(expressPath).regexp
+    compiledRegexCache.set(expressPath, regex)
+  }
+  return regex
+}
 
 export class RoutesFinder<
   T extends
@@ -71,8 +82,7 @@ export class RoutesFinder<
 
     this.#routes.push({
       ...route,
-      matchRegex: loadPathToRegexp().pathToRegexp(toExpressPath(route.matcher))
-        .regexp,
+      matchRegex: getCompiledRegex(route.matcher),
     })
   }
 

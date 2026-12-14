@@ -24,8 +24,9 @@ import {
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import { Logger, MedusaContainer } from "@medusajs/framework/types"
 import { parse } from "url"
+import { shutdownOtel } from "../instrumentation"
 import loaders, { initializeContainer } from "../loaders"
-import { reloadResources } from "./utils/dev-server"
+import { hmrStatusTracker, reloadChangedFiles } from "./utils/dev-server"
 import { startLicenseRemoteCheck } from "./utils/license-check"
 import { HMRReloadError } from "./utils/dev-server/errors"
 
@@ -173,27 +174,40 @@ function handleHMRReload(logger: Logger) {
 
     process.on("message", async (msg: any) => {
       if (msg?.type === "hmr-reload") {
-        const { action, file, rootDirectory } = msg
+        const { changes, rootDirectory } = msg
 
-        const success = await reloadResources({
+        hmrStatusTracker.beginReload()
+
+        const result = await reloadChangedFiles({
           logSource: "[HMR]",
-          action,
-          absoluteFilePath: file,
+          changes,
           logger,
           rootDirectory,
         })
-          .then(() => true)
+          .then(() => {
+            hmrStatusTracker.finishSuccess()
+            return { success: true as const, restart: false }
+          })
           .catch((error) => {
+            hmrStatusTracker.finishError(error)
+            const reason =
+              error instanceof Error ? error.message : String(error)
             if (HMRReloadError.isHMRReloadError(error)) {
-              return false
+              return { success: false as const, restart: true, reason }
             }
-            logger.error("[HMR] Reload failed with unexpected error", error)
-            return false
+            logger.error(
+              "[HMR] Reload failed — fix the error and save to retry",
+              error
+            )
+            return { success: false as const, restart: false, reason }
           })
 
-        process.send!({ type: "hmr-result", success })
+        process.send!({ type: "hmr-result", ...result })
       }
     })
+
+    // Tell the develop command it can send reloads
+    process.send({ type: "hmr-ready" })
   }
 }
 
@@ -313,6 +327,12 @@ async function start(args: {
         res.status(200).send("OK")
       })
 
+      if (process.env.MEDUSA_HMR_ENABLED === "true") {
+        app.get("/__hmr", (_, res) => {
+          res.status(200).json(hmrStatusTracker.getSnapshot())
+        })
+      }
+
       const server = GracefulShutdownServer.create(
         http_.listen(port, host).on("listening", () => {
           logger.success(serverActivity, `Server is ready on port: ${port}`)
@@ -329,6 +349,12 @@ async function start(args: {
           .shutdown()
           .then(async () => {
             await shutdown()
+            await shutdownOtel().catch((e) => {
+              logger.error(
+                "Error received when shutting down OpenTelemetry.",
+                e
+              )
+            })
             process.exit(0)
           })
           .catch((e) => {

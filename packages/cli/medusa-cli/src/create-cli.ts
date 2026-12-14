@@ -640,6 +640,12 @@ function buildLocalCommands(cli, isLocalProject) {
             default: false,
             describe:
               "Build the admin and backend as one app, bundling the backend into a single self-contained file (medusa-bundle.js) that boots faster. Also enabled by MEDUSA_BUILD_BUNDLE=true.",
+          })
+          .option("check-bundle", {
+            type: "boolean",
+            default: false,
+            describe:
+              "With --bundle: after bundling, load everything the bundle defers to first use and fail the build if something can't be loaded.",
           }),
       handler: handlerP(
         getCommandHandler(`build`, async (args, cmd) => {

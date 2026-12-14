@@ -98,6 +98,7 @@ module.exports = defineConfig({
 | `default_provider` | `string` | Identifier of the provider for indexes that don't name one, such as `search-postgres`. Required when more than one provider is registered. | The only registered provider |
 | `index_prefix` | `string` | Prefix added to every physical index name, for search engines shared by multiple applications. | - |
 | `reindex.batch_size` | `number` | Documents written to the engine per request while filling an index. | `100` |
+| `seed_on_start` | `boolean` | Whether workers fill new, empty, failed or changed indexes when the application starts. When `false`, only a manual reindex fills them. On Medusa Cloud, `MEDUSA_CLOUD_SEARCH_SEED_ON_START=false` sets it. | `true` |
 
 ## Resources
 

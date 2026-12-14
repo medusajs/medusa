@@ -120,15 +120,14 @@ interface ActivityItemProps {
 
 const ActivityItem = ({ item, isFirst = false }: ActivityItemProps) => {
   const { hasPermission } = usePermissions()
-  const showUser = !!item.userId && hasPermission("user:read")
+  const isUserActor = !!item.userId?.startsWith("user_")
+  const canReadUser = isUserActor && hasPermission("user:read")
 
-  const { user, isPending, isError, error } = useUser(item.userId!, undefined, {
-    enabled: showUser,
+  const { user, isPending, isError } = useUser(item.userId!, undefined, {
+    enabled: canReadUser,
   })
 
-  if (isError) {
-    throw error
-  }
+  const showUser = canReadUser && !isError
 
   const isUserLoaded = !isPending && !!user && !!item.userId
 

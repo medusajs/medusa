@@ -2,6 +2,7 @@ import { createRequire } from "module"
 import { BUNDLE_FILE_NAME, EXTERNAL_PREFIX } from "../constants"
 import { resolveFrom } from "../packages"
 import { RUNTIME_PATH_KEYS } from "../paths"
+import { RUNTIME_CALL_ENTRY } from "./call-entry"
 import { RUNTIME_MISSING_MODULE_HINT } from "./missing-module-hint"
 import { RUNTIME_VIRTUAL_FS } from "./virtual-fs"
 
@@ -15,6 +16,7 @@ export function createEntry({
   manifest,
   registry,
   startFile,
+  checkFile,
   migrateFiles,
   globalSetupFiles,
   directories,
@@ -26,6 +28,8 @@ export function createEntry({
   manifest: unknown
   registry: Map<string, string>
   startFile: string
+  /** The `check` command's module: loads everything the manifest deferred */
+  checkFile: string
   /** The `db:migrate*` commands' modules, by command name */
   migrateFiles: Record<string, string>
   globalSetupFiles: string[]
@@ -53,6 +57,7 @@ export function createEntry({
   return `${RUNTIME_PATH_KEYS}
 ${RUNTIME_VIRTUAL_FS}
 ${RUNTIME_MISSING_MODULE_HINT}
+${RUNTIME_CALL_ENTRY}
 // Required directly by another program (e.g. a test runner) rather than run
 // through the launcher: expose the bundle's modules and run nothing. The
 // host's own code reads the same files from disk, so the virtual fs (which
@@ -146,7 +151,6 @@ globalThis.__medusaRequireFrom = (file) => {
   }
   return req;
 };
-var __loading = new Set();
 var __load = __Module._load;
 __Module._load = function (request, parent, isMain) {
   if (request.startsWith(${JSON.stringify(EXTERNAL_PREFIX)})) {
@@ -178,10 +182,11 @@ __Module._load = function (request, parent, isMain) {
         throw new Error("'" + left + "' is not in this bundle: the configuration 'medusa build --bundle' saw did not use it. Enable it in the configuration the build sees and build again.");
       }
     }
-    // Entries left external are plain requires: don't loop back here.
-    if (hit && !__loading.has(hit)) {
-      __loading.add(hit);
-      try { return hit(); } finally { __loading.delete(hit); }
+    // A bundled file answers from the bundle, also while it is still loading
+    // (a file required again by what it calls); an entry left external loads
+    // from the disk
+    if (hit) {
+      return __medusaCallEntry(hit, () => __load.apply(this, arguments));
     }
   }
   return __load.apply(this, arguments);
@@ -217,7 +222,10 @@ ${Object.entries(migrateFiles)
   )
   .join("\n")}
 };
-if (__migrateFiles[__command.name]) {
+if (__command.name === "check") {
+  process.env.NODE_ENV = process.env.NODE_ENV || "production";
+  require(${JSON.stringify(checkFile)}).default({ directory: process.cwd() });
+} else if (__migrateFiles[__command.name]) {
   process.env.NODE_ENV = process.env.NODE_ENV || "development";
   __migrateFiles[__command.name]().default(Object.assign({ directory: process.cwd() }, __args));
 } else {

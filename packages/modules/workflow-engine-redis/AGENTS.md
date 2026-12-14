@@ -58,11 +58,12 @@ yarn test:integration           # needs Postgres (DB_* env vars) and Redis on lo
 yarn migration:create           # after any change in src/models
 ```
 
-- Integration tests: `index.spec.ts`, `race.spec.ts`, `retry-interval.spec.ts`, run one after another by `test:integration` (extra args only reach the last run, so call jest directly for a single file); fixtures in `integration-tests/__fixtures__/`. `integration-tests/utils/database.ts` deletes `bull:*` and `dtrx:*` keys in Redis at `REDIS_URL` (default `redis://localhost:6379`), and `index.spec.ts` hardcodes `redisUrl: "localhost:6379"`.
+- Integration tests: `index.spec.ts`, `race.spec.ts`, `retry-interval.spec.ts`, `hook-input.spec.ts`, `scheduled-concurrency.spec.ts`, run one after another by `test:integration` (extra args only reach the last run, so call jest directly for a single file); fixtures in `integration-tests/__fixtures__/`. `integration-tests/utils/database.ts` deletes `bull:*` and `dtrx:*` keys in Redis at `REDIS_URL` (default `redis://localhost:6379`), and `index.spec.ts` hardcodes `redisUrl: "localhost:6379"`.
 
 ## Gotchas
 
 - Workers, the job queue, and the cleaner queue only exist when `worker_mode` is not `"server"`. On a server-only instance, retries and timeouts are enqueued but processed elsewhere, and `schedule()` is a no-op (`jobQueue` is undefined).
+- Scheduled workflows with `concurrency: "forbid"` (the default) skip a tick, rather than delay it, while an earlier tick of the same workflow is still active in the BullMQ job queue (`jobQueue.getActive()`). This only covers the awaited `run`, so a workflow with async steps can still overlap. `concurrency: "allow"` skips the check.
 - The loader throws when no `redisUrl` / `url` is set, but connection errors are only logged.
 - Shutdown: workers close in `onApplicationPrepareShutdown` (waits for running jobs), queues and Redis connections close in `onApplicationShutdown`.
 - On start it removes every repeatable job and Job Scheduler on the main queue (pre-2.6 versions scheduled jobs there) and every one except `clear-expired-executions` on the cleaner queue, plus their pending `repeat:*` runs. Keys and delayed job ids are read from the `repeat` and `delayed` sorted sets because BullMQ v6's `getJobSchedulers` throws on repeatable jobs written by older BullMQ versions; when nothing needs removing this costs one `ZRANGE` per queue. Legacy `schedule_<id>` entries on the job queue are taken over by `upsertJobScheduler`.

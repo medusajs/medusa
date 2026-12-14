@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/auth",
-  "version": "2.23.1",
+  "version": "2.23.2",
   "description": "Medusa Auth module",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -43,10 +43,11 @@
     "orm:cache:clear": "MIKRO_ORM_CLI_CONFIG=./mikro-orm.config.dev.ts MIKRO_ORM_ALLOW_GLOBAL_CLI=true medusa-mikro-orm cache:clear"
   },
   "devDependencies": {
-    "@medusajs/framework": "2.23.1",
-    "@medusajs/test-utils": "2.23.1"
+    "@medusajs/framework": "2.23.2",
+    "@medusajs/test-utils": "2.23.2"
   },
   "dependencies": {
+    "@medusajs/oidc": "2.23.2",
     "@otplib/core": "^13.5.0",
     "@otplib/plugin-crypto-node": "^13.5.0",
     "@otplib/totp": "^13.5.0",
@@ -56,6 +57,6 @@
     "scrypt-kdf": "^4.0.0"
   },
   "peerDependencies": {
-    "@medusajs/framework": "2.23.1"
+    "@medusajs/framework": "2.23.2"
   }
 }

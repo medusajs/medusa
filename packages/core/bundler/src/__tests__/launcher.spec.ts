@@ -92,6 +92,10 @@ describe("bundle launcher", () => {
     })
   })
 
+  it("supports check, which takes no options", () => {
+    expect(launch(dir, ["check"]).command).toEqual({ name: "check", args: {} })
+  })
+
   it("exposes its own path, to run those child processes", () => {
     expect(launch(dir, []).launcher).toEqual(path.join(dir, BUNDLE_FILE_NAME))
   })
@@ -124,6 +128,8 @@ describe("launcher and CLI flag tables", () => {
   it("list the same flags for each command", () => {
     const cliFlags = require("../../../../cli/medusa-cli/bundle-flags")
     const launcherFlags = extractTable(LAUNCHER, "FLAGS")
+    // Only run through the bundle's launcher, never handed over by the CLI
+    delete launcherFlags.check
 
     expect(Object.keys(launcherFlags).sort()).toEqual(
       Object.keys(cliFlags).sort()

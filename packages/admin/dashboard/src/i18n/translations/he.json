@@ -76,6 +76,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "הרחב {{title}}",
     "numberOfKeys_one": "{{count}} מפתח",
     "numberOfKeys_two": "{{count}} מפתחות",
     "numberOfKeys_many": "{{count}} מפתחות",
@@ -293,6 +294,7 @@
         "title": "ניווט",
         "description": "תפריט ניווט עבור לוח המחוונים."
       },
+      "toggleSidebar": "הצג/הסתר סרגל צד",
       "common": {
         "extensions": "הרחבות"
       },
@@ -3746,6 +3748,7 @@
     "subtitle": "צפה באינדקסי חיפוש רשומים ובנה אותם מחדש מנתוני המקור.",
     "fieldsLabel": "שדות מואנדקסים",
     "providerLabel": "ספק",
+    "lastSyncedAtLabel": "סונכרן לאחרונה",
     "reindex": "בנה מחדש אינדקס",
     "reindexConfirmationTitle": "לבנות מחדש את {{name}}?",
     "reindexConfirmation": "פעולה זו בונה מחדש את האינדקס \"{{name}}\" מנתוני המקור שלו. תוצאות החיפוש עבור אינדקס זה עשויות להיות חלקיות עד שהבנייה מחדש תסתיים.",
@@ -4123,7 +4126,8 @@
     },
     "noPermissions": {
       "title": "אין הרשאות עדיין",
-      "description": "לא הוקצו לך הרשאות עדיין. פנה למנהל המערכת שלך כדי לבקש גישה לאזורים שאתה זקוק להם."
+      "description": "לא הוקצו לך הרשאות עדיין. פנה למנהל המערכת שלך כדי לבקש גישה לאזורים שאתה זקוק להם.",
+      "noRoleDescription": "לא הוקצה לך תפקיד עדיין. פנה למנהל המערכת כדי שיקצה לך תפקיד."
     },
     "requiredPermissions": {
       "title": "הרשאות נדרשות",

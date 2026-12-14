@@ -74,6 +74,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Extindeți {{title}}",
     "drawer": {
       "description": "Vizualizați datele JSON pentru acest obiect.",
       "header_one": "JSON <0>· {{count}} cheie</0>",
@@ -288,6 +289,7 @@
         "title": "Navigare",
         "description": "Meniul de navigare pentru tabloul de bord."
       },
+      "toggleSidebar": "Comutați bara laterală",
       "common": {
         "extensions": "Extensii"
       },
@@ -3702,6 +3704,7 @@
     "subtitle": "Vizualizați indexurile de căutare înregistrate și reconstruiți-le din datele sursă.",
     "fieldsLabel": "Câmpuri indexate",
     "providerLabel": "Furnizor",
+    "lastSyncedAtLabel": "Ultima sincronizare",
     "reindex": "Reindexați",
     "reindexConfirmationTitle": "Reindexați {{name}}?",
     "reindexConfirmation": "Aceasta reconstruiește indexul \"{{name}}\" din datele sale sursă. Rezultatele de căutare pentru acest index pot fi incomplete până la finalizarea reconstrucției.",
@@ -4072,7 +4075,8 @@
     },
     "noPermissions": {
       "title": "Nicio permisiune deocamdată",
-      "description": "Nu aveți nicio permisiune atribuită deocamdată. Contactați administratorul dvs. pentru a solicita acces la zonele de care aveți nevoie."
+      "description": "Nu aveți nicio permisiune atribuită deocamdată. Contactați administratorul dvs. pentru a solicita acces la zonele de care aveți nevoie.",
+      "noRoleDescription": "Nu vi s-a atribuit niciun rol deocamdată. Cereți unui administrator să vă atribuie un rol."
     },
     "requiredPermissions": {
       "title": "Permisiuni necesare",
