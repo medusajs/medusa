@@ -48,6 +48,7 @@ Cloud's storefront hosting includes the following features:
 5. **Custom domains**: Set up custom domains for your storefronts to use branded URLs for your customers.
 6. **SSL Certificates**: Cloud automatically provisions and renews SSL certificates for your custom domains, ensuring secure connections for your customers.
 8. **Environment-specific configurations**: Each environment (production, staging, previews) has its own configuration, allowing you to test changes without affecting the live storefront.
+9. **Performance settings**: Serve your storefront's pages from a CDN, run your storefront close to your Medusa backend, and more. Learn more in the [Storefront Settings](./settings/page.mdx) guide.
 
 ---
 
@@ -69,6 +70,24 @@ Cloud currently supports deploying storefronts built with the following framewor
 3. [Tanstack Start](https://tanstack.com/start) v1.132.0+ (React and Solid)
 
 If you're using a different framework for your storefront, contact support to request it.
+
+---
+
+## Manage Storefront Performance Settings
+
+<RolesBadge roles={["developer"]} />
+
+Each environment's storefront has performance-optimization settings that you can manage from the environment's dashboard. These settings are available only if the environment has a storefront. They're useful to improve the performance and load times of your storefront for end users.
+
+To manage an environment's storefront settings:
+
+1. In the [environment's dashboard](../environments/long-lived/page.mdx#open-environment-dashboard), click **Storefront** in the sidebar.
+2. Use the toggles on the page to enable or disable the following settings:
+   - **CDN caching**: By enabling this, the storefront's pages will be cached at the CDN edge, improving load times for users. This only works if their Cache-Control headers allow it.
+   - **Smart Placement**: By enabling this, you place the storefront closer to the backend rather than closer to the visitor. This speeds up page load if the storefront makes sequential requests to the backend.
+   - **Tag cache regional replication**: By enabling this, your Next.js storefront's cache tags will be replicated across multiple regions, improving cache hit rates and reducing latency for users in different geographic locations.
+
+Medusa saves the change as soon as you toggle a setting, and shows a notification confirming the change.
 
 ---
 
@@ -110,6 +129,9 @@ The cache works as follows:
 - On-demand revalidation with `revalidatePath` and `revalidateTag` clears the cached page for all instances.
 - The cache is scoped to a deployment. After a new deployment, your storefront renders each page again on its first request.
 - Cached pages expire one day after they're generated. Your storefront renders an expired page again on its next request.
+- `revalidatePath` and `revalidateTag` don't clear pages cached with [CDN caching](./settings/page.mdx#cdn-caching). To remove them, [purge the CDN cache](./settings/page.mdx#purge-the-cdn-cache).
+
+For new projects, Medusa stores this cache in the project's region, close to your Medusa backend.
 
 <Note title="Tip">
 

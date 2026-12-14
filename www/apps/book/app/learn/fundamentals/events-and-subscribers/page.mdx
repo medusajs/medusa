@@ -103,6 +103,73 @@ If your subscriber is not working as expected, refer to the [Subscriber Troubles
 
 ---
 
+## Error Handling in Subscribers
+
+Subscribers run asynchronously, outside the flow that emitted the event. So, if a subscriber throws an error, the error doesn't fail the workflow or API route that emitted the event.
+
+When a subscriber function throws an error or its returned promise rejects:
+
+- The Event Module catches the error and logs it with the message `An error occurred while processing <event_name>`, followed by the error.
+- The rest of the subscriber function after the line that threw doesn't run.
+- Other subscribers of the same event still run. Each subscriber is handled independently.
+
+Whether Medusa retries the failed subscriber depends on the Event Module you use:
+
+- [Local Event Module](!resources!/infrastructure-modules/event/local): Medusa never retries the subscriber.
+- [Redis Event Module](!resources!/infrastructure-modules/event/redis): By default, Medusa doesn't retry the subscriber and logs a warning that retrying isn't configured. If you set the `attempts` property in the module's `jobOptions` option to a number greater than `1`, Medusa retries the event up to that number of attempts. On retry, only the subscribers that failed run again. Subscribers that succeeded in a previous attempt don't run again.
+
+If a part of your subscriber is independent from the rest, wrap it in a `try...catch` block so that its failure doesn't stop the rest of the subscriber. For example:
+
+```ts title="src/subscribers/order-placed.ts"
+import { SubscriberArgs, type SubscriberConfig } from "@medusajs/framework"
+import { sendOrderConfirmationWorkflow } from "../workflows/send-order-confirmation"
+import { syncOrderWorkflow } from "../workflows/sync-order"
+import {
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
+
+export default async function orderPlacedHandler({
+  event: { data },
+  container,
+}: SubscriberArgs<{ id: string }>) {
+  const logger = container.resolve(
+    ContainerRegistrationKeys.LOGGER
+  )
+
+  try {
+    await syncOrderWorkflow(container)
+      .run({
+        input: {
+          id: data.id,
+        },
+      })
+  } catch (error) {
+    logger.error(`Failed to sync order ${data.id}: ${error}`)
+  }
+
+  await sendOrderConfirmationWorkflow(container)
+    .run({
+      input: {
+        id: data.id,
+      },
+    })
+}
+
+export const config: SubscriberConfig = {
+  event: `order.placed`,
+}
+```
+
+In this example, if the `syncOrderWorkflow` fails, the subscriber logs the error and still executes the `sendOrderConfirmationWorkflow`.
+
+<Note>
+
+When you execute a workflow in a subscriber and the workflow fails, the workflow's `run` method throws the error by default, which stops the subscriber. Learn more in the [Workflow Errors](../workflows/errors/page.mdx) chapter.
+
+</Note>
+
+---
+
 ## Event Module
 
 The subscription and emitting of events is handled by an Event Module, an Infrastructure Module that implements the pub/sub functionalities of Medusa's event system.

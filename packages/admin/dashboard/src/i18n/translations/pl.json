@@ -3731,6 +3731,7 @@
     "subtitle": "Przeglądaj zarejestrowane indeksy wyszukiwania i przebudowuj je na podstawie danych źródłowych.",
     "fieldsLabel": "Indeksowane pola",
     "providerLabel": "Dostawca",
+    "lastSyncedAtLabel": "Ostatnio zsynchronizowano",
     "reindex": "Przebuduj indeks",
     "reindexConfirmationTitle": "Przebudować indeks {{name}}?",
     "reindexConfirmation": "Spowoduje to przebudowanie indeksu „{{name}}” na podstawie jego danych źródłowych. Do czasu zakończenia przebudowy wyniki wyszukiwania dla tego indeksu mogą być niepełne.",

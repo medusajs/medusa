@@ -2340,6 +2340,10 @@ export const filesMap = [
     "pathname": "/troubleshooting/medusa-admin/build-error"
   },
   {
+    "filePath": "/www/apps/resources/app/troubleshooting/medusa-admin/error-occurred/page.mdx",
+    "pathname": "/troubleshooting/medusa-admin/error-occurred"
+  },
+  {
     "filePath": "/www/apps/resources/app/troubleshooting/medusa-admin/no-widget-route/page.mdx",
     "pathname": "/troubleshooting/medusa-admin/no-widget-route"
   },
@@ -6970,6 +6974,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/functions/core_flows.Order.Workflows_Order.validateOrderCreditLinesStep/page.json",
     "pathname": "/references/medusa-workflows/validateOrderCreditLinesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/functions/core_flows.Order.Workflows_Order.validateReturnShippingOptionStep/page.json",
+    "pathname": "/references/medusa-workflows/validateReturnShippingOptionStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/variables/core_flows.Order.Workflows_Order.acceptOrderTransferWorkflowId/page.json",
@@ -12606,6 +12614,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidatePriceListsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidatePriceListsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateReturnShippingOptionStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateReturnShippingOptionStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateShipmentStepInput/page.json",
@@ -30804,26 +30816,6 @@ export const filesMap = [
     "pathname": "/references/types/interfaces/types.AdminUpsertGeoZone"
   },
   {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.AuditLogDTO/page.json",
-    "pathname": "/references/types/interfaces/types.AuditLogDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.AuditLogDateRange/page.json",
-    "pathname": "/references/types/interfaces/types.AuditLogDateRange"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.AuditLogFindConfig/page.json",
-    "pathname": "/references/types/interfaces/types.AuditLogFindConfig"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.AuditLogRequest/page.json",
-    "pathname": "/references/types/interfaces/types.AuditLogRequest"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.AuditModuleOptions/page.json",
-    "pathname": "/references/types/interfaces/types.AuditModuleOptions"
-  },
-  {
     "filePath": "/www/apps/resources/references/types/interfaces/types.AuthContext/page.json",
     "pathname": "/references/types/interfaces/types.AuthContext"
   },
@@ -31280,10 +31272,6 @@ export const filesMap = [
     "pathname": "/references/types/interfaces/types.CreateAccountHolderOutput"
   },
   {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.CreateAuditLogDTO/page.json",
-    "pathname": "/references/types/interfaces/types.CreateAuditLogDTO"
-  },
-  {
     "filePath": "/www/apps/resources/references/types/interfaces/types.CreateCartAddressDTO/page.json",
     "pathname": "/references/types/interfaces/types.CreateCartAddressDTO"
   },
@@ -31388,10 +31376,6 @@ export const filesMap = [
     "pathname": "/references/types/interfaces/types.FileServiceUploadResult"
   },
   {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.FilterableAuditLogProps/page.json",
-    "pathname": "/references/types/interfaces/types.FilterableAuditLogProps"
-  },
-  {
     "filePath": "/www/apps/resources/references/types/interfaces/types.FixtureEntryPoints/page.json",
     "pathname": "/references/types/interfaces/types.FixtureEntryPoints"
   },
@@ -31414,10 +31398,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.IAnalyticsProvider/page.json",
     "pathname": "/references/types/interfaces/types.IAnalyticsProvider"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.IAuditModuleService/page.json",
-    "pathname": "/references/types/interfaces/types.IAuditModuleService"
   },
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.IAuditProvider/page.json",
@@ -31714,14 +31694,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/types/types.AdminUpsertFulfillmentSetServiceZoneGeoZone/page.json",
     "pathname": "/references/types/types/types.AdminUpsertFulfillmentSetServiceZoneGeoZone"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.AuditActorType/page.json",
-    "pathname": "/references/types/types/types.AuditActorType"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.AuditOutcome/page.json",
-    "pathname": "/references/types/types/types.AuditOutcome"
   },
   {
     "filePath": "/www/apps/resources/references/types/types/types.BasePaymentCollectionStatus/page.json",
@@ -32246,10 +32218,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/types.AnalyticsTypes/page.json",
     "pathname": "/references/types/types.AnalyticsTypes"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types.AuditTypes/page.json",
-    "pathname": "/references/types/types.AuditTypes"
   },
   {
     "filePath": "/www/apps/resources/references/types/types.CacheTypes/page.json",

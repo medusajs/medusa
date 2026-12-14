@@ -338,6 +338,7 @@ medusaIntegrationTestRunner({
           name: "product",
           entity: "product",
           status: "ready",
+          last_synced_at: expect.any(String),
         })
         expect(product.fields.map((field) => field.name).sort()).toEqual(
           ["handle", "id", "sales_channel_ids", "status", "title"].sort()

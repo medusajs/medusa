@@ -337,6 +337,13 @@ export const sidebar = [
             type: "link",
             title: "Storefront",
             path: "/storefront",
+            children: [
+              {
+                type: "link",
+                title: "Settings",
+                path: "/storefront/settings",
+              },
+            ],
           },
           {
             type: "link",
