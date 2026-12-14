@@ -452,7 +452,7 @@ describe("OidcEngine", () => {
     })
   })
 
-  describe("discovery caching via the cache module", () => {
+  describe("discovery caching via the caching module", () => {
     const options: OidcEngineOptions = {
       issuer: ISSUER,
       client_id: "client-123",
@@ -460,45 +460,51 @@ describe("OidcEngine", () => {
       discovery_cache_ttl_ms: 3600_000,
     }
 
-    it("stores the discovery document in the cache module on a miss", async () => {
+    it("stores the discovery document in the caching module on a miss", async () => {
       const fetchSpy = mockFetch().mockResolvedValue(
         jsonResponse(discoveryDocument)
       )
 
-      const cache = {
+      const caching = {
         get: jest.fn().mockResolvedValue(null),
         set: jest.fn().mockResolvedValue(undefined),
-        invalidate: jest.fn().mockResolvedValue(undefined),
+        clear: jest.fn().mockResolvedValue(undefined),
       }
 
-      const engine = new OidcEngine(options, cache as any)
+      const engine = new OidcEngine(options, caching as any)
       await engine.buildAuthorizationUrl({ state: "one" })
 
-      expect(cache.get).toHaveBeenCalledWith(`oidc:discovery:${ISSUER}`)
+      expect(caching.get).toHaveBeenCalledWith({
+        key: `oidc:discovery:${ISSUER}`,
+      })
       expect(discoveryCalls(fetchSpy)).toHaveLength(1)
-      // TTL is passed to the cache module in seconds.
-      expect(cache.set).toHaveBeenCalledWith(
-        `oidc:discovery:${ISSUER}`,
-        expect.objectContaining({ issuer: ISSUER }),
-        3600
-      )
+      // TTL is passed to the caching module in seconds.
+      expect(caching.set).toHaveBeenCalledWith({
+        key: `oidc:discovery:${ISSUER}`,
+        data: expect.objectContaining({ issuer: ISSUER }),
+        ttl: 3600,
+        tags: [],
+        options: { autoInvalidate: false },
+      })
     })
 
     it("uses the cached discovery document and skips network discovery on a hit", async () => {
       const fetchSpy = mockFetch()
 
-      const cache = {
+      const caching = {
         get: jest.fn().mockResolvedValue(discoveryDocument),
         set: jest.fn().mockResolvedValue(undefined),
-        invalidate: jest.fn().mockResolvedValue(undefined),
+        clear: jest.fn().mockResolvedValue(undefined),
       }
 
-      const engine = new OidcEngine(options, cache as any)
+      const engine = new OidcEngine(options, caching as any)
       await engine.buildAuthorizationUrl({ state: "one" })
 
-      expect(cache.get).toHaveBeenCalledWith(`oidc:discovery:${ISSUER}`)
+      expect(caching.get).toHaveBeenCalledWith({
+        key: `oidc:discovery:${ISSUER}`,
+      })
       expect(fetchSpy).not.toHaveBeenCalled()
-      expect(cache.set).not.toHaveBeenCalled()
+      expect(caching.set).not.toHaveBeenCalled()
     })
   })
 

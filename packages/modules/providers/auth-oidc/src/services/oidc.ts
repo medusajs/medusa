@@ -3,7 +3,7 @@ import {
   AuthenticationInput,
   AuthenticationResponse,
   AuthIdentityProviderService,
-  ICacheService,
+  ICachingModuleService,
   Logger,
   OidcAuthProviderOptions,
   OidcTokenEndpointAuthMethod,
@@ -18,7 +18,7 @@ import { assertSecureUrl, basicCredentialsNeedEncoding } from "../utils"
 
 type InjectedDependencies = {
   logger: Logger
-  cache?: ICacheService
+  caching?: ICachingModuleService
 }
 
 // A generic failure message returned to the client; the detailed cause is only ever logged server-side.
@@ -82,14 +82,14 @@ export class OidcAuthService extends AbstractAuthModuleProvider {
   }
 
   constructor(
-    { logger, cache }: InjectedDependencies,
+    { logger, caching }: InjectedDependencies,
     options: OidcAuthProviderOptions
   ) {
     // @ts-ignore
     super(...arguments)
     this.config_ = options
     this.logger_ = logger
-    this.engine_ = new OidcEngine(options, cache)
+    this.engine_ = new OidcEngine(options, caching)
 
     if (
       options.token_endpoint_auth_method === "client_secret_basic" &&
