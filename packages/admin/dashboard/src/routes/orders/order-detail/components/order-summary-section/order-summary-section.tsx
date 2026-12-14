@@ -793,7 +793,7 @@ const CostBreakdown = ({
       </>
       <div className="flex items-center justify-between text-ui-fg-base">
         <Text className="text-ui-fg-subtle" size="small" leading="compact">
-          {t("fields.total")}
+          {t("orders.summary.originalTotal")}
         </Text>
         <Text
           className="text-bold text-ui-fg-subtle"
