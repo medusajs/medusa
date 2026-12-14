@@ -6,6 +6,7 @@ import { writeCodeCache } from "./code-cache"
 import {
   BUNDLE_FILE_NAME,
   CODE_CACHE_FILE_NAME,
+  ENTRY_FILE_NAME,
   PACKAGES_FILE_NAME,
   MAIN_FILE_NAME,
 } from "./constants"
@@ -286,7 +287,7 @@ export async function bundleBackend({
       SIDE_EFFECT.test(readFileSync(file, "utf8"))
   )
 
-  const entryFile = path.join(outDir, "__medusa-entry.js")
+  const entryFile = path.join(outDir, ENTRY_FILE_NAME)
   const transform = createTransforms({
     outDir,
     entryFile,

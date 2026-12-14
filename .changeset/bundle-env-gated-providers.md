@@ -1,5 +1,6 @@
 ---
 "@medusajs/medusa": patch
+"@medusajs/bundler": patch
 ---
 
-fix(medusa): bundle providers that medusa-config enables only at run time
+fix(medusa,bundler): bundle providers that medusa-config enables only at run time
