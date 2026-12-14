@@ -527,5 +527,6 @@ export const generatedEditDates = {
   "app/lint/rules/no-direct-variable-mutation-in-workflow/page.mdx": "2026-11-27T07:40:23.437Z",
   "app/troubleshooting/medusa-admin/error-occurred/page.mdx": "2026-12-01T10:10:51.936Z",
   "app/commerce-modules/store-credit/workflows/page.mdx": "2026-11-27T14:25:19.686Z",
-  "app/enterprise/rbac/admin-customizations/page.mdx": "2026-11-30T15:48:33.819Z"
+  "app/enterprise/rbac/admin-customizations/page.mdx": "2026-11-30T15:48:33.819Z",
+  "app/enterprise/sso/provider-options/page.mdx": "2026-12-14T12:37:45.046Z"
 }
