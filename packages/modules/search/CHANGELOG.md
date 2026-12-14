@@ -1,5 +1,14 @@
 # @medusajs/search
 
+## 2.23.2
+
+### Patch Changes
+
+- [#18116](https://github.com/medusajs/medusa/pull/18116) [`427722f`](https://github.com/medusajs/medusa/commit/427722fa4b611495659ae7fc29db69217738e7ed) Thanks [@sradevski](https://github.com/sradevski)! - feat(search,utils,types): add a `seed_on_start` option to the Search Module, set to `false` on Medusa Cloud by `MEDUSA_CLOUD_SEARCH_SEED_ON_START=false`
+
+- Updated dependencies [[`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e), [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07), [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317), [`0b525be`](https://github.com/medusajs/medusa/commit/0b525bed4665d255fbea4928f8d8f2bc4e411ddf), [`2055da4`](https://github.com/medusajs/medusa/commit/2055da4a7b373df1433a35abbf863a9defec2d0c)]:
+  - @medusajs/framework@2.23.2
+
 ## 2.23.1
 
 ### Patch Changes

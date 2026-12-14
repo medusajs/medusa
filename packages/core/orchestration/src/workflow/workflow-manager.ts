@@ -1,5 +1,8 @@
 import { Context, MedusaContainer } from "@medusajs/types"
-import { loadWorkflowFromManifest } from "@medusajs/utils"
+import {
+  loadDeferredFilesOnce,
+  loadWorkflowFromManifest,
+} from "@medusajs/utils"
 import {
   DistributedTransactionType,
   OrchestratorBuilder,
@@ -73,16 +76,25 @@ class WorkflowManager {
     return WorkflowManager.workflows
   }
 
-  static getWorkflow(workflowId: string) {
-    // Workflows listed in the build manifest are loaded on first use
+  /**
+   * Looks a workflow up by id. Workflows listed in the build manifest are
+   * loaded on first use. With `resolve`, an id that is still missing then
+   * loads every file the manifest defers (once per process) before giving up:
+   * pass it only when the workflow is about to be used, never while one is
+   * being defined or registered, or the whole app loads at boot.
+   */
+  static getWorkflow(workflowId: string, options?: { resolve?: boolean }) {
     if (!WorkflowManager.workflows.has(workflowId)) {
       loadWorkflowFromManifest(workflowId)
+      if (options?.resolve && !WorkflowManager.workflows.has(workflowId)) {
+        loadDeferredFilesOnce(workflowId)
+      }
     }
     return WorkflowManager.workflows.get(workflowId)
   }
 
   static getTransactionDefinition(workflowId): OrchestratorBuilder {
-    if (!WorkflowManager.getWorkflow(workflowId)) {
+    if (!WorkflowManager.getWorkflow(workflowId, { resolve: true })) {
       throw new Error(`Workflow with id "${workflowId}" not found.`)
     }
 

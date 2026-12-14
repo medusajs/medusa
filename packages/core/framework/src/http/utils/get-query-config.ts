@@ -149,7 +149,23 @@ export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
       orderBy = { [order]: "ASC" }
     }
 
-    if (allowed.length && !allowed.includes(orderField)) {
+    const parsedOrderFields = {
+      fields: new Set([orderField]),
+      starFields: new Set<string>(),
+    }
+    const orderFilters = disallowed.length
+      ? [...filters, new DisallowedFieldFilter({ disallowed })]
+      : filters
+    const notAllowedOrderFields = await promiseAll(
+      orderFilters.map((f) =>
+        f.getNotAllowedFields({
+          entity: entity as string,
+          parsedFields: parsedOrderFields,
+        })
+      )
+    )
+
+    if (notAllowedOrderFields.flat().length) {
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
         `Order field ${orderField} is not valid`

@@ -374,6 +374,11 @@ export type MedusaCloudOptions = {
    */
   searchEndpoint?: string
   /**
+   * Whether the Search Module fills indexes when the application starts. Set to `false`
+   * with `MEDUSA_CLOUD_SEARCH_SEED_ON_START=false`, for example on preview environments.
+   */
+  searchSeedOnStart?: boolean
+  /**
    * The endpoint of the Medusa Cloud audit log service. In Medusa Cloud, the Audit Module
    * is added by default when this is set and the license covers the `audit` feature.
    */
@@ -1324,6 +1329,29 @@ export type ConfigModule = {
    * ```
    */
   admin: AdminOptions
+
+  /**
+   * Options for bundled builds (`medusa build --bundle`). Ignored by builds without `--bundle`.
+   *
+   * @example
+   * ```ts title="medusa-config.ts"
+   * module.exports = defineConfig({
+   *   bundle: {
+   *     include: ["src/templates/**\/*.html"],
+   *   },
+   *   // ...
+   * })
+   * ```
+   */
+  bundle?: {
+    /**
+     * Files to ship with the bundle, as paths or globs relative to the project root. Use it for files the app reads
+     * from a path computed at run time (e.g. a template picked by name), which the build can't find on its own.
+     * Each file is copied to where the bundle looks for it, including files of installed packages
+     * (e.g. `node_modules/some-package/data/**`). Patterns can't leave the project root.
+     */
+    include?: string[]
+  }
 
   /**
    * On your Medusa server, you can use [Plugins](https://docs.medusajs.com/learn/fundamentals/plugins) to add re-usable Medusa customizations. Plugins

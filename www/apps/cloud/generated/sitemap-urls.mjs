@@ -110,6 +110,7 @@ export const sitemapUrls = [
   "/setup-locally",
   "/status",
   "/storefront",
+  "/storefront/settings",
   "/usage/compute",
   "/usage",
   "/user",

@@ -202,6 +202,7 @@ export class ConfigManager {
       admin: projectConfig.admin ?? {
         path: "/app",
       },
+      bundle: projectConfig.bundle,
       modules: projectConfig.modules ?? {},
       featureFlags: projectConfig.featureFlags ?? {},
       plugins: projectConfig.plugins ?? [],

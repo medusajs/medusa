@@ -2,12 +2,26 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "fs"
 import { writeFile } from "fs/promises"
 import { createRequire } from "module"
 import path from "path"
-import { BUNDLE_FILE_NAME, MAIN_FILE_NAME } from "./constants"
-import { describeManifest, keyManifest } from "./manifest"
+import { writeCodeCache } from "./code-cache"
+import {
+  BUNDLE_FILE_NAME,
+  CODE_CACHE_FILE_NAME,
+  PACKAGES_FILE_NAME,
+  MAIN_FILE_NAME,
+} from "./constants"
+import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
+import { copyIncludedFiles } from "./include"
+import {
+  describeManifest,
+  describeUnreadable,
+  keyManifest,
+  listUnreadable,
+} from "./manifest"
 import {
   findNodeModulesRoot,
   findPackageRoot,
   isEmbeddable,
+  isProjectOrAppDir,
   packageDistOf,
   packageNameOf,
   readPackageName,
@@ -18,13 +32,20 @@ import { LAUNCHER } from "./runtime/launcher"
 import {
   addPackageExportResolutions,
   createBuildOnlyCommandMatcher,
+  createLeftOut,
   createRegistrable,
   findUnusedModuleEntries,
-  FIRST_PARTY_TEST_FILE,
   packagesResolvedByName,
   scanDirectory,
 } from "./selection"
-import { copyTracedFiles, vendorPackages } from "./trace"
+import {
+  copyTracedFiles,
+  listCopiedPackages,
+  isTraceOutdated,
+  startTrace,
+  traceFiles,
+  vendorPackages,
+} from "./trace"
 import { createTransforms, SIDE_EFFECT } from "./transforms"
 import type { BundleBackendOptions } from "./types"
 
@@ -58,8 +79,17 @@ export async function bundleBackend({
     reads,
     loaded,
     configured,
+    include,
+    unreadable,
   } = await collect()
   logger.info(describeManifest(manifest))
+  const unreadableMessage = describeUnreadable(unreadable)
+  if (unreadableMessage) {
+    logger.info(unreadableMessage)
+    logger.debug(
+      `Files that could not be described:\n${listUnreadable(unreadable).join("\n")}`
+    )
+  }
   logger.debug(`Kept eager: ${JSON.stringify(kept)}`)
 
   const nodeModulesRoot = findNodeModulesRoot(directory)
@@ -104,6 +134,10 @@ export async function bundleBackend({
   ])
   const addDir = (dir: string) => scanDirectory(dir, add)
   dirs.forEach(addDir)
+  // A plugin's folders are scanned at run time (jobs, migration scripts, ...)
+  // and the collection pass doesn't load everything in them: bundle them
+  // whole, as the app and first-party packages are
+  pluginDirs.filter((dir) => existsSync(dir)).forEach(addDir)
   loaded.forEach(add)
 
   // Packages first-party code loads or resolves by name only under some
@@ -173,20 +207,29 @@ export async function bundleBackend({
     }
   }
   // Bundled first-party packages and plugins (their folders are scanned for
-  // resources), outside the app itself
+  // resources), outside the app and project root itself
+  const isProjectOrApp = (dir: string) =>
+    isProjectOrAppDir(dir, { outDir, directory })
   const packageRoots = new Set(
     [...dirs, ...pluginDirs]
-      .filter((dir) => dir !== outDir && !dir.startsWith(outDir + path.sep))
+      .filter((dir) => !isProjectOrApp(dir))
       .map((dir) => findPackageRoot(path.join(dir, "x")) ?? dir)
+      .filter((root) => !isProjectOrApp(root))
   )
   packageRoots.forEach(snapshotTree)
+
+  // The app runs the same way unbundled, so this doesn't stop the build
+  const duplicates = findDuplicatePackages(registry.values())
+  if (duplicates.length) {
+    logger.warn(describeDuplicatePackages(duplicates, directory))
+  }
 
   // Small files read at runtime, plus the package.json of every bundled
   // package (read for versions, e.g. by instrumentation)
   const bundledPackageJsons = new Set<string>()
   for (const file of registry.values()) {
     const root = findPackageRoot(file)
-    if (root && !root.startsWith(outDir)) {
+    if (root && !isProjectOrApp(root)) {
       bundledPackageJsons.add(path.join(root, "package.json"))
     }
   }
@@ -230,6 +273,7 @@ export async function bundleBackend({
   )
 
   const startFile = path.join(medusaDist, "commands/start.js")
+  const checkFile = path.join(medusaDist, "commands/check-bundle.js")
   const migrateFiles = {
     "db:migrate": path.join(medusaDist, "commands/db/migrate.js"),
     "db:migrate:scripts": path.join(medusaDist, "commands/db/run-scripts.js"),
@@ -256,6 +300,7 @@ export async function bundleBackend({
       manifest: keyManifest(manifest, toKey),
       registry,
       startFile,
+      checkFile,
       migrateFiles,
       globalSetupFiles,
       // In key order: the collection pass loads modules concurrently, so the
@@ -297,6 +342,24 @@ export async function bundleBackend({
       bundledFiles.add(path.resolve(input))
     }
   }
+  // What the bundle still loads from disk is traced from the same files
+  // esbuild bundles, while it bundles them
+  const leftOutInput = {
+    unusedModules: Object.keys(unusedModules),
+    bundleDir,
+    medusaDist,
+  }
+  const leftOut = createLeftOut(leftOutInput)
+  const traceInput = {
+    entries: [...registry.values()].filter(
+      (file) => /\.(c|m)?js$/.test(file) && !leftOut(file)
+    ),
+    outDir,
+    nodeModulesRoot,
+    directory,
+    leftOut: leftOutInput,
+  }
+  const tracing = startTrace(traceInput)
   try {
     collectInputs(
       await esbuild.build({
@@ -306,33 +369,37 @@ export async function bundleBackend({
         plugins: [transform.externals(), transform.sources],
       })
     )
+  } catch (error) {
+    tracing.stop()
+    throw error
   } finally {
     rmSync(entryFile, { force: true })
   }
 
+  // The trace reads the output folder as it was before anything is copied
+  // into it
+  let trace = await tracing.result
   const vendored = vendorPackages(transform.vendorRoots, outDir)
-  if (vendored.length) {
-    logger.info(`Copied packages that can't be bundled: ${vendored.join(", ")}`)
+  if (vendored.size) {
+    logger.info(
+      `Copied packages that can't be bundled: ${[...vendored.keys()].join(
+        ", "
+      )}`
+    )
+    // The app itself loads one of them: traced again, now that the app finds
+    // the copy next to the bundle
+    if (isTraceOutdated(trace, [...vendored.values()])) {
+      trace = await traceFiles(traceInput)
+    }
   }
 
-  // Left out on purpose: not traced either, or the trace would copy them (and
-  // everything they import) next to the bundle as plain files
-  const leftOut = (file: string) =>
-    file in unusedModules ||
-    file.startsWith(bundleDir) ||
-    isBuildOnlyCommand(file) ||
-    FIRST_PARTY_TEST_FILE.test(file)
-  const traced = await copyTracedFiles({
-    entries: [...registry.values()].filter(
-      (file) => /\.(c|m)?js$/.test(file) && !leftOut(file)
-    ),
-    leftOut,
+  const traced = copyTracedFiles({
+    trace,
     bundled: bundledFiles,
     // Every module the build compiled is in the registry, by key
     addressable: new Set(registry.values()),
     outDir,
     nodeModulesRoot,
-    directory,
   })
   if (traced.files) {
     logger.info(
@@ -342,7 +409,41 @@ export async function bundleBackend({
     )
   }
 
+  if (include.length) {
+    copyIncludedFiles({
+      patterns: include,
+      directory,
+      outDir,
+      nodeModulesRoot,
+      logger,
+    })
+  }
+
+  await writeFile(
+    path.join(outDir, PACKAGES_FILE_NAME),
+    JSON.stringify(
+      listCopiedPackages(path.join(outDir, "node_modules")).map(
+        (file) => "nm:" + file
+      )
+    )
+  )
   await writeFile(path.join(outDir, BUNDLE_FILE_NAME), LAUNCHER)
+
+  // The bundle runs without it, only with more memory
+  try {
+    const bytes = writeCodeCache(
+      path.join(outDir, MAIN_FILE_NAME),
+      path.join(outDir, CODE_CACHE_FILE_NAME)
+    )
+    logger.info(
+      `Wrote the bundle's code cache (${(bytes / 1e6).toFixed(1)} MB)`
+    )
+  } catch (error) {
+    rmSync(path.join(outDir, CODE_CACHE_FILE_NAME), { force: true })
+    logger.warn(
+      `Could not write the bundle's code cache, so it will use more memory at boot: ${error.message}`
+    )
+  }
 
   logger.info(
     `Bundled backend into ${BUNDLE_FILE_NAME}: ${registry.size} modules (${(

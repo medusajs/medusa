@@ -384,7 +384,7 @@ Payment methods that complete days after checkout, such as bank debits, bank tra
 
 Your storefront shows the payment methods you turn on when it takes payments with the Stripe Payment Element, without a fixed list of payment method types. All Medusa starters do this. Learn how to set it up in a custom storefront in the [Add Medusa Payments to Your Storefront](../storefront/page.mdx#step-4-take-payments-with-the-payment-element) guide.
 
-Apple Pay and Google Pay only show on domains registered with the payment account. Medusa registers the domains of the storefronts you deploy on Cloud, which are the storefront's default domain and its verified custom domains, after each deployment and when a custom domain is verified. Storefronts hosted outside Cloud don't show Apple Pay and Google Pay yet.
+Apple Pay and Google Pay only show on domains registered with the payment account. Medusa registers the domains of the storefronts you deploy on Cloud, which are the storefront's default domain and its verified custom domains, after each deployment and when a custom domain is verified. For a storefront you host outside Cloud, add its domains in the **Storefront domains** section of the environment's **Payments** page. Add each subdomain, including `www`, separately. Each domain shows whether Apple Pay and Google Pay are active on it, and you can hover over an inactive status to see why.
 
 ---
 

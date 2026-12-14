@@ -148,6 +148,17 @@ npx medusa db:migrate
         `100`
       </Table.Cell>
     </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        `seed_on_start` (v2.23.2+)
+      </Table.Cell>
+      <Table.Cell>
+        Whether a worker fills new, empty, failed, or changed indexes when the application starts. When `false`, only a [manual reindex](./reindexing/page.mdx#seeding-on-demand) fills an index, and events still keep the documents they touch up-to-date. Learn more in the [Reindexing and Migrations guide](./reindexing/page.mdx#disable-seeding-at-application-start).
+      </Table.Cell>
+      <Table.Cell>
+        `true`
+      </Table.Cell>
+    </Table.Row>
   </Table.Body>
 </Table>
 
