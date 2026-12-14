@@ -28,12 +28,13 @@ import {
   mergePluginModules,
   Modules,
 } from "@medusajs/framework/utils"
-import { writeFileSync } from "fs"
+import { existsSync, readFileSync, writeFileSync } from "fs"
 import { createRequire } from "module"
 import path, { join } from "path"
 import { initializeContainer } from "../../../loaders"
 import { environmentValues, findEnvironmentValue } from "./environment-values"
 import { isPlainData } from "./plain-data"
+import { findLiteralResolves } from "./static-config-resolves"
 import { toManifestJoinerConfig } from "./manifest-joiner-config"
 import {
   emptyResources,
@@ -314,6 +315,20 @@ async function main() {
   // Every file the manifest points at: the bundler finds the packages to
   // scan into the bundle from the files loaded
   const loaded = new Set(Object.keys(require.cache))
+
+  // What the configuration names but the build's environment left out (a
+  // provider enabled only when a run-time secret is set): handled like a
+  // module the configuration enabled, so its package is bundled and resolves
+  const configured = configuredResolves(configModule)
+  for (const [specifier, file] of resolveStaticConfigModules(
+    directory,
+    new Set(configured)
+  )) {
+    configured.push(specifier)
+    loaded.add(file)
+    diskLookups.resolutions[specifier] ??= file
+    moduleDirs.push(path.dirname(file))
+  }
   for (const file of [
     // Medusa's own workflows, also when nothing in them could be read
     ...coreFlows,
@@ -335,7 +350,7 @@ async function main() {
     resolutions: diskLookups.resolutions,
     reads: [...diskLookups.reads],
     loaded: [...loaded],
-    configured: configuredResolves(configModule),
+    configured,
     include: configModule.bundle?.include ?? [],
   }
 
@@ -372,6 +387,49 @@ function configuredResolves(config: unknown): string[] {
   }
   walk(config)
   return [...found]
+}
+
+/**
+ * The modules and providers the compiled configuration file names with a
+ * literal `resolve` that the evaluated configuration doesn't, as specifier and
+ * resolved file. Only what resolves from the configuration's folder, as it
+ * does at run time, is returned.
+ */
+function resolveStaticConfigModules(
+  directory: string,
+  known: Set<string>
+): Map<string, string> {
+  const resolved = new Map<string, string>()
+  const configFile = [
+    "medusa-config.js",
+    "medusa-config.cjs",
+    "medusa-config.mjs",
+  ]
+    .map((name) => join(directory, name))
+    .find((file) => existsSync(file))
+  if (!configFile) {
+    return resolved
+  }
+  let source: string
+  try {
+    source = readFileSync(configFile, "utf8")
+  } catch {
+    return resolved
+  }
+  for (const specifier of findLiteralResolves(source)) {
+    if (known.has(specifier)) {
+      continue
+    }
+    try {
+      resolved.set(
+        specifier,
+        require.resolve(specifier, { paths: [path.dirname(configFile)] })
+      )
+    } catch {
+      // Not installed: nothing to bundle
+    }
+  }
+  return resolved
 }
 
 /**
