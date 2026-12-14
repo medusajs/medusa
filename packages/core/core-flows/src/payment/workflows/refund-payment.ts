@@ -107,7 +107,7 @@ export const validateRefundPaymentExceedsCapturedAmountStep = createStep(
     )
 
     if (
-      MathBN.lt(
+      MathBN.lte(
         MathBN.sub(capturedAmount, totalRefundedAmount),
         -currencyEpsilon
       )
