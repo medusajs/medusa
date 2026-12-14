@@ -3752,6 +3752,7 @@
     "subtitle": "Peržiūrėkite registruotus paieškos indeksus ir atstatykite juos iš šaltinio duomenų.",
     "fieldsLabel": "Indeksuoti laukai",
     "providerLabel": "Teikėjas",
+    "lastSyncedAtLabel": "Paskutinį kartą sinchronizuota",
     "reindex": "Perindeksuoti",
     "reindexConfirmationTitle": "Perindeksuoti {{name}}?",
     "reindexConfirmation": "Tai atstatys \"{{name}}\" indeksą iš jo šaltinio duomenų. Šio indekso paieškos rezultatai gali būti neišsamūs, kol atstatymas nebus baigtas.",

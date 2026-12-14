@@ -2,10 +2,13 @@ import { Heading, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 import { DataTableFilter } from "../../../../components/table/data-table/data-table-filter"
 import { useOrderTableFilters } from "../../../../hooks/table/filters"
+import { useFeatureFlag } from "../../../../providers/feature-flag-provider"
+import { ConfigurableExportFilters } from "../../../../components/table/configurable-data-table"
+import { useOrderTableAdapter } from "../../order-list/components/order-list-table/order-table-adapter"
 
 export const ExportFilters = () => {
   const { t } = useTranslation()
-  const filters = useOrderTableFilters()
+  const isViewConfigEnabled = useFeatureFlag("view_configurations")
 
   return (
     <div>
@@ -15,8 +18,24 @@ export const ExportFilters = () => {
       </Text>
 
       <div className="mt-4">
-        <DataTableFilter filters={filters} readonly />
+        {isViewConfigEnabled ? (
+          <ConfigurableOrderExportFilters />
+        ) : (
+          <LegacyExportFilters />
+        )}
       </div>
     </div>
   )
+}
+
+const ConfigurableOrderExportFilters = () => {
+  const adapter = useOrderTableAdapter()
+
+  return <ConfigurableExportFilters adapter={adapter} />
+}
+
+const LegacyExportFilters = () => {
+  const filters = useOrderTableFilters()
+
+  return <DataTableFilter filters={filters} readonly />
 }

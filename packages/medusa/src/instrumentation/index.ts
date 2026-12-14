@@ -479,6 +479,8 @@ export function instrumentCache() {
   }
 }
 
+let otelSdk: { shutdown(): Promise<void> } | undefined
+
 /**
  * A helper function to configure the OpenTelemetry SDK with some defaults.
  * For better/more control, please configure the SDK manually.
@@ -564,5 +566,17 @@ export function registerOtel(
   } satisfies Partial<NodeSDKConfiguration>)
 
   sdk.start()
+  otelSdk = sdk
   return sdk
+}
+
+/**
+ * Shuts down the OpenTelemetry SDK that `registerOtel` started, so the spans
+ * it still holds are exported. The `start` command calls it after the
+ * application has shut down.
+ */
+export async function shutdownOtel() {
+  const sdk = otelSdk
+  otelSdk = undefined
+  await sdk?.shutdown()
 }
