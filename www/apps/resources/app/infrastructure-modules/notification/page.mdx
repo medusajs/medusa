@@ -141,7 +141,7 @@ Keep in mind that:
 - A notification is saved with the `pending` status before it's sent. If the provider sends it successfully, its status changes to `success`. If no enabled provider handles the notification's channel or the provider fails to send it, its status changes to `failure` and `createNotifications` throws an error.
 - The module doesn't retry failed notifications automatically. To retry a failed notification, call `createNotifications` again with the same `idempotency_key`.
 
-To check whether a notification with an idempotency key exists, and what its status is, retrieve it with [Query](!docs!/learn/fundamentals/module-links/query):
+To check whether a notification with an idempotency key exists, and what its status is, retrieve it with [Query](!docs!/learn/fundamentals/query):
 
 ```ts
 const { data: notifications } = await query.graph({
