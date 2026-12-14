@@ -1270,6 +1270,7 @@
       "shippingSubtotal": "Shipping Subtotal",
       "discountSubtotal": "Discount Subtotal",
       "taxTotal": "Tax Total",
+      "originalTotal": "Original Total",
       "totalAfterDiscount": "Total After Discount"
     },
     "transfer": {
