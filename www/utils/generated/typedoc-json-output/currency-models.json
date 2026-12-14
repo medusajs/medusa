@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 3826,
+	"id": 3828,
 	"name": "currency-models",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 3827,
+			"id": 3829,
 			"name": "Currency",
 			"variant": "declaration",
 			"kind": 32,
@@ -17,7 +17,7 @@
 					"fileName": "currency.ts",
 					"line": 3,
 					"character": 0,
-					"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/currency/src/models/currency.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/currency/src/models/currency.ts#L3"
 				}
 			],
 			"type": {
@@ -39,14 +39,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 3828,
+									"id": 3830,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 3829,
+											"id": 3831,
 											"name": "code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -64,7 +64,7 @@
 													"fileName": "currency.ts",
 													"line": 4,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/currency/src/models/currency.ts#L4"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/currency/src/models/currency.ts#L4"
 												}
 											],
 											"type": {
@@ -92,7 +92,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 3830,
+											"id": 3832,
 											"name": "symbol",
 											"variant": "declaration",
 											"kind": 1024,
@@ -110,7 +110,7 @@
 													"fileName": "currency.ts",
 													"line": 5,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/currency/src/models/currency.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/currency/src/models/currency.ts#L5"
 												}
 											],
 											"type": {
@@ -126,7 +126,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 3831,
+											"id": 3833,
 											"name": "symbol_native",
 											"variant": "declaration",
 											"kind": 1024,
@@ -144,7 +144,7 @@
 													"fileName": "currency.ts",
 													"line": 6,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/currency/src/models/currency.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/currency/src/models/currency.ts#L6"
 												}
 											],
 											"type": {
@@ -160,7 +160,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 3832,
+											"id": 3834,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -178,7 +178,7 @@
 													"fileName": "currency.ts",
 													"line": 7,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/currency/src/models/currency.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/currency/src/models/currency.ts#L7"
 												}
 											],
 											"type": {
@@ -194,7 +194,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 3833,
+											"id": 3835,
 											"name": "decimal_digits",
 											"variant": "declaration",
 											"kind": 1024,
@@ -212,7 +212,7 @@
 													"fileName": "currency.ts",
 													"line": 8,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/currency/src/models/currency.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/currency/src/models/currency.ts#L8"
 												}
 											],
 											"type": {
@@ -228,7 +228,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 3834,
+											"id": 3836,
 											"name": "rounding",
 											"variant": "declaration",
 											"kind": 1024,
@@ -246,7 +246,7 @@
 													"fileName": "currency.ts",
 													"line": 9,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/4e12db5d15ed6199a97d1568c7752c6c8097f3b0/packages/modules/currency/src/models/currency.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/4a4da7a340b3b268f0997270b9edc1a3f06d41f3/packages/modules/currency/src/models/currency.ts#L9"
 												}
 											],
 											"type": {
@@ -266,12 +266,12 @@
 										{
 											"title": "Properties",
 											"children": [
-												3829,
-												3830,
 												3831,
 												3832,
 												3833,
-												3834
+												3834,
+												3835,
+												3836
 											]
 										}
 									]
@@ -295,53 +295,53 @@
 		{
 			"title": "Variables",
 			"children": [
-				3827
+				3829
 			]
 		}
 	],
 	"packageName": "@medusajs/currency",
 	"symbolIdMap": {
-		"3826": {
+		"3828": {
 			"packageName": "@medusajs/currency",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"3827": {
+		"3829": {
 			"packageName": "@medusajs/currency",
 			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "default"
 		},
-		"3828": {
+		"3830": {
 			"packageName": "@medusajs/currency",
 			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object"
 		},
-		"3829": {
+		"3831": {
 			"packageName": "@medusajs/currency",
 			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.code"
 		},
-		"3830": {
+		"3832": {
 			"packageName": "@medusajs/currency",
 			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.symbol"
 		},
-		"3831": {
+		"3833": {
 			"packageName": "@medusajs/currency",
 			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.symbol_native"
 		},
-		"3832": {
+		"3834": {
 			"packageName": "@medusajs/currency",
 			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.name"
 		},
-		"3833": {
+		"3835": {
 			"packageName": "@medusajs/currency",
 			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.decimal_digits"
 		},
-		"3834": {
+		"3836": {
 			"packageName": "@medusajs/currency",
 			"packagePath": "src/models/currency.ts",
 			"qualifiedName": "__object.rounding"
@@ -352,7 +352,7 @@
 			"1": "../../../../packages/modules/currency/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 3826
+			"1": 3828
 		}
 	}
 }

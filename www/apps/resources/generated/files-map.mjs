@@ -4484,6 +4484,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/validateCartStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCreditAccountsCurrencyStep/page.json",
+    "pathname": "/references/medusa-workflows/validateCreditAccountsCurrencyStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCustomerStoreCreditAccountStep/page.json",
     "pathname": "/references/medusa-workflows/validateCustomerStoreCreditAccountStep"
   },
@@ -12872,6 +12876,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateClaimStoreCreditAccountInputStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateCreditAccountsCurrencyStepInput/page.json",
+    "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateCreditAccountsCurrencyStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateCustomerStoreCreditAccountStepInput/page.json",
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateCustomerStoreCreditAccountStepInput"
   },
@@ -17866,6 +17874,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/auth/types/js_sdk.auth.AuthMfaVerifyPayload/page.json",
     "pathname": "/references/js_sdk/auth/types/js_sdk.auth.AuthMfaVerifyPayload"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/auth/types/js_sdk.auth.AuthMfaVerifyResponse/page.json",
+    "pathname": "/references/js_sdk/auth/types/js_sdk.auth.AuthMfaVerifyResponse"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/auth/types/js_sdk.auth.AuthRedirectResponse/page.json",
