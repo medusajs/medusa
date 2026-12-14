@@ -177,9 +177,9 @@ Keep in mind that:
 - A tag's version key expires after at least seven days, or after the TTL of the entry that created it plus 60 seconds, whichever is longer. A version key created for an entry without a TTL doesn't expire. Once a tag's version key expires, all entries that use the tag become cache misses and the provider caches them again on the next request.
 - Retrieving cached data by tags, rather than by key, scans all keys under the provider's `prefix`, so its cost grows with the size of the cache.
 
-<Note title="Upgrading to Medusa v2.23.3">
+<Note title="Upgrading to Medusa v2.24.0">
 
-Before Medusa v2.23.3, the provider stored an index of the cache entries that use each tag. After you upgrade, the provider treats entries cached by an older version as cache misses and caches them again. The old index keys expire on their own.
+Before Medusa v2.24.0, the provider stored an index of the cache entries that use each tag. After you upgrade, the provider treats entries cached by an older version as cache misses and caches them again. The old index keys expire on their own.
 
 </Note>
 
