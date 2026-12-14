@@ -50,7 +50,7 @@ module.exports = defineConfig({
 - `exchangeCode` uses `oauth4webapi` instead of `openid-client`'s `authorizationCodeGrant`, which strips the query string from the token request's `redirect_uri` and breaks callback URLs that have one (e.g. the admin's `?auth_provider=...`).
 - `src/utils/assert-secure-url.ts`: `issuer` and any endpoint override must be `https`; `http` is allowed only for `localhost`/`127.0.0.1`/`::1` outside production.
 - `nonce` and `code_verifier` are stored in the auth state (`setState`) and replayed on callback.
-- Injects an optional `cache` (`ICacheService`) to share discovery documents; without it, only the per-instance memoized client is used (discovery cache TTL 1 hour).
+- Injects an optional `caching` (`ICachingModuleService`) to share discovery documents; without it, only the per-instance memoized client is used (discovery cache TTL 1 hour).
 
 ## Development
 

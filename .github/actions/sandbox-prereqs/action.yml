@@ -1,0 +1,7 @@
+name: sandbox-prereqs
+description: Installs bubblewrap and allows unprivileged user namespaces, so Claude Code's subprocess env scrub can run
+runs:
+  using: node24
+  # pre runs before harden-runner's pre disables sudo, as long as this step is listed before it.
+  pre: pre.js
+  main: main.js
