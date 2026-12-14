@@ -134,6 +134,14 @@ This prevents the workflow from detaching an active payment from its payment col
 
 </Note>
 
+<Note title="Cart locking">
+
+If the payment collection belongs to a cart, `createPaymentSessionsWorkflow` acquires a lock on the cart's ID while it reads the payment collection's amount and creates the payment session. Cart workflows that change the cart's total hold the same lock, so this prevents the workflow from creating a payment session with a stale amount. The workflow doesn't acquire a lock for payment collections of orders.
+
+If you execute `createPaymentSessionsWorkflow` as a nested workflow, the parent workflow must handle this lock. Learn more in the [Locks in Nested Workflows](!docs!/learn/fundamentals/workflows/locks#locks-in-nested-workflows) documentation.
+
+</Note>
+
 For example:
 
 <CodeTabs group="workflow-service">
