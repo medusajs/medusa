@@ -3,7 +3,7 @@ import {
   AuthenticationInput,
   AuthenticationResponse,
   AuthIdentityProviderService,
-  ICacheService,
+  ICachingModuleService,
   Logger,
   OidcAuthProviderOptions,
 } from "@medusajs/framework/types"
@@ -16,7 +16,7 @@ import { assertSecureUrl } from "../utils"
 
 type InjectedDependencies = {
   logger: Logger
-  cache?: ICacheService
+  caching?: ICachingModuleService
 }
 
 // A generic failure message returned to the client; the detailed cause is only ever logged server-side.
@@ -56,14 +56,14 @@ export class OidcAuthService extends AbstractAuthModuleProvider {
   }
 
   constructor(
-    { logger, cache }: InjectedDependencies,
+    { logger, caching }: InjectedDependencies,
     options: OidcAuthProviderOptions
   ) {
     // @ts-ignore
     super(...arguments)
     this.config_ = options
     this.logger_ = logger
-    this.engine_ = new OidcEngine(options, cache)
+    this.engine_ = new OidcEngine(options, caching)
   }
 
   // The same OIDC package is registered once per IdP (okta, auth0, ...), so the

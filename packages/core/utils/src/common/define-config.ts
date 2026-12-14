@@ -412,7 +412,7 @@ function resolveModules(
 
   const defaultModules = [
     ...sharedModules,
-    { resolve: MODULE_PACKAGE_NAMES[Modules.CACHE] },
+    { resolve: MODULE_PACKAGE_NAMES[Modules.CACHING] },
     { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] },
     { resolve: MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE] },
     { resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING] },
@@ -464,10 +464,6 @@ function resolveModules(
           },
         },
         {
-          resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.CACHE],
-          options: { redisUrl: process.env.REDIS_URL },
-        },
-        {
           resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
           options: {
             redisUrl: process.env.REDIS_URL,
@@ -494,7 +490,6 @@ function resolveModules(
   } else {
     cloudModules.push(
       ...[
-        { resolve: MODULE_PACKAGE_NAMES[Modules.CACHE] },
         { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] },
         { resolve: MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE] },
         { resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING] },
@@ -510,7 +505,8 @@ function resolveModules(
     cloudModules.push({ resolve: MODULE_PACKAGE_NAMES[Modules.AUDIT] })
   }
 
-  if (process.env.CACHE_REDIS_URL) {
+  const cachingRedisUrl = process.env.CACHE_REDIS_URL || process.env.REDIS_URL
+  if (cachingRedisUrl) {
     cloudModules.push({
       resolve: MODULE_PACKAGE_NAMES[Modules.CACHING],
       options: {
@@ -520,12 +516,14 @@ function resolveModules(
             resolve: "@medusajs/medusa/caching-redis",
             is_default: true,
             options: {
-              redisUrl: process.env.CACHE_REDIS_URL,
+              redisUrl: cachingRedisUrl,
             },
           },
         ],
       },
     })
+  } else {
+    cloudModules.push({ resolve: MODULE_PACKAGE_NAMES[Modules.CACHING] })
   }
 
   /**

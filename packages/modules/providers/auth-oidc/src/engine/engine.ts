@@ -1,4 +1,4 @@
-import { ICacheService } from "@medusajs/framework/types"
+import { ICachingModuleService } from "@medusajs/framework/types"
 import { isDefined, MedusaError } from "@medusajs/framework/utils"
 import type { TokenEndpointResponse } from "oauth4webapi" with {
   "resolution-mode": "import",
@@ -80,7 +80,7 @@ export class OidcEngine {
   protected readonly options_: OidcEngineOptions
   protected readonly discoveryCacheTtlMs_: number
   protected readonly httpTimeoutMs_: number
-  protected readonly cache_?: ICacheService
+  protected readonly caching_?: ICachingModuleService
 
   /**
    * The memoized OIDC client configuration. `openid-client` caches the JWKS per
@@ -93,7 +93,7 @@ export class OidcEngine {
   protected clientPromise_?: Promise<Configuration>
   protected clientExpiresAt_ = 0
 
-  constructor(options: OidcEngineOptions, cache?: ICacheService) {
+  constructor(options: OidcEngineOptions, caching?: ICachingModuleService) {
     if (!options?.issuer) {
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
@@ -128,7 +128,7 @@ export class OidcEngine {
     this.discoveryCacheTtlMs_ =
       options.discovery_cache_ttl_ms ?? DEFAULT_DISCOVERY_CACHE_TTL_MS
     this.httpTimeoutMs_ = options.http_timeout_ms ?? DEFAULT_HTTP_TIMEOUT_MS
-    this.cache_ = cache
+    this.caching_ = caching
   }
 
   /**
@@ -430,7 +430,9 @@ export class OidcEngine {
   protected async discoverMetadata_(): Promise<ServerMetadata> {
     const key = `${DISCOVERY_CACHE_KEY_PREFIX}${this.options_.issuer}`
 
-    const cached = await this.cache_?.get<ServerMetadata>(key)
+    const cached = (await this.caching_?.get({
+      key,
+    })) as ServerMetadata | null
     if (cached) {
       return cached
     }
@@ -460,11 +462,13 @@ export class OidcEngine {
     }
     // The spread drops the non-enumerable helper methods so the result is cacheable.
     const metadata = { ...config.serverMetadata() }
-    await this.cache_?.set(
+    await this.caching_?.set({
       key,
-      metadata,
-      Math.floor(this.discoveryCacheTtlMs_ / 1000)
-    )
+      data: metadata,
+      ttl: Math.floor(this.discoveryCacheTtlMs_ / 1000),
+      tags: [],
+      options: { autoInvalidate: false },
+    })
 
     return metadata
   }
