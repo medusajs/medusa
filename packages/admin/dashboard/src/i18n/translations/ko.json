@@ -2396,6 +2396,10 @@
         "title": "최대 수량",
         "description": "이 프로모션이 적용되는 항목의 최대 수량입니다."
       },
+      "line_item_min_quantity": {
+        "title": "최소 수량",
+        "description": "이 프로모션이 적용되기 위해 단일 품목이 가져야 하는 최소 수량입니다."
+      },
       "type": {
         "standard": {
           "title": "표준",

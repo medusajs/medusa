@@ -2324,6 +2324,10 @@
         "title": "Số lượng tối đa",
         "description": "Số lượng mục hàng tối đa mà khuyến mãi này áp dụng."
       },
+      "line_item_min_quantity": {
+        "title": "Số lượng tối thiểu",
+        "description": "Số lượng tối thiểu mà một mục hàng đơn lẻ phải có để khuyến mãi này áp dụng."
+      },
       "type": {
         "standard": {
           "title": "Tiêu chuẩn",

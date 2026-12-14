@@ -2465,6 +2465,10 @@
         "title": "Didžiausias kiekis",
         "description": "Didžiausias prekių kiekis, kuriam taikoma ši akcija."
       },
+      "line_item_min_quantity": {
+        "title": "Mažiausias kiekis",
+        "description": "Mažiausias kiekis, kurį turi turėti vienas prekių eilutės elementas, kad ši akcija jam būtų taikoma."
+      },
       "type": {
         "standard": {
           "title": "Standartinė",

@@ -2406,6 +2406,10 @@
         "title": "Quantité maximum",
         "description": "Quantité maximum d'articles à laquelle cette promotion s'applique."
       },
+      "line_item_min_quantity": {
+        "title": "Quantité minimum",
+        "description": "Quantité minimale qu'un article unique doit avoir pour que cette promotion s'applique à celui-ci."
+      },
       "type": {
         "standard": {
           "title": "Standard",

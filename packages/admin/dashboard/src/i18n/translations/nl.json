@@ -2404,6 +2404,10 @@
         "title": "Maximale hoeveelheid",
         "description": "Maximale hoeveelheid items waarop deze promotie van toepassing is."
       },
+      "line_item_min_quantity": {
+        "title": "Minimale hoeveelheid",
+        "description": "Minimale hoeveelheid die een enkel orderregel moet hebben om deze promotie hierop toe te passen."
+      },
       "type": {
         "standard": {
           "title": "Standaard",

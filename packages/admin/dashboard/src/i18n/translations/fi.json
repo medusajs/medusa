@@ -2385,6 +2385,10 @@
         "title": "Enimmäismäärä",
         "description": "Tämän kampanjan koskema enimmäismäärä tuotteita."
       },
+      "line_item_min_quantity": {
+        "title": "Vähimmäismäärä",
+        "description": "Vähimmäismäärä, jonka yksittäisen tilausrivin tulee sisältää, jotta kampanja kohdistuu siihen."
+      },
       "type": {
         "standard": {
           "title": "Vakio",
