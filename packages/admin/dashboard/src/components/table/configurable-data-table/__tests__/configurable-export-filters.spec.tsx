@@ -3,7 +3,7 @@ import { renderToString } from "react-dom/server"
 import { MemoryRouter } from "react-router-dom"
 import { describe, expect, it, vi } from "vitest"
 
-import { ConfigurableExportFilters } from "./configurable-export-filters"
+import { ConfigurableExportFilters } from "../configurable-export-filters"
 
 vi.mock("@medusajs/ui", () => ({
   Text: ({ children }: { children: React.ReactNode }) => (
@@ -39,13 +39,6 @@ vi.mock("../../../../hooks/table/use-column-filters", () => ({
   }),
 }))
 
-vi.mock(
-  "../../product-list/components/product-list-table/product-table-adapter",
-  () => ({
-    useProductTableAdapter: () => ({ entity: "products", queryPrefix: "p" }),
-  })
-)
-
 describe("ConfigurableExportFilters", () => {
   it("should display the applied product list filters", () => {
     const params = new URLSearchParams({
@@ -56,7 +49,9 @@ describe("ConfigurableExportFilters", () => {
 
     const html = renderToString(
       <MemoryRouter initialEntries={[`/products/export?${params.toString()}`]}>
-        <ConfigurableExportFilters />
+        <ConfigurableExportFilters
+          adapter={{ entity: "products", queryPrefix: "p" } as any}
+        />
       </MemoryRouter>
     )
 
@@ -64,6 +59,25 @@ describe("ConfigurableExportFilters", () => {
     expect(html).toContain("Draft, Published")
     expect(html).toContain("Collection")
     expect(html).toContain("Summer")
+    expect(html).not.toContain("Handle")
+  })
+
+  it("should only display the filters of the given adapter's prefix", () => {
+    const params = new URLSearchParams({
+      o_status: JSON.stringify(["draft"]),
+      p_handle: JSON.stringify("shirt"),
+    })
+
+    const html = renderToString(
+      <MemoryRouter initialEntries={[`/orders/export?${params.toString()}`]}>
+        <ConfigurableExportFilters
+          adapter={{ entity: "orders", queryPrefix: "o" } as any}
+        />
+      </MemoryRouter>
+    )
+
+    expect(html).toContain("Status")
+    expect(html).toContain("Draft")
     expect(html).not.toContain("Handle")
   })
 })
