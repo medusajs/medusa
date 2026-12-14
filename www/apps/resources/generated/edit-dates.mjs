@@ -30,7 +30,7 @@ export const generatedEditDates = {
   "app/commerce-modules/order/transactions/page.mdx": "2026-09-11T07:40:12.249Z",
   "app/commerce-modules/order/page.mdx": "2025-08-26T09:21:49.780Z",
   "app/commerce-modules/payment/module-options/page.mdx": "2026-09-11T07:40:12.260Z",
-  "app/commerce-modules/payment/payment/page.mdx": "2025-05-20T07:51:40.709Z",
+  "app/commerce-modules/payment/payment/page.mdx": "2026-12-14T16:21:01.330Z",
   "app/commerce-modules/payment/payment-collection/page.mdx": "2025-09-01T15:10:39.107Z",
   "app/commerce-modules/payment/payment-flow/page.mdx": "2026-12-14T15:34:11.067Z",
   "app/commerce-modules/payment/payment-provider/stripe/page.mdx": "2026-12-07T16:04:59.580Z",
