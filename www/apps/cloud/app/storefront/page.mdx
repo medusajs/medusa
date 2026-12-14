@@ -72,28 +72,21 @@ If you're using a different framework for your storefront, contact support to re
 
 ---
 
-## Manage Storefront Settings
+## Manage Storefront Performance Settings
 
 <RolesBadge roles={["developer"]} />
 
-Each environment's storefront has settings that you can manage from the environment's dashboard. These settings are available only if the environment has a storefront.
-
-<Note>
-
-The Storefront settings page may not be available to all organizations yet.
-
-</Note>
+Each environment's storefront has performance-optimization settings that you can manage from the environment's dashboard. These settings are available only if the environment has a storefront. They're useful to improve the performance and load times of your storefront for end users.
 
 To manage an environment's storefront settings:
 
 1. In the [environment's dashboard](../environments/long-lived/page.mdx#open-environment-dashboard), click **Storefront** in the sidebar.
 2. Use the toggles on the page to enable or disable the following settings:
-   - **Edge Cache**: Enable or disable edge caching for the environment's storefront.
-   - **Smart Placement**: Enable or disable smart placement for the environment's storefront.
+   - **CDN caching**: By enabling this, the storefront's pages will be cached at the CDN edge, improving load times for users. This only works if their Cache-Control headers allow it.
+   - **Smart Placement**: By enabling this, you place the storefront closer to the backend rather than closer to the visitor. This speeds up page load if the storefront makes sequential requests to the backend.
+   - **Tag cache regional replication**: By enabling this, your Next.js storefront's cache tags will be replicated across multiple regions, improving cache hit rates and reducing latency for users in different geographic locations.
 
 Medusa saves the change as soon as you toggle a setting, and shows a notification confirming the change.
-
-If the environment doesn't have a storefront, the page shows a message instead of the settings. To add a storefront, refer to the [Add Storefront to Existing Project](../projects/page.mdx#add-storefront-to-existing-project) guide.
 
 ---
 
