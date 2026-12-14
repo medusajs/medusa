@@ -65,27 +65,6 @@ You can also create your own [subscriber](!docs!/learn/fundamentals/events-and-s
 
 ![A diagram showcasing the steps of how the getWebhookActionAndData method words](https://res.cloudinary.com/dza7lstvk/image/upload/v1711567415/Medusa%20Resources/payment-webhook_seaocg.jpg)
 
-### getWebhookActionAndData Return Value
-
-If you're implementing a custom payment provider, implement its [getWebhookActionAndData method](/references/payment/provider) to handle webhook events. The method returns an object with the following properties:
-
-- `action`: The action to perform. It can be one of the following values:
-    - `authorized`: The payment was authorized.
-    - `captured`: The payment was captured.
-    - `pending`: The payment is pending.
-    - `pending_authorization`: The payment's authorization is pending and expected to complete asynchronously, such as with bank transfers.
-    - `requires_more`: The payment requires more information.
-    - `failed`: The payment failed.
-    - `canceled`: The payment was canceled.
-    - `not_supported`: The webhook event isn't one that Medusa processes.
-- `data`: An object with the `session_id` of the associated payment session and the `amount` of the payment.
-
-<Note>
-
-The built-in subscriber only processes the `authorized` and `captured` actions. It ignores the other actions, so you can return them for webhook events that Medusa doesn't need to act on.
-
-</Note>
-
 ### How Medusa Processes Authorized and Captured Actions
 
 The `processPaymentWorkflow` performs the following actions based on the returned action:

@@ -1,4 +1,4 @@
-import { CardList } from "docs-ui"
+import { CardList, Table } from "docs-ui"
 
 export const metadata = {
   title: `Notification Module`,
@@ -89,11 +89,50 @@ await notificationModuleService.createNotifications({
 
 The `idempotency_key` is unique across notifications. The Notification Module checks it before sending a notification, based on the stored notification's `status`:
 
-| Stored notification with the same key | What `createNotifications` does |
-| --- | --- |
-| None | Creates the notification and sends it. |
-| `status` is `pending` or `success` | Skips the notification. It doesn't create or send it, and it doesn't throw an error. |
-| `status` is `failure` | Sends the notification again and updates the existing notification instead of creating a new one. |
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Stored notification with the same key
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+
+      What `createNotifications` does
+
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+        None
+      </Table.Cell>
+      <Table.Cell>
+        Creates the notification and sends it.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `status` is `pending` or `success`
+
+      </Table.Cell>
+      <Table.Cell>
+        Skips the notification. It doesn't create or send it, and it doesn't throw an error.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `status` is `failure`
+
+      </Table.Cell>
+      <Table.Cell>
+        Sends the notification again and updates the existing notification instead of creating a new one.
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
 
 Keep in mind that:
 
