@@ -21,7 +21,7 @@ For example, the following URL serves a 640-pixel wide copy of the `images/hero.
 /medusa-cdn/images/width=640/images/hero.png
 ```
 
-Image transformation works with every [supported storefront framework](../page.mdx#supported-storefront-frameworks), since you use it through plain image URLs.
+Image transformation works with every [supported storefront framework](../page.mdx#supported-storefront-frameworks), since you use it through plain image URLs. React storefronts can also use the [Image component](#use-the-image-component).
 
 <Note title="Next.js Image Component">
 
@@ -49,7 +49,58 @@ A change applies from the next storefront deployment. When image transformation 
 
 ## Transform an Image
 
-To transform an image, point your image's URL to the `/medusa-cdn/images/` path of your storefront, followed by the transformation options and the image's source.
+In a React storefront, you can transform images with the `Image` component of the `@medusajs/storefront` package. In any framework, you can also build the transformed images' URLs yourself.
+
+### Use the Image Component
+
+The `Image` component renders an `<img>` element and passes its `src` through image transformation. It requires React 18 or later.
+
+First, install the package in your storefront:
+
+```bash npm2yarn
+npm install @medusajs/storefront
+```
+
+Then, use the `Image` component in place of `<img>`:
+
+```tsx
+import { Image } from "@medusajs/storefront/image"
+
+export function Hero() {
+  return (
+    <Image
+      src="/images/hero.png"
+      width={640}
+      height={480}
+      alt="Hero"
+    />
+  )
+}
+```
+
+The component accepts the props of `<img>`, and passes the `width`, `height`, `quality`, `fit`, and `format` props as [transformation options](#transformation-options). It uses `format=auto` by default. The `width` and `height` props also set the element's attributes.
+
+To serve the original image without transforming it, pass the `unoptimized` prop.
+
+<Note>
+
+When `NODE_ENV` is `development`, such as when you run your storefront locally, the `Image` component serves the original image, since image transformation is only available on Cloud.
+
+</Note>
+
+To build a transformed image's URL yourself, such as for a `srcSet`, use the `imageUrl` function of the same package:
+
+```tsx
+import { imageUrl } from "@medusajs/storefront/image"
+
+const srcSet = [640, 1080, 1920]
+  .map((width) => `${imageUrl(src, { width })} ${width}w`)
+  .join(", ")
+```
+
+### Build Image URLs
+
+To transform an image without the `Image` component, point your image's URL to the `/medusa-cdn/images/` path of your storefront, followed by the transformation options and the image's source.
 
 Separate the options with commas. For example:
 

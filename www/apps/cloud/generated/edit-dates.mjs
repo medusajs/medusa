@@ -93,5 +93,5 @@ export const generatedEditDates = {
   "app/enterprise/page.mdx": "2026-11-27T07:41:14.821Z",
   "app/ai-toolkit/medusa-mcp/page.mdx": "2026-11-27T10:58:15.840Z",
   "app/storefront/settings/page.mdx": "2026-12-14T15:47:25.153Z",
-  "app/storefront/image-transformation/page.mdx": "2026-12-14T15:47:25.151Z"
+  "app/storefront/image-transformation/page.mdx": "2026-12-14T16:19:25.660Z"
 }
