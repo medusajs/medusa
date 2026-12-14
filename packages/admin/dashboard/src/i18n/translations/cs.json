@@ -76,6 +76,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Rozbalit {{title}}",
     "numberOfKeys_one": "{{count}} klíč",
     "numberOfKeys_few": "{{count}} klíče",
     "numberOfKeys_many": "{{count}} klíčů",
@@ -293,6 +294,7 @@
         "title": "Navigace",
         "description": "Navigační menu pro dashboard."
       },
+      "toggleSidebar": "Přepnout postranní panel",
       "common": {
         "extensions": "Rozšíření"
       },
@@ -3670,6 +3672,7 @@
     "subtitle": "Zobrazte registrované vyhledávací indexy a přeindexujte je ze zdrojových dat.",
     "fieldsLabel": "Indexovaná pole",
     "providerLabel": "Poskytovatel",
+    "lastSyncedAtLabel": "Naposledy synchronizováno",
     "reindex": "Přeindexovat",
     "reindexConfirmationTitle": "Přeindexovat {{name}}?",
     "reindexConfirmation": "Tím se přebuduje index \"{{name}}\" ze zdrojových dat. Výsledky vyhledávání pro tento index mohou být neúplné, dokud přebudování neskončí.",
@@ -4121,7 +4124,8 @@
     },
     "noPermissions": {
       "title": "Zatím žádná oprávnění",
-      "description": "Zatím vám nebyla přiřazena žádná oprávnění. Obraťte se na svého správce a požádejte o přístup k oblastem, které potřebujete."
+      "description": "Zatím vám nebyla přiřazena žádná oprávnění. Obraťte se na svého správce a požádejte o přístup k oblastem, které potřebujete.",
+      "noRoleDescription": "Zatím vám nebyla přiřazena žádná role. Požádejte administrátora, aby vám přiřadil roli."
     },
     "requiredPermissions": {
       "title": "Požadovaná oprávnění",

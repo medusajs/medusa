@@ -1,5 +1,9 @@
 import { MedusaPaymentsProvider } from "../medusa-payments"
 
+jest.mock("@medusajs/oidc", () => ({
+  getMedusaOidcToken: jest.fn(async () => "oidc_token"),
+}))
+
 const respondWith = (body: unknown) =>
   jest
     .spyOn(global, "fetch")
@@ -28,6 +32,34 @@ describe("MedusaPaymentsProvider", () => {
 
   afterEach(() => {
     jest.restoreAllMocks()
+  })
+
+  it("sends the key, or a Medusa OIDC token without one", async () => {
+    const fetchMock = respondWith({ account_holder: { id: "cus_1" } })
+    const withToken = new MedusaPaymentsProvider(
+      { logger: console },
+      { endpoint: "https://payments.test", payment_account: "default" }
+    )
+
+    await provider.retrieveAccountHolder({ id: "cus_1" })
+    await withToken.retrieveAccountHolder({ id: "cus_1" })
+
+    const [keyHeaders, tokenHeaders] = fetchMock.mock.calls.map(
+      ([, init]) => init?.headers
+    )
+    expect(keyHeaders).toEqual(
+      expect.objectContaining({
+        Authorization: "Basic sk_test",
+        "x-medusa-environment-handle": "production",
+      })
+    )
+    expect(tokenHeaders).toEqual(
+      expect.objectContaining({
+        Authorization: "Bearer oidc_token",
+        "x-medusa-payment-account": "default",
+      })
+    )
+    expect(tokenHeaders).not.toHaveProperty("x-medusa-environment-handle")
   })
 
   it("keeps the amount of the payment status in the smallest unit", async () => {

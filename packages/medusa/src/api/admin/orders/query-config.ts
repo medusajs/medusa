@@ -2,6 +2,8 @@ export enum Entities {
   order = "order",
   fulfillment = "fulfillment",
   order_credit_line = "order_credit_line",
+  order_change = "order_change",
+  order_item = "order_item",
 }
 
 export const defaultAdminOrderFields = [
@@ -115,12 +117,14 @@ export const listTransformQueryConfig = {
 export const retrieveOrderChangesTransformQueryConfig = {
   defaults: defaultAdminRetrieveOrderChangesFields,
   isList: false,
+  entity: Entities.order_change,
 }
 
 export const listOrderItemsQueryConfig = {
   defaults: defaultAdminOrderItemsFields,
   defaultLimit: 100,
   isList: true,
+  entity: Entities.order_item,
 }
 
 export const listShippingOptionsQueryConfig = {

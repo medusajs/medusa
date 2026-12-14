@@ -16,6 +16,8 @@ In this section of the documentation, you will find resources to learn more abou
 
 The Store Credit Module is part of the Loyalty Plugin. It's compatible with Medusa v2.14.0+.
 
+The Loyalty Plugin is open source under the MIT license, and you install it from npm as `@medusajs/loyalty-plugin`. You can use it in Medusa applications deployed on Cloud and in local development, without a separate license.
+
 </Note>
 
 <Note title="Looking for no-code docs?">
@@ -74,7 +76,26 @@ After installing the plugin, run the migrations to create the necessary tables i
 npx medusa db:migrate
 ```
 
-### 3. Use Store Credit Features in Your Application
+### 3. Import the Plugin's Workflows and Types
+
+The Loyalty Plugin exposes the following import paths that you can use in your customizations:
+
+- `@medusajs/loyalty-plugin/workflows`: The plugin's workflows, such as `creditAccountsWorkflow` and `addStoreCreditsToCartWorkflow`. Refer to the [Store Credit Workflows](./workflows/page.mdx) guide for the full list.
+- `@medusajs/loyalty-plugin/types`: The plugin's types, such as `IStoreCreditModuleService` for the Store Credit Module's service and the `PluginModule` enum that holds the modules' registration names.
+
+For example:
+
+```ts
+import { 
+  creditAccountsWorkflow,
+} from "@medusajs/loyalty-plugin/workflows"
+import { 
+  IStoreCreditModuleService,
+  PluginModule,
+} from "@medusajs/loyalty-plugin/types"
+```
+
+### 4. Use Store Credit Features in Your Application
 
 In your Medusa application, you build flows around Commerce Modules. A flow is built as a [Workflow](!docs!/learn/fundamentals/workflows), which is a special function composed of a series of steps that guarantees data consistency and reliable roll-back mechanism. 
 

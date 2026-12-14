@@ -435,7 +435,15 @@ export const generatedSidebars = [
             "type": "link",
             "title": "Storefront",
             "path": "/storefront",
-            "children": []
+            "children": [
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Settings",
+                "path": "/storefront/settings",
+                "children": []
+              }
+            ]
           },
           {
             "loaded": true,

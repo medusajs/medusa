@@ -2,7 +2,8 @@ name: Release Reminder
 
 on:
   schedule:
-    - cron: "0 8 * * 5"
+    # Daily: patch releases go out every day, minor releases only on Fridays.
+    - cron: "0 8 * * *"
   workflow_dispatch:
 
 permissions:
@@ -25,6 +26,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
         run: |
           set -euo pipefail
 
@@ -55,6 +57,14 @@ jobs:
             BUMP=patch
           fi
           echo "Release PR: $CURRENT -> $NEXT ($BUMP)"
+
+          # The @medusajs/* packages are a fixed changeset group, so one pending
+          # minor changeset makes the whole release minor. Hold those for Friday.
+          # A manual run always goes through.
+          if [ "$EVENT_NAME" = "schedule" ] && [ "$BUMP" != "patch" ] && [ "$(date -u +%u)" != "5" ]; then
+            echo "Pending changes include a $BUMP change; holding the release for Friday."
+            exit 0
+          fi
 
           DOCS_URL=$(gh pr list --repo "$REPO" --base develop --head docs/release-docs-staging --state open \
             --json url --jq '.[0].url // empty')

@@ -1,5 +1,9 @@
 import { z } from "@medusajs/framework/zod"
-import { AddressPayload, safeHttpUrl } from "../../utils/common-validators"
+import {
+  AddressPayload,
+  booleanString,
+  safeHttpUrl,
+} from "../../utils/common-validators"
 import {
   createFindParams,
   createOperatorMap,
@@ -40,7 +44,11 @@ export type AdminGetOrdersOrderItemsParamsType = z.infer<
   typeof AdminGetOrdersOrderItemsParams
 >
 
-export const AdminGetOrderShippingOptionList = z.object({})
+export const AdminGetOrderShippingOptionList = z.object({
+  is_return: booleanString().optional(),
+  stock_location_id: z.string().optional(),
+  shipping_profile_id: z.string().optional(),
+})
 
 export type AdminGetOrderShippingOptionListType = z.infer<
   typeof AdminGetOrderShippingOptionList

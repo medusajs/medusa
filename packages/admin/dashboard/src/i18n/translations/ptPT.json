@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Expandir {{title}}",
     "numberOfKeys_one": "{{count}} chave",
     "numberOfKeys_other": "{{count}} chaves",
     "drawer": {
@@ -283,6 +284,7 @@
         "title": "Navegação",
         "description": "Menu de navegação do painel."
       },
+      "toggleSidebar": "Alternar barra lateral",
       "common": {
         "extensions": "Extensões"
       },
@@ -3648,6 +3650,7 @@
     "subtitle": "Ver os índices de pesquisa registados e reconstrui-los a partir dos dados de origem.",
     "fieldsLabel": "Campos indexados",
     "providerLabel": "Fornecedor",
+    "lastSyncedAtLabel": "Última sincronização",
     "reindex": "Reindexar",
     "reindexConfirmationTitle": "Reindexar {{name}}?",
     "reindexConfirmation": "Isto reconstrói o índice \"{{name}}\" a partir dos seus dados de origem. Os resultados de pesquisa para este índice podem estar incompletos até a reconstrução terminar.",
@@ -4011,7 +4014,8 @@
     },
     "noPermissions": {
       "title": "Ainda não tem permissões",
-      "description": "Ainda não tem permissões atribuídas. Contacte o seu administrador para solicitar acesso às áreas de que necessita."
+      "description": "Ainda não tem permissões atribuídas. Contacte o seu administrador para solicitar acesso às áreas de que necessita.",
+      "noRoleDescription": "Ainda não tens um papel atribuído. Pede a um administrador que te atribua um papel."
     },
     "requiredPermissions": {
       "title": "Permissões necessárias",
