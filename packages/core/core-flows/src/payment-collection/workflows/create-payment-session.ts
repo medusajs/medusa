@@ -95,19 +95,17 @@ export const createPaymentSessionsWorkflow = createWorkflow(
     // reading the amount and creating the session keeps a session from being created
     // with an amount that a concurrent cart update made stale. Noop for order's payment
     // collections
-    const lockKey = transform(
+    const lock = transform(
       { cartPaymentCollections },
-      ({ cartPaymentCollections }) => cartPaymentCollections[0]?.cart_id
-    )
-
-    const lockOwnerId = transform(
-      {},
-      () => `create-payment-sessions:${randomUUID()}`
+      ({ cartPaymentCollections }) => ({
+        key: cartPaymentCollections[0]?.cart_id,
+        ownerId: `create-payment-sessions:${randomUUID()}`,
+      })
     )
 
     acquireLockStep({
-      key: lockKey,
-      ownerId: lockOwnerId,
+      key: lock.key,
+      ownerId: lock.ownerId,
       timeout: 5,
       ttl: 10,
     })
@@ -303,8 +301,8 @@ export const createPaymentSessionsWorkflow = createWorkflow(
     )
 
     releaseLockStep({
-      key: lockKey,
-      ownerId: lockOwnerId,
+      key: lock.key,
+      ownerId: lock.ownerId,
     })
 
     return new WorkflowResponse(created)
