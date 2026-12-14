@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.23.2
+  version: 2.24.0
   title: Medusa Admin API
   license:
     name: MIT
@@ -34234,6 +34234,30 @@ paths:
           required: true
           schema:
             type: string
+        - name: is_return
+          in: query
+          description: The order's is return.
+          required: false
+          schema:
+            type: boolean
+            title: is_return
+            description: The order's is return.
+        - name: stock_location_id
+          in: query
+          description: The order's stock location id.
+          required: false
+          schema:
+            type: string
+            title: stock_location_id
+            description: The order's stock location id.
+        - name: shipping_profile_id
+          in: query
+          description: The order's shipping profile id.
+          required: false
+          schema:
+            type: string
+            title: shipping_profile_id
+            description: The order's shipping profile id.
       security:
         - api_token: []
         - cookie_auth: []
@@ -75606,6 +75630,10 @@ components:
           enum:
             - most_expensive_first
             - cheapest_first
+        line_item_min_quantity:
+          type: number
+          title: line_item_min_quantity
+          description: The application method's line item min quantity.
     AdminAssignUserRoles:
       type: object
       description: The RBAC roles to assign to a user.
@@ -87974,6 +88002,7 @@ components:
         - provider
         - status
         - fields
+        - last_synced_at
       properties:
         name:
           type: string
@@ -88006,6 +88035,11 @@ components:
             description: Learn about search index field types and modifiers
           items:
             $ref: '#/components/schemas/AdminSearchIndexField'
+        last_synced_at:
+          type: string
+          title: last_synced_at
+          description: The search index's last synced at.
+          format: date-time
     AdminSearchIndexDeleteResponse:
       type: object
       description: The details of deleting a search index. Every physical index built for it is dropped, so the next time search index migrations run, the index is built again from scratch at version 1.

@@ -69,6 +69,10 @@
  *     enum:
  *       - most_expensive_first
  *       - cheapest_first
+ *   line_item_min_quantity:
+ *     type: number
+ *     title: line_item_min_quantity
+ *     description: The application method's line item min quantity.
  * 
 */
 

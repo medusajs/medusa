@@ -20,6 +20,17 @@
  *             type: number
  *             title: count
  *             description: The number of recovery codes to generate. Must be between 1 and 50. Defaults to the provider's configured value when omitted.
+ *           method:
+ *             type: string
+ *             title: method
+ *             description: The mfa's method.
+ *           code:
+ *             type: string
+ *             title: code
+ *             description: The mfa's code.
+ *         required:
+ *           - method
+ *           - code
  * x-codeSamples:
  *   - lang: JavaScript
  *     label: JS SDK
@@ -34,7 +45,10 @@
  *         },
  *       })
  * 
- *       const { recovery_codes } = await sdk.auth.mfa.generateRecoveryCodes()
+ *       const { recovery_codes } = await sdk.auth.mfa.generateRecoveryCodes({
+ *         method: "totp",
+ *         code: "123456"
+ *       })
  *   - lang: Shell
  *     label: cURL
  *     source: curl -X POST '{backend_url}/auth/mfa/recovery-codes'
