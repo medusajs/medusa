@@ -41,7 +41,7 @@ To turn image transformation on or off:
 
 1. [Go to the environment's dashboard](../../environments/page.mdx#view-projects-environments-on-cloud).
 2. Click **Storefront** in the sidebar.
-3. In the **Image transformation** section, click the switch.
+3. In the **Image transformation** section, click the switch to enable or disable it.
 
 A change applies from the next storefront deployment. When image transformation is off, your storefront handles requests to `/medusa-cdn/images/` like any other path.
 
@@ -201,8 +201,9 @@ To transform images from other domains, such as your own content delivery networ
 
 1. [Go to the environment's dashboard](../../environments/page.mdx#view-projects-environments-on-cloud).
 2. Click **Storefront** in the sidebar.
-3. In the **Image transformation** section, enter the URLs in the **Additional allowed origins** field, one per line.
-4. Click **Save**.
+3. In the **Image transformation** section, make sure the switch is enabled.
+4. Enter the URLs in the **Additional allowed origins** field, one per line.
+5. Click **Save**.
 
 The change applies from the storefront's next deployment.
 
@@ -222,10 +223,11 @@ To change the limits:
 
 1. [Go to the environment's dashboard](../../environments/page.mdx#view-projects-environments-on-cloud).
 2. Click **Storefront** in the sidebar.
-3. In the **Image transformation** section, set the following fields:
+3. In the **Image transformation** section, make sure the switch is enabled.
+4. Set the allowed widths and qualities:
    - **Allowed widths**: Up to 50 widths in pixels, separated by commas.
    - **Allowed qualities**: Up to 20 qualities from 1 to 100, separated by commas.
-4. Click **Save**.
+5. Click **Save**.
 
 The change applies from the storefront's next deployment.
 
