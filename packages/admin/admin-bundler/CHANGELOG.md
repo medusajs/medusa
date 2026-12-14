@@ -1,5 +1,19 @@
 # @medusajs/admin-bundler
 
+## 2.23.2
+
+### Patch Changes
+
+- [#18023](https://github.com/medusajs/medusa/pull/18023) [`57fa4c3`](https://github.com/medusajs/medusa/commit/57fa4c3ab25fe10acf41943dfc6d01d8029a3022) Thanks [@peterlgh7](https://github.com/peterlgh7)! - feat(admin-bundler,types): add an `admin.htmlHeaders` option that sets headers on the admin's HTML in production, replacing the ones `http.securityHeaders` sets
+
+- [#17987](https://github.com/medusajs/medusa/pull/17987) [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,cli,framework,admin-bundler,utils,modules-sdk,bundler): bundled backend builds with medusa build --bundle
+
+- Updated dependencies [[`95fa0db`](https://github.com/medusajs/medusa/commit/95fa0dbd69a35d187af991cca157c360752074ff), [`897f89c`](https://github.com/medusajs/medusa/commit/897f89cf688cb3041a298c88df6ac8161ce86a27), [`f76bece`](https://github.com/medusajs/medusa/commit/f76becedef4349f3e136a7c21a528e430f83818e), [`fb5354d`](https://github.com/medusajs/medusa/commit/fb5354d050313c514f86ad4909cda02fabf7781d), [`0534d31`](https://github.com/medusajs/medusa/commit/0534d31b74b225a0c8267dd0355a8490d22eca57)]:
+  - @medusajs/dashboard@2.23.2
+  - @medusajs/admin-shared@2.23.2
+  - @medusajs/admin-vite-plugin@2.23.2
+  - @medusajs/ui-preset@2.23.2
+
 ## 2.23.1
 
 ### Patch Changes

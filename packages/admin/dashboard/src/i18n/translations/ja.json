@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "{{title}}を展開",
     "numberOfKeys_one": "{{count}}個のキー",
     "numberOfKeys_other": "{{count}}個のキー",
     "drawer": {
@@ -283,6 +284,7 @@
         "title": "ナビゲーション",
         "description": "ダッシュボードのナビゲーションメニュー。"
       },
+      "toggleSidebar": "サイドバーを切り替え",
       "common": {
         "extensions": "拡張機能"
       },
@@ -3651,6 +3653,7 @@
     "subtitle": "登録済みの検索インデックスを表示し、ソースデータから再構築します。",
     "fieldsLabel": "インデックス付きフィールド",
     "providerLabel": "プロバイダー",
+    "lastSyncedAtLabel": "最終同期",
     "reindex": "再インデックス",
     "reindexConfirmationTitle": "{{name}}を再インデックスしますか？",
     "reindexConfirmation": "「{{name}}」インデックスをソースデータから再構築します。再構築が完了するまで、このインデックスの検索結果が不完全になる場合があります。",
@@ -4014,7 +4017,8 @@
     },
     "noPermissions": {
       "title": "権限がまだありません",
-      "description": "まだ権限が割り当てられていません。必要なエリアへのアクセスをリクエストするには、管理者にお問い合わせください。"
+      "description": "まだ権限が割り当てられていません。必要なエリアへのアクセスをリクエストするには、管理者にお問い合わせください。",
+      "noRoleDescription": "まだロールが割り当てられていません。管理者にロールを割り当てるよう依頼してください。"
     },
     "requiredPermissions": {
       "title": "必要な権限",

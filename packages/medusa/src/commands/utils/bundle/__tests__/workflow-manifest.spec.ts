@@ -7,11 +7,13 @@ function build({
   scheduled = [],
   hooks = [],
   configured = [],
+  eager = [],
 }: {
   workflowFiles?: Record<string, string>
   scheduled?: string[]
   hooks?: { workflowId: string; file: string }[]
   configured?: string[]
+  eager?: string[]
 }) {
   return buildWorkflowManifest({
     workflowFiles: new Map(Object.entries(workflowFiles)),
@@ -19,6 +21,7 @@ function build({
     hookRegistrations: hooks,
     workflowDirs: [dir],
     hasFileConfig: (file) => configured.includes(file),
+    eagerFiles: eager,
   })
 }
 
@@ -101,5 +104,43 @@ describe("buildWorkflowManifest", () => {
 
     expect(manifest.workflows).toEqual({ a: "/app/src/lib/a.js" })
     expect(manifest.lazyWorkflowFiles).toEqual([])
+  })
+
+  describe("eager files", () => {
+    it("records no workflows for them and never makes them lazy", () => {
+      const manifest = build({
+        workflowFiles: { a: `${dir}/a.js`, b: `${dir}/b.js` },
+        eager: [`${dir}/a.js`],
+      })
+
+      expect(manifest.workflows).toEqual({ b: `${dir}/b.js` })
+      expect(manifest.lazyWorkflowFiles).toEqual([`${dir}/b.js`])
+    })
+
+    it("drops the hooks they register", () => {
+      const manifest = build({
+        workflowFiles: { b: `${dir}/b.js` },
+        hooks: [
+          { workflowId: "b", file: `${dir}/hooks.js` },
+          { workflowId: "b", file: `${dir}/other-hooks.js` },
+        ],
+        eager: [`${dir}/hooks.js`],
+      })
+
+      expect(manifest.workflowHooks).toEqual({ b: [`${dir}/other-hooks.js`] })
+      expect(manifest.lazyWorkflowFiles).not.toContain(`${dir}/hooks.js`)
+      expect(manifest.lazyWorkflowFiles).toContain(`${dir}/other-hooks.js`)
+    })
+
+    it("keeps a file that also defines a scheduled workflow out of the manifest", () => {
+      const manifest = build({
+        workflowFiles: { a: `${dir}/a.js` },
+        scheduled: ["a"],
+        eager: [`${dir}/a.js`],
+      })
+
+      expect(manifest.workflows).toEqual({})
+      expect(manifest.lazyWorkflowFiles).toEqual([])
+    })
   })
 })

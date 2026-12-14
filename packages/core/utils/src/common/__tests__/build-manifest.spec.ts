@@ -1,9 +1,14 @@
 import { mkdtempSync, writeFileSync } from "fs"
 import { tmpdir } from "os"
 import path from "path"
-import { DeferredLoadError, resetDeferredLoadLog } from "../deferred-load"
+import {
+  DeferredLoadError,
+  resetDeferredLoadLog,
+  setDeferredLoadLogger,
+} from "../deferred-load"
 import {
   getBuildManifest,
+  loadDeferredFilesOnce,
   loadWorkflowFromManifest,
   loadWorkflowHooksFromManifest,
   setBuildManifest,
@@ -142,6 +147,94 @@ describe("build manifest", () => {
       expect(() => loadWorkflowHooksFromManifest("failing-workflow")).toThrow(
         "not yet"
       )
+    })
+  })
+  describe("loadDeferredFilesOnce", () => {
+    const logger = { error: jest.fn(), warn: jest.fn() }
+
+    beforeEach(() => {
+      logger.error.mockClear()
+      logger.warn.mockClear()
+      setDeferredLoadLogger(logger)
+    })
+
+    afterEach(() => {
+      setDeferredLoadLogger(console)
+    })
+
+    it("does nothing without a build manifest", () => {
+      expect(loadDeferredFilesOnce("x")).toBe(false)
+      expect(loads).toEqual([])
+      expect(logger.warn).not.toHaveBeenCalled()
+    })
+
+    it("loads each deferred file once, deduplicated, in order", () => {
+      const route = writeModule(dir, "route")
+      const subscriber = writeModule(dir, "subscriber")
+      const lazy = writeModule(dir, "lazy")
+      const hook = writeModule(dir, "hook")
+      const workflow = writeModule(dir, "workflow")
+      setBuildManifest({
+        // Listed in reverse of the expected order on purpose
+        workflows: { a: workflow, b: route },
+        workflowHooks: { a: [hook, lazy], b: [hook] },
+        lazyWorkflowFiles: [lazy, subscriber],
+        subscribers: { [subscriber]: { config: {} } },
+        routes: {
+          [route]: { methods: ["GET"] },
+        },
+      })
+
+      expect(loadDeferredFilesOnce("made-x")).toBe(true)
+      expect(loads).toEqual(["route", "subscriber", "lazy", "hook", "workflow"])
+    })
+
+    it("warns once, naming the workflow id", () => {
+      setBuildManifest({ lazyWorkflowFiles: [writeModule(dir, "lazy")] })
+
+      loadDeferredFilesOnce("made-x")
+      loadDeferredFilesOnce("made-y")
+
+      expect(logger.warn).toHaveBeenCalledTimes(1)
+      expect(logger.warn.mock.calls[0][0]).toContain('"made-x"')
+      expect(logger.warn.mock.calls[0][0]).toContain(
+        "not in the build manifest"
+      )
+    })
+
+    it("runs once per process", () => {
+      setBuildManifest({ lazyWorkflowFiles: [writeModule(dir, "lazy")] })
+
+      expect(loadDeferredFilesOnce("x")).toBe(true)
+      expect(loadDeferredFilesOnce("x")).toBe(false)
+      expect(loads).toEqual(["lazy"])
+    })
+
+    it("keeps loading when a file throws", () => {
+      const failing = path.join(dir, "failing.js")
+      writeFileSync(failing, `throw new Error("boom")`)
+      setBuildManifest({
+        lazyWorkflowFiles: [failing, writeModule(dir, "after")],
+      })
+
+      expect(loadDeferredFilesOnce("x")).toBe(true)
+      expect(loads).toEqual(["after"])
+      expect(logger.error).toHaveBeenCalledTimes(1)
+      expect(logger.error.mock.calls[0][0]).toContain("boom")
+    })
+
+    it("returns false when called again while loading", () => {
+      const file = writeModule(
+        dir,
+        "reentrant",
+        `globalThis.${LOADS_KEY}.push("inner:" + require(${JSON.stringify(
+          path.resolve(__dirname, "../build-manifest")
+        )}).loadDeferredFilesOnce("y"));`
+      )
+      setBuildManifest({ lazyWorkflowFiles: [file] })
+
+      expect(loadDeferredFilesOnce("x")).toBe(true)
+      expect(loads).toEqual(["reentrant", "inner:false"])
     })
   })
 })

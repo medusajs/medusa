@@ -398,11 +398,33 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
   }
 
   async deletePayment(input: DeletePaymentInput): Promise<DeletePaymentOutput> {
-    // A succeeded PaymentIntent can't be canceled, but its session can still be deleted.
-    return await this.cancelPaymentIntent(input, [
+    const result = await this.cancelPaymentIntent(input, [
       ErrorIntentStatus.CANCELED,
       ErrorIntentStatus.SUCCEEDED,
     ])
+    if (result.data?.status !== ErrorIntentStatus.SUCCEEDED) {
+      return result
+    }
+
+    // A succeeded PaymentIntent can't be canceled. Its session may only be deleted once the
+    // money was refunded (e.g. the refund-and-recreate compensation). Otherwise the succeeded
+    // webhook may still be in flight, and the session is the only link to the payment.
+    const id = input.data?.id as string
+    const intent = await this.stripe_.paymentIntents.retrieve(id, {
+      expand: ["latest_charge"],
+    })
+    if ((intent.latest_charge as Stripe.Charge | null)?.refunded) {
+      return { data: intent as unknown as Record<string, unknown> }
+    }
+
+    throw this.buildError(
+      "An error occurred in deletePayment",
+      new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        `PaymentIntent ${id} succeeded and wasn't refunded, so its payment session can't be deleted`,
+        MedusaError.Codes.PAYMENT_SESSION_ALREADY_PAID
+      )
+    )
   }
 
   async refundPayment({
@@ -871,11 +893,15 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
     const errorDetails =
       "raw" in error ? (error.raw as Stripe.StripeRawError) : error
 
-    return new Error(
-      `${message}: ${error.message}. ${
-        "detail" in errorDetails ? errorDetails.detail : ""
-      }`.trim()
-    )
+    const fullMessage = `${message}: ${error.message}. ${
+      "detail" in errorDetails ? errorDetails.detail : ""
+    }`.trim()
+
+    if (MedusaError.isMedusaError(error)) {
+      return new MedusaError(error.type, fullMessage, error.code)
+    }
+
+    return new Error(fullMessage)
   }
 }
 

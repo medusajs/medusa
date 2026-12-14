@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Mở rộng {{title}}",
     "numberOfKeys_one": "{{count}} khóa",
     "numberOfKeys_other": "{{count}} khóa",
     "drawer": {
@@ -283,6 +284,7 @@
         "title": "Điều hướng",
         "description": "Menu điều hướng cho bảng điều khiển."
       },
+      "toggleSidebar": "Chuyển đổi thanh bên",
       "common": {
         "extensions": "Tiện ích mở rộng"
       },
@@ -3498,7 +3500,8 @@
     },
     "noPermissions": {
       "title": "Chưa có quyền nào",
-      "description": "Bạn chưa được gán bất kỳ quyền nào. Hãy liên hệ với quản trị viên để yêu cầu quyền truy cập vào các khu vực bạn cần."
+      "description": "Bạn chưa được gán bất kỳ quyền nào. Hãy liên hệ với quản trị viên để yêu cầu quyền truy cập vào các khu vực bạn cần.",
+      "noRoleDescription": "Bạn chưa được gán vai trò nào. Hãy liên hệ với quản trị viên để được gán vai trò."
     },
     "actions": {
       "create": "Tạo",
@@ -4005,6 +4008,7 @@
     },
     "noFields": "Không có trường nào được lập chỉ mục.",
     "providerLabel": "Nhà cung cấp",
+    "lastSyncedAtLabel": "Lần đồng bộ cuối",
     "reindex": "Lập chỉ mục lại",
     "reindexConfirmation": "Thao tác này xây dựng lại chỉ mục \"{{name}}\" từ dữ liệu nguồn của nó. Kết quả tìm kiếm cho chỉ mục này có thể không đầy đủ cho đến khi quá trình xây dựng lại hoàn tất.",
     "reindexConfirmationTitle": "Lập chỉ mục lại {{name}}?",

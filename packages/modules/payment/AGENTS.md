@@ -41,7 +41,7 @@ Docs: https://docs.medusajs.com/resources/commerce-modules/payment.md, https://d
 
 ## Architecture
 
-- `src/loaders/providers.ts`: registers the system provider (`id: "default"`), one Medusa Payments provider (`src/providers/payment-medusa`) per `cloud.payment_accounts` entry when all cloud options are set, then configured providers as `pp_<identifier>_<id>`; upserts all registered IDs into `payment_provider` with `is_enabled: true` and sets `is_enabled: false` on rows no longer registered (never deleted).
+- `src/loaders/providers.ts`: registers the system provider (`id: "default"`), one Medusa Payments provider (`src/providers/payment-medusa`) per `cloud.payment_accounts` entry when `cloud.endpoint` is set with either `api_key`, `webhook_secret` and `environment_handle`, or no `api_key` (it then sends a Medusa OIDC token from `@medusajs/oidc`, which names the environment, and can't take webhooks without `webhook_secret`), then configured providers as `pp_<identifier>_<id>`; upserts all registered IDs into `payment_provider` with `is_enabled: true` and sets `is_enabled: false` on rows no longer registered (never deleted).
 - `src/services/payment-provider.ts` resolves `pp_*` from the container and calls the `AbstractPaymentProvider` methods.
 
 ## Development

@@ -71,6 +71,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "展開 {{title}}",
     "numberOfKeys_one": "{{count}} 個鍵",
     "numberOfKeys_other": "{{count}} 個鍵",
     "drawer": {
@@ -282,6 +283,7 @@
         "title": "導覽",
         "description": "儀表板的導覽選單。"
       },
+      "toggleSidebar": "切換側邊欄",
       "common": {
         "extensions": "擴充功能"
       },
@@ -3639,6 +3641,7 @@
     "subtitle": "查看已登錄的搜尋索引並從來源資料重新建立。",
     "fieldsLabel": "已索引欄位",
     "providerLabel": "提供者",
+    "lastSyncedAtLabel": "最後同步時間",
     "reindex": "重新索引",
     "reindexConfirmationTitle": "重新索引 {{name}}？",
     "reindexConfirmation": "這將從來源資料重新建立「{{name}}」索引。在重建完成之前，此索引的搜尋結果可能不完整。",
@@ -4002,7 +4005,8 @@
     },
     "noPermissions": {
       "title": "尚無權限",
-      "description": "您尚未被指派任何權限。請聯絡您的管理員，以請求存取您所需的區域。"
+      "description": "您尚未被指派任何權限。請聯絡您的管理員，以請求存取您所需的區域。",
+      "noRoleDescription": "您尚未被指派任何角色。請聯絡管理員以為您指派角色。"
     },
     "requiredPermissions": {
       "title": "所需權限",

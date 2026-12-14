@@ -12,9 +12,12 @@ import { BUNDLE_FILE_NAME, MAIN_FILE_NAME } from "./constants"
 // the linter the build runs). The commands that require them stay in the
 // bundle, since they are reachable from the package entry, but never run from
 // one. Of the `@swc` scope only the compiler is tooling: `@swc/helpers` is
-// what the code it compiles requires at run time.
+// what the code it compiles requires at run time. `ts-node` and
+// `tsconfig-paths` are the loaders the CLI registers to run an application
+// that isn't bundled: the collection pass registers them too, so they show
+// up among the files it loaded.
 export const BUILD_TOOLING =
-  /^(vite|rollup|esbuild|ts-node|typescript|tailwindcss|postcss|autoprefixer|lightningcss|eslint|jiti|@medusajs\/admin-vite-plugin|@medusajs\/eslint-plugin|@medusajs\/bundler|@vercel\/nft)(\/|$)|^(@vitejs|@rollup|@esbuild|@tailwindcss|@eslint|@eslint-community|@typescript-eslint)\/|^@swc\/(core|cli|jest|wasm)(-[^/]+)?(\/|$)/
+  /^(vite|rollup|esbuild|ts-node|tsconfig-paths|typescript|tailwindcss|postcss|autoprefixer|lightningcss|eslint|jiti|@medusajs\/admin-vite-plugin|@medusajs\/eslint-plugin|@medusajs\/bundler|@vercel\/nft)(\/|$)|^(@vitejs|@rollup|@esbuild|@tailwindcss|@eslint|@eslint-community|@typescript-eslint)\/|^@swc\/(core|cli|jest|wasm)(-[^/]+)?(\/|$)/
 
 /**
  * Commands that build or scaffold a project. They are reachable from the
@@ -115,6 +118,38 @@ export function findUnusedModuleEntries({
 // Tests and fixtures first-party packages publish in their dist
 export const FIRST_PARTY_TEST_FILE =
   /[\\/]@medusajs[\\/][^\\/]+[\\/].*[\\/](__tests__|__fixtures__|__mocks__|integration-tests)[\\/]/
+
+/**
+ * What a build deliberately keeps out of the bundle, as plain data (the file
+ * trace gets it in another process).
+ */
+export type LeftOutInput = {
+  /** The module entry files left out (see findUnusedModuleEntries) */
+  unusedModules: string[]
+  /** The folder (with a trailing separator) holding the collection pass */
+  bundleDir: string
+  /** `@medusajs/medusa`'s dist folder */
+  medusaDist: string
+}
+
+/**
+ * Files left out of the bundle on purpose. They aren't traced either, or the
+ * trace would copy them (and everything they import) next to the bundle as
+ * plain files.
+ */
+export function createLeftOut({
+  unusedModules,
+  bundleDir,
+  medusaDist,
+}: LeftOutInput) {
+  const unused = new Set(unusedModules)
+  const isBuildOnlyCommand = createBuildOnlyCommandMatcher(medusaDist)
+  return (file: string) =>
+    unused.has(file) ||
+    file.startsWith(bundleDir) ||
+    isBuildOnlyCommand(file) ||
+    FIRST_PARTY_TEST_FILE.test(file)
+}
 
 // `dynamicImport("pkg")` (or `(0, utils_1.dynamicImport)("pkg")` once
 // compiled) with a package name, not a relative or absolute path

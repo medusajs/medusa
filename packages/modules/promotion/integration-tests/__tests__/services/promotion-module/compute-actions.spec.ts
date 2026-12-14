@@ -2058,6 +2058,272 @@ moduleIntegrationTestRunner({
         })
       })
 
+      describe("when promotion has line_item_min_quantity", () => {
+        const createMinQuantityPromotion = (
+          code: string,
+          value: number,
+          minQuantity: number
+        ) =>
+          createDefaultPromotion(service, {
+            code,
+            campaign_id: undefined,
+            application_method: {
+              type: ApplicationMethodType.PERCENTAGE,
+              target_type: "items",
+              allocation: "each",
+              value,
+              max_quantity: 1000,
+              line_item_min_quantity: minQuantity,
+              target_rules: [
+                {
+                  attribute: "items.product.id",
+                  operator: "eq",
+                  values: ["prod_board"],
+                },
+              ],
+            } as any,
+          })
+
+        const boardLine = (id: string, quantity: number) => ({
+          id,
+          quantity,
+          subtotal: 100 * quantity,
+          original_total: 100 * quantity,
+          is_discountable: true,
+          product: { id: "prod_board" },
+        })
+
+        it("should apply only to line items whose own quantity reaches line_item_min_quantity", async () => {
+          await createMinQuantityPromotion("VOLUME_3", 5, 3)
+
+          const result = await service.computeActions(["VOLUME_3"], {
+            currency_code: "usd",
+            items: [boardLine("item_qty_3", 3), boardLine("item_qty_2", 2)],
+          })
+
+          // 3 x 100 - 5% = 285; the line of 2 stays at 200
+          expect(JSON.parse(JSON.stringify(result))).toEqual([
+            {
+              action: "addItemAdjustment",
+              item_id: "item_qty_3",
+              amount: 15,
+              code: "VOLUME_3",
+              is_tax_inclusive: false,
+            },
+          ])
+        })
+
+        it("should not aggregate quantities across line items", async () => {
+          await createMinQuantityPromotion("VOLUME_3", 5, 3)
+
+          const result = await service.computeActions(["VOLUME_3"], {
+            currency_code: "usd",
+            items: [boardLine("item_a", 2), boardLine("item_b", 2)],
+          })
+
+          expect(result).toEqual([])
+        })
+
+        it("should evaluate several promotions with different line_item_min_quantity independently", async () => {
+          await createMinQuantityPromotion("VOLUME_3", 5, 3)
+          await createMinQuantityPromotion("VOLUME_10", 8, 10)
+
+          const belowBoth = await service.computeActions(
+            ["VOLUME_3", "VOLUME_10"],
+            { currency_code: "usd", items: [boardLine("item", 2)] }
+          )
+          expect(belowBoth).toEqual([])
+
+          const firstOnly = await service.computeActions(
+            ["VOLUME_3", "VOLUME_10"],
+            { currency_code: "usd", items: [boardLine("item", 5)] }
+          )
+          expect(JSON.parse(JSON.stringify(firstOnly))).toEqual([
+            {
+              action: "addItemAdjustment",
+              item_id: "item",
+              amount: 25,
+              code: "VOLUME_3",
+              is_tax_inclusive: false,
+            },
+          ])
+
+          const both = await service.computeActions(
+            ["VOLUME_3", "VOLUME_10"],
+            { currency_code: "usd", items: [boardLine("item", 10)] }
+          )
+          expect(both).toHaveLength(2)
+          expect(both).toEqual(
+            expect.arrayContaining([
+              expect.objectContaining({ item_id: "item", code: "VOLUME_3" }),
+              expect.objectContaining({ item_id: "item", code: "VOLUME_10" }),
+            ])
+          )
+        })
+
+        const line = (id: string, quantity: number, unitPrice: number) => ({
+          id,
+          quantity,
+          subtotal: unitPrice * quantity,
+          original_total: unitPrice * quantity,
+          is_discountable: true,
+          product: { id: `prod_${id}` },
+        })
+
+        describe("with once allocation", () => {
+          beforeEach(async () => {
+            // 50% off one unit per cart, on a line with 3 or more units
+            await createDefaultPromotion(service, {
+              code: "THIRD_HALF_OFF",
+              campaign_id: undefined,
+              application_method: {
+                type: ApplicationMethodType.PERCENTAGE,
+                target_type: "items",
+                allocation: "once",
+                value: 50,
+                max_quantity: 1,
+                line_item_min_quantity: 3,
+              } as any,
+            })
+          })
+
+          it("should spend the quota on qualifying lines only, even when a cheaper line is below line_item_min_quantity", async () => {
+            const result = await service.computeActions(["THIRD_HALF_OFF"], {
+              currency_code: "usd",
+              items: [line("cheap", 2, 10), line("board", 3, 100)],
+            })
+
+            expect(JSON.parse(JSON.stringify(result))).toEqual([
+              {
+                action: "addItemAdjustment",
+                item_id: "board",
+                amount: 50,
+                code: "THIRD_HALF_OFF",
+                is_tax_inclusive: false,
+              },
+            ])
+          })
+
+          it("should apply once per cart to the cheapest qualifying line", async () => {
+            const result = await service.computeActions(["THIRD_HALF_OFF"], {
+              currency_code: "usd",
+              items: [line("board", 3, 100), line("mat", 4, 80)],
+            })
+
+            expect(JSON.parse(JSON.stringify(result))).toEqual([
+              {
+                action: "addItemAdjustment",
+                item_id: "mat",
+                amount: 40,
+                code: "THIRD_HALF_OFF",
+                is_tax_inclusive: false,
+              },
+            ])
+          })
+
+          it("should not apply when no line reaches line_item_min_quantity", async () => {
+            const result = await service.computeActions(["THIRD_HALF_OFF"], {
+              currency_code: "usd",
+              items: [line("board", 2, 100), line("mat", 2, 80)],
+            })
+
+            expect(result).toEqual([])
+          })
+        })
+
+        describe("with across allocation", () => {
+          beforeEach(async () => {
+            // $30 off, split across the lines with 3 or more units
+            await createDefaultPromotion(service, {
+              code: "BULK30",
+              campaign_id: undefined,
+              application_method: {
+                type: ApplicationMethodType.FIXED,
+                target_type: "items",
+                allocation: "across",
+                currency_code: "usd",
+                value: 30,
+                line_item_min_quantity: 3,
+              } as any,
+            })
+          })
+
+          it("should split the amount over qualifying lines only", async () => {
+            const result = await service.computeActions(["BULK30"], {
+              currency_code: "usd",
+              items: [
+                line("board", 3, 100),
+                line("mat", 2, 100),
+                line("towel", 3, 50),
+              ],
+            })
+
+            // qualifying base is 300 + 150 = 450: board 300/450, towel 150/450
+            expect(JSON.parse(JSON.stringify(result))).toEqual([
+              {
+                action: "addItemAdjustment",
+                item_id: "board",
+                amount: 20,
+                code: "BULK30",
+                is_tax_inclusive: false,
+              },
+              {
+                action: "addItemAdjustment",
+                item_id: "towel",
+                amount: 10,
+                code: "BULK30",
+                is_tax_inclusive: false,
+              },
+            ])
+          })
+
+          it("should not apply when no line reaches line_item_min_quantity", async () => {
+            const result = await service.computeActions(["BULK30"], {
+              currency_code: "usd",
+              items: [line("board", 2, 100), line("mat", 1, 100)],
+            })
+
+            expect(result).toEqual([])
+          })
+        })
+
+        it("should apply an automatic promotion with line_item_min_quantity", async () => {
+          await createDefaultPromotion(service, {
+            code: "AUTO_VOLUME_3",
+            is_automatic: true,
+            campaign_id: undefined,
+            application_method: {
+              type: ApplicationMethodType.PERCENTAGE,
+              target_type: "items",
+              allocation: "each",
+              value: 5,
+              max_quantity: 1000,
+              line_item_min_quantity: 3,
+            } as any,
+          })
+
+          const below = await service.computeActions([], {
+            currency_code: "usd",
+            items: [boardLine("item", 2)],
+          })
+          expect(below).toEqual([])
+
+          const reached = await service.computeActions([], {
+            currency_code: "usd",
+            items: [boardLine("item", 3)],
+          })
+          expect(JSON.parse(JSON.stringify(reached))).toEqual([
+            {
+              action: "addItemAdjustment",
+              item_id: "item",
+              amount: 15,
+              code: "AUTO_VOLUME_3",
+              is_tax_inclusive: false,
+            },
+          ])
+        })
+      })
+
       describe("when promotion is for items and allocation is across", () => {
         describe("when application type is fixed", () => {
           it("should compute the correct item amendments", async () => {

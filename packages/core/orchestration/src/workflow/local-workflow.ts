@@ -54,7 +54,9 @@ export class LocalWorkflow {
   ) {
     // Hook handlers deferred by a build manifest attach before the first run
     loadWorkflowHooksFromManifest(workflowId)
-    const globalWorkflow = WorkflowManager.getWorkflow(workflowId)
+    const globalWorkflow = WorkflowManager.getWorkflow(workflowId, {
+      resolve: true,
+    })
     if (!globalWorkflow) {
       throw new MedusaError(
         MedusaError.Types.NOT_FOUND,
