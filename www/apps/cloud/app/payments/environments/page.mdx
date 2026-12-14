@@ -80,7 +80,7 @@ Once the deployment finishes, customers can pay with the live account at checkou
 
 When you switch from the test account to a live account, payments move to the live account within a few minutes, and checkout fails until you redeploy the environment. Payments that aren't captured yet can't be captured after you switch accounts.
 
-If you host a storefront outside Medusa Cloud, replace its publishable key with the live one, as explained in the [Storefronts Hosted Elsewhere](#storefronts-hosted-elsewhere) section.
+If you host a storefront outside Cloud, replace its publishable key with the live one, as explained in the [Storefronts Hosted Elsewhere](#storefronts-hosted-elsewhere) section.
 
 </Note>
 
@@ -99,7 +99,7 @@ To stop taking payments with one of the live accounts that an environment uses:
 3. Confirm the removal.
 4. [Redeploy the environment](../../environments/long-lived/page.mdx#redeploy-environment).
 
-The environment keeps taking payments with its other live accounts. If it was the last live account in use, the environment switches back to test mode, and storefronts you host outside Medusa Cloud need the test publishable key, as explained in the [Storefronts Hosted Elsewhere](#storefronts-hosted-elsewhere) section.
+The environment keeps taking payments with its other live accounts. If it was the last live account in use, the environment switches back to test mode, and storefronts you host outside Cloud need the test publishable key, as explained in the [Storefronts Hosted Elsewhere](#storefronts-hosted-elsewhere) section.
 
 ### Switch Back to the Test Account
 
@@ -111,7 +111,7 @@ To switch an environment back to its test account:
 4. [Redeploy the environment](../../environments/long-lived/page.mdx#redeploy-environment). You can also redeploy from the notification shown after the switch.
 5. In the environment's Medusa Admin, enable the **Medusa Payments** payment provider in the regions where customers can pay with it. Learn how in the [Regions](!user-guide!/settings/regions#edit-region-details) Merchant Guide.
 
-The environment then stops taking payments with your organization's live accounts. If you host a storefront outside Medusa Cloud, replace its publishable key with the test one, as explained in the [Storefronts Hosted Elsewhere](#storefronts-hosted-elsewhere) section.
+The environment then stops taking payments with your organization's live accounts. If you host a storefront outside Cloud, replace its publishable key with the test one, as explained in the [Storefronts Hosted Elsewhere](#storefronts-hosted-elsewhere) section.
 
 ---
 
@@ -123,7 +123,7 @@ To use the key in a storefront that you run locally, turn on [local development]
 
 ### Storefronts Hosted Elsewhere
 
-If you host your storefront outside Medusa Cloud, such as on Vercel, add the environment's publishable key to its environment variables yourself:
+If you host your storefront outside Cloud, such as on Vercel, add the environment's publishable key to its environment variables yourself:
 
 1. In the [environment's dashboard](../../environments/long-lived/page.mdx#open-environment-dashboard), click **Payments** in the sidebar.
 2. Scroll down to the card at the bottom of the page. If it also shows local development, click the **Hosted elsewhere** tab.
@@ -177,7 +177,7 @@ Anyone with the key can take test payments with the environment's test account. 
 
 ### Receive Webhook Events Locally
 
-Stripe doesn't send payment events, such as payment updates and disputes, to your local Medusa application on its own. To receive the events of the test payments your local application takes, run the following command with the [Medusa Cloud CLI](../../cli/page.mdx) in the directory of your Medusa application's `.env` file:
+Stripe doesn't send payment events, such as payment updates and disputes, to your local Medusa application on its own. To receive the events of the test payments your local application takes, run the following command with the [Cloud CLI](../../cli/page.mdx) in the directory of your Medusa application's `.env` file:
 
 ```bash
 mcloud payments listen
