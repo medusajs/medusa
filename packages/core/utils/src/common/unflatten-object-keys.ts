@@ -1,4 +1,5 @@
 import { isObject } from "./is-object"
+import { isUnsafePathSegment } from "./unsafe-path-keys"
 
 /**
  * unFlatten object keys
@@ -33,6 +34,10 @@ export function unflattenObjectKeys(
   const result: Record<string, any> = {}
 
   for (const key in flattened) {
+    if (isUnsafePathSegment(key)) {
+      continue
+    }
+
     if (!key.includes(".")) {
       if (isObject(result[key])) {
         result[key] = { ...result[key], ...flattened[key] }
@@ -46,6 +51,10 @@ export function unflattenObjectKeys(
     if (key.includes(".")) {
       const value = flattened[key]
       const keys = key.split(".")
+      if (keys.some(isUnsafePathSegment)) {
+        continue
+      }
+
       let current = result
 
       for (let i = 0; i < keys.length; i++) {

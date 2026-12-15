@@ -865,4 +865,31 @@ describe("joiner-config-builder", () => {
       })
     })
   })
+
+  describe("link config prototype pollution", () => {
+    it.each([
+      [
+        "buildLinkConfigFromModelObjects",
+        (keys): Record<string, any> =>
+          buildLinkConfigFromModelObjects("svc", {}, keys),
+      ],
+      [
+        "buildLinkConfigFromLinkableKeys",
+        (keys) => buildLinkConfigFromLinkableKeys("svc", keys),
+      ],
+    ])("%s skips unsafe model names and properties", (_, build) => {
+      expect(Object.prototype["isAdmin"]).toBeUndefined()
+
+      const linkConfig = build(
+        JSON.parse(
+          '{"isAdmin": "__proto__", "constructor": "user", "prototype": "user", "car_id": "car"}'
+        )
+      )
+
+      expect(Object.prototype["isAdmin"]).toBeUndefined()
+      expect({}["isAdmin"]).toBeUndefined()
+      expect(Object.keys(linkConfig)).toEqual(["car"])
+      expect(Object.keys(linkConfig.car)).not.toContain("constructor")
+    })
+  })
 })
