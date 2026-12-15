@@ -127,9 +127,9 @@ jobs:
           # The action runs its own setup-node, defaulting to 18.x
           NODE_VERSION: 22
         with:
-          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID_KAPA_TOP_QUESTIONS }}
-          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          anthropic_federation_rule_id: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_KAPA_TOP_QUESTIONS }}
+          anthropic_organization_id: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           claude_args: >-
             --model claude-opus-5-5
             --max-turns 200
@@ -235,6 +235,9 @@ jobs:
       pull-requests: write
     uses: ./.github/workflows/kapa-doc-fixes.yml
     secrets:
+      ANTHROPIC_FEDERATION_RULE_ID_KAPA_DOC_FIXES: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_KAPA_DOC_FIXES }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
     with:

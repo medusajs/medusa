@@ -14,7 +14,7 @@ on:
       draft:
         description: "Create the release as a draft instead of publishing it"
         required: false
-        default: false
+        default: true
         type: boolean
   workflow_call:
     inputs:
@@ -391,9 +391,9 @@ jobs:
           # The action runs its own setup-node, defaulting to 18.x
           NODE_VERSION: 22
         with:
-          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID_DRAFT_RELEASE }}
-          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          anthropic_federation_rule_id: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_DRAFT_RELEASE }}
+          anthropic_organization_id: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           # `_temp` holds the runner's GITHUB_ENV/GITHUB_PATH files, which would let the model set env vars for later steps.
           settings: |
             {
@@ -411,7 +411,7 @@ jobs:
               }
             }
           claude_args: >-
-            --model claude-sonnet-4-6
+            --model claude-haiku-5-5
             --max-turns 25
             --allowedTools "Skill,Read,Write,Bash(cat /tmp/commits.json),Bash(git show:*)"
           prompt: ${{ steps.prompt.outputs.CLAUDE_PROMPT }}

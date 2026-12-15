@@ -147,9 +147,9 @@ jobs:
           # The action runs its own setup-node, defaulting to 18.x
           NODE_VERSION: 22
         with:
-          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID_TRIAGE_DEPENDABOT_ALERTS }}
-          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          anthropic_federation_rule_id: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_TRIAGE_DEPENDABOT_ALERTS }}
+          anthropic_organization_id: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           # Deliberately NO GitHub API access: the alert details are pre-fetched
           # into a file, so Claude needs no token and can only edit files + refresh
           # the lockfile. npm view / yarn are registry ops that need no auth.

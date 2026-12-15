@@ -7,6 +7,12 @@ on:
         required: true
         type: string
     secrets:
+      ANTHROPIC_FEDERATION_RULE_ID_TRIAGE_ISSUE_ACTION:
+        required: true
+      ANTHROPIC_ORGANIZATION_ID:
+        required: true
+      ANTHROPIC_SERVICE_ACCOUNT_ID:
+        required: true
       MEDUSA_APP_ID:
         required: true
       MEDUSA_APP_PRIVATE_KEY:
@@ -170,9 +176,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_EVENT_NUMBER: ${{ inputs.issue_number }}
         with:
-          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID_TRIAGE_ISSUE_ACTION }}
-          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
-          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          anthropic_federation_rule_id: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_TRIAGE_ISSUE_ACTION }}
+          anthropic_organization_id: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           # Belt and braces: the Bash sandbox is off by default, and the job
           # never needs it (see the note on the bwrap failure at the top of
           # this job). Keeping it explicit means a future runner image or
