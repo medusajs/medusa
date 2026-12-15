@@ -1,5 +1,5 @@
 import { InlineIcon, getOsShortcut, Kbd } from "docs-ui"
-import { EllipsisHorizontal } from "@medusajs/icons"
+import { EllipsisHorizontal, XMark } from "@medusajs/icons"
 
 export const metadata = {
   title: `Manage Environment Variables`,
@@ -243,4 +243,24 @@ The page shows a message instead of the form in the following cases:
 - **Expired or not found**: The request has expired or doesn't exist. Ask the organization to send you a new request.
 - **Not for your account**: The link was sent to a different account. Log in with the account the request was sent to.
 - **Revoked**: The organization revoked the request.
+
+---
+
+## Set Environment Variables Requested by an Agent
+
+When an AI agent sets up a project for you, it can ask you to supply the values of the environment variables the project needs, such as API keys for third-party services. In that case, the agent gives you a link that opens a setup page in Cloud, so you enter the values yourself instead of sharing them with the agent.
+
+The setup page shows the organization and project that the variables are for, and lists each requested variable as a field labeled with the variable's name:
+
+- Secret variables use a masked input, and you must enter a value for them.
+- Other variables use a plain text input, and they're optional.
+
+To set the requested variables:
+
+1. Open the link the agent gave you, and log in to Cloud. The page shows your account's email address at the bottom of the form, so you can confirm you're using the right account.
+2. Enter a value for each variable you want to set.
+3. To exclude a variable from the submission, click the <InlineIcon Icon={XMark} alt="X" /> icon next to it.
+4. Click the **Save** button, which shows the number of variables you're saving. The button is disabled until you enter values for all secret variables.
+
+After you save the variables, the page shows a confirmation that they were saved. If saving fails, the page shows an error message.
 

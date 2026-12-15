@@ -1,6 +1,6 @@
 export const generatedEditDates = {
   "app/page.mdx": "2026-11-13T12:38:57.611Z",
-  "app/projects/page.mdx": "2026-11-24T07:54:16.916Z",
+  "app/projects/page.mdx": "2026-12-15T11:21:08.601Z",
   "app/environments/page.mdx": "2026-11-24T07:54:16.919Z",
   "app/deployments/page.mdx": "2026-11-24T07:54:16.922Z",
   "app/organizations/page.mdx": "2026-11-24T07:54:59.922Z",
@@ -9,8 +9,8 @@ export const generatedEditDates = {
   "app/redis/page.mdx": "2026-12-14T09:31:08.798Z",
   "app/s3/page.mdx": "2026-11-24T07:53:15.473Z",
   "app/logs/page.mdx": "2026-11-27T07:40:23.425Z",
-  "app/environments/environment-variables/page.mdx": "2026-12-14T09:31:08.797Z",
-  "app/environments/long-lived/page.mdx": "2026-11-24T07:54:16.919Z",
+  "app/environments/environment-variables/page.mdx": "2026-12-15T11:21:22.321Z",
+  "app/environments/long-lived/page.mdx": "2026-12-15T11:21:12.316Z",
   "app/environments/preview/page.mdx": "2026-11-24T07:54:16.921Z",
   "app/faq/page.mdx": "2026-11-13T12:38:57.879Z",
   "app/billing/page.mdx": "2026-12-08T11:18:21.932Z",
@@ -33,7 +33,7 @@ export const generatedEditDates = {
   "app/environments/subdomains/page.mdx": "2026-11-24T07:54:16.921Z",
   "app/ip-addresses/page.mdx": "2026-04-14T10:43:16.892Z",
   "app/monitoring/http/page.mdx": "2026-11-24T07:53:15.474Z",
-  "app/monitoring/page.mdx": "2026-11-24T07:53:15.474Z",
+  "app/monitoring/page.mdx": "2026-12-15T11:21:44.035Z",
   "app/monitoring/servers/page.mdx": "2026-11-24T07:53:15.475Z",
   "app/monitoring/workers/page.mdx": "2026-11-24T07:53:15.475Z",
   "app/cli/commands/environments/page.mdx": "2026-12-14T09:26:55.690Z",
@@ -99,5 +99,7 @@ export const generatedEditDates = {
   "app/cli/commands/security/page.mdx": "2026-12-14T09:26:46.583Z",
   "app/cli/commands/usage/page.mdx": "2026-12-08T09:55:39.766Z",
   "app/setup-locally/page.mdx": "2026-12-14T09:31:08.799Z",
-  "app/storefront/settings/page.mdx": "2026-12-14T09:31:08.799Z"
+  "app/storefront/settings/page.mdx": "2026-12-14T09:31:08.799Z",
+  "app/monitoring/images/page.mdx": "2026-12-15T11:21:39.086Z",
+  "app/features/page.mdx": "2026-12-15T11:21:51.450Z"
 }

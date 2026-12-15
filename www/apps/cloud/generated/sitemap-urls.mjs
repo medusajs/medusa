@@ -74,6 +74,7 @@ export const sitemapUrls = [
   "/mermaid-icon-test",
   "/migrate-self-hosted",
   "/monitoring/http",
+  "/monitoring/images",
   "/monitoring",
   "/monitoring/servers",
   "/monitoring/workers",

@@ -625,6 +625,11 @@ export const sidebar = [
                 title: "HTTP",
                 path: "/monitoring/http",
               },
+              {
+                type: "link",
+                title: "Images",
+                path: "/monitoring/images",
+              },
             ],
           },
         ],
