@@ -8,6 +8,7 @@ import {
   MedusaError,
 } from "@medusajs/framework/utils"
 import { StoreProductCategoryParamsType } from "../validators"
+import { filterProductsBySalesChannels } from "../../utils/filter-products-by-sales-channels"
 import { publishedProductsContext } from "../../utils/published-products-context"
 
 export const GET = async (
@@ -34,6 +35,8 @@ export const GET = async (
       `Product category with id: ${req.params.id} was not found`
     )
   }
+
+  await filterProductsBySalesChannels(req, category)
 
   res.json({ product_category: category[0] })
 }
