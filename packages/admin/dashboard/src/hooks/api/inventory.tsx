@@ -175,6 +175,9 @@ export const useDeleteInventoryItemLevel = (
       queryClient.invalidateQueries({
         queryKey: inventoryItemLevelsQueryKeys.detail(inventoryItemId),
       })
+      queryClient.invalidateQueries({
+        queryKey: inventoryItemLevelsQueryKeys.list({ inventoryItemId }),
+      })
       options?.onSuccess?.(data, variables, onMutateResult, context)
     },
     ...options,
@@ -227,6 +230,9 @@ export const useUpdateInventoryLevel = (
       })
       queryClient.invalidateQueries({
         queryKey: inventoryItemLevelsQueryKeys.detail(inventoryItemId),
+      })
+      queryClient.invalidateQueries({
+        queryKey: inventoryItemLevelsQueryKeys.list({ inventoryItemId }),
       })
       queryClient.invalidateQueries({
         queryKey: variantsQueryKeys.details(),
@@ -283,6 +289,9 @@ export const useBatchInventoryItemsLocationLevels = (
     onSuccess: (data, variables, onMutateResult, context) => {
       queryClient.invalidateQueries({
         queryKey: inventoryItemsQueryKeys.all,
+      })
+      queryClient.invalidateQueries({
+        queryKey: inventoryItemLevelsQueryKeys.all,
       })
       queryClient.invalidateQueries({
         queryKey: variantsQueryKeys.lists(),

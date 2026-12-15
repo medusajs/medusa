@@ -101,5 +101,6 @@ export const generatedEditDates = {
   "app/setup-locally/page.mdx": "2026-12-14T09:31:08.799Z",
   "app/storefront/settings/page.mdx": "2026-12-14T09:31:08.799Z",
   "app/monitoring/images/page.mdx": "2026-12-15T11:21:39.086Z",
-  "app/features/page.mdx": "2026-12-15T11:21:51.450Z"
+  "app/features/page.mdx": "2026-12-15T11:21:51.450Z",
+  "app/storefront/image-transformation/page.mdx": "2026-12-14T16:19:25.660Z"
 }

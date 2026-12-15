@@ -1,5 +1,18 @@
 # @medusajs/core-flows
 
+## 2.24.1
+
+### Patch Changes
+
+- [#18195](https://github.com/medusajs/medusa/pull/18195) [`7ba36bb`](https://github.com/medusajs/medusa/commit/7ba36bbebf41796518a6c047d287bc2416e7ec7e) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): hold the cart's lock while creating payment sessions, so a session isn't created with a stale amount
+
+- [#18178](https://github.com/medusajs/medusa/pull/18178) [`e2b6add`](https://github.com/medusajs/medusa/commit/e2b6addbf91234ea1c2a40ede62c938f4542355d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): only add the fields needed for order statuses in getOrderDetailWorkflow
+
+- [#18246](https://github.com/medusajs/medusa/pull/18246) [`8b1ab78`](https://github.com/medusajs/medusa/commit/8b1ab785ff1147c86216b50bf379d165a32c858f) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows,payment): refuse a refund one minor unit over the captured amount
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.1
+
 ## 2.24.0
 
 ### Patch Changes

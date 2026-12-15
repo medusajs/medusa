@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "Μερικό σύνολο αποστολής",
       "discountSubtotal": "Μερικό σύνολο έκπτωσης",
       "taxTotal": "Σύνολο ΦΠΑ",
+      "originalTotal": "Αρχικό σύνολο",
       "totalAfterDiscount": "Σύνολο μετά την έκπτωση"
     },
     "transfer": {

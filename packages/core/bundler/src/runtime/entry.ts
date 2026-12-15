@@ -222,23 +222,31 @@ ${Object.entries(migrateFiles)
   )
   .join("\n")}
 };
-if (__command.name === "check") {
-  process.env.NODE_ENV = process.env.NODE_ENV || "production";
-  require(${JSON.stringify(checkFile)}).default({ directory: process.cwd() });
-} else if (__migrateFiles[__command.name]) {
-  process.env.NODE_ENV = process.env.NODE_ENV || "development";
-  __migrateFiles[__command.name]().default(Object.assign({ directory: process.cwd() }, __args));
-} else {
-  process.env.NODE_ENV = process.env.NODE_ENV || "production";
-  require(${JSON.stringify(startFile)}).default(Object.assign({
-    directory: process.cwd(),
-    port: __args.port || process.env.PORT || "9000",
-    host: __args.host || process.env.HOST,
-    types: false,
-    workers: __args.workers || "0",
-    servers: __args.servers || "0",
-  }, "cluster" in __args ? { cluster: __args.cluster } : {}));
-}
+// Catch sync throws and rejected promises from the command so Node doesn't
+// dump the minified source line of medusa-bundle.main.js to stderr.
+var __run = () => {
+  if (__command.name === "check") {
+    process.env.NODE_ENV = process.env.NODE_ENV || "production";
+    return require(${JSON.stringify(checkFile)}).default({ directory: process.cwd() });
+  } else if (__migrateFiles[__command.name]) {
+    process.env.NODE_ENV = process.env.NODE_ENV || "development";
+    return __migrateFiles[__command.name]().default(Object.assign({ directory: process.cwd() }, __args));
+  } else {
+    process.env.NODE_ENV = process.env.NODE_ENV || "production";
+    return require(${JSON.stringify(startFile)}).default(Object.assign({
+      directory: process.cwd(),
+      port: __args.port || process.env.PORT || "9000",
+      host: __args.host || process.env.HOST,
+      types: false,
+      workers: __args.workers || "0",
+      servers: __args.servers || "0",
+    }, "cluster" in __args ? { cluster: __args.cluster } : {}));
+  }
+};
+Promise.resolve().then(__run).catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
 }
 `
 }

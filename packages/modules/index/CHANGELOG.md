@@ -1,5 +1,14 @@
 # @medusajs/index
 
+## 2.24.1
+
+### Patch Changes
+
+- [#18275](https://github.com/medusajs/medusa/pull/18275) [`adb5fa4`](https://github.com/medusajs/medusa/commit/adb5fa47dbe941c6c7cc563c384f9fca5c28563b) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(index): only drop tables with the literal `cat_` prefix in Migration20250515161913
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.1
+
 ## 2.24.0
 
 ### Patch Changes

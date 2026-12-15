@@ -34,6 +34,8 @@ When a payment is refunded, a refund, represented by the [Refund data model](/re
 
 A payment can be refunded multiple times, and each time a refund record is created.
 
+Since Medusa v2.22.0, a refund has a `status` property that holds its status at the payment provider. A refund is `pending` until the provider answers, then `succeeded` or `failed`. Learn more in the [Payment Flow](../payment-flow/page.mdx#refund-payments) guide.
+
 ![A diagram showcasing how a payment's multiple refunds are stored](https://res.cloudinary.com/dza7lstvk/image/upload/v1711565555/Medusa%20Resources/payment-refund_lgfvyy.jpg)
 
 ---

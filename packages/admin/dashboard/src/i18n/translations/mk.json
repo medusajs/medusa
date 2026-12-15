@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "Подзбир на испорака",
       "discountSubtotal": "Подзбир на попуст",
       "taxTotal": "Вкупен данок",
+      "originalTotal": "Оригинален вкупен износ",
       "totalAfterDiscount": "Вкупно по попуст"
     },
     "transfer": {

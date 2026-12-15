@@ -1284,6 +1284,7 @@
       "shippingSubtotal": "배송 소계",
       "discountSubtotal": "할인 소계",
       "taxTotal": "세금 합계",
+      "originalTotal": "원래 합계",
       "totalAfterDiscount": "할인 후 합계"
     },
     "transfer": {
