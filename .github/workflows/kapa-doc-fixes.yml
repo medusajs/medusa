@@ -58,6 +58,9 @@ jobs:
       matrix:
         index: ${{ fromJSON(inputs.indices) }}
     steps:
+      - name: Sandbox prerequisites
+        uses: medusajs/medusa/.github/actions/sandbox-prereqs@bda444afbb88df9d55b8f909bd2fb5d27150cc5c
+
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
@@ -76,9 +79,14 @@ jobs:
           cp "/tmp/kapa-items/items/$INDEX.md" /tmp/kapa-item.md
           cat /tmp/kapa-item.md
 
+      # Fails the job instead of running the model without the subprocess env scrub.
+      - name: Check sandbox
+        run: bwrap --unshare-user --unshare-pid --dev-bind / / true
+
       - name: Run Claude Code to fix the docs
         uses: anthropics/claude-code-base-action@132be24009ca6f292db66a3d1d5a17249cf68a5d # main, installs Claude Code 2.1.282
         env:
+          CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
           # The action runs its own setup-node, defaulting to 18.x
           NODE_VERSION: 22
         with:
