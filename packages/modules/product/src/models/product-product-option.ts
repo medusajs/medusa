@@ -18,7 +18,7 @@ const ProductProductOption = model.define("ProductProductOption", {
   /**
    * The option's position among the product's options.
    *
-   * @since 2.23.3
+   * @since 2.24.2
    */
   rank: model.number().default(0),
   values: model.manyToMany(() => ProductOptionValue, {
