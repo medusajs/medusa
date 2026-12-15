@@ -14,6 +14,17 @@ So, when you hard-delete a record, such as with the `deleteOrders` method of the
 
 Most applications don't need the changes in this chapter. Apply them only if hard deletes are slow in your application.
 
+### When to Apply These Changes
+
+You likely need the changes in this chapter if:
+
+- A scheduled job or script that purges old records, such as for a data retention policy or a customer data deletion request, runs much slower than expected or times out.
+- Your application hard-deletes records often, for example by cleaning up test or abandoned data in bulk, and each delete takes seconds.
+- Delete queries show up as slow queries in your database monitoring or logs, even though the table has an index on the deleted record's ID.
+- Hard deletes got slower as the tables that reference the record grew. For example, deleting an order is considerably slower now than when you had fewer orders and order items.
+
+To confirm, follow [Step 1](#step-1-find-the-slow-foreign-key-checks) to check whether foreign key checks cause the delay. If you rarely hard-delete records, or only soft-delete them, you don't need these changes.
+
 <Note title="Tip">
 
 Try the steps in this chapter on a copy of your production data before applying them to production. On Cloud, use a [long-lived](!cloud!/environments/long-lived) or [preview](!cloud!/environments/preview) environment.
