@@ -1284,6 +1284,7 @@
       "shippingSubtotal": "Subtotal Pengiriman",
       "discountSubtotal": "Subtotal Diskon",
       "taxTotal": "Total Pajak",
+      "originalTotal": "Total Asli",
       "totalAfterDiscount": "Total Setelah Diskon"
     },
     "transfer": {

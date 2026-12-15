@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "Sous-total des frais de livraison",
       "discountSubtotal": "Sous-total des remises",
       "taxTotal": "Total des taxes",
+      "originalTotal": "Total d'origine",
       "totalAfterDiscount": "Total après remise"
     },
     "transfer": {

@@ -1365,6 +1365,7 @@
       "shippingSubtotal": "المجموع الفرعي للشحن",
       "discountSubtotal": "المجموع الفرعي للخصم",
       "taxTotal": "إجمالي الضرائب",
+      "originalTotal": "الإجمالي الأصلي",
       "totalAfterDiscount": "الإجمالي بعد الخصم"
     },
     "transfer": {

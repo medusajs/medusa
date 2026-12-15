@@ -1217,6 +1217,7 @@
       "shippingSubtotal": "Kargo Ara Toplamı",
       "discountSubtotal": "İndirim Ara Toplamı",
       "taxTotal": "Vergi Toplamı",
+      "originalTotal": "Orijinal Toplam",
       "totalAfterDiscount": "İndirim Sonrası Toplam"
     },
     "transfer": {

@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "Хүргэлтийн дэд нийт",
       "discountSubtotal": "Хөнгөлөлтийн дэд нийт",
       "taxTotal": "Татварын нийт",
+      "originalTotal": "Эх нийт",
       "totalAfterDiscount": "Хөнгөлөлтийн дараах нийт дүн"
     },
     "transfer": {

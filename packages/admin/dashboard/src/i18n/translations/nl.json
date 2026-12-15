@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "Subtotaal verzending",
       "discountSubtotal": "Subtotaal korting",
       "taxTotal": "Totaal belasting",
+      "originalTotal": "Origineel totaal",
       "totalAfterDiscount": "Totaal na korting"
     },
     "transfer": {
