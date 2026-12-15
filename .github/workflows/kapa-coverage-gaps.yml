@@ -145,10 +145,13 @@ jobs:
     if: needs.fetch-gaps.outputs.count != '0'
     permissions:
       contents: write
+      id-token: write
       pull-requests: write
     uses: ./.github/workflows/kapa-doc-fixes.yml
     secrets:
-      CLAUDE_CODE_API_TOKEN: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
+      ANTHROPIC_FEDERATION_RULE_ID_KAPA_DOC_FIXES: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_KAPA_DOC_FIXES }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
     with:

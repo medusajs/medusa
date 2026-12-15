@@ -13,7 +13,11 @@ on:
         default: ""
         type: string
     secrets:
-      CLAUDE_CODE_API_TOKEN:
+      ANTHROPIC_FEDERATION_RULE_ID_FIX_DOCS_ACTION:
+        required: true
+      ANTHROPIC_ORGANIZATION_ID:
+        required: true
+      ANTHROPIC_SERVICE_ACCOUNT_ID:
         required: true
       LINEAR_API_KEY:
         required: false
@@ -170,6 +174,7 @@ jobs:
     timeout-minutes: 90
     permissions:
       contents: read
+      id-token: write
     outputs:
       base_sha: ${{ steps.base.outputs.sha }}
       status: ${{ steps.result.outputs.status }}
@@ -271,7 +276,9 @@ jobs:
           CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
           CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
         with:
-          anthropic_api_key: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
+          anthropic_federation_rule_id: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_FIX_DOCS_ACTION }}
+          anthropic_organization_id: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           settings: |
             {
               "permissions": {
