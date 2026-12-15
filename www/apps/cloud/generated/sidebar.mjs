@@ -534,6 +534,13 @@ export const generatedSidebars = [
                 "title": "Adyen",
                 "path": "/payments/accounts/adyen",
                 "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Kustom",
+                "path": "/payments/accounts/kustom",
+                "children": []
               }
             ]
           },

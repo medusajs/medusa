@@ -29,6 +29,12 @@ export type WhatsNewItem = {
 
 export const whatsNewItems: WhatsNewItem[] = [
   {
+    title: "Kustom support in Medusa Payments",
+    tag: "Medusa Cloud",
+    date: "2026-12-15",
+    link: "https://docs.medusajs.com/cloud/payments/accounts/kustom",
+  },
+  {
     title: "Audit logs in Cloud",
     tag: "Medusa Cloud",
     date: "2026-11-26",
