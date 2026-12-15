@@ -48083,7 +48083,7 @@ The `add` array accepts one of the following for each item:
 
 The `remove` array accepts the IDs of options to remove from the product.
 
-Medusa places the options that you add after the product's existing options, in the order of the `add` array.
+Medusa places the options that you add after the product's existing options, in the order of the `add` array, unless you pass `ranks` as explained in the [Set Option Ranks When Linking Options](#set-option-ranks-when-linking-options) section.
 
 ### Change the Order of a Product's Options
 
@@ -48110,7 +48110,38 @@ The `option_ids` array is the full list of the product's options. So, pass all t
 
 When you retrieve a product with its `options` or its variants' `options`, Medusa returns them in the product's option order. It also returns each option's values in the order of their rank.
 
-To change the order of an option's values, update the option's `ranks` using the [Update Product Option API route](undefined/api/admin/product-options/update-a-product-option). If the option isn't exclusive to the product, the new order applies to every product that uses the option.
+To change the order of an option's values, update the option's `ranks` using the [Update Product Option API route](undefined/api/admin/product-options/update-a-product-option). If the option isn't exclusive to the product, the new order applies to every product that uses the option. For an exclusive option, you can also rank its values when you link options, as explained in the next section.
+
+### Set Option Ranks When Linking Options
+
+This feature is available since [Medusa v2.24.2](https://github.com/medusajs/medusa/releases/tag/v2.24.2).
+
+You can also order a product's options and the values of its exclusive options in the same `sdk.admin.product.linkOptions` request that adds or removes options:
+
+```ts
+const { product } = await sdk.admin.product.linkOptions(
+  "prod_123",
+  {
+    add: [{ title: "Color", values: ["Blue", "Red"] }],
+    update: [
+      {
+        product_option_id: "opt_size",
+        ranks: { S: 0, M: 1, L: 2 },
+      },
+    ],
+    // Color option, then Size option
+    ranks: { Color: 0, Size: 1 },
+  }
+)
+```
+
+Where:
+
+- `ranks` sets the rank of each of the product's options. Its keys are the options' titles, and its values are their ranks. Medusa applies the ranks after it adds and removes options, so you can rank the options that you add in the same request.
+- Options that you don't pass in `ranks` keep their current position as their rank. If two options have the same rank, they keep their current order.
+- `update[].ranks` sets the rank of an option's values. Its keys are the option's values, and its values are their ranks. You can only pass it for options exclusive to the product. To rank the values of an option shared with other products, update the option itself as explained in the previous tip.
+
+Medusa throws an error if a title in `ranks` doesn't belong to one of the product's options, or if more than one of the product's options has that title. In that case, use the `option_ids` field explained in the [previous section](#change-the-order-of-a-products-options) instead.
 
 ### Remove an Option from a Product with Variants
 
