@@ -262,10 +262,7 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
   {
     method: ["POST"],
     matcher: "/admin/products/import",
-    middlewares: [
-      authorize(importProductsPolicies),
-      upload.single("file"),
-    ],
+    middlewares: [authorize(importProductsPolicies), upload.single("file")],
   },
   {
     method: ["POST"],
@@ -282,9 +279,7 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
       action: "product.import.confirm",
       resource: paramAuditResource("product_import", "transaction_id"),
     },
-    middlewares: [
-      authorize(importProductsPolicies),
-    ],
+    middlewares: [authorize(importProductsPolicies)],
   },
   {
     method: ["POST"],
@@ -293,9 +288,7 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
       action: "product.import.confirm",
       resource: paramAuditResource("product_import", "transaction_id"),
     },
-    middlewares: [
-      authorize(importProductsPolicies),
-    ],
+    middlewares: [authorize(importProductsPolicies)],
   },
   {
     method: ["GET"],
