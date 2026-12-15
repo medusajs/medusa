@@ -1,5 +1,21 @@
 # @medusajs/draft-order
 
+## 2.24.1
+
+### Patch Changes
+
+- [#18256](https://github.com/medusajs/medusa/pull/18256) [`b2e8f71`](https://github.com/medusajs/medusa/commit/b2e8f71b3ca8d180151a89de31608a46bed60d94) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard,draft-order,loyalty-plugin): translate the optional field marker in admin forms
+
+- Updated dependencies [[`b2e8f71`](https://github.com/medusajs/medusa/commit/b2e8f71b3ca8d180151a89de31608a46bed60d94), [`4d102a5`](https://github.com/medusajs/medusa/commit/4d102a59889a0dfd7f4655084556abd17b809318), [`5596b91`](https://github.com/medusajs/medusa/commit/5596b91cfcc03067527254b74cf329f21df03bb6), [`f6afc07`](https://github.com/medusajs/medusa/commit/f6afc07ffdd649c21872885d79e6aaab0426f962), [`8938d13`](https://github.com/medusajs/medusa/commit/8938d1360d824c3f8046ed963008c4d02c65e0d8), [`35e9398`](https://github.com/medusajs/medusa/commit/35e9398ea988ae62ef975ecda702ff4bbf6fae92), [`4119e17`](https://github.com/medusajs/medusa/commit/4119e17acabf007a406903eb63fafa74e3cc107e), [`f51cf6b`](https://github.com/medusajs/medusa/commit/f51cf6b445cfdeedd5a790c75a07598e014e0b5d)]:
+  - @medusajs/dashboard@2.24.1
+  - @medusajs/test-utils@2.24.1
+  - @medusajs/framework@2.24.1
+  - @medusajs/js-sdk@2.24.1
+  - @medusajs/cli@2.24.1
+  - @medusajs/admin-sdk@2.24.1
+  - @medusajs/icons@2.24.1
+  - @medusajs/ui@4.3.4
+
 ## 2.24.0
 
 ### Patch Changes

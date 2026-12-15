@@ -1,5 +1,11 @@
 # @medusajs/types
 
+## 2.24.1
+
+### Patch Changes
+
+- [#18254](https://github.com/medusajs/medusa/pull/18254) [`3408788`](https://github.com/medusajs/medusa/commit/3408788c4e86f59b30dbd342075aed84d71edd95) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(types): declare the refund status on RefundDTO
+
 ## 2.24.0
 
 ### Minor Changes

@@ -1,5 +1,14 @@
 # @medusajs/order
 
+## 2.24.1
+
+### Patch Changes
+
+- [#18189](https://github.com/medusajs/medusa/pull/18189) [`e45008d`](https://github.com/medusajs/medusa/commit/e45008dc5c89ebb418cc6730aad1cec0b8aab56c) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(order): return all order columns on paginated reads that select items
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.1
+
 ## 2.24.0
 
 ### Patch Changes

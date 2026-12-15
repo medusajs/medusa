@@ -1,5 +1,14 @@
 # @medusajs/utils
 
+## 2.24.1
+
+### Patch Changes
+
+- [#18279](https://github.com/medusajs/medusa/pull/18279) [`fb5aa8e`](https://github.com/medusajs/medusa/commit/fb5aa8e7f5c74a186fc060cc7b02648b76bc9c26) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils): skip unsafe keys in unflattenObjectKeys and link config builders
+
+- Updated dependencies []:
+  - @medusajs/deps@2.24.1
+
 ## 2.24.0
 
 ### Minor Changes
