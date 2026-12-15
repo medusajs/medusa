@@ -2385,6 +2385,10 @@
         "title": "Högsta antal",
         "description": "Högsta antal artiklar som kampanjen gäller för."
       },
+      "line_item_min_quantity": {
+        "title": "Minsta antal",
+        "description": "Minsta antal en enskild orderrad måste ha för att kampanjen ska gälla för den."
+      },
       "type": {
         "standard": {
           "title": "Standard",
@@ -3635,6 +3639,7 @@
     "subtitle": "Visa registrerade sökindex och bygg om dem från källdata.",
     "fieldsLabel": "Indexerade fält",
     "providerLabel": "Leverantör",
+    "lastSyncedAtLabel": "Senast synkroniserad",
     "reindex": "Indexera om",
     "reindexConfirmationTitle": "Indexera om {{name}}?",
     "reindexConfirmation": "Detta bygger om indexet \"{{name}}\" från dess källdata. Sökresultaten för indexet kan vara ofullständiga tills ombyggnaden är klar.",

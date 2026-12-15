@@ -2465,6 +2465,10 @@
         "title": "Didžiausias kiekis",
         "description": "Didžiausias prekių kiekis, kuriam taikoma ši akcija."
       },
+      "line_item_min_quantity": {
+        "title": "Mažiausias kiekis",
+        "description": "Mažiausias kiekis, kurį turi turėti vienas prekių eilutės elementas, kad ši akcija jam būtų taikoma."
+      },
       "type": {
         "standard": {
           "title": "Standartinė",
@@ -3752,6 +3756,7 @@
     "subtitle": "Peržiūrėkite registruotus paieškos indeksus ir atstatykite juos iš šaltinio duomenų.",
     "fieldsLabel": "Indeksuoti laukai",
     "providerLabel": "Teikėjas",
+    "lastSyncedAtLabel": "Paskutinį kartą sinchronizuota",
     "reindex": "Perindeksuoti",
     "reindexConfirmationTitle": "Perindeksuoti {{name}}?",
     "reindexConfirmation": "Tai atstatys \"{{name}}\" indeksą iš jo šaltinio duomenų. Šio indekso paieškos rezultatai gali būti neišsamūs, kol atstatymas nebus baigtas.",

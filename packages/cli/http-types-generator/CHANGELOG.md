@@ -1,5 +1,11 @@
 # @medusajs/http-types-generator
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18100](https://github.com/medusajs/medusa/pull/18100) [`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68) Thanks [@dependabot](https://github.com/apps/dependabot)! - chore(framework,cli,http-types-generator,admin-bundler): bump glob to 14.0.6 to pick up the fix for GHSA-qxr8-q827-836c
+
 ## 2.23.2
 
 ## 2.23.1

@@ -41,19 +41,87 @@ For example, when integrating basic Stripe payments with the [Stripe Module Prov
 
 You can use this webhook listener when configuring webhook events in your third-party payment provider.
 
-### getWebhookActionAndData Method
+### What the Webhook Listener Route Does
 
-The webhook listener API route executes the [getWebhookActionAndData method](/references/payment/getWebhookActionAndData) of the Payment Module's main service. This method delegates handling of incoming webhook events to the relevant payment provider.
+The webhook listener route doesn't process the webhook event itself. When it receives a request, it:
 
-<Note title="Tip">
+1. Checks that the payment provider exists and is enabled. If not, it responds with a `400` status code.
+2. Emits the `payment.webhook_received` event with the following data:
+    - `provider`: The provider segment from the route, such as `stripe_stripe`.
+    - `payload`: An object with the request's parsed body in `data`, the raw body in `rawData`, and the request headers in `headers`.
+3. Responds with a `200` status code to the payment provider.
 
-Payment providers have a similar [getWebhookActionAndData method](/references/payment/provider) to process the webhook event. So, if you're implementing a custom payment provider, make sure to implement it to handle webhook events.
+The route emits the event with a delay to avoid race conditions, for example, between the webhook and the storefront completing the cart. You can configure the delay and the number of times to retry processing the event with the Payment Module's [webhook_delay and webhook_retries options](../module-options/page.mdx). By default, the delay is `5000` milliseconds and the event is retried `3` times. Retries require an Event Module that supports them, such as the [Redis Event Module](../../../infrastructure-modules/event/redis/page.mdx).
 
-</Note>
+### Payment Webhook Subscriber
+
+Medusa has a built-in subscriber that handles the `payment.webhook_received` event. The subscriber:
+
+1. Calls the [getWebhookActionAndData method](/references/payment/getWebhookActionAndData) of the Payment Module's main service. This method delegates handling of the webhook event to the relevant payment provider's `getWebhookActionAndData` method, which returns the action to perform and its data.
+2. Ignores the event if the returned data doesn't have a `session_id`, or if the action isn't `authorized` or `captured`.
+3. Otherwise, executes the [processPaymentWorkflow](/references/medusa-workflows/processPaymentWorkflow) with the returned action and data.
+
+You can also create your own [subscriber](!docs!/learn/fundamentals/events-and-subscribers) that listens to the `payment.webhook_received` event to perform custom actions. It receives the same event data that the built-in subscriber receives.
 
 ![A diagram showcasing the steps of how the getWebhookActionAndData method words](https://res.cloudinary.com/dza7lstvk/image/upload/v1711567415/Medusa%20Resources/payment-webhook_seaocg.jpg)
 
-If the `getWebhookActionAndData` method returns an `authorized` or `captured` action, the Medusa application will perform one of the following actions:
+### Handle Failed Webhook Processing
+
+<Note title="Version">
+
+The `payment.webhook_failed` event is available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+</Note>
+
+If processing the webhook event fails, the built-in subscriber emits the `payment.webhook_failed` event, then throws the error so that the Event Module can retry the event based on the `webhook_retries` option. Medusa emits the event once per failed attempt, so a retried webhook may emit it more than once.
+
+The event's data has the following properties:
+
+- `provider`: The provider segment from the webhook route, such as `stripe_stripe`.
+- `payload`: The same `payload` object of the `payment.webhook_received` event, with the parsed body in `data`, the raw body in `rawData`, and the request headers in `headers`.
+- `error`: An object with details about the error, including its `name`, `message`, `type` for Medusa errors, and `code` if available.
+
+You can create a [subscriber](!docs!/learn/fundamentals/events-and-subscribers) that listens to this event to monitor webhook failures, such as alerting your team or logging the failure in a monitoring service. For example:
+
+```ts title="src/subscribers/payment-webhook-failed.ts"
+import type {
+  SubscriberArgs,
+  SubscriberConfig,
+} from "@medusajs/framework"
+
+type WebhookFailedData = {
+  provider: string
+  error: {
+    name?: string
+    message?: string
+    type?: string
+    code?: string
+  }
+}
+
+export default async function paymentWebhookFailedHandler({
+  event: { data },
+  container,
+}: SubscriberArgs<WebhookFailedData>) {
+  const logger = container.resolve("logger")
+
+  logger.warn(
+    `Webhook from ${data.provider} failed: ${data.error.message}`
+  )
+}
+
+export const config: SubscriberConfig = {
+  event: "payment.webhook_failed",
+}
+```
+
+### How Medusa Processes Authorized and Captured Actions
+
+The `processPaymentWorkflow` performs the following actions based on the returned action:
+
+- If the action is `authorized`, Medusa authorizes the associated payment session when it isn't linked to a cart, or when the cart already has an order but no payment, such as an order placed with a pending authorization. Otherwise, the cart completion authorizes the payment session.
+- If the action is `captured`, Medusa captures the payment. If the payment session wasn't authorized yet, such as when the provider captures payments automatically, Medusa authorizes the payment session first, then captures the payment.
+- In either case, if the cart associated with the payment session doesn't have an order yet, Medusa completes the cart.
 
 <Note>
 
@@ -61,6 +129,11 @@ View the full flow of the webhook event processing in the [processPaymentWorkflo
 
 </Note>
 
-- If the method returns an `authorized` action, Medusa will set the associated payment session to `authorized`.
-- If the method returns a `captured` action, Medusa will set the associated payment session to `captured`.
-- In either cases, if the cart associated with the payment session is not completed yet, Medusa will complete the cart.
+### Duplicate Webhook Deliveries
+
+Payment providers may send the same webhook event more than once. The `processPaymentWorkflow` handles duplicate deliveries without performing the same action twice:
+
+- The workflow acquires a lock on the cart, so concurrent deliveries for the same cart don't process it at the same time.
+- Authorizing a payment session that's already authorized returns the existing payment.
+- Capturing a payment that's already fully captured doesn't capture it again.
+- The workflow only completes the cart if it doesn't have an order yet.

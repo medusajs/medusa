@@ -2337,6 +2337,10 @@
         "title": "Maksimalna količina",
         "description": "Maksimalna količina proizvoda na koju se ova promocija primjenjuje."
       },
+      "line_item_min_quantity": {
+        "title": "Minimalna količina",
+        "description": "Minimalna količina koju jedna stavka narudžbe mora imati da bi se ova promocija primijenila na nju."
+      },
       "type": {
         "standard": {
           "title": "Standardno",
@@ -4007,6 +4011,7 @@
     "subtitle": "Pregledajte registrirane indekse pretraživanja i ponovno ih izgradite iz izvornih podataka.",
     "fieldsLabel": "Indeksirana polja",
     "providerLabel": "Pružatelj",
+    "lastSyncedAtLabel": "Posljednje sinkronizirano",
     "reindex": "Ponovno indeksiraj",
     "reindexConfirmationTitle": "Ponovno indeksirati {{name}}?",
     "reindexConfirmation": "Ovo ponovno izgrađuje indeks \"{{name}}\" iz njegovih izvornih podataka. Rezultati pretraživanja za ovaj indeks mogu biti nepotpuni dok ponovna izgradnja ne završi.",

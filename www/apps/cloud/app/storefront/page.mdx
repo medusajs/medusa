@@ -74,6 +74,24 @@ If you're using a different framework for your storefront, contact support to re
 
 ---
 
+## Manage Storefront Performance Settings
+
+<RolesBadge roles={["developer"]} />
+
+Each environment's storefront has performance-optimization settings that you can manage from the environment's dashboard. These settings are available only if the environment has a storefront. They're useful to improve the performance and load times of your storefront for end users.
+
+To manage an environment's storefront settings:
+
+1. In the [environment's dashboard](../environments/long-lived/page.mdx#open-environment-dashboard), click **Storefront** in the sidebar.
+2. Use the toggles on the page to enable or disable the following settings:
+   - **CDN caching**: By enabling this, the storefront's pages will be cached at the CDN edge, improving load times for users. This only works if their Cache-Control headers allow it.
+   - **Smart Placement**: By enabling this, you place the storefront closer to the backend rather than closer to the visitor. This speeds up page load if the storefront makes sequential requests to the backend.
+   - **Tag cache regional replication**: By enabling this, your Next.js storefront's cache tags will be replicated across multiple regions, improving cache hit rates and reducing latency for users in different geographic locations.
+
+Medusa saves the change as soon as you toggle a setting, and shows a notification confirming the change.
+
+---
+
 ## Storefront Custom Domain
 
 By default, storefronts are deployed at the `medusajs.site` subdomain. The domain prefix is the same as the Medusa application's subdomain. For example, if your Medusa application is at `my-store.medusajs.app`, your storefront will be at `my-store.medusajs.site`.

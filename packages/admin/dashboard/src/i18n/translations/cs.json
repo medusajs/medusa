@@ -2460,6 +2460,10 @@
         "title": "Maximální množství",
         "description": "Maximální množství položek, na které se tato propagace vztahuje."
       },
+      "line_item_min_quantity": {
+        "title": "Minimální množství",
+        "description": "Minimální množství, které musí mít jedna položka v košíku, aby se na ni tato propagace vztahovala."
+      },
       "type": {
         "standard": {
           "title": "Standardní",
@@ -3672,6 +3676,7 @@
     "subtitle": "Zobrazte registrované vyhledávací indexy a přeindexujte je ze zdrojových dat.",
     "fieldsLabel": "Indexovaná pole",
     "providerLabel": "Poskytovatel",
+    "lastSyncedAtLabel": "Naposledy synchronizováno",
     "reindex": "Přeindexovat",
     "reindexConfirmationTitle": "Přeindexovat {{name}}?",
     "reindexConfirmation": "Tím se přebuduje index \"{{name}}\" ze zdrojových dat. Výsledky vyhledávání pro tento index mohou být neúplné, dokud přebudování neskončí.",

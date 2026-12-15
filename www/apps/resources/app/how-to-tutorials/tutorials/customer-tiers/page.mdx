@@ -3245,6 +3245,7 @@ export const addTierPromotionToCartWorkflow = createWorkflow(
           cart_id: input.cart_id,
           promo_codes: promoCodes,
           action: PromotionActions.ADD,
+          force_refresh_payment_collection: true,
         },
       })
     })
@@ -3265,7 +3266,7 @@ In the workflow, you:
 - Retrieve the cart details using `useQueryGraphStep`.
 - Acquire a lock on the cart using `acquireLockStep`.
 - Validate that the customer exists and has a tier promotion using `validateTierPromotionStep`.
-- Update the cart's promotions if the customer has a tier promotion that hasn't been applied yet, using `updateCartPromotionsWorkflow`.
+- Update the cart's promotions if the customer has a tier promotion that hasn't been applied yet, using `updateCartPromotionsWorkflow`. You set `force_refresh_payment_collection` to `true` so that the workflow updates the cart's payment collection amount with the discounted total.
 - Release the lock on the cart using `releaseLockStep`.
 
 ### b. Cart Updated Subscriber

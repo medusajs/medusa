@@ -1522,6 +1522,24 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
             )
           })
 
+          it("should throw if refund exceeds captured amount by exactly one minor unit", async () => {
+            await service.capturePayment({
+              amount: 100,
+              payment_id: "pay-id-1",
+            })
+
+            const error = await service
+              .refundPayment({
+                amount: 100.01,
+                payment_id: "pay-id-1",
+              })
+              .catch((e) => e)
+
+            expect(error.message).toEqual(
+              "You cannot refund more than what is captured on the payment."
+            )
+          })
+
           describe("idempotency", () => {
             const spyOnProviderRefund = () =>
               jest.spyOn(
