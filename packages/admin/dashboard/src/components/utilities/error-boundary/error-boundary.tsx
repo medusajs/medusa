@@ -1,17 +1,29 @@
 import { ExclamationCircle, SquareTwoStack } from "@medusajs/icons"
 import { toast, Text, IconButton, Tooltip } from "@medusajs/ui"
 import copy from "copy-to-clipboard"
+import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { Navigate, useLocation, useRouteError } from "react-router-dom"
 
 import { isPermissionError } from "../../../lib/permissions"
 import { isFetchError } from "../../../lib/is-fetch-error"
+import { queryClient } from "../../../lib/query-client"
 import { AccessDenied } from "../../authentication/route-permission-guard"
 
 export const ErrorBoundary = () => {
   const error = useRouteError()
   const location = useLocation()
   const { t } = useTranslation()
+
+  const isUnauthorized = isFetchError(error) && error.status === 401
+
+  // Drop the expired session's cached queries, so their 401 errors aren't
+  // thrown again when the pages remount after signing back in.
+  useEffect(() => {
+    if (isUnauthorized) {
+      queryClient.clear()
+    }
+  }, [isUnauthorized])
 
   let code: number | null = null
 
@@ -29,7 +41,7 @@ export const ErrorBoundary = () => {
   }
 
   if (isFetchError(error)) {
-    if (error.status === 401) {
+    if (isUnauthorized) {
       return <Navigate to="/login" state={{ from: location }} replace />
     }
 
