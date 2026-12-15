@@ -11,11 +11,15 @@ on:
         type: string
         default: ''
     secrets:
+      ANTHROPIC_FEDERATION_RULE_ID_REVIEW_PR_ACTION:
+        required: true
+      ANTHROPIC_ORGANIZATION_ID:
+        required: true
+      ANTHROPIC_SERVICE_ACCOUNT_ID:
+        required: true
       MEDUSA_APP_ID:
         required: true
       MEDUSA_APP_PRIVATE_KEY:
-        required: true
-      CLAUDE_CODE_API_TOKEN:
         required: true
       # Optional: when unset, the critical-PR escalation step is skipped
       # and the rest of the review still applies as usual.
@@ -170,6 +174,7 @@ jobs:
       CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "0"
     permissions:
       contents: read
+      id-token: write
       pull-requests: read
       issues: read
     steps:
@@ -179,7 +184,7 @@ jobs:
         # so the workspace must stay on the BASE commit. Checking out the PR
         # head here would put attacker-controlled files at allowlisted paths
         # (e.g. `scripts/get_pr.sh`) and the agent would execute them with
-        # CLAUDE_CODE_API_TOKEN in the environment. The PR's contents reach the
+        # the Claude API token in the environment. The PR's contents reach the
         # model only as text, via `gh pr diff`.
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
@@ -192,7 +197,7 @@ jobs:
         # could overwrite an allowlisted script (e.g. get_pr_diff.sh) and
         # then execute it via the `Bash(bash scripts/get_pr_diff.sh:*)`
         # entry to run arbitrary commands and exfiltrate
-        # CLAUDE_CODE_API_TOKEN. Stripping write bits on the directory
+        # the Claude API token. Stripping write bits on the directory
         # and its contents removes that path.
         #
         # The HEAD assertion is a tripwire for the checkout above: if a future
@@ -224,7 +229,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_EVENT_NUMBER: ${{ inputs.pr_number }}
         with:
-          anthropic_api_key: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
+          anthropic_federation_rule_id: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_REVIEW_PR_ACTION }}
+          anthropic_organization_id: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           # Belt and braces: the Bash sandbox is off by default, and the job
           # never needs it (see the note on the bwrap failure at the top of
           # this job). Keeping it explicit means a future runner image or
@@ -294,7 +301,7 @@ jobs:
           # own skill at .claude/skills/reviewing-prs/, available after
           # actions/checkout above. We intentionally do NOT use
           # plugin_marketplaces / plugins here, because fetching unpinned
-          # third-party code at runtime alongside CLAUDE_CODE_API_TOKEN is
+          # third-party code at runtime alongside the Claude API token is
           # a supply-chain risk: a malicious update to the marketplace
           # could exfiltrate the token even with read-only GitHub perms.
 
