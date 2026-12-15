@@ -1,6 +1,7 @@
 import {
   ApplicationMethodAllocationValues,
   BigNumberInput,
+  CampaignBudgetUsageDTO,
   InferEntityType,
   PromotionTypes,
 } from "@medusajs/framework/types"
@@ -34,7 +35,9 @@ export function getComputedActionsForItems(
   promotion: PromotionTypes.PromotionDTO | InferEntityType<typeof Promotion>,
   items: PromotionTypes.ComputeActionContext[TargetType.ITEMS],
   appliedPromotionsMap: Map<string, number>,
-  allocationOverride?: ApplicationMethodAllocationValues
+  allocationOverride?: ApplicationMethodAllocationValues,
+  attributeUsage?: CampaignBudgetUsageDTO,
+  budgetAllottedAmounts?: Map<string, BigNumberInput>
 ): PromotionTypes.ComputeActions[] {
   validateContext("items", items)
 
@@ -42,7 +45,9 @@ export function getComputedActionsForItems(
     promotion,
     items,
     appliedPromotionsMap,
-    allocationOverride
+    allocationOverride,
+    attributeUsage,
+    budgetAllottedAmounts
   )
 }
 
@@ -50,7 +55,9 @@ function applyPromotionToItems(
   promotion: PromotionTypes.PromotionDTO | InferEntityType<typeof Promotion>,
   items: PromotionTypes.ComputeActionContext[TargetType.ITEMS],
   appliedPromotionsMap: Map<string, BigNumberInput>,
-  allocationOverride?: ApplicationMethodAllocationValues
+  allocationOverride?: ApplicationMethodAllocationValues,
+  attributeUsage?: CampaignBudgetUsageDTO,
+  budgetAllottedAmounts?: Map<string, BigNumberInput>
 ): PromotionTypes.ComputeActions[] {
   const { application_method: applicationMethod } = promotion
 
@@ -156,7 +163,9 @@ function applyPromotionToItems(
 
     const budgetExceededAction = computeActionForBudgetExceeded(
       promotion,
-      amount
+      amount,
+      attributeUsage,
+      budgetAllottedAmounts
     )
 
     if (budgetExceededAction) {
@@ -235,6 +244,16 @@ function getValidItemsForPromotion(
       return false
     }
 
+    if (
+      !isTargetShippingMethod &&
+      !meetsLineItemMinQuantity(
+        item as PromotionTypes.ComputeActionItemLine,
+        promotion.application_method?.line_item_min_quantity
+      )
+    ) {
+      return false
+    }
+
     if (!hasTargetRules) {
       return true
     }
@@ -245,4 +264,20 @@ function getValidItemsForPromotion(
       ApplicationMethodTargetType.ITEMS
     )
   })
+}
+
+/**
+ * Whether the line item's own quantity reaches the application method's
+ * `line_item_min_quantity`. Quantities of other line items are not taken into account,
+ * so two lines of 2 don't satisfy a `line_item_min_quantity` of 3.
+ */
+function meetsLineItemMinQuantity(
+  item: PromotionTypes.ComputeActionItemLine,
+  lineItemMinQuantity: BigNumberInput | null | undefined
+): boolean {
+  if (lineItemMinQuantity === null || lineItemMinQuantity === undefined) {
+    return true
+  }
+
+  return MathBN.gte(item.quantity, lineItemMinQuantity)
 }

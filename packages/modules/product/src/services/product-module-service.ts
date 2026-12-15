@@ -70,6 +70,7 @@ import {
   applyPublishedProductsContext,
   computeOptionLinkChanges,
   eventBuilders,
+  hasOptionRelations,
 } from "../utils"
 import { joinerConfig } from "./../joiner-config"
 import { buildOptionValueFilterQuery } from "../utils/build-option-value-filter-query"
@@ -238,6 +239,7 @@ export default class ProductModuleService
 
     const shouldLoadVariantImages = relationsSet.has("variants.images")
     const shouldFilterOptionValues = relationsSet.has("options.values")
+    const shouldSortOptions = hasOptionRelations(relationsSet)
 
     if (shouldLoadVariantImages) {
       relationsSet.add("variants")
@@ -265,8 +267,8 @@ export default class ProductModuleService
       await this.assignImagesToVariants([serializedProduct], sharedContext)
     }
 
-    if (shouldFilterOptionValues) {
-      await this.filterOptionValues(serializedProduct, sharedContext)
+    if (shouldSortOptions) {
+      await this.filterAndSortOptions(serializedProduct, sharedContext)
     }
 
     return serializedProduct
@@ -414,6 +416,7 @@ export default class ProductModuleService
     }
 
     const shouldFilterOptionValues = relationsSet.has("options.values")
+    const shouldSortOptions = hasOptionRelations(relationsSet)
 
     if (shouldFilterOptionValues) {
       relationsSet.add("options")
@@ -437,8 +440,8 @@ export default class ProductModuleService
       await this.assignImagesToVariants(serializedProducts, sharedContext)
     }
 
-    if (shouldFilterOptionValues) {
-      await this.filterOptionValues(serializedProducts, sharedContext)
+    if (shouldSortOptions) {
+      await this.filterAndSortOptions(serializedProducts, sharedContext)
     }
 
     return serializedProducts
@@ -462,6 +465,7 @@ export default class ProductModuleService
       config?.relations?.includes("variants.images")
     const shouldFilterOptionValues =
       config?.relations?.includes("options.values")
+    const shouldSortOptions = hasOptionRelations(config?.relations ?? [])
 
     // Ensure we load necessary relations
     let relations = [...(config?.relations || [])]
@@ -503,8 +507,8 @@ export default class ProductModuleService
       await this.assignImagesToVariants(serializedProducts, sharedContext)
     }
     
-    if (shouldFilterOptionValues) {
-      await this.filterOptionValues(serializedProducts, sharedContext)
+    if (shouldSortOptions) {
+      await this.filterAndSortOptions(serializedProducts, sharedContext)
     }
 
     return [serializedProducts, count]
@@ -625,15 +629,13 @@ export default class ProductModuleService
     }
 
     const productIds = [...new Set<string>(data.map((v) => v.product_id!))]
-    const [variants, { optionsByProductId, valueIdsByProductId }] =
-      await promiseAll([
-        this.productVariantService_.list(
-          { product_id: productIds },
-          { relations: ["options"] },
-          sharedContext
-        ),
-        this.loadOptionsAndValuesByProductId_(productIds, sharedContext),
-      ])
+    const variants = await this.productVariantService_.list(
+      { product_id: productIds },
+      { relations: ["options"] },
+      sharedContext
+    )
+    const { optionsByProductId, valueIdsByProductId } =
+      await this.loadOptionsAndValuesByProductId_(productIds, sharedContext)
 
     const productVariantsWithOptions =
       ProductModuleService.assignOptionsToVariants(
@@ -725,7 +727,7 @@ export default class ProductModuleService
   > {
     let normalizedInput: UpdateProductVariantInput[] = []
     if (isString(idOrSelector)) {
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      normalizedInput = [{ ...data, id: idOrSelector }]
     } else {
       const variants = await this.productVariantService_.list(
         idOrSelector,
@@ -734,8 +736,8 @@ export default class ProductModuleService
       )
 
       normalizedInput = variants.map((variant) => ({
-        id: variant.id,
         ...data,
+        id: variant.id,
       }))
     }
 
@@ -758,7 +760,7 @@ export default class ProductModuleService
     // needed in that case. When no variant carries `options`, all of that work is
     // dead weight — and on a product with a large number of variants it is very
     // expensive (see below), so we skip it.
-    const hasOptions = data.some((d) => !!d.options)
+    const hasOptions = data.some((d) => isPresent(d.options))
 
     // Validation step
     const variantIdsToUpdate = data.map(({ id }) => id)
@@ -781,10 +783,13 @@ export default class ProductModuleService
     // Data normalization
     const variantsWithProductId: UpdateProductVariantInput[] = variants.map(
       (variant) => {
-        const update = data.find(({ id }) => id === variant.id)!
+        const { options, ...update } = data.find(
+          ({ id }) => id === variant.id
+        )!
 
         return {
           ...update,
+          ...(isPresent(options) ? { options } : {}),
           id: variant.id,
           product_id: variant.product_id,
           ...(isPresent(update.metadata)
@@ -1159,13 +1164,11 @@ export default class ProductModuleService
 
       return {
         ...opt,
-        values: opt.values?.map((v) => {
-          // Normalize each value into an object and attach rank if available
+        values: opt.values?.map((v, index) => {
+          // Normalize each value into an object and attach its rank. Without
+          // `ranks`, values are ranked in the order they are passed
           const valueObj = isString(v) ? { value: v } : v
-          const rank =
-            opt.ranks && isString(v)
-              ? opt.ranks[v]
-              : opt.ranks?.[valueObj.value]
+          const rank = opt.ranks ? opt.ranks[valueObj.value] : index
 
           return rank !== undefined ? { ...valueObj, rank } : valueObj
         }),
@@ -1759,15 +1762,34 @@ export default class ProductModuleService
       )
     }
 
+    // Options are placed after the product's options, in the order they are
+    // passed
+    const maxRankRows: { product_id: string; max_rank: number }[] = await knex(
+      "product_product_option"
+    )
+      .select("product_id")
+      .max("rank as max_rank")
+      .whereIn("product_id", [...new Set(pairs.map((p) => p.product_id))])
+      .whereNull("deleted_at")
+      .groupBy("product_id")
+    const nextRankByProductId = new Map(
+      maxRankRows.map((row) => [row.product_id, Number(row.max_rank) + 1])
+    )
+
     const pposToCreate: Array<{
       product_id: string
       product_option_id: string
+      rank: number
     }> = []
 
     for (const pair of pairs) {
+      const rank = nextRankByProductId.get(pair.product_id) ?? 0
+      nextRankByProductId.set(pair.product_id, rank + 1)
+
       pposToCreate.push({
         product_id: pair.product_id,
         product_option_id: pair.product_option_id,
+        rank,
       })
     }
 
@@ -1857,7 +1879,10 @@ export default class ProductModuleService
     const pairs = Array.isArray(data) ? data : [data]
     const productOptionsProducts = await this.productProductOptionService_.list(
       {
-        $or: pairs,
+        $or: pairs.map(({ product_id, product_option_id }) => ({
+          product_id,
+          product_option_id,
+        })),
       },
       {},
       sharedContext
@@ -2067,12 +2092,17 @@ export default class ProductModuleService
   ): Promise<void> {
     const updates = Array.isArray(data) ? data : [data]
     const effectiveUpdates = updates.filter(
-      (pair) => pair.add?.length || pair.remove?.length
+      (pair) => pair.add?.length || pair.remove?.length || pair.ranks
     )
 
     if (!effectiveUpdates.length) {
       return
     }
+
+    await this.validateOptionValuesCanBeRankedOnProduct_(
+      effectiveUpdates,
+      sharedContext
+    )
 
     const existingProductOptions = await this.productProductOptionService_.list(
       {
@@ -2172,6 +2202,135 @@ export default class ProductModuleService
     if (ppovToCreate.length) {
       await this.productProductOptionValueService_.create(
         ppovToCreate,
+        sharedContext
+      )
+    }
+
+    await this.rankOptionValues_(effectiveUpdates, sharedContext)
+  }
+
+  /**
+   * Guards against ranking the values of a global option through one of the
+   * products it is linked to: those values are shared by every product linking
+   * the option, so they are only ranked by updating the option itself.
+   */
+  protected async validateOptionValuesCanBeRankedOnProduct_(
+    updates: ProductTypes.ProductOptionProductValueUpdate[],
+    @MedusaContext() sharedContext: Context = {}
+  ): Promise<void> {
+    const optionIds = [
+      ...new Set(
+        updates
+          .filter((pair) => pair.ranks)
+          .map((pair) => pair.product_option_id)
+      ),
+    ]
+
+    if (!optionIds.length) {
+      return
+    }
+
+    const options = await this.productOptionService_.list(
+      { id: optionIds },
+      {},
+      sharedContext
+    )
+    const globalOptionIds = options
+      .filter((option) => !option.is_exclusive)
+      .map((option) => option.id)
+
+    if (globalOptionIds.length) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        `The values of global product options can only be ranked by updating the option itself: [${globalOptionIds.join(
+          ", "
+        )}]`
+      )
+    }
+  }
+
+  /**
+   * Applies the `ranks` of the given updates to the values of their option.
+   */
+  protected async rankOptionValues_(
+    updates: ProductTypes.ProductOptionProductValueUpdate[],
+    @MedusaContext() sharedContext: Context = {}
+  ): Promise<void> {
+    const rankedUpdates = updates.filter((pair) => pair.ranks)
+
+    if (!rankedUpdates.length) {
+      return
+    }
+
+    // Read the values directly rather than through the option's `values`
+    // collection, which can be stale for values created earlier in the same
+    // transaction.
+    const optionValues = await this.productOptionValueService_.list(
+      { option_id: rankedUpdates.map((pair) => pair.product_option_id) },
+      {},
+      sharedContext
+    )
+
+    const valueIdByOptionAndValue = new Map(
+      optionValues.map((optionValue) => [
+        `${optionValue.option_id}_${optionValue.value}`,
+        optionValue.id,
+      ])
+    )
+
+    const rankedValues = rankedUpdates.flatMap((pair) =>
+      Object.entries(pair.ranks!).map(([value, rank]) => {
+        const id = valueIdByOptionAndValue.get(
+          `${pair.product_option_id}_${value}`
+        )
+
+        if (!id) {
+          throw new MedusaError(
+            MedusaError.Types.INVALID_DATA,
+            `Value "${value}" is assigned a rank but is not defined in the list of values.`
+          )
+        }
+
+        return { id, rank }
+      })
+    )
+
+    if (rankedValues.length) {
+      await this.productOptionValueService_.update(rankedValues, sharedContext)
+    }
+  }
+
+  /**
+   * Ranks each product's options in the order of the given option IDs. Options
+   * of the product that aren't in the list are left as they are.
+   */
+  protected async rankProductOptions_(
+    optionIdsByProductId: Map<string, string[]>,
+    @MedusaContext() sharedContext: Context = {}
+  ): Promise<void> {
+    if (!optionIdsByProductId.size) {
+      return
+    }
+
+    const productOptions = await this.productProductOptionService_.list(
+      { product_id: [...optionIdsByProductId.keys()] },
+      { select: ["id", "product_id", "product_option_id", "rank"] },
+      sharedContext
+    )
+
+    const rankedProductOptions = productOptions.flatMap((productOption) => {
+      const rank = optionIdsByProductId
+        .get(productOption.product_id)!
+        .indexOf(productOption.product_option_id)
+
+      return rank === -1 || rank === productOption.rank
+        ? []
+        : [{ id: productOption.id, rank }]
+    })
+
+    if (rankedProductOptions.length) {
+      await this.productProductOptionService_.update(
+        rankedProductOptions,
         sharedContext
       )
     }
@@ -2827,7 +2986,7 @@ export default class ProductModuleService
       ProductTypes.ProductDTO[]
     >(products)
 
-    await this.filterOptionValues(createdProducts, sharedContext)
+    await this.filterAndSortOptions(createdProducts, sharedContext)
 
     return Array.isArray(data) ? createdProducts : createdProducts[0]
   }
@@ -2920,7 +3079,7 @@ export default class ProductModuleService
       ProductTypes.ProductDTO[]
     >(products)
 
-    await this.filterOptionValues(updatedProducts, sharedContext)
+    await this.filterAndSortOptions(updatedProducts, sharedContext)
 
     return isString(idOrSelector) ? updatedProducts[0] : updatedProducts
   }
@@ -3124,34 +3283,23 @@ export default class ProductModuleService
     const linkPairs: ProductTypes.ProductOptionProductPair[] = []
     for (const product of createdProducts) {
       const hydratedProduct = productIdHydratedData.get(product.id)
-      const existingOptions: { id: string; value_ids?: string[] }[] = []
-
-      if (hydratedProduct?.options?.length) {
-        for (const option of hydratedProduct.options) {
-          if ("id" in option) {
-            existingOptions.push({
-              id: option.id,
-              value_ids: option.value_ids,
-            })
-          }
-        }
-      }
-
       const newOptionIds = productToOptionIdsMap.get(product.id) ?? []
-      const newOptions = newOptionIds.map((id) => ({ id }))
-      const allOptions = [...existingOptions, ...newOptions]
+      let newOptionIndex = 0
 
-      for (const option of allOptions) {
-        const pair: ProductTypes.ProductOptionProductPair = {
+      // Options are linked, and so ranked, in the order they are passed,
+      // whether they are existing options or options created with the product
+      ;(hydratedProduct?.options ?? []).forEach((option) => {
+        const isExistingOption = "id" in option
+
+        linkPairs.push({
           product_id: product.id,
-          product_option_id: option.id,
-          product_option_value_ids: (option as any).value_ids
-            ? (option as any).value_ids
-            : undefined,
-        }
-
-        linkPairs.push(pair)
-      }
+          product_option_id: isExistingOption
+            ? option.id
+            : newOptionIds[newOptionIndex++],
+          product_option_value_ids:
+            isExistingOption && option.value_ids ? option.value_ids : undefined,
+        })
+      })
     }
 
     if (linkPairs.length > 0) {
@@ -3242,6 +3390,12 @@ export default class ProductModuleService
     const { linkPairs, unlinkPairs, expectedOptionIdsMap } =
       computeOptionLinkChanges(data, originalProducts)
 
+    const optionIdsByProductId = new Map(
+      data
+        .filter((product) => product.option_ids)
+        .map((product) => [product.id, product.option_ids!])
+    )
+
     for (const product of data) {
       delete product.option_ids
     }
@@ -3249,6 +3403,9 @@ export default class ProductModuleService
     if (linkPairs.length) {
       await this.addProductOptionToProduct_(linkPairs, sharedContext)
     }
+
+    // Newly linked options are appended, so rank them after linking
+    await this.rankProductOptions_(optionIdsByProductId, sharedContext)
 
     await (sharedContext.transactionManager as any).flush()
 
@@ -4108,51 +4265,78 @@ export default class ProductModuleService
     }
   }
 
-  private async filterOptionValues(
+  /**
+   * Orders each product's options by the rank of their link to the product,
+   * and narrows each option's values to the ones the product links, ordered by
+   * their rank. The option values of the product's variants follow the order of
+   * the product's options.
+   *
+   * The products are expected to be serialized already.
+   */
+  private async filterAndSortOptions(
     products: FilterableProduct | FilterableProduct[],
     sharedContext: Context = {}
   ): Promise<void> {
     const productsList = Array.isArray(products) ? products : [products]
 
-    if (!productsList.length) {
-      return
-    }
-
     const productsWithOptions = productsList.filter(
-      (product) => (product.options ?? []).length > 0
+      (product) =>
+        !!product.id &&
+        (!!product.options?.length ||
+          !!product.variants?.some((variant) => variant.options?.length))
     )
 
     if (!productsWithOptions.length) {
       return
     }
 
-    const productIds = productsWithOptions
-      .map((product) => product.id)
-      .filter((id): id is string => !!id)
-
-    if (!productIds.length) {
-      return
-    }
-
-    const allowedValueIdsByProduct =
-      await this.productRepository_.getOptionValueIdsByProductIds(
-        productIds,
+    const orderByProduct =
+      await this.productRepository_.getOptionOrderByProductIds(
+        productsWithOptions.map((product) => product.id),
         sharedContext
       )
 
+    const positionOf = (positions: Map<string, number>, id?: string | null) =>
+      (id ? positions.get(id) : undefined) ?? Number.MAX_SAFE_INTEGER
+
     for (const product of productsWithOptions) {
-      const allowedValueIds =
-        allowedValueIdsByProduct.get(product.id) ?? new Set<string>()
+      const order = orderByProduct.get(product.id)
+      const optionPositions = order?.options ?? new Map<string, number>()
+      const valuePositions = order?.values ?? new Map<string, number>()
 
-      const options = product.options ?? []
+      if (product.options) {
+        product.options = [...product.options].sort(
+          (a, b) =>
+            positionOf(optionPositions, a.id) -
+            positionOf(optionPositions, b.id)
+        )
 
-      for (const option of options) {
-        const values = option.values ?? []
+        for (const option of product.options) {
+          if (!option.values) {
+            continue
+          }
 
-        option.values = values.filter((value) => allowedValueIds.has(value.id))
+          option.values = option.values
+            .filter((value) => valuePositions.has(value.id))
+            .sort(
+              (a, b) =>
+                positionOf(valuePositions, a.id) -
+                positionOf(valuePositions, b.id)
+            )
+        }
       }
 
-      product.options = options
+      for (const variant of product.variants ?? []) {
+        if (!variant.options?.length) {
+          continue
+        }
+
+        variant.options = [...variant.options].sort(
+          (a, b) =>
+            positionOf(optionPositions, a.option_id ?? a.option?.id) -
+            positionOf(optionPositions, b.option_id ?? b.option?.id)
+        )
+      }
     }
   }
 
@@ -4239,22 +4423,21 @@ export default class ProductModuleService
     optionsByProductId: Map<string, InferEntityType<typeof ProductOption>[]>
     valueIdsByProductId: Map<string, Set<string>>
   }> {
-    const [productOptions, optionIdsByProductId, valueIdsByProductId] =
-      await promiseAll([
-        this.productOptionService_.list(
-          { products: { id: productIds } },
-          { relations: ["values"] },
-          sharedContext
-        ),
-        this.productRepository_.getOptionIdsByProductIds(
-          productIds,
-          sharedContext
-        ),
-        this.productRepository_.getOptionValueIdsByProductIds(
-          productIds,
-          sharedContext
-        ),
-      ])
+    const productOptions = await this.productOptionService_.list(
+      { products: { id: productIds } },
+      { relations: ["values"] },
+      sharedContext
+    )
+    const optionIdsByProductId =
+      await this.productRepository_.getOptionIdsByProductIds(
+        productIds,
+        sharedContext
+      )
+    const valueIdsByProductId =
+      await this.productRepository_.getOptionValueIdsByProductIds(
+        productIds,
+        sharedContext
+      )
 
     const optionsById = new Map(productOptions.map((o) => [o.id, o]))
     const optionsByProductId = new Map<

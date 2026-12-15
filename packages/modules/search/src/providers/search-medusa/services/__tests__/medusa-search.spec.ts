@@ -1,4 +1,5 @@
 import { SearchTypes } from "@medusajs/framework/types"
+import { MedusaError } from "@medusajs/framework/utils"
 import { CloudServiceError } from "../../utils"
 import { MedusaSearchService } from "../medusa-search"
 
@@ -31,7 +32,7 @@ const createService = () =>
   )
 
 describe("MedusaSearchService", () => {
-  it("requires Cloud credentials from provider options", () => {
+  it("requires an endpoint, and a handle with a key", () => {
     expect(() => new MedusaSearchService({}, {} as any)).toThrow(
       /explicit "endpoint"/
     )
@@ -40,7 +41,7 @@ describe("MedusaSearchService", () => {
         new MedusaSearchService({}, {
           endpoint: "https://search.medusa.example",
         } as any)
-    ).toThrow(/explicit "api_key"/)
+    ).not.toThrow()
     expect(
       () =>
         new MedusaSearchService({}, {
@@ -417,7 +418,7 @@ describe("MedusaSearchService", () => {
     )
   })
 
-  it("maps stats facets from min/max rank queries and separate Count and Sum aggregations", async () => {
+  it("packs stats facet aggregates with the total count into one sub-query", async () => {
     const service = createService()
     const priced: SearchTypes.ResolvedSearchIndexDefinition = {
       ...definition,
@@ -433,11 +434,7 @@ describe("MedusaSearchService", () => {
     const multiQuery = jest.fn().mockResolvedValue({
       results: [
         { rows: [{ id: "prod_1", title: "Red shoe", price: 20 }] },
-        { aggregations: { count: 2 } },
-        { rows: [{ id: "prod_1", price: 10 }] },
-        { rows: [{ id: "prod_2", price: 40 }] },
-        { aggregations: { count: 2 } },
-        { aggregations: { sum: 50 } },
+        { aggregations: { count: 2, min: 10, max: 40, sum: 50, avg: 25 } },
       ],
       billing: {},
       performance: { server_total_ms: 5 },
@@ -456,25 +453,27 @@ describe("MedusaSearchService", () => {
       })
     ).resolves.toMatchObject({
       facets: {
-        price: { type: "stats", min: 10, max: 40, count: 2, sum: 50 },
+        price: {
+          type: "stats",
+          min: 10,
+          max: 40,
+          count: 2,
+          sum: 50,
+          avg: 25,
+        },
       },
       metadata: { count: 2, processing_time_ms: 5 },
     })
 
     const queries = multiQuery.mock.calls[0][0].queries
-    expect(queries).toHaveLength(6)
-    expect(queries[2]).toMatchObject({
-      rank_by: ["price", "asc"],
-      limit: 1,
-      include_attributes: ["price"],
+    expect(queries).toHaveLength(2)
+    expect(queries[1].aggregate_by).toEqual({
+      count: ["Count"],
+      min: ["Min", "price"],
+      max: ["Max", "price"],
+      sum: ["Sum", "price"],
+      avg: ["Avg", "price"],
     })
-    expect(queries[2].filters).toEqual(["price", "NotEq", null])
-    expect(queries[3]).toMatchObject({
-      rank_by: ["price", "desc"],
-      limit: 1,
-    })
-    expect(queries[4].aggregate_by).toEqual({ count: ["Count"] })
-    expect(queries[5].aggregate_by).toEqual({ sum: ["Sum", "price"] })
   })
 
   it("packs searchMany into one multiQuery per index", async () => {
@@ -558,5 +557,114 @@ describe("MedusaSearchService", () => {
     expect(results[1].facets).toMatchObject({
       status: { type: "value" },
     })
+  })
+
+  it("returns an empty result for an index Medusa search has not created yet", async () => {
+    const service = createService()
+    const multiQuery = jest
+      .fn()
+      .mockRejectedValue(
+        new CloudServiceError(
+          "upstream_error",
+          "not_found",
+          {},
+          "namespace not found",
+          404
+        )
+      )
+    ;(service as any).client_ = {
+      index: jest.fn(() => ({ multiQuery })),
+    }
+
+    const result = await service.search({
+      index: definition,
+      q: "a",
+      attributes_to_retrieve: ["title"],
+      search_options: { facets: [{ field: "status" }] },
+    })
+
+    expect(result.hits).toEqual([])
+    expect(result.metadata.count).toBe(0)
+    expect(result.facets).toEqual({ status: { type: "value", values: [] } })
+  })
+
+  it("surfaces a query the engine rejects as invalid data", async () => {
+    const service = createService()
+    const multiQuery = jest
+      .fn()
+      .mockRejectedValue(
+        new CloudServiceError(
+          "upstream_error",
+          "invalid_request",
+          {},
+          "query is too complex",
+          400
+        )
+      )
+    ;(service as any).client_ = {
+      index: jest.fn(() => ({ multiQuery })),
+    }
+
+    await expect(
+      service.search({
+        index: definition,
+        q: "table",
+        attributes_to_retrieve: ["title"],
+      })
+    ).rejects.toMatchObject({
+      type: MedusaError.Types.INVALID_DATA,
+      message: "Medusa search rejected the query: query is too complex",
+    })
+  })
+
+  it("rethrows other Cloud errors unchanged", async () => {
+    const service = createService()
+    const error = new CloudServiceError(
+      "search_rate_limit",
+      "rate_limited",
+      {},
+      "Search engine is rate limiting requests",
+      429
+    )
+    ;(service as any).client_ = {
+      index: jest.fn(() => ({
+        multiQuery: jest.fn().mockRejectedValue(error),
+      })),
+    }
+
+    await expect(
+      service.search({
+        index: definition,
+        q: "table",
+        attributes_to_retrieve: ["title"],
+      })
+    ).rejects.toBe(error)
+  })
+
+  it("asks Cloud for the page with offset and reads it from the first row", async () => {
+    const service = createService()
+    const multiQuery = jest.fn().mockResolvedValue({
+      results: [
+        { rows: [{ id: "prod_11", title: "Eleventh" }] },
+        { aggregations: { count: 11 } },
+      ],
+      billing: {},
+      performance: { server_total_ms: 1 },
+    })
+    ;(service as any).client_ = {
+      index: jest.fn(() => ({ multiQuery })),
+    }
+
+    const result = await service.search({
+      index: definition,
+      attributes_to_retrieve: ["title"],
+      pagination: { skip: 10, take: 1 },
+    })
+
+    expect(result.hits.map((hit) => hit.id)).toEqual(["prod_11"])
+    expect(result.metadata).toMatchObject({ skip: 10, take: 1, count: 11 })
+
+    const [hitsQuery] = multiQuery.mock.calls[0][0].queries
+    expect(hitsQuery).toMatchObject({ limit: 1, offset: 10 })
   })
 })

@@ -8,6 +8,7 @@ import {
 } from "@medusajs/framework/types"
 import { Modules, ProductStatus } from "@medusajs/framework/utils"
 import { moduleIntegrationTestRunner } from "@medusajs/test-utils"
+import { trackOverlappingQueries } from "../../__fixtures__/track-overlapping-queries"
 
 jest.setTimeout(30000)
 
@@ -516,6 +517,67 @@ moduleIntegrationTestRunner<IProductModuleService>({
           )
         })
 
+        it("should keep the options of a variant when updating with an empty options map", async () => {
+          await service.updateProductVariants(
+            { id: variantOne.id, product_id: productOne.id },
+            { title: "updated variant", options: {} }
+          )
+
+          const productVariant = await service.retrieveProductVariant(
+            variantOne.id,
+            { relations: ["options"] }
+          )
+
+          expect(productVariant.title).toEqual("updated variant")
+          expect(productVariant.options).toHaveLength(2)
+        })
+
+        it("should update the variant matched by the selector even when the data contains another id", async () => {
+          const otherVariant = await service.createProductVariants({
+            title: "other variant",
+            product_id: productOne.id,
+            options: { size: "small", color: "blue" },
+          } as CreateProductVariantDTO)
+
+          const updated = await service.updateProductVariants(
+            { id: variantOne.id, product_id: productOne.id },
+            { id: otherVariant.id, title: "updated" } as UpdateProductVariantDTO
+          )
+
+          expect(updated).toEqual([
+            expect.objectContaining({ id: variantOne.id, title: "updated" }),
+          ])
+
+          const [selected, other] = await Promise.all([
+            service.retrieveProductVariant(variantOne.id),
+            service.retrieveProductVariant(otherVariant.id),
+          ])
+
+          expect(selected.title).toEqual("updated")
+          expect(other.title).toEqual("other variant")
+        })
+
+        it("should update the variant matching the given id even when the data contains another id", async () => {
+          const otherVariant = await service.createProductVariants({
+            title: "other variant",
+            product_id: productOne.id,
+            options: { size: "small", color: "blue" },
+          } as CreateProductVariantDTO)
+
+          await service.updateProductVariants(variantOne.id, {
+            id: otherVariant.id,
+            title: "updated",
+          } as UpdateProductVariantDTO)
+
+          const [selected, other] = await Promise.all([
+            service.retrieveProductVariant(variantOne.id),
+            service.retrieveProductVariant(otherVariant.id),
+          ])
+
+          expect(selected.title).toEqual("updated")
+          expect(other.title).toEqual("other variant")
+        })
+
         it("should throw an error when an id does not exist", async () => {
           let error
 
@@ -557,6 +619,33 @@ moduleIntegrationTestRunner<IProductModuleService>({
               ]),
             })
           )
+        })
+
+        it("should create variants without running overlapping queries on the transaction client", async () => {
+          const tracker = trackOverlappingQueries()
+          let variants: ProductVariantDTO[]
+          try {
+            variants = await service.createProductVariants([
+              {
+                title: "variant 3",
+                product_id: productOne.id,
+                options: { size: "small", color: "blue" },
+              },
+              {
+                title: "variant 4",
+                product_id: productOne.id,
+                options: { size: "large", color: "blue" },
+              },
+            ])
+          } finally {
+            tracker.restore()
+          }
+
+          expect(tracker.overlapping).toEqual([])
+          expect(variants).toEqual([
+            expect.objectContaining({ title: "variant 3" }),
+            expect.objectContaining({ title: "variant 4" }),
+          ])
         })
 
         it("should correctly associate variants with own product options", async () => {

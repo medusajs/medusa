@@ -26,8 +26,10 @@ import {
   useRefundPayment,
   useRefundReasons,
 } from "../../../../../hooks/api"
+import { useOrderCreditLinePermissions } from "../../../../../hooks/use-resource-permissions"
 import { currencies } from "../../../../../lib/data/currencies"
 import { formatCurrency } from "../../../../../lib/format-currency"
+import { formatProvider } from "../../../../../lib/format-provider"
 import { getLocaleAmount } from "../../../../../lib/money-amount-helpers"
 import { getPaymentsFromOrder } from "../../../../../lib/orders"
 
@@ -63,6 +65,7 @@ export const OrderBalanceSettlementForm = ({
   const { refund_reasons } = useRefundReasons()
   const [searchParams] = useSearchParams()
   const { handleSuccess } = useRouteModal()
+  const { canCreate: canCreateCreditLine } = useOrderCreditLinePermissions()
   const paymentId = searchParams.get("paymentId")
   const payments = getPaymentsFromOrder(order)
   const pendingDifference = order.summary.pending_difference * -1
@@ -197,8 +200,8 @@ export const OrderBalanceSettlementForm = ({
   const creditLineDescription = canSettleWithCreditLine
     ? "orders.balanceSettlement.settlementTypes.creditLineDescription"
     : isRegisteredCustomer
-    ? "orders.balanceSettlement.settlementTypes.creditLineNoOutstandingAmountDescription"
-    : "orders.balanceSettlement.settlementTypes.creditLineGuestDescription"
+      ? "orders.balanceSettlement.settlementTypes.creditLineNoOutstandingAmountDescription"
+      : "orders.balanceSettlement.settlementTypes.creditLineGuestDescription"
 
   return (
     <RouteDrawer.Form form={form}>
@@ -231,15 +234,17 @@ export const OrderBalanceSettlementForm = ({
                   className={clx("basis-1/2")}
                 />
 
-                <RadioGroup.ChoiceBox
-                  value={"credit_line"}
-                  disabled={!canSettleWithCreditLine}
-                  description={t(creditLineDescription)}
-                  label={t(
-                    "orders.balanceSettlement.settlementTypes.creditLine"
-                  )}
-                  className={clx("basis-1/2")}
-                />
+                {canCreateCreditLine && (
+                  <RadioGroup.ChoiceBox
+                    value={"credit_line"}
+                    disabled={!canSettleWithCreditLine}
+                    description={t(creditLineDescription)}
+                    label={t(
+                      "orders.balanceSettlement.settlementTypes.creditLine"
+                    )}
+                    className={clx("basis-1/2")}
+                  />
+                )}
               </RadioGroup>
             </div>
 
@@ -288,7 +293,7 @@ export const OrderBalanceSettlementForm = ({
                               )}
                               {" - "}
                             </span>
-                            <span>{payment.provider_id}</span>
+                            <span>{formatProvider(payment.provider_id)}</span>
                             <span> - ({payment.id.replace("pay_", "")})</span>
                           </Select.Item>
                         )

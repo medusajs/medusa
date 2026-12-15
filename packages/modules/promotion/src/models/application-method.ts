@@ -10,6 +10,7 @@ const ApplicationMethod = model
       value: model.bigNumber().nullable(),
       currency_code: model.text().nullable(),
       max_quantity: model.number().nullable(),
+      line_item_min_quantity: model.number().nullable(),
       apply_to_quantity: model.number().nullable(),
       buy_rules_min_quantity: model.number().nullable(),
       type: model
@@ -22,6 +23,12 @@ const ApplicationMethod = model
         .enum(PromotionUtils.ApplicationMethodAllocation)
         .index("IDX_application_method_allocation")
         .nullable(),
+      target_selection_strategy: model
+        .enum(PromotionUtils.ApplicationMethodTargetSelectionStrategy)
+        .default(
+          PromotionUtils.ApplicationMethodTargetSelectionStrategy
+            .MOST_EXPENSIVE_FIRST
+        ),
       promotion: model.belongsTo(() => Promotion, {
         mappedBy: "application_method",
       }),

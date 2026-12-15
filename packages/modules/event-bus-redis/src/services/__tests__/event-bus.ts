@@ -15,6 +15,7 @@ const loggerMock = {
 const pipelineMock = {
   rpush: jest.fn(),
   expire: jest.fn(),
+  pexpire: jest.fn(),
   del: jest.fn(),
   exec: jest.fn().mockResolvedValue([]),
 }
@@ -27,6 +28,7 @@ const redisMock = {
   expire: () => jest.fn(),
   unlink: () => jest.fn(),
   pipeline: jest.fn(() => pipelineMock),
+  multi: jest.fn(() => pipelineMock),
 } as unknown as Redis
 
 const moduleDeps = {
@@ -117,6 +119,56 @@ describe("RedisEventBusService", () => {
               priority: 100,
             },
           },
+        ])
+      })
+
+      it("should replace colons in custom job ids", async () => {
+        eventBus.subscribe("eventName", () => Promise.resolve())
+
+        await eventBus.emit([{ name: "eventName", data: { hi: "1234" } }], {
+          jobId: "order:123:placed:now",
+        })
+
+        expect(queue.addBulk).toHaveBeenCalledWith([
+          expect.objectContaining({
+            opts: expect.objectContaining({ jobId: "order|123|placed|now" }),
+          }),
+        ])
+      })
+
+      it("should pass the deprecated debounce option as deduplication", async () => {
+        eventBus.subscribe("eventName", () => Promise.resolve())
+
+        await eventBus.emit([{ name: "eventName", data: { hi: "1234" } }], {
+          debounce: { id: "order-123", ttl: 1000 },
+        })
+
+        const [[jobs]] = queue.addBulk.mock.calls
+        expect(jobs[0].opts.deduplication).toEqual({
+          id: "order-123",
+          ttl: 1000,
+        })
+        expect(jobs[0].opts).not.toHaveProperty("debounce")
+      })
+
+      it("should replace colons in custom job ids of released grouped events", async () => {
+        eventBus.subscribe("eventName", () => Promise.resolve())
+
+        redis.lrange = jest.fn().mockResolvedValue([
+          JSON.stringify({
+            name: "eventName",
+            data: { data: { hi: "1234" }, metadata: { eventGroupId: "group" } },
+            opts: { jobId: "order:123" },
+          }),
+        ])
+        redis.unlink = jest.fn()
+
+        await eventBus.releaseGroupedEvents("group")
+
+        expect(queue.addBulk).toHaveBeenCalledWith([
+          expect.objectContaining({
+            opts: { jobId: "order|123" },
+          }),
         ])
       })
 
@@ -428,7 +480,7 @@ describe("RedisEventBusService", () => {
         ])
       })
 
-      it("should add job to queue with lowest priority (2097152) for internal events", async () => {
+      it("should add job to queue with lowest priority (2097151) for internal events", async () => {
         eventBus.subscribe("eventName", () => Promise.resolve())
 
         await eventBus.emit(
@@ -449,7 +501,7 @@ describe("RedisEventBusService", () => {
             opts: {
               attempts: 1,
               removeOnComplete: true,
-              priority: 2097152,
+              priority: 2097151,
               internal: true,
             },
           },
@@ -805,7 +857,7 @@ describe("RedisEventBusService", () => {
           expect(stagedEvent.opts.priority).toBe(100)
         })
 
-        it("should stage grouped events with lowest priority (2097152) for internal events", async () => {
+        it("should stage grouped events with lowest priority (2097151) for internal events", async () => {
           const event = {
             name: "grouped-event",
             data: { hi: "1234" },
@@ -818,7 +870,7 @@ describe("RedisEventBusService", () => {
           const calledWith = pipelineMock.rpush.mock.calls[0]
           const stagedEvent = JSON.parse(calledWith[1])
 
-          expect(stagedEvent.opts.priority).toBe(2097152)
+          expect(stagedEvent.opts.priority).toBe(2097151)
           expect(stagedEvent.opts.internal).toBe(true)
         })
 
@@ -1085,6 +1137,73 @@ describe("RedisEventBusService", () => {
 
         callInterceptorsSpy.mockRestore()
       })
+    })
+  })
+
+  describe("clearGroupedEvents", () => {
+    beforeEach(async () => {
+      jest.clearAllMocks()
+
+      eventBus = new RedisEventBusService(moduleDeps, {}, moduleDeclaration)
+      redis = (eventBus as any).eventBusRedisConnection_
+    })
+
+    it("should re-stage a large number of kept events without overflowing the call stack and keep the TTL", async () => {
+      const keptCount = 300_000
+      const staged = Array.from({ length: keptCount }, (_, i) =>
+        JSON.stringify({ name: "kept-event", data: { data: { i } } })
+      )
+      staged.push(JSON.stringify({ name: "cleared-event", data: {} }))
+
+      redis.lrange = jest.fn().mockResolvedValue(staged)
+      redis.pttl = jest.fn().mockResolvedValue(600_000)
+
+      await eventBus.clearGroupedEvents("large-group", {
+        eventNames: ["cleared-event"],
+      })
+
+      expect(pipelineMock.del).toHaveBeenCalledWith("staging:large-group")
+
+      const pushed = pipelineMock.rpush.mock.calls.flatMap((call) => {
+        expect(call[0]).toEqual("staging:large-group")
+        return call.slice(1)
+      })
+      expect(pushed).toHaveLength(keptCount)
+      expect(pushed[0]).toEqual(staged[0])
+      expect(pushed[keptCount - 1]).toEqual(staged[keptCount - 1])
+
+      expect(pipelineMock.pexpire).toHaveBeenCalledWith(
+        "staging:large-group",
+        600_000
+      )
+      expect(pipelineMock.exec).toHaveBeenCalledTimes(1)
+    })
+
+    it("should re-stage kept events in a transaction and throw when a command in it fails", async () => {
+      const staged = [
+        JSON.stringify({ name: "kept-event", data: {} }),
+        JSON.stringify({ name: "cleared-event", data: {} }),
+      ]
+      const rpushError = new Error(
+        "OOM command not allowed when used memory > 'maxmemory'."
+      )
+
+      redis.lrange = jest.fn().mockResolvedValue(staged)
+      redis.pttl = jest.fn().mockResolvedValue(600_000)
+      pipelineMock.exec.mockResolvedValueOnce([
+        [null, 1],
+        [rpushError, null],
+        [null, 1],
+      ])
+
+      await expect(
+        eventBus.clearGroupedEvents("failing-group", {
+          eventNames: ["cleared-event"],
+        })
+      ).rejects.toThrow(rpushError)
+
+      expect(redis.multi).toHaveBeenCalledTimes(1)
+      expect(redis.pipeline).not.toHaveBeenCalled()
     })
   })
 
