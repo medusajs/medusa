@@ -9,6 +9,7 @@
  *   - provider
  *   - status
  *   - fields
+ *   - last_synced_at
  * properties:
  *   name:
  *     type: string
@@ -42,6 +43,11 @@
  *       description: Learn about search index field types and modifiers
  *     items:
  *       $ref: "#/components/schemas/AdminSearchIndexField"
+ *   last_synced_at:
+ *     type: string
+ *     title: last_synced_at
+ *     description: The timestamp of the last successful synchronization of the search index.
+ *     format: date-time
  * 
 */
 

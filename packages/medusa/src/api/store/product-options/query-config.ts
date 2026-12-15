@@ -13,6 +13,7 @@ export const defaults = [
 export const allowedStoreProductOptionExtraFields = [
   "values.id",
   "values.value",
+  "values.rank",
 ]
 
 export const retrieveProductOptionConfig = {

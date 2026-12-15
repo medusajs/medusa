@@ -1,4 +1,4 @@
-import { addExtraToMd, getCleanMd } from "docs-utils"
+import { addExtraToMd, getAgentName, getCleanMd } from "docs-utils"
 import { unstable_cache } from "next/cache"
 import { notFound } from "next/navigation"
 import { NextRequest, NextResponse } from "next/server"
@@ -72,6 +72,8 @@ export async function GET(req: NextRequest, { params }: Params) {
             isCloudflare,
         },
       ],
+    ] as unknown as Plugin[],
+    after: [
       [
         localLinksRehypePlugin,
         {
@@ -79,8 +81,6 @@ export async function GET(req: NextRequest, { params }: Params) {
           basePath: appDir,
         },
       ],
-    ] as unknown as Plugin[],
-    after: [
       [
         addUrlToRelativeLink,
         { url: `${process.env.NEXT_PUBLIC_BASE_URL || ""}${basePath}` },
@@ -106,6 +106,7 @@ export async function GET(req: NextRequest, { params }: Params) {
       properties: {
         $current_url: url,
         $raw_user_agent: req.headers.get("user-agent") || undefined,
+        agent: getAgentName(req.headers.get("user-agent")),
         $ip:
           req.headers.get("cf-connecting-ip") ||
           req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||

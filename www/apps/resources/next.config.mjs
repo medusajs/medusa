@@ -1,5 +1,6 @@
 import {
   brokenLinkCheckerPlugin,
+  enterpriseNoticeLinkFixerPlugin,
   localLinksRehypePlugin,
   prerequisitesLinkFixerPlugin,
   recmaInjectMdxDataPlugin,
@@ -12,7 +13,7 @@ import bundleAnalyzer from "@next/bundle-analyzer"
 import mdx from "@next/mdx"
 import mdxPluginOptions from "./mdx-options.mjs"
 import path from "node:path"
-import { catchBadRedirects } from "build-scripts"
+import { catchBadRedirects, withMdxWebpackLayers } from "build-scripts"
 
 const withMDX = mdx({
   extension: /\.mdx?$/,
@@ -64,6 +65,12 @@ const withMDX = mdx({
           checkLinksType: "value",
         },
       ],
+      [
+        enterpriseNoticeLinkFixerPlugin,
+        {
+          checkLinksType: "value",
+        },
+      ],
     ],
     remarkPlugins: mdxPluginOptions.options.remarkPlugins,
     recmaPlugins: [[recmaInjectMdxDataPlugin]],
@@ -75,6 +82,7 @@ const withMDX = mdx({
 const nextConfig = {
   // Configure `pageExtensions` to include MDX files
   pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
+  agentRules: false,
 
   transpilePackages: ["docs-ui", "next-mdx-remote"],
 
@@ -216,7 +224,12 @@ const nextConfig = {
       },
       {
         source: "/plugins",
-        destination: "/integrations",
+        destination: `${process.env.NEXT_PUBLIC_BASE_URL}/cloud/integrations`,
+        permanent: true,
+      },
+      {
+        source: "/integrations",
+        destination: `${process.env.NEXT_PUBLIC_BASE_URL}/cloud/integrations`,
         permanent: true,
       },
       {
@@ -329,6 +342,16 @@ const nextConfig = {
         destination: `${process.env.NEXT_PUBLIC_BASE_URL}/cloud/comparison`,
         permanent: true,
       },
+      {
+        source: "/deployment/storefront/vercel",
+        destination: `${process.env.NEXT_PUBLIC_BASE_URL}/cloud/storefront`,
+        permanent: true,
+      },
+      {
+        source: "/enterprise",
+        destination: `${process.env.NEXT_PUBLIC_BASE_URL}/cloud/enterprise`,
+        permanent: true,
+      },
     ])
   },
   outputFileTracingRoot: new URL("../../", import.meta.url).pathname,
@@ -412,4 +435,4 @@ const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
 })
 
-export default withMDX(withBundleAnalyzer(nextConfig))
+export default withMdxWebpackLayers(withMDX(withBundleAnalyzer(nextConfig)))

@@ -1,3 +1,4 @@
+import { RowData } from "@tanstack/react-table"
 import CurrencyInput, {
   CurrencyInputProps,
   formatValue,
@@ -11,12 +12,14 @@ import { useDataGridCell, useDataGridCellError } from "../hooks"
 import { DataGridCellProps, InputProps } from "../types"
 import { DataGridCellContainer } from "./data-grid-cell-container"
 
-export interface DataGridCurrencyCellProps<TData, TValue = any>
-  extends DataGridCellProps<TData, TValue> {
+export interface DataGridCurrencyCellProps<
+  TData extends RowData,
+  TValue = any,
+> extends DataGridCellProps<TData, TValue> {
   code: string
 }
 
-export const DataGridCurrencyCell = <TData, TValue = any>({
+export const DataGridCurrencyCell = <TData extends RowData, TValue = any>({
   context,
   code,
 }: DataGridCurrencyCellProps<TData, TValue>) => {
@@ -110,7 +113,7 @@ const Inner = ({
   return (
     <div className="relative flex size-full items-center">
       <span
-        className="txt-compact-small text-ui-fg-muted pointer-events-none absolute left-0 w-fit min-w-4"
+        className="txt-compact-small pointer-events-none absolute left-0 w-fit min-w-4 text-ui-fg-muted"
         aria-hidden
       >
         {currencyInfo.symbol_native}
@@ -119,7 +122,7 @@ const Inner = ({
         {...rest}
         {...attributes}
         ref={combinedRed}
-        className="txt-compact-small w-full flex-1 cursor-default appearance-none bg-transparent pl-8 text-right outline-none"
+        className="txt-compact-small w-full flex-1 cursor-default appearance-none bg-transparent pl-8 text-right outline-hidden"
         value={localValue || undefined}
         onValueChange={handleValueChange}
         formatValueOnBlur

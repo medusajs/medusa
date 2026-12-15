@@ -4,8 +4,8 @@ const generatedgeneratedIntegrationsSidebarSidebar = {
   "items": [
     {
       "loaded": true,
-      "type": "link",
-      "path": "/integrations",
+      "type": "external",
+      "path": "https://docs.medusajs.com/cloud/integrations",
       "title": "Overview",
       "children": []
     },
@@ -228,6 +228,13 @@ const generatedgeneratedIntegrationsSidebarSidebar = {
           "type": "ref",
           "path": "/commerce-modules/payment/payment-provider/stripe",
           "title": "Stripe",
+          "children": []
+        },
+        {
+          "loaded": true,
+          "type": "ref",
+          "path": "/commerce-modules/payment/payment-provider/adyen",
+          "title": "Adyen",
           "children": []
         },
         {

@@ -1,5 +1,5 @@
 import { SearchTypes } from "@medusajs/framework/types"
-import { MedusaError } from "@medusajs/framework/utils"
+import { MedusaError, searchValueToNumber } from "@medusajs/framework/utils"
 import { IndexPlan, PlannedField } from "./plan"
 
 function fail(message: string): never {
@@ -42,13 +42,13 @@ function castScalar(
 
   switch (planned.kind) {
     case "number": {
+      // Plain numbers first: `Date.parse("0")` or `Date.parse("2024")` would
+      // read epoch values as a month or year. Dates and ISO strings fall
+      // through, since `Number()` of an ISO string is NaN.
       const num =
-        planned.is_date && value instanceof Date
-          ? value.getTime()
-          : typeof value === "number"
-          ? value
-          : Number(value)
-      if (Number.isNaN(num)) {
+        searchValueToNumber(value, false) ??
+        (planned.is_date ? searchValueToNumber(value, true) : undefined)
+      if (num === undefined) {
         fail(`Cannot cast filter value for "${planned.path}" to a number`)
       }
       return num
