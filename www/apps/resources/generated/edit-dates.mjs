@@ -52,7 +52,7 @@ export const generatedEditDates = {
   "app/commerce-modules/promotion/concepts/page.mdx": "2026-12-07T20:50:14.458Z",
   "app/commerce-modules/promotion/page.mdx": "2025-04-17T08:48:14.643Z",
   "app/commerce-modules/region/page.mdx": "2025-04-17T08:48:22.808Z",
-  "app/commerce-modules/sales-channel/publishable-api-keys/page.mdx": "2026-11-27T07:40:23.436Z",
+  "app/commerce-modules/sales-channel/publishable-api-keys/page.mdx": "2026-12-15T09:17:20.565Z",
   "app/commerce-modules/sales-channel/page.mdx": "2026-07-31T13:02:11.090Z",
   "app/commerce-modules/stock-location/concepts/page.mdx": "2026-04-10T11:36:06.163Z",
   "app/commerce-modules/stock-location/page.mdx": "2025-04-17T08:48:26.441Z",
