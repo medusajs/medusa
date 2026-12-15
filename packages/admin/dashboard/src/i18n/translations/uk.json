@@ -1325,6 +1325,7 @@
       "shippingSubtotal": "Проміжна сума доставки",
       "discountSubtotal": "Проміжна сума знижки",
       "taxTotal": "Загальна сума податків",
+      "originalTotal": "Початкова загальна сума",
       "totalAfterDiscount": "Загальна сума після знижки"
     },
     "transfer": {

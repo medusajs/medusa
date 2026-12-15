@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "ยอดรวมค่าขนส่ง",
       "discountSubtotal": "ยอดรวมส่วนลด",
       "taxTotal": "ยอดรวมภาษี",
+      "originalTotal": "ยอดรวมเดิม",
       "totalAfterDiscount": "ยอดรวมหลังหักส่วนลด"
     },
     "transfer": {

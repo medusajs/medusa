@@ -1325,6 +1325,7 @@
       "shippingSubtotal": "Siuntimas viso",
       "discountSubtotal": "Nuolaida viso",
       "taxTotal": "Mokesčiai viso",
+      "originalTotal": "Originali suma",
       "totalAfterDiscount": "Suma po nuolaidos"
     },
     "transfer": {

@@ -1705,6 +1705,7 @@
       "shippingSubtotal": "Koszt wysyłki",
       "discountSubtotal": "Wartość rabatów",
       "taxTotal": "Kwota podatku",
+      "originalTotal": "Łączna kwota pierwotna",
       "totalAfterDiscount": "Razem po rabacie"
     },
     "transfer": {

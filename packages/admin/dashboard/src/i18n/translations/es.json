@@ -1336,6 +1336,7 @@
       "shippingSubtotal": "Subtotal del envío",
       "discountSubtotal": "Subtotal del descuento",
       "taxTotal": "Total de impuestos",
+      "originalTotal": "Total original",
       "totalAfterDiscount": "Total después del descuento"
     },
     "transfer": {

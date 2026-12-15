@@ -1270,6 +1270,7 @@
       "shippingSubtotal": "جمع فرعی حمل و نقل",
       "discountSubtotal": "جمع فرعی تخفیف",
       "taxTotal": "جمع مالیات",
+      "originalTotal": "مجموع اصلی",
       "totalAfterDiscount": "مجموع پس از تخفیف"
     },
     "transfer": {

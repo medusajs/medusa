@@ -1305,6 +1305,7 @@
       "shippingSubtotal": "Međuzbroj dostave",
       "discountSubtotal": "Međuzbroj popusta",
       "taxTotal": "Ukupno porez",
+      "originalTotal": "Originalni ukupni iznos",
       "totalAfterDiscount": "Ukupno nakon popusta"
     },
     "transfer": {

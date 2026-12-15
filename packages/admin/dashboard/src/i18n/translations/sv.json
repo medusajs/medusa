@@ -1270,6 +1270,7 @@
       "shippingSubtotal": "Fraktdelsumma",
       "discountSubtotal": "Rabatt, delsumma",
       "taxTotal": "Total moms",
+      "originalTotal": "Original total",
       "totalAfterDiscount": "Totalt efter rabatt"
     },
     "transfer": {

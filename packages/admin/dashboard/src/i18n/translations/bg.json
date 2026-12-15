@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "Междинна сума за доставка",
       "discountSubtotal": "Междинна сума за отстъпки",
       "taxTotal": "Обща стойност на данъци",
+      "originalTotal": "Оригинална обща сума",
       "totalAfterDiscount": "Общо след отстъпка"
     },
     "transfer": {

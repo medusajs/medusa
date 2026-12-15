@@ -1325,6 +1325,7 @@
       "shippingSubtotal": "סכום ביניים משלוח",
       "discountSubtotal": "סכום ביניים הנחה",
       "taxTotal": "סך מס",
+      "originalTotal": "סה\"כ מקורי",
       "totalAfterDiscount": "סה\"כ לאחר הנחה"
     },
     "transfer": {

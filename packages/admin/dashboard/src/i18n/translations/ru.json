@@ -1325,6 +1325,7 @@
       "shippingSubtotal": "Подытог доставки",
       "discountSubtotal": "Подытог скидок",
       "taxTotal": "Сумма налога",
+      "originalTotal": "Исходная сумма",
       "totalAfterDiscount": "Итого после скидки"
     },
     "transfer": {
