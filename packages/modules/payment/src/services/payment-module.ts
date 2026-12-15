@@ -575,7 +575,11 @@ export default class PaymentModuleService
       session.provider_id,
       {
         data: session.data,
-        context: { idempotency_key: session.id, ...context },
+        context: {
+          idempotency_key: session.id,
+          ...context,
+          session_id: session.id,
+        },
       }
     )
 
