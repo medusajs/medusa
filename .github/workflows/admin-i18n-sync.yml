@@ -103,7 +103,7 @@ jobs:
           anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
           anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           claude_args: >-
-            --model claude-sonnet-4-6
+            --model claude-haiku-5-5
             --max-turns 60
             --allowedTools "Read,Write,Grep"
           prompt: |

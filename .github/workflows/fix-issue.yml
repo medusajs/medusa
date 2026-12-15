@@ -317,7 +317,7 @@ jobs:
               }
             }
           claude_args: >-
-            --model claude-sonnet-5
+            --model claude-haiku-5-5
             --max-turns 40
             --allowedTools "Read,Glob,Grep"
             --json-schema '{"type":"object","properties":{"items":{"type":"array","items":{"type":"object","properties":{"id":{"type":"string"},"route":{"type":"string","enum":["bug","docs","skip"]},"reason":{"type":"string","maxLength":300}},"required":["id","route","reason"],"additionalProperties":false}}},"required":["items"],"additionalProperties":false}'
