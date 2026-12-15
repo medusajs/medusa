@@ -133,15 +133,18 @@ jobs:
     permissions:
       actions: write
       contents: read
+      id-token: write
       issues: read
       pull-requests: read
     uses: ./.github/workflows/triage-issue-action.yml
     with:
       issue_number: '${{ matrix.issue.number }}'
     secrets:
+      ANTHROPIC_FEDERATION_RULE_ID_TRIAGE_ISSUE_ACTION: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_TRIAGE_ISSUE_ACTION }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
-      CLAUDE_CODE_API_TOKEN: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
       LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
 
   # Runs on issues/issue_comment events: triages a single issue. An edit
@@ -169,13 +172,16 @@ jobs:
     permissions:
       actions: write
       contents: read
+      id-token: write
       issues: read
       pull-requests: read
     uses: ./.github/workflows/triage-issue-action.yml
     with:
       issue_number: '${{ github.event.issue.number }}'
     secrets:
+      ANTHROPIC_FEDERATION_RULE_ID_TRIAGE_ISSUE_ACTION: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_TRIAGE_ISSUE_ACTION }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
-      CLAUDE_CODE_API_TOKEN: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
       LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}

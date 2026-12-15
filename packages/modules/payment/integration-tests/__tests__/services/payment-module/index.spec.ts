@@ -889,6 +889,52 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
             )
           })
 
+          it("should pass the session id in the provider context", async () => {
+            const collection = await service.createPaymentCollections({
+              amount: 200,
+              currency_code: "usd",
+            })
+
+            const session = await service.createPaymentSession(collection.id, {
+              provider_id: "pp_system_default",
+              amount: 100,
+              currency_code: "usd",
+              data: { foo: "bar" },
+            })
+
+            const authorizePaymentMock = jest
+              .spyOn(
+                (service as any).paymentProviderService_,
+                "authorizePayment"
+              )
+              .mockResolvedValueOnce({
+                data: { id: "external_payment_id" },
+                status: "authorized",
+              })
+
+            const payment = await service.authorizePaymentSession(
+              session.id,
+              {}
+            )
+
+            expect(authorizePaymentMock).toHaveBeenCalledWith(
+              "pp_system_default",
+              {
+                data: { foo: "bar" },
+                context: { idempotency_key: session.id, session_id: session.id },
+              }
+            )
+            expect(payment.data).toEqual({ id: "external_payment_id" })
+
+            const updatedSession = await service.retrievePaymentSession(
+              session.id
+            )
+            expect(updatedSession.data).toEqual({
+              foo: "bar",
+              id: "external_payment_id",
+            })
+          })
+
           it("should return null and not create payment when provider returns pending_authorization", async () => {
             const collection = await service.createPaymentCollections({
               amount: 200,
@@ -1522,6 +1568,24 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
             )
           })
 
+          it("should throw if refund exceeds captured amount by exactly one minor unit", async () => {
+            await service.capturePayment({
+              amount: 100,
+              payment_id: "pay-id-1",
+            })
+
+            const error = await service
+              .refundPayment({
+                amount: 100.01,
+                payment_id: "pay-id-1",
+              })
+              .catch((e) => e)
+
+            expect(error.message).toEqual(
+              "You cannot refund more than what is captured on the payment."
+            )
+          })
+
           describe("idempotency", () => {
             const spyOnProviderRefund = () =>
               jest.spyOn(
@@ -1765,6 +1829,41 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
               expect(refundPaymentMock).toHaveBeenCalledTimes(1)
               expect(payment.refunds).toHaveLength(1)
             })
+
+            it.each([100, 25])(
+              "should update the collection's refunded amount when replaying a succeeded refund of %s whose collection update failed",
+              async (amount) => {
+                await capture()
+
+                const refundPaymentMock = spyOnProviderRefund()
+                jest
+                  .spyOn((service as any).paymentCollectionService_, "update")
+                  .mockRejectedValueOnce(new Error("collection update failed"))
+
+                const input = {
+                  amount,
+                  payment_id: "pay-id-2",
+                  idempotency_key: "rma_42_refund",
+                }
+
+                await expect(service.refundPayment(input)).rejects.toThrow(
+                  "collection update failed"
+                )
+
+                const payment = await service.refundPayment(input)
+
+                expect(refundPaymentMock).toHaveBeenCalledTimes(1)
+                expect(payment.refunds).toEqual([
+                  expect.objectContaining({ amount, status: "succeeded" }),
+                ])
+
+                const collection = await service.retrievePaymentCollection(
+                  "pay-col-id-2"
+                )
+
+                expect(collection.refunded_amount).toEqual(amount)
+              }
+            )
 
             it("should not let a resumed refund exceed the captured amount", async () => {
               await capture()

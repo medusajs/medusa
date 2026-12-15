@@ -1,5 +1,73 @@
 # @medusajs/dashboard
 
+## 2.24.1
+
+### Patch Changes
+
+- [#18256](https://github.com/medusajs/medusa/pull/18256) [`b2e8f71`](https://github.com/medusajs/medusa/commit/b2e8f71b3ca8d180151a89de31608a46bed60d94) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard,draft-order,loyalty-plugin): translate the optional field marker in admin forms
+
+- [#18288](https://github.com/medusajs/medusa/pull/18288) [`4d102a5`](https://github.com/medusajs/medusa/commit/4d102a59889a0dfd7f4655084556abd17b809318) Thanks [@srindom](https://github.com/srindom)! - fix(dashboard): Show recovery guidance when a blocked password request returns no error message during login, invite acceptance or password reset.
+
+- [#18291](https://github.com/medusajs/medusa/pull/18291) [`5596b91`](https://github.com/medusajs/medusa/commit/5596b91cfcc03067527254b74cf329f21df03bb6) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't redirect back to login after signing in once the session expired
+
+- [#18251](https://github.com/medusajs/medusa/pull/18251) [`f6afc07`](https://github.com/medusajs/medusa/commit/f6afc07ffdd649c21872885d79e6aaab0426f962) Thanks [@lazerg](https://github.com/lazerg)! - fix(dashboard): refresh the inventory item locations table after stock level changes
+
+- [#18255](https://github.com/medusajs/medusa/pull/18255) [`8938d13`](https://github.com/medusajs/medusa/commit/8938d1360d824c3f8046ed963008c4d02c65e0d8) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): label the order summary's original total with its own key
+
+- [#18108](https://github.com/medusajs/medusa/pull/18108) [`35e9398`](https://github.com/medusajs/medusa/commit/35e9398ea988ae62ef975ecda702ff4bbf6fae92) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): save price list quantity tiers as min_quantity and max_quantity
+
+- [#18265](https://github.com/medusajs/medusa/pull/18265) [`4119e17`](https://github.com/medusajs/medusa/commit/4119e17acabf007a406903eb63fafa74e3cc107e) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't create a product when its media upload fails
+
+- [#18257](https://github.com/medusajs/medusa/pull/18257) [`f51cf6b`](https://github.com/medusajs/medusa/commit/f51cf6b445cfdeedd5a790c75a07598e014e0b5d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show claim and exchange item counts under the right label in the order timeline
+
+- Updated dependencies []:
+  - @medusajs/js-sdk@2.24.1
+  - @medusajs/admin-shared@2.24.1
+  - @medusajs/icons@2.24.1
+  - @medusajs/ui@4.3.4
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18154](https://github.com/medusajs/medusa/pull/18154) [`d7e9fa7`](https://github.com/medusajs/medusa/commit/d7e9fa77c47a605d64ea405d15d26e21f8bfc0ab) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(dashboard): drop the previous rows of a configurable table when its fields change
+
+- [#18140](https://github.com/medusajs/medusa/pull/18140) [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416) Thanks [@josipmatichr](https://github.com/josipmatichr)! - fix(draft-order,core-flows,medusa,types,dashboard): filter order shipping options by stock location, shipping profile, and `is_return` in the API.
+
+- [#18030](https://github.com/medusajs/medusa/pull/18030) [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b) Thanks [@peterlgh7](https://github.com/peterlgh7)! - fix(medusa,auth,types,js-sdk,dashboard): harden MFA against old tokens, attempt-limit resets and code reuse. Token refresh and session creation read the MFA state from the database, an MFA challenge only accepts the token of the login that created it and rejects one issued before a password update before checking its code, failed code checks are counted per auth identity, a TOTP code is accepted only once, and replacing recovery codes requires a current MFA code (the first set is returned when a factor is enabled)
+
+- [#18213](https://github.com/medusajs/medusa/pull/18213) [`6201e53`](https://github.com/medusajs/medusa/commit/6201e53cc40357448b8fa01607db95a3866834d5) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): apply the order list filters to order exports with view configurations
+
+- [#18185](https://github.com/medusajs/medusa/pull/18185) [`73fdf6e`](https://github.com/medusajs/medusa/commit/73fdf6ed20b0b7163ba6d5c841f02115ba4e3b65) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(promotion,types,medusa,dashboard): add `line_item_min_quantity` to promotion application methods, so a standard promotion targeting items applies to a line item only once that line item's own quantity reaches the threshold
+
+- [#18206](https://github.com/medusajs/medusa/pull/18206) [`b574d77`](https://github.com/medusajs/medusa/commit/b574d7764ecb390eb2e9f686ffeaea09b522281d) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(search,types,dashboard): show when each search index was last synced
+
+- Updated dependencies [[`992c07b`](https://github.com/medusajs/medusa/commit/992c07b48d53d5292c92caa51db739c7e7b5238d), [`578f13b`](https://github.com/medusajs/medusa/commit/578f13b44aeea7cbe9bd3df07d5f292ffb38192c), [`b71c0ca`](https://github.com/medusajs/medusa/commit/b71c0ca5d53a1c8a1568f24843571dd0b413d9a5), [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b)]:
+  - @medusajs/ui@4.3.3
+  - @medusajs/js-sdk@2.24.0
+  - @medusajs/admin-shared@2.24.0
+  - @medusajs/icons@2.24.0
+
+## 2.23.2
+
+### Patch Changes
+
+- [#18081](https://github.com/medusajs/medusa/pull/18081) [`95fa0db`](https://github.com/medusajs/medusa/commit/95fa0dbd69a35d187af991cca157c360752074ff) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(dashboard): don't fetch configurable table data until its columns have loaded
+
+- [#18057](https://github.com/medusajs/medusa/pull/18057) [`897f89c`](https://github.com/medusajs/medusa/commit/897f89cf688cb3041a298c88df6ac8161ce86a27) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): give icon-only buttons accessible names and fix German pager
+
+- [#18071](https://github.com/medusajs/medusa/pull/18071) [`f76bece`](https://github.com/medusajs/medusa/commit/f76becedef4349f3e136a7c21a528e430f83818e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(dashboard): ignore invalid keys when parsing table query params
+
+- [#18080](https://github.com/medusajs/medusa/pull/18080) [`fb5354d`](https://github.com/medusajs/medusa/commit/fb5354d050313c514f86ad4909cda02fabf7781d) Thanks [@medusa-agents](https://github.com/apps/medusa-agents)! - feat(dashboard): ask users without a role assignment to request one from an administrator on the no-permissions page
+
+- [#18083](https://github.com/medusajs/medusa/pull/18083) [`0534d31`](https://github.com/medusajs/medusa/commit/0534d31b74b225a0c8267dd0355a8490d22eca57) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): wrap long unbroken words in the order customer section addresses
+
+- Updated dependencies [[`a55de46`](https://github.com/medusajs/medusa/commit/a55de464e0a7787ccac9de7bdea0563637f03bb8)]:
+  - @medusajs/ui@4.3.2
+  - @medusajs/js-sdk@2.23.2
+  - @medusajs/admin-shared@2.23.2
+  - @medusajs/icons@2.23.2
+
 ## 2.23.1
 
 ### Patch Changes

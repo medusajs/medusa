@@ -1,5 +1,32 @@
 # @medusajs/caching
 
+## 2.24.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.1
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18274](https://github.com/medusajs/medusa/pull/18274) [`51e1667`](https://github.com/medusajs/medusa/commit/51e16671116fbcec36c328edf8d20385a3e67722) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(caching): don't subscribe to all events when the caching flag is disabled
+
+- [#18272](https://github.com/medusajs/medusa/pull/18272) [`2d22b87`](https://github.com/medusajs/medusa/commit/2d22b879195c771b347f585b17b02d712f96a680) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(deps,caching,test-utils): update awilix to 14.0.2
+
+- [#18270](https://github.com/medusajs/medusa/pull/18270) [`4777a4b`](https://github.com/medusajs/medusa/commit/4777a4b286380d1a1e6c63cdfe7d17a3340114cf) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(utils,modules-sdk,auth,auth-oidc,caching): replace deprecated Cache Module with Caching Module as default and in Auth Module
+
+- Updated dependencies [[`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68), [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`cdddf6e`](https://github.com/medusajs/medusa/commit/cdddf6eb215225ddaa5ba5b297ea3194135054db), [`faa67a3`](https://github.com/medusajs/medusa/commit/faa67a3f254bba0f50b3dba5e1758c5b8306d4d4), [`f3d5606`](https://github.com/medusajs/medusa/commit/f3d5606e1913720219ac1c0d8cbf151763ffe78b), [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40), [`8de7bbd`](https://github.com/medusajs/medusa/commit/8de7bbd8e36f9e79663e9304873be9843caf89f0), [`249ae92`](https://github.com/medusajs/medusa/commit/249ae929984b457787ab9b7f9b6a0ec6d92c170d)]:
+  - @medusajs/framework@2.24.0
+
+## 2.23.2
+
+### Patch Changes
+
+- Updated dependencies [[`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e), [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07), [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317), [`0b525be`](https://github.com/medusajs/medusa/commit/0b525bed4665d255fbea4928f8d8f2bc4e411ddf), [`2055da4`](https://github.com/medusajs/medusa/commit/2055da4a7b373df1433a35abbf863a9defec2d0c)]:
+  - @medusajs/framework@2.23.2
+
 ## 2.23.1
 
 ### Patch Changes

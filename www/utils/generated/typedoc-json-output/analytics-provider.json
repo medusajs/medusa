@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 67794,
+	"id": 67928,
 	"name": "analytics-provider",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 67795,
+			"id": 67929,
 			"name": "AbstractAnalyticsProviderService",
 			"variant": "declaration",
 			"kind": 128,
@@ -26,7 +26,7 @@
 			},
 			"children": [
 				{
-					"id": 67796,
+					"id": 67930,
 					"name": "identifier",
 					"variant": "declaration",
 					"kind": 1024,
@@ -89,7 +89,7 @@
 							"fileName": "abstract-analytics-provider.ts",
 							"line": 65,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/c2e715d7ee2aafae72bf7d4866b8795536e968c5/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L65"
+							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L65"
 						}
 					],
 					"type": {
@@ -98,21 +98,21 @@
 					}
 				},
 				{
-					"id": 67797,
+					"id": 67931,
 					"name": "constructor",
 					"variant": "declaration",
 					"kind": 512,
 					"flags": {},
 					"signatures": [
 						{
-							"id": 67798,
+							"id": 67932,
 							"name": "AbstractAnalyticsProviderService",
 							"variant": "signature",
 							"kind": 16384,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 67795,
+								"target": 67929,
 								"name": "AbstractAnalyticsProviderService",
 								"package": "@medusajs/utils"
 							}
@@ -120,7 +120,7 @@
 					]
 				},
 				{
-					"id": 67801,
+					"id": 67935,
 					"name": "track",
 					"variant": "declaration",
 					"kind": 2048,
@@ -130,12 +130,12 @@
 							"fileName": "abstract-analytics-provider.ts",
 							"line": 96,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/c2e715d7ee2aafae72bf7d4866b8795536e968c5/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L96"
+							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L96"
 						}
 					],
 					"signatures": [
 						{
-							"id": 67802,
+							"id": 67936,
 							"name": "track",
 							"variant": "signature",
 							"kind": 4096,
@@ -189,12 +189,12 @@
 									"fileName": "abstract-analytics-provider.ts",
 									"line": 96,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/c2e715d7ee2aafae72bf7d4866b8795536e968c5/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L96"
+									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L96"
 								}
 							],
 							"parameters": [
 								{
-									"id": 67803,
+									"id": 67937,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -249,7 +249,7 @@
 					}
 				},
 				{
-					"id": 67804,
+					"id": 67938,
 					"name": "identify",
 					"variant": "declaration",
 					"kind": 2048,
@@ -259,12 +259,12 @@
 							"fileName": "abstract-analytics-provider.ts",
 							"line": 120,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/c2e715d7ee2aafae72bf7d4866b8795536e968c5/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L120"
+							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L120"
 						}
 					],
 					"signatures": [
 						{
-							"id": 67805,
+							"id": 67939,
 							"name": "identify",
 							"variant": "signature",
 							"kind": 4096,
@@ -318,12 +318,12 @@
 									"fileName": "abstract-analytics-provider.ts",
 									"line": 120,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/c2e715d7ee2aafae72bf7d4866b8795536e968c5/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L120"
+									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L120"
 								}
 							],
 							"parameters": [
 								{
-									"id": 67806,
+									"id": 67940,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -382,20 +382,20 @@
 				{
 					"title": "Constructors",
 					"children": [
-						67797
+						67931
 					]
 				},
 				{
 					"title": "Properties",
 					"children": [
-						67796
+						67930
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						67801,
-						67804
+						67935,
+						67938
 					]
 				}
 			],
@@ -404,7 +404,7 @@
 					"fileName": "abstract-analytics-provider.ts",
 					"line": 53,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/c2e715d7ee2aafae72bf7d4866b8795536e968c5/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L53"
+					"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/analytics/abstract-analytics-provider.ts#L53"
 				}
 			],
 			"implementedTypes": [
@@ -425,53 +425,53 @@
 		{
 			"title": "Classes",
 			"children": [
-				67795
+				67929
 			]
 		}
 	],
 	"packageName": "@medusajs/utils",
 	"symbolIdMap": {
-		"67794": {
+		"67928": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/analytics/abstract-analytics-provider.ts",
 			"qualifiedName": ""
 		},
-		"67795": {
+		"67929": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/analytics/abstract-analytics-provider.ts",
 			"qualifiedName": "AbstractAnalyticsProviderService"
 		},
-		"67796": {
+		"67930": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/analytics/abstract-analytics-provider.ts",
 			"qualifiedName": "AbstractAnalyticsProviderService.identifier"
 		},
-		"67801": {
+		"67935": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/analytics/abstract-analytics-provider.ts",
 			"qualifiedName": "AbstractAnalyticsProviderService.track"
 		},
-		"67802": {
+		"67936": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/analytics/abstract-analytics-provider.ts",
 			"qualifiedName": "AbstractAnalyticsProviderService.track"
 		},
-		"67803": {
+		"67937": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/analytics/abstract-analytics-provider.ts",
 			"qualifiedName": "data"
 		},
-		"67804": {
+		"67938": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/analytics/abstract-analytics-provider.ts",
 			"qualifiedName": "AbstractAnalyticsProviderService.identify"
 		},
-		"67805": {
+		"67939": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/analytics/abstract-analytics-provider.ts",
 			"qualifiedName": "AbstractAnalyticsProviderService.identify"
 		},
-		"67806": {
+		"67940": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/analytics/abstract-analytics-provider.ts",
 			"qualifiedName": "data"
@@ -482,7 +482,7 @@
 			"1": "../../../../packages/core/utils/src/analytics/abstract-analytics-provider.ts"
 		},
 		"reflections": {
-			"1": 67794
+			"1": 67928
 		}
 	}
 }

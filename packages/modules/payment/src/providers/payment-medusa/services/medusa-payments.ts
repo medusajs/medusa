@@ -1,4 +1,5 @@
 import { setTimeout } from "timers/promises"
+import { getMedusaOidcToken } from "@medusajs/oidc"
 import stripe from "stripe"
 import {
   AuthorizePaymentInput,
@@ -81,8 +82,6 @@ export class MedusaPaymentsProvider extends AbstractPaymentProvider<MedusaPaymen
   static identifier = "medusa-payments"
   protected readonly options_: MedusaPaymentsOptions
   protected container_: Record<string, unknown>
-  // The stripe client is used to construct the webhook event, since we construct it the same way as Stripe does.
-  protected readonly stripeClient: stripe
 
   // The provider is loaded in a different a bit differently - it is not passed as a provider but the options are passed to the module's configuration.
   // Due to that, the validation needs to happen in the constructor
@@ -95,16 +94,17 @@ export class MedusaPaymentsProvider extends AbstractPaymentProvider<MedusaPaymen
 
     validateOptions(options ?? {})
     this.options_ = options
-    this.stripeClient = new stripe(options.api_key)
   }
 
-  request<T>(
+  async request<T>(
     url: string,
     options: Omit<RequestInit, "body"> & { body?: object }
   ): Promise<T> {
     const headers = {
       "Content-Type": "application/json",
-      Authorization: `Basic ${this.options_.api_key}`,
+      Authorization: this.options_.api_key
+        ? `Basic ${this.options_.api_key}`
+        : `Bearer ${await getMedusaOidcToken()}`,
       "x-medusa-payment-account": this.options_.payment_account,
     }
     if (this.options_.environment_handle) {
@@ -798,8 +798,14 @@ export class MedusaPaymentsProvider extends AbstractPaymentProvider<MedusaPaymen
    */
   constructWebhookEvent(data: ProviderWebhookPayload["payload"]): stripe.Event {
     const signature = data.headers["medusa-payments-signature"] as string
+    if (!this.options_.webhook_secret) {
+      throw new Error(
+        "Medusa payments needs the `webhook_secret` option to take webhooks"
+      )
+    }
 
-    const stripeEvent = this.stripeClient.webhooks.constructEvent(
+    // Cloud signs webhooks the way Stripe does
+    const stripeEvent = stripe.webhooks.constructEvent(
       data.rawData as string | Buffer,
       signature,
       this.options_.webhook_secret
@@ -815,22 +821,21 @@ const validateOptions = (options: MedusaPaymentsOptions): void => {
       "Required option `endpoint` is missing in Medusa payments plugin"
     )
   }
-  if (!isDefined(options.webhook_secret)) {
-    throw new Error(
-      "Required option `webhook_secret` is missing in Medusa payments plugin"
-    )
-  }
-  if (!isDefined(options.api_key)) {
-    throw new Error(
-      "Required option `api_key` is missing in Medusa payments plugin"
-    )
-  }
   if (!isDefined(options.payment_account)) {
     throw new Error(
       "Required option `payment_account` is missing in Medusa payments plugin"
     )
   }
 
+  // Without a key, the provider sends a Medusa OIDC token, which names the environment
+  if (!isDefined(options.api_key)) {
+    return
+  }
+  if (!isDefined(options.webhook_secret)) {
+    throw new Error(
+      "Required option `webhook_secret` is missing in Medusa payments plugin"
+    )
+  }
   if (!isDefined(options.environment_handle)) {
     throw new Error(
       "Required option `environment_handle` is missing in Medusa payments plugin"

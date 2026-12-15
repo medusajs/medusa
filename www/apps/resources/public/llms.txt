@@ -604,6 +604,7 @@
 - [General Errors](http://localhost:3000/resources/troubleshooting/general-errors)
 - [Blocked Request Error in Medusa Admin](http://localhost:3000/resources/troubleshooting/medusa-admin/blocked-request)
 - [Could not find index.html Error](http://localhost:3000/resources/troubleshooting/medusa-admin/build-error)
+- ["An error occurred" in Medusa Admin](http://localhost:3000/resources/troubleshooting/medusa-admin/error-occurred)
 - [Admin Widget / UI Route Not Showing](http://localhost:3000/resources/troubleshooting/medusa-admin/no-widget-route)
 - [Error: make sure your module has a default export of a service.](http://localhost:3000/resources/troubleshooting/modules/resolve-path)
 - [Next.js Storefront Dynamic Routes Return 404 During Build](http://localhost:3000/resources/troubleshooting/nextjs-build-404)

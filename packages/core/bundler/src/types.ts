@@ -24,6 +24,8 @@ export type Collected = {
    * them.
    */
   loaded: string[]
+  /** `bundle.include` from the configuration: files to ship with the bundle */
+  include: string[]
 }
 
 export type BundleBackendOptions = {

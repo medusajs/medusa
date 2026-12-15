@@ -22,7 +22,27 @@ describe("BUILD_TOOLING", () => {
   })
 
   it("doesn't match what compiled code requires at run time", () => {
-    for (const name of ["@swc/helpers", "@swc/counter", "esbuild-wasm-loader"]) {
+    for (const name of [
+      "@swc/helpers",
+      "@swc/counter",
+      "esbuild-wasm-loader",
+    ]) {
+      expect(BUILD_TOOLING.test(name)).toBe(false)
+    }
+  })
+
+  it("matches the Tailwind plugin of the admin build, not what an app can use at run time", () => {
+    expect(BUILD_TOOLING.test("@tailwindcss/vite")).toBe(true)
+    for (const name of [
+      "tailwindcss",
+      "tailwindcss/plugin",
+      "postcss",
+      "autoprefixer",
+      "lightningcss",
+      "jiti",
+      "@tailwindcss/typography",
+      "@tailwindcss/node",
+    ]) {
       expect(BUILD_TOOLING.test(name)).toBe(false)
     }
   })

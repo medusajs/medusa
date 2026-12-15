@@ -7,7 +7,7 @@ import {
   DataTableRowSelectionState,
 } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
-import { DataTable } from "../../data-table"
+import { DataTable, DataTableProps } from "../../data-table"
 import { SaveViewDialog } from "../save-view-dialog"
 import { SaveViewDropdown } from "./save-view-dropdown"
 import { useTableConfiguration } from "../../../hooks/table/use-table-configuration"
@@ -133,17 +133,11 @@ export function ConfigurableDataTable<TData extends DataTableRowData>({
     offset: parsedQueryParams.offset ? Number(parsedQueryParams.offset) : 0,
   }
 
-  const fetchResult = adapter.useData(requiredFields, searchParams)
-
   const generatedColumns = useConfigurableTableColumns(
     apiColumns || [],
     adapter
   )
   const columns = generatedColumns
-
-  if (fetchResult.isError) {
-    throw fetchResult.error
-  }
 
   const handleSaveAsDefault = async () => {
     try {
@@ -229,58 +223,60 @@ export function ConfigurableDataTable<TData extends DataTableRowData>({
     </>
   ) : null
 
+  const tableProps: DataTableProps<TData> = {
+    columns,
+    filters,
+    getRowId: adapter.getRowId || ((row: any) => row.id),
+    enablePagination: true,
+    enableSearch: true,
+    pageSize,
+    layout,
+    heading:
+      heading || entityName || (entity ? t(`${entity}.domain` as any) : ""),
+    subHeading,
+    enableColumnVisibility: isViewConfigEnabled,
+    initialColumnVisibility: visibleColumns,
+    onColumnVisibilityChange: handleColumnVisibilityChange,
+    columnOrder,
+    onColumnOrderChange: setColumnOrder,
+    enableViewSelector: isViewConfigEnabled,
+    entity: viewConfigKey,
+    currentColumns,
+    filterBarContent,
+    rowHref: adapter.getRowHref as ((row: any) => string) | undefined,
+    emptyState: adapter.emptyState || {
+      empty: {
+        heading: t(
+          `${entity}.list.noRecordsMessage` as any,
+          "There are no records to show"
+        ),
+      },
+    },
+    prefix: queryPrefix,
+    actions,
+    commands: adapter.commands,
+    rowSelection: adapter.enableRowSelection
+      ? {
+          state: rowSelection,
+          onRowSelectionChange: setRowSelection,
+          enableRowSelection: true,
+        }
+      : undefined,
+  }
+
   return (
     <Container className="divide-y p-0">
-      <DataTable
-        data={fetchResult.data || []}
-        columns={columns}
-        filters={filters}
-        getRowId={adapter.getRowId || ((row: any) => row.id)}
-        rowCount={fetchResult.count}
-        enablePagination
-        enableSearch
-        pageSize={pageSize}
-        isLoading={
-          fetchResult.isLoading || isLoadingColumns || isLoadingFilterOptions
-        }
-        layout={layout}
-        heading={
-          heading || entityName || (entity ? t(`${entity}.domain` as any) : "")
-        }
-        subHeading={subHeading}
-        enableColumnVisibility={isViewConfigEnabled}
-        initialColumnVisibility={visibleColumns}
-        onColumnVisibilityChange={handleColumnVisibilityChange}
-        columnOrder={columnOrder}
-        onColumnOrderChange={setColumnOrder}
-        enableViewSelector={isViewConfigEnabled}
-        entity={viewConfigKey}
-        currentColumns={currentColumns}
-        filterBarContent={filterBarContent}
-        rowHref={adapter.getRowHref as ((row: any) => string) | undefined}
-        emptyState={
-          adapter.emptyState || {
-            empty: {
-              heading: t(
-                `${entity}.list.noRecordsMessage` as any,
-                "There are no records to show"
-              ),
-            },
-          }
-        }
-        prefix={queryPrefix}
-        actions={actions}
-        commands={adapter.commands}
-        rowSelection={
-          adapter.enableRowSelection
-            ? {
-                state: rowSelection,
-                onRowSelectionChange: setRowSelection,
-                enableRowSelection: true,
-              }
-            : undefined
-        }
-      />
+      {isLoadingColumns ? (
+        <DataTable {...tableProps} isLoading />
+      ) : (
+        <ConfigurableDataTableRows
+          adapter={adapter}
+          requiredFields={requiredFields}
+          searchParams={searchParams}
+          isLoadingFilterOptions={isLoadingFilterOptions}
+          tableProps={tableProps}
+        />
+      )}
 
       {saveDialogOpen && (
         <SaveViewDialog
@@ -299,5 +295,36 @@ export function ConfigurableDataTable<TData extends DataTableRowData>({
         />
       )}
     </Container>
+  )
+}
+
+// Mounted only once the columns have loaded, so `useData` never runs with
+// empty `fields`, which the API treats as "return only the id".
+function ConfigurableDataTableRows<TData extends DataTableRowData>({
+  adapter,
+  requiredFields,
+  searchParams,
+  isLoadingFilterOptions,
+  tableProps,
+}: {
+  adapter: TableAdapter<TData>
+  requiredFields: string
+  searchParams: Record<string, any>
+  isLoadingFilterOptions: boolean
+  tableProps: DataTableProps<TData>
+}) {
+  const fetchResult = adapter.useData(requiredFields, searchParams)
+
+  if (fetchResult.isError) {
+    throw fetchResult.error
+  }
+
+  return (
+    <DataTable
+      {...tableProps}
+      data={fetchResult.data || []}
+      rowCount={fetchResult.count}
+      isLoading={fetchResult.isLoading || isLoadingFilterOptions}
+    />
   )
 }

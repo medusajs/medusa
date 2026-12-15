@@ -1032,6 +1032,56 @@ medusaIntegrationTestRunner({
             )
           })
 
+          it("restores the order of the product's options on rollback", async () => {
+            const workflow = updateProductsWorkflow(appContainer)
+
+            workflow.appendAction("throw", updateProductsWorkflowId, {
+              invoke: async function failStep() {
+                throw new Error(`Fail`)
+              },
+            })
+
+            const product = await service.createProducts({
+              title: "Test Product",
+              shipping_profile_id: shippingProfile.id,
+              options: [
+                { title: "Size", values: ["S"] },
+                { title: "Color", values: ["Red"] },
+                { title: "Material", values: ["Cotton"] },
+              ],
+            })
+            const [size, color, material] = product.options
+
+            // Reorder the options and drop "Color", then fail so it compensates.
+            const { errors } = await workflow.run({
+              input: {
+                products: [
+                  { id: product.id, option_ids: [material.id, size.id] },
+                ],
+              },
+              throwOnError: false,
+            })
+
+            expect(errors).toEqual([
+              {
+                action: "throw",
+                handlerType: "invoke",
+                error: expect.objectContaining({ message: `Fail` }),
+              },
+            ])
+
+            const [compensated] = await service.listProducts(
+              { id: [product.id] },
+              { relations: ["options"] }
+            )
+
+            expect(compensated.options.map((option) => option.id)).toEqual([
+              size.id,
+              color.id,
+              material.id,
+            ])
+          })
+
           it("restores the product's metadata and type when updating by selector on rollback", async () => {
             const workflow = updateProductsWorkflow(appContainer)
 

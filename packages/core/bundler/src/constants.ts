@@ -34,3 +34,10 @@ export const MAIN_PARAMETERS = [
   "__filename",
   "__dirname",
 ]
+
+/**
+ * The entry esbuild bundles, written into the output folder for the bundle
+ * step only. The trace never follows it: it's gone by the time the trace
+ * reaches it through a dynamic require that lists the output folder.
+ */
+export const ENTRY_FILE_NAME = "__medusa-entry.js"

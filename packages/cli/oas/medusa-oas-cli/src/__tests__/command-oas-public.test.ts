@@ -90,4 +90,59 @@ describe("command oas - public OAS", () => {
     )
     expect(console.warn).toHaveBeenCalled()
   })
+
+  it("should keep the version of the latest public OAS when falling back", async () => {
+    parseMock.mockImplementation(async (url: string) => {
+      if (url.includes("?version=")) {
+        throw new Error(`Error downloading ${url}: HTTP ERROR 404`)
+      }
+      return {
+        ...getBaseOpenApi(),
+        info: { title: "Test", version: "99.0.0" },
+      }
+    })
+    const writeFileSpy = jest
+      .spyOn(require("fs/promises"), "writeFile")
+      .mockResolvedValue(undefined)
+    jest.spyOn(require("fs/promises"), "mkdir").mockResolvedValue(undefined)
+
+    await execute({ type: "admin", outDir: process.cwd() })
+
+    const written = JSON.parse(writeFileSpy.mock.calls[0][1] as string)
+    expect(written.info.version).toEqual("99.0.0")
+  })
+
+  it("should set the installed Medusa version when the versioned public OAS is downloaded", async () => {
+    parseMock.mockResolvedValue(getBaseOpenApi())
+    const writeFileSpy = jest
+      .spyOn(require("fs/promises"), "writeFile")
+      .mockResolvedValue(undefined)
+    jest.spyOn(require("fs/promises"), "mkdir").mockResolvedValue(undefined)
+
+    await execute({ type: "admin", outDir: process.cwd() })
+
+    const written = JSON.parse(writeFileSpy.mock.calls[0][1] as string)
+    expect(written.info.version).toEqual(medusaVersion)
+  })
+
+  it.each([
+    "Error downloading https://docs.medusajs.com/api/download/admin: fetch failed",
+    "Error downloading https://docs.medusajs.com/api/download/admin: HTTP ERROR 503",
+  ])(
+    "should fail instead of falling back when the versioned request fails with: %s",
+    async (message) => {
+      parseMock.mockImplementation(async (url: string) => {
+        if (url.includes("?version=")) {
+          throw new Error(message)
+        }
+        return getBaseOpenApi()
+      })
+
+      await expect(
+        execute({ type: "admin", dryRun: true, outDir: process.cwd() })
+      ).rejects.toThrow(message)
+
+      expect(parseMock).toHaveBeenCalledTimes(1)
+    }
+  )
 })

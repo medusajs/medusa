@@ -26,19 +26,32 @@ export function findPackageRoot(file: string): string | null {
 }
 
 // Asked for every import the build resolves: read each package.json once
-const packageNames = new Map<string, string | undefined>()
-export function readPackageName(root: string): string | undefined {
-  if (packageNames.has(root)) {
-    return packageNames.get(root)
+const packages = new Map<string, { name?: string; type?: string }>()
+function readPackage(root: string): { name?: string; type?: string } {
+  let found = packages.get(root)
+  if (!found) {
+    found = {}
+    try {
+      const { name, type } = JSON.parse(
+        readFileSync(path.join(root, "package.json"), "utf8")
+      )
+      found = { name, type }
+    } catch {}
+    packages.set(root, found)
   }
-  let name: string | undefined
-  try {
-    name = JSON.parse(
-      readFileSync(path.join(root, "package.json"), "utf8")
-    ).name
-  } catch {}
-  packageNames.set(root, name)
-  return name
+  return found
+}
+
+export function readPackageName(root: string): string | undefined {
+  return readPackage(root).name
+}
+
+/**
+ * Whether the files of a package are ES modules unless their extension says
+ * otherwise (`"type": "module"`).
+ */
+export function isModulePackage(root: string): boolean {
+  return readPackage(root).type === "module"
 }
 
 /**
@@ -93,17 +106,49 @@ export function findNodeModulesRoot(directory: string) {
 }
 
 /**
+ * Whether a folder is the compiled app (or inside it), the project, or a
+ * folder above the compiled app. None of them is a package whose files may be
+ * embedded in the bundle: the project holds what a configuration reads while
+ * loading (certificates, secrets, `.env` files).
+ */
+export function isProjectOrAppDir(
+  dir: string,
+  { outDir, directory }: { outDir: string; directory: string }
+) {
+  return (
+    dir === outDir ||
+    dir.startsWith(outDir + path.sep) ||
+    dir === directory ||
+    outDir.startsWith(dir + path.sep)
+  )
+}
+
+/**
  * Whether a file read at build time may be embedded in the bundle: only files
  * of installed packages (inside a `node_modules` directory) or of the packages
  * being bundled. Anything else (e.g. a certificate or secret a configuration
  * reads while loading) must never end up in the bundle.
  */
 export function isEmbeddable(file: string, packageRoots: Iterable<string>) {
-  if (file.split(path.sep).includes("node_modules")) {
+  let resolved = path.resolve(file)
+  let real = false
+  try {
+    resolved = realpathSync(resolved)
+    real = true
+  } catch {
+    // Non-existent path: check the normalized path as is
+  }
+  if (resolved.split(path.sep).includes("node_modules")) {
     return true
   }
   for (const root of packageRoots) {
-    if (file.startsWith(root + path.sep)) {
+    let targetRoot = path.resolve(root)
+    if (real) {
+      try {
+        targetRoot = realpathSync(targetRoot)
+      } catch {}
+    }
+    if (resolved.startsWith(targetRoot + path.sep)) {
       return true
     }
   }

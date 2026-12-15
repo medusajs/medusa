@@ -1,5 +1,31 @@
 # Change Log
 
+## 2.24.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/deps@2.24.1
+  - @medusajs/telemetry@2.24.1
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18009](https://github.com/medusajs/medusa/pull/18009) [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(telemetry,framework,medusa,create-medusa-app): fix install crash as root, hang without DATABASE_URL, and wrong db:setup default database name
+
+- Updated dependencies [[`2d22b87`](https://github.com/medusajs/medusa/commit/2d22b879195c771b347f585b17b02d712f96a680), [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa)]:
+  - @medusajs/deps@2.24.0
+  - @medusajs/telemetry@2.24.0
+
+## 2.23.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/deps@2.23.2
+  - @medusajs/telemetry@2.23.2
+
 ## 2.23.1
 
 ### Patch Changes

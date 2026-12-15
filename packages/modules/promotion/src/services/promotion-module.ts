@@ -1576,6 +1576,16 @@ export default class PromotionModuleService
         existingApplicationMethod.max_quantity = null
       }
 
+      // line_item_min_quantity only applies to `items`, so drop it when the target
+      // type changes away, the same way max_quantity is dropped above
+      if (
+        applicationMethodData.target_type &&
+        applicationMethodData.target_type !== ApplicationMethodTargetType.ITEMS
+      ) {
+        applicationMethodData.line_item_min_quantity = null
+        existingApplicationMethod.line_item_min_quantity = null
+      }
+
       validateApplicationMethodAttributes(
         applicationMethodData,
         existingPromotion

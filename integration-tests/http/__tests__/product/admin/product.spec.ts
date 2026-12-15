@@ -1,5 +1,6 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
-import { Modules } from "@medusajs/framework/utils"
+import { updateProductsWorkflow } from "@medusajs/core-flows"
+import { MedusaError, Modules } from "@medusajs/framework/utils"
 import {
   adminHeaders,
   createAdminUser,
@@ -2328,6 +2329,73 @@ medusaIntegrationTestRunner({
           ])
         })
 
+        describe("when a productsUpdated hook fails after the variant prices were updated", () => {
+          let rejectUpdates = false
+
+          // hook handlers cannot be deregistered, so the handler is registered
+          // once and gated on a flag each test resets
+          updateProductsWorkflow.hooks.productsUpdated(() => {
+            if (rejectUpdates) {
+              throw new MedusaError(
+                MedusaError.Types.NOT_ALLOWED,
+                "Product update rejected"
+              )
+            }
+          })
+
+          afterEach(() => {
+            rejectUpdates = false
+          })
+
+          const retrievePrices = async (variantId: string) => {
+            const { variants } = (
+              await api.get(
+                `/admin/products/${baseProduct.id}?fields=*variants,*variants.prices`,
+                adminHeaders
+              )
+            ).data.product
+
+            return variants
+              .find((variant) => variant.id === variantId)
+              .prices.map(({ currency_code, amount }) => ({
+                currency_code,
+                amount,
+              }))
+          }
+
+          it("restores the previous variant prices", async () => {
+            const variantId = baseProduct.variants[0].id
+            const pricesBefore = await retrievePrices(variantId)
+            expect(pricesBefore.length).toBeGreaterThan(1)
+
+            rejectUpdates = true
+
+            const error = await api
+              .post(
+                `/admin/products/${baseProduct.id}`,
+                {
+                  variants: [
+                    {
+                      id: variantId,
+                      prices: [{ currency_code: "usd", amount: 999 }],
+                    },
+                  ],
+                },
+                adminHeaders
+              )
+              .catch((e) => e)
+
+            expect(error.response.status).toEqual(400)
+            expect(error.response.data.message).toEqual(
+              "Product update rejected"
+            )
+
+            const pricesAfter = await retrievePrices(variantId)
+            expect(pricesAfter).toHaveLength(pricesBefore.length)
+            expect(pricesAfter).toEqual(expect.arrayContaining(pricesBefore))
+          })
+        })
+
         it("updates a product by deleting a field from metadata", async () => {
           const created = (
             await api.post(
@@ -3165,6 +3233,153 @@ medusaIntegrationTestRunner({
               }),
             ])
           )
+        })
+
+        it("should return the product's options in the order they were created and append linked options", async () => {
+          expect(baseProduct.options.map((option) => option.title)).toEqual([
+            "size",
+            "color",
+          ])
+          expect(
+            baseProduct.options[0].values.map((value) => value.value)
+          ).toEqual(["large", "small"])
+
+          const response = await api.post(
+            `/admin/products/${baseProduct.id}/options/batch`,
+            { add: [colorOption.id, { title: "new", values: ["A", "B"] }] },
+            adminHeaders
+          )
+
+          expect(
+            response.data.product.options.map((option) => option.title)
+          ).toEqual(["size", "color", "Color", "new"])
+        })
+
+        it("should reorder the product's options", async () => {
+          const [baseSize, baseColor] = baseProduct.options
+
+          const response = await api.post(
+            `/admin/products/${baseProduct.id}/options/batch`,
+            {
+              add: [sizeOption.id, { title: "Material", values: ["Cotton"] }],
+              ranks: { Size: 0, color: 1, Material: 2, size: 3 },
+            },
+            adminHeaders
+          )
+
+          expect(response.status).toEqual(200)
+          expect(
+            response.data.product.options.map((option) => option.title)
+          ).toEqual(["Size", "color", "Material", "size"])
+
+          const product = (
+            await api.get(
+              `/admin/products/${baseProduct.id}?fields=options.id,variants.options.option_id`,
+              adminHeaders
+            )
+          ).data.product
+
+          expect(product.options.map((option) => option.id)).toEqual([
+            sizeOption.id,
+            baseColor.id,
+            expect.any(String),
+            baseSize.id,
+          ])
+          expect(
+            product.variants[0].options.map((value) => value.option_id)
+          ).toEqual([baseColor.id, baseSize.id])
+        })
+
+        it("should order the product's options as their ids are passed on update", async () => {
+          const [baseSize, baseColor] = baseProduct.options
+
+          const response = await api.post(
+            `/admin/products/${baseProduct.id}`,
+            { option_ids: [baseColor.id, baseSize.id] },
+            adminHeaders
+          )
+
+          expect(
+            response.data.product.options.map((option) => option.id)
+          ).toEqual([baseColor.id, baseSize.id])
+        })
+
+        it("should throw when ranking an option that isn't linked to the product", async () => {
+          const error = await api
+            .post(
+              `/admin/products/${baseProduct.id}/options/batch`,
+              { ranks: { Color: 0 } },
+              adminHeaders
+            )
+            .catch((e) => e)
+
+          expect(error.response.status).toEqual(400)
+          expect(error.response.data.message).toEqual(
+            "Cannot rank product options that aren't linked to the product: [Color]"
+          )
+        })
+
+        it("should rank the values of an exclusive option", async () => {
+          const [baseSize] = baseProduct.options
+
+          const response = await api.post(
+            `/admin/products/${baseProduct.id}/options/batch`,
+            {
+              update: [
+                {
+                  product_option_id: baseSize.id,
+                  add: [{ value: "medium" }],
+                  ranks: { small: 0, medium: 1, large: 2 },
+                },
+              ],
+            },
+            adminHeaders
+          )
+
+          expect(response.status).toEqual(200)
+          expect(
+            response.data.product.options
+              .find((option) => option.id === baseSize.id)
+              .values.map((value) => value.value)
+          ).toEqual(["small", "medium", "large"])
+        })
+
+        it("should throw when ranking the values of a global option", async () => {
+          await api.post(
+            `/admin/products/${baseProduct.id}/options/batch`,
+            { add: [sizeOption.id] },
+            adminHeaders
+          )
+
+          const error = await api
+            .post(
+              `/admin/products/${baseProduct.id}/options/batch`,
+              {
+                update: [
+                  {
+                    product_option_id: sizeOption.id,
+                    ranks: { M: 0, L: 1 },
+                  },
+                ],
+              },
+              adminHeaders
+            )
+            .catch((e) => e)
+
+          expect(error.response.status).toEqual(400)
+          expect(error.response.data.message).toEqual(
+            `The values of global product options can only be ranked by updating the option itself: [${sizeOption.id}]`
+          )
+
+          const product = (
+            await api.get(`/admin/products/${baseProduct.id}`, adminHeaders)
+          ).data.product
+
+          expect(
+            product.options
+              .find((option) => option.id === sizeOption.id)
+              .values.map((value) => value.value)
+          ).toEqual(["L", "M"])
         })
       })
 

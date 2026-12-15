@@ -1,5 +1,6 @@
 import { Logger, NotificationTypes } from "@medusajs/framework/types"
 import { AbstractNotificationProviderService } from "@medusajs/framework/utils"
+import { getMedusaOidcToken } from "@medusajs/oidc"
 import { MedusaCloudEmailOptions } from "@types"
 
 export class MedusaCloudEmailNotificationProvider extends AbstractNotificationProviderService {
@@ -16,16 +17,19 @@ export class MedusaCloudEmailNotificationProvider extends AbstractNotificationPr
   async send(
     notification: NotificationTypes.ProviderSendNotificationDTO
   ): Promise<NotificationTypes.ProviderSendNotificationResultsDTO> {
-    const headers = {
-      "Content-Type": "application/json",
-      Authorization: `Basic ${this.options_.api_key}`,
-    }
-
-    if (this.options_.environment_handle) {
-      headers["x-medusa-environment-handle"] = this.options_.environment_handle
-    }
-
     try {
+      const headers = {
+        "Content-Type": "application/json",
+        Authorization: this.options_.api_key
+          ? `Basic ${this.options_.api_key}`
+          : `Bearer ${await getMedusaOidcToken()}`,
+      }
+
+      if (this.options_.environment_handle) {
+        headers["x-medusa-environment-handle"] =
+          this.options_.environment_handle
+      }
+
       const response = await fetch(`${this.options_.endpoint}/send`, {
         method: "POST",
         headers,

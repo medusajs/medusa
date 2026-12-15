@@ -9,6 +9,7 @@ import {
   createTableAdapter,
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 const PRODUCT_ALLOWED_FILTERS_BASE = [
   "id",
@@ -52,14 +53,7 @@ export function createCategoryProductTableAdapter({
       const { products, count, isError, error, isLoading } = useProducts(
         { fields, ...params, category_id: [categoryId] },
         {
-          placeholderData: (previousData: any, previousQuery: any) => {
-            const prevFields =
-              previousQuery?.[previousQuery?.length - 1]?.query?.fields
-            if (prevFields && prevFields !== fields) {
-              return undefined
-            }
-            return previousData
-          },
+          placeholderData: keepPreviousDataForFields(fields),
         }
       )
       return { data: products, count, isLoading, isError, error }

@@ -52,7 +52,7 @@ export const generatedEditDates = {
   "app/settings/developer/publishable-api-keys/page.mdx": "2025-05-30T13:30:19.734Z",
   "app/settings/developer/secret-api-keys/page.mdx": "2026-11-27T07:40:23.575Z",
   "app/settings/developer/workflows/page.mdx": "2025-02-25T15:52:48.349Z",
-  "app/reset-password/page.mdx": "2025-11-12T15:30:48.331Z",
+  "app/reset-password/page.mdx": "2026-12-15T08:58:43.385Z",
   "app/orders/draft-orders/create/page.mdx": "2025-08-26T09:34:53.621Z",
   "app/orders/draft-orders/manage/page.mdx": "2026-09-02T10:01:17.983Z",
   "app/orders/draft-orders/page.mdx": "2025-08-26T09:31:53.784Z",
@@ -73,9 +73,10 @@ export const generatedEditDates = {
   "app/tips/table-views/page.mdx": "2026-11-17T14:55:29.968Z",
   "app/inventory/export/page.mdx": "2026-07-28T15:35:53.767Z",
   "app/settings/search/page.mdx": "2026-11-17T14:55:25.784Z",
-  "app/settings/roles/page.mdx": "2026-11-24T08:41:03.950Z",
+  "app/settings/roles/page.mdx": "2026-11-30T15:48:28.663Z",
   "app/settings/announcements/page.mdx": "2026-11-13T07:37:39.112Z",
   "app/settings/policies/page.mdx": "2026-11-24T08:41:03.950Z",
   "app/settings/roles/common-roles/page.mdx": "2026-11-24T08:41:03.950Z",
-  "app/settings/audit-logs/page.mdx": "2026-11-27T07:40:23.575Z"
+  "app/settings/audit-logs/page.mdx": "2026-11-27T07:40:23.575Z",
+  "app/tips/login-options/page.mdx": "2026-12-15T08:58:41.630Z"
 }
