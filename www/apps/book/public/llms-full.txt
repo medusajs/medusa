@@ -1,5 +1,78 @@
 
 
+# Speed Up Hard Deletes on Large Databases
+
+In this chapter, you'll learn how to speed up hard deletes when your database has large tables.
+
+## Why Hard Deletes Can Be Slow
+
+Medusa creates the indexes on foreign key columns as partial indexes that only cover records that aren't soft-deleted (`WHERE deleted_at IS NULL`). These indexes keep reads fast, but PostgreSQL can't use them when it checks foreign keys during a hard delete.
+
+So, when you hard-delete a record, such as with the `deleteOrders` method of the Order Module's service, PostgreSQL reads every row of each table that references it. This cost grows with the size of the referencing tables. On databases with hundreds of thousands of orders, a single hard delete can take seconds.
+
+Most applications don't need the changes in this chapter. Apply them only if hard deletes are slow in your application.
+
+### When to Apply These Changes
+
+You likely need the changes in this chapter if:
+
+- A scheduled job or script that purges old records, such as for a data retention policy or a customer data deletion request, runs much slower than expected or times out.
+- Your application hard-deletes records often, for example by cleaning up test or abandoned data in bulk, and each delete takes seconds.
+- Delete queries show up as slow queries in your database monitoring or logs, even though the table has an index on the deleted record's ID.
+- Hard deletes got slower as the tables that reference the record grew. For example, deleting an order is considerably slower now than when you had fewer orders and order items.
+
+To confirm, follow [Step 1](#step-1-find-the-slow-foreign-key-checks) to check whether foreign key checks cause the delay. If you rarely hard-delete records, or only soft-delete them, you don't need these changes.
+
+Try the steps in this chapter on a copy of your production data before applying them to production. On Cloud, use a [long-lived](undefined/cloud/environments/long-lived) or [preview](undefined/cloud/environments/preview) environment.
+
+***
+
+## Step 1: Find the Slow Foreign Key Checks
+
+Connect to your database with a user that has write access. On Cloud, use the [write connection string](undefined/cloud/database#get-write-connection-string) of your environment's database.
+
+Then, run `EXPLAIN ANALYZE` on a hard delete inside a transaction that you roll back. `EXPLAIN ANALYZE` executes the statement, so the rollback keeps the record:
+
+```sql
+BEGIN;
+EXPLAIN ANALYZE
+DELETE FROM "order" WHERE id = 'order_123';
+ROLLBACK;
+```
+
+Replace `order_123` with the ID of a record in your database. If lines that start with `Trigger for constraint` take most of the execution time, the foreign key checks cause the slow delete. For example:
+
+```text
+Trigger for constraint order_item_order_id_foreign:
+  time=1032.481 calls=1
+```
+
+The constraint name follows the format `{table}_{column}_foreign`, so this line shows that the check on the `order_id` column of the `order_item` table is slow.
+
+***
+
+## Step 2: Add the Indexes
+
+For each slow constraint from the previous step, add an index on its table and column. For example, the following statement adds an index for the `order_id` column of the `order_item` table:
+
+```sql
+CREATE INDEX CONCURRENTLY IF NOT EXISTS
+  "IDX_custom_order_item_order_id"
+  ON "order_item" (order_id, deleted_at);
+```
+
+Keep in mind that:
+
+- `CONCURRENTLY` creates the index without blocking reads and writes on the table, but it can't run inside a transaction. Run each statement on its own.
+- The index includes the `deleted_at` column so that queries that exclude soft-deleted records stay as fast as with Medusa's partial index.
+- Use a name prefix such as `IDX_custom_` so that your index names don't conflict with the names of indexes that Medusa creates. Medusa's migrations don't remove indexes they didn't create.
+- Only add indexes for the slow constraints. Each index uses storage and slightly slows down soft deletes on its table.
+
+Then, repeat the delete from [Step 1](#step-1-find-the-slow-foreign-key-checks) to confirm that the `Trigger for constraint` lines no longer take most of the execution time.
+
+If a `CREATE INDEX CONCURRENTLY` statement fails or you cancel it, PostgreSQL keeps an invalid index with that name, and `IF NOT EXISTS` skips it on the next run. Drop it with `DROP INDEX CONCURRENTLY "IDX_custom_order_item_order_id";`, then run the `CREATE INDEX` statement again.
+
+
 # Best Practices for Third-Party Syncing
 
 In this chapter, you'll learn about best practices for syncing data between Medusa and third-party systems.
