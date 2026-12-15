@@ -870,7 +870,8 @@ describe("joiner-config-builder", () => {
     it.each([
       [
         "buildLinkConfigFromModelObjects",
-        (keys) => buildLinkConfigFromModelObjects("svc", {}, keys),
+        (keys): Record<string, any> =>
+          buildLinkConfigFromModelObjects("svc", {}, keys),
       ],
       [
         "buildLinkConfigFromLinkableKeys",
