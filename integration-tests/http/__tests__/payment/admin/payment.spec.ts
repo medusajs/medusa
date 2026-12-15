@@ -1,6 +1,6 @@
 import { refundPaymentsWorkflow } from "@medusajs/core-flows"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
-import { ClaimType, Modules } from "@medusajs/utils"
+import { ClaimType, Modules, OrderStatus } from "@medusajs/utils"
 import {
   adminHeaders,
   createAdminUser,
@@ -294,9 +294,9 @@ medusaIntegrationTestRunner({
         )
 
         expect(response.status).toEqual(200)
-        expect(providerRefundSpy.mock.calls[0][1].context.idempotency_key).toEqual(
-          "rma_42_refund"
-        )
+        expect(
+          providerRefundSpy.mock.calls[0][1].context.idempotency_key
+        ).toEqual("rma_42_refund")
 
         const refunds = await paymentModule.listRefunds({
           payment_id: payment.id,
@@ -324,7 +324,11 @@ medusaIntegrationTestRunner({
 
         const body = { amount: 50, idempotency_key: "rma_42_refund" }
 
-        await api.post(`/admin/payments/${payment.id}/refund`, body, adminHeaders)
+        await api.post(
+          `/admin/payments/${payment.id}/refund`,
+          body,
+          adminHeaders
+        )
         const replay = await api.post(
           `/admin/payments/${payment.id}/refund`,
           body,
@@ -361,13 +365,21 @@ medusaIntegrationTestRunner({
           idempotency_key: "rma_42_refund",
         }
 
-        await api.post(`/admin/payments/${payment.id}/refund`, body, adminHeaders)
+        await api.post(
+          `/admin/payments/${payment.id}/refund`,
+          body,
+          adminHeaders
+        )
 
         const afterFirst = (
           await api.get(`/admin/orders/${order.id}`, adminHeaders)
         ).data.order
 
-        await api.post(`/admin/payments/${payment.id}/refund`, body, adminHeaders)
+        await api.post(
+          `/admin/payments/${payment.id}/refund`,
+          body,
+          adminHeaders
+        )
 
         const afterReplay = (
           await api.get(`/admin/orders/${order.id}`, adminHeaders)
@@ -626,6 +638,175 @@ medusaIntegrationTestRunner({
         ])
       })
 
+      it("should not refund the payment when the order has an active order change", async () => {
+        const paymentModule = container.resolve(Modules.PAYMENT)
+        const payment = order.payment_collections[0].payments[0]
+
+        await api.post(
+          `/admin/payments/${payment.id}/capture`,
+          undefined,
+          adminHeaders
+        )
+
+        await api.post(
+          "/admin/order-edits",
+          { order_id: order.id, description: "Pending edit" },
+          adminHeaders
+        )
+
+        const providerRefundSpy = jest.spyOn(
+          (paymentModule as any).paymentProviderService_,
+          "refundPayment"
+        )
+        providerRefundSpy.mockClear()
+
+        const error = await api
+          .post(
+            `/admin/payments/${payment.id}/refund`,
+            { amount: 50 },
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(error.response.status).toEqual(400)
+        expect(error.response.data.message).toEqual(
+          `Order (${order.id}) already has an existing active order change`
+        )
+        expect(providerRefundSpy).not.toHaveBeenCalled()
+
+        const updatedPayment = await paymentModule.retrievePayment(payment.id, {
+          relations: ["refunds"],
+        })
+        expect(updatedPayment.refunds).toHaveLength(0)
+
+        const updatedOrder = (
+          await api.get(`/admin/orders/${order.id}`, adminHeaders)
+        ).data.order
+        expect(updatedOrder.credit_lines).toEqual([])
+      })
+
+      it("should refund the payment and create a credit line once the order change is cancelled", async () => {
+        const payment = order.payment_collections[0].payments[0]
+
+        await api.post(
+          `/admin/payments/${payment.id}/capture`,
+          undefined,
+          adminHeaders
+        )
+
+        await api.post(
+          "/admin/order-edits",
+          { order_id: order.id, description: "Pending edit" },
+          adminHeaders
+        )
+        await api.delete(`/admin/order-edits/${order.id}`, adminHeaders)
+
+        const response = await api.post(
+          `/admin/payments/${payment.id}/refund`,
+          { amount: 50 },
+          adminHeaders
+        )
+
+        expect(response.status).toEqual(200)
+
+        const updatedOrder = (
+          await api.get(`/admin/orders/${order.id}`, adminHeaders)
+        ).data.order
+        expect(updatedOrder.credit_line_total).toEqual(50)
+        expect(updatedOrder.credit_lines).toHaveLength(1)
+      })
+
+      it("should not refund the payment when the order is canceled", async () => {
+        const paymentModule = container.resolve(Modules.PAYMENT)
+        const orderModule = container.resolve(Modules.ORDER)
+        const payment = order.payment_collections[0].payments[0]
+
+        await api.post(
+          `/admin/payments/${payment.id}/capture`,
+          undefined,
+          adminHeaders
+        )
+
+        // Canceling through the API refunds the captured payment, which would
+        // leave nothing to refund, so set the status directly.
+        await orderModule.updateOrders(order.id, {
+          status: OrderStatus.CANCELED,
+        })
+
+        const providerRefundSpy = jest.spyOn(
+          (paymentModule as any).paymentProviderService_,
+          "refundPayment"
+        )
+        providerRefundSpy.mockClear()
+
+        try {
+          const error = await api
+            .post(
+              `/admin/payments/${payment.id}/refund`,
+              { amount: 50 },
+              adminHeaders
+            )
+            .catch((e) => e)
+
+          expect(error.response.status).toEqual(400)
+          expect(error.response.data.message).toEqual(
+            `Order with id ${order.id} has been canceled.`
+          )
+          expect(providerRefundSpy).not.toHaveBeenCalled()
+        } finally {
+          providerRefundSpy.mockRestore()
+        }
+
+        const updatedPayment = await paymentModule.retrievePayment(payment.id, {
+          relations: ["refunds"],
+        })
+        expect(updatedPayment.refunds).toHaveLength(0)
+      })
+
+      it("should roll back the credit line when the provider refund fails", async () => {
+        const paymentModule = container.resolve(Modules.PAYMENT)
+        const payment = order.payment_collections[0].payments[0]
+
+        await api.post(
+          `/admin/payments/${payment.id}/capture`,
+          undefined,
+          adminHeaders
+        )
+
+        const providerRefundSpy = jest
+          .spyOn(
+            (paymentModule as any).paymentProviderService_,
+            "refundPayment"
+          )
+          .mockRejectedValueOnce(new Error("Provider returned HTTP 503"))
+
+        const error = await api
+          .post(
+            `/admin/payments/${payment.id}/refund`,
+            { amount: 50 },
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        providerRefundSpy.mockRestore()
+
+        expect(error.response.status).toEqual(500)
+
+        const updatedPayment = await paymentModule.retrievePayment(payment.id, {
+          relations: ["refunds"],
+        })
+        expect(updatedPayment.refunds).toHaveLength(0)
+
+        const updatedOrder = (
+          await api.get(
+            `/admin/orders/${order.id}?fields=+summary`,
+            adminHeaders
+          )
+        ).data.order
+        expect(updatedOrder.credit_lines).toEqual([])
+        expect(updatedOrder.summary.refunded_total).toEqual(0)
+      })
+
       it("should throw if the refund amount exceeds the payment amount", async () => {
         const payment = order.payment_collections[0].payments[0]
 
@@ -801,9 +982,11 @@ medusaIntegrationTestRunner({
 
         expect(result).toEqual([])
         expect(
-          (await paymentModule.retrievePayment(payment.id, {
-            relations: ["refunds"],
-          })).refunds
+          (
+            await paymentModule.retrievePayment(payment.id, {
+              relations: ["refunds"],
+            })
+          ).refunds
         ).toHaveLength(0)
         expect(
           await orderModule.listOrderTransactions({

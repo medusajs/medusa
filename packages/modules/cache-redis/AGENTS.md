@@ -1,6 +1,6 @@
 # @medusajs/cache-redis
 
-Redis implementation of the legacy Cache Module (`Modules.CACHE`, container key `"cache"`). Used by `defineConfig` on Medusa Cloud when `REDIS_URL` is set. Deprecated since v2.11.0 in favor of the Caching Module with the Redis Caching provider (`@medusajs/medusa/caching-redis`).
+Redis implementation of the legacy Cache Module (`Modules.CACHE`, container key `"cache"`). Not registered by default (replaced by `@medusajs/caching` with `@medusajs/caching-redis`). Deprecated since v2.11.0 in favor of the Caching Module with the Redis Caching provider (`@medusajs/medusa/caching-redis`).
 
 ## Using this package
 

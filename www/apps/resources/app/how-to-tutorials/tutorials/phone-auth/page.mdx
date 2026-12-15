@@ -641,8 +641,9 @@ module.exports = defineConfig({
     {
       resolve: "@medusajs/medusa/auth",
       dependencies: [
-        Modules.CACHE, 
-        ContainerRegistrationKeys.LOGGER, 
+        ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
         Modules.EVENT_BUS,
       ],
       options: {
@@ -668,7 +669,7 @@ module.exports = defineConfig({
 
 To pass an Auth Module Provider to the Auth Module, you add the `modules` property to the Medusa configuration and pass the Auth Module in its value.
 
-The Auth Module accepts a `dependencies` option, allowing you to inject dependencies into the containers of the module and its providers. The Auth Module requires passing the [Cache Module](../../../infrastructure-modules/cache/page.mdx) and Logger, but you also inject the `event_bus` dependency to use the Event Module's service in the Phone Authentication Module Provider.
+The Auth Module accepts a `dependencies` option, allowing you to inject dependencies into the containers of the module and its providers. The Auth Module depends on the Logger, the [Caching Module](../../../infrastructure-modules/caching/page.mdx), and the [Locking Module](../../../infrastructure-modules/locking/page.mdx), but you also inject the `event_bus` dependency to use the Event Module's service in the Phone Authentication Module Provider.
 
 The Auth Module also accepts a `providers` option, which is an array of Auth Module Providers to register. You register the `emailpass` provider, which is registered by default when you don't provide any other providers.
 

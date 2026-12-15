@@ -208,3 +208,5 @@ export const customCompleteCartWorkflow = createWorkflow(
 In the example above, the `customCompleteCartWorkflow` acquires a lock on the cart before executing the `completeCartWorkflow` and releases it afterward.
 
 Make sure you're acquiring the same lock key as the nested workflow.
+
+Other Medusa workflows also acquire a lock on the cart's ID. For example, [createPaymentSessionsWorkflow](!resources!/references/medusa-workflows/createPaymentSessionsWorkflow) acquires a lock on the ID of the cart that the payment collection belongs to. So, if you execute it as a nested workflow for a cart's payment collection, acquire and release a lock on the cart's ID around its execution.

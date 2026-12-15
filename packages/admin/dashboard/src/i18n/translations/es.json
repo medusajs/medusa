@@ -94,6 +94,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Expandir {{title}}",
     "numberOfKeys_one": "{{count}} clave",
     "numberOfKeys_other": "{{count}} claves",
     "drawer": {
@@ -315,6 +316,7 @@
         "title": "Navegación",
         "description": "Menú de navegación para el panel."
       },
+      "toggleSidebar": "Alternar barra lateral",
       "common": {
         "extensions": "Extensiones"
       },
@@ -1334,6 +1336,7 @@
       "shippingSubtotal": "Subtotal del envío",
       "discountSubtotal": "Subtotal del descuento",
       "taxTotal": "Total de impuestos",
+      "originalTotal": "Total original",
       "totalAfterDiscount": "Total después del descuento"
     },
     "transfer": {
@@ -2441,6 +2444,10 @@
         "title": "Cantidad máxima",
         "description": "Cantidad máxima de artículos a los que se aplica esta promoción."
       },
+      "line_item_min_quantity": {
+        "title": "Cantidad mínima",
+        "description": "Cantidad mínima que debe tener un único ítem de línea para que esta promoción se aplique."
+      },
       "type": {
         "standard": {
           "title": "Estándar",
@@ -2547,7 +2554,8 @@
     },
     "noPermissions": {
       "title": "Aún no hay permisos",
-      "description": "Aún no tienes ningún permiso asignado. Contacta con tu administrador para solicitar acceso a las áreas que necesitas."
+      "description": "Aún no tienes ningún permiso asignado. Contacta con tu administrador para solicitar acceso a las áreas que necesitas.",
+      "noRoleDescription": "Aún no tienes un rol asignado. Pide a un administrador que te asigne uno."
     },
     "requiredPermissions": {
       "title": "Permisos requeridos",
@@ -3799,6 +3807,7 @@
     "subtitle": "Consulta los índices de búsqueda registrados y reconstruyelos desde los datos de origen.",
     "fieldsLabel": "Campos indexados",
     "providerLabel": "Proveedor",
+    "lastSyncedAtLabel": "Última sincronización",
     "reindex": "Reindexar",
     "reindexConfirmationTitle": "¿Reindexar {{name}}?",
     "reindexConfirmation": "Esto reconstruye el índice \"{{name}}\" desde sus datos de origen. Los resultados de búsqueda para este índice pueden estar incompletos hasta que finalice la reconstrucción.",

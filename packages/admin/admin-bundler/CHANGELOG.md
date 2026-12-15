@@ -1,5 +1,27 @@
 # @medusajs/admin-bundler
 
+## 2.24.1
+
+### Patch Changes
+
+- Updated dependencies [[`b2e8f71`](https://github.com/medusajs/medusa/commit/b2e8f71b3ca8d180151a89de31608a46bed60d94), [`4d102a5`](https://github.com/medusajs/medusa/commit/4d102a59889a0dfd7f4655084556abd17b809318), [`5596b91`](https://github.com/medusajs/medusa/commit/5596b91cfcc03067527254b74cf329f21df03bb6), [`f6afc07`](https://github.com/medusajs/medusa/commit/f6afc07ffdd649c21872885d79e6aaab0426f962), [`8938d13`](https://github.com/medusajs/medusa/commit/8938d1360d824c3f8046ed963008c4d02c65e0d8), [`35e9398`](https://github.com/medusajs/medusa/commit/35e9398ea988ae62ef975ecda702ff4bbf6fae92), [`4119e17`](https://github.com/medusajs/medusa/commit/4119e17acabf007a406903eb63fafa74e3cc107e), [`f51cf6b`](https://github.com/medusajs/medusa/commit/f51cf6b445cfdeedd5a790c75a07598e014e0b5d)]:
+  - @medusajs/dashboard@2.24.1
+  - @medusajs/admin-shared@2.24.1
+  - @medusajs/admin-vite-plugin@2.24.1
+  - @medusajs/ui-preset@2.24.1
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18100](https://github.com/medusajs/medusa/pull/18100) [`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68) Thanks [@dependabot](https://github.com/apps/dependabot)! - chore(framework,cli,http-types-generator,admin-bundler): bump glob to 14.0.6 to pick up the fix for GHSA-qxr8-q827-836c
+
+- Updated dependencies [[`d7e9fa7`](https://github.com/medusajs/medusa/commit/d7e9fa77c47a605d64ea405d15d26e21f8bfc0ab), [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416), [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b), [`6201e53`](https://github.com/medusajs/medusa/commit/6201e53cc40357448b8fa01607db95a3866834d5), [`73fdf6e`](https://github.com/medusajs/medusa/commit/73fdf6ed20b0b7163ba6d5c841f02115ba4e3b65), [`b574d77`](https://github.com/medusajs/medusa/commit/b574d7764ecb390eb2e9f686ffeaea09b522281d)]:
+  - @medusajs/dashboard@2.24.0
+  - @medusajs/admin-shared@2.24.0
+  - @medusajs/admin-vite-plugin@2.24.0
+  - @medusajs/ui-preset@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

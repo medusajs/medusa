@@ -118,6 +118,7 @@ After selecting the repository, you'll move on to the project configuration step
     - **Project root directory**: If your project is in a monorepo, specify the path to the Medusa project in the repository. Otherwise, leave it empty.
     - **Storefront root directory**: If you're deploying a storefront along with your Medusa application, specify the path to the storefront project in the repository. Otherwise, leave it empty.
     - When you browse the repository to choose a root directory, the browser shows the repository's files on the default branch. If the repository has more than one branch, you can choose a different branch from the branch selector in the browser. Changing the branch clears the path you previously selected, and Medusa uses the chosen branch as the [Production environment's branch](#production-environments-branch).
+    - If the branches fail to load, the branch selector shows an error message. If your GitHub account is connected but doesn't have access to the repository, the message tells you that the repository is inaccessible. If you haven't connected a GitHub account, the message links to your account's **Authentication** settings, where you can [connect your GitHub account](../user/page.mdx#manage-sign-in-methods).
 4. You can expand the "Environment variables" section to optionally add environment variables for both backend and storefront:
     - Enter the key and value for each environment variable you want to add.
     - Mark the variable as "Sensitive" to hide its value in the UI.

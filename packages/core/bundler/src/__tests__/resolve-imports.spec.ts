@@ -87,6 +87,28 @@ describe("the build's import resolution", () => {
     expect(resolved).toEqual([])
   })
 
+  it("compiles in a file whose path has a folder named *", async () => {
+    const root = createApp({
+      "app/api/*/route.js": `require("./helper"); require("../../shared");`,
+      "app/api/*/helper.js": "",
+      "app/shared.js": "",
+    })
+    writeFileSync(
+      path.join(root, "app/index.js"),
+      `require(${JSON.stringify(path.join(root, "app/api/*/route.js"))});`
+    )
+
+    const { inputs, externals } = await bundle(root)
+
+    expect(inputs.sort()).toEqual([
+      "app/api/*/helper.js",
+      "app/api/*/route.js",
+      "app/index.js",
+      "app/shared.js",
+    ])
+    expect(externals).toEqual([])
+  })
+
   it("leaves what can't be compiled in as a require", async () => {
     const root = createApp({
       "app/index.js": `require("./missing"); require("./page.html"); require("./styles"); require("not-installed"); require("fs"); require("node:path"); require("./addon.node");`,
@@ -193,6 +215,30 @@ describe("the build's import resolution", () => {
     expect([...vendorRoots]).toEqual([path.join(root, "node_modules/native")])
     expect(plain.inputs).toContain("node_modules/plain/index.js")
     expect([...plain.vendorRoots]).toEqual([])
+  })
+
+  it("compiles in the CSS tooling an app uses at run time", async () => {
+    const root = createApp({
+      "app/index.js": `require("tailwindcss"); require("sanitizer"); require("@tailwindcss/vite");`,
+      "node_modules/tailwindcss/package.json": pkg("tailwindcss"),
+      "node_modules/tailwindcss/index.js": `require("postcss")`,
+      "node_modules/postcss/package.json": pkg("postcss"),
+      "node_modules/postcss/index.js": "",
+      "node_modules/sanitizer/package.json": pkg("sanitizer"),
+      "node_modules/sanitizer/index.js": `require("postcss")`,
+      "node_modules/@tailwindcss/vite/package.json": pkg("@tailwindcss/vite"),
+      "node_modules/@tailwindcss/vite/index.js": `require("vite")`,
+    })
+
+    const { inputs, externals } = await bundle(root)
+
+    expect(inputs.sort()).toEqual([
+      "app/index.js",
+      "node_modules/postcss/index.js",
+      "node_modules/sanitizer/index.js",
+      "node_modules/tailwindcss/index.js",
+    ])
+    expect(externals).toEqual(["@tailwindcss/vite"])
   })
 
   it("asks esbuild to resolve the imports of an ES module package", async () => {

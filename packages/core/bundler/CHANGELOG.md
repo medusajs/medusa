@@ -1,5 +1,25 @@
 # @medusajs/bundler
 
+## 2.24.1
+
+### Patch Changes
+
+- [#18287](https://github.com/medusajs/medusa/pull/18287) [`2755bec`](https://github.com/medusajs/medusa/commit/2755bec7376912cbeb184f166dd89b718579e34a) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa,bundler): bundle providers that medusa-config enables only at run time
+
+- [#18286](https://github.com/medusajs/medusa/pull/18286) [`3057df7`](https://github.com/medusajs/medusa/commit/3057df70fd19c72c502b14c2c1b6f99df265f58a) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): keep import.meta.url, filename and dirname working in bundled ES modules
+
+- [#18285](https://github.com/medusajs/medusa/pull/18285) [`1e6eddd`](https://github.com/medusajs/medusa/commit/1e6edddbc366f0d8b1ebee41f3a3d77654206e8f) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): bundle tailwindcss, postcss and related packages when an app uses them at run time
+
+- [#18182](https://github.com/medusajs/medusa/pull/18182) [`db83382`](https://github.com/medusajs/medusa/commit/db833825da8b61816e3198553a49074ebc31d5e1) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): avoid dumping minified bundle lines on command crashes
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18141](https://github.com/medusajs/medusa/pull/18141) [`e2e021f`](https://github.com/medusajs/medusa/commit/e2e021fa43b28df08ae8329fd06b25e6a4553f6b) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): bundle a route in a folder named `*`
+
+- [#18153](https://github.com/medusajs/medusa/pull/18153) [`a42495c`](https://github.com/medusajs/medusa/commit/a42495cbfac9a9032a96c067afc18aad322c70c8) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler,medusa): harden static resource reader and embedded file checks
+
 ## 2.23.2
 
 ### Patch Changes

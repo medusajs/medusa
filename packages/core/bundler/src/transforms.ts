@@ -209,6 +209,30 @@ export function createTransforms({
   }
 
   /**
+   * The bundle is CommonJS, where esbuild compiles `import.meta` to an empty
+   * object: `import.meta.url` would be undefined. Resolved from the file's
+   * key at run time instead, without `__filename`/`__dirname`, which a file
+   * can declare itself (`const __filename = fileURLToPath(import.meta.url)`).
+   */
+  const keepImportMeta = (file: string, src: string) => {
+    if (!src.includes("import.meta")) {
+      return src
+    }
+    const filePath = `globalThis.__medusaKeyToPath(${JSON.stringify(
+      toKey(file)
+    )})`
+    return src.replace(
+      /\bimport\.meta\.(url|filename|dirname)(?![\w$])/g,
+      (_match, property) =>
+        property === "url"
+          ? `require("url").pathToFileURL(${filePath}).href`
+          : property === "filename"
+            ? filePath
+            : `require("path").dirname(${filePath})`
+    )
+  }
+
+  /**
    * Keep each module's identity: its own __filename/__dirname (resolved for
    * where the bundle runs), the file it's evaluating as for stack-based
    * helpers, and explicit paths for defineFileConfig.
@@ -329,7 +353,7 @@ export function createTransforms({
     let src = (await readFile(file, "utf8")).replace(/^#![^\n]*\n/, "\n")
     src = lazyBarrel(file, src) ?? src
     src = lazyRequires(file, src)
-    return keepIdentity(file, src)
+    return keepImportMeta(file, keepIdentity(file, src))
   }
 
   const vendorRoots = new Set<string>()
@@ -373,7 +397,11 @@ export function createTransforms({
                 return { path: args.path, external: true }
               }
               if (!root || isApp(target) || !hasNativeAddon(root)) {
-                return
+                // esbuild reads a `*` in an import as a pattern and can't
+                // resolve the file itself (a route folder named `*`)
+                return args.path.includes("*") && isFile(target)
+                  ? { path: target }
+                  : undefined
               }
             }
           }
@@ -468,4 +496,24 @@ export function usedOnlyThroughMembers(name: string, src: string): boolean {
     }
   }
   return true
+}
+
+/**
+ * An `import.meta` left after the transform (e.g. `import.meta.resolve`) is
+ * an empty object in the CommonJS bundle: warns for each file esbuild says so.
+ */
+export function warnEmptyImportMeta(
+  warnings: any[] | undefined,
+  logger: { warn: (message: string) => void }
+) {
+  for (const warning of warnings ?? []) {
+    if (warning.id === "empty-import-meta") {
+      const file = warning.location?.file
+      logger.warn(
+        `import.meta is empty in the bundle${
+          file ? ` (${file})` : ""
+        }: only import.meta.url, filename and dirname are supported (import.meta.resolve, for one, is not).`
+      )
+    }
+  }
 }

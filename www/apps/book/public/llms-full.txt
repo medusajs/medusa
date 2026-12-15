@@ -7110,6 +7110,16 @@ This logs `error` messages only.
 
 The environment variable must be set as a system environment variable and not in `.env`. In Cloud, add it in your environment's [Environment variables settings](undefined/cloud/environments/environment-variables), then redeploy the environment. Locally, set it in your shell before starting the application.
 
+### Query Parameters in HTTP Request Logs
+
+HTTP request logs include the request's path and referrer URL. Query parameters can carry secrets or personal data, such as tokens or email addresses, so Medusa replaces their values with `[redacted]` in these logs.
+
+Medusa only logs the values of the `limit`, `offset`, `order`, `fields`, and `with_deleted` query parameters.
+
+For example, Medusa logs a request to `/store/products?q=shoes&limit=10` with the path `/store/products?q=[redacted]&limit=10`.
+
+Query parameter redaction in HTTP request logs is available since Medusa [v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
 ### Save Logs in a File
 
 Aside from showing the logs in the terminal, you can save the logs in a file by setting the `LOG_FILE` environment variable to the path of the file relative to the Medusa server’s root directory.
@@ -9615,7 +9625,13 @@ The next chapters will cover these two topics in detail.
 
 ### What You Can't Customize in the Medusa Admin
 
-You can't customize the admin dashboard's layout, design, or the content of the existing pages (aside from injecting widgets). You also can't change the Medusa logo used in the admin dashboard.
+You can't customize the admin dashboard's layout, design, or the content of the existing pages (aside from injecting widgets). This includes the dashboard's branding:
+
+- **Logo**: You can't replace the Medusa logo used in the admin dashboard.
+- **Fonts**: You can't change the fonts used across the admin dashboard.
+- **Themes and colors**: You can't create a custom theme or change the dashboard's global colors and styles. The Medusa Admin only provides light and dark themes, which admin users switch between from their profile menu. Learn more in the [Merchant Guide](undefined/user-guide#change-admin-theme).
+
+Medusa doesn't provide a configuration option or supported override, such as global CSS or a Vite plugin, to change these. Your styling only applies within your own [widgets](undefined/learn/fundamentals/admin/widgets) and [UI routes](undefined/learn/fundamentals/admin/ui-routes), where you can use Tailwind CSS classes and [Medusa UI](undefined/ui) components. Use Medusa UI components to keep your customizations consistent with the dashboard's design in both light and dark themes.
 
 If your use case requires heavy customization of the admin dashboard, you can build a custom admin dashboard using Medusa's [Admin API routes](undefined/api/admin).
 
@@ -11419,7 +11435,7 @@ export default defineMiddlewares({
 
 Medusa strips a rejected field silently. The request still succeeds, but the response doesn't include the field.
 
-The `order` query parameter is the exception. If you sort by a field that isn't in `allowed`, the request fails with a `400` error.
+The `order` query parameter is the exception. If you sort by a field that isn't in `allowed`, the request fails with a `400` error. Since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0), Medusa applies the same checks to the `order` field as it does to the `fields` query parameter, so sorting by a field that the route's [disallowed fields](undefined/learn/fundamentals/api-routes/disallowed-fields) block, or that the user's role can't read when you use the RBAC Module, also fails with a `400` error.
 
 ### Allowed Fields and the Relations Limit
 
@@ -11698,6 +11714,8 @@ export default defineMiddlewares({
 ```
 
 Medusa strips any field path that contains `orders` or `customer` as a segment from the query before it executes.
+
+Since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0), disallowed fields also apply to the `order` query parameter. Rather than stripping the field, Medusa rejects the request with a `400` error if the client sorts by a disallowed field, such as `?order=customer.email`.
 
 Each entry of the `disallowed` array is either:
 
@@ -12333,6 +12351,7 @@ Middlewares are useful for:
 - [Validating](undefined/learn/fundamentals/api-routes/validation) request query and body parameters.
 - [Parsing](undefined/learn/fundamentals/api-routes/parse-body) request content types other than `application/json`.
 - [Applying CORS](undefined/learn/fundamentals/api-routes/cors) configurations to custom API routes.
+- [Rate limiting](#rate-limit-api-routes) requests to API routes.
 
 ***
 
@@ -12451,6 +12470,130 @@ If you send a request to `http://localhost:9000/custom`, the middleware will run
 However, if you send a request to `http://localhost:9000/custom/`, the middleware won't run.
 
 In general, avoid adding trailing backslashes when sending requests to API routes.
+
+***
+
+## Rate Limit API Routes
+
+Medusa doesn't include a built-in rate limiting middleware for API routes. This applies to Store and Admin API routes, custom API routes, and authentication routes such as `/auth/customer/emailpass` and `/auth/customer/emailpass/reset-password`. The `emailpass` Auth Module Provider also doesn't lock accounts after failed login attempts.
+
+On Cloud, [Medusa Security](undefined/cloud/security) protects your projects from malicious traffic with a web application firewall (WAF), DDoS protection, and bot detection. To limit how often a client can send requests to specific routes, such as login, password reset, or a custom store route, create a custom middleware.
+
+### Create a Rate Limit Middleware
+
+When your Medusa application runs on multiple instances, the middleware must store request counts in a shared store, so that all instances count the same requests. You can use the [Caching Module](undefined/resources/infrastructure-modules/caching) for this. On Cloud, [Medusa Cache](undefined/cloud/cache) configures the Caching Module with a managed Redis instance after you enable the `caching` feature flag. Locally, you register the Caching Module with a provider, such as Redis, as explained in the [Caching Module](undefined/resources/infrastructure-modules/caching#install-the-caching-module) guide.
+
+For example, create the file `src/api/rate-limit.ts` with the following content:
+
+```ts title="src/api/rate-limit.ts"
+import {
+  MedusaNextFunction,
+  MedusaRequest,
+  MedusaResponse,
+} from "@medusajs/framework/http"
+import { Modules } from "@medusajs/framework/utils"
+
+type RateLimitOptions = {
+  name: string
+  limit: number
+  windowSeconds: number
+}
+
+export function rateLimit(options: RateLimitOptions) {
+  const { name, limit, windowSeconds } = options
+  return async (
+    req: MedusaRequest,
+    res: MedusaResponse,
+    next: MedusaNextFunction
+  ) => {
+    const cachingModuleService = req.scope.resolve(
+      Modules.CACHING
+    )
+    const now = Math.floor(Date.now() / 1000)
+    const window = Math.floor(now / windowSeconds)
+    const key = `rate-limit:${name}:${req.ip}:${window}`
+
+    const entry = (await cachingModuleService.get({
+      key,
+    })) as { count: number } | null
+    const count = (entry?.count ?? 0) + 1
+
+    if (count > limit) {
+      const retryAfter = (window + 1) * windowSeconds - now
+      res.setHeader("Retry-After", String(retryAfter))
+      return res.status(429).json({
+        type: "too_many_requests",
+        message: "Too many requests. Try again later.",
+      })
+    }
+
+    await cachingModuleService.set({
+      key,
+      data: { count },
+      ttl: windowSeconds,
+      tags: [`rate-limit:${name}`],
+      options: { autoInvalidate: false },
+    })
+
+    next()
+  }
+}
+```
+
+The `rateLimit` function returns a middleware that allows up to `limit` requests from the same IP address within a time window of `windowSeconds` seconds. The `name` option separates the counters of different routes.
+
+In the middleware, you:
+
+1. Resolve the Caching Module's service from the [Medusa container](undefined/learn/fundamentals/medusa-container).
+2. Build a cache key from the name, the client's IP address, and the current time window.
+3. Retrieve the number of requests the client sent in the current window.
+4. If the client exceeded the limit, respond with the `429 Too Many Requests` status code and a `Retry-After` header that holds the number of seconds until the window ends. `MedusaError` doesn't have an error type that maps to the `429` status code, so the middleware sends the response directly instead of throwing an error.
+5. Otherwise, store the new count with a time-to-live (TTL) that matches the window, then call `next` to continue to the route handler.
+
+The Caching Module's service doesn't increment values atomically. So, when a client sends many requests at the same time, the middleware may allow slightly more requests than the limit. To count by another value, such as the email in a login request's body or the authenticated customer's ID, change how you build the `key`.
+
+### Apply the Rate Limit Middleware
+
+Then, apply the middleware to the routes you want to limit in `src/api/middlewares.ts`. You can apply it to Medusa's API routes and to your custom API routes:
+
+```ts title="src/api/middlewares.ts"
+import { defineMiddlewares } from "@medusajs/framework/http"
+import { rateLimit } from "./rate-limit"
+
+export default defineMiddlewares({
+  routes: [
+    {
+      matcher: "/auth/customer/emailpass",
+      method: ["POST"],
+      middlewares: [
+        rateLimit({
+          name: "customer-login",
+          limit: 5,
+          windowSeconds: 60,
+        }),
+      ],
+    },
+    {
+      matcher: "/store/custom",
+      method: ["POST"],
+      middlewares: [
+        rateLimit({
+          name: "store-custom",
+          limit: 20,
+          windowSeconds: 60,
+        }),
+      ],
+    },
+  ],
+})
+```
+
+This applies the rate limit middleware to:
+
+- `POST` requests to `/auth/customer/emailpass`, allowing five login attempts per minute from the same IP address.
+- `POST` requests to the custom `/store/custom` route, allowing 20 requests per minute from the same IP address.
+
+To test the rate limit, send more requests than the limit to one of the routes within a minute. The extra requests receive a response with the `429` status code.
 
 ***
 
@@ -17139,6 +17282,69 @@ The first message indicates that the `order.placed` event was emitted, and the s
 ### Troubleshooting Subscribers
 
 If your subscriber is not working as expected, refer to the [Subscriber Troubleshooting Guide](undefined/resources/troubleshooting/subscribers/not-working).
+
+***
+
+## Error Handling in Subscribers
+
+Subscribers run asynchronously, outside the flow that emitted the event. So, if a subscriber throws an error, the error doesn't fail the workflow or API route that emitted the event.
+
+When a subscriber function throws an error or its returned promise rejects:
+
+- The Event Module catches the error and logs it with the message `An error occurred while processing <event_name>`, followed by the error.
+- The rest of the subscriber function after the line that threw doesn't run.
+- Other subscribers of the same event still run. Each subscriber is handled independently.
+
+Whether Medusa retries the failed subscriber depends on the Event Module you use:
+
+- [Local Event Module](undefined/resources/infrastructure-modules/event/local): Medusa never retries the subscriber.
+- [Redis Event Module](undefined/resources/infrastructure-modules/event/redis): By default, Medusa doesn't retry the subscriber and logs a warning that retrying isn't configured. If you set the `attempts` property in the module's `jobOptions` option to a number greater than `1`, Medusa retries the event up to that number of attempts. On retry, only the subscribers that failed run again. Subscribers that succeeded in a previous attempt don't run again.
+
+If a part of your subscriber is independent from the rest, wrap it in a `try...catch` block so that its failure doesn't stop the rest of the subscriber. For example:
+
+```ts title="src/subscribers/order-placed.ts"
+import { SubscriberArgs, type SubscriberConfig } from "@medusajs/framework"
+import { sendOrderConfirmationWorkflow } from "../workflows/send-order-confirmation"
+import { syncOrderWorkflow } from "../workflows/sync-order"
+import {
+  ContainerRegistrationKeys,
+} from "@medusajs/framework/utils"
+
+export default async function orderPlacedHandler({
+  event: { data },
+  container,
+}: SubscriberArgs<{ id: string }>) {
+  const logger = container.resolve(
+    ContainerRegistrationKeys.LOGGER
+  )
+
+  try {
+    await syncOrderWorkflow(container)
+      .run({
+        input: {
+          id: data.id,
+        },
+      })
+  } catch (error) {
+    logger.error(`Failed to sync order ${data.id}: ${error}`)
+  }
+
+  await sendOrderConfirmationWorkflow(container)
+    .run({
+      input: {
+        id: data.id,
+      },
+    })
+}
+
+export const config: SubscriberConfig = {
+  event: `order.placed`,
+}
+```
+
+In this example, if the `syncOrderWorkflow` fails, the subscriber logs the error and still executes the `sendOrderConfirmationWorkflow`.
+
+When you execute a workflow in a subscriber and the workflow fails, the workflow's `run` method throws the error by default, which stops the subscriber. Learn more in the [Workflow Errors](undefined/learn/fundamentals/workflows/errors) chapter.
 
 ***
 
@@ -24042,6 +24248,44 @@ const { data: posts } = useQueryGraphStep({
 
 In the example above, only posts that have the word `My` in their title are retrieved.
 
+#### Filter by JSON Property
+
+### query.graph
+
+```ts
+const { data: posts } = await query.graph({
+  entity: "post",
+  fields: ["id", "title", "metadata"],
+  filters: {
+    metadata: {
+      category: "news",
+    },
+  },
+})
+```
+
+### useQueryGraphStep
+
+```ts
+const { data: posts } = useQueryGraphStep({
+  entity: "post",
+  fields: ["id", "title", "metadata"],
+  filters: {
+    metadata: {
+      category: "news",
+    },
+  },
+})
+```
+
+To filter by a key in a [JSON property](undefined/learn/fundamentals/data-models/json-properties), such as `metadata`, pass an object as the JSON property's filter. Its keys are the JSON keys to match, and its values are the values to match.
+
+In the example above, only posts whose `metadata` has a `category` key with the value `news` are retrieved.
+
+Query passes the filter to the module's `listX` or `listAndCountX` method, so you can use the same filter when you call the method directly. For example, `postModuleService.listPosts({ metadata: { category: "news" } })`.
+
+If a key in the JSON filter has the same name as a data model of another module, such as `customer`, Query treats it as a [linked data model's filter](#filter-by-linked-data-models-property) instead of a JSON key. In that case, use the module's `listX` method to filter by the JSON key.
+
 #### Filter a Relation's Property
 
 ### query.graph
@@ -26424,6 +26668,42 @@ The next time you start the Medusa application, it will run this job every day a
 
 ***
 
+## How Medusa Runs Scheduled Jobs
+
+This section explains how Medusa discovers and runs scheduled jobs, and what you need to handle in your job's implementation.
+
+### Scheduled Jobs in Plugins
+
+Medusa loads scheduled jobs from the `src/jobs` directory of your Medusa application and of every [plugin](undefined/learn/fundamentals/plugins) registered in `medusa-config.ts`. So, a plugin can ship scheduled jobs in its `src/jobs` directory, and the Medusa application that installs the plugin runs them without extra configuration.
+
+### Worker Mode
+
+Medusa only registers scheduled jobs in instances whose [worker mode](undefined/learn/production/worker-mode) is `worker` or `shared`. Instances running in `server` mode don't run scheduled jobs.
+
+### Scheduled Jobs are Workflows
+
+Medusa wraps each scheduled job's function in a [workflow](undefined/learn/fundamentals/workflows) named `job-{name}`, where `{name}` is the job's configured `name`. The [Workflow Engine Module](undefined/resources/infrastructure-modules/workflow-engine) schedules and runs this workflow. So, the Workflow Engine Module in use determines how the job runs:
+
+- [In-Memory Workflow Engine Module](undefined/resources/infrastructure-modules/workflow-engine/in-memory): Each Medusa instance schedules the job with in-process timers. If you run multiple worker instances, each of them runs the job. Medusa doesn't store the schedule, so the job doesn't run while the application is stopped, and Medusa doesn't run missed executions when it starts again. Use this module for local development only.
+- [Redis Workflow Engine Module](undefined/resources/infrastructure-modules/workflow-engine/redis): Medusa stores the job's schedule in Redis and runs each scheduled execution in one worker instance, even if you run multiple worker instances. On Cloud, Medusa configures this module for you.
+
+### Failures and Retries
+
+If a scheduled job's function throws an error, Medusa logs the error and runs the job again at its next scheduled time. Medusa doesn't retry the failed execution.
+
+To retry or roll back individual operations within a job, execute a workflow in the job, as shown in the [previous example](#example-sync-products-once-a-day). Then, [configure retries](undefined/learn/fundamentals/workflows/retry-failed-steps) on the workflow's steps, and implement [compensation functions](undefined/learn/fundamentals/workflows/compensation-function) to undo changes when a step fails.
+
+### Overlapping Executions and Idempotency
+
+Medusa doesn't guarantee that a job's executions never overlap or that each scheduled execution runs exactly once. For example, a long-running execution may still be in progress when the next one starts.
+
+So, implement your scheduled job so that running it more than once is safe. For example:
+
+- Store the state of the records the job processes in your module's data models, and skip records that the job already processed.
+- Use [locks](undefined/learn/fundamentals/workflows/locks) in the workflow that the job executes to prevent concurrent executions from processing the same data.
+
+***
+
 ## Check the Scheduled Time of a Job
 
 Medusa runs scheduled jobs at the pattern you specify in the `schedule` property of the job's configurations. During a run, you can check the exact date and time the job was scheduled to run at using the `context` parameter of the scheduled job function.
@@ -26676,7 +26956,7 @@ const step1 = createStep(
 )
 ```
 
-Each step can have a compensation function. The compensation function only runs if an error occurs throughout the workflow.
+Each step can have a compensation function. The compensation function only runs if an error occurs throughout the workflow. Learn more in the [When Do Compensation Functions Run?](#when-do-compensation-functions-run) section.
 
 ***
 
@@ -26751,6 +27031,52 @@ In the console, you'll see:
 
 - `Hello from step one!` logged in the terminal, indicating that the first step ran successfully.
 - `Oops! Rolling back my changes...` logged in the terminal, indicating that the second step failed and the compensation function of the first step ran consequently.
+
+***
+
+## When Do Compensation Functions Run?
+
+When a step throws an error, the workflow stops executing. The steps after the failing step don't run. Then, the workflow engine rolls back the workflow as follows:
+
+1. It runs the compensation function of the failing step itself, not only the compensation functions of the steps that completed before it.
+2. It runs the compensation functions of the completed steps in reverse order of execution. So, the last step that ran is compensated first. Steps that ran in parallel are compensated together.
+3. It skips steps that don't have a compensation function.
+
+Once the workflow finishes compensating, the workflow's `run` method throws the error, or returns it in the `errors` property if you set `throwOnError` to `false`. Learn more in the [Handling Errors chapter](undefined/learn/fundamentals/workflows/errors).
+
+### Compensation Input of the Failing Step
+
+The compensation function of a step receives the data the step passed to its `StepResponse`. Since a failing step throws before it returns a `StepResponse`, its compensation function receives `undefined` as an input.
+
+So, always check that the compensation function received an input before using it:
+
+```ts
+import { 
+  createStep,
+  StepResponse,
+} from "@medusajs/framework/workflows-sdk"
+
+const step1 = createStep(
+  "step-1",
+  async () => {
+    const id = "123"
+    // create a record...
+    return new StepResponse(id, id)
+  },
+  async (id) => {
+    if (!id) {
+      return
+    }
+    // delete the record...
+  }
+)
+```
+
+If a step makes changes before it fails, such as creating records in a loop, use `StepResponse.permanentFailure` to pass the data of the partial changes to the step's compensation function. Learn more in the [Handle Step Errors in Loops](#handle-step-errors-in-loops) section.
+
+### Errors in Compensation Functions
+
+If a compensation function throws an error, the workflow engine still runs the compensation functions of the remaining steps. Then, the workflow fails with the compensation error added to its errors. The error's `handlerType` property is `compensate`.
 
 ***
 
@@ -28178,6 +28504,8 @@ export const customCompleteCartWorkflow = createWorkflow(
 In the example above, the `customCompleteCartWorkflow` acquires a lock on the cart before executing the `completeCartWorkflow` and releases it afterward.
 
 Make sure you're acquiring the same lock key as the nested workflow.
+
+Other Medusa workflows also acquire a lock on the cart's ID. For example, [createPaymentSessionsWorkflow](undefined/resources/references/medusa-workflows/createPaymentSessionsWorkflow) acquires a lock on the ID of the cart that the payment collection belongs to. So, if you execute it as a nested workflow for a cart's payment collection, acquire and release a lock on the cart's ID around its execution.
 
 
 # Long-Running Workflows
@@ -31636,7 +31964,7 @@ The workspace has the following two directories:
   - `api-reference`: includes the codebase and content for the [API reference](undefined/api/store).
   - `ui`: includes the codebase and content for the [Medusa UI documentation](undefined/ui).
   - `user-guide`: includes the codebase and content for the [Merchant Guide documentation](undefined/user-guide).
-  - `cloud`: includes the codebase and content for the [Medusa Cloud documentation](undefined/cloud).
+  - `cloud`: includes the codebase and content for the [Cloud documentation](undefined/cloud).
 - `packages`: this directory holds the shared packages and components necessary for the development of the projects in the `apps` directory.
   - `docs-ui` includes the shared React components between the different apps.
   - `remark-rehype-plugins` includes Remark and Rehype plugins used by the documentation projects.
@@ -31989,7 +32317,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.23.1. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.23.1).
+Medusa's current version is v2.24. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
 
 ## Medusa Versioning
 
@@ -35032,6 +35360,19 @@ In the request body, you pass the `code` generated by the user's authenticator a
 
 On success, the factor's `status` becomes `enabled`, and the `auth.mfa_enabled` event is emitted. From now on, any authentication for this auth identity will require an MFA challenge.
 
+When the verification enables the factor, the response also contains the user's first set of [recovery codes](#recovery-codes), and the `auth.mfa_recovery_codes_generated` event is emitted:
+
+```json title="Example Response"
+{
+  "mfa_factor": { "id": "authmfa_...", "status": "enabled", ... },
+  "recovery_codes": ["abcd-efgh-ijkl", "..."]
+}
+```
+
+The response returns the recovery codes only once, so prompt the user to store them in a safe place.
+
+The response includes `recovery_codes` since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
 ***
 
 ## Authenticating with MFA
@@ -35057,24 +35398,27 @@ The response indicates that an MFA challenge is required:
 
 ```json title="Example Response"
 {
+  "mfa_required": true,
   "mfa_challenge": {
     "id": "authmfachal_...",
     "methods": ["totp", "recovery_code"]
-  }
+  },
+  "token": "..."
 }
 ```
 
-The `methods` array lists the verification methods the user can complete to satisfy the challenge.
+The `methods` array lists the verification methods the user can complete to satisfy the challenge. The `token` is a temporary JWT token tied to this challenge. You must pass it in the `Authorization` header when you verify the challenge.
 
 ### Step 2: Verify the Challenge
 
 Based on the available methods, the client prompts the user to verify the challenge. For example, if `totp` is available, the user can enter the six-digit code from their authenticator app.
 
-To verify the challenge, the client sends a `POST` request to `/auth/mfa/challenges/{id}/verify` with the chosen verification method and the corresponding code:
+To verify the challenge, the client sends a `POST` request to `/auth/mfa/challenges/{id}/verify` with the chosen verification method and the corresponding code. Pass the token returned by the login request in the `Authorization` header:
 
 ```bash
 curl -X POST http://localhost:9000/auth/mfa/challenges/{id}/verify \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer {jwt_token}" \
   -d '{
     "method": "totp",
     "code": "123456"
@@ -35093,6 +35437,20 @@ Each challenge is single-use and expires after the configured TTL (default five 
 
 Since [Medusa v2.23.1](https://github.com/medusajs/medusa/releases/tag/v2.23.1), the route also refuses to verify the challenge if the token sent in the request was issued before the user's credentials, such as their password, were last updated. In that case, the user must authenticate again with the primary factor.
 
+Since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0), only the token returned by the login request that created the challenge can verify it. A token from another login of the same user returns a `404` error.
+
+### Code Reuse and Failed Attempt Limits
+
+The Auth Module applies the following protections when it checks an MFA code:
+
+- **TOTP codes are single-use**: Once the user verifies a TOTP code, the Auth Module rejects that code and any code from the same or an earlier time step.
+- **Failed attempts per challenge**: Each challenge allows a limited number of failed attempts, set by the `mfa.challenge_max_attempts` option (default `5`).
+- **Failed attempts per user**: The Auth Module also counts failed code checks for the auth identity across all its challenges and MFA actions, such as disabling a factor or replacing recovery codes. After `mfa.identity_max_failed_attempts` failures (default `10`), it refuses further checks with a "Too many failed MFA attempts" error until `mfa.identity_failed_attempts_ttl_seconds` (default `900`) pass since the latest failure. A successful check resets the count.
+
+Learn how to configure these options in the [Module Options](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/auth/module-options#mfa) guide.
+
+These protections are available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
 ***
 
 ## Recovery Codes
@@ -35101,7 +35459,9 @@ Recovery codes give the user a way to verify an MFA challenge if they lose acces
 
 ### Generating Recovery Codes
 
-Once the user has at least one enabled MFA factor, they can generate recovery codes. First, they must be authenticated:
+The user receives their first set of recovery codes when they [verify and enable an MFA factor](#step-3-verify-the-factor).
+
+After that, the user can replace their recovery codes with a new set. First, they must be authenticated:
 
 ```bash
 curl -X POST http://localhost:9000/auth/user/emailpass \
@@ -35112,18 +35472,26 @@ curl -X POST http://localhost:9000/auth/user/emailpass \
   }'
 ```
 
-Then, they can generate recovery codes using the `/auth/mfa/recovery-codes` route:
+Then, they can generate new recovery codes using the `/auth/mfa/recovery-codes` route:
 
 ```bash
 curl -X POST http://localhost:9000/auth/mfa/recovery-codes \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer {jwt_token}" \
   -d '{
+    "method": "totp",
+    "code": "123456",
     "count": 10
   }'
 ```
 
-In the request body, you can specify the number of recovery codes to generate. The default is either the `mfa.recovery_code_count` option from the Auth Module's configuration or `10`.
+In the request body, you pass the following parameters:
+
+- `method`: The MFA method used to confirm the request, such as `totp` or `recovery_code`.
+- `code`: A current verification code for the selected method. If the code is invalid, the request fails with an "Invalid MFA verification code" error.
+- `count`: An optional number of recovery codes to generate. The default is either the `mfa.recovery_code_count` option from the Auth Module's configuration or `10`.
+
+Since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0), the `method` and `code` parameters are required. This prevents a stolen token from generating recovery codes that bypass MFA.
 
 The response returns the generated codes in plain text:
 
@@ -35139,11 +35507,12 @@ Generating a new set of recovery codes replaces the previous ones and emits the 
 
 ### Using a Recovery Code
 
-To verify an MFA challenge with a recovery code, send a `POST` request to `/auth/mfa/challenges/{id}/verify` with `method` set to `recovery_code` and the `code` set to one of the valid recovery codes:
+To verify an MFA challenge with a recovery code, send a `POST` request to `/auth/mfa/challenges/{id}/verify` with `method` set to `recovery_code` and the `code` set to one of the valid recovery codes. Pass the token returned by the login request in the `Authorization` header:
 
 ```bash
 curl -X POST http://localhost:9000/auth/mfa/challenges/{id}/verify \
   -H "Content-Type: application/json" \
+  -H "Authorization: Bearer {jwt_token}" \
   -d '{
     "method": "recovery_code",
     "code": "abcd-efgh-ijkl"
@@ -35248,7 +35617,7 @@ The Auth Module emits the following events around MFA:
 
 - `auth.mfa_enabled`: Emitted when a factor transitions from `pending` to `enabled`.
 - `auth.mfa_disabled`: Emitted when an enabled factor is disabled.
-- `auth.mfa_recovery_codes_generated`: Emitted when a user generates a new set of recovery codes.
+- `auth.mfa_recovery_codes_generated`: Emitted when a user generates a new set of recovery codes, including the first set returned when a factor is enabled.
 
 Subscribe to these events to send confirmation emails, audit log entries, or admin notifications.
 
@@ -35356,6 +35725,8 @@ The `mfa` option accepts the following properties:
 - `recovery_code_count`: An optional number indicating the number of recovery codes to generate for each user. The default is `10`.
 - `challenge_ttl_seconds`: An optional number indicating the time-to-live (TTL) of MFA challenges in seconds. The default is `300` seconds (5 minutes).
 - `challenge_max_attempts`: An optional number indicating the maximum number of failed attempts allowed for an MFA challenge. The default is `5`.
+- `identity_max_failed_attempts`: An optional positive integer indicating the maximum number of failed MFA code checks allowed for an auth identity across all its challenges before further checks are refused. The default is `10`. Available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+- `identity_failed_attempts_ttl_seconds`: An optional positive integer indicating the number of seconds an auth identity's failed MFA code checks are counted for, starting from its latest failure. The default is `900` seconds (15 minutes). Available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
 - `disable_policy`: A string indicating the policy for disabling MFA factors. Can be either:
   - `"session"` (default): Only requires a valid session to disable an MFA factor.
   - `"challenge"`: Requires MFA challenge verification to disable an MFA factor.
@@ -35776,7 +36147,7 @@ export const sendPasswordChangedEmailWorkflow = createWorkflow(
 )
 ```
 
-The workflow retrieves the auth identity with its provider identities using [Query](undefined/docs/learn/fundamentals/module-links/query). Then, it finds the provider identity of the provider that updated the credentials. When using the `emailpass` provider, the provider identity's `entity_id` is the user's email.
+The workflow retrieves the auth identity with its provider identities using [Query](undefined/docs/learn/fundamentals/query). Then, it finds the provider identity of the provider that updated the credentials. When using the `emailpass` provider, the provider identity's `entity_id` is the user's email.
 
 Finally, the workflow sends an email notification to the user with the `sendNotificationsStep`.
 
@@ -37080,6 +37451,32 @@ In the Medusa application, the [updateCartPromotionsWorkflow](undefined/referenc
 
 A shipping method's price can depend on the cart's discounted item total, and a shipping method's adjustments depend on its price. So, after computing the adjustments, the workflow re-prices the cart's shipping methods. If any shipping method's price changes or a shipping method becomes invalid and is removed, the workflow recomputes the adjustments once more so they reflect the new shipping prices.
 
+### Refresh the Payment Collection in Custom Flows
+
+By default, the `updateCartPromotionsWorkflow` doesn't update the cart's payment collection. It only refreshes the payment collection when you set its `force_refresh_payment_collection` input property to `true`. The [Add Promotions](undefined/api/store/carts/add-promotions) and [Remove Promotions](undefined/api/store/carts/remove-promotions) API routes set this property.
+
+If you execute the `updateCartPromotionsWorkflow` in your customizations and don't refresh the cart's payment collection yourself, set `force_refresh_payment_collection` to `true`. Otherwise, the payment collection keeps the cart's total before the promotion change, and payment providers charge the customer a different amount than the order's total.
+
+For example:
+
+```ts
+import {
+  updateCartPromotionsWorkflow,
+} from "@medusajs/medusa/core-flows"
+import { PromotionActions } from "@medusajs/framework/utils"
+
+// ...
+
+await updateCartPromotionsWorkflow(container).run({
+  input: {
+    cart_id: "cart_123",
+    promo_codes: ["10OFF"],
+    action: PromotionActions.ADD,
+    force_refresh_payment_collection: true,
+  },
+})
+```
+
 ### Recompute Adjustments in Custom Workflows
 
 The `refreshCartPromotionAdjustmentsWorkflow` is available since [Medusa v2.22.7](https://github.com/medusajs/medusa/releases/tag/v2.22.7).
@@ -37116,6 +37513,60 @@ The workflow accepts the following input:
 - `additional_promotion_context`: (optional) Custom context to merge into the cart's context when evaluating promotion rules.
 
 The workflow returns an object with a `skipped_promo_codes` property, which holds the promotion codes that Medusa didn't apply to the cart.
+
+### Apply Custom Pricing After Promotions
+
+The `afterPromotionsApplied` hook is available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+When Medusa refreshes a cart, such as after adding a line item, the [refreshCartItemsWorkflow](undefined/references/medusa-workflows/refreshCartItemsWorkflow) updates the cart's prices, tax lines, and promotion adjustments. Then, it runs the `afterPromotionsApplied` hook before it refreshes the cart's payment collection.
+
+Consume the `afterPromotionsApplied` hook to apply custom pricing that depends on the whole cart, such as a discount calculated across several line items. The hook receives the cart's ID and the `additional_data` passed to the workflow.
+
+For example, create the file `src/workflows/hooks/refresh-cart-items.ts` with the following content:
+
+```ts title="src/workflows/hooks/refresh-cart-items.ts"
+import {
+  refreshCartItemsWorkflow,
+} from "@medusajs/medusa/core-flows"
+import {
+  ContainerRegistrationKeys,
+  MedusaError,
+} from "@medusajs/framework/utils"
+
+refreshCartItemsWorkflow.hooks.afterPromotionsApplied(
+  async ({ cart_id, additional_data }, { container }) => {
+    const query = container.resolve(
+      ContainerRegistrationKeys.QUERY
+    )
+    const { data: [cart] } = await query.graph({
+      entity: "cart",
+      fields: [
+        "id",
+        "customer_id",
+        "items.*",
+        "items.adjustments.*",
+      ],
+      filters: { id: cart_id },
+    })
+
+    if (!cart.customer_id) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        "No price is available for this cart"
+      )
+    }
+
+    // Calculate custom pricing for cart.items and
+    // persist it, for example as line item adjustments.
+  }
+)
+```
+
+In the hook, you retrieve the cart with its line items and their adjustments. Then, you calculate and save your custom pricing. Throwing an error in the hook stops the cart refresh.
+
+The rest of the refresh doesn't overwrite the changes you make in this hook, and Medusa refreshes the payment collection with the resulting cart total. Medusa also calculates tax amounts from the cart's tax lines when it computes the cart's totals, so they reflect the line item prices and adjustments you set in the hook.
+
+Learn more about consuming workflow hooks in the [Workflow Hooks](undefined/docs/learn/fundamentals/workflows/workflow-hooks) chapter.
 
 
 # Enforce Sales Channel Availability in Carts
@@ -40581,6 +41032,8 @@ In this section of the documentation, you will find resources to learn more abou
 
 The Loyalty Module is part of the Loyalty Plugin. It's compatible with Medusa v2.14.0+.
 
+The Loyalty Plugin is open source under the MIT license, and you install it from npm as `@medusajs/loyalty-plugin`. You can use it in Medusa applications deployed on Cloud and in local development, without a separate license.
+
 Refer to the [Merchant Guide](undefined/user-guide/loyalty) to learn how to manage gift cards using the dashboard.
 
 Medusa has loyalty related features available through the Loyalty Module. A [module](undefined/docs/learn/fundamentals/modules) is a standalone package that provides features for a single domain. Each of Medusa's commerce features are placed in Commerce Modules, such as this Loyalty Module.
@@ -40630,7 +41083,26 @@ After installing the plugin, run the migrations to create the necessary tables i
 npx medusa db:migrate
 ```
 
-### 3. Use Loyalty Features in Your Application
+### 3. Import the Plugin's Workflows and Types
+
+The Loyalty Plugin exposes the following import paths that you can use in your customizations:
+
+- `@medusajs/loyalty-plugin/workflows`: The plugin's workflows, such as `createGiftCardsWorkflow` and `addGiftCardToCartWorkflow`. Refer to the [Loyalty Workflows](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/loyalty/workflows) guide for the full list.
+- `@medusajs/loyalty-plugin/types`: The plugin's types, such as `ILoyaltyModuleService` for the Loyalty Module's service, `IStoreCreditModuleService` for the Store Credit Module's service, and the `PluginModule` enum that holds the modules' registration names.
+
+For example:
+
+```ts
+import { 
+  createGiftCardsWorkflow,
+} from "@medusajs/loyalty-plugin/workflows"
+import { 
+  ILoyaltyModuleService,
+  PluginModule,
+} from "@medusajs/loyalty-plugin/types"
+```
+
+### 4. Use Loyalty Features in Your Application
 
 In your Medusa application, you build flows around Commerce Modules. A flow is built as a [Workflow](undefined/docs/learn/fundamentals/workflows), which is a special function composed of a series of steps that guarantees data consistency and reliable roll-back mechanism.
 
@@ -44407,6 +44879,10 @@ Medusa doesn't support split payments, so `createPaymentSessionsWorkflow` delete
 
 This prevents the workflow from detaching an active payment from its payment collection. To change the payment provider in this case, cancel or fully refund the existing payment first.
 
+If the payment collection belongs to a cart, `createPaymentSessionsWorkflow` acquires a lock on the cart's ID while it reads the payment collection's amount and creates the payment session. Cart workflows that change the cart's total hold the same lock, so this prevents the workflow from creating a payment session with a stale amount. The workflow doesn't acquire a lock for payment collections of orders.
+
+If you execute `createPaymentSessionsWorkflow` as a nested workflow, the parent workflow must handle this lock. Learn more in the [Locks in Nested Workflows](undefined/docs/learn/fundamentals/workflows/locks#locks-in-nested-workflows) documentation.
+
 For example:
 
 ### Using Workflow
@@ -44636,6 +45112,17 @@ When you pass an `idempotency_key`, the Payment Module handles a retry with the 
 - If the amount is different from the amount of the previous refund with that key, the Payment Module throws an error.
 
 You can also pass the `idempotency_key` in the request body of the [Refund Payment API route](undefined/api/admin/payments/refund-payment).
+
+#### Refunds of Order Payments
+
+This behavior is available since Medusa v2.24.0.
+
+When the payment belongs to an order, the `refundPaymentWorkflow` creates the order's refund credit line before it refunds the payment at the payment provider, since the workflow can't undo a provider refund:
+
+- If the workflow can't create the credit line, it throws an error before it sends the refund to the payment provider. For example, this happens when the order is canceled or has an active order change, such as an unconfirmed order edit, return, claim, or exchange.
+- If the payment provider fails to refund the payment, the workflow rolls back the credit line.
+
+The workflow also holds a lock on the order while it runs. So, concurrent refunds or order changes on the same order wait until the workflow finishes.
 
 Since Medusa v2.22.0, a refund has a `status` property whose value is `pending` while the payment provider processes the refund, `succeeded` once the provider confirms it, or `failed` if the provider doesn't confirm it. Medusa soft-deletes failed refunds, so they don't count toward the payment's refunded amount.
 
@@ -45156,6 +45643,18 @@ When you set up the webhook in Stripe, choose the following events to listen to:
 
 ***
 
+## Payment Sessions of Succeeded Payments
+
+This behavior is available since Medusa [v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+The Stripe Module Provider doesn't delete a payment session whose PaymentIntent already succeeded in Stripe, unless the PaymentIntent's charge was refunded. This keeps the link between the cart and the payment, for example, when the `payment_intent.succeeded` webhook completes the cart before the customer returns to the storefront.
+
+In that case, the provider throws a `MedusaError` with the `MedusaError.Codes.PAYMENT_SESSION_ALREADY_PAID` code. So, if the storefront initializes a new payment session for a cart whose previous session was paid, the request fails with a `400` response whose `code` is `payment_session_already_paid`. Retrieve the cart's order instead of creating a new payment session. Learn more in the [Payment Step troubleshooting](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/storefront-development/checkout/payment#payment-session-already-paid-error) guide.
+
+If your custom payment provider has the same constraint, throw a `MedusaError` with the `MedusaError.Codes.PAYMENT_SESSION_ALREADY_PAID` code in its `deletePayment` method. Medusa then fails the request with that error instead of logging it and replacing the session.
+
+***
+
 ## Useful Guides
 
 - [Storefront guide: Add Stripe payment method during checkout](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/storefront-development/checkout/payment/stripe).
@@ -45269,6 +45768,8 @@ When a payment is refunded, a refund, represented by the [Refund data model](und
 
 A payment can be refunded multiple times, and each time a refund record is created.
 
+Since Medusa v2.22.0, a refund has a `status` property that holds its status at the payment provider. A refund is `pending` until the provider answers, then `succeeded` or `failed`. Learn more in the [Payment Flow](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/payment/payment-flow#refund-payments) guide.
+
 ![A diagram showcasing how a payment's multiple refunds are stored](https://res.cloudinary.com/dza7lstvk/image/upload/v1711565555/Medusa%20Resources/payment-refund_lgfvyy.jpg)
 
 ***
@@ -45319,21 +45820,97 @@ For example, when integrating basic Stripe payments with the [Stripe Module Prov
 
 You can use this webhook listener when configuring webhook events in your third-party payment provider.
 
-### getWebhookActionAndData Method
+### What the Webhook Listener Route Does
 
-The webhook listener API route executes the [getWebhookActionAndData method](undefined/references/payment/getWebhookActionAndData) of the Payment Module's main service. This method delegates handling of incoming webhook events to the relevant payment provider.
+The webhook listener route doesn't process the webhook event itself. When it receives a request, it:
 
-Payment providers have a similar [getWebhookActionAndData method](undefined/references/payment/provider) to process the webhook event. So, if you're implementing a custom payment provider, make sure to implement it to handle webhook events.
+1. Checks that the payment provider exists and is enabled. If not, it responds with a `400` status code.
+2. Emits the `payment.webhook_received` event with the following data:
+   - `provider`: The provider segment from the route, such as `stripe_stripe`.
+   - `payload`: An object with the request's parsed body in `data`, the raw body in `rawData`, and the request headers in `headers`.
+3. Responds with a `200` status code to the payment provider.
+
+The route emits the event with a delay to avoid race conditions, for example, between the webhook and the storefront completing the cart. You can configure the delay and the number of times to retry processing the event with the Payment Module's [webhook\_delay and webhook\_retries options](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/payment/module-options). By default, the delay is `5000` milliseconds and the event is retried `3` times. Retries require an Event Module that supports them, such as the [Redis Event Module](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/event/redis).
+
+### Payment Webhook Subscriber
+
+Medusa has a built-in subscriber that handles the `payment.webhook_received` event. The subscriber:
+
+1. Calls the [getWebhookActionAndData method](undefined/references/payment/getWebhookActionAndData) of the Payment Module's main service. This method delegates handling of the webhook event to the relevant payment provider's `getWebhookActionAndData` method, which returns the action to perform and its data.
+2. Ignores the event if the returned data doesn't have a `session_id`, or if the action isn't `authorized` or `captured`.
+3. Otherwise, executes the [processPaymentWorkflow](undefined/references/medusa-workflows/processPaymentWorkflow) with the returned action and data.
+
+You can also create your own [subscriber](undefined/docs/learn/fundamentals/events-and-subscribers) that listens to the `payment.webhook_received` event to perform custom actions. It receives the same event data that the built-in subscriber receives.
 
 ![A diagram showcasing the steps of how the getWebhookActionAndData method words](https://res.cloudinary.com/dza7lstvk/image/upload/v1711567415/Medusa%20Resources/payment-webhook_seaocg.jpg)
 
-If the `getWebhookActionAndData` method returns an `authorized` or `captured` action, the Medusa application will perform one of the following actions:
+### Handle Failed Webhook Processing
+
+The `payment.webhook_failed` event is available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+If processing the webhook event fails, the built-in subscriber emits the `payment.webhook_failed` event, then throws the error so that the Event Module can retry the event based on the `webhook_retries` option. Medusa emits the event once per failed attempt, so a retried webhook may emit it more than once.
+
+The event's data has the following properties:
+
+- `provider`: The provider segment from the webhook route, such as `stripe_stripe`.
+- `payload`: The same `payload` object of the `payment.webhook_received` event, with the parsed body in `data`, the raw body in `rawData`, and the request headers in `headers`.
+- `error`: An object with details about the error, including its `name`, `message`, `type` for Medusa errors, and `code` if available.
+
+You can create a [subscriber](undefined/docs/learn/fundamentals/events-and-subscribers) that listens to this event to monitor webhook failures, such as alerting your team or logging the failure in a monitoring service. For example:
+
+```ts title="src/subscribers/payment-webhook-failed.ts"
+import type {
+  SubscriberArgs,
+  SubscriberConfig,
+} from "@medusajs/framework"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+
+type WebhookFailedData = {
+  provider: string
+  error: {
+    name?: string
+    message?: string
+    type?: string
+    code?: string
+  }
+}
+
+export default async function paymentWebhookFailedHandler({
+  event: { data },
+  container,
+}: SubscriberArgs<WebhookFailedData>) {
+  const logger = container.resolve(
+    ContainerRegistrationKeys.LOGGER
+  )
+
+  logger.warn(
+    `Webhook from ${data.provider} failed: ${data.error.message}`
+  )
+}
+
+export const config: SubscriberConfig = {
+  event: "payment.webhook_failed",
+}
+```
+
+### How Medusa Processes Authorized and Captured Actions
+
+The `processPaymentWorkflow` performs the following actions based on the returned action:
+
+- If the action is `authorized`, Medusa authorizes the associated payment session when it isn't linked to a cart, or when the cart already has an order but no payment, such as an order placed with a pending authorization. Otherwise, the cart completion authorizes the payment session.
+- If the action is `captured`, Medusa captures the payment. If the payment session wasn't authorized yet, such as when the provider captures payments automatically, Medusa authorizes the payment session first, then captures the payment.
+- In either case, if the cart associated with the payment session doesn't have an order yet, Medusa completes the cart.
 
 View the full flow of the webhook event processing in the [processPaymentWorkflow](undefined/references/medusa-workflows/processPaymentWorkflow) reference.
 
-- If the method returns an `authorized` action, Medusa will set the associated payment session to `authorized`.
-- If the method returns a `captured` action, Medusa will set the associated payment session to `captured`.
-- In either cases, if the cart associated with the payment session is not completed yet, Medusa will complete the cart.
+### Duplicate Webhook Deliveries
+
+Payment providers may send the same webhook event more than once. The `processPaymentWorkflow` handles duplicate deliveries without performing the same action twice:
+
+- The workflow acquires a lock on the cart, so concurrent deliveries for the same cart don't process it at the same time.
+- Authorizing a payment session that's already authorized returns the existing payment.
+- Capturing a payment that's already fully captured doesn't capture it again.
+- The workflow only completes the cart if it doesn't have an order yet.
 
 
 # Pricing Concepts
@@ -47456,6 +48033,90 @@ To set sale prices, create a [price list](undefined/home/runner/work/medusa/medu
 
 ***
 
+## Manage Variant Images
+
+Since Medusa v2.11.2, you can associate a product's images with specific variants, such as showing the images of a red shirt only for the red variants. A variant's images are always images of its product, so first [add the images to the product](#update-a-product), then associate them with the variants by their IDs.
+
+### Associate Images with a Variant
+
+To add images to a variant or remove them from it, use the `sdk.admin.product.batchVariantImages` method. It sends a `POST` request to `/admin/products/:id/variants/:variant_id/images/batch`:
+
+```ts
+const { added, removed } =
+  await sdk.admin.product.batchVariantImages(
+    "prod_123",
+    "variant_123",
+    {
+      add: ["img_123", "img_456"],
+      remove: ["img_789"],
+    }
+  )
+```
+
+The `add` and `remove` arrays accept product image IDs.
+
+### Associate an Image with Multiple Variants
+
+To add an image to multiple variants or remove it from them, use the `sdk.admin.product.batchImageVariants` method. It sends a `POST` request to `/admin/products/:id/images/:image_id/variants/batch`:
+
+```ts
+const { added, removed } =
+  await sdk.admin.product.batchImageVariants(
+    "prod_123",
+    "img_123",
+    {
+      add: ["variant_123", "variant_456"],
+      remove: ["variant_789"],
+    }
+  )
+```
+
+The `add` and `remove` arrays accept variant IDs.
+
+In workflows, use the [batchVariantImagesWorkflow](undefined/references/medusa-workflows/batchVariantImagesWorkflow) and [batchImageVariantsWorkflow](undefined/references/medusa-workflows/batchImageVariantsWorkflow), which accept the same `add` and `remove` arrays along with a `variant_id` or `image_id`.
+
+### Set a Variant's Thumbnail
+
+A variant has a `thumbnail` field that stores an image URL. To set it, pass `thumbnail` when you update the variant with the `sdk.admin.product.updateVariant` or `sdk.admin.product.batchVariants` methods:
+
+```ts
+await sdk.admin.product.updateVariant(
+  "prod_123",
+  "variant_123",
+  {
+    thumbnail: "https://example.com/red-front.png",
+  }
+)
+```
+
+When you remove an image from a variant, Medusa sets the variant's `thumbnail` to `null` if it's the URL of the removed image.
+
+### How Variant Images Are Returned
+
+When you retrieve a variant's `images`, Medusa returns:
+
+- The product's general images, which are images that aren't associated with any variant.
+- The images associated with that variant.
+
+An image associated with one variant isn't returned for the product's other variants. The product's `images` field still returns all of the product's images, including variant-specific ones.
+
+The Admin API's product routes return the variants' images and thumbnails by default.
+
+In the storefront, the Store API's product routes return each variant's `thumbnail`, but not its images. To retrieve the variant images, pass `*variants.images` in the `fields` query parameter of the [List Products](undefined/api/store/products/list-products) or [Get Product](undefined/api/store/products/get-a-product) API routes:
+
+```ts
+const { product } = await sdk.store.product.retrieve(
+  "prod_123",
+  {
+    fields: "*variants.images",
+  }
+)
+```
+
+Merchants can also manage variant images from the dashboard, as explained in the [Merchant Guide](undefined/user-guide/products/variants#manage-product-variant-media).
+
+***
+
 ## Assign Products to Collections and Categories in Bulk
 
 To add or remove multiple products in a collection, use the `sdk.admin.productCollection.updateProducts` method. It sends a request to the [Manage Products of a Collection API route](undefined/api/admin/collections/manage-products):
@@ -49089,6 +49750,7 @@ The [ApplicationMethod data model](undefined/references/promotion/models/Applica
 |`value`|How much is discounted? Its meaning depends on the `type`: a fixed amount when `type` is `fixed`, or a percentage between `0` and `100` when `type` is `percentage`.|A number, such as `10`.|
 |`currency_code`|Which currency does the promotion apply to? Only carts whose currency matches receive the discount. Required for `fixed` promotions, as explained in the [Discount Value and Currency section](#discount-value-and-currency).|A currency code, such as `usd`.|
 |`target_selection_strategy`|Which eligible items does a `buyget` promotion discount? Learn more in the [Target Selection Strategy section](#target-selection-strategy).|`most_expensive_first` (default), `cheapest_first`|
+|`line_item_min_quantity`|What's the minimum quantity a single line item must have for a `standard` promotion to apply to it? Learn more in the [Minimum Line Item Quantity section](#minimum-line-item-quantity).|An integer greater than or equal to `1`, or `null`.|
 
 ***
 
@@ -49340,6 +50002,61 @@ The Promotion Module will try to apply the promotion to the item with the lowest
 
 The promotion is applied to all `3` quantities of the item with the lowest price. Since the `max_quantity` is `5`, the promotion is applied to `2` quantities of the other item, reaching the `max_quantity` limit.
 
+***
+
+## Minimum Line Item Quantity
+
+The `line_item_min_quantity` property is available from [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+You can set the `line_item_min_quantity` property of `ApplicationMethod` to apply the promotion only to line items whose quantity reaches a minimum. For example, set it to `3` to create a "10% off when you buy 3 or more of the same item" promotion.
+
+The Promotion Module checks each line item's own quantity. It doesn't add up the quantities of different line items. So, two line items with a quantity of `2` each don't meet a `line_item_min_quantity` of `3`.
+
+```json title="Example Cart"
+{
+  "cart": {
+    "items": [
+      {
+        "id": "item_1",
+        "quantity": 3 // The promotion is applied to this item
+      },
+      {
+        "id": "item_2",
+        "quantity": 2 // The promotion is NOT applied to this item
+      },
+      {
+        "id": "item_3",
+        "quantity": 2 // The promotion is NOT applied to this item
+      }
+    ]
+  }
+}
+```
+
+The Promotion Module excludes line items below the minimum quantity before it applies the `allocation`. For example, when the `allocation` is `across`, the discount is split only between the line items that meet the minimum quantity.
+
+The `line_item_min_quantity` property has the following restrictions:
+
+- It must be an integer greater than or equal to `1`. Set it to `null` to remove the restriction.
+- It's only allowed when the `target_type` is `items`. If you update an application method's `target_type` to another value, the Promotion Module resets `line_item_min_quantity` to `null`.
+- It's not allowed for `buyget` promotions. Use the `buy_rules_min_quantity` property instead.
+
+For example, to create a promotion that discounts `10%` from line items with a quantity of at least `3`:
+
+```ts
+const promotion = await promotionModuleService.createPromotions({
+  code: "BULK10",
+  type: "standard",
+  application_method: {
+    type: "percentage",
+    target_type: "items",
+    allocation: "each",
+    value: 10,
+    line_item_min_quantity: 3,
+  },
+})
+```
+
 
 # Campaign
 
@@ -49509,11 +50226,13 @@ The following table lists the supported attributes for each rule scope:
 
 |Rule Scope|Set On|Attributes|
 |---|---|---|
-|Cart|The promotion's `rules` property.|`customer.groups.id`, `region.id`, `shipping_address.country_code`, `sales_channel_id`, `currency_code`|
+|Cart|The promotion's `rules` property.|`customer.id`, `customer.groups.id`, `region.id`, `shipping_address.country_code`, `sales_channel_id`, `currency_code`|
 |Cart items|The application method's `target_rules` and `buy_rules` properties, when `target_type` is `items`.|`items.product.id`, `items.product.categories.id`, `items.product.collection_id`, `items.product.type_id`, `items.product.tags.id`|
 |Shipping methods|The application method's `target_rules` and `buy_rules` properties, when `target_type` is `shipping_methods`.|`shipping_methods.shipping_option.shipping_option_type_id`|
 
 To retrieve the supported attributes programmatically, use the [listRuleAttributes](undefined/references/js_sdk/admin/Promotion/methods/js_sdk.admin.Promotion.listRuleAttributes) JS SDK method or the [List Rule Attribute Options](undefined/api/admin/promotions/list-potential-rule-attributes) Admin API route.
+
+When you use [RBAC](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/enterprise/rbac), an admin user needs the `customer:read` policy, along with `promotion:read`, to use the `customer.id` attribute. Without it, the List Rule Attribute Options route doesn't return the attribute, the List Rule Value Options route returns a `403` error for it, and the values of existing `customer.id` rules show customer IDs instead of customer emails.
 
 ### Restrict a Promotion by Order Value
 
@@ -50985,6 +51704,17 @@ curl http://localhost:9000/store/products \
 
 The Medusa application infers the associated sales channels and ensures that only data relevant to the sales channel are used.
 
+### Products Expanded Through Other Entities
+
+This scoping also applies to Store API routes that return products as a relation of another entity. These routes are:
+
+- [List Collections](undefined/api/store/collections/list-collections) and [Get a Collection](undefined/api/store/collections/get-a-collection).
+- [List Product Categories](undefined/api/store/product-categories/list-product-categories) and [Get a Product Category](undefined/api/store/product-categories/get-a-product-category).
+- [List Product Tags](undefined/api/store/product-tags/list-product-tags) and [Get a Product Tag](undefined/api/store/product-tags/get-a-product-tag).
+- [List Product Types](undefined/api/store/product-types/list-product-types) and [Get a Product Type](undefined/api/store/product-types/get-a-product-type).
+
+When you expand the `products` relation in these routes, for example, with `?fields=*products`, the response only includes published products that are available in at least one of the publishable API key's sales channels. If the publishable API key has no sales channels, the expanded `products` array is empty.
+
 ***
 
 ## How to Create a Publishable API Key?
@@ -51024,6 +51754,8 @@ export async function GET(
 In this example, you retrieve the scope's sales channel IDs using `req.publishable_key_context.sales_channel_ids`, whose value is an array of IDs.
 
 You can then use these IDs based on your business logic. For example, you can retrieve the sales channels' details using [Query](undefined/docs/learn/fundamentals/query).
+
+Medusa doesn't scope products to the publishable API key's sales channels in custom API routes. If your custom Store API route returns products as a relation of another entity, such as a collection, filter the products yourself. For example, use Query to retrieve the product IDs that match the `sales_channels.id` filter with the key's sales channel IDs, then remove the other products from the response.
 
 Notice that the request object's type is `MedusaStoreRequest` instead of `MedusaRequest` to ensure the availability of the `publishable_key_context` property.
 
@@ -52650,6 +53382,8 @@ In this section of the documentation, you will find resources to learn more abou
 
 The Store Credit Module is part of the Loyalty Plugin. It's compatible with Medusa v2.14.0+.
 
+The Loyalty Plugin is open source under the MIT license, and you install it from npm as `@medusajs/loyalty-plugin`. You can use it in Medusa applications deployed on Cloud and in local development, without a separate license.
+
 Refer to the [Merchant Guide](undefined/user-guide/loyalty/store-credits) to learn how to manage store credit using the dashboard.
 
 Medusa has store-credit related features available through the Store Credit Module. A [module](undefined/docs/learn/fundamentals/modules) is a standalone package that provides features for a single domain. Each of Medusa's commerce features are placed in Commerce Modules, such as this Store Credit Module.
@@ -52698,7 +53432,26 @@ After installing the plugin, run the migrations to create the necessary tables i
 npx medusa db:migrate
 ```
 
-### 3. Use Store Credit Features in Your Application
+### 3. Import the Plugin's Workflows and Types
+
+The Loyalty Plugin exposes the following import paths that you can use in your customizations:
+
+- `@medusajs/loyalty-plugin/workflows`: The plugin's workflows, such as `creditAccountsWorkflow` and `addStoreCreditsToCartWorkflow`. Refer to the [Store Credit Workflows](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/store-credit/workflows) guide for the full list.
+- `@medusajs/loyalty-plugin/types`: The plugin's types, such as `IStoreCreditModuleService` for the Store Credit Module's service and the `PluginModule` enum that holds the modules' registration names.
+
+For example:
+
+```ts
+import { 
+  creditAccountsWorkflow,
+} from "@medusajs/loyalty-plugin/workflows"
+import { 
+  IStoreCreditModuleService,
+  PluginModule,
+} from "@medusajs/loyalty-plugin/types"
+```
+
+### 4. Use Store Credit Features in Your Application
 
 In your Medusa application, you build flows around Commerce Modules. A flow is built as a [Workflow](undefined/docs/learn/fundamentals/workflows), which is a special function composed of a series of steps that guarantees data consistency and reliable roll-back mechanism.
 
@@ -57847,15 +58600,22 @@ CACHE_REDIS_URL=redis://localhost:6379
 
 ## Cache Tags and TTL
 
-The Redis Caching Module Provider stores a tag index in Redis for every [cache tag](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/caching/concepts#cache-tags). The tag index is a set of the keys of all cache entries that use the tag. The provider uses it to find and remove the entries when the tag is invalidated.
+The Redis Caching Module Provider invalidates [cache tags](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/caching/concepts#cache-tags) with version tokens. It stores a version key in Redis for every tag, and the key holds a random token:
 
-All entries that share a tag also share that tag's index. Every time you cache an entry, the provider makes sure each of the entry's tag indexes lives at least as long as the entry's TTL plus 60 seconds. The provider only extends a tag index's expiration and never shortens it. If you cache an entry without a TTL, its tag indexes don't expire.
+- When you cache an entry, the provider records the current token of each of the entry's tags with the entry.
+- When you invalidate a tag, the provider replaces the tag's token. It doesn't delete the entries that use the tag.
+- When you retrieve an entry, the provider compares the entry's recorded tokens with the current ones. If any token changed, the provider treats the entry as a cache miss and removes it. Otherwise, it returns the cached data.
 
-So, a tag index outlives all the entries that use it, even if you cache them with different TTLs. For example:
+So, the number of Redis commands the provider runs for each cache operation stays the same regardless of how many tags an entry has. This matters for entries with hundreds of tags, such as cached product lists, and for managed Redis services that limit the number of commands per second.
 
-1. You cache entry A with the `Product:list:*` tag and a TTL of one hour.
-2. You then cache entry B with the same tag and a TTL of one minute.
-3. The `Product:list:*` tag index keeps its expiration of one hour and one minute, so invalidating the `Product:list:*` tag still clears entry A.
+Entries that share a tag don't depend on each other's TTL. For example, if you cache entry A with the `Product:list:*` tag and a TTL of one hour, then cache entry B with the same tag and a TTL of one minute, invalidating the `Product:list:*` tag still invalidates entry A.
+
+Keep in mind that:
+
+- A tag's version key expires after at least seven days, or after the TTL of the entry that created it plus 60 seconds, whichever is longer. A version key created for an entry without a TTL doesn't expire. Once a tag's version key expires, all entries that use the tag become cache misses and the provider caches them again on the next request.
+- Retrieving cached data by tags, rather than by key, scans all keys under the provider's `prefix`, so its cost grows with the size of the cache.
+
+Before Medusa v2.24.0, the provider stored an index of the cache entries that use each tag. After you upgrade, the provider treats entries cached by an older version as cache misses and caches them again. The old index keys expire on their own.
 
 Before Medusa v2.23.0, the provider reset the expiration of each tag index to the TTL of the most recently cached entry plus 60 seconds. In the example above, the `Product:list:*` tag index would expire after two minutes, and invalidating the tag would no longer clear entry A, so the cache could serve stale data until entry A expired.
 
@@ -58381,6 +59141,33 @@ EVENTS_REDIS_URL=<YOUR_REDIS_URL>
 |`workerOptions`|An object of options to pass to the BullMQ Worker constructor. Refer to [BullMQ's API reference](https://api.docs.bullmq.io/interfaces/v3.WorkerOptions.html) for allowed properties.|No|-|
 |`jobOptions`|An object of options to pass to jobs added to the BullMQ queue. Refer to [BullMQ's API reference](https://api.docs.bullmq.io/modules/v3.html#BulkJobOptions) for allowed properties.|No|-|
 
+### Retry Failed Subscribers
+
+By default, the Redis Event Module processes each event once. If a subscriber throws an error, the module logs the error and a warning that retrying isn't configured, and it doesn't retry the subscriber.
+
+To retry failed subscribers, set the `attempts` property in the `jobOptions` option to the maximum number of attempts:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@medusajs/medusa/event-bus-redis",
+      options: { 
+        redisUrl: process.env.EVENTS_REDIS_URL,
+        jobOptions: {
+          attempts: 3,
+        },
+      },
+    },
+  ],
+})
+```
+
+When one or more subscribers of an event fail, the module retries the event until it reaches the number of attempts. Only the subscribers that failed run again in a retry. Subscribers that succeeded in a previous attempt don't run again.
+
+Learn more about how Medusa handles subscriber errors in the [Events and Subscribers](undefined/docs/learn/fundamentals/events-and-subscribers#error-handling-in-subscribers) chapter.
+
 ## Test the Module
 
 ### Test Locally
@@ -58457,6 +59244,18 @@ module.exports = {
 |---|---|---|
 |`upload_dir`|The directory to upload files to. Medusa exposes the content of the `static` directory publicly. If you change the directory, it must be served and publicly accessible.|`static`|
 |`backend_url`|The URL that serves the files.|`http://localhost:9000/static`|
+
+***
+
+## Security Headers of Served Files
+
+Since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0), Medusa serves files under the `/static` path with the following `Content-Security-Policy` header:
+
+```text
+default-src 'none'; style-src 'unsafe-inline'; sandbox
+```
+
+This header sandboxes the served files. So, if a user uploads an HTML or SVG file, the browser doesn't run its scripts or load external resources when you open the file's URL. Images and other files that you link to or embed in pages, such as product images in a storefront, aren't affected.
 
 
 # File Module
@@ -59334,6 +60133,49 @@ Then, you use the `createNotifications` method of the Notification Module to sen
 Medusa stores the `data` property of every notification, and the [List Notifications](undefined/api/admin/notifications/list-notifications) and [Get Notification](undefined/api/admin/notifications/get-a-notification) API routes return it. Any admin user with the `notification:read` [RBAC policy](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/enterprise/rbac/concepts#policy) can view it, so don't pass data that those users shouldn't see.
 
 Find a full example of sending a notification in the [Send Notification guide](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/notification/send-notification).
+
+***
+
+## Prevent Duplicate Notifications with Idempotency Keys
+
+When you send a notification with `createNotifications`, you can pass an `idempotency_key` property to make sure the same notification isn't sent more than once. For example, use a key that combines the notification's purpose and the related record's ID:
+
+```ts
+await notificationModuleService.createNotifications({
+  to: "customer@gmail.com",
+  channel: "email",
+  template: "order-placed",
+  data,
+  idempotency_key: `order-placed-${order.id}`,
+})
+```
+
+The `idempotency_key` is unique across notifications. The Notification Module checks it before sending a notification, based on the stored notification's `status`:
+
+|Stored notification with the same key|What `createNotifications` does|
+|---|---|
+|None|Creates the notification and sends it.|
+|`status` is `pending` or `success`|Skips the notification. It doesn't create or send it, and it doesn't throw an error.|
+|`status` is `failure`|Sends the notification again and updates the existing notification instead of creating a new one.|
+
+Keep in mind that:
+
+- The module only compares the `idempotency_key`. It skips a notification with an existing key even if its other properties, such as `to`, `template`, or `data`, are different.
+- `createNotifications` only returns notifications that it created in the current call. If it skips a notification or re-sends a failed one, the notification isn't in the returned array. When you pass a single object, the method returns `undefined` in these cases.
+- A notification is saved with the `pending` status before it's sent. If the provider sends it successfully, its status changes to `success`. If no enabled provider handles the notification's channel or the provider fails to send it, its status changes to `failure` and `createNotifications` throws an error.
+- The module doesn't retry failed notifications automatically. To retry a failed notification, call `createNotifications` again with the same `idempotency_key`.
+
+To check whether a notification with an idempotency key exists, and what its status is, retrieve it with [Query](undefined/docs/learn/fundamentals/query):
+
+```ts
+const { data: notifications } = await query.graph({
+  entity: "notification",
+  fields: ["id", "status", "idempotency_key"],
+  filters: {
+    idempotency_key: `order-placed-${order.id}`,
+  },
+})
+```
 
 ***
 
@@ -60461,7 +61303,7 @@ export const productIndex = defineSearchIndex({
 })
 ```
 
-In this example, a query can filter on `created_at` and order results by it with `pagination.order`. Adding `facetable()` would also let a query summarize the matched documents by date brackets.
+In this example, a query can filter on `created_at` and order results by it with `pagination.order`. A filter value on a date field can be a `Date` object or an ISO string, such as `{ created_at: { $gte: "2024-01-01T00:00:00Z" } }`. Adding `facetable()` would also let a query summarize the matched documents by date brackets.
 
 ***
 
@@ -63704,6 +64546,46 @@ An index drifts from the database for one of the following reasons:
 |`consume` throws|The Event Bus Module logs the failure. The change never lands in the index.|
 |A filtered rebuild left documents behind|A rebuild that passes `filters` writes over the documents its seed produces and keeps the rest, since it never clears the index. Documents outside the filtered slice keep whatever they held. Refer to [Reindex Strategies](#reindex-strategies).|
 
+### Check an Index's Status
+
+The `listIndexes` method of the Search Module's service returns every registered index with its status and its fields. Use it to decide whether an index needs a reindex.
+
+For example:
+
+```ts title="src/workflows/steps/list-search-indexes.ts"
+import { Modules } from "@medusajs/framework/utils"
+import {
+  createStep,
+  StepResponse,
+} from "@medusajs/framework/workflows-sdk"
+
+export const listSearchIndexesStep = createStep(
+  "list-search-indexes",
+  async (_, { container }) => {
+    const searchModuleService = container.resolve(
+      Modules.SEARCH
+    )
+
+    const indexes = await searchModuleService.listIndexes()
+
+    return new StepResponse(indexes)
+  }
+)
+```
+
+`listIndexes` returns an array of objects, each having the following properties:
+
+- name: (\`string\`) The index's unique name, as used in \`query.search(\{ entity })\`.
+- entity: (\`string\`) The \`query.graph\` entry point that Query uses to retrieve fields that aren't in the index.
+- provider: (\`string\`) The identifier of the provider that stores the index.
+- status: (\`"pending"\` \\| \`"building"\` \\| \`"ready"\` \\| \`"error"\`) The index's status. \`pending\` means the index isn't filled yet, \`building\` means a seed or reindex is running, \`ready\` means the index serves documents, and \`error\` means the last seed or reindex failed.
+- fields: (\`object\[]\`) The leaf fields stored in the index. Each object has the field's dotted \`name\`, such as \`variants.sku\`, its \`type\`, and the \`searchable\`, \`filterable\`, \`sortable\`, and \`facetable\` flags.
+- last\_synced\_at: (\`Date\` \\| \`null\`) When the index's active version last finished a seed or reindex. It's \`null\` if the active version never finished one. Document writes from events don't change it.
+
+Since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0), each index also has a `last_synced_at` property. Use it to check when a seed or reindex last refreshed the index's documents. Since the Search Module consumes events without updating `last_synced_at`, an old value doesn't mean the index is stale. It only means no full or filtered rebuild finished since then.
+
+The `GET /admin/search-indexes` API route returns the same details in its `search_indexes` array, and the Medusa Admin dashboard shows them in the [Search settings](undefined/user-guide/settings/search).
+
 ### Recover with a Reindex
 
 A reindex is the repair path for a diverged index, since it rebuilds documents from the definition's `seed` function rather than from an event. Refer to [Seeding on Demand](#seeding-on-demand) for how to call it.
@@ -64482,6 +65364,8 @@ Each item is a path or a glob pattern relative to the root of your project. When
 
 The `build` command throws an error if a pattern is an absolute path or contains `..`. It logs a warning if a pattern matches no files, and it doesn't copy matched files that are outside your project and its `node_modules` directory. Builds without the `--bundle` option ignore `bundle.include`.
 
+The bundle never embeds files that your application reads from your project while it loads, such as certificates, secrets, or `.env` files that `medusa-config.ts` reads. It only embeds such files when they belong to an installed package or a bundled plugin. So, make sure these files exist where your application runs.
+
 When the bundled application fails to read a missing file inside the build output or a bundled package's directory, the error message suggests adding the file to `bundle.include` and building again.
 
 ### Build with the Same Module Configuration
@@ -64503,6 +65387,7 @@ The bundle loads a file when the application starts, instead of on first use, in
 - The file is a `middlewares` file, or it calls `defineFileConfig`.
 - An API route handler is wrapped in a function call, such as `export const GET = wrap(handler)`, or the route's `AUTHENTICATE` or `CORS` export is computed at runtime.
 - A subscriber's `config` isn't written out as plain data in the file, or the build can't tell the name of the subscriber's handler function.
+- An exported value, such as `AUTHENTICATE` or a subscriber's `config`, references a variable that the file reassigns or changes after declaring it. For example, the file assigns the variable inside a condition or a function, changes a property of the `config` object, or calls `Object.assign` or an array method like `push` on it.
 - The build can't read a workflow's ID or the workflow that a hook is registered on, for example, when you build the workflow ID at runtime. Files that import such a workflow file, directly or through other relative imports, also load at startup.
 - The file sets its exports in a way that the build can't follow, such as with `Object.assign(exports, ...)`, `module.exports =`, or inside a condition, or it uses ES module syntax or has a syntax error.
 
@@ -64736,6 +65621,107 @@ npx medusa develop
 |`-p <port>`, `--port <port>`|Set the port of the Medusa server.|`9000`|
 |`--lint` / `--no-lint` (v2.16.0+)|Run the Medusa linter before starting the dev server. Pass `--no-lint` to skip linting. Enabled by default only when `@medusajs/eslint-plugin` is installed in the project. When lint errors are found, the dev server does not start. Linting is also skipped automatically when no `eslint.config.js` is found in the project root.|`true` when `@medusajs/eslint-plugin` is installed, `false` otherwise|
 |`--fix` (v2.16.0+)|Auto-fix lint issues where possible before starting the dev server.|`false`|
+
+***
+
+## Backend Hot Module Replacement (Experimental)
+
+By default, the `develop` command restarts the Medusa application whenever a file changes. With the experimental backend Hot Module Replacement (HMR), the command instead reloads the changed resources in the running server, keeping database connections and container state across reloads.
+
+Backend HMR is experimental and disabled by default. It may change in future releases.
+
+To enable backend HMR, enable the `backend_hmr` feature flag. For example, set the following environment variable:
+
+```bash
+MEDUSA_FF_BACKEND_HMR=true
+```
+
+Alternatively, set the feature flag in `medusa-config.ts`:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  featureFlags: {
+    backend_hmr: true,
+  },
+  // ...
+})
+```
+
+Learn more about feature flags in the [Feature Flags](undefined/docs/learn/debugging-and-testing/feature-flags) chapter.
+
+### Reloaded Resources
+
+When backend HMR is enabled, the `develop` command reloads the following resources without restarting the server:
+
+- API routes and middlewares
+- Subscribers
+- Workflows and steps
+- Scheduled jobs
+- Custom modules
+
+If you change `medusa-config.ts` or the `.env` file, or if the reload can't finish, such as when it times out or the server exits during the reload, the command restarts the server. The terminal logs the reason of the restart. For example:
+
+```bash
+[HMR] Restarting server: dev server exited during reload
+```
+
+When several files change at once, the command logs a single line that lists up to three of the changed files and the number of the remaining ones.
+
+### Errors in Changed Files
+
+Keeping the server running on syntax and import errors is available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+If a changed file has an error, such as a syntax error or an import of a missing file, the command keeps the server running instead of restarting it. The terminal logs the error and a message similar to the following:
+
+```bash
+[HMR] Reload failed in 15.32ms — fix the error and save to retry
+```
+
+While the error isn't fixed:
+
+- The command still reloads the other files that changed with the broken file.
+- Sending a request to an API route whose file failed to reload returns the reload error, instead of running the route's previous code.
+- If the broken file is a helper that a resource imports, such as a workflow, the command marks that resource as broken too.
+
+Once you fix the error and save the file, the command reloads the broken files without restarting the server.
+
+### Check HMR Status
+
+The `GET /__hmr` route is available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+When backend HMR is enabled, the Medusa application exposes a `GET /__hmr` route that returns the status of the latest reload. Development tools and AI agents can use it to check whether a reload finished, and whether it failed, without parsing the terminal logs.
+
+For example, with the application running on the default port:
+
+```bash
+curl http://localhost:9000/__hmr
+```
+
+The route returns a JSON object similar to the following:
+
+```json
+{
+  "status": "ready",
+  "generation": 3,
+  "lastReloadMs": 12.47,
+  "lastReloadAt": "2026-12-08T10:15:30.000Z",
+  "lastError": null,
+  "warnings": [
+    "src/lib/unused.ts is not imported by any loaded module — skipped"
+  ]
+}
+```
+
+The object has the following properties:
+
+- `status`: The HMR status. It's `ready` when no reload is in progress, `reloading` while the server reloads changed files, and `error` if the latest reload failed.
+- `generation`: The number of reloads that finished since the server started. Compare it before and after a file change to know when the reload of that change finished.
+- `lastReloadMs`: The duration of the latest reload in milliseconds, or `null` if no reload happened yet.
+- `lastReloadAt`: The date and time the latest reload finished as an ISO string, or `null` if no reload happened yet.
+- `lastError`: An object holding the `message` of the latest reload's error, or `null` if the latest reload succeeded. The next successful reload clears it.
+- `warnings`: Up to five warnings from the latest reload. For example, the reload logs a warning for a changed file that no loaded resource imports, since the server skips reloading it.
+
+When a changed file has a syntax or import error, the server keeps running, so the status is `error` and `lastError` holds the error until you fix the file. A reload that restarts the server, such as after changing `medusa-config.ts`, resets the status to `ready` and the `generation` to `0`.
 
 
 # exec Command - Medusa CLI Reference
@@ -65184,6 +66170,8 @@ Each item is a path or a glob pattern relative to the root of your project. When
 
 The `build` command throws an error if a pattern is an absolute path or contains `..`. It logs a warning if a pattern matches no files, and it doesn't copy matched files that are outside your project and its `node_modules` directory. Builds without the `--bundle` option ignore `bundle.include`.
 
+The bundle never embeds files that your application reads from your project while it loads, such as certificates, secrets, or `.env` files that `medusa-config.ts` reads. It only embeds such files when they belong to an installed package or a bundled plugin. So, make sure these files exist where your application runs.
+
 When the bundled application fails to read a missing file inside the build output or a bundled package's directory, the error message suggests adding the file to `bundle.include` and building again.
 
 ### Build with the Same Module Configuration
@@ -65205,6 +66193,7 @@ The bundle loads a file when the application starts, instead of on first use, in
 - The file is a `middlewares` file, or it calls `defineFileConfig`.
 - An API route handler is wrapped in a function call, such as `export const GET = wrap(handler)`, or the route's `AUTHENTICATE` or `CORS` export is computed at runtime.
 - A subscriber's `config` isn't written out as plain data in the file, or the build can't tell the name of the subscriber's handler function.
+- An exported value, such as `AUTHENTICATE` or a subscriber's `config`, references a variable that the file reassigns or changes after declaring it. For example, the file assigns the variable inside a condition or a function, changes a property of the `config` object, or calls `Object.assign` or an array method like `push` on it.
 - The build can't read a workflow's ID or the workflow that a hook is registered on, for example, when you build the workflow ID at runtime. Files that import such a workflow file, directly or through other relative imports, also load at startup.
 - The file sets its exports in a way that the build can't follow, such as with `Object.assign(exports, ...)`, `module.exports =`, or inside a condition, or it uses ES module syntax or has a syntax error.
 
@@ -65438,6 +66427,107 @@ npx medusa develop
 |`-p <port>`, `--port <port>`|Set the port of the Medusa server.|`9000`|
 |`--lint` / `--no-lint` (v2.16.0+)|Run the Medusa linter before starting the dev server. Pass `--no-lint` to skip linting. Enabled by default only when `@medusajs/eslint-plugin` is installed in the project. When lint errors are found, the dev server does not start. Linting is also skipped automatically when no `eslint.config.js` is found in the project root.|`true` when `@medusajs/eslint-plugin` is installed, `false` otherwise|
 |`--fix` (v2.16.0+)|Auto-fix lint issues where possible before starting the dev server.|`false`|
+
+***
+
+## Backend Hot Module Replacement (Experimental)
+
+By default, the `develop` command restarts the Medusa application whenever a file changes. With the experimental backend Hot Module Replacement (HMR), the command instead reloads the changed resources in the running server, keeping database connections and container state across reloads.
+
+Backend HMR is experimental and disabled by default. It may change in future releases.
+
+To enable backend HMR, enable the `backend_hmr` feature flag. For example, set the following environment variable:
+
+```bash
+MEDUSA_FF_BACKEND_HMR=true
+```
+
+Alternatively, set the feature flag in `medusa-config.ts`:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  featureFlags: {
+    backend_hmr: true,
+  },
+  // ...
+})
+```
+
+Learn more about feature flags in the [Feature Flags](undefined/docs/learn/debugging-and-testing/feature-flags) chapter.
+
+### Reloaded Resources
+
+When backend HMR is enabled, the `develop` command reloads the following resources without restarting the server:
+
+- API routes and middlewares
+- Subscribers
+- Workflows and steps
+- Scheduled jobs
+- Custom modules
+
+If you change `medusa-config.ts` or the `.env` file, or if the reload can't finish, such as when it times out or the server exits during the reload, the command restarts the server. The terminal logs the reason of the restart. For example:
+
+```bash
+[HMR] Restarting server: dev server exited during reload
+```
+
+When several files change at once, the command logs a single line that lists up to three of the changed files and the number of the remaining ones.
+
+### Errors in Changed Files
+
+Keeping the server running on syntax and import errors is available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+If a changed file has an error, such as a syntax error or an import of a missing file, the command keeps the server running instead of restarting it. The terminal logs the error and a message similar to the following:
+
+```bash
+[HMR] Reload failed in 15.32ms — fix the error and save to retry
+```
+
+While the error isn't fixed:
+
+- The command still reloads the other files that changed with the broken file.
+- Sending a request to an API route whose file failed to reload returns the reload error, instead of running the route's previous code.
+- If the broken file is a helper that a resource imports, such as a workflow, the command marks that resource as broken too.
+
+Once you fix the error and save the file, the command reloads the broken files without restarting the server.
+
+### Check HMR Status
+
+The `GET /__hmr` route is available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
+
+When backend HMR is enabled, the Medusa application exposes a `GET /__hmr` route that returns the status of the latest reload. Development tools and AI agents can use it to check whether a reload finished, and whether it failed, without parsing the terminal logs.
+
+For example, with the application running on the default port:
+
+```bash
+curl http://localhost:9000/__hmr
+```
+
+The route returns a JSON object similar to the following:
+
+```json
+{
+  "status": "ready",
+  "generation": 3,
+  "lastReloadMs": 12.47,
+  "lastReloadAt": "2026-12-08T10:15:30.000Z",
+  "lastError": null,
+  "warnings": [
+    "src/lib/unused.ts is not imported by any loaded module — skipped"
+  ]
+}
+```
+
+The object has the following properties:
+
+- `status`: The HMR status. It's `ready` when no reload is in progress, `reloading` while the server reloads changed files, and `error` if the latest reload failed.
+- `generation`: The number of reloads that finished since the server started. Compare it before and after a file change to know when the reload of that change finished.
+- `lastReloadMs`: The duration of the latest reload in milliseconds, or `null` if no reload happened yet.
+- `lastReloadAt`: The date and time the latest reload finished as an ISO string, or `null` if no reload happened yet.
+- `lastError`: An object holding the `message` of the latest reload's error, or `null` if the latest reload succeeded. The next successful reload clears it.
+- `warnings`: Up to five warnings from the latest reload. For example, the reload logs a warning for a changed file that no loaded resource imports, since the server skips reloading it.
+
+When a changed file has a syntax or import error, the server keeps running, so the status is `error` and `lastError` holds the error until you fix the file. A reload that restarts the server, such as after changing `medusa-config.ts`, resets the status to `ready` and the `generation` to `0`.
 
 
 # exec Command - Medusa CLI Reference
@@ -85605,6 +86695,7 @@ export const addTierPromotionToCartWorkflow = createWorkflow(
           cart_id: input.cart_id,
           promo_codes: promoCodes,
           action: PromotionActions.ADD,
+          force_refresh_payment_collection: true,
         },
       })
     })
@@ -85625,7 +86716,7 @@ In the workflow, you:
 - Retrieve the cart details using `useQueryGraphStep`.
 - Acquire a lock on the cart using `acquireLockStep`.
 - Validate that the customer exists and has a tier promotion using `validateTierPromotionStep`.
-- Update the cart's promotions if the customer has a tier promotion that hasn't been applied yet, using `updateCartPromotionsWorkflow`.
+- Update the cart's promotions if the customer has a tier promotion that hasn't been applied yet, using `updateCartPromotionsWorkflow`. You set `force_refresh_payment_collection` to `true` so that the workflow updates the cart's payment collection amount with the discounted total.
 - Release the lock on the cart using `releaseLockStep`.
 
 ### b. Cart Updated Subscriber
@@ -91490,6 +92581,7 @@ const { metadata, ...updatePromoData } = transform({
     cart_id: data.carts[0].id,
     promo_codes: promos,
     action: PromotionActions.ADD,
+    force_refresh_payment_collection: true,
     metadata: {
       loyalty_promo_id: data.loyaltyPromo[0].id,
     },
@@ -91525,7 +92617,7 @@ In the rest of the workflow, you:
 
 - Create the loyalty promotion using the data you prepared earlier using the `createPromotionsStep`.
 - Use the `transform` function to prepare the data to update the cart's promotions. You add the new loyalty promotion code to the cart's promotions codes, and set the `loyalty_promo_id` in the cart's metadata.
-- Update the cart's promotions with the new loyalty promotion using the `updateCartPromotionsWorkflow` workflow.
+- Update the cart's promotions with the new loyalty promotion using the `updateCartPromotionsWorkflow` workflow. You set `force_refresh_payment_collection` to `true` so that the workflow updates the cart's payment collection amount with the discounted total.
 - Update the cart's metadata with the loyalty promotion ID using the `updateCartsStep`.
 - Retrieve the cart's details again using `useQueryGraphStep` to get the updated cart with the new loyalty promotion.
 - Release the lock on the cart using the `releaseLockStep`.
@@ -91732,6 +92824,7 @@ export const removeLoyaltyFromCartWorkflow = createWorkflow(
         cart_id: input.cart_id,
         promo_codes: [loyaltyPromo.code!],
         action: PromotionActions.REMOVE,
+        force_refresh_payment_collection: true,
       },
     })
 
@@ -91783,7 +92876,7 @@ In the workflow, you:
 - Use `useQueryGraphStep` to retrieve the cart's details. You pass the cart's ID as a filter to retrieve the cart.
 - Check whether the cart has a loyalty promotion using the `getCartLoyaltyPromoStep`. You pass the `throwErrorOn` parameter with the value `not-found` to throw an error if a loyalty promotion isn't found in the cart.
 - Acquire a lock on the cart using the `acquireLockStep` to prevent concurrent modifications.
-- Update the cart's promotions using the `updateCartPromotionsWorkflow`, removing the loyalty promotion.
+- Update the cart's promotions using the `updateCartPromotionsWorkflow`, removing the loyalty promotion. You set `force_refresh_payment_collection` to `true` so that the workflow updates the cart's payment collection amount with the new total.
 - Use the `transform` function to prepare the new metadata of the cart. You remove the `loyalty_promo_id` from the metadata.
 - Update the cart's metadata with the new metadata using the `updateCartsStep`.
 - Deactivate the loyalty promotion using the `updatePromotionsStep`.
@@ -123358,6 +124451,14 @@ export const Products: CollectionConfig = {
           return "Variants cannot be changed in number"
         }
         
+        // option_values is a relationship field, so each value is
+        // either an option value's ID or a populated document
+        const getOptionValueId = (optionValue: any) => {
+          return typeof optionValue === "object" && optionValue !== null
+            ? optionValue.id
+            : optionValue
+        }
+
         const changedOptionValues = value.some((variant: any) => {
           if (!Array.isArray(variant.option_values)) {
             return true // Invalid structure
@@ -123367,11 +124468,13 @@ export const Products: CollectionConfig = {
             (v: any) => v.medusa_id === variant.medusa_id
           ) as Record<string, any> | undefined
 
-          return variant.option_values.length !== previousVariant?.option_values.length || 
+          const previousIds = (previousVariant?.option_values || [])
+            .map(getOptionValueId)
+
+          return variant.option_values.length !== previousIds.length || 
             variant.option_values.some((optionValue: any) => {
-              return !optionValue.medusa_id || !previousVariant?.option_values.some(
-                (prevOptionValue: any) => prevOptionValue.medusa_id === optionValue.medusa_id
-              )
+              const id = getOptionValueId(optionValue)
+              return !id || !previousIds.includes(id)
             })
         })
 
@@ -123389,7 +124492,7 @@ Otherwise, the function validates that:
 - The number of variants is the same as the previous value.
 - Each variant has a `medusa_id` that matches an existing variant in the previous value.
 - The number of option values for each variant is the same as the previous value.
-- Each option value has a `medusa_id` that matches an existing option value in the previous value.
+- Each option value references the same option value as the previous value. Since `option_values` is a relationship field, you compare the IDs of the referenced option values. A value is either the option value's Payload ID or a populated option value document, so the `getOptionValueId` function handles both cases.
 
 If any of these validations fail, an error message is returned, preventing the update.
 
@@ -124673,6 +125776,7 @@ export const createPayloadProductsWorkflow = createWorkflow(
             createdAt: product.created_at as string,
             updatedAt: product.updated_at as string,
             title: product.title,
+            handle: product.handle,
             subtitle: product.subtitle,
             description: product.description || "",
             options: productOptionIds,
@@ -149023,6 +150127,28 @@ When you need to filter by a relationship property whose value doesn't match a s
 2. The relationship's property is not equal to the specific value.
 
 So, in the example above, you retrieve posts either not having an author or having an author whose name is not "John".
+
+***
+
+## Filter by JSON Property
+
+Consider that the `Post` data model has a `metadata` [JSON property](undefined/docs/learn/fundamentals/data-models/json-properties).
+
+To filter posts by a key in the `metadata` property, pass an object whose keys are the JSON keys to match.
+
+For example:
+
+```ts
+const posts = await postModuleService.listPosts({
+  metadata: {
+    category: "news",
+  },
+})
+```
+
+In the example above, you retrieve posts whose `metadata` has a `category` key with the value `news`.
+
+You can also pass the same filter to `query.graph`, which passes it to the module's `listX` method. Learn more in the [Query](undefined/docs/learn/fundamentals/query#filter-by-json-property) chapter.
 
 ***
 

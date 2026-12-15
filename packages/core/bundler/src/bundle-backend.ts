@@ -6,6 +6,7 @@ import { writeCodeCache } from "./code-cache"
 import {
   BUNDLE_FILE_NAME,
   CODE_CACHE_FILE_NAME,
+  ENTRY_FILE_NAME,
   PACKAGES_FILE_NAME,
   MAIN_FILE_NAME,
 } from "./constants"
@@ -21,6 +22,7 @@ import {
   findNodeModulesRoot,
   findPackageRoot,
   isEmbeddable,
+  isProjectOrAppDir,
   packageDistOf,
   packageNameOf,
   readPackageName,
@@ -45,7 +47,11 @@ import {
   traceFiles,
   vendorPackages,
 } from "./trace"
-import { createTransforms, SIDE_EFFECT } from "./transforms"
+import {
+  createTransforms,
+  SIDE_EFFECT,
+  warnEmptyImportMeta,
+} from "./transforms"
 import type { BundleBackendOptions } from "./types"
 
 /**
@@ -206,11 +212,14 @@ export async function bundleBackend({
     }
   }
   // Bundled first-party packages and plugins (their folders are scanned for
-  // resources), outside the app itself
+  // resources), outside the app and project root itself
+  const isProjectOrApp = (dir: string) =>
+    isProjectOrAppDir(dir, { outDir, directory })
   const packageRoots = new Set(
     [...dirs, ...pluginDirs]
-      .filter((dir) => dir !== outDir && !dir.startsWith(outDir + path.sep))
+      .filter((dir) => !isProjectOrApp(dir))
       .map((dir) => findPackageRoot(path.join(dir, "x")) ?? dir)
+      .filter((root) => !isProjectOrApp(root))
   )
   packageRoots.forEach(snapshotTree)
 
@@ -225,7 +234,7 @@ export async function bundleBackend({
   const bundledPackageJsons = new Set<string>()
   for (const file of registry.values()) {
     const root = findPackageRoot(file)
-    if (root && !root.startsWith(outDir)) {
+    if (root && !isProjectOrApp(root)) {
       bundledPackageJsons.add(path.join(root, "package.json"))
     }
   }
@@ -282,7 +291,7 @@ export async function bundleBackend({
       SIDE_EFFECT.test(readFileSync(file, "utf8"))
   )
 
-  const entryFile = path.join(outDir, "__medusa-entry.js")
+  const entryFile = path.join(outDir, ENTRY_FILE_NAME)
   const transform = createTransforms({
     outDir,
     entryFile,
@@ -334,6 +343,8 @@ export async function bundleBackend({
   }
   const bundledFiles = new Set<string>()
   const collectInputs = (result: any) => {
+    // esbuild returns its warnings whatever the log level
+    warnEmptyImportMeta(result.warnings, logger)
     for (const input of Object.keys(result.metafile.inputs)) {
       bundledFiles.add(path.resolve(input))
     }

@@ -14,6 +14,7 @@ import {
 import { fork } from "child_process"
 import { createRequire } from "module"
 import path from "path"
+import { ENTRY_FILE_NAME } from "./constants"
 import { findPackageRoot, nearestPackageDir, readPackageName } from "./packages"
 import { BUILD_TOOLING, createLeftOut, type LeftOutInput } from "./selection"
 
@@ -68,6 +69,7 @@ export async function traceFiles({
   const withinRoots = (file: string) =>
     rootList.some((root) => file === root || file.startsWith(root + path.sep))
   // Asked about the same path for each file that reaches it
+  const entryFile = path.join(outDir, ENTRY_FILE_NAME)
   const ignored = new Map<string, boolean>()
   const { fileList, reasons } = await nodeFileTrace(entries, {
     base: "/",
@@ -77,7 +79,11 @@ export async function traceFiles({
       let result = ignored.get(relative)
       if (result === undefined) {
         const file = path.join("/", relative)
-        result = !withinRoots(file) || isBuildToolingPath(file) || leftOut(file)
+        result =
+          file === entryFile ||
+          !withinRoots(file) ||
+          isBuildToolingPath(file) ||
+          leftOut(file)
         ignored.set(relative, result)
       }
       return result

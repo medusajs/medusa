@@ -76,10 +76,10 @@ If the key is missing or doesn't cover the `auth-oidc` feature, the Medusa appli
 To use the OIDC Auth Module Provider in your Medusa application, add it to the array of providers passed to the [Auth Module](../../commerce-modules/auth/page.mdx) in `medusa-config.ts`:
 
 export const highlights = [
-  ["20", "resolve", "The path of the OIDC Auth Module Provider."],
-  ["21", "id", "The provider's ID, used in the authentication routes."],
-  ["23", "issuer", "The identity provider's issuer URL."],
-  ["26", "callback_url", "Where the identity provider redirects to after login."],
+  ["21", "resolve", "The path of the OIDC Auth Module Provider."],
+  ["22", "id", "The provider's ID, used in the authentication routes."],
+  ["24", "issuer", "The identity provider's issuer URL."],
+  ["27", "callback_url", "Where the identity provider redirects to after login."],
 ]
 
 ```ts title="medusa-config.ts" highlights={highlights}
@@ -96,8 +96,9 @@ module.exports = defineConfig({
     {
       resolve: "@medusajs/medusa/auth",
       dependencies: [
-        Modules.CACHE,
         ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
       ],
       options: {
         providers: [

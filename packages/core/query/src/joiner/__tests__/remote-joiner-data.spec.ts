@@ -1112,4 +1112,114 @@ describe("RemoteJoiner", () => {
       },
     ])
   })
+
+  describe("with read-only links to several entities of the same service", () => {
+    const rows = {
+      Cart: [{ id: "cart_1" }, { id: "cart_2" }],
+      StateRow: [{ id: "state_1", cart_id: "cart_1" }],
+      ItemRow: [
+        { id: "item_1", cart_id: "cart_1" },
+        { id: "item_2", cart_id: "cart_1" },
+        { id: "item_3", cart_id: "cart_2" },
+      ],
+    }
+
+    const fetcher = jest.fn(
+      async (
+        expand: RemoteExpandProperty,
+        pkField: string,
+        ids?: (unknown | unknown[])[]
+      ) => {
+        const entityRows = rows[expand.serviceConfig.entity ?? "Cart"]
+        return {
+          data: ids
+            ? entityRows.filter((row) => ids.includes(row[pkField]))
+            : entityRows,
+        }
+      }
+    )
+
+    const readOnlyLinkJoiner = new RemoteJoiner(
+      [
+        {
+          serviceName: "cart",
+          primaryKeys: ["id"],
+          alias: [{ name: ["cart", "carts"], entity: "Cart" }],
+        },
+        {
+          serviceName: "moduleX",
+          primaryKeys: ["id"],
+          alias: [
+            { name: ["state_row", "state_rows"], entity: "StateRow" },
+            { name: ["item_row", "item_rows"], entity: "ItemRow" },
+          ],
+        },
+        {
+          serviceName: "readOnlyLinks",
+          isLink: true,
+          isReadOnlyLink: true,
+          extends: [
+            {
+              serviceName: "cart",
+              entity: "Cart",
+              relationship: {
+                serviceName: "moduleX",
+                entity: "StateRow",
+                primaryKey: "cart_id",
+                foreignKey: "id",
+                alias: "state_row",
+                isList: false,
+              },
+            },
+            {
+              serviceName: "cart",
+              entity: "Cart",
+              relationship: {
+                serviceName: "moduleX",
+                entity: "ItemRow",
+                primaryKey: "cart_id",
+                foreignKey: "id",
+                alias: "item_rows",
+                isList: true,
+              },
+            },
+          ],
+        },
+      ],
+      { fetch: fetcher }
+    )
+
+    it.each([
+      ["state_row first", ["state_row", "item_rows"]],
+      ["item_rows first", ["item_rows", "state_row"]],
+    ])(
+      "should fetch each linked entity separately (%s)",
+      async (_, properties) => {
+        const data = await readOnlyLinkJoiner.query({
+          service: "cart",
+          fields: ["id"],
+          expands: properties.map((property) => ({
+            property,
+            fields: ["id", "cart_id"],
+          })),
+        })
+
+        expect(data).toEqual([
+          {
+            id: "cart_1",
+            state_row: { id: "state_1", cart_id: "cart_1" },
+            item_rows: [
+              { id: "item_1", cart_id: "cart_1" },
+              { id: "item_2", cart_id: "cart_1" },
+            ],
+          },
+          {
+            id: "cart_2",
+            state_row: undefined,
+            item_rows: [{ id: "item_3", cart_id: "cart_2" }],
+          },
+        ])
+      }
+    )
+  })
 })
