@@ -1900,7 +1900,7 @@ export type ProductOptionProductValueUpdate = {
    * their values ranked through a product. The values of global options are
    * ranked by updating the option itself.
    *
-   * @since 2.23.3
+   * @since 2.24.2
    */
   ranks?: Record<string, number>
 }
