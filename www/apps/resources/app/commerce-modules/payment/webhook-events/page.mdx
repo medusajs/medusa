@@ -88,6 +88,7 @@ import type {
   SubscriberArgs,
   SubscriberConfig,
 } from "@medusajs/framework"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 
 type WebhookFailedData = {
   provider: string
@@ -103,7 +104,9 @@ export default async function paymentWebhookFailedHandler({
   event: { data },
   container,
 }: SubscriberArgs<WebhookFailedData>) {
-  const logger = container.resolve("logger")
+  const logger = container.resolve(
+    ContainerRegistrationKeys.LOGGER
+  )
 
   logger.warn(
     `Webhook from ${data.provider} failed: ${data.error.message}`
