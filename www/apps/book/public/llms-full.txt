@@ -31964,7 +31964,7 @@ The workspace has the following two directories:
   - `api-reference`: includes the codebase and content for the [API reference](undefined/api/store).
   - `ui`: includes the codebase and content for the [Medusa UI documentation](undefined/ui).
   - `user-guide`: includes the codebase and content for the [Merchant Guide documentation](undefined/user-guide).
-  - `cloud`: includes the codebase and content for the [Medusa Cloud documentation](undefined/cloud).
+  - `cloud`: includes the codebase and content for the [Cloud documentation](undefined/cloud).
 - `packages`: this directory holds the shared packages and components necessary for the development of the projects in the `apps` directory.
   - `docs-ui` includes the shared React components between the different apps.
   - `remark-rehype-plugins` includes Remark and Rehype plugins used by the documentation projects.
@@ -45863,6 +45863,7 @@ import type {
   SubscriberArgs,
   SubscriberConfig,
 } from "@medusajs/framework"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 
 type WebhookFailedData = {
   provider: string
@@ -45878,7 +45879,9 @@ export default async function paymentWebhookFailedHandler({
   event: { data },
   container,
 }: SubscriberArgs<WebhookFailedData>) {
-  const logger = container.resolve("logger")
+  const logger = container.resolve(
+    ContainerRegistrationKeys.LOGGER
+  )
 
   logger.warn(
     `Webhook from ${data.provider} failed: ${data.error.message}`
