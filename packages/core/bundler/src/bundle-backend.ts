@@ -46,7 +46,11 @@ import {
   traceFiles,
   vendorPackages,
 } from "./trace"
-import { createTransforms, SIDE_EFFECT } from "./transforms"
+import {
+  createTransforms,
+  SIDE_EFFECT,
+  warnEmptyImportMeta,
+} from "./transforms"
 import type { BundleBackendOptions } from "./types"
 
 /**
@@ -338,6 +342,8 @@ export async function bundleBackend({
   }
   const bundledFiles = new Set<string>()
   const collectInputs = (result: any) => {
+    // esbuild returns its warnings whatever the log level
+    warnEmptyImportMeta(result.warnings, logger)
     for (const input of Object.keys(result.metafile.inputs)) {
       bundledFiles.add(path.resolve(input))
     }
