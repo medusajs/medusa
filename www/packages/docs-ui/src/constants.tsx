@@ -14,10 +14,127 @@ export const navDropdownItems: NavigationItem[] = [
     sidebar_id: "get-started",
   },
   {
-    type: "link",
+    type: "dropdown",
     link: "/resources/commerce-modules",
     title: "Commerce",
     sidebar_id: "commerce-modules",
+    children: [
+      {
+        type: "link",
+        title: "API Key Module",
+        link: "/resources/commerce-modules/api-key",
+      },
+      {
+        type: "link",
+        title: "Auth Module",
+        link: "/resources/commerce-modules/auth",
+      },
+      {
+        type: "link",
+        title: "Cart Module",
+        link: "/resources/commerce-modules/cart",
+      },
+      {
+        type: "link",
+        title: "Currency Module",
+        link: "/resources/commerce-modules/currency",
+      },
+      {
+        type: "link",
+        title: "Customer Module",
+        link: "/resources/commerce-modules/customer",
+      },
+      {
+        type: "link",
+        title: "Fulfillment Module",
+        link: "/resources/commerce-modules/fulfillment",
+      },
+      {
+        type: "link",
+        title: "Inventory Module",
+        link: "/resources/commerce-modules/inventory",
+      },
+      {
+        type: "link",
+        title: "Loyalty Module",
+        link: "/resources/commerce-modules/loyalty",
+      },
+      {
+        type: "link",
+        title: "Order Module",
+        link: "/resources/commerce-modules/order",
+      },
+      {
+        type: "link",
+        title: "Payment Module",
+        link: "/resources/commerce-modules/payment",
+      },
+      {
+        type: "link",
+        title: "Pricing Module",
+        link: "/resources/commerce-modules/pricing",
+      },
+      {
+        type: "link",
+        title: "Product Module",
+        link: "/resources/commerce-modules/product",
+      },
+      {
+        type: "link",
+        title: "Promotion Module",
+        link: "/resources/commerce-modules/promotion",
+      },
+      {
+        type: "link",
+        title: "RBAC Module",
+        link: "/resources/enterprise/rbac",
+      },
+      {
+        type: "link",
+        title: "Region Module",
+        link: "/resources/commerce-modules/region",
+      },
+      {
+        type: "link",
+        title: "Sales Channel Module",
+        link: "/resources/commerce-modules/sales-channel",
+      },
+      {
+        type: "link",
+        title: "Settings Module",
+        link: "/resources/commerce-modules/settings",
+      },
+      {
+        type: "link",
+        title: "Stock Location Module",
+        link: "/resources/commerce-modules/stock-location",
+      },
+      {
+        type: "link",
+        title: "Store Module",
+        link: "/resources/commerce-modules/store",
+      },
+      {
+        type: "link",
+        title: "Store Credit Module",
+        link: "/resources/commerce-modules/store-credit",
+      },
+      {
+        type: "link",
+        title: "Tax Module",
+        link: "/resources/commerce-modules/tax",
+      },
+      {
+        type: "link",
+        title: "Translation Module",
+        link: "/resources/commerce-modules/translation",
+      },
+      {
+        type: "link",
+        title: "User Module",
+        link: "/resources/commerce-modules/user",
+      },
+    ],
   },
   {
     type: "dropdown",
@@ -28,6 +145,12 @@ export const navDropdownItems: NavigationItem[] = [
         title: "Customize Medusa",
         link: "/learn",
         sidebar_id: "framework",
+      },
+      {
+        type: "link",
+        title: "Infrastructure Modules",
+        link: "/resources/infrastructure-modules",
+        sidebar_id: "infrastructure-modules",
       },
       {
         type: "link",

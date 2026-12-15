@@ -57,7 +57,10 @@ jobs:
           NEXT_PUBLIC_USER_GUIDE_URL: "http://example.com"
 
   vale-book:
-    if: ${{ startsWith(github.head_ref, 'docs/') }}
+    # reviewdog errors when a PR changes more than 300 files.
+    if: >-
+      ${{ startsWith(github.head_ref, 'docs/') &&
+      github.event.pull_request.changed_files < 300 }}
     runs-on: ubuntu-latest
     steps:
       - name: Cancel Previous Runs
@@ -70,39 +73,12 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install Dependencies
-        run: yarn
-
-      - name: Build Dependencies
-        run: yarn build
-
-      - name: Install www/utils Dependencies
-        run: ./ci-install.sh
-        working-directory: www/utils
-
-      - name: Build utils
-        run: yarn build
-        working-directory: www/utils
-
-      # reviewdog throws an error when the number
-      # of file changes in a PR is > 300, so
-      # we retrieve the number of changed files
-      # and only run the linter if the number is
-      # less than 300. This is to avoid a PR hanging in
-      # an error state
-      - name: Get PR files number
-        working-directory: www/utils/packages/scripts
-        run: "yarn check:pr-files-count ${{ github.ref_name }}"
-        id: pr-files
-
       - name: Get Directories to Scan
-        if: ${{ steps.pr-files.outputs.files_lt_threshold == 'true' }}
         working-directory: www/vale
         run: ./get-files.sh book/app/learn resources
         id: directories
 
       - name: Vale Linter
-        if: ${{ steps.pr-files.outputs.files_lt_threshold == 'true' }}
         uses: errata-ai/vale-action@reviewdog
         with:
           files: ${{ steps.directories.outputs.LIST }}
@@ -110,12 +86,15 @@ jobs:
           vale_flags: "--minAlertLevel=error"
           reporter: github-pr-check
           token: ${{ github.token }}
-          filter_mode: nofilter
+          filter_mode: file
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ github.token }}
 
   vale-resources:
-    if: ${{ startsWith(github.head_ref, 'docs/') }}
+    # reviewdog errors when a PR changes more than 300 files.
+    if: >-
+      ${{ startsWith(github.head_ref, 'docs/') &&
+      github.event.pull_request.changed_files < 300 }}
     runs-on: ubuntu-latest
     steps:
       - name: Cancel Previous Runs
@@ -127,31 +106,6 @@ jobs:
         uses: actions/checkout@v3
         with:
           fetch-depth: 0
-
-      - name: Install Dependencies
-        run: yarn
-
-      - name: Build Dependencies
-        run: yarn build
-
-      - name: Install www/utils Dependencies
-        run: ./ci-install.sh
-        working-directory: www/utils
-
-      - name: Build utils
-        run: yarn build
-        working-directory: www/utils
-
-      # reviewdog throws an error when the number
-      # of file changes in a PR is > 300, so
-      # we retrieve the number of changed files
-      # and only run the linter if the number is
-      # less than 300. This is to avoid a PR hanging in
-      # an error state
-      - name: Get PR files number
-        working-directory: www/utils/packages/scripts
-        run: "yarn check:pr-files-count ${{ github.ref_name }}"
-        id: pr-files
 
       - name: Get Directories to Scan
         working-directory: www/vale
@@ -160,19 +114,21 @@ jobs:
 
       - name: Vale Linter
         uses: errata-ai/vale-action@reviewdog
-        if: ${{ steps.pr-files.outputs.files_lt_threshold == 'true' }}
         with:
           files: ${{ steps.directories.outputs.LIST }}
           fail_on_error: true
           vale_flags: "--minAlertLevel=error"
           reporter: github-pr-check
           token: ${{ github.token }}
-          filter_mode: nofilter
+          filter_mode: file
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ github.token }}
 
   vale-user-guide:
-    if: ${{ startsWith(github.head_ref, 'docs/') }}
+    # reviewdog errors when a PR changes more than 300 files.
+    if: >-
+      ${{ startsWith(github.head_ref, 'docs/') &&
+      github.event.pull_request.changed_files < 300 }}
     runs-on: ubuntu-latest
     steps:
       - name: Cancel Previous Runs
@@ -184,31 +140,6 @@ jobs:
         uses: actions/checkout@v3
         with:
           fetch-depth: 0
-
-      - name: Install Dependencies
-        run: yarn
-
-      - name: Build Dependencies
-        run: yarn build
-
-      - name: Install www/utils Dependencies
-        run: ./ci-install.sh
-        working-directory: www/utils
-
-      - name: Build utils
-        run: yarn build
-        working-directory: www/utils
-
-      # reviewdog throws an error when the number
-      # of file changes in a PR is > 300, so
-      # we retrieve the number of changed files
-      # and only run the linter if the number is
-      # less than 300. This is to avoid a PR hanging in
-      # an error state
-      - name: Get PR files number
-        working-directory: www/utils/packages/scripts
-        run: "yarn check:pr-files-count ${{ github.ref_name }}"
-        id: pr-files
 
       - name: Get Directories to Scan
         working-directory: www/vale
@@ -217,19 +148,21 @@ jobs:
 
       - name: Vale Linter
         uses: errata-ai/vale-action@reviewdog
-        if: ${{ steps.pr-files.outputs.files_lt_threshold == 'true' }}
         with:
           files: ${{ steps.directories.outputs.LIST }}
           fail_on_error: true
           vale_flags: "--minAlertLevel=error"
           reporter: github-pr-check
           token: ${{ github.token }}
-          filter_mode: nofilter
+          filter_mode: file
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ github.token }}
 
   vale-ui:
-    if: ${{ startsWith(github.head_ref, 'docs/') }}
+    # reviewdog errors when a PR changes more than 300 files.
+    if: >-
+      ${{ startsWith(github.head_ref, 'docs/') &&
+      github.event.pull_request.changed_files < 300 }}
     runs-on: ubuntu-latest
     steps:
       - name: Cancel Previous Runs
@@ -242,52 +175,28 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install Dependencies
-        run: yarn
-
-      - name: Build Dependencies
-        run: yarn build
-
-      - name: Install www/utils Dependencies
-        run: ./ci-install.sh
-        working-directory: www/utils
-
-      - name: Build utils
-        run: yarn build
-        working-directory: www/utils
-
-      # reviewdog throws an error when the number
-      # of file changes in a PR is > 300, so
-      # we retrieve the number of changed files
-      # and only run the linter if the number is
-      # less than 300. This is to avoid a PR hanging in
-      # an error state
-      - name: Get PR files number
-        working-directory: www/utils/packages/scripts
-        run: "yarn check:pr-files-count ${{ github.ref_name }}"
-        id: pr-files
-
       - name: Get Directories to Scan
-        if: ${{ steps.pr-files.outputs.files_lt_threshold == 'true' }}
         working-directory: www/vale
         run: ./get-files.sh ui/app
         id: directories
 
       - name: Vale Linter
         uses: errata-ai/vale-action@reviewdog
-        if: ${{ steps.pr-files.outputs.files_lt_threshold == 'true' }}
         with:
           files: ${{ steps.directories.outputs.LIST }}
           fail_on_error: true
           vale_flags: "--minAlertLevel=error"
           reporter: github-pr-check
           token: ${{ github.token }}
-          filter_mode: nofilter
+          filter_mode: file
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ github.token }}
 
   vale-api:
-    if: ${{ startsWith(github.head_ref, 'docs/') }}
+    # reviewdog errors when a PR changes more than 300 files.
+    if: >-
+      ${{ startsWith(github.head_ref, 'docs/') &&
+      github.event.pull_request.changed_files < 300 }}
     runs-on: ubuntu-latest
     steps:
       - name: Cancel Previous Runs
@@ -300,40 +209,13 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install Dependencies
-        run: yarn
-
-      - name: Build Dependencies
-        run: yarn build
-
-      - name: Install www/utils Dependencies
-        run: ./ci-install.sh
-        working-directory: www/utils
-
-      - name: Build utils
-        run: yarn build
-        working-directory: www/utils
-
-      # reviewdog throws an error when the number
-      # of file changes in a PR is > 300, so
-      # we retrieve the number of changed files
-      # and only run the linter if the number is
-      # less than 300. This is to avoid a PR hanging in
-      # an error state
-      - name: Get PR files number
-        working-directory: www/utils/packages/scripts
-        run: "yarn check:pr-files-count ${{ github.ref_name }}"
-        id: pr-files
-
       - name: Get Directories to Scan
-        if: ${{ steps.pr-files.outputs.files_lt_threshold == 'true' }}
         working-directory: www/vale
         run: ./get-files.sh api-reference/markdown
         id: directories
 
       - name: Vale Linter
         uses: errata-ai/vale-action@reviewdog
-        if: ${{ steps.pr-files.outputs.files_lt_threshold == 'true' }}
         with:
           files: ${{ steps.directories.outputs.LIST }}
           fail_on_error: true
@@ -345,7 +227,10 @@ jobs:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ github.token }}
 
   vale-cloud:
-    if: ${{ startsWith(github.head_ref, 'docs/') }}
+    # reviewdog errors when a PR changes more than 300 files.
+    if: >-
+      ${{ startsWith(github.head_ref, 'docs/') &&
+      github.event.pull_request.changed_files < 300 }}
     runs-on: ubuntu-latest
     steps:
       - name: Cancel Previous Runs
@@ -358,31 +243,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install Dependencies
-        run: yarn
-
-      - name: Build Dependencies
-        run: yarn build
-
-      - name: Install www/utils Dependencies
-        run: ./ci-install.sh
-        working-directory: www/utils
-
-      - name: Build utils
-        run: yarn build
-        working-directory: www/utils
-
-      # reviewdog throws an error when the number
-      # of file changes in a PR is > 300, so
-      # we retrieve the number of changed files
-      # and only run the linter if the number is
-      # less than 300. This is to avoid a PR hanging in
-      # an error state
-      - name: Get PR files number
-        working-directory: www/utils/packages/scripts
-        run: "yarn check:pr-files-count ${{ github.ref_name }}"
-        id: pr-files
-
       - name: Get Directories to Scan
         working-directory: www/vale
         run: ./get-files.sh cloud/app
@@ -390,14 +250,13 @@ jobs:
 
       - name: Vale Linter
         uses: errata-ai/vale-action@reviewdog
-        if: ${{ steps.pr-files.outputs.files_lt_threshold == 'true' }}
         with:
           files: ${{ steps.directories.outputs.LIST }}
           fail_on_error: true
           vale_flags: "--minAlertLevel=error"
           reporter: github-pr-check
           token: ${{ github.token }}
-          filter_mode: nofilter
+          filter_mode: file
         env:
           REVIEWDOG_GITHUB_API_TOKEN: ${{ github.token }}
 
