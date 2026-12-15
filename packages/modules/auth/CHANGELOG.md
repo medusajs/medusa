@@ -1,5 +1,13 @@
 # @medusajs/auth
 
+## 2.24.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.1
+  - @medusajs/oidc@2.24.1
+
 ## 2.24.0
 
 ### Minor Changes
