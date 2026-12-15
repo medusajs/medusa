@@ -824,6 +824,13 @@ export const generatedSidebars = [
                 "title": "HTTP",
                 "path": "/monitoring/http",
                 "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Images",
+                "path": "/monitoring/images",
+                "children": []
               }
             ]
           }
