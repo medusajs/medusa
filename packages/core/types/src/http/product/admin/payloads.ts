@@ -494,7 +494,8 @@ export interface AdminUpdateProduct {
     id: string
   }[]
   /**
-   * The IDs of the associated product options.
+   * The IDs of the associated product options. Their order is the order of the
+   * options on the product.
    *
    * @since 2.16.0
    */
