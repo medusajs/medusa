@@ -13,6 +13,7 @@ vi.mock("docs-ui", () => ({
 }))
 
 import SectionContainer from ".."
+import ActiveIntroSectionProvider from "@/providers/active-intro-section"
 
 beforeEach(() => {
   vi.clearAllMocks()
@@ -55,5 +56,37 @@ describe("rendering", () => {
     const ref = vi.fn()
     render(<SectionContainer ref={ref}>Test</SectionContainer>)
     expect(ref).toHaveBeenCalled()
+  })
+})
+
+describe("markdown parity", () => {
+  test("doesn't set data-markdown-ignore outside an intro section page", () => {
+    const { getByTestId } = render(
+      <SectionContainer slug="authentication">Test</SectionContainer>
+    )
+    expect(getByTestId("section-container")).not.toHaveAttribute(
+      "data-markdown-ignore"
+    )
+  })
+  test("doesn't set data-markdown-ignore on the active intro section", () => {
+    const { getByTestId } = render(
+      <ActiveIntroSectionProvider slug="authentication">
+        <SectionContainer slug="authentication">Test</SectionContainer>
+      </ActiveIntroSectionProvider>
+    )
+    expect(getByTestId("section-container")).not.toHaveAttribute(
+      "data-markdown-ignore"
+    )
+  })
+  test("sets data-markdown-ignore on other intro sections", () => {
+    const { getAllByTestId } = render(
+      <ActiveIntroSectionProvider slug="authentication">
+        <SectionContainer>Intro</SectionContainer>
+        <SectionContainer slug="pagination">Test</SectionContainer>
+      </ActiveIntroSectionProvider>
+    )
+    getAllByTestId("section-container").forEach((element) =>
+      expect(element).toHaveAttribute("data-markdown-ignore")
+    )
   })
 })

@@ -1,4 +1,9 @@
-import { addExtraToMd, docPageToMarkdown, getCleanMd } from "docs-utils"
+import {
+  addExtraToMd,
+  getAgentName,
+  docPageToMarkdown,
+  getCleanMd,
+} from "docs-utils"
 import { unstable_cache } from "next/cache"
 import { notFound } from "next/navigation"
 import { NextRequest, NextResponse } from "next/server"
@@ -83,14 +88,15 @@ export async function GET(req: NextRequest, { params }: Params) {
                 !!process.env.CLOUDFLARE_ENV,
             },
           ],
+        ] as unknown as Plugin[],
+        after: [
           // in "content" mode there is no vfile path, so pass the current
-          // page's file path explicitly to resolve relative `page.mdx` links
+          // page's file path explicitly to resolve relative `page.mdx` links.
+          // Runs after component parsers so their links (e.g. Prerequisites) resolve too.
           [
             localLinksRehypePlugin,
             { filePath: filePathFromMap, basePath: appDir },
           ],
-        ] as unknown as Plugin[],
-        after: [
           // links in the doc are app-relative (without the base path), so
           // prepend both the base URL and the base path to make them absolute
           [
@@ -118,6 +124,7 @@ export async function GET(req: NextRequest, { params }: Params) {
       properties: {
         $current_url: url,
         $raw_user_agent: req.headers.get("user-agent") || undefined,
+        agent: getAgentName(req.headers.get("user-agent")),
         $ip:
           req.headers.get("cf-connecting-ip") ||
           req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||

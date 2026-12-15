@@ -182,7 +182,8 @@ export const Breadcrumbs = () => {
   )
 }
 
-const ToggleSidebar = () => {
+export const ToggleSidebar = () => {
+  const { t } = useTranslation()
   const { toggle } = useSidebar()
 
   return (
@@ -192,6 +193,7 @@ const ToggleSidebar = () => {
         variant="transparent"
         onClick={() => toggle("desktop")}
         size="small"
+        aria-label={t("app.nav.toggleSidebar")}
       >
         <SidebarLeft className="text-ui-fg-muted rtl:rotate-180" />
       </IconButton>
@@ -200,6 +202,7 @@ const ToggleSidebar = () => {
         variant="transparent"
         onClick={() => toggle("mobile")}
         size="small"
+        aria-label={t("app.nav.toggleSidebar")}
       >
         <SidebarLeft className="text-ui-fg-muted rtl:rotate-180" />
       </IconButton>

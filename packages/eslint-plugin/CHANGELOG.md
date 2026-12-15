@@ -1,5 +1,19 @@
 # @medusajs/eslint-plugin
 
+## 2.24.0
+
+## 2.23.2
+
+### Patch Changes
+
+- [#18062](https://github.com/medusajs/medusa/pull/18062) [`2e38201`](https://github.com/medusajs/medusa/commit/2e382017f92712c830fb9f430a7b4162f80f7c2e) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(eslint-plugin): remove dead node-type comparisons that no longer type-check against @typescript-eslint/utils 8.74
+
+## 2.23.1
+
+### Patch Changes
+
+- [#17994](https://github.com/medusajs/medusa/pull/17994) [`91c2479`](https://github.com/medusajs/medusa/commit/91c247967401c61ecafd4273ca71513a59e7a1f1) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(eslint-plugin): allow assigning a hook created inside a when().then() callback in no-direct-variable-mutation-in-workflow
+
 ## 2.23.0
 
 ### Patch Changes

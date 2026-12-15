@@ -44,6 +44,7 @@ await sdk.auth.logout()
 - `register()` stores the token but does not start a session: the token has no actor yet. Create the actor (e.g. `sdk.store.customer.create`), then call `sdk.auth.login` again or `sdk.auth.refresh()`.
 - OAuth: `sdk.auth.callback(actor, provider, queryParams)` then `sdk.auth.refresh()` once the actor exists.
 - Also: `sdk.auth.resetPassword`, `updateProvider`, `listProviders`, `createUser`, `sdk.auth.mfa.*`, `sdk.auth.verification.*`.
+- `sdk.auth.mfa.verify` returns the first `recovery_codes` when it enables a factor; `sdk.auth.mfa.generateRecoveryCodes` replaces them and needs a current `method` + `code`.
 
 ### Custom routes
 
@@ -57,7 +58,7 @@ const data = await sdk.client.fetch<{ brands: Brand[] }>("/store/brands", {
 
 - `body` objects are JSON-stringified, `query` is serialized with `qs` (`skipNulls`), and auth / publishable-key / locale headers are added.
 - Responses are parsed as JSON only when the request `accept` header contains `application/json` (the default). For files, set `headers: { accept: "application/pdf" }` and read the returned raw `Response`.
-- Status `>= 300` throws `FetchError` with `status`, `statusText`, and `message` (from the JSON body's `message`).
+- Status `>= 300` throws `FetchError` with `status`, `statusText`, `message`, `code`, and `type` (`message`, `code`, and `type` come from the JSON error body, e.g. `code: "insufficient_inventory"`).
 - `sdk.client.fetchStream(path, init)` returns `{ stream, abort }` for server-sent events.
 - `sdk.setLocale(locale)` stores the locale in `localStorage` and sends `x-medusa-locale`; it logs a warning on the server, where you must pass the header yourself.
 

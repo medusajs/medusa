@@ -10,7 +10,7 @@ Run commands from the root of a Medusa application or plugin (`npx medusa <comma
 | --- | --- |
 | `develop` | `-H/--host`, `-p/--port` (default `PORT` env or `9000`), `--types` (default `true`), `--lint`, `--fix` |
 | `start` | `-H`, `-p`, `--types` (default `false`), `--cluster [n or %]`, `--workers`, `--servers` |
-| `build` | `--admin-only` (outputs `.medusa/admin`), `--lint`, `--fix`, `--quiet` |
+| `build` | `--admin-only` (outputs `.medusa/admin`), `--bundle` (also enabled by `MEDUSA_BUILD_BUNDLE=true`; bundles the backend into `medusa-bundle.js`, needs `@medusajs/bundler` installed), `--lint`, `--fix`, `--quiet` |
 | `lint [paths...]` | `--fix`, `--quiet` |
 | `db:setup` / `db:create` | `--db <name>`, `--no-interactive`; `db:setup` also takes the `db:migrate` link/search flags |
 | `db:migrate` | `--skip-scripts`, `--skip-links`, `--skip-search`, `--execute-all-links`, `--execute-safe-links`, `--execute-all-search`, `--execute-safe-search`, `--concurrency <n>`, `--all-or-nothing` |
@@ -31,8 +31,9 @@ Docs: https://docs.medusajs.com/resources/medusa-cli.md, plus per-command pages 
 
 ## Architecture
 
-- `cli.js`: bin entry. Registers `ts-node` + `tsconfig-paths` (warns if unavailable outside `NODE_ENV=production`), loads `.env` via `dotenv`, then requires `dist/index.js`. When the app's `typescript` is 7.x, ts-node runs on the optional peer `@typescript/typescript6`, since TS 7 has no compiler API. If that package is missing, the CLI prints an install message and exits with code 1 (outside `NODE_ENV=production`).
+- `cli.js`: bin entry. Registers `ts-node` + `tsconfig-paths` (warns if unavailable outside `NODE_ENV=production`), loads `.env` via `dotenv`, then requires `dist/index.js`. When `MEDUSA_HMR_ENABLED=true`, `ts-node` is registered with `transpileOnly: true` (and `swc: true` when `@swc/core` resolves) for fast HMR reloads. In a bundled build (`medusa build --bundle`), `start` and the `db:migrate*` commands hand over to `medusa-bundle.js` in the working directory before any of that loads, when its first line is the bundle marker and every flag is in `bundle-flags.js` (the table the bundle's launcher in `@medusajs/bundler` also supports); otherwise the full CLI runs. `start` in `src/create-cli.ts` makes the same check (`src/start-bundle.ts`). When the app's `typescript` is 7.x, ts-node runs on the optional peer `@typescript/typescript6`, since TS 7 has no compiler API. If that package is missing, the CLI prints an install message and exits with code 1 (outside `NODE_ENV=production`).
 - `src/create-cli.ts`: every command definition and flag lives here. Handlers call `getCommandHandler("<path>")`, which resolves `@medusajs/medusa/commands/<path>` from the cwd. Command logic belongs in `packages/medusa/src/commands/` (e.g. `db/migrate.ts`, `plugin/build.ts`), not here.
+- `bundle-flags.js`: the flags the bundle's launcher supports per command. Plain JavaScript, shared by `cli.js` and `src/start-bundle.ts`; it ships in the package `files`. `packages/core/bundler/src/__tests__/launcher.spec.ts` checks it matches the launcher's table.
 - `src/commands/new.ts`: the only command implemented in this package.
 - `src/codemods/`: codemod registry (`index.ts`); each codemod implements `Codemod` from `types.ts`.
 - `src/reporter/`: winston/ora based logger used by `new` and `codemod`.

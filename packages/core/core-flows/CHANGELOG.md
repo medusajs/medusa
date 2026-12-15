@@ -1,5 +1,66 @@
 # @medusajs/core-flows
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18093](https://github.com/medusajs/medusa/pull/18093) [`8f182e9`](https://github.com/medusajs/medusa/commit/8f182e9af10a78ab1ed2ec9b3694ab51c981da9d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): don't count a canceled 0-amount payment collection as captured
+
+- [#18183](https://github.com/medusajs/medusa/pull/18183) [`6f10096`](https://github.com/medusajs/medusa/commit/6f1009668857e595a5d476d2137e07dabe26d4ec) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows): add afterPromotionsApplied hook to refreshCartItemsWorkflow
+
+- [#18140](https://github.com/medusajs/medusa/pull/18140) [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416) Thanks [@josipmatichr](https://github.com/josipmatichr)! - fix(draft-order,core-flows,medusa,types,dashboard): filter order shipping options by stock location, shipping profile, and `is_return` in the API.
+
+- [#18197](https://github.com/medusajs/medusa/pull/18197) [`8324aab`](https://github.com/medusajs/medusa/commit/8324aabec6ed9befe10203d327111e259c263533) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): add quantities received in earlier batches when confirming a return receive
+
+- [#18224](https://github.com/medusajs/medusa/pull/18224) [`49cff88`](https://github.com/medusajs/medusa/commit/49cff8877ed52b9e830157f958e08ec060c869e1) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore(core-flows,types): reduce redundant queries in addShippingMethodToCartWorkflow and cart refresh pipeline
+
+- [#18008](https://github.com/medusajs/medusa/pull/18008) [`b4e3671`](https://github.com/medusajs/medusa/commit/b4e3671f473c3bd22fc5104ab7e46abacbe830ec) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(core-flows): create the order credit line before refunding at the payment provider in `refundPaymentWorkflow`, so a refund that can't get its credit line (canceled order or active order change) is rejected before funds move, and a failed provider refund rolls the credit line back. The workflow now holds the order's lock while it runs
+
+- [#17255](https://github.com/medusajs/medusa/pull/17255) [`ccb098b`](https://github.com/medusajs/medusa/commit/ccb098bb6606fb46cf9f0c5ac46797f52ffca1ed) Thanks [@kenny-ish](https://github.com/kenny-ish)! - fix(core-flows): restore the previous prices when updatePriceSetsStep is compensated
+
+- [#18151](https://github.com/medusajs/medusa/pull/18151) [`86a8608`](https://github.com/medusajs/medusa/commit/86a86085341d79cdc6c99d1c13c5a46f313dd8ca) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(payment-stripe,core-flows): don't delete a payment session whose PaymentIntent succeeded but wasn't refunded, so replacing a session while the succeeded webhook is in flight no longer loses the payment
+
+- Updated dependencies [[`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68), [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`cdddf6e`](https://github.com/medusajs/medusa/commit/cdddf6eb215225ddaa5ba5b297ea3194135054db), [`faa67a3`](https://github.com/medusajs/medusa/commit/faa67a3f254bba0f50b3dba5e1758c5b8306d4d4), [`f3d5606`](https://github.com/medusajs/medusa/commit/f3d5606e1913720219ac1c0d8cbf151763ffe78b), [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40), [`8de7bbd`](https://github.com/medusajs/medusa/commit/8de7bbd8e36f9e79663e9304873be9843caf89f0), [`249ae92`](https://github.com/medusajs/medusa/commit/249ae929984b457787ab9b7f9b6a0ec6d92c170d)]:
+  - @medusajs/framework@2.24.0
+
+## 2.23.2
+
+### Patch Changes
+
+- [#17986](https://github.com/medusajs/medusa/pull/17986) [`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(utils,framework,modules-sdk,orchestration,workflows-sdk,medusa,core-flows): load routes, subscribers, workflows and modules on first use from a build manifest
+
+- [#18077](https://github.com/medusajs/medusa/pull/18077) [`c95c17b`](https://github.com/medusajs/medusa/commit/c95c17b538b3a3fd2b5079792f2df6f8a999dafb) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): don't apply a promotion twice when shipping is re-priced
+
+- [#18120](https://github.com/medusajs/medusa/pull/18120) [`d27125a`](https://github.com/medusajs/medusa/commit/d27125a05542293f7344dff749adcbdfccbad712) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): return 404 when creating a payment session for a missing collection
+
+- [#18066](https://github.com/medusajs/medusa/pull/18066) [`a8d77d5`](https://github.com/medusajs/medusa/commit/a8d77d59ddb11c55d94885efce4893d34a1de446) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): reject non-return shipping options when creating a return
+
+- Updated dependencies [[`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e), [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07), [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317), [`0b525be`](https://github.com/medusajs/medusa/commit/0b525bed4665d255fbea4928f8d8f2bc4e411ddf), [`2055da4`](https://github.com/medusajs/medusa/commit/2055da4a7b373df1433a35abbf863a9defec2d0c)]:
+  - @medusajs/framework@2.23.2
+
+## 2.23.1
+
+### Patch Changes
+
+- [#17980](https://github.com/medusajs/medusa/pull/17980) [`bfe6632`](https://github.com/medusajs/medusa/commit/bfe6632a059d1ecceb093bea68b867f4a626d147) Thanks [@srindom](https://github.com/srindom)! - feat(core-flows,auth): add validateAuthCallbackWorkflow with an authCallbackValidated hook that receives what the provider got back, and a storeTokens option to keep GitHub tokens out of provider_metadata
+
+- [#17968](https://github.com/medusajs/medusa/pull/17968) [`1606882`](https://github.com/medusajs/medusa/commit/1606882ea2ed144ebe87a4d43f3fd4eff5cfd8a3) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): remove shipping methods added by a canceled order change
+
+- [#17996](https://github.com/medusajs/medusa/pull/17996) [`de30abe`](https://github.com/medusajs/medusa/commit/de30abeb8882f7f3add21321fedfb194a667a962) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows,order): apply shipping promotions added while editing a draft order
+
+- [#17936](https://github.com/medusajs/medusa/pull/17936) [`e710607`](https://github.com/medusajs/medusa/commit/e710607c1d1f9d086bee8c3574f2f2978181bebd) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): require shipping for order items whose product has a shipping profile
+
+- [#17946](https://github.com/medusajs/medusa/pull/17946) [`575d91c`](https://github.com/medusajs/medusa/commit/575d91c1c7da0bbec6d3c3023e6be2476ff70382) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): don't lock or complete an unrelated cart for a deleted payment session
+
+- [#18007](https://github.com/medusajs/medusa/pull/18007) [`c43459b`](https://github.com/medusajs/medusa/commit/c43459ba3eb5bce92da937f7867b8311325b229d) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(core-flows): only restore the reservations deleted by deleteReservationsByLineItemsStep on compensation
+
+- [#17990](https://github.com/medusajs/medusa/pull/17990) [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore: license core packages under MIT only, limit the Enterprise license to the RBAC, OIDC, and Audit packages
+
+- [#17963](https://github.com/medusajs/medusa/pull/17963) [`6f84e7e`](https://github.com/medusajs/medusa/commit/6f84e7ed6314db48679f27a0bd1646b051c17eae) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): validate line items in deleteLineItemsWorkflow
+
+- Updated dependencies [[`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450)]:
+  - @medusajs/framework@2.23.1
+
 ## 2.23.0
 
 ### Patch Changes

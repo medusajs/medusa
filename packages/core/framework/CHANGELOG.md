@@ -1,5 +1,75 @@
 # @medusajs/framework
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18100](https://github.com/medusajs/medusa/pull/18100) [`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68) Thanks [@dependabot](https://github.com/apps/dependabot)! - chore(framework,cli,http-types-generator,admin-bundler): bump glob to 14.0.6 to pick up the fix for GHSA-qxr8-q827-836c
+
+- [#18009](https://github.com/medusajs/medusa/pull/18009) [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(telemetry,framework,medusa,create-medusa-app): fix install crash as root, hang without DATABASE_URL, and wrong db:setup default database name
+
+- [#18191](https://github.com/medusajs/medusa/pull/18191) [`cdddf6e`](https://github.com/medusajs/medusa/commit/cdddf6eb215225ddaa5ba5b297ea3194135054db) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa,framework): keep backend HMR dev server alive on recoverable syntax and import errors instead of crash-looping
+
+- [#18167](https://github.com/medusajs/medusa/pull/18167) [`faa67a3`](https://github.com/medusajs/medusa/commit/faa67a3f254bba0f50b3dba5e1758c5b8306d4d4) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa,framework,cli): make backend HMR reload helper importers, batch reloads, hot-swap routes in place, and transpile faster in HMR mode
+
+- [#17988](https://github.com/medusajs/medusa/pull/17988) [`f3d5606`](https://github.com/medusajs/medusa/commit/f3d5606e1913720219ac1c0d8cbf151763ffe78b) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore(framework): stop logging when a resource folder has nothing to load
+
+- [#18072](https://github.com/medusajs/medusa/pull/18072) [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework): redact query values in HTTP request logs
+
+- [#18076](https://github.com/medusajs/medusa/pull/18076) [`8de7bbd`](https://github.com/medusajs/medusa/commit/8de7bbd8e36f9e79663e9304873be9843caf89f0) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework,file-local): improve handling of static and local files
+
+- [#18159](https://github.com/medusajs/medusa/pull/18159) [`249ae92`](https://github.com/medusajs/medusa/commit/249ae929984b457787ab9b7f9b6a0ec6d92c170d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(framework,medusa): apply field filters to ?order= and RBAC to order sub-routes
+
+- Updated dependencies [[`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68), [`9740f13`](https://github.com/medusajs/medusa/commit/9740f13866cbb663ea3063c8997917ea6a1fae3c), [`31262d7`](https://github.com/medusajs/medusa/commit/31262d7e096225d0e90730b49733921869685db0), [`93dc694`](https://github.com/medusajs/medusa/commit/93dc6941c0392b27e731c6a86eb031f6b505a435), [`b193885`](https://github.com/medusajs/medusa/commit/b193885e63f140e74d76017287d9630e4360879a), [`2d22b87`](https://github.com/medusajs/medusa/commit/2d22b879195c771b347f585b17b02d712f96a680), [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416), [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`51387c4`](https://github.com/medusajs/medusa/commit/51387c47ddcb31799e686d6d59baebcec01a7e62), [`faa67a3`](https://github.com/medusajs/medusa/commit/faa67a3f254bba0f50b3dba5e1758c5b8306d4d4), [`a36c64a`](https://github.com/medusajs/medusa/commit/a36c64aea5bcdf9ff3844fcc7ab8f0d9610a3098), [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b), [`4591f6a`](https://github.com/medusajs/medusa/commit/4591f6ad78be9655257a7840a4a719232af93780), [`49cff88`](https://github.com/medusajs/medusa/commit/49cff8877ed52b9e830157f958e08ec060c869e1), [`4378284`](https://github.com/medusajs/medusa/commit/43782849d52d7bc15618de273fbe3a7cfbd5589b), [`73fdf6e`](https://github.com/medusajs/medusa/commit/73fdf6ed20b0b7163ba6d5c841f02115ba4e3b65), [`4777a4b`](https://github.com/medusajs/medusa/commit/4777a4b286380d1a1e6c63cdfe7d17a3340114cf), [`b574d77`](https://github.com/medusajs/medusa/commit/b574d7764ecb390eb2e9f686ffeaea09b522281d), [`86a8608`](https://github.com/medusajs/medusa/commit/86a86085341d79cdc6c99d1c13c5a46f313dd8ca)]:
+  - @medusajs/cli@2.24.0
+  - @medusajs/modules-sdk@2.24.0
+  - @medusajs/utils@2.24.0
+  - @medusajs/deps@2.24.0
+  - @medusajs/types@2.24.0
+  - @medusajs/telemetry@2.24.0
+  - @medusajs/workflows-sdk@2.24.0
+  - @medusajs/orchestration@2.24.0
+
+## 2.23.2
+
+### Patch Changes
+
+- [#17986](https://github.com/medusajs/medusa/pull/17986) [`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(utils,framework,modules-sdk,orchestration,workflows-sdk,medusa,core-flows): load routes, subscribers, workflows and modules on first use from a build manifest
+
+- [#17987](https://github.com/medusajs/medusa/pull/17987) [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,cli,framework,admin-bundler,utils,modules-sdk,bundler): bundled backend builds with medusa build --bundle
+
+- [#18060](https://github.com/medusajs/medusa/pull/18060) [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,utils,framework,types,bundler): add a `bundle.include` option that ships extra files with a bundled build, and a hint on reads of files the bundle lacks
+
+- [#18078](https://github.com/medusajs/medusa/pull/18078) [`0b525be`](https://github.com/medusajs/medusa/commit/0b525bed4665d255fbea4928f8d8f2bc4e411ddf) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework): limit the size of the routes finder match cache
+
+- [#18075](https://github.com/medusajs/medusa/pull/18075) [`2055da4`](https://github.com/medusajs/medusa/commit/2055da4a7b373df1433a35abbf863a9defec2d0c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework,medusa): reject sessions created before the password was updated
+
+- Updated dependencies [[`57fa4c3`](https://github.com/medusajs/medusa/commit/57fa4c3ab25fe10acf41943dfc6d01d8029a3022), [`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e), [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07), [`fae4a8c`](https://github.com/medusajs/medusa/commit/fae4a8c99414c6ae07902451d8c746040df0b030), [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317), [`6791517`](https://github.com/medusajs/medusa/commit/6791517b41d3c8e1d39c6abd7763482a03f3a48d), [`ce261a9`](https://github.com/medusajs/medusa/commit/ce261a92153ffae8b2ecb12e62b519b1dc3761c7), [`e5f9062`](https://github.com/medusajs/medusa/commit/e5f9062e297e8d9945c5c9649f37e54f309a0319), [`54cc9d4`](https://github.com/medusajs/medusa/commit/54cc9d4c73854ca8843e1438fc2edbd684f8f4c5), [`427722f`](https://github.com/medusajs/medusa/commit/427722fa4b611495659ae7fc29db69217738e7ed)]:
+  - @medusajs/types@2.23.2
+  - @medusajs/utils@2.23.2
+  - @medusajs/modules-sdk@2.23.2
+  - @medusajs/orchestration@2.23.2
+  - @medusajs/workflows-sdk@2.23.2
+  - @medusajs/cli@2.23.2
+  - @medusajs/deps@2.23.2
+  - @medusajs/telemetry@2.23.2
+
+## 2.23.1
+
+### Patch Changes
+
+- [#17990](https://github.com/medusajs/medusa/pull/17990) [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore: license core packages under MIT only, limit the Enterprise license to the RBAC, OIDC, and Audit packages
+
+- Updated dependencies [[`275ea48`](https://github.com/medusajs/medusa/commit/275ea482975fa042d5ff707ea9d166c6d8af4d63), [`bfe6632`](https://github.com/medusajs/medusa/commit/bfe6632a059d1ecceb093bea68b867f4a626d147), [`50dee3b`](https://github.com/medusajs/medusa/commit/50dee3b8fee83411321b6430fd903ecb2680beff), [`a7b83c0`](https://github.com/medusajs/medusa/commit/a7b83c0c2d22f8b68bc501dc5fca56f384ff8978), [`b66d364`](https://github.com/medusajs/medusa/commit/b66d36466bdb215d9cd3d25323e16173fe6201c5), [`0a70932`](https://github.com/medusajs/medusa/commit/0a70932759cd2da398bc7b7adb23b0c6ef852934), [`d0cf9a1`](https://github.com/medusajs/medusa/commit/d0cf9a1c0b443422bde97039755ee5d68e269d5d), [`d0f627d`](https://github.com/medusajs/medusa/commit/d0f627df80a83adfe9325238c831166e3fd235f4), [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450)]:
+  - @medusajs/types@2.23.1
+  - @medusajs/utils@2.23.1
+  - @medusajs/telemetry@2.23.1
+  - @medusajs/modules-sdk@2.23.1
+  - @medusajs/orchestration@2.23.1
+  - @medusajs/workflows-sdk@2.23.1
+  - @medusajs/cli@2.23.1
+  - @medusajs/deps@2.23.1
+
 ## 2.23.0
 
 ### Minor Changes

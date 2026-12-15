@@ -1,5 +1,6 @@
 import { PaymentModuleOptions } from "@medusajs/framework/types"
 import {
+  ContainerRegistrationKeys,
   MedusaError,
   Modules,
   PaymentWebhookEvents,
@@ -48,7 +49,10 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
       }
     )
   } catch (err) {
-    res.status(400).send(`Webhook Error: ${err.message}`)
+    req.scope
+      .resolve(ContainerRegistrationKeys.LOGGER)
+      .error(`Payment webhook error: ${err.message}`)
+    res.status(400).json({ message: "Webhook error" })
     return
   }
 

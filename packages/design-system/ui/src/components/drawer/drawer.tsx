@@ -146,7 +146,12 @@ const DrawerHeader = React.forwardRef<
       <div className="flex items-center gap-x-2">
         <Kbd>esc</Kbd>
         <RadixDialog.Close asChild>
-          <IconButton size="small" type="button" variant="transparent">
+          <IconButton
+            size="small"
+            type="button"
+            variant="transparent"
+            aria-label="Close"
+          >
             <XMark />
           </IconButton>
         </RadixDialog.Close>

@@ -63,6 +63,8 @@ These variables are automatically set by Cloud and don't need to be configured m
 
 ## Search and Filter Environment Variables
 
+<RolesBadge roles={["developer"]} />
+
 You can search and filter the environment variables using the toolbar above the environment variables table:
 
 - **Search**: Enter a key name or value in the search field to filter the list in real time.
@@ -86,6 +88,8 @@ System variables are useful to understand what variables Medusa sets for you so 
 
 ## Add Environment Variables on Cloud
 
+<RolesBadge roles={["developer"]} />
+
 To add environment variables to an environment:
 
 <Note title="Tip">
@@ -99,7 +103,7 @@ You can also navigate to an environment's variables from the [command palette](.
 3. In the "Add new environment variables" section, you can add environment variables either for the backend or storefront. There are different ways you can add environment variables:
     - **Manually**:
       - Enter the key and value of the environment variable in the respective fields.
-      - Use the **Sensitive** toggle to mark variables containing secrets that should be masked in the interface.
+      - Use the **Sensitive** toggle to mark variables containing secrets that should be masked in the interface. After you save a sensitive variable, you can't reveal its value in the dashboard.
       - Use the **Build** toggle to make the variable available during build time.
       - Use the **Runtime** toggle to make the variable available during runtime (enabled by default).
       - Click the "Add another" button to add another variable.
@@ -118,6 +122,8 @@ After adding the environment variables, you must [redeploy the environment](../l
 ---
 
 ## Edit Environment Variables on Cloud
+
+<RolesBadge roles={["developer"]} />
 
 To edit an environment variable:
 
@@ -139,6 +145,12 @@ You can also navigate to an environment's variables from the [command palette](.
    - **Runtime**: Whether the variable is available during runtime
 7. Once you're done, click the "Save" button.
 
+<Note type="warning">
+
+The dashboard can't read back the value of a sensitive variable. If you turn off **Sensitive** for a variable without entering a new value, saving clears the variable's current value, and the form shows a warning about it. Enter the value again before saving to keep it.
+
+</Note>
+
 <Note title="Important">
 
 After editing the environment variable, you must [redeploy the environment](../long-lived/page.mdx#redeploy-environment) for the changes to take effect.
@@ -148,6 +160,8 @@ After editing the environment variable, you must [redeploy the environment](../l
 ---
 
 ## Delete Environment Variables on Cloud
+
+<RolesBadge roles={["developer"]} />
 
 To delete an environment variable:
 
@@ -173,6 +187,8 @@ After deleting the environment variable, you must [redeploy the environment](../
 
 ## Export Environment Variables on Cloud
 
+<RolesBadge roles={["developer"]} />
+
 You can export an environment's variables as a `.env` file. This is useful for debugging issues that require you to have the same environment variables.
 
 To export an environment's variables:
@@ -190,4 +206,41 @@ You can also navigate to an environment's variables from the [command palette](.
 A file download will start with the name `env.txt`, which contains the environment variables in `.env` format.
 
 You can rename the file to `.env` and use it in your local development.
+
+<Note>
+
+The exported file includes sensitive variables with empty values, since the dashboard can't reveal their values. Fill in those values manually before using the file.
+
+</Note>
+
+---
+
+## Set a Requested Environment Variable Value
+
+An organization can ask you to supply the value of a specific environment variable in one of its environments. In that case, you receive a link that opens a page outside the main dashboard navigation, where you can set the variable's value.
+
+The page shows the details of the request:
+
+- The name of the requested variable.
+- The project and environment the variable belongs to.
+- **Applies to**: Whether the variable is used at build time, runtime, or both.
+
+To set the variable's value:
+
+1. Open the link you received, and log in to Cloud with the account the request was sent to. The page shows your account's email address at the bottom of the form, so you can confirm you're using the right account.
+2. In the form, review and change the following fields as needed:
+   - **Mode**: When the variable is available. You can choose **Runtime only**, **Build only**, or **Build and Runtime**. The field is pre-filled based on the requested variable's configuration.
+   - **Secret**: Whether the value contains secrets that should be masked. When enabled, the value is masked as you type it, and you must enter a value.
+   - **Value**: The variable's value. If the request includes a suggested value, the field is pre-filled with it. If the variable replaces an existing one, the page shows a note about it.
+3. Click **Save**.
+
+After you save the value, the page shows a confirmation that the variable is set. If saving fails, the page shows an error below the **Value** field.
+
+### Request Link Errors
+
+The page shows a message instead of the form in the following cases:
+
+- **Expired or not found**: The request has expired or doesn't exist. Ask the organization to send you a new request.
+- **Not for your account**: The link was sent to a different account. Log in with the account the request was sent to.
+- **Revoked**: The organization revoked the request.
 

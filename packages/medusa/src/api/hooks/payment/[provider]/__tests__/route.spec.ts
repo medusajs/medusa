@@ -1,9 +1,14 @@
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
-import { Modules, PaymentWebhookEvents } from "@medusajs/framework/utils"
+import {
+  ContainerRegistrationKeys,
+  Modules,
+  PaymentWebhookEvents,
+} from "@medusajs/framework/utils"
 import { POST } from "../route"
 
 describe("POST /hooks/payment/:provider", () => {
   let eventBus
+  let logger
   let paymentService
   let req
   let res
@@ -11,6 +16,9 @@ describe("POST /hooks/payment/:provider", () => {
   beforeEach(() => {
     eventBus = {
       emit: jest.fn(),
+    }
+    logger = {
+      error: jest.fn(),
     }
     paymentService = {
       listPaymentProviders: jest.fn(),
@@ -33,10 +41,15 @@ describe("POST /hooks/payment/:provider", () => {
           if (key === Modules.EVENT_BUS) {
             return eventBus
           }
+
+          if (key === ContainerRegistrationKeys.LOGGER) {
+            return logger
+          }
         }),
       },
     }
     res = {
+      json: jest.fn(),
       send: jest.fn(),
       sendStatus: jest.fn(),
       status: jest.fn().mockReturnThis(),
@@ -55,6 +68,17 @@ describe("POST /hooks/payment/:provider", () => {
     expect(eventBus.emit).not.toHaveBeenCalled()
     expect(res.status).toHaveBeenCalledWith(400)
     expect(res.sendStatus).not.toHaveBeenCalled()
+  })
+
+  it("returns a generic JSON error when the provider is not configured", async () => {
+    req.params.provider = "unknown"
+    paymentService.listPaymentProviders.mockResolvedValue([])
+
+    await POST(req as MedusaRequest, res as unknown as MedusaResponse)
+
+    expect(res.status).toHaveBeenCalledWith(400)
+    expect(res.json).toHaveBeenCalledWith({ message: "Webhook error" })
+    expect(res.send).not.toHaveBeenCalled()
   })
 
   it("preserves asynchronous processing for a configured provider", async () => {

@@ -1,4 +1,9 @@
-import { ApiKeyDTO, IApiKeyModuleService, Logger } from "@medusajs/types"
+import {
+  ApiKeyDTO,
+  IApiKeyModuleService,
+  IAuthModuleService,
+  Logger,
+} from "@medusajs/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/utils"
 import { NextFunction, RequestHandler } from "express"
 import type {
@@ -9,6 +14,7 @@ import type {
 } from "jsonwebtoken"
 import { verify } from "jsonwebtoken"
 import { ConfigModule } from "../../config"
+import { isTokenIssuedBeforeCredentialsUpdate } from "../utils/is-token-issued-before-credentials-update"
 import {
   AuthContext,
   AuthenticatedMedusaRequest,
@@ -85,6 +91,14 @@ export const authenticate = (
       authTypes,
       actorTypes
     )
+
+    if (
+      authContext &&
+      (await isSessionIssuedBeforeCredentialsUpdate(req, authContext))
+    ) {
+      delete req.session.auth_context
+      authContext = null
+    }
 
     if (!authContext) {
       const {
@@ -256,6 +270,30 @@ const getAuthContextFromSession = (
   }
 
   return null
+}
+
+const isSessionIssuedBeforeCredentialsUpdate = async (
+  req: MedusaRequest,
+  authContext: AuthContext
+): Promise<boolean> => {
+  if (!authContext.auth_identity_id || !authContext.auth_provider) {
+    return false
+  }
+
+  const authService = req.scope.resolve<IAuthModuleService>(Modules.AUTH)
+  const [providerIdentity] = await authService.listProviderIdentities(
+    {
+      auth_identity_id: authContext.auth_identity_id,
+      provider: authContext.auth_provider,
+    },
+    { take: 1 }
+  )
+
+  return await isTokenIssuedBeforeCredentialsUpdate(authService, {
+    authContext,
+    authProvider: authContext.auth_provider,
+    providerIdentity,
+  })
 }
 
 export const getAuthContextFromJwtToken = (

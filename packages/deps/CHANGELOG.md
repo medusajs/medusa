@@ -1,5 +1,15 @@
 # Change Log
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18272](https://github.com/medusajs/medusa/pull/18272) [`2d22b87`](https://github.com/medusajs/medusa/commit/2d22b879195c771b347f585b17b02d712f96a680) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(deps,caching,test-utils): update awilix to 14.0.2
+
+## 2.23.2
+
+## 2.23.1
+
 ## 2.23.0
 
 ### Minor Changes

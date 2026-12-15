@@ -106,6 +106,34 @@ export const refreshCartPromotionAdjustmentsWorkflow = createWorkflow(
       skippedPromoCodes,
     } = prepareAdjustmentsFromPromotionActionsStep({ actions })
 
+    const shouldUpdateCartPromotions = transform(
+      { cart, computedPromotionCodes },
+      ({ cart, computedPromotionCodes }) => {
+        if (!Array.isArray(cart?.promotions)) {
+          return true
+        }
+
+        const existingCodes = new Set(
+          cart.promotions.map((p) => p?.code).filter(Boolean)
+        )
+        const nextCodes = new Set(
+          (computedPromotionCodes ?? []).filter(Boolean)
+        )
+
+        if (existingCodes.size !== nextCodes.size) {
+          return true
+        }
+
+        for (const code of nextCodes) {
+          if (!existingCodes.has(code)) {
+            return true
+          }
+        }
+
+        return false
+      }
+    )
+
     parallelize(
       removeLineItemAdjustmentsStep({ lineItemAdjustmentIdsToRemove }),
       removeShippingMethodAdjustmentsStep({
@@ -115,13 +143,37 @@ export const refreshCartPromotionAdjustmentsWorkflow = createWorkflow(
       createShippingMethodAdjustmentsStep({
         shippingMethodAdjustmentsToCreate,
       }),
-      updateCartPromotionsStep({
-        id: input.cart_id,
-        promo_codes: computedPromotionCodes,
-        action: PromotionActions.REPLACE,
+      when(
+        "should-update-cart-promotions",
+        { shouldUpdateCartPromotions },
+        ({ shouldUpdateCartPromotions }) => shouldUpdateCartPromotions
+      ).then(() => {
+        return updateCartPromotionsStep({
+          id: input.cart_id,
+          promo_codes: computedPromotionCodes,
+          action: PromotionActions.REPLACE,
+        })
       })
     )
 
-    return new WorkflowResponse({ skipped_promo_codes: skippedPromoCodes })
+    const result = transform(
+      {
+        skippedPromoCodes,
+        lineItemAdjustmentsToCreate,
+        lineItemAdjustmentIdsToRemove,
+      },
+      ({
+        skippedPromoCodes,
+        lineItemAdjustmentsToCreate,
+        lineItemAdjustmentIdsToRemove,
+      }) => ({
+        skipped_promo_codes: skippedPromoCodes,
+        has_item_adjustment_changes:
+          (lineItemAdjustmentsToCreate?.length ?? 0) > 0 ||
+          (lineItemAdjustmentIdsToRemove?.length ?? 0) > 0,
+      })
+    )
+
+    return new WorkflowResponse(result)
   }
 )

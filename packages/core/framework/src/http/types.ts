@@ -12,6 +12,7 @@ import type {
   MedusaRequestHandler,
   MedusaResponse,
 } from "@medusajs/types"
+import type { DeferredSetting } from "./deferred-setting"
 
 /**
  * The HTTP request/response types were moved to`@medusajs/types`.
@@ -225,17 +226,35 @@ export type BodyParserConfigRoute = {
   config: ParserConfig
 }
 
+export type AdditionalDataValidator = ZodOptional<
+  ZodNullable<ZodObject<any, any>>
+>
+
 export type AdditionalDataValidatorRoute = {
   matcher: string | RegExp
   methods: MiddlewareVerb | MiddlewareVerb[]
-  schema: ZodRawShape
-  validator: ZodOptional<ZodNullable<ZodObject<any, any>>>
-}
+} & (
+  | {
+      schema: ZodRawShape
+      validator: AdditionalDataValidator
+    }
+  | {
+      /**
+       * Set instead of `validator` when the build manifest deferred the
+       * schema: it loads on the first matching request.
+       */
+      deferredValidator: DeferredSetting<AdditionalDataValidator>
+    }
+)
 
 export type AuditConfigRoute = {
   matcher: string | RegExp
   methods: MiddlewareVerb[]
-  config: AuditRouteSetting
+  /**
+   * A `DeferredSetting` when the build manifest deferred an
+   * `AuditRouteConfig` object: it loads on the first audited request.
+   */
+  config: AuditRouteSetting | DeferredSetting<AuditRouteConfig>
 }
 
 export type GlobalMiddlewareDescriptor = {

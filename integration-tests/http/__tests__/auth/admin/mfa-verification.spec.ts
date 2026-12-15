@@ -4,6 +4,7 @@ import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import jwt from "jsonwebtoken"
 import path from "path"
 import { generateTotpCode } from "../../../../../packages/modules/auth/src/utils/totp"
+import { enrollmentCode } from "../../../../helpers/totp"
 
 jest.setTimeout(100000)
 
@@ -48,7 +49,7 @@ const createUserWithMfa = async (
     authHeader
   )
 
-  const code = generateTotpCode({ secret: setup.data.secret })
+  const code = enrollmentCode(setup.data.secret)
   await api.post(
     `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
     { code },
@@ -152,6 +153,71 @@ medusaIntegrationTestRunner({
           })
         )
         expect(decoded.actor_id).not.toEqual("")
+      })
+
+      it("doesn't put an MFA challenge in the token of a login that requires verification", async () => {
+        const container = getContainer()
+        const email = "mfa-unverified-login@medusa.js"
+        const password = "secret_password"
+        await createUserWithMfa(api, container, email, password)
+
+        const login = await api.post("/auth/user/emailpass", {
+          email,
+          password,
+        })
+
+        expect(login.data.verification_required).toEqual(true)
+
+        const loginToken = jwt.decode(login.data.token) as Record<
+          string,
+          unknown
+        >
+        expect(loginToken.mfa_challenge_id).toBeUndefined()
+      })
+
+      it("refuses to complete an MFA challenge while verification is pending", async () => {
+        const container = getContainer()
+        const email = "mfa-unverified-challenge@medusa.js"
+        const password = "secret_password"
+        const { secret } = await createUserWithMfa(
+          api,
+          container,
+          email,
+          password
+        )
+
+        const login = await api.post("/auth/user/emailpass", {
+          email,
+          password,
+        })
+        const loginToken = jwt.decode(login.data.token) as Record<
+          string,
+          unknown
+        >
+
+        const authModule: IAuthModuleService = container.resolve(Modules.AUTH)
+        const challenge = await authModule.createAuthMfaChallenge({
+          auth_identity_id: loginToken.auth_identity_id as string,
+          auth_provider: "emailpass",
+        })
+
+        const { iat, exp, ...claims } = loginToken
+        const challengeToken = jwt.sign(
+          { ...claims, mfa_challenge_id: challenge.id },
+          "test",
+          { expiresIn: "1d" }
+        )
+
+        const attempt = await api
+          .post(
+            `/auth/mfa/challenges/${challenge.id}/verify`,
+            { method: "totp", code: generateTotpCode({ secret }) },
+            { headers: { authorization: `Bearer ${challengeToken}` } }
+          )
+          .catch((e) => e.response)
+
+        expect(attempt.status).toEqual(401)
+        expect(attempt.data.token).toBeUndefined()
       })
     })
   },

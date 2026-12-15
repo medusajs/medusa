@@ -173,3 +173,22 @@ describe("OrderSummarySection footer", () => {
     expect(html).toContain("orders.payment.refundAmount")
   })
 })
+
+describe("OrderSummarySection totals", () => {
+  beforeEach(() => {
+    mocks.requestedReturns = []
+    mocks.reservations = []
+  })
+
+  it("should label the original total with its own key instead of the generic total key", () => {
+    const html = renderSection(
+      buildOrder({ original_total: 150, discount_total: 50, total: 100 })
+    )
+
+    expect(html).toMatch(/orders\.summary\.originalTotal<\/p><p[^>]*>\$150\.00/)
+    expect(html).not.toContain("fields.total")
+    expect(html).toMatch(
+      /orders\.summary\.totalAfterDiscount<\/p><p[^>]*>\$100\.00/
+    )
+  })
+})

@@ -1088,12 +1088,28 @@ export const filesMap = [
     "pathname": "/deployment"
   },
   {
-    "filePath": "/www/apps/resources/app/deployment/storefront/vercel/page.mdx",
-    "pathname": "/deployment/storefront/vercel"
+    "filePath": "/www/apps/resources/app/enterprise/audit/js-sdk/page.mdx",
+    "pathname": "/enterprise/audit/js-sdk"
   },
   {
-    "filePath": "/www/apps/resources/app/enterprise/page.mdx",
-    "pathname": "/enterprise"
+    "filePath": "/www/apps/resources/app/enterprise/audit/module-options/page.mdx",
+    "pathname": "/enterprise/audit/module-options"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/audit/page.mdx",
+    "pathname": "/enterprise/audit"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/audit/read-audit-logs/page.mdx",
+    "pathname": "/enterprise/audit/read-audit-logs"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/audit/record-api-requests/page.mdx",
+    "pathname": "/enterprise/audit/record-api-requests"
+  },
+  {
+    "filePath": "/www/apps/resources/app/enterprise/audit/record-custom-audit-logs/page.mdx",
+    "pathname": "/enterprise/audit/record-custom-audit-logs"
   },
   {
     "filePath": "/www/apps/resources/app/enterprise/rbac/admin-customizations/page.mdx",
@@ -1494,10 +1510,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/app/integrations/guides/strapi/page.mdx",
     "pathname": "/integrations/guides/strapi"
-  },
-  {
-    "filePath": "/www/apps/resources/app/integrations/page.mdx",
-    "pathname": "/integrations"
   },
   {
     "filePath": "/www/apps/resources/app/js-sdk/auth/overview/page.mdx",
@@ -2328,6 +2340,10 @@ export const filesMap = [
     "pathname": "/troubleshooting/medusa-admin/build-error"
   },
   {
+    "filePath": "/www/apps/resources/app/troubleshooting/medusa-admin/error-occurred/page.mdx",
+    "pathname": "/troubleshooting/medusa-admin/error-occurred"
+  },
+  {
     "filePath": "/www/apps/resources/app/troubleshooting/medusa-admin/no-widget-route/page.mdx",
     "pathname": "/troubleshooting/medusa-admin/no-widget-route"
   },
@@ -2648,6 +2664,98 @@ export const filesMap = [
     "pathname": "/references/api-key/models/ApiKey"
   },
   {
+    "filePath": "/www/apps/resources/references/audit/IAuditModuleService/methods/audit.IAuditModuleService.createAuditLogs/page.json",
+    "pathname": "/references/audit/createAuditLogs"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/IAuditModuleService/methods/audit.IAuditModuleService.flush/page.json",
+    "pathname": "/references/audit/flush"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/IAuditModuleService/methods/audit.IAuditModuleService.listAndCountAuditLogs/page.json",
+    "pathname": "/references/audit/listAndCountAuditLogs"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/IAuditModuleService/methods/audit.IAuditModuleService.listAuditLogs/page.json",
+    "pathname": "/references/audit/listAuditLogs"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/IAuditModuleService/methods/audit.IAuditModuleService.retrieveAuditLog/page.json",
+    "pathname": "/references/audit/retrieveAuditLog"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/IModuleService/methods/audit.IModuleService.__joinerConfig/page.json",
+    "pathname": "/references/audit/IModuleService/methods/audit.IModuleService.__joinerConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.AuditLogDTO/page.json",
+    "pathname": "/references/audit/interfaces/audit.AuditLogDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.AuditLogDateRange/page.json",
+    "pathname": "/references/audit/interfaces/audit.AuditLogDateRange"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.AuditLogFindConfig/page.json",
+    "pathname": "/references/audit/interfaces/audit.AuditLogFindConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.AuditLogRequest/page.json",
+    "pathname": "/references/audit/interfaces/audit.AuditLogRequest"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.CreateAuditLogDTO/page.json",
+    "pathname": "/references/audit/interfaces/audit.CreateAuditLogDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.FilterableAuditLogProps/page.json",
+    "pathname": "/references/audit/interfaces/audit.FilterableAuditLogProps"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.IAuditModuleService/page.json",
+    "pathname": "/references/audit"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.IModuleService/page.json",
+    "pathname": "/references/audit/interfaces/audit.IModuleService"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.JoinerServiceConfig/page.json",
+    "pathname": "/references/audit/interfaces/audit.JoinerServiceConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/interfaces/audit.JoinerServiceConfigAlias/page.json",
+    "pathname": "/references/audit/interfaces/audit.JoinerServiceConfigAlias"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/types/audit.AuditOutcome/page.json",
+    "pathname": "/references/audit/types/audit.AuditOutcome"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/types/audit.JoinerRelationship/page.json",
+    "pathname": "/references/audit/types/audit.JoinerRelationship"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/types/audit.LinkModulesExtraFields/page.json",
+    "pathname": "/references/audit/types/audit.LinkModulesExtraFields"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/types/audit.ModuleJoinerConfig/page.json",
+    "pathname": "/references/audit/types/audit.ModuleJoinerConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit/types/audit.ModuleJoinerRelationship/page.json",
+    "pathname": "/references/audit/types/audit.ModuleJoinerRelationship"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit_models/variables/audit_models.AuditLog/page.json",
+    "pathname": "/references/audit/models/AuditLog"
+  },
+  {
+    "filePath": "/www/apps/resources/references/audit_provider/classes/audit_provider.AbstractAuditProviderService/page.json",
+    "pathname": "/references/audit/provider"
+  },
+  {
     "filePath": "/www/apps/resources/references/auth/IAuthModuleService/methods/auth.IAuthModuleService.authenticate/page.json",
     "pathname": "/references/auth/authenticate"
   },
@@ -2690,6 +2798,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/auth/IAuthModuleService/methods/auth.IAuthModuleService.generateAuthMfaRecoveryCodes/page.json",
     "pathname": "/references/auth/generateAuthMfaRecoveryCodes"
+  },
+  {
+    "filePath": "/www/apps/resources/references/auth/IAuthModuleService/methods/auth.IAuthModuleService.getCredentialsUpdatedAt/page.json",
+    "pathname": "/references/auth/getCredentialsUpdatedAt"
   },
   {
     "filePath": "/www/apps/resources/references/auth/IAuthModuleService/methods/auth.IAuthModuleService.listAndCountAuthIdentities/page.json",
@@ -3860,6 +3972,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/setAuthAppMetadataStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Auth/Steps_Auth/functions/core_flows.Auth.Steps_Auth.validateAuthCallbackStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateAuthCallbackStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Auth/Steps_Auth/variables/core_flows.Auth.Steps_Auth.createPasswordResetTokenStepId/page.json",
     "pathname": "/references/core_flows/Auth/Steps_Auth/variables/core_flows.Auth.Steps_Auth.createPasswordResetTokenStepId"
   },
@@ -3876,6 +3992,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/Auth/Steps_Auth/variables/core_flows.Auth.Steps_Auth.setAuthAppMetadataStepId"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Auth/Steps_Auth/variables/core_flows.Auth.Steps_Auth.validateAuthCallbackStepId/page.json",
+    "pathname": "/references/core_flows/Auth/Steps_Auth/variables/core_flows.Auth.Steps_Auth.validateAuthCallbackStepId"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Auth/Workflows_Auth/functions/core_flows.Auth.Workflows_Auth.generateResetPasswordTokenWorkflow/page.json",
     "pathname": "/references/medusa-workflows/generateResetPasswordTokenWorkflow"
   },
@@ -3888,12 +4008,20 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/setAuthAppMetadataWorkflow"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Auth/Workflows_Auth/functions/core_flows.Auth.Workflows_Auth.validateAuthCallbackWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/validateAuthCallbackWorkflow"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.requestVerificationWorkflowId/page.json",
     "pathname": "/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.requestVerificationWorkflowId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.setAuthAppMetadataWorkflowId/page.json",
     "pathname": "/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.setAuthAppMetadataWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.validateAuthCallbackWorkflowId/page.json",
+    "pathname": "/references/core_flows/Auth/Workflows_Auth/variables/core_flows.Auth.Workflows_Auth.validateAuthCallbackWorkflowId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Auth/core_flows.Auth.Steps_Auth/page.json",
@@ -4354,6 +4482,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCartStep/page.json",
     "pathname": "/references/medusa-workflows/validateCartStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCreditAccountsCurrencyStep/page.json",
+    "pathname": "/references/medusa-workflows/validateCreditAccountsCurrencyStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCustomerStoreCreditAccountStep/page.json",
@@ -5776,6 +5908,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/updateLineItemsStepWithSelector"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Line_Item/Steps_Line_Item/functions/core_flows.Line_Item.Steps_Line_Item.validateLineItemsInCartStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateLineItemsInCartStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.deleteLineItemsStepId/page.json",
     "pathname": "/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.deleteLineItemsStepId"
   },
@@ -5786,6 +5922,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.updateLineItemsStepWithSelectorId/page.json",
     "pathname": "/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.updateLineItemsStepWithSelectorId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.validateLineItemsInCartStepId/page.json",
+    "pathname": "/references/core_flows/Line_Item/Steps_Line_Item/variables/core_flows.Line_Item.Steps_Line_Item.validateLineItemsInCartStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Line_Item/Workflows_Line_Item/functions/core_flows.Line_Item.Workflows_Line_Item.deleteLineItemsWorkflow/page.json",
@@ -6838,6 +6978,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/functions/core_flows.Order.Workflows_Order.validateOrderCreditLinesStep/page.json",
     "pathname": "/references/medusa-workflows/validateOrderCreditLinesStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/functions/core_flows.Order.Workflows_Order.validateReturnShippingOptionStep/page.json",
+    "pathname": "/references/medusa-workflows/validateReturnShippingOptionStep"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/variables/core_flows.Order.Workflows_Order.acceptOrderTransferWorkflowId/page.json",
@@ -10460,6 +10604,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateLineItemPricesStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateLineItemsInCartStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateLineItemsInCartStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidatePaymentProviderInRegionStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidatePaymentProviderInRegionStepInput"
   },
@@ -10538,6 +10686,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AttachInventoryItemToVariantsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AttachInventoryItemToVariantsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AuthCallbackValidatedHookInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AuthCallbackValidatedHookInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.AuthorizePaymentSessionForOrderInput/page.json",
@@ -12432,6 +12584,14 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateActorRolePermissionsStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateAuthCallbackStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateAuthCallbackStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateAuthCallbackWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateAuthCallbackWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateCartShippingOptionsPriceInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateCartShippingOptionsPriceInput"
   },
@@ -12458,6 +12618,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidatePriceListsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidatePriceListsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateReturnShippingOptionStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateReturnShippingOptionStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.ValidateShipmentStepInput/page.json",
@@ -12710,6 +12874,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateClaimStoreCreditAccountInputStepInput/page.json",
     "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateClaimStoreCreditAccountInputStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateCreditAccountsCurrencyStepInput/page.json",
+    "pathname": "/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateCreditAccountsCurrencyStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/plugins_loyalty_src_workflows/interfaces/core_flows.plugins_loyalty_src_workflows.ValidateCustomerStoreCreditAccountStepInput/page.json",
@@ -17708,6 +17876,10 @@ export const filesMap = [
     "pathname": "/references/js_sdk/auth/types/js_sdk.auth.AuthMfaVerifyPayload"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/auth/types/js_sdk.auth.AuthMfaVerifyResponse/page.json",
+    "pathname": "/references/js_sdk/auth/types/js_sdk.auth.AuthMfaVerifyResponse"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/auth/types/js_sdk.auth.AuthRedirectResponse/page.json",
     "pathname": "/references/js_sdk/auth/types/js_sdk.auth.AuthRedirectResponse"
   },
@@ -18298,6 +18470,18 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/modules/api_key_models/page.json",
     "pathname": "/references/api-key/models"
+  },
+  {
+    "filePath": "/www/apps/resources/references/modules/audit/page.json",
+    "pathname": "/references/modules/audit"
+  },
+  {
+    "filePath": "/www/apps/resources/references/modules/audit_models/page.json",
+    "pathname": "/references/audit/models"
+  },
+  {
+    "filePath": "/www/apps/resources/references/modules/audit_provider/page.json",
+    "pathname": "/references/modules/audit_provider"
   },
   {
     "filePath": "/www/apps/resources/references/modules/auth/page.json",
@@ -30644,26 +30828,6 @@ export const filesMap = [
     "pathname": "/references/types/interfaces/types.AdminUpsertGeoZone"
   },
   {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.AuditLogDTO/page.json",
-    "pathname": "/references/types/interfaces/types.AuditLogDTO"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.AuditLogDateRange/page.json",
-    "pathname": "/references/types/interfaces/types.AuditLogDateRange"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.AuditLogFindConfig/page.json",
-    "pathname": "/references/types/interfaces/types.AuditLogFindConfig"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.AuditLogRequest/page.json",
-    "pathname": "/references/types/interfaces/types.AuditLogRequest"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.AuditModuleOptions/page.json",
-    "pathname": "/references/types/interfaces/types.AuditModuleOptions"
-  },
-  {
     "filePath": "/www/apps/resources/references/types/interfaces/types.AuthContext/page.json",
     "pathname": "/references/types/interfaces/types.AuthContext"
   },
@@ -31120,10 +31284,6 @@ export const filesMap = [
     "pathname": "/references/types/interfaces/types.CreateAccountHolderOutput"
   },
   {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.CreateAuditLogDTO/page.json",
-    "pathname": "/references/types/interfaces/types.CreateAuditLogDTO"
-  },
-  {
     "filePath": "/www/apps/resources/references/types/interfaces/types.CreateCartAddressDTO/page.json",
     "pathname": "/references/types/interfaces/types.CreateCartAddressDTO"
   },
@@ -31228,10 +31388,6 @@ export const filesMap = [
     "pathname": "/references/types/interfaces/types.FileServiceUploadResult"
   },
   {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.FilterableAuditLogProps/page.json",
-    "pathname": "/references/types/interfaces/types.FilterableAuditLogProps"
-  },
-  {
     "filePath": "/www/apps/resources/references/types/interfaces/types.FixtureEntryPoints/page.json",
     "pathname": "/references/types/interfaces/types.FixtureEntryPoints"
   },
@@ -31254,10 +31410,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.IAnalyticsProvider/page.json",
     "pathname": "/references/types/interfaces/types.IAnalyticsProvider"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/interfaces/types.IAuditModuleService/page.json",
-    "pathname": "/references/types/interfaces/types.IAuditModuleService"
   },
   {
     "filePath": "/www/apps/resources/references/types/interfaces/types.IAuditProvider/page.json",
@@ -31554,14 +31706,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/types/types.AdminUpsertFulfillmentSetServiceZoneGeoZone/page.json",
     "pathname": "/references/types/types/types.AdminUpsertFulfillmentSetServiceZoneGeoZone"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.AuditActorType/page.json",
-    "pathname": "/references/types/types/types.AuditActorType"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types/types.AuditOutcome/page.json",
-    "pathname": "/references/types/types/types.AuditOutcome"
   },
   {
     "filePath": "/www/apps/resources/references/types/types/types.BasePaymentCollectionStatus/page.json",
@@ -32086,10 +32230,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/types.AnalyticsTypes/page.json",
     "pathname": "/references/types/types.AnalyticsTypes"
-  },
-  {
-    "filePath": "/www/apps/resources/references/types/types.AuditTypes/page.json",
-    "pathname": "/references/types/types.AuditTypes"
   },
   {
     "filePath": "/www/apps/resources/references/types/types.CacheTypes/page.json",

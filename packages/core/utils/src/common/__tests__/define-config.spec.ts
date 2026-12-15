@@ -18,6 +18,7 @@ describe("defineConfig", function () {
     "MEDUSA_CLOUD_EMAILS_ENDPOINT",
     "MEDUSA_CLOUD_PAYMENTS_ENDPOINT",
     "MEDUSA_CLOUD_SEARCH_ENDPOINT",
+    "MEDUSA_CLOUD_SEARCH_SEED_ON_START",
     "MEDUSA_CLOUD_AUDIT_ENDPOINT",
     "MEDUSA_CLOUD_OAUTH_AUTHORIZE_ENDPOINT",
     "MEDUSA_CLOUD_OAUTH_TOKEN_ENDPOINT",
@@ -26,6 +27,8 @@ describe("defineConfig", function () {
     "MEDUSA_CLOUD_OAUTH_JWKS_ENDPOINT",
     "MEDUSA_CLOUD_OAUTH_AUDIENCE",
     "MEDUSA_CLOUD_OAUTH_CLIENT_SECRET",
+    "MEDUSA_OIDC_TOKEN",
+    "MEDUSA_OIDC_TOKEN_FILE",
   ]
   const savedCloudEnv: Record<string, string | undefined> = {}
 
@@ -74,8 +77,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -440,8 +443,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -660,8 +663,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -881,8 +884,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -1092,8 +1095,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -1306,8 +1309,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "disable": true,
@@ -1522,12 +1525,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -1790,8 +1787,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -2016,12 +2013,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -2300,12 +2291,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -2758,8 +2743,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -2997,8 +2982,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -3175,6 +3160,7 @@ describe("defineConfig", function () {
             ],
             "paymentsEndpoint": "test-payments-endpoint",
             "searchEndpoint": undefined,
+            "searchSeedOnStart": undefined,
             "webhookSecret": "test-webhook-secret",
           },
           "databaseUrl": "postgres://localhost/medusa-starter-default",
@@ -3321,8 +3307,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -3493,6 +3479,7 @@ describe("defineConfig", function () {
             "paymentAccounts": undefined,
             "paymentsEndpoint": "overriden-payments-endpoint",
             "searchEndpoint": undefined,
+            "searchSeedOnStart": undefined,
             "webhookSecret": "overriden-webhook-secret",
           },
           "databaseUrl": "postgres://localhost/medusa-starter-default",
@@ -3567,6 +3554,110 @@ describe("defineConfig", function () {
     expect(config.projectConfig.cloud?.searchEndpoint).toBe(
       "https://search.medusa.cloud"
     )
+  })
+
+  it("should only pass the endpoint's own credentials to Medusa Cloud search", function () {
+    const originalEnv = { ...process.env }
+
+    process.env.MEDUSA_CLOUD_ENVIRONMENT_HANDLE = "test-environment"
+    process.env.MEDUSA_CLOUD_API_KEY = "sk_local_payments"
+    process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT =
+      "https://test-environment:sk_search_key@search.medusa.cloud"
+
+    const config = defineConfig()
+
+    process.env = { ...originalEnv }
+
+    expect(config.modules!["search"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({
+          cloud: {
+            endpoint:
+              "https://test-environment:sk_search_key@search.medusa.cloud",
+          },
+        }),
+      })
+    )
+  })
+
+  it("should turn off seeding on start when MEDUSA_CLOUD_SEARCH_SEED_ON_START is false", function () {
+    const originalEnv = { ...process.env }
+
+    process.env.EXECUTION_CONTEXT = "medusa-cloud"
+    process.env.MEDUSA_CLOUD_ENVIRONMENT_HANDLE = "test-environment"
+    process.env.MEDUSA_CLOUD_API_KEY = "test-api-key"
+    process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT = "https://search.medusa.cloud"
+    process.env.MEDUSA_CLOUD_SEARCH_SEED_ON_START = "false"
+
+    const config = defineConfig()
+
+    process.env = { ...originalEnv }
+
+    expect(config.modules!["search"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({ seed_on_start: false }),
+      })
+    )
+  })
+
+  it("should use Medusa Cloud's search and payments hostnames with a Medusa OIDC token", function () {
+    process.env.MEDUSA_OIDC_TOKEN = "medusa-oidc-token"
+
+    const config = defineConfig()
+
+    expect(config.projectConfig.cloud).toEqual(
+      expect.objectContaining({
+        searchEndpoint: "https://search.medusajs.cloud",
+        paymentsEndpoint: "https://pay.medusajs.cloud",
+        paymentAccounts: ["default"],
+      })
+    )
+    expect(config.modules!["search"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({
+          default_provider: "search-medusa",
+        }),
+      })
+    )
+    expect(config.modules!["payment"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({
+          cloud: expect.objectContaining({
+            endpoint: "https://pay.medusajs.cloud",
+            payment_accounts: ["default"],
+          }),
+        }),
+      })
+    )
+  })
+
+  it("should prefer the endpoint and payment account variables over the OIDC defaults", function () {
+    const originalEnv = { ...process.env }
+
+    process.env.MEDUSA_OIDC_TOKEN_FILE = "/var/run/medusa/token"
+    process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT = "https://search.staging.test"
+    process.env.MEDUSA_CLOUD_PAYMENTS_ENDPOINT = "https://pay.staging.test"
+    process.env.MEDUSA_CLOUD_PAYMENT_ACCOUNTS = "eu"
+
+    const config = defineConfig()
+
+    process.env = { ...originalEnv }
+
+    expect(config.projectConfig.cloud).toEqual(
+      expect.objectContaining({
+        searchEndpoint: "https://search.staging.test",
+        paymentsEndpoint: "https://pay.staging.test",
+        paymentAccounts: ["eu"],
+      })
+    )
+  })
+
+  it("should not default to Medusa Cloud's hostnames without a Medusa OIDC token", function () {
+    const config = defineConfig()
+
+    expect(config.projectConfig.cloud?.searchEndpoint).toBeUndefined()
+    expect(config.projectConfig.cloud?.paymentsEndpoint).toBeUndefined()
+    expect(config.projectConfig.cloud?.paymentAccounts).toBeUndefined()
   })
 
   describe("licensed module defaults", function () {
@@ -3678,10 +3769,20 @@ describe("defineConfig", function () {
       expect(defineConfig().modules![Modules.AUDIT]).toBeUndefined()
     })
 
-    it("should not add the audit module in cloud without the API key", function () {
+    it("should add the audit module in cloud without the API key, for a Medusa OIDC token", function () {
       setCloud()
       setLicense(["audit"])
       delete process.env.MEDUSA_CLOUD_API_KEY
+
+      expect(defineConfig().modules![Modules.AUDIT]).toEqual(
+        expect.objectContaining({ resolve: "@medusajs/medusa/audit" })
+      )
+    })
+
+    it("should not add the audit module in cloud with the API key but no environment handle", function () {
+      setCloud()
+      setLicense(["audit"])
+      delete process.env.MEDUSA_CLOUD_ENVIRONMENT_HANDLE
 
       expect(defineConfig().modules![Modules.AUDIT]).toBeUndefined()
     })
@@ -3855,6 +3956,39 @@ describe("defineConfig", function () {
           disable: true,
         })
       )
+    })
+  })
+
+  describe("cloud caching defaults", function () {
+    const originalEnv = { ...process.env }
+
+    afterEach(() => {
+      process.env = { ...originalEnv }
+    })
+
+    it("should fall back to REDIS_URL for caching-redis when CACHE_REDIS_URL is not set in cloud", function () {
+      process.env.EXECUTION_CONTEXT = "medusa-cloud"
+      process.env.REDIS_URL = "redis://localhost:6379"
+      delete process.env.CACHE_REDIS_URL
+
+      const config = defineConfig()
+
+      expect(config.modules![Modules.CACHE]).toBeUndefined()
+      expect(config.modules![Modules.CACHING]).toEqual({
+        resolve: "@medusajs/medusa/caching",
+        options: {
+          providers: [
+            {
+              id: "caching-redis",
+              resolve: "@medusajs/medusa/caching-redis",
+              is_default: true,
+              options: {
+                redisUrl: "redis://localhost:6379",
+              },
+            },
+          ],
+        },
+      })
     })
   })
 

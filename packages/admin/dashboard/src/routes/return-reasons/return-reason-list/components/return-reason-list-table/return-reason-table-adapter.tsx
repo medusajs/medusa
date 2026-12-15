@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { ReturnReasonListTableActions } from "./return-reason-list-table-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 export function createReturnReasonTableAdapter({
   t,
@@ -30,14 +31,7 @@ export function createReturnReasonTableAdapter({
         useReturnReasons(
           { fields, ...params },
           {
-            placeholderData: (previousData, previousQuery: any) => {
-              const prevFields =
-                previousQuery?.[previousQuery?.length - 1]?.query?.fields
-              if (prevFields && prevFields !== fields) {
-                return undefined
-              }
-              return previousData
-            },
+            placeholderData: keepPreviousDataForFields(fields),
           }
         )
       return { data: return_reasons, count, isLoading, isError, error }

@@ -1,0 +1,75 @@
+# @medusajs/bundler
+
+Bundles the compiled backend of a Medusa app (`.medusa/server`) into one file, `medusa-bundle.main.js`, with a launcher, `medusa-bundle.js`, so boot evaluates as little as possible. It is specific to Medusa's compiled output (it knows `@medusajs/medusa`'s `dist` layout and the framework's runtime lookups) and is used through `medusa build --bundle`, not directly.
+
+## Using this package
+
+`@medusajs/medusa`'s `build` command is the only caller (`packages/medusa/src/commands/build.ts`). It is a regular dependency of `@medusajs/medusa`, in the same version, so projects don't install it themselves:
+
+```ts
+const { bundleBackend } = await import("@medusajs/bundler")
+const { collectBuildManifest } = await import("./utils/bundle/collect.js")
+
+await bundleBackend({
+  directory, // the project
+  outDir, // the compiled backend
+  logger,
+  medusaDist: path.join(__dirname, ".."), // @medusajs/medusa's dist folder
+  collect: () => collectBuildManifest(outDir),
+})
+```
+
+- Public API (`src/index.ts`): `bundleBackend`, `BUNDLE_FILE_NAME` (`medusa-bundle.js`), `BUNDLE_MARKER`, and the types `BundleBackendOptions` and `Collected`. Everything else is internal.
+- The launcher also has `check`, run only through `node medusa-bundle.js check` (never by the CLI): the bundle's load check, implemented in `@medusajs/medusa`'s `commands/check-bundle.ts`. `bundleBackend` writes `medusa-bundle.packages.json` (the `package.json` of every package copied into the output's `node_modules`, as `nm:` keys) for it to verify.
+- `medusa start` and `medusa db:migrate*` only hand over to `medusa-bundle.js` when its first line is `BUNDLE_MARKER` (`packages/cli/medusa-cli/cli.js`, and `src/create-cli.ts` for `start` when `cli.js` fell back to the full CLI).
+- The collection pass (booting the compiled app without a database to find the manifest, loaded files and file reads) is not here: `@medusajs/medusa` runs it (`commands/utils/bundle/collect.ts`, `collect-runner.ts`) and passes the result as `collect`. `Collected` is the shape it returns. It reads the resource files (routes, subscribers, workflows, hooks) from their compiled source instead of loading them; middlewares and files it can't describe load at boot. `Collected.unreadable` lists those files with why (the bundler logs a count at `info` and the list at `debug`: `describeUnreadable` and `listUnreadable` in `manifest.ts`). `Collected.loaded` includes every file the manifest references, which is how the bundler finds the `@medusajs/*` package folders to scan into the registry.
+- No runtime dependency on any `@medusajs/*` package. `@medusajs/framework` is a dev dependency for `import type` only; anything resolved from Medusa (dotenv, `@medusajs/utils`, `@medusajs/cli`) is resolved from `medusaDist`.
+
+## Architecture
+
+`src/` by job:
+
+- `bundle-backend.ts`: `bundleBackend`, the orchestration. Collects, selects the files, snapshots what boot reads from disk, writes the entry, runs esbuild, traces what is still loaded from disk, writes the launcher and the code cache.
+- `selection.ts`: what goes into the bundle (`createRegistrable`, `scanDirectory`, `findUnusedModuleEntries`, `packagesResolvedByName`, `addPackageExportResolutions`), `BUILD_TOOLING` (never bundled or traced) and the stubs for build-only commands (`createBuildOnlyCommandMatcher`), and `createLeftOut` (what is neither bundled nor traced).
+- `transforms.ts`: `createTransforms`, the esbuild plugins: external handling, lazy re-export files, lazy top-level requires (`usedOnlyThroughMembers`), and keeping each file's identity (`__filename`, `defineFileConfig`).
+- `trace.ts`: the file trace and what follows from it. `traceFiles` runs `@vercel/nft` over the bundled files, `startTrace` runs it in a child process (`trace-process.ts`) while esbuild bundles, `copyTracedFiles` copies what the bundle doesn't contain next to it in the same `node_modules` layout, and `vendorPackages` copies packages with native addons.
+- `include.ts`: `copyIncludedFiles`, the `bundle.include` files (from `Collected.include`): an app file lands next to the bundle at its project-relative path, a package file under the output's `node_modules` at its real path (the `nm:` layout, so pnpm's `.pnpm` folders and linked packages work); anything already there is kept, a pattern matching nothing warns, `..` and absolute patterns throw.
+- `code-cache.ts`: `writeCodeCache`, V8's code cache for the main file (`medusa-bundle.main.cache`), made in a child process without running the file. The launcher compiles the main file with it (`vm.compileFunction`) and runs it as a CommonJS module, like `require` would.
+- `duplicates.ts`: `findDuplicatePackages` and `describeDuplicatePackages`, the build warning for `@medusajs/*` packages installed in more than one place among the bundled files.
+- `packages.ts`: package lookups (`findPackageRoot`, `readPackageName`, `packageNameOf`, `packageDistOf`, `nearestPackageDir`, `findNodeModulesRoot`, `resolveFrom`) and `isEmbeddable`, the filter for which build-time file reads are embedded in the bundle.
+- `paths.ts`: the `app:` and `nm:` keys that make paths relocatable, and their run-time counterpart.
+- `manifest.ts`: rewrites the manifest's paths to keys, and `describeManifest`, the build log line (counts the project's own routes and workflows, not `@medusajs/*` ones).
+- `constants.ts`, `types.ts`, `index.ts`.
+- `runtime/`: code generated into the bundle, one template string per file (`entry.ts` builds the entry from the others, `launcher.ts`, `virtual-fs.ts`, `missing-module-hint.ts`, `call-entry.ts`).
+
+Everything the code derives from `@medusajs/medusa`'s `dist` comes from `medusaDist`: `commands/start.js`, `commands/db/*.js`, the build-only commands (`build`, `develop`, `lint`, `plugin/`, and `@medusajs/cli`'s `dist/commands`), `modules/*.js` entries, and the `commands/utils/bundle/` folder (the collection pass), which is kept out of the bundle and the trace.
+
+## Development
+
+```bash
+cd packages/core/bundler
+yarn build
+yarn test
+```
+
+`launcher.spec.ts` reads `packages/cli/medusa-cli/bundle-flags.js` (the table `cli.js` and `medusa start` use) to check the launcher's flag table matches it.
+
+## Gotchas
+
+- The virtual fs answers `readFile*` only for files whose content is embedded. A file a snapshotted listing names but the bundle doesn't embed is read from the disk, which is how a `bundle.include` file inside a plugin or module package is found.
+- `runtime/virtual-fs.ts` also decorates `ENOENT` errors of `readFile*` and `open*` (and so `createReadStream`) for paths in the bundle's territory with a `bundle.include` hint: message only, on a failed read only (an open for writing, appending or `r+` is left alone). Not covered: `fs.promises` `FileHandle.readFile`, `opendir`, `copyFile`, and reads made by native code.
+- To check that a change to `selection.ts`, `transforms.ts` or `runtime/` leaves the bundle alone, build the same app before and after and compare `medusa-bundle.main.js`. The tables embedded in it are written in key order so that two builds of the same input are comparable.
+- The `runtime/` strings are JavaScript in template literals: escaping (`\\n`) and `${...}` matter. The launcher's flag table must stay in sync with `bundle-flags.js` in `@medusajs/cli`.
+- `transforms.ts` rewrites `getCallerFilePath` in `@medusajs/utils`; if the compiled output changes, the build fails on purpose rather than shipping wrong paths.
+- `findPackageRoot` is cached per directory and includes the filesystem root; `nearestPackageDir` is not cached and never checks the root. `isBuildToolingPath` (trace) matches the `node_modules` path, `BUILD_TOOLING` against a package name elsewhere.
+- A plugin's `.medusa/server/src` folder is bundled whole (`pluginDirs`), like the app and first-party packages: its loaders scan folders at run time (jobs, migration scripts) that the collection pass doesn't import.
+- Add new build-only tooling (anything only `medusa build` or `medusa develop` loads) to `BUILD_TOOLING`, or it is bundled and traced into every app. Only list packages nothing needs at run time: `@swc/helpers` is required by code swc compiled, so the `@swc` scope is not excluded as a whole.
+- Files the collection pass saw read outside the app are embedded in the bundle (served by the virtual fs) only when they are inside a `node_modules` directory or a bundled package's root (`isEmbeddable`). A file a configuration reads while loading (a certificate or secret) is never embedded.
+- The code cache exists for memory: parsing the whole main file at boot takes several times its size (about 180 MB for a 24 MB bundle), which the process then holds on to. V8 silently ignores a cache made by another Node version, on another architecture or with other V8 flags (`--expose-gc`, `--stack-trace-limit`, `--no-opt`, `--jitless`; heap size flags and `--inspect` are fine) and parses the file as before, so a missing or rejected cache only costs memory. The cache must be compiled with the same parameter list the launcher uses (`MAIN_PARAMETERS`). A build that can't write it warns and goes on.
+- A package manager installs a package twice, at the same version, when its peer dependencies resolve differently for two dependents (e.g. the app depends on express 4 while `@medusajs/utils` needs express 5). Both copies are bundled and each has its own module state, as when the app runs unbundled. The build warns (`duplicates.ts`) but doesn't fail, and doesn't merge the copies: the bundle has to behave like the unbundled app.
+- The registry's entries are `() => require(file)`: the module itself for a bundled file, a plain require that comes back to the `_load` hook for a file left external. `__medusaCallEntry` (`runtime/call-entry.ts`) tells them apart by calling: a bundled file required again while it loads (e.g. `createWorkflow` looking up the workflow whose file is loading, through a second copy of `@medusajs/utils`) gets what it exported so far, like a circular require in Node; only an external entry loads from the disk.
+- Don't call `build.resolve` for every import in the `externals` plugin. Each call makes esbuild resolve with empty directory caches (a few milliseconds of CPU), and a build has tens of thousands of imports: that was most of the bundle step's time. The plugin decides from the path alone for Node's modules and for imports by path of a file or folder index that exists, and returns nothing so esbuild resolves them itself. Package names are resolved once per `resolutionScope` (the closest folder with a `node_modules`, `package.json`, `tsconfig.json` or `jsconfig.json`).
+- Imports by path inside a `"type": "module"` package still go through `build.resolve`. Resolved by esbuild itself, the importing file is known to be an ES module for Node and its imports of CommonJS modules compile differently (`__toESM(x, 1)`); a path returned from the plugin loses that. Changing it changes the bundle's code.
+- The trace starts before esbuild and its result is awaited before `vendorPackages` writes to the output's `node_modules`. It used to run after: a file of the app that requires a vendored package then resolved to the copy in the output, which isn't traced. `isTraceOutdated` detects that (the trace lists what the app's own files load in `fromApp`) and the trace runs again after vendoring, so the output is the same either way.
+- The trace runs in a child process, not a worker thread (about a third slower there). Its input (`TraceInput`) has to be plain data. Splitting the entries over several processes doesn't help: each part walks most of the same dependency graph.
+- `esbuild` is loaded lazily inside `bundleBackend` so importing this package costs nothing when no bundle is built.

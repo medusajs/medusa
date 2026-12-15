@@ -74,6 +74,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Proširi {{title}}",
     "numberOfKeys_one": "{{count}} ključ",
     "numberOfKeys_few": "{{count}} ključa",
     "numberOfKeys_other": "{{count}} ključeva",
@@ -288,6 +289,7 @@
         "title": "Navigacija",
         "description": "Navigacijski meni za nadzornu ploču."
       },
+      "toggleSidebar": "Prikaži/sakrij bočnu traku",
       "common": {
         "extensions": "Ekstenzije"
       },
@@ -2432,6 +2434,10 @@
         "title": "Maksimalna količina",
         "description": "Maksimalna količina proizvoda na koju se ova promocija primjenjuje."
       },
+      "line_item_min_quantity": {
+        "title": "Minimalna količina",
+        "description": "Minimalna količina koju jedna stavka narudžbe mora imati da bi se ova promocija primijenila na nju."
+      },
       "type": {
         "standard": {
           "title": "Standardno",
@@ -3700,6 +3706,7 @@
     "subtitle": "Pregledajte registrirane indekse pretrage i obnovite ih iz izvornih podataka.",
     "fieldsLabel": "Indeksirana polja",
     "providerLabel": "Pružatelj",
+    "lastSyncedAtLabel": "Posljednje sinhronizovano",
     "reindex": "Ponovo indeksiraj",
     "reindexConfirmationTitle": "Ponovo indeksirati {{name}}?",
     "reindexConfirmation": "Ovo obnavlja indeks \"{{name}}\" iz njegovih izvornih podataka. Rezultati pretrage za ovaj indeks mogu biti nepotpuni dok se obnova ne završi.",
@@ -4070,7 +4077,8 @@
     },
     "noPermissions": {
       "title": "Još nema dozvola",
-      "description": "Nemate dodijeljenih dozvola. Obratite se svom administratoru da biste zatražili pristup područjima koja su vam potrebna."
+      "description": "Nemate dodijeljenih dozvola. Obratite se svom administratoru da biste zatražili pristup područjima koja su vam potrebna.",
+      "noRoleDescription": "Još nemate dodijeljenu ulogu. Zamolite administratora da vam dodijeli ulogu."
     },
     "requiredPermissions": {
       "title": "Potrebne dozvole",

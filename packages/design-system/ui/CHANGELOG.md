@@ -1,5 +1,32 @@
 # @medusajs/ui
 
+## 4.3.3
+
+### Patch Changes
+
+- [#18169](https://github.com/medusajs/medusa/pull/18169) [`992c07b`](https://github.com/medusajs/medusa/commit/992c07b48d53d5292c92caa51db739c7e7b5238d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(ui): don't show an empty tooltip on DataTable cells without text
+
+- [#18004](https://github.com/medusajs/medusa/pull/18004) [`578f13b`](https://github.com/medusajs/medusa/commit/578f13b44aeea7cbe9bd3df07d5f292ffb38192c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(ui): fix `CodeBlock` line numbers layout in Tailwind v4 apps
+
+- Updated dependencies []:
+  - @medusajs/icons@2.24.0
+
+## 4.3.2
+
+### Patch Changes
+
+- [#18056](https://github.com/medusajs/medusa/pull/18056) [`a55de46`](https://github.com/medusajs/medusa/commit/a55de464e0a7787ccac9de7bdea0563637f03bb8) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(ui): give the Drawer and FocusModal header close buttons an accessible name
+
+- Updated dependencies []:
+  - @medusajs/icons@2.23.2
+
+## 4.3.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.23.1
+
 ## 4.3.0
 
 ### Minor Changes

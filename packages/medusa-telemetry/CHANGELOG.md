@@ -1,5 +1,19 @@
 # Change Log
 
+## 2.24.0
+
+### Patch Changes
+
+- [#18009](https://github.com/medusajs/medusa/pull/18009) [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(telemetry,framework,medusa,create-medusa-app): fix install crash as root, hang without DATABASE_URL, and wrong db:setup default database name
+
+## 2.23.2
+
+## 2.23.1
+
+### Patch Changes
+
+- [#17941](https://github.com/medusajs/medusa/pull/17941) [`d0f627d`](https://github.com/medusajs/medusa/commit/d0f627df80a83adfe9325238c831166e3fd235f4) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(telemetry): replace deprecated axios-retry with an inline retry loop
+
 ## 2.23.0
 
 ## 2.22.7

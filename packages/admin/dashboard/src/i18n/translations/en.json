@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "Expand {{title}}",
     "numberOfKeys_one": "{{count}} key",
     "numberOfKeys_other": "{{count}} keys",
     "drawer": {
@@ -268,6 +269,7 @@
         "title": "Navigation",
         "description": "Navigation menu for the dashboard."
       },
+      "toggleSidebar": "Toggle sidebar",
       "common": {
         "extensions": "Extensions"
       },
@@ -1268,6 +1270,7 @@
       "shippingSubtotal": "Shipping Subtotal",
       "discountSubtotal": "Discount Subtotal",
       "taxTotal": "Tax Total",
+      "originalTotal": "Original Total",
       "totalAfterDiscount": "Total After Discount"
     },
     "transfer": {
@@ -2382,6 +2385,10 @@
       "max_quantity": {
         "title": "Maximum Quantity",
         "description": "Maximum quantity of items this promotion applies to."
+      },
+      "line_item_min_quantity": {
+        "title": "Minimum Quantity",
+        "description": "Minimum quantity a single line item must have for this promotion to apply to it."
       },
       "type": {
         "standard": {
@@ -3611,6 +3618,7 @@
     "subtitle": "View registered search indexes and rebuild them from source data.",
     "fieldsLabel": "Indexed fields",
     "providerLabel": "Provider",
+    "lastSyncedAtLabel": "Last synced",
     "reindex": "Reindex",
     "reindexConfirmationTitle": "Reindex {{name}}?",
     "reindexConfirmation": "This rebuilds the \"{{name}}\" index from its source data. Search results for this index may be incomplete until the rebuild finishes.",
@@ -3974,7 +3982,8 @@
     },
     "noPermissions": {
       "title": "No permissions yet",
-      "description": "You don't have any permissions assigned yet. Reach out to your administrator to request access to the areas you need."
+      "description": "You don't have any permissions assigned yet. Reach out to your administrator to request access to the areas you need.",
+      "noRoleDescription": "You don't have a role assigned yet. Ask an administrator to assign a role to you."
     },
     "requiredPermissions": {
       "title": "Required permissions",

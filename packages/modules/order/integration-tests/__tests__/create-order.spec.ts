@@ -491,6 +491,46 @@ moduleIntegrationTestRunner<IOrderModuleService>({
         expect(normalizeBigNumbers(paginated).items).toEqual(expectedItems)
       })
 
+      it("should return all order columns on a paginated read with items and no select", async function () {
+        const createdOrder = await service.createOrders({
+          ...input,
+          metadata: { source: "test" },
+        })
+
+        const pickOrderFields = (order: any) => ({
+          id: order.id,
+          email: order.email,
+          status: order.status,
+          currency_code: order.currency_code,
+          metadata: order.metadata,
+          created_at: order.created_at,
+          item_titles: order.items.map((item) => item.title).sort(),
+        })
+
+        const expectedOrder = {
+          id: createdOrder.id,
+          email: "foo@bar.com",
+          status: "pending",
+          currency_code: "usd",
+          metadata: { source: "test" },
+          created_at: expect.any(Date),
+          item_titles: ["Item 1", "Item 2", "Item 3"],
+        }
+
+        const [listed] = await service.listOrders(
+          { email: "foo@bar.com" },
+          { relations: ["items"], take: 10 }
+        )
+        expect(pickOrderFields(listed)).toEqual(expectedOrder)
+
+        const [[paginated], count] = await service.listAndCountOrders(
+          { email: "foo@bar.com" },
+          { relations: ["items"], take: 10, skip: 0 }
+        )
+        expect(count).toEqual(1)
+        expect(pickOrderFields(paginated)).toEqual(expectedOrder)
+      })
+
       it("should return order transactions", async function () {
         const createdOrder = await service.createOrders(input)
         const getOrder = await service.retrieveOrder(createdOrder.id, {

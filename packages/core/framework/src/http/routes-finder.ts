@@ -21,13 +21,26 @@ function loadPathToRegexp(): PathToRegexp {
   return pathToRegexpModule
 }
 
+const MAX_CACHED_MATCHES = 1000
+const compiledRegexCache = new Map<string, RegExp>()
+
+function getCompiledRegex(matcher: string): RegExp {
+  const expressPath = toExpressPath(matcher)
+  let regex = compiledRegexCache.get(expressPath)
+  if (!regex) {
+    regex = loadPathToRegexp().pathToRegexp(expressPath).regexp
+    compiledRegexCache.set(expressPath, regex)
+  }
+  return regex
+}
+
 export class RoutesFinder<
   T extends
     | { matcher: string | RegExp; methods: MiddlewareVerb | MiddlewareVerb[] }
     | { matcher: string | RegExp; method: RouteVerb },
 > {
   /**
-   * Cache of existing matches to avoid regex tests on every
+   * LRU cache of existing matches to avoid regex tests on every
    * single HTTP request
    */
   #existingMatches: Map<
@@ -69,8 +82,7 @@ export class RoutesFinder<
 
     this.#routes.push({
       ...route,
-      matchRegex: loadPathToRegexp().pathToRegexp(toExpressPath(route.matcher))
-        .regexp,
+      matchRegex: getCompiledRegex(route.matcher),
     })
   }
 
@@ -79,8 +91,11 @@ export class RoutesFinder<
    */
   find(url: string, method: MiddlewareVerb) {
     const key = `${method}:${url}`
-    if (this.#existingMatches.has(key)) {
-      return this.#existingMatches.get(key)
+    const cached = this.#existingMatches.get(key)
+    if (cached !== undefined) {
+      this.#existingMatches.delete(key)
+      this.#existingMatches.set(key, cached)
+      return cached
     }
 
     const result =
@@ -91,6 +106,9 @@ export class RoutesFinder<
         return route.method === method && route.matchRegex.test(url)
       }) ?? null
 
+    if (this.#existingMatches.size >= MAX_CACHED_MATCHES) {
+      this.#existingMatches.delete(this.#existingMatches.keys().next().value!)
+    }
     this.#existingMatches.set(key, result)
     return result
   }

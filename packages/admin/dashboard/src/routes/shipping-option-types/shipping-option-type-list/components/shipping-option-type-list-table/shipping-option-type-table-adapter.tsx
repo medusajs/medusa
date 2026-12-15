@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { ShippingOptionTypeRowActions } from "./shipping-option-type-table-row-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 export function createShippingOptionTypeTableAdapter({
   t,
@@ -30,14 +31,7 @@ export function createShippingOptionTypeTableAdapter({
         useShippingOptionTypes(
           { fields, ...params },
           {
-            placeholderData: (previousData: any, previousQuery: any) => {
-              const prevFields =
-                previousQuery?.[previousQuery?.length - 1]?.query?.fields
-              if (prevFields && prevFields !== fields) {
-                return undefined
-              }
-              return previousData
-            },
+            placeholderData: keepPreviousDataForFields(fields),
           }
         )
       return { data: shipping_option_types, count, isLoading, isError, error }
