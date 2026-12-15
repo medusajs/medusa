@@ -1,5 +1,16 @@
 # @medusajs/ui
 
+## 4.3.3
+
+### Patch Changes
+
+- [#18169](https://github.com/medusajs/medusa/pull/18169) [`992c07b`](https://github.com/medusajs/medusa/commit/992c07b48d53d5292c92caa51db739c7e7b5238d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(ui): don't show an empty tooltip on DataTable cells without text
+
+- [#18004](https://github.com/medusajs/medusa/pull/18004) [`578f13b`](https://github.com/medusajs/medusa/commit/578f13b44aeea7cbe9bd3df07d5f292ffb38192c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(ui): fix `CodeBlock` line numbers layout in Tailwind v4 apps
+
+- Updated dependencies []:
+  - @medusajs/icons@2.24.0
+
 ## 4.3.2
 
 ### Patch Changes

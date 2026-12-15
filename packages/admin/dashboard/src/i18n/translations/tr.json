@@ -2326,6 +2326,10 @@
         "title": "Maksimum Miktar",
         "description": "Bu promosyonun uygulanacağı maksimum ürün miktarı."
       },
+      "line_item_min_quantity": {
+        "title": "Minimum Miktar",
+        "description": "Bu promosyonun uygulanabilmesi için tek bir satır öğesinin sahip olması gereken minimum miktar."
+      },
       "type": {
         "standard": {
           "title": "Standart",

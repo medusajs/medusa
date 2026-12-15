@@ -4,6 +4,7 @@ import {
 } from "@medusajs/framework/http"
 import { HttpTypes } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { filterProductsBySalesChannels } from "../utils/filter-products-by-sales-channels"
 import { publishedProductsContext } from "../utils/published-products-context"
 
 export const GET = async (
@@ -24,6 +25,8 @@ export const GET = async (
       locale: req.locale,
     }
   )
+
+  await filterProductsBySalesChannels(req, product_types)
 
   res.json({
     product_types,

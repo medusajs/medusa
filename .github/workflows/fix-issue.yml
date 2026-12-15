@@ -3,7 +3,7 @@ run-name: "${{ inputs.issue && format('Fix issue #{0}', inputs.issue) || 'Fix is
 
 on:
   schedule:
-    - cron: "0 10 * * *" # Every day at 10:00 UTC
+    - cron: "0 */3 * * *" # Every 3 hours
   workflow_dispatch:
     inputs:
       issue:
@@ -30,7 +30,7 @@ on:
         default: ""
         type: string
       all_issues:
-        description: "When issue is empty, consider ALL DX triage tickets, not just those created in the past 24 hours"
+        description: "When issue is empty, consider ALL DX triage tickets, not just those created in the past 4 hours"
         type: boolean
         default: false
         required: false
@@ -190,7 +190,7 @@ jobs:
         if: inputs.issue == ''
         env:
           LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
-          SINCE: ${{ inputs.all_issues == true && 'all' || '-P1D' }}
+          SINCE: ${{ inputs.all_issues == true && 'all' || '-PT4H' }}
         run: |
           set -euo pipefail
           jq -n --arg since "$SINCE" '{

@@ -33,7 +33,9 @@ export async function generateJwtTokenWithChecks(
   )
   const { http } = config.projectConfig
 
-  const generateActorlessToken = async () =>
+  const generateActorlessToken = async (
+    challenge: AuthMfaChallengeDTO | undefined
+  ) =>
     await generateJwtTokenForAuthIdentity(
       {
         authIdentity,
@@ -41,7 +43,7 @@ export async function generateJwtTokenWithChecks(
         authProvider: authProvider,
         container: container,
         mfaEnabled: !!mfaChallenge,
-        mfaChallengeId: mfaChallenge?.id,
+        mfaChallengeId: challenge?.id,
       },
       {
         secret: http.jwtSecret!,
@@ -67,7 +69,8 @@ export async function generateJwtTokenWithChecks(
     return {
       verification_required: true,
       verification,
-      token: await generateActorlessToken(),
+      // The MFA challenge can only be completed once the verification is done.
+      token: await generateActorlessToken(undefined),
     }
   }
 
@@ -75,7 +78,7 @@ export async function generateJwtTokenWithChecks(
     return {
       mfa_required: true,
       mfa_challenge: mfaChallenge,
-      token: await generateActorlessToken(),
+      token: await generateActorlessToken(mfaChallenge),
     }
   }
 

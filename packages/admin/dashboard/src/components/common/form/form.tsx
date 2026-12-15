@@ -25,7 +25,7 @@ import {
 } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
-const Provider = FormProvider
+const Provider: typeof FormProvider = (props) => <FormProvider {...props} />
 
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,

@@ -2435,6 +2435,10 @@
         "title": "Cantitate maxima",
         "description": "Cantitatea maximă de articole pentru care se aplică această promoție."
       },
+      "line_item_min_quantity": {
+        "title": "Cantitate minimă",
+        "description": "Cantitatea minimă pe care un singur articol din coș trebuie să o aibă pentru ca această promoție să i se aplice."
+      },
       "type": {
         "standard": {
           "title": "Standard",

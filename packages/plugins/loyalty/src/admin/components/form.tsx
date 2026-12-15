@@ -24,7 +24,7 @@ import {
   useFormState,
 } from "react-hook-form";
 
-const Provider = FormProvider;
+const Provider: typeof FormProvider = (props) => <FormProvider {...props} />;
 
 type FormFieldContextValue<
   TFieldValues extends FieldValues = FieldValues,

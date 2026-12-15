@@ -4938,6 +4938,9 @@
             "taxTotal": {
               "type": "string"
             },
+            "originalTotal": {
+              "type": "string"
+            },
             "totalAfterDiscount": {
               "type": "string"
             }
@@ -4956,6 +4959,7 @@
             "shippingSubtotal",
             "discountSubtotal",
             "taxTotal",
+            "originalTotal",
             "totalAfterDiscount"
           ],
           "additionalProperties": false
@@ -14306,11 +14310,22 @@
         "serverError": {
           "type": "string"
         },
+        "passwordLoginBlocked": {
+          "type": "string"
+        },
+        "passwordChangeBlocked": {
+          "type": "string"
+        },
         "invalidCredentials": {
           "type": "string"
         }
       },
-      "required": ["serverError", "invalidCredentials"],
+      "required": [
+        "serverError",
+        "passwordLoginBlocked",
+        "passwordChangeBlocked",
+        "invalidCredentials"
+      ],
       "additionalProperties": false
     },
     "statuses": {

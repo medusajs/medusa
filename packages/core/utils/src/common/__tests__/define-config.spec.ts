@@ -77,8 +77,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -443,8 +443,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -663,8 +663,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -884,8 +884,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -1095,8 +1095,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -1309,8 +1309,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "disable": true,
@@ -1525,12 +1525,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -1793,8 +1787,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -2019,12 +2013,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -2303,12 +2291,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -2761,8 +2743,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -3000,8 +2982,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -3325,8 +3307,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -3974,6 +3956,39 @@ describe("defineConfig", function () {
           disable: true,
         })
       )
+    })
+  })
+
+  describe("cloud caching defaults", function () {
+    const originalEnv = { ...process.env }
+
+    afterEach(() => {
+      process.env = { ...originalEnv }
+    })
+
+    it("should fall back to REDIS_URL for caching-redis when CACHE_REDIS_URL is not set in cloud", function () {
+      process.env.EXECUTION_CONTEXT = "medusa-cloud"
+      process.env.REDIS_URL = "redis://localhost:6379"
+      delete process.env.CACHE_REDIS_URL
+
+      const config = defineConfig()
+
+      expect(config.modules![Modules.CACHE]).toBeUndefined()
+      expect(config.modules![Modules.CACHING]).toEqual({
+        resolve: "@medusajs/medusa/caching",
+        options: {
+          providers: [
+            {
+              id: "caching-redis",
+              resolve: "@medusajs/medusa/caching-redis",
+              is_default: true,
+              options: {
+                redisUrl: "redis://localhost:6379",
+              },
+            },
+          ],
+        },
+      })
     })
   })
 

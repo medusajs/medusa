@@ -1270,6 +1270,7 @@
       "shippingSubtotal": "Shipping Subtotal",
       "discountSubtotal": "Discount Subtotal",
       "taxTotal": "Tax Total",
+      "originalTotal": "Original Total",
       "totalAfterDiscount": "Total After Discount"
     },
     "transfer": {
@@ -3729,6 +3730,8 @@
   },
   "errors": {
     "serverError": "Server error - Try again later.",
+    "passwordLoginBlocked": "Sign-in was blocked. If this password was exposed in a data breach, reset it or use another sign-in method.",
+    "passwordChangeBlocked": "This request was blocked. Try a unique password that you haven’t used before.",
     "invalidCredentials": "Wrong email or password"
   },
   "statuses": {
