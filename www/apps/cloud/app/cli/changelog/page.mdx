@@ -50,7 +50,7 @@ In this guide, you'll find the notable changes to the Cloud CLI (`mcloud`) for e
 
 - `mcloud link` — new command to link the current directory to a Cloud project, saved in `.medusa/project.json`. Interactively picks a project if `--project` is not passed.
 - `mcloud unlink` — new command to remove the project link and delete the associated local agent environment (including its database and search). Prompts for confirmation unless `--yes` / `-y` is passed.
-- `mcloud agent-env create` — new command to create a personal cloud environment for running the linked project locally, with its own database and search copy.
+- `mcloud agent-env create` — new command to create a personal Cloud environment for running the linked project locally, with its own database and search copy.
 - `mcloud agent-env token` — new command to fetch a Medusa OIDC token for the local agent environment and save it to `.env` as `MEDUSA_OIDC_TOKEN`. Pass `--json` to print the token instead of writing the file.
 
 ---

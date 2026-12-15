@@ -6465,16 +6465,16 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
             },
             {
               "loaded": true,
-              "type": "ref",
+              "type": "link",
+              "path": "/commerce-modules/order/secure-order-retrieval",
               "title": "Restrict Order Retrieval",
-              "path": "https://docs.medusajs.com/resources/commerce-modules/order/secure-order-retrieval",
               "children": []
             },
             {
               "loaded": true,
-              "type": "ref",
+              "type": "link",
+              "path": "/commerce-modules/order/secure-return-creation",
               "title": "Restrict Return Creation",
-              "path": "https://docs.medusajs.com/resources/commerce-modules/order/secure-return-creation",
               "children": []
             },
             {

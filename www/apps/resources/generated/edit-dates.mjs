@@ -65,7 +65,7 @@ export const generatedEditDates = {
   "app/commerce-modules/user/module-options/page.mdx": "2026-09-11T07:40:12.264Z",
   "app/commerce-modules/user/user-creation-flows/page.mdx": "2025-02-26T11:35:54.685Z",
   "app/commerce-modules/user/page.mdx": "2026-06-09T08:34:10.480Z",
-  "app/commerce-modules/page.mdx": "2026-04-20T10:41:32.836Z",
+  "app/commerce-modules/page.mdx": "2026-12-15T08:16:57.396Z",
   "app/create-medusa-app/page.mdx": "2026-11-09T14:19:42.482Z",
   "app/deployment/page.mdx": "2026-01-08T09:19:58.734Z",
   "app/medusa-cli/page.mdx": "2026-10-05T08:39:17.952Z",
