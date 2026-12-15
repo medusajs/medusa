@@ -36,7 +36,7 @@ Fetch https://docs.medusajs.com/cloud/payments/accounts/kustom.md and set up Kus
 
 ## Kustom on Cloud
 
-[Kustom](https://www.kustom.co/) Checkout is an all-in-one checkout that you embed in your storefront. Shoppers enter their address, pick a delivery option, and pay in a single flow, without leaving your site.
+[Kustom](https://www.kustom.co/) Checkout is an all-in-one checkout that you embed in your storefront. Shoppers enter their address, pick a delivery option, and pay in a single flow, without leaving your site. Medusa's Kustom integration is built in partnership with Kustom, so Medusa supports it as an official payment solution.
 
 To connect your Kustom account, use Kustom's official [Kustom Checkout plugin](https://www.npmjs.com/package/@kustom-checkout/medusa-plugin-kustom). You install it in your Medusa application, register its Payment Module Provider, and configure it with your Kustom credentials in each environment's variables.
 
@@ -168,7 +168,7 @@ Add the following environment variables to each environment that takes payments 
 - `KUSTOM_USERNAME` and `KUSTOM_PASSWORD`: Your Kustom API credentials for that Kustom environment.
 - `KUSTOM_WEBHOOK_SECRET`: The signing secret of the webhook you added in the previous step.
 
-Learn how to add them in the [Environment Variables](../../../environments/environment-variables/page.mdx#add-environment-variables-on-cloud) guide.
+Enable both the **Build** and **Runtime** toggles for each variable, and mark `KUSTOM_ENCRYPTION_KEY`, `KUSTOM_PASSWORD`, and `KUSTOM_WEBHOOK_SECRET` as **Sensitive**. Learn how to add them in the [Environment Variables](../../../environments/environment-variables/page.mdx#add-environment-variables-on-cloud) guide.
 
 Use your Playground credentials in environments that customers don't purchase through, such as preview environments. Only use production credentials in environments that customers purchase through, such as your production environment.
 
@@ -176,7 +176,7 @@ Use your Playground credentials in environments that customers don't purchase th
 
 Push the changes to your project's repository to deploy them. Cloud runs the plugin's [database migrations](../../../database/page.mdx#running-migrations-on-cloud) during the deployment. Learn more in the [Deployments](../../../deployments/page.mdx) guide.
 
-If you change the environment variables later, [redeploy the environment](../../../environments/long-lived/page.mdx#redeploy-environment) to apply them.
+If you change the environment variables later, trigger a new build to apply them: select the environment in the project's dashboard and click **Trigger build** at the top right of the page, or run the Cloud CLI's [`mcloud environments trigger-build`](../../../cli/commands/environments/page.mdx#environments-trigger-build) command. A redeploy reuses the existing build, so it doesn't apply changes to variables available at build time.
 
 After the deployment, confirm that Kustom accepts the credentials:
 
