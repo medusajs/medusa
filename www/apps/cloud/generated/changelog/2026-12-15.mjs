@@ -1,6 +1,6 @@
 /** @type {import("../../utils/changelog").ChangelogEntry} */
 export default {
-  date: "2026-12-14",
+  date: "2026-12-15",
   title: "Storefront image transformation",
   summary:
     "Storefronts can resize and convert images at the /medusa-cdn/images path, with per-environment limits and allowed origins.",

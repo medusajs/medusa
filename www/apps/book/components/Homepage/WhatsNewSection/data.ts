@@ -31,7 +31,7 @@ export const whatsNewItems: WhatsNewItem[] = [
   {
     title: "Storefront image transformation",
     tag: "Medusa Cloud",
-    date: "2026-12-10",
+    date: "2026-12-15",
     link: "https://docs.medusajs.com/cloud/storefront/image-transformation",
   },
   {
