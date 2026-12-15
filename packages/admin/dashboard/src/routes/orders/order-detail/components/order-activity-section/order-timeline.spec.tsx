@@ -1,5 +1,4 @@
 // @vitest-environment jsdom
-import React from "react"
 import { cleanup, render, screen } from "@testing-library/react"
 import { TooltipProvider } from "@medusajs/ui"
 import { afterEach, describe, expect, it, vi } from "vitest"
