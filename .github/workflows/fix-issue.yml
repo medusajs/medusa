@@ -262,6 +262,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     outputs:
       result: ${{ steps.classify.outputs.structured_output }}
     steps:
@@ -306,7 +307,9 @@ jobs:
           CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "0"
           CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
         with:
-          anthropic_api_key: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
+          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID_FIX_ISSUE }}
+          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           settings: |
             {
               "permissions": {
@@ -403,6 +406,7 @@ jobs:
       fail-fast: false
     permissions:
       contents: read
+      id-token: write
       issues: read
       pull-requests: read
     uses: ./.github/workflows/fix-bug-action.yml
@@ -410,7 +414,6 @@ jobs:
       issue: ${{ matrix.issue }}
       comments_cutoff: ${{ needs.resolve.outputs.cutoff }}
     secrets:
-      CLAUDE_CODE_API_TOKEN: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
       LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
@@ -425,13 +428,13 @@ jobs:
       fail-fast: false
     permissions:
       contents: read
+      id-token: write
       issues: read
     uses: ./.github/workflows/fix-docs-action.yml
     with:
       issue: ${{ matrix.issue }}
       comments_cutoff: ${{ needs.resolve.outputs.cutoff }}
     secrets:
-      CLAUDE_CODE_API_TOKEN: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
       LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}

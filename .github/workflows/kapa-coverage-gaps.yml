@@ -145,10 +145,10 @@ jobs:
     if: needs.fetch-gaps.outputs.count != '0'
     permissions:
       contents: write
+      id-token: write
       pull-requests: write
     uses: ./.github/workflows/kapa-doc-fixes.yml
     secrets:
-      CLAUDE_CODE_API_TOKEN: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
     with:

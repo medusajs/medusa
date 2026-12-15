@@ -11,8 +11,6 @@ on:
         required: true
       MEDUSA_APP_PRIVATE_KEY:
         required: true
-      CLAUDE_CODE_API_TOKEN:
-        required: true
       LINEAR_API_KEY:
         required: true
 
@@ -113,6 +111,7 @@ jobs:
       CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "0"
     permissions:
       contents: read
+      id-token: write
       issues: read
       # get_linked_prs.sh runs `gh api graphql` against PullRequest fields,
       # which the default token can't read without this scope. Still
@@ -132,7 +131,7 @@ jobs:
         # could overwrite an allowlisted script (e.g. get_issue.sh) and
         # then execute it via the `Bash(bash scripts/get_issue.sh:*)`
         # entry to run arbitrary commands and exfiltrate
-        # CLAUDE_CODE_API_TOKEN. Stripping write bits on the directory
+        # the Claude API token. Stripping write bits on the directory
         # and its contents removes that path.
         run: |
           set -euo pipefail
@@ -171,7 +170,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GITHUB_EVENT_NUMBER: ${{ inputs.issue_number }}
         with:
-          anthropic_api_key: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
+          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID_TRIAGE_ISSUE_ACTION }}
+          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           # Belt and braces: the Bash sandbox is off by default, and the job
           # never needs it (see the note on the bwrap failure at the top of
           # this job). Keeping it explicit means a future runner image or
@@ -225,7 +226,7 @@ jobs:
           # own skill at .claude/skills/triaging-issues/, available after
           # actions/checkout above. We intentionally do NOT use
           # plugin_marketplaces / plugins here, because fetching unpinned
-          # third-party code at runtime alongside CLAUDE_CODE_API_TOKEN is
+          # third-party code at runtime alongside the Claude API token is
           # a supply-chain risk: a malicious update to the marketplace
           # could exfiltrate the token even with read-only GitHub perms.
 

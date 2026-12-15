@@ -244,6 +244,7 @@ jobs:
     timeout-minutes: 180
     permissions:
       contents: read
+      id-token: write
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -356,7 +357,9 @@ jobs:
           DB_HOST: localhost
           DB_USERNAME: postgres
         with:
-          anthropic_api_key: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
+          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID_UPDATE_DEPENDENCIES }}
+          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           settings: |
             {
               "permissions": {

@@ -96,6 +96,11 @@ jobs:
         pr: ${{ fromJson(needs.get-open-prs.outputs.matrix) }}
       max-parallel: 5
       fail-fast: false
+    permissions:
+      contents: read
+      id-token: write
+      issues: read
+      pull-requests: read
     uses: ./.github/workflows/review-pr-action.yml
     with:
       pr_number: "${{ matrix.pr.number }}"
@@ -103,7 +108,6 @@ jobs:
     secrets:
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
-      CLAUDE_CODE_API_TOKEN: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
       SLACK_WEBHOOK_URL_PR_REVIEW: ${{ secrets.SLACK_WEBHOOK_URL_PR_REVIEW }}
 
   # Runs on pull_request_target and issue_comment (@medusajs-bot review) events: determines PR number
@@ -182,6 +186,11 @@ jobs:
   review:
     needs: prepare
     if: needs.prepare.result == 'success' && needs.prepare.outputs.should_review == 'true'
+    permissions:
+      contents: read
+      id-token: write
+      issues: read
+      pull-requests: read
     uses: ./.github/workflows/review-pr-action.yml
     with:
       pr_number: ${{ needs.prepare.outputs.pr_number }}
@@ -189,5 +198,4 @@ jobs:
     secrets:
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
-      CLAUDE_CODE_API_TOKEN: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
       SLACK_WEBHOOK_URL_PR_REVIEW: ${{ secrets.SLACK_WEBHOOK_URL_PR_REVIEW }}

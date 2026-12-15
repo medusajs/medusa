@@ -23,6 +23,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     outputs:
       checked: ${{ steps.fetch.outputs.count }}
       count: ${{ steps.uncovered.outputs.count }}
@@ -126,7 +127,9 @@ jobs:
           # The action runs its own setup-node, defaulting to 18.x
           NODE_VERSION: 22
         with:
-          anthropic_api_key: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
+          anthropic_federation_rule_id: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID_KAPA_TOP_QUESTIONS }}
+          anthropic_organization_id: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
           claude_args: >-
             --model claude-opus-5-5
             --max-turns 200
@@ -228,10 +231,10 @@ jobs:
     if: needs.find-uncovered.outputs.count > 0
     permissions:
       contents: write
+      id-token: write
       pull-requests: write
     uses: ./.github/workflows/kapa-doc-fixes.yml
     secrets:
-      CLAUDE_CODE_API_TOKEN: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
     with:
