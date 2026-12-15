@@ -1,5 +1,17 @@
 # @medusajs/payment
 
+## 2.24.1
+
+### Patch Changes
+
+- [#18246](https://github.com/medusajs/medusa/pull/18246) [`8b1ab78`](https://github.com/medusajs/medusa/commit/8b1ab785ff1147c86216b50bf379d165a32c858f) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows,payment): refuse a refund one minor unit over the captured amount
+
+- [#18261](https://github.com/medusajs/medusa/pull/18261) [`3e0780a`](https://github.com/medusajs/medusa/commit/3e0780afc6dbae70de7f6c5d294aa6f73a4159a5) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(payment): update collection totals when replaying a succeeded refund
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.1
+  - @medusajs/oidc@2.24.1
+
 ## 2.24.0
 
 ### Patch Changes
