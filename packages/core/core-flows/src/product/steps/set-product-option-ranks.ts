@@ -22,7 +22,7 @@ export const setProductOptionRanksStepId = "set-product-option-ranks"
 /**
  * This step ranks a product's options.
  *
- * @since 2.23.3
+ * @since 2.24.2
  *
  * @example
  * const data = setProductOptionRanksStep({

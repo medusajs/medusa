@@ -1053,7 +1053,6 @@ medusaIntegrationTestRunner({
 
       it("should return the options and option values of a product in their ranked order", async () => {
         const size = product.options.find((o) => o.title === "size")
-        const color = product.options.find((o) => o.title === "color")
 
         await api.post(
           `/admin/products/${product.id}/options/batch`,

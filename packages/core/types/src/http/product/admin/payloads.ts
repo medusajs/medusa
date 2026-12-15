@@ -784,7 +784,7 @@ export interface AdminUpdateProductOptionValues {
    * and the values are their respective ranks. Only allowed for exclusive
    * options: the values of global options are ranked by updating the option itself.
    *
-   * @since 2.23.3
+   * @since 2.24.2
    *
    * @example
    * {
@@ -820,7 +820,7 @@ export interface AdminLinkProductOptions {
    * and removed. The keys are the options' titles, and the values are their
    * respective ranks. Options left out keep their current position as their rank.
    *
-   * @since 2.23.3
+   * @since 2.24.2
    *
    * @example
    * {
