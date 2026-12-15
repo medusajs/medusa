@@ -1270,6 +1270,7 @@
       "shippingSubtotal": "Toimitus välisumma",
       "discountSubtotal": "Alennus välisumma",
       "taxTotal": "Vero yhteensä",
+      "originalTotal": "Alkuperäinen yhteensä",
       "totalAfterDiscount": "Yhteensä alennuksen jälkeen"
     },
     "transfer": {

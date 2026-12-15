@@ -1284,6 +1284,7 @@
       "shippingSubtotal": "運送小計",
       "discountSubtotal": "折扣小計",
       "taxTotal": "稅金總計",
+      "originalTotal": "原始總計",
       "totalAfterDiscount": "折扣後總計"
     },
     "transfer": {

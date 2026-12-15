@@ -1313,6 +1313,7 @@
       "shippingSubtotal": "Mezisoučet dopravy",
       "discountSubtotal": "Mezisoučet slevy",
       "taxTotal": "DPH celkem",
+      "originalTotal": "Původní celkový součet",
       "totalAfterDiscount": "Celkem po slevě"
     },
     "transfer": {

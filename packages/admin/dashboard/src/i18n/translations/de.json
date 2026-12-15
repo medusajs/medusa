@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "Versand-Zwischensumme",
       "discountSubtotal": "Rabatt-Zwischensumme",
       "taxTotal": "Steuersumme",
+      "originalTotal": "Ursprüngliche Gesamtsumme",
       "totalAfterDiscount": "Gesamtbetrag nach Rabatt"
     },
     "transfer": {

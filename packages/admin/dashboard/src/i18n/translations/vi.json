@@ -1205,6 +1205,7 @@
       "shippingSubtotal": "Tạm tính phí vận chuyển",
       "discountSubtotal": "Tạm tính giảm giá",
       "taxTotal": "Tổng thuế",
+      "originalTotal": "Tổng ban đầu",
       "totalAfterDiscount": "Tổng sau chiết khấu"
     },
     "transfer": {

@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "Szállítás részösszeg",
       "discountSubtotal": "Kedvezmény részösszeg",
       "taxTotal": "Adó összesen",
+      "originalTotal": "Eredeti végösszeg",
       "totalAfterDiscount": "Kedvezmény utáni összeg"
     },
     "transfer": {

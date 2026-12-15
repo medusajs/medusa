@@ -1305,6 +1305,7 @@
       "shippingSubtotal": "Subtotal de livrare",
       "discountSubtotal": "Subtotal reducere",
       "taxTotal": "Total impozit",
+      "originalTotal": "Total original",
       "totalAfterDiscount": "Total după reducere"
     },
     "transfer": {
