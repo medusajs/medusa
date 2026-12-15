@@ -36,7 +36,11 @@ module.exports = defineConfig({
   modules: [
     {
       resolve: "@medusajs/medusa/auth",
-      dependencies: [Modules.CACHE, ContainerRegistrationKeys.LOGGER],
+      dependencies: [
+        ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
+      ],
       options: {
         mfa: {
           encryption_key: process.env.AUTH_MFA_ENCRYPTION_KEY,
@@ -98,7 +102,11 @@ module.exports = defineConfig({
   modules: [
     {
       resolve: "@medusajs/medusa/auth",
-      dependencies: [Modules.CACHE, ContainerRegistrationKeys.LOGGER],
+      dependencies: [
+        ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
+      ],
       options: {
         mfa: {
           encryption_key: process.env.AUTH_MFA_ENCRYPTION_KEY,
