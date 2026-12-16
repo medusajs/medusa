@@ -271,10 +271,14 @@ export async function bundleBackend({
   // export, so a bundle resolves them without node_modules
   addPackageExportResolutions(new Set(registry.values()), resolutions)
 
-  const resolutionKeys = Object.fromEntries(
-    Object.entries(resolutions)
-      .filter(([, file]) => path.isAbsolute(file))
-      .map(([request, file]) => [request, toKey(file)])
+  // In key order, like the other tables: requests are added as the collection
+  // pass loads modules, in an order that changes from one build to the next
+  const resolutionKeys = sortKeys(
+    Object.fromEntries(
+      Object.entries(resolutions)
+        .filter(([, file]) => path.isAbsolute(file))
+        .map(([request, file]) => [request, toKey(file)])
+    )
   )
 
   const startFile = path.join(medusaDist, "commands/start.js")
@@ -284,12 +288,15 @@ export async function bundleBackend({
     "db:migrate:scripts": path.join(medusaDist, "commands/db/run-scripts.js"),
     "db:migrate:search": path.join(medusaDist, "commands/db/migrate-search.js"),
   }
-  const globalSetupFiles = [...registry.values()].filter(
-    (file) =>
-      file.endsWith(".js") &&
-      packageNameOf(file)?.startsWith("@medusajs/") &&
-      SIDE_EFFECT.test(readFileSync(file, "utf8"))
-  )
+  // In path order, so they load in the same order in every build
+  const globalSetupFiles = [...registry.values()]
+    .filter(
+      (file) =>
+        file.endsWith(".js") &&
+        packageNameOf(file)?.startsWith("@medusajs/") &&
+        SIDE_EFFECT.test(readFileSync(file, "utf8"))
+    )
+    .sort()
 
   const entryFile = path.join(outDir, ENTRY_FILE_NAME)
   const transform = createTransforms({

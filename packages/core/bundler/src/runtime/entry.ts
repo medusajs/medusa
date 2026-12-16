@@ -45,7 +45,10 @@ export function createEntry({
   const dotenvFile = createRequire(
     resolveFrom(medusaDist, "@medusajs/framework")
   ).resolve("dotenv")
+  // In key order: the registry fills in the order the collection pass loaded
+  // files, which changes from one build to the next
   const entries = [...registry]
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(
       ([key, file]) =>
         `__r.set(${JSON.stringify(key)}, () => require(${JSON.stringify(
