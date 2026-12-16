@@ -8,7 +8,7 @@ export const generatedEditDates = {
   "app/database/page.mdx": "2026-11-27T07:40:23.425Z",
   "app/redis/page.mdx": "2026-12-14T09:31:08.798Z",
   "app/s3/page.mdx": "2026-11-24T07:53:15.473Z",
-  "app/logs/page.mdx": "2026-11-27T07:40:23.425Z",
+  "app/logs/page.mdx": "2026-12-16T10:10:59.818Z",
   "app/environments/environment-variables/page.mdx": "2026-12-15T11:21:22.321Z",
   "app/environments/long-lived/page.mdx": "2026-12-15T11:21:12.316Z",
   "app/environments/preview/page.mdx": "2026-11-24T07:54:16.921Z",
