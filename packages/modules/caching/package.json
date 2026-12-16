@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/caching",
-  "version": "2.24.1",
+  "version": "2.24.2",
   "description": "Caching Module for Medusa",
   "main": "dist/index.js",
   "repository": {
@@ -35,12 +35,12 @@
     "test:integration": "../../../node_modules/.bin/jest --passWithNoTests --forceExit --testPathPatterns=\"integration-tests/__tests__/.*\\.ts\""
   },
   "devDependencies": {
-    "@medusajs/framework": "2.24.1",
-    "@medusajs/test-utils": "2.24.1",
+    "@medusajs/framework": "2.24.2",
+    "@medusajs/test-utils": "2.24.2",
     "awilix": "^14.0.2"
   },
   "peerDependencies": {
-    "@medusajs/framework": "2.24.1",
+    "@medusajs/framework": "2.24.2",
     "awilix": "^14.0.2"
   },
   "dependencies": {

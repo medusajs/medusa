@@ -151,6 +151,43 @@ describe("look-ahead", () => {
   })
 })
 
+describe("polling while active", () => {
+  it("polls as usual for a minute after work, then goes quiet again", async () => {
+    const clock = new FakeClock()
+    const { store, counts } = countingStore(clock)
+    const instance = engine({
+      clock,
+      store,
+      pollIntervalMs: 6 * HOUR,
+      quietWhenIdle: true,
+    })
+    instance.register(
+      defineWorkflow({
+        id: "quick",
+        steps: [{ id: "a", invoke: async () => "a" }],
+      })
+    )
+    await instance.boot()
+    await clock.advance(0)
+
+    const idle = counts.claims
+    await clock.advance(10 * MINUTE)
+    expect(counts.claims).toBe(idle)
+
+    await instance.start({ workflowId: "quick" })
+    await clock.advance(0)
+    const started = counts.claims
+    expect(started).toBeGreaterThan(idle)
+    await clock.advance(10_000)
+    expect(counts.claims).toBeGreaterThanOrEqual(started + 8)
+
+    await clock.advance(2 * MINUTE)
+    const quiet = counts.claims
+    await clock.advance(HOUR)
+    expect(counts.claims).toBe(quiet)
+  })
+})
+
 describe("handle poll interval", () => {
   it("finds a run another instance finished at the handle poll interval", async () => {
     const clock = new FakeClock()

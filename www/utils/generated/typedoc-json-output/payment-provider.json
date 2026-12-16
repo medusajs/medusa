@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 49722,
+	"id": 53055,
 	"name": "payment-provider",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 49723,
+			"id": 53056,
 			"name": "AbstractPaymentProvider",
 			"variant": "declaration",
 			"kind": 128,
@@ -16,7 +16,7 @@
 			},
 			"children": [
 				{
-					"id": 49725,
+					"id": 53058,
 					"name": "validateOptions",
 					"variant": "declaration",
 					"kind": 2048,
@@ -28,12 +28,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 53,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L53"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L53"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49726,
+							"id": 53059,
 							"name": "validateOptions",
 							"variant": "signature",
 							"kind": 4096,
@@ -70,12 +70,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 53,
 									"character": 9,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L53"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L53"
 								}
 							],
 							"parameters": [
 								{
-									"id": 49727,
+									"id": 53060,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -126,7 +126,7 @@
 					]
 				},
 				{
-					"id": 49733,
+					"id": 53066,
 					"name": "constructor",
 					"variant": "declaration",
 					"kind": 512,
@@ -138,12 +138,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 105,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L105"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L105"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49734,
+							"id": 53067,
 							"name": "AbstractPaymentProvider",
 							"variant": "signature",
 							"kind": 16384,
@@ -172,12 +172,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 105,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L105"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L105"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 49735,
+									"id": 53068,
 									"name": "TConfig",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -214,7 +214,7 @@
 							],
 							"parameters": [
 								{
-									"id": 49736,
+									"id": 53069,
 									"name": "cradle",
 									"variant": "param",
 									"kind": 32768,
@@ -249,7 +249,7 @@
 									}
 								},
 								{
-									"id": 49737,
+									"id": 53070,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -264,7 +264,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 49724,
+										"target": 53057,
 										"name": "TConfig",
 										"package": "@medusajs/utils",
 										"qualifiedName": "AbstractPaymentProvider.TConfig",
@@ -275,11 +275,11 @@
 							],
 							"type": {
 								"type": "reference",
-								"target": 49723,
+								"target": 53056,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 49724,
+										"target": 53057,
 										"name": "TConfig",
 										"package": "@medusajs/utils",
 										"qualifiedName": "AbstractPaymentProvider.TConfig",
@@ -293,7 +293,7 @@
 					]
 				},
 				{
-					"id": 49732,
+					"id": 53065,
 					"name": "identifier",
 					"variant": "declaration",
 					"kind": 1024,
@@ -357,7 +357,7 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 140,
 							"character": 16,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L140"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L140"
 						}
 					],
 					"type": {
@@ -366,7 +366,7 @@
 					}
 				},
 				{
-					"id": 49742,
+					"id": 53075,
 					"name": "capturePayment",
 					"variant": "declaration",
 					"kind": 2048,
@@ -378,12 +378,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 207,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L207"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L207"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49743,
+							"id": 53076,
 							"name": "capturePayment",
 							"variant": "signature",
 							"kind": 4096,
@@ -398,7 +398,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "authorizePayment",
-										"target": 49745
+										"target": 53078
 									},
 									{
 										"kind": "text",
@@ -408,7 +408,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "getWebhookActionAndData",
-										"target": 49769
+										"target": 53102
 									},
 									{
 										"kind": "text",
@@ -450,7 +450,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "authorizePayment",
-										"target": 49745
+										"target": 53078
 									},
 									{
 										"kind": "text",
@@ -507,12 +507,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 207,
 									"character": 11,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L207"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L207"
 								}
 							],
 							"parameters": [
 								{
-									"id": 49744,
+									"id": 53077,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -581,7 +581,7 @@
 					}
 				},
 				{
-					"id": 49745,
+					"id": 53078,
 					"name": "authorizePayment",
 					"variant": "declaration",
 					"kind": 2048,
@@ -593,12 +593,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 280,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L280"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L280"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49746,
+							"id": 53079,
 							"name": "authorizePayment",
 							"variant": "signature",
 							"kind": 4096,
@@ -613,7 +613,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "capturePayment",
-										"target": 49742
+										"target": 53075
 									},
 									{
 										"kind": "text",
@@ -703,7 +703,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "initiatePayment",
-										"target": 49751
+										"target": 53084
 									},
 									{
 										"kind": "text",
@@ -768,12 +768,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 280,
 									"character": 11,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L280"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L280"
 								}
 							],
 							"parameters": [
 								{
-									"id": 49747,
+									"id": 53080,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -842,7 +842,7 @@
 					}
 				},
 				{
-					"id": 49748,
+					"id": 53081,
 					"name": "cancelPayment",
 					"variant": "declaration",
 					"kind": 2048,
@@ -854,12 +854,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 325,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L325"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L325"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49749,
+							"id": 53082,
 							"name": "cancelPayment",
 							"variant": "signature",
 							"kind": 4096,
@@ -906,7 +906,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "authorizePayment",
-										"target": 49745
+										"target": 53078
 									},
 									{
 										"kind": "text",
@@ -963,12 +963,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 325,
 									"character": 11,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L325"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L325"
 								}
 							],
 							"parameters": [
 								{
-									"id": 49750,
+									"id": 53083,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -1037,7 +1037,7 @@
 					}
 				},
 				{
-					"id": 49751,
+					"id": 53084,
 					"name": "initiatePayment",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1049,12 +1049,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 390,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L390"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L390"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49752,
+							"id": 53085,
 							"name": "initiatePayment",
 							"variant": "signature",
 							"kind": 4096,
@@ -1140,12 +1140,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 390,
 									"character": 11,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L390"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L390"
 								}
 							],
 							"parameters": [
 								{
-									"id": 49753,
+									"id": 53086,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -1206,7 +1206,7 @@
 					}
 				},
 				{
-					"id": 49754,
+					"id": 53087,
 					"name": "deletePayment",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1218,12 +1218,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 441,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L441"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L441"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49755,
+							"id": 53088,
 							"name": "deletePayment",
 							"variant": "signature",
 							"kind": 4096,
@@ -1278,7 +1278,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "initiatePayment",
-										"target": 49751
+										"target": 53084
 									},
 									{
 										"kind": "text",
@@ -1319,12 +1319,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 441,
 									"character": 11,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L441"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L441"
 								}
 							],
 							"parameters": [
 								{
-									"id": 49756,
+									"id": 53089,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -1393,7 +1393,7 @@
 					}
 				},
 				{
-					"id": 49757,
+					"id": 53090,
 					"name": "getPaymentStatus",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1405,12 +1405,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 486,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L486"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L486"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49758,
+							"id": 53091,
 							"name": "getPaymentStatus",
 							"variant": "signature",
 							"kind": 4096,
@@ -1456,12 +1456,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 486,
 									"character": 11,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L486"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L486"
 								}
 							],
 							"parameters": [
 								{
-									"id": 49759,
+									"id": 53092,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -1530,7 +1530,7 @@
 					}
 				},
 				{
-					"id": 49760,
+					"id": 53093,
 					"name": "refundPayment",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1542,12 +1542,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 543,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L543"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L543"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49761,
+							"id": 53094,
 							"name": "refundPayment",
 							"variant": "signature",
 							"kind": 4096,
@@ -1594,7 +1594,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "capturePayment",
-										"target": 49742
+										"target": 53075
 									},
 									{
 										"kind": "text",
@@ -1604,7 +1604,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "refundPayment",
-										"target": 49760
+										"target": 53093
 									},
 									{
 										"kind": "text",
@@ -1669,12 +1669,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 543,
 									"character": 11,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L543"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L543"
 								}
 							],
 							"parameters": [
 								{
-									"id": 49762,
+									"id": 53095,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -1743,7 +1743,7 @@
 					}
 				},
 				{
-					"id": 49763,
+					"id": 53096,
 					"name": "retrievePayment",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1755,12 +1755,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 575,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L575"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L575"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49764,
+							"id": 53097,
 							"name": "retrievePayment",
 							"variant": "signature",
 							"kind": 4096,
@@ -1798,12 +1798,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 575,
 									"character": 11,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L575"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L575"
 								}
 							],
 							"parameters": [
 								{
-									"id": 49765,
+									"id": 53098,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -1872,7 +1872,7 @@
 					}
 				},
 				{
-					"id": 49766,
+					"id": 53099,
 					"name": "updatePayment",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1884,12 +1884,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 623,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L623"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L623"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49767,
+							"id": 53100,
 							"name": "updatePayment",
 							"variant": "signature",
 							"kind": 4096,
@@ -1904,7 +1904,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "initiatePayment",
-										"target": 49751
+										"target": 53084
 									},
 									{
 										"kind": "text",
@@ -1945,12 +1945,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 623,
 									"character": 11,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L623"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L623"
 								}
 							],
 							"parameters": [
 								{
-									"id": 49768,
+									"id": 53101,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -2019,7 +2019,7 @@
 					}
 				},
 				{
-					"id": 49769,
+					"id": 53102,
 					"name": "getWebhookActionAndData",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2031,12 +2031,12 @@
 							"fileName": "utils/src/payment/abstract-payment-provider.ts",
 							"line": 709,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L709"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L709"
 						}
 					],
 					"signatures": [
 						{
-							"id": 49770,
+							"id": 53103,
 							"name": "getWebhookActionAndData",
 							"variant": "signature",
 							"kind": 4096,
@@ -2106,12 +2106,12 @@
 									"fileName": "utils/src/payment/abstract-payment-provider.ts",
 									"line": 709,
 									"character": 11,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L709"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L709"
 								}
 							],
 							"parameters": [
 								{
-									"id": 49771,
+									"id": 53104,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -2127,14 +2127,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 49772,
+											"id": 53105,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 49773,
+													"id": 53106,
 													"name": "data",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2176,7 +2176,7 @@
 													}
 												},
 												{
-													"id": 49774,
+													"id": 53107,
 													"name": "rawData",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2230,7 +2230,7 @@
 													}
 												},
 												{
-													"id": 49775,
+													"id": 53108,
 													"name": "headers",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2276,9 +2276,9 @@
 												{
 													"title": "Properties",
 													"children": [
-														49773,
-														49774,
-														49775
+														53106,
+														53107,
+														53108
 													]
 												}
 											]
@@ -2326,29 +2326,29 @@
 				{
 					"title": "Constructors",
 					"children": [
-						49733
+						53066
 					]
 				},
 				{
 					"title": "Properties",
 					"children": [
-						49732
+						53065
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						49725,
-						49742,
-						49745,
-						49748,
-						49751,
-						49754,
-						49757,
-						49760,
-						49763,
-						49766,
-						49769
+						53058,
+						53075,
+						53078,
+						53081,
+						53084,
+						53087,
+						53090,
+						53093,
+						53096,
+						53099,
+						53102
 					]
 				}
 			],
@@ -2357,12 +2357,12 @@
 					"fileName": "utils/src/payment/abstract-payment-provider.ts",
 					"line": 25,
 					"character": 22,
-					"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/payment/abstract-payment-provider.ts#L25"
+					"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/payment/abstract-payment-provider.ts#L25"
 				}
 			],
 			"typeParameters": [
 				{
-					"id": 49724,
+					"id": 53057,
 					"name": "TConfig",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -2407,238 +2407,238 @@
 		{
 			"title": "Classes",
 			"children": [
-				49723
+				53056
 			]
 		}
 	],
 	"packageName": "@medusajs/utils",
 	"symbolIdMap": {
-		"49722": {
+		"53055": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": ""
 		},
-		"49723": {
+		"53056": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider"
 		},
-		"49724": {
+		"53057": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.TConfig"
 		},
-		"49725": {
+		"53058": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.validateOptions"
 		},
-		"49726": {
+		"53059": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.validateOptions"
 		},
-		"49727": {
+		"53060": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "options"
 		},
-		"49732": {
+		"53065": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.identifier"
 		},
-		"49733": {
+		"53066": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.__constructor"
 		},
-		"49734": {
+		"53067": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider"
 		},
-		"49735": {
+		"53068": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.TConfig"
 		},
-		"49736": {
+		"53069": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "cradle"
 		},
-		"49737": {
+		"53070": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "config"
 		},
-		"49742": {
+		"53075": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.capturePayment"
 		},
-		"49743": {
+		"53076": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.capturePayment"
 		},
-		"49744": {
+		"53077": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "input"
 		},
-		"49745": {
+		"53078": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.authorizePayment"
 		},
-		"49746": {
+		"53079": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.authorizePayment"
 		},
-		"49747": {
+		"53080": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "input"
 		},
-		"49748": {
+		"53081": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.cancelPayment"
 		},
-		"49749": {
+		"53082": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.cancelPayment"
 		},
-		"49750": {
+		"53083": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "input"
 		},
-		"49751": {
+		"53084": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.initiatePayment"
 		},
-		"49752": {
+		"53085": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.initiatePayment"
 		},
-		"49753": {
+		"53086": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "input"
 		},
-		"49754": {
+		"53087": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.deletePayment"
 		},
-		"49755": {
+		"53088": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.deletePayment"
 		},
-		"49756": {
+		"53089": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "input"
 		},
-		"49757": {
+		"53090": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.getPaymentStatus"
 		},
-		"49758": {
+		"53091": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.getPaymentStatus"
 		},
-		"49759": {
+		"53092": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "input"
 		},
-		"49760": {
+		"53093": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.refundPayment"
 		},
-		"49761": {
+		"53094": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.refundPayment"
 		},
-		"49762": {
+		"53095": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "input"
 		},
-		"49763": {
+		"53096": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.retrievePayment"
 		},
-		"49764": {
+		"53097": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.retrievePayment"
 		},
-		"49765": {
+		"53098": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "input"
 		},
-		"49766": {
+		"53099": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.updatePayment"
 		},
-		"49767": {
+		"53100": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.updatePayment"
 		},
-		"49768": {
+		"53101": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "input"
 		},
-		"49769": {
+		"53102": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.getWebhookActionAndData"
 		},
-		"49770": {
+		"53103": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "AbstractPaymentProvider.getWebhookActionAndData"
 		},
-		"49771": {
+		"53104": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/payment/abstract-payment-provider.ts",
 			"qualifiedName": "data"
 		},
-		"49772": {
+		"53105": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/payment/mutations.ts",
 			"qualifiedName": "__type"
 		},
-		"49773": {
+		"53106": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/payment/mutations.ts",
 			"qualifiedName": "__type.data"
 		},
-		"49774": {
+		"53107": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/payment/mutations.ts",
 			"qualifiedName": "__type.rawData"
 		},
-		"49775": {
+		"53108": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/payment/mutations.ts",
 			"qualifiedName": "__type.headers"
@@ -2649,7 +2649,7 @@
 			"1": "../../../../packages/core/utils/src/payment/abstract-payment-provider.ts"
 		},
 		"reflections": {
-			"1": 49722
+			"1": 53055
 		}
 	}
 }

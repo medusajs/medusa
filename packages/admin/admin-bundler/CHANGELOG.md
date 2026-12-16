@@ -1,5 +1,15 @@
 # @medusajs/admin-bundler
 
+## 2.24.2
+
+### Patch Changes
+
+- Updated dependencies [[`4e36253`](https://github.com/medusajs/medusa/commit/4e362538d6c01a905484fe031295bcbac6c682ed), [`573a910`](https://github.com/medusajs/medusa/commit/573a910a43146e0991a9cbbb666cd97c41db3377), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/dashboard@2.24.2
+  - @medusajs/admin-shared@2.24.2
+  - @medusajs/admin-vite-plugin@2.24.2
+  - @medusajs/ui-preset@2.24.2
+
 ## 2.24.1
 
 ### Patch Changes

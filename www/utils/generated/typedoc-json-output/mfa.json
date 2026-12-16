@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 67941,
+	"id": 70793,
 	"name": "mfa",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 67957,
+			"id": 70809,
 			"name": "AuthMfaProvider",
 			"variant": "declaration",
 			"kind": 256,
@@ -77,7 +77,7 @@
 			},
 			"children": [
 				{
-					"id": 67958,
+					"id": 70810,
 					"name": "method",
 					"variant": "declaration",
 					"kind": 1024,
@@ -103,7 +103,7 @@
 							"fileName": "mfa-provider.ts",
 							"line": 114,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L114"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L114"
 						}
 					],
 					"type": {
@@ -123,7 +123,7 @@
 					}
 				},
 				{
-					"id": 67959,
+					"id": 70811,
 					"name": "canVerifyForAuthIdentity",
 					"variant": "declaration",
 					"kind": 2048,
@@ -133,12 +133,12 @@
 							"fileName": "mfa-provider.ts",
 							"line": 149,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L149"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L149"
 						}
 					],
 					"signatures": [
 						{
-							"id": 67960,
+							"id": 70812,
 							"name": "canVerifyForAuthIdentity",
 							"variant": "signature",
 							"kind": 4096,
@@ -192,12 +192,12 @@
 									"fileName": "mfa-provider.ts",
 									"line": 149,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L149"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L149"
 								}
 							],
 							"parameters": [
 								{
-									"id": 67961,
+									"id": 70813,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -213,14 +213,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 67962,
+											"id": 70814,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 67963,
+													"id": 70815,
 													"name": "auth_identity_id",
 													"variant": "declaration",
 													"kind": 1024,
@@ -238,7 +238,7 @@
 															"fileName": "mfa-provider.ts",
 															"line": 154,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L154"
+															"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L154"
 														}
 													],
 													"type": {
@@ -251,7 +251,7 @@
 												{
 													"title": "Properties",
 													"children": [
-														67963
+														70815
 													]
 												}
 											]
@@ -259,7 +259,7 @@
 									}
 								},
 								{
-									"id": 67964,
+									"id": 70816,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -316,7 +316,7 @@
 					}
 				},
 				{
-					"id": 67965,
+					"id": 70817,
 					"name": "verify",
 					"variant": "declaration",
 					"kind": 2048,
@@ -326,12 +326,12 @@
 							"fileName": "mfa-provider.ts",
 							"line": 195,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L195"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L195"
 						}
 					],
 					"signatures": [
 						{
-							"id": 67966,
+							"id": 70818,
 							"name": "verify",
 							"variant": "signature",
 							"kind": 4096,
@@ -377,12 +377,12 @@
 									"fileName": "mfa-provider.ts",
 									"line": 195,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L195"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L195"
 								}
 							],
 							"parameters": [
 								{
-									"id": 67967,
+									"id": 70819,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -398,14 +398,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 67968,
+											"id": 70820,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 67969,
+													"id": 70821,
 													"name": "auth_identity_id",
 													"variant": "declaration",
 													"kind": 1024,
@@ -423,7 +423,7 @@
 															"fileName": "mfa-provider.ts",
 															"line": 200,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L200"
+															"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L200"
 														}
 													],
 													"type": {
@@ -432,7 +432,7 @@
 													}
 												},
 												{
-													"id": 67970,
+													"id": 70822,
 													"name": "code",
 													"variant": "declaration",
 													"kind": 1024,
@@ -450,7 +450,7 @@
 															"fileName": "mfa-provider.ts",
 															"line": 204,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L204"
+															"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L204"
 														}
 													],
 													"type": {
@@ -463,8 +463,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														67969,
-														67970
+														70821,
+														70822
 													]
 												}
 											]
@@ -472,7 +472,7 @@
 									}
 								},
 								{
-									"id": 67971,
+									"id": 70823,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -529,7 +529,7 @@
 					}
 				},
 				{
-					"id": 67972,
+					"id": 70824,
 					"name": "start",
 					"variant": "declaration",
 					"kind": 2048,
@@ -539,12 +539,12 @@
 							"fileName": "mfa-provider.ts",
 							"line": 255,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L255"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L255"
 						}
 					],
 					"signatures": [
 						{
-							"id": 67973,
+							"id": 70825,
 							"name": "start",
 							"variant": "signature",
 							"kind": 4096,
@@ -630,12 +630,12 @@
 									"fileName": "mfa-provider.ts",
 									"line": 255,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L255"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L255"
 								}
 							],
 							"parameters": [
 								{
-									"id": 67974,
+									"id": 70826,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -660,7 +660,7 @@
 									}
 								},
 								{
-									"id": 67975,
+									"id": 70827,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -713,7 +713,7 @@
 					]
 				},
 				{
-					"id": 67976,
+					"id": 70828,
 					"name": "verifySetup",
 					"variant": "declaration",
 					"kind": 2048,
@@ -723,12 +723,12 @@
 							"fileName": "mfa-provider.ts",
 							"line": 305,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L305"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L305"
 						}
 					],
 					"signatures": [
 						{
-							"id": 67977,
+							"id": 70829,
 							"name": "verifySetup",
 							"variant": "signature",
 							"kind": 4096,
@@ -743,7 +743,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "start",
-										"target": 67972
+										"target": 70824
 									},
 									{
 										"kind": "text",
@@ -808,12 +808,12 @@
 									"fileName": "mfa-provider.ts",
 									"line": 305,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L305"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L305"
 								}
 							],
 							"parameters": [
 								{
-									"id": 67978,
+									"id": 70830,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -838,7 +838,7 @@
 									}
 								},
 								{
-									"id": 67979,
+									"id": 70831,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -895,16 +895,16 @@
 				{
 					"title": "Properties",
 					"children": [
-						67958
+						70810
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						67959,
-						67965,
-						67972,
-						67976
+						70811,
+						70817,
+						70824,
+						70828
 					]
 				}
 			],
@@ -913,12 +913,12 @@
 					"fileName": "mfa-provider.ts",
 					"line": 110,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L110"
+					"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L110"
 				}
 			]
 		},
 		{
-			"id": 67980,
+			"id": 70832,
 			"name": "RecoveryCodeAuthMfaProvider",
 			"variant": "declaration",
 			"kind": 256,
@@ -996,7 +996,7 @@
 			},
 			"children": [
 				{
-					"id": 67981,
+					"id": 70833,
 					"name": "method",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1022,7 +1022,7 @@
 							"fileName": "mfa-provider.ts",
 							"line": 379,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L379"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L379"
 						}
 					],
 					"type": {
@@ -1036,7 +1036,7 @@
 					}
 				},
 				{
-					"id": 67982,
+					"id": 70834,
 					"name": "canVerifyForAuthIdentity",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1046,12 +1046,12 @@
 							"fileName": "mfa-provider.ts",
 							"line": 411,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L411"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L411"
 						}
 					],
 					"signatures": [
 						{
-							"id": 67983,
+							"id": 70835,
 							"name": "canVerifyForAuthIdentity",
 							"variant": "signature",
 							"kind": 4096,
@@ -1097,12 +1097,12 @@
 									"fileName": "mfa-provider.ts",
 									"line": 411,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L411"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L411"
 								}
 							],
 							"parameters": [
 								{
-									"id": 67984,
+									"id": 70836,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -1118,14 +1118,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 67985,
+											"id": 70837,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 67986,
+													"id": 70838,
 													"name": "auth_identity_id",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1143,7 +1143,7 @@
 															"fileName": "mfa-provider.ts",
 															"line": 416,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L416"
+															"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L416"
 														}
 													],
 													"type": {
@@ -1156,7 +1156,7 @@
 												{
 													"title": "Properties",
 													"children": [
-														67986
+														70838
 													]
 												}
 											]
@@ -1164,7 +1164,7 @@
 									}
 								},
 								{
-									"id": 67987,
+									"id": 70839,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -1221,7 +1221,7 @@
 					}
 				},
 				{
-					"id": 67988,
+					"id": 70840,
 					"name": "verify",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1231,12 +1231,12 @@
 							"fileName": "mfa-provider.ts",
 							"line": 467,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L467"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L467"
 						}
 					],
 					"signatures": [
 						{
-							"id": 67989,
+							"id": 70841,
 							"name": "verify",
 							"variant": "signature",
 							"kind": 4096,
@@ -1282,12 +1282,12 @@
 									"fileName": "mfa-provider.ts",
 									"line": 467,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L467"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L467"
 								}
 							],
 							"parameters": [
 								{
-									"id": 67990,
+									"id": 70842,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -1303,14 +1303,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 67991,
+											"id": 70843,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 67992,
+													"id": 70844,
 													"name": "auth_identity_id",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1328,7 +1328,7 @@
 															"fileName": "mfa-provider.ts",
 															"line": 472,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L472"
+															"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L472"
 														}
 													],
 													"type": {
@@ -1337,7 +1337,7 @@
 													}
 												},
 												{
-													"id": 67993,
+													"id": 70845,
 													"name": "code",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1355,7 +1355,7 @@
 															"fileName": "mfa-provider.ts",
 															"line": 476,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L476"
+															"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L476"
 														}
 													],
 													"type": {
@@ -1368,8 +1368,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														67992,
-														67993
+														70844,
+														70845
 													]
 												}
 											]
@@ -1377,7 +1377,7 @@
 									}
 								},
 								{
-									"id": 67994,
+									"id": 70846,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -1434,7 +1434,7 @@
 					}
 				},
 				{
-					"id": 67995,
+					"id": 70847,
 					"name": "generateCodes",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1444,12 +1444,12 @@
 							"fileName": "mfa-provider.ts",
 							"line": 533,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L533"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L533"
 						}
 					],
 					"signatures": [
 						{
-							"id": 67996,
+							"id": 70848,
 							"name": "generateCodes",
 							"variant": "signature",
 							"kind": 4096,
@@ -1495,12 +1495,12 @@
 									"fileName": "mfa-provider.ts",
 									"line": 533,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L533"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L533"
 								}
 							],
 							"parameters": [
 								{
-									"id": 67997,
+									"id": 70849,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -1516,14 +1516,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 67998,
+											"id": 70850,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 67999,
+													"id": 70851,
 													"name": "auth_identity_id",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1541,7 +1541,7 @@
 															"fileName": "mfa-provider.ts",
 															"line": 538,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L538"
+															"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L538"
 														}
 													],
 													"type": {
@@ -1550,7 +1550,7 @@
 													}
 												},
 												{
-													"id": 68000,
+													"id": 70852,
 													"name": "count",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1568,7 +1568,7 @@
 															"fileName": "mfa-provider.ts",
 															"line": 542,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L542"
+															"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L542"
 														}
 													],
 													"type": {
@@ -1581,8 +1581,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														67999,
-														68000
+														70851,
+														70852
 													]
 												}
 											]
@@ -1590,7 +1590,7 @@
 									}
 								},
 								{
-									"id": 68001,
+									"id": 70853,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -1644,15 +1644,15 @@
 				{
 					"title": "Properties",
 					"children": [
-						67981
+						70833
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						67982,
-						67988,
-						67995
+						70834,
+						70840,
+						70847
 					]
 				}
 			],
@@ -1661,7 +1661,7 @@
 					"fileName": "mfa-provider.ts",
 					"line": 374,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/types/src/auth/mfa-provider.ts#L374"
+					"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/types/src/auth/mfa-provider.ts#L374"
 				}
 			]
 		}
@@ -1670,239 +1670,239 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				67957,
-				67980
+				70809,
+				70832
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"67941": {
+		"70793": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": ""
 		},
-		"67957": {
+		"70809": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "AuthMfaProvider"
 		},
-		"67958": {
+		"70810": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "AuthMfaProvider.method"
 		},
-		"67959": {
+		"70811": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "AuthMfaProvider.canVerifyForAuthIdentity"
 		},
-		"67960": {
+		"70812": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "AuthMfaProvider.canVerifyForAuthIdentity"
 		},
-		"67961": {
+		"70813": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "data"
 		},
-		"67962": {
+		"70814": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type"
 		},
-		"67963": {
+		"70815": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type.auth_identity_id"
 		},
-		"67964": {
+		"70816": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"67965": {
+		"70817": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "AuthMfaProvider.verify"
 		},
-		"67966": {
+		"70818": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "AuthMfaProvider.verify"
 		},
-		"67967": {
+		"70819": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "data"
 		},
-		"67968": {
+		"70820": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type"
 		},
-		"67969": {
+		"70821": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type.auth_identity_id"
 		},
-		"67970": {
+		"70822": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type.code"
 		},
-		"67971": {
+		"70823": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"67972": {
+		"70824": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "AuthMfaProvider.start"
 		},
-		"67973": {
+		"70825": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "AuthMfaProvider.start"
 		},
-		"67974": {
+		"70826": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "data"
 		},
-		"67975": {
+		"70827": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"67976": {
+		"70828": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "AuthMfaProvider.verifySetup"
 		},
-		"67977": {
+		"70829": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "AuthMfaProvider.verifySetup"
 		},
-		"67978": {
+		"70830": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "data"
 		},
-		"67979": {
+		"70831": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"67980": {
+		"70832": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "RecoveryCodeAuthMfaProvider"
 		},
-		"67981": {
+		"70833": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "RecoveryCodeAuthMfaProvider.method"
 		},
-		"67982": {
+		"70834": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "RecoveryCodeAuthMfaProvider.canVerifyForAuthIdentity"
 		},
-		"67983": {
+		"70835": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "RecoveryCodeAuthMfaProvider.canVerifyForAuthIdentity"
 		},
-		"67984": {
+		"70836": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "data"
 		},
-		"67985": {
+		"70837": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type"
 		},
-		"67986": {
+		"70838": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type.auth_identity_id"
 		},
-		"67987": {
+		"70839": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"67988": {
+		"70840": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "RecoveryCodeAuthMfaProvider.verify"
 		},
-		"67989": {
+		"70841": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "RecoveryCodeAuthMfaProvider.verify"
 		},
-		"67990": {
+		"70842": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "data"
 		},
-		"67991": {
+		"70843": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type"
 		},
-		"67992": {
+		"70844": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type.auth_identity_id"
 		},
-		"67993": {
+		"70845": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type.code"
 		},
-		"67994": {
+		"70846": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"67995": {
+		"70847": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "RecoveryCodeAuthMfaProvider.generateCodes"
 		},
-		"67996": {
+		"70848": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "RecoveryCodeAuthMfaProvider.generateCodes"
 		},
-		"67997": {
+		"70849": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "data"
 		},
-		"67998": {
+		"70850": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type"
 		},
-		"67999": {
+		"70851": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type.auth_identity_id"
 		},
-		"68000": {
+		"70852": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "__type.count"
 		},
-		"68001": {
+		"70853": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/auth/mfa-provider.ts",
 			"qualifiedName": "sharedContext"
@@ -1913,7 +1913,7 @@
 			"1": "../../../../packages/core/types/src/auth/mfa-provider.ts"
 		},
 		"reflections": {
-			"1": 67941
+			"1": 70793
 		}
 	}
 }
