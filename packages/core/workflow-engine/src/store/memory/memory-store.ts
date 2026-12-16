@@ -909,7 +909,10 @@ export class MemoryStore implements Store {
     return deleted
   }
 
-  async scheduleExpiredLeaseResumes(limit: number) {
+  async scheduleExpiredLeaseResumes(
+    limit: number,
+    opts: { cancel?: boolean } = {}
+  ) {
     const now = this.#clock.now()
     const expired = [...this.#runs.values()]
       .filter(
@@ -925,6 +928,14 @@ export class MemoryStore implements Store {
           (a.run.id < b.run.id ? -1 : a.run.id > b.run.id ? 1 : 0)
       )
       .slice(0, limit)
+    if (opts.cancel) {
+      for (const { run, lease } of expired) {
+        if (run.status === "running" && lease) {
+          run.cancelRequestedAt ??= new Date(now)
+          run.updatedAt = new Date(now)
+        }
+      }
+    }
     this.#writeTimers(expired.map(({ run }) => resumeTimer(run, 0)))
     return expired.map(({ run }) => run.id)
   }

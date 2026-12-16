@@ -44,7 +44,8 @@ export interface EngineConfig {
   clock?: Clock
   /**
    * Heartbeats, which keep the instance's leases held, and the reaper that
-   * resumes runs held by dead instances. Off when false or not set.
+   * resumes runs held by dead instances. Off when false or not set: leases
+   * then last 24 hours, and retention cancels a run whose lease expired.
    */
   recovery?: RecoveryConfig | false
   notifier?: Notifier
