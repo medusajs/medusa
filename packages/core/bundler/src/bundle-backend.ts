@@ -52,6 +52,7 @@ import {
   SIDE_EFFECT,
   warnEmptyImportMeta,
 } from "./transforms"
+import { ignoreProjectTsconfig } from "./tsconfig"
 import type { BundleBackendOptions } from "./types"
 
 /**
@@ -367,6 +368,7 @@ export async function bundleBackend({
     leftOut: leftOutInput,
   }
   const tracing = startTrace(traceInput)
+  const restoreTsconfig = ignoreProjectTsconfig(outDir)
   try {
     collectInputs(
       await esbuild.build({
@@ -380,6 +382,7 @@ export async function bundleBackend({
     tracing.stop()
     throw error
   } finally {
+    restoreTsconfig()
     rmSync(entryFile, { force: true })
   }
 
