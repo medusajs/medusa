@@ -26,6 +26,9 @@
  *     description: The product's update.
  *     items:
  *       $ref: "#/components/schemas/AdminUpdateProductOptionValues"
+ *   ranks:
+ *     type: object
+ *     description: The product's ranks.
  * 
 */
 

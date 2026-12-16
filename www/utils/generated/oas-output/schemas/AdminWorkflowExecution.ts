@@ -55,6 +55,10 @@
  *     format: date-time
  *     title: deleted_at
  *     description: The date the workflow execution was deleted.
+ *   run_id:
+ *     type: string
+ *     title: run_id
+ *     description: The workflow execution's run id.
  * 
 */
 

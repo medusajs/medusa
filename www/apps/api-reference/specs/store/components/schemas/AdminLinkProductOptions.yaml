@@ -24,3 +24,6 @@ properties:
     description: The product's update.
     items:
       $ref: ./AdminUpdateProductOptionValues.yaml
+  ranks:
+    type: object
+    description: The product's ranks.

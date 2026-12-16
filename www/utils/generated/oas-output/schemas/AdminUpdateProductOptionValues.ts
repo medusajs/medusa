@@ -34,6 +34,9 @@
  *       type: string
  *       title: remove
  *       description: The ID of the value to remove from the product option.
+ *   ranks:
+ *     type: object
+ *     description: The update's ranks.
  * 
 */
 

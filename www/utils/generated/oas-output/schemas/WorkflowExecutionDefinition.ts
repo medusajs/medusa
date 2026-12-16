@@ -61,6 +61,10 @@
  *     type: number
  *     title: maxAwaitingRetries
  *     description: The maximum number of times to retry the step while it's in the `waiting_response` state.
+ *   action:
+ *     type: string
+ *     title: action
+ *     description: The definition's action.
  * 
 */
 

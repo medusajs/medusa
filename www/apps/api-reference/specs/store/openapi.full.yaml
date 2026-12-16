@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.24.1
+  version: 2.24.2
   title: Medusa Storefront API
   license:
     name: MIT
@@ -6846,6 +6846,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -7046,6 +7047,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -13132,6 +13134,7 @@ paths:
         - metadata
         - values.id
         - values.value
+        - values.rank
   /store/product-options/{id}:
     get:
       operationId: GetProductOptionsId
@@ -13242,6 +13245,7 @@ paths:
         - metadata
         - values.id
         - values.value
+        - values.rank
   /store/product-tags:
     get:
       operationId: GetProductTags
@@ -13967,6 +13971,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -14144,6 +14149,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -14887,6 +14893,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -15064,6 +15071,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -17074,6 +17082,7 @@ paths:
         - options.is_exclusive
         - options.values.id
         - options.values.value
+        - options.values.rank
         - images.id
         - images.url
         - images.rank
@@ -17309,6 +17318,7 @@ paths:
         - options.is_exclusive
         - options.values.id
         - options.values.value
+        - options.values.rank
         - images.id
         - images.url
         - images.rank
@@ -26967,6 +26977,9 @@ components:
           description: The product's update.
           items:
             $ref: '#/components/schemas/AdminUpdateProductOptionValues'
+        ranks:
+          type: object
+          description: The product's ranks.
     AdminLocale:
       type: object
       description: The locale's details.
@@ -35070,6 +35083,9 @@ components:
             type: string
             title: remove
             description: The ID of the value to remove from the product option.
+        ranks:
+          type: object
+          description: The update's ranks.
     AdminUpdateProductTag:
       type: object
       description: The properties to update in the product tag.
@@ -36422,6 +36438,10 @@ components:
           format: date-time
           title: deleted_at
           description: The date the workflow execution was deleted.
+        run_id:
+          type: string
+          title: run_id
+          description: The workflow execution's run id.
     AdminWorkflowExecutionExecution:
       type: object
       description: The workflow execution's steps details.
@@ -36460,6 +36480,49 @@ components:
                 type: number
                 title: startedAt
                 description: The timestamp the step started executing.
+              step_id:
+                type: string
+                title: step_id
+                description: The step's step id.
+              depends_on:
+                type: array
+                description: The step's depends on.
+                items:
+                  type: string
+                  title: depends_on
+                  description: The depends on's details.
+              attempts:
+                type: number
+                title: attempts
+                description: The step's attempts.
+              failures:
+                type: number
+                title: failures
+                description: The step's failures.
+              lastAttempt:
+                type: number
+                title: lastAttempt
+                description: The step's lastattempt.
+              timedOutAt:
+                type: number
+                title: timedOutAt
+                description: The step's timedoutat.
+        runId:
+          type: string
+          title: runId
+          description: The execution's runid.
+        startedAt:
+          type: number
+          title: startedAt
+          description: The execution's startedat.
+        timedOutAt:
+          type: number
+          title: timedOutAt
+          description: The execution's timedoutat.
+        cancelledAt:
+          type: number
+          title: cancelledAt
+          description: The execution's cancelledat.
     AdminWorkflowExecutionResponse:
       type: object
       description: The workflow execution's details.
@@ -47383,6 +47446,10 @@ components:
           type: number
           title: maxAwaitingRetries
           description: The maximum number of times to retry the step while it's in the `waiting_response` state.
+        action:
+          type: string
+          title: action
+          description: The definition's action.
     WorkflowExecutionFn:
       type: object
       description: The state of the step's invokation function.
