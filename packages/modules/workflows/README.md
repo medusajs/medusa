@@ -77,6 +77,9 @@ module.exports = defineConfig({
 | `store` | `"postgres" \| "memory"` | Where executions are stored. `"memory"` needs no database and suits a single instance, such as in development: executions are lost on restart and are not recovered after a crash. | `"postgres"` with a database connection, otherwise `"memory"` |
 | `notifier` | `{ type: "redis", url: string }` | Lets a busy instance ask one worker to look for due work, and tells other instances when a run finishes or a step is waiting. | None |
 | `pollIntervalMs` | `number` | How often an idle instance checks for due work. | `1000`, or `30000` with a notifier |
+| `fallbackPollIntervalMs` | `number` | How often an idle instance checks for due work while the notifier is set but Redis is unreachable. Set it when a long `pollIntervalMs` relies on the notifier. | None: the poll interval stays the same |
+| `handlePollIntervalMs` | `number` | How often a caller waiting for an execution that runs on another instance checks the database, in case the notifier's message is lost. | `pollIntervalMs` |
+| `quietWhenIdle` | `boolean` | Lets the database go idle when there is no workflow work, for databases that suspend when unused. See below. | `false` |
 | `recovery` | `false \| { heartbeatIntervalMs?, leaseTtlMs?, reaperIntervalMs? }` | Resumes executions of instances that stopped, for example after a crash. | `{ heartbeatIntervalMs: 5000, leaseTtlMs: 30000, reaperIntervalMs: 10000 }` |
 | `maxConcurrentRuns` | `number` | Executions one instance takes on at once from timers and schedules. | `50` |
 | `shutdownGraceMs` | `number` | How long shutdown waits for running steps before handing executions over. | `10000` |
@@ -85,6 +88,18 @@ module.exports = defineConfig({
 A stored workflow (`store`, `retentionTime` or `idempotent`) with compensation handlers is saved after every step, so a crashed execution resumes or compensates where it stopped. A workflow that would rather fail when interrupted than pay for a write per step can set `durability: "summary"` in its options: it is then saved only when it starts and when it finishes. That has no effect when a step waits, retries after a delay, times out or runs a nested workflow, since those always need every step saved.
 
 An execution's `updated_at` changes when its status, result, errors or other execution fields change, not when only a step is recorded.
+
+With `quietWhenIdle`, an idle instance asks the database when the next timer or schedule is due and sleeps until then, runs its cleanup only while the database is in use (at least every 12 hours), and republishes grouped events only after a failure to publish them. Combined with `recovery: false` and a long `pollIntervalMs`, an instance with nothing to do sends no queries apart from that poll, so a database that suspends when unused, such as Neon's, can do so. Without recovery, an execution that was running on an instance that crashed is not resumed; executions handed over by a graceful shutdown are.
+
+```ts
+options: {
+  quietWhenIdle: true,
+  recovery: false,
+  pollIntervalMs: 6 * 60 * 60 * 1000,
+  fallbackPollIntervalMs: 30_000,
+  handlePollIntervalMs: 1000,
+}
+```
 
 With `store: "postgres"`, checkpoints use a separate pool of 2 to 10 connections (one per 10 `maxConcurrentRuns`) and heartbeats one more connection, opened when the engine needs them and closed on shutdown. Queries made inside a step use the application's pool.
 

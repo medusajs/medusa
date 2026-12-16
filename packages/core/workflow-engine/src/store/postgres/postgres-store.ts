@@ -293,11 +293,36 @@ export class PostgresStore implements Store {
   #client: SqlClient
   #heartbeatClient: SqlClient
   #queryClient: SqlClient
+  #activity = new Set<() => void>()
 
   constructor(options: PostgresStoreOptions) {
-    this.#client = options.client
-    this.#heartbeatClient = options.heartbeatClient ?? options.client
-    this.#queryClient = options.queryClient ?? options.client
+    const client = this.#tracked(options.client)
+    this.#client = client
+    this.#heartbeatClient = options.heartbeatClient
+      ? this.#tracked(options.heartbeatClient)
+      : client
+    this.#queryClient = options.queryClient
+      ? this.#tracked(options.queryClient)
+      : client
+  }
+
+  #tracked(client: SqlClient): SqlClient {
+    const activity = this.#activity
+    return {
+      query<Row = Record<string, any>>(sql: string, params?: unknown[]) {
+        for (const listener of activity) {
+          listener()
+        }
+        return client.query<Row>(sql, params)
+      },
+    }
+  }
+
+  onActivity(listener: () => void) {
+    this.#activity.add(listener)
+    return () => {
+      this.#activity.delete(listener)
+    }
   }
 
   async createRun(
@@ -1064,6 +1089,52 @@ export class PostgresStore implements Store {
       `SELECT now() AS now`
     )
     return rows[0].now
+  }
+
+  async nextWorkDueAt(due: {
+    known: Array<{ workflowId: string; hash: string }>
+    loadable: string[]
+    mismatchGraceMs: number
+    scheduledWorkflowIds: string[]
+  }) {
+    if (
+      !due.known.length &&
+      !due.loadable.length &&
+      !due.scheduledWorkflowIds.length
+    ) {
+      return null
+    }
+    const { rows } = await this.#client.query<{ next: Date | null }>(
+      `SELECT LEAST(
+         (SELECT min(GREATEST(
+             t.due_at,
+             COALESCE(t.claimed_until, t.due_at),
+             CASE WHEN t.workflow_id = ANY($3::text[])
+                    OR t.definition_hash = k.hash
+                  THEN t.due_at
+                  ELSE t.created_at + ${ms("$4")}
+             END))
+          FROM workflow_timer t
+          LEFT JOIN unnest($1::text[], $2::text[]) AS k(workflow_id, hash)
+            ON k.workflow_id = t.workflow_id
+          WHERE t.deleted_at IS NULL
+            AND (t.workflow_id = ANY($3::text[]) OR k.workflow_id IS NOT NULL)),
+         (SELECT min(GREATEST(next_fire_at, COALESCE(claimed_until, next_fire_at)))
+          FROM workflow_schedule
+          WHERE next_fire_at IS NOT NULL AND deleted_at IS NULL
+            AND workflow_id = ANY($5::text[])
+            AND (remaining IS NULL OR remaining > 0))
+       ) AS next`,
+      [
+        due.known.map((k) => k.workflowId),
+        due.known.map((k) => k.hash),
+        due.loadable,
+        due.mismatchGraceMs,
+        due.scheduledWorkflowIds,
+      ]
+    )
+    const next = rows[0]?.next
+    return next ? new Date(next) : null
   }
 
   async scheduleTimers(
