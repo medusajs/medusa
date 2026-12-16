@@ -217,6 +217,7 @@
  *   - options.is_exclusive
  *   - options.values.id
  *   - options.values.value
+ *   - options.values.rank
  *   - images.id
  *   - images.url
  *   - images.rank
