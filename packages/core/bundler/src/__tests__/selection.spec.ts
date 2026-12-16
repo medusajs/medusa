@@ -78,4 +78,19 @@ describe("scanDirectory", () => {
       "migration-scripts/seed.js",
     ])
   })
+
+  it("leaves out a folder named like a file", () => {
+    const root = realpathSync(mkdtempSync(path.join(tmpdir(), "medusa-scan-")))
+    const routeDir = path.join(root, "api/widget.js")
+    mkdirSync(routeDir, { recursive: true })
+    writeFileSync(path.join(routeDir, "route.js"), "")
+    mkdirSync(path.join(root, "data.json"))
+
+    const found: string[] = []
+    scanDirectory(root, (file) => found.push(file))
+
+    expect(found).toContain(path.join(routeDir, "route.js"))
+    expect(found).not.toContain(routeDir)
+    expect(found).not.toContain(path.join(root, "data.json"))
+  })
 })
