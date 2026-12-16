@@ -1,5 +1,89 @@
 # Change Log
 
+## 2.24.2
+
+### Patch Changes
+
+- [#18307](https://github.com/medusajs/medusa/pull/18307) [`aaf8407`](https://github.com/medusajs/medusa/commit/aaf8407e1b16a805239d0420692ec86cacc0e971) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa): require variant and sales channel policies to import products
+
+- [#18142](https://github.com/medusajs/medusa/pull/18142) [`7993770`](https://github.com/medusajs/medusa/commit/79937704b7132da71d1bb969f913fbfd22539109) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows,medusa,types): rank a product's options and the values of its exclusive options from the product options batch route
+
+- [#18129](https://github.com/medusajs/medusa/pull/18129) [`60590be`](https://github.com/medusajs/medusa/commit/60590be91e1be75aea36fd071ac8e68d83e68906) Thanks [@Aryan241006](https://github.com/Aryan241006)! - fix(medusa): return 404 from GET /store/product-categories/:id for missing, inactive, or internal categories
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: keep the in-memory and Redis workflow engine modules as the default, and run workflows on the workflows module behind the `workflow_engine_v2` feature flag
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: add a new workflow engine and the Postgres-backed workflows module that runs it, replacing the in-memory and Redis workflow engine modules
+
+  - `@medusajs/workflow-engine`: the runtime, with Postgres and in-memory stores, timers, schedules, crash recovery, an outbox for grouped events, and a Redis notifier. The engine has its own small database pool for checkpoints and heartbeats, and one elected instance runs retention and recovery.
+  - `@medusajs/workflows`: the Workflow Engine Module on that runtime. The dashboard shows executions from the engine's step graph.
+  - `@medusajs/workflows-sdk`: workflows are compiled for the new engine, the module's run method is typed from the workflow, and running workflows directly is deprecated. `MedusaWorkflow` and the `@medusajs/framework/orchestration` entry point are removed.
+  - `@medusajs/utils`, `@medusajs/modules-sdk`: `defineConfig` replaces the in-memory and Redis workflow engine modules with the workflows module, and loading a removed workflow engine module fails.
+  - `@medusajs/test-utils`: module service methods are bound in the module test runner proxy, so services with private class members work in tests.
+  - `@medusajs/eslint-plugin`: `import-from-framework-not-internal` no longer rewrites `@medusajs/orchestration` imports.
+
+- Updated dependencies [[`53189e7`](https://github.com/medusajs/medusa/commit/53189e7a4f5383bf4dc45408dedb9539b3bdcfbc), [`7993770`](https://github.com/medusajs/medusa/commit/79937704b7132da71d1bb969f913fbfd22539109), [`2a67fe1`](https://github.com/medusajs/medusa/commit/2a67fe158dd707b6d070d29aa8577fe006e55565), [`6ee15bf`](https://github.com/medusajs/medusa/commit/6ee15bfec4f47b61f674263391a25ca03eee2b76), [`18ec5ff`](https://github.com/medusajs/medusa/commit/18ec5ff26b63a0a2f700e85b272d30fb8bb947b1), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/product@2.24.2
+  - @medusajs/core-flows@2.24.2
+  - @medusajs/payment@2.24.2
+  - @medusajs/payment-stripe@2.24.2
+  - @medusajs/workflows@2.24.2
+  - @medusajs/workflow-engine-inmemory@2.24.2
+  - @medusajs/workflow-engine-redis@2.24.2
+  - @medusajs/framework@2.24.2
+  - @medusajs/admin-bundler@2.24.2
+  - @medusajs/cloud@2.24.2
+  - @medusajs/draft-order@2.24.2
+  - @medusajs/event-bus-redis@2.24.2
+  - @medusajs/analytics@2.24.2
+  - @medusajs/api-key@2.24.2
+  - @medusajs/audit@2.24.2
+  - @medusajs/auth@2.24.2
+  - @medusajs/caching@2.24.2
+  - @medusajs/cart@2.24.2
+  - @medusajs/currency@2.24.2
+  - @medusajs/customer@2.24.2
+  - @medusajs/file@2.24.2
+  - @medusajs/fulfillment@2.24.2
+  - @medusajs/index@2.24.2
+  - @medusajs/inventory@2.24.2
+  - @medusajs/link-modules@2.24.2
+  - @medusajs/locking@2.24.2
+  - @medusajs/notification@2.24.2
+  - @medusajs/order@2.24.2
+  - @medusajs/pricing@2.24.2
+  - @medusajs/promotion@2.24.2
+  - @medusajs/search-postgres@2.24.2
+  - @medusajs/rbac@2.24.2
+  - @medusajs/region@2.24.2
+  - @medusajs/sales-channel@2.24.2
+  - @medusajs/search@2.24.2
+  - @medusajs/settings@2.24.2
+  - @medusajs/stock-location@2.24.2
+  - @medusajs/store@2.24.2
+  - @medusajs/tax@2.24.2
+  - @medusajs/translation@2.24.2
+  - @medusajs/user@2.24.2
+  - @medusajs/bundler@2.24.2
+  - @medusajs/cache-inmemory@2.24.2
+  - @medusajs/cache-redis@2.24.2
+  - @medusajs/event-bus-local@2.24.2
+  - @medusajs/analytics-local@2.24.2
+  - @medusajs/analytics-posthog@2.24.2
+  - @medusajs/auth-emailpass@2.24.2
+  - @medusajs/auth-github@2.24.2
+  - @medusajs/auth-google@2.24.2
+  - @medusajs/auth-oidc@2.24.2
+  - @medusajs/caching-redis@2.24.2
+  - @medusajs/file-local@2.24.2
+  - @medusajs/file-s3@2.24.2
+  - @medusajs/fulfillment-manual@2.24.2
+  - @medusajs/locking-postgres@2.24.2
+  - @medusajs/locking-redis@2.24.2
+  - @medusajs/notification-local@2.24.2
+  - @medusajs/notification-sendgrid@2.24.2
+  - @medusajs/payment-adyen@2.24.2
+  - @medusajs/telemetry@2.24.2
+
 ## 2.24.1
 
 ### Patch Changes
