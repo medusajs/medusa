@@ -8,7 +8,7 @@ export const generatedEditDates = {
   "app/database/page.mdx": "2026-12-16T10:39:51.445Z",
   "app/redis/page.mdx": "2026-12-14T09:31:08.798Z",
   "app/s3/page.mdx": "2026-11-24T07:53:15.473Z",
-  "app/logs/page.mdx": "2026-12-16T10:10:59.818Z",
+  "app/logs/page.mdx": "2026-12-16T12:26:28.579Z",
   "app/environments/environment-variables/page.mdx": "2026-12-15T11:21:22.321Z",
   "app/environments/long-lived/page.mdx": "2026-12-16T10:39:42.417Z",
   "app/environments/preview/page.mdx": "2026-11-24T07:54:16.921Z",
@@ -102,5 +102,6 @@ export const generatedEditDates = {
   "app/storefront/settings/page.mdx": "2026-12-14T09:31:08.799Z",
   "app/monitoring/images/page.mdx": "2026-12-15T11:21:39.086Z",
   "app/features/page.mdx": "2026-12-15T11:21:51.450Z",
-  "app/storefront/image-transformation/page.mdx": "2026-12-14T16:19:25.660Z"
+  "app/storefront/image-transformation/page.mdx": "2026-12-14T16:19:25.660Z",
+  "app/storefront/troubleshooting/page.mdx": "2026-12-16T12:26:21.751Z"
 }
