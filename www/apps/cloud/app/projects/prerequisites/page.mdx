@@ -91,7 +91,7 @@ The `engines` field of your Medusa application only applies to the Medusa applic
 
 Your existing Medusa application (server and admin dashboard) doesn't need specific configurations to be deployed to Cloud. Medusa automatically:
 
-- Creates the necessary [server and worker instances](!docs!/learn/production/worker-mode).
+- Creates the server instances of your Medusa application, and separate [worker instances](!docs!/learn/production/worker-mode) for environments that use the Scale or Enterprise specs.
 - Scales your Medusa application's resources based on the traffic it receives.
 - Sets up and configures production resources and modules for your Medusa application:
     - [Redis Caching Module Provider](!resources!/infrastructure-modules/caching/providers/redis)
