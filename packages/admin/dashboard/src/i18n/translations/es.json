@@ -2940,6 +2940,12 @@
       "header": "Editar Perfil",
       "languageHint": "El idioma que deseas usar en el panel de administración. Esto no cambia el idioma de tu tienda.",
       "languagePlaceholder": "Selecciona idioma",
+      "avatarLabel": "Foto de perfil",
+      "avatarUpload": "Subir una nueva foto",
+      "avatarHint": "{{formats}} hasta 5 MB",
+      "avatarRemove": "Eliminar foto",
+      "avatarRejected": "El archivo seleccionado no es una imagen compatible o es demasiado grande.",
+      "avatarFailed": "No se pudo subir la foto de perfil.",
       "usageInsightsHint": "Comparte información de uso y ayúdanos a mejorar Medusa. Puedes leer más sobre lo que recopilamos y cómo lo usamos en nuestra <0>documentación</0>."
     },
     "toast": {

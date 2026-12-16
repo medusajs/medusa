@@ -2701,6 +2701,12 @@
       "header": "Profili Düzenle",
       "languageHint": "Yönetim panelinde kullanmak istediğiniz dili seçin. Bu, mağazanızın dilini değiştirmez.",
       "languagePlaceholder": "Dili seçin",
+      "avatarLabel": "Profil fotoğrafı",
+      "avatarUpload": "Yeni fotoğraf yükle",
+      "avatarHint": "{{formats}}, en fazla 5 MB",
+      "avatarRemove": "Fotoğrafı kaldır",
+      "avatarRejected": "Seçilen dosya desteklenen bir görsel değil veya çok büyük.",
+      "avatarFailed": "Profil fotoğrafı yüklenemedi.",
       "usageInsightsHint": "Kullanım istatistiklerini paylaşarak Medusa'nın iyileştirilmesine yardımcı olun. Topladığımız bilgiler ve nasıl kullandığımız hakkında daha fazla bilgiye <0>dokümantasyonda</0> ulaşabilirsiniz."
     },
     "toast": {

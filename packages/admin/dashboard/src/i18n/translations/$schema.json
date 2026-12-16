@@ -10627,6 +10627,24 @@
             "languagePlaceholder": {
               "type": "string"
             },
+            "avatarLabel": {
+              "type": "string"
+            },
+            "avatarUpload": {
+              "type": "string"
+            },
+            "avatarHint": {
+              "type": "string"
+            },
+            "avatarRemove": {
+              "type": "string"
+            },
+            "avatarRejected": {
+              "type": "string"
+            },
+            "avatarFailed": {
+              "type": "string"
+            },
             "usageInsightsHint": {
               "type": "string"
             }
@@ -10635,6 +10653,12 @@
             "header",
             "languageHint",
             "languagePlaceholder",
+            "avatarLabel",
+            "avatarUpload",
+            "avatarHint",
+            "avatarRemove",
+            "avatarRejected",
+            "avatarFailed",
             "usageInsightsHint"
           ],
           "additionalProperties": false

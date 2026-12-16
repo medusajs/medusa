@@ -119,7 +119,11 @@ const UserBadge = () => {
       >
         <div className="flex size-6 items-center justify-center">
           {fallback ? (
-            <Avatar size="xsmall" fallback={fallback} />
+            <Avatar
+              size="xsmall"
+              src={user?.avatar_url || undefined}
+              fallback={fallback}
+            />
           ) : (
             <Skeleton className="h-6 w-6 rounded-full" />
           )}
