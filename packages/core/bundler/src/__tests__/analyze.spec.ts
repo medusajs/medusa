@@ -98,6 +98,15 @@ describe("readBundleAnalysis", () => {
 })
 
 describe("summarizeBundle", () => {
+  it("lists everything with a limit of 0", () => {
+    const summary = summarizeBundle(analysis, { limit: 0 })
+
+    expect(summary.packages).toHaveLength(4)
+    expect(summary.morePackages.count).toBe(0)
+    expect(summary.copied).toHaveLength(2)
+    expect(summary.moreCopied.count).toBe(0)
+  })
+
   it("lists the largest packages and counts the rest", () => {
     const summary = summarizeBundle(analysis, { limit: 2 })
 
@@ -160,6 +169,20 @@ describe("summarizeBundle", () => {
 })
 
 describe("explainBundle", () => {
+  it("says when a module entry was left out of the bundle", () => {
+    const exact = explainBundle(analysis, "@medusajs/medusa/b")
+    const partial = explainBundle(analysis, "medusa/b")
+
+    expect(exact.found).toBe(true)
+    expect(exact.bundled).toBe(false)
+    expect(exact.leftOut).toEqual(["@medusajs/medusa/b"])
+    expect(partial.leftOut).toEqual(["@medusajs/medusa/b"])
+    expect(formatExplanation(exact)).toContain(
+      "Left out of the bundle, because the configuration the build saw did not enable it:\n  @medusajs/medusa/b"
+    )
+    expect(explainBundle(analysis, "deep").leftOut).toEqual([])
+  })
+
   it("finds the shortest chains to a package, from the app first", () => {
     const explanation = explainBundle(analysis, "deep")
 

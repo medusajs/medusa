@@ -73,7 +73,7 @@ Run `npx medusa --help` or `npx medusa <command> --help` for the full list of op
 | `start` | Start the production server. In a bundled build, starts from `medusa-bundle.js`. |
 | `build` | Build the application and admin for production. With `--bundle`, also bundles the backend into `medusa-bundle.js`. |
 | `lint [paths...]` | Lint the project with its ESLint configuration. |
-| `bundle:analyze` | Show what a bundled build (`medusa build --bundle --analyze`) contains, why (`--why <package or file>`), and what it still loads from disk. |
+| `bundle:analyze` | Show what a bundled build (`medusa build --bundle --analyze`) contains and what it still loads from disk. With a name (`medusa bundle:analyze zod`), how that package or file gets into the bundle, or why it is missing. |
 | `user` | Create an admin user or invite. |
 | `exec [file] [args..]` | Run the default-exported function of a script file. |
 | `db:setup` | Create the database, run migrations, and sync links. |

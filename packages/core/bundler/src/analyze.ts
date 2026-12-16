@@ -138,8 +138,10 @@ export type BundleSummary = {
  */
 export function summarizeBundle(
   analysis: BundleAnalysis,
-  { limit }: { limit: number }
+  { limit: requested }: { limit: number }
 ): BundleSummary {
+  // 0 lists everything
+  const limit = requested > 0 ? requested : Infinity
   const byPackage = new Map<string, { bytes: number; modules: number }>()
   for (const module of analysis.modules) {
     const name = packageOfKey(module.key)
@@ -226,6 +228,11 @@ export type BundleExplanation = {
     /** Modules that require it, `importedBy` holds the first ones */
     total: number
   }[]
+  /**
+   * Matching module entries the build left out, because the configuration it
+   * saw didn't enable them
+   */
+  leftOut: string[]
 }
 
 const MAX_CHAINS = 5
@@ -251,7 +258,13 @@ export function explainBundle(
       packageOfRequest(external.request) === query ||
       (!!external.resolved && packageOfKey(external.resolved) === query)
   )
-  const exact = exactModules.some(Boolean) || exactExternals.some(Boolean)
+  const exact =
+    exactModules.some(Boolean) ||
+    exactExternals.some(Boolean) ||
+    analysis.leftOut.includes(query)
+  const leftOut = analysis.leftOut.filter((name) =>
+    exact ? name === query : name.includes(query)
+  )
   const matchedModules = modules.map((module, index) =>
     exact ? exactModules[index] : module.key.includes(query)
   )
@@ -286,7 +299,8 @@ export function explainBundle(
 
   return {
     query,
-    found: matched.length > 0 || matchingExternals.length > 0,
+    found:
+      matched.length > 0 || matchingExternals.length > 0 || leftOut.length > 0,
     bundled: matched.length > 0,
     ...(exact && matched.length ? { package: query } : {}),
     modules: {
@@ -296,6 +310,7 @@ export function explainBundle(
     },
     chains: findChains(analysis, matchedModules),
     externals: matchingExternals,
+    leftOut,
   }
 }
 
@@ -518,7 +533,7 @@ export function formatSummary(summary: BundleSummary): string {
  */
 export function formatExplanation(explanation: BundleExplanation): string {
   if (!explanation.found) {
-    return `Nothing in the bundle matches "${explanation.query}": no file compiled in, and no request left to run time. Check the spelling, or part of a file's path.`
+    return `Nothing in the bundle matches "${explanation.query}": no file compiled in, no request left to run time, and nothing left out by that name. Check the spelling, or part of a file's path.`
   }
   const lines: string[] = []
   if (explanation.bundled) {
@@ -553,6 +568,14 @@ export function formatExplanation(explanation: BundleExplanation): string {
     }
   } else {
     lines.push(`${explanation.query} is not compiled into the bundle.`)
+  }
+  if (explanation.leftOut.length) {
+    lines.push(
+      "",
+      "Left out of the bundle, because the configuration the build saw did not enable it:",
+      ...explanation.leftOut.map((name) => `  ${name}`),
+      "  Loading it at run time fails. Enable it in the configuration the build sees (a variable that is only set at run time is not seen), then build again."
+    )
   }
   if (explanation.externals.length) {
     lines.push("", "Required at run time, not compiled in:")

@@ -7,13 +7,13 @@ import path from "path"
  */
 export default async function bundleAnalyze({
   directory,
-  why,
+  name,
   json,
   limit,
 }: {
   directory: string
-  /** A package name or part of a file's key to explain */
-  why?: string
+  /** A package name or part of a file's key to explain, instead of the summary */
+  name?: string
   json?: boolean
   limit?: number
 }) {
@@ -29,13 +29,13 @@ export default async function bundleAnalyze({
     const analysis = readBundleAnalysis(
       path.join(directory, ".medusa", "server")
     )
-    const output = why
-      ? explainBundle(analysis, why)
+    const output = name
+      ? explainBundle(analysis, name)
       : summarizeBundle(analysis, { limit: limit ?? 20 })
     console.log(
       json
         ? JSON.stringify(output, null, 2)
-        : why
+        : name
           ? formatExplanation(output as ReturnType<typeof explainBundle>)
           : formatSummary(output as ReturnType<typeof summarizeBundle>)
     )
