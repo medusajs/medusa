@@ -56,13 +56,15 @@ export interface EngineConfig {
   logger?: EngineLogger
   /**
    * How often an idle dispatcher checks for due work. Defaults to 1000 ms, or
-   * 30000 ms while the notifier is subscribed and connected.
+   * 30000 ms once the notifier is subscribed.
    */
   pollIntervalMs?: number
   /**
    * How often an idle dispatcher checks for due work while the notifier is
-   * configured but not connected, instead of `pollIntervalMs`. For a long
-   * `pollIntervalMs` that relies on the notifier.
+   * configured but not subscribed or not connected, instead of
+   * `pollIntervalMs`. For a long `pollIntervalMs` that relies on the
+   * notifier. Without it, the poll interval does not depend on the
+   * connection.
    */
   fallbackPollIntervalMs?: number
   /**

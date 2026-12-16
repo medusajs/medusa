@@ -207,14 +207,18 @@ export class Dispatcher {
 
   async #nextDue(): Promise<Date | null> {
     const { store } = this.options
-    const workflowIds = this.options.known().map((k) => k.workflowId)
+    const known = this.options.known()
     if (this.options.lookAhead && store.nextWorkDueAt) {
       return store.nextWorkDueAt({
-        workflowIds: [...workflowIds, ...this.options.loadable()],
+        known,
+        loadable: this.options.loadable(),
+        mismatchGraceMs: this.options.mismatchGraceMs,
         scheduledWorkflowIds: this.options.scheduledWorkflows(),
       })
     }
-    return (await store.nextTimerDueAt?.(workflowIds)) ?? null
+    return (
+      (await store.nextTimerDueAt?.(known.map((k) => k.workflowId))) ?? null
+    )
   }
 
   /**

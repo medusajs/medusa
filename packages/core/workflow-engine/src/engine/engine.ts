@@ -197,18 +197,17 @@ export class Engine {
   }
 
   get #pollIntervalMs() {
-    const notified =
-      !!this.#unsubscribe && this.#config.notifier?.connected?.() !== false
+    const { notifier, fallbackPollIntervalMs, pollIntervalMs } = this.#config
     if (
-      !notified &&
-      this.#config.notifier &&
-      this.#config.fallbackPollIntervalMs !== undefined
+      notifier &&
+      fallbackPollIntervalMs !== undefined &&
+      (!this.#unsubscribe || notifier.connected?.() === false)
     ) {
-      return this.#config.fallbackPollIntervalMs
+      return fallbackPollIntervalMs
     }
     return (
-      this.#config.pollIntervalMs ??
-      (notified ? NOTIFIED_POLL_INTERVAL_MS : DEFAULT_POLL_INTERVAL_MS)
+      pollIntervalMs ??
+      (this.#unsubscribe ? NOTIFIED_POLL_INTERVAL_MS : DEFAULT_POLL_INTERVAL_MS)
     )
   }
 

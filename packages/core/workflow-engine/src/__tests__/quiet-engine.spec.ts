@@ -89,6 +89,23 @@ describe("notifier connection", () => {
     expect(counts.claims).toBe(idle + 3)
   })
 
+  it("keeps the default poll interval while disconnected without a fallback", async () => {
+    const clock = new FakeClock()
+    const { store, counts } = countingStore(clock)
+    const { notifier, set } = switchableNotifier()
+    const instance = engine({ clock, store, notifier })
+    await instance.boot()
+    await clock.advance(0)
+
+    set(false)
+    await clock.advance(0)
+    const afterWake = counts.claims
+    await clock.advance(20_000)
+    expect(counts.claims).toBe(afterWake)
+    await clock.advance(10_000)
+    expect(counts.claims).toBe(afterWake + 1)
+  })
+
   it("keeps the poll interval when no notifier is configured", async () => {
     const clock = new FakeClock()
     const { store, counts } = countingStore(clock)

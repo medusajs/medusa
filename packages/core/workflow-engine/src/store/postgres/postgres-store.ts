@@ -1092,24 +1092,46 @@ export class PostgresStore implements Store {
   }
 
   async nextWorkDueAt(due: {
-    workflowIds: string[]
+    known: Array<{ workflowId: string; hash: string }>
+    loadable: string[]
+    mismatchGraceMs: number
     scheduledWorkflowIds: string[]
   }) {
-    if (!due.workflowIds.length && !due.scheduledWorkflowIds.length) {
+    if (
+      !due.known.length &&
+      !due.loadable.length &&
+      !due.scheduledWorkflowIds.length
+    ) {
       return null
     }
     const { rows } = await this.#client.query<{ next: Date | null }>(
       `SELECT LEAST(
-         (SELECT min(GREATEST(due_at, COALESCE(claimed_until, due_at)))
-          FROM workflow_timer
-          WHERE deleted_at IS NULL AND workflow_id = ANY($1::text[])),
+         (SELECT min(GREATEST(
+             t.due_at,
+             COALESCE(t.claimed_until, t.due_at),
+             CASE WHEN t.workflow_id = ANY($3::text[])
+                    OR t.definition_hash = k.hash
+                  THEN t.due_at
+                  ELSE t.created_at + ${ms("$4")}
+             END))
+          FROM workflow_timer t
+          LEFT JOIN unnest($1::text[], $2::text[]) AS k(workflow_id, hash)
+            ON k.workflow_id = t.workflow_id
+          WHERE t.deleted_at IS NULL
+            AND (t.workflow_id = ANY($3::text[]) OR k.workflow_id IS NOT NULL)),
          (SELECT min(GREATEST(next_fire_at, COALESCE(claimed_until, next_fire_at)))
           FROM workflow_schedule
           WHERE next_fire_at IS NOT NULL AND deleted_at IS NULL
-            AND workflow_id = ANY($2::text[])
+            AND workflow_id = ANY($5::text[])
             AND (remaining IS NULL OR remaining > 0))
        ) AS next`,
-      [due.workflowIds, due.scheduledWorkflowIds]
+      [
+        due.known.map((k) => k.workflowId),
+        due.known.map((k) => k.hash),
+        due.loadable,
+        due.mismatchGraceMs,
+        due.scheduledWorkflowIds,
+      ]
     )
     const next = rows[0]?.next
     return next ? new Date(next) : null

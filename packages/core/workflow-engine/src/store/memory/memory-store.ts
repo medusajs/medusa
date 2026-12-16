@@ -672,13 +672,32 @@ export class MemoryStore implements Store {
   }
 
   async nextWorkDueAt(due: {
-    workflowIds: string[]
+    known: Array<{ workflowId: string; hash: string }>
+    loadable: string[]
+    mismatchGraceMs: number
     scheduledWorkflowIds: string[]
   }) {
-    const timer = due.workflowIds.length
-      ? await this.nextTimerDueAt(due.workflowIds)
-      : null
-    let next = timer?.getTime() ?? null
+    const hashes = new Map(due.known.map((k) => [k.workflowId, k.hash]))
+    const loadable = new Set(due.loadable)
+    let next: number | null = null
+    const consider = (at: number) => {
+      if (next === null || at < next) {
+        next = at
+      }
+    }
+    for (const timer of this.#timers.values()) {
+      const hash = hashes.get(timer.workflowId)
+      if (!loadable.has(timer.workflowId) && hash === undefined) {
+        continue
+      }
+      const claimable =
+        loadable.has(timer.workflowId) || hash === timer.definitionHash
+          ? 0
+          : timer.createdAt + due.mismatchGraceMs
+      consider(
+        Math.max(timer.dueAt.getTime(), timer.claimedUntil ?? 0, claimable)
+      )
+    }
     for (const schedule of this.#schedules.values()) {
       if (
         !due.scheduledWorkflowIds.includes(schedule.workflowId) ||
@@ -687,13 +706,9 @@ export class MemoryStore implements Store {
       ) {
         continue
       }
-      const at = Math.max(
-        schedule.nextFireAt.getTime(),
-        schedule.claimedUntil ?? 0
+      consider(
+        Math.max(schedule.nextFireAt.getTime(), schedule.claimedUntil ?? 0)
       )
-      if (next === null || at < next) {
-        next = at
-      }
     }
     return next === null ? null : new Date(next)
   }

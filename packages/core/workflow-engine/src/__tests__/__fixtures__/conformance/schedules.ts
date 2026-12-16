@@ -40,7 +40,12 @@ export function schedulesConformance(t: Conformance) {
 
     it("reports when the next schedule of the given workflows fires", async () => {
       const due = (ids: string[]) =>
-        store.nextWorkDueAt!({ workflowIds: [], scheduledWorkflowIds: ids })
+        store.nextWorkDueAt!({
+          known: [],
+          loadable: [],
+          mismatchGraceMs: 0,
+          scheduledWorkflowIds: ids,
+        })
       await store.upsertSchedule(spec(), await at(5_000))
 
       const now = await t.now()

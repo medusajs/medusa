@@ -52,23 +52,41 @@ export function timersConformance(t: Conformance) {
       expect(claimed.map((t) => t.id)).toEqual([lazy.id])
     })
 
-    it("reports when the next timer of the given workflows is due, a claimed one once its claim lapses", async () => {
-      const due = (ids: string[]) =>
-        store.nextWorkDueAt!({ workflowIds: ids, scheduledWorkflowIds: [] })
-      expect(await due(["timers"])).toBeNull()
+    const nextDue = (
+      known = KNOWN,
+      opts: { loadable?: string[]; mismatchGraceMs?: number } = {}
+    ) =>
+      store.nextWorkDueAt!({
+        known,
+        loadable: opts.loadable ?? [],
+        mismatchGraceMs: opts.mismatchGraceMs ?? 60_000,
+        scheduledWorkflowIds: [],
+      })
+    const inMs = async (at: Date | null) => at!.getTime() - (await t.now())
+
+    it("reports when the next timer it could claim is due, a claimed one once its claim lapses", async () => {
+      expect(await nextDue()).toBeNull()
 
       await store.scheduleTimers([
         timer({ delayMs: 120_000 }),
         timer({ delayMs: 60_000 }),
         timer({ workflowId: "other", delayMs: 10_000 }),
       ])
-      const now = await t.now()
-      expect((await due(["timers"]))!.getTime() - now).toBeCloseTo(60_000, -2)
+      expect(await inMs(await nextDue())).toBeCloseTo(60_000, -2)
 
       await store.scheduleTimers([timer()])
       await claim("a", { claimMs: 30_000 })
-      expect((await due(["timers"]))!.getTime() - now).toBeCloseTo(30_000, -2)
-      expect(await due([])).toBeNull()
+      expect(await inMs(await nextDue())).toBeCloseTo(30_000, -2)
+      expect(await nextDue([])).toBeNull()
+    })
+
+    it("reports a timer of another definition once its grace passed, unless the workflow is loadable", async () => {
+      await store.scheduleTimers([timer({ definitionHash: "other" })])
+
+      expect(await inMs(await nextDue())).toBeCloseTo(60_000, -2)
+      expect(
+        await inMs(await nextDue([], { loadable: ["timers"] }))
+      ).toBeLessThanOrEqual(0)
     })
 
     it("lets a claim expire so another owner can take the timer", async () => {

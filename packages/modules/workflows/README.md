@@ -76,8 +76,8 @@ module.exports = defineConfig({
 | --- | --- | --- | --- |
 | `store` | `"postgres" \| "memory"` | Where executions are stored. `"memory"` needs no database and suits a single instance, such as in development: executions are lost on restart and are not recovered after a crash. | `"postgres"` with a database connection, otherwise `"memory"` |
 | `notifier` | `{ type: "redis", url: string }` | Lets a busy instance ask one worker to look for due work, and tells other instances when a run finishes or a step is waiting. | None |
-| `pollIntervalMs` | `number` | How often an idle instance checks for due work. | `1000`, or `30000` while the notifier is connected |
-| `fallbackPollIntervalMs` | `number` | How often an idle instance checks for due work while the notifier is set but Redis is unreachable. Set it when a long `pollIntervalMs` relies on the notifier. | `pollIntervalMs`, or `1000` when that is not set |
+| `pollIntervalMs` | `number` | How often an idle instance checks for due work. | `1000`, or `30000` with a notifier |
+| `fallbackPollIntervalMs` | `number` | How often an idle instance checks for due work while the notifier is set but Redis is unreachable. Set it when a long `pollIntervalMs` relies on the notifier. | None: the poll interval stays the same |
 | `handlePollIntervalMs` | `number` | How often a caller waiting for an execution that runs on another instance checks the database, in case the notifier's message is lost. | `pollIntervalMs` |
 | `quietWhenIdle` | `boolean` | Lets the database go idle when there is no workflow work, for databases that suspend when unused. See below. | `false` |
 | `recovery` | `false \| { heartbeatIntervalMs?, leaseTtlMs?, reaperIntervalMs? }` | Resumes executions of instances that stopped, for example after a crash. | `{ heartbeatIntervalMs: 5000, leaseTtlMs: 30000, reaperIntervalMs: 10000 }` |

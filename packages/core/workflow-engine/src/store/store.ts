@@ -678,14 +678,17 @@ export interface Store extends OutboxStore {
    */
   nextTimerDueAt?(workflowIds?: string[]): Promise<Date | null>
   /**
-   * When the next timer of `workflowIds` or schedule of
-   * `scheduledWorkflowIds` is due, a claimed one once its claim lapses. Unlike
-   * `nextTimerDueAt`, asking costs a query: a quiet engine
+   * When `claimDueTimers` or `claimDueSchedules`, called with the same
+   * workflows, could next claim something: a timer once it is due, its claim
+   * lapsed and, for a definition the caller does not know, its grace passed.
+   * Unlike `nextTimerDueAt`, asking costs a query: a quiet engine
    * (`EngineConfig.quietWhenIdle`) asks once per dispatcher pass, which has
    * just used the store, so it sleeps until then instead of polling.
    */
   nextWorkDueAt?(due: {
-    workflowIds: string[]
+    known: Array<{ workflowId: string; hash: string }>
+    loadable: string[]
+    mismatchGraceMs: number
     scheduledWorkflowIds: string[]
   }): Promise<Date | null>
   /**
