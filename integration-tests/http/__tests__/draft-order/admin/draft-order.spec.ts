@@ -1164,6 +1164,78 @@ medusaIntegrationTestRunner({
         })
       })
 
+      describe("with automatic promotions", () => {
+        it("should apply an eligible automatic promotion when adding items without promo codes", async () => {
+          const product = (
+            await api.post(
+              "/admin/products",
+              {
+                title: "Auto promo product",
+                status: ProductStatus.PUBLISHED,
+                sales_channels: [{ id: salesChannel.id }],
+                options: [{ title: "size", values: ["large"] }],
+                variants: [
+                  {
+                    title: "L shirt",
+                    options: { size: "large" },
+                    manage_inventory: false,
+                    prices: [{ currency_code: "usd", amount: 1000 }],
+                  },
+                ],
+              },
+              adminHeaders
+            )
+          ).data.product
+
+          const promotion = (
+            await api.post(
+              "/admin/promotions",
+              {
+                code: "auto-draft-test",
+                type: "standard",
+                status: "active",
+                is_automatic: true,
+                application_method: {
+                  type: "fixed",
+                  target_type: "items",
+                  allocation: "each",
+                  currency_code: "usd",
+                  value: 100,
+                  max_quantity: 5,
+                },
+              },
+              adminHeaders
+            )
+          ).data.promotion
+
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit`,
+            {},
+            adminHeaders
+          )
+
+          const response = await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/items`,
+            { items: [{ variant_id: product.variants[0].id, quantity: 1 }] },
+            adminHeaders
+          )
+
+          const preview = response.data.draft_order_preview
+          const item = preview.items.find(
+            (i) => i.variant_id === product.variants[0].id
+          )
+
+          expect(item?.adjustments).toEqual(
+            expect.arrayContaining([
+              expect.objectContaining({
+                promotion_id: promotion.id,
+                amount: 100,
+              }),
+            ])
+          )
+        })
+      })
+
       describe("with shipping promotions", () => {
         let product
         let promotion
