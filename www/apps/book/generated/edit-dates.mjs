@@ -97,7 +97,7 @@ export const generatedEditDates = {
   "app/learn/resources/contribution-guidelines/admin-translations/page.mdx": "2025-02-11T16:57:46.726Z",
   "app/learn/resources/contribution-guidelines/docs/page.mdx": "2026-11-18T14:57:33.306Z",
   "app/learn/resources/usage/page.mdx": "2025-02-26T13:35:34.824Z",
-  "app/learn/configurations/medusa-config/page.mdx": "2026-12-03T08:23:49.371Z",
+  "app/learn/configurations/medusa-config/page.mdx": "2026-12-16T11:43:39.191Z",
   "app/learn/configurations/ts-aliases/page.mdx": "2025-07-23T15:32:18.008Z",
   "app/learn/production/worker-mode/page.mdx": "2026-12-16T10:39:42.417Z",
   "app/learn/fundamentals/module-links/read-only/page.mdx": "2026-08-21T06:06:02.827Z",

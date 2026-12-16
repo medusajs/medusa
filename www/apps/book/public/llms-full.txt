@@ -2077,7 +2077,7 @@ module.exports = defineConfig({
 })
 ```
 
-When you disable `rejectUnauthorized`, make sure to also add `?ssl_mode=disable` to the end of the [databaseUrl](#databaseUrl) as well.
+If your database doesn't support SSL, such as a PostgreSQL Docker container, add `?sslmode=disable` to the end of the [databaseUrl](#databaseUrl) to disable SSL. Don't add it when your database requires SSL, since it overrides the `ssl` option. Learn more in the [Database Errors troubleshooting guide](https://docs.medusajs.com/resources/troubleshooting/database-errors/index.html.md).
 
 #### AWS RDS IAM Database Authentication
 
