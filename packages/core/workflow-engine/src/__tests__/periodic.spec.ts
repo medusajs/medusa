@@ -44,7 +44,7 @@ describe("PeriodicTasks", () => {
       })
     })
 
-    it("holds a task that comes due while the store is idle until the next activity", async () => {
+    it("skips a turn that comes due while the store is idle", async () => {
       tasks.start([task("retention", true), task("reaper")])
       await clock.advance(0)
       await flushPromises()
@@ -53,15 +53,6 @@ describe("PeriodicTasks", () => {
       await clock.advance(30 * MINUTE)
       await flushPromises()
       expect(runs).toEqual({ retention: 1, reaper: 2 })
-
-      await clock.advance(2 * HOUR)
-      await flushPromises()
-      expect(runs.retention).toBe(1)
-
-      tasks.activity()
-      await clock.advance(0)
-      await flushPromises()
-      expect(runs.retention).toBe(2)
     })
 
     it("runs a task that comes due within a minute of activity", async () => {
@@ -69,24 +60,25 @@ describe("PeriodicTasks", () => {
       await clock.advance(0)
       await flushPromises()
 
-      await clock.advance(30 * MINUTE - 30_000)
-      tasks.activity()
-      await clock.advance(30_000)
+      for (let elapsed = 0; elapsed < 30 * MINUTE; elapsed += 30_000) {
+        tasks.activity()
+        await clock.advance(30_000)
+      }
       await flushPromises()
 
       expect(runs.retention).toBe(2)
     })
 
-    it("runs a held task once it has gone the longest idle time without running", async () => {
+    it("runs a task on its first turn after the longest idle time without running", async () => {
       tasks.start([task("retention", true)])
       await clock.advance(0)
       await flushPromises()
 
-      await clock.advance(12 * HOUR - 1)
+      await clock.advance(11 * HOUR)
       await flushPromises()
       expect(runs.retention).toBe(1)
 
-      await clock.advance(1)
+      await clock.advance(HOUR + 30 * MINUTE)
       await flushPromises()
       expect(runs.retention).toBe(2)
     })

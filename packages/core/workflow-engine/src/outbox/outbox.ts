@@ -382,12 +382,18 @@ export function createOutbox(
    */
   const publishGroup = async (groupId: string) => {
     let stored: OutboxRow[] = []
-    for (;;) {
-      const batch = await store.claimOutbox(owner(), BATCH, CLAIM_MS, groupId)
-      stored = [...stored, ...batch]
-      if (batch.length < BATCH) {
-        break
+    try {
+      for (;;) {
+        const batch = await store.claimOutbox(owner(), BATCH, CLAIM_MS, groupId)
+        stored = [...stored, ...batch]
+        if (batch.length < BATCH) {
+          break
+        }
       }
+    } catch (error) {
+      // The group's ready messages are left to the republish.
+      republishFor(MAX_BACKOFF_MS + baseBackoffMs)
+      throw error
     }
     await publishClaimed(groupId, stored)
   }
@@ -417,18 +423,6 @@ export function createOutbox(
       return
     }
     await writeNow(rows)
-  }
-
-  /**
-   * A failed release can leave messages ready but unpublished.
-   */
-  const republishOnError = async (fn: () => Promise<void>) => {
-    try {
-      await fn()
-    } catch (error) {
-      republishFor(MAX_BACKOFF_MS + baseBackoffMs)
-      throw error
-    }
   }
 
   const outbox: Outbox = {
@@ -463,16 +457,14 @@ export function createOutbox(
       await writeNow(rows)
     },
 
-    release(groupId) {
-      return republishOnError(async () => {
-        const rows = [...pending.values()]
-          .flat()
-          .filter((row) => row.groupId === groupId)
-        dropPending((row) => row.groupId === groupId)
-        await writeNow(rows)
-        await store.markOutboxReady(groupId)
-        await publishGroup(groupId)
-      })
+    async release(groupId) {
+      const rows = [...pending.values()]
+        .flat()
+        .filter((row) => row.groupId === groupId)
+      dropPending((row) => row.groupId === groupId)
+      await writeNow(rows)
+      await store.markOutboxReady(groupId)
+      await publishGroup(groupId)
     },
 
     async discard(groupId, filter = {}) {
@@ -545,49 +537,47 @@ export function createOutbox(
       }
     },
 
-    runFinished(run) {
-      return republishOnError(async () => {
-        const stored = claimed.get(run.id) ?? []
-        pending.delete(run.id)
-        drops.delete(run.id)
-        claimed.delete(run.id)
+    async runFinished(run) {
+      const stored = claimed.get(run.id) ?? []
+      pending.delete(run.id)
+      drops.delete(run.id)
+      claimed.delete(run.id)
 
-        const groupId = options.groupOf(run)
-        if (!groupId) {
-          return
+      const groupId = options.groupOf(run)
+      if (!groupId) {
+        return
+      }
+
+      if (!options.releases(run)) {
+        if (run.status !== "succeeded") {
+          dropMemory((row) => row.runId === run.id)
+        } else if (run.durability === "none") {
+          await adoptIntoParentStep(run)
         }
+        return
+      }
 
-        if (!options.releases(run)) {
-          if (run.status !== "succeeded") {
-            dropMemory((row) => row.runId === run.id)
-          } else if (run.durability === "none") {
-            await adoptIntoParentStep(run)
-          }
-          return
+      // A run that is never stored only reaches the store for messages
+      // that stored runs of its group wrote here.
+      const groupStored = storedGroups.has(groupId)
+      storedGroups.delete(groupId)
+
+      if (run.status === "succeeded") {
+        if (run.durability !== "none") {
+          await publishClaimed(groupId, stored)
+        } else if (groupStored) {
+          await store.markOutboxReady(groupId)
+          await publishGroup(groupId)
+        } else {
+          await publishClaimed(groupId, [])
         }
+        return
+      }
 
-        // A run that is never stored only reaches the store for messages
-        // that stored runs of its group wrote here.
-        const groupStored = storedGroups.has(groupId)
-        storedGroups.delete(groupId)
-
-        if (run.status === "succeeded") {
-          if (run.durability !== "none") {
-            await publishClaimed(groupId, stored)
-          } else if (groupStored) {
-            await store.markOutboxReady(groupId)
-            await publishGroup(groupId)
-          } else {
-            await publishClaimed(groupId, [])
-          }
-          return
-        }
-
-        memory.delete(groupId)
-        if (run.durability === "none" && groupStored) {
-          await store.deleteOutbox({ groupId })
-        }
-      })
+      memory.delete(groupId)
+      if (run.durability === "none" && groupStored) {
+        await store.deleteOutbox({ groupId })
+      }
     },
 
     shutdown() {
