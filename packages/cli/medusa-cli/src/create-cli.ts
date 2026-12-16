@@ -663,13 +663,13 @@ function buildLocalCommands(cli, isLocalProject) {
       ),
     })
     .command({
-      command: "bundle:analyze",
-      desc: "Show what a bundled build (medusa build --bundle --analyze) contains, why, and what it still loads from disk.",
+      command: "bundle:analyze [name]",
+      desc: "Show what a bundled build (medusa build --bundle --analyze) contains and what it still loads from disk. With a name, show how that package or file gets into the bundle, or why it is missing.",
       builder: (_) =>
-        _.option("why", {
+        _.positional("name", {
           type: "string",
           describe:
-            "Explain why a package or file is in the bundle: a package name or part of a file's key.",
+            "A package name, or part of a file's path, to explain instead of the summary.",
         })
           .option("json", {
             type: "boolean",
@@ -679,7 +679,8 @@ function buildLocalCommands(cli, isLocalProject) {
           .option("limit", {
             type: "number",
             default: 20,
-            describe: "How many packages and requests to list.",
+            describe:
+              "How many packages and requests the summary lists. 0 lists all of them.",
           }),
       handler: handlerP(
         getCommandHandler(`bundle-analyze`, async (args, cmd) => cmd(args))
