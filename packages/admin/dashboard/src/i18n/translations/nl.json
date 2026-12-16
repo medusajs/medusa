@@ -3772,6 +3772,8 @@
   },
   "errors": {
     "serverError": "Serverfout - Probeer het later opnieuw.",
+    "passwordLoginBlocked": "Inloggen is geblokkeerd. Als dit wachtwoord is gelekt bij een datalek, reset het dan of gebruik een andere inlogmethode.",
+    "passwordChangeBlocked": "Dit verzoek is geblokkeerd. Probeer een uniek wachtwoord dat u nog niet eerder heeft gebruikt.",
     "invalidCredentials": "Onjuiste e-mail of wachtwoord"
   },
   "statuses": {

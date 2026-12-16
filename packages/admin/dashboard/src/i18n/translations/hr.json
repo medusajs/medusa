@@ -3375,6 +3375,8 @@
   },
   "errors": {
     "serverError": "Pogreška na poslužitelju - pokušajte ponovno kasnije.",
+    "passwordLoginBlocked": "Prijava je blokirana. Ako je ova lozinka bila izložena u curenju podataka, resetirajte je ili upotrijebite drugi način prijave.",
+    "passwordChangeBlocked": "Ovaj zahtjev je blokiran. Pokušajte s jedinstvenom lozinkom koju prije niste koristili.",
     "invalidCredentials": "Pogrešan email ili lozinka"
   },
   "statuses": {

@@ -3759,6 +3759,8 @@
   },
   "errors": {
     "serverError": "Kesalahan server - Coba lagi nanti.",
+    "passwordLoginBlocked": "Proses masuk diblokir. Jika kata sandi ini pernah terekspos dalam kebocoran data, setel ulang kata sandi atau gunakan metode masuk lain.",
+    "passwordChangeBlocked": "Permintaan ini diblokir. Coba gunakan kata sandi unik yang belum pernah Anda gunakan sebelumnya.",
     "invalidCredentials": "Email atau kata sandi salah"
   },
   "statuses": {
