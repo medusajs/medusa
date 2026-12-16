@@ -1,4 +1,4 @@
-import { isDefined, isPresent } from "@medusajs/framework/utils"
+import { deduplicate, isDefined, isPresent, MathBN } from "@medusajs/framework/utils"
 import {
   createHook,
   createWorkflow,
@@ -13,7 +13,20 @@ import { useQueryGraphStep } from "../../common"
 import { acquireLockStep, releaseLockStep } from "../../locking"
 import { removeShippingMethodFromCartStep, validateCartStep } from "../steps"
 import { updateShippingMethodsStep } from "../steps/update-shipping-methods"
+import { cartFieldsForCalculateShippingOptionsPrices } from "../utils/fields"
 import { listShippingOptionsForCartWithPricingWorkflow } from "./list-shipping-options-for-cart-with-pricing"
+
+const cartFields = deduplicate([
+  ...cartFieldsForCalculateShippingOptionsPrices,
+  "completed_at",
+  "sales_channel_id",
+  "item_total",
+  "total",
+  "shipping_methods.*",
+  "shipping_methods.shipping_option_id",
+  "shipping_methods.data",
+  "items.requires_shipping",
+])
 
 /**
  * The details of the cart to refresh.
@@ -33,7 +46,7 @@ export const refreshCartShippingMethodsWorkflowId =
   "refresh-cart-shipping-methods"
 /**
  * This workflow refreshes a cart's shipping methods, ensuring that their associated shipping options can still be used on the cart,
- * and retrieve their correct pricing after a cart update. This workflow is used by the {@link refreshCartItemsWorkflow}.
+ * and retrieve their correct pricing after a cart update. This workflow is used by the {@link updateCartPromotionsWorkflow}.
  *
  * You can use this workflow within your own customizations or custom workflows, allowing you to refresh the cart's shipping method after making updates to the cart.
  *
@@ -82,21 +95,7 @@ export const refreshCartShippingMethodsWorkflow = createWorkflow(
     ).then(() => {
       const { data: cart } = useQueryGraphStep({
         entity: "cart",
-        fields: [
-          "id",
-          "sales_channel_id",
-          "currency_code",
-          "region_id",
-          "shipping_methods.*",
-          "shipping_address.city",
-          "shipping_address.country_code",
-          "shipping_address.province",
-          "shipping_methods.shipping_option_id",
-          "shipping_methods.data",
-          "total",
-          "items.requires_shipping",
-          "items.variant.product.shipping_profile.id",
-        ],
+        fields: cartFields,
         filters: { id: cartId },
         options: {
           throwIfKeyNotFound: true,
@@ -133,7 +132,7 @@ export const refreshCartShippingMethodsWorkflow = createWorkflow(
       cart,
     })
 
-    when(
+    const hasChanges = when(
       "should-prepare-shipping-methods",
       { listShippingOptionsInput },
       ({ listShippingOptionsInput }) => {
@@ -145,6 +144,7 @@ export const refreshCartShippingMethodsWorkflow = createWorkflow(
           input: {
             options: listShippingOptionsInput,
             cart_id: cart.id,
+            cart,
             is_return: false,
             additional_data: input.additional_data,
           },
@@ -209,27 +209,54 @@ export const refreshCartShippingMethodsWorkflow = createWorkflow(
             (id) => !validShippingMethodIds.includes(id)
           )
 
-          const shippingMethodsToUpdate = validShippingMethods.map(
-            (shippingMethod) => {
+          const shippingMethodsToUpdate = validShippingMethods
+            .map((shippingMethod) => {
               const shippingOption = shippingOptions.find(
                 (s) => s.id === shippingMethod.shipping_option_id
               )!
+
+              const nextAmount =
+                shippingOption.calculated_price.calculated_amount
+              const nextIsTaxInclusive =
+                !!shippingOption.calculated_price
+                  .is_calculated_price_tax_inclusive
+
+              const hasChanged =
+                shippingMethod.name !== shippingOption.name ||
+                !MathBN.eq(shippingMethod.amount, nextAmount) ||
+                !!shippingMethod.is_tax_inclusive !== nextIsTaxInclusive
+
+              if (!hasChanged) {
+                return null
+              }
 
               return {
                 id: shippingMethod.id,
                 shipping_option_id: shippingOption.id,
                 name: shippingOption.name,
-                amount: shippingOption.calculated_price.calculated_amount,
-                is_tax_inclusive:
-                  shippingOption.calculated_price
-                    .is_calculated_price_tax_inclusive,
+                amount: nextAmount,
+                is_tax_inclusive: nextIsTaxInclusive,
               }
-            }
-          )
+            })
+            .filter(
+              (update): update is NonNullable<typeof update> => update !== null
+            )
+
+          const hasAmountChanges = shippingMethodsToUpdate.some((update) => {
+            const shippingMethod = shippingMethods.find(
+              (sm) => sm.id === update.id
+            )
+
+            return (
+              !MathBN.eq(shippingMethod.amount, update.amount) ||
+              !!shippingMethod.is_tax_inclusive !== !!update.is_tax_inclusive
+            )
+          })
 
           return {
             shippingMethodsToRemove: invalidShippingMethodIds,
             shippingMethodsToUpdate,
+            hasChanges: invalidShippingMethodIds.length > 0 || hasAmountChanges,
           }
         }
       )
@@ -244,9 +271,15 @@ export const refreshCartShippingMethodsWorkflow = createWorkflow(
       releaseLockStep({
         key: cart.id,
       })
+
+      return shippingMethodsData.hasChanges
     })
 
-    return new WorkflowResponse(void 0, {
+    const result = transform({ hasChanges }, ({ hasChanges }) => ({
+      has_changes: !!hasChanges,
+    }))
+
+    return new WorkflowResponse(result, {
       hooks: [validate],
     })
   }

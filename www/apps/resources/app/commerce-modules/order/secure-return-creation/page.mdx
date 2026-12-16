@@ -38,6 +38,17 @@ The route accepts a `receive_now` parameter in the request body. When it's enabl
 
 This is useful in stores that trust the customer's return request, such as digital goods or low-value items. If your store reviews returns before receiving them, reject the parameter as explained in the [Reject the receive_now Parameter](#reject-the-receive_now-parameter) section.
 
+### The return_shipping Request Body Parameter
+
+The route accepts a `return_shipping` object in the request body with the following properties:
+
+- `option_id`: The ID of the shipping option to return the items with.
+- `price`: An optional custom price for the return shipping. When a request passes a price of `0` or more, Medusa uses it instead of the shipping option's price.
+
+Medusa deducts the return shipping's amount from the customer's refund. So, a request that passes a `price` of `0` removes the return fee that you charge.
+
+The custom price is useful in stores that compute the return fee in the storefront's server, such as stores that offer free returns to some customers. If your store charges the return shipping option's price, reject the custom price as explained in the [Reject a Custom Return Shipping Price](#reject-a-custom-return-shipping-price) section.
+
 ---
 
 ## Restrict Access to the Route
@@ -262,3 +273,65 @@ export default defineMiddlewares({
 ```
 
 A request that enables `receive_now` now receives a `400` error. The merchant marks the return as received later, as explained in the [Order Return documentation](../return/page.mdx).
+
+---
+
+## Reject a Custom Return Shipping Price
+
+If your store charges the return shipping option's price, reject the `return_shipping.price` parameter on the storefront.
+
+Create the file `src/api/middlewares/reject-return-shipping-price.ts` with the following content:
+
+```ts title="src/api/middlewares/reject-return-shipping-price.ts"
+import {
+  MedusaNextFunction,
+  MedusaRequest,
+  MedusaResponse,
+} from "@medusajs/framework/http"
+import { MedusaError } from "@medusajs/framework/utils"
+
+export async function rejectReturnShippingPrice(
+  req: MedusaRequest,
+  res: MedusaResponse,
+  next: MedusaNextFunction
+) {
+  const { return_shipping } = req.body as {
+    return_shipping?: { price?: number }
+  }
+
+  if (return_shipping?.price !== undefined) {
+    return next(
+      new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        "You can't set the return shipping's price."
+      )
+    )
+  }
+
+  next()
+}
+```
+
+Then, apply the middleware to the route:
+
+```ts title="src/api/middlewares.ts" highlights={[["13", "rejectReturnShippingPrice", "Reject requests that set a custom price."]]}
+import { defineMiddlewares } from "@medusajs/framework/http"
+import {
+  rejectReturnShippingPrice,
+} from "./middlewares/reject-return-shipping-price"
+
+export default defineMiddlewares({
+  routes: [
+    {
+      matcher: "/store/returns",
+      method: ["POST"],
+      middlewares: [
+        // other middlewares...
+        rejectReturnShippingPrice,
+      ],
+    },
+  ],
+})
+```
+
+A request that sets a custom price now receives a `400` error. Medusa then uses the return shipping option's price for the return.

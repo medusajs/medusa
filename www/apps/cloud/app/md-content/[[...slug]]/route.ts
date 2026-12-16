@@ -1,4 +1,4 @@
-import { addExtraToMd, getCleanMd } from "docs-utils"
+import { addExtraToMd, getAgentName, getCleanMd } from "docs-utils"
 import { unstable_cache } from "next/cache"
 import { notFound } from "next/navigation"
 import { NextRequest, NextResponse } from "next/server"
@@ -23,6 +23,7 @@ export async function GET(req: NextRequest, { params }: Params) {
   const slug = rawSlug?.filter(Boolean) ?? []
   const origin = process.env.NEXT_PUBLIC_BASE_URL || new URL(req.url).origin
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || ""
+  const appDir = path.join(process.cwd(), "app")
   const isCloudflare = !!process.env.CLOUDFLARE_ENV
 
   const result = await fetchRawMdx(origin, basePath, slug)
@@ -71,10 +72,19 @@ export async function GET(req: NextRequest, { params }: Params) {
             isCloudflare,
         },
       ],
-      [localLinksRehypePlugin],
     ] as unknown as Plugin[],
     after: [
-      [addUrlToRelativeLink, { url: process.env.NEXT_PUBLIC_BASE_URL }],
+      [
+        localLinksRehypePlugin,
+        {
+          filePath: path.join(appDir, ...slug, "page.mdx"),
+          basePath: appDir,
+        },
+      ],
+      [
+        addUrlToRelativeLink,
+        { url: `${process.env.NEXT_PUBLIC_BASE_URL || ""}${basePath}` },
+      ],
     ] as unknown as Plugin[],
   })
 
@@ -96,6 +106,7 @@ export async function GET(req: NextRequest, { params }: Params) {
       properties: {
         $current_url: url,
         $raw_user_agent: req.headers.get("user-agent") || undefined,
+        agent: getAgentName(req.headers.get("user-agent")),
         $ip:
           req.headers.get("cf-connecting-ip") ||
           req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||

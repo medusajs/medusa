@@ -10,14 +10,14 @@ type StatusCellProps = PropsWithChildren<{
  */
 export const StatusCell = ({ color, children }: StatusCellProps) => {
   return (
-    <div className="txt-compact-small text-ui-fg-subtle flex h-full w-full items-center gap-x-2 overflow-hidden">
+    <div className="txt-compact-small flex h-full w-full items-center gap-x-2 overflow-hidden text-ui-fg-subtle">
       <div
         role="presentation"
         className="flex h-5 w-2 items-center justify-center"
       >
         <div
           className={clx(
-            "h-2 w-2 rounded-sm shadow-[0px_0px_0px_1px_rgba(0,0,0,0.12)_inset]",
+            "h-2 w-2 rounded-xs shadow-[0px_0px_0px_1px_rgba(0,0,0,0.12)_inset]",
             {
               "bg-ui-tag-neutral-icon": color === "grey",
               "bg-ui-tag-green-icon": color === "green",

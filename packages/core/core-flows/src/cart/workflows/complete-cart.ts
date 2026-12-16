@@ -37,6 +37,7 @@ import {
   updateCartsStep,
   validateCartItemsStep,
   validateCartPaymentsStep,
+  validateCartTaxCountryStep,
   validateShippingStep,
 } from "../steps"
 import { compensatePaymentIfNeededStep } from "../steps/compensate-payment-if-needed"
@@ -431,6 +432,8 @@ export const completeCartWorkflow = createWorkflow(
         shippingOptions: shippingOptionsData.data,
       })
 
+      validateCartTaxCountryStep({ cart: cartData.data })
+
       const { variants, sales_channel_id } = transform(
         { cart: cartData.data },
         (data) => {
@@ -461,6 +464,7 @@ export const completeCartWorkflow = createWorkflow(
             cartId: cart.id,
             unitPrice: item.unit_price,
             isTaxInclusive: item.is_tax_inclusive,
+            isCustomPrice: item.is_custom_price,
             taxLines: item.tax_lines ?? [],
             adjustments: item.adjustments ?? [],
           }

@@ -14,6 +14,7 @@ import {
 import { ModuleService as ModuleServiceWithProvider } from "../__fixtures__/module-with-providers"
 import { ModuleProviderService as ModuleServiceWithProviderProvider1 } from "../__fixtures__/module-with-providers/provider-1"
 import { ModuleProvider2Service as ModuleServiceWithProviderProvider2 } from "../__fixtures__/module-with-providers/provider-2"
+import { loaderCalls as providerLoaderCalls } from "../__fixtures__/module-with-providers/provider-with-loader"
 import { loadInternalModule, loadResources } from "../load-internal"
 
 const container = createMedusaContainer()
@@ -53,17 +54,17 @@ describe("load internal", () => {
         expect(resources.services).toHaveLength(1)
         expect(resources.services[0]).toEqual(ModuleService)
         expect(resources.models).toHaveLength(2)
-        expect(resources.models).toEqual(
+        expect(resources.models.map((model) => model.name)).toEqual(
           expect.arrayContaining([
-            expect.objectContaining({ name: upperCaseFirst(dmlEntity.name) }),
-            expect.objectContaining({ name: upperCaseFirst(EntityModel.name) }),
+            upperCaseFirst(dmlEntity.name),
+            upperCaseFirst(EntityModel.name),
           ])
         )
         expect(resources.repositories).toHaveLength(0)
         expect(resources.loaders).toHaveLength(2)
-        expect(resources.loaders).toEqual([
-          expect.objectContaining({ name: "connectionLoader" }),
-          expect.objectContaining({ name: "containerLoader" }),
+        expect(resources.loaders.map((loader) => loader.name)).toEqual([
+          "connectionLoader",
+          "containerLoader",
         ])
         expect(resources.moduleService).toEqual(ModuleService)
 
@@ -146,17 +147,17 @@ describe("load internal", () => {
         expect(resources.services).toHaveLength(1)
         expect(resources.services[0]).toEqual(ModuleService)
         expect(resources.models).toHaveLength(2)
-        expect(resources.models).toEqual(
+        expect(resources.models.map((model) => model.name)).toEqual(
           expect.arrayContaining([
-            expect.objectContaining({ name: upperCaseFirst(dmlEntity.name) }),
-            expect.objectContaining({ name: upperCaseFirst(entityModel.name) }),
+            upperCaseFirst(dmlEntity.name),
+            upperCaseFirst(entityModel.name),
           ])
         )
         expect(resources.repositories).toHaveLength(0)
         expect(resources.loaders).toHaveLength(2)
-        expect(resources.loaders).toEqual([
-          expect.objectContaining({ name: "connectionLoader" }),
-          expect.objectContaining({ name: "containerLoader" }),
+        expect(resources.loaders.map((loader) => loader.name)).toEqual([
+          "connectionLoader",
+          "containerLoader",
         ])
         expect(resources.moduleService).toEqual(ModuleService)
 
@@ -249,17 +250,17 @@ describe("load internal", () => {
         expect(resources.services).toHaveLength(1)
         expect(resources.services[0]).toEqual(ModuleService)
         expect(resources.models).toHaveLength(2)
-        expect(resources.models).toEqual(
+        expect(resources.models.map((model) => model.name)).toEqual(
           expect.arrayContaining([
-            expect.objectContaining({ name: upperCaseFirst(EntityModel.name) }),
-            expect.objectContaining({ name: upperCaseFirst(Entity2.name) }),
+            upperCaseFirst(EntityModel.name),
+            upperCaseFirst(Entity2.name),
           ])
         )
         expect(resources.repositories).toHaveLength(0)
         expect(resources.loaders).toHaveLength(2)
-        expect(resources.loaders).toEqual([
-          expect.objectContaining({ name: "connectionLoader" }),
-          expect.objectContaining({ name: "containerLoader" }),
+        expect(resources.loaders.map((loader) => loader.name)).toEqual([
+          "connectionLoader",
+          "containerLoader",
         ])
         expect(resources.moduleService).toEqual(ModuleService)
 
@@ -332,17 +333,17 @@ describe("load internal", () => {
         expect(resources.services).toHaveLength(1)
         expect(resources.services[0]).toEqual(ModuleService)
         expect(resources.models).toHaveLength(2)
-        expect(resources.models).toEqual(
+        expect(resources.models.map((model) => model.name)).toEqual(
           expect.arrayContaining([
-            expect.objectContaining({ name: upperCaseFirst(EntityModel.name) }),
-            expect.objectContaining({ name: upperCaseFirst(Entity2.name) }),
+            upperCaseFirst(EntityModel.name),
+            upperCaseFirst(Entity2.name),
           ])
         )
         expect(resources.repositories).toHaveLength(0)
         expect(resources.loaders).toHaveLength(2)
-        expect(resources.loaders).toEqual([
-          expect.objectContaining({ name: "connectionLoader" }),
-          expect.objectContaining({ name: "containerLoader" }),
+        expect(resources.loaders.map((loader) => loader.name)).toEqual([
+          "connectionLoader",
+          "containerLoader",
         ])
         expect(resources.moduleService).toEqual(ModuleService)
 
@@ -473,6 +474,66 @@ describe("load internal", () => {
 
       expect(moduleService).toBeInstanceOf(ModuleServiceWithProvider)
       expect(provider).toBeInstanceOf(ModuleServiceWithProviderProvider2)
+    })
+
+    describe("migrationOnly mode", () => {
+      const buildResolution = (key: string): ModuleResolution => ({
+        resolutionPath: join(
+          __dirname,
+          "../__fixtures__/module-with-providers"
+        ),
+        moduleDeclaration: {
+          scope: "internal",
+        },
+        definition: {
+          key,
+          label: "Module migration only with provider loader",
+          defaultPackage: false,
+          defaultModuleDeclaration: {
+            scope: "internal",
+          },
+        },
+        options: {
+          providers: [
+            {
+              resolve: join(
+                __dirname,
+                "../__fixtures__/module-with-providers/provider-with-loader"
+              ),
+              id: "provider-with-loader-id",
+            },
+          ],
+        },
+      })
+
+      beforeEach(() => {
+        providerLoaderCalls.count = 0
+      })
+
+      test("should run the provider loaders when fully loading the module", async () => {
+        await loadInternalModule({
+          container: createMedusaContainer(),
+          resolution: buildResolution("module-full-load-provider-loader"),
+          logger: console as any,
+        })
+
+        expect(providerLoaderCalls.count).toBe(1)
+      })
+
+      test("should not run the provider loaders when migrationOnly is true", async () => {
+        const container = createMedusaContainer()
+        await loadInternalModule({
+          container,
+          resolution: buildResolution("module-migration-only-provider-loader"),
+          logger: console as any,
+          migrationOnly: true,
+        })
+
+        expect(providerLoaderCalls.count).toBe(0)
+        expect(
+          container.resolve("module-migration-only-provider-loader")
+        ).toHaveProperty("__joinerConfig")
+      })
     })
 
     describe("schemaOnly mode", () => {
