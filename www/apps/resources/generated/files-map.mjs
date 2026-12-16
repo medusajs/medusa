@@ -7988,6 +7988,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/removeProductOptionsFromProductStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.setProductOptionRanksStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/setProductOptionRanksStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.updateCollectionsStep/page.json",
     "pathname": "/references/medusa-workflows/steps/updateCollectionsStep"
   },
@@ -8154,6 +8158,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.removeProductOptionsFromProductStepId/page.json",
     "pathname": "/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.removeProductOptionsFromProductStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.setProductOptionRanksStepId/page.json",
+    "pathname": "/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.setProductOptionRanksStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/variables/core_flows.Product.Steps_Product.updateCollectionsStepId/page.json",
@@ -12120,6 +12128,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.SetLayoutConfigurationWorkflowInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.SetProductOptionRanksStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.SetProductOptionRanksStepInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.SetProductProductOptionsWorkflowInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.SetProductProductOptionsWorkflowInput"
   },
@@ -13614,6 +13626,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/dml/entity/DmlEntity/methods/dml.entity.DmlEntity.parse/page.json",
     "pathname": "/references/dml/entity/DmlEntity/methods/dml.entity.DmlEntity.parse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/dml/entity/DmlEntity/methods/dml.entity.DmlEntity.skipDeletedAtIndex/page.json",
+    "pathname": "/references/dml/entity/DmlEntity/methods/dml.entity.DmlEntity.skipDeletedAtIndex"
   },
   {
     "filePath": "/www/apps/resources/references/dml/entity/classes/dml.entity.DmlEntity/page.json",
@@ -30696,12 +30712,72 @@ export const filesMap = [
     "pathname": "/references/types/WorkflowsSdkTypes/interfaces/types.WorkflowsSdkTypes.WorkflowOrchestratorRunDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/interfaces/types.WorkflowsSdkTypes.WorkflowTransaction/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/interfaces/types.WorkflowsSdkTypes.WorkflowTransaction"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.Acknowledgement/page.json",
     "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.Acknowledgement"
   },
   {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.FlowRunOptions/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.FlowRunOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.IdempotencyKeyParts/page.json",
     "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.IdempotencyKeyParts"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.RegisteredWorkflow/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.RegisteredWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.SchedulerOptions/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.SchedulerOptions"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.TransactionStepError/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.TransactionStepError"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowConfigOptions/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowConfigOptions"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowIdOrObject/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowIdOrObject"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowInputOf/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowInputOf"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowResultOf/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowResultOf"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowRunEvents/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowRunEvents"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowRunResult/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowRunResult"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowStepConfig/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowStepConfig"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTransactionFlow/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTransactionFlow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTransactionStep/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTransactionStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTypesKey/page.json",
+    "pathname": "/references/types/WorkflowsSdkTypes/types/types.WorkflowsSdkTypes.WorkflowTypesKey"
   },
   {
     "filePath": "/www/apps/resources/references/types/enums/types.ClaimReason/page.json",
@@ -31848,10 +31924,6 @@ export const filesMap = [
     "pathname": "/references/types/types/types.FilterValue2"
   },
   {
-    "filePath": "/www/apps/resources/references/types/types/types.FlowRunOptions/page.json",
-    "pathname": "/references/types/types/types.FlowRunOptions"
-  },
-  {
     "filePath": "/www/apps/resources/references/types/types/types.FulfillmentOption/page.json",
     "pathname": "/references/types/types/types.FulfillmentOption"
   },
@@ -32186,6 +32258,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/types/types.SplitAnyCase/page.json",
     "pathname": "/references/types/types/types.SplitAnyCase"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/types/types.StepEventArgs/page.json",
+    "pathname": "/references/types/types/types.StepEventArgs"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/types/types.TransactionEventArgs/page.json",
+    "pathname": "/references/types/types/types.TransactionEventArgs"
   },
   {
     "filePath": "/www/apps/resources/references/types/types/types.TypeOnly/page.json",
@@ -33140,138 +33220,6 @@ export const filesMap = [
     "pathname": "/references/utils/utils.UserUtils"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/BaseStepErrror/methods/workflows.BaseStepErrror.getStepResponse/page.json",
-    "pathname": "/references/workflows/BaseStepErrror/methods/workflows.BaseStepErrror.getStepResponse"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.addError/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.addError"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.addResponse/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.addResponse"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.canInvoke/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.canInvoke"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.canRevert/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.canRevert"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearRetry/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearStepTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearStepTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearTransactionTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.clearTransactionTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getContext/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getContext"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getErrors/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getErrors"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getFlow/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getFlow"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getState/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getState"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getTemporaryData/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getTemporaryData"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.getTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasFinished/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasFinished"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasTemporaryData/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasTemporaryData"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.hasTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.loadTransaction/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.loadTransaction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.saveCheckpoint/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.saveCheckpoint"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleRetry/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleStepTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleStepTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleTransactionTimeout/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.scheduleTransactionTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.setStorage/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.setStorage"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.setTemporaryData/page.json",
-    "pathname": "/references/workflows/DistributedTransaction/methods/workflows.DistributedTransaction.setTemporaryData"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearExpiredExecutions/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearExpiredExecutions"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearRetry/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearStepTimeout/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearStepTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearTransactionTimeout/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.clearTransactionTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.get/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.get"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.save/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.save"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleRetry/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleStepTimeout/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleStepTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleTransactionTimeout/page.json",
-    "pathname": "/references/workflows/IDistributedTransactionStorage/methods/workflows.IDistributedTransactionStorage.scheduleTransactionTimeout"
-  },
-  {
     "filePath": "/www/apps/resources/references/workflows/IMessageAggregator/methods/workflows.IMessageAggregator.clearMessages/page.json",
     "pathname": "/references/workflows/IMessageAggregator/methods/workflows.IMessageAggregator.clearMessages"
   },
@@ -33286,86 +33234,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/workflows/IMessageAggregator/methods/workflows.IMessageAggregator.saveRawMessageData/page.json",
     "pathname": "/references/workflows/IMessageAggregator/methods/workflows.IMessageAggregator.saveRawMessageData"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.addAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.addAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.appendAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.appendAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.assertHandler/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.assertHandler"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.cancel/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.cancel"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.commit/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.commit"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.deleteAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.deleteAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.getFlow/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.getFlow"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.getRunningTransaction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.getRunningTransaction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.insertActionAfter/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.insertActionAfter"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.insertActionBefore/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.insertActionBefore"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.mergeActions/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.mergeActions"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.moveAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.moveAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.moveAndMergeNextAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.moveAndMergeNextAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.pruneAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.pruneAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.registerStepFailure/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.registerStepFailure"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.registerStepSuccess/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.registerStepSuccess"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.replaceAction/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.replaceAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.retryStep/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.retryStep"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.run/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.run"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.setOptions/page.json",
-    "pathname": "/references/workflows/LocalWorkflow/methods/workflows.LocalWorkflow.setOptions"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/Logger/methods/workflows.Logger.activity/page.json",
@@ -33432,88 +33300,12 @@ export const filesMap = [
     "pathname": "/references/workflows/Logger/methods/workflows.Logger.warn"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.addAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.addAction"
+    "filePath": "/www/apps/resources/references/workflows/PermanentStepFailureError/methods/workflows.PermanentStepFailureError.getStepResponse/page.json",
+    "pathname": "/references/workflows/PermanentStepFailureError/methods/workflows.PermanentStepFailureError.getStepResponse"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.appendAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.appendAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.appendTo/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.appendTo"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.build/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.build"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.deleteAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.deleteAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findLastStep/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findLastStep"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findOrThrowStepByAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findOrThrowStepByAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findParentStepByAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findParentStepByAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findStepByAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.findStepByAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.insertActionAfter/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.insertActionAfter"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.insertActionBefore/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.insertActionBefore"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.load/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.load"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.mergeActions/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.mergeActions"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.move/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.move"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.moveAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.moveAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.moveAndMergeNextAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.moveAndMergeNextAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.pruneAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.pruneAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.replaceAction/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.replaceAction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.updateDepths/page.json",
-    "pathname": "/references/workflows/OrchestratorBuilder/methods/workflows.OrchestratorBuilder.updateDepths"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/SkipStepResponse/methods/workflows.SkipStepResponse.getStepResponse/page.json",
-    "pathname": "/references/workflows/SkipStepResponse/methods/workflows.SkipStepResponse.getStepResponse"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/SkipStepResponse/methods/workflows.SkipStepResponse.isSkipStepResponse/page.json",
-    "pathname": "/references/workflows/SkipStepResponse/methods/workflows.SkipStepResponse.isSkipStepResponse"
+    "filePath": "/www/apps/resources/references/workflows/PermanentStepFailureError/methods/workflows.PermanentStepFailureError.isPermanentStepFailureError/page.json",
+    "pathname": "/references/workflows/PermanentStepFailureError/methods/workflows.PermanentStepFailureError.isPermanentStepFailureError"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/StepExecutionContext/methods/workflows.StepExecutionContext._getStepResult/page.json",
@@ -33528,144 +33320,64 @@ export const filesMap = [
     "pathname": "/references/workflows/StepResponse/methods/workflows.StepResponse.skip"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionCheckpoint/methods/workflows.TransactionCheckpoint.mergeCheckpoints/page.json",
-    "pathname": "/references/workflows/TransactionCheckpoint/methods/workflows.TransactionCheckpoint.mergeCheckpoints"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.addCondition/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.addCondition"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.beginTransaction/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.beginTransaction"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.addStep/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.addStep"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.buildSteps/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.buildSteps"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.beginCondition/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.beginCondition"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.cancelTransaction/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.cancelTransaction"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.endCondition/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.endCondition"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.clone/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.clone"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.findStep/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.findStep"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getKeyName/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getKeyName"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.nextTransformId/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.nextTransformId"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getOptions/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getOptions"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.nextUnnamedWhen/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.nextUnnamedWhen"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getWorkflowOptions/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.getWorkflowOptions"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.parallel/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.parallel"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.isExpectedError/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.isExpectedError"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.updateStep/page.json",
+    "pathname": "/references/workflows/WorkflowRecorder/methods/workflows.WorkflowRecorder.updateStep"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.registerStepFailure/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.registerStepFailure"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getContext/page.json",
+    "pathname": "/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getContext"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.registerStepSuccess/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.registerStepSuccess"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getErrors/page.json",
+    "pathname": "/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getErrors"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.resume/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.resume"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getFlow/page.json",
+    "pathname": "/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getFlow"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.retrieveExistingTransaction/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.retrieveExistingTransaction"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getState/page.json",
+    "pathname": "/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.getState"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.retryStep/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.retryStep"
+    "filePath": "/www/apps/resources/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.hasFinished/page.json",
+    "pathname": "/references/workflows/WorkflowTransaction/methods/workflows.WorkflowTransaction.hasFinished"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.skipStep/page.json",
-    "pathname": "/references/workflows/TransactionOrchestrator/methods/workflows.TransactionOrchestrator.skipStep"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.beginCompensation/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.beginCompensation"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.canCancel/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.canCancel"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.canCompensate/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.canCompensate"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.canInvoke/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.canInvoke"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.canRetry/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.canRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.canRetryAwaiting/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.canRetryAwaiting"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.changeState/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.changeState"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.changeStatus/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.changeStatus"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.getStates/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.getStates"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.getTimeout/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.getTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasAwaitingRetry/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasAwaitingRetry"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasRetryInterval/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasRetryInterval"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasRetryScheduled/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasRetryScheduled"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasTimeout/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.hasTimeout"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.isCompensating/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.isCompensating"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/TransactionStep/methods/workflows.TransactionStep.isInvoking/page.json",
-    "pathname": "/references/workflows/TransactionStep/methods/workflows.TransactionStep.isInvoking"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.BaseStepErrror/page.json",
-    "pathname": "/references/workflows/classes/workflows.BaseStepErrror"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.DistributedTransaction/page.json",
-    "pathname": "/references/workflows/classes/workflows.DistributedTransaction"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.LocalWorkflow/page.json",
-    "pathname": "/references/workflows/classes/workflows.LocalWorkflow"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.OrchestratorBuilder/page.json",
-    "pathname": "/references/workflows/classes/workflows.OrchestratorBuilder"
+    "filePath": "/www/apps/resources/references/workflows/classes/workflows.PermanentStepFailureError/page.json",
+    "pathname": "/references/workflows/classes/workflows.PermanentStepFailureError"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/classes/workflows.SkipStepResponse/page.json",
@@ -33676,52 +33388,12 @@ export const filesMap = [
     "pathname": "/references/workflows/classes/workflows.StepResponse"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionCheckpoint/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionCheckpoint"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionContext/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionContext"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionOrchestrator/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionOrchestrator"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionPayload/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionPayload"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionStep/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionStep"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/classes/workflows.TransactionStepError/page.json",
-    "pathname": "/references/workflows/classes/workflows.TransactionStepError"
+    "filePath": "/www/apps/resources/references/workflows/classes/workflows.WorkflowRecorder/page.json",
+    "pathname": "/references/workflows/classes/workflows.WorkflowRecorder"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/classes/workflows.WorkflowResponse/page.json",
     "pathname": "/references/workflows/classes/workflows.WorkflowResponse"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/enums/workflows.TransactionHandlerType/page.json",
-    "pathname": "/references/workflows/enums/workflows.TransactionHandlerType"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/enums/workflows.TransactionState/page.json",
-    "pathname": "/references/workflows/enums/workflows.TransactionState"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/enums/workflows.TransactionStepState/page.json",
-    "pathname": "/references/workflows/enums/workflows.TransactionStepState"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/enums/workflows.TransactionStepStatus/page.json",
-    "pathname": "/references/workflows/enums/workflows.TransactionStepStatus"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/functions/workflows.applyStep/page.json",
-    "pathname": "/references/workflows/applyStep"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/functions/workflows.createHook/page.json",
@@ -33752,20 +33424,16 @@ export const filesMap = [
     "pathname": "/references/workflows/interfaces/workflows.ApplyStepOptions"
   },
   {
+    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.ConditionBlock/page.json",
+    "pathname": "/references/workflows/interfaces/workflows.ConditionBlock"
+  },
+  {
     "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.Context/page.json",
     "pathname": "/references/workflows/interfaces/workflows.Context"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.IDistributedTransactionStorage/page.json",
-    "pathname": "/references/workflows/interfaces/workflows.IDistributedTransactionStorage"
-  },
-  {
     "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.IMessageAggregator/page.json",
     "pathname": "/references/workflows/interfaces/workflows.IMessageAggregator"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.InternalStep/page.json",
-    "pathname": "/references/workflows/interfaces/workflows.InternalStep"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.JoinerServiceConfig/page.json",
@@ -33788,12 +33456,24 @@ export const filesMap = [
     "pathname": "/references/workflows/interfaces/workflows.ModuleImplementations"
   },
   {
+    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.RecordedStep/page.json",
+    "pathname": "/references/workflows/interfaces/workflows.RecordedStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.StepExecutionContext/page.json",
     "pathname": "/references/workflows/interfaces/workflows.StepExecutionContext"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.WorkflowDefinition/page.json",
-    "pathname": "/references/workflows/interfaces/workflows.WorkflowDefinition"
+    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.TransformContext/page.json",
+    "pathname": "/references/workflows/interfaces/workflows.TransformContext"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/interfaces/workflows.WorkflowTransaction/page.json",
+    "pathname": "/references/workflows/interfaces/workflows.WorkflowTransaction"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.Acknowledgement/page.json",
+    "pathname": "/references/workflows/types/workflows.Acknowledgement"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.BaseFlowRunOptions/page.json",
@@ -33826,10 +33506,6 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.CustomModuleDefinition/page.json",
     "pathname": "/references/workflows/types/workflows.CustomModuleDefinition"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.DistributedTransactionEvents/page.json",
-    "pathname": "/references/workflows/types/workflows.DistributedTransactionEvents"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.Event/page.json",
@@ -33956,8 +33632,12 @@ export const filesMap = [
     "pathname": "/references/workflows/types/workflows.SchedulerOptions"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.StepFeatures/page.json",
-    "pathname": "/references/workflows/types/workflows.StepFeatures"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.StepCompensateFn/page.json",
+    "pathname": "/references/workflows/types/workflows.StepCompensateFn"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.StepEventArgs/page.json",
+    "pathname": "/references/workflows/types/workflows.StepEventArgs"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.StepFunction/page.json",
@@ -33972,36 +33652,20 @@ export const filesMap = [
     "pathname": "/references/workflows/types/workflows.StepFunctionReturnConfig"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.StepHandler/page.json",
-    "pathname": "/references/workflows/types/workflows.StepHandler"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.StepInvokeFn/page.json",
+    "pathname": "/references/workflows/types/workflows.StepInvokeFn"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.ThenFunc/page.json",
     "pathname": "/references/workflows/types/workflows.ThenFunc"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionFlow/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionFlow"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionEventArgs/page.json",
+    "pathname": "/references/workflows/types/workflows.TransactionEventArgs"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionMetadata/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionMetadata"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionModelOptions/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionModelOptions"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionOptions/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionOptions"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionStepHandler/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionStepHandler"
-  },
-  {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionStepsDefinition/page.json",
-    "pathname": "/references/workflows/types/workflows.TransactionStepsDefinition"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.TransactionStepError/page.json",
+    "pathname": "/references/workflows/types/workflows.TransactionStepError"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.UnwrapWorkflowInputDataType/page.json",
@@ -34012,6 +33676,10 @@ export const filesMap = [
     "pathname": "/references/workflows/types/workflows.Void"
   },
   {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowConfigOptions/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowConfigOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowData/page.json",
     "pathname": "/references/workflows/types/workflows.WorkflowData"
   },
@@ -34020,24 +33688,36 @@ export const filesMap = [
     "pathname": "/references/workflows/types/workflows.WorkflowDataProperties"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowHandler/page.json",
-    "pathname": "/references/workflows/types/workflows.WorkflowHandler"
-  },
-  {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowResult/page.json",
     "pathname": "/references/workflows/types/workflows.WorkflowResult"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowStepHandler/page.json",
-    "pathname": "/references/workflows/types/workflows.WorkflowStepHandler"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowRunEvents/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowRunEvents"
   },
   {
-    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowStepHandlerArguments/page.json",
-    "pathname": "/references/workflows/types/workflows.WorkflowStepHandlerArguments"
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowRunResult/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowRunResult"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowStepConfig/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowStepConfig"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowTransactionContext/page.json",
     "pathname": "/references/workflows/types/workflows.WorkflowTransactionContext"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowTransactionFlow/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowTransactionFlow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowTransactionStep/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowTransactionStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.WorkflowTypesKey/page.json",
+    "pathname": "/references/workflows/types/workflows.WorkflowTypesKey"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.ZodLike/page.json",

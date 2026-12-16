@@ -1,0 +1,1 @@
+{"slug":"/references/workflows/types/workflows.StepCompensateFn","title":"StepCompensateFn","frontmatter":{},"toc":[],"blocks":[{"kind":"typeList","types":[{"name":"StepCompensateFn","type":"(`input`: `any`, `context`: `any`) => `any`","description":"","optional":false,"defaultValue":"","expandable":false,"children":[]}]}]}
