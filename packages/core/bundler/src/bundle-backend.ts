@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "fs"
 import { writeFile } from "fs/promises"
 import { createRequire } from "module"
 import path from "path"
+import { writeBundleAnalysis } from "./analysis"
 import { writeCodeCache } from "./code-cache"
 import {
   BUNDLE_FILE_NAME,
@@ -375,7 +376,9 @@ export async function bundleBackend({
     logLevel: "error",
   }
   const bundledFiles = new Set<string>()
+  let metafile: any
   const collectInputs = (result: any) => {
+    metafile = result.metafile
     // esbuild returns its warnings whatever the log level
     warnEmptyImportMeta(result.warnings, logger)
     for (const input of Object.keys(result.metafile.inputs)) {
@@ -463,6 +466,17 @@ export async function bundleBackend({
       logger,
     })
   }
+
+  writeBundleAnalysis({
+    outDir,
+    nodeModulesRoot,
+    metafile,
+    toKey,
+    registry: registry.keys(),
+    unusedModules,
+    embedded: files,
+    logger,
+  })
 
   await writeFile(
     path.join(outDir, PACKAGES_FILE_NAME),

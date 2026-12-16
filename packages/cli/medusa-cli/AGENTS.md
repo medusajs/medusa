@@ -12,6 +12,7 @@ Run commands from the root of a Medusa application or plugin (`npx medusa <comma
 | `start` | `-H`, `-p`, `--types` (default `false`), `--cluster [n or %]`, `--workers`, `--servers` |
 | `build` | `--admin-only` (outputs `.medusa/admin`), `--bundle` (also enabled by `MEDUSA_BUILD_BUNDLE=true`; bundles the backend into `medusa-bundle.js`, needs `@medusajs/bundler` installed), `--lint`, `--fix`, `--quiet` |
 | `lint [paths...]` | `--fix`, `--quiet` |
+| `bundle:analyze` | `--why <package or file>`, `--json`, `--limit <n>` (default `20`); reads `.medusa/server/medusa-bundle.analysis.json`, loads no configuration |
 | `db:setup` / `db:create` | `--db <name>`, `--no-interactive`; `db:setup` also takes the `db:migrate` link/search flags |
 | `db:migrate` | `--skip-scripts`, `--skip-links`, `--skip-search`, `--execute-all-links`, `--execute-safe-links`, `--execute-all-search`, `--execute-safe-search`, `--concurrency <n>`, `--all-or-nothing` |
 | `db:generate <modules...>` / `db:rollback <modules...>` | module names are required |

@@ -657,6 +657,29 @@ function buildLocalCommands(cli, isLocalProject) {
       ),
     })
     .command({
+      command: "bundle:analyze",
+      desc: "Show what a bundled build (medusa build --bundle) contains, why, and what it still loads from disk.",
+      builder: (_) =>
+        _.option("why", {
+          type: "string",
+          describe:
+            "Explain why a package or file is in the bundle: a package name or part of a file's key.",
+        })
+          .option("json", {
+            type: "boolean",
+            default: false,
+            describe: "Print the result as JSON.",
+          })
+          .option("limit", {
+            type: "number",
+            default: 20,
+            describe: "How many packages and requests to list.",
+          }),
+      handler: handlerP(
+        getCommandHandler(`bundle-analyze`, async (args, cmd) => cmd(args))
+      ),
+    })
+    .command({
       command: "lint [paths...]",
       desc: "Lint your project using its ESLint configuration.",
       builder: (_) =>
