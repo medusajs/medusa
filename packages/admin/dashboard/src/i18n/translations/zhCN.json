@@ -3759,6 +3759,8 @@
   },
   "errors": {
     "serverError": "服务器错误 - 请稍后重试。",
+    "passwordLoginBlocked": "登录已被阻止。如果此密码已在数据泄露事件中暴露，请重置密码或使用其他登录方式。",
+    "passwordChangeBlocked": "此请求已被阻止。请尝试使用您之前从未用过的唯一密码。",
     "invalidCredentials": "电子邮件或密码错误"
   },
   "statuses": {

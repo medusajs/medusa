@@ -3819,6 +3819,8 @@
   },
   "errors": {
     "serverError": "Greška na serveru - Pokušajte ponovo kasnije.",
+    "passwordLoginBlocked": "Prijava je blokirana. Ako je ova lozinka bila kompromitirana u curenju podataka, resetirajte je ili koristite drugi način prijave.",
+    "passwordChangeBlocked": "Ovaj zahtjev je blokiran. Pokušajte s jedinstvenom lozinkom koju prije niste koristili.",
     "invalidCredentials": "Pogrešan email ili lozinka"
   },
   "statuses": {

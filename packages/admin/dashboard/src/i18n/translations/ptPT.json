@@ -3767,6 +3767,8 @@
   },
   "errors": {
     "serverError": "Erro do servidor - Tenta novamente mais tarde.",
+    "passwordLoginBlocked": "O início de sessão foi bloqueado. Se esta palavra-passe tiver sido exposta numa violação de dados, repõe-na ou usa outro método de início de sessão.",
+    "passwordChangeBlocked": "Este pedido foi bloqueado. Tenta uma palavra-passe única que ainda não tenhas usado antes.",
     "invalidCredentials": "Email ou palavra-passe incorretos"
   },
   "statuses": {

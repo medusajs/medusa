@@ -3767,6 +3767,8 @@
   },
   "errors": {
     "serverError": "Chyba serveru - Zkuste to později.",
+    "passwordLoginBlocked": "Přihlášení bylo zablokováno. Pokud toto heslo uniklo při úniku dat, obnovte ho, nebo použijte jiný způsob přihlášení.",
+    "passwordChangeBlocked": "Tento požadavek byl zablokován. Zkuste jedinečné heslo, které jste dříve nepoužili.",
     "invalidCredentials": "Špatný e-mail nebo heslo"
   },
   "statuses": {

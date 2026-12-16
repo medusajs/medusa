@@ -3774,6 +3774,8 @@
   },
   "errors": {
     "serverError": "Errore del server - Riprova più tardi.",
+    "passwordLoginBlocked": "Accesso bloccato. Se questa password è stata esposta in una violazione di dati, reimpostala oppure usa un altro metodo di accesso.",
+    "passwordChangeBlocked": "Questa richiesta è stata bloccata. Prova una password univoca che non hai mai usato prima.",
     "invalidCredentials": "Email o password errati"
   },
   "statuses": {

@@ -3821,6 +3821,8 @@
   },
   "errors": {
     "serverError": "Eroare de server - Încercați din nou mai târziu.",
+    "passwordLoginBlocked": "Autentificarea a fost blocată. Dacă această parolă a fost expusă într-o breșă de date, resetați-o sau utilizați o altă metodă de autentificare.",
+    "passwordChangeBlocked": "Această cerere a fost blocată. Încercați o parolă unică, pe care nu ați mai folosit-o până acum.",
     "invalidCredentials": "E-mail sau parolă greșită"
   },
   "statuses": {

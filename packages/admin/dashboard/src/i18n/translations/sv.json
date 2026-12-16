@@ -3752,6 +3752,8 @@
   },
   "errors": {
     "serverError": "Serverfel – försök igen senare.",
+    "passwordLoginBlocked": "Inloggningen blockerades. Om det här lösenordet har exponerats i ett dataintrång kan du återställa det eller använda en annan inloggningsmetod.",
+    "passwordChangeBlocked": "Begäran blockerades. Prova ett unikt lösenord som du inte har använt tidigare.",
     "invalidCredentials": "Fel e-postadress eller lösenord"
   },
   "statuses": {

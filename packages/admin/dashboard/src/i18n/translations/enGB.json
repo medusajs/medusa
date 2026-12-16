@@ -3767,6 +3767,8 @@
   },
   "errors": {
     "serverError": "Server error - Try again later.",
+    "passwordLoginBlocked": "Sign in was blocked. If this password has been exposed in a data breach, reset it or use another sign-in method.",
+    "passwordChangeBlocked": "This request was blocked. Try a unique password that you haven't used before.",
     "invalidCredentials": "Wrong email or password"
   },
   "statuses": {

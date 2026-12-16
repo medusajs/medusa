@@ -3869,6 +3869,8 @@
   },
   "errors": {
     "serverError": "Serverio klaida - bandykite dar kartą vėliau.",
+    "passwordLoginBlocked": "Prisijungimas buvo užblokuotas. Jei šis slaptažodis buvo atskleistas duomenų nutekėjimo metu, atstatykite jį arba naudokite kitą prisijungimo būdą.",
+    "passwordChangeBlocked": "Ši užklausa buvo užblokuota. Pabandykite unikalų slaptažodį, kurio anksčiau nenaudojote.",
     "invalidCredentials": "Klaidingas el. pašto adresas arba slaptažodis"
   },
   "statuses": {

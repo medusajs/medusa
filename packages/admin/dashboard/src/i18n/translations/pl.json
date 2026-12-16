@@ -3848,6 +3848,8 @@
   },
   "errors": {
     "serverError": "Błąd serwera — spróbuj ponownie później.",
+    "passwordLoginBlocked": "Logowanie zostało zablokowane. Jeśli to hasło wyciekło w wyniku naruszenia danych, zresetuj je lub użyj innej metody logowania.",
+    "passwordChangeBlocked": "To żądanie zostało zablokowane. Spróbuj użyć unikalnego hasła, którego nie użyto wcześniej.",
     "invalidCredentials": "Zły adres e-mail lub hasło"
   },
   "statuses": {

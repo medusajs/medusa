@@ -3752,6 +3752,8 @@
   },
   "errors": {
     "serverError": "Palvelinvirhe - Yritä myöhemmin uudelleen.",
+    "passwordLoginBlocked": "Kirjautuminen estettiin. Jos tämä salasana on joutunut tietovuodon kohteeksi, palauta se tai käytä jotakin muuta kirjautumistapaa.",
+    "passwordChangeBlocked": "Tämä pyyntö estettiin. Kokeile uniikkia salasanaa, jota et ole aiemmin käyttänyt.",
     "invalidCredentials": "Väärä sähköposti tai salasana"
   },
   "statuses": {

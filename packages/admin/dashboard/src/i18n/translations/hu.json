@@ -3772,6 +3772,8 @@
   },
   "errors": {
     "serverError": "Szerver hiba - Próbálja újra később.",
+    "passwordLoginBlocked": "A bejelentkezés le lett tiltva. Ha ez a jelszó adatszivárgásban érintett volt, állítsa vissza, vagy használjon másik bejelentkezési módot.",
+    "passwordChangeBlocked": "Ez a kérés le lett tiltva. Próbáljon meg egy egyedi jelszót megadni, amelyet korábban még nem használt.",
     "invalidCredentials": "Helytelen email vagy jelszó"
   },
   "statuses": {

@@ -3767,6 +3767,8 @@
   },
   "errors": {
     "serverError": "Erro no servidor - Tente novamente mais tarde.",
+    "passwordLoginBlocked": "O login foi bloqueado. Se esta senha foi exposta em um vazamento de dados, redefina-a ou use outro método de login.",
+    "passwordChangeBlocked": "Esta solicitação foi bloqueada. Tente uma senha exclusiva que você ainda não tenha usado.",
     "invalidCredentials": "Email ou senha incorretos"
   },
   "statuses": {
