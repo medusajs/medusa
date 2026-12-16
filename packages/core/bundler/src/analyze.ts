@@ -53,7 +53,7 @@ export function readBundleAnalysis(outDir: string): BundleAnalysis {
   const file = path.join(outDir, ANALYSIS_FILE_NAME)
   if (!existsSync(file)) {
     throw new Error(
-      `${file} was not found. It is written by "medusa build --bundle": run that first, in the project.`
+      `${file} was not found. It is written by "medusa build --bundle --analyze": run that first, in the project.`
     )
   }
   let analysis: BundleAnalysis
@@ -61,12 +61,12 @@ export function readBundleAnalysis(outDir: string): BundleAnalysis {
     analysis = JSON.parse(readFileSync(file, "utf8"))
   } catch (error) {
     throw new Error(
-      `${file} could not be read: ${error.message}. Build the app again with "medusa build --bundle".`
+      `${file} could not be read: ${error.message}. Build the app again with "medusa build --bundle --analyze".`
     )
   }
   if (analysis?.version !== 1) {
     throw new Error(
-      `${file} has version ${analysis?.version}, and this command reads version 1. Build the app again with "medusa build --bundle", with the same version of Medusa as this command's.`
+      `${file} has version ${analysis?.version}, and this command reads version 1. Build the app again with "medusa build --bundle --analyze", with the same version of Medusa as this command's.`
     )
   }
   return analysis
