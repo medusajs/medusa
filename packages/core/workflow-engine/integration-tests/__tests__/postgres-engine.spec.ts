@@ -323,4 +323,57 @@ describe("Engine on Postgres", () => {
     )
     expect(claimed.map((t) => t.id)).toEqual(["clock-timer"])
   })
+
+  describe("quiet when idle", () => {
+    const timingOut = () =>
+      defineWorkflow({
+        id: "times-out",
+        steps: [
+          {
+            id: "confirm",
+            invoke: async () => waitStep(),
+            options: { async: true, timeoutMs: 1500 },
+          },
+        ],
+        options: { retentionTimeMs: 60_000 },
+      })
+
+    it("handles a timer another instance left when it is due, not at its next poll", async () => {
+      const first = engine()
+      first.register(timingOut())
+      const handle = await first.start({ workflowId: "times-out" })
+      expect(handle.status).toBe("waiting")
+      await first.shutdown()
+
+      const quiet = createEngine({
+        store: new PostgresStore({ client: fromPg(database.pool) }),
+        pollIntervalMs: 60 * 60_000,
+        quietWhenIdle: true,
+      })
+      engines.push(quiet)
+      quiet.register(timingOut())
+      await quiet.boot()
+
+      const deadline = Date.now() + 5_000
+      let status = handle.status
+      while (status === "waiting" && Date.now() < deadline) {
+        await wait(100)
+        status = (await quiet.getRun(handle.runId))!.status
+      }
+      expect(status).not.toBe("waiting")
+    })
+
+    it("reports every statement to activity listeners", async () => {
+      const store = new PostgresStore({ client: fromPg(database.pool) })
+      const listener = jest.fn()
+      const stop = store.onActivity(listener)
+
+      await store.now()
+      await store.now()
+      stop()
+      await store.now()
+
+      expect(listener).toHaveBeenCalledTimes(2)
+    })
+  })
 })

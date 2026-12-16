@@ -3,6 +3,7 @@ import { ClaimedSchedule, Store, TimerRecord } from "../store/store"
 
 // Polls are up to this much shorter than the interval, so instances that
 // started together do not poll at once.
+const DUE_RETRY_MS = 1000
 const POLL_JITTER = 0.2
 // Bounds the wake-up times kept; the latest ones are dropped first and caught
 // by polling.
@@ -31,6 +32,11 @@ export interface DispatcherOptions {
    */
   loadable(): string[]
   scheduledWorkflows(): string[]
+  /**
+   * Asks the store when the next timer or schedule is due before every
+   * sleep (`Store.nextWorkDueAt`), which costs a query, and sleeps until then.
+   */
+  lookAhead?: boolean
   onTimer(timer: TimerRecord): Promise<void>
   onSchedule(claimed: ClaimedSchedule): Promise<void>
   onError(message: string, error: unknown): void
@@ -199,10 +205,28 @@ export class Dispatcher {
     this.#inflight.add(tracked)
   }
 
+  async #nextDue(): Promise<Date | null> {
+    const { store } = this.options
+    const known = this.options.known()
+    if (this.options.lookAhead && store.nextWorkDueAt) {
+      return store.nextWorkDueAt({
+        known,
+        loadable: this.options.loadable(),
+        mismatchGraceMs: this.options.mismatchGraceMs,
+        scheduledWorkflowIds: this.options.scheduledWorkflows(),
+      })
+    }
+    return (
+      (await store.nextTimerDueAt?.(known.map((k) => k.workflowId))) ?? null
+    )
+  }
+
   /**
-   * Only a timer due in the future shortens the sleep. One that is already due
-   * but was not claimed (no capacity, or a claim still running) would
-   * otherwise make the loop spin.
+   * A timer due in the future shortens the sleep to when it is due. One that
+   * is already due but was not claimed (it came due after the claim, the
+   * store's clock is behind ours, or its definition is still in its grace)
+   * is checked again after `DUE_RETRY_MS`, not at once, so the loop does not
+   * spin, and not only at the next poll, which may be hours away.
    */
   async #sleep() {
     const { clock } = this.options
@@ -210,19 +234,15 @@ export class Dispatcher {
     const capacity = this.options.capacity() - this.#inflight.size
     const next =
       capacity > 0
-        ? await this.options.store
-            .nextTimerDueAt?.(this.options.known().map((k) => k.workflowId))
-            .catch((error) => {
-              // The poll interval still applies.
-              this.options.onError("Failed to read the next due timer", error)
-              return null
-            })
+        ? await this.#nextDue().catch((error) => {
+            // The poll interval still applies.
+            this.options.onError("Failed to read the next due timer", error)
+            return null
+          })
         : null
     if (next) {
       const until = next.getTime() - clock.now()
-      if (until > 0) {
-        delay = Math.min(delay, until)
-      }
+      delay = Math.min(delay, until > 0 ? until : DUE_RETRY_MS)
     }
     const now = clock.now()
     while (this.#hints.length && this.#hints[0] <= now) {
