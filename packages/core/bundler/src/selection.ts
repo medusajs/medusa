@@ -6,7 +6,12 @@ import {
   readPackageName,
   resolveFrom,
 } from "./packages"
-import { BUNDLE_FILE_NAME, MAIN_FILE_NAME } from "./constants"
+import {
+  ANALYSIS_FILE_NAME,
+  BUNDLE_FILE_NAME,
+  MAIN_FILE_NAME,
+  PACKAGES_FILE_NAME,
+} from "./constants"
 
 // Packages only `medusa build` and `medusa develop` use (bundlers, compilers,
 // the linter the build runs). The commands that require them stay in the
@@ -30,7 +35,7 @@ export const BUILD_TOOLING =
  */
 export function createBuildOnlyCommandMatcher(medusaDist: string) {
   const commands = path.resolve(medusaDist, "commands")
-  const files = ["build", "develop", "lint"].map((name) =>
+  const files = ["build", "develop", "lint", "bundle-analyze"].map((name) =>
     path.join(commands, name + ".js")
   )
   const dirs = [path.join(commands, "plugin") + path.sep]
@@ -220,6 +225,13 @@ const SKIP_DIR =
 const ADMIN_EXTENSIONS =
   /(^|[\\/]\.medusa[\\/]server)[\\/]src[\\/]admin([\\/]|$)/
 
+const BUNDLE_FILES = [
+  BUNDLE_FILE_NAME,
+  MAIN_FILE_NAME,
+  PACKAGES_FILE_NAME,
+  ANALYSIS_FILE_NAME,
+]
+
 /**
  * Calls `add` with every file under `dir` that isn't tests, fixtures, the
  * bundle itself or a plugin's admin extensions.
@@ -232,7 +244,9 @@ export function scanDirectory(dir: string, add: (file: string) => void) {
       !ADMIN_EXTENSIONS.test(absolute.slice(dir.length)) &&
       // A plugin scanned from its `.medusa/server/src` folder
       !ADMIN_EXTENSIONS.test(absolute) &&
-      ![BUNDLE_FILE_NAME, MAIN_FILE_NAME].includes(path.basename(absolute))
+      // What a previous build wrote next to the bundle: its JSON files would
+      // otherwise be compiled in as modules
+      !BUNDLE_FILES.includes(path.basename(absolute))
     ) {
       add(absolute)
     }

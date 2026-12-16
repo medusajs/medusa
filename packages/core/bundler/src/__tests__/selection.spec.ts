@@ -78,4 +78,23 @@ describe("scanDirectory", () => {
       "migration-scripts/seed.js",
     ])
   })
+
+  it("leaves out what a previous build wrote next to the bundle", () => {
+    const root = realpathSync(mkdtempSync(path.join(tmpdir(), "medusa-scan-")))
+    for (const file of [
+      "index.js",
+      "data.json",
+      "medusa-bundle.js",
+      "medusa-bundle.main.js",
+      "medusa-bundle.packages.json",
+      "medusa-bundle.analysis.json",
+    ]) {
+      writeFileSync(path.join(root, file), "{}")
+    }
+
+    const found: string[] = []
+    scanDirectory(root, (file) => found.push(path.relative(root, file)))
+
+    expect(found.sort()).toEqual(["data.json", "index.js"])
+  })
 })

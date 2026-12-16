@@ -48,7 +48,7 @@
 ## Features
 
 - **Commerce server**: Express-based HTTP server with the Store API (`/store`), Admin API (`/admin`), Auth API (`/auth`), and webhook routes (`/hooks`).
-- **CLI commands**: implementations of `develop`, `start`, `build`, `exec`, `user`, `lint`, `db:*`, and `plugin:*`, run through the `medusa` binary from `@medusajs/cli`.
+- **CLI commands**: implementations of `develop`, `start`, `build`, `exec`, `user`, `lint`, `bundle:analyze`, `db:*`, and `plugin:*`, run through the `medusa` binary from `@medusajs/cli`.
 - **Default modules**: re-exports every official module and provider (Cart, Product, Order, Payment, Auth, File, Event Bus, Workflow Engine, and more) at `@medusajs/medusa/<name>`, so they need no separate install.
 - **Workflows**: re-exports `@medusajs/core-flows` at `@medusajs/medusa/core-flows`.
 

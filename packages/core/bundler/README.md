@@ -51,6 +51,7 @@ Bundles the compiled backend of a Medusa application into a single file for fast
 - Writes V8's code cache for the bundle (`medusa-bundle.main.cache`), so boot doesn't parse the whole file and the process uses less memory. It applies when the app runs on the Node version and architecture it was built with.
 - Warns when a Medusa package is installed in more than one place (e.g. because the app depends on another major version of a package Medusa needs), naming the copies and the dependency that differs.
 - Copies what the bundle still loads from disk (native addons, files read at runtime) next to it, traced with `@vercel/nft`.
+- Writes `medusa-bundle.analysis.json` next to the bundle (every compiled file with its size and imports, what is still required at run time and its status, the packages copied next to the bundle). `medusa bundle:analyze` reads it: largest packages, what is missing, and `--why <package or file>` for the import chains that bring something in.
 - `node medusa-bundle.js check` loads everything the build deferred and reports what fails to load; `medusa build --bundle --check-bundle` runs it after bundling and fails the build when it fails.
 
 ## Installation
