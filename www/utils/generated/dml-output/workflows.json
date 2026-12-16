@@ -1,0 +1,129 @@
+{
+	"WorkflowOutbox": {
+		"filePath": "packages/modules/workflows/src/models/workflow-outbox.ts",
+		"properties": {
+			"id": "The ID of the workflow outbox.",
+			"group_id": "The group id of the workflow outbox",
+			"run_id": "The run id of the workflow outbox",
+			"step_id": "The step id of the workflow outbox",
+			"attempt": "The attempt of the workflow outbox",
+			"status": "The status of the workflow outbox",
+			"message": "The message of the workflow outbox",
+			"claimed_by": "The claimed by of the workflow outbox",
+			"claimed_until": "The claimed until of the workflow outbox",
+			"attempts": "The attempts of the workflow outbox",
+			"last_error": "The last error of the workflow outbox"
+		},
+		"deprecated": {
+			"is_deprecated": false
+		}
+	},
+	"WorkflowRun": {
+		"filePath": "packages/modules/workflows/src/models/workflow-run.ts",
+		"properties": {
+			"id": "The ID of the workflow run.",
+			"workflow_id": "The workflow id of the workflow run",
+			"transaction_id": "The transaction id of the workflow run",
+			"status": "The status of the workflow run",
+			"durability": "The durability of the workflow run",
+			"definition_hash": "The definition hash of the workflow run",
+			"input": "The input of the workflow run",
+			"context": "The context of the workflow run",
+			"metadata": "Holds custom data in key-value pairs.",
+			"result": "The result of the workflow run",
+			"errors": "The errors of the workflow run",
+			"flags": "The flags of the workflow run",
+			"memo": "The memo of the workflow run",
+			"parent_run_id": "The parent run id of the workflow run",
+			"parent_step_id": "The parent step id of the workflow run",
+			"root_run_id": "The root run id of the workflow run",
+			"parent_step_attempt": "The parent step attempt of the workflow run",
+			"completes_parent_step": "Whether the workflow run completes parent step.",
+			"idempotent": "Whether the workflow run idempotent.",
+			"retention_ms": "The retention ms of the workflow run",
+			"lease_owner": "The lease owner of the workflow run",
+			"lease_token": "The lease token of the workflow run",
+			"lease_expires_at": "The lease expires at of the workflow run",
+			"cancel_requested_at": "The cancel requested at of the workflow run",
+			"deadline_at": "The deadline at of the workflow run",
+			"retain_until": "The retain until of the workflow run",
+			"finished_at": "The finished at of the workflow run"
+		},
+		"deprecated": {
+			"is_deprecated": false
+		}
+	},
+	"WorkflowSchedule": {
+		"filePath": "packages/modules/workflows/src/models/workflow-schedule.ts",
+		"properties": {
+			"workflow_id": "The workflow id of the workflow schedule",
+			"cron": "The cron of the workflow schedule",
+			"interval_ms": "The interval ms of the workflow schedule",
+			"concurrency": "The concurrency of the workflow schedule",
+			"number_of_executions": "The number of executions of the workflow schedule",
+			"remaining": "The remaining of the workflow schedule",
+			"definition_hash": "The definition hash of the workflow schedule",
+			"next_fire_at": "The next fire at of the workflow schedule",
+			"last_transaction_id": "The last transaction id of the workflow schedule",
+			"last_seen_at": "The last seen at of the workflow schedule",
+			"claimed_by": "The claimed by of the workflow schedule",
+			"claimed_until": "The claimed until of the workflow schedule"
+		},
+		"deprecated": {
+			"is_deprecated": false
+		}
+	},
+	"WorkflowStep": {
+		"filePath": "packages/modules/workflows/src/models/workflow-step.ts",
+		"properties": {
+			"run_id": "The run id of the workflow step",
+			"step_id": "The step id of the workflow step",
+			"status": "The status of the workflow step",
+			"attempt": "The attempt of the workflow step",
+			"has_output": "Whether the workflow step has output.",
+			"output": "The output of the workflow step",
+			"compensate_input": "The compensate input of the workflow step",
+			"compensate_uses_output": "Whether the workflow step compensate uses output.",
+			"error": "The error of the workflow step",
+			"skip_reason": "The skip reason of the workflow step",
+			"pending_failure": "The pending failure of the workflow step",
+			"started_at": "The started at of the workflow step",
+			"finished_at": "The finished at of the workflow step",
+			"owner": "The owner of the workflow step"
+		},
+		"deprecated": {
+			"is_deprecated": false
+		}
+	},
+	"WorkflowTimer": {
+		"filePath": "packages/modules/workflows/src/models/workflow-timer.ts",
+		"properties": {
+			"id": "The ID of the workflow timer.",
+			"kind": "The kind of the workflow timer",
+			"run_id": "The run id of the workflow timer",
+			"step_id": "The step id of the workflow timer",
+			"attempt": "The attempt of the workflow timer",
+			"workflow_id": "The workflow id of the workflow timer",
+			"definition_hash": "The definition hash of the workflow timer",
+			"due_at": "The due at of the workflow timer",
+			"generation": "The generation of the workflow timer",
+			"claimed_by": "The claimed by of the workflow timer",
+			"claimed_until": "The claimed until of the workflow timer"
+		},
+		"deprecated": {
+			"is_deprecated": false
+		}
+	},
+	"WorkflowWorker": {
+		"filePath": "packages/modules/workflows/src/models/workflow-worker.ts",
+		"properties": {
+			"id": "The ID of the workflow worker.",
+			"mode": "The mode of the workflow worker",
+			"started_at": "The started at of the workflow worker",
+			"heartbeat_at": "The heartbeat at of the workflow worker"
+		},
+		"deprecated": {
+			"is_deprecated": false
+		}
+	}
+}
