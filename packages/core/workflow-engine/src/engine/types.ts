@@ -78,7 +78,8 @@ export interface EngineConfig {
    * Lets the store go idle when there is no work, for databases that suspend
    * when unused. The dispatcher asks the store when the next timer or
    * schedule is due after each pass (`Store.nextWorkDueAt`) and sleeps until
-   * then; retention and schedule upkeep run only while the store is in use,
+   * then, polling as usual for a minute after its last work; retention and
+   * schedule upkeep run only while the store is in use,
    * at least every 12 hours; and the outbox republishes only after failures
    * (`OutboxOptions.quiet`). Pair it with a long `pollIntervalMs` and
    * without recovery, whose heartbeats use the store every few seconds.

@@ -89,7 +89,7 @@ A stored workflow (`store`, `retentionTime` or `idempotent`) with compensation h
 
 An execution's `updated_at` changes when its status, result, errors or other execution fields change, not when only a step is recorded.
 
-With `quietWhenIdle`, an idle instance asks the database when the next timer or schedule is due and sleeps until then, runs its cleanup only while the database is in use (at least every 12 hours), and republishes grouped events only after a failure to publish them. Combined with `recovery: false` and a long `pollIntervalMs`, an instance with nothing to do sends no queries apart from that poll, so a database that suspends when unused, such as Neon's, can do so. Without recovery, an execution that was running on an instance that crashed is not resumed: about a day later, once its lease expires, the next cleanup cancels it and runs its compensation. Executions handed over by a graceful shutdown are resumed.
+With `quietWhenIdle`, an idle instance asks the database when the next timer or schedule is due and sleeps until then (for a minute after it last ran workflow work, it polls as usual instead), runs its cleanup only while the database is in use (at least every 12 hours), and republishes grouped events only after a failure to publish them. Combined with `recovery: false` and a long `pollIntervalMs`, an instance with nothing to do sends no queries apart from that poll, so a database that suspends when unused, such as Neon's, can do so. Without recovery, an execution that was running on an instance that crashed is not resumed: about a day later, once its lease expires, the next cleanup cancels it and runs its compensation. Executions handed over by a graceful shutdown are resumed.
 
 ```ts
 options: {
