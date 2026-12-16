@@ -7,6 +7,7 @@ import { Button, Container, Heading } from "@medusajs/ui"
 
 import { ActionMenu } from "../../../../../components/common/action-menu"
 import { NoRecords } from "../../../../../components/common/empty-table-content"
+import { useRegions } from "../../../../../hooks/api/regions"
 import { getLocaleAmount } from "../../../../../lib/money-amount-helpers"
 import { usePermissions } from "../../../../../providers/permissions-provider"
 
@@ -28,9 +29,51 @@ export function VariantPricesSection({ variant }: VariantPricesSectionProps) {
     "product_variant:delete",
   ])
 
-  const prices = variant.prices
-    ?.filter((p) => !Object.keys(p.rules || {}).length)
-    .sort((p1, p2) => p1.currency_code?.localeCompare(p2.currency_code))
+  const { regions } = useRegions(
+    { limit: 9999 },
+    { enabled: variant.prices?.some((price) => !!price.rules?.region_id) }
+  )
+
+  const priceScope = (price: NonNullable<typeof variant.prices>[number]) => {
+    const rules = Object.entries(price.rules || {}).map(
+      ([attribute, value]) => {
+        if (attribute === "region_id") {
+          const region = regions?.find((item) => item.id === value)
+          return region?.name || `${t("fields.region")}: ${String(value)}`
+        }
+
+        const label = attribute.replace(/_/g, " ")
+        const ruleValue =
+          typeof value === "string" ? value : JSON.stringify(value)
+        return `${label}: ${ruleValue ?? String(value)}`
+      }
+    )
+
+    if (price.min_quantity != null && price.rules?.min_quantity == null) {
+      rules.push(`${t("fields.quantity")} ≥ ${price.min_quantity}`)
+    }
+    if (price.max_quantity != null && price.rules?.max_quantity == null) {
+      rules.push(`${t("fields.quantity")} ≤ ${price.max_quantity}`)
+    }
+
+    return rules.length ? rules.join(" · ") : t("fields.default")
+  }
+
+  const prices = [...(variant.prices || [])].sort((p1, p2) => {
+    const firstIsDefault =
+      !Object.keys(p1.rules || {}).length &&
+      p1.min_quantity == null &&
+      p1.max_quantity == null
+    const secondIsDefault =
+      !Object.keys(p2.rules || {}).length &&
+      p2.min_quantity == null &&
+      p2.max_quantity == null
+    return (
+      Number(secondIsDefault) - Number(firstIsDefault) ||
+      priceScope(p1).localeCompare(priceScope(p2)) ||
+      p1.currency_code.localeCompare(p2.currency_code)
+    )
+  })
 
   const hasPrices = !!prices?.length
   const [pageSize, setPageSize] = useState(3)
@@ -68,7 +111,7 @@ export function VariantPricesSection({ variant }: VariantPricesSectionProps) {
             className="txt-small flex justify-between px-6 py-4 text-ui-fg-subtle"
           >
             <span className="font-medium">
-              {price.currency_code.toUpperCase()}
+              {priceScope(price)} · {price.currency_code.toUpperCase()}
             </span>
             <span>{getLocaleAmount(price.amount, price.currency_code)}</span>
           </div>
