@@ -85,6 +85,8 @@ const DEFAULT_DEFINITION_GRACE_MS = 5 * 60_000
 const CONTINUE_ABANDONED_DELAYS_MS = [250, 1_000, 4_000]
 // With a notifier, polling only catches wake-ups that were lost.
 const NOTIFIED_POLL_INTERVAL_MS = 30_000
+// A quiet engine polls as usual for this long after its last work.
+const RECENT_WORK_MS = 60_000
 // How long the worker that claimed a wake keeps other workers from claiming it.
 const WAKE_LOCK_MS = 100
 // How long after a run's deadline its timeout takes the run over from a lease
@@ -134,6 +136,7 @@ export class Engine {
   #periodic: PeriodicTasks
   #unsubscribe: (() => Promise<void> | void) | undefined
   #stopConnectionWatch: (() => void) | undefined
+  #lastWorkAt: number | undefined
   /**
    * The current subscription attempt. One that resolves after it was replaced
    * or stopped unsubscribes at once.
@@ -191,6 +194,19 @@ export class Engine {
     if (quiet) {
       this.store.onActivity!(() => this.#periodic.activity())
     }
+    if (config.quietWhenIdle) {
+      // Run events, this instance's and those relayed from others, mark work.
+      // A dispatcher pass does not emit any, so polling cannot keep itself
+      // going.
+      this.#emitter.on(() => {
+        const wasIdle = !this.#recentlyWorked()
+        this.#lastWorkAt = this.#clock.now()
+        if (wasIdle) {
+          // It may be sleeping for the long idle interval.
+          this.#dispatcher?.wake()
+        }
+      })
+    }
     for (const extension of config.extensions ?? []) {
       this.use(extension)
     }
@@ -198,16 +214,31 @@ export class Engine {
 
   get #pollIntervalMs() {
     const { notifier, fallbackPollIntervalMs, pollIntervalMs } = this.#config
-    if (
+    const interval =
       notifier &&
       fallbackPollIntervalMs !== undefined &&
       (!this.#unsubscribe || notifier.connected?.() === false)
-    ) {
-      return fallbackPollIntervalMs
+        ? fallbackPollIntervalMs
+        : (pollIntervalMs ??
+          (this.#unsubscribe
+            ? NOTIFIED_POLL_INTERVAL_MS
+            : DEFAULT_POLL_INTERVAL_MS))
+    if (!this.#recentlyWorked()) {
+      return interval
     }
+    // The database is awake anyway, so polling as usual costs no wake-up and
+    // finds sooner what other instances leave, such as a crashed one's claims.
+    const notified = !!this.#unsubscribe && notifier?.connected?.() !== false
+    return Math.min(
+      interval,
+      notified ? NOTIFIED_POLL_INTERVAL_MS : DEFAULT_POLL_INTERVAL_MS
+    )
+  }
+
+  #recentlyWorked() {
     return (
-      pollIntervalMs ??
-      (this.#unsubscribe ? NOTIFIED_POLL_INTERVAL_MS : DEFAULT_POLL_INTERVAL_MS)
+      this.#lastWorkAt !== undefined &&
+      this.#clock.now() - this.#lastWorkAt < RECENT_WORK_MS
     )
   }
 

@@ -46,6 +46,29 @@ export function recoveryConformance(t: Conformance) {
       ])
     })
 
+    it("asks running runs whose lease expired to cancel, when told to", async () => {
+      const expired = await leased("dead", 1)
+      const released = await leased("gone", 60_000)
+      await store.releaseLeasesOf("gone")
+      const held = await leased("alive", 60_000)
+      await t.advance(20)
+
+      expect(
+        (await store.scheduleExpiredLeaseResumes(1000, { cancel: true })).sort()
+      ).toEqual([expired.run.id, released.run.id].sort())
+
+      const cancelRequested = async (runId: string) =>
+        !!(await store.loadRun(runId))!.cancelRequestedAt
+      expect(await cancelRequested(expired.run.id)).toBe(true)
+      expect(await cancelRequested(released.run.id)).toBe(false)
+      expect(await cancelRequested(held.run.id)).toBe(false)
+      expect(
+        (await claimAll(store, "conformance")).map((t) => t.id).sort()
+      ).toEqual(
+        [`resume:${expired.run.id}`, `resume:${released.run.id}`].sort()
+      )
+    })
+
     it("schedules the longest expired leases first and skips runs with a resume timer", async () => {
       const first = await leased("dead", 1)
       await t.advance(10)
