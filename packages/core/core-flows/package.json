@@ -34,7 +34,8 @@
   "author": "Medusa",
   "license": "MIT",
   "devDependencies": {
-    "@medusajs/framework": "2.24.1"
+    "@medusajs/framework": "2.24.1",
+    "@medusajs/workflow-engine": "2.24.1"
   },
   "dependencies": {
     "csv-parse": "^7.0.2",

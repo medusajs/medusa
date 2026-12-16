@@ -50,6 +50,8 @@ export function applyEntityIndexes(
       unique: index.unique,
       where: index.where,
       type: index.type,
+      nulls: index.nulls,
+      operatorClass: index.operatorClass,
     })
 
     entityIndexStatement.MikroORMIndex()(MikroORMEntity)

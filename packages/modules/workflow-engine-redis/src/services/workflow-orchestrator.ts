@@ -19,15 +19,21 @@ import {
   TransactionState,
 } from "@medusajs/framework/utils"
 import {
-  FlowCancelOptions,
-  FlowRunOptions,
+  LegacyWorkflowsSdk,
   MedusaWorkflow,
-  resolveValue,
-  ReturnWorkflow,
 } from "@medusajs/framework/workflows-sdk"
 import Redis from "ioredis"
 import { ulid } from "ulid"
 import type { RedisDistributedTransactionStorage } from "../utils"
+
+type FlowRunOptions<T = unknown> = LegacyWorkflowsSdk.FlowRunOptions<T>
+type ReturnWorkflow<
+  TData,
+  TResult,
+  THooks extends any[],
+> = LegacyWorkflowsSdk.ReturnWorkflow<TData, TResult, THooks>
+type FlowCancelOptions = LegacyWorkflowsSdk.FlowCancelOptions
+const { resolveValue } = LegacyWorkflowsSdk
 
 export type WorkflowOrchestratorRunOptions<T> = Omit<
   FlowRunOptions<T>,

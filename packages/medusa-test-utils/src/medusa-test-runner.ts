@@ -7,6 +7,7 @@ import {
   ContainerRegistrationKeys,
   getResolvedPlugins,
   mergePluginModules,
+  Modules,
 } from "@medusajs/framework/utils"
 import { dbTestUtilFactory, getDatabaseURL } from "./database"
 import {
@@ -288,8 +289,8 @@ class MedusaTestRunner {
   public async beforeAll(): Promise<void> {
     try {
       this.setupProcessHandlers()
-      await configLoaderOverride(this.cwd, this.dbConfig)
       this.restoreEnvVars = applyEnvVarsToProcess(this.env)
+      await configLoaderOverride(this.cwd, this.dbConfig)
       await this.setupApplication()
     } catch (error) {
       await this.cleanup()
@@ -323,10 +324,24 @@ class MedusaTestRunner {
         databaseName: this.dbName,
         templateName: this.dbTemplateName,
       })
+      await this.markWorkflowWorkersAlive()
     } catch (error) {
       logger.error(`Error restoring database:\n${formatError(error)}`)
       throw error
     }
+  }
+
+  /**
+   * The restored database holds the workflow engine's heartbeats from when it
+   * was snapshotted, so the engine would take the running app for a dead
+   * instance and run its waiting steps again.
+   */
+  private async markWorkflowWorkersAlive(): Promise<void> {
+    const workflowEngine = this.globalContainer?.resolve(
+      Modules.WORKFLOW_ENGINE,
+      { allowUnregistered: true }
+    )
+    await workflowEngine?.refreshWorkerHeartbeats?.()
   }
 
   public async afterEach(): Promise<void> {
