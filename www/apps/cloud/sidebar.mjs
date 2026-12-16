@@ -348,6 +348,11 @@ export const sidebar = [
                 title: "Image Transformation",
                 path: "/storefront/image-transformation",
               },
+              {
+                type: "link",
+                title: "Troubleshooting",
+                path: "/storefront/troubleshooting",
+              },
             ],
           },
           {
