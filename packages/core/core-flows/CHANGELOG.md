@@ -1,5 +1,18 @@
 # @medusajs/core-flows
 
+## 2.24.2
+
+### Patch Changes
+
+- [#18125](https://github.com/medusajs/medusa/pull/18125) [`53189e7`](https://github.com/medusajs/medusa/commit/53189e7a4f5383bf4dc45408dedb9539b3bdcfbc) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(product,core-flows,types): order a product's options with an ordered list of option IDs, and return options and option values sorted
+
+- [#18142](https://github.com/medusajs/medusa/pull/18142) [`7993770`](https://github.com/medusajs/medusa/commit/79937704b7132da71d1bb969f913fbfd22539109) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows,medusa,types): rank a product's options and the values of its exclusive options from the product options batch route
+
+- [#18310](https://github.com/medusajs/medusa/pull/18310) [`2a67fe1`](https://github.com/medusajs/medusa/commit/2a67fe158dd707b6d070d29aa8577fe006e55565) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): reject customer transfer requests for registered customers' orders
+
+- Updated dependencies [[`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/framework@2.24.2
+
 ## 2.24.1
 
 ### Patch Changes
