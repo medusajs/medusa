@@ -3,6 +3,7 @@ import { ClaimedSchedule, Store, TimerRecord } from "../store/store"
 
 // Polls are up to this much shorter than the interval, so instances that
 // started together do not poll at once.
+const DUE_RETRY_MS = 1000
 const POLL_JITTER = 0.2
 // Bounds the wake-up times kept; the latest ones are dropped first and caught
 // by polling.
@@ -217,9 +218,11 @@ export class Dispatcher {
   }
 
   /**
-   * Only a timer due in the future shortens the sleep. One that is already due
-   * but was not claimed (no capacity, or a claim still running) would
-   * otherwise make the loop spin.
+   * A timer due in the future shortens the sleep to when it is due. One that
+   * is already due but was not claimed (it came due after the claim, the
+   * store's clock is behind ours, or its definition is still in its grace)
+   * is checked again after `DUE_RETRY_MS`, not at once, so the loop does not
+   * spin, and not only at the next poll, which may be hours away.
    */
   async #sleep() {
     const { clock } = this.options
@@ -235,9 +238,7 @@ export class Dispatcher {
         : null
     if (next) {
       const until = next.getTime() - clock.now()
-      if (until > 0) {
-        delay = Math.min(delay, until)
-      }
+      delay = Math.min(delay, until > 0 ? until : DUE_RETRY_MS)
     }
     const now = clock.now()
     while (this.#hints.length && this.#hints[0] <= now) {

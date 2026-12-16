@@ -107,6 +107,33 @@ describe("notifier connection", () => {
   })
 })
 
+describe("look-ahead", () => {
+  it("checks again soon for work that is due but was not claimed", async () => {
+    const clock = new FakeClock()
+    const { store, counts } = countingStore(clock)
+    // A store whose clock is behind ours: due by ours, not yet by its own.
+    store.nextWorkDueAt = async () => new Date(clock.now() - 1)
+    const instance = engine({
+      clock,
+      store,
+      pollIntervalMs: 6 * HOUR,
+      quietWhenIdle: true,
+    })
+    instance.register(
+      defineWorkflow({
+        id: "timers",
+        steps: [{ id: "a", invoke: async () => "a" }],
+      })
+    )
+    await instance.boot()
+    await clock.advance(0)
+
+    const before = counts.claims
+    await clock.advance(1000)
+    expect(counts.claims).toBeGreaterThan(before)
+  })
+})
+
 describe("handle poll interval", () => {
   it("finds a run another instance finished at the handle poll interval", async () => {
     const clock = new FakeClock()
