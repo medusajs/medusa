@@ -293,11 +293,36 @@ export class PostgresStore implements Store {
   #client: SqlClient
   #heartbeatClient: SqlClient
   #queryClient: SqlClient
+  #activity = new Set<() => void>()
 
   constructor(options: PostgresStoreOptions) {
-    this.#client = options.client
-    this.#heartbeatClient = options.heartbeatClient ?? options.client
-    this.#queryClient = options.queryClient ?? options.client
+    const client = this.#tracked(options.client)
+    this.#client = client
+    this.#heartbeatClient = options.heartbeatClient
+      ? this.#tracked(options.heartbeatClient)
+      : client
+    this.#queryClient = options.queryClient
+      ? this.#tracked(options.queryClient)
+      : client
+  }
+
+  #tracked(client: SqlClient): SqlClient {
+    const activity = this.#activity
+    return {
+      query<Row = Record<string, any>>(sql: string, params?: unknown[]) {
+        for (const listener of activity) {
+          listener()
+        }
+        return client.query<Row>(sql, params)
+      },
+    }
+  }
+
+  onActivity(listener: () => void) {
+    this.#activity.add(listener)
+    return () => {
+      this.#activity.delete(listener)
+    }
   }
 
   async createRun(
@@ -1064,6 +1089,30 @@ export class PostgresStore implements Store {
       `SELECT now() AS now`
     )
     return rows[0].now
+  }
+
+  async nextWorkDueAt(due: {
+    workflowIds: string[]
+    scheduledWorkflowIds: string[]
+  }) {
+    if (!due.workflowIds.length && !due.scheduledWorkflowIds.length) {
+      return null
+    }
+    const { rows } = await this.#client.query<{ next: Date | null }>(
+      `SELECT LEAST(
+         (SELECT min(GREATEST(due_at, COALESCE(claimed_until, due_at)))
+          FROM workflow_timer
+          WHERE deleted_at IS NULL AND workflow_id = ANY($1::text[])),
+         (SELECT min(GREATEST(next_fire_at, COALESCE(claimed_until, next_fire_at)))
+          FROM workflow_schedule
+          WHERE next_fire_at IS NOT NULL AND deleted_at IS NULL
+            AND workflow_id = ANY($2::text[])
+            AND (remaining IS NULL OR remaining > 0))
+       ) AS next`,
+      [due.workflowIds, due.scheduledWorkflowIds]
+    )
+    const next = rows[0]?.next
+    return next ? new Date(next) : null
   }
 
   async scheduleTimers(

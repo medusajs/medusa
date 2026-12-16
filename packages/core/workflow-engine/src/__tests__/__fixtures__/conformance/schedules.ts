@@ -38,6 +38,16 @@ export function schedulesConformance(t: Conformance) {
         },
       })
 
+    it("reports when the next schedule of the given workflows fires", async () => {
+      const due = (ids: string[]) =>
+        store.nextWorkDueAt!({ workflowIds: [], scheduledWorkflowIds: ids })
+      await store.upsertSchedule(spec(), await at(5_000))
+
+      const now = await t.now()
+      expect((await due([ID]))!.getTime() - now).toBeCloseTo(5_000, -2)
+      expect(await due(["other"])).toBeNull()
+    })
+
     it("keeps the next fire across re-registration of the same spec", async () => {
       const first = await at(-1000)
       await store.upsertSchedule(spec(), first)

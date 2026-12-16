@@ -49,6 +49,14 @@ export interface OutboxOptions {
    * published and is kept for inspection for 30 days. Defaults to 10.
    */
   maxPublishAttempts?: number
+  /**
+   * Republishes only while there can be something to republish: for 10
+   * minutes after boot and after this process fails to publish or delete
+   * messages, and otherwise every 12 hours, so the store can go idle.
+   * Messages a crashed instance claimed wait for that safety pass, or for
+   * the next boot.
+   */
+  quiet?: boolean
   logger?: { warn(message: string): void }
 }
 
@@ -122,6 +130,7 @@ const DELETE_DELAY_MS = 20
 // their root run has long released them.
 const STORED_GROUP_TTL_MS = 24 * 60 * 60_000
 const MAX_BACKOFF_MS = 10 * 60_000
+const QUIET_SAFETY_MS = 12 * 60 * 60_000
 // Single publishes that fail in a row before the transport counts as down.
 const OUTAGE_AFTER = 3
 const DEFAULT_MAX_PUBLISH_ATTEMPTS = 10
@@ -154,6 +163,13 @@ export function createOutbox(
   let deleteTimer: ReturnType<typeof setTimeout> | undefined
 
   const owner = () => host?.instanceId ?? "outbox"
+
+  // A quiet outbox republishes until then, or once its safety interval passed.
+  let republishUntil = 0
+  let lastRepublish = 0
+  const republishFor = (ms: number) => {
+    republishUntil = Math.max(republishUntil, Date.now() + ms)
+  }
 
   const markWritten = (rows: OutboxRow[]) => {
     for (const row of rows) {
@@ -202,6 +218,7 @@ export function createOutbox(
       await store.deleteOutboxIds(ids, owner())
     } catch (error) {
       // They stay claimed and are published again once the claim expires.
+      republishFor(CLAIM_MS + baseBackoffMs)
       warn(`Failed to delete ${ids.length} published outbox messages: ${error}`)
     }
   }
@@ -237,6 +254,7 @@ export function createOutbox(
     if (!rows.length) {
       return
     }
+    republishFor(MAX_BACKOFF_MS + baseBackoffMs)
     try {
       await store.stageOutbox(rows)
       await store.markOutboxReady(groupId)
@@ -319,6 +337,7 @@ export function createOutbox(
     if (!failed.length) {
       return
     }
+    republishFor(MAX_BACKOFF_MS + baseBackoffMs)
     const dead = await store.failOutbox(failed, owner(), retryPolicy)
     for (const row of dead) {
       const names = row.messages
@@ -400,6 +419,18 @@ export function createOutbox(
     await writeNow(rows)
   }
 
+  /**
+   * A failed release can leave messages ready but unpublished.
+   */
+  const republishOnError = async (fn: () => Promise<void>) => {
+    try {
+      await fn()
+    } catch (error) {
+      republishFor(MAX_BACKOFF_MS + baseBackoffMs)
+      throw error
+    }
+  }
+
   const outbox: Outbox = {
     async stage(groupId, messages) {
       const scope = host?.currentScope()
@@ -432,14 +463,16 @@ export function createOutbox(
       await writeNow(rows)
     },
 
-    async release(groupId) {
-      const rows = [...pending.values()]
-        .flat()
-        .filter((row) => row.groupId === groupId)
-      dropPending((row) => row.groupId === groupId)
-      await writeNow(rows)
-      await store.markOutboxReady(groupId)
-      await publishGroup(groupId)
+    release(groupId) {
+      return republishOnError(async () => {
+        const rows = [...pending.values()]
+          .flat()
+          .filter((row) => row.groupId === groupId)
+        dropPending((row) => row.groupId === groupId)
+        await writeNow(rows)
+        await store.markOutboxReady(groupId)
+        await publishGroup(groupId)
+      })
     },
 
     async discard(groupId, filter = {}) {
@@ -512,47 +545,49 @@ export function createOutbox(
       }
     },
 
-    async runFinished(run) {
-      const stored = claimed.get(run.id) ?? []
-      pending.delete(run.id)
-      drops.delete(run.id)
-      claimed.delete(run.id)
+    runFinished(run) {
+      return republishOnError(async () => {
+        const stored = claimed.get(run.id) ?? []
+        pending.delete(run.id)
+        drops.delete(run.id)
+        claimed.delete(run.id)
 
-      const groupId = options.groupOf(run)
-      if (!groupId) {
-        return
-      }
-
-      if (!options.releases(run)) {
-        if (run.status !== "succeeded") {
-          dropMemory((row) => row.runId === run.id)
-        } else if (run.durability === "none") {
-          await adoptIntoParentStep(run)
+        const groupId = options.groupOf(run)
+        if (!groupId) {
+          return
         }
-        return
-      }
 
-      // A run that is never stored only reaches the store for messages
-      // that stored runs of its group wrote here.
-      const groupStored = storedGroups.has(groupId)
-      storedGroups.delete(groupId)
-
-      if (run.status === "succeeded") {
-        if (run.durability !== "none") {
-          await publishClaimed(groupId, stored)
-        } else if (groupStored) {
-          await store.markOutboxReady(groupId)
-          await publishGroup(groupId)
-        } else {
-          await publishClaimed(groupId, [])
+        if (!options.releases(run)) {
+          if (run.status !== "succeeded") {
+            dropMemory((row) => row.runId === run.id)
+          } else if (run.durability === "none") {
+            await adoptIntoParentStep(run)
+          }
+          return
         }
-        return
-      }
 
-      memory.delete(groupId)
-      if (run.durability === "none" && groupStored) {
-        await store.deleteOutbox({ groupId })
-      }
+        // A run that is never stored only reaches the store for messages
+        // that stored runs of its group wrote here.
+        const groupStored = storedGroups.has(groupId)
+        storedGroups.delete(groupId)
+
+        if (run.status === "succeeded") {
+          if (run.durability !== "none") {
+            await publishClaimed(groupId, stored)
+          } else if (groupStored) {
+            await store.markOutboxReady(groupId)
+            await publishGroup(groupId)
+          } else {
+            await publishClaimed(groupId, [])
+          }
+          return
+        }
+
+        memory.delete(groupId)
+        if (run.durability === "none" && groupStored) {
+          await store.deleteOutbox({ groupId })
+        }
+      })
     },
 
     shutdown() {
@@ -560,12 +595,23 @@ export function createOutbox(
     },
 
     periodicTasks() {
+      // Covers messages a crashed process claimed or backed off.
+      republishFor(MAX_BACKOFF_MS + baseBackoffMs)
       return [
         {
           name: "outbox-republish",
           everyMs: options.republishIntervalMs ?? 5_000,
           run: async () => {
-            const staleBefore = Date.now() - STORED_GROUP_TTL_MS
+            const now = Date.now()
+            if (
+              options.quiet &&
+              now > republishUntil &&
+              now - lastRepublish < QUIET_SAFETY_MS
+            ) {
+              return
+            }
+            lastRepublish = now
+            const staleBefore = now - STORED_GROUP_TTL_MS
             for (const [groupId, at] of storedGroups) {
               if (at < staleBefore) {
                 storedGroups.delete(groupId)

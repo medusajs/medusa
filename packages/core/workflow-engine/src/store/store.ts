@@ -678,6 +678,23 @@ export interface Store extends OutboxStore {
    */
   nextTimerDueAt?(workflowIds?: string[]): Promise<Date | null>
   /**
+   * When the next timer of `workflowIds` or schedule of
+   * `scheduledWorkflowIds` is due, a claimed one once its claim lapses. Unlike
+   * `nextTimerDueAt`, asking costs a query: a quiet engine
+   * (`EngineConfig.quietWhenIdle`) asks once per dispatcher pass, which has
+   * just used the store, so it sleeps until then instead of polling.
+   */
+  nextWorkDueAt?(due: {
+    workflowIds: string[]
+    scheduledWorkflowIds: string[]
+  }): Promise<Date | null>
+  /**
+   * Calls `listener` whenever the store sends a statement to its database,
+   * so a quiet engine runs its maintenance while the database is in use.
+   * Returns a function that stops it. Stores without a database leave it out.
+   */
+  onActivity?(listener: () => void): () => void
+  /**
    * Claims due timers for a while. Only timers of workflows whose definition
    * the caller knows are claimed, unless the timer is older than
    * `mismatchGraceMs`, and timers of the `loadable` workflows, which the

@@ -56,9 +56,31 @@ export interface EngineConfig {
   logger?: EngineLogger
   /**
    * How often an idle dispatcher checks for due work. Defaults to 1000 ms, or
-   * 30000 ms once the notifier is subscribed.
+   * 30000 ms while the notifier is subscribed and connected.
    */
   pollIntervalMs?: number
+  /**
+   * How often an idle dispatcher checks for due work while the notifier is
+   * configured but not connected, instead of `pollIntervalMs`. For a long
+   * `pollIntervalMs` that relies on the notifier.
+   */
+  fallbackPollIntervalMs?: number
+  /**
+   * How often a handle waiting for a run that executes in another process
+   * checks the store, in case the notifier's `runFinished` is lost. Defaults
+   * to the poll interval.
+   */
+  handlePollIntervalMs?: number
+  /**
+   * Lets the store go idle when there is no work, for databases that suspend
+   * when unused. The dispatcher asks the store when the next timer or
+   * schedule is due after each pass (`Store.nextWorkDueAt`) and sleeps until
+   * then; retention and schedule upkeep run only while the store is in use,
+   * at least every 12 hours; and the outbox republishes only after failures
+   * (`OutboxOptions.quiet`). Pair it with a long `pollIntervalMs` and
+   * without recovery, whose heartbeats use the store every few seconds.
+   */
+  quietWhenIdle?: boolean
   /**
    * Upper bound on runs this instance executes at once from timers and
    * schedules.

@@ -52,6 +52,25 @@ export function timersConformance(t: Conformance) {
       expect(claimed.map((t) => t.id)).toEqual([lazy.id])
     })
 
+    it("reports when the next timer of the given workflows is due, a claimed one once its claim lapses", async () => {
+      const due = (ids: string[]) =>
+        store.nextWorkDueAt!({ workflowIds: ids, scheduledWorkflowIds: [] })
+      expect(await due(["timers"])).toBeNull()
+
+      await store.scheduleTimers([
+        timer({ delayMs: 120_000 }),
+        timer({ delayMs: 60_000 }),
+        timer({ workflowId: "other", delayMs: 10_000 }),
+      ])
+      const now = await t.now()
+      expect((await due(["timers"]))!.getTime() - now).toBeCloseTo(60_000, -2)
+
+      await store.scheduleTimers([timer()])
+      await claim("a", { claimMs: 30_000 })
+      expect((await due(["timers"]))!.getTime() - now).toBeCloseTo(30_000, -2)
+      expect(await due([])).toBeNull()
+    })
+
     it("lets a claim expire so another owner can take the timer", async () => {
       await store.scheduleTimers([timer()])
       expect(await claim("a", { claimMs: 1 })).toHaveLength(1)

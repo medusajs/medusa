@@ -31,6 +31,11 @@ export interface DispatcherOptions {
    */
   loadable(): string[]
   scheduledWorkflows(): string[]
+  /**
+   * Asks the store when the next timer or schedule is due before every
+   * sleep (`Store.nextWorkDueAt`), which costs a query, and sleeps until then.
+   */
+  lookAhead?: boolean
   onTimer(timer: TimerRecord): Promise<void>
   onSchedule(claimed: ClaimedSchedule): Promise<void>
   onError(message: string, error: unknown): void
@@ -199,6 +204,18 @@ export class Dispatcher {
     this.#inflight.add(tracked)
   }
 
+  async #nextDue(): Promise<Date | null> {
+    const { store } = this.options
+    const workflowIds = this.options.known().map((k) => k.workflowId)
+    if (this.options.lookAhead && store.nextWorkDueAt) {
+      return store.nextWorkDueAt({
+        workflowIds: [...workflowIds, ...this.options.loadable()],
+        scheduledWorkflowIds: this.options.scheduledWorkflows(),
+      })
+    }
+    return (await store.nextTimerDueAt?.(workflowIds)) ?? null
+  }
+
   /**
    * Only a timer due in the future shortens the sleep. One that is already due
    * but was not claimed (no capacity, or a claim still running) would
@@ -210,13 +227,11 @@ export class Dispatcher {
     const capacity = this.options.capacity() - this.#inflight.size
     const next =
       capacity > 0
-        ? await this.options.store
-            .nextTimerDueAt?.(this.options.known().map((k) => k.workflowId))
-            .catch((error) => {
-              // The poll interval still applies.
-              this.options.onError("Failed to read the next due timer", error)
-              return null
-            })
+        ? await this.#nextDue().catch((error) => {
+            // The poll interval still applies.
+            this.options.onError("Failed to read the next due timer", error)
+            return null
+          })
         : null
     if (next) {
       const until = next.getTime() - clock.now()

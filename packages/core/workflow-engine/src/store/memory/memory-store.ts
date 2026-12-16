@@ -671,6 +671,33 @@ export class MemoryStore implements Store {
     return next
   }
 
+  async nextWorkDueAt(due: {
+    workflowIds: string[]
+    scheduledWorkflowIds: string[]
+  }) {
+    const timer = due.workflowIds.length
+      ? await this.nextTimerDueAt(due.workflowIds)
+      : null
+    let next = timer?.getTime() ?? null
+    for (const schedule of this.#schedules.values()) {
+      if (
+        !due.scheduledWorkflowIds.includes(schedule.workflowId) ||
+        !schedule.nextFireAt ||
+        (schedule.remaining !== null && schedule.remaining <= 0)
+      ) {
+        continue
+      }
+      const at = Math.max(
+        schedule.nextFireAt.getTime(),
+        schedule.claimedUntil ?? 0
+      )
+      if (next === null || at < next) {
+        next = at
+      }
+    }
+    return next === null ? null : new Date(next)
+  }
+
   async upsertSchedule(spec: ScheduleSpec, nextFireAt: Date | null) {
     const existing = this.#schedules.get(spec.workflowId)
     const now = new Date(this.#clock.now())
