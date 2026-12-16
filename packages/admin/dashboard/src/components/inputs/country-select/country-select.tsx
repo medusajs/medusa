@@ -2,10 +2,11 @@ import {
   ComponentPropsWithoutRef,
   forwardRef,
   useImperativeHandle,
+  useMemo,
   useRef,
 } from "react"
 import { useTranslation } from "react-i18next"
-import { countries } from "../../../lib/data/countries"
+import { countries, getCountryDisplayName } from "../../../lib/data/countries"
 import { Combobox } from "../combobox"
 
 export const CountrySelect = forwardRef<
@@ -25,10 +26,21 @@ export const CountrySelect = forwardRef<
     { placeholder, defaultValue, allowClear, onChange, value, ...props },
     ref
   ) => {
-    const { t } = useTranslation()
+    const { t, i18n } = useTranslation()
     const innerRef = useRef<HTMLInputElement>(null)
 
     useImperativeHandle(ref, () => innerRef.current as HTMLInputElement)
+
+    const options = useMemo(
+      () =>
+        countries
+          .map((country) => ({
+            label: getCountryDisplayName(country),
+            value: country.iso_2.toLowerCase(),
+          }))
+          .sort((a, b) => a.label.localeCompare(b.label, i18n.language)),
+      [i18n.language]
+    )
 
     return (
       <Combobox
@@ -36,10 +48,7 @@ export const CountrySelect = forwardRef<
         ref={innerRef}
         value={value || ""}
         onChange={(newValue) => onChange?.(newValue || "")}
-        options={countries.map((country) => ({
-          label: country.display_name,
-          value: country.iso_2.toLowerCase(),
-        }))}
+        options={options}
         placeholder={placeholder || t("fields.selectCountry")}
         allowClear={allowClear}
       />

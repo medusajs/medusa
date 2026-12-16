@@ -1,4 +1,7 @@
 import type { HttpTypes } from "@medusajs/types"
+import i18n from "i18next"
+
+import { formatLocaleCode } from "../../i18n/config"
 
 export interface StaticCountry extends Required<
   Omit<HttpTypes.AdminRegionCountry, "id">
@@ -12,6 +15,60 @@ export function getCountryByIso2(
   }
 
   return countries.find((c) => c.iso_2.toLowerCase() === iso2.toLowerCase())
+}
+
+const regionNamesByLanguage = new Map<string, Intl.DisplayNames | null>()
+
+const createRegionNames = (language: string) => {
+  try {
+    return new Intl.DisplayNames([formatLocaleCode(language)], {
+      type: "region",
+      fallback: "none",
+    })
+  } catch {
+    return null
+  }
+}
+
+const getLocalizedCountryName = (iso2: string) => {
+  if (!i18n.language) {
+    return
+  }
+
+  if (!regionNamesByLanguage.has(i18n.language)) {
+    regionNamesByLanguage.set(i18n.language, createRegionNames(i18n.language))
+  }
+
+  try {
+    return regionNamesByLanguage.get(i18n.language)?.of(iso2.toUpperCase())
+  } catch {
+    return
+  }
+}
+
+type CountryWithName = {
+  iso_2?: string | null
+  display_name?: string | null
+}
+
+export function getCountryDisplayName(
+  country: string | CountryWithName | null | undefined
+): string {
+  const { iso_2, display_name } =
+    typeof country === "string"
+      ? { iso_2: country, display_name: null }
+      : (country ?? {})
+
+  if (!iso_2) {
+    return display_name ?? ""
+  }
+
+  return (
+    getLocalizedCountryName(iso_2) ||
+    display_name ||
+    getCountryByIso2(iso_2)?.display_name ||
+    iso_2.toUpperCase()
+  )
 }
 
 export const countries: StaticCountry[] = [
