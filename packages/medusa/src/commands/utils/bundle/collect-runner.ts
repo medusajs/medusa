@@ -329,6 +329,7 @@ async function main() {
     loaded: [...loaded],
     configured,
     include: configModule.bundle?.include ?? [],
+    external: configModule.bundle?.external ?? [],
   }
 
   writeFileSync(outputFile, JSON.stringify(output))

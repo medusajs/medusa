@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from "fs"
 import path from "path"
 import {
+  findNamedPackageRoot,
   findPackageRoot,
   packageNameOf,
   readPackageName,
@@ -177,16 +178,19 @@ export function packagesResolvedByName(source: string): string[] {
 /**
  * Whether a file belongs in the bundle's registry: loadable code or JSON,
  * minus build tooling, the files in `bundleDir` (the collection pass, which
- * only `medusa build` runs), the module entries left out of the bundle and
- * JSON nothing can require.
+ * only `medusa build` runs), the module entries left out of the bundle, the
+ * packages `bundle.external` names and JSON nothing can require.
  */
 export function createRegistrable({
   unusedModules,
   bundleDir,
+  external = new Set(),
 }: {
   unusedModules: Record<string, string>
   /** The folder (with a trailing separator) holding the collection pass */
   bundleDir: string
+  /** Names of the packages `bundle.external` keeps out of the bundle */
+  external?: ReadonlySet<string>
 }) {
   return (file: string) => {
     if (!/\.(c|m)?js$|\.json$/.test(file) || file.endsWith(".d.ts")) {
@@ -204,6 +208,10 @@ export function createRegistrable({
     if (file in unusedModules) {
       return false
     }
+    // Loaded from the copy next to the bundle, not from the bundle
+    if (isInExternalPackage(file, external)) {
+      return false
+    }
     // Scanned folders can hold JSON with comments (e.g. tsconfig.json),
     // which nothing can require
     if (file.endsWith(".json") && !isRequirableJson(file)) {
@@ -211,6 +219,15 @@ export function createRegistrable({
     }
     return true
   }
+}
+
+/** Whether a file is in an installed copy of a package `bundle.external` names */
+export function isInExternalPackage(
+  file: string,
+  external: ReadonlySet<string>
+) {
+  const root = external.size ? findNamedPackageRoot(file) : null
+  return !!root && external.has(readPackageName(root)!)
 }
 
 const SKIP_DIR =

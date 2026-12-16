@@ -1338,6 +1338,7 @@ export type ConfigModule = {
    * module.exports = defineConfig({
    *   bundle: {
    *     include: ["src/templates/**\/*.html"],
+   *     external: ["lightningcss"],
    *   },
    *   // ...
    * })
@@ -1351,6 +1352,22 @@ export type ConfigModule = {
      * (e.g. `node_modules/some-package/data/**`). Patterns can't leave the project root.
      */
     include?: string[]
+    /**
+     * Names of packages to keep out of the bundle, for packages that break when compiled into it, such as ones that
+     * locate a platform binary or their own files at run time. Each one is copied whole next to the bundle, with its installed
+     * dependencies (optional ones included), and loaded from disk, so it gets none of the bundle's boot benefit.
+     * Only package names, not paths or subpaths. A package that isn't installed is skipped with a warning.
+     *
+     * @example
+     * ```ts title="medusa-config.ts"
+     * module.exports = defineConfig({
+     *   bundle: {
+     *     external: ["lightningcss", "@scope/package"],
+     *   },
+     * })
+     * ```
+     */
+    external?: string[]
   }
 
   /**
