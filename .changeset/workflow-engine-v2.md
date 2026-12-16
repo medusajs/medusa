@@ -1,12 +1,12 @@
 ---
-"@medusajs/workflow-engine": minor
-"@medusajs/workflows": minor
-"@medusajs/workflows-sdk": minor
-"@medusajs/framework": minor
-"@medusajs/types": minor
-"@medusajs/utils": minor
-"@medusajs/modules-sdk": minor
-"@medusajs/medusa": minor
+"@medusajs/workflow-engine": patch
+"@medusajs/workflows": patch
+"@medusajs/workflows-sdk": patch
+"@medusajs/framework": patch
+"@medusajs/types": patch
+"@medusajs/utils": patch
+"@medusajs/modules-sdk": patch
+"@medusajs/medusa": patch
 "@medusajs/dashboard": patch
 "@medusajs/test-utils": patch
 "@medusajs/eslint-plugin": patch
