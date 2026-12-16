@@ -9,10 +9,13 @@ import {
   MedusaCloudOptions,
 } from "@medusajs/types"
 import {
+  LEGACY_WORKFLOW_ENGINE_PACKAGE_NAMES,
   MODULE_PACKAGE_NAMES,
   Modules,
   REVERSED_MODULE_PACKAGE_NAMES,
   TEMPORARY_REDIS_MODULE_PACKAGE_NAMES,
+  WORKFLOW_ENGINE_V2_FLAG,
+  WORKFLOWS_MODULE_PACKAGE_NAME,
 } from "../modules-sdk"
 import { LicenseFeature, loadLicense } from "../license"
 import { isObject } from "./is-object"
@@ -22,9 +25,35 @@ import { normalizeImportPathWithSource } from "./normalize-import-path-with-sour
 import { resolveExports } from "./resolve-exports"
 import { resolveFromProject } from "./resolve-from-project"
 import { tryConvertToNumber } from "./try-convert-to-number"
+import { isWorkflowEngineV2Enabled } from "../feature-flags/workflow-engine-v2"
 
 const MEDUSA_CLOUD_EXECUTION_CONTEXT = "medusa-cloud"
 const DEFAULT_SECRET = "supersecret"
+const MEDUSA_CLOUD_SEARCH_URL = "https://search.medusajs.cloud"
+const MEDUSA_CLOUD_PAYMENTS_URL = "https://pay.medusajs.cloud"
+// With a Medusa OIDC token, the token names the environment, so these
+// services default to Medusa Cloud's hostnames, which route by its region
+const MEDUSA_OIDC_DEFAULT_PAYMENT_ACCOUNT = "default"
+
+const hasMedusaOidcToken = () =>
+  !!(process.env.MEDUSA_OIDC_TOKEN_FILE || process.env.MEDUSA_OIDC_TOKEN)
+
+const medusaCloudSearchEndpoint = () =>
+  process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT ||
+  (hasMedusaOidcToken() ? MEDUSA_CLOUD_SEARCH_URL : undefined)
+
+const medusaCloudPaymentsEndpoint = () =>
+  process.env.MEDUSA_CLOUD_PAYMENTS_ENDPOINT ||
+  (hasMedusaOidcToken() ? MEDUSA_CLOUD_PAYMENTS_URL : undefined)
+
+const medusaCloudPaymentAccounts = () => {
+  const accounts = process.env.MEDUSA_CLOUD_PAYMENT_ACCOUNTS?.split(",")
+    .map((handle) => handle.trim())
+    .filter(Boolean)
+  return !accounts?.length && hasMedusaOidcToken()
+    ? [MEDUSA_OIDC_DEFAULT_PAYMENT_ACCOUNT]
+    : accounts
+}
 
 /**
  * Returns the secret to use for signing tokens/cookies. In production
@@ -95,7 +124,8 @@ export function defineConfig(config: InputConfig = {}): ConfigModule {
     options,
     config.projectConfig,
     projectDir,
-    projectConfig?.cloud
+    projectConfig?.cloud,
+    isWorkflowEngineV2Enabled(config.featureFlags ?? {})
   )
   applyCloudOptionsToModules(modules, projectConfig?.cloud, adminConfig)
   const plugins = resolvePlugins(config.plugins)
@@ -286,8 +316,13 @@ function resolveModules(
   { isCloud }: { isCloud: boolean },
   projectConfig: InputConfig["projectConfig"],
   projectDir: string = process.cwd(),
-  cloudOptions?: MedusaCloudOptions
+  cloudOptions?: MedusaCloudOptions,
+  workflowEngineV2: boolean = false
 ): Exclude<ConfigModule["modules"], undefined> {
+  const workflowEngine = workflowEngineV2
+    ? WORKFLOWS_MODULE_PACKAGE_NAME
+    : MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE]
+
   const authMfaEncryptionKey = process.env.AUTH_MFA_ENCRYPTION_KEY
   const authModuleOptions = {
     mfa: {
@@ -378,7 +413,7 @@ function resolveModules(
             options: { engine: isCloud ? "lakebase" : "native" },
           },
         ],
-        ...(process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT
+        ...(medusaCloudSearchEndpoint()
           ? { default_provider: "search-medusa" }
           : {}),
       },
@@ -387,9 +422,9 @@ function resolveModules(
 
   const defaultModules = [
     ...sharedModules,
-    { resolve: MODULE_PACKAGE_NAMES[Modules.CACHE] },
+    { resolve: MODULE_PACKAGE_NAMES[Modules.CACHING] },
     { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] },
-    { resolve: MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE] },
+    { resolve: workflowEngine },
     { resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING] },
 
     {
@@ -431,17 +466,23 @@ function resolveModules(
   if (process.env.REDIS_URL) {
     cloudModules.push(
       ...[
-        {
-          resolve:
-            TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE],
-          options: {
-            redis: { redisUrl: process.env.REDIS_URL },
-          },
-        },
-        {
-          resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.CACHE],
-          options: { redisUrl: process.env.REDIS_URL },
-        },
+        workflowEngineV2
+          ? {
+              resolve: WORKFLOWS_MODULE_PACKAGE_NAME,
+              options: {
+                notifier: { type: "redis", url: process.env.REDIS_URL },
+                // Cloud's database pooler supports protocol-level prepared
+                // statements.
+                preparedStatements: true,
+              },
+            }
+          : {
+              resolve:
+                TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE],
+              options: {
+                redis: { redisUrl: process.env.REDIS_URL },
+              },
+            },
         {
           resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
           options: {
@@ -469,9 +510,8 @@ function resolveModules(
   } else {
     cloudModules.push(
       ...[
-        { resolve: MODULE_PACKAGE_NAMES[Modules.CACHE] },
         { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] },
-        { resolve: MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE] },
+        { resolve: workflowEngine },
         { resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING] },
       ]
     )
@@ -485,7 +525,8 @@ function resolveModules(
     cloudModules.push({ resolve: MODULE_PACKAGE_NAMES[Modules.AUDIT] })
   }
 
-  if (process.env.CACHE_REDIS_URL) {
+  const cachingRedisUrl = process.env.CACHE_REDIS_URL || process.env.REDIS_URL
+  if (cachingRedisUrl) {
     cloudModules.push({
       resolve: MODULE_PACKAGE_NAMES[Modules.CACHING],
       options: {
@@ -495,12 +536,14 @@ function resolveModules(
             resolve: "@medusajs/medusa/caching-redis",
             is_default: true,
             options: {
-              redisUrl: process.env.CACHE_REDIS_URL,
+              redisUrl: cachingRedisUrl,
             },
           },
         ],
       },
     })
+  } else {
+    cloudModules.push({ resolve: MODULE_PACKAGE_NAMES[Modules.CACHING] })
   }
 
   /**
@@ -540,7 +583,60 @@ function resolveModules(
 
   applyDefaultAuthMfaOptions(modules, authModuleOptions)
 
-  return transformModules(modules, projectDir)
+  return transformModules(
+    workflowEngineV2 ? replaceLegacyWorkflowEngines(modules) : modules,
+    projectDir
+  )
+}
+
+/**
+ * With the "workflow_engine_v2" feature flag on, the in-memory and Redis
+ * workflow engines are replaced by the workflows module. A Redis URL configured for the old engine is kept as the new
+ * module's notifier; its queue and worker options have no equivalent.
+ */
+function replaceLegacyWorkflowEngines(
+  modules: InputConfigModules
+): InputConfigModules {
+  return modules.map((moduleConfig) => {
+    const resolve = "resolve" in moduleConfig ? moduleConfig.resolve : undefined
+    if (
+      !isString(resolve) ||
+      !LEGACY_WORKFLOW_ENGINE_PACKAGE_NAMES.includes(resolve)
+    ) {
+      return moduleConfig
+    }
+
+    const options = asRecord(moduleConfig.options)
+    const redis = asRecord(options.redis)
+    const redisUrl = (redis.url ?? redis.redisUrl ?? options.url) as
+      string | undefined
+    const replacement = WORKFLOWS_MODULE_PACKAGE_NAME
+
+    console.warn(
+      `The "${WORKFLOW_ENGINE_V2_FLAG.key}" feature flag is on, so the workflow engine module "${resolve}" is replaced by "${replacement}". ` +
+        (redisUrl
+          ? "Its Redis URL is used to notify workers; its queue and worker options are ignored. "
+          : "") +
+        "It is used again when the flag is off."
+    )
+    const clientOptions = asRecord(redis.options ?? redis.redisOptions)
+    if (redisUrl && Object.keys(clientOptions).length) {
+      console.warn(
+        `WARNING: the Redis client options of "${resolve}" (${Object.keys(
+          clientOptions
+        ).join(", ")}) are not kept. ` +
+          "The workflows module connects to the same Redis URL without them, which can fail or skip settings such as TLS. " +
+          'Set the workflows module\'s `notifier` option yourself, with a URL that carries what the connection needs (such as "rediss://" for TLS).'
+      )
+    }
+
+    const { key } = moduleConfig as { key?: string }
+    return {
+      ...(key ? { key } : {}),
+      resolve: replacement,
+      options: redisUrl ? { notifier: { type: "redis", url: redisUrl } } : {},
+    } as InputConfigModules[number]
+  })
 }
 
 function normalizeProjectConfig(
@@ -555,11 +651,9 @@ function normalizeProjectConfig(
     apiKey: process.env.MEDUSA_CLOUD_API_KEY,
     webhookSecret: process.env.MEDUSA_CLOUD_WEBHOOK_SECRET,
     emailsEndpoint: process.env.MEDUSA_CLOUD_EMAILS_ENDPOINT,
-    paymentsEndpoint: process.env.MEDUSA_CLOUD_PAYMENTS_ENDPOINT,
-    paymentAccounts: process.env.MEDUSA_CLOUD_PAYMENT_ACCOUNTS?.split(",")
-      .map((handle) => handle.trim())
-      .filter(Boolean),
-    searchEndpoint: process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT,
+    paymentsEndpoint: medusaCloudPaymentsEndpoint(),
+    paymentAccounts: medusaCloudPaymentAccounts(),
+    searchEndpoint: medusaCloudSearchEndpoint(),
     searchSeedOnStart:
       process.env.MEDUSA_CLOUD_SEARCH_SEED_ON_START === "false"
         ? false
@@ -730,11 +824,15 @@ function applyCloudOptionsToModules(
         break
       case Modules.SEARCH:
         module.options = {
-          cloud: {
-            api_key: config.apiKey,
-            endpoint: config.searchEndpoint,
-            environment_handle: config.environmentHandle,
-          },
+          // An endpoint with its own credentials, like local search's, takes the place of the shared ones, which the
+          // provider refuses alongside it.
+          cloud: hasUrlCredentials(config.searchEndpoint)
+            ? { endpoint: config.searchEndpoint }
+            : {
+                api_key: config.apiKey,
+                endpoint: config.searchEndpoint,
+                environment_handle: config.environmentHandle,
+              },
           ...(config.searchSeedOnStart === false
             ? { seed_on_start: false }
             : {}),
@@ -777,6 +875,19 @@ function applyCloudOptionsToModules(
   }
 }
 
+function hasUrlCredentials(url?: string): boolean {
+  if (!url) {
+    return false
+  }
+
+  try {
+    const { username, password } = new URL(url)
+    return !!(username || password)
+  } catch {
+    return false
+  }
+}
+
 /**
  * Licensed modules refuse to boot without their feature, so on Cloud they're
  * only a default when the license covers it.
@@ -786,11 +897,12 @@ function isLicensed(feature: LicenseFeature): boolean {
 }
 
 /**
- * The Cloud provider throws without the API key and environment handle, so
- * those are required on top of the license.
+ * The Cloud provider throws without an endpoint, or with an API key but no
+ * environment handle, so those are required on top of the license. Without a
+ * key it sends a Medusa OIDC token.
  */
 function shouldAddCloudAuditModule(cloud?: MedusaCloudOptions): boolean {
-  if (!cloud?.auditEndpoint || !cloud.apiKey || !cloud.environmentHandle) {
+  if (!cloud?.auditEndpoint || (cloud.apiKey && !cloud.environmentHandle)) {
     return false
   }
 

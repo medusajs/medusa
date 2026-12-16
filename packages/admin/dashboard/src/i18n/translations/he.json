@@ -1325,6 +1325,7 @@
       "shippingSubtotal": "סכום ביניים משלוח",
       "discountSubtotal": "סכום ביניים הנחה",
       "taxTotal": "סך מס",
+      "originalTotal": "סה\"כ מקורי",
       "totalAfterDiscount": "סה\"כ לאחר הנחה"
     },
     "transfer": {
@@ -2461,6 +2462,10 @@
       "max_quantity": {
         "title": "כמות מקסימלית",
         "description": "כמות מקסימלית של פריטים שהמבצע חל עליהם."
+      },
+      "line_item_min_quantity": {
+        "title": "כמות מינימלית",
+        "description": "כמות מינימלית שפריט שורה בודד חייב להכיל כדי שהמבצע יחול עליו."
       },
       "type": {
         "standard": {
@@ -3748,6 +3753,7 @@
     "subtitle": "צפה באינדקסי חיפוש רשומים ובנה אותם מחדש מנתוני המקור.",
     "fieldsLabel": "שדות מואנדקסים",
     "providerLabel": "ספק",
+    "lastSyncedAtLabel": "סונכרן לאחרונה",
     "reindex": "בנה מחדש אינדקס",
     "reindexConfirmationTitle": "לבנות מחדש את {{name}}?",
     "reindexConfirmation": "פעולה זו בונה מחדש את האינדקס \"{{name}}\" מנתוני המקור שלו. תוצאות החיפוש עבור אינדקס זה עשויות להיות חלקיות עד שהבנייה מחדש תסתיים.",
@@ -3859,6 +3865,8 @@
   },
   "errors": {
     "serverError": "שגיאת שרת - נסה שוב מאוחר יותר.",
+    "passwordLoginBlocked": "ההתחברות נחסמה. אם הסיסמה הזו נחשפה בפריצת נתונים, אפס אותה או השתמש בשיטת התחברות אחרת.",
+    "passwordChangeBlocked": "הבקשה נחסמה. נסה סיסמה ייחודית שלא השתמשת בה בעבר.",
     "invalidCredentials": "אימייל או סיסמה שגויים"
   },
   "statuses": {

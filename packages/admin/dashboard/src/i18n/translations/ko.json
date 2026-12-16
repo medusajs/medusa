@@ -1284,6 +1284,7 @@
       "shippingSubtotal": "배송 소계",
       "discountSubtotal": "할인 소계",
       "taxTotal": "세금 합계",
+      "originalTotal": "원래 합계",
       "totalAfterDiscount": "할인 후 합계"
     },
     "transfer": {
@@ -2395,6 +2396,10 @@
       "max_quantity": {
         "title": "최대 수량",
         "description": "이 프로모션이 적용되는 항목의 최대 수량입니다."
+      },
+      "line_item_min_quantity": {
+        "title": "최소 수량",
+        "description": "이 프로모션이 적용되기 위해 단일 품목이 가져야 하는 최소 수량입니다."
       },
       "type": {
         "standard": {
@@ -3642,6 +3647,7 @@
     "subtitle": "등록된 검색 인덱스를 보고 소스 데이터에서 다시 빌드합니다.",
     "fieldsLabel": "인덱싱된 필드",
     "providerLabel": "공급자",
+    "lastSyncedAtLabel": "마지막 동기화 시간",
     "reindex": "다시 인덱싱",
     "reindexConfirmationTitle": "{{name}}을(를) 다시 인덱싱하시겠습니까?",
     "reindexConfirmation": "소스 데이터에서 \"{{name}}\" 인덱스를 다시 빌드합니다. 빌드가 완료될 때까지 이 인덱스의 검색 결과가 불완전할 수 있습니다.",
@@ -3753,6 +3759,8 @@
   },
   "errors": {
     "serverError": "서버 오류 - 나중에 다시 시도하세요.",
+    "passwordLoginBlocked": "로그인이 차단되었습니다. 이 비밀번호가 데이터 유출로 노출된 적이 있다면 비밀번호를 재설정하거나 다른 로그인 방법을 사용하세요.",
+    "passwordChangeBlocked": "이 요청이 차단되었습니다. 이전에 사용한 적이 없는 고유한 비밀번호를 입력해 보세요.",
     "invalidCredentials": "이메일 또는 비밀번호가 잘못되었습니다"
   },
   "statuses": {

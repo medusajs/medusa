@@ -15,12 +15,9 @@ import {
   mergeLoadedSchema,
 } from "@medusajs/framework/modules-sdk"
 import {
-  WorkflowManager,
-  WorkflowScheduler,
-} from "@medusajs/framework/orchestration"
-import {
   BuildManifest,
   ContainerRegistrationKeys,
+  DEFINED_WORKFLOWS_KEY,
   getDefinedFileConfig,
   getResolvedPlugins,
   GraphQLUtils,
@@ -28,12 +25,14 @@ import {
   mergePluginModules,
   Modules,
 } from "@medusajs/framework/utils"
-import { writeFileSync } from "fs"
+import type { DefinedWorkflowRecord } from "@medusajs/framework/utils"
+import { existsSync, readFileSync, writeFileSync } from "fs"
 import { createRequire } from "module"
 import path, { join } from "path"
 import { initializeContainer } from "../../../loaders"
 import { environmentValues, findEnvironmentValue } from "./environment-values"
 import { isPlainData } from "./plain-data"
+import { findLiteralResolves } from "./static-config-resolves"
 import { toManifestJoinerConfig } from "./manifest-joiner-config"
 import {
   emptyResources,
@@ -59,13 +58,6 @@ const EAGER_MODULES: string[] = [
   Modules.SEARCH,
 ]
 
-/**
- * Files workflows are defined in are attributed to the first stack frame
- * outside of the workflow framework itself.
- */
-const FRAMEWORK_FRAME =
-  /[\\/](orchestration|workflows-sdk|utils|framework)[\\/]dist[\\/]|node:internal|collect-runner/
-
 async function main() {
   const [outputFile] = process.argv.slice(2)
   const directory = process.cwd()
@@ -74,38 +66,12 @@ async function main() {
     reads: Set<string>
   }
 
-  // Scheduled workflows register their schedule when defined: nothing is
-  // scheduled during collection, which only records them
-  WorkflowScheduler.setStorage({
-    schedule: async () => {},
-    remove: async () => {},
-    removeAll: async () => {},
-  } as any)
-
-  // Record which file defines each workflow, and which registers each hook,
-  // for the ones registered while the modules load
+  // Workflows and hooks defined while the modules load. Defining a workflow
+  // does not schedule it; the engine does that when the workflow is registered,
+  // which this pass does not do.
   const workflowFiles = new Map<string, string>()
   const scheduledWorkflows = new Set<string>()
-  const originalRegister = WorkflowManager.register
-  WorkflowManager.register = function (
-    this: typeof WorkflowManager,
-    workflowId: string
-  ) {
-    const previous = Error.prepareStackTrace
-    Error.prepareStackTrace = (_, stack) => stack
-    const stack = new Error().stack as unknown as NodeJS.CallSite[]
-    Error.prepareStackTrace = previous
-    const file = stack
-      .map((site) => site.getFileName())
-      .find((name) => name && !FRAMEWORK_FRAME.test(name))
-    if (file && !workflowFiles.has(workflowId)) {
-      workflowFiles.set(workflowId, file)
-    }
-    if ((arguments[3] as { schedule?: unknown } | undefined)?.schedule) {
-      scheduledWorkflows.add(workflowId)
-    }
-    return originalRegister.apply(this, arguments as any)
-  } as typeof WorkflowManager.register
+  ;(global as any)[DEFINED_WORKFLOWS_KEY] = []
   ;(global as any)[HOOK_REGISTRATIONS_KEY] = []
 
   const container = await initializeContainer(directory, {
@@ -186,6 +152,18 @@ async function main() {
   const fromEnvironment = environmentValues()
   const environmentValueIn = (data: unknown) =>
     findEnvironmentValue(data, fromEnvironment)?.name
+
+  // Workflows defined while the modules loaded, which the reader can't see.
+  for (const entry of (global as any)[
+    DEFINED_WORKFLOWS_KEY
+  ] as DefinedWorkflowRecord[]) {
+    if (entry.file && !workflowFiles.has(entry.id)) {
+      workflowFiles.set(entry.id, entry.file)
+    }
+    if (entry.scheduled) {
+      scheduledWorkflows.add(entry.id)
+    }
+  }
 
   // Workflows load on first use; files that define them aren't imported at
   // boot. Files that only register hooks load before the workflow first runs.
@@ -314,6 +292,20 @@ async function main() {
   // Every file the manifest points at: the bundler finds the packages to
   // scan into the bundle from the files loaded
   const loaded = new Set(Object.keys(require.cache))
+
+  // What the configuration names but the build's environment left out (a
+  // provider enabled only when a run-time secret is set): handled like a
+  // module the configuration enabled, so its package is bundled and resolves
+  const configured = configuredResolves(configModule)
+  for (const [specifier, file] of resolveStaticConfigModules(
+    directory,
+    new Set(configured)
+  )) {
+    configured.push(specifier)
+    loaded.add(file)
+    diskLookups.resolutions[specifier] ??= file
+    moduleDirs.push(path.dirname(file))
+  }
   for (const file of [
     // Medusa's own workflows, also when nothing in them could be read
     ...coreFlows,
@@ -335,7 +327,7 @@ async function main() {
     resolutions: diskLookups.resolutions,
     reads: [...diskLookups.reads],
     loaded: [...loaded],
-    configured: configuredResolves(configModule),
+    configured,
     include: configModule.bundle?.include ?? [],
   }
 
@@ -372,6 +364,49 @@ function configuredResolves(config: unknown): string[] {
   }
   walk(config)
   return [...found]
+}
+
+/**
+ * The modules and providers the compiled configuration file names with a
+ * literal `resolve` that the evaluated configuration doesn't, as specifier and
+ * resolved file. Only what resolves from the configuration's folder, as it
+ * does at run time, is returned.
+ */
+function resolveStaticConfigModules(
+  directory: string,
+  known: Set<string>
+): Map<string, string> {
+  const resolved = new Map<string, string>()
+  const configFile = [
+    "medusa-config.js",
+    "medusa-config.cjs",
+    "medusa-config.mjs",
+  ]
+    .map((name) => join(directory, name))
+    .find((file) => existsSync(file))
+  if (!configFile) {
+    return resolved
+  }
+  let source: string
+  try {
+    source = readFileSync(configFile, "utf8")
+  } catch {
+    return resolved
+  }
+  for (const specifier of findLiteralResolves(source)) {
+    if (known.has(specifier)) {
+      continue
+    }
+    try {
+      resolved.set(
+        specifier,
+        require.resolve(specifier, { paths: [path.dirname(configFile)] })
+      )
+    } catch {
+      // Not installed: nothing to bundle
+    }
+  }
+  return resolved
 }
 
 /**

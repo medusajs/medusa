@@ -1,4 +1,4 @@
-import { Modules } from "@medusajs/framework/utils"
+import { FeatureFlag, Modules } from "@medusajs/framework/utils"
 import { moduleIntegrationTestRunner } from "@medusajs/test-utils"
 import { ICachingModuleService } from "@medusajs/framework/types"
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
@@ -53,6 +53,8 @@ jest.spyOn(MedusaModule, "getAllJoinerConfigs").mockReturnValue([
 `,
   },
 ])
+
+FeatureFlag.setFlag("caching", true)
 
 const mockEventBus = new EventBusServiceMock()
 

@@ -1325,6 +1325,7 @@
       "shippingSubtotal": "Siuntimas viso",
       "discountSubtotal": "Nuolaida viso",
       "taxTotal": "Mokesčiai viso",
+      "originalTotal": "Originali suma",
       "totalAfterDiscount": "Suma po nuolaidos"
     },
     "transfer": {
@@ -2464,6 +2465,10 @@
       "max_quantity": {
         "title": "Didžiausias kiekis",
         "description": "Didžiausias prekių kiekis, kuriam taikoma ši akcija."
+      },
+      "line_item_min_quantity": {
+        "title": "Mažiausias kiekis",
+        "description": "Mažiausias kiekis, kurį turi turėti vienas prekių eilutės elementas, kad ši akcija jam būtų taikoma."
       },
       "type": {
         "standard": {
@@ -3752,6 +3757,7 @@
     "subtitle": "Peržiūrėkite registruotus paieškos indeksus ir atstatykite juos iš šaltinio duomenų.",
     "fieldsLabel": "Indeksuoti laukai",
     "providerLabel": "Teikėjas",
+    "lastSyncedAtLabel": "Paskutinį kartą sinchronizuota",
     "reindex": "Perindeksuoti",
     "reindexConfirmationTitle": "Perindeksuoti {{name}}?",
     "reindexConfirmation": "Tai atstatys \"{{name}}\" indeksą iš jo šaltinio duomenų. Šio indekso paieškos rezultatai gali būti neišsamūs, kol atstatymas nebus baigtas.",
@@ -3863,6 +3869,8 @@
   },
   "errors": {
     "serverError": "Serverio klaida - bandykite dar kartą vėliau.",
+    "passwordLoginBlocked": "Prisijungimas buvo užblokuotas. Jei šis slaptažodis buvo atskleistas duomenų nutekėjimo metu, atstatykite jį arba naudokite kitą prisijungimo būdą.",
+    "passwordChangeBlocked": "Ši užklausa buvo užblokuota. Pabandykite unikalų slaptažodį, kurio anksčiau nenaudojote.",
     "invalidCredentials": "Klaidingas el. pašto adresas arba slaptažodis"
   },
   "statuses": {

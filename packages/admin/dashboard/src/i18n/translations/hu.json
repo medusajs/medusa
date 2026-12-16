@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "Szállítás részösszeg",
       "discountSubtotal": "Kedvezmény részösszeg",
       "taxTotal": "Adó összesen",
+      "originalTotal": "Eredeti végösszeg",
       "totalAfterDiscount": "Kedvezmény utáni összeg"
     },
     "transfer": {
@@ -2389,6 +2390,10 @@
       "max_quantity": {
         "title": "Maximális Mennyiség",
         "description": "A tételek maximális mennyisége, amelyre ez a promóció vonatkozik."
+      },
+      "line_item_min_quantity": {
+        "title": "Minimális Mennyiség",
+        "description": "Az a minimális mennyiség, amellyel egy tételnek rendelkeznie kell ahhoz, hogy ez a promóció vonatkozzon rá."
       },
       "type": {
         "standard": {
@@ -3655,6 +3660,7 @@
     "subtitle": "Tekintse meg a regisztrált keresési indexeket, és építse újra azokat a forrásadatokból.",
     "fieldsLabel": "Indexelt mezők",
     "providerLabel": "Szolgáltató",
+    "lastSyncedAtLabel": "Utoljára szinkronizálva",
     "reindex": "Újraindexelés",
     "reindexConfirmationTitle": "Újraindexeli a következőt: {{name}}?",
     "reindexConfirmation": "Ez újraépíti a(z) \"{{name}}\" indexet a forrásadatokból. Az index keresési eredményei hiányosak lehetnek az újraépítés befejezéséig.",
@@ -3766,6 +3772,8 @@
   },
   "errors": {
     "serverError": "Szerver hiba - Próbálja újra később.",
+    "passwordLoginBlocked": "A bejelentkezés le lett tiltva. Ha ez a jelszó adatszivárgásban érintett volt, állítsa vissza, vagy használjon másik bejelentkezési módot.",
+    "passwordChangeBlocked": "Ez a kérés le lett tiltva. Próbáljon meg egy egyedi jelszót megadni, amelyet korábban még nem használt.",
     "invalidCredentials": "Helytelen email vagy jelszó"
   },
   "statuses": {

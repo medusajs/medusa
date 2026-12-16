@@ -93,7 +93,8 @@
 			"promotion": "The associated promotion.\n\n@expandable",
 			"target_rules": "The associated target rules.\n\n@expandable",
 			"buy_rules": "The associated buy rules.\n\n@expandable",
-			"target_selection_strategy": "The target selection strategy of the application method"
+			"target_selection_strategy": "The target selection strategy of the application method",
+			"line_item_min_quantity": "The minimum quantity required for a line item to be eligible for the promotion."
 		},
 		"deprecated": {
 			"is_deprecated": false

@@ -1305,6 +1305,7 @@
       "shippingSubtotal": "Međuzbroj dostave",
       "discountSubtotal": "Međuzbroj popusta",
       "taxTotal": "Ukupno porez",
+      "originalTotal": "Originalni ukupni iznos",
       "totalAfterDiscount": "Ukupno nakon popusta"
     },
     "transfer": {
@@ -2433,6 +2434,10 @@
       "max_quantity": {
         "title": "Maksimalna količina",
         "description": "Maksimalna količina proizvoda na koju se ova promocija primjenjuje."
+      },
+      "line_item_min_quantity": {
+        "title": "Minimalna količina",
+        "description": "Minimalna količina koju jedna stavka narudžbe mora imati da bi se ova promocija primijenila na nju."
       },
       "type": {
         "standard": {
@@ -3702,6 +3707,7 @@
     "subtitle": "Pregledajte registrirane indekse pretrage i obnovite ih iz izvornih podataka.",
     "fieldsLabel": "Indeksirana polja",
     "providerLabel": "Pružatelj",
+    "lastSyncedAtLabel": "Posljednje sinhronizovano",
     "reindex": "Ponovo indeksiraj",
     "reindexConfirmationTitle": "Ponovo indeksirati {{name}}?",
     "reindexConfirmation": "Ovo obnavlja indeks \"{{name}}\" iz njegovih izvornih podataka. Rezultati pretrage za ovaj indeks mogu biti nepotpuni dok se obnova ne završi.",
@@ -3813,6 +3819,8 @@
   },
   "errors": {
     "serverError": "Greška na serveru - Pokušajte ponovo kasnije.",
+    "passwordLoginBlocked": "Prijava je blokirana. Ako je ova lozinka bila kompromitirana u curenju podataka, resetirajte je ili koristite drugi način prijave.",
+    "passwordChangeBlocked": "Ovaj zahtjev je blokiran. Pokušajte s jedinstvenom lozinkom koju prije niste koristili.",
     "invalidCredentials": "Pogrešan email ili lozinka"
   },
   "statuses": {

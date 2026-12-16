@@ -27,6 +27,8 @@ describe("defineConfig", function () {
     "MEDUSA_CLOUD_OAUTH_JWKS_ENDPOINT",
     "MEDUSA_CLOUD_OAUTH_AUDIENCE",
     "MEDUSA_CLOUD_OAUTH_CLIENT_SECRET",
+    "MEDUSA_OIDC_TOKEN",
+    "MEDUSA_OIDC_TOKEN_FILE",
   ]
   const savedCloudEnv: Record<string, string | undefined> = {}
 
@@ -75,8 +77,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -441,8 +443,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -661,8 +663,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -882,8 +884,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -1093,8 +1095,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -1307,8 +1309,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "disable": true,
@@ -1523,12 +1525,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -1791,8 +1787,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -2017,12 +2013,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -2301,12 +2291,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -2759,8 +2743,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -2998,8 +2982,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -3323,8 +3307,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -3572,6 +3556,30 @@ describe("defineConfig", function () {
     )
   })
 
+  it("should only pass the endpoint's own credentials to Medusa Cloud search", function () {
+    const originalEnv = { ...process.env }
+
+    process.env.MEDUSA_CLOUD_ENVIRONMENT_HANDLE = "test-environment"
+    process.env.MEDUSA_CLOUD_API_KEY = "sk_local_payments"
+    process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT =
+      "https://test-environment:sk_search_key@search.medusa.cloud"
+
+    const config = defineConfig()
+
+    process.env = { ...originalEnv }
+
+    expect(config.modules!["search"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({
+          cloud: {
+            endpoint:
+              "https://test-environment:sk_search_key@search.medusa.cloud",
+          },
+        }),
+      })
+    )
+  })
+
   it("should turn off seeding on start when MEDUSA_CLOUD_SEARCH_SEED_ON_START is false", function () {
     const originalEnv = { ...process.env }
 
@@ -3590,6 +3598,66 @@ describe("defineConfig", function () {
         options: expect.objectContaining({ seed_on_start: false }),
       })
     )
+  })
+
+  it("should use Medusa Cloud's search and payments hostnames with a Medusa OIDC token", function () {
+    process.env.MEDUSA_OIDC_TOKEN = "medusa-oidc-token"
+
+    const config = defineConfig()
+
+    expect(config.projectConfig.cloud).toEqual(
+      expect.objectContaining({
+        searchEndpoint: "https://search.medusajs.cloud",
+        paymentsEndpoint: "https://pay.medusajs.cloud",
+        paymentAccounts: ["default"],
+      })
+    )
+    expect(config.modules!["search"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({
+          default_provider: "search-medusa",
+        }),
+      })
+    )
+    expect(config.modules!["payment"]).toEqual(
+      expect.objectContaining({
+        options: expect.objectContaining({
+          cloud: expect.objectContaining({
+            endpoint: "https://pay.medusajs.cloud",
+            payment_accounts: ["default"],
+          }),
+        }),
+      })
+    )
+  })
+
+  it("should prefer the endpoint and payment account variables over the OIDC defaults", function () {
+    const originalEnv = { ...process.env }
+
+    process.env.MEDUSA_OIDC_TOKEN_FILE = "/var/run/medusa/token"
+    process.env.MEDUSA_CLOUD_SEARCH_ENDPOINT = "https://search.staging.test"
+    process.env.MEDUSA_CLOUD_PAYMENTS_ENDPOINT = "https://pay.staging.test"
+    process.env.MEDUSA_CLOUD_PAYMENT_ACCOUNTS = "eu"
+
+    const config = defineConfig()
+
+    process.env = { ...originalEnv }
+
+    expect(config.projectConfig.cloud).toEqual(
+      expect.objectContaining({
+        searchEndpoint: "https://search.staging.test",
+        paymentsEndpoint: "https://pay.staging.test",
+        paymentAccounts: ["eu"],
+      })
+    )
+  })
+
+  it("should not default to Medusa Cloud's hostnames without a Medusa OIDC token", function () {
+    const config = defineConfig()
+
+    expect(config.projectConfig.cloud?.searchEndpoint).toBeUndefined()
+    expect(config.projectConfig.cloud?.paymentsEndpoint).toBeUndefined()
+    expect(config.projectConfig.cloud?.paymentAccounts).toBeUndefined()
   })
 
   describe("licensed module defaults", function () {
@@ -3701,10 +3769,20 @@ describe("defineConfig", function () {
       expect(defineConfig().modules![Modules.AUDIT]).toBeUndefined()
     })
 
-    it("should not add the audit module in cloud without the API key", function () {
+    it("should add the audit module in cloud without the API key, for a Medusa OIDC token", function () {
       setCloud()
       setLicense(["audit"])
       delete process.env.MEDUSA_CLOUD_API_KEY
+
+      expect(defineConfig().modules![Modules.AUDIT]).toEqual(
+        expect.objectContaining({ resolve: "@medusajs/medusa/audit" })
+      )
+    })
+
+    it("should not add the audit module in cloud with the API key but no environment handle", function () {
+      setCloud()
+      setLicense(["audit"])
+      delete process.env.MEDUSA_CLOUD_ENVIRONMENT_HANDLE
 
       expect(defineConfig().modules![Modules.AUDIT]).toBeUndefined()
     })
@@ -3881,6 +3959,39 @@ describe("defineConfig", function () {
     })
   })
 
+  describe("cloud caching defaults", function () {
+    const originalEnv = { ...process.env }
+
+    afterEach(() => {
+      process.env = { ...originalEnv }
+    })
+
+    it("should fall back to REDIS_URL for caching-redis when CACHE_REDIS_URL is not set in cloud", function () {
+      process.env.EXECUTION_CONTEXT = "medusa-cloud"
+      process.env.REDIS_URL = "redis://localhost:6379"
+      delete process.env.CACHE_REDIS_URL
+
+      const config = defineConfig()
+
+      expect(config.modules![Modules.CACHE]).toBeUndefined()
+      expect(config.modules![Modules.CACHING]).toEqual({
+        resolve: "@medusajs/medusa/caching",
+        options: {
+          providers: [
+            {
+              id: "caching-redis",
+              resolve: "@medusajs/medusa/caching-redis",
+              is_default: true,
+              options: {
+                redisUrl: "redis://localhost:6379",
+              },
+            },
+          ],
+        },
+      })
+    })
+  })
+
   describe("secret defaults", function () {
     const originalNodeEnv = process.env.NODE_ENV
     const originalJwtSecret = process.env.JWT_SECRET
@@ -3976,6 +4087,178 @@ describe("defineConfig", function () {
       )
       expect((config.modules!["user"] as any).options.jwt_secret).toBe(
         "configured-jwt-secret"
+      )
+    })
+  })
+
+  describe("legacy workflow engine modules with the workflow_engine_v2 flag", () => {
+    let warn: jest.SpyInstance
+
+    beforeEach(() => {
+      warn = jest.spyOn(console, "warn").mockImplementation(() => {})
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "true"
+    })
+
+    afterEach(() => {
+      warn.mockRestore()
+      delete process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2
+    })
+
+    it.each([
+      "@medusajs/medusa/workflow-engine-inmemory",
+      "@medusajs/medusa/workflow-engine-redis",
+      "@medusajs/workflow-engine-inmemory",
+      "@medusajs/workflow-engine-redis",
+    ])("replaces %s with the workflows module", (resolve) => {
+      const config = defineConfig({ modules: [{ resolve }] })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: {},
+      })
+      expect(warn).toHaveBeenCalledTimes(1)
+      expect(warn.mock.calls[0][0]).toContain(resolve)
+      expect(warn.mock.calls[0][0]).toContain("@medusajs/medusa/workflows")
+    })
+
+    it("keeps the Redis URL of the old engine as the notifier", () => {
+      const config = defineConfig({
+        modules: [
+          {
+            resolve: "@medusajs/medusa/workflow-engine-redis",
+            options: {
+              redis: { url: "redis://old:6379" },
+              queueName: "medusa-workflows",
+            },
+          },
+        ],
+      })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: {
+          notifier: { type: "redis", url: "redis://old:6379" },
+        },
+      })
+      expect(warn.mock.calls[0][0]).toContain("queue and worker options")
+    })
+
+    it.each([
+      [{ redis: { url: "redis://a", options: { tls: {}, username: "u" } } }],
+      [{ redis: { redisUrl: "redis://a", redisOptions: { tls: {} } } }],
+    ])("warns that the Redis client options in %j are not kept", (options) => {
+      defineConfig({
+        modules: [{ resolve: "@medusajs/workflow-engine-redis", options }],
+      })
+
+      const lost = warn.mock.calls
+        .map((call) => String(call[0]))
+        .find((message) => message.includes("client options"))
+      expect(lost).toContain("tls")
+      expect(lost).not.toContain("redis://a")
+    })
+
+    it.each([
+      [{ redis: { redisUrl: "redis://a" } }, "redis://a"],
+      [{ url: "redis://b" }, "redis://b"],
+    ])("reads the Redis URL from %j", (options, redisUrl) => {
+      const config = defineConfig({
+        modules: [{ resolve: "@medusajs/workflow-engine-redis", options }],
+      })
+
+      expect((config.modules![Modules.WORKFLOW_ENGINE] as any).options).toEqual(
+        { notifier: { type: "redis", url: redisUrl } }
+      )
+    })
+
+    it("replaces an old engine in the object form", () => {
+      const config = defineConfig({
+        modules: {
+          [Modules.WORKFLOW_ENGINE]: {
+            resolve: "@medusajs/medusa/workflow-engine-inmemory",
+          },
+        },
+      })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: {},
+      })
+    })
+
+    it("leaves the workflows module alone", () => {
+      const config = defineConfig({
+        modules: [
+          {
+            resolve: "@medusajs/medusa/workflows",
+            options: { notifier: { type: "redis", url: "redis://new" } },
+          },
+        ],
+      })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: { notifier: { type: "redis", url: "redis://new" } },
+      })
+      expect(warn).not.toHaveBeenCalled()
+    })
+  })
+
+  describe("the workflow_engine_v2 flag", () => {
+    afterEach(() => {
+      delete process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2
+      delete process.env.REDIS_URL
+      delete process.env.EXECUTION_CONTEXT
+    })
+
+    const workflowEngineOf = (config: ReturnType<typeof defineConfig>) =>
+      (config.modules as Record<string, any>)[Modules.WORKFLOW_ENGINE]
+
+    it("keeps a legacy workflow engine module when the flag is off", () => {
+      const config = defineConfig({
+        modules: [{ resolve: "@medusajs/medusa/workflow-engine-redis" }],
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflow-engine-redis"
+      )
+    })
+
+    it("uses the workflows module when the flag is on in the config", () => {
+      const config = defineConfig({
+        featureFlags: { workflow_engine_v2: true },
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflows"
+      )
+    })
+
+    it("takes the environment variable over the config", () => {
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "false"
+      const config = defineConfig({
+        featureFlags: { workflow_engine_v2: true },
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflow-engine-inmemory"
+      )
+    })
+
+    it("uses the workflows module with a Redis notifier on cloud", () => {
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "true"
+      process.env.REDIS_URL = "redis://localhost:6379"
+      process.env.EXECUTION_CONTEXT = "medusa-cloud"
+      const config = defineConfig({})
+
+      expect(workflowEngineOf(config)).toEqual(
+        expect.objectContaining({
+          resolve: "@medusajs/medusa/workflows",
+          options: {
+            notifier: { type: "redis", url: "redis://localhost:6379" },
+            preparedStatements: true,
+          },
+        })
       )
     })
   })

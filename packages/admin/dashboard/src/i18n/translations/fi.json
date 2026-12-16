@@ -1270,6 +1270,7 @@
       "shippingSubtotal": "Toimitus välisumma",
       "discountSubtotal": "Alennus välisumma",
       "taxTotal": "Vero yhteensä",
+      "originalTotal": "Alkuperäinen yhteensä",
       "totalAfterDiscount": "Yhteensä alennuksen jälkeen"
     },
     "transfer": {
@@ -2384,6 +2385,10 @@
       "max_quantity": {
         "title": "Enimmäismäärä",
         "description": "Tämän kampanjan koskema enimmäismäärä tuotteita."
+      },
+      "line_item_min_quantity": {
+        "title": "Vähimmäismäärä",
+        "description": "Vähimmäismäärä, jonka yksittäisen tilausrivin tulee sisältää, jotta kampanja kohdistuu siihen."
       },
       "type": {
         "standard": {
@@ -3635,6 +3640,7 @@
     "subtitle": "Näytä rekisteröidyt hakuindeksit ja rakenna ne uudelleen lähdedatasta.",
     "fieldsLabel": "Indeksoidut kentät",
     "providerLabel": "Palveluntarjoaja",
+    "lastSyncedAtLabel": "Viimeksi synkronoitu",
     "reindex": "Uudelleenindeksoi",
     "reindexConfirmationTitle": "Uudelleenindeksoi {{name}}?",
     "reindexConfirmation": "Tämä rakentaa indeksin \"{{name}}\" uudelleen sen lähdedatasta. Tämän indeksin hakutulokset voivat olla puutteellisia, kunnes uudelleenrakennus valmistuu.",
@@ -3746,6 +3752,8 @@
   },
   "errors": {
     "serverError": "Palvelinvirhe - Yritä myöhemmin uudelleen.",
+    "passwordLoginBlocked": "Kirjautuminen estettiin. Jos tämä salasana on joutunut tietovuodon kohteeksi, palauta se tai käytä jotakin muuta kirjautumistapaa.",
+    "passwordChangeBlocked": "Tämä pyyntö estettiin. Kokeile uniikkia salasanaa, jota et ole aiemmin käyttänyt.",
     "invalidCredentials": "Väärä sähköposti tai salasana"
   },
   "statuses": {

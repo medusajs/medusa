@@ -15,9 +15,12 @@ import { BUNDLE_FILE_NAME, MAIN_FILE_NAME } from "./constants"
 // what the code it compiles requires at run time. `ts-node` and
 // `tsconfig-paths` are the loaders the CLI registers to run an application
 // that isn't bundled: the collection pass registers them too, so they show
-// up among the files it loaded.
+// up among the files it loaded. Tailwind, PostCSS and what they load are not
+// listed: Medusa only reaches them through Vite and `@tailwindcss/vite`, and
+// an app can need them at run time (emails styled with Tailwind, sanitizing
+// HTML).
 export const BUILD_TOOLING =
-  /^(vite|rollup|esbuild|ts-node|tsconfig-paths|typescript|tailwindcss|postcss|autoprefixer|lightningcss|eslint|jiti|@medusajs\/admin-vite-plugin|@medusajs\/eslint-plugin|@medusajs\/bundler|@vercel\/nft)(\/|$)|^(@vitejs|@rollup|@esbuild|@tailwindcss|@eslint|@eslint-community|@typescript-eslint)\/|^@swc\/(core|cli|jest|wasm)(-[^/]+)?(\/|$)/
+  /^(vite|rollup|esbuild|ts-node|tsconfig-paths|typescript|eslint|@medusajs\/admin-vite-plugin|@medusajs\/eslint-plugin|@medusajs\/bundler|@vercel\/nft|@tailwindcss\/vite)(\/|$)|^(@vitejs|@rollup|@esbuild|@eslint|@eslint-community|@typescript-eslint)\/|^@swc\/(core|cli|jest|wasm)(-[^/]+)?(\/|$)/
 
 /**
  * Commands that build or scaffold a project. They are reachable from the

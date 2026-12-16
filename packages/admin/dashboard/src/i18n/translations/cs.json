@@ -1313,6 +1313,7 @@
       "shippingSubtotal": "Mezisoučet dopravy",
       "discountSubtotal": "Mezisoučet slevy",
       "taxTotal": "DPH celkem",
+      "originalTotal": "Původní celkový součet",
       "totalAfterDiscount": "Celkem po slevě"
     },
     "transfer": {
@@ -2459,6 +2460,10 @@
       "max_quantity": {
         "title": "Maximální množství",
         "description": "Maximální množství položek, na které se tato propagace vztahuje."
+      },
+      "line_item_min_quantity": {
+        "title": "Minimální množství",
+        "description": "Minimální množství, které musí mít jedna položka v košíku, aby se na ni tato propagace vztahovala."
       },
       "type": {
         "standard": {
@@ -3672,6 +3677,7 @@
     "subtitle": "Zobrazte registrované vyhledávací indexy a přeindexujte je ze zdrojových dat.",
     "fieldsLabel": "Indexovaná pole",
     "providerLabel": "Poskytovatel",
+    "lastSyncedAtLabel": "Naposledy synchronizováno",
     "reindex": "Přeindexovat",
     "reindexConfirmationTitle": "Přeindexovat {{name}}?",
     "reindexConfirmation": "Tím se přebuduje index \"{{name}}\" ze zdrojových dat. Výsledky vyhledávání pro tento index mohou být neúplné, dokud přebudování neskončí.",
@@ -3761,6 +3767,8 @@
   },
   "errors": {
     "serverError": "Chyba serveru - Zkuste to později.",
+    "passwordLoginBlocked": "Přihlášení bylo zablokováno. Pokud toto heslo uniklo při úniku dat, obnovte ho, nebo použijte jiný způsob přihlášení.",
+    "passwordChangeBlocked": "Tento požadavek byl zablokován. Zkuste jedinečné heslo, které jste dříve nepoužili.",
     "invalidCredentials": "Špatný e-mail nebo heslo"
   },
   "statuses": {

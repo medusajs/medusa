@@ -324,6 +324,94 @@ To set sale prices, create a [price list](../../../pricing/concepts/page.mdx#pri
 
 ---
 
+## Manage Variant Images
+
+Since Medusa v2.11.2, you can associate a product's images with specific variants, such as showing the images of a red shirt only for the red variants. A variant's images are always images of its product, so first [add the images to the product](#update-a-product), then associate them with the variants by their IDs.
+
+### Associate Images with a Variant
+
+To add images to a variant or remove them from it, use the `sdk.admin.product.batchVariantImages` method. It sends a `POST` request to `/admin/products/:id/variants/:variant_id/images/batch`:
+
+```ts
+const { added, removed } =
+  await sdk.admin.product.batchVariantImages(
+    "prod_123",
+    "variant_123",
+    {
+      add: ["img_123", "img_456"],
+      remove: ["img_789"],
+    }
+  )
+```
+
+The `add` and `remove` arrays accept product image IDs.
+
+### Associate an Image with Multiple Variants
+
+To add an image to multiple variants or remove it from them, use the `sdk.admin.product.batchImageVariants` method. It sends a `POST` request to `/admin/products/:id/images/:image_id/variants/batch`:
+
+```ts
+const { added, removed } =
+  await sdk.admin.product.batchImageVariants(
+    "prod_123",
+    "img_123",
+    {
+      add: ["variant_123", "variant_456"],
+      remove: ["variant_789"],
+    }
+  )
+```
+
+The `add` and `remove` arrays accept variant IDs.
+
+<Note title="Tip">
+
+In workflows, use the [batchVariantImagesWorkflow](/references/medusa-workflows/batchVariantImagesWorkflow) and [batchImageVariantsWorkflow](/references/medusa-workflows/batchImageVariantsWorkflow), which accept the same `add` and `remove` arrays along with a `variant_id` or `image_id`.
+
+</Note>
+
+### Set a Variant's Thumbnail
+
+A variant has a `thumbnail` field that stores an image URL. To set it, pass `thumbnail` when you update the variant with the `sdk.admin.product.updateVariant` or `sdk.admin.product.batchVariants` methods:
+
+```ts
+await sdk.admin.product.updateVariant(
+  "prod_123",
+  "variant_123",
+  {
+    thumbnail: "https://example.com/red-front.png",
+  }
+)
+```
+
+When you remove an image from a variant, Medusa sets the variant's `thumbnail` to `null` if it's the URL of the removed image.
+
+### How Variant Images Are Returned
+
+When you retrieve a variant's `images`, Medusa returns:
+
+- The product's general images, which are images that aren't associated with any variant.
+- The images associated with that variant.
+
+An image associated with one variant isn't returned for the product's other variants. The product's `images` field still returns all of the product's images, including variant-specific ones.
+
+The Admin API's product routes return the variants' images and thumbnails by default.
+
+In the storefront, the Store API's product routes return each variant's `thumbnail`, but not its images. To retrieve the variant images, pass `*variants.images` in the `fields` query parameter of the [List Products](!api!/store/products/list-products) or [Get Product](!api!/store/products/get-a-product) API routes:
+
+```ts
+const { product } = await sdk.store.product.retrieve(
+  "prod_123",
+  {
+    fields: "*variants.images",
+  }
+)
+```
+
+Merchants can also manage variant images from the dashboard, as explained in the [Merchant Guide](!user-guide!/products/variants#manage-product-variant-media).
+
+---
+
 ## Assign Products to Collections and Categories in Bulk
 
 To add or remove multiple products in a collection, use the `sdk.admin.productCollection.updateProducts` method. It sends a request to the [Manage Products of a Collection API route](!api!/admin/collections/manage-products):

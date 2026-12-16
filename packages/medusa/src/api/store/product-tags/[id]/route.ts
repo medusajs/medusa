@@ -9,6 +9,7 @@ import {
 } from "@medusajs/framework/utils"
 
 import { StoreProductTagParamsType } from "../validators"
+import { filterProductsBySalesChannels } from "../../utils/filter-products-by-sales-channels"
 import { publishedProductsContext } from "../../utils/published-products-context"
 
 export const GET = async (
@@ -39,6 +40,7 @@ export const GET = async (
   }
 
   const productTag = data[0]
+  await filterProductsBySalesChannels(req, productTag)
 
   res.json({ product_tag: productTag })
 }

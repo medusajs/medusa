@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "配送小計",
       "discountSubtotal": "割引小計",
       "taxTotal": "税金合計",
+      "originalTotal": "元の合計",
       "totalAfterDiscount": "割引後合計"
     },
     "transfer": {
@@ -2405,6 +2406,10 @@
       "max_quantity": {
         "title": "最大数量",
         "description": "このプロモーションが適用される商品の最大数量。"
+      },
+      "line_item_min_quantity": {
+        "title": "最小数量",
+        "description": "このプロモーションを適用するために、単一の明細項目が必要とする最小数量。"
       },
       "type": {
         "standard": {
@@ -3653,6 +3658,7 @@
     "subtitle": "登録済みの検索インデックスを表示し、ソースデータから再構築します。",
     "fieldsLabel": "インデックス付きフィールド",
     "providerLabel": "プロバイダー",
+    "lastSyncedAtLabel": "最終同期",
     "reindex": "再インデックス",
     "reindexConfirmationTitle": "{{name}}を再インデックスしますか？",
     "reindexConfirmation": "「{{name}}」インデックスをソースデータから再構築します。再構築が完了するまで、このインデックスの検索結果が不完全になる場合があります。",
@@ -3764,6 +3770,8 @@
   },
   "errors": {
     "serverError": "サーバーエラー - 後でもう一度お試しください。",
+    "passwordLoginBlocked": "サインインがブロックされました。このパスワードがデータ漏えいで流出していた場合は、パスワードをリセットするか、別のサインイン方法をお使いください。",
+    "passwordChangeBlocked": "このリクエストはブロックされました。まだ使用したことのない一意のパスワードをお試しください。",
     "invalidCredentials": "Eメールまたはパスワードが間違っています"
   },
   "statuses": {

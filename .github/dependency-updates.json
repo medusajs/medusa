@@ -1,6 +1,6 @@
 {
   "dryRun": false,
-  "includeMajors": false,
+  "includeMajors": true,
   "cooldownDays": 3,
   "maxMajorsPerWeek": 2,
   "maxMajorJump": 20,

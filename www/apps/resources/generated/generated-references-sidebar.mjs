@@ -860,6 +860,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/validateCreditAccountsCurrencyStep",
+                  "title": "validateCreditAccountsCurrencyStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/validateCustomerStoreCreditAccountStep",
                   "title": "validateCustomerStoreCreditAccountStep",
                   "description": "",
@@ -4238,6 +4246,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "type": "link",
                   "path": "/references/medusa-workflows/validateOrderCreditLinesStep",
                   "title": "validateOrderCreditLinesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/validateReturnShippingOptionStep",
+                  "title": "validateReturnShippingOptionStep",
                   "description": "",
                   "children": []
                 }

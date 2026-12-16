@@ -575,7 +575,11 @@ export default class PaymentModuleService
       session.provider_id,
       {
         data: session.data,
-        context: { idempotency_key: session.id, ...context },
+        context: {
+          idempotency_key: session.id,
+          ...context,
+          session_id: session.id,
+        },
       }
     )
 
@@ -979,12 +983,14 @@ export default class PaymentModuleService
         { id: refund.id, status: RefundStatus.SUCCEEDED },
         sharedContext
       )
-
-      await this.maybeUpdatePaymentCollection_(
-        payment.payment_collection_id,
-        sharedContext
-      )
     }
+
+    // Also runs on a replay: the original attempt may have failed after the
+    // refund succeeded but before the collection totals were updated.
+    await this.maybeUpdatePaymentCollection_(
+      payment.payment_collection_id,
+      sharedContext
+    )
 
     return await this.retrievePayment(
       payment.id,
@@ -1143,7 +1149,7 @@ export default class PaymentModuleService
     )
 
     if (
-      MathBN.lt(
+      MathBN.lte(
         MathBN.sub(capturedAmount, totalRefundedAmount),
         -currencyEpsilon
       )

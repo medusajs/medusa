@@ -6,7 +6,7 @@ export const generatedEditDates = {
   "app/learn/fundamentals/modules/commerce-modules/page.mdx": "2025-04-17T08:51:32.723Z",
   "app/learn/fundamentals/workflows/retry-failed-steps/page.mdx": "2026-10-26T09:28:41.655Z",
   "app/learn/fundamentals/workflows/workflow-hooks/page.mdx": "2026-06-12T06:14:13.449Z",
-  "app/learn/debugging-and-testing/logging/page.mdx": "2026-11-17T09:32:21.454Z",
+  "app/learn/debugging-and-testing/logging/page.mdx": "2026-12-04T22:59:06.973Z",
   "app/learn/fundamentals/workflows/workflow-timeout/page.mdx": "2025-04-24T13:15:14.472Z",
   "app/learn/fundamentals/workflows/parallel-steps/page.mdx": "2025-03-24T06:53:36.918Z",
   "app/learn/fundamentals/medusa-container/page.mdx": "2026-08-21T06:05:37.194Z",
@@ -113,7 +113,7 @@ export const generatedEditDates = {
   "app/learn/fundamentals/scheduled-jobs/interval/page.mdx": "2026-06-24T17:13:48.506Z",
   "app/learn/debugging-and-testing/feature-flags/create/page.mdx": "2025-09-02T08:36:12.714Z",
   "app/learn/debugging-and-testing/feature-flags/page.mdx": "2026-08-21T06:05:37.200Z",
-  "app/learn/fundamentals/workflows/locks/page.mdx": "2026-11-27T11:39:48.002Z",
+  "app/learn/fundamentals/workflows/locks/page.mdx": "2026-12-14T15:34:13.318Z",
   "app/learn/codemods/page.mdx": "2025-09-29T15:40:03.620Z",
   "app/learn/codemods/replace-imports/page.mdx": "2026-11-26T08:27:54.419Z",
   "app/learn/fundamentals/admin/translations/page.mdx": "2026-11-18T14:57:33.301Z",
@@ -130,11 +130,12 @@ export const generatedEditDates = {
   "app/learn/fundamentals/query/index-module/page.mdx": "2026-11-17T09:32:45.417Z",
   "app/learn/fundamentals/query/page.mdx": "2026-11-04T10:09:15.668Z",
   "app/learn/fundamentals/query/query-context/page.mdx": "2026-08-21T06:04:22.963Z",
-  "app/learn/fundamentals/api-routes/allowed-fields/page.mdx": "2026-09-11T10:06:19.798Z",
-  "app/learn/fundamentals/api-routes/disallowed-fields/page.mdx": "2026-09-11T08:58:48.383Z",
+  "app/learn/fundamentals/api-routes/allowed-fields/page.mdx": "2026-12-10T18:50:21.496Z",
+  "app/learn/fundamentals/api-routes/disallowed-fields/page.mdx": "2026-12-10T18:50:22.845Z",
   "app/learn/fundamentals/workflows/cancel-workflow/page.mdx": "2026-09-22T06:13:18.949Z",
   "app/learn/resources/contribution-guidelines/code/page.mdx": "2026-11-16T08:09:02.031Z",
   "app/learn/fundamentals/framework/page.mdx": "2026-11-16T14:59:04.132Z",
   "app/learn/customization/publish/page.mdx": "2026-11-17T09:34:39.416Z",
-  "app/start/page.mdx": "2026-11-18T14:54:40.905Z"
+  "app/start/page.mdx": "2026-11-18T14:54:40.905Z",
+  "app/learn/best-practices/hard-deletes/page.mdx": "2026-12-14T12:35:40.961Z"
 }

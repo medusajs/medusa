@@ -1285,6 +1285,7 @@
       "shippingSubtotal": "Shipping Subtotal",
       "discountSubtotal": "Discount Subtotal",
       "taxTotal": "Tax Total",
+      "originalTotal": "Original Total",
       "totalAfterDiscount": "Total After Discount"
     },
     "transfer": {
@@ -2399,6 +2400,10 @@
       "max_quantity": {
         "title": "Maximum Quantity",
         "description": "Maximum quantity of items this promotion applies to."
+      },
+      "line_item_min_quantity": {
+        "title": "Minimum Quantity",
+        "description": "Minimum quantity a single line item must have for this promotion to apply to it."
       },
       "type": {
         "standard": {
@@ -3650,6 +3655,7 @@
     "subtitle": "View registered search indexes and rebuild them from source data.",
     "fieldsLabel": "Indexed fields",
     "providerLabel": "Provider",
+    "lastSyncedAtLabel": "Last synced",
     "reindex": "Reindex",
     "reindexConfirmationTitle": "Reindex {{name}}?",
     "reindexConfirmation": "This rebuilds the \"{{name}}\" index from its source data. Search results for this index may be incomplete until the rebuild finishes.",
@@ -3761,6 +3767,8 @@
   },
   "errors": {
     "serverError": "Server error - Try again later.",
+    "passwordLoginBlocked": "Sign in was blocked. If this password has been exposed in a data breach, reset it or use another sign-in method.",
+    "passwordChangeBlocked": "This request was blocked. Try a unique password that you haven't used before.",
     "invalidCredentials": "Wrong email or password"
   },
   "statuses": {
