@@ -81,6 +81,7 @@
 - [Migrate from Self-Hosting to Cloud](http://localhost:3000/cloud/migrate-self-hosted)
 - [Environment Performance Monitoring](http://localhost:3000/cloud/monitoring)
 - [HTTP Monitoring](http://localhost:3000/cloud/monitoring/http)
+- [Images Monitoring](http://localhost:3000/cloud/monitoring/images)
 - [Server Monitoring](http://localhost:3000/cloud/monitoring/servers)
 - [Worker Monitoring](http://localhost:3000/cloud/monitoring/workers)
 - [Notifications](http://localhost:3000/cloud/notifications)
