@@ -58,7 +58,7 @@
  *   run_id:
  *     type: string
  *     title: run_id
- *     description: The workflow execution's run id.
+ *     description: The workflow execution's run ID.
  * 
 */
 

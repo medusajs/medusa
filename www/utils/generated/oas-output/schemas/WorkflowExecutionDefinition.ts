@@ -64,7 +64,7 @@
  *   action:
  *     type: string
  *     title: action
- *     description: The definition's action.
+ *     description: The ID of the step, as defined in the workflow.
  * 
 */
 

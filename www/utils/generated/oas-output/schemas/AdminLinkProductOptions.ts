@@ -28,7 +28,10 @@
  *       $ref: "#/components/schemas/AdminUpdateProductOptionValues"
  *   ranks:
  *     type: object
- *     description: The product's ranks.
- * 
+ *     description: The rank of each of the product's options, applied after the options are added and removed. The keys are the options' titles, and the values are their respective ranks. Options left out keep their current position as their rank.
+ *     example:
+ *       Size: 0
+ *       Color: 1
+ *
 */
 

@@ -40,43 +40,49 @@ properties:
         step_id:
           type: string
           title: step_id
-          description: The step's step id.
+          description: The ID of the step, as defined in the workflow.
         depends_on:
           type: array
-          description: The step's depends on.
+          description: >-
+            The IDs of the steps this step runs after. Empty for the first
+            steps.
           items:
             type: string
             title: depends_on
-            description: The depends on's details.
+            description: The ID of a step this step runs after.
         attempts:
           type: number
           title: attempts
-          description: The step's attempts.
+          description: The number of times the step was attempted.
         failures:
           type: number
           title: failures
-          description: The step's failures.
+          description: The number of failed attempts of the step.
         lastAttempt:
           type: number
           title: lastAttempt
-          description: The step's lastattempt.
+          description: The date the step's latest attempt was started, in milliseconds.
         timedOutAt:
           type: number
           title: timedOutAt
-          description: The step's timedoutat.
+          description: >-
+            The date the step timed out, in milliseconds. Only set when the step
+            timed out.
   runId:
     type: string
     title: runId
-    description: The execution's runid.
+    description: The ID of the workflow execution's run.
   startedAt:
     type: number
     title: startedAt
-    description: The execution's startedat.
+    description: The date the workflow execution started, in milliseconds.
   timedOutAt:
     type: number
     title: timedOutAt
-    description: The execution's timedoutat.
+    description: >-
+      The date the workflow execution timed out, in milliseconds. Only set when
+      the workflow execution timed out.
   cancelledAt:
     type: number
     title: cancelledAt
-    description: The execution's cancelledat.
+    description: The date cancelling the workflow execution was requested, in milliseconds.
