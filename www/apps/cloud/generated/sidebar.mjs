@@ -449,6 +449,13 @@ export const generatedSidebars = [
                 "title": "Image Transformation",
                 "path": "/storefront/image-transformation",
                 "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Troubleshooting",
+                "path": "/storefront/troubleshooting",
+                "children": []
               }
             ]
           },
