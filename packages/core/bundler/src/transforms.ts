@@ -68,17 +68,26 @@ function containsNativeAddon(dir: string): boolean {
 const ES_MODULE_MARKER =
   'Object.defineProperty(exports, "__esModule", { value: true });'
 
+// The trailing `//# sourceMappingURL=...` comment tsc and swc leave
+const SOURCE_MAP_COMMENT = /^[ \t]*\/\/[#@] sourceMappingURL=.*$/gm
+
 export function createTransforms({
   outDir,
   entryFile,
   toKey,
   isBuildOnlyCommand,
+  stripSourceMapComments,
 }: {
   outDir: string
   entryFile: string
   toKey: (file: string) => string
   /** Commands compiled in as a stub (see createBuildOnlyCommandMatcher) */
   isBuildOnlyCommand: (file: string) => boolean
+  /**
+   * Removes the `sourceMappingURL` comment of each file, so that esbuild's
+   * source map names the compiled files, not the sources they were compiled from
+   */
+  stripSourceMapComments?: boolean
 }) {
   const appPrefix = outDir + path.sep
   const isApp = (file: string) =>
@@ -353,7 +362,8 @@ export function createTransforms({
     let src = (await readFile(file, "utf8")).replace(/^#![^\n]*\n/, "\n")
     src = lazyBarrel(file, src) ?? src
     src = lazyRequires(file, src)
-    return keepImportMeta(file, keepIdentity(file, src))
+    src = keepImportMeta(file, keepIdentity(file, src))
+    return stripSourceMapComments ? src.replace(SOURCE_MAP_COMMENT, "") : src
   }
 
   const vendorRoots = new Set<string>()

@@ -664,7 +664,7 @@ function buildLocalCommands(cli, isLocalProject) {
     })
     .command({
       command: "bundle:analyze [name]",
-      desc: "Show what a bundled build (medusa build --bundle --analyze) contains and what it still loads from disk. With a name, show how that package or file gets into the bundle, or why it is missing.",
+      desc: "Show what a bundled build (medusa build --bundle --analyze) contains and what it still loads from disk. With a name, show how that package or file gets into the bundle, or why it is missing. With --boot, profile the server's boot.",
       builder: (_) =>
         _.positional("name", {
           type: "string",
@@ -680,7 +680,18 @@ function buildLocalCommands(cli, isLocalProject) {
             type: "number",
             default: 20,
             describe:
-              "How many packages and requests the summary lists. 0 lists all of them.",
+              "How many packages and requests the summary lists (with --boot, packages and modules). 0 lists all of them.",
+          })
+          .option("boot", {
+            type: "boolean",
+            default: false,
+            describe:
+              "Start the bundled server for a few seconds and show what is slow at boot, by package and module. It runs the real server against the configured database, then stops it.",
+          })
+          .option("port", {
+            type: "number",
+            describe:
+              "With --boot: the port to start the server on. Defaults to a free one.",
           }),
       handler: handlerP(
         getCommandHandler(`bundle-analyze`, async (args, cmd) => cmd(args))

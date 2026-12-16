@@ -1,9 +1,18 @@
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "fs"
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "fs"
 import { tmpdir } from "os"
 import path from "path"
 import { createBundleAnalysis, writeBundleAnalysis } from "../analysis"
 import { ANALYSIS_FILE_NAME, MAIN_FILE_NAME } from "../constants"
 import { createPathKeys } from "../paths"
+import { findModule } from "../positions"
 import { createTransforms } from "../transforms"
 
 const pkg = (name: string, extra = {}) =>
@@ -13,7 +22,11 @@ const pkg = (name: string, extra = {}) =>
  * A project with the compiled app in `.medusa/server` and its packages in
  * `node_modules`, bundled as the build does.
  */
-async function build(files: Record<string, string>, copy: string[] = []) {
+async function build(
+  files: Record<string, string>,
+  copy: string[] = [],
+  { analyze = false }: { analyze?: boolean } = {}
+) {
   const root = realpathSync(
     mkdtempSync(path.join(tmpdir(), "medusa-analysis-"))
   )
@@ -33,6 +46,7 @@ async function build(files: Record<string, string>, copy: string[] = []) {
     entryFile,
     toKey,
     isBuildOnlyCommand: () => false,
+    stripSourceMapComments: analyze,
   })
   const previous = process.cwd()
   // esbuild reports paths relative to its working directory
@@ -46,8 +60,11 @@ async function build(files: Record<string, string>, copy: string[] = []) {
       platform: "node",
       format: "cjs",
       logLevel: "silent",
-      plugins: [transform.externals()],
+      plugins: [transform.externals(), transform.sources],
+      ...(analyze ? { sourcemap: "external", sourcesContent: false } : {}),
     })
+    const mainFile = path.join(outDir, MAIN_FILE_NAME)
+    const mapFile = mainFile + ".map"
     // What the trace and vendoring put next to the bundle
     for (const file of copy) {
       write(path.join(".medusa/server/node_modules", file), "")
@@ -61,6 +78,7 @@ async function build(files: Record<string, string>, copy: string[] = []) {
       registry: [toKey(path.join(outDir, "index.js"))],
       unusedModules: { "/x/modules/b.js": "@medusajs/medusa/b" },
       embedded: { "nm:dep/package.json": "{}" },
+      sourceMap: analyze ? readFileSync(mapFile, "utf8") : undefined,
       logger: { warn: (message: string) => warnings.push(message) },
     }
     writeBundleAnalysis(options)
@@ -70,6 +88,8 @@ async function build(files: Record<string, string>, copy: string[] = []) {
       warnings,
       analysis: createBundleAnalysis(options),
       options,
+      main: readFileSync(mainFile),
+      hasMap: existsSync(mapFile),
     }
   } finally {
     process.chdir(previous)
@@ -257,5 +277,75 @@ describe("the bundle's analysis", () => {
     })
     expect(warnings).toHaveLength(1)
     expect(warnings[0]).toContain(ANALYSIS_FILE_NAME)
+  })
+
+  describe("positions", () => {
+    // What tsc leaves: the compiled file and a map to the TypeScript source
+    const compiled = (name: string, body: string) => ({
+      [`.medusa/server/${name}.js`]: `${body}\n//# sourceMappingURL=${name}.js.map\n`,
+      [`.medusa/server/${name}.js.map`]: JSON.stringify({
+        version: 3,
+        sources: [`../../src/${name}.ts`],
+        names: [],
+        mappings: "AAAA",
+      }),
+    })
+    const modules = {
+      ...compiled(
+        "index",
+        `const a = require("./a")\nconst b = require("./b")\nconst data = require("./data.json")\nmodule.exports = [a, b, data]`
+      ),
+      ...compiled("a", `module.exports = function first() { return 1 }`),
+      ...compiled("b", `module.exports = function second() { return 2 }`),
+      ".medusa/server/data.json": `{"x": 1}`,
+    }
+
+    it("is not written without the analyze option", async () => {
+      const { analysis, hasMap } = await build(modules)
+
+      expect(analysis.positions).toBeUndefined()
+      expect(hasMap).toBe(false)
+    })
+
+    it("names the compiled files, not what they were compiled from", async () => {
+      const { analysis, main } = await build(modules, [], { analyze: true })
+      const keys = analysis.modules.map((module) => module.key)
+      expect(keys).toEqual([
+        "app:a.js",
+        "app:b.js",
+        "app:data.json",
+        "app:index.js",
+      ])
+
+      const runs = analysis.positions!
+      // esbuild's helpers come first and belong to no module
+      expect(runs[0]).toEqual([0, 0, -1])
+      const modulesInRuns = new Set(runs.map(([, , module]) => module))
+      expect(modulesInRuns).toEqual(new Set([-1, 0, 1, 2, 3]))
+
+      // Each function resolves to the module it was written in
+      const lines = main.toString("utf8").split("\n")
+      const at = (text: string) => {
+        const line = lines.findIndex((l) => l.includes(text))
+        return findModule(runs, line, lines[line].indexOf(text))
+      }
+      expect(at("function first")).toBe(0)
+      expect(at("function second")).toBe(1)
+      // A JSON file is not read by the sources plugin and is mapped to itself
+      expect(at("x: 1")).toBe(2)
+      // And the helper that evaluates each module to none
+      expect(at("function __require")).toBe(-1)
+    })
+
+    it("leaves the main file as it is without the map", async () => {
+      const plain = await build(modules)
+      const analyzed = await build(modules, [], { analyze: true })
+
+      // The folder's name is in the comments esbuild writes
+      const text = (file: Buffer) =>
+        file.toString("utf8").replace(/medusa-analysis-\w+/g, "dir")
+      expect(text(analyzed.main)).toBe(text(plain.main))
+      expect(analyzed.main.toString("utf8")).not.toContain("sourceMappingURL")
+    })
   })
 })

@@ -11,6 +11,7 @@ import {
   BUNDLE_FILE_NAME,
   MAIN_FILE_NAME,
   PACKAGES_FILE_NAME,
+  SOURCE_MAP_FILE_NAME,
 } from "./constants"
 
 // Packages only `medusa build` and `medusa develop` use (bundlers, compilers,
@@ -230,6 +231,7 @@ const BUNDLE_FILES = [
   MAIN_FILE_NAME,
   PACKAGES_FILE_NAME,
   ANALYSIS_FILE_NAME,
+  SOURCE_MAP_FILE_NAME,
 ]
 
 /**

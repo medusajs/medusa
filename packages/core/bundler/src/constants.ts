@@ -48,3 +48,9 @@ export const ENTRY_FILE_NAME = "__medusa-entry.js"
  * keeps it out of the registry, like the other files here.
  */
 export const ANALYSIS_FILE_NAME = "medusa-bundle.analysis.json"
+
+/**
+ * esbuild's source map of the main file, written only for the analysis and
+ * deleted once it is reduced to the analysis's `positions`.
+ */
+export const SOURCE_MAP_FILE_NAME = "medusa-bundle.main.js.map"

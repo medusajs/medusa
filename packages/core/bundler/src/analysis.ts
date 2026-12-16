@@ -15,6 +15,7 @@ import {
   MAIN_FILE_NAME,
 } from "./constants"
 import { findPackageRoot, packageNameOf } from "./packages"
+import { createPositions, type PositionRun } from "./positions"
 import { BUILD_TOOLING } from "./selection"
 import { listCopiedPackages } from "./trace"
 
@@ -63,6 +64,15 @@ export type BundleAnalysis = {
   leftOut: string[]
   /** Files embedded as text for the virtual fs */
   embedded: { files: number; bytes: number }
+  /**
+   * Which module each part of the main file belongs to, for the boot profile
+   * (`medusa bundle:analyze --boot`). Runs in file order: from the generated
+   * position (0-based line and column) up to the next run, the code belongs to
+   * `modules[module]`, or to none when `module` is -1 (esbuild's helpers at the
+   * start of the file, the entry). See `findModule` in `positions.ts` for how
+   * a function's position is looked up. Written only with the source map.
+   */
+  positions?: PositionRun[]
 }
 
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
@@ -181,6 +191,7 @@ export function createBundleAnalysis({
   registry,
   unusedModules,
   embedded,
+  sourceMap,
 }: {
   outDir: string
   nodeModulesRoot: string
@@ -193,6 +204,8 @@ export function createBundleAnalysis({
   unusedModules: Record<string, string>
   /** What was embedded for the virtual fs, by key */
   embedded: Record<string, string>
+  /** esbuild's source map of the main file (sources, no contents), as JSON */
+  sourceMap?: string
 }): BundleAnalysis {
   const mainFile = path.join(outDir, MAIN_FILE_NAME)
   const entryFile = path.join(outDir, ENTRY_FILE_NAME)
@@ -335,6 +348,16 @@ export function createBundleAnalysis({
     embeddedBytes += Buffer.byteLength(content)
   }
 
+  let positions: PositionRun[] | undefined
+  if (sourceMap) {
+    const map = JSON.parse(sourceMap)
+    // Sources are relative to the map's folder, the output's
+    positions = createPositions(map, (source) => {
+      const index = indexOfKey.get(toKey(path.resolve(outDir, source)))
+      return index ?? -1
+    })
+  }
+
   return {
     version: 1,
     bytes: statSync(mainFile).size,
@@ -343,6 +366,7 @@ export function createBundleAnalysis({
     copied: measureCopiedPackages(path.join(outDir, "node_modules")),
     leftOut: Object.values(unusedModules).sort(compare),
     embedded: { files: Object.keys(embedded).length, bytes: embeddedBytes },
+    ...(positions ? { positions } : {}),
   }
 }
 

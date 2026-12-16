@@ -439,7 +439,7 @@ function formatSize(bytes: number): string {
 
 // A key as a person reads it: a package's file by the package's name, not by
 // where a package manager put it (pnpm's `.pnpm/<id>/node_modules/`)
-function displayKey(key: string): string {
+export function displayKey(key: string): string {
   const at = key.lastIndexOf("node_modules/")
   if (at !== -1) {
     return key.slice(at + "node_modules/".length)

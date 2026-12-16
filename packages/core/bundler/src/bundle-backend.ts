@@ -10,6 +10,7 @@ import {
   ENTRY_FILE_NAME,
   PACKAGES_FILE_NAME,
   MAIN_FILE_NAME,
+  SOURCE_MAP_FILE_NAME,
 } from "./constants"
 import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
 import { copyIncludedFiles } from "./include"
@@ -299,6 +300,9 @@ export async function bundleBackend({
     entryFile,
     toKey,
     isBuildOnlyCommand,
+    // With a source map the compiled files, not what they were compiled
+    // from, must be its sources
+    stripSourceMapComments: analyze,
   })
 
   await writeFile(
@@ -342,6 +346,10 @@ export async function bundleBackend({
     // loader hook (bundled lookups, external keys)
     supported: { "dynamic-import": false },
     logLevel: "error",
+    // For the analysis only: an external map adds no comment to the main file,
+    // which the code cache is made from. The map is reduced to the analysis's
+    // positions and deleted, it is too big to ship.
+    ...(analyze ? { sourcemap: "external", sourcesContent: false } : {}),
   }
   const bundledFiles = new Set<string>()
   let metafile: any
@@ -431,7 +439,14 @@ export async function bundleBackend({
   }
 
   if (analyze) {
+    const sourceMapFile = path.join(outDir, SOURCE_MAP_FILE_NAME)
+    let sourceMap: string | undefined
+    try {
+      sourceMap = readFileSync(sourceMapFile, "utf8")
+    } catch {}
+    rmSync(sourceMapFile, { force: true })
     writeBundleAnalysis({
+      sourceMap,
       outDir,
       nodeModulesRoot,
       metafile,
