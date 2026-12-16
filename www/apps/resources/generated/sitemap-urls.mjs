@@ -359,6 +359,7 @@ export const sitemapUrls = [
   "/infrastructure-modules/workflow-engine/in-memory",
   "/infrastructure-modules/workflow-engine",
   "/infrastructure-modules/workflow-engine/redis",
+  "/infrastructure-modules/workflow-engine/workflows",
   "/instantsearch/examples/filtering-sorting-pagination",
   "/instantsearch",
   "/integrations/guides/algolia",

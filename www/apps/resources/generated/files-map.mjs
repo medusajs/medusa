@@ -1440,6 +1440,10 @@ export const filesMap = [
     "pathname": "/infrastructure-modules/workflow-engine/redis"
   },
   {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/workflow-engine/workflows/page.mdx",
+    "pathname": "/infrastructure-modules/workflow-engine/workflows"
+  },
+  {
     "filePath": "/www/apps/resources/app/instantsearch/examples/filtering-sorting-pagination/page.mdx",
     "pathname": "/instantsearch/examples/filtering-sorting-pagination"
   },

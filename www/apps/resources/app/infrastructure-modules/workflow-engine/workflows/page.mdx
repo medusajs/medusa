@@ -1,0 +1,363 @@
+import { Table, Prerequisites } from "docs-ui"
+
+export const metadata = {
+  title: `Workflows Module (Workflow Engine v2)`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn about the Workflows Module, which runs workflows on Medusa's new workflow engine, and how to configure it.
+
+<Note title="Experimental">
+
+The Workflows Module is available since [Medusa v2.24.2](https://github.com/medusajs/medusa/releases/tag/v2.24.2), behind the `workflow_engine_v2` feature flag. It's experimental and may change in future releases.
+
+</Note>
+
+<Note title="Agent Hand-off">
+
+Your AI agent can perform the steps in this guide. Run the following prompt in your agent from your Medusa application's directory:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/resources/infrastructure-modules/workflow-engine/workflows.md and enable the Workflows Module in my Medusa application
+```
+
+</Note>
+
+## What is the Workflows Module?
+
+The Workflows Module is a Workflow Engine Module that stores workflow runs, steps, timers, and schedules in your application's PostgreSQL database. It supports crash recovery, so another instance resumes the runs of an instance that stops unexpectedly. It can also use Redis to notify instances of new work faster.
+
+When you enable the `workflow_engine_v2` feature flag, the Workflows Module replaces the [In-Memory](../in-memory/page.mdx) and [Redis](../redis/page.mdx) Workflow Engine Modules. If your `medusa-config.ts` registers one of them, Medusa replaces it with the Workflows Module, keeps its Redis URL as the module's notifier, and logs a warning. The Workflows Module ignores the old module's other options.
+
+---
+
+## Enable the Workflows Module
+
+To enable the Workflows Module, turn on the `workflow_engine_v2` feature flag:
+
+1. In Cloud, add the `MEDUSA_FF_WORKFLOW_ENGINE_V2` environment variable with the value `true` in your environment's [Environment variables settings](!cloud!/environments/environment-variables#add-environment-variables-on-cloud). Enable the **Build** toggle, since `medusa-config.ts` reads it during the build.
+2. For local development, add the variable to your `.env` file:
+
+```bash title=".env"
+MEDUSA_FF_WORKFLOW_ENGINE_V2=true
+```
+
+You can instead enable the flag in the `featureFlags` property of `medusa-config.ts`:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  featureFlags: {
+    workflow_engine_v2: true,
+  },
+})
+```
+
+The environment variable takes precedence over the `featureFlags` property.
+
+On Cloud, Medusa registers the Workflows Module for you and uses your environment's managed [Redis](!cloud!/redis) instance as its notifier. So, you don't need to register the module.
+
+---
+
+## Register the Workflows Module
+
+<Prerequisites items={[
+  {
+    text: "Medusa application set up locally",
+    link: "!cloud!/setup-locally",
+  },
+  {
+    text: "The workflow_engine_v2 feature flag enabled",
+    link: "#enable-the-workflows-module",
+  }
+]} />
+
+To pass options to the Workflows Module, add it to the `modules` property of the exported object in `medusa-config.ts`:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@medusajs/medusa/workflows",
+      options: {
+        notifier: {
+          type: "redis",
+          url: process.env.REDIS_URL,
+        },
+      },
+    },
+  ],
+})
+```
+
+### Workflows Module Options
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Option
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Default
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `store`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Where the module stores runs. Its value is `postgres` or `memory`. Use `memory` only for a single instance, such as in development. With `memory`, runs are lost when the process stops, they aren't recovered after a crash, and the module ignores the `notifier` and `recovery` options.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `postgres` when the application has a database connection, `memory` otherwise.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `notifier`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      An object that configures faster wake-ups between instances. It has the following properties:
+
+      - `type`: The notifier type. Its only accepted value is `redis`.
+      - `url`: The Redis connection URL.
+
+      Without a notifier, instances find new work by polling the database.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      \-
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `pollIntervalMs`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      How often, in milliseconds, idle workers check the database for due work.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `1000`, or `30000` with a notifier.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `fallbackPollIntervalMs`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      How often, in milliseconds, idle workers check the database for due work while the notifier is set but Redis is unreachable. It replaces `pollIntervalMs` until the connection is restored, and workers check for due work once whenever the connection changes.
+
+      Set it when you use a long `pollIntervalMs` that relies on the notifier for wake-ups between instances.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The poll interval doesn't change when Redis is unreachable.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `handlePollIntervalMs`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      How often, in milliseconds, a caller waiting for a run that executes on another instance checks the database, in case the notifier's message is lost.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The poll interval.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `quietWhenIdle`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      A boolean that lets the database go idle when there's no workflow work, for databases that suspend when unused, such as Neon's scale to zero. Refer to the [Let the Database Go Idle](#let-the-database-go-idle) section for details.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `false`
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `recovery`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Configures heartbeats and resuming the runs of instances that stopped unexpectedly. Pass `false` to disable recovery, or an object with the following optional properties:
+
+      - `heartbeatIntervalMs`: How often, in milliseconds, an instance sends a heartbeat.
+      - `leaseTtlMs`: How long, in milliseconds, an instance may go without a heartbeat before another instance takes over its runs. Defaults to `30000`.
+      - `reaperIntervalMs`: How often, in milliseconds, the module checks for runs to recover.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Enabled with the `postgres` store.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `maxConcurrentRuns`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The maximum number of runs that one instance executes at once from timers and schedules.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      \-
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `shutdownGraceMs`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      How long, in milliseconds, shutdown waits for running steps before it hands their runs over to other instances.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `10000`
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `instanceId`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      A string that identifies the process in leases and heartbeats.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      A new ID for each process.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `preparedStatements`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      A boolean that sends the engine's statements as named prepared statements, so PostgreSQL plans each statement once per connection. If you connect through a connection pooler in transaction mode, the pooler must support protocol-level prepared statements, such as PgBouncer 1.21+ with `max_prepared_statements` set.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `false` locally. Medusa enables it on Cloud.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+---
+
+## Let the Database Go Idle
+
+Some databases, such as Neon with scale to zero, suspend when they receive no queries. By default, the Workflows Module queries the database regularly, which keeps it awake.
+
+When you enable the `quietWhenIdle` option, the Workflows Module avoids querying the database when there's no workflow work:
+
+- Workers ask the database when the next timer or schedule is due, and sleep until then.
+- Cleanup tasks, such as deleting expired runs, run only while the database is in use, and at least every 12 hours.
+- The module republishes grouped events only for 10 minutes after the application starts or after an instance fails to publish them. Otherwise, it republishes them every 12 hours.
+
+Heartbeats and polling also query the database, so pair `quietWhenIdle` with `recovery: false` and a long `pollIntervalMs`. For example:
+
+export const quietHighlights = [
+  ["11", "quietWhenIdle", "Let the database go idle when there's no work."],
+  ["12", "recovery", "Disable heartbeats, which query the database every few seconds."],
+  ["13", "pollIntervalMs", "Poll rarely, and rely on the notifier for wake-ups."],
+  ["14", "fallbackPollIntervalMs", "Poll more often while Redis is unreachable."],
+  ["15", "handlePollIntervalMs", "Keep waiting callers responsive if a notifier message is lost."],
+]
+
+```ts title="medusa-config.ts" highlights={quietHighlights}
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@medusajs/medusa/workflows",
+      options: {
+        notifier: {
+          type: "redis",
+          url: process.env.REDIS_URL,
+        },
+        quietWhenIdle: true,
+        recovery: false,
+        pollIntervalMs: 60 * 60_000,
+        fallbackPollIntervalMs: 5_000,
+        handlePollIntervalMs: 5_000,
+      },
+    },
+  ],
+})
+```
+
+With a long `pollIntervalMs`, keep `handlePollIntervalMs` short. Otherwise, if a notifier message is lost, a caller waiting for a run on another instance only finds out the run finished at the next long poll.
+
+<Note type="warning">
+
+With `recovery: false`, other instances don't resume the runs of an instance that stops unexpectedly.
+
+</Note>

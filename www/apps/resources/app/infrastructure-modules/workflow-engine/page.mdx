@@ -18,6 +18,8 @@ On Cloud, Medusa provisions a managed [Redis](!cloud!/redis) instance for each e
 
 Locally, Medusa uses the [In-Memory Workflow Engine Module](./in-memory/page.mdx) by default. It's recommended to use the [Redis Workflow Engine Module](./redis/page.mdx) in production instead.
 
+Since Medusa v2.24.2, you can enable the experimental `workflow_engine_v2` feature flag to use the [Workflows Module](./workflows/page.mdx) instead. It runs workflows on Medusa's new PostgreSQL-backed workflow engine.
+
 ---
 
 ## How to Use the Workflow Engine Module?
@@ -88,6 +90,14 @@ Medusa provides the following Workflow Engine Modules.
       badge: {
         variant: "green",
         children: "For Production"
+      }
+    },
+    {
+      title: "Workflows (v2)",
+      href: "/infrastructure-modules/workflow-engine/workflows",
+      badge: {
+        variant: "orange",
+        children: "Experimental"
       }
     }
   ]}
