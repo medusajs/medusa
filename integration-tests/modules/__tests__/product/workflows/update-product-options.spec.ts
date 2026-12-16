@@ -1082,13 +1082,21 @@ medusaIntegrationTestRunner({
           })
 
           it("restores the order of the product's options on rollback", async () => {
-            const workflow = updateProductsWorkflow(appContainer)
-
-            workflow.appendAction("throw", updateProductsWorkflowId, {
-              invoke: async function failStep() {
-                throw new Error(`Fail`)
-              },
+            const failStep = createStep("throw", async () => {
+              throw new Error(`Fail`)
             })
+            const failingWorkflow = createWorkflow(
+              "test-update-products-option-order-then-fail",
+              (input: any) => {
+                const result = updateProductsWorkflow.runAsStep({ input })
+                failStep(result)
+                return new WorkflowResponse(result)
+              }
+            )
+            await appContainer
+              .resolve(Modules.WORKFLOW_ENGINE)
+              .registerWorkflows([failingWorkflow])
+            const workflow = failingWorkflow(appContainer)
 
             const product = await service.createProducts({
               title: "Test Product",
