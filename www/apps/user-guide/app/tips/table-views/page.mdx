@@ -55,17 +55,23 @@ To customize a table, use the following controls at the top of the table:
 - <InlineIcon Icon={DescendingSorting} alt="Sorting" />: Change the column and direction the table is sorted by.
 - **Search**: Type in the search field to find specific records.
 
-You can also resize a column by dragging the edge of its header.
-
 After you customize a table, click the **Save** button to save your changes. The **Save** button shows a menu with the following options, depending on the active view:
 
 - **Save as new view**: Create a new personal view. You're prompted to enter a name for the view. After you save it, the new view becomes active and appears as a badge.
 - **Update view**: Update the active personal view with your changes. This option only appears if you're making changes to an existing personal view.
 - **Update default for everyone**: Save your changes to the default view. This becomes the new default for everyone in your team.
 
+<Note>
+
+If your store uses the role-based access control (RBAC) feature, you need the `view_configuration:create` or `view_configuration:update` policy to change the default view. You don't need these policies to manage your personal views.
+
+</Note>
+
 ---
 
 ## Reset Default View
+
+<PermissionsBadge permissions={["view_configuration:delete"]} />
 
 If you updated the default view and you want to revert it to the original columns and settings, you can reset it by doing the following:
 

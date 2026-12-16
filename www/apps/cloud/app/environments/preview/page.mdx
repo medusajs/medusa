@@ -36,6 +36,8 @@ So, if you're testing scheduled jobs or events, they may not work as expected in
 
 ## View Preview Environments
 
+<RolesBadge roles={["developer"]} />
+
 To view the preview environments for a project, go to the [project's dashboard](../../projects/page.mdx#open-project-dashboard). You'll see a "Previews" card with all the preview environments for the project.
 
 ---
@@ -44,7 +46,7 @@ To view the preview environments for a project, go to the [project's dashboard](
 
 To create a new preview environment, create a PR towards a branch that has an environment in Cloud, such as Production.
 
-Medusa will automatically create a preview environment for the PR and deploy the changes to that environment. Everytime you push a new commit to the PR, Medusa will redeploy the preview environment with the latest changes.
+Medusa will automatically create a preview environment for the PR and deploy the changes to that environment. Every time you push a new commit to the PR, Medusa will redeploy the preview environment with the latest changes.
 
 You can also view the preview deployment and its status in the comment made on your PR in GitHub.
 
@@ -69,7 +71,27 @@ This will increase the concurrent previews limit across projects in your organiz
 
 ---
 
+## Pending Preview Environments
+
+<RolesBadge roles={["developer"]} />
+
+A preview environment is pending when Medusa hasn't provisioned it yet. You can provision a pending preview environment by clicking the **Provision** button, either in its row in the project dashboard's "Previews" table or on the environment's dashboard:
+
+- If your organization has reached its concurrent previews limit, the button takes you to a page where you can [increase the limit](#increase-preview-environment-limits).
+- Otherwise, Medusa provisions the preview environment immediately.
+
+To open a pending preview environment's dashboard, click its row in the "Previews" table. Until you provision the environment, its dashboard:
+
+- Shows a placeholder card with a clock icon, the environment's status, and the **Provision** button instead of the environment's details.
+- Doesn't show the environment's domain links below its name.
+- Disables the **Trigger Build** button.
+- Doesn't show the Deployments section.
+
+---
+
 ## Open Preview Environment Dashboard
+
+<RolesBadge roles={["developer"]} />
 
 Similar to long-lived environments, you can open a preview environment's dashboard to view its details, logs, and edit its settings.
 
@@ -88,6 +110,8 @@ To log into the Medusa Admin of the preview environment, click the "Log in with 
 
 You can also [send requests to the preview deployment's API](../../deployments/page.mdx#access-live-deployment).
 
+Preview environment URLs are publicly accessible, and Cloud doesn't have a built-in option to password-protect them. To keep a preview storefront private, refer to the [Restrict Access to a Deployment](../../deployments/access/page.mdx#restrict-access-to-a-deployment) guide.
+
 ### Preview URL Format
 
 Medusa generates the preview environment URL for the Medusa application by:
@@ -102,9 +126,17 @@ For example, if your PR's branch name is `feat/product-review` and the project's
 
 For the storefront, the same format is used, but with a `medusajs.site` subdomain. For example, the storefront URL could be `https://featproduct-review-m1234.medusajs.site`.
 
+<Note>
+
+Cloud doesn't add a `noindex` directive to preview environment URLs, so search engines can index them if they discover them. Learn how to prevent indexing in the [Access Deployment](../../deployments/access/page.mdx#manage-search-engine-indexing) guide.
+
+</Note>
+
 ---
 
 ## Manage Domains
+
+<RolesBadge roles={["developer"]} />
 
 Your preview environment has two types of domains:
 
@@ -116,6 +148,8 @@ To update these domains, see the [Subdomains](../subdomains/page.mdx) and [Custo
 ---
 
 ## Manage Shared Previews Settings
+
+<RolesBadge roles={["developer"]} />
 
 While you can manage each preview environment's settings individually, you can also manage shared settings between all preview environments in the project. By using the shared settings, you don't need to replicate the same settings for each preview environment.
 
@@ -159,6 +193,8 @@ You can change the environment from which the preview environment's database is 
 ---
 
 ## Delete Preview Environment
+
+<RolesBadge roles={["developer"]} />
 
 Preview environments are automatically deleted when their PR is merged or closed. However, you can also delete them manually if needed.
 

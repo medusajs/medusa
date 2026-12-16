@@ -1,5 +1,96 @@
 # @medusajs/oas-github-ci
 
+## 2.24.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/medusa-oas-cli@2.24.1
+
+## 2.24.0
+
+### Patch Changes
+
+- Updated dependencies [[`30c1991`](https://github.com/medusajs/medusa/commit/30c19916b9b0f9b03b8f8a31ef0a2b80371b6158), [`efc5b20`](https://github.com/medusajs/medusa/commit/efc5b203c3d742c2f25aeb8f7a24ef66e79bbf98)]:
+  - @medusajs/medusa-oas-cli@2.24.0
+
+## 2.23.2
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/medusa-oas-cli@2.23.2
+
+## 2.23.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/medusa-oas-cli@2.23.1
+
+## 2.23.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/medusa-oas-cli@2.23.0
+
+## 2.22.7
+
+### Patch Changes
+
+- Updated dependencies [[`d7bc649`](https://github.com/medusajs/medusa/commit/d7bc64993fa9cdd53864dc051434398c8bdc83d4)]:
+  - @medusajs/medusa-oas-cli@2.22.7
+
+## 2.22.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/medusa-oas-cli@2.22.6
+
+## 2.22.5
+
+### Patch Changes
+
+- Updated dependencies [[`b7be6bb`](https://github.com/medusajs/medusa/commit/b7be6bb607c67fcf3b2b8373f2a1932c8d7742f5), [`79d44fa`](https://github.com/medusajs/medusa/commit/79d44fac344410c1b0f3a290799989df133073b0)]:
+  - @medusajs/medusa-oas-cli@2.22.5
+
+## 2.22.4
+
+### Patch Changes
+
+- Updated dependencies [[`199c263`](https://github.com/medusajs/medusa/commit/199c2635d3662e9a73c1949ef3d7974a6428d7f9)]:
+  - @medusajs/medusa-oas-cli@2.22.4
+
+## 2.22.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/medusa-oas-cli@2.22.3
+
+## 2.22.2
+
+### Patch Changes
+
+- Updated dependencies [[`52caddd`](https://github.com/medusajs/medusa/commit/52cadddcf34fdbbc70be34aecd036d6885e8fa5d)]:
+  - @medusajs/medusa-oas-cli@2.22.2
+
+## 2.22.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/medusa-oas-cli@2.22.1
+
+## 2.22.0
+
+### Patch Changes
+
+- Updated dependencies [[`1db74006ede40300afe64970024688a1a9c2a936`](https://github.com/medusajs/medusa/commit/1db74006ede40300afe64970024688a1a9c2a936)]:
+  - @medusajs/medusa-oas-cli@2.22.0
+
 ## 2.21.2
 
 ### Patch Changes

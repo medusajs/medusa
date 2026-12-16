@@ -1,12 +1,16 @@
 import {
+  DistributedTransaction,
   IDistributedSchedulerStorage,
   SchedulerOptions,
+  TransactionCheckpoint,
+  TransactionState,
   WorkflowManager,
   WorkflowScheduler,
 } from "@medusajs/orchestration"
 import { IEventBusModuleService } from "@medusajs/types"
 import {
   composeMessage,
+  ContainerRegistrationKeys,
   createMedusaContainer,
   Modules,
   promiseAll,
@@ -812,7 +816,7 @@ describe("Workflow composer", function () {
     it("should compose a new workflow with conditional steps", async () => {
       const stepResults: string[] = []
 
-      let hookCalled = jest.fn()
+      const hookCalled = jest.fn()
       let timesExecuted = 0
       const mockStep1Fn = jest.fn().mockImplementation(async () => {
         timesExecuted += 1
@@ -1178,6 +1182,64 @@ describe("Workflow composer", function () {
       expect(mockStep3Fn).toHaveBeenCalledTimes(1)
       expect(mockStep3Fn.mock.calls[0]).toHaveLength(2)
       expect(mockStep3Fn.mock.calls[0][0]).toEqual({ variant: "variant_2" })
+    })
+
+    it("should resolve a transform result that has a key property when passed to a step", async () => {
+      const mockStep1Fn = jest.fn().mockImplementation((input) => input)
+      const mockStep2Fn = jest.fn().mockImplementation((input) => input)
+
+      const step1 = createStep("step1", mockStep1Fn)
+      const step2 = createStep("step2", mockStep2Fn)
+
+      const workflow = createWorkflow(
+        "workflow1",
+        function (input: { value: string }) {
+          const obj = transform({ input }, ({ input }) => ({
+            key: input.value,
+            other: "x",
+          }))
+          step1({ a: obj.key, b: obj.other })
+          step2({ nested: obj, list: [obj] })
+        }
+      )
+
+      await workflow().run({
+        input: { value: "hello" },
+      })
+
+      expect(mockStep1Fn.mock.calls[0][0]).toEqual({ a: "hello", b: "x" })
+      expect(mockStep2Fn.mock.calls[0][0]).toEqual({
+        nested: { key: "hello", other: "x" },
+        list: [{ key: "hello", other: "x" }],
+      })
+    })
+
+    it("should resolve step results nested in a transform result when passed to a step", async () => {
+      const mockStep1Fn = jest.fn().mockImplementation(() => ({ id: "s1" }))
+      const mockStep2Fn = jest.fn().mockImplementation((input) => input)
+
+      const step1 = createStep("step1", mockStep1Fn)
+      const step2 = createStep("step2", mockStep2Fn)
+
+      const workflow = createWorkflow(
+        "workflow1",
+        function (input: { value: string }) {
+          const step1Result = step1(input)
+          const obj = transform({ input }, ({ input }) => ({
+            key: input.value,
+            step1: step1Result,
+          }))
+          step2({ data: obj })
+        }
+      )
+
+      await workflow().run({
+        input: { value: "hello" },
+      })
+
+      expect(mockStep2Fn.mock.calls[0][0]).toEqual({
+        data: { key: "hello", step1: { id: "s1" } },
+      })
     })
 
     it("should throw error when multiple handlers are defined for a single hook", async () => {
@@ -2613,7 +2675,7 @@ describe("Workflow composer", function () {
 
         return new WorkflowResponse([{ step1_nested_obj: obj.nested }, s2])
       })
-    ).toThrowError(
+    ).toThrow(
       `Workflow with id "workflow1" and step definition already exists.`
     )
 
@@ -2683,6 +2745,80 @@ describe("Workflow composer", function () {
     expect(eventBusMock.releaseGroupedEvents.mock.calls[0][0]).toEqual(
       "event-group-id"
     )
+  })
+
+  it("should not compensate a completed workflow when releasing grouped events fails", async () => {
+    const container = createMedusaContainer()
+    container.register({
+      [ContainerRegistrationKeys.LOGGER]: asValue({
+        error: jest.fn(),
+        warn: jest.fn(),
+      }),
+      [Modules.EVENT_BUS]: asValue({
+        releaseGroupedEvents: jest
+          .fn()
+          .mockImplementation(() =>
+            Promise.reject(new Error("execution timed out"))
+          ),
+        clearGroupedEvents: jest
+          .fn()
+          .mockImplementation(() => Promise.resolve()),
+        emit: jest.fn(),
+      }),
+    })
+
+    const mockStep1Fn = jest.fn().mockImplementation(() => {
+      return new StepResponse("step1 result", "step1 compensate")
+    })
+    const mockStep1CompensateFn = jest.fn()
+
+    const step1 = createStep("step1", mockStep1Fn, mockStep1CompensateFn)
+
+    const workflow = createWorkflow(
+      { name: "workflow1", store: true },
+      function (input) {
+        return new WorkflowResponse(step1(input))
+      }
+    )
+
+    const onFinish = jest.fn()
+
+    const originalStorage = DistributedTransaction["keyValueStore"]
+    const retained = new Map<string, TransactionCheckpoint>()
+
+    DistributedTransaction.setStorage(
+      Object.assign(Object.create(originalStorage), {
+        get: async (key: string) => retained.get(key),
+        save: async (key: string, data: TransactionCheckpoint) => {
+          retained.set(key, data)
+          return data
+        },
+      })
+    )
+
+    const { transaction } = await workflow(container)
+      .run({
+        context: {
+          eventGroupId: "event-group-id",
+        },
+        events: { onFinish },
+      })
+      .then(async (res) => {
+        await setTimeout(50)
+        return res
+      })
+      .finally(() => {
+        DistributedTransaction.setStorage(originalStorage)
+      })
+
+    const eventBusMock = container.resolve<IEventBusModuleService>(
+      Modules.EVENT_BUS
+    )
+
+    expect(eventBusMock.releaseGroupedEvents).toHaveBeenCalledTimes(1)
+    expect(transaction.getState()).toEqual(TransactionState.DONE)
+    expect(mockStep1CompensateFn).toHaveBeenCalledTimes(0)
+    expect(onFinish).toHaveBeenCalledTimes(1)
   })
 
   it("should clear grouped events on fail state", async () => {
@@ -2952,6 +3088,102 @@ describe("Workflow composer", function () {
       ret2: undefined,
       ret3: undefined,
       ret4: true,
+    })
+  })
+
+  describe("Defining a workflow while another one is being composed", function () {
+    it("should keep composing the outer workflow after the inner one is defined", async () => {
+      const calls: string[] = []
+      const step1 = createStep("step1", () => {
+        calls.push("step1")
+        return new StepResponse("one")
+      })
+      const step2 = createStep("step2", () => {
+        calls.push("step2")
+        return new StepResponse("two")
+      })
+      const innerStep = createStep("inner-step", () => {
+        calls.push("inner-step")
+        return new StepResponse("inner")
+      })
+
+      let inner: any
+      const outer = createWorkflow("outer", function () {
+        const one = step1()
+        inner = createWorkflow("inner", function () {
+          return new WorkflowResponse(innerStep())
+        })
+        const two = step2()
+        return new WorkflowResponse({ one, two })
+      })
+
+      const { result: outerResult } = await outer().run()
+      expect(outerResult).toEqual({ one: "one", two: "two" })
+      expect(calls).toEqual(["step1", "step2"])
+
+      calls.length = 0
+      const { result: innerResult } = await inner().run()
+      expect(innerResult).toEqual("inner")
+      expect(calls).toEqual(["inner-step"])
+    })
+
+    it("should keep the conditions of the two workflows apart", async () => {
+      const calls: string[] = []
+      const step1 = createStep("step1", () => {
+        calls.push("step1")
+        return new StepResponse("one")
+      })
+      const step2 = createStep("step2", () => {
+        calls.push("step2")
+        return new StepResponse("two")
+      })
+      const innerStep1 = createStep("inner-step1", () => {
+        calls.push("inner-step1")
+        return new StepResponse("inner one")
+      })
+      const innerStep2 = createStep("inner-step2", () => {
+        calls.push("inner-step2")
+        return new StepResponse("inner two")
+      })
+
+      let inner: any
+      const outer = createWorkflow(
+        "outer",
+        function (input: { runStep2: boolean }) {
+          step1()
+          when(input, ({ runStep2 }) => runStep2).then(() => {
+            inner = createWorkflow(
+              "inner",
+              function (innerInput: { runInnerStep2: boolean }) {
+                innerStep1()
+                when(innerInput, ({ runInnerStep2 }) => runInnerStep2).then(
+                  () => innerStep2()
+                )
+              }
+            )
+            return step2()
+          })
+        }
+      )
+
+      const run = async (workflow, input) => {
+        calls.length = 0
+        await workflow().run({ input })
+        return [...calls]
+      }
+
+      // The outer condition applies to the outer step defined after the inner workflow
+      expect(await run(outer, { runStep2: false })).toEqual(["step1"])
+      expect(await run(outer, { runStep2: true })).toEqual(["step1", "step2"])
+
+      // The outer condition doesn't apply to the inner workflow's steps
+      expect(await run(inner, { runInnerStep2: false })).toEqual([
+        "inner-step1",
+      ])
+      expect(await run(inner, { runInnerStep2: true })).toEqual([
+        "inner-step1",
+        "inner-step2",
+      ])
     })
   })
 })

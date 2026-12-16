@@ -86,6 +86,8 @@ Learn more about the `.medusa/server` directory in the [Build guide](!docs!/lear
 
 </Note>
 
+The `.medusa/server` directory doesn't include a `node_modules` directory or copies of the workspace packages that your Medusa application depends on. The build only copies the `package.json` file and, if it exists in your Medusa application's directory, the `package-lock.json` or `yarn.lock` file. Learn how the application resolves dependencies at runtime in the [Build guide](!docs!/learn/build#dependencies-and-workspace-packages).
+
 So, if you have custom assets like JSON files that your application needs at runtime, make sure to copy them to the `.medusa/server` directory after the `medusa build` command in your `build` script.
 
 For example, if your application needs a `src/data/custom.json` file at runtime, you can add a script that copies it to `.medusa/server/src/data/custom.json` after the build process is complete.
@@ -101,6 +103,8 @@ Do not expose sensitive files in your deployments, especially in the `.medusa/se
 ---
 
 ## Find Project Deployments
+
+<RolesBadge roles={["developer"]} />
 
 You can find the deployments for a project in its dashboard.
 
@@ -122,6 +126,8 @@ You'll find all deployments for the project's environments on the Deployments pa
 
 ## Find Environment Deployments
 
+<RolesBadge roles={["developer"]} />
+
 You can find the deployments for an environment in the project and environment dashboards.
 
 For example, to find the deployments for the Production environment:
@@ -135,6 +141,8 @@ You'll find a table of all deployments for the environment, sorted in descending
 ---
 
 ## Find Deployment Details
+
+<RolesBadge roles={["developer"]} />
 
 You'll often need to check a deployment's details, such as its status, commit information, and logs.
 
@@ -264,7 +272,7 @@ Learn more in the [Access Live Deployment](./access/page.mdx) guide.
 
 ### AI Troubleshooting
 
-When a deployment or its build fails, you can use the "Fix with AI" feature to troubleshoot the issue with the help of the [Cloud Assistant](../assistant/page.mdx). The assistant is always available for failed deployments, allowing you to get assistance whenever there are issues in your deployments. The AI agent will analyze the deployment and build logs, identify the root cause of the issue, and provide you with actionable steps to resolve it.
+When a deployment or its build fails, you can use the "Fix with AI" feature to troubleshoot the issue with the help of the [Cloud Assistant](../ai-toolkit/assistant/page.mdx). The assistant is always available for failed deployments, allowing you to get assistance whenever there are issues in your deployments. The AI agent will analyze the deployment and build logs, identify the root cause of the issue, and provide you with actionable steps to resolve it.
 
 Learn more in the [Fix Deployment and Build Issues with AI](./fix-with-ai/page.mdx) guide.
 
@@ -293,6 +301,8 @@ If the logs don't show a cause related to your application, [check the Cloud sta
 ---
 
 ## Redeploy a Deployment
+
+<RolesBadge roles={["developer"]} />
 
 You might need to redeploy an old deployment if there are unexpected issues with the current live deployment.
 
@@ -328,6 +338,8 @@ For each environment, you can change the rules that trigger a new deployment. Fo
 To change the branch that triggers a deployment for an environment, refer to the [Change Environment's Branch](../environments/long-lived/page.mdx#change-environments-branch) guide.
 
 ### Change Environment Deployment Rules
+
+<RolesBadge roles={["developer"]} />
 
 To change the deployment rules for an environment:
 
