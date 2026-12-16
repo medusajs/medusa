@@ -38347,6 +38347,10 @@ When a guest customer registers, use the [createCustomerAccountWorkflow](undefin
 
 The guest customer's orders stay linked to the guest customer. To move them to the registered customer, the customer can request an order transfer using the [Request Order Transfer API route](undefined/api/store/orders/request-order-transfer).
 
+A customer can only request the transfer of a guest customer's order. If the order belongs to a registered customer, the `requestOrderTransferWorkflow` throws a `not_allowed` error. Admin users can still request the transfer of any order using the [Request Order Transfer admin API route](undefined/api/admin/orders/request-transfer).
+
+Since Medusa [v2.24.2](https://github.com/medusajs/medusa/releases/tag/v2.24.2), the workflow rejects a customer's transfer request for an order that belongs to a registered customer. Before that version, a customer could request the transfer of any order.
+
 ### Email Must Match the Auth Identity
 
 When you pass an `authIdentityId` to the `createCustomerAccountWorkflow`, the workflow retrieves the auth identity and its provider identities. It then checks that the customer's email matches one of the following values of a provider identity:
@@ -44061,6 +44065,8 @@ Before applying the transfer, the workflow validates that:
 The `transferOrderToGuestWorkflow` is intended for admin users and applies the transfer immediately.
 
 The `requestOrderTransferWorkflow`, on the other hand, sends a transfer request that the recipient customer must accept before the transfer is applied. Use that workflow when transferring an order to a registered customer account.
+
+When a customer requests the transfer, rather than an admin user, the `requestOrderTransferWorkflow` only allows transferring orders that belong to guest customers. If the order belongs to a registered customer, the workflow throws a `not_allowed` error. This restriction is available since Medusa [v2.24.2](https://github.com/medusajs/medusa/releases/tag/v2.24.2).
 
 
 # Commerce Modules
