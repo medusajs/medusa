@@ -60,7 +60,6 @@ async function build(files: Record<string, string>, copy: string[] = []) {
       toKey,
       registry: [toKey(path.join(outDir, "index.js"))],
       unusedModules: { "/x/modules/b.js": "@medusajs/medusa/b" },
-      embedded: { "nm:dep/package.json": "{}" },
       logger: { warn: (message: string) => warnings.push(message) },
     }
     writeBundleAnalysis(options)
@@ -117,7 +116,6 @@ describe("the bundle's analysis", () => {
     expect(route.root).toBeUndefined()
     expect(analysis.modules.every((module) => module.bytes > 0)).toBe(true)
     expect(analysis.leftOut).toEqual(["@medusajs/medusa/b"])
-    expect(analysis.embedded).toEqual({ files: 1, bytes: 2 })
   })
 
   it("tells what each external is and who requires it", async () => {
@@ -150,6 +148,11 @@ describe("the bundle's analysis", () => {
       request: "native/index.js",
       status: "vendored",
       resolved: "nm:native/index.js",
+    })
+    expect(byRequest["not-copied-dep/page.html"]).toEqual({
+      request: "not-copied-dep/page.html",
+      status: "not-copied",
+      resolved: "nm:not-copied-dep/page.html",
     })
     const [index, route] = analysis.modules
     const names = (module: { externals?: number[] }) =>
@@ -186,16 +189,6 @@ describe("the bundle's analysis", () => {
     ])
   })
 
-  it("marks an installed package the bundle has no copy of", async () => {
-    const { analysis } = await build(app)
-
-    expect(analysis.externals).toContainEqual({
-      request: "not-copied-dep/page.html",
-      status: "not-copied",
-      resolved: "nm:not-copied-dep/page.html",
-    })
-  })
-
   it("keeps the same request apart when importers resolve it differently", async () => {
     const { analysis } = await build({
       ".medusa/server/index.js": `require("./one/a"); require("./two/b")`,
@@ -222,22 +215,6 @@ describe("the bundle's analysis", () => {
         status: "not-copied",
         resolved: "nm:twin/x.html",
       },
-    ])
-  })
-
-  it("lists the packages copied next to the bundle, by name", async () => {
-    const { analysis } = await build(app, [
-      "copied-dep/package.json",
-      "copied-dep/index.js",
-      "copied-dep/node_modules/@scope/inner/package.json",
-      "copied-dep/node_modules/@scope/inner/lib/file.js",
-      ".pnpm/pnpm-dep@1/node_modules/pnpm-dep/package.json",
-    ])
-
-    expect(analysis.copied.map(({ name, files }) => [name, files])).toEqual([
-      ["@scope/inner", 2],
-      ["copied-dep", 2],
-      ["pnpm-dep", 1],
     ])
   })
 

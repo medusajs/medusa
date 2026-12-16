@@ -1,6 +1,10 @@
 import { existsSync, readFileSync } from "fs"
 import path from "path"
-import type { BundleAnalysis, BundleAnalysisExternal } from "./analysis"
+import {
+  packageOfRequest,
+  type BundleAnalysis,
+  type BundleAnalysisExternal,
+} from "./analysis"
 import { ANALYSIS_FILE_NAME } from "./constants"
 
 type Status = BundleAnalysisExternal["status"]
@@ -56,14 +60,7 @@ export function readBundleAnalysis(outDir: string): BundleAnalysis {
       `${file} was not found. It is written by "medusa build --bundle --analyze": run that first, in the project.`
     )
   }
-  let analysis: BundleAnalysis
-  try {
-    analysis = JSON.parse(readFileSync(file, "utf8"))
-  } catch (error) {
-    throw new Error(
-      `${file} could not be read: ${error.message}. Build the app again with "medusa build --bundle --analyze".`
-    )
-  }
+  const analysis: BundleAnalysis = JSON.parse(readFileSync(file, "utf8"))
   if (analysis?.version !== 1) {
     throw new Error(
       `${file} has version ${analysis?.version}, and this command reads version 1. Build the app again with "medusa build --bundle --analyze", with the same version of Medusa as this command's.`
@@ -97,14 +94,6 @@ export function packageOfKey(key: string): string {
   return key.includes("node_modules/") ? packageInside(key) : OTHER
 }
 
-// The package a request names (empty for a path)
-function packageOfRequest(request: string): string {
-  if (request.startsWith(".") || path.isAbsolute(request)) {
-    return ""
-  }
-  return packageInside(request)
-}
-
 export type BundleSummary = {
   bytes: number
   modules: number
@@ -125,10 +114,7 @@ export type BundleSummary = {
     /** Requests of this status `entries` leaves out */
     more: number
   }[]
-  copied: { name: string; files: number; bytes: number }[]
-  moreCopied: { count: number; files: number; bytes: number }
   leftOut: string[]
-  embedded: { files: number; bytes: number }
 }
 
 /**
@@ -183,11 +169,6 @@ export function summarizeBundle(
     }
   }).filter(({ count }) => count)
 
-  const copied = [...analysis.copied].sort(
-    (a, b) => b.bytes - a.bytes || compare(a.name, b.name)
-  )
-  const restCopied = copied.slice(limit)
-
   return {
     bytes: analysis.bytes,
     modules: analysis.modules.length,
@@ -198,14 +179,7 @@ export function summarizeBundle(
       modules: rest.reduce((sum, item) => sum + item.modules, 0),
     },
     externals,
-    copied: copied.slice(0, limit),
-    moreCopied: {
-      count: restCopied.length,
-      files: restCopied.reduce((sum, item) => sum + item.files, 0),
-      bytes: restCopied.reduce((sum, item) => sum + item.bytes, 0),
-    },
     leftOut: analysis.leftOut,
-    embedded: analysis.embedded,
   }
 }
 
@@ -363,24 +337,21 @@ function shortestChains(
   if (max <= 0 || !sources.length) {
     return []
   }
-  const distance = new Map<number, number>(sources.map((index) => [index, 0]))
-  const parents = new Map<number, number[]>()
+  const seen = new Set<number>(sources)
+  const parents = new Map<number, number>()
   let layer = sources
   const reached: number[] = []
   while (layer.length && !reached.length) {
     const next: number[] = []
     for (const index of layer) {
       for (const target of modules[index].imports ?? []) {
-        const known = distance.get(target)
-        if (known === undefined) {
-          distance.set(target, distance.get(index)! + 1)
-          parents.set(target, [index])
+        if (!seen.has(target)) {
+          seen.add(target)
+          parents.set(target, index)
           next.push(target)
           if (matched[target]) {
             reached.push(target)
           }
-        } else if (known === distance.get(index)! + 1) {
-          parents.get(target)!.push(index)
         }
       }
     }
@@ -388,25 +359,16 @@ function shortestChains(
     layer = next.filter((index) => !matched[index])
   }
 
-  const chains: string[][] = []
-  const walk = (index: number, tail: number[]) => {
-    if (chains.length >= max) {
-      return
-    }
-    const chain = [index, ...tail]
-    const up = parents.get(index)
-    if (!up) {
-      chains.push(chain.map((item) => modules[item].key))
-      return
-    }
-    for (const parent of up.slice().sort((a, b) => a - b)) {
-      walk(parent, chain)
-    }
-  }
-  for (const target of reached.sort((a, b) => a - b)) {
-    walk(target, [])
-  }
-  return chains
+  return reached
+    .sort((a, b) => a - b)
+    .slice(0, max)
+    .map((target) => {
+      const chain = [target]
+      while (parents.has(chain[0])) {
+        chain.unshift(parents.get(chain[0])!)
+      }
+      return chain.map((item) => modules[item].key)
+    })
 }
 
 // Columns are as wide as their widest cell
@@ -495,35 +457,11 @@ export function formatSummary(summary: BundleSummary): string {
     }
   }
 
-  lines.push("", "Copied next to the bundle (node_modules):")
-  if (!summary.copied.length) {
-    lines.push("  nothing")
-  } else {
-    const copiedRows = summary.copied.map((item) => [
-      item.name,
-      formatSize(item.bytes),
-      plural(item.files, "file"),
-    ])
-    if (summary.moreCopied.count) {
-      copiedRows.push([
-        plural(summary.moreCopied.count, "other package"),
-        formatSize(summary.moreCopied.bytes),
-        plural(summary.moreCopied.files, "file"),
-      ])
-    }
-    lines.push(
-      ...table(copiedRows, ["left", "right", "right"]).map((l) => "  " + l)
-    )
-  }
-
   lines.push(
     "",
     `Left out (not enabled in the configuration the build saw): ${
       summary.leftOut.length ? summary.leftOut.join(", ") : "nothing"
-    }`,
-    `Embedded for the virtual fs: ${plural(summary.embedded.files, "file")}, ${formatSize(
-      summary.embedded.bytes
-    )}`
+    }`
   )
   return lines.join("\n")
 }
@@ -543,15 +481,10 @@ export function formatExplanation(explanation: BundleExplanation): string {
         "module"
       )}, ${formatSize(explanation.modules.bytes)}`
     )
-    if (explanation.modules.count > explanation.modules.keys.length) {
-      lines.push(
-        ...explanation.modules.keys.map((key) => `  ${displayKey(key)}`),
-        `  and ${explanation.modules.count - explanation.modules.keys.length} more`
-      )
-    } else {
-      lines.push(
-        ...explanation.modules.keys.map((key) => `  ${displayKey(key)}`)
-      )
+    lines.push(...explanation.modules.keys.map((key) => `  ${displayKey(key)}`))
+    const more = explanation.modules.count - explanation.modules.keys.length
+    if (more > 0) {
+      lines.push(`  and ${more} more`)
     }
     lines.push("")
     if (explanation.chains.length) {

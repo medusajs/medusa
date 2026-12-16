@@ -5,10 +5,6 @@ export {
   explainBundle,
   formatExplanation,
   formatSummary,
-  packageOfKey,
   readBundleAnalysis,
   summarizeBundle,
 } from "./analyze"
-export type { BundleExplanation, BundleSummary } from "./analyze"
-export type { BundleAnalysis } from "./analysis"
-export { ANALYSIS_FILE_NAME } from "./constants"

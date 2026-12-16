@@ -1,11 +1,4 @@
-import {
-  existsSync,
-  readdirSync,
-  readFileSync,
-  statSync,
-  writeFileSync,
-  type Dirent,
-} from "fs"
+import { existsSync, readFileSync, statSync, writeFileSync } from "fs"
 import Module, { createRequire } from "module"
 import path from "path"
 import {
@@ -16,7 +9,6 @@ import {
 } from "./constants"
 import { findPackageRoot, packageNameOf } from "./packages"
 import { BUILD_TOOLING } from "./selection"
-import { listCopiedPackages } from "./trace"
 
 export type BundleAnalysisModule = {
   /** Relocatable key from createPathKeys (app:..., nm:...) */
@@ -57,12 +49,8 @@ export type BundleAnalysis = {
   modules: BundleAnalysisModule[]
   /** What bundled code requires at run time, other than Node's own modules */
   externals: BundleAnalysisExternal[]
-  /** Packages copied next to the bundle, by name, sorted */
-  copied: { name: string; files: number; bytes: number }[]
   /** Module entries of @medusajs/medusa left out because they weren't enabled */
   leftOut: string[]
-  /** Files embedded as text for the virtual fs */
-  embedded: { files: number; bytes: number }
 }
 
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0)
@@ -92,7 +80,7 @@ function outputPathOf(
 }
 
 // The package a request names, or nothing for a path
-function packageOfRequest(request: string): string | undefined {
+export function packageOfRequest(request: string): string | undefined {
   if (request.startsWith(".") || path.isAbsolute(request)) {
     return undefined
   }
@@ -136,43 +124,6 @@ function createOptionalDependencies() {
   }
 }
 
-/**
- * The packages copied into the output's node_modules, by name (the last
- * `node_modules/` segment of their path: pnpm's `.pnpm/<id>/node_modules/<name>`
- * and nested copies included), with their file count and size.
- */
-function measureCopiedPackages(nodeModules: string) {
-  const byName = new Map<string, { files: number; bytes: number }>()
-  for (const manifest of listCopiedPackages(nodeModules)) {
-    const dir = path.dirname(manifest).split(path.sep).join("/")
-    const at = dir.lastIndexOf("node_modules/")
-    const name = at === -1 ? dir : dir.slice(at + "node_modules/".length)
-    const total = byName.get(name) ?? { files: 0, bytes: 0 }
-    const walk = (current: string) => {
-      for (const entry of readdirSync(current, {
-        withFileTypes: true,
-      }) as Dirent[]) {
-        const file = path.join(current, entry.name)
-        // Links point into the same tree, and a package's nested packages
-        // are listed on their own
-        if (entry.isDirectory()) {
-          if (entry.name !== "node_modules") {
-            walk(file)
-          }
-        } else if (entry.isFile()) {
-          total.files++
-          total.bytes += statSync(file).size
-        }
-      }
-    }
-    walk(path.join(nodeModules, path.dirname(manifest)))
-    byName.set(name, total)
-  }
-  return [...byName.entries()]
-    .sort(([a], [b]) => compare(a, b))
-    .map(([name, { files, bytes }]) => ({ name, files, bytes }))
-}
-
 export function createBundleAnalysis({
   outDir,
   nodeModulesRoot,
@@ -180,7 +131,6 @@ export function createBundleAnalysis({
   toKey,
   registry,
   unusedModules,
-  embedded,
 }: {
   outDir: string
   nodeModulesRoot: string
@@ -191,8 +141,6 @@ export function createBundleAnalysis({
   registry: Iterable<string>
   /** The module entries left out, by file, with the name they're imported by */
   unusedModules: Record<string, string>
-  /** What was embedded for the virtual fs, by key */
-  embedded: Record<string, string>
 }): BundleAnalysis {
   const mainFile = path.join(outDir, MAIN_FILE_NAME)
   const entryFile = path.join(outDir, ENTRY_FILE_NAME)
@@ -203,20 +151,19 @@ export function createBundleAnalysis({
 
   // Input paths are relative to esbuild's working directory. Files the
   // plugins load are in the default namespace, so none carries a prefix.
-  const files = new Map<string, { file: string; key: string; input: any }>()
+  const files: { name: string; file: string; key: string; input: any }[] = []
   for (const [name, input] of Object.entries<any>(metafile.inputs)) {
     if (NAMESPACED.test(name)) {
       continue
     }
     const file = path.resolve(name)
     if (file !== entryFile) {
-      files.set(name, { file, key: toKey(file), input })
+      files.push({ name, file, key: toKey(file), input })
     }
   }
-  const keys = [...new Set([...files.values()].map(({ key }) => key))].sort(
-    compare
-  )
-  const indexOfKey = new Map(keys.map((key, index) => [key, index]))
+  files.sort((a, b) => compare(a.key, b.key))
+  const indexOfKey = new Map(files.map(({ key }, index) => [key, index]))
+  const keyOfName = new Map(files.map(({ name, key }) => [name, key]))
 
   const resolutions = new Map<string, string | undefined>()
   const resolveFrom = (importer: string, request: string) => {
@@ -280,7 +227,7 @@ export function createBundleAnalysis({
   const found = new Map<string, BundleAnalysisExternal>()
   const requiredBy = new Map<string, Set<string>>()
   const importedBy = new Map<string, Set<string>>()
-  for (const { file, key, input } of files.values()) {
+  for (const { file, key, input } of files) {
     for (const imported of input.imports ?? []) {
       if (imported.external) {
         const external = classify(file, imported.path)
@@ -289,29 +236,21 @@ export function createBundleAnalysis({
           found.set(id, external)
           requiredBy.set(key, (requiredBy.get(key) ?? new Set()).add(id))
         }
-      } else if (files.has(imported.path)) {
-        const target = files.get(imported.path)!.key
+      } else if (keyOfName.has(imported.path)) {
+        const target = keyOfName.get(imported.path)!
         importedBy.set(key, (importedBy.get(key) ?? new Set()).add(target))
       }
     }
   }
-  const externals = [...found.entries()]
-    .sort(([a], [b]) => compare(a, b))
-    .map(([, external]) => external)
-  const indexOfExternal = new Map(
-    [...found.keys()].sort(compare).map((id, index) => [id, index])
-  )
+  const ids = [...found.keys()].sort(compare)
+  const externals = ids.map((id) => found.get(id)!)
+  const indexOfExternal = new Map(ids.map((id, index) => [id, index]))
 
-  const bytesOf = new Map<string, number>()
-  for (const [name, { key }] of files) {
-    bytesOf.set(
+  const modules: BundleAnalysisModule[] = files.map(({ name, key }) => {
+    const entry: BundleAnalysisModule = {
       key,
-      (bytesOf.get(key) ?? 0) + (output?.inputs?.[name]?.bytesInOutput ?? 0)
-    )
-  }
-
-  const modules: BundleAnalysisModule[] = keys.map((key) => {
-    const entry: BundleAnalysisModule = { key, bytes: bytesOf.get(key) ?? 0 }
+      bytes: output?.inputs?.[name]?.bytesInOutput ?? 0,
+    }
     const imports = [...(importedBy.get(key) ?? [])]
       .map((target) => indexOfKey.get(target)!)
       .sort((a, b) => a - b)
@@ -330,19 +269,12 @@ export function createBundleAnalysis({
     return entry
   })
 
-  let embeddedBytes = 0
-  for (const content of Object.values(embedded)) {
-    embeddedBytes += Buffer.byteLength(content)
-  }
-
   return {
     version: 1,
     bytes: statSync(mainFile).size,
     modules,
     externals,
-    copied: measureCopiedPackages(path.join(outDir, "node_modules")),
     leftOut: Object.values(unusedModules).sort(compare),
-    embedded: { files: Object.keys(embedded).length, bytes: embeddedBytes },
   }
 }
 
