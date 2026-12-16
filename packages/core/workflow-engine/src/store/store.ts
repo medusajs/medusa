@@ -761,8 +761,15 @@ export interface Store extends OutboxStore {
    * or no lease, and no resume timer, a resume timer due now, longest expired
    * first. A lease has expired once its owner stopped renewing it. Each run is claimed by one caller, so
    * concurrent reapers schedule different runs. Returns their ids.
+   *
+   * With `cancel`, a running run whose lease expired is also asked to cancel
+   * (as `requestCancel` does), in the same write. Runs with no lease and
+   * compensating runs are only resumed.
    */
-  scheduleExpiredLeaseResumes(limit: number): Promise<string[]>
+  scheduleExpiredLeaseResumes(
+    limit: number,
+    opts?: { cancel?: boolean }
+  ): Promise<string[]>
   /**
    * Looks at up to `limit` waiting runs whose id sorts after `after`, in id
    * order, and gives a resume timer due now to each one that nothing will
