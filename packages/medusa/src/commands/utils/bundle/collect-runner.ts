@@ -11,6 +11,7 @@ import { LinkLoader, MedusaAppLoader } from "@medusajs/framework"
 import {
   getLastMergedSchemaInput,
   getLoadedSchemaHash,
+  getSortedLoadedSchema,
   MedusaModule,
   mergeLoadedSchema,
 } from "@medusajs/framework/modules-sdk"
@@ -190,10 +191,12 @@ async function main() {
   manifest.workflowHooks = workflowManifest.workflowHooks
   Object.assign(kept, workflowManifest.kept)
 
-  // The query graph schema, as merged while the modules loaded
-  const schemaInput = getLastMergedSchemaInput()
-  if (schemaInput !== undefined) {
-    const merged = mergeLoadedSchema(schemaInput)
+  // The query graph schema, when the modules merged one while loading. Merged
+  // again from the schemas in a fixed order: the modules register theirs in
+  // the order they finish loading, which changes from one build to the next
+  // and with it the order of the merged types and fields.
+  if (getLastMergedSchemaInput() !== undefined) {
+    const merged = mergeLoadedSchema(getSortedLoadedSchema())
     manifest.graphqlSchema = {
       inputHash: getLoadedSchemaHash(),
       typeDefs: GraphQLUtils.print(merged.typeDefs),
