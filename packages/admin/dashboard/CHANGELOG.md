@@ -1,5 +1,345 @@
 # @medusajs/dashboard
 
+## 2.24.2
+
+### Patch Changes
+
+- [#17196](https://github.com/medusajs/medusa/pull/17196) [`4e36253`](https://github.com/medusajs/medusa/commit/4e362538d6c01a905484fe031295bcbac6c682ed) Thanks [@soroush2025](https://github.com/soroush2025)! - chore(dashboard): point the currency generator at src/lib/data/currencies.ts
+
+  `yarn generate:static` wrote to `src/lib/currencies.ts`, a path that no
+  longer exists, so running it produced an orphan file instead of refreshing
+  the generated `src/lib/data/currencies.ts`. The script and the prettier
+  target now use the live path. The script's import also pointed at a removed
+  module (`@medusajs/medusa/dist/utils/currencies.js`) and now reads
+  `defaultCurrencies` from `@medusajs/utils`. Regenerating also picks up the
+  core Turkish Lira native symbol (`TRY` `symbol_native` "TL" -> "₺") that
+  the dashboard copy had missed.
+
+- [#18126](https://github.com/medusajs/medusa/pull/18126) [`573a910`](https://github.com/medusajs/medusa/commit/573a910a43146e0991a9cbbb666cd97c41db3377) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(dashboard): reorder a product's options and the values of its exclusive options when creating a product and when managing its options
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: keep the in-memory and Redis workflow engine modules as the default, and run workflows on the workflows module behind the `workflow_engine_v2` feature flag
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: add a new workflow engine and the Postgres-backed workflows module that runs it, replacing the in-memory and Redis workflow engine modules
+
+  - `@medusajs/workflow-engine`: the runtime, with Postgres and in-memory stores, timers, schedules, crash recovery, an outbox for grouped events, and a Redis notifier. The engine has its own small database pool for checkpoints and heartbeats, and one elected instance runs retention and recovery.
+  - `@medusajs/workflows`: the Workflow Engine Module on that runtime. The dashboard shows executions from the engine's step graph.
+  - `@medusajs/workflows-sdk`: workflows are compiled for the new engine, the module's run method is typed from the workflow, and running workflows directly is deprecated. `MedusaWorkflow` and the `@medusajs/framework/orchestration` entry point are removed.
+  - `@medusajs/utils`, `@medusajs/modules-sdk`: `defineConfig` replaces the in-memory and Redis workflow engine modules with the workflows module, and loading a removed workflow engine module fails.
+  - `@medusajs/test-utils`: module service methods are bound in the module test runner proxy, so services with private class members work in tests.
+  - `@medusajs/eslint-plugin`: `import-from-framework-not-internal` no longer rewrites `@medusajs/orchestration` imports.
+
+- Updated dependencies [[`9b0b933`](https://github.com/medusajs/medusa/commit/9b0b933d7b0d62c7e36da6b2ba32f557549e3db3)]:
+  - @medusajs/ui@4.3.5
+  - @medusajs/js-sdk@2.24.2
+  - @medusajs/admin-shared@2.24.2
+  - @medusajs/icons@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- [#18256](https://github.com/medusajs/medusa/pull/18256) [`b2e8f71`](https://github.com/medusajs/medusa/commit/b2e8f71b3ca8d180151a89de31608a46bed60d94) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard,draft-order,loyalty-plugin): translate the optional field marker in admin forms
+
+- [#18288](https://github.com/medusajs/medusa/pull/18288) [`4d102a5`](https://github.com/medusajs/medusa/commit/4d102a59889a0dfd7f4655084556abd17b809318) Thanks [@srindom](https://github.com/srindom)! - fix(dashboard): Show recovery guidance when a blocked password request returns no error message during login, invite acceptance or password reset.
+
+- [#18291](https://github.com/medusajs/medusa/pull/18291) [`5596b91`](https://github.com/medusajs/medusa/commit/5596b91cfcc03067527254b74cf329f21df03bb6) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't redirect back to login after signing in once the session expired
+
+- [#18251](https://github.com/medusajs/medusa/pull/18251) [`f6afc07`](https://github.com/medusajs/medusa/commit/f6afc07ffdd649c21872885d79e6aaab0426f962) Thanks [@lazerg](https://github.com/lazerg)! - fix(dashboard): refresh the inventory item locations table after stock level changes
+
+- [#18255](https://github.com/medusajs/medusa/pull/18255) [`8938d13`](https://github.com/medusajs/medusa/commit/8938d1360d824c3f8046ed963008c4d02c65e0d8) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): label the order summary's original total with its own key
+
+- [#18108](https://github.com/medusajs/medusa/pull/18108) [`35e9398`](https://github.com/medusajs/medusa/commit/35e9398ea988ae62ef975ecda702ff4bbf6fae92) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): save price list quantity tiers as min_quantity and max_quantity
+
+- [#18265](https://github.com/medusajs/medusa/pull/18265) [`4119e17`](https://github.com/medusajs/medusa/commit/4119e17acabf007a406903eb63fafa74e3cc107e) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't create a product when its media upload fails
+
+- [#18257](https://github.com/medusajs/medusa/pull/18257) [`f51cf6b`](https://github.com/medusajs/medusa/commit/f51cf6b445cfdeedd5a790c75a07598e014e0b5d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show claim and exchange item counts under the right label in the order timeline
+
+- Updated dependencies []:
+  - @medusajs/js-sdk@2.24.1
+  - @medusajs/admin-shared@2.24.1
+  - @medusajs/icons@2.24.1
+  - @medusajs/ui@4.3.4
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18154](https://github.com/medusajs/medusa/pull/18154) [`d7e9fa7`](https://github.com/medusajs/medusa/commit/d7e9fa77c47a605d64ea405d15d26e21f8bfc0ab) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(dashboard): drop the previous rows of a configurable table when its fields change
+
+- [#18140](https://github.com/medusajs/medusa/pull/18140) [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416) Thanks [@josipmatichr](https://github.com/josipmatichr)! - fix(draft-order,core-flows,medusa,types,dashboard): filter order shipping options by stock location, shipping profile, and `is_return` in the API.
+
+- [#18030](https://github.com/medusajs/medusa/pull/18030) [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b) Thanks [@peterlgh7](https://github.com/peterlgh7)! - fix(medusa,auth,types,js-sdk,dashboard): harden MFA against old tokens, attempt-limit resets and code reuse. Token refresh and session creation read the MFA state from the database, an MFA challenge only accepts the token of the login that created it and rejects one issued before a password update before checking its code, failed code checks are counted per auth identity, a TOTP code is accepted only once, and replacing recovery codes requires a current MFA code (the first set is returned when a factor is enabled)
+
+- [#18213](https://github.com/medusajs/medusa/pull/18213) [`6201e53`](https://github.com/medusajs/medusa/commit/6201e53cc40357448b8fa01607db95a3866834d5) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): apply the order list filters to order exports with view configurations
+
+- [#18185](https://github.com/medusajs/medusa/pull/18185) [`73fdf6e`](https://github.com/medusajs/medusa/commit/73fdf6ed20b0b7163ba6d5c841f02115ba4e3b65) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(promotion,types,medusa,dashboard): add `line_item_min_quantity` to promotion application methods, so a standard promotion targeting items applies to a line item only once that line item's own quantity reaches the threshold
+
+- [#18206](https://github.com/medusajs/medusa/pull/18206) [`b574d77`](https://github.com/medusajs/medusa/commit/b574d7764ecb390eb2e9f686ffeaea09b522281d) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(search,types,dashboard): show when each search index was last synced
+
+- Updated dependencies [[`992c07b`](https://github.com/medusajs/medusa/commit/992c07b48d53d5292c92caa51db739c7e7b5238d), [`578f13b`](https://github.com/medusajs/medusa/commit/578f13b44aeea7cbe9bd3df07d5f292ffb38192c), [`b71c0ca`](https://github.com/medusajs/medusa/commit/b71c0ca5d53a1c8a1568f24843571dd0b413d9a5), [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b)]:
+  - @medusajs/ui@4.3.3
+  - @medusajs/js-sdk@2.24.0
+  - @medusajs/admin-shared@2.24.0
+  - @medusajs/icons@2.24.0
+
+## 2.23.2
+
+### Patch Changes
+
+- [#18081](https://github.com/medusajs/medusa/pull/18081) [`95fa0db`](https://github.com/medusajs/medusa/commit/95fa0dbd69a35d187af991cca157c360752074ff) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(dashboard): don't fetch configurable table data until its columns have loaded
+
+- [#18057](https://github.com/medusajs/medusa/pull/18057) [`897f89c`](https://github.com/medusajs/medusa/commit/897f89cf688cb3041a298c88df6ac8161ce86a27) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): give icon-only buttons accessible names and fix German pager
+
+- [#18071](https://github.com/medusajs/medusa/pull/18071) [`f76bece`](https://github.com/medusajs/medusa/commit/f76becedef4349f3e136a7c21a528e430f83818e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(dashboard): ignore invalid keys when parsing table query params
+
+- [#18080](https://github.com/medusajs/medusa/pull/18080) [`fb5354d`](https://github.com/medusajs/medusa/commit/fb5354d050313c514f86ad4909cda02fabf7781d) Thanks [@medusa-agents](https://github.com/apps/medusa-agents)! - feat(dashboard): ask users without a role assignment to request one from an administrator on the no-permissions page
+
+- [#18083](https://github.com/medusajs/medusa/pull/18083) [`0534d31`](https://github.com/medusajs/medusa/commit/0534d31b74b225a0c8267dd0355a8490d22eca57) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): wrap long unbroken words in the order customer section addresses
+
+- Updated dependencies [[`a55de46`](https://github.com/medusajs/medusa/commit/a55de464e0a7787ccac9de7bdea0563637f03bb8)]:
+  - @medusajs/ui@4.3.2
+  - @medusajs/js-sdk@2.23.2
+  - @medusajs/admin-shared@2.23.2
+  - @medusajs/icons@2.23.2
+
+## 2.23.1
+
+### Patch Changes
+
+- [#17990](https://github.com/medusajs/medusa/pull/17990) [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore: license core packages under MIT only, limit the Enterprise license to the RBAC, OIDC, and Audit packages
+
+- Updated dependencies [[`275ea48`](https://github.com/medusajs/medusa/commit/275ea482975fa042d5ff707ea9d166c6d8af4d63), [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450)]:
+  - @medusajs/js-sdk@2.23.1
+  - @medusajs/admin-shared@2.23.1
+  - @medusajs/icons@2.23.1
+  - @medusajs/ui@4.3.1
+
+## 2.23.0
+
+### Minor Changes
+
+- [#17628](https://github.com/medusajs/medusa/pull/17628) [`b1911eb`](https://github.com/medusajs/medusa/commit/b1911ebf3aef01dfebe897133dd8c4a320d297a1) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(dashboard,ui,icons,medusa,draft-order,loyalty-plugin): update react to v19
+
+- [#17672](https://github.com/medusajs/medusa/pull/17672) [`940553e`](https://github.com/medusajs/medusa/commit/940553ec2da5d6cb157c3380106e121b79b1a082) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(ui,dashboard,loyalty-plugin): update @tanstack/react-table to v9
+
+- [#17568](https://github.com/medusajs/medusa/pull/17568) [`840b266`](https://github.com/medusajs/medusa/commit/840b266aaff7fa425a59a28fe154e7aef8409f50) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(deps): update pinned dependencies (fdir 6.5.0, http-errors 2.0.1, radix-ui 1.8.1, react-hook-form 7.92.0, react-router-dom 7.18.5, @tanstack/react-query 5.107.1, zod 4.6.7, i18next 27.1.1, react-i18next 18.0.1, i18next-browser-languagedetector 8.3.0), fix new data table filter popovers staying hidden with radix-ui 1.8.1, forward all mutation callback arguments in admin hooks, and translate loyalty plugin validation messages with the dashboard's i18n instance
+
+- [#17632](https://github.com/medusajs/medusa/pull/17632) [`4f1baa0`](https://github.com/medusajs/medusa/commit/4f1baa07fb117a900400a61ebb2e7c6729717e04) Thanks [@shahednasser](https://github.com/shahednasser)! - chore: update to Tailwind CSS 4. The admin and admin extensions now compile with Tailwind CSS 4
+
+### Patch Changes
+
+- [#17872](https://github.com/medusajs/medusa/pull/17872) [`a80733d`](https://github.com/medusajs/medusa/commit/a80733d0aa30dd1b15428b9c52c92eac4723f2b2) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,types,dashboard): guard admin-wide operations with dedicated RBAC policies instead of `*:*`, and require `search_index:read` to list search indexes
+
+- [#17919](https://github.com/medusajs/medusa/pull/17919) [`f70d4c7`](https://github.com/medusajs/medusa/commit/f70d4c7bbdcccac69ebf0629fb00e11468f068c1) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard): audit log pages
+
+- [#17888](https://github.com/medusajs/medusa/pull/17888) [`63b9624`](https://github.com/medusajs/medusa/commit/63b9624a124001966a1b47c68e5dc7652d697de9) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): keep search focus on the inventory, reservation and location lists
+
+- [#17859](https://github.com/medusajs/medusa/pull/17859) [`858968d`](https://github.com/medusajs/medusa/commit/858968de74908cccc17a44ecf318b4d605847b2c) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): keep list page and filters on back navigation with view configurations
+
+- [#17896](https://github.com/medusajs/medusa/pull/17896) [`b012802`](https://github.com/medusajs/medusa/commit/b012802716924f04301d12ef49ca71c83c0e5daf) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): add missing boolean and property label translation keys
+
+- Updated dependencies [[`f70d4c7`](https://github.com/medusajs/medusa/commit/f70d4c7bbdcccac69ebf0629fb00e11468f068c1), [`b1911eb`](https://github.com/medusajs/medusa/commit/b1911ebf3aef01dfebe897133dd8c4a320d297a1), [`940553e`](https://github.com/medusajs/medusa/commit/940553ec2da5d6cb157c3380106e121b79b1a082), [`840b266`](https://github.com/medusajs/medusa/commit/840b266aaff7fa425a59a28fe154e7aef8409f50), [`cc31b24`](https://github.com/medusajs/medusa/commit/cc31b247bce8640a634aadf7ece469cbda020c8c), [`19a7e08`](https://github.com/medusajs/medusa/commit/19a7e083dcb8727cfe3e1c0a1cfdfb4b86595d33)]:
+  - @medusajs/admin-shared@2.23.0
+  - @medusajs/ui@4.3.0
+  - @medusajs/icons@2.23.0
+  - @medusajs/js-sdk@2.23.0
+
+## 2.22.7
+
+### Patch Changes
+
+- [#17795](https://github.com/medusajs/medusa/pull/17795) [`3d9104d`](https://github.com/medusajs/medusa/commit/3d9104d131aa56e2490d14e3ed804d93592305fa) Thanks [@sradevski](https://github.com/sradevski)! - feat(framework,medusa,types,js-sdk,audit): record admin, RBAC, and auth mutations as audit logs, add the `audit` middleware route setting, and add the `GET /admin/audit-logs` API routes
+
+- [#17518](https://github.com/medusajs/medusa/pull/17518) [`b89101c`](https://github.com/medusajs/medusa/commit/b89101ca53b1ab106549df31e0c38a50e755aefc) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(cloud,utils,medusa,admin-shared,dashboard): add Medusa Cloud plugin that shows Cloud announcements in the admin, and a `sidebar.settings.before` injection zone
+
+- [#17778](https://github.com/medusajs/medusa/pull/17778) [`33af8f3`](https://github.com/medusajs/medusa/commit/33af8f3b4b581aabb4e655307b3055b7263908ef) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(dashboard): manage role permissions in a grouped matrix and show a per-group summary on the role page
+
+- [#17759](https://github.com/medusajs/medusa/pull/17759) [`4380483`](https://github.com/medusajs/medusa/commit/438048300ad25f741789ba06e03883c90233b6c5) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(ui,dashboard): stop DatePicker from calling onChange when its value prop changes and setSearchParams being called twice
+
+- [#17769](https://github.com/medusajs/medusa/pull/17769) [`1dd67d9`](https://github.com/medusajs/medusa/commit/1dd67d91267f97f7ca3185166dda12eb28291276) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): disable the product media Save button while media is uploading
+
+- [#17747](https://github.com/medusajs/medusa/pull/17747) [`17fca1a`](https://github.com/medusajs/medusa/commit/17fca1ab50bb4488496aecff52b5ac9f4421917d) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(dashboard): allow removing locales from the locales modal and label translation languages as locales
+
+- [#17756](https://github.com/medusajs/medusa/pull/17756) [`1711c4c`](https://github.com/medusajs/medusa/commit/1711c4c5ce1b654e03a05202851737d6c4f754d3) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show an error toast when updating a user fails
+
+- [#17045](https://github.com/medusajs/medusa/pull/17045) [`b6f9805`](https://github.com/medusajs/medusa/commit/b6f980509a365319d14ddb4fcbde81b7c5db2aff) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(dashboard): add accessible title and description to the order edit modals
+
+- [#17772](https://github.com/medusajs/medusa/pull/17772) [`6cb4ea1`](https://github.com/medusajs/medusa/commit/6cb4ea13764237ea1ab85a6b6d864def45e9883b) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show an error toast when updating product attributes fails
+
+- [#17741](https://github.com/medusajs/medusa/pull/17741) [`9db3748`](https://github.com/medusajs/medusa/commit/9db37488d4be757b0139aac1e15fb79ed395fc6c) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - chore: remove the translation feature flag and enable the Translation Module by default
+
+- Updated dependencies [[`3d9104d`](https://github.com/medusajs/medusa/commit/3d9104d131aa56e2490d14e3ed804d93592305fa), [`b89101c`](https://github.com/medusajs/medusa/commit/b89101ca53b1ab106549df31e0c38a50e755aefc), [`4380483`](https://github.com/medusajs/medusa/commit/438048300ad25f741789ba06e03883c90233b6c5), [`b89101c`](https://github.com/medusajs/medusa/commit/b89101ca53b1ab106549df31e0c38a50e755aefc), [`33af8f3`](https://github.com/medusajs/medusa/commit/33af8f3b4b581aabb4e655307b3055b7263908ef)]:
+  - @medusajs/js-sdk@2.22.7
+  - @medusajs/admin-shared@2.22.7
+  - @medusajs/ui@4.2.14
+  - @medusajs/icons@2.22.7
+
+## 2.22.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/admin-shared@2.22.6
+  - @medusajs/js-sdk@2.22.6
+  - @medusajs/icons@2.22.6
+  - @medusajs/ui@4.2.13
+
+## 2.22.5
+
+### Patch Changes
+
+- [#17563](https://github.com/medusajs/medusa/pull/17563) [`a639480`](https://github.com/medusajs/medusa/commit/a63948083a6281465d5cf8c66308a1325001b760) Thanks [@kristianjakschnltg](https://github.com/kristianjakschnltg)! - feat(promotion,utils,types,medusa,dashboard): add target selection strategy for buy-get promotions
+
+  Adds `application_method.target_selection_strategy` to choose which eligible items a Buy X Get Y promotion discounts. The default, `most_expensive_first`, keeps the current behaviour. `cheapest_first` discounts the cheapest eligible units across the cart: for "buy 3, get 1 free" with eight units priced 100 to 800, the 100 and 200 units are discounted instead of 100 and 500. The option is available in the admin promotion create and edit forms.
+
+- [#17702](https://github.com/medusajs/medusa/pull/17702) [`f0c6591`](https://github.com/medusajs/medusa/commit/f0c65918e3b619fdc498a577ec0eb52f6b02313b) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(dashboard,ui,draft-order): replace deprecated lodash.isequal with dequal
+
+- [#17687](https://github.com/medusajs/medusa/pull/17687) [`cc17c71`](https://github.com/medusajs/medusa/commit/cc17c713185046f26bf00e3ba23ad6df5639db00) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(dashboard): lint with the root ESLint flat config and update eslint to 10.13.0 and eslint-plugin-react-refresh to 0.5.7
+- Updated dependencies [[`43ee8be`](https://github.com/medusajs/medusa/commit/43ee8be5405956a5bc1578b23e3725ef8b84f83e), [`f0c6591`](https://github.com/medusajs/medusa/commit/f0c65918e3b619fdc498a577ec0eb52f6b02313b)]:
+  - @medusajs/ui@4.2.12
+  - @medusajs/js-sdk@2.22.5
+  - @medusajs/admin-shared@2.22.5
+  - @medusajs/icons@2.22.5
+
+## 2.22.4
+
+### Patch Changes
+
+- [#17667](https://github.com/medusajs/medusa/pull/17667) [`74827c2`](https://github.com/medusajs/medusa/commit/74827c2a849a9a7fdbb943ca9ffce4b26b670391) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show extension routes nested under Orders in the sidebar
+
+- [#17662](https://github.com/medusajs/medusa/pull/17662) [`43c5ec2`](https://github.com/medusajs/medusa/commit/43c5ec2d2c16623546573cf1a5abc92fb41442c9) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): ask signed-in users to sign out before accepting an invite
+
+- [#17674](https://github.com/medusajs/medusa/pull/17674) [`e3a2f38`](https://github.com/medusajs/medusa/commit/e3a2f3846c636f9df31bbc33af025896cb5e65b3) Thanks [@medusa-agents](https://github.com/apps/medusa-agents)! - fix(dashboard): keep list filters and page when going back through breadcrumbs
+
+- [#17665](https://github.com/medusajs/medusa/pull/17665) [`82d65fc`](https://github.com/medusajs/medusa/commit/82d65fc804627839c62b441737757609386841e3) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show the order summary footer buttons again
+
+- [#17647](https://github.com/medusajs/medusa/pull/17647) [`199c263`](https://github.com/medusajs/medusa/commit/199c2635d3662e9a73c1949ef3d7974a6428d7f9) Thanks [@shahednasser](https://github.com/shahednasser)! - chore: upgrade TypeScript to 6.0.3
+
+- Updated dependencies [[`199c263`](https://github.com/medusajs/medusa/commit/199c2635d3662e9a73c1949ef3d7974a6428d7f9)]:
+  - @medusajs/admin-shared@2.22.4
+  - @medusajs/icons@2.22.4
+  - @medusajs/js-sdk@2.22.4
+  - @medusajs/ui@4.2.11
+
+## 2.22.3
+
+### Patch Changes
+
+- [#17613](https://github.com/medusajs/medusa/pull/17613) [`f0697e1`](https://github.com/medusajs/medusa/commit/f0697e19c8705dd4390a5484abc2bbba2cf516e7) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils,dashboard,loyalty-plugin): add the Aruban Florin (AWG) currency
+
+- [#17611](https://github.com/medusajs/medusa/pull/17611) [`ae1da4d`](https://github.com/medusajs/medusa/commit/ae1da4d88ac1ae9cbe345585426a29fac8790e59) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(admin-vite-plugin,dashboard,telemetry,draft-order): update babel to v8
+
+- [#15620](https://github.com/medusajs/medusa/pull/15620) [`a6a4254`](https://github.com/medusajs/medusa/commit/a6a4254fb804ae671b778df15c1a5977826930b8) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(dashboard,medusa,core-flows,framework,js-sdk,modules-sdk,types,utils,link-modules,rbac): end to end RBAC implementation
+
+- Updated dependencies [[`a6a4254`](https://github.com/medusajs/medusa/commit/a6a4254fb804ae671b778df15c1a5977826930b8), [`6942022`](https://github.com/medusajs/medusa/commit/69420228b04b08149c7a5719600f8e1e4d8546e1)]:
+  - @medusajs/js-sdk@2.22.3
+  - @medusajs/ui@4.2.10
+  - @medusajs/admin-shared@2.22.3
+  - @medusajs/icons@2.22.3
+
+## 2.22.2
+
+### Patch Changes
+
+- [#17528](https://github.com/medusajs/medusa/pull/17528) [`6d38bc8`](https://github.com/medusajs/medusa/commit/6d38bc8773d8db0b928872f6376c3ee9196970ae) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(dashboard,telemetry,draft-order): update @babel/runtime to ^7.29.10
+
+- [#17527](https://github.com/medusajs/medusa/pull/17527) [`9d55082`](https://github.com/medusajs/medusa/commit/9d55082bf9706e45b148100808f4d4550b9105bc) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(dashboard,js-sdk,medusa): update qs to ^6.16.1
+
+- [#17528](https://github.com/medusajs/medusa/pull/17528) [`6d38bc8`](https://github.com/medusajs/medusa/commit/6d38bc8773d8db0b928872f6376c3ee9196970ae) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(dashboard): update @tanstack/react-virtual to ^3.14.22
+
+- [#17515](https://github.com/medusajs/medusa/pull/17515) [`7b34df3`](https://github.com/medusajs/medusa/commit/7b34df35bf8e57ce0d2ab2373a624dc2cc573ca5) Thanks [@dependabot](https://github.com/apps/dependabot)! - chore(deps): bump zod from 4.2.0 to 4.6.6
+
+- [#17575](https://github.com/medusajs/medusa/pull/17575) [`2f0b2e9`](https://github.com/medusajs/medusa/commit/2f0b2e94d6fa7193386d83b1e72bb0fc65caeddf) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(types,utils,dashboard): update bignumber.js to 11.1.5
+
+- [#17572](https://github.com/medusajs/medusa/pull/17572) [`842d781`](https://github.com/medusajs/medusa/commit/842d781152debf6cd6d4daafcd57cb1af295a841) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(deps): update admin and design-system UI dependencies (clsx 2.1.1, cmdk 1.1.1, copy-to-clipboard 4.0.2, date-fns 4.4.0, @dnd-kit/sortable 10.0.0 with @dnd-kit/core ^6.3.0, @hookform/resolvers 6.0.0, match-sorter 8.3.0, motion 14.6.0, react-currency-input-field 4.0.14, react-helmet-async 3.0.0, react-jwt 2.1.1, sonner 2.0.8)
+
+- [#17567](https://github.com/medusajs/medusa/pull/17567) [`52caddd`](https://github.com/medusajs/medusa/commit/52cadddcf34fdbbc70be34aecd036d6885e8fa5d) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(deps): update development and test tooling (cross-env 10.1.0, esbuild 0.28.2, tsup 9.0.0, expect-type 1.4.0, @faker-js/faker 10.6.0, jsdom 30.1.3, @types/jsonwebtoken 9.0.10, msw 3.0.3, rimraf 6.1.3, Testing Library, turbo 2.11.10, @types/node 22, boxen 9.0.0, chalk 6.0.1, ci-info 4.4.0, commander 15.0.0, configstore 8.0.0, dotenv 18.0.9, execa 10.2.1, get-port 7.2.0, inquirer 14.2.4, @inquirer/checkbox 5.2.7, @inquirer/confirm 6.3.4, @inquirer/input 5.1.8, is-docker 4.0.0, meant 2.0.1, open 11.0.4, openapi3-ts 4.6.2, ora 9.4.1, @readme/openapi-parser 10.0.0, @redocly/cli 2.71.0, stack-trace 1.0.0, swagger-inline 8.1.0, yargs 18.2.0) and remove unused development dependencies; drop hosted-git-info from @medusajs/cli; fix the medusa-oas-cli circular patch recommendation crashing on references nested in inline schemas; `medusa-oas docs --preview` now serves a static Redoc 3 build since Redocly removed `preview-docs`; replace chalk with Node's built-in `util.styleText` in CommonJS packages; replace uuid with Node's built-in `crypto.randomUUID`; replace get-port with a built-in free-port helper in @medusajs/test-utils
+
+- Updated dependencies [[`9d55082`](https://github.com/medusajs/medusa/commit/9d55082bf9706e45b148100808f4d4550b9105bc), [`6d38bc8`](https://github.com/medusajs/medusa/commit/6d38bc8773d8db0b928872f6376c3ee9196970ae), [`842d781`](https://github.com/medusajs/medusa/commit/842d781152debf6cd6d4daafcd57cb1af295a841), [`52caddd`](https://github.com/medusajs/medusa/commit/52cadddcf34fdbbc70be34aecd036d6885e8fa5d), [`80deffc`](https://github.com/medusajs/medusa/commit/80deffc6ffdbd39d49036749a9806667d4235050), [`5ac3fdc`](https://github.com/medusajs/medusa/commit/5ac3fdcbf82e818337d424852c778ce2ffd5e8e9)]:
+  - @medusajs/js-sdk@2.22.2
+  - @medusajs/ui@4.2.9
+  - @medusajs/admin-shared@2.22.2
+  - @medusajs/icons@2.22.2
+
+## 2.22.1
+
+### Patch Changes
+
+- [#17459](https://github.com/medusajs/medusa/pull/17459) [`3a3207347379b065142895fb0740442fea5f4033`](https://github.com/medusajs/medusa/commit/3a3207347379b065142895fb0740442fea5f4033) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils,dashboard,loyalty-plugin): add the Haitian Gourde (HTG) currency
+
+- [#17458](https://github.com/medusajs/medusa/pull/17458) [`8ef41c356312e73b76cdcf19be19cff80c466b76`](https://github.com/medusajs/medusa/commit/8ef41c356312e73b76cdcf19be19cff80c466b76) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): define missing build-time constants in the dev server config
+
+- [#17438](https://github.com/medusajs/medusa/pull/17438) [`33deceee8465af8e04f0cfa77090c2208db51658`](https://github.com/medusajs/medusa/commit/33deceee8465af8e04f0cfa77090c2208db51658) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): let Enter activate buttons and links inside modal and drawer forms
+
+- [#17469](https://github.com/medusajs/medusa/pull/17469) [`6917a271ff2dd5afbd98c27bdca44c6bdfbd1630`](https://github.com/medusajs/medusa/commit/6917a271ff2dd5afbd98c27bdca44c6bdfbd1630) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): apply the product list filters to product exports
+
+- [#17431](https://github.com/medusajs/medusa/pull/17431) [`879fb81983bc33ae3901a9aecba63dfebe040c43`](https://github.com/medusajs/medusa/commit/879fb81983bc33ae3901a9aecba63dfebe040c43) Thanks [@vethan](https://github.com/vethan)! - fix(order,dashboard): stop return requests exceeding the returnable quantity. Units already received or dismissed on an earlier return are no longer counted as available to return, and the return, exchange and claim forms cap the quantity input at the returnable quantity.
+
+- [#17445](https://github.com/medusajs/medusa/pull/17445) [`8604053686b9b4c5bf033f03dc32412f9de902ce`](https://github.com/medusajs/medusa/commit/8604053686b9b4c5bf033f03dc32412f9de902ce) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): stop product media edit on failed upload and show the error
+
+- Updated dependencies [[`7c3b0339379efeda7863f48b9f60e3391cece091`](https://github.com/medusajs/medusa/commit/7c3b0339379efeda7863f48b9f60e3391cece091), [`89f67a6a0bc8183fb5fa3243138a2d38e247774c`](https://github.com/medusajs/medusa/commit/89f67a6a0bc8183fb5fa3243138a2d38e247774c)]:
+  - @medusajs/js-sdk@2.22.1
+  - @medusajs/ui@4.2.8
+  - @medusajs/admin-shared@2.22.1
+  - @medusajs/icons@2.22.1
+
+## 2.22.0
+
+### Minor Changes
+
+- [#17089](https://github.com/medusajs/medusa/pull/17089) [`d249d29ddef76d0bde0b68899b9fe5f9faa1ef6a`](https://github.com/medusajs/medusa/commit/d249d29ddef76d0bde0b68899b9fe5f9faa1ef6a) Thanks [@shahednasser](https://github.com/shahednasser)! - chore: drop Node.js 20 support and require Node.js v22.22.0 or later
+
+### Patch Changes
+
+- [#17084](https://github.com/medusajs/medusa/pull/17084) [`72ad0d0ed4f99f43ea4a25e892bea67f3760b426`](https://github.com/medusajs/medusa/commit/72ad0d0ed4f99f43ea4a25e892bea67f3760b426) Thanks [@azzliang6](https://github.com/azzliang6)! - fix(dashboard): include fields in region detail loader query key so an incomplete cached region isn't reused
+
+- [#17112](https://github.com/medusajs/medusa/pull/17112) [`f5a7defac0c0b7bfa7e823d69daa0ff6e76f3819`](https://github.com/medusajs/medusa/commit/f5a7defac0c0b7bfa7e823d69daa0ff6e76f3819) Thanks [@ankitbuilds99](https://github.com/ankitbuilds99)! - fix(dashboard): show collection update errors in the admin edit form.
+
+- [#17309](https://github.com/medusajs/medusa/pull/17309) [`ba64b9f46f7eb6b3378f68096532f897003703b8`](https://github.com/medusajs/medusa/commit/ba64b9f46f7eb6b3378f68096532f897003703b8) Thanks [@medusa-agents](https://github.com/apps/medusa-agents)! - fix(dashboard): Load additional pages in product organization comboboxes
+
+- [#17199](https://github.com/medusajs/medusa/pull/17199) [`665e494019cabd3f4b89cce3242c31f12b657702`](https://github.com/medusajs/medusa/commit/665e494019cabd3f4b89cce3242c31f12b657702) Thanks [@soroush2025](https://github.com/soroush2025)! - feat(dashboard): add Iran's provinces to the country-states data
+
+  Iran (`IR`) had no sub-national entries in `country-states.ts`, so the
+  province select was disabled for Iranian addresses and province-level tax
+  regions could not be created from the dashboard. The 31 ISO 3166-2:IR
+  provinces (`IR-00` Markazi through `IR-30` Alborz) are now included.
+
+- [#17083](https://github.com/medusajs/medusa/pull/17083) [`a49dd4d78fdfad0bba8708bc3ef78e1aaae79123`](https://github.com/medusajs/medusa/commit/a49dd4d78fdfad0bba8708bc3ef78e1aaae79123) Thanks [@Stratkoss](https://github.com/Stratkoss)! - fix(i18n): use Czech genitive plural for counts of 5 and above
+
+- [#17197](https://github.com/medusajs/medusa/pull/17197) [`11e0269bda3769ecd9cff1c1d66bdde4ad4de559`](https://github.com/medusajs/medusa/commit/11e0269bda3769ecd9cff1c1d66bdde4ad4de559) Thanks [@soroush2025](https://github.com/soroush2025)! - fix(dashboard): remove stale keys from the Persian translation
+
+  The Persian (`fa`) translation file contained 18 keys that are not in
+  `en.json`: 15 camelCase `app.search.groups.*` names that were renamed
+  to snake_case, and three tax keys (`taxRegions.create.errors.rateIsRequired`,
+  `taxRegions.create.errors.nameIsRequired`, `taxes.taxRate.editTaxRate`)
+  that were removed from `en.json`. i18next could never reach them, and the
+  translation schema rejects additional properties, so
+  `yarn i18n:validate fa.json` failed.
+
+  No Persian value is modified and no keys are added.
+
+- [#16669](https://github.com/medusajs/medusa/pull/16669) [`7906936a5f360acee5f0b8790919e959c7e4a2eb`](https://github.com/medusajs/medusa/commit/7906936a5f360acee5f0b8790919e959c7e4a2eb) Thanks [@vansh17June](https://github.com/vansh17June)! - fix(dashboard): render refund reason selector in balance settlement refund form
+
+- [#17354](https://github.com/medusajs/medusa/pull/17354) [`69d91769294aa42034e72a55325ac661e57edb8b`](https://github.com/medusajs/medusa/commit/69d91769294aa42034e72a55325ac661e57edb8b) Thanks [@sradevski](https://github.com/sradevski)! - fix(dashboard): filter search reindex by `id` instead of the nonexistent `ids` property
+
+- [#17166](https://github.com/medusajs/medusa/pull/17166) [`bf69d091b2dc3f86655e3067533c953f2138e258`](https://github.com/medusajs/medusa/commit/bf69d091b2dc3f86655e3067533c953f2138e258) Thanks [@sradevski](https://github.com/sradevski)! - fix(dashboard): keep payment provider identifiers that contain underscores, such as Medusa Payments account IDs, and show formatted provider names on order payments
+
+- [#17061](https://github.com/medusajs/medusa/pull/17061) [`d5e01f88a32961fda4550bf54b6014ce4e5a64ba`](https://github.com/medusajs/medusa/commit/d5e01f88a32961fda4550bf54b6014ce4e5a64ba) Thanks [@PINYOPATTANAWASANPORN](https://github.com/PINYOPATTANAWASANPORN)! - fix(dashboard): use display_name from API in regions table countries cell
+
+- [#17118](https://github.com/medusajs/medusa/pull/17118) [`146c46b0ad1146b40595c8ef586c4d5890982603`](https://github.com/medusajs/medusa/commit/146c46b0ad1146b40595c8ef586c4d5890982603) Thanks [@theluckystrike](https://github.com/theluckystrike)! - fix(dashboard): restore dropped placeholders and Trans tags in the ar, el, es, fr and ptPT locales
+
+- [#17382](https://github.com/medusajs/medusa/pull/17382) [`1db74006ede40300afe64970024688a1a9c2a936`](https://github.com/medusajs/medusa/commit/1db74006ede40300afe64970024688a1a9c2a936) Thanks [@shahednasser](https://github.com/shahednasser)! - chore: ship AGENTS.md in published packages and add agent discovery fields to package.json
+
+- [#17154](https://github.com/medusajs/medusa/pull/17154) [`d37c79548bad6e9ef2ad00cfa63bdcf4be123ba4`](https://github.com/medusajs/medusa/commit/d37c79548bad6e9ef2ad00cfa63bdcf4be123ba4) Thanks [@AndyMik90](https://github.com/AndyMik90)! - feat(dashboard): allow removing tracking rows in the create shipment form
+
+- [#16142](https://github.com/medusajs/medusa/pull/16142) [`a491ca71f438e1f35a496d63d29141e15bc56c93`](https://github.com/medusajs/medusa/commit/a491ca71f438e1f35a496d63d29141e15bc56c93) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(dashboard, core-flows, js-sdk, types, medusa): add export customers feature
+
+- Updated dependencies [[`d249d29ddef76d0bde0b68899b9fe5f9faa1ef6a`](https://github.com/medusajs/medusa/commit/d249d29ddef76d0bde0b68899b9fe5f9faa1ef6a), [`c522ce6c070a85ed735fa0e1ea281b7641935a96`](https://github.com/medusajs/medusa/commit/c522ce6c070a85ed735fa0e1ea281b7641935a96), [`1db74006ede40300afe64970024688a1a9c2a936`](https://github.com/medusajs/medusa/commit/1db74006ede40300afe64970024688a1a9c2a936), [`a491ca71f438e1f35a496d63d29141e15bc56c93`](https://github.com/medusajs/medusa/commit/a491ca71f438e1f35a496d63d29141e15bc56c93), [`0e64e7da490fb3c8b8b6255f28cd76a2508be1a3`](https://github.com/medusajs/medusa/commit/0e64e7da490fb3c8b8b6255f28cd76a2508be1a3)]:
+  - @medusajs/js-sdk@2.22.0
+  - @medusajs/admin-shared@2.22.0
+  - @medusajs/icons@2.22.0
+  - @medusajs/ui@4.2.7
+
 ## 2.21.2
 
 ### Patch Changes

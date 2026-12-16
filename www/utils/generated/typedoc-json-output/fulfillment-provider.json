@@ -1,12 +1,13 @@
 {
-	"id": 44085,
+	"schemaVersion": "2.0",
+	"id": 48986,
 	"name": "fulfillment-provider",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 44086,
+			"id": 48987,
 			"name": "AbstractFulfillmentProviderService",
 			"variant": "declaration",
 			"kind": 128,
@@ -25,7 +26,7 @@
 			},
 			"children": [
 				{
-					"id": 44087,
+					"id": 48988,
 					"name": "identifier",
 					"variant": "declaration",
 					"kind": 1024,
@@ -86,9 +87,9 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 80,
+							"line": 78,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L80"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L78"
 						}
 					],
 					"type": {
@@ -97,21 +98,21 @@
 					}
 				},
 				{
-					"id": 44092,
+					"id": 48993,
 					"name": "constructor",
 					"variant": "declaration",
 					"kind": 512,
 					"flags": {},
 					"signatures": [
 						{
-							"id": 44093,
+							"id": 48994,
 							"name": "AbstractFulfillmentProviderService",
 							"variant": "signature",
 							"kind": 16384,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 44086,
+								"target": 48987,
 								"name": "AbstractFulfillmentProviderService",
 								"package": "@medusajs/utils"
 							}
@@ -119,7 +120,7 @@
 					]
 				},
 				{
-					"id": 44096,
+					"id": 48997,
 					"name": "getFulfillmentOptions",
 					"variant": "declaration",
 					"kind": 2048,
@@ -127,14 +128,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 131,
+							"line": 129,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L131"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L129"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44097,
+							"id": 48998,
 							"name": "getFulfillmentOptions",
 							"variant": "signature",
 							"kind": 4096,
@@ -202,15 +203,16 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 131,
+									"line": 129,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L131"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L129"
 								}
 							],
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -219,7 +221,8 @@
 										"elementType": {
 											"type": "reference",
 											"target": {
-												"sourceFileName": "../../../../packages/core/types/src/fulfillment/provider.ts",
+												"packageName": "@medusajs/types",
+												"packagePath": "src/fulfillment/provider.ts",
 												"qualifiedName": "FulfillmentOption"
 											},
 											"name": "FulfillmentOption",
@@ -244,7 +247,7 @@
 					}
 				},
 				{
-					"id": 44098,
+					"id": 48999,
 					"name": "validateFulfillmentData",
 					"variant": "declaration",
 					"kind": 2048,
@@ -252,14 +255,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 167,
+							"line": 165,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L167"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L165"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44099,
+							"id": 49000,
 							"name": "validateFulfillmentData",
 							"variant": "signature",
 							"kind": 4096,
@@ -327,14 +330,14 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 167,
+									"line": 165,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L167"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L165"
 								}
 							],
 							"parameters": [
 								{
-									"id": 44100,
+									"id": 49001,
 									"name": "optionData",
 									"variant": "param",
 									"kind": 32768,
@@ -358,7 +361,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -376,7 +380,7 @@
 									}
 								},
 								{
-									"id": 44101,
+									"id": 49002,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -400,7 +404,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -418,7 +423,7 @@
 									}
 								},
 								{
-									"id": 44102,
+									"id": 49003,
 									"name": "context",
 									"variant": "param",
 									"kind": 32768,
@@ -434,7 +439,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/fulfillment/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/fulfillment/provider.ts",
 											"qualifiedName": "ValidateFulfillmentDataContext"
 										},
 										"name": "ValidateFulfillmentDataContext",
@@ -445,7 +451,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -471,7 +478,7 @@
 					}
 				},
 				{
-					"id": 44103,
+					"id": 49004,
 					"name": "validateOption",
 					"variant": "declaration",
 					"kind": 2048,
@@ -479,14 +486,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 192,
+							"line": 190,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L192"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L190"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44104,
+							"id": 49005,
 							"name": "validateOption",
 							"variant": "signature",
 							"kind": 4096,
@@ -546,14 +553,14 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 192,
+									"line": 190,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L192"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L190"
 								}
 							],
 							"parameters": [
 								{
-									"id": 44105,
+									"id": 49006,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -569,7 +576,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -590,7 +598,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -616,7 +625,7 @@
 					}
 				},
 				{
-					"id": 44106,
+					"id": 49007,
 					"name": "canCalculate",
 					"variant": "declaration",
 					"kind": 2048,
@@ -624,14 +633,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 215,
+							"line": 213,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L215"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L213"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44107,
+							"id": 49008,
 							"name": "canCalculate",
 							"variant": "signature",
 							"kind": 4096,
@@ -678,7 +687,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "getFulfillmentOptions",
-										"target": 44096
+										"target": 48997
 									},
 									{
 										"kind": "text",
@@ -709,14 +718,14 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 215,
+									"line": 213,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L215"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L213"
 								}
 							],
 							"parameters": [
 								{
-									"id": 44108,
+									"id": 49009,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -740,7 +749,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/fulfillment/mutations/shipping-option.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/fulfillment/mutations/shipping-option.ts",
 											"qualifiedName": "CreateShippingOptionDTO"
 										},
 										"name": "CreateShippingOptionDTO",
@@ -751,7 +761,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -777,7 +788,7 @@
 					}
 				},
 				{
-					"id": 44109,
+					"id": 49010,
 					"name": "calculatePrice",
 					"variant": "declaration",
 					"kind": 2048,
@@ -785,14 +796,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 279,
+							"line": 277,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L279"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L277"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44110,
+							"id": 49011,
 							"name": "calculatePrice",
 							"variant": "signature",
 							"kind": 4096,
@@ -831,7 +842,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "getFulfillmentOptions",
-										"target": 44096
+										"target": 48997
 									},
 									{
 										"kind": "text",
@@ -849,7 +860,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "validateFulfillmentData",
-										"target": 44098
+										"target": 48999
 									},
 									{
 										"kind": "text",
@@ -888,14 +899,14 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 279,
+									"line": 277,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L279"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L277"
 								}
 							],
 							"parameters": [
 								{
-									"id": 44111,
+									"id": 49012,
 									"name": "optionData",
 									"variant": "param",
 									"kind": 32768,
@@ -919,7 +930,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -937,7 +949,7 @@
 									}
 								},
 								{
-									"id": 44112,
+									"id": 49013,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -961,7 +973,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -979,7 +992,7 @@
 									}
 								},
 								{
-									"id": 44113,
+									"id": 49014,
 									"name": "context",
 									"variant": "param",
 									"kind": 32768,
@@ -1006,7 +1019,8 @@
 											{
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../../../packages/core/types/src/fulfillment/common/cart.ts",
+													"packageName": "@medusajs/types",
+													"packagePath": "src/fulfillment/common/cart.ts",
 													"qualifiedName": "CartPropsForFulfillment"
 												},
 												"name": "CartPropsForFulfillment",
@@ -1023,14 +1037,16 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/fulfillment/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/fulfillment/provider.ts",
 											"qualifiedName": "CalculatedShippingOptionPrice"
 										},
 										"name": "CalculatedShippingOptionPrice",
@@ -1054,7 +1070,7 @@
 					}
 				},
 				{
-					"id": 44114,
+					"id": 49015,
 					"name": "createFulfillment",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1062,14 +1078,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 333,
+							"line": 331,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L333"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L331"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44115,
+							"id": 49016,
 							"name": "createFulfillment",
 							"variant": "signature",
 							"kind": 4096,
@@ -1145,14 +1161,14 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 333,
+									"line": 331,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L333"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L331"
 								}
 							],
 							"parameters": [
 								{
-									"id": 44116,
+									"id": 49017,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -1176,7 +1192,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -1194,7 +1211,7 @@
 									}
 								},
 								{
-									"id": 44117,
+									"id": 49018,
 									"name": "items",
 									"variant": "param",
 									"kind": 32768,
@@ -1212,21 +1229,24 @@
 										"elementType": {
 											"type": "reference",
 											"target": {
-												"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+												"packageName": "typescript",
+												"packagePath": "lib/lib.es5.d.ts",
 												"qualifiedName": "Partial"
 											},
 											"typeArguments": [
 												{
 													"type": "reference",
 													"target": {
-														"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+														"packageName": "typescript",
+														"packagePath": "lib/lib.es5.d.ts",
 														"qualifiedName": "Omit"
 													},
 													"typeArguments": [
 														{
 															"type": "reference",
 															"target": {
-																"sourceFileName": "../../../../packages/core/types/src/fulfillment/common/fulfillment-item.ts",
+																"packageName": "@medusajs/types",
+																"packagePath": "src/fulfillment/common/fulfillment-item.ts",
 																"qualifiedName": "FulfillmentItemDTO"
 															},
 															"name": "FulfillmentItemDTO",
@@ -1247,7 +1267,7 @@
 									}
 								},
 								{
-									"id": 44118,
+									"id": 49019,
 									"name": "order",
 									"variant": "param",
 									"kind": 32768,
@@ -1264,20 +1284,18 @@
 										"type": "union",
 										"types": [
 											{
-												"type": "intrinsic",
-												"name": "undefined"
-											},
-											{
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+													"packageName": "typescript",
+													"packagePath": "lib/lib.es5.d.ts",
 													"qualifiedName": "Partial"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/types/src/fulfillment/common/order.ts",
+															"packageName": "@medusajs/types",
+															"packagePath": "src/fulfillment/common/order.ts",
 															"qualifiedName": "FulfillmentOrderDTO"
 														},
 														"name": "FulfillmentOrderDTO",
@@ -1286,12 +1304,16 @@
 												],
 												"name": "Partial",
 												"package": "typescript"
+											},
+											{
+												"type": "intrinsic",
+												"name": "undefined"
 											}
 										]
 									}
 								},
 								{
-									"id": 44119,
+									"id": 49020,
 									"name": "fulfillment",
 									"variant": "param",
 									"kind": 32768,
@@ -1307,21 +1329,24 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Partial"
 										},
 										"typeArguments": [
 											{
 												"type": "reference",
 												"target": {
-													"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+													"packageName": "typescript",
+													"packagePath": "lib/lib.es5.d.ts",
 													"qualifiedName": "Omit"
 												},
 												"typeArguments": [
 													{
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../../../packages/core/types/src/fulfillment/common/fulfillment.ts",
+															"packageName": "@medusajs/types",
+															"packagePath": "src/fulfillment/common/fulfillment.ts",
 															"qualifiedName": "FulfillmentDTO"
 														},
 														"name": "FulfillmentDTO",
@@ -1332,15 +1357,15 @@
 														"types": [
 															{
 																"type": "literal",
+																"value": "provider_id"
+															},
+															{
+																"type": "literal",
 																"value": "data"
 															},
 															{
 																"type": "literal",
 																"value": "items"
-															},
-															{
-																"type": "literal",
-																"value": "provider_id"
 															}
 														]
 													}
@@ -1354,7 +1379,7 @@
 									}
 								},
 								{
-									"id": 44120,
+									"id": 49021,
 									"name": "additionalData",
 									"variant": "param",
 									"kind": 32768,
@@ -1380,7 +1405,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -1401,14 +1427,16 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/fulfillment/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/fulfillment/provider.ts",
 											"qualifiedName": "CreateFulfillmentResult"
 										},
 										"name": "CreateFulfillmentResult",
@@ -1432,7 +1460,7 @@
 					}
 				},
 				{
-					"id": 44121,
+					"id": 49022,
 					"name": "cancelFulfillment",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1440,14 +1468,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 364,
+							"line": 362,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L364"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L362"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44122,
+							"id": 49023,
 							"name": "cancelFulfillment",
 							"variant": "signature",
 							"kind": 4096,
@@ -1474,14 +1502,14 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 364,
+									"line": 362,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L364"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L362"
 								}
 							],
 							"parameters": [
 								{
-									"id": 44123,
+									"id": 49024,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -1505,7 +1533,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -1526,7 +1555,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -1552,7 +1582,7 @@
 					}
 				},
 				{
-					"id": 44124,
+					"id": 49025,
 					"name": "getFulfillmentDocuments",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1560,14 +1590,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 384,
+							"line": 382,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L384"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L382"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44125,
+							"id": 49026,
 							"name": "getFulfillmentDocuments",
 							"variant": "signature",
 							"kind": 4096,
@@ -1603,14 +1633,14 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 384,
+									"line": 382,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L384"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L382"
 								}
 							],
 							"parameters": [
 								{
-									"id": 44126,
+									"id": 49027,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -1634,7 +1664,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -1655,7 +1686,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -1684,7 +1716,7 @@
 					}
 				},
 				{
-					"id": 44127,
+					"id": 49028,
 					"name": "createReturnFulfillment",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1692,14 +1724,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 421,
+							"line": 419,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L421"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L419"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44128,
+							"id": 49029,
 							"name": "createReturnFulfillment",
 							"variant": "signature",
 							"kind": 4096,
@@ -1783,14 +1815,14 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 421,
+									"line": 419,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L421"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L419"
 								}
 							],
 							"parameters": [
 								{
-									"id": 44129,
+									"id": 49030,
 									"name": "fulfillment",
 									"variant": "param",
 									"kind": 32768,
@@ -1806,7 +1838,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -1827,14 +1860,16 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/fulfillment/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/fulfillment/provider.ts",
 											"qualifiedName": "CreateFulfillmentResult"
 										},
 										"name": "CreateFulfillmentResult",
@@ -1858,7 +1893,7 @@
 					}
 				},
 				{
-					"id": 44130,
+					"id": 49031,
 					"name": "getReturnDocuments",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1866,14 +1901,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 443,
+							"line": 441,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L443"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L441"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44131,
+							"id": 49032,
 							"name": "getReturnDocuments",
 							"variant": "signature",
 							"kind": 4096,
@@ -1909,14 +1944,14 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 443,
+									"line": 441,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L443"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L441"
 								}
 							],
 							"parameters": [
 								{
-									"id": 44132,
+									"id": 49033,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -1940,7 +1975,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -1961,7 +1997,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -1990,7 +2027,7 @@
 					}
 				},
 				{
-					"id": 44133,
+					"id": 49034,
 					"name": "getShipmentDocuments",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1998,14 +2035,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 464,
+							"line": 462,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L464"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L462"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44134,
+							"id": 49035,
 							"name": "getShipmentDocuments",
 							"variant": "signature",
 							"kind": 4096,
@@ -2041,14 +2078,14 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 464,
+									"line": 462,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L464"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L462"
 								}
 							],
 							"parameters": [
 								{
-									"id": 44135,
+									"id": 49036,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -2072,7 +2109,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -2093,7 +2131,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -2122,7 +2161,7 @@
 					}
 				},
 				{
-					"id": 44136,
+					"id": 49037,
 					"name": "retrieveDocuments",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2130,14 +2169,14 @@
 					"sources": [
 						{
 							"fileName": "provider.ts",
-							"line": 491,
+							"line": 489,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L491"
+							"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L489"
 						}
 					],
 					"signatures": [
 						{
-							"id": 44137,
+							"id": 49038,
 							"name": "retrieveDocuments",
 							"variant": "signature",
 							"kind": 4096,
@@ -2173,14 +2212,14 @@
 							"sources": [
 								{
 									"fileName": "provider.ts",
-									"line": 491,
+									"line": 489,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L491"
+									"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L489"
 								}
 							],
 							"parameters": [
 								{
-									"id": 44138,
+									"id": 49039,
 									"name": "fulfillmentData",
 									"variant": "param",
 									"kind": 32768,
@@ -2204,7 +2243,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -2222,7 +2262,7 @@
 									}
 								},
 								{
-									"id": 44139,
+									"id": 49040,
 									"name": "documentType",
 									"variant": "param",
 									"kind": 32768,
@@ -2252,7 +2292,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -2282,30 +2323,30 @@
 				{
 					"title": "Constructors",
 					"children": [
-						44092
+						48993
 					]
 				},
 				{
 					"title": "Properties",
 					"children": [
-						44087
+						48988
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						44096,
-						44098,
-						44103,
-						44106,
-						44109,
-						44114,
-						44121,
-						44124,
-						44127,
-						44130,
-						44133,
-						44136
+						48997,
+						48999,
+						49004,
+						49007,
+						49010,
+						49015,
+						49022,
+						49025,
+						49028,
+						49031,
+						49034,
+						49037
 					]
 				}
 			],
@@ -2314,14 +2355,15 @@
 					"fileName": "provider.ts",
 					"line": 65,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/utils/src/fulfillment/provider.ts#L65"
+					"url": "https://github.com/medusajs/medusa/blob/7bf1bfd455fd6a9b4c1567bf45dc6a3d9512f8f4/packages/core/utils/src/fulfillment/provider.ts#L65"
 				}
 			],
 			"implementedTypes": [
 				{
 					"type": "reference",
 					"target": {
-						"sourceFileName": "../../../../packages/core/types/src/fulfillment/provider.ts",
+						"packageName": "@medusajs/types",
+						"packagePath": "src/fulfillment/provider.ts",
 						"qualifiedName": "IFulfillmentProvider"
 					},
 					"name": "IFulfillmentProvider",
@@ -2334,198 +2376,245 @@
 		{
 			"title": "Classes",
 			"children": [
-				44086
+				48987
 			]
 		}
 	],
 	"packageName": "@medusajs/utils",
 	"symbolIdMap": {
-		"44085": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"48986": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": ""
 		},
-		"44086": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"48987": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService"
 		},
-		"44087": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"48988": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.identifier"
 		},
-		"44096": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"48997": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.getFulfillmentOptions"
 		},
-		"44097": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"48998": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.getFulfillmentOptions"
 		},
-		"44098": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"48999": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.validateFulfillmentData"
 		},
-		"44099": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49000": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.validateFulfillmentData"
 		},
-		"44100": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49001": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "optionData"
 		},
-		"44101": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49002": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "data"
 		},
-		"44102": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49003": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "context"
 		},
-		"44103": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49004": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.validateOption"
 		},
-		"44104": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49005": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.validateOption"
 		},
-		"44105": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49006": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "data"
 		},
-		"44106": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49007": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.canCalculate"
 		},
-		"44107": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49008": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.canCalculate"
 		},
-		"44108": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49009": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "data"
 		},
-		"44109": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49010": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.calculatePrice"
 		},
-		"44110": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49011": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.calculatePrice"
 		},
-		"44111": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49012": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "optionData"
 		},
-		"44112": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49013": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "data"
 		},
-		"44113": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49014": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "context"
 		},
-		"44114": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49015": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.createFulfillment"
 		},
-		"44115": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49016": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.createFulfillment"
 		},
-		"44116": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49017": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "data"
 		},
-		"44117": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49018": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "items"
 		},
-		"44118": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49019": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "order"
 		},
-		"44119": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49020": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "fulfillment"
 		},
-		"44120": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49021": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "additionalData"
 		},
-		"44121": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49022": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.cancelFulfillment"
 		},
-		"44122": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49023": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.cancelFulfillment"
 		},
-		"44123": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49024": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "data"
 		},
-		"44124": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49025": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.getFulfillmentDocuments"
 		},
-		"44125": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49026": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.getFulfillmentDocuments"
 		},
-		"44126": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49027": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "data"
 		},
-		"44127": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49028": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.createReturnFulfillment"
 		},
-		"44128": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49029": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.createReturnFulfillment"
 		},
-		"44129": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49030": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "fulfillment"
 		},
-		"44130": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49031": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.getReturnDocuments"
 		},
-		"44131": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49032": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.getReturnDocuments"
 		},
-		"44132": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49033": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "data"
 		},
-		"44133": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49034": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.getShipmentDocuments"
 		},
-		"44134": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49035": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.getShipmentDocuments"
 		},
-		"44135": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49036": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "data"
 		},
-		"44136": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49037": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.retrieveDocuments"
 		},
-		"44137": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49038": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "AbstractFulfillmentProviderService.retrieveDocuments"
 		},
-		"44138": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49039": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "fulfillmentData"
 		},
-		"44139": {
-			"sourceFileName": "../../../../packages/core/utils/src/fulfillment/provider.ts",
+		"49040": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/fulfillment/provider.ts",
 			"qualifiedName": "documentType"
 		}
 	},
@@ -2534,7 +2623,7 @@
 			"1": "../../../../packages/core/utils/src/fulfillment/provider.ts"
 		},
 		"reflections": {
-			"1": 44085
+			"1": 48986
 		}
 	}
 }

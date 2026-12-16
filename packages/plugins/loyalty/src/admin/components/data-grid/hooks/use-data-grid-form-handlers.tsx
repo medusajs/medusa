@@ -1,3 +1,4 @@
+import { DataTableRowData } from "@medusajs/ui"
 import get from "lodash/get"
 import set from "lodash/set"
 import { useCallback } from "react"
@@ -10,15 +11,18 @@ import {
   DataGridToggleableNumber,
 } from "../types"
 
-type UseDataGridFormHandlersOptions<TData, TFieldValues extends FieldValues> = {
+type UseDataGridFormHandlersOptions<
+  TData extends DataTableRowData,
+  TFieldValues extends FieldValues,
+> = {
   matrix: DataGridMatrix<TData, TFieldValues>
   form: UseFormReturn<TFieldValues>
   anchor: DataGridCoordinates | null
 }
 
 export const useDataGridFormHandlers = <
-  TData,
-  TFieldValues extends FieldValues
+  TData extends DataTableRowData,
+  TFieldValues extends FieldValues,
 >({
   matrix,
   form,
@@ -140,7 +144,7 @@ function convertToggleableNumber(value: any): {
 }
 
 function setValue<
-  T extends DataGridToggleableNumber = DataGridToggleableNumber
+  T extends DataGridToggleableNumber = DataGridToggleableNumber,
 >(
   currentValues: any,
   field: string,

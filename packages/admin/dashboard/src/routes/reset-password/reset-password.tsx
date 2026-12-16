@@ -14,6 +14,7 @@ import {
   useResetPasswordForEmailPass,
   useUpdateProviderForEmailPass,
 } from "../../hooks/api/auth"
+import { isBlockedPasswordRequest } from "../../lib/is-blocked-password-request"
 
 const ResetPasswordInstructionsSchema = z.object({
   email: z.string().email(),
@@ -84,7 +85,7 @@ const InvalidResetToken = () => {
               <Link
                 key="login-link"
                 to="/login"
-                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover outline-none"
+                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover outline-hidden"
               />,
             ]}
           />
@@ -132,7 +133,11 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
           setShowAlert(true)
         },
         onError: (error) => {
-          toast.error(error.message)
+          toast.error(
+            isBlockedPasswordRequest(error)
+              ? t("errors.passwordChangeBlocked")
+              : error.message || t("errors.serverError")
+          )
         },
       }
     )
@@ -224,7 +229,7 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
               <Link
                 key="login-link"
                 to="/login"
-                className="text-ui-fg-base transition-fg hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover outline-none"
+                className="hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover text-ui-fg-base transition-fg outline-hidden"
               />,
             ]}
           />
@@ -330,7 +335,7 @@ export const ResetPassword = () => {
               <Link
                 key="login-link"
                 to="/login"
-                className="text-ui-fg-base transition-fg hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover outline-none"
+                className="hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover text-ui-fg-base transition-fg outline-hidden"
               />,
             ]}
           />

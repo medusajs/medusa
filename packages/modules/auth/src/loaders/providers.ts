@@ -28,20 +28,18 @@ const validateCloudOptions = (options: AuthModuleOptions["cloud"]) => {
     oauth_token_endpoint,
     oauth_audience,
     environment_handle,
-    sandbox_handle,
-    api_key,
     callback_url,
   } = options ?? {}
 
-  if (!environment_handle && !sandbox_handle) {
+  if (!environment_handle) {
     return false
   }
 
+  // Without an API key, the provider authenticates with a Medusa OIDC token
   if (
     !oauth_authorize_endpoint ||
     !oauth_token_endpoint ||
     !oauth_audience ||
-    !api_key ||
     !callback_url
   ) {
     return false

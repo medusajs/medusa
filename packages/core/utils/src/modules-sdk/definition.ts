@@ -24,6 +24,9 @@ export const Modules = {
   CURRENCY: "currency",
   FILE: "file",
   NOTIFICATION: "notification",
+  /**
+   * @deprecated The Index Module is deprecated and will be removed in a future release. Use `query.graph()` instead, which filters across linked modules: https://docs.medusajs.com/learn/fundamentals/query#filter-by-linked-data-models-property
+   */
   INDEX: "index",
   SEARCH: "search",
   LOCKING: "locking",
@@ -31,6 +34,7 @@ export const Modules = {
   CACHING: "caching",
   TRANSLATION: "translation",
   RBAC: "rbac",
+  AUDIT: "audit",
 } as const
 
 export const MODULE_PACKAGE_NAMES = {
@@ -66,6 +70,7 @@ export const MODULE_PACKAGE_NAMES = {
   [Modules.CACHING]: "@medusajs/medusa/caching",
   [Modules.TRANSLATION]: "@medusajs/medusa/translation",
   [Modules.RBAC]: "@medusajs/medusa/rbac",
+  [Modules.AUDIT]: "@medusajs/medusa/audit",
 }
 
 export const REVERSED_MODULE_PACKAGE_NAMES = Object.entries(
@@ -75,7 +80,36 @@ export const REVERSED_MODULE_PACKAGE_NAMES = Object.entries(
   return acc
 }, {})
 
+/**
+ * The workflow engine module `defineConfig` uses when the "workflow_engine_v2"
+ * feature flag is on.
+ */
+export const WORKFLOWS_MODULE_PACKAGE_NAME = "@medusajs/medusa/workflows"
+
+/**
+ * The "workflow_engine_v2" feature flag. When it is on, `defineConfig` uses
+ * `@medusajs/medusa/workflows` instead of the legacy workflow engine modules.
+ */
+export const WORKFLOW_ENGINE_V2_FLAG = {
+  key: "workflow_engine_v2",
+  env_key: "MEDUSA_FF_WORKFLOW_ENGINE_V2",
+}
+
+REVERSED_MODULE_PACKAGE_NAMES[WORKFLOWS_MODULE_PACKAGE_NAME] =
+  Modules.WORKFLOW_ENGINE
+
 // TODO: temporary fix until the event bus, cache and workflow engine are migrated to use providers and therefore only a single resolution will be good
+/**
+ * The legacy workflow engine modules. With the "workflow_engine_v2" feature
+ * flag on, `defineConfig` replaces them with `@medusajs/medusa/workflows`.
+ */
+export const LEGACY_WORKFLOW_ENGINE_PACKAGE_NAMES = [
+  "@medusajs/medusa/workflow-engine-inmemory",
+  "@medusajs/medusa/workflow-engine-redis",
+  "@medusajs/workflow-engine-inmemory",
+  "@medusajs/workflow-engine-redis",
+]
+
 export const TEMPORARY_REDIS_MODULE_PACKAGE_NAMES = {
   [Modules.EVENT_BUS]: "@medusajs/medusa/event-bus-redis",
   [Modules.CACHE]: "@medusajs/medusa/cache-redis",

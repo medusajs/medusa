@@ -1,14 +1,22 @@
+import { validateAuthCallbackWorkflow } from "@medusajs/core-flows"
 import { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
+import { AuthenticationInput, ConfigModule } from "@medusajs/framework/types"
 import {
-  AuthenticationInput,
-  IAuthModuleService,
-} from "@medusajs/framework/types"
-import { MedusaError, Modules } from "@medusajs/framework/utils"
+  ContainerRegistrationKeys,
+  MedusaError,
+} from "@medusajs/framework/utils"
 import { generateJwtTokenWithChecks } from "../../../utils/generate-jwt-token"
+import { isActorAssociationRequired } from "../../../utils/require-actor-association"
 
 export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
   const { actor_type, auth_provider } = req.params
-  const service: IAuthModuleService = req.scope.resolve(Modules.AUTH)
+  const config: ConfigModule = req.scope.resolve(
+    ContainerRegistrationKeys.CONFIG_MODULE
+  )
+  const requiresActorAssociation = isActorAssociationRequired(
+    config,
+    auth_provider
+  )
 
   const authData = {
     url: req.url,
@@ -18,10 +26,18 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
     protocol: req.protocol,
   } as AuthenticationInput
 
-  const { success, error, authIdentity, mfaChallenge } =
-    await service.validateCallback(auth_provider, authData)
+  const {
+    result: { success, error, authIdentity, mfaChallenge },
+  } = await validateAuthCallbackWorkflow(req.scope).run({
+    input: { actor_type, auth_provider, auth_data: authData },
+  })
 
-  if (success && authIdentity) {
+  if (
+    success &&
+    authIdentity &&
+    (!requiresActorAssociation ||
+      !!authIdentity.app_metadata?.[`${actor_type}_id`])
+  ) {
     const result = await generateJwtTokenWithChecks(req.scope, {
       authIdentity,
       mfaChallenge,
@@ -32,9 +48,12 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
     return res.json(result)
   }
 
+  // A distinct error would reveal whether the credentials are valid.
   throw new MedusaError(
     MedusaError.Types.UNAUTHORIZED,
-    error || "Authentication failed"
+    requiresActorAssociation
+      ? "Authentication failed"
+      : error || "Authentication failed"
   )
 }
 

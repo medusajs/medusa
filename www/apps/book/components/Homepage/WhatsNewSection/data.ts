@@ -29,10 +29,64 @@ export type WhatsNewItem = {
 
 export const whatsNewItems: WhatsNewItem[] = [
   {
+    title: "Storefront image transformation",
+    tag: "Medusa Cloud",
+    date: "2026-12-15",
+    link: "https://docs.medusajs.com/cloud/storefront/image-transformation",
+  },
+  {
+    title: "Audit logs in Cloud",
+    tag: "Medusa Cloud",
+    date: "2026-11-26",
+    link: "https://docs.medusajs.com/cloud/organizations/audit-logs",
+  },
+  {
+    title: "Medusa Payments",
+    tag: "Medusa Cloud",
+    date: "2026-11-25",
+    link: "https://docs.medusajs.com/cloud/payments",
+  },
+  {
+    title: "Roles and permissions in Cloud",
+    tag: "Medusa Cloud",
+    date: "2026-11-24",
+    link: "https://docs.medusajs.com/cloud/organizations/roles",
+  },
+  {
+    title: "Medusa ChatGPT plugin",
+    tag: "Medusa Cloud",
+    date: "2026-11-19",
+    link: "https://docs.medusajs.com/cloud/ai-toolkit/medusa-mcp/chatgpt",
+  },
+  {
+    title: "Docs SKILL.md and retrieval endpoint",
+    tag: "Docs",
+    date: "2026-11-19",
+    link: "https://docs.medusajs.com/cloud/ai-toolkit/ai-friendly-docs",
+  },
+  {
+    title: "Migrate from self-hosting to Cloud",
+    tag: "Medusa Cloud",
+    date: "2026-11-13",
+    link: "https://docs.medusajs.com/cloud/migrate-self-hosted",
+  },
+  {
+    title: "RBAC & SSO",
+    tag: "Enterprise",
+    date: "2026-11-04",
+    link: "https://docs.medusajs.com/cloud/enterprise",
+  },
+  {
     title: "Medusa MCP",
     tag: "Medusa Cloud",
-    earlyAccess: true,
-    link: "https://docs.medusajs.com/cloud/medusa-mcp",
+    date: "2026-10-20",
+    link: "https://docs.medusajs.com/cloud/ai-toolkit/medusa-mcp",
+  },
+  {
+    title: "Medusa Security",
+    date: "2026-11-04",
+    link: "https://docs.medusajs.com/cloud/security",
+    tag: "Medusa Cloud",
   },
   {
     title: "Medusa Search",
@@ -55,7 +109,7 @@ export const whatsNewItems: WhatsNewItem[] = [
   {
     title: "AI Assistant in Dashboard",
     date: "2026-08-19",
-    link: "https://docs.medusajs.com/cloud/assistant",
+    link: "https://docs.medusajs.com/cloud/ai-toolkit/assistant",
     tag: "Medusa Cloud",
   },
 ]

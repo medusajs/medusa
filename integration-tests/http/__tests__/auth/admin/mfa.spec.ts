@@ -5,6 +5,7 @@ import {
   createAdminUser,
 } from "../../../../helpers/create-admin-user"
 import { generateTotpCode } from "../../../../../packages/modules/auth/src/utils/totp"
+import { enrollmentCode } from "../../../../helpers/totp"
 
 jest.setTimeout(100000)
 
@@ -25,7 +26,7 @@ const enrollTotpFactor = async (api) => {
     otpauth_url: expect.stringContaining("otpauth://totp/"),
   })
 
-  const code = generateTotpCode({ secret: setup.data.secret })
+  const code = enrollmentCode(setup.data.secret)
   const verified = await api.post(
     `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
     { code },

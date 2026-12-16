@@ -1,22 +1,28 @@
 import { Badge } from "@medusajs/ui"
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table"
+import { DataTableFeatures } from "../../../../../components/table/data-table/data-table-features"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
 import { StatusCell } from "../../../../../components/table/table-cells/common/status-cell"
 import { TransactionStepState } from "../../../types"
-import { getTransactionState, getTransactionStateColor } from "../../../utils"
+import {
+  getExecutionSteps,
+  getTransactionState,
+  getTransactionStateColor,
+} from "../../../utils"
 import { HttpTypes } from "@medusajs/types"
 import {
   DateCell,
   DateHeader,
 } from "../../../../../components/table/table-cells/common/date-cell"
 
-const columnHelper =
-  createColumnHelper<
-    HttpTypes.AdminWorkflowExecutionResponse["workflow_execution"]
-  >()
+const columnHelper = createColumnHelper<
+  DataTableFeatures,
+  HttpTypes.AdminWorkflowExecutionResponse["workflow_execution"]
+>()
 
 export const useWorkflowExecutionTableColumns = (): ColumnDef<
+  DataTableFeatures,
   HttpTypes.AdminWorkflowExecutionResponse["workflow_execution"],
   any
 >[] => {
@@ -51,16 +57,9 @@ export const useWorkflowExecutionTableColumns = (): ColumnDef<
         header: t("workflowExecutions.progressLabel"),
         cell: ({ getValue }) => {
           const steps = getValue()?.steps as
-            | Record<string, HttpTypes.AdminWorkflowExecutionStep>
-            | undefined
+            Record<string, HttpTypes.AdminWorkflowExecutionStep> | undefined
 
-          if (!steps) {
-            return "0 of 0 steps"
-          }
-
-          const actionableSteps = Object.values(steps).filter(
-            (step) => step.id !== ROOT_PREFIX
-          )
+          const actionableSteps = getExecutionSteps(steps)
 
           const completedSteps = actionableSteps.filter(
             (step) => step.invoke.state === TransactionStepState.DONE
@@ -83,5 +82,3 @@ export const useWorkflowExecutionTableColumns = (): ColumnDef<
     [t]
   )
 }
-
-const ROOT_PREFIX = "_root"
