@@ -453,7 +453,6 @@ export async function bundleBackend({
       toKey,
       registry: registry.keys(),
       unusedModules,
-      embedded: files,
       logger,
     })
   }

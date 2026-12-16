@@ -14,9 +14,7 @@ const analysis: BundleAnalysis = {
     { key: "nm:zod/index.js", bytes: 1 },
   ],
   externals: [],
-  copied: [],
   leftOut: [],
-  embedded: { files: 0, bytes: 0 },
   // Helpers, then a, x, y and zod, one line each
   positions: [
     [0, 0, -1],
