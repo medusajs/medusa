@@ -20,8 +20,8 @@
   Building blocks for digital commerce
 </p>
 <p align="center">
-  <a href="https://github.com/medusajs/medusa/blob/develop/LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="Medusa is released under the MIT license." />
+  <a href="https://github.com/medusajs/medusa/blob/develop/packages/modules/providers/auth-oidc/LICENSE">
+    <img src="https://img.shields.io/badge/license-Enterprise-blue.svg" alt="This package is released under the Medusa Enterprise Edition License." />
   </a>
   <a href="https://github.com/medusajs/medusa/blob/develop/CONTRIBUTING.md">
     <img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat" alt="PRs welcome!" />
@@ -102,6 +102,7 @@ The environment variable names above are examples; the provider doesn't read any
 | `issuer` | `string` | Required. The identity provider's issuer URL. Must be `https`, except `localhost` outside production. | - |
 | `client_id` | `string` | Required. The OAuth 2 client ID. | - |
 | `client_secret` | `string` | The OAuth 2 client secret. Omit it for a public client using PKCE only. | - |
+| `token_endpoint_auth_method` | `"client_secret_post"` \| `"client_secret_basic"` | How the client authenticates at the token endpoint when `client_secret` is set. Use `client_secret_basic` for identity providers that only accept credentials in an `Authorization: Basic` header. Requires `client_secret`. If the client ID or secret contains `%`, `+`, `:` (ID only), or non-ASCII characters, they're form-urlencoded per RFC 6749, which providers that don't decode Basic credentials (such as Google and Okta) reject; use `client_secret_post` then. | `"client_secret_post"` |
 | `callback_url` | `string` | Required. The default redirect URI after authentication. | - |
 | `allowed_callback_urls` | `string[]` | Exact-match allowlist for callback URLs passed in a request's `callback_url` body field. If unset, any callback URL is accepted. | - |
 | `scopes` | `string[]` | Scopes to request. Always include `openid`. | `["openid", "email", "profile"]` |

@@ -273,6 +273,7 @@ medusaIntegrationTestRunner({
         })
 
         expect(response.data.products.length).toBe(2)
+        expect(response.data.count).toBe(2)
         expect(response.data.products).toEqual(
           expect.arrayContaining([
             expect.objectContaining({
@@ -1047,6 +1048,41 @@ medusaIntegrationTestRunner({
         expect(response.data.count).toEqual(1)
         expect(response.data.products).toEqual([
           expect.objectContaining({ id: product.id }),
+        ])
+      })
+
+      it("should return the options and option values of a product in their ranked order", async () => {
+        const size = product.options.find((o) => o.title === "size")
+
+        await api.post(
+          `/admin/products/${product.id}/options/batch`,
+          {
+            update: [
+              { product_option_id: size.id, ranks: { small: 0, large: 1 } },
+            ],
+            ranks: { color: 0, size: 1 },
+          },
+          adminHeaders
+        )
+
+        const response = await api.get(
+          `/store/products?id=${product.id}&fields=options.title,options.values.value,options.values.rank`,
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        expect(response.data.products[0].options).toEqual([
+          expect.objectContaining({
+            title: "color",
+            values: [expect.objectContaining({ value: "green", rank: 0 })],
+          }),
+          expect.objectContaining({
+            title: "size",
+            values: [
+              expect.objectContaining({ value: "small", rank: 0 }),
+              expect.objectContaining({ value: "large", rank: 1 }),
+            ],
+          }),
         ])
       })
 
@@ -2067,6 +2103,42 @@ medusaIntegrationTestRunner({
           ],
           default_sales_channel_id: defaultSalesChannel.id,
         })
+      })
+
+      it("should return 404 for a product outside the only sales channel", async () => {
+        const salesChannels = (
+          await api.get("/admin/sales-channels", adminHeaders)
+        ).data.sales_channels
+
+        for (const { id } of salesChannels) {
+          if (id !== defaultSalesChannel.id) {
+            await api.delete(`/admin/sales-channels/${id}`, adminHeaders)
+          }
+        }
+
+        expect(
+          (await api.get("/admin/sales-channels", adminHeaders)).data.count
+        ).toEqual(1)
+
+        const [unlinkedProduct] = await createProducts({
+          title: "unlinked product",
+          status: ProductStatus.PUBLISHED,
+          shipping_profile_id: shippingProfile.id,
+          options: [{ title: "size", values: ["large"] }],
+          variants: [
+            {
+              title: "unlinked variant",
+              options: { size: "large" },
+              prices: [{ amount: 3000, currency_code: "usd" }],
+            },
+          ],
+        })
+
+        const response = await api
+          .get(`/store/products/${unlinkedProduct.id}`, storeHeaders)
+          .catch((e) => e.response)
+
+        expect(response.status).toEqual(404)
       })
 
       it("should retrieve product successfully", async () => {

@@ -1,0 +1,27 @@
+{
+  "name": "integration-tests-workflow-engine",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test:e2e": "jest --forceExit",
+    "test:e2e:chaos": "E2E_CHAOS=1 jest --forceExit --runInBand chaos"
+  },
+  "dependencies": {
+    "@medusajs/framework": "workspace:*",
+    "@medusajs/test-utils": "workspace:*",
+    "@medusajs/workflow-engine": "workspace:*",
+    "@medusajs/workflows": "workspace:*",
+    "ioredis": "^6.0.0",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@swc/core": "^1.16.20",
+    "@swc/jest": "^0.2.36",
+    "@types/pg": "^8.23.1",
+    "jest": "^30.5.2",
+    "jest-environment-node": "^30.5.2",
+    "ts-node": "^10.9.2",
+    "typescript": "npm:@typescript/typescript6@^6.0.2"
+  }
+}

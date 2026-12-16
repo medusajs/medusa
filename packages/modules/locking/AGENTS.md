@@ -48,6 +48,7 @@ Docs: https://docs.medusajs.com/resources/infrastructure-modules/locking.md, htt
 
 - `src/loaders/providers.ts`: always registers `InMemoryLockingProvider` (`identifier = "in-memory"`) under `lp_in-memory` and as the default; then registers each configured provider as `lp_<id>` (alias of its provider registration key). The default becomes the provider with `is_default: true`, or the only configured provider when exactly one is configured.
 - `src/services/locking-provider.ts` resolves `lp_<providerId>`; providers must have a static `identifier` and a non-empty `id`, or registration throws.
+- The service's `__hooks.onApplicationShutdown` calls the optional `shutdown()` of every registered provider (used by `locking-redis` to close its client).
 - `src/providers/in-memory.ts`: process-local `Map` of locks with owner, optional expiration, and a promise queue.
 
 ## Development
@@ -68,4 +69,5 @@ yarn test:integration
 - In-memory locks only protect a single process; multi-instance deployments need the Redis or Postgres provider.
 - `timeout` and `expire` are in seconds. In-memory `execute` uses `timeout` default 5 and minimum 1, waits in the key's queue, and throws on timeout; the job is never started then.
 - `acquire` without `ownerId` on an already locked, non-expired key throws `Failed to acquire lock for key "<key>"`. Re-acquiring with the same `ownerId` succeeds and refreshes `expire`.
+- `release` only deletes a lock whose owner matches the `ownerId` passed; a lock acquired without `ownerId` is released only by a call without one, matching the Redis and Postgres providers.
 - Locks taken by `acquire` without `expire` never expire in memory; release them explicitly.

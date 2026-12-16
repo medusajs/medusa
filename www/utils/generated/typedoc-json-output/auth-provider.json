@@ -1,12 +1,13 @@
 {
-	"id": 43957,
+	"schemaVersion": "2.0",
+	"id": 45393,
 	"name": "auth-provider",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 43958,
+			"id": 45394,
 			"name": "AbstractAuthModuleProvider",
 			"variant": "declaration",
 			"kind": 128,
@@ -27,7 +28,7 @@
 			},
 			"children": [
 				{
-					"id": 43959,
+					"id": 45395,
 					"name": "identifier",
 					"variant": "declaration",
 					"kind": 1024,
@@ -70,7 +71,7 @@
 							},
 							{
 								"kind": "text",
-								"text": " \nproperty in the "
+								"text": "\nproperty in the "
 							},
 							{
 								"kind": "code",
@@ -96,9 +97,9 @@
 					"sources": [
 						{
 							"fileName": "abstract-auth-provider.ts",
-							"line": 68,
+							"line": 69,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L68"
+							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L69"
 						}
 					],
 					"type": {
@@ -107,7 +108,7 @@
 					}
 				},
 				{
-					"id": 43960,
+					"id": 45396,
 					"name": "DISPLAY_NAME",
 					"variant": "declaration",
 					"kind": 1024,
@@ -136,9 +137,9 @@
 					"sources": [
 						{
 							"fileName": "abstract-auth-provider.ts",
-							"line": 79,
+							"line": 80,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L79"
+							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L80"
 						}
 					],
 					"type": {
@@ -147,7 +148,7 @@
 					}
 				},
 				{
-					"id": 43961,
+					"id": 45397,
 					"name": "validateOptions",
 					"variant": "declaration",
 					"kind": 2048,
@@ -157,14 +158,14 @@
 					"sources": [
 						{
 							"fileName": "abstract-auth-provider.ts",
-							"line": 129,
+							"line": 130,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L129"
+							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L130"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43962,
+							"id": 45398,
 							"name": "validateOptions",
 							"variant": "signature",
 							"kind": 4096,
@@ -199,14 +200,14 @@
 							"sources": [
 								{
 									"fileName": "abstract-auth-provider.ts",
-									"line": 129,
+									"line": 130,
 									"character": 9,
-									"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L129"
+									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L130"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43963,
+									"id": 45399,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -222,7 +223,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -248,21 +250,21 @@
 					]
 				},
 				{
-					"id": 43964,
+					"id": 45400,
 					"name": "constructor",
 					"variant": "declaration",
 					"kind": 512,
 					"flags": {},
 					"signatures": [
 						{
-							"id": 43965,
+							"id": 45401,
 							"name": "AbstractAuthModuleProvider",
 							"variant": "signature",
 							"kind": 16384,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 43958,
+								"target": 45394,
 								"name": "AbstractAuthModuleProvider",
 								"package": "@medusajs/utils"
 							}
@@ -270,7 +272,7 @@
 					]
 				},
 				{
-					"id": 43973,
+					"id": 45409,
 					"name": "authenticate",
 					"variant": "declaration",
 					"kind": 2048,
@@ -280,14 +282,14 @@
 					"sources": [
 						{
 							"fileName": "abstract-auth-provider.ts",
-							"line": 236,
+							"line": 237,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L236"
+							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L237"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43974,
+							"id": 45410,
 							"name": "authenticate",
 							"variant": "signature",
 							"kind": 4096,
@@ -326,7 +328,7 @@
 											},
 											{
 												"kind": "code",
-												"text": "```ts\nimport {\n  AuthIdentityProviderService,\n  AuthenticationInput,\n  AuthenticationResponse\n} from \"@medusajs/framework/types\"\n// ...\n\nclass MyAuthProviderService extends AbstractAuthModuleProvider {\n  // ...\n  async authenticate(\n    data: AuthenticationInput,\n    authIdentityProviderService: AuthIdentityProviderService\n  ): Promise<AuthenticationResponse> {\n    const isAuthenticated = false\n    // TODO perform custom logic to authenticate the user\n    // ...\n\n    if (!isAuthenticated) {\n      // if the authentication didn't succeed, return\n      // an object of the following format\n      return {\n        success: false,\n        error: \"Incorrect credentials\"\n      }\n    }\n\n    // optional, useful for third-party providers that require a redirect URL\n    // to continue the authentication flow\n    // const stateKey = crypto.randomBytes(32).toString(\"hex\")\n    // const state = {\n    //   callback_url: body?.callback_url ?? this.config_.callbackUrl,\n    // }\n    \n    // verify this later in the `validateCallback` method\n    // await authIdentityService.setState(stateKey, state)\n\n    return {\n      success: true,\n      location: \"some-url.com\"\n    }\n  }\n}\n```"
+												"text": "```ts\nimport {\n  AuthIdentityProviderService,\n  AuthenticationInput,\n  AuthenticationResponse\n} from \"@medusajs/framework/types\"\n// ...\n\nclass MyAuthProviderService extends AbstractAuthModuleProvider {\n  // ...\n  async authenticate(\n    data: AuthenticationInput,\n    authIdentityProviderService: AuthIdentityProviderService\n  ): Promise<AuthenticationResponse> {\n    const isAuthenticated = false\n    // TODO perform custom logic to authenticate the user\n    // ...\n\n    if (!isAuthenticated) {\n      // if the authentication didn't succeed, return\n      // an object of the following format\n      return {\n        success: false,\n        error: \"Incorrect credentials\"\n      }\n    }\n\n    // optional, useful for third-party providers that require a redirect URL\n    // to continue the authentication flow\n    // const stateKey = crypto.randomBytes(32).toString(\"hex\")\n    // const state = {\n    //   callback_url: body?.callback_url ?? this.config_.callbackUrl,\n    // }\n\n    // verify this later in the `validateCallback` method\n    // await authIdentityService.setState(stateKey, state)\n\n    return {\n      success: true,\n      location: \"some-url.com\"\n    }\n  }\n}\n```"
 											}
 										]
 									}
@@ -335,14 +337,14 @@
 							"sources": [
 								{
 									"fileName": "abstract-auth-provider.ts",
-									"line": 236,
+									"line": 237,
 									"character": 11,
-									"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L236"
+									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L237"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43975,
+									"id": 45411,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -358,7 +360,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/auth/common/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/common/provider.ts",
 											"qualifiedName": "AuthenticationInput"
 										},
 										"name": "AuthenticationInput",
@@ -366,7 +369,7 @@
 									}
 								},
 								{
-									"id": 43976,
+									"id": 45412,
 									"name": "authIdentityProviderService",
 									"variant": "param",
 									"kind": 32768,
@@ -398,7 +401,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/auth/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/provider.ts",
 											"qualifiedName": "AuthIdentityProviderService"
 										},
 										"name": "AuthIdentityProviderService",
@@ -409,14 +413,16 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/auth/common/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/common/provider.ts",
 											"qualifiedName": "AuthenticationResponse"
 										},
 										"name": "AuthenticationResponse",
@@ -440,7 +446,7 @@
 					}
 				},
 				{
-					"id": 43977,
+					"id": 45413,
 					"name": "register",
 					"variant": "declaration",
 					"kind": 2048,
@@ -448,14 +454,14 @@
 					"sources": [
 						{
 							"fileName": "abstract-auth-provider.ts",
-							"line": 305,
+							"line": 306,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L305"
+							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L306"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43978,
+							"id": 45414,
 							"name": "register",
 							"variant": "signature",
 							"kind": 4096,
@@ -499,14 +505,14 @@
 							"sources": [
 								{
 									"fileName": "abstract-auth-provider.ts",
-									"line": 305,
+									"line": 306,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L305"
+									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L306"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43979,
+									"id": 45415,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -522,7 +528,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/auth/common/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/common/provider.ts",
 											"qualifiedName": "AuthenticationInput"
 										},
 										"name": "AuthenticationInput",
@@ -530,7 +537,7 @@
 									}
 								},
 								{
-									"id": 43980,
+									"id": 45416,
 									"name": "authIdentityProviderService",
 									"variant": "param",
 									"kind": 32768,
@@ -562,7 +569,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/auth/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/provider.ts",
 											"qualifiedName": "AuthIdentityProviderService"
 										},
 										"name": "AuthIdentityProviderService",
@@ -573,14 +581,16 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/auth/common/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/common/provider.ts",
 											"qualifiedName": "AuthenticationResponse"
 										},
 										"name": "AuthenticationResponse",
@@ -604,7 +614,7 @@
 					}
 				},
 				{
-					"id": 43981,
+					"id": 45417,
 					"name": "update",
 					"variant": "declaration",
 					"kind": 2048,
@@ -612,14 +622,14 @@
 					"sources": [
 						{
 							"fileName": "abstract-auth-provider.ts",
-							"line": 357,
+							"line": 358,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L357"
+							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L358"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43982,
+							"id": 45418,
 							"name": "update",
 							"variant": "signature",
 							"kind": 4096,
@@ -663,14 +673,14 @@
 							"sources": [
 								{
 									"fileName": "abstract-auth-provider.ts",
-									"line": 357,
+									"line": 358,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L357"
+									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L358"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43983,
+									"id": 45419,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -710,7 +720,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
 											"qualifiedName": "Record"
 										},
 										"typeArguments": [
@@ -728,7 +739,7 @@
 									}
 								},
 								{
-									"id": 43984,
+									"id": 45420,
 									"name": "authIdentityProviderService",
 									"variant": "param",
 									"kind": 32768,
@@ -760,7 +771,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/auth/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/provider.ts",
 											"qualifiedName": "AuthIdentityProviderService"
 										},
 										"name": "AuthIdentityProviderService",
@@ -771,14 +783,16 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/auth/common/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/common/provider.ts",
 											"qualifiedName": "AuthenticationResponse"
 										},
 										"name": "AuthenticationResponse",
@@ -802,7 +816,178 @@
 					}
 				},
 				{
-					"id": 43985,
+					"id": 45421,
+					"name": "getCredentialsUpdatedAt",
+					"variant": "declaration",
+					"kind": 2048,
+					"flags": {},
+					"sources": [
+						{
+							"fileName": "abstract-auth-provider.ts",
+							"line": 391,
+							"character": 2,
+							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L391"
+						}
+					],
+					"signatures": [
+						{
+							"id": 45422,
+							"name": "getCredentialsUpdatedAt",
+							"variant": "signature",
+							"kind": 4096,
+							"flags": {},
+							"comment": {
+								"summary": [
+									{
+										"kind": "text",
+										"text": "This method retrieves when the credentials of a provider identity, such as its password, were last updated.\nMedusa refuses to refresh a token, or complete an MFA challenge with it, if the token was issued before that date.\n\nImplement this method if your provider manages credentials that the user can change. By default, it returns "
+									},
+									{
+										"kind": "code",
+										"text": "`null`"
+									},
+									{
+										"kind": "text",
+										"text": "."
+									}
+								],
+								"blockTags": [
+									{
+										"tag": "@returns",
+										"content": [
+											{
+												"kind": "text",
+												"text": "The date the credentials were last updated, or "
+											},
+											{
+												"kind": "code",
+												"text": "`null`"
+											},
+											{
+												"kind": "text",
+												"text": " if they were never updated."
+											}
+										]
+									},
+									{
+										"tag": "@example",
+										"content": [
+											{
+												"kind": "code",
+												"text": "```ts\nimport { ProviderIdentityDTO } from \"@medusajs/framework/types\"\n// ...\n\nclass MyAuthProviderService extends AbstractAuthModuleProvider {\n  // ...\n  async getCredentialsUpdatedAt(\n    providerIdentity: ProviderIdentityDTO\n  ): Promise<Date | null> {\n    const updatedAt = providerIdentity.provider_metadata?.secret_updated_at\n\n    return updatedAt ? new Date(updatedAt as string) : null\n  }\n}\n```"
+											}
+										]
+									}
+								]
+							},
+							"sources": [
+								{
+									"fileName": "abstract-auth-provider.ts",
+									"line": 391,
+									"character": 2,
+									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L391"
+								}
+							],
+							"parameters": [
+								{
+									"id": 45423,
+									"name": "providerIdentity",
+									"variant": "param",
+									"kind": 32768,
+									"flags": {},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "The provider identity to get the date of. Its "
+											},
+											{
+												"kind": "code",
+												"text": "`provider_metadata`"
+											},
+											{
+												"kind": "text",
+												"text": " holds the data your provider stored."
+											}
+										]
+									},
+									"type": {
+										"type": "reference",
+										"target": {
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/common/auth-identity.ts",
+											"qualifiedName": "ProviderIdentityDTO"
+										},
+										"name": "ProviderIdentityDTO",
+										"package": "@medusajs/types"
+									}
+								}
+							],
+							"type": {
+								"type": "union",
+								"types": [
+									{
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Date"
+										},
+										"name": "Date",
+										"package": "typescript"
+									},
+									{
+										"type": "reference",
+										"target": {
+											"packageName": "typescript",
+											"packagePath": "lib/lib.es5.d.ts",
+											"qualifiedName": "Promise"
+										},
+										"typeArguments": [
+											{
+												"type": "union",
+												"types": [
+													{
+														"type": "reference",
+														"target": {
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
+															"qualifiedName": "Date"
+														},
+														"name": "Date",
+														"package": "typescript"
+													},
+													{
+														"type": "literal",
+														"value": null
+													}
+												]
+											}
+										],
+										"name": "Promise",
+										"package": "typescript"
+									},
+									{
+										"type": "literal",
+										"value": null
+									}
+								]
+							},
+							"implementationOf": {
+								"type": "reference",
+								"target": -1,
+								"name": "IAuthProvider.getCredentialsUpdatedAt"
+							}
+						}
+					],
+					"implementationOf": {
+						"type": "reference",
+						"target": -1,
+						"name": "IAuthProvider.getCredentialsUpdatedAt"
+					}
+				},
+				{
+					"id": 45424,
 					"name": "validateCallback",
 					"variant": "declaration",
 					"kind": 2048,
@@ -810,14 +995,14 @@
 					"sources": [
 						{
 							"fileName": "abstract-auth-provider.ts",
-							"line": 460,
+							"line": 491,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L460"
+							"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L491"
 						}
 					],
 					"signatures": [
 						{
-							"id": 43986,
+							"id": 45425,
 							"name": "validateCallback",
 							"variant": "signature",
 							"kind": 4096,
@@ -832,7 +1017,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "authenticate",
-										"target": 43973
+										"target": 45409
 									},
 									{
 										"kind": "text",
@@ -887,14 +1072,14 @@
 							"sources": [
 								{
 									"fileName": "abstract-auth-provider.ts",
-									"line": 460,
+									"line": 491,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L460"
+									"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L491"
 								}
 							],
 							"parameters": [
 								{
-									"id": 43987,
+									"id": 45426,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -910,7 +1095,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/auth/common/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/common/provider.ts",
 											"qualifiedName": "AuthenticationInput"
 										},
 										"name": "AuthenticationInput",
@@ -918,7 +1104,7 @@
 									}
 								},
 								{
-									"id": 43988,
+									"id": 45427,
 									"name": "authIdentityProviderService",
 									"variant": "param",
 									"kind": 32768,
@@ -950,7 +1136,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/auth/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/provider.ts",
 											"qualifiedName": "AuthIdentityProviderService"
 										},
 										"name": "AuthIdentityProviderService",
@@ -961,14 +1148,16 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/auth/common/provider.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/auth/common/provider.ts",
 											"qualifiedName": "AuthenticationResponse"
 										},
 										"name": "AuthenticationResponse",
@@ -996,40 +1185,42 @@
 				{
 					"title": "Constructors",
 					"children": [
-						43964
+						45400
 					]
 				},
 				{
 					"title": "Properties",
 					"children": [
-						43959,
-						43960
+						45395,
+						45396
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						43961,
-						43973,
-						43977,
-						43981,
-						43985
+						45397,
+						45409,
+						45413,
+						45417,
+						45421,
+						45424
 					]
 				}
 			],
 			"sources": [
 				{
 					"fileName": "abstract-auth-provider.ts",
-					"line": 56,
+					"line": 57,
 					"character": 22,
-					"url": "https://github.com/medusajs/medusa/blob/205aff40bacfa0049e0b9d3a7913a674738bff31/packages/core/utils/src/auth/abstract-auth-provider.ts#L56"
+					"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/core/utils/src/auth/abstract-auth-provider.ts#L57"
 				}
 			],
 			"implementedTypes": [
 				{
 					"type": "reference",
 					"target": {
-						"sourceFileName": "../../../../packages/core/types/src/auth/provider.ts",
+						"packageName": "@medusajs/types",
+						"packagePath": "src/auth/provider.ts",
 						"qualifiedName": "IAuthProvider"
 					},
 					"name": "IAuthProvider",
@@ -1042,102 +1233,140 @@
 		{
 			"title": "Classes",
 			"children": [
-				43958
+				45394
 			]
 		}
 	],
 	"packageName": "@medusajs/utils",
 	"symbolIdMap": {
-		"43957": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45393": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": ""
 		},
-		"43958": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45394": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider"
 		},
-		"43959": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45395": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.identifier"
 		},
-		"43960": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45396": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.DISPLAY_NAME"
 		},
-		"43961": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45397": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.validateOptions"
 		},
-		"43962": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45398": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.validateOptions"
 		},
-		"43963": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45399": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "options"
 		},
-		"43973": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45409": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.authenticate"
 		},
-		"43974": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45410": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.authenticate"
 		},
-		"43975": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45411": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "data"
 		},
-		"43976": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45412": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "authIdentityProviderService"
 		},
-		"43977": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45413": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.register"
 		},
-		"43978": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45414": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.register"
 		},
-		"43979": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45415": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "data"
 		},
-		"43980": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45416": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "authIdentityProviderService"
 		},
-		"43981": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45417": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.update"
 		},
-		"43982": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45418": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.update"
 		},
-		"43983": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45419": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "data"
 		},
-		"43984": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45420": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "authIdentityProviderService"
 		},
-		"43985": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45421": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
+			"qualifiedName": "AbstractAuthModuleProvider.getCredentialsUpdatedAt"
+		},
+		"45422": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
+			"qualifiedName": "AbstractAuthModuleProvider.getCredentialsUpdatedAt"
+		},
+		"45423": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
+			"qualifiedName": "providerIdentity"
+		},
+		"45424": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.validateCallback"
 		},
-		"43986": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45425": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "AbstractAuthModuleProvider.validateCallback"
 		},
-		"43987": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45426": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "data"
 		},
-		"43988": {
-			"sourceFileName": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts",
+		"45427": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/abstract-auth-provider.ts",
 			"qualifiedName": "authIdentityProviderService"
 		}
 	},
@@ -1146,7 +1375,7 @@
 			"1": "../../../../packages/core/utils/src/auth/abstract-auth-provider.ts"
 		},
 		"reflections": {
-			"1": 43957
+			"1": 45393
 		}
 	}
 }

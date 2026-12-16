@@ -40,6 +40,10 @@ export const step = [
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/setAuthAppMetadataStep"
   },
   {
+    "title": "validateAuthCallbackStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateAuthCallbackStep"
+  },
+  {
     "title": "addShippingMethodToCartStep",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/addShippingMethodToCartStep"
   },
@@ -168,6 +172,10 @@ export const step = [
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateCartStep"
   },
   {
+    "title": "validateCartTaxCountryStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateCartTaxCountryStep"
+  },
+  {
     "title": "validateLineItemPricesStep",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateLineItemPricesStep"
   },
@@ -202,6 +210,10 @@ export const step = [
   {
     "title": "retrieveGiftCardBalanceStep",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/retrieveGiftCardBalanceStep"
+  },
+  {
+    "title": "updateCartPromotionsValidateInput",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/updateCartPromotionsValidateInput"
   },
   {
     "title": "validateCartGiftCardStep",
@@ -276,6 +288,10 @@ export const step = [
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validatePresenceOfStep"
   },
   {
+    "title": "collectCustomerIdsToExportStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/collectCustomerIdsToExportStep"
+  },
+  {
     "title": "createCustomerAddressesStep",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createCustomerAddressesStep"
   },
@@ -290,6 +306,10 @@ export const step = [
   {
     "title": "deleteCustomersStep",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/deleteCustomersStep"
+  },
+  {
+    "title": "exportCustomersStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/exportCustomersStep"
   },
   {
     "title": "maybeUnsetDefaultBillingAddressesStep",
@@ -524,6 +544,10 @@ export const step = [
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/deleteInvitesStep"
   },
   {
+    "title": "getInviteRolesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/getInviteRolesStep"
+  },
+  {
     "title": "refreshInviteTokensStep",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/refreshInviteTokensStep"
   },
@@ -538,6 +562,10 @@ export const step = [
   {
     "title": "updateLineItemsStepWithSelector",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/updateLineItemsStepWithSelector"
+  },
+  {
+    "title": "validateLineItemsInCartStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateLineItemsInCartStep"
   },
   {
     "title": "acquireLockStep",
@@ -1032,10 +1060,6 @@ export const step = [
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createPaymentAccountHolderStep"
   },
   {
-    "title": "createPaymentSessionStep",
-    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createPaymentSessionStep"
-  },
-  {
     "title": "createRefundReasonStep",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createRefundReasonStep"
   },
@@ -1048,8 +1072,20 @@ export const step = [
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/deleteRefundReasonsStep"
   },
   {
+    "title": "replacePaymentAccountHolderStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/replacePaymentAccountHolderStep"
+  },
+  {
+    "title": "tryCreatePaymentSessionStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/tryCreatePaymentSessionStep"
+  },
+  {
     "title": "updatePaymentCollectionStep",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/updatePaymentCollectionStep"
+  },
+  {
+    "title": "updatePaymentSessionStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/updatePaymentSessionStep"
   },
   {
     "title": "updateRefundReasonsStep",
@@ -1062,6 +1098,14 @@ export const step = [
   {
     "title": "validatePaymentProviderInRegionStep",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validatePaymentProviderInRegionStep"
+  },
+  {
+    "title": "validatePaymentSessionUpdateStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validatePaymentSessionUpdateStep"
+  },
+  {
+    "title": "validatePaymentSessionsDeletableStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validatePaymentSessionsDeletableStep"
   },
   {
     "title": "createPriceListPricesStep",
@@ -1330,6 +1374,78 @@ export const step = [
   {
     "title": "updatePromotionsValidationStep",
     "path": "https://docs.medusajs.com/resources/references/medusa-workflows/updatePromotionsValidationStep"
+  },
+  {
+    "title": "createRbacPoliciesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createRbacPoliciesStep"
+  },
+  {
+    "title": "createRbacRolePoliciesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createRbacRolePoliciesStep"
+  },
+  {
+    "title": "createRbacRolesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createRbacRolesStep"
+  },
+  {
+    "title": "createRoleAssignmentsStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/createRoleAssignmentsStep"
+  },
+  {
+    "title": "deleteRbacPoliciesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/deleteRbacPoliciesStep"
+  },
+  {
+    "title": "deleteRbacRolePoliciesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/deleteRbacRolePoliciesStep"
+  },
+  {
+    "title": "deleteRbacRolesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/deleteRbacRolesStep"
+  },
+  {
+    "title": "deleteRoleAssignmentsStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/deleteRoleAssignmentsStep"
+  },
+  {
+    "title": "ensureSuperAdminRemainsStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/ensureSuperAdminRemainsStep"
+  },
+  {
+    "title": "getAssignablePoliciesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/getAssignablePoliciesStep"
+  },
+  {
+    "title": "getAssignableRolesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/getAssignableRolesStep"
+  },
+  {
+    "title": "getRoleAssignmentsStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/getRoleAssignmentsStep"
+  },
+  {
+    "title": "updateRbacPoliciesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/updateRbacPoliciesStep"
+  },
+  {
+    "title": "updateRbacRolesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/updateRbacRolesStep"
+  },
+  {
+    "title": "validateActorPermissionsStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateActorPermissionsStep"
+  },
+  {
+    "title": "validateActorRolePermissionsStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateActorRolePermissionsStep"
+  },
+  {
+    "title": "validateAssignmentReferencesStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateAssignmentReferencesStep"
+  },
+  {
+    "title": "validateRolesExistStep",
+    "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/validateRolesExistStep"
   },
   {
     "title": "createRegionsStep",

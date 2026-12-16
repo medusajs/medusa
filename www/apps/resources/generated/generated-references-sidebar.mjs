@@ -188,6 +188,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "title": "setAuthAppMetadataWorkflow",
                   "description": "",
                   "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/validateAuthCallbackWorkflow",
+                  "title": "validateAuthCallbackWorkflow",
+                  "description": "Validate a third-party provider's authentication callback.",
+                  "children": []
                 }
               ]
             },
@@ -225,6 +233,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "type": "link",
                   "path": "/references/medusa-workflows/steps/setAuthAppMetadataStep",
                   "title": "setAuthAppMetadataStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/validateAuthCallbackStep",
+                  "title": "validateAuthCallbackStep",
                   "description": "",
                   "children": []
                 }
@@ -360,6 +376,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "path": "/references/medusa-workflows/refreshCartItemsWorkflow",
                   "title": "refreshCartItemsWorkflow",
                   "description": "Refresh a cart's details after an update.",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/refreshCartPromotionAdjustmentsWorkflow",
+                  "title": "refreshCartPromotionAdjustmentsWorkflow",
+                  "description": "Recompute a cart's promotion adjustments.",
                   "children": []
                 },
                 {
@@ -732,6 +756,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/steps/validateCartTaxCountryStep",
+                  "title": "validateCartTaxCountryStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/steps/validateLineItemPricesStep",
                   "title": "validateLineItemPricesStep",
                   "description": "",
@@ -804,6 +836,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/updateCartPromotionsValidateInput",
+                  "title": "updateCartPromotionsValidateInput",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/validateCartGiftCardStep",
                   "title": "validateCartGiftCardStep",
                   "description": "",
@@ -814,6 +854,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "type": "link",
                   "path": "/references/medusa-workflows/validateCartStep",
                   "title": "validateCartStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/validateCreditAccountsCurrencyStep",
+                  "title": "validateCreditAccountsCurrencyStep",
                   "description": "",
                   "children": []
                 },
@@ -2342,6 +2390,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/steps/getInviteRolesStep",
+                  "title": "getInviteRolesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/steps/refreshInviteTokensStep",
                   "title": "refreshInviteTokensStep",
                   "description": "",
@@ -2405,6 +2461,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "type": "link",
                   "path": "/references/medusa-workflows/steps/updateLineItemsStepWithSelector",
                   "title": "updateLineItemsStepWithSelector",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/validateLineItemsInCartStep",
+                  "title": "validateLineItemsInCartStep",
                   "description": "",
                   "children": []
                 }
@@ -3916,6 +3980,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/prepareInventoryUpdate",
+                  "title": "prepareInventoryUpdate",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/receiveCompleteReturnValidationStep",
                   "title": "receiveCompleteReturnValidationStep",
                   "description": "",
@@ -4176,6 +4248,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "title": "validateOrderCreditLinesStep",
                   "description": "",
                   "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/validateReturnShippingOptionStep",
+                  "title": "validateReturnShippingOptionStep",
+                  "description": "",
+                  "children": []
                 }
               ]
             }
@@ -4343,6 +4423,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/updatePaymentSessionClientDataWorkflow",
+                  "title": "updatePaymentSessionClientDataWorkflow",
+                  "description": "Update a payment session's client data.",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/updateRefundReasonsWorkflow",
                   "title": "updateRefundReasonsWorkflow",
                   "description": "Update refund reasons.",
@@ -4398,8 +4486,32 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/steps/replacePaymentAccountHolderStep",
+                  "title": "replacePaymentAccountHolderStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/tryCreatePaymentSessionStep",
+                  "title": "tryCreatePaymentSessionStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/steps/updatePaymentCollectionStep",
                   "title": "updatePaymentCollectionStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/updatePaymentSessionStep",
+                  "title": "updatePaymentSessionStep",
                   "description": "",
                   "children": []
                 },
@@ -4424,6 +4536,22 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "type": "link",
                   "path": "/references/medusa-workflows/steps/validatePaymentProviderInRegionStep",
                   "title": "validatePaymentProviderInRegionStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/validatePaymentSessionUpdateStep",
+                  "title": "validatePaymentSessionUpdateStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/validatePaymentSessionsDeletableStep",
+                  "title": "validatePaymentSessionsDeletableStep",
                   "description": "",
                   "children": []
                 }
@@ -5569,6 +5697,267 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "type": "link",
                   "path": "/references/medusa-workflows/updatePromotionsValidationStep",
                   "title": "updatePromotionsValidationStep",
+                  "description": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "loaded": true,
+          "type": "category",
+          "title": "Rbac",
+          "children": [
+            {
+              "loaded": true,
+              "type": "sub-category",
+              "title": "Workflows",
+              "children": [
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/assignRolesWorkflow",
+                  "title": "assignRolesWorkflow",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/createRbacPoliciesWorkflow",
+                  "title": "createRbacPoliciesWorkflow",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/createRbacRolePoliciesWorkflow",
+                  "title": "createRbacRolePoliciesWorkflow",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/createRbacRolesWorkflow",
+                  "title": "createRbacRolesWorkflow",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/deleteRbacPoliciesWorkflow",
+                  "title": "deleteRbacPoliciesWorkflow",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/deleteRbacRolePoliciesWorkflow",
+                  "title": "deleteRbacRolePoliciesWorkflow",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/deleteRbacRolesWorkflow",
+                  "title": "deleteRbacRolesWorkflow",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/getAssignablePoliciesWorkflow",
+                  "title": "getAssignablePoliciesWorkflow",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/getAssignableRolesWorkflow",
+                  "title": "getAssignableRolesWorkflow",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/unassignRolesWorkflow",
+                  "title": "unassignRolesWorkflow",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/updateRbacPoliciesWorkflow",
+                  "title": "updateRbacPoliciesWorkflow",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/updateRbacRolesWorkflow",
+                  "title": "updateRbacRolesWorkflow",
+                  "description": "",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "loaded": true,
+              "type": "sub-category",
+              "title": "Steps",
+              "children": [
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/createRbacPoliciesStep",
+                  "title": "createRbacPoliciesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/createRbacRolePoliciesStep",
+                  "title": "createRbacRolePoliciesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/createRbacRolesStep",
+                  "title": "createRbacRolesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/createRoleAssignmentsStep",
+                  "title": "createRoleAssignmentsStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/deleteRbacPoliciesStep",
+                  "title": "deleteRbacPoliciesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/deleteRbacRolePoliciesStep",
+                  "title": "deleteRbacRolePoliciesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/deleteRbacRolesStep",
+                  "title": "deleteRbacRolesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/deleteRoleAssignmentsStep",
+                  "title": "deleteRoleAssignmentsStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/ensureSuperAdminRemainsStep",
+                  "title": "ensureSuperAdminRemainsStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/getAssignablePoliciesStep",
+                  "title": "getAssignablePoliciesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/getAssignableRolesStep",
+                  "title": "getAssignableRolesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/getRoleAssignmentsStep",
+                  "title": "getRoleAssignmentsStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/updateRbacPoliciesStep",
+                  "title": "updateRbacPoliciesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/updateRbacRolesStep",
+                  "title": "updateRbacRolesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/validateActorPermissionsStep",
+                  "title": "validateActorPermissionsStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/validateActorRolePermissionsStep",
+                  "title": "validateActorRolePermissionsStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/validateAssignmentReferencesStep",
+                  "title": "validateAssignmentReferencesStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/validateRolesExistStep",
+                  "title": "validateRolesExistStep",
                   "description": "",
                   "children": []
                 }

@@ -14,6 +14,7 @@ import {
   useMe,
   useNotifications,
 } from "../../../hooks/api"
+import { useNotificationPermissions } from "../../../hooks/use-resource-permissions"
 import { sdk } from "../../../lib/client"
 import { FilePreview } from "../../common/file-preview"
 import { InfiniteList } from "../../common/infinite-list"
@@ -32,6 +33,7 @@ const LAST_READ_NOTIFICATION_KEY = "notificationsLastReadAt"
 
 export const Notifications = () => {
   const { t } = useTranslation()
+  const { canRead } = useNotificationPermissions()
   const [open, setOpen] = useState(false)
   const [hasUnread, setHasUnread] = useUnreadNotifications()
   // This is used to show the unread icon on the notification when the drawer is open,
@@ -66,6 +68,10 @@ export const Notifications = () => {
     }
   }
 
+  if (!canRead) {
+    return null
+  }
+
   return (
     <Drawer open={open} onOpenChange={handleOnOpen}>
       <Drawer.Trigger asChild>
@@ -73,6 +79,7 @@ export const Notifications = () => {
           variant="transparent"
           size="small"
           className="text-ui-fg-muted hover:text-ui-fg-subtle"
+          aria-label={t("notifications.domain")}
         >
           {hasUnread ? <BellAlertDone /> : <BellAlert />}
         </IconButton>
@@ -139,7 +146,7 @@ const Notification = ({
   return (
     <>
       <div className="relative flex items-start justify-center gap-3 border-b p-6">
-        <div className="text-ui-fg-muted flex size-5 items-center justify-center">
+        <div className="flex size-5 items-center justify-center text-ui-fg-muted">
           <InformationCircleSolid />
         </div>
         <div className="flex w-full flex-col gap-y-3">
@@ -164,7 +171,7 @@ const Notification = ({
                 </Text>
                 {unread && (
                   <div
-                    className="bg-ui-bg-interactive h-2 w-2 rounded"
+                    className="h-2 w-2 rounded-sm bg-ui-bg-interactive"
                     role="status"
                   />
                 )}
@@ -172,7 +179,7 @@ const Notification = ({
             </div>
             {!!data.description && (
               <Text
-                className="text-ui-fg-subtle whitespace-pre-line"
+                className="whitespace-pre-line text-ui-fg-subtle"
                 size="small"
               >
                 {data.description}
@@ -201,7 +208,7 @@ const NotificationsEmptyState = ({ t }: { t: TFunction }) => {
       </Text>
       <Text
         size="small"
-        className="text-ui-fg-muted mt-1 max-w-[294px] text-center"
+        className="mt-1 max-w-[294px] text-center text-ui-fg-muted"
       >
         {t("notifications.emptyState.description")}
       </Text>

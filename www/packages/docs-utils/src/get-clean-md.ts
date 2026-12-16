@@ -21,7 +21,10 @@ import {
   parseComponentExample,
   parseComponentReference,
   parseDetails,
+  parseEnterpriseNotice,
   parseEventHeader,
+  parsePermissionsBadge,
+  parseRolesBadge,
   parseHookValues,
   parseIconSearch,
   parseInjectedMarkdown,
@@ -68,6 +71,9 @@ const parsers: Record<string, ComponentParser> = {
   Colors: parseColors,
   SplitList: parseSplitList,
   EventHeader: parseEventHeader,
+  PermissionsBadge: parsePermissionsBadge,
+  RolesBadge: parseRolesBadge,
+  EnterpriseNotice: parseEnterpriseNotice,
   PricingContent: parseInjectedMarkdown,
 }
 

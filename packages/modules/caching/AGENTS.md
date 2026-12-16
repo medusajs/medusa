@@ -4,7 +4,7 @@ Caching Module (`Modules.CACHING`, container key `"caching"`). Provider-based, t
 
 ## Using this package
 
-- Not registered by default for self-hosted projects (on Cloud, `defineConfig` adds it with `caching-redis` when `CACHE_REDIS_URL` is set).
+- Registered by default via `defineConfig` as `@medusajs/medusa/caching` (using the built-in in-memory provider when no providers are configured; on Cloud, `defineConfig` adds `caching-redis` when `CACHE_REDIS_URL` or `REDIS_URL` is set).
 
 ```ts
 module.exports = defineConfig({
@@ -54,7 +54,8 @@ await caching.clear({ tags: [`Brand:${brand.id}`] })
 
 - Loaders: `src/loaders/hash.ts` registers `hasher` (xxhash-wasm `h64ToString`); `src/loaders/providers.ts` registers the strategy, optional in-memory provider, and configured providers as aliases `lp_<id>`, then picks `default_provider`.
 - `src/utils/strategy.ts` (`DefaultCacheStrategy`): `computeKey` = xxhash of `fast-json-stable-stringify(input)`. `computeTags` uses `CacheInvalidationParser` (`src/utils/parser.ts`) over the merged GraphQL schema of all loaded modules to find entities in the data.
-- On `onApplicationStart`, the strategy subscribes to `"*"` on the Event Bus (and `addInterceptor` when available). Each event `<...>.<entity>.<operation>` is turned into tags and cleared with `autoInvalidate: true`.
+- On `onApplicationStart`, when the `caching` feature flag is enabled, the strategy subscribes to `"*"` on the Event Bus, so invalidation runs where the Event Bus runs subscribers (once per event). Each event `<...>.<entity>.<operation>` is turned into tags and cleared with `autoInvalidate: true`.
+- `onApplicationShutdown` calls the optional `shutdown()` of every registered provider (the in-memory provider closes its node-cache client and check timer).
 - Concurrent identical `get`/`set`/`clear` calls are de-duplicated via `ongoingRequests`.
 - Static `traceGet` / `traceSet` / `traceClear` hooks are used for instrumentation.
 - Module definition dependencies: `Modules.EVENT_BUS`, `logger`.
@@ -73,8 +74,9 @@ yarn test:integration -t "<test name>"
 
 ## Gotchas
 
-- Load fails with "No providers have been configured and the built in memory cache has not been enabled." if there are no providers and `in_memory.enable` is not set.
+- Load fails with "No providers have been configured and the built in memory cache has not been enabled." only if there are no providers and `in_memory.enable` is explicitly set to `false` (otherwise the built-in `cache-memory` provider is enabled automatically as the default).
 - With multiple providers and none marked `is_default`, there is no default unless `in_memory` is enabled (then `cache-memory` is used with a warning).
 - Passing explicit `tags` to `set` disables automatic tag computation unless `computeAutomaticTags: true`.
 - `get`/`clear` throw `INVALID_ARGUMENT` without `key` or `tags`; `set` throws without `key`.
+- The in-memory provider is per process: automatic invalidation only clears the memory of the process that runs the event subscriber. With several instances or a server/worker split, use a shared provider such as Redis.
 - A per-provider TTL can be passed as `providers: [{ id, ttl }]` to `set`; precedence is provider ttl, then call `ttl`, then module `ttl`.

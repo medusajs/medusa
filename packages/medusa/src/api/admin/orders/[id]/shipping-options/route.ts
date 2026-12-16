@@ -10,11 +10,16 @@ export const GET = async (
   res: MedusaResponse<{ shipping_options: AdminShippingOption[] }>
 ) => {
   const { id } = req.params
+  const { is_return, stock_location_id, shipping_profile_id } =
+    req.filterableFields
 
   const workflow = listShippingOptionsForOrderWorkflow(req.scope)
   const { result: shipping_options } = await workflow.run({
     input: {
       order_id: id,
+      is_return: !!is_return,
+      stock_location_id,
+      shipping_profile_id,
     },
   })
 

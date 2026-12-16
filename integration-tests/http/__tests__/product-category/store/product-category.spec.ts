@@ -22,6 +22,8 @@ medusaIntegrationTestRunner({
     let publishableKey
     let storeHeadersWithCustomer
     let customer
+    let retailChannel
+    let wholesaleChannel
 
     const createCategory = async (data, productIds) => {
       const response = await api.post(
@@ -49,6 +51,23 @@ medusaIntegrationTestRunner({
       publishableKey = await generatePublishableKey(appContainer)
       storeHeaders = generateStoreHeaders({ publishableKey })
       await createAdminUser(dbConnection, adminHeaders, appContainer)
+
+      retailChannel = (
+        await api.post("/admin/sales-channels", { name: "retail" }, adminHeaders)
+      ).data.sales_channel
+      wholesaleChannel = (
+        await api.post(
+          "/admin/sales-channels",
+          { name: "wholesale" },
+          adminHeaders
+        )
+      ).data.sales_channel
+      await api.post(
+        `/admin/api-keys/${publishableKey.id}/sales-channels`,
+        { add: [retailChannel.id] },
+        adminHeaders
+      )
+
       const result = await createAuthenticatedCustomer(api, storeHeaders, {
         first_name: "tony",
         last_name: "stark",
@@ -145,14 +164,48 @@ medusaIntegrationTestRunner({
       })
     })
 
+    describe("GET /store/product-categories/:id", () => {
+      it("returns 404 when the category does not exist", async () => {
+        const response = await api
+          .get(`/store/product-categories/pcat_doesnotexist`, storeHeaders)
+          .catch((e) => e.response)
+
+        expect(response.status).toEqual(404)
+        expect(response.data.message).toEqual(
+          "Product category with id: pcat_doesnotexist was not found"
+        )
+      })
+
+      it.each([
+        ["inactive", { is_active: false, is_internal: false }],
+        ["internal", { is_active: true, is_internal: true }],
+      ])("returns 404 for an %s category", async (_, flags) => {
+        const category = await createCategory({ name: "hidden", ...flags }, [])
+
+        const response = await api
+          .get(`/store/product-categories/${category.id}`, storeHeaders)
+          .catch((e) => e.response)
+
+        expect(response.status).toEqual(404)
+        expect(response.data.message).toEqual(
+          `Product category with id: ${category.id} was not found`
+        )
+      })
+    })
+
     describe("published products", () => {
-      const createProduct = async (title, status) =>
+      const createProduct = async (
+        title,
+        status,
+        channelId = retailChannel.id
+      ) =>
         (
           await api.post(
             "/admin/products",
             {
               title,
               status,
+              sales_channels: [{ id: channelId }],
               options: [{ title: "size", values: ["one"] }],
               variants: [
                 {
@@ -172,9 +225,14 @@ medusaIntegrationTestRunner({
       it("does not expand unpublished products on a category", async () => {
         const draft = await createProduct("draft product", "draft")
         const published = await createProduct("published product", "published")
+        const wholesale = await createProduct(
+          "wholesale product",
+          "published",
+          wholesaleChannel.id
+        )
         const category = await createCategory(
           { name: "published-products", is_internal: false, is_active: true },
-          [draft.id, published.id]
+          [draft.id, published.id, wholesale.id]
         )
 
         const response = await api.get(
@@ -191,6 +249,11 @@ medusaIntegrationTestRunner({
       it("does not expand unpublished products through category_children", async () => {
         const draft = await createProduct("draft product", "draft")
         const published = await createProduct("published product", "published")
+        const wholesale = await createProduct(
+          "wholesale product",
+          "published",
+          wholesaleChannel.id
+        )
         const parent = await createCategory(
           { name: "parent", is_internal: false, is_active: true },
           []
@@ -202,7 +265,7 @@ medusaIntegrationTestRunner({
             is_active: true,
             parent_category_id: parent.id,
           },
-          [draft.id, published.id]
+          [draft.id, published.id, wholesale.id]
         )
 
         const response = await api.get(
@@ -221,9 +284,14 @@ medusaIntegrationTestRunner({
       it("does not expand unpublished products when listing categories", async () => {
         const draft = await createProduct("draft product", "draft")
         const published = await createProduct("published product", "published")
+        const wholesale = await createProduct(
+          "wholesale product",
+          "published",
+          wholesaleChannel.id
+        )
         const category = await createCategory(
           { name: "listed", is_internal: false, is_active: true },
-          [draft.id, published.id]
+          [draft.id, published.id, wholesale.id]
         )
 
         const response = await api.get(

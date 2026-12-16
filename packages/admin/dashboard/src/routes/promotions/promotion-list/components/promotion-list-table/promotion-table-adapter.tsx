@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { PromotionListTableActions } from "./promotion-list-table-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 import "./promotion-list-table-renderers"
 
 export function createPromotionTableAdapter({
@@ -36,14 +37,7 @@ export function createPromotionTableAdapter({
           ...params,
         },
         {
-          placeholderData: (previousData, previousQuery: any) => {
-            const prevFields =
-              previousQuery?.[previousQuery?.length - 1]?.query?.fields
-            if (prevFields && prevFields !== fields) {
-              return undefined
-            }
-            return previousData
-          },
+          placeholderData: keepPreviousDataForFields(fields),
         }
       )
       return {

@@ -5,6 +5,7 @@ import type {
   ModuleJoinerConfig,
 } from "@medusajs/framework/types"
 import {
+  FeatureFlag,
   type GraphQLSchema,
   Modules,
   toCamelCase,
@@ -48,6 +49,10 @@ export class DefaultCacheStrategy implements ICachingStrategy {
       joinerConfigs
     )
 
+    if (!FeatureFlag.isFeatureEnabled("caching")) {
+      return
+    }
+
     const eventBus = this.#container[Modules.EVENT_BUS]
 
     const handleEvent = async (data: Event) => {
@@ -60,8 +65,7 @@ export class DefaultCacheStrategy implements ICachingStrategy {
         const entityType = eventName.split(".").slice(-2).shift()!
 
         const eventData = data.data as
-          | { id: string | string[] }
-          | { id: string | string[] }[]
+          { id: string | string[] } | { id: string | string[] }[]
 
         const normalizedEventData = Array.isArray(eventData)
           ? eventData
@@ -93,7 +97,6 @@ export class DefaultCacheStrategy implements ICachingStrategy {
     }
 
     eventBus.subscribe("*", handleEvent)
-    eventBus.addInterceptor?.(handleEvent)
   }
 
   async computeKey(input: object) {

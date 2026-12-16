@@ -45,6 +45,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          check-latest: true
           cache: "yarn"
 
       - name: Install dependencies
@@ -64,7 +65,7 @@ jobs:
         run: yarn build:packages
 
       - name: Install Utils dependencies
-        run: yarn install
+        run: ./ci-install.sh
         working-directory: www/utils
 
       - name: Build Utils packages
@@ -148,6 +149,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          check-latest: true
           cache: "yarn"
 
       - name: Install dependencies
@@ -167,7 +169,7 @@ jobs:
         run: yarn build:packages
 
       - name: Install www/utils Dependencies
-        run: yarn
+        run: ./ci-install.sh
         working-directory: www/utils
 
       - name: Build www/utils packages
@@ -246,6 +248,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          check-latest: true
           cache: "yarn"
 
       - name: Install dependencies
@@ -257,7 +260,7 @@ jobs:
         run: yarn build
 
       - name: Install www/utils Dependencies
-        run: yarn
+        run: ./ci-install.sh
         working-directory: www/utils
 
       - name: Build www/utils packages
@@ -309,6 +312,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
+          check-latest: true
           cache: "yarn"
 
       - name: Install dependencies
@@ -328,7 +332,7 @@ jobs:
         run: yarn build:packages
 
       - name: Install Utils dependencies
-        run: yarn install
+        run: ./ci-install.sh
         working-directory: www/utils
 
       - name: Build Utils dependencies

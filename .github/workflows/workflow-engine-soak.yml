@@ -1,0 +1,86 @@
+name: Workflow Engine Soak
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: Comma-separated chaos seeds (random when empty)
+        required: false
+      duration_ms:
+        description: Duration of each seed in milliseconds
+        required: false
+        default: "600000"
+
+permissions:
+  contents: read
+
+jobs:
+  soak:
+    name: Workflow Engine Chaos Soak
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
+      TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
+
+    services:
+      redis:
+        image: redis
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 1s
+          --health-timeout 10s
+          --health-retries 10
+        ports:
+          - 6379:6379
+      postgres:
+        image: postgres
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_USER: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 1s
+          --health-timeout 10s
+          --health-retries 10
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install dependencies and build
+        uses: ./.github/actions/cache-deps
+        with:
+          extension: soak
+
+      - name: Pick seeds
+        id: seeds
+        env:
+          INPUT_SEEDS: ${{ inputs.seeds }}
+        run: |
+          if [ -n "$INPUT_SEEDS" ]; then
+            echo "seeds=$INPUT_SEEDS" >> "$GITHUB_OUTPUT"
+          else
+            echo "seeds=$RANDOM,$RANDOM,$RANDOM,$RANDOM" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run chaos soak
+        run: yarn test:e2e:workflows:chaos
+        env:
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+          REDIS_URL: redis://localhost:6379
+          E2E_CHAOS_SEEDS: ${{ steps.seeds.outputs.seeds }}
+          E2E_CHAOS_DURATION_MS: ${{ inputs.duration_ms || '600000' }}
+
+      - name: Upload artifacts of failed seeds
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: workflow-engine-soak-artifacts
+          path: integration-tests/workflow-engine/.artifacts
+          if-no-files-found: ignore
+          retention-days: 14

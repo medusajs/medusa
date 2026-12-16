@@ -1,3 +1,4 @@
+import { Modules } from "@medusajs/framework/utils"
 import {
   createStep,
   createWorkflow,
@@ -57,7 +58,7 @@ medusaIntegrationTestRunner({
     describe("Workflow Engine API", () => {
       let medusaContainer
 
-      beforeAll(() => {
+      beforeAll(async () => {
         medusaContainer = getContainer()
 
         const step1 = createStep(
@@ -78,7 +79,7 @@ medusaIntegrationTestRunner({
           async () => {}
         )
 
-        createWorkflow(
+        const workflow = createWorkflow(
           {
             name: "my-workflow-name",
             retentionTime: 1000,
@@ -89,6 +90,9 @@ medusaIntegrationTestRunner({
             return new WorkflowResponse(res)
           }
         )
+        await medusaContainer
+          .resolve(Modules.WORKFLOW_ENGINE)
+          .registerWorkflows([workflow])
       })
 
       beforeAll(async () => {
@@ -98,7 +102,7 @@ medusaIntegrationTestRunner({
       })
 
       it("Should list all workflows in execution or completed and retrieve them by id", async () => {
-        for (let i = 3; i--; ) {
+        for (let i = 3; i--;) {
           await api.post(
             `/admin/workflows-executions/my-workflow-name/run`,
             {
@@ -148,7 +152,7 @@ medusaIntegrationTestRunner({
         const promises: any[] = []
         const transactions: string[] = []
 
-        for (let i = 3; i--; ) {
+        for (let i = 3; i--;) {
           const transactionId = "transaction_" + (i + 1)
           transactions.push(transactionId)
           promises.push(
@@ -309,12 +313,15 @@ medusaIntegrationTestRunner({
               data: expect.objectContaining({
                 invoke: expect.objectContaining({
                   "my-step-async": {
-                    __type: "Symbol(WorkflowStepResponse)",
+                    __type: "Symbol(WorkflowWorkflowData)",
                     output: {
-                      all: "good",
-                    },
-                    compensateInput: {
-                      all: "good",
+                      __type: "Symbol(WorkflowStepResponse)",
+                      output: {
+                        all: "good",
+                      },
+                      compensateInput: {
+                        all: "good",
+                      },
                     },
                   },
                 }),

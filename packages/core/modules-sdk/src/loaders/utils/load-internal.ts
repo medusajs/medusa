@@ -25,6 +25,7 @@ import {
   getProviderRegistrationKey,
   isFileSkipped,
   isString,
+  isWorkflowEngineV2Enabled,
   License,
   LicenseFeature,
   MedusaModuleProviderType,
@@ -33,6 +34,7 @@ import {
   ModulesSdkUtils,
   stringifyCircular,
   toMikroOrmEntities,
+  withEventGrouping,
 } from "@medusajs/utils"
 import { asFunction, asValue } from "@medusajs/deps/awilix"
 import { statSync } from "fs"
@@ -83,6 +85,7 @@ type ResolvedModuleProvider = ModuleProviderExports & {
 // provider's definition key is the id chosen in the config.
 const LICENSED_MODULES: Record<string, LicenseFeature> = {
   [Modules.RBAC]: LicenseFeature.RBAC,
+  [Modules.AUDIT]: LicenseFeature.AUDIT,
 }
 
 const LICENSED_PROVIDERS: Record<string, LicenseFeature> = {
@@ -366,9 +369,9 @@ export async function loadInternalModule(args: {
     return
   }
 
-  if (schemaOnly) {
+  if (schemaOnly || migrationOnly) {
     // in schema only mode, we only need to register the service __joinerConfig function to be able to resolve it later
-    // For providers in schema-only mode, skip without registration
+    // For providers in schema-only or migration-only mode, skip without registration
     return
   }
 
@@ -392,7 +395,7 @@ export async function loadInternalModule(args: {
 
     let moduleProviderServices = moduleResources.moduleService
       ? [moduleResources.moduleService]
-      : loadedProvider_.services ?? loadedProvider_
+      : (loadedProvider_.services ?? loadedProvider_)
 
     if (!moduleProviderServices) {
       return
@@ -448,11 +451,16 @@ export async function loadInternalModule(args: {
     container.register({
       [keyName]: asFunction((cradle) => {
         ;(moduleService as any).__type = MedusaModuleType
-        return new moduleService(
+        const service = new moduleService(
           localContainer.cradle,
           resolution.options,
           resolution.moduleDeclaration
         )
+        // Every module gets the event bus through this registration, so the
+        // workflows module can take over grouped events later.
+        return keyName === Modules.EVENT_BUS && isWorkflowEngineV2Enabled()
+          ? withEventGrouping(service)
+          : service
       }).singleton(),
     })
   }
@@ -487,8 +495,7 @@ export async function loadModuleMigrations(
     }
 
     const loadedServices = [mainLoadedModule] as (
-      | ResolvedModule
-      | ResolvedModuleProvider
+      ResolvedModule | ResolvedModuleProvider
     )[]
 
     if (Array.isArray(resolution?.options?.providers)) {
@@ -799,8 +806,7 @@ async function runLoaders(
 
 function prepareLoaders({
   loadedModuleLoaders = [] as
-    | ModuleLoaderFunction[]
-    | ModuleProviderLoaderFunction[],
+    ModuleLoaderFunction[] | ModuleProviderLoaderFunction[],
   models,
   repositories,
   services,
