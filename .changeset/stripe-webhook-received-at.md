@@ -4,4 +4,4 @@
 "@medusajs/types": patch
 ---
 
-fix(payment-stripe): check the Stripe webhook signature timestamp against the time the webhook was received
+fix(payment-stripe,types,medusa): check the Stripe webhook signature timestamp against the time the webhook was received
