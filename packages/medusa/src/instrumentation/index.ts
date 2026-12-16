@@ -13,6 +13,7 @@ import { Tracer } from "@medusajs/framework/telemetry"
 import { ICachingModuleService } from "@medusajs/framework/types"
 import { camelToSnakeCase, FeatureFlag } from "@medusajs/framework/utils"
 import CacheModule from "../modules/caching"
+import { configureWorkflowTracing } from "../modules/workflows"
 
 const EXCLUDED_RESOURCES = [".vite", "virtual:"]
 
@@ -340,39 +341,46 @@ export function instrumentWorkflows() {
     "2.0.0"
   )
 
-  TransactionOrchestrator.traceTransaction = async (
-    transactionResumeFn,
-    metadata
-  ) => {
-    return await WorkflowsTracer.trace(
-      `workflow:${camelToSnakeCase(metadata.model_id)}`,
-      async function (span) {
-        span.setAttribute("workflow.transaction_id", metadata.transaction_id)
+  const tracing: Parameters<typeof configureWorkflowTracing>[0] = {
+    traceRun: async (run, metadata) => {
+      return await WorkflowsTracer.trace(
+        `workflow:${camelToSnakeCase(metadata.model_id)}`,
+        async function (span) {
+          span.setAttribute("workflow.transaction_id", metadata.transaction_id)
 
-        if (metadata.flow_metadata) {
-          Object.entries(metadata.flow_metadata).forEach(([key, value]) => {
-            span.setAttribute(`workflow.flow_metadata.${key}`, value as string)
-          })
+          if (metadata.flow_metadata) {
+            Object.entries(metadata.flow_metadata).forEach(([key, value]) => {
+              if (value !== undefined) {
+                span.setAttribute(
+                  `workflow.flow_metadata.${key}`,
+                  value as string
+                )
+              }
+            })
+          }
+
+          return await run().finally(() => span.end())
         }
+      )
+    },
+    traceStep: async (step, metadata) => {
+      return await WorkflowsTracer.trace(
+        `step:${camelToSnakeCase(metadata.action)}:${metadata.type}`,
+        async function (span) {
+          Object.entries(metadata).forEach(([key, value]) => {
+            span.setAttribute(`workflow.step.${key}`, value)
+          })
 
-        return await transactionResumeFn().finally(() => span.end())
-      }
-    )
+          return await step().finally(() => span.end())
+        }
+      )
+    },
   }
 
-  TransactionOrchestrator.traceStep = async (stepHandler, metadata) => {
-    return await WorkflowsTracer.trace(
-      `step:${camelToSnakeCase(metadata.action)}:${metadata.type}`,
-      async function (span) {
-        Object.entries(metadata).forEach(([key, value]) => {
-          span.setAttribute(`workflow.step.${key}`, value)
-        })
-
-        // TODO: should we report error and re throw it?
-        return await stepHandler().finally(() => span.end())
-      }
-    )
-  }
+  configureWorkflowTracing(tracing)
+  // The legacy workflow engine modules run workflows on the orchestrator.
+  TransactionOrchestrator.traceTransaction = tracing.traceRun as any
+  TransactionOrchestrator.traceStep = tracing.traceStep as any
 }
 
 export function instrumentCache() {

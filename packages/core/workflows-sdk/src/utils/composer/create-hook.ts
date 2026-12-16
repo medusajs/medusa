@@ -3,15 +3,13 @@ import {
   HOOK_REGISTRATIONS_KEY,
   OrchestrationUtils,
 } from "@medusajs/utils"
+import { getComposerContext } from "../../compiler/recorder"
 import {
-  CompensateFn,
-  createStep,
-  InvokeFn,
-  wrapConditionalStep,
-} from "./create-step"
+  createHook as legacyCreateHook,
+  isComposingLegacyWorkflow,
+} from "../../legacy"
+import { CompensateFn, createStep, InvokeFn } from "./create-step"
 import { StepResponse } from "./helpers"
-import { createStepHandler } from "./helpers/create-step-handler"
-import type { CreateWorkflowComposerContext } from "./type"
 
 type ZodLike<T = any> = {
   parse(data: unknown): T
@@ -83,9 +81,16 @@ export function createHook<Name extends string, TInvokeInput, TInvokeOutput>(
     resultValidator?: ZodLike<TInvokeOutput>
   } = {}
 ): Hook<Name, TInvokeInput, TInvokeOutput> {
-  const context = global[
-    OrchestrationUtils.SymbolMedusaWorkflowComposerContext
-  ] as CreateWorkflowComposerContext
+  if (isComposingLegacyWorkflow()) {
+    return legacyCreateHook(name, hookInput, options as any) as any
+  }
+
+  const context = getComposerContext()
+  if (!context) {
+    throw new Error(
+      "createHook must be used inside a createWorkflow definition"
+    )
+  }
 
   const getHookResultStep = createStep(
     `get-${name}-result`,
@@ -105,53 +110,45 @@ export function createHook<Name extends string, TInvokeInput, TInvokeOutput>(
     () => void 0
   )
 
-  context.hookBinder(name, function (this: CreateWorkflowComposerContext) {
-    /**
-     * We start by registering a new step within the workflow. This will be a noop
-     * step that can be replaced (optionally) by the workflow consumer.
-     */
-    createStep(
-      name,
-      (_: TInvokeInput) => new StepResponse(NOOP_RESULT),
-      () => void 0
-    )(hookInput)
+  /**
+   * A no-op step that the workflow's consumer can replace with a handler.
+   * The handler is read when the step runs, so it may be attached later.
+   */
+  createStep(
+    name,
+    (_: TInvokeInput) => new StepResponse(NOOP_RESULT),
+    () => void 0
+  )(hookInput)
 
-    function hook<TInvokeResultCompensateInput>(
-      this: CreateWorkflowComposerContext,
-      invokeFn: InvokeFn<TInvokeInput, unknown, TInvokeResultCompensateInput>,
-      compensateFn?: CompensateFn<TInvokeResultCompensateInput>
-    ) {
-      const handlers = createStepHandler.bind(this)({
-        stepName: name,
-        input: hookInput,
-        invokeFn,
-        compensateFn: compensateFn ?? (() => void 0),
-      })
+  const recorded = context.findStep(name)
+  if (recorded) {
+    recorded.hook = name
+  }
 
-      if (this.hooks_.registered.includes(name)) {
-        throw new Error(
-          `Cannot define multiple hook handlers for the ${name} hook`
-        )
-      }
-
-      const conditional = this.stepConditions_[name]
-      if (conditional) {
-        wrapConditionalStep(conditional.input, conditional.condition, handlers)
-      }
-
-      this.hooks_.registered.push(name)
-      this.handlers.set(name, handlers)
-
-      // Build-time collection of which file registers which hook
-      global[HOOK_REGISTRATIONS_KEY]?.push({
-        workflowId: this.workflowId,
-        hook: name,
-        file: getCallerFilePath(),
-      })
+  context.hooks[name] = function hook<TInvokeResultCompensateInput>(
+    invokeFn: InvokeFn<TInvokeInput, unknown, TInvokeResultCompensateInput>,
+    compensateFn?: CompensateFn<TInvokeResultCompensateInput>
+  ) {
+    if (context.hookHandlers.has(name)) {
+      throw new Error(
+        `Cannot define multiple hook handlers for the ${name} hook`
+      )
     }
 
-    return hook
-  })
+    context.hookHandlers.set(name, {
+      invoke: invokeFn,
+      compensate: compensateFn ?? (() => void 0),
+    })
+
+    // Build-time collection of which file registers which hook.
+    ;(global as any)[HOOK_REGISTRATIONS_KEY]?.push({
+      workflowId: context.workflowId,
+      hook: name,
+      file: getCallerFilePath(),
+    })
+
+    context.legacyHooks?.[name]?.(invokeFn, compensateFn)
+  }
 
   return {
     __type: OrchestrationUtils.SymbolWorkflowHook,

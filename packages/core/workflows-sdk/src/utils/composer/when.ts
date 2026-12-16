@@ -1,8 +1,14 @@
-import { isDefined, isObject, OrchestrationUtils } from "@medusajs/utils"
-import { ulid } from "ulid"
+import {
+  isDefined,
+  isObject,
+  isWorkflowEngineV2Enabled,
+  OrchestrationUtils,
+} from "@medusajs/utils"
+import { getComposerContext } from "../../compiler/recorder"
+import { isComposingLegacyWorkflow, when as legacyWhen } from "../../legacy"
 import { createStep } from "./create-step"
 import { StepResponse } from "./helpers/step-response"
-import { StepExecutionContext, WorkflowData } from "./type"
+import { TransformContext, WorkflowData } from "./type"
 
 type ConditionFunction<T extends object | WorkflowData> = (
   input: T extends WorkflowData<infer U>
@@ -10,7 +16,7 @@ type ConditionFunction<T extends object | WorkflowData> = (
     : T extends object
       ? { [K in keyof T]: T[K] extends WorkflowData<infer U> ? U : T[K] }
       : {},
-  context: StepExecutionContext
+  context: TransformContext
 ) => boolean
 
 type ThenFunc = <ThenResolver extends () => any>(
@@ -83,6 +89,10 @@ export function when<T extends object | WorkflowData, Then extends Function>(
  * @internal
  */
 export function when(...args) {
+  if (isComposingLegacyWorkflow()) {
+    return (legacyWhen as Function)(...args)
+  }
+
   let [name, input, condition] = args
   if (args.length === 2) {
     condition = input
@@ -94,41 +104,37 @@ export function when(...args) {
     throw new Error(`"when condition" must be a function`)
   }
 
-  global[OrchestrationUtils.SymbolMedusaWorkflowComposerCondition] = {
-    input,
-    condition,
-    steps: [],
+  const context = getComposerContext()
+  if (!context) {
+    throw new Error(`"when" must be used inside a createWorkflow definition`)
   }
 
-  let thenCalled = false
-  process.nextTick(() => {
-    if (!thenCalled) {
-      throw new Error(`".then" is missing after "when" condition`)
-    }
-  })
+  const block = context.beginCondition({ input, condition })
 
   return {
     then: (fn) => {
-      thenCalled = true
-      const ret = fn()
+      let ret
+      try {
+        ret = fn()
+      } catch (error) {
+        context.endCondition(block)
+        throw error
+      }
       let returnStep = ret
-
-      const applyCondition =
-        global[OrchestrationUtils.SymbolMedusaWorkflowComposerCondition].steps
 
       if (
         isDefined(ret) &&
         ret?.__type !== OrchestrationUtils.SymbolWorkflowStep
       ) {
         if (!isDefined(name)) {
-          name = "when-then-" + ulid()
-          const context =
-            global[OrchestrationUtils.SymbolMedusaWorkflowComposerContext]
-
-          console.warn(
-            `${context.workflowId}: "when" name should be defined. A random one will be assigned to it, which is not recommended for production.\n`,
-            condition.toString()
-          )
+          name = context.nextUnnamedWhen()
+          // The legacy composer warns for the legacy engine.
+          if (isWorkflowEngineV2Enabled()) {
+            console.warn(
+              `${context.workflowId}: "when" name should be defined. "${name}" will be assigned to it, which changes when "when" blocks are added or removed.\n`,
+              condition.toString()
+            )
+          }
         }
 
         const retStep = createStep(
@@ -149,11 +155,7 @@ export function when(...args) {
         }
       }
 
-      for (const step of applyCondition) {
-        step.if(input, condition)
-      }
-
-      delete global[OrchestrationUtils.SymbolMedusaWorkflowComposerCondition]
+      context.endCondition(block)
 
       return returnStep
     },
