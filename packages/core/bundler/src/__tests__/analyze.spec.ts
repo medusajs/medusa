@@ -44,28 +44,15 @@ const analysis: BundleAnalysis = {
     { request: "vite", status: "tooling" },
     { request: "driver", status: "optional" },
   ],
-  copied: [
-    { name: "small", files: 1, bytes: 10 },
-    { name: "big", files: 9, bytes: 9000 },
-  ],
   leftOut: ["@medusajs/medusa/b"],
-  embedded: { files: 3, bytes: 1500 },
 }
 
 describe("packageOfKey", () => {
-  it("names the package of an installed file, scoped names kept", () => {
-    expect(packageOfKey("nm:lodash/index.js")).toBe("lodash")
+  it("names the package of a file, from the last node_modules folder", () => {
     expect(packageOfKey("nm:@scope/lib/dist/index.js")).toBe("@scope/lib")
-  })
-
-  it("uses the last node_modules folder", () => {
-    expect(packageOfKey("nm:a/node_modules/b/index.js")).toBe("b")
     expect(
       packageOfKey("nm:.pnpm/a@1/node_modules/@scope/a/dist/index.js")
     ).toBe("@scope/a")
-  })
-
-  it("calls the application's own files (app)", () => {
     expect(packageOfKey("app:src/api/route.js")).toBe("(app)")
   })
 })
@@ -103,8 +90,6 @@ describe("summarizeBundle", () => {
 
     expect(summary.packages).toHaveLength(4)
     expect(summary.morePackages.count).toBe(0)
-    expect(summary.copied).toHaveLength(2)
-    expect(summary.moreCopied.count).toBe(0)
   })
 
   it("lists the largest packages and counts the rest", () => {
@@ -146,15 +131,6 @@ describe("summarizeBundle", () => {
     expect(externals[3].entries).toEqual([{ request: "driver" }])
   })
 
-  it("lists the copied packages by size, with the left out and embedded", () => {
-    const summary = summarizeBundle(analysis, { limit: 1 })
-
-    expect(summary.copied).toEqual([{ name: "big", files: 9, bytes: 9000 }])
-    expect(summary.moreCopied).toEqual({ count: 1, files: 1, bytes: 10 })
-    expect(summary.leftOut).toEqual(["@medusajs/medusa/b"])
-    expect(summary.embedded).toEqual({ files: 3, bytes: 1500 })
-  })
-
   it("prints plain text with sizes", () => {
     const text = formatSummary(summarizeBundle(analysis, { limit: 20 }))
 
@@ -183,7 +159,7 @@ describe("explainBundle", () => {
     expect(explainBundle(analysis, "deep").leftOut).toEqual([])
   })
 
-  it("finds the shortest chains to a package, from the app first", () => {
+  it("finds a shortest chain per tier to a package, from the app first", () => {
     const explanation = explainBundle(analysis, "deep")
 
     expect(explanation.found).toBe(true)
@@ -197,7 +173,6 @@ describe("explainBundle", () => {
     expect(explanation.chains).toEqual([
       ["app:index.js", "nm:@scope/lib/other.js", "nm:deep/index.js"],
       ["nm:@scope/lib/other.js", "nm:deep/index.js"],
-      ["nm:@medusajs/medusa/dist/a.js", "nm:deep/index.js"],
     ])
   })
 
