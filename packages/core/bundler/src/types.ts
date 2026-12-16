@@ -42,4 +42,9 @@ export type BundleBackendOptions = {
   medusaDist: string
   /** Runs the collection pass (done by `@medusajs/medusa`) */
   collect: () => Promise<Collected>
+  /**
+   * Also write what the bundle is made of (`medusa-bundle.analysis.json`),
+   * for `medusa bundle:analyze`
+   */
+  analyze?: boolean
 }

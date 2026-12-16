@@ -69,6 +69,7 @@ export async function bundleBackend({
   logger,
   medusaDist,
   collect,
+  analyze,
 }: BundleBackendOptions) {
   const startedAt = performance.now()
   // The collection pass's files (`medusa build` only): left out of the bundle
@@ -429,16 +430,18 @@ export async function bundleBackend({
     })
   }
 
-  writeBundleAnalysis({
-    outDir,
-    nodeModulesRoot,
-    metafile,
-    toKey,
-    registry: registry.keys(),
-    unusedModules,
-    embedded: files,
-    logger,
-  })
+  if (analyze) {
+    writeBundleAnalysis({
+      outDir,
+      nodeModulesRoot,
+      metafile,
+      toKey,
+      registry: registry.keys(),
+      unusedModules,
+      embedded: files,
+      logger,
+    })
+  }
 
   await writeFile(
     path.join(outDir, PACKAGES_FILE_NAME),
