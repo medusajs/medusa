@@ -3774,6 +3774,8 @@
   },
   "errors": {
     "serverError": "Erreur serveur - Réessayez plus tard.",
+    "passwordLoginBlocked": "La connexion a été bloquée. Si ce mot de passe a été exposé lors d'une fuite de données, réinitialisez-le ou utilisez une autre méthode de connexion.",
+    "passwordChangeBlocked": "Cette demande a été bloquée. Essayez un mot de passe unique que vous n'avez jamais utilisé auparavant.",
     "invalidCredentials": "Mauvais email ou mot de passe"
   },
   "statuses": {

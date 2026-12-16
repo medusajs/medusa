@@ -3354,6 +3354,8 @@
   },
   "errors": {
     "serverError": "Sunucu hatası - Daha sonra tekrar deneyin.",
+    "passwordLoginBlocked": "Oturum açma işlemi engellendi. Bu şifre bir veri ihlalinde açığa çıktıysa şifrenizi sıfırlayın veya başka bir oturum açma yöntemi kullanın.",
+    "passwordChangeBlocked": "Bu istek engellendi. Daha önce kullanmadığınız benzersiz bir şifre deneyin.",
     "invalidCredentials": "Yanlış e-posta veya şifre"
   },
   "statuses": {

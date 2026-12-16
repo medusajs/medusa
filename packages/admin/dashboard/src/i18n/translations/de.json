@@ -3774,6 +3774,8 @@
   },
   "errors": {
     "serverError": "Serverfehler – Versuchen Sie es später noch einmal.",
+    "passwordLoginBlocked": "Die Anmeldung wurde blockiert. Wenn dieses Passwort in einem Datenleck offengelegt wurde, setzen Sie es zurück oder verwenden Sie eine andere Anmeldemethode.",
+    "passwordChangeBlocked": "Diese Anfrage wurde blockiert. Versuchen Sie es mit einem eindeutigen Passwort, das Sie noch nicht verwendet haben.",
     "invalidCredentials": "Falsche E-Mail oder Passwort"
   },
   "statuses": {

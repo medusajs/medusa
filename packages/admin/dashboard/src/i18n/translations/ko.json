@@ -3759,6 +3759,8 @@
   },
   "errors": {
     "serverError": "서버 오류 - 나중에 다시 시도하세요.",
+    "passwordLoginBlocked": "로그인이 차단되었습니다. 이 비밀번호가 데이터 유출로 노출된 적이 있다면 비밀번호를 재설정하거나 다른 로그인 방법을 사용하세요.",
+    "passwordChangeBlocked": "이 요청이 차단되었습니다. 이전에 사용한 적이 없는 고유한 비밀번호를 입력해 보세요.",
     "invalidCredentials": "이메일 또는 비밀번호가 잘못되었습니다"
   },
   "statuses": {

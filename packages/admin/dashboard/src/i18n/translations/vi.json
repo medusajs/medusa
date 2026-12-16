@@ -3255,6 +3255,8 @@
   },
   "errors": {
     "serverError": "Lỗi máy chủ - Thử lại sau.",
+    "passwordLoginBlocked": "Đăng nhập đã bị chặn. Nếu mật khẩu này đã bị lộ trong một vụ rò rỉ dữ liệu, hãy đặt lại mật khẩu hoặc sử dụng phương thức đăng nhập khác.",
+    "passwordChangeBlocked": "Yêu cầu này đã bị chặn. Hãy thử một mật khẩu độc nhất mà bạn chưa từng dùng trước đây.",
     "invalidCredentials": "Email hoặc mật khẩu sai"
   },
   "statuses": {
