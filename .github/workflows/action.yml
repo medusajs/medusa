@@ -337,12 +337,19 @@ jobs:
           path: .
 
       - name: Run HTTP integration tests
-        run: yarn test:integration:http -- --shard=${{ matrix.shard_index }}/4 --maxWorkers=${{ steps.cpu-cores.outputs.count }}
+        run: |
+          args=(--shard=${{ matrix.shard_index }}/4 --maxWorkers=${{ steps.cpu-cores.outputs.count }})
+          if [[ "$MEDUSA_FF_WORKFLOW_ENGINE_V2" == "true" ]]; then
+            node integration-tests/http/bundle/run.js "${args[@]}"
+          else
+            yarn test:integration:http -- "${args[@]}"
+          fi
         env:
           DB_USERNAME: postgres
           DB_PASSWORD: postgres
           NODE_OPTIONS: "--max_old_space_size=4096"
           MEDUSA_FF_WORKFLOW_ENGINE_V2: ${{ matrix.workflow_engine == 'v2' }}
+          MEDUSA_DISABLE_TELEMETRY: "true"
 
   integration-tests-http:
     if: ${{ !cancelled() }}
