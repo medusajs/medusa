@@ -14,6 +14,7 @@ import {
   Modules,
 } from "@medusajs/framework/utils"
 import {
+  createHook,
   createStep,
   createWorkflow,
   transform,
@@ -221,6 +222,10 @@ export const markOrderFulfillmentAsDeliveredWorkflowId =
  * @summary
  *
  * Mark a fulfillment in an order as delivered.
+ *
+ * @property hooks.fulfillmentDelivered - This hook is executed after the fulfillment is marked as delivered, within
+ * the workflow's transaction. You can consume this hook to perform custom actions on the delivered fulfillment, and
+ * they're rolled back with the workflow if a later step fails.
  */
 export const markOrderFulfillmentAsDeliveredWorkflow = createWorkflow(
   markOrderFulfillmentAsDeliveredWorkflowId,
@@ -288,6 +293,13 @@ export const markOrderFulfillmentAsDeliveredWorkflow = createWorkflow(
       key: orderId,
     })
 
-    return new WorkflowResponse(void 0)
+    const fulfillmentDelivered = createHook("fulfillmentDelivered", {
+      order_id: orderId,
+      fulfillment_id: deliveredFulfillment.id,
+    })
+
+    return new WorkflowResponse(void 0, {
+      hooks: [fulfillmentDelivered],
+    })
   }
 )

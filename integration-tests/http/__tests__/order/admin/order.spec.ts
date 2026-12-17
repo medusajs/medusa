@@ -16,6 +16,7 @@ import { setupTaxStructure } from "../../../../modules/__tests__/fixtures"
 import { createOrderSeeder } from "../../fixtures/order"
 import { createShippingOptionSeeder } from "../../fixtures/shipping"
 import {
+  markOrderFulfillmentAsDeliveredWorkflow,
   updateOrderChangeActionsWorkflow,
   updateOrderChangesWorkflow,
   updateOrderShippingMethodsStep,
@@ -3975,6 +3976,53 @@ medusaIntegrationTestRunner({
         expect(response.data).toEqual({
           type: "not_allowed",
           message: "Fulfillment has already been marked delivered",
+        })
+      })
+
+      describe("fulfillmentDelivered hook", () => {
+        const delivered: Record<string, unknown>[] = []
+
+        // hook handlers cannot be deregistered, so the handler is registered
+        // once and each test clears what it recorded
+        markOrderFulfillmentAsDeliveredWorkflow.hooks.fulfillmentDelivered(
+          (data) => {
+            delivered.push(data)
+          }
+        )
+
+        afterEach(() => {
+          delivered.length = 0
+        })
+
+        it("should run with the order and the delivered fulfillment", async () => {
+          const fulfillableItem = order.items.find(
+            (item) => item.detail.fulfilled_quantity < item.detail.quantity
+          )
+
+          await api.post(
+            `/admin/orders/${order.id}/fulfillments`,
+            {
+              location_id: seeder.stockLocation.id,
+              items: [{ id: fulfillableItem.id, quantity: 1 }],
+            },
+            adminHeaders
+          )
+
+          order = (await api.get(`/admin/orders/${order.id}`, adminHeaders))
+            .data.order
+
+          await api.post(
+            `/admin/orders/${order.id}/fulfillments/${order.fulfillments[0].id}/mark-as-delivered`,
+            {},
+            adminHeaders
+          )
+
+          expect(delivered).toEqual([
+            {
+              order_id: order.id,
+              fulfillment_id: order.fulfillments[0].id,
+            },
+          ])
         })
       })
 
