@@ -349,3 +349,23 @@ To resolve the warning, use the version of the conflicting dependency that Medus
 The warning doesn't fail the build, since the application runs the same way without bundling.
 
 </Note>
+
+### Conflicting Versions of Packages that Can't Be Bundled
+
+The `build` command copies packages that it can't bundle, along with their dependencies, into the bundle's `node_modules` directory. Each package has a single location there, `node_modules/<package-name>`, so the bundle can only keep one copy of each package.
+
+If your project has two different versions of the same package installed, and the bundle needs both of them, the build fails with an error like the following:
+
+```text
+Cannot vendor "some-package": 1.0.0 at "..." and 2.0.0 at "..." both target "node_modules/some-package". Align the installed versions and rebuild.
+```
+
+To resolve the error, make sure your project installs a single version of the package. For example, update the dependencies that require different versions of it, or add a resolution for it in your package manager's configuration. Then, install the dependencies and build again.
+
+If your project has more than one installation of a package with the same version, for example, because the installations have different peer dependencies, the build keeps the first one and logs a warning like the following:
+
+```text
+Multiple installations of "some-package" target "node_modules/some-package". Keeping "..." instead of "...". Check for different peer dependencies.
+```
+
+The warning doesn't fail the build. If the bundled application behaves unexpectedly, check that the installations' peer dependencies resolve to the same versions, then install the dependencies again.
