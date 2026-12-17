@@ -272,14 +272,48 @@ function isBuildToolingPath(file: string): boolean {
  * Copies packages into `<outDir>/node_modules`, with their dependencies.
  * Returns where each copied package is installed, by name.
  */
-export function vendorPackages(roots: Iterable<string>, outDir: string) {
+export function vendorPackages(
+  roots: Iterable<string>,
+  outDir: string,
+  logger: { warn(message: string): void } = console
+) {
   const target = path.join(outDir, "node_modules")
   const queue = [...roots]
   const copied = new Map<string, string>()
+  const seen = new Set<string>()
+  const versions = new Map<string, { root: string; version: string }>()
   while (queue.length) {
     const root = realpathSync(queue.pop()!)
+    if (seen.has(root)) {
+      continue
+    }
+    seen.add(root)
     const name = readPackageName(root)
-    if (!name || copied.has(name)) {
+    if (!name) {
+      continue
+    }
+    const pkg = JSON.parse(
+      readFileSync(path.join(root, "package.json"), "utf8")
+    )
+    // The first copy can be unversioned. Still compare all known versions.
+    const known = versions.get(name)
+    if (typeof pkg.version === "string" && pkg.version) {
+      if (known && known.version !== pkg.version) {
+        throw new Error(
+          `Cannot vendor "${name}": ${known.version} at "${known.root}" and ${pkg.version} at "${root}" ` +
+            `both target "node_modules/${name}". Align the installed versions and rebuild.`
+        )
+      }
+      if (!known) {
+        versions.set(name, { root, version: pkg.version })
+      }
+    }
+    const previous = copied.get(name)
+    if (previous !== undefined) {
+      logger.warn(
+        `Multiple installations of "${name}" target "node_modules/${name}". ` +
+          `Keeping "${previous}" instead of "${root}". Check for different peer dependencies.`
+      )
       continue
     }
     copied.set(name, root)
@@ -290,9 +324,6 @@ export function vendorPackages(roots: Iterable<string>, outDir: string) {
       filter: (src) =>
         !src.slice(root.length).includes(`${path.sep}node_modules`),
     })
-    const pkg = JSON.parse(
-      readFileSync(path.join(root, "package.json"), "utf8")
-    )
     const req = createRequire(path.join(root, "package.json"))
     for (const dependency of Object.keys({
       ...pkg.dependencies,
@@ -306,7 +337,9 @@ export function vendorPackages(roots: Iterable<string>, outDir: string) {
           if (root) {
             queue.push(root)
           }
-        } catch {}
+        } catch {
+          // An optional dependency may not be installed on this platform.
+        }
       }
     }
   }
