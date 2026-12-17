@@ -27,6 +27,7 @@ jest.setTimeout(60 * 1000)
 
 - Options: `cwd` / `medusaConfigFile` (dir containing `medusa-config`, default `process.cwd()`), `env` (applied to `process.env` for the suite before `medusa-config` is loaded, so it can turn feature flags on, then restored), `dbName`, `schema` (`"public"`), `moduleName` (only used in the generated DB name), `debug` (DB logging), `hooks.beforeServerStart(container)`.
 - Suite options: `api` (axios bound to `http://localhost:<port>`), `getContainer()`, `getMedusaApp()`, `dbConnection` (knex), `dbConfig`, `dbUtils` (`snapshot`, `restore`, `teardown`, ...), `utils.waitWorkflowExecutions()`.
+- `setTestApplicationPreparer(prepare)` in Jest setup registers a synchronous function that receives and returns `{ cwd, medusaConfigFile }`. It runs with the suite environment temporarily applied before `testSuite` registers workflow hooks. Pass `undefined` to reset it for subsequent suites.
 
 ### Module tests
 

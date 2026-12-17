@@ -47,6 +47,7 @@
 ## Features
 
 - `medusaIntegrationTestRunner`: runs a test suite against a running Medusa application, passing `api` (an HTTP client), `getContainer`, `dbConnection`, and `utils.waitWorkflowExecutions`.
+- `setTestApplicationPreparer`: register a synchronous function in Jest setup to select a prepared application before `testSuite` registers workflow hooks. It receives and returns `{ cwd, medusaConfigFile }` with the suite environment temporarily applied.
 - `moduleIntegrationTestRunner`: runs a test suite against one module, passing its `service`, `medusaApp`, and `MikroOrmWrapper`. Accepts `moduleName`, `resolve`, `moduleModels`, `moduleOptions`, and `injectedDependencies`.
 - `initModules`: initializes a set of modules for custom test setups.
 - `TestEventUtils.waitSubscribersExecution`: waits until subscribers of an event finish running.

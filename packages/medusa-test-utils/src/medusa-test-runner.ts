@@ -60,6 +60,21 @@ interface TestRunnerConfig {
   cwd?: string
 }
 
+type TestApplicationPaths = { cwd: string; medusaConfigFile: string }
+type PrepareTestApplication = (
+  paths: TestApplicationPaths
+) => TestApplicationPaths
+
+let prepareApplication: PrepareTestApplication | undefined
+
+/**
+ * Select an application synchronously before testSuite registers workflow hooks.
+ * The suite environment is applied during selection. Pass undefined to reset.
+ */
+export function setTestApplicationPreparer(prepare?: PrepareTestApplication) {
+  prepareApplication = prepare
+}
+
 class MedusaTestRunner {
   private dbName: string
   private dbTemplateName: string
@@ -97,6 +112,19 @@ class MedusaTestRunner {
     this.cwd = config.cwd ?? config.medusaConfigFile ?? process.cwd()
     this.modulesConfigPath = config.medusaConfigFile ?? this.cwd
     this.env = config.env ?? {}
+    if (prepareApplication) {
+      const restore = applyEnvVarsToProcess(this.env)
+      try {
+        const app = prepareApplication({
+          cwd: this.cwd,
+          medusaConfigFile: this.modulesConfigPath,
+        })
+        this.cwd = app.cwd
+        this.modulesConfigPath = app.medusaConfigFile
+      } finally {
+        restore()
+      }
+    }
     this.debug = config.debug ?? false
 
     this.dbUtils = dbTestUtilFactory()
