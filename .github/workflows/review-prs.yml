@@ -112,6 +112,7 @@ jobs:
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
       SLACK_WEBHOOK_URL_PR_REVIEW: ${{ secrets.SLACK_WEBHOOK_URL_PR_REVIEW }}
+      SLACK_WEBHOOK_URL_OS_BOT_PRS: ${{ secrets.SLACK_WEBHOOK_URL_OS_BOT_PRS }}
 
   # Runs on pull_request_target and issue_comment (@medusajs-bot review) events: determines PR number
   prepare:
@@ -119,7 +120,7 @@ jobs:
       (github.event_name == 'pull_request_target' &&
        github.event.pull_request.draft == false &&
        github.event.pull_request.state == 'open' &&
-       !contains(fromJSON('["github-actions[bot]", "medusa-os-bot[bot]", "medusa-agents[bot]"]'), github.event.pull_request.user.login) &&
+       github.event.pull_request.user.login != 'github-actions[bot]' &&
        (github.event.action != 'unlabeled' || github.event.label.name == 'requires-linked-issue')) ||
       (github.event_name == 'issue_comment' &&
        github.event.issue.pull_request.url != '' &&
@@ -176,8 +177,15 @@ jobs:
               *)         echo "trigger_reason=${{ github.event.action }}" >> $GITHUB_OUTPUT ;;
             esac
 
+            # Medusa's own bot PRs are reviewed when opened and on new commits.
+            if [[ "$AUTHOR" == "medusa-os-bot[bot]" || "$AUTHOR" == "medusa-agents[bot]" ]]; then
+              if [[ "${{ github.event.action }}" == "opened" || "${{ github.event.action }}" == "synchronize" ]]; then
+                echo "should_review=true" >> $GITHUB_OUTPUT
+              else
+                echo "should_review=false" >> $GITHUB_OUTPUT
+              fi
             # Team PRs are reviewed when opened, marked ready for review, or on new commits.
-            if bash scripts/is_team_member.sh "$AUTHOR" \
+            elif bash scripts/is_team_member.sh "$AUTHOR" \
               && [[ "${{ github.event.action }}" != "opened" && "${{ github.event.action }}" != "ready_for_review" && "${{ github.event.action }}" != "synchronize" ]]; then
               echo "should_review=false" >> $GITHUB_OUTPUT
             else
@@ -205,3 +213,4 @@ jobs:
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
       SLACK_WEBHOOK_URL_PR_REVIEW: ${{ secrets.SLACK_WEBHOOK_URL_PR_REVIEW }}
+      SLACK_WEBHOOK_URL_OS_BOT_PRS: ${{ secrets.SLACK_WEBHOOK_URL_OS_BOT_PRS }}

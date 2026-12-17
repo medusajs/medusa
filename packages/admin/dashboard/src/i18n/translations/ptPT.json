@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opção exclusiva do produto"
+      "exclusiveOption": "Opção exclusiva do produto",
+      "globalOption": "Opção global: os seus valores são partilhados com outros produtos, por isso são criados e ordenados na página da opção"
     },
     "edit": {
       "header": "Editar Opção de Produto",

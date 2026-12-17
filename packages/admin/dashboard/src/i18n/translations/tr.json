@@ -3645,7 +3645,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Ürüne özel seçenek"
+      "exclusiveOption": "Ürüne özel seçenek",
+      "globalOption": "Genel seçenek: değerleri diğer ürünlerle paylaşılır, bu yüzden değerler seçeneğin kendi sayfasından oluşturulur ve sıralanır"
     },
     "edit": {
       "header": "Ürün Seçeneğini Düzenle",

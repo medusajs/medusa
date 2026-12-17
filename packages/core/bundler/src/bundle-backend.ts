@@ -1,3 +1,4 @@
+import { isUtf8 } from "buffer"
 import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "fs"
 import { writeFile } from "fs/promises"
 import { createRequire } from "module"
@@ -28,7 +29,7 @@ import {
   readPackageName,
 } from "./packages"
 import { createPathKeys } from "./paths"
-import { createEntry } from "./runtime/entry"
+import { createEntry, type EmbeddedFiles } from "./runtime/entry"
 import { LAUNCHER } from "./runtime/launcher"
 import {
   addPackageExportResolutions,
@@ -52,6 +53,7 @@ import {
   SIDE_EFFECT,
   warnEmptyImportMeta,
 } from "./transforms"
+import { ignoreProjectTsconfig } from "./tsconfig"
 import type { BundleBackendOptions } from "./types"
 
 /**
@@ -252,7 +254,7 @@ export async function bundleBackend({
     ...packageRoots,
     ...[...bundledPackageJsons].map((file) => path.dirname(file)),
   ])
-  const files: Record<string, string> = {}
+  const files: EmbeddedFiles = {}
   for (const file of [...reads, ...bundledPackageJsons]) {
     if (!isEmbeddable(file, embeddableRoots)) {
       continue
@@ -261,7 +263,12 @@ export async function bundleBackend({
       continue
     }
     if (existsSync(file) && statSync(file).size < 512 * 1024) {
-      files[toKey(file)] = readFileSync(file, "utf8")
+      // Keep package.json and other UTF-8 reads cheap. Only encode bytes
+      // that would be replaced when converting to a JavaScript string.
+      const bytes = readFileSync(file)
+      files[toKey(file)] = isUtf8(bytes)
+        ? bytes.toString("utf8")
+        : { base64: bytes.toString("base64") }
     }
   }
 
@@ -271,10 +278,14 @@ export async function bundleBackend({
   // export, so a bundle resolves them without node_modules
   addPackageExportResolutions(new Set(registry.values()), resolutions)
 
-  const resolutionKeys = Object.fromEntries(
-    Object.entries(resolutions)
-      .filter(([, file]) => path.isAbsolute(file))
-      .map(([request, file]) => [request, toKey(file)])
+  // In key order, like the other tables: requests are added as the collection
+  // pass loads modules, in an order that changes from one build to the next
+  const resolutionKeys = sortKeys(
+    Object.fromEntries(
+      Object.entries(resolutions)
+        .filter(([, file]) => path.isAbsolute(file))
+        .map(([request, file]) => [request, toKey(file)])
+    )
   )
 
   const startFile = path.join(medusaDist, "commands/start.js")
@@ -284,12 +295,15 @@ export async function bundleBackend({
     "db:migrate:scripts": path.join(medusaDist, "commands/db/run-scripts.js"),
     "db:migrate:search": path.join(medusaDist, "commands/db/migrate-search.js"),
   }
-  const globalSetupFiles = [...registry.values()].filter(
-    (file) =>
-      file.endsWith(".js") &&
-      packageNameOf(file)?.startsWith("@medusajs/") &&
-      SIDE_EFFECT.test(readFileSync(file, "utf8"))
-  )
+  // In path order, so they load in the same order in every build
+  const globalSetupFiles = [...registry.values()]
+    .filter(
+      (file) =>
+        file.endsWith(".js") &&
+        packageNameOf(file)?.startsWith("@medusajs/") &&
+        SIDE_EFFECT.test(readFileSync(file, "utf8"))
+    )
+    .sort()
 
   const entryFile = path.join(outDir, ENTRY_FILE_NAME)
   const transform = createTransforms({
@@ -367,6 +381,7 @@ export async function bundleBackend({
     leftOut: leftOutInput,
   }
   const tracing = startTrace(traceInput)
+  const restoreTsconfig = ignoreProjectTsconfig(outDir)
   try {
     collectInputs(
       await esbuild.build({
@@ -380,13 +395,14 @@ export async function bundleBackend({
     tracing.stop()
     throw error
   } finally {
+    restoreTsconfig()
     rmSync(entryFile, { force: true })
   }
 
   // The trace reads the output folder as it was before anything is copied
   // into it
   let trace = await tracing.result
-  const vendored = vendorPackages(transform.vendorRoots, outDir)
+  const vendored = vendorPackages(transform.vendorRoots, outDir, logger)
   if (vendored.size) {
     logger.info(
       `Copied packages that can't be bundled: ${[...vendored.keys()].join(

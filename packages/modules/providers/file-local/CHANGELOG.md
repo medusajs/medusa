@@ -1,5 +1,12 @@
 # @medusajs/file-local
 
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.3
+
 ## 2.24.2
 
 ### Patch Changes

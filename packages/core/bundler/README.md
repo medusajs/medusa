@@ -36,6 +36,8 @@
 
 Bundles the compiled backend of a Medusa application into a single file for faster boots. It is specific to Medusa's compiled output and is used through `medusa build --bundle` (or `MEDUSA_BUILD_BUNDLE=true`), not directly.
 
+If different versions of a native package or its dependencies would be copied to the same directory, the build fails. Align the versions and rebuild. Distinct installations with matching or missing versions warn and keep the first copy. Links to the same physical root are allowed.
+
 ## At a glance
 
 | | |
@@ -51,6 +53,7 @@ Bundles the compiled backend of a Medusa application into a single file for fast
 - Writes V8's code cache for the bundle (`medusa-bundle.main.cache`), so boot doesn't parse the whole file and the process uses less memory. It applies when the app runs on the Node version and architecture it was built with.
 - Warns when a Medusa package is installed in more than one place (e.g. because the app depends on another major version of a package Medusa needs), naming the copies and the dependency that differs.
 - Copies what the bundle still loads from disk (native addons, files read at runtime) next to it, traced with `@vercel/nft`.
+- Preserves binary contents, read encodings and byte sizes for small package assets embedded during collection.
 - `node medusa-bundle.js check` loads everything the build deferred and reports what fails to load; `medusa build --bundle --check-bundle` runs it after bundling and fails the build when it fails.
 
 ## Installation

@@ -57,7 +57,9 @@ export type WorkflowsModuleOptions = {
   /**
    * Heartbeats and resuming runs of instances that died. On by default with
    * the Postgres store. `leaseTtlMs` is how long an instance may go without
-   * a heartbeat before another instance takes over its runs.
+   * a heartbeat before another instance takes over its runs. With `false`,
+   * a run whose instance stopped mid-run is cancelled and compensated once
+   * its 24-hour lease expires.
    */
   recovery?: false | RecoveryConfig
   /**

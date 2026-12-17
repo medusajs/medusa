@@ -35,14 +35,21 @@ function __medusaInstallVirtualFs(directories, files) {
     return null;
   };
   globalThis.__medusaVirtualKind = kindOf;
-  globalThis.__medusaVirtualRead = (p) => {
+  var embedded = (p) => {
     var file = toPath(p);
     return file ? contents.get(__medusaPathToKey(file)) : undefined;
   };
+  var bytes = (data) => typeof data === "string" ? Buffer.from(data) : Buffer.from(data.base64, "base64");
+  globalThis.__medusaVirtualRead = (p) => {
+    var data = embedded(p);
+    return data === undefined || typeof data === "string" ? data : bytes(data).toString();
+  };
   var enoent = (op, p) => Object.assign(new Error("ENOENT: no such file or directory, " + op + " '" + p + "'"), { code: "ENOENT", errno: -2, syscall: op, path: String(p) });
-  var stats = (kind) => {
+  var stats = (kind, p) => {
+    var data = embedded(p);
+    var size = data === undefined ? 0 : typeof data === "string" ? Buffer.byteLength(data) : Buffer.byteLength(data.base64, "base64");
     var time = new Date(0);
-    return { isDirectory: () => kind === "dir", isFile: () => kind === "file", isSymbolicLink: () => false, isFIFO: () => false, isSocket: () => false, isBlockDevice: () => false, isCharacterDevice: () => false, size: 0, mode: kind === "dir" ? 16877 : 33188, mtime: time, ctime: time, atime: time, birthtime: time, mtimeMs: 0, ctimeMs: 0, atimeMs: 0, birthtimeMs: 0 };
+    return { isDirectory: () => kind === "dir", isFile: () => kind === "file", isSymbolicLink: () => false, isFIFO: () => false, isSocket: () => false, isBlockDevice: () => false, isCharacterDevice: () => false, size, mode: kind === "dir" ? 16877 : 33188, mtime: time, ctime: time, atime: time, birthtime: time, mtimeMs: 0, ctimeMs: 0, atimeMs: 0, birthtimeMs: 0 };
   };
   var dirent = (name, isDir, parent) => ({ name, parentPath: parent, path: parent, isDirectory: () => isDir, isFile: () => !isDir, isSymbolicLink: () => false });
   var list = (p, options) => {
@@ -61,9 +68,10 @@ function __medusaInstallVirtualFs(directories, files) {
     return out;
   };
   var read = (p, options) => {
-    var data = contents.get(__medusaPathToKey(toPath(p)));
+    var data = embedded(p);
     var encoding = typeof options === "string" ? options : options && options.encoding;
-    return encoding ? data : Buffer.from(data);
+    if (typeof data === "string" && (encoding === "utf8" || encoding === "utf-8")) return data;
+    return encoding ? bytes(data).toString(encoding) : bytes(data);
   };
   // A listed file whose content wasn't embedded is read from the disk, where
   // bundle.include may have copied it
@@ -82,7 +90,10 @@ function __medusaInstallVirtualFs(directories, files) {
     switch (op.replace(/Sync$/, "")) {
       case "existsSync": case "exists": return kind !== "missing";
       case "readdir": if (kind !== "dir") throw enoent("scandir", p); return list(p, rest[0]);
-      case "stat": case "lstat": if (kind === "missing") throw enoent(op, p); return stats(kind);
+      case "stat": case "lstat":
+        if (kind !== "missing") return stats(kind, p);
+        if (op.endsWith("Sync") && rest[0]?.throwIfNoEntry === false) return undefined;
+        throw enoent(op, p);
       case "access": if (kind === "missing") throw enoent("access", p); return undefined;
       case "realpath": if (kind === "missing") throw enoent("realpath", p); return toPath(p);
       case "readFile": if (kind !== "file") throw enoent("open", p); return read(p, rest[0]);

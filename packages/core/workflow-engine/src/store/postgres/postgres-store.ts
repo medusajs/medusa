@@ -1462,12 +1462,16 @@ export class PostgresStore implements Store {
     return rowCount
   }
 
-  async scheduleExpiredLeaseResumes(limit: number) {
+  async scheduleExpiredLeaseResumes(
+    limit: number,
+    opts: { cancel?: boolean } = {}
+  ) {
     // Locking the runs makes concurrent reapers skip each other's runs until
     // the resume timers exist.
     const { rows } = await this.#client.query<{ run_id: string }>(
       `WITH expired AS (
-         SELECT r.id, r.workflow_id, r.definition_hash FROM workflow_run r
+         SELECT r.id, r.workflow_id, r.definition_hash, r.status, r.lease_token
+         FROM workflow_run r
          WHERE r.status IN ('running', 'compensating') AND r.deleted_at IS NULL
            AND (r.lease_token IS NULL OR r.lease_expires_at < now())
            AND NOT EXISTS (
@@ -1477,12 +1481,19 @@ export class PostgresStore implements Store {
          ORDER BY r.lease_expires_at NULLS FIRST, r.id
          LIMIT $1
          FOR UPDATE OF r SKIP LOCKED
+       ), cancelled AS (
+         UPDATE workflow_run r
+         SET cancel_requested_at = COALESCE(r.cancel_requested_at, now()),
+             updated_at = now()
+         FROM expired e
+         WHERE $2::boolean AND r.id = e.id AND e.status = 'running'
+           AND e.lease_token IS NOT NULL
        )
        ${insertResumeTimers(
          "expired",
          "ON CONFLICT (id) DO NOTHING RETURNING run_id"
        )}`,
-      [limit]
+      [limit, !!opts.cancel]
     )
     return rows.map((row) => row.run_id)
   }

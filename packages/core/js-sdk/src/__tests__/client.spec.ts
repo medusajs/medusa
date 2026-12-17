@@ -237,6 +237,34 @@ describe("Client", () => {
       const resp = await originClient.fetch<any>("test")
       expect(resp).toEqual({ test: "test" })
     })
+
+    it.each([
+      "//other.example/collect",
+      "/\\other.example/collect",
+      "\\\\other.example/collect",
+      "/\t/other.example/collect",
+    ])(
+      "should reject the path %j",
+      async (path) => {
+        const receivedAuthHeaders: (string | null)[] = []
+        server.use(
+          http.all("https://other.example/*", ({ request }) => {
+            receivedAuthHeaders.push(request.headers.get("authorization"))
+            return HttpResponse.json({ test: "test" })
+          })
+        )
+
+        const authClient = new Client({
+          baseUrl,
+          apiKey: "test-api-key",
+        })
+
+        await expect(authClient.fetch<any>(path)).rejects.toThrow(
+          "is not on the configured base URL's origin"
+        )
+        expect(receivedAuthHeaders).toEqual([])
+      }
+    )
   })
 
   describe("GET requests", () => {

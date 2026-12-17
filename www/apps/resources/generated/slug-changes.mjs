@@ -3525,6 +3525,11 @@ export const slugChanges = [
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.removeProductOptionsFromProductStep/page.json"
   },
   {
+    "origSlug": "/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.setProductOptionRanksStep",
+    "newSlug": "/references/medusa-workflows/steps/setProductOptionRanksStep",
+    "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.setProductOptionRanksStep/page.json"
+  },
+  {
     "origSlug": "/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.updateCollectionsStep",
     "newSlug": "/references/medusa-workflows/steps/updateCollectionsStep",
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.updateCollectionsStep/page.json"
@@ -9523,11 +9528,6 @@ export const slugChanges = [
     "origSlug": "/references/user_models/variables/user_models.User",
     "newSlug": "/references/user/models/User",
     "filePath": "/www/apps/resources/references/user_models/variables/user_models.User/page.json"
-  },
-  {
-    "origSlug": "/references/workflows/functions/workflows.applyStep",
-    "newSlug": "/references/workflows/applyStep",
-    "filePath": "/www/apps/resources/references/workflows/functions/workflows.applyStep/page.json"
   },
   {
     "origSlug": "/references/workflows/functions/workflows.createHook",
