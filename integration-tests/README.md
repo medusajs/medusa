@@ -46,17 +46,21 @@ yarn test:integration:modules
 Extra Jest flags are passed through, for example `yarn test:integration:http -- --shard=1/4`.
 
 The v2 workflow engine shards run these same HTTP specs against bundled apps.
-To reproduce a shard or select a spec from the repo root:
+From the repo root, build the HTTP apps once after building the workspace,
+then select a shard or a spec. Rebuild when application code changes.
 
 ```bash
+MEDUSA_FF_WORKFLOW_ENGINE_V2=true node integration-tests/http/bundle/build.js
 MEDUSA_FF_WORKFLOW_ENGINE_V2=true node integration-tests/http/bundle/run.js --shard=1/4 --maxWorkers=2
 MEDUSA_FF_WORKFLOW_ENGINE_V2=true node integration-tests/http/bundle/run.js modules/admin/modules.spec.ts
 ```
 
-Jest selects the files. The runner builds once per app configuration in
-the shard and starts a fresh process per spec because the bundle modifies
-Node's module loader. When adding a fixture or a build-time flag, check
-`groupsFor` in `http/bundle/run.js`. The legacy shards use ordinary Jest.
+CI setup builds the main app and each `__fixtures__/*/medusa-config` app
+once for all v2 shards. Include new optional modules in `http/bundle/build.js`
+so suites can enable them at runtime. Jest selects the files. Each spec runs
+in a fresh process because the bundle modifies Node's module loader.
+The runner selects the bundle after applying the suite environment and
+before loading configuration. The legacy shards use ordinary Jest.
 
 To run a single file or directory, run Jest from the suite's directory:
 

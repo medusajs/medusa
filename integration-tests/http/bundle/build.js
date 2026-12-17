@@ -47,7 +47,10 @@ function stageApp(directory, outDir, fixture) {
   }
 }
 
-module.exports = async function build(directory, fixture) {
+async function build(name) {
+  const fixture = name === "default" ? undefined : name
+  const directory = path.resolve("../../.http-bundles", name)
+  fs.rmSync(directory, { recursive: true, force: true })
   const outDir = path.join(directory, ".medusa/server")
   stageApp(directory, outDir, fixture)
   await bundleBackend({
@@ -55,24 +58,36 @@ module.exports = async function build(directory, fixture) {
     outDir,
     medusaDist,
     logger: { ...console, debug: () => {} },
-    collect: async () => {
-      // The collection child runs outside Jest. Supply the same license as
-      // setup-env.js and the job spy used by the feature-flag fixture.
-      const config = path.join(outDir, "medusa-config.js")
-      const original = fs.readFileSync(config, "utf8")
-      const setup = [
-        `require("@medusajs/test-utils/dist/license").setTestLicense(["rbac","auth-oidc","audit"])`,
-        ...(fixture === "feature-flag"
-          ? [`globalThis.jest = require("jest-mock")`]
-          : []),
-      ]
-      try {
-        fs.writeFileSync(config, `${setup.join(";\n")};\n${original}`)
-        return await collectBuildManifest(outDir)
-      } finally {
-        fs.writeFileSync(config, original)
-      }
-    },
+    collect: () => collectBuildManifest(outDir),
   })
-  return path.join(outDir, "medusa-bundle.main.js")
 }
+
+process.chdir(path.resolve(__dirname, ".."))
+// collectBuildManifest forks Node with the parent's execArgv, outside Jest.
+process.execArgv.push("--require", require.resolve("./collect-setup"))
+require("dotenv").config({ path: "../.env.test", quiet: true })
+// Collect the union of optional modules once. The original medusa-config
+// still decides which ones to enable when each suite starts.
+Object.assign(process.env, {
+  ENABLE_AUDIT_MODULE: "true",
+  ENABLE_INDEX_MODULE: "true",
+  ENABLE_RBAC_MODULE: "true",
+  MEDUSA_FF_CACHING: "true",
+})
+const apps = [
+  "default",
+  ...fs
+    .globSync("*/medusa-config.{js,ts}", { cwd: "__fixtures__" })
+    .map((file) => path.dirname(file)),
+]
+async function worker() {
+  while (apps.length) {
+    const name = apps.shift()
+    console.log(`Building HTTP app: ${name}`)
+    await build(name)
+  }
+}
+Promise.all([worker(), worker()]).catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})

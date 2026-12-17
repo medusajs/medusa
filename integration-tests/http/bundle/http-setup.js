@@ -1,75 +1,57 @@
-const native = globalThis.nativeRequire
-const globals = globalThis.hostGlobal
-// Respect Jest's --silent flag for logs from the native application too.
-globals.console = globalThis.console
-// Jest spies replace fetch in its VM, while the plugin runs in Node.
-globals.fetch = (...args) => globalThis.fetch(...args)
-globals.jest = jest
-const bundle = native(process.env.HTTP_BUNDLE)
-const framework = bundle.require("@medusajs/framework")
-if (
-  native.cache[native.resolve("@medusajs/framework")]?.exports.container ===
-  framework.container
-) {
-  throw new Error("Framework loaded from disk")
+const path = require("node:path")
+let bundle
+
+// Jest imports the spec and test utilities before the runner applies env.
+// Resolve each export when read so the runner and tests switch together.
+function redirect(name, resolve = () => name) {
+  // The framework barrel enumerates exports, but the proxy has no own keys.
+  const actual = name === "@medusajs/framework/utils" ? "@medusajs/utils" : name
+  function get(_, key) {
+    if (key === "__esModule") {
+      return true
+    }
+    const source = bundle
+      ? bundle.require(resolve())
+      : jest.requireActual(actual)
+    return source[key]
+  }
+  jest.doMock(name, () => new Proxy({}, { get }))
 }
-// The feature-flag specs import the job's spy directly. Point that import
-// at the same compiled module the application's scheduler runs.
-if (process.env.HTTP_FIXTURE === "feature-flag") {
-  jest.doMock("../__fixtures__/feature-flag/src/jobs/test-job", () =>
-    bundle.require(`${bundle.directory}/src/jobs/test-job.js`)
-  )
-}
-// Jest has its own module registry. Its imports must share the application's
-// workflow definitions, class identities and module registrations.
+
 for (const name of [
   "@medusajs/framework",
   "@medusajs/framework/utils",
   "@medusajs/framework/modules-sdk",
+  "@medusajs/framework/config",
+  "@medusajs/framework/logger",
+  "@medusajs/framework/migrations",
   "@medusajs/framework/http",
   "@medusajs/framework/workflows-sdk",
   "@medusajs/utils",
   "@medusajs/core-flows",
+  "@medusajs/medusa/core-flows",
   "@medusajs/medusa/loaders/index",
+  "@medusajs/medusa/loaders/search",
   "@medusajs/loyalty-plugin/workflows",
 ]) {
-  jest.doMock(name, () => bundle.require(name))
+  redirect(name)
 }
-jest.doMock("@medusajs/test-utils", () => {
-  const utils = native("@medusajs/test-utils")
-  return {
-    ...utils,
-    medusaIntegrationTestRunner(options) {
-      for (const key of [
-        "describe",
-        "beforeAll",
-        "beforeEach",
-        "afterEach",
-        "afterAll",
-      ]) {
-        globals[key] = globalThis[key]
-      }
-      return utils.medusaIntegrationTestRunner({
-        ...options,
-        cwd: bundle.directory,
-        medusaConfigFile: bundle.directory,
-        testSuite(args) {
-          beforeAll(() => {
-            if (args.getContainer() !== framework.container) {
-              throw new Error("Unexpected container")
-            }
-            const loader = "@medusajs/medusa/loaders/index"
-            const bundled = bundle.require(loader).default
-            if (
-              native(loader).default !== bundled ||
-              native.cache[native.resolve(loader)]?.exports.default === bundled
-            ) {
-              throw new Error("HTTP server did not use bundled loaders")
-            }
-          })
-          options.testSuite(args)
-        },
-      })
-    },
-  }
+redirect(
+  "../__fixtures__/feature-flag/src/jobs/test-job",
+  () => `${bundle.directory}/src/jobs/test-job.js`
+)
+
+const {
+  setTestApplicationPreparer,
+  setTestLicense,
+} = require("@medusajs/test-utils")
+setTestApplicationPreparer(({ medusaConfigFile }) => {
+  const name =
+    medusaConfigFile === process.cwd()
+      ? "default"
+      : path.basename(medusaConfigFile)
+  bundle = globalThis.loadApp(name, jest)
+  // setup-env.js registered the license before the bundled container existed.
+  setTestLicense(["rbac", "auth-oidc", "audit"])
+  return { cwd: bundle.directory, medusaConfigFile: bundle.directory }
 })
