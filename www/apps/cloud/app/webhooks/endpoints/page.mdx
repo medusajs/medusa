@@ -46,7 +46,10 @@ You can add only one endpoint to your organization. The **Create endpoint** butt
 
 <Note title="Tip">
 
-During development, you can inspect incoming Medusa payloads without running a server using [Hookdeck Inspect](https://inspect.hookdeck.com/webhooks/medusa) or [Webhook.site](https://webhook.site), or forward webhooks to localhost with a tunnel such as [ngrok](https://ngrok.com/) or the [Hookdeck CLI](https://hookdeck.com/docs/cli) (`hookdeck listen 3000 medusa --path /webhooks/medusa`, then paste the printed `Requests to` HTTPS URL into **Endpoint URL**).
+Changing the endpoint redirects all of the organization's webhook events, including production. Only use a test or tunnel URL in an organization with no live traffic:
+
+- **Inspect payloads without a server**: Use a temporary HTTPS endpoint such as [Webhook.site](https://webhook.site) or [Hookdeck Inspect](https://inspect.hookdeck.com).
+- **Forward deliveries to localhost**: Expose a local server using a tunneling tool such as [ngrok](https://ngrok.com) or [localtunnel](https://localtunnel.github.io/www/).
 
 </Note>
 
