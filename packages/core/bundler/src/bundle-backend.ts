@@ -1,3 +1,4 @@
+import { isUtf8 } from "buffer"
 import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "fs"
 import { writeFile } from "fs/promises"
 import { createRequire } from "module"
@@ -28,7 +29,7 @@ import {
   readPackageName,
 } from "./packages"
 import { createPathKeys } from "./paths"
-import { createEntry } from "./runtime/entry"
+import { createEntry, type EmbeddedFiles } from "./runtime/entry"
 import { LAUNCHER } from "./runtime/launcher"
 import {
   addPackageExportResolutions,
@@ -253,7 +254,7 @@ export async function bundleBackend({
     ...packageRoots,
     ...[...bundledPackageJsons].map((file) => path.dirname(file)),
   ])
-  const files: Record<string, string> = {}
+  const files: EmbeddedFiles = {}
   for (const file of [...reads, ...bundledPackageJsons]) {
     if (!isEmbeddable(file, embeddableRoots)) {
       continue
@@ -262,7 +263,12 @@ export async function bundleBackend({
       continue
     }
     if (existsSync(file) && statSync(file).size < 512 * 1024) {
-      files[toKey(file)] = readFileSync(file, "utf8")
+      // Keep package.json and other UTF-8 reads cheap. Only encode bytes
+      // that would be replaced when converting to a JavaScript string.
+      const bytes = readFileSync(file)
+      files[toKey(file)] = isUtf8(bytes)
+        ? bytes.toString("utf8")
+        : { base64: bytes.toString("base64") }
     }
   }
 

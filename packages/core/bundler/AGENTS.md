@@ -57,6 +57,8 @@ yarn test
 
 ## Gotchas
 
+- Embedded files are UTF-8 strings or `{ base64: string }` for non-UTF-8 data. `readFile*` returns fresh buffers or decodes the requested encoding. Only embedded files have byte sizes in virtual stats.
+
 - The virtual fs answers `readFile*` only for files whose content is embedded. A file a snapshotted listing names but the bundle doesn't embed is read from the disk, which is how a `bundle.include` file inside a plugin or module package is found.
 - `runtime/virtual-fs.ts` also decorates `ENOENT` errors of `readFile*` and `open*` (and so `createReadStream`) for paths in the bundle's territory with a `bundle.include` hint: message only, on a failed read only (an open for writing, appending or `r+` is left alone). Not covered: `fs.promises` `FileHandle.readFile`, `opendir`, `copyFile`, and reads made by native code.
 - To check that a change to `selection.ts`, `transforms.ts` or `runtime/` leaves the bundle alone, build the same app before and after and compare `medusa-bundle.main.js`. Everything embedded in it is written in key order (the registry, the resolutions, the snapshotted directories and files, the modules that set up globals), and the collection pass merges the query graph schema from the modules' schemas in a fixed order, so two builds of the same input give the same main file: the collection pass loads modules concurrently and finds things in a different order each time. Keep new tables sorted. The code cache (`medusa-bundle.main.cache`) is not the same from one build to the next.
