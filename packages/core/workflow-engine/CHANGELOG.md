@@ -1,5 +1,13 @@
 # @medusajs/workflow-engine
 
+## 2.24.3
+
+### Patch Changes
+
+- [#18327](https://github.com/medusajs/medusa/pull/18327) [`0956039`](https://github.com/medusajs/medusa/commit/095603983043aa86ed2e4cacf140b0003407837c) Thanks [@sradevski](https://github.com/sradevski)! - feat(workflow-engine,workflows): without recovery, cancel and compensate runs whose instance stopped mid-run once their lease expires
+
+- [#18327](https://github.com/medusajs/medusa/pull/18327) [`0956039`](https://github.com/medusajs/medusa/commit/095603983043aa86ed2e4cacf140b0003407837c) Thanks [@sradevski](https://github.com/sradevski)! - feat(workflow-engine): with `quietWhenIdle`, poll as usual for a minute after the engine last ran workflow work
+
 ## 2.24.2
 
 ### Patch Changes

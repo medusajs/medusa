@@ -1,5 +1,15 @@
 # @medusajs/workflows
 
+## 2.24.3
+
+### Patch Changes
+
+- [#18327](https://github.com/medusajs/medusa/pull/18327) [`0956039`](https://github.com/medusajs/medusa/commit/095603983043aa86ed2e4cacf140b0003407837c) Thanks [@sradevski](https://github.com/sradevski)! - feat(workflow-engine,workflows): without recovery, cancel and compensate runs whose instance stopped mid-run once their lease expires
+
+- Updated dependencies [[`0956039`](https://github.com/medusajs/medusa/commit/095603983043aa86ed2e4cacf140b0003407837c), [`0956039`](https://github.com/medusajs/medusa/commit/095603983043aa86ed2e4cacf140b0003407837c)]:
+  - @medusajs/workflow-engine@2.24.3
+  - @medusajs/framework@2.24.3
+
 ## 2.24.2
 
 ### Patch Changes
