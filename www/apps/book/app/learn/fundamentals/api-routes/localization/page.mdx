@@ -119,6 +119,8 @@ The query parameter takes priority over the header if both are provided.
 
 The locale must follow the [IETF BCP 47 standard](https://gist.github.com/typpo/b2b828a35e683b9bf8db91b5404f1bd1), such as `en-US` for English (United States) or `fr-FR` for French (France).
 
+Pass the `locale` query parameter only once and as a single string value. If you repeat it (for example, `?locale=en-US&locale=fr-FR`) or pass it as a nested object (for example, `?locale[code]=fr-FR`), the Medusa application returns a `400` error.
+
 <Note title="Using the JS SDK?">
 
 Refer to the [JS SDK reference](!resources!/js-sdk#localization-with-js-sdk) for details on how to pass locale.

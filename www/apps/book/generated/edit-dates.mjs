@@ -119,7 +119,7 @@ export const generatedEditDates = {
   "app/learn/fundamentals/admin/translations/page.mdx": "2026-11-18T14:57:33.301Z",
   "app/learn/configurations/medusa-config/asymmetric-encryption/page.mdx": "2026-11-17T09:32:38.870Z",
   "app/learn/best-practices/third-party-sync/page.mdx": "2026-12-16T10:39:42.419Z",
-  "app/learn/fundamentals/api-routes/localization/page.mdx": "2026-08-21T06:05:37.195Z",
+  "app/learn/fundamentals/api-routes/localization/page.mdx": "2026-12-17T13:56:39.518Z",
   "app/learn/codemods/replace-zod-imports/page.mdx": "2026-07-09T09:38:19.065Z",
   "app/learn/configurations/pnpm/page.mdx": "2026-11-17T09:33:02.257Z",
   "app/learn/fundamentals/events-and-subscribers/event-priority/page.mdx": "2026-11-26T08:27:54.451Z",
