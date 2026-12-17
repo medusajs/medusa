@@ -507,7 +507,7 @@ export const generatedEditDates = {
   "app/enterprise/rbac/concepts/page.mdx": "2026-11-17T14:55:12.250Z",
   "app/commerce-modules/product/guides/manage-with-admin-api/page.mdx": "2026-12-15T20:11:43.263Z",
   "app/enterprise/rbac/api-routes/page.mdx": "2026-11-12T17:43:17.382Z",
-  "app/enterprise/rbac/page.mdx": "2026-11-27T07:40:23.437Z",
+  "app/enterprise/rbac/page.mdx": "2026-12-17T09:28:45.760Z",
   "app/lint/rules/prefer-workflow-event-over-module-event/page.mdx": "2026-11-16T12:05:05.621Z",
   "app/lint/rules/scheduled-job-config-required/page.mdx": "2026-11-16T12:04:55.774Z",
   "app/lint/rules/scheduled-job-default-export-async/page.mdx": "2026-11-16T12:05:00.072Z",
@@ -527,6 +527,6 @@ export const generatedEditDates = {
   "app/lint/rules/no-direct-variable-mutation-in-workflow/page.mdx": "2026-11-27T07:40:23.437Z",
   "app/troubleshooting/medusa-admin/error-occurred/page.mdx": "2026-12-01T10:10:51.936Z",
   "app/commerce-modules/store-credit/workflows/page.mdx": "2026-11-27T14:25:19.686Z",
-  "app/enterprise/rbac/admin-customizations/page.mdx": "2026-11-30T15:48:33.819Z",
+  "app/enterprise/rbac/admin-customizations/page.mdx": "2026-12-17T09:28:40.399Z",
   "app/enterprise/sso/provider-options/page.mdx": "2026-12-14T12:37:45.046Z"
 }
