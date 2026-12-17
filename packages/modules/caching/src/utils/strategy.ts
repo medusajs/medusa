@@ -20,11 +20,17 @@ import {
   InvalidationOperation,
 } from "./parser"
 
+// Keeps each clear's Lua script on the Redis provider short.
+const MAX_TAGS_PER_CLEAR = 1000
+
 export class DefaultCacheStrategy implements ICachingStrategy {
   #cacheInvalidationParser: CacheInvalidationParser
   #cacheModule: ICachingModuleService
   #container: InjectedDependencies
   #hasher: (data: string) => string
+  #pendingTags = new Set<string>()
+  #pendingFlush?: Promise<void>
+  #runningInvalidations = new Set<Promise<void>>()
 
   constructor(
     container: InjectedDependencies,
@@ -56,49 +62,91 @@ export class DefaultCacheStrategy implements ICachingStrategy {
     const eventBus = this.#container[Modules.EVENT_BUS]
 
     const handleEvent = async (data: Event) => {
+      const invalidation = this.#invalidate(data)
+      this.#runningInvalidations.add(invalidation)
       try {
-        // We dont have to await anything here and the rest can be done in the background
-        return
+        await invalidation
       } finally {
-        const eventName = data.name
-        const operation = eventName.split(".").pop() as InvalidationOperation
-        const entityType = eventName.split(".").slice(-2).shift()!
-
-        const eventData = data.data as
-          { id: string | string[] } | { id: string | string[] }[]
-
-        const normalizedEventData = Array.isArray(eventData)
-          ? eventData
-          : [eventData]
-
-        const tags: string[] = []
-        for (const item of normalizedEventData) {
-          const ids = Array.isArray(item.id) ? item.id : [item.id]
-
-          for (const id of ids) {
-            const entityReference: EntityReference = {
-              type: upperCaseFirst(toCamelCase(entityType)),
-              id,
-            }
-
-            const tags_ = await this.computeTags(item, {
-              entities: [entityReference],
-              operation,
-            })
-            tags.push(...tags_)
-          }
-        }
-
-        await this.#cacheModule.clear({
-          tags,
-          options: { autoInvalidate: true },
-        })
+        this.#runningInvalidations.delete(invalidation)
       }
     }
 
     // Invalidation runs on the emitting instance, so events nothing else
     // subscribes to never reach the event bus's queue.
     eventBus.subscribe("*", handleEvent, { inline: true })
+  }
+
+  async onApplicationShutdown() {
+    while (this.#runningInvalidations.size) {
+      await Promise.allSettled(this.#runningInvalidations)
+    }
+  }
+
+  async #invalidate(data: Event) {
+    const eventName = data.name
+    const operation = eventName.split(".").pop() as InvalidationOperation
+    const entityType = eventName.split(".").slice(-2).shift()!
+
+    const eventData = data.data as
+      { id: string | string[] } | { id: string | string[] }[]
+
+    const normalizedEventData = Array.isArray(eventData)
+      ? eventData
+      : [eventData]
+
+    const tags: string[] = []
+    for (const item of normalizedEventData) {
+      const ids = Array.isArray(item.id) ? item.id : [item.id]
+
+      for (const id of ids) {
+        const entityReference: EntityReference = {
+          type: upperCaseFirst(toCamelCase(entityType)),
+          id,
+        }
+
+        const tags_ = await this.computeTags(item, {
+          entities: [entityReference],
+          operation,
+        })
+        tags.push(...tags_)
+      }
+    }
+
+    await this.#queueInvalidation(tags)
+  }
+
+  /**
+   * Adds the tags to the next clear, which runs once the event loop moves on,
+   * so the events of one emit or group release share a single clear. Resolves
+   * once that clear has run.
+   */
+  #queueInvalidation(tags: string[]): Promise<void> {
+    tags.forEach((tag) => this.#pendingTags.add(tag))
+
+    this.#pendingFlush ??= new Promise<void>((resolve) =>
+      setImmediate(resolve)
+    ).then(() => this.#flush())
+
+    return this.#pendingFlush
+  }
+
+  async #flush() {
+    const tags = [...this.#pendingTags]
+    this.#pendingTags.clear()
+    this.#pendingFlush = undefined
+
+    for (let i = 0; i < tags.length; i += MAX_TAGS_PER_CLEAR) {
+      try {
+        await this.#cacheModule.clear({
+          tags: tags.slice(i, i + MAX_TAGS_PER_CLEAR),
+          options: { autoInvalidate: true },
+        })
+      } catch (error) {
+        // Logged once for the batch instead of once per event.
+        const logger = this.#container.logger ?? console
+        logger.error(`Failed to invalidate cache tags: ${error?.message}`)
+      }
+    }
   }
 
   async computeKey(input: object) {
