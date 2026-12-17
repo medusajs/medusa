@@ -4,7 +4,8 @@
   "description": "Medusa utilities functions shared by Medusa core and Modules",
   "main": "dist/index.js",
   "exports": {
-    ".": "./dist/index.js"
+    ".": "./dist/index.js",
+    "./distributed-dispatcher": "./dist/distributed-dispatcher/index.js"
   },
   "repository": {
     "type": "git",

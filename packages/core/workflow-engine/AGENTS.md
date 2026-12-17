@@ -1,6 +1,6 @@
 # @medusajs/workflow-engine
 
-The runtime behind Medusa workflows: it executes compiled step graphs with retries, timeouts, async steps, compensation, schedules and child runs, and keeps all run state in a store (Postgres in applications, in memory for development and tests). It has no Medusa dependencies. `@medusajs/workflows-sdk` compiles `createWorkflow`/`createStep` code into its definitions, and the Workflow Engine Module (`@medusajs/workflows`) connects it to Medusa. See `ARCHITECTURE.md` for how the parts fit together.
+The runtime behind Medusa workflows: it executes compiled step graphs with retries, timeouts, async steps, compensation, schedules and child runs, and keeps all run state in a store (Postgres in applications, in memory for development and tests). Its only Medusa dependency is `@medusajs/utils`, and it imports only its distributed dispatcher (`@medusajs/utils/distributed-dispatcher`). `@medusajs/workflows-sdk` compiles `createWorkflow`/`createStep` code into its definitions, and the Workflow Engine Module (`@medusajs/workflows`) connects it to Medusa. See `ARCHITECTURE.md` for how the parts fit together.
 
 ## Using this package
 
@@ -17,6 +17,7 @@ Docs: https://docs.medusajs.com/resources/infrastructure-modules/workflow-engine
 - `src/scheduling/`: the `Dispatcher` that claims due timers and schedules, timer helpers, and cron parsing.
 - `src/recovery/`: heartbeats, the reaper (one elected instance resumes runs of dead instances) and other periodic tasks.
 - `src/outbox/`: stages grouped events with the runs that emit them and publishes them when the root run succeeds.
+- The generic parts come from the distributed dispatcher in `@medusajs/utils` (`packages/core/utils/src/distributed-dispatcher`, imported as `@medusajs/utils/distributed-dispatcher`, which loads nothing else from utils): the SQL client (`fromPg`, `fromKnex`), which `./postgres` re-exports. Files that moved there stay here as re-exports, since this package's tests import them by path.
 - `src/signals/`: the `Notifier` interface and the Redis and in-process notifiers. A wake is coalesced and only one worker claims it. Redis carries `runFinished` and `stepWaiting`; other run events stay on the instance that emits them.
 
 ## Development
