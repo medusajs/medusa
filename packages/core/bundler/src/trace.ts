@@ -272,14 +272,32 @@ function isBuildToolingPath(file: string): boolean {
  * Copies packages into `<outDir>/node_modules`, with their dependencies.
  * Returns where each copied package is installed, by name.
  */
-export function vendorPackages(roots: Iterable<string>, outDir: string) {
+export function vendorPackages(
+  roots: Iterable<string>,
+  outDir: string,
+  strict = process.env.MEDUSA_BUNDLE_STRICT === "true"
+) {
   const target = path.join(outDir, "node_modules")
   const queue = [...roots]
   const copied = new Map<string, string>()
   while (queue.length) {
     const root = realpathSync(queue.pop()!)
     const name = readPackageName(root)
-    if (!name || copied.has(name)) {
+    if (!name) {
+      continue
+    }
+    const previous = copied.get(name)
+    if (previous !== undefined) {
+      if (strict && previous !== root) {
+        const version = (dir: string) =>
+          JSON.parse(readFileSync(path.join(dir, "package.json"), "utf8"))
+            .version ?? "unknown"
+        throw new Error(
+          `MEDUSA_BUNDLE_STRICT: Cannot vendor "${name}": both "${previous}" and "${root}" would be copied to "node_modules/${name}".\n` +
+            `Versions: ${version(previous)} and ${version(root)}. ` +
+            `Check which dependencies install "${name}" and deduplicate them to one physical package root.`
+        )
+      }
       continue
     }
     copied.set(name, root)
@@ -306,7 +324,9 @@ export function vendorPackages(roots: Iterable<string>, outDir: string) {
           if (root) {
             queue.push(root)
           }
-        } catch {}
+        } catch {
+          // An optional dependency may not be installed on this platform.
+        }
       }
     }
   }

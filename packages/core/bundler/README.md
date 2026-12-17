@@ -36,6 +36,8 @@
 
 Bundles the compiled backend of a Medusa application into a single file for faster boots. It is specific to Medusa's compiled output and is used through `medusa build --bundle` (or `MEDUSA_BUILD_BUNDLE=true`), not directly.
 
+Set `MEDUSA_BUNDLE_STRICT=true` at build time to reject distinct package roots that would be copied to the same vendored package directory, including transitive dependencies. Links to the same physical root are allowed.
+
 ## At a glance
 
 | | |
