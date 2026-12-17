@@ -16,6 +16,17 @@ medusaIntegrationTestRunner({
   testSuite: ({ dbConnection, getContainer, api, dbUtils }) => {
     let user
 
+    const getTransferToken = async (orderId: string) => {
+      const [action] = await getContainer()
+        .resolve(Modules.ORDER)
+        .listOrderChangeActions(
+          { order_id: orderId, action: "TRANSFER_CUSTOMER" },
+          { order: { created_at: "DESC" }, take: 1 }
+        )
+
+      return action.details!.token as string
+    }
+
     beforeAll(async () => {
       user = (await createAdminUser(dbConnection, adminHeaders, getContainer()))
         .user
@@ -121,7 +132,6 @@ medusaIntegrationTestRunner({
                 reference: "customer",
                 reference_id: customer.id,
                 details: expect.objectContaining({
-                  token: expect.any(String),
                   original_email: "tony@stark-industries.com",
                   new_email: "test@email.com",
                 }),
@@ -130,10 +140,29 @@ medusaIntegrationTestRunner({
           })
         )
 
+        expect(orderChangesResult[0].actions[0].details).not.toHaveProperty(
+          "token"
+        )
+        expect(orderPreviewResult.actions[0].details).not.toHaveProperty(
+          "token"
+        )
+
+        const detailsOnlyChanges = (
+          await api.get(
+            `/admin/orders/${order.id}/changes?fields=id,actions.details`,
+            adminHeaders
+          )
+        ).data.order_changes
+
+        expect(detailsOnlyChanges[0].actions[0]).not.toHaveProperty("action")
+        expect(detailsOnlyChanges[0].actions[0].details).not.toHaveProperty(
+          "token"
+        )
+
         // 3. Guest customer who received the token accepts the transfer
         await api.post(
           `/store/orders/${order.id}/transfer/accept`,
-          { token: orderChangesResult[0].actions[0].details.token },
+          { token: await getTransferToken(order.id) },
           {
             headers: {
               ...storeHeaders.headers,
@@ -262,7 +291,6 @@ medusaIntegrationTestRunner({
                 reference: "customer",
                 reference_id: customer.id,
                 details: expect.objectContaining({
-                  token: expect.any(String),
                   original_email: "tony@stark-industries.com",
                 }),
               }),
@@ -385,7 +413,6 @@ medusaIntegrationTestRunner({
                 reference: "customer",
                 reference_id: customer.id,
                 details: {
-                  token: expect.any(String),
                   original_email: "tony@stark-industries.com",
                 },
               }),
@@ -397,7 +424,7 @@ medusaIntegrationTestRunner({
         const finalOrder = (
           await api.post(
             `/store/orders/${order.id}/transfer/accept?fields=+email,+customer_id`,
-            { token: orderChanges[0].actions[0].details.token },
+            { token: await getTransferToken(order.id) },
             storeHeaders
           )
         ).data.order
@@ -443,7 +470,6 @@ medusaIntegrationTestRunner({
                 reference: "customer",
                 reference_id: customer.id,
                 details: expect.objectContaining({
-                  token: expect.any(String),
                   original_email: "tony@stark-industries.com",
                 }),
               }),
@@ -501,7 +527,6 @@ medusaIntegrationTestRunner({
                 reference: "customer",
                 reference_id: customer.id,
                 details: expect.objectContaining({
-                  token: expect.any(String),
                   original_email: "tony@stark-industries.com",
                 }),
               }),
@@ -566,7 +591,6 @@ medusaIntegrationTestRunner({
                 reference: "customer",
                 reference_id: customer.id,
                 details: expect.objectContaining({
-                  token: expect.any(String),
                   original_email: "tony@stark-industries.com",
                 }),
               }),
@@ -576,7 +600,7 @@ medusaIntegrationTestRunner({
 
         await api.post(
           `/store/orders/${order.id}/transfer/decline`,
-          { token: orderChanges[0].actions[0].details.token },
+          { token: await getTransferToken(order.id) },
           {
             headers: {
               ...storeHeaders.headers,
@@ -639,7 +663,6 @@ medusaIntegrationTestRunner({
                 reference: "customer",
                 reference_id: customer.id,
                 details: expect.objectContaining({
-                  token: expect.any(String),
                   original_email: "tony@stark-industries.com",
                 }),
               }),
