@@ -4,6 +4,7 @@ import Module, { createRequire } from "module"
 import path from "path"
 import { EXTERNAL_PREFIX } from "./constants"
 import {
+  findNamedPackageRoot,
   findPackageRoot,
   isModulePackage,
   packageNameOf,
@@ -73,12 +74,15 @@ export function createTransforms({
   entryFile,
   toKey,
   isBuildOnlyCommand,
+  external = new Set(),
 }: {
   outDir: string
   entryFile: string
   toKey: (file: string) => string
   /** Commands compiled in as a stub (see createBuildOnlyCommandMatcher) */
   isBuildOnlyCommand: (file: string) => boolean
+  /** Names of the packages `bundle.external` keeps out of the bundle */
+  external?: ReadonlySet<string>
 }) {
   const appPrefix = outDir + path.sep
   const isApp = (file: string) =>
@@ -357,6 +361,16 @@ export function createTransforms({
   }
 
   const vendorRoots = new Set<string>()
+  // The root of a package `bundle.external` names, whichever installed copy
+  const externalRootOf = (file: string): string | undefined => {
+    const root = external.size ? findNamedPackageRoot(file) : null
+    return root && external.has(readPackageName(root)!) ? root : undefined
+  }
+  const externalKey = (root: string, file: string) =>
+    `${EXTERNAL_PREFIX}nm:${readPackageName(root)}/${path
+      .relative(root, file)
+      .split(path.sep)
+      .join("/")}`
 
   return {
     vendorRoots,
@@ -393,10 +407,19 @@ export function createTransforms({
               resolvesToCodeFile(target)
             ) {
               const packageName = root ? readPackageName(root) : undefined
-              if (packageName && BUILD_TOOLING.test(packageName)) {
+              // Resolved below, to name the file it is loaded as
+              const isExternal = !!externalRootOf(target)
+              if (
+                !isExternal &&
+                packageName &&
+                BUILD_TOOLING.test(packageName)
+              ) {
                 return { path: args.path, external: true }
               }
-              if (!root || isApp(target) || !hasNativeAddon(root)) {
+              if (
+                !isExternal &&
+                (!root || isApp(target) || !hasNativeAddon(root))
+              ) {
                 // esbuild reads a `*` in an import as a pattern and can't
                 // resolve the file itself (a route folder named `*`)
                 return args.path.includes("*") && isFile(target)
@@ -427,6 +450,16 @@ export function createTransforms({
           // drivers): leave the require as is
           if (result.errors.length) {
             return { path: args.path, external: true }
+          }
+          // A package named in `bundle.external`, even build tooling: copied
+          // next to the bundle and loaded from there, by package name
+          const externalRoot = externalRootOf(result.path)
+          if (externalRoot) {
+            vendorRoots.add(externalRoot)
+            return {
+              path: externalKey(externalRoot, result.path),
+              external: true,
+            }
           }
           // Files that aren't code (e.g. a package requiring an .html file)
           // can't be compiled in: left as runtime requires, of the traced

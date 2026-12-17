@@ -26,6 +26,11 @@ export type Collected = {
   loaded: string[]
   /** `bundle.include` from the configuration: files to ship with the bundle */
   include: string[]
+  /**
+   * `bundle.external` from the configuration: packages kept out of the
+   * bundle. An older `@medusajs/medusa` doesn't return it: read it as empty.
+   */
+  external: string[]
 }
 
 export type BundleBackendOptions = {
