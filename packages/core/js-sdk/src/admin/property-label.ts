@@ -41,7 +41,7 @@ export class PropertyLabel {
     query?: HttpTypes.AdminGetPropertyLabelParams,
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminPropertyLabelResponse> {
-    return await this.client.fetch(`/admin/property-labels/${id}`, {
+    return await this.client.fetch(`/admin/property-labels/${encodeURIComponent(id)}`, {
       method: "GET",
       headers,
       query,
@@ -56,7 +56,7 @@ export class PropertyLabel {
     body: Omit<HttpTypes.AdminUpdatePropertyLabel, "id">,
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminPropertyLabelResponse> {
-    return await this.client.fetch(`/admin/property-labels/${id}`, {
+    return await this.client.fetch(`/admin/property-labels/${encodeURIComponent(id)}`, {
       method: "POST",
       headers,
       body,
@@ -70,7 +70,7 @@ export class PropertyLabel {
     id: string,
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminPropertyLabelDeleteResponse> {
-    return await this.client.fetch(`/admin/property-labels/${id}`, {
+    return await this.client.fetch(`/admin/property-labels/${encodeURIComponent(id)}`, {
       method: "DELETE",
       headers,
     })

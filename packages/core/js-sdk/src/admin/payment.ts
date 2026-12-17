@@ -168,7 +168,7 @@ export class Payment {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminPaymentResponse>(
-      `/admin/payments/${id}`,
+      `/admin/payments/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -201,7 +201,7 @@ export class Payment {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminPaymentResponse>(
-      `/admin/payments/${id}/capture`,
+      `/admin/payments/${encodeURIComponent(id)}/capture`,
       {
         method: "POST",
         headers,
@@ -236,7 +236,7 @@ export class Payment {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminPaymentResponse>(
-      `/admin/payments/${id}/refund`,
+      `/admin/payments/${encodeURIComponent(id)}/refund`,
       {
         method: "POST",
         headers,

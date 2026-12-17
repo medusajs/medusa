@@ -54,7 +54,7 @@ export class PriceList {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminPriceListResponse>(
-      `/admin/price-lists/${id}`,
+      `/admin/price-lists/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,
@@ -195,7 +195,7 @@ export class PriceList {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminPriceListResponse>(
-      `/admin/price-lists/${id}`,
+      `/admin/price-lists/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -222,7 +222,7 @@ export class PriceList {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminPriceListDeleteResponse>(
-      `/admin/price-lists/${id}`,
+      `/admin/price-lists/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -269,7 +269,7 @@ export class PriceList {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminPriceListBatchResponse>(
-      `/admin/price-lists/${id}/prices/batch`,
+      `/admin/price-lists/${encodeURIComponent(id)}/prices/batch`,
       {
         method: "POST",
         headers,
@@ -303,7 +303,7 @@ export class PriceList {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminPriceListPriceListResponse>(
-      `/admin/price-lists/${id}/prices`,
+      `/admin/price-lists/${encodeURIComponent(id)}/prices`,
       {
         method: "GET",
         headers,
@@ -337,7 +337,7 @@ export class PriceList {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminPriceListResponse>(
-      `/admin/price-lists/${id}/products`,
+      `/admin/price-lists/${encodeURIComponent(id)}/products`,
       {
         method: "POST",
         headers,

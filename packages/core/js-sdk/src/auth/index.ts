@@ -399,7 +399,7 @@ export class Auth {
       headers?: ClientHeaders
     ) => {
       return await this.client.fetch<AuthMfaVerifyResponse>(
-        `/auth/mfa/factors/${id}/verify`,
+        `/auth/mfa/factors/${encodeURIComponent(id)}/verify`,
         {
           method: "POST",
           body,
@@ -430,7 +430,7 @@ export class Auth {
       headers?: ClientHeaders
     ) => {
       return await this.client.fetch<AuthMfaFactorResponse>(
-        `/auth/mfa/factors/${id}`,
+        `/auth/mfa/factors/${encodeURIComponent(id)}`,
         {
           method: "DELETE",
           body: body ?? {},
@@ -507,7 +507,7 @@ export class Auth {
       headers?: ClientHeaders
     ) => {
       const { token } = await this.client.fetch<{ token: string }>(
-        `/auth/mfa/challenges/${id}/verify`,
+        `/auth/mfa/challenges/${encodeURIComponent(id)}/verify`,
         {
           method: "POST",
           body,
@@ -612,7 +612,7 @@ export class Auth {
     payload: HttpTypes.AdminSignUpWithEmailPassword | Record<string, unknown>
   ): Promise<AuthRegisterResponse> => {
     const { token } = await this.client.fetch<AuthProviderResponse>(
-      `/auth/${actor}/${method}/register`,
+      `/auth/${encodeURIComponent(actor)}/${encodeURIComponent(method)}/register`,
       {
         method: "POST",
         body: payload,
@@ -702,7 +702,7 @@ export class Auth {
       verification_required,
       verification,
     } = await this.client.fetch<AuthProviderResponse>(
-      `/auth/${actor}/${method}`,
+      `/auth/${encodeURIComponent(actor)}/${encodeURIComponent(method)}`,
       {
         method: "POST",
         body: payload,
@@ -785,7 +785,7 @@ export class Auth {
   ): Promise<AuthCallbackResponse> => {
     const { token, mfa_challenge, verification_required, verification } =
       await this.client.fetch<AuthProviderResponse>(
-        `/auth/${actor}/${method}/callback`,
+        `/auth/${encodeURIComponent(actor)}/${encodeURIComponent(method)}/callback`,
         {
           method: "GET",
           query,
@@ -927,7 +927,7 @@ export class Auth {
       metadata?: Record<string, unknown>
     }
   ) => {
-    await this.client.fetch(`/auth/${actor}/${provider}/reset-password`, {
+    await this.client.fetch(`/auth/${encodeURIComponent(actor)}/${encodeURIComponent(provider)}/reset-password`, {
       method: "POST",
       body,
       headers: { accept: "text/plain" }, // 201 Created response
@@ -970,7 +970,7 @@ export class Auth {
     body: HttpTypes.AdminUpdateProvider,
     token: string
   ) => {
-    await this.client.fetch(`/auth/${actor}/${provider}/update`, {
+    await this.client.fetch(`/auth/${encodeURIComponent(actor)}/${encodeURIComponent(provider)}/update`, {
       method: "POST",
       body,
       headers: { Authorization: `Bearer ${token}` },
@@ -996,7 +996,7 @@ export class Auth {
    */
   listProviders = async (actor: string, headers?: ClientHeaders) => {
     return await this.client.fetch<HttpTypes.AuthProvidersListResponse>(
-      `/auth/${actor}/providers`,
+      `/auth/${encodeURIComponent(actor)}/providers`,
       {
         method: "GET",
         headers,
@@ -1028,7 +1028,7 @@ export class Auth {
    */
   createUser = async (provider: string, headers?: ClientHeaders) => {
     return await this.client.fetch<HttpTypes.AdminUserResponse>(
-      `/auth/${provider}/user`,
+      `/auth/${encodeURIComponent(provider)}/user`,
       {
         method: "POST",
         headers,
