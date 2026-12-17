@@ -525,7 +525,7 @@ jobs:
           echo "Release $TAG saved (draft: $DRAFT): $URL"
 
       - name: Build Slack message
-        if: ${{ !inputs.skip_slack_notification }}
+        if: ${{ !inputs.skip_slack_notification && steps.existing.outputs.mode != 'unchanged' }}
         env:
           TAG: ${{ steps.version.outputs.tag }}
           URL: ${{ steps.release.outputs.url }}
@@ -551,7 +551,7 @@ jobs:
             }' > slack-payload.json
 
       - name: Post release notes link to Slack
-        if: ${{ !inputs.skip_slack_notification }}
+        if: ${{ !inputs.skip_slack_notification && steps.existing.outputs.mode != 'unchanged' }}
         continue-on-error: true
         uses: slackapi/slack-github-action@v1.23.0
         with:
