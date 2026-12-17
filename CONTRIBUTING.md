@@ -276,6 +276,7 @@ All changes should be part of a branch and submitted as a pull request - your br
 - `fix/` for bug fixes
 - `feat/` for features
 - `docs/` for documentation changes
+- `chore/` for refactors, clean-ups, and similar work
 
 ### Commits
 
@@ -308,6 +309,20 @@ These rules are enforced automatically on pull requests from contributors outsid
 - **Typo fixes:** a PR that only changes `.md` or `.mdx` files with at most 20 changed lines doesn't need a linked issue.
 - **Translations:** existing admin translation files in `packages/admin/dashboard/src/i18n/translations/` are kept in sync automatically, so PRs that only edit them are closed. Translation updates that are part of a dashboard change are fine. To add a new language, open an issue first and link it from your PR.
 - **Open PR limit:** you can have at most 3 open PRs at a time.
+
+**Quick-merge approvals (Medusa team)**
+
+Low-risk PRs from Medusa team members get an approval from `medusa-os-bot` once the automated review approves them, so the author can merge without waiting on another reviewer. The bot never merges. A PR qualifies when:
+
+- Its author is listed in `.github/teams.yml`, and it comes from a branch in this repository (not a fork), isn't a draft, and targets `develop`.
+- It changes nothing under `.github/` or `scripts/`, and no `CODEOWNERS` file.
+- The automated review finds no public API contract change, such as a changed API response or request, a public method signature, an exported type, a workflow's input or output, or an event payload. This applies to bug fixes too.
+- It's one of these types, and the automated review agrees on the type:
+  - **Docs:** only changes `www/`, `.changeset/`, or package `README.md` / `AGENTS.md` files.
+  - **Dependency fix:** only patch or minor bumps of dependencies already in use, with nothing else changed in `package.json`.
+  - **Bug fix or chore:** from a `fix/` or `chore/` branch. Features never qualify.
+
+New commits dismiss the approval unless the PR's own diff is unchanged, for example after merging `develop`. Every bot approval is posted to Slack. Automated PRs from `medusa-os-bot` and `medusa-agents` are reviewed and posted to Slack after their first review, but never approved.
 
 **AI policy**
 

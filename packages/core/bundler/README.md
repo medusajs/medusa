@@ -36,6 +36,8 @@
 
 Bundles the compiled backend of a Medusa application into a single file for faster boots. It is specific to Medusa's compiled output and is used through `medusa build --bundle` (or `MEDUSA_BUILD_BUNDLE=true`), not directly.
 
+If different versions of a native package or its dependencies would be copied to the same directory, the build fails. Align the versions and rebuild. Distinct installations with matching or missing versions warn and keep the first copy. Links to the same physical root are allowed.
+
 ## At a glance
 
 | | |

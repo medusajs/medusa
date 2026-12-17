@@ -396,7 +396,7 @@ export async function bundleBackend({
   // The trace reads the output folder as it was before anything is copied
   // into it
   let trace = await tracing.result
-  const vendored = vendorPackages(transform.vendorRoots, outDir)
+  const vendored = vendorPackages(transform.vendorRoots, outDir, logger)
   if (vendored.size) {
     logger.info(
       `Copied packages that can't be bundled: ${[...vendored.keys()].join(
