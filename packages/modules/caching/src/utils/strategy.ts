@@ -96,7 +96,9 @@ export class DefaultCacheStrategy implements ICachingStrategy {
       }
     }
 
-    eventBus.subscribe("*", handleEvent)
+    // Invalidation runs on the emitting instance, so events nothing else
+    // subscribes to never reach the event bus's queue.
+    eventBus.subscribe("*", handleEvent, { inline: true })
   }
 
   async computeKey(input: object) {

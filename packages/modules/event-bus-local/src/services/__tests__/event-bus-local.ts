@@ -547,4 +547,93 @@ describe("LocalEventBusService", () => {
       })
     })
   })
+
+  describe("Inline subscribers", () => {
+    const flush = () => new Promise((resolve) => setImmediate(resolve))
+
+    beforeEach(() => {
+      jest.clearAllMocks()
+
+      eventBus = new LocalEventBusService(moduleDeps as any, {}, {} as any)
+      eventEmitter = (eventBus as any).eventEmitter_
+      eventEmitter.emit = jest.fn()
+      eventEmitter.on = jest.fn()
+      eventEmitter.listenerCount = jest.fn(() => 0)
+    })
+
+    it("runs an inline subscriber once on emit, outside the event emitter", async () => {
+      const inline = jest.fn().mockResolvedValue(undefined)
+      eventBus.subscribe("*", inline, { inline: true })
+
+      await eventBus.emit({ name: "product.updated", data: { id: "prod_1" } })
+      await flush()
+
+      expect(eventEmitter.on).not.toHaveBeenCalled()
+      expect(eventEmitter.emit).not.toHaveBeenCalled()
+      expect(inline).toHaveBeenCalledTimes(1)
+      expect(inline).toHaveBeenCalledWith({
+        name: "product.updated",
+        data: { id: "prod_1" },
+        metadata: expect.objectContaining({
+          created_at: expect.any(Date),
+          published_at: expect.any(Date),
+        }),
+      })
+    })
+
+    it("does not fail emit when an inline subscriber throws", async () => {
+      const failing = jest.fn().mockRejectedValue(new Error("boom"))
+      const other = jest.fn().mockResolvedValue(undefined)
+      eventBus.subscribe("*", failing, { inline: true })
+      eventBus.subscribe("product.updated", other, { inline: true })
+
+      await expect(
+        eventBus.emit({ name: "product.updated", data: { id: "prod_1" } })
+      ).resolves.toBeUndefined()
+      await flush()
+
+      expect(other).toHaveBeenCalledTimes(1)
+      expect(loggerMock.error).toHaveBeenCalledWith(
+        "An error occurred in an inline subscriber of product.updated:"
+      )
+      expect(loggerMock.error).toHaveBeenCalledWith(new Error("boom"))
+    })
+
+    it("runs inline subscribers of grouped events on release only", async () => {
+      const inline = jest.fn().mockResolvedValue(undefined)
+      eventBus.subscribe("*", inline, { inline: true })
+
+      await eventBus.emit([
+        {
+          name: "product.created",
+          data: { id: "prod_1" },
+          metadata: { eventGroupId: "group-1" },
+        },
+        {
+          name: "product.created",
+          data: { id: "prod_2" },
+          metadata: { eventGroupId: "group-2" },
+        },
+      ])
+      await flush()
+
+      expect(inline).not.toHaveBeenCalled()
+
+      await eventBus.clearGroupedEvents("group-2")
+      await eventBus.releaseGroupedEvents("group-2")
+      await eventBus.releaseGroupedEvents("group-1")
+      await flush()
+
+      expect(inline).toHaveBeenCalledTimes(1)
+      expect(inline).toHaveBeenCalledWith({
+        name: "product.created",
+        data: { id: "prod_1" },
+        metadata: expect.objectContaining({
+          eventGroupId: "group-1",
+          created_at: expect.any(Date),
+          published_at: expect.any(Date),
+        }),
+      })
+    })
+  })
 })

@@ -3,6 +3,7 @@ import {
   EventMetadata,
   InterceptorSubscriber,
   InternalModuleDeclaration,
+  Logger,
 } from "@medusajs/types"
 import { ulid } from "ulid"
 
@@ -17,6 +18,22 @@ export abstract class AbstractEventBusModuleService
   > = new Map()
 
   protected interceptorSubscribers_: Set<InterceptorSubscriber> = new Set()
+
+  /**
+   * Subscribers that run in-process on the emitting instance. They are kept
+   * out of `eventToSubscribersMap`, so nothing is queued for them.
+   */
+  protected inlineSubscribers_: Map<
+    string | symbol,
+    EventBusTypes.SubscriberDescriptor[]
+  > = new Map()
+
+  /**
+   * Set by providers that call `runInlineSubscribers` when they emit and
+   * release events. Otherwise an inline subscriber is stored as a regular one,
+   * so it keeps running on providers that don't know about it.
+   */
+  protected readonly supportsInlineSubscribers: boolean = false
 
   public get eventToSubscribersMap(): Map<
     string | symbol,
@@ -60,27 +77,29 @@ export abstract class AbstractEventBusModuleService
     event,
     subscriberId,
     subscriber,
+    inline = false,
   }: {
     event: string | symbol
     subscriberId: string
     subscriber: EventBusTypes.Subscriber
+    inline?: boolean
   }) {
     const newSubscriberDescriptor = { subscriber, id: subscriberId }
 
-    const existingSubscribers = this.eventToSubscribersMap_.get(event) ?? []
-
-    const subscriberAlreadyExists = existingSubscribers.find(
-      (sub) => sub.id === subscriberId
-    )
+    const subscriberAlreadyExists = [
+      this.eventToSubscribersMap_,
+      this.inlineSubscribers_,
+    ].some((map) => map.get(event)?.some((sub) => sub.id === subscriberId))
 
     if (subscriberAlreadyExists) {
       throw Error(`Subscriber with id ${subscriberId} already exists`)
     }
 
-    this.eventToSubscribersMap_.set(event, [
-      ...existingSubscribers,
-      newSubscriberDescriptor,
-    ])
+    const target = inline
+      ? this.inlineSubscribers_
+      : this.eventToSubscribersMap_
+
+    target.set(event, [...(target.get(event) ?? []), newSubscriberDescriptor])
   }
 
   public subscribe(
@@ -105,9 +124,19 @@ export abstract class AbstractEventBusModuleService
       event,
       subscriberId,
       subscriber,
+      inline: this.isInlineSubscription(context),
     })
 
     return this
+  }
+
+  /**
+   * Whether `subscribe` stores a subscriber with this context as inline.
+   */
+  protected isInlineSubscription(
+    context?: EventBusTypes.SubscriberContext
+  ): boolean {
+    return !!context?.inline && this.supportsInlineSubscribers
   }
 
   unsubscribe(
@@ -115,27 +144,81 @@ export abstract class AbstractEventBusModuleService
     subscriber: EventBusTypes.Subscriber,
     context?: EventBusTypes.SubscriberContext
   ): this {
+    const subscriberId =
+      context?.subscriberId ?? (subscriber as any).subscriberId
+
+    // Inline subscribers run in every worker mode, so they are always removed.
+    this.removeSubscriber(this.inlineSubscribers_, eventName, subscriberId)
+
     if (!this.isWorkerMode) {
       return this
     }
 
-    const existingSubscribers = this.eventToSubscribersMap_.get(eventName)
-    const subscriberId =
-      context?.subscriberId ?? (subscriber as any).subscriberId
-
-    if (existingSubscribers?.length) {
-      const subIndex = existingSubscribers?.findIndex(
-        (sub) => sub.id === subscriberId
-      )
-
-      if (subIndex !== -1) {
-        this.eventToSubscribersMap_
-          .get(eventName)
-          ?.splice(subIndex as number, 1)
-      }
-    }
+    this.removeSubscriber(this.eventToSubscribersMap_, eventName, subscriberId)
 
     return this
+  }
+
+  private removeSubscriber(
+    map: Map<string | symbol, EventBusTypes.SubscriberDescriptor[]>,
+    eventName: string | symbol,
+    subscriberId: string
+  ) {
+    const existingSubscribers = map.get(eventName)
+    const subIndex =
+      existingSubscribers?.findIndex((sub) => sub.id === subscriberId) ?? -1
+
+    if (subIndex !== -1) {
+      existingSubscribers!.splice(subIndex, 1)
+    }
+  }
+
+  /**
+   * Runs the inline subscribers of the given messages on this instance,
+   * without waiting for them. Each runs once, and its errors are logged.
+   * Providers call it when an event is emitted ungrouped or its group is
+   * released, never when it is staged in a group.
+   *
+   * @param messages - The messages that are being published.
+   */
+  protected runInlineSubscribers(
+    messages: EventBusTypes.Message<unknown>[]
+  ): void {
+    if (!this.inlineSubscribers_.size) {
+      return
+    }
+
+    const wildcardSubscribers = this.inlineSubscribers_.get("*") ?? []
+
+    for (const message of messages) {
+      const subscribers = [
+        ...(this.inlineSubscribers_.get(message.name) ?? []),
+        ...wildcardSubscribers,
+      ]
+
+      if (!subscribers.length) {
+        continue
+      }
+
+      const event = {
+        name: message.name,
+        data: message.data,
+        metadata: message.metadata,
+      }
+
+      for (const { subscriber } of subscribers) {
+        void Promise.resolve()
+          .then(() => subscriber(event))
+          .catch((error) => {
+            const logger: Pick<Logger, "error"> =
+              (this as { logger_?: Logger }).logger_ ?? console
+            logger.error(
+              `An error occurred in an inline subscriber of ${message.name}:`
+            )
+            logger.error(error)
+          })
+      }
+    }
   }
 
   /**

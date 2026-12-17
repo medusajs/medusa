@@ -27,8 +27,19 @@ export type Subscriber<TData = unknown> = (data: Event<TData>) => Promise<void>
 export type SubscriberContext = {
   /**
    * The ID of the subscriber. Useful when retrying failed subscribers.
+   * A unique ID is generated when it's not provided.
    */
-  subscriberId: string
+  subscriberId?: string
+  /**
+   * Whether the subscriber runs in-process on the instance that emits the
+   * event, instead of through the event bus's queue. An inline subscriber runs
+   * at most once and is never retried. Its errors are logged and don't fail
+   * the emit. A grouped event reaches it when the group is released.
+   *
+   * Providers that don't support inline subscribers treat it as a regular
+   * subscriber.
+   */
+  inline?: boolean
 }
 
 export type SubscriberDescriptor = {

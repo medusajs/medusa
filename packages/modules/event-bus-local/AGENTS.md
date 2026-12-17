@@ -14,7 +14,7 @@ await eventBus.emit({ name: "brand.created", data: { id: brand.id } })
 await eventBus.emit({ name: "digest.ready", data: {} }, { delay: 5000 }) // ms
 ```
 
-- Methods: `emit(message | message[], options?)`, `subscribe(event, subscriber, context?)` (supports `"*"`), `unsubscribe`, `releaseGroupedEvents(eventGroupId)`, `clearGroupedEvents(eventGroupId, { eventNames? })`, plus `addInterceptor` from `AbstractEventBusModuleService`.
+- Methods: `emit(message | message[], options?)`, `subscribe(event, subscriber, context?)` (supports `"*"`; `context.inline: true` makes it an inline subscriber, see Gotchas), `unsubscribe`, `releaseGroupedEvents(eventGroupId)`, `clearGroupedEvents(eventGroupId, { eventNames? })`, plus `addInterceptor` from `AbstractEventBusModuleService`.
 - No data models, events of its own, links, or providers.
 - Docs: https://docs.medusajs.com/resources/infrastructure-modules/event/local.md, https://docs.medusajs.com/resources/infrastructure-modules/event.md
 
@@ -41,3 +41,4 @@ yarn test:integration -t "<test name>"
 - `"*"` listeners are counted at emit time: a `"*"` subscriber added after `emit` (during a delay) won't receive that event.
 - Grouped events are JSON round-tripped on release, so non-JSON data (Dates, class instances) in `data` is serialized. Only `metadata` dates are restored.
 - Messages with `options.internal` (e.g. module mutation events) are not logged as "Processing ...".
+- Inline subscribers (`subscribe(..., { inline: true })`) are not registered on the `EventEmitter`. They run when `emit` is called (ignoring `delay`) or when their group is released, never for a cleared group. `emit` doesn't wait for them, and their errors are logged.
