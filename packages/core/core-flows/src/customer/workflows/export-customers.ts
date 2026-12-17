@@ -76,7 +76,7 @@ export const exportCustomersWorkflowId = "export-customers"
  * @example
  * const { transaction } = await exportCustomersWorkflow(container).run({
  *   input: {
- *     select: ["addresses.*", "orders.*"],
+ *     select: ["email", "first_name", "last_name", "addresses.*", "orders.*"],
  *     filter: { id: "cus_123" },
  *     format: "json",
  *   },
