@@ -35,6 +35,7 @@
   "author": "Medusa",
   "license": "MIT",
   "dependencies": {
+    "@medusajs/utils": "2.25.0",
     "cron-parser": "^5.10.2",
     "ulid": "^3.0.2"
   },

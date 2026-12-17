@@ -70,6 +70,7 @@ export default defineLink(ProductModule.linkable.product, {
 - `src/dal/`: MikroORM repository factories and PostgreSQL helpers.
 - `src/event-bus/index.ts`: `AbstractEventBusModuleService`, the base of the event bus providers. `subscribe(event, fn, { inProcess: true })` stores an in-process subscriber in `inProcessSubscribers_`, outside `eventToSubscribersMap`, so a provider never queues anything for it. A provider that sets `supportsInProcessSubscribers` calls `runInProcessSubscribers(messages)` when it emits ungrouped events and when it releases a group, never when it stages one; it starts each matching subscriber (the event's and `"*"`) once without waiting, and logs errors. Without the flag, `inProcess` is ignored and the subscriber is a regular one.
 - `src/event-bus/grouping-event-bus.ts`: `withEventGrouping`, which the modules SDK wraps the event bus with when the `workflow_engine_v2` flag is on, so the workflows module can stage a run's grouped events (`SET_EVENT_GROUP_ROUTER`). Its emits and releases run inside `deliverEvents`, so code a bus calls back from them (local event bus subscribers) can tell, with `isDeliveringEvents`, that it is not the emitting step's own code.
+- `src/distributed-dispatcher/`: building blocks for workers that claim due Postgres rows under a lease (claim SQL, polling loop, notifiers, periodic tasks, a dedicated pool), shared by the workflow engine and the Postgres event bus. Exported only as `@medusajs/utils/distributed-dispatcher`, not from the index. See its `AGENTS.md`.
 
 ## Development
 

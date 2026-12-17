@@ -32,6 +32,7 @@
     "./telemetry": "./dist/telemetry/index.js",
     "./feature-flags": "./dist/feature-flags/index.js",
     "./utils": "./dist/utils/index.js",
+    "./utils/distributed-dispatcher": "./dist/utils/distributed-dispatcher.js",
     "./types": {
       "types": "./dist/types/index.d.ts",
       "default": "./dist/types/index.js"
