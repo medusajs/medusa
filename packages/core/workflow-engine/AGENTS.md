@@ -14,10 +14,10 @@ Docs: https://docs.medusajs.com/resources/infrastructure-modules/workflow-engine
 - `src/engine/`: `createEngine` / `Engine` (start, resume, complete or fail a step, retry, cancel, find runs), run handles, and the timer handler.
 - `src/runtime/`: the `Executor` that drives one run (ready steps, retries, compensation, checkpoints), the run state, the step invoker, the run scope (`AsyncLocalStorage`), and the extension hooks in `middleware.ts`.
 - `src/store/`: the `Store` interface, `PostgresStore` (`src/store/postgres/`, one statement per write, fenced by the lease token), and `MemoryStore`.
-- `src/scheduling/`: the `Dispatcher` that claims due timers and schedules, timer helpers, and cron parsing.
+- `src/scheduling/`: the `Dispatcher` that claims due timers and schedules (on queue-core's `PollingLoop`), timer helpers, and cron parsing.
 - `src/recovery/`: heartbeats, the reaper (one elected instance resumes runs of dead instances) and other periodic tasks.
 - `src/outbox/`: stages grouped events with the runs that emit them and publishes them when the root run succeeds.
-- The generic queue parts come from `@medusajs/queue-core` (`packages/core/queue-core`): the SQL client (`fromPg`, `fromKnex`), which `./postgres` re-exports, the notifiers (`src/signals/` keeps the engine's message types over them and wakes the default queue), the clock and `PeriodicTasks` (`src/runtime/clock.ts` and `src/recovery/periodic.ts` re-export them). Files that moved there stay here as re-exports, since this package's tests import them by path.
+- The generic queue parts come from `@medusajs/queue-core` (`packages/core/queue-core`): the SQL client (`fromPg`, `fromKnex`), which `./postgres` re-exports, the notifiers (`src/signals/` keeps the engine's message types over them and wakes the default queue), the clock and `PeriodicTasks` (`src/runtime/clock.ts` and `src/recovery/periodic.ts` re-export them), the polling loop the `Dispatcher` runs on, the claim and backoff SQL of the Postgres store (`claimSql`, `backoffSql`), and the memory store's backoff (`retryDelayMs`). Files that moved there stay here as re-exports, since this package's tests import them by path.
 - `src/signals/`: the `Notifier` interface and the Redis and in-process notifiers. A wake is coalesced and only one worker claims it. Redis carries `runFinished` and `stepWaiting`; other run events stay on the instance that emits them.
 
 ## Development
