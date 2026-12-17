@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Termékexkluzív opció"
+      "exclusiveOption": "Termékexkluzív opció",
+      "globalOption": "Globális opció: értékei más termékekkel is megosztva vannak, ezért az értékeket az opció oldaláról lehet létrehozni és sorrendbe rendezni"
     },
     "edit": {
       "header": "Termékopció szerkesztése",

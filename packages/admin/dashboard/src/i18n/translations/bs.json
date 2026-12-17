@@ -963,7 +963,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Ekskluzivna opcija proizvoda"
+      "exclusiveOption": "Ekskluzivna opcija proizvoda",
+      "globalOption": "Globalna opcija: njene vrijednosti se dijele s drugim proizvodima, pa se kreiraju i poredaju na stranici opcije"
     },
     "edit": {
       "header": "Uredi opciju proizvoda",
