@@ -6,6 +6,7 @@ import {
   useRef,
 } from "react"
 import { useTranslation } from "react-i18next"
+import { formatLocaleCode } from "../../../i18n/config"
 import { countries, getCountryDisplayName } from "../../../lib/data/countries"
 import { Combobox } from "../combobox"
 
@@ -38,7 +39,9 @@ export const CountrySelect = forwardRef<
             label: getCountryDisplayName(country),
             value: country.iso_2.toLowerCase(),
           }))
-          .sort((a, b) => a.label.localeCompare(b.label, i18n.language)),
+          .sort((a, b) =>
+            a.label.localeCompare(b.label, formatLocaleCode(i18n.language))
+          ),
       [i18n.language]
     )
 
