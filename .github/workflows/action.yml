@@ -58,6 +58,21 @@ jobs:
             !packages/**/node_modules
           retention-days: 1
 
+      - name: Bundle HTTP test applications
+        run: node integration-tests/http/bundle/build.js
+        env:
+          MEDUSA_FF_WORKFLOW_ENGINE_V2: "true"
+          MEDUSA_DISABLE_TELEMETRY: "true"
+
+      - name: Upload HTTP bundles
+        uses: actions/upload-artifact@v4
+        with:
+          name: http-bundles
+          path: .http-bundles
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
+
   lint-medusa:
     needs: setup
     name: Lint (Medusa rules)
@@ -335,6 +350,13 @@ jobs:
         with:
           name: build-artifacts
           path: .
+
+      - name: Download HTTP bundles
+        if: matrix.workflow_engine == 'v2'
+        uses: actions/download-artifact@v4
+        with:
+          name: http-bundles
+          path: .http-bundles
 
       - name: Run HTTP integration tests
         run: |
