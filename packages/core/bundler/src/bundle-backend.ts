@@ -12,6 +12,7 @@ import {
   MAIN_FILE_NAME,
 } from "./constants"
 import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
+import { resolveExternalPackages } from "./external"
 import { copyIncludedFiles } from "./include"
 import {
   describeManifest,
@@ -37,6 +38,7 @@ import {
   createLeftOut,
   createRegistrable,
   findUnusedModuleEntries,
+  isInExternalPackage,
   packagesResolvedByName,
   scanDirectory,
 } from "./selection"
@@ -87,8 +89,15 @@ export async function bundleBackend({
     loaded,
     configured,
     include,
+    external,
     unreadable,
   } = await collect()
+  // Fails on an invalid entry before anything is built
+  const externalPackages = resolveExternalPackages({
+    names: external ?? [],
+    directory,
+    logger,
+  })
   logger.info(describeManifest(manifest))
   const unreadableMessage = describeUnreadable(unreadable)
   if (unreadableMessage) {
@@ -119,7 +128,11 @@ export async function bundleBackend({
   // jobs, instrumentation, ...), each module's package (providers, loaders),
   // and whatever else the collection pass loaded
   const registry = new Map<string, string>()
-  const registrable = createRegistrable({ unusedModules, bundleDir })
+  const registrable = createRegistrable({
+    unusedModules,
+    bundleDir,
+    external: externalPackages.names,
+  })
   const add = (file: string) => {
     if (registrable(file)) {
       registry.set(toKey(file), file)
@@ -283,7 +296,12 @@ export async function bundleBackend({
   const resolutionKeys = sortKeys(
     Object.fromEntries(
       Object.entries(resolutions)
-        .filter(([, file]) => path.isAbsolute(file))
+        // A package kept out of the bundle is found on disk, next to it
+        .filter(
+          ([, file]) =>
+            path.isAbsolute(file) &&
+            !isInExternalPackage(file, externalPackages.names)
+        )
         .map(([request, file]) => [request, toKey(file)])
     )
   )
@@ -311,6 +329,7 @@ export async function bundleBackend({
     entryFile,
     toKey,
     isBuildOnlyCommand,
+    external: externalPackages.names,
   })
 
   await writeFile(
@@ -402,6 +421,9 @@ export async function bundleBackend({
   // The trace reads the output folder as it was before anything is copied
   // into it
   let trace = await tracing.result
+  // Copied even when no bundled file imports them: they can be loaded through
+  // a computed require
+  externalPackages.roots.forEach((root) => transform.vendorRoots.add(root))
   const vendored = vendorPackages(transform.vendorRoots, outDir, logger)
   if (vendored.size) {
     logger.info(
