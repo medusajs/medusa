@@ -4,8 +4,8 @@ import { DocsConfig } from "types"
 
 export const globalConfig: Pick<DocsConfig, "version"> = {
   "version": {
-    "number": "2.24.2",
-    "releaseUrl": "https://github.com/medusajs/medusa/releases/tag/v2.24.2",
-    "releaseDate": "2026-12-16T12:51:13Z"
+    "number": "2.24.3",
+    "releaseUrl": "https://github.com/medusajs/medusa/releases/tag/v2.24.3",
+    "releaseDate": "2026-12-17T09:32:53Z"
   }
 }
