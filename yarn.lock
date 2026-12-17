@@ -3659,6 +3659,18 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@medusajs/event-bus-postgres@npm:2.25.0, @medusajs/event-bus-postgres@workspace:packages/modules/event-bus-postgres":
+  version: 0.0.0-use.local
+  resolution: "@medusajs/event-bus-postgres@workspace:packages/modules/event-bus-postgres"
+  dependencies:
+    "@medusajs/framework": "npm:2.25.0"
+    "@medusajs/types": "npm:2.25.0"
+    "@medusajs/utils": "npm:2.25.0"
+  peerDependencies:
+    "@medusajs/framework": 2.25.0
+  languageName: unknown
+  linkType: soft
+
 "@medusajs/event-bus-redis@npm:2.25.0, @medusajs/event-bus-redis@workspace:*, @medusajs/event-bus-redis@workspace:packages/modules/event-bus-redis":
   version: 0.0.0-use.local
   resolution: "@medusajs/event-bus-redis@workspace:packages/modules/event-bus-redis"
@@ -3984,6 +3996,7 @@ __metadata:
     "@medusajs/customer": "npm:2.25.0"
     "@medusajs/draft-order": "npm:2.25.0"
     "@medusajs/event-bus-local": "npm:2.25.0"
+    "@medusajs/event-bus-postgres": "npm:2.25.0"
     "@medusajs/event-bus-redis": "npm:2.25.0"
     "@medusajs/file": "npm:2.25.0"
     "@medusajs/file-local": "npm:2.25.0"
