@@ -1,5 +1,16 @@
 # @medusajs/modules-sdk
 
+## 2.24.3
+
+### Patch Changes
+
+- [#18312](https://github.com/medusajs/medusa/pull/18312) [`d771bce`](https://github.com/medusajs/medusa/commit/d771bcec9b66acb6501295ba8a1e7c23e46e18e6) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler,medusa,modules-sdk): give the same bundle for two builds of the same app
+
+- Updated dependencies []:
+  - @medusajs/query@2.24.3
+  - @medusajs/utils@2.24.3
+  - @medusajs/deps@2.24.3
+
 ## 2.24.2
 
 ### Patch Changes
