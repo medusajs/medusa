@@ -198,7 +198,8 @@
 			"id": "The ID of the product product option.",
 			"product": "The associated product.\n\n@expandable",
 			"product_option": "The associated product option.\n\n@expandable",
-			"values": "The associated values.\n\n@expandable"
+			"values": "The associated values.\n\n@expandable",
+			"rank": "The rank of the product product option\n\n@since 2.24.2"
 		},
 		"since": "2.16.0",
 		"deprecated": {
