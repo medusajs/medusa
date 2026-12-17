@@ -36,9 +36,8 @@ function describeLookup(value: string) {
  * small files read with fs (e.g. plugins' package.json).
  */
 function recordDiskLookups(appRoot: string) {
-  const strict = process.env.MEDUSA_BUNDLE_STRICT === "true"
-  const firstCallers = strict ? new Map<string, string>() : undefined
-  let conflict: string | undefined
+  const firstCallers = new Map<string, string>()
+  const conflicts = new Map<string, string>()
   const resolutions: Record<string, string> = {}
   const reads = new Set<string>()
   const outside = (file: unknown): string | undefined => {
@@ -59,26 +58,25 @@ function recordDiskLookups(appRoot: string) {
     if (!request.startsWith(".") && !path.isAbsolute(request)) {
       if (!(request in resolutions)) {
         resolutions[request] = resolved
-        firstCallers?.set(request, parent?.filename ?? "<unknown>")
+        firstCallers.set(request, parent?.filename ?? "<unknown>")
       } else if (
-        firstCallers &&
-        !conflict &&
         typeof resolutions[request] === "string" &&
         resolutions[request] !== resolved &&
         path.isAbsolute(resolved) &&
+        !conflicts.has(request) &&
         isRequireResolve()
       ) {
         // Static imports can use different copies. An explicit lookup would
         // instead get the first recorded file from the bundle's global table.
-        // Validate after collection: optional dependency probes can catch
-        // errors thrown directly by the resolver.
-        conflict =
-          `MEDUSA_BUNDLE_STRICT: ambiguous require.resolve(${describeLookup(request)})` +
-          ` from ${describeLookup(parent?.filename ?? "<unknown>")}:` +
-          ` resolved to ${describeLookup(resolved)}, but the bundle recorded` +
-          ` ${describeLookup(resolutions[request])} for the first caller` +
-          ` ${describeLookup(firstCallers.get(request) ?? "<unknown>")}. ` +
-          `The bundle uses one lookup per specifier. Align both callers' installations or use distinct package names.`
+        conflicts.set(
+          request,
+          `Bundle warning: ambiguous require.resolve(${describeLookup(request)})` +
+            ` from ${describeLookup(parent?.filename ?? "<unknown>")}:` +
+            ` resolved to ${describeLookup(resolved)}, but the bundle recorded` +
+            ` ${describeLookup(resolutions[request])} for the first caller` +
+            ` ${describeLookup(firstCallers.get(request) ?? "<unknown>")}. ` +
+            `The bundle uses one lookup per specifier. Align both callers' installations or use distinct package names.`
+        )
       }
     }
     return resolved
@@ -100,15 +98,14 @@ function recordDiskLookups(appRoot: string) {
     }
   }
 
-  function validate() {
-    if (conflict) {
-      // The recorder must be installed before any framework imports.
-      // eslint-disable-next-line @medusajs/use-medusa-error-not-generic-error
-      throw new Error(conflict)
+  function warnOnConflicts() {
+    // The collection process forwards stderr, not stdout, on success.
+    for (const message of conflicts.values()) {
+      console.warn(message)
     }
   }
 
-  return { resolutions, reads, validate }
+  return { resolutions, reads, warnOnConflicts }
 }
 
 const diskLookups = recordDiskLookups(process.cwd())

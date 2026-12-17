@@ -4,13 +4,14 @@ import { tmpdir } from "os"
 import path from "path"
 
 // Exercise Node's real module loader in an isolated collection process.
-function collect(script: string, strict?: string) {
+function collect(script: string) {
   const cwd = mkdtempSync(path.join(tmpdir(), "medusa-lookups-"))
   try {
     for (const name of ["first", "second"]) {
       const dir = path.join(cwd, name, "node_modules", "shared")
       mkdirSync(dir, { recursive: true })
       writeFileSync(path.join(dir, "index.js"), "")
+      writeFileSync(path.join(dir, "order.html"), name)
     }
     return spawnSync(
       process.execPath,
@@ -26,7 +27,7 @@ function collect(script: string, strict?: string) {
           )
           const first = local("first"), second = local("second")
           ${script}
-          global.__MEDUSA_DISK_LOOKUPS__.validate()
+          global.__MEDUSA_DISK_LOOKUPS__.warnOnConflicts()
           console.log(global.__MEDUSA_DISK_LOOKUPS__.resolutions.shared)
           process.exit(0)
         `,
@@ -36,7 +37,6 @@ function collect(script: string, strict?: string) {
         encoding: "utf8",
         env: {
           ...process.env,
-          MEDUSA_BUNDLE_STRICT: strict,
           TS_NODE_PROJECT: path.resolve(
             __dirname,
             "../../../../../tsconfig.json"
@@ -57,25 +57,32 @@ describe("recordDiskLookups", () => {
     }
   `
 
-  it.each([undefined, "1"])(
-    "keeps the first result with strict=%s",
-    (strict) => {
-      const result = collect(conflict, strict)
-      expect(result.status).toBe(0)
-      expect(result.stdout).toContain(
-        path.join("first", "node_modules", "shared")
-      )
-    }
-  )
-
-  it("fails once even when the caller catches lookup errors", () => {
-    const result = collect(conflict, "true")
-    expect(result.status).toBe(1)
-    expect(result.stderr).toMatch(/ambiguous require\.resolve\("shared"\)/)
+  it("warns once for repeated lookups and keeps the first result", () => {
+    const result = collect(conflict)
+    expect(result.status).toBe(0)
+    expect(result.stdout).toContain(
+      path.join("first", "node_modules", "shared")
+    )
+    expect(
+      result.stderr.match(/ambiguous require\.resolve\("shared"\)/g)
+    ).toHaveLength(1)
     for (const name of ["first", "second"]) {
       expect(result.stderr).toContain(path.join(name, "caller.js"))
       expect(result.stderr).toContain(path.join(name, "node_modules", "shared"))
     }
+  })
+
+  it("reports distinct specifiers including package assets", () => {
+    const result = collect(`
+      ${conflict}
+      first.resolve("shared/order.html")
+      second.resolve("shared/order.html")
+    `)
+    expect(result.status).toBe(0)
+    expect(result.stderr).toMatch(/ambiguous require\.resolve\("shared"\)/)
+    expect(result.stderr).toMatch(
+      /ambiguous require\.resolve\("shared\/order\.html"\)/
+    )
   })
 
   it("allows duplicate static imports and repeated matching lookups", () => {
@@ -85,10 +92,10 @@ describe("recordDiskLookups", () => {
       second("shared")
       first.resolve("shared")
       first.resolve("shared")
-    `,
-      "true"
+    `
     )
     expect(result.status).toBe(0)
+    expect(result.stderr).not.toContain("ambiguous require.resolve")
   })
 
   it("detects an explicit lookup shadowed by a static import", () => {
@@ -96,10 +103,9 @@ describe("recordDiskLookups", () => {
       `
       first("shared")
       require.resolve("shared", { paths: [require("path").resolve("second")] })
-    `,
-      "true"
+    `
     )
-    expect(result.status).toBe(1)
+    expect(result.status).toBe(0)
     expect(result.stderr).toMatch(/ambiguous require\.resolve\("shared"\)/)
   })
 })
