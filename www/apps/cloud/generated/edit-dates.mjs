@@ -78,10 +78,10 @@ export const generatedEditDates = {
   "app/usage/compute/page.mdx": "2026-12-16T10:21:53.778Z",
   "app/security/data-protection/page.mdx": "2026-11-06T12:26:30.453Z",
   "app/migrate-self-hosted/page.mdx": "2026-11-27T07:41:04.960Z",
-  "app/security/page.mdx": "2026-11-24T07:53:15.475Z",
+  "app/security/page.mdx": "2026-12-17T13:54:23.707Z",
   "app/organizations/license/page.mdx": "2026-11-27T07:40:23.425Z",
   "app/organizations/roles/page.mdx": "2026-11-24T08:41:03.582Z",
-  "app/security/analytics/page.mdx": "2026-11-24T07:53:15.476Z",
+  "app/security/analytics/page.mdx": "2026-12-17T13:54:33.457Z",
   "app/organizations/audit-logs/page.mdx": "2026-11-27T07:40:23.425Z",
   "app/payments/accounts/page.mdx": "2026-11-30T17:09:59.424Z",
   "app/payments/environments/page.mdx": "2026-12-16T11:27:02.286Z",
@@ -99,9 +99,10 @@ export const generatedEditDates = {
   "app/cli/commands/security/page.mdx": "2026-12-14T09:26:46.583Z",
   "app/cli/commands/usage/page.mdx": "2026-12-08T09:55:39.766Z",
   "app/setup-locally/page.mdx": "2026-12-14T09:31:08.799Z",
-  "app/storefront/settings/page.mdx": "2026-12-14T09:31:08.799Z",
+  "app/storefront/settings/page.mdx": "2026-12-17T13:54:29.846Z",
   "app/monitoring/images/page.mdx": "2026-12-15T11:21:39.086Z",
-  "app/features/page.mdx": "2026-12-15T11:21:51.450Z",
+  "app/features/page.mdx": "2026-12-17T13:54:25.100Z",
   "app/storefront/image-transformation/page.mdx": "2026-12-17T10:31:00.947Z",
-  "app/storefront/troubleshooting/page.mdx": "2026-12-16T12:26:21.751Z"
+  "app/storefront/troubleshooting/page.mdx": "2026-12-16T12:26:21.751Z",
+  "app/security/firewall/page.mdx": "2026-12-17T13:54:18.652Z"
 }

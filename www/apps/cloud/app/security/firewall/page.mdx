@@ -1,0 +1,157 @@
+import { Note, Table } from "docs-ui"
+
+export const metadata = {
+  title: `Firewall Rules`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how to create and manage firewall rules that block or allow requests to an environment on Cloud.
+
+<Note>
+
+Firewall rules may not be available for your organization yet. If you don't see the **Firewall** page in an environment's dashboard, the feature isn't enabled for your organization.
+
+</Note>
+
+## What are Firewall Rules?
+
+Firewall rules let you decide which requests reach an environment, on top of the protection that [Medusa Security](../page.mdx) applies automatically. Each rule has:
+
+- A **name** that identifies the rule.
+- An **action**: **Block** stops matching requests, and **Allow** lets matching requests through.
+- One or more **conditions** that describe the requests the rule matches, such as requests from a specific IP address or country, or requests with a specific header.
+
+For example, you can block requests from a list of IP addresses, or allow only requests that have a specific header to reach a staging environment.
+
+You manage firewall rules separately for each environment, so you can test a rule on a staging environment before adding it to Production.
+
+### Rule Order
+
+Medusa evaluates an environment's rules in the order they appear on the **Firewall** page. So, a rule's position in the list matters. For example, place an **Allow** rule for trusted IP addresses above a broader **Block** rule.
+
+<Note>
+
+Firewall rules are available on select [plans](../../pricing/page.mdx). If your organization's plan doesn't support them, the **Firewall** page shows a prompt to upgrade your plan instead of the **Add rule** button.
+
+</Note>
+
+---
+
+## View Firewall Rules
+
+To view an environment's firewall rules:
+
+1. [Go to the environment's dashboard](../../environments/long-lived/page.mdx#open-environment-dashboard).
+2. Click **Firewall** in the sidebar.
+
+The page lists the environment's rules in a table. For each rule, the table shows its name, its action as a **Block** or **Allow** badge, and a summary of its conditions.
+
+<Note title="Good to Know">
+
+Changes to firewall rules don't apply immediately. They can take some time to propagate to all requests.
+
+</Note>
+
+---
+
+## Create a Firewall Rule
+
+To create a firewall rule:
+
+1. On the environment's [Firewall page](#view-firewall-rules), click **Add rule**.
+2. In the **Create rule** drawer, enter a name for the rule in the **Name** field.
+3. Select **Block** or **Allow** from the **Action** dropdown.
+4. Configure the rule's first condition, as explained in the [Configure Conditions](#configure-conditions) section.
+5. To add more conditions, click **Add condition**.
+6. Click **Save**.
+
+The rule appears at the end of the rules table.
+
+### Configure Conditions
+
+A condition describes a part of the request to inspect and the value to match. When a rule has multiple conditions, a request must match all of them for the rule to apply.
+
+Each condition has the following fields:
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>Field</Table.HeaderCell>
+      <Table.HeaderCell>Description</Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>**Field**</Table.Cell>
+      <Table.Cell>The part of the request to inspect, such as the IP address, country, continent, a request header, a cookie, a query parameter, the HTTP method, the HTTP version, the TLS version, the content length, the path, or the hostname.</Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>**Operator**</Table.Cell>
+      <Table.Cell>How to compare the field with the value, such as **is in**, **is not in**, **equals**, **starts with**, **ends with**, **wildcard**, **exists**, or **does not exist**. The dropdown only shows the operators that the selected field supports.</Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>**Field name**</Table.Cell>
+      <Table.Cell>The name of the header, cookie, or query parameter to inspect. This field only appears when the selected field needs a name.</Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>**Value** or **Values**</Table.Cell>
+      <Table.Cell>
+
+The value or values to match against. The input depends on the field and operator:
+
+- For the country and continent fields, select location codes from a searchable dropdown.
+- For the HTTP method, HTTP version, and TLS version fields, select from a fixed list of options.
+- For operators that accept multiple values, enter one value per line, or separate values with commas.
+- For the **exists** and **does not exist** operators, there's no value to enter.
+
+</Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>**Ignore case**</Table.Cell>
+      <Table.Cell>Optionally, match text values regardless of letter case. This checkbox only appears for text fields that support it.</Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+For IP lists, wildcard patterns, and content length, the dashboard shows a hint below the value field that describes the expected format.
+
+To remove a condition, click the trash icon next to it. A rule must have at least one condition, so you can't remove its only condition.
+
+---
+
+## Reorder Firewall Rules
+
+Since Medusa evaluates rules in order, you can change a rule's position to change its priority.
+
+To reorder firewall rules:
+
+1. On the environment's [Firewall page](#view-firewall-rules), hover over the drag handle on the left of the rule's row.
+2. Drag the rule up or down to its new position.
+
+<Note>
+
+The drag handle only appears if your plan and permissions allow you to reorder rules.
+
+</Note>
+
+---
+
+## Edit a Firewall Rule
+
+To edit a firewall rule:
+
+1. On the environment's [Firewall page](#view-firewall-rules), click the action menu of the rule's row.
+2. Choose **Edit** from the dropdown.
+3. In the **Edit rule** drawer, change the rule's name, action, or [conditions](#configure-conditions).
+4. Click **Save**.
+
+---
+
+## Delete a Firewall Rule
+
+To delete a firewall rule:
+
+1. On the environment's [Firewall page](#view-firewall-rules), click the action menu of the rule's row.
+2. Choose **Delete** from the dropdown.
+3. Confirm the deletion.

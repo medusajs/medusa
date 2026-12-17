@@ -871,6 +871,13 @@ export const generatedSidebars = [
               {
                 "loaded": true,
                 "type": "link",
+                "title": "Firewall Rules",
+                "path": "/security/firewall",
+                "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
                 "title": "Data Protection",
                 "path": "/security/data-protection",
                 "children": []
