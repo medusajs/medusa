@@ -147,6 +147,18 @@ medusaIntegrationTestRunner({
           "token"
         )
 
+        const detailsOnlyChanges = (
+          await api.get(
+            `/admin/orders/${order.id}/changes?fields=id,actions.details`,
+            adminHeaders
+          )
+        ).data.order_changes
+
+        expect(detailsOnlyChanges[0].actions[0]).not.toHaveProperty("action")
+        expect(detailsOnlyChanges[0].actions[0].details).not.toHaveProperty(
+          "token"
+        )
+
         // 3. Guest customer who received the token accepts the transfer
         await api.post(
           `/store/orders/${order.id}/transfer/accept`,

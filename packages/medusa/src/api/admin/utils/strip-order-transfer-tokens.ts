@@ -1,7 +1,4 @@
-import { ChangeActionType } from "@medusajs/framework/utils"
-
 type ActionLike = {
-  action?: string
   details?: Record<string, unknown> | null
 }
 
@@ -18,11 +15,8 @@ export const stripOrderTransferTokens = <
   actions: T
 ): T => {
   return actions?.map((action) => {
-    if (
-      action.action !== ChangeActionType.TRANSFER_CUSTOMER ||
-      !action.details ||
-      !("token" in action.details)
-    ) {
+    // `action` may be left out through `fields`, so it can't tell transfers apart.
+    if (!action.details || !("token" in action.details)) {
       return action
     }
 
