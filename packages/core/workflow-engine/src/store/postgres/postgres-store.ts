@@ -40,7 +40,7 @@ import {
   TriggerScheduleResult,
   WorkerInfo,
 } from "../store"
-import { SqlClient } from "./client"
+import { SqlClient } from "@medusajs/queue-core/postgres"
 
 const FINAL = [...FINAL_RUN_STATUSES]
 

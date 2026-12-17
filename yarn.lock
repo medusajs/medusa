@@ -4210,6 +4210,16 @@ __metadata:
   languageName: unknown
   linkType: soft
 
+"@medusajs/queue-core@npm:2.24.3, @medusajs/queue-core@workspace:packages/core/queue-core":
+  version: 0.0.0-use.local
+  resolution: "@medusajs/queue-core@workspace:packages/core/queue-core"
+  dependencies:
+    "@types/pg": "npm:^8.23.1"
+    ioredis: "npm:^6.0.0"
+    pg: "npm:^8.23.1"
+  languageName: unknown
+  linkType: soft
+
 "@medusajs/rbac@npm:2.24.3, @medusajs/rbac@workspace:packages/modules/rbac":
   version: 0.0.0-use.local
   resolution: "@medusajs/rbac@workspace:packages/modules/rbac"
@@ -4516,6 +4526,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@medusajs/workflow-engine@workspace:packages/core/workflow-engine"
   dependencies:
+    "@medusajs/queue-core": "npm:2.24.3"
     "@types/pg": "npm:^8.23.1"
     cron-parser: "npm:^5.10.2"
     ioredis: "npm:^6.0.0"
@@ -4543,6 +4554,7 @@ __metadata:
   resolution: "@medusajs/workflows@workspace:packages/modules/workflows"
   dependencies:
     "@medusajs/framework": "npm:2.24.3"
+    "@medusajs/queue-core": "npm:2.24.3"
     "@medusajs/test-utils": "npm:2.24.3"
     "@medusajs/workflow-engine": "npm:2.24.3"
     ioredis: "npm:^6.0.0"
