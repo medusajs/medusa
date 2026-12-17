@@ -1,11 +1,13 @@
 # Bundled deployment smoke test
 
-From a built workspace, run as a non-root user with Node 22.22+ and
-PostgreSQL's `initdb` and `pg_ctl` on `PATH`:
+From a built workspace with Node 22.22+ and local PostgreSQL, run:
 
 ```sh
-node --test integration-tests/bundler/deployment.test.js
+DB_USERNAME=postgres DB_PASSWORD=postgres node --test integration-tests/bundler/deployment.test.js
 ```
+
+The user must be able to create databases. Set `DB_PORT` if PostgreSQL
+isn't on port 5432. CI runs this once on the first legacy HTTP shard.
 
 The test moves `.medusa/server` outside the checkout, removes the build
 project and restricts file access to the deployment directory. It runs

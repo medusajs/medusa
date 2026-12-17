@@ -344,6 +344,22 @@ jobs:
           NODE_OPTIONS: "--max_old_space_size=4096"
           MEDUSA_FF_WORKFLOW_ENGINE_V2: ${{ matrix.workflow_engine == 'v2' }}
 
+      # The deployment fixture launches its own server. Run it once per pipeline.
+      - name: Set up Node for the bundle launcher
+        if: matrix.shard_index == 1 && matrix.workflow_engine == 'legacy'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          check-latest: true
+
+      - name: Smoke-test the relocated backend bundle
+        if: matrix.shard_index == 1 && matrix.workflow_engine == 'legacy'
+        timeout-minutes: 8
+        run: node --test integration-tests/bundler/deployment.test.js
+        env:
+          DB_USERNAME: postgres
+          DB_PASSWORD: postgres
+
   integration-tests-http:
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest

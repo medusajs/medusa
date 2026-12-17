@@ -1,5 +1,6 @@
 const assert = require("node:assert/strict")
 const { execFileSync, spawn } = require("node:child_process")
+const { randomBytes } = require("node:crypto")
 const { once } = require("node:events")
 const fs = require("node:fs")
 const net = require("node:net")
@@ -7,6 +8,7 @@ const os = require("node:os")
 const path = require("node:path")
 const { test } = require("node:test")
 const { setTimeout: delay } = require("node:timers/promises")
+const { Client } = require("pg")
 const { installMedusa } = require("./install-medusa")
 
 const host = "127.0.0.1"
@@ -80,11 +82,9 @@ test("the relocated bundle serves a plugin theme after migration", async (t) => 
   const root = fs.mkdtempSync(
     path.join(fs.realpathSync(os.tmpdir()), "deployment-")
   )
-  let stopDatabase = null
-  t.after(() => {
-    stopDatabase?.()
+  t.after(() =>
     fs.rmSync(root, { recursive: true, force: true, maxRetries: 3 })
-  })
+  )
   const cwd = path.join(root, "server")
   const project = fs.mkdtempSync(path.join(__dirname, "../../.deploy-"))
   try {
@@ -93,40 +93,23 @@ test("the relocated bundle serves a plugin theme after migration", async (t) => 
     fs.rmSync(project, { recursive: true, force: true })
   }
 
-  const dbPort = await port()
-  const data = path.join(root, "pg")
-  const password = require("node:crypto").randomBytes(20).toString("hex")
-  const pwfile = path.join(root, "password")
-  fs.writeFileSync(pwfile, password, { mode: 0o600 })
-  const pg = {
-    timeout: 30000,
-    env: { PATH: process.env.PATH, HOME: root, LC_ALL: "C" },
-  }
-  execFileSync(
-    "initdb",
-    [
-      "-D",
-      data,
-      "-U",
-      "fixture",
-      "-E",
-      "UTF8",
-      "-A",
-      "scram-sha-256",
-      `--pwfile=${pwfile}`,
-    ],
-    pg
+  const url = new URL(
+    `postgres://${host}:${process.env.DB_PORT || 5432}/postgres`
   )
-  const control = (...args) =>
-    execFileSync("pg_ctl", ["-D", data, "-w", ...args], pg)
-  control(
-    "start",
-    "-l",
-    path.join(root, "pg.log"),
-    "-o",
-    `-h ${host} -p ${dbPort} -c unix_socket_directories=''`
-  )
-  stopDatabase = () => control("stop", "-m", "fast")
+  url.username = process.env.DB_USERNAME || "postgres"
+  url.password = process.env.DB_PASSWORD || ""
+  const db = new Client({ connectionString: url.href })
+  await db.connect()
+  const name = `deployment_${randomBytes(8).toString("hex")}`
+  t.after(async () => {
+    try {
+      await db.query(`DROP DATABASE IF EXISTS ${name}`)
+    } finally {
+      await db.end()
+    }
+  })
+  await db.query(`CREATE DATABASE ${name}`)
+  url.pathname = name
 
   const args = [
     "--no-global-search-paths",
@@ -142,7 +125,7 @@ test("the relocated bundle serves a plugin theme after migration", async (t) => 
     PATH: process.env.PATH,
     NODE_ENV: "production",
     MEDUSA_DISABLE_TELEMETRY: "true",
-    DATABASE_URL: `postgres://fixture:${password}@${host}:${dbPort}/postgres`,
+    DATABASE_URL: url.href,
     HOST: host,
     PORT: String(await port()),
     THEME_COLOR: "red",
@@ -168,13 +151,13 @@ test("the relocated bundle serves a plugin theme after migration", async (t) => 
     stdio: "inherit",
   })
   const closed = once(child, "close")
-  const url = `http://${host}:${env.PORT}`
+  const serverUrl = `http://${host}:${env.PORT}`
   try {
     const deadline = Date.now() + 60000
     while (true) {
       assert.equal(child.exitCode, null, "Server exited before startup")
       assert.ok(Date.now() < deadline, "Server startup timed out")
-      const health = await fetch(`${url}/health`, {
+      const health = await fetch(`${serverUrl}/health`, {
         signal: AbortSignal.timeout(1000),
       }).catch(() => undefined)
       if (health?.ok) {
@@ -182,7 +165,7 @@ test("the relocated bundle serves a plugin theme after migration", async (t) => 
       }
       await delay(100)
     }
-    const response = await fetch(`${url}/theme`, {
+    const response = await fetch(`${serverUrl}/theme`, {
       signal: AbortSignal.timeout(10000),
     })
     assert.equal(response.status, 200)
