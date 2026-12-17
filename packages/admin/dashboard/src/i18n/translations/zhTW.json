@@ -946,7 +946,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "商品專屬選項"
+      "exclusiveOption": "商品專屬選項",
+      "globalOption": "全域選項：其值會與其他商品共用，因此需在該選項的頁面建立及排序"
     },
     "edit": {
       "header": "編輯商品選項",

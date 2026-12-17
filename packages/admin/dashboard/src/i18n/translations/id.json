@@ -946,7 +946,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opsi eksklusif produk"
+      "exclusiveOption": "Opsi eksklusif produk",
+      "globalOption": "Opsi global: nilainya dibagikan dengan produk lain, sehingga nilai dibuat dan diurutkan dari halaman opsi tersebut"
     },
     "edit": {
       "header": "Edit Opsi Produk",

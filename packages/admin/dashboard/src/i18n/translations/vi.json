@@ -3724,7 +3724,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Tùy chọn độc quyền của sản phẩm"
+      "exclusiveOption": "Tùy chọn độc quyền của sản phẩm",
+      "globalOption": "Tùy chọn toàn cục: các giá trị của tùy chọn này được dùng chung với sản phẩm khác, vì vậy chúng được tạo và sắp xếp từ trang của tùy chọn."
     },
     "products": {
       "list": {

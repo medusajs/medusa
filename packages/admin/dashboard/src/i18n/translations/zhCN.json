@@ -946,7 +946,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "产品专属选项"
+      "exclusiveOption": "产品专属选项",
+      "globalOption": "全局选项：其值与其他产品共享，因此需在选项页面中创建和排序这些值"
     },
     "edit": {
       "header": "编辑产品选项",

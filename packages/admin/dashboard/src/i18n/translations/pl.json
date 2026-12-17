@@ -964,7 +964,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opcja przypisana tylko do produktu"
+      "exclusiveOption": "Opcja przypisana tylko do produktu",
+      "globalOption": "Opcja globalna: jej wartości są współdzielone z innymi produktami, dlatego tworzy się je i ustala ich kolejność na stronie opcji"
     },
     "edit": {
       "header": "Edytuj opcję produktu",
