@@ -88,6 +88,7 @@ jobs:
     with:
       version: ${{ needs.evaluate.outputs.version }}
       draft: true
+      skip_slack_notification: true
     secrets: inherit
 
   notify:
