@@ -1146,9 +1146,18 @@ jobs:
           fi
 
           BODY="Quick-merge approval: this $TYPE PR passed the automated review and qualifies, so it doesn't need another approval. The author can merge it."
-          gh api -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews" \
-            -f commit_id="$HEAD_SHA" -f event=APPROVE -f body="$BODY" >/dev/null
+          REVIEW_ID=$(gh api -X POST "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews" \
+            -f commit_id="$HEAD_SHA" -f event=APPROVE -f body="$BODY" --jq '.id')
           echo "Approved #$PR_NUMBER at $HEAD_SHA."
+
+          # A push that landed before the approval existed was already
+          # handled by quick-merge.yml, which found nothing to dismiss.
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER" --jq '.head.sha')" != "$HEAD_SHA" ]]; then
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews/$REVIEW_ID/dismissals" \
+              -f event=DISMISS -f message="New commits were pushed while this approval was being posted." >/dev/null
+            echo "The head moved while approving; dismissed review $REVIEW_ID."
+            exit 0
+          fi
           echo "approved=1" >> "$GITHUB_OUTPUT"
           echo "type=$TYPE" >> "$GITHUB_OUTPUT"
 

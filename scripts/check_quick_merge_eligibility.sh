@@ -12,7 +12,8 @@
 #   - it changes nothing under .github/ or scripts/, and no CODEOWNERS file
 #   - its type is docs (only docs paths), deps (only package.json, yarn.lock
 #     and changesets), or bug/chore from a fix/ or chore/ branch
-#   - every package.json change is a patch or minor bump of an existing dependency
+#   - every package.json change is a patch or minor bump of an existing dependency,
+#     and yarn.lock only changes alongside such a bump
 #
 
 set -euo pipefail
@@ -72,7 +73,7 @@ is_deps() {
 
 ALL_DOCS=true
 ALL_DEPS=true
-HAS_DEP_FILE=false
+CHANGES_LOCKFILE=false
 PACKAGE_JSONS=()
 while IFS=$'\t' read -r STATUS FILE PREVIOUS; do
   for P in "$FILE" "$PREVIOUS"; do
@@ -85,14 +86,20 @@ while IFS=$'\t' read -r STATUS FILE PREVIOUS; do
     [[ "$STATUS" == "modified" ]] || reject "PR adds, removes, or renames a package.json: $FILE"
     PACKAGE_JSONS+=("$FILE")
   fi
-  if is_deps "$FILE" && [[ "$FILE" != .changeset/* ]]; then
-    HAS_DEP_FILE=true
+  if [[ "$FILE" == yarn.lock ]]; then
+    CHANGES_LOCKFILE=true
   fi
 done <<<"$FILES"
 
+# The range check below only covers package.json, so a lockfile change on
+# its own could swap in any version.
+if [[ "$CHANGES_LOCKFILE" == "true" && ${#PACKAGE_JSONS[@]} -eq 0 ]]; then
+  reject "PR changes yarn.lock without a package.json version bump"
+fi
+
 if [[ "$ALL_DOCS" == "true" ]]; then
   TYPE=docs
-elif [[ "$ALL_DEPS" == "true" && "$HAS_DEP_FILE" == "true" ]]; then
+elif [[ "$ALL_DEPS" == "true" && ${#PACKAGE_JSONS[@]} -gt 0 ]]; then
   TYPE=deps
 elif [[ "$HEAD_REF" == fix/* ]]; then
   TYPE=bug
