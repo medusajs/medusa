@@ -61,7 +61,7 @@ jobs:
       - name: Bundle HTTP test applications
         run: node integration-tests/http/bundle/build.js
         env:
-          MEDUSA_FF_WORKFLOW_ENGINE_V2: "true"
+          MEDUSA_FF_WORKFLOW_ENGINE_V2: "false"
           MEDUSA_DISABLE_TELEMETRY: "true"
 
       - name: Upload HTTP bundles
@@ -295,13 +295,13 @@ jobs:
 
   integration-tests-http-matrix:
     needs: setup
-    name: HTTP Integration Tests (${{ matrix.workflow_engine }} workflow engine) - Shard ${{ matrix.shard_index }}
+    name: HTTP Integration Tests (${{ matrix.suite }}) - Shard ${{ matrix.shard_index }}
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
         shard_index: [1, 2, 3, 4]
-        workflow_engine: [legacy, v2]
+        suite: [regular, workflow-v2, bundled]
     env:
       TURBO_TOKEN: ${{ !(github.event.pull_request.user.type == 'Bot' && startsWith(github.head_ref, 'fix/')) && secrets.TURBO_TOKEN || '' }}
       TURBO_TEAM: ${{ secrets.TURBO_TEAM }}
@@ -352,7 +352,7 @@ jobs:
           path: .
 
       - name: Download HTTP bundles
-        if: matrix.workflow_engine == 'v2'
+        if: matrix.suite == 'bundled'
         uses: actions/download-artifact@v4
         with:
           name: http-bundles
@@ -361,7 +361,7 @@ jobs:
       - name: Run HTTP integration tests
         run: |
           args=(--shard=${{ matrix.shard_index }}/4 --maxWorkers=${{ steps.cpu-cores.outputs.count }})
-          if [[ "$MEDUSA_FF_WORKFLOW_ENGINE_V2" == "true" ]]; then
+          if [[ "${{ matrix.suite }}" == "bundled" ]]; then
             node integration-tests/http/bundle/run.js "${args[@]}"
           else
             yarn test:integration:http -- "${args[@]}"
@@ -370,7 +370,7 @@ jobs:
           DB_USERNAME: postgres
           DB_PASSWORD: postgres
           NODE_OPTIONS: "--max_old_space_size=4096"
-          MEDUSA_FF_WORKFLOW_ENGINE_V2: ${{ matrix.workflow_engine == 'v2' }}
+          MEDUSA_FF_WORKFLOW_ENGINE_V2: ${{ matrix.suite == 'workflow-v2' }}
           MEDUSA_DISABLE_TELEMETRY: "true"
 
   integration-tests-http:
