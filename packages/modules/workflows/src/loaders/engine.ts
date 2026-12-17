@@ -24,6 +24,7 @@ import {
   PostgresStore,
   SqlClient,
 } from "@medusajs/workflow-engine/postgres"
+import { acquireShared } from "@medusajs/framework/utils/distributed-dispatcher"
 import { createEventPublisher } from "../events/event-group-router"
 import { tracingExtension } from "../middleware/tracing"
 import type { WorkflowsModuleOptions } from "../types"
@@ -63,10 +64,28 @@ function createNotifier(
       'The notifier of the workflows module must be { type: "redis", url: "..." }.'
     )
   }
+  // One notifier per Redis and channel in a process, shared with other
+  // consumers of the same database.
+  const shared = acquireShared(
+    `redis-notifier:${notifier.url}#${channel ?? ""}`,
+    () => connectRedisNotifier(notifier.url!, channel, logger),
+    (connection) => connection.close()
+  )
+  return {
+    notifier: shared.value.notifier,
+    close: () => void shared.release(),
+  }
+}
+
+function connectRedisNotifier(
+  url: string,
+  channel: string | undefined,
+  logger?: Logger
+) {
   // Loaded only when a notifier is configured.
   const Redis = require("ioredis")
   const connect = () => {
-    const client = new Redis(notifier.url, { lazyConnect: true })
+    const client = new Redis(url, { lazyConnect: true })
     // ioredis reconnects by itself; without a listener a dropped connection
     // is reported as an unhandled error event. Polling covers the gap.
     let reported = false
@@ -113,9 +132,23 @@ function createStore(
   }
 
   const clientOptions = { preparedStatements: !!options.preparedStatements }
-  const engineKnex = createEngineKnex(configModule, knex, {
-    max: enginePoolSize(options.maxConcurrentRuns),
-  })
+  // The pool queue dispatchers share in this process, on this database.
+  const channel = notifierChannel(configModule, knex)
+  const sharedPool = channel
+    ? acquireShared(
+        `queue-pool:${channel}`,
+        () =>
+          createEngineKnex(configModule, knex, {
+            max: enginePoolSize(options.maxConcurrentRuns),
+          }),
+        (pool) => pool?.destroy()
+      )
+    : undefined
+  const engineKnex =
+    sharedPool?.value ??
+    createEngineKnex(configModule, knex, {
+      max: enginePoolSize(options.maxConcurrentRuns),
+    })
   const heartbeatKnex = engineKnex
     ? createEngineKnex(configModule, knex, { max: 1 })
     : undefined
@@ -129,7 +162,10 @@ function createStore(
   })
   const close = engineKnex
     ? async () => {
-        await Promise.all([engineKnex.destroy(), heartbeatKnex?.destroy()])
+        await Promise.all([
+          sharedPool ? sharedPool.release() : engineKnex.destroy(),
+          heartbeatKnex?.destroy(),
+        ])
       }
     : undefined
   return { store, client, close }
