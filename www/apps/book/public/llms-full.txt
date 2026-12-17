@@ -1123,6 +1123,8 @@ npx medusa build --bundle --check-bundle
 
 If your application reads files from a path that it computes at runtime, such as a template that it picks by name, the build can't find them. List such files in the [bundle.include](undefined/learn/configurations/medusa-config#include) option of `medusa-config.ts` so that the build copies them into the bundle.
 
+If a package breaks when the build compiles it into the bundle, such as a package that locates a platform binary or its own files at runtime, list it in the [bundle.external](undefined/learn/configurations/medusa-config#external) option of `medusa-config.ts`. The build then copies the package next to the bundle, and the application loads it from disk.
+
 Learn more in the [build command reference](undefined/resources/medusa-cli/commands/build#bundled-build).
 
 ***
@@ -2998,6 +3000,25 @@ Patterns can't be absolute paths or contain `..`.
 module.exports = defineConfig({
   bundle: {
     include: ["src/templates/**/*.html"],
+  },
+  // ...
+})
+```
+
+### external
+
+The `bundle.external` configuration is an array of names of packages to keep out of the bundle. It's available since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4).
+
+Use it for packages that break when the build compiles them into the bundle, such as packages that locate a platform binary or their own files at runtime. The build copies each listed package whole next to the bundle, with its installed dependencies, including optional ones. The bundled application loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`, not a path or a subpath. The build skips a package that isn't installed and logs a warning.
+
+#### Example
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
   },
   // ...
 })
@@ -65559,6 +65580,27 @@ The bundle never embeds files that your application reads from your project whil
 
 When the bundled application fails to read a missing file inside the build output or a bundled package's directory, the error message suggests adding the file to `bundle.include` and building again.
 
+### Keep Packages Out of the Bundle
+
+Some packages break when the build compiles them into the bundle, such as packages that locate a platform-specific binary or their own files at runtime. For example, `lightningcss` requires its platform package by a name that it computes at runtime.
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), you can list such packages in the `bundle.external` option of `medusa-config.ts`. For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
+  },
+  // ...
+})
+```
+
+When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project. Builds without the `--bundle` option ignore `bundle.external`.
+
+When the bundled application fails to load a module that isn't in the bundle or on disk, the error message suggests listing the package in `bundle.external` if it loads its own files or platform binaries at runtime.
+
 ### Build with the Same Module Configuration
 
 The `build` command decides what to bundle by loading your compiled application with the configuration in `medusa-config.ts`, without connecting to the database. So, the build must see the same module configuration that your application runs with.
@@ -66398,6 +66440,27 @@ The `build` command throws an error if a pattern is an absolute path or contains
 The bundle never embeds files that your application reads from your project while it loads, such as certificates, secrets, or `.env` files that `medusa-config.ts` reads. It only embeds such files when they belong to an installed package or a bundled plugin. So, make sure these files exist where your application runs.
 
 When the bundled application fails to read a missing file inside the build output or a bundled package's directory, the error message suggests adding the file to `bundle.include` and building again.
+
+### Keep Packages Out of the Bundle
+
+Some packages break when the build compiles them into the bundle, such as packages that locate a platform-specific binary or their own files at runtime. For example, `lightningcss` requires its platform package by a name that it computes at runtime.
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), you can list such packages in the `bundle.external` option of `medusa-config.ts`. For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
+  },
+  // ...
+})
+```
+
+When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project. Builds without the `--bundle` option ignore `bundle.external`.
+
+When the bundled application fails to load a module that isn't in the bundle or on disk, the error message suggests listing the package in `bundle.external` if it loads its own files or platform binaries at runtime.
 
 ### Build with the Same Module Configuration
 
