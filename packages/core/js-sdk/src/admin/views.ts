@@ -58,11 +58,14 @@ export class Views {
     query?: SelectParams,
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminViewsEntityColumnsResponse> {
-    return await this.client.fetch(`/admin/views/${encodeURIComponent(entity)}/columns`, {
-      method: "GET",
-      headers,
-      query,
-    })
+    return await this.client.fetch(
+      `/admin/views/${encodeURIComponent(entity)}/columns`,
+      {
+        method: "GET",
+        headers,
+        query,
+      }
+    )
   }
 
   /**
@@ -106,11 +109,14 @@ export class Views {
     query?: HttpTypes.AdminGetViewConfigurationsParams,
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminViewConfigurationListResponse> {
-    return await this.client.fetch(`/admin/views/${encodeURIComponent(entity)}/configurations`, {
-      method: "GET",
-      headers,
-      query,
-    })
+    return await this.client.fetch(
+      `/admin/views/${encodeURIComponent(entity)}/configurations`,
+      {
+        method: "GET",
+        headers,
+        query,
+      }
+    )
   }
 
   /**
@@ -142,11 +148,14 @@ export class Views {
     body: HttpTypes.AdminCreateViewConfiguration,
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminViewConfigurationResponse> {
-    return await this.client.fetch(`/admin/views/${encodeURIComponent(entity)}/configurations`, {
-      method: "POST",
-      headers,
-      body,
-    })
+    return await this.client.fetch(
+      `/admin/views/${encodeURIComponent(entity)}/configurations`,
+      {
+        method: "POST",
+        headers,
+        body,
+      }
+    )
   }
 
   /**

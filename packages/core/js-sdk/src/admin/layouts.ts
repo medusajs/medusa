@@ -17,10 +17,13 @@ export class Layouts {
     zone: string,
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminLayoutConfigurationResponse> {
-    return await this.client.fetch(`/admin/layouts/${encodeURIComponent(zone)}/configuration`, {
-      method: "GET",
-      headers,
-    })
+    return await this.client.fetch(
+      `/admin/layouts/${encodeURIComponent(zone)}/configuration`,
+      {
+        method: "GET",
+        headers,
+      }
+    )
   }
 
   /**
@@ -33,11 +36,14 @@ export class Layouts {
     body: HttpTypes.AdminSetLayoutConfiguration,
     headers?: ClientHeaders
   ): Promise<HttpTypes.AdminLayoutConfigurationResponse> {
-    return await this.client.fetch(`/admin/layouts/${encodeURIComponent(zone)}/configuration`, {
-      method: "POST",
-      headers,
-      body,
-    })
+    return await this.client.fetch(
+      `/admin/layouts/${encodeURIComponent(zone)}/configuration`,
+      {
+        method: "POST",
+        headers,
+        body,
+      }
+    )
   }
 
   /**
@@ -73,9 +79,12 @@ export class Layouts {
     zone: string,
     headers?: ClientHeaders
   ): Promise<{ success: boolean }> {
-    return await this.client.fetch(`/admin/layouts/${encodeURIComponent(zone)}/configuration`, {
-      method: "DELETE",
-      headers,
-    })
+    return await this.client.fetch(
+      `/admin/layouts/${encodeURIComponent(zone)}/configuration`,
+      {
+        method: "DELETE",
+        headers,
+      }
+    )
   }
 }

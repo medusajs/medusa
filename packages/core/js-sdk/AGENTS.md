@@ -67,7 +67,7 @@ const data = await sdk.client.fetch<{ brands: Brand[] }>("/store/brands", {
 - `src/index.ts`: `Medusa` class wiring `Client`, `Admin`, `Store`, `Auth`.
 - `src/client.ts`: `Client` (`fetch`, `fetchStream`, `setToken`/`getToken`/`clearToken`, header merging, URL building relative to `baseUrl` path).
 - `src/admin/<resource>.ts`: one class per admin resource, registered in `src/admin/index.ts`. `src/store/index.ts`: a single `Store` class with object namespaces. `src/auth/index.ts`: `Auth`.
-- Method convention: `(id?, body?, query?, headers?)` calling `this.client.fetch<HttpTypes.XResponse>(path, { method, headers, body, query })`, with request/response types from `@medusajs/types` `HttpTypes`.
+- Method convention: `(id?, body?, query?, headers?)` calling `this.client.fetch<HttpTypes.XResponse>(path, { method, headers, body, query })`, with request/response types from `@medusajs/types` `HttpTypes`. Encode path parameters with `encodeURIComponent` (e.g. `` `/admin/products/${encodeURIComponent(id)}` ``).
 
 ## Development
 

@@ -927,11 +927,14 @@ export class Auth {
       metadata?: Record<string, unknown>
     }
   ) => {
-    await this.client.fetch(`/auth/${encodeURIComponent(actor)}/${encodeURIComponent(provider)}/reset-password`, {
-      method: "POST",
-      body,
-      headers: { accept: "text/plain" }, // 201 Created response
-    })
+    await this.client.fetch(
+      `/auth/${encodeURIComponent(actor)}/${encodeURIComponent(provider)}/reset-password`,
+      {
+        method: "POST",
+        body,
+        headers: { accept: "text/plain" }, // 201 Created response
+      }
+    )
   }
 
   /**
@@ -970,11 +973,14 @@ export class Auth {
     body: HttpTypes.AdminUpdateProvider,
     token: string
   ) => {
-    await this.client.fetch(`/auth/${encodeURIComponent(actor)}/${encodeURIComponent(provider)}/update`, {
-      method: "POST",
-      body,
-      headers: { Authorization: `Bearer ${token}` },
-    })
+    await this.client.fetch(
+      `/auth/${encodeURIComponent(actor)}/${encodeURIComponent(provider)}/update`,
+      {
+        method: "POST",
+        body,
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    )
   }
 
   /**
