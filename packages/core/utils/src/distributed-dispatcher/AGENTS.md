@@ -6,6 +6,7 @@ Building blocks for workers that claim due rows of a Postgres table under a leas
 
 - `postgres/client.ts`: `SqlClient`, the one method a dispatcher needs from a driver, with `fromPg` and `fromKnex`. `{ preparedStatements: true }` sends every statement as a named prepared statement (`statementName`, a hash of the text with a `wf_` prefix, kept from the engine so statement names did not change).
 - `postgres/pool.ts`: `createDispatcherPool` opens a knex pool separate from the application's, on the same database, and `databaseChannel` names a notifier channel prefix after that database. The caller passes `createPgConnection` and `stripSslMode` (`ModulesSdkUtils` in `@medusajs/utils`), so this folder loads nothing else from utils.
+- `signals/`: the `Notifier` interface (`Notifier<Event>`: wakes plus the consumer's own event messages) and the in-process (`createMemoryNotifier`) and Redis (`createRedisNotifier`) notifiers. A wake names its target (`WakeMessage.target`, none for the default target): it reaches only subscribers of that target (`subscribe(..., { target })`), is coalesced per target, and is claimed per target (`claimWake(owner, ttlMs, target)`). The default target keeps the engine's Redis keys: `<channel>:wake` and `<channel>:wake-lock`; a named target uses `<channel>:wake:<target>` and `<channel>:wake-lock:<target>`.
 
 `index.ts` exports everything, as the `./distributed-dispatcher` subpath of `@medusajs/utils` (re-exported as `@medusajs/framework/utils/distributed-dispatcher`). It is not part of the `@medusajs/utils` index.
 
@@ -21,5 +22,7 @@ Most of this code is also covered by the workflow engine's suites (`packages/cor
 ## Gotchas
 
 - Import nothing from the rest of `@medusajs/utils` here, only Node built-ins and this folder. The engine loads it through the subpath, which keeps it at a few dozen modules instead of the whole utils index (about 1,700).
+- A notifier is a latency hint: messages may be lost and polling must still find all work. Several consumers can share one Redis notifier, and so its two connections: the Redis notifier counts subscribers per channel and unsubscribes a channel only when its last subscriber leaves. Event messages reach every subscriber, whatever its target.
+
 - Behaviour changes here change the workflow engine, which is still behind the `workflow_engine_v2` flag. Keep moves pure and check both suites.
 - A pool from `createDispatcherPool` has `min: 0`, so it opens nothing until a statement needs it, and an acquire timeout of 2 seconds plus the connect timeout (5 seconds by default), since the acquire timeout also covers opening a connection.
