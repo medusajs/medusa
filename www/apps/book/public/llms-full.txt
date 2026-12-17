@@ -9696,9 +9696,16 @@ You can customize the Medusa Admin dashboard by:
 
 The next chapters will cover these two topics in detail.
 
+### Hide and Reorder Content in Existing Pages
+
+You can't change the code of the Medusa Admin's existing pages, but you can still control what they show without writing code:
+
+- **Layout configurations**: Admin users can hide and reorder the sections of existing pages, the sidebar, and the top navigation bar, either for themselves or as the default layout for their team. Learn more in the [Merchant Guide](https://docs.medusajs.com/user-guide/tips/layout-configurations/index.html.md).
+- **Role-based access control (RBAC)**: With the [RBAC Module](https://docs.medusajs.com/resources/enterprise/rbac/index.html.md), the Medusa Admin hides existing pages, sections, and actions that the admin user's roles don't allow. For example, an admin user without the permission to create refunds doesn't see the refund button on an order's details page. You don't need a middleware or a custom dashboard to restrict access to existing pages.
+
 ### What You Can't Customize in the Medusa Admin
 
-You can't customize the admin dashboard's layout, design, or the content of the existing pages (aside from injecting widgets). This includes the dashboard's branding:
+You can't customize the admin dashboard's design or the code of the existing pages (aside from injecting widgets). This includes the dashboard's branding:
 
 - **Logo**: You can't replace the Medusa logo used in the admin dashboard.
 - **Fonts**: You can't change the fonts used across the admin dashboard.
