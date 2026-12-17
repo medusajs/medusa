@@ -154,7 +154,14 @@ To reduce the requests your middleware sends:
 
 ### Next.js Image Optimization
 
-Next.js storefronts on Cloud support Next.js image optimization. The `/_next/image` route of the Next.js `Image` component resizes images following the `images` configuration in your `next.config` file, such as `remotePatterns`.
+Next.js storefronts on Cloud support Next.js image optimization. The `/_next/image` route of the Next.js `Image` component resizes images following the `images` configuration in your `next.config` file, such as `remotePatterns` and `formats`.
+
+On Cloud, `/_next/image` resizes and converts images with [image transformation](./image-transformation/page.mdx), not with Next.js's `sharp`-based optimizer. So:
+
+- `/_next/image` only resizes images while [image transformation is on](./image-transformation/page.mdx#turn-image-transformation-on-or-off). When it's off, `/_next/image` serves the original images.
+- Its image transformations count toward your organization's [usage](../usage/page.mdx).
+- Next.js's `experimental.imgOptTimeoutInSeconds`, `imgOptMaxInputPixels`, and `imgOptConcurrency` options have no effect.
+- When you add `image/avif` to `images.formats`, large images may be served as WebP or JPEG instead. Learn more in the [AVIF Fallback for Large Images](./image-transformation/page.mdx#avif-fallback-for-large-images) section.
 
 To resize images in storefronts built with other frameworks, use [image transformation](./image-transformation/page.mdx).
 
