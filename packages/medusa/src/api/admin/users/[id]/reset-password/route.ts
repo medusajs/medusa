@@ -19,20 +19,45 @@ export const POST = async (
   const { id } = req.params
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
 
-  const {
-    data: [user],
-  } = await query.graph({
-    entity: "user",
-    fields: ["email"],
-    filters: {
-      id,
+  const [
+    {
+      data: [user],
     },
-  })
+    { data: authIdentities },
+  ] = await Promise.all([
+    query.graph({
+      entity: "user",
+      fields: ["id"],
+      filters: {
+        id,
+      },
+    }),
+    query.graph({
+      entity: "auth_identity",
+      fields: ["provider_identities.provider", "provider_identities.entity_id"],
+      filters: {
+        app_metadata: {
+          user_id: id,
+        },
+      },
+    }),
+  ])
 
   if (!user) {
     throw new MedusaError(
       MedusaError.Types.NOT_FOUND,
       `User with id: ${id} was not found`
+    )
+  }
+
+  const providerIdentity = authIdentities
+    .flatMap((authIdentity) => authIdentity.provider_identities ?? [])
+    .find((providerIdentity) => providerIdentity?.provider === "emailpass")
+
+  if (!providerIdentity) {
+    throw new MedusaError(
+      MedusaError.Types.INVALID_DATA,
+      `User with id: ${id} has no emailpass login`
     )
   }
 
@@ -44,7 +69,7 @@ export const POST = async (
     req.scope
   ).run({
     input: {
-      entityId: user.email,
+      entityId: providerIdentity.entity_id,
       actorType: "user",
       actor_id: id,
       granting_actor_id: req.auth_context.actor_id,

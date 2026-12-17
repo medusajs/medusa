@@ -425,6 +425,41 @@ medusaIntegrationTestRunner({
         )
       })
 
+      it("refuses to issue a token for another actor's login that shares the user's email", async () => {
+        const email = "reset-shared-email@test.com"
+
+        await api.post("/auth/customer/emailpass/register", {
+          email,
+          password: "customer_password",
+        })
+
+        const {
+          result: [sharedEmailUser],
+        } = await createUsersWorkflow(container).run({
+          input: { users: [{ email }] },
+        })
+
+        const error = await api
+          .post(
+            `/admin/users/${sharedEmailUser.id}/reset-password`,
+            {},
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(error.response.status).toEqual(400)
+        expect(error.response.data.message).toEqual(
+          `User with id: ${sharedEmailUser.id} has no emailpass login`
+        )
+
+        const loginResponse = await api.post("/auth/customer/emailpass", {
+          email,
+          password: "customer_password",
+        })
+
+        expect(loginResponse.status).toEqual(200)
+      })
+
       it("refuses to issue a token for a user whose roles the actor can't grant", async () => {
         const rbacModule = container.resolve(Modules.RBAC)
         const [userUpdate] = await rbacModule.listRbacPolicies({
