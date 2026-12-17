@@ -17,7 +17,7 @@ Docs: https://docs.medusajs.com/resources/infrastructure-modules/workflow-engine
 - `src/scheduling/`: the `Dispatcher` that claims due timers and schedules, timer helpers, and cron parsing.
 - `src/recovery/`: heartbeats, the reaper (one elected instance resumes runs of dead instances) and other periodic tasks.
 - `src/outbox/`: stages grouped events with the runs that emit them and publishes them when the root run succeeds.
-- The generic queue parts come from `@medusajs/queue-core` (`packages/core/queue-core`): the SQL client (`fromPg`, `fromKnex`), which `./postgres` re-exports. Files that moved there stay here as re-exports, since this package's tests import them by path.
+- The generic queue parts come from `@medusajs/queue-core` (`packages/core/queue-core`): the SQL client (`fromPg`, `fromKnex`), which `./postgres` re-exports, and the notifiers (`src/signals/` keeps the engine's message types over them and wakes the default queue). Files that moved there stay here as re-exports, since this package's tests import them by path.
 - `src/signals/`: the `Notifier` interface and the Redis and in-process notifiers. A wake is coalesced and only one worker claims it. Redis carries `runFinished` and `stepWaiting`; other run events stay on the instance that emits them.
 
 ## Development

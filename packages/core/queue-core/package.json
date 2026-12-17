@@ -42,7 +42,6 @@
   "scripts": {
     "build": "yarn run -T rimraf dist && yarn run -T tsc --build",
     "watch": "yarn run -T tsc --build --watch",
-    "test": "../../../node_modules/.bin/jest --bail --forceExit --testPathPatterns=src",
-    "test:integration": "../../../node_modules/.bin/jest --forceExit --testPathPatterns=integration-tests/__tests__ --passWithNoTests"
+    "test": "../../../node_modules/.bin/jest --bail --forceExit --testPathPatterns=src"
   }
 }
