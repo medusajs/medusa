@@ -1,0 +1,40 @@
+import { model } from "@medusajs/framework/utils"
+
+/**
+ * One emitted event, whatever its number of subscribers. Delivered rows are
+ * deleted, so the table holds only pending rows and dead letters.
+ */
+export const EventBusMessage = model
+  .define("event_bus_message", {
+    id: model.id({ prefix: "evbus" }).primaryKey(),
+    event_name: model.text(),
+    data: model.json().nullable(),
+    metadata: model.json().nullable(),
+    // A dead row's delivery failed for good. It is kept for 30 days.
+    status: model.enum(["pending", "dead"]).default("pending"),
+    // Resolved from the emit options when the event is stored.
+    max_attempts: model.number().default(1),
+    backoff: model.json().nullable(),
+    // Deliveries that finished with a failed subscriber.
+    attempts: model.number().default(0),
+    // Times the row was claimed. A claim that is neither an attempt nor the
+    // current one had its lease expire, as when its worker crashed.
+    deliveries: model.number().default(0),
+    // Subscribers that succeeded, skipped when the event is delivered again.
+    completed_subscriber_ids: model.json<string[]>().default([]),
+    // The dispatcher holding the row. Writes after a claim match on it, so a
+    // dispatcher whose lease expired can't change the row.
+    owner: model.text().nullable(),
+    // When a pending row is due, or, while `owner` holds it, when the lease
+    // ends. A dead row keeps the time it died.
+    available_at: model.dateTime(),
+    last_error: model.text().nullable(),
+  })
+  .indexes([
+    {
+      name: "IDX_event_bus_message_pending",
+      on: ["available_at"],
+      where: "status = 'pending'",
+    },
+  ])
+  .skipDeletedAtIndex()
