@@ -261,6 +261,29 @@ medusaIntegrationTestRunner({
           )
         })
 
+        it("should throw when the shipping address country is not within the region", async () => {
+          const response = await api
+            .post(
+              `/store/carts`,
+              {
+                sales_channel_id: salesChannel.id,
+                region_id: region.id,
+                shipping_address: {
+                  ...shippingAddressData,
+                  country_code: "dk",
+                },
+                items: [{ variant_id: product.variants[0].id, quantity: 1 }],
+              },
+              storeHeaders
+            )
+            .catch((e) => e.response)
+
+          expect(response.status).toEqual(400)
+          expect(response.data.message).toEqual(
+            `Country with code dk is not within region ${region.name}`
+          )
+        })
+
         it("should reject a currency_code that does not match the region's currency", async () => {
           const multiCurrencyProduct = (
             await api.post(
@@ -4596,6 +4619,23 @@ medusaIntegrationTestRunner({
             expect(response.status).toEqual(400)
             expect(response.data.message).toEqual(
               "Cannot complete a cart whose shipping address has no country, as it's required to calculate taxes"
+            )
+          })
+
+          it("should fail to complete a cart whose shipping address country is not within its region", async () => {
+            const taxedCart = await setupTaxedCart(["gb"])
+
+            await appContainer.resolve(Modules.CART).updateCarts(taxedCart.id, {
+              shipping_address: { country_code: "us" },
+            })
+
+            const response = await api
+              .post(`/store/carts/${taxedCart.id}/complete`, {}, storeHeaders)
+              .catch((e) => e.response)
+
+            expect(response.status).toEqual(400)
+            expect(response.data.message).toEqual(
+              "Country with code us is not within region Taxed Region"
             )
           })
         })
