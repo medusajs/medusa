@@ -1,4 +1,4 @@
-import { normalizeLocale } from "@medusajs/utils"
+import { MedusaError, normalizeLocale } from "@medusajs/utils"
 import type {
   MedusaNextFunction,
   MedusaRequest,
@@ -22,7 +22,14 @@ export async function applyLocale(
   next: MedusaNextFunction
 ) {
   // 1. Check query parameter
-  const queryLocale = req.query.locale as string | undefined
+  const queryLocale = req.query.locale
+  if (queryLocale !== undefined && typeof queryLocale !== "string") {
+    throw new MedusaError(
+      MedusaError.Types.INVALID_DATA,
+      "Invalid locale query parameter. Expected a single string."
+    )
+  }
+
   if (queryLocale) {
     req.locale = normalizeLocale(queryLocale)
     delete req.query.locale
