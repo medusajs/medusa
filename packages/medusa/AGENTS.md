@@ -74,6 +74,8 @@ export default defineMiddlewares({
 
 ## Gotchas
 
+- `MEDUSA_BUNDLE_STRICT=true` opts into checks during `medusa build --bundle`. The collector rejects an observed CommonJS `require.resolve` that differs from the first recorded file for that specifier. Detection uses Node's loader frames; custom resolvers and runtime-only calls can go undetected. Distinct static imports alone are allowed.
+
 - `discoveryPath` is load-bearing: the module loader (`packages/core/modules-sdk/src/loaders/utils/load-internal.ts`) imports it to find the real package for migrations and models. Omitting it breaks module discovery through the re-export.
 - `buildAllowedFields` strips leading `*` and trailing `.*` from defaults, so `*variants` in `defaults` allows `variants`, not `variants.*`.
 - Store `query-config.ts` files may set `storeRelationsLimit` per route (e.g. `4` for products); a lower route value overrides `http.storeRelationsLimit` from `medusa-config`, and exceeding it is a `400`, not a silent drop.

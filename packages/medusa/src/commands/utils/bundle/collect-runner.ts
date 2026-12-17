@@ -65,6 +65,7 @@ async function main() {
   const diskLookups = (global as any).__MEDUSA_DISK_LOOKUPS__ as {
     resolutions: Record<string, string>
     reads: Set<string>
+    validate: () => void
   }
 
   // Workflows and hooks defined while the modules load. Defining a workflow
@@ -321,6 +322,7 @@ async function main() {
     loaded.add(file)
   }
 
+  diskLookups.validate()
   const output = {
     manifest,
     kept,

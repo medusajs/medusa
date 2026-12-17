@@ -64,6 +64,8 @@ Requires Node.js `>=22.22.0`.
 
 ## Usage
 
+For `medusa build --bundle`, set `MEDUSA_BUNDLE_STRICT=true` to fail on conflicting `require.resolve()` lookups observed during collection. The check only covers lookups seen at build time.
+
 Register a module or provider shipped with this package by its `@medusajs/medusa/<name>` path in `medusa-config.ts`:
 
 ```ts
