@@ -67504,6 +67504,8 @@ sdk.client.fetch(`/custom`, {
 
 The `fetch` method accepts as a first parameter the route's path relative to the `baseUrl` configuration you passed when you initialized the SDK.
 
+The method only sends requests to the origin of the `baseUrl` configuration. If the path resolves to a different origin, such as a protocol-relative path like `//example.com/custom`, the method throws an error instead of sending the request. This prevents the SDK from sending your authentication headers to other domains. To send requests to other domains, use the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) directly.
+
 In the second parameter, you can pass an object of [request configurations](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit). You don't need to configure the content-type to be JSON, or stringify the `body` or `query` value, as that's handled by the method.
 
 The method returns a Promise that, when resolved, has the data returned by the request. If the request returns a JSON object, it'll be automatically parsed to a JavaScript object and returned.
