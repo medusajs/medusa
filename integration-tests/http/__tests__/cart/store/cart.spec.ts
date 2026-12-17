@@ -6464,6 +6464,34 @@ medusaIntegrationTestRunner({
           )
         })
 
+        it("should accept an upper-case shipping address country code within the region", async () => {
+          const updated = (
+            await api.post(
+              `/store/carts/${cart.id}`,
+              { shipping_address: { country_code: "US" } },
+              storeHeaders
+            )
+          ).data.cart
+
+          expect(updated.shipping_address.country_code).toEqual("us")
+        })
+
+        it("should accept any shipping address country code when the region has no countries", async () => {
+          const updated = (
+            await api.post(
+              `/store/carts/${cart.id}`,
+              {
+                region_id: noAutomaticRegion.id,
+                shipping_address: { country_code: "dk" },
+              },
+              storeHeaders
+            )
+          ).data.cart
+
+          expect(updated.region_id).toEqual(noAutomaticRegion.id)
+          expect(updated.shipping_address.country_code).toEqual("dk")
+        })
+
         it("should throw when updating shipping address country code when country is not within region", async () => {
           const errResponse = await api
             .post(
