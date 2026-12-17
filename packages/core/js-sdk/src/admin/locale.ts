@@ -109,7 +109,7 @@ export class Locale {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminLocaleResponse>(
-      `/admin/locales/${code}`,
+      `/admin/locales/${encodeURIComponent(code)}`,
       {
         headers,
         query,

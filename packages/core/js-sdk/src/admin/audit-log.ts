@@ -98,7 +98,7 @@ export class AuditLog {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminAuditLogResponse>(
-      `/admin/audit-logs/${id}`,
+      `/admin/audit-logs/${encodeURIComponent(id)}`,
       {
         query,
         headers,
