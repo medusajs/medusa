@@ -1,5 +1,21 @@
 # @medusajs/oas-cli
 
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies [[`3a66a87`](https://github.com/medusajs/medusa/commit/3a66a87cd39be5afa3552035d2cf3e1d8556b474), [`d771bce`](https://github.com/medusajs/medusa/commit/d771bcec9b66acb6501295ba8a1e7c23e46e18e6)]:
+  - @medusajs/medusa@2.24.3
+  - @medusajs/utils@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- Updated dependencies [[`aaf8407`](https://github.com/medusajs/medusa/commit/aaf8407e1b16a805239d0420692ec86cacc0e971), [`7993770`](https://github.com/medusajs/medusa/commit/79937704b7132da71d1bb969f913fbfd22539109), [`60590be`](https://github.com/medusajs/medusa/commit/60590be91e1be75aea36fd071ac8e68d83e68906), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/medusa@2.24.2
+  - @medusajs/utils@2.24.2
+
 ## 2.24.1
 
 ### Patch Changes

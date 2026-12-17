@@ -336,6 +336,11 @@ export class Client {
           .toString()
           .replace(/^\//, "")}`
         normalizedInput = new URL(fullPath, baseUrl.origin)
+        if (normalizedInput.origin !== baseUrl.origin) {
+          this.throwError_(
+            `The request path "${input.toString()}" is not on the configured base URL's origin`
+          )
+        }
         if (init?.query) {
           const params = Object.fromEntries(
             normalizedInput.searchParams.entries()

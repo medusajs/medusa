@@ -25,7 +25,7 @@ Image transformation works with every [supported storefront framework](../page.m
 
 <Note title="Next.js Image Component">
 
-The `/_next/image` route of the Next.js `Image` component works whether image transformation is on or off, and it follows the `images` configuration in your `next.config` file. Learn more in the [Next.js Image Optimization](../page.mdx#nextjs-image-optimization) section.
+The `/_next/image` route of the Next.js `Image` component also uses image transformation, following the `images` configuration in your `next.config` file. Its transformations count toward your organization's usage. When image transformation is off, `/_next/image` serves the original images without resizing them. Learn more in the [Next.js Image Optimization](../page.mdx#nextjs-image-optimization) section.
 
 </Note>
 
@@ -35,7 +35,7 @@ The `/_next/image` route of the Next.js `Image` component works whether image tr
 
 <RolesBadge roles={["developer"]} />
 
-You manage image transformation separately in each environment that has a storefront. Image transformation is on by default for new storefront environments. Storefront environments that existed before image transformation keep it off until you turn it on.
+You manage image transformation separately in each environment that has a storefront. Image transformation is on by default for all storefront environments.
 
 To turn image transformation on or off:
 
@@ -43,7 +43,11 @@ To turn image transformation on or off:
 2. Click **Storefront** in the sidebar.
 3. In the **Image transformation** section, click the switch to enable or disable it.
 
-A change applies from the next storefront deployment. When image transformation is off, your storefront handles requests to `/medusa-cdn/images/` like any other path.
+A change applies from the next storefront deployment. When image transformation is off:
+
+- Your storefront handles requests to `/medusa-cdn/images/` like any other path.
+- The `/_next/image` route of the Next.js `Image` component serves the original images without resizing or converting them.
+- Your storefront performs no image transformations, so none count toward your organization's usage.
 
 ---
 
@@ -221,6 +225,12 @@ Use `format=auto` to serve AVIF or WebP images to browsers that support them, an
 
 </Note>
 
+#### AVIF Fallback for Large Images
+
+Encoding an image to AVIF is much slower than encoding it to other formats. If an image is too large to encode to AVIF quickly, your storefront serves it as WebP or JPEG instead, without an error. This applies to `format=auto`, `format=avif`, and the `/_next/image` route of the Next.js `Image` component.
+
+The fallback doesn't depend on a fixed pixel size, since it also depends on the image's complexity. If you need AVIF for a large image, request a smaller width.
+
 ---
 
 ## Allowed Image Sources
@@ -336,6 +346,8 @@ The **Images** monitoring page shows how your storefront serves its images over 
 To view it, go to the environment's **Monitoring** section in the Cloud dashboard and click **Images**.
 
 The page shows the number of image requests and how many your storefront served from its cache, the number of transformations, image sizes, time to first byte, and the transformation options your storefront uses most often.
+
+Image transformations also count toward your organization's usage. You can track them in the **Image Transformations** metric of your organization's Usage settings. Learn more in the [Usage](../../usage/page.mdx) guide.
 
 ---
 

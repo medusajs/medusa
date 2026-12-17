@@ -1,5 +1,21 @@
 # @medusajs/bundler
 
+## 2.24.3
+
+### Patch Changes
+
+- [#18324](https://github.com/medusajs/medusa/pull/18324) [`34b0389`](https://github.com/medusajs/medusa/commit/34b03895c1dca265b17e331a09851bcd55b6ae39) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): build an app that has a folder named like a file, such as the route `/widget.js`
+
+- [#18334](https://github.com/medusajs/medusa/pull/18334) [`c8889f4`](https://github.com/medusajs/medusa/commit/c8889f4b8e348b047c399eeae33f21190109afd4) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): don't resolve the compiled app's imports through the project's tsconfig paths, which bundled files twice
+
+- [#18312](https://github.com/medusajs/medusa/pull/18312) [`d771bce`](https://github.com/medusajs/medusa/commit/d771bcec9b66acb6501295ba8a1e7c23e46e18e6) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler,medusa,modules-sdk): give the same bundle for two builds of the same app
+
+- [#18348](https://github.com/medusajs/medusa/pull/18348) [`376582a`](https://github.com/medusajs/medusa/commit/376582aa7e5d0d84c53b119f23e415694fbb723e) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): reject different versions targeting one vendored directory and warn for duplicate installations
+
+- [#18349](https://github.com/medusajs/medusa/pull/18349) [`42a916f`](https://github.com/medusajs/medusa/commit/42a916f6c4e564e6b7b1c89fe4d809f8aa9de5e1) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): preserve embedded file bytes, read encodings, byte sizes and optional stat lookups
+
+## 2.24.2
+
 ## 2.24.1
 
 ### Patch Changes

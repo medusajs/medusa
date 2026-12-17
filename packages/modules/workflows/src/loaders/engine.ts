@@ -167,6 +167,7 @@ export default async function engineLoader({
     ),
     groupOf: (run) => run.context?.eventGroupId as string | undefined,
     releases: (run) => !run.context?.preventReleaseEvents,
+    quiet: options.quietWhenIdle,
     logger,
   })
 
@@ -175,6 +176,9 @@ export default async function engineLoader({
     instanceId: options.instanceId,
     mode: workerMode,
     pollIntervalMs: options.pollIntervalMs,
+    fallbackPollIntervalMs: options.fallbackPollIntervalMs,
+    handlePollIntervalMs: options.handlePollIntervalMs,
+    quietWhenIdle: options.quietWhenIdle,
     maxConcurrentRuns: options.maxConcurrentRuns,
     recovery:
       options.recovery === false || !client ? false : (options.recovery ?? {}),

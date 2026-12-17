@@ -1,5 +1,19 @@
 # @medusajs/settings
 
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- Updated dependencies [[`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/framework@2.24.2
+
 ## 2.24.1
 
 ### Patch Changes

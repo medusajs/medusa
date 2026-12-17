@@ -932,7 +932,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Tuotekohtainen valinta"
+      "exclusiveOption": "Tuotekohtainen valinta",
+      "globalOption": "Yleinen valinta: sen arvot jaetaan muiden tuotteiden kanssa, joten ne luodaan ja järjestetään valinnan omalta sivulta"
     },
     "edit": {
       "header": "Muokkaa tuotevalintaa",

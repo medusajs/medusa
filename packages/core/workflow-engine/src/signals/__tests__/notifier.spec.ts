@@ -71,21 +71,32 @@ describe("redis notifier", () => {
         return 0
       },
     }
+    const connectionListeners = new Set<() => void>()
     const subscriber = {
+      status: "ready",
       subscribe: async (channel: string) => {
         subscribed.add(channel)
       },
       unsubscribe: async (channel: string) => {
         subscribed.delete(channel)
       },
-      on: (_event: "message", listener: Listener) => {
-        listeners.add(listener)
+      on: (event: string, listener: Listener & (() => void)) => {
+        if (event === "message") {
+          listeners.add(listener)
+        } else {
+          connectionListeners.add(listener)
+        }
       },
       off: (_event: "message", listener: Listener) => {
         listeners.delete(listener)
       },
     }
-    return { publisher, subscriber, published }
+    // Emits the events ioredis does when the connection changes.
+    const setStatus = (status: "ready" | "close" | "end") => {
+      subscriber.status = status
+      connectionListeners.forEach((listener) => listener())
+    }
+    return { publisher, subscriber, published, setStatus }
   }
 
   it("uses a wake channel and an events channel", async () => {
@@ -144,5 +155,21 @@ describe("redis notifier", () => {
     expect(await notifier.claimWake!("b", 100)).toBe(false)
     await notifier.releaseWake!("a")
     expect(await notifier.claimWake!("b", 100)).toBe(true)
+  })
+
+  it("reports when the subscriber connection drops and comes back", async () => {
+    const redis = fakeRedis()
+    const notifier = createRedisNotifier(redis)
+    const changes: boolean[] = []
+    notifier.onConnectionChange!((connected) => changes.push(connected))
+
+    expect(notifier.connected!()).toBe(true)
+    redis.setStatus("close")
+    redis.setStatus("end")
+    expect(notifier.connected!()).toBe(false)
+    redis.setStatus("ready")
+
+    expect(changes).toEqual([false, true])
+    expect(notifier.connected!()).toBe(true)
   })
 })

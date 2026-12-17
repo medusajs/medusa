@@ -1,5 +1,13 @@
 # @medusajs/js-sdk
 
+## 2.24.3
+
+### Patch Changes
+
+- [#18353](https://github.com/medusajs/medusa/pull/18353) [`9a7947c`](https://github.com/medusajs/medusa/commit/9a7947c8800315cf7fa6ca253fa36bd74da189a9) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(js-sdk): improve request URL handling in the client
+
+## 2.24.2
+
 ## 2.24.1
 
 ## 2.24.0

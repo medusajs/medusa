@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 17108,
+	"id": 17115,
 	"name": "sales-channel-models",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 17109,
+			"id": 17116,
 			"name": "SalesChannel",
 			"variant": "declaration",
 			"kind": 32,
@@ -19,7 +19,7 @@
 					"fileName": "sales-channel.ts",
 					"line": 3,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/modules/sales-channel/src/models/sales-channel.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/modules/sales-channel/src/models/sales-channel.ts#L3"
 				}
 			],
 			"type": {
@@ -41,14 +41,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 17110,
+									"id": 17117,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 17111,
+											"id": 17118,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -66,7 +66,7 @@
 													"fileName": "sales-channel.ts",
 													"line": 4,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/modules/sales-channel/src/models/sales-channel.ts#L4"
+													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/modules/sales-channel/src/models/sales-channel.ts#L4"
 												}
 											],
 											"type": {
@@ -94,7 +94,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17112,
+											"id": 17119,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -112,7 +112,7 @@
 													"fileName": "sales-channel.ts",
 													"line": 5,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/modules/sales-channel/src/models/sales-channel.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/modules/sales-channel/src/models/sales-channel.ts#L5"
 												}
 											],
 											"type": {
@@ -128,7 +128,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17113,
+											"id": 17120,
 											"name": "description",
 											"variant": "declaration",
 											"kind": 1024,
@@ -148,7 +148,7 @@
 													"fileName": "sales-channel.ts",
 													"line": 6,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/modules/sales-channel/src/models/sales-channel.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/modules/sales-channel/src/models/sales-channel.ts#L6"
 												}
 											],
 											"type": {
@@ -164,7 +164,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17114,
+											"id": 17121,
 											"name": "is_disabled",
 											"variant": "declaration",
 											"kind": 1024,
@@ -182,7 +182,7 @@
 													"fileName": "sales-channel.ts",
 													"line": 7,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/modules/sales-channel/src/models/sales-channel.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/modules/sales-channel/src/models/sales-channel.ts#L7"
 												}
 											],
 											"type": {
@@ -198,7 +198,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17115,
+											"id": 17122,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -218,7 +218,7 @@
 													"fileName": "sales-channel.ts",
 													"line": 8,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/f4826683c0c826fc72593488f13fe0eee456ac42/packages/modules/sales-channel/src/models/sales-channel.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/modules/sales-channel/src/models/sales-channel.ts#L8"
 												}
 											],
 											"type": {
@@ -272,11 +272,11 @@
 										{
 											"title": "Properties",
 											"children": [
-												17111,
-												17112,
-												17113,
-												17114,
-												17115
+												17118,
+												17119,
+												17120,
+												17121,
+												17122
 											]
 										}
 									]
@@ -301,48 +301,48 @@
 		{
 			"title": "Variables",
 			"children": [
-				17109
+				17116
 			]
 		}
 	],
 	"packageName": "@medusajs/sales-channel",
 	"symbolIdMap": {
-		"17108": {
+		"17115": {
 			"packageName": "@medusajs/sales-channel",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"17109": {
+		"17116": {
 			"packageName": "@medusajs/sales-channel",
 			"packagePath": "src/models/sales-channel.ts",
 			"qualifiedName": "SalesChannel"
 		},
-		"17110": {
+		"17117": {
 			"packageName": "@medusajs/sales-channel",
 			"packagePath": "src/models/sales-channel.ts",
 			"qualifiedName": "__object"
 		},
-		"17111": {
+		"17118": {
 			"packageName": "@medusajs/sales-channel",
 			"packagePath": "src/models/sales-channel.ts",
 			"qualifiedName": "__object.id"
 		},
-		"17112": {
+		"17119": {
 			"packageName": "@medusajs/sales-channel",
 			"packagePath": "src/models/sales-channel.ts",
 			"qualifiedName": "__object.name"
 		},
-		"17113": {
+		"17120": {
 			"packageName": "@medusajs/sales-channel",
 			"packagePath": "src/models/sales-channel.ts",
 			"qualifiedName": "__object.description"
 		},
-		"17114": {
+		"17121": {
 			"packageName": "@medusajs/sales-channel",
 			"packagePath": "src/models/sales-channel.ts",
 			"qualifiedName": "__object.is_disabled"
 		},
-		"17115": {
+		"17122": {
 			"packageName": "@medusajs/sales-channel",
 			"packagePath": "src/models/sales-channel.ts",
 			"qualifiedName": "__object.metadata"
@@ -353,7 +353,7 @@
 			"1": "../../../../packages/modules/sales-channel/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 17108
+			"1": 17115
 		}
 	}
 }

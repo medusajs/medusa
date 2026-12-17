@@ -4,7 +4,7 @@ import { OwnedStepRef, Store } from "../store/store"
 import { PeriodicTask } from "./periodic"
 
 // Schedules no instance has registered for this long are removed.
-const STALE_SCHEDULE_MS = 24 * 60 * 60_000
+export const STALE_SCHEDULE_MS = 24 * 60 * 60_000
 const SCHEDULE_TOUCH_INTERVAL_MS = 60 * 60_000
 const RETENTION_CLEANUP_INTERVAL_MS = 30 * 60_000
 
@@ -192,10 +192,34 @@ export function engineTasks(deps: EngineTasksDeps): PeriodicTask[] {
     await run()
   }
 
+  // Without recovery nothing renews a lease, so one that expired belongs to a
+  // run whose instance stopped mid-run. Such a run is cancelled, not resumed:
+  // it is found a lease (a day) late, too late to carry on with its work.
+  const cancelAbandonedRuns = async () => {
+    let found = 0
+    for (let i = 0; i < EXPIRED_LEASE_BATCHES; i++) {
+      const batch = await store.scheduleExpiredLeaseResumes(
+        EXPIRED_LEASE_BATCH,
+        { cancel: true }
+      )
+      found += batch.length
+      if (batch.length < EXPIRED_LEASE_BATCH) {
+        break
+      }
+    }
+    if (found) {
+      deps.logger.warn(
+        `Found ${found} workflow executions that no instance was continuing. Without recovery, those whose instance stopped mid-run are cancelled and compensated, and the others resumed.`
+      )
+      deps.wakeWorkers()
+    }
+  }
+
   if (deps.dispatches) {
     tasks.push({
       name: "schedules",
       everyMs: SCHEDULE_TOUCH_INTERVAL_MS,
+      whenActive: true,
       run: whenLeader(async () => {
         await store.touchSchedules(deps.scheduledWorkflowIds())
         await store.deleteStaleSchedules(
@@ -209,7 +233,11 @@ export function engineTasks(deps: EngineTasksDeps): PeriodicTask[] {
     tasks.push({
       name: "retention",
       everyMs: RETENTION_CLEANUP_INTERVAL_MS,
+      whenActive: true,
       run: whenLeader(async () => {
+        if (!recovery) {
+          await cancelAbandonedRuns()
+        }
         await store.deleteExpired({ maxBatches: RETENTION_BATCHES })
         for (let i = 0; i < ORPHAN_SWEEP_BATCHES; i++) {
           const deleted = await store.deleteOrphans({

@@ -23,6 +23,12 @@ type RedisSubscriber = {
     event: "message",
     listener: (channel: string, message: string) => void
   ): unknown
+  /**
+   * The connection's state, as ioredis reports it: "ready" when connected.
+   * Without it the notifier counts as connected.
+   */
+  status?: string
+  on(event: "ready" | "close" | "end", listener: () => void): unknown
 }
 
 const CLAIM_WAKE = `
@@ -66,7 +72,35 @@ export function createRedisNotifier(options: {
     options.publisher.publish(wakeChannel, JSON.stringify(message))
   )
 
+  // Messages are received on the subscriber's connection, and ioredis
+  // subscribes it to its channels again when it reconnects.
+  const connected = () =>
+    options.subscriber.status === undefined ||
+    options.subscriber.status === "ready"
+  const connectionListeners = new Set<(connected: boolean) => void>()
+  let wasConnected = connected()
+  const checkConnection = () => {
+    const now = connected()
+    if (now === wasConnected) {
+      return
+    }
+    wasConnected = now
+    for (const listener of connectionListeners) {
+      listener(now)
+    }
+  }
+  options.subscriber.on("ready", checkConnection)
+  options.subscriber.on("close", checkConnection)
+  options.subscriber.on("end", checkConnection)
+
   return {
+    connected,
+    onConnectionChange(listener) {
+      connectionListeners.add(listener)
+      return () => {
+        connectionListeners.delete(listener)
+      }
+    },
     async publish(message: NotifierMessage) {
       if (message.type === "wake") {
         await wakes.send(message)

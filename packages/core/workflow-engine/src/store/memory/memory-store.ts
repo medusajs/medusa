@@ -671,6 +671,48 @@ export class MemoryStore implements Store {
     return next
   }
 
+  async nextWorkDueAt(due: {
+    known: Array<{ workflowId: string; hash: string }>
+    loadable: string[]
+    mismatchGraceMs: number
+    scheduledWorkflowIds: string[]
+  }) {
+    const hashes = new Map(due.known.map((k) => [k.workflowId, k.hash]))
+    const loadable = new Set(due.loadable)
+    let next: number | null = null
+    const consider = (at: number) => {
+      if (next === null || at < next) {
+        next = at
+      }
+    }
+    for (const timer of this.#timers.values()) {
+      const hash = hashes.get(timer.workflowId)
+      if (!loadable.has(timer.workflowId) && hash === undefined) {
+        continue
+      }
+      const claimable =
+        loadable.has(timer.workflowId) || hash === timer.definitionHash
+          ? 0
+          : timer.createdAt + due.mismatchGraceMs
+      consider(
+        Math.max(timer.dueAt.getTime(), timer.claimedUntil ?? 0, claimable)
+      )
+    }
+    for (const schedule of this.#schedules.values()) {
+      if (
+        !due.scheduledWorkflowIds.includes(schedule.workflowId) ||
+        !schedule.nextFireAt ||
+        (schedule.remaining !== null && schedule.remaining <= 0)
+      ) {
+        continue
+      }
+      consider(
+        Math.max(schedule.nextFireAt.getTime(), schedule.claimedUntil ?? 0)
+      )
+    }
+    return next === null ? null : new Date(next)
+  }
+
   async upsertSchedule(spec: ScheduleSpec, nextFireAt: Date | null) {
     const existing = this.#schedules.get(spec.workflowId)
     const now = new Date(this.#clock.now())
@@ -867,7 +909,10 @@ export class MemoryStore implements Store {
     return deleted
   }
 
-  async scheduleExpiredLeaseResumes(limit: number) {
+  async scheduleExpiredLeaseResumes(
+    limit: number,
+    opts: { cancel?: boolean } = {}
+  ) {
     const now = this.#clock.now()
     const expired = [...this.#runs.values()]
       .filter(
@@ -883,6 +928,14 @@ export class MemoryStore implements Store {
           (a.run.id < b.run.id ? -1 : a.run.id > b.run.id ? 1 : 0)
       )
       .slice(0, limit)
+    if (opts.cancel) {
+      for (const { run, lease } of expired) {
+        if (run.status === "running" && lease) {
+          run.cancelRequestedAt ??= new Date(now)
+          run.updatedAt = new Date(now)
+        }
+      }
+    }
     this.#writeTimers(expired.map(({ run }) => resumeTimer(run, 0)))
     return expired.map(({ run }) => run.id)
   }

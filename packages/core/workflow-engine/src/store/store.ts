@@ -678,6 +678,26 @@ export interface Store extends OutboxStore {
    */
   nextTimerDueAt?(workflowIds?: string[]): Promise<Date | null>
   /**
+   * When `claimDueTimers` or `claimDueSchedules`, called with the same
+   * workflows, could next claim something: a timer once it is due, its claim
+   * lapsed and, for a definition the caller does not know, its grace passed.
+   * Unlike `nextTimerDueAt`, asking costs a query: a quiet engine
+   * (`EngineConfig.quietWhenIdle`) asks once per dispatcher pass, which has
+   * just used the store, so it sleeps until then instead of polling.
+   */
+  nextWorkDueAt?(due: {
+    known: Array<{ workflowId: string; hash: string }>
+    loadable: string[]
+    mismatchGraceMs: number
+    scheduledWorkflowIds: string[]
+  }): Promise<Date | null>
+  /**
+   * Calls `listener` whenever the store sends a statement to its database,
+   * so a quiet engine runs its maintenance while the database is in use.
+   * Returns a function that stops it. Stores without a database leave it out.
+   */
+  onActivity?(listener: () => void): () => void
+  /**
    * Claims due timers for a while. Only timers of workflows whose definition
    * the caller knows are claimed, unless the timer is older than
    * `mismatchGraceMs`, and timers of the `loadable` workflows, which the
@@ -741,8 +761,15 @@ export interface Store extends OutboxStore {
    * or no lease, and no resume timer, a resume timer due now, longest expired
    * first. A lease has expired once its owner stopped renewing it. Each run is claimed by one caller, so
    * concurrent reapers schedule different runs. Returns their ids.
+   *
+   * With `cancel`, a running run whose lease expired is also asked to cancel
+   * (as `requestCancel` does), in the same write. Runs with no lease and
+   * compensating runs are only resumed.
    */
-  scheduleExpiredLeaseResumes(limit: number): Promise<string[]>
+  scheduleExpiredLeaseResumes(
+    limit: number,
+    opts?: { cancel?: boolean }
+  ): Promise<string[]>
   /**
    * Looks at up to `limit` waiting runs whose id sorts after `after`, in id
    * order, and gives a resume timer due now to each one that nothing will

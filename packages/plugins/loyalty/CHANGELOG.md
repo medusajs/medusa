@@ -1,5 +1,33 @@
 # @medusajs/loyalty-plugin
 
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies [[`3a66a87`](https://github.com/medusajs/medusa/commit/3a66a87cd39be5afa3552035d2cf3e1d8556b474), [`d771bce`](https://github.com/medusajs/medusa/commit/d771bcec9b66acb6501295ba8a1e7c23e46e18e6), [`5bd43c0`](https://github.com/medusajs/medusa/commit/5bd43c010933533d0c49783281b0d27c6e48767a)]:
+  - @medusajs/medusa@2.24.3
+  - @medusajs/dashboard@2.24.3
+  - @medusajs/test-utils@2.24.3
+  - @medusajs/framework@2.24.3
+  - @medusajs/admin-sdk@2.24.3
+  - @medusajs/cli@2.24.3
+  - @medusajs/icons@2.24.3
+  - @medusajs/ui@4.3.6
+
+## 2.24.2
+
+### Patch Changes
+
+- Updated dependencies [[`4e36253`](https://github.com/medusajs/medusa/commit/4e362538d6c01a905484fe031295bcbac6c682ed), [`573a910`](https://github.com/medusajs/medusa/commit/573a910a43146e0991a9cbbb666cd97c41db3377), [`9b0b933`](https://github.com/medusajs/medusa/commit/9b0b933d7b0d62c7e36da6b2ba32f557549e3db3), [`aaf8407`](https://github.com/medusajs/medusa/commit/aaf8407e1b16a805239d0420692ec86cacc0e971), [`7993770`](https://github.com/medusajs/medusa/commit/79937704b7132da71d1bb969f913fbfd22539109), [`60590be`](https://github.com/medusajs/medusa/commit/60590be91e1be75aea36fd071ac8e68d83e68906), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/dashboard@2.24.2
+  - @medusajs/ui@4.3.5
+  - @medusajs/medusa@2.24.2
+  - @medusajs/test-utils@2.24.2
+  - @medusajs/framework@2.24.2
+  - @medusajs/cli@2.24.2
+  - @medusajs/admin-sdk@2.24.2
+  - @medusajs/icons@2.24.2
+
 ## 2.24.1
 
 ### Patch Changes

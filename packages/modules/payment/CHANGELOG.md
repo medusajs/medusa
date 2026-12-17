@@ -1,5 +1,23 @@
 # @medusajs/payment
 
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.3
+  - @medusajs/oidc@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- [#18241](https://github.com/medusajs/medusa/pull/18241) [`6ee15bf`](https://github.com/medusajs/medusa/commit/6ee15bfec4f47b61f674263391a25ca03eee2b76) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(types,payment,payment-stripe): pass the payment session id in the provider context on authorize, and let Stripe find a payment intent by it when the session is missing the intent id
+
+- Updated dependencies [[`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/framework@2.24.2
+  - @medusajs/oidc@2.24.2
+
 ## 2.24.1
 
 ### Patch Changes

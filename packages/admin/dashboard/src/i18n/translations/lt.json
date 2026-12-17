@@ -979,7 +979,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Prekei specifinis pasirinkimas"
+      "exclusiveOption": "Prekei specifinis pasirinkimas",
+      "globalOption": "Globalus pasirinkimas: jo reikšmės bendrinamos su kitomis prekėmis, todėl jos kuriamos ir rikiuojamos pasirinkimo puslapyje"
     },
     "edit": {
       "header": "Redaguoti prekės pasirinkimą",

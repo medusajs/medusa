@@ -524,7 +524,8 @@ export type ProjectConfigOptions = {
    *
    * :::note
    *
-   * Make sure to add to the end of the database URL `?ssl_mode=disable` as well when disabling `rejectUnauthorized`.
+   * If your database doesn't support SSL, such as a PostgreSQL Docker container, add `?sslmode=disable` to the end of the database URL to disable SSL.
+   * Don't add it when your database requires SSL, since it overrides the `ssl` option.
    *
    * :::
    *

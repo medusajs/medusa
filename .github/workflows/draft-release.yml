@@ -1,4 +1,4 @@
-name: Publish Release
+name: Draft Release
 
 on:
   workflow_dispatch:
@@ -28,6 +28,10 @@ on:
         required: false
         default: false
         type: boolean
+      skip_slack_notification:
+        required: false
+        default: false
+        type: boolean
     outputs:
       release_url:
         value: ${{ jobs.draft-release.outputs.release_url }}
@@ -38,7 +42,7 @@ concurrency:
 
 jobs:
   draft-release:
-    name: Generate and publish release with Claude
+    name: Generate draft release with Claude
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -517,7 +521,44 @@ jobs:
 
           echo "id=$RELEASE_ID" >> "$GITHUB_OUTPUT"
           echo "url=$URL" >> "$GITHUB_OUTPUT"
+          echo "draft=$DRAFT" >> "$GITHUB_OUTPUT"
           echo "Release $TAG saved (draft: $DRAFT): $URL"
+
+      - name: Build Slack message
+        if: ${{ !inputs.skip_slack_notification && steps.existing.outputs.mode != 'unchanged' }}
+        env:
+          TAG: ${{ steps.version.outputs.tag }}
+          URL: ${{ steps.release.outputs.url }}
+          DRAFT: ${{ steps.release.outputs.draft }}
+        run: |
+          set -euo pipefail
+          if [ "$DRAFT" = "true" ]; then
+            TEXT="Draft release notes for *$TAG* are ready for review."
+            BUTTON="View draft release notes"
+          else
+            TEXT="Release notes for *$TAG* were updated."
+            BUTTON="View release notes"
+          fi
+
+          jq -n --arg text "$TEXT" --arg url "$URL" --arg button "$BUTTON" \
+            '{
+              blocks: [
+                {type: "section", text: {type: "mrkdwn", text: $text}},
+                {type: "actions", elements: [
+                  {type: "button", style: "primary", url: $url, text: {type: "plain_text", text: $button}}
+                ]}
+              ]
+            }' > slack-payload.json
+
+      - name: Post release notes link to Slack
+        if: ${{ !inputs.skip_slack_notification && steps.existing.outputs.mode != 'unchanged' }}
+        continue-on-error: true
+        uses: slackapi/slack-github-action@v1.23.0
+        with:
+          payload-file-path: ./slack-payload.json
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL_RELEASE }}
+          SLACK_WEBHOOK_TYPE: INCOMING_WEBHOOK
 
       - name: Generate medusa-mcp GitHub App token
         id: mcp-token

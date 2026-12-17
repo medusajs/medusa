@@ -1,4 +1,4 @@
-import { existsSync, readdirSync, readFileSync } from "fs"
+import { existsSync, readdirSync, readFileSync, statSync } from "fs"
 import path from "path"
 import {
   findNamedPackageRoot,
@@ -175,6 +175,9 @@ export function packagesResolvedByName(source: string): string[] {
   ].map(([, request]) => request)
 }
 
+// The files that can be registered, by name
+const REGISTRABLE_NAME = /\.(c|m)?js$|\.json$/
+
 /**
  * Whether a file belongs in the bundle's registry: loadable code or JSON,
  * minus build tooling, the files in `bundleDir` (the collection pass, which
@@ -193,7 +196,7 @@ export function createRegistrable({
   external?: ReadonlySet<string>
 }) {
   return (file: string) => {
-    if (!/\.(c|m)?js$|\.json$/.test(file) || file.endsWith(".d.ts")) {
+    if (!REGISTRABLE_NAME.test(file) || file.endsWith(".d.ts")) {
       return false
     }
     // Build tooling the collection pass happened to load isn't needed to run
@@ -244,6 +247,14 @@ const ADMIN_EXTENSIONS =
 export function scanDirectory(dir: string, add: (file: string) => void) {
   for (const file of readdirSync(dir, { recursive: true } as any)) {
     const absolute = path.join(dir, String(file))
+    // A folder can be named like a file: the route `/widget.js` is the
+    // folder `api/widget.js`
+    if (
+      REGISTRABLE_NAME.test(absolute) &&
+      !statSync(absolute, { throwIfNoEntry: false })?.isFile()
+    ) {
+      continue
+    }
     if (
       !SKIP_DIR.test(absolute.slice(dir.length)) &&
       !ADMIN_EXTENSIONS.test(absolute.slice(dir.length)) &&

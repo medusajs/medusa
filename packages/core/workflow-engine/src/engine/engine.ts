@@ -16,7 +16,11 @@ import {
 } from "../errors"
 import { RunEvent, RunEventEmitter, RunEventListener } from "../events/emitter"
 import { PeriodicTasks } from "../recovery/periodic"
-import { engineTasks, ownerTimeoutMs } from "../recovery/tasks"
+import {
+  engineTasks,
+  ownerTimeoutMs,
+  STALE_SCHEDULE_MS,
+} from "../recovery/tasks"
 import { AsyncAttempts } from "../runtime/async-attempts"
 import { ChildRuns } from "../runtime/child-runs"
 import { Clock, sleep, systemClock, waitAtMost } from "../runtime/clock"
@@ -81,6 +85,8 @@ const DEFAULT_DEFINITION_GRACE_MS = 5 * 60_000
 const CONTINUE_ABANDONED_DELAYS_MS = [250, 1_000, 4_000]
 // With a notifier, polling only catches wake-ups that were lost.
 const NOTIFIED_POLL_INTERVAL_MS = 30_000
+// A quiet engine polls as usual for this long after its last work.
+const RECENT_WORK_MS = 60_000
 // How long the worker that claimed a wake keeps other workers from claiming it.
 const WAKE_LOCK_MS = 100
 // How long after a run's deadline its timeout takes the run over from a lease
@@ -129,6 +135,8 @@ export class Engine {
   #dispatcher: Dispatcher | undefined
   #periodic: PeriodicTasks
   #unsubscribe: (() => Promise<void> | void) | undefined
+  #stopConnectionWatch: (() => void) | undefined
+  #lastWorkAt: number | undefined
   /**
    * The current subscription attempt. One that resolves after it was replaced
    * or stopped unsubscribes at once.
@@ -162,7 +170,8 @@ export class Engine {
     this.#handles = new RunHandles({
       store: this.store,
       clock: this.#clock,
-      pollIntervalMs: () => this.#pollIntervalMs,
+      pollIntervalMs: () =>
+        this.#config.handlePollIntervalMs ?? this.#pollIntervalMs,
       isActive: (runId) => this.#active.has(runId),
       checkImmediately: () => this.mode === "server",
       background: (task, description) => this.#background(task, description),
@@ -174,18 +183,62 @@ export class Engine {
     })
     this.#runtime = this.#createRuntime()
     config.outbox?.attach(this)
-    this.#periodic = new PeriodicTasks(this.#clock, (message, error) =>
-      this.#logger.error(message, error)
+    // A store that reports no activity has no database to let go idle.
+    const quiet = !!config.quietWhenIdle && !!this.store.onActivity
+    this.#periodic = new PeriodicTasks(
+      this.#clock,
+      (message, error) => this.#logger.error(message, error),
+      // Below the age at which schedules count as stale.
+      quiet ? { quiet: { maxIdleMs: STALE_SCHEDULE_MS / 2 } } : {}
     )
+    if (quiet) {
+      this.store.onActivity!(() => this.#periodic.activity())
+    }
+    if (config.quietWhenIdle) {
+      // Run events, this instance's and those relayed from others, mark work.
+      // A dispatcher pass does not emit any, so polling cannot keep itself
+      // going.
+      this.#emitter.on(() => {
+        const wasIdle = !this.#recentlyWorked()
+        this.#lastWorkAt = this.#clock.now()
+        if (wasIdle) {
+          // It may be sleeping for the long idle interval.
+          this.#dispatcher?.wake()
+        }
+      })
+    }
     for (const extension of config.extensions ?? []) {
       this.use(extension)
     }
   }
 
   get #pollIntervalMs() {
+    const { notifier, fallbackPollIntervalMs, pollIntervalMs } = this.#config
+    const interval =
+      notifier &&
+      fallbackPollIntervalMs !== undefined &&
+      (!this.#unsubscribe || notifier.connected?.() === false)
+        ? fallbackPollIntervalMs
+        : (pollIntervalMs ??
+          (this.#unsubscribe
+            ? NOTIFIED_POLL_INTERVAL_MS
+            : DEFAULT_POLL_INTERVAL_MS))
+    if (!this.#recentlyWorked()) {
+      return interval
+    }
+    // The database is awake anyway, so polling as usual costs no wake-up and
+    // finds sooner what other instances leave, such as a crashed one's claims.
+    const notified = !!this.#unsubscribe && notifier?.connected?.() !== false
+    return Math.min(
+      interval,
+      notified ? NOTIFIED_POLL_INTERVAL_MS : DEFAULT_POLL_INTERVAL_MS
+    )
+  }
+
+  #recentlyWorked() {
     return (
-      this.#config.pollIntervalMs ??
-      (this.#unsubscribe ? NOTIFIED_POLL_INTERVAL_MS : DEFAULT_POLL_INTERVAL_MS)
+      this.#lastWorkAt !== undefined &&
+      this.#clock.now() - this.#lastWorkAt < RECENT_WORK_MS
     )
   }
 
@@ -365,6 +418,7 @@ export class Engine {
           ?.ids()
           .filter((workflowId) => !this.registry.has(workflowId)) ?? [],
       scheduledWorkflows: () => scheduledWorkflowIds(this.registry),
+      lookAhead: !!this.#config.quietWhenIdle,
       onTimer: (timer) => handleTimer(timerDeps, timer),
       onSchedule: (claimed) => fireSchedule(scheduleDeps, claimed),
       onError: (message, error) => this.#logger.error(message, error),
@@ -425,6 +479,12 @@ export class Engine {
     if (!notifier) {
       return
     }
+    this.#stopConnectionWatch?.()
+    // A pass now catches wakes lost while disconnected, and the next sleep
+    // uses the poll interval of the new state.
+    this.#stopConnectionWatch = notifier.onConnectionChange?.(() =>
+      this.#dispatcher?.wake()
+    )
     const subscription = {}
     this.#subscription = subscription
     notifier
@@ -452,6 +512,8 @@ export class Engine {
 
   async #stopSubscription() {
     this.#subscription = undefined
+    this.#stopConnectionWatch?.()
+    this.#stopConnectionWatch = undefined
     const unsubscribe = this.#unsubscribe
     this.#unsubscribe = undefined
     await this.#safely(

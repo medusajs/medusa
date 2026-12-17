@@ -12225,6 +12225,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                     {
                       "loaded": true,
                       "type": "ref",
+                      "title": "setProductOptionRanksStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/setProductOptionRanksStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
                       "title": "updateCollectionsStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/updateCollectionsStep",
                       "children": []

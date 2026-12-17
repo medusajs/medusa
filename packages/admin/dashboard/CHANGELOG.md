@@ -1,5 +1,51 @@
 # @medusajs/dashboard
 
+## 2.24.3
+
+### Patch Changes
+
+- [#18341](https://github.com/medusajs/medusa/pull/18341) [`5bd43c0`](https://github.com/medusajs/medusa/commit/5bd43c010933533d0c49783281b0d27c6e48767a) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show region prices in the variant Prices card
+
+- Updated dependencies [[`9a7947c`](https://github.com/medusajs/medusa/commit/9a7947c8800315cf7fa6ca253fa36bd74da189a9)]:
+  - @medusajs/js-sdk@2.24.3
+  - @medusajs/admin-shared@2.24.3
+  - @medusajs/icons@2.24.3
+  - @medusajs/ui@4.3.6
+
+## 2.24.2
+
+### Patch Changes
+
+- [#17196](https://github.com/medusajs/medusa/pull/17196) [`4e36253`](https://github.com/medusajs/medusa/commit/4e362538d6c01a905484fe031295bcbac6c682ed) Thanks [@soroush2025](https://github.com/soroush2025)! - chore(dashboard): point the currency generator at src/lib/data/currencies.ts
+
+  `yarn generate:static` wrote to `src/lib/currencies.ts`, a path that no
+  longer exists, so running it produced an orphan file instead of refreshing
+  the generated `src/lib/data/currencies.ts`. The script and the prettier
+  target now use the live path. The script's import also pointed at a removed
+  module (`@medusajs/medusa/dist/utils/currencies.js`) and now reads
+  `defaultCurrencies` from `@medusajs/utils`. Regenerating also picks up the
+  core Turkish Lira native symbol (`TRY` `symbol_native` "TL" -> "₺") that
+  the dashboard copy had missed.
+
+- [#18126](https://github.com/medusajs/medusa/pull/18126) [`573a910`](https://github.com/medusajs/medusa/commit/573a910a43146e0991a9cbbb666cd97c41db3377) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(dashboard): reorder a product's options and the values of its exclusive options when creating a product and when managing its options
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: keep the in-memory and Redis workflow engine modules as the default, and run workflows on the workflows module behind the `workflow_engine_v2` feature flag
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: add a new workflow engine and the Postgres-backed workflows module that runs it, replacing the in-memory and Redis workflow engine modules
+
+  - `@medusajs/workflow-engine`: the runtime, with Postgres and in-memory stores, timers, schedules, crash recovery, an outbox for grouped events, and a Redis notifier. The engine has its own small database pool for checkpoints and heartbeats, and one elected instance runs retention and recovery.
+  - `@medusajs/workflows`: the Workflow Engine Module on that runtime. The dashboard shows executions from the engine's step graph.
+  - `@medusajs/workflows-sdk`: workflows are compiled for the new engine, the module's run method is typed from the workflow, and running workflows directly is deprecated. `MedusaWorkflow` and the `@medusajs/framework/orchestration` entry point are removed.
+  - `@medusajs/utils`, `@medusajs/modules-sdk`: `defineConfig` replaces the in-memory and Redis workflow engine modules with the workflows module, and loading a removed workflow engine module fails.
+  - `@medusajs/test-utils`: module service methods are bound in the module test runner proxy, so services with private class members work in tests.
+  - `@medusajs/eslint-plugin`: `import-from-framework-not-internal` no longer rewrites `@medusajs/orchestration` imports.
+
+- Updated dependencies [[`9b0b933`](https://github.com/medusajs/medusa/commit/9b0b933d7b0d62c7e36da6b2ba32f557549e3db3)]:
+  - @medusajs/ui@4.3.5
+  - @medusajs/js-sdk@2.24.2
+  - @medusajs/admin-shared@2.24.2
+  - @medusajs/icons@2.24.2
+
 ## 2.24.1
 
 ### Patch Changes

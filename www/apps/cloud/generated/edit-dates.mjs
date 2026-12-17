@@ -8,13 +8,13 @@ export const generatedEditDates = {
   "app/database/page.mdx": "2026-12-16T10:39:51.445Z",
   "app/redis/page.mdx": "2026-12-14T09:31:08.798Z",
   "app/s3/page.mdx": "2026-11-24T07:53:15.473Z",
-  "app/logs/page.mdx": "2026-12-16T10:10:59.818Z",
+  "app/logs/page.mdx": "2026-12-16T12:26:28.579Z",
   "app/environments/environment-variables/page.mdx": "2026-12-15T11:21:22.321Z",
   "app/environments/long-lived/page.mdx": "2026-12-16T10:39:42.417Z",
   "app/environments/preview/page.mdx": "2026-11-24T07:54:16.921Z",
   "app/faq/page.mdx": "2026-11-13T12:38:57.879Z",
   "app/billing/page.mdx": "2026-12-08T11:18:21.932Z",
-  "app/usage/page.mdx": "2026-11-27T07:40:23.429Z",
+  "app/usage/page.mdx": "2026-12-17T10:31:01.139Z",
   "app/billing/manage/page.mdx": "2026-11-24T07:54:59.921Z",
   "app/pricing/page.mdx": "2026-09-25T08:17:41.958Z",
   "app/comparison/page.mdx": "2026-08-18T10:36:02.526Z",
@@ -26,7 +26,7 @@ export const generatedEditDates = {
   "app/user/page.mdx": "2026-11-30T14:17:30.006Z",
   "app/deployments/access/page.mdx": "2026-11-24T07:54:16.923Z",
   "app/projects/prerequisites/page.mdx": "2026-12-16T10:39:42.418Z",
-  "app/storefront/page.mdx": "2026-12-14T09:31:08.799Z",
+  "app/storefront/page.mdx": "2026-12-17T10:31:00.975Z",
   "app/projects/rename-repo-branch/page.mdx": "2026-11-24T07:54:16.918Z",
   "app/environments/custom-domains/page.mdx": "2026-12-14T09:31:08.796Z",
   "app/command-palette/page.mdx": "2026-11-24T07:54:59.923Z",
@@ -102,5 +102,6 @@ export const generatedEditDates = {
   "app/storefront/settings/page.mdx": "2026-12-14T09:31:08.799Z",
   "app/monitoring/images/page.mdx": "2026-12-15T11:21:39.086Z",
   "app/features/page.mdx": "2026-12-15T11:21:51.450Z",
-  "app/storefront/image-transformation/page.mdx": "2026-12-14T16:19:25.660Z"
+  "app/storefront/image-transformation/page.mdx": "2026-12-17T10:31:00.947Z",
+  "app/storefront/troubleshooting/page.mdx": "2026-12-16T12:26:21.751Z"
 }

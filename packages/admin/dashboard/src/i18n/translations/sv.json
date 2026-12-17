@@ -932,7 +932,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Produktspecifikt alternativ"
+      "exclusiveOption": "Produktspecifikt alternativ",
+      "globalOption": "Globalt alternativ: dess värden delas med andra produkter, så de skapas och sorteras på alternativets sida"
     },
     "edit": {
       "header": "Redigera Produkt alternativ",

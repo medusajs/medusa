@@ -6,6 +6,8 @@ import { RUNTIME_CALL_ENTRY } from "./call-entry"
 import { RUNTIME_MISSING_MODULE_HINT } from "./missing-module-hint"
 import { RUNTIME_VIRTUAL_FS } from "./virtual-fs"
 
+export type EmbeddedFiles = Record<string, string | { base64: string }>
+
 /**
  * The bundle's entry: resolves the manifest's keys for where the bundle
  * runs, routes requires of bundled files to the bundled modules (files
@@ -34,7 +36,7 @@ export function createEntry({
   migrateFiles: Record<string, string>
   globalSetupFiles: string[]
   directories: Record<string, [string, boolean][]>
-  files: Record<string, string>
+  files: EmbeddedFiles
   resolutions: Record<string, string>
   /** Module entry files left out of the bundle, by key, with their name */
   unbundled: Record<string, string>
@@ -45,7 +47,10 @@ export function createEntry({
   const dotenvFile = createRequire(
     resolveFrom(medusaDist, "@medusajs/framework")
   ).resolve("dotenv")
+  // In key order: the registry fills in the order the collection pass loaded
+  // files, which changes from one build to the next
   const entries = [...registry]
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(
       ([key, file]) =>
         `__r.set(${JSON.stringify(key)}, () => require(${JSON.stringify(

@@ -119,6 +119,7 @@ export const sitemapUrls = [
   "/storefront/image-transformation",
   "/storefront",
   "/storefront/settings",
+  "/storefront/troubleshooting",
   "/usage/compute",
   "/usage",
   "/user",
