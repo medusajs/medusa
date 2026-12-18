@@ -37,7 +37,7 @@ By prefixing `brand` with an asterisk (`*`), you retrieve all the default fields
 
 Some of Medusa's API routes restrict the fields and relations you can retrieve, which means you can't pass your custom linked data models in the `fields` query parameter. Medusa makes this restriction to ensure the API routes are performant and secure.
 
-Every Store API route sets this restriction. A route only accepts a requested field whose full path is in its allowed list, and a relation in that list doesn't grant access to the fields nested under it. Medusa silently strips every other field from the query.
+Every Store API route sets this restriction. A route only accepts a requested field whose full path is in its allowed list, and a relation in that list doesn't grant access to the fields nested under it. Medusa strips every other field from the query without an error, and only logs the removed fields as a `debug` message.
 
 <Note>
 

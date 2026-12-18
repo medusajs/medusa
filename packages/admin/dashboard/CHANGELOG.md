@@ -1,5 +1,17 @@
 # @medusajs/dashboard
 
+## 2.25.0
+
+### Patch Changes
+
+- [#18333](https://github.com/medusajs/medusa/pull/18333) [`3a47f58`](https://github.com/medusajs/medusa/commit/3a47f580703e8d11204325a4c525f9aad8884e92) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(dashboard): show country names in the admin's selected language
+
+- Updated dependencies [[`810fbe7`](https://github.com/medusajs/medusa/commit/810fbe789425bfd2f78d80b7d0f23a890768a79c)]:
+  - @medusajs/js-sdk@2.25.0
+  - @medusajs/admin-shared@2.25.0
+  - @medusajs/icons@2.25.0
+  - @medusajs/ui@4.3.7
+
 ## 2.24.3
 
 ### Patch Changes

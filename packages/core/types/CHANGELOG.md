@@ -1,5 +1,15 @@
 # @medusajs/types
 
+## 2.25.0
+
+### Patch Changes
+
+- [#18323](https://github.com/medusajs/medusa/pull/18323) [`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(bundler,medusa,types): add bundle.external to keep packages out of the bundle
+
+- [#18366](https://github.com/medusajs/medusa/pull/18366) [`381cc11`](https://github.com/medusajs/medusa/commit/381cc11fcfc3801827559bbf257f02761b05b2df) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,types): stop returning an order transfer's acceptance token from admin order change and preview routes
+
+- [#18385](https://github.com/medusajs/medusa/pull/18385) [`31063de`](https://github.com/medusajs/medusa/commit/31063de59613f374becf96b647fda88be625b611) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(promotion): share the max_quantity of an each allocation between line items of the same variant
+
 ## 2.24.3
 
 ## 2.24.2

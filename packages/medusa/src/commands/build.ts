@@ -18,6 +18,7 @@ export default async function build({
   quiet,
   bundle,
   checkBundle: shouldCheckBundle,
+  analyze,
 }: {
   directory: string
   adminOnly: boolean
@@ -26,6 +27,7 @@ export default async function build({
   quiet?: boolean
   bundle?: boolean
   checkBundle?: boolean
+  analyze?: boolean
 }) {
   const container = await initializeContainer(directory, {
     skipDbConnection: true,
@@ -93,6 +95,7 @@ export default async function build({
           // @medusajs/medusa's dist folder
           medusaDist: path.join(__dirname, ".."),
           collect: () => collectBuildManifest(outDir),
+          analyze,
         })
         if (shouldCheckBundle) {
           await checkBundle(outDir, logger)
