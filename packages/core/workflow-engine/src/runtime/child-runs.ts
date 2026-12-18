@@ -9,11 +9,6 @@ export interface ParentStep {
   stepId: string
 }
 
-/**
- * What a step asks for when it starts a child: a step run again starts the
- * same calls, so an earlier attempt's child stands for the call with its
- * transaction id or its input.
- */
 export interface ChildCall {
   transactionId: string
   input: unknown
@@ -31,7 +26,7 @@ export interface ChildRunsDeps {
  * again after an interruption takes over that attempt's child.
  */
 export class ChildRuns {
-  // The earlier children each step attempt running here has taken over.
+  // Children already reused, per step attempt.
   readonly #taken = new WeakMap<RunScope, Set<string>>()
 
   constructor(private readonly deps: ChildRunsDeps) {}
@@ -51,17 +46,11 @@ export class ChildRuns {
   }
 
   /**
-   * The child an interrupted earlier attempt of the step started for this
-   * call: the step run again waits on it, or takes its result, rather than
-   * starting another. Recovery continues that child on its own. One that
-   * still runs is always the interrupted attempt's, since a step that starts
-   * a child waits for it; a succeeded one only counts if the step was
-   * interrupted, as a step that failed after its child succeeded is retried
-   * with a new child.
-   *
-   * A step can start several children of one workflow, so a child only
-   * stands for the call with its transaction id or its input, and each is
-   * taken by one call of the attempt (`scope`, when the step runs here).
+   * Finds the child that an interrupted earlier attempt of the step started
+   * for this call, so the re-run reuses it instead of starting a duplicate.
+   * A call matches a child with the same transaction id or input, and each
+   * child is reused by one call only. A succeeded child is reused only if
+   * the step was interrupted; after a normal failure the retry starts fresh.
    */
   async interruptedAttemptChild(
     workflowId: string,
