@@ -169,7 +169,8 @@ export function createRedisNotifier<
       await options.publisher.publish(eventsChannel, JSON.stringify(message))
     },
     async subscribe(handler, subscribeOptions?: NotifierSubscribeOptions) {
-      const subscribed = [eventsChannel]
+      const subscribed =
+        subscribeOptions?.events === false ? [] : [eventsChannel]
       if (subscribeOptions?.wake !== false) {
         subscribed.push(wakeChannel(subscribeOptions?.target))
       }

@@ -19,6 +19,11 @@ export interface NotifierSubscribeOptions {
    * The target whose wakes are delivered. Without it, the default target's.
    */
   target?: string
+  /**
+   * When false, event messages are not delivered, for a consumer that only
+   * acts on wakes.
+   */
+  events?: boolean
 }
 
 /**

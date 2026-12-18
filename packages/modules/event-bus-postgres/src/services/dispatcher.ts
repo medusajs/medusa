@@ -20,9 +20,12 @@ import {
   PURGE_BATCH_SIZE,
   PURGE_DEAD,
   PURGE_EXPIRED_GROUPS,
+  QUEUE_STATS,
+  QueueStatsRow,
   RECORD_FAILURE,
   RELEASE_HELD,
 } from "./sql"
+import { EventBusMetrics } from "./metrics"
 
 /**
  * Deliveries whose lease may expire before a row is dead: a message that
@@ -36,6 +39,10 @@ export const MAX_CRASH_REDELIVERIES = 3
  */
 export const LEASE_MARGIN_MS = 10_000
 const PURGE_EVERY_MS = 60 * 60 * 1000
+// In idle mode, how long maintenance may wait for the database to be in use.
+const IDLE_MAINTENANCE_MS = 12 * 60 * 60 * 1000
+// How often a pass also samples the queue for the depth and lag metrics.
+const SAMPLE_EVERY_MS = 15_000
 const MAX_ERROR_LENGTH = 4000
 
 export type DispatcherOptions = {
@@ -48,6 +55,11 @@ export type DispatcherOptions = {
   logger: Logger
   concurrency: number
   pollIntervalMs: number
+  /**
+   * Idle mode: the poll interval in place of `pollIntervalMs`, and
+   * maintenance runs only while the database is in use.
+   */
+  idlePollIntervalMs?: number
   subscriberTimeoutMs: number
   /**
    * The longest a statement waits for a connection, so the final write of a
@@ -69,6 +81,10 @@ export class Dispatcher {
   readonly #periodic: PeriodicTasks
   readonly #leaseMs: number
   readonly #clock: Clock
+  readonly #client: SqlClient
+  readonly #idle: boolean
+  readonly metrics = new EventBusMetrics()
+  #sampledAt: number | undefined
   // Events with a timed-out subscriber still running. Each takes a slot, so
   // an event whose subscribers always hang can't pile up past `concurrency`.
   #timedOut = 0
@@ -82,18 +98,47 @@ export class Dispatcher {
       LEASE_MARGIN_MS +
       (options.acquireTimeoutMs ?? 0)
     this.#clock = options.clock ?? systemClock
+    this.#idle = options.idlePollIntervalMs !== undefined
     const onError = (message: string, error: unknown) =>
       options.logger.error(`Event bus: ${message}: ${errorMessage(error)}`)
 
+    // Every statement marks the database as in use, so idle-mode maintenance
+    // runs while it is awake anyway.
+    this.#client = this.tracked(options.client)
+
     this.#loop = new PollingLoop({
       clock: this.#clock,
-      pollIntervalMs: () => options.pollIntervalMs,
+      pollIntervalMs: () =>
+        options.idlePollIntervalMs ?? options.pollIntervalMs,
       capacity: () => this.#capacity(),
       claim: (limit, track) => this.#claim(limit, track),
       nextDueAt: () => this.#nextDueAt(),
       onError,
     })
-    this.#periodic = new PeriodicTasks(this.#clock, onError)
+    this.#periodic = new PeriodicTasks(
+      this.#clock,
+      onError,
+      this.#idle ? { quiet: { maxIdleMs: IDLE_MAINTENANCE_MS } } : {}
+    )
+  }
+
+  /**
+   * Reports the statements `client` sends as database activity.
+   */
+  tracked(client: SqlClient): SqlClient {
+    return {
+      query: (sql, params) => {
+        this.activity()
+        return client.query(sql, params)
+      },
+    }
+  }
+
+  /**
+   * Records that the database is in use, such as by an emit.
+   */
+  activity() {
+    this.#periodic.activity()
   }
 
   #capacity() {
@@ -117,11 +162,13 @@ export class Dispatcher {
       {
         name: "purge-dead-letters",
         everyMs: PURGE_EVERY_MS,
+        whenActive: true,
         run: () => this.purgeDeadLetters(),
       },
       {
         name: "purge-expired-groups",
         everyMs: PURGE_EVERY_MS,
+        whenActive: true,
         run: () => this.purgeExpiredGroups(),
       },
     ])
@@ -136,6 +183,7 @@ export class Dispatcher {
   async stop(graceMs: number) {
     this.#stopping = true
     await Promise.all([this.#loop.stop(graceMs), this.#periodic.stop()])
+    this.metrics.close()
     if (!this.#loop.inflight) {
       return
     }
@@ -143,7 +191,7 @@ export class Dispatcher {
     // write. Their rows are handed back here instead.
     this.#handedBack = true
     try {
-      const { rowCount } = await this.options.client.query(RELEASE_HELD, [
+      const { rowCount } = await this.#client.query(RELEASE_HELD, [
         this.options.owner,
       ])
       if (rowCount) {
@@ -180,7 +228,7 @@ export class Dispatcher {
   async #purge(statement: string, params: unknown[] = []) {
     let deleted = PURGE_BATCH_SIZE
     while (deleted === PURGE_BATCH_SIZE) {
-      deleted = (await this.options.client.query(statement, params)).rowCount
+      deleted = (await this.#client.query(statement, params)).rowCount
     }
   }
 
@@ -188,21 +236,57 @@ export class Dispatcher {
     limit: number,
     track: (task: Promise<void>, description: string) => void
   ): Promise<number> {
-    const { rows } = await this.options.client.query<MessageRow>(
-      CLAIM_MESSAGES,
-      [this.options.owner, this.#leaseMs, limit]
-    )
+    const { rows } = await this.#client.query<MessageRow>(CLAIM_MESSAGES, [
+      this.options.owner,
+      this.#leaseMs,
+      limit,
+    ])
     for (const row of rows) {
       track(this.#handle(row), `event ${row.event_name} (${row.id})`)
     }
+    await this.#sample()
     return rows.length
   }
 
+  /**
+   * Samples the queue for the depth and lag metrics, at most every
+   * `SAMPLE_EVERY_MS`. Only a claim samples, a pass's or a delivery's, and it
+   * has just queried the database, so an idle database is never woken for it.
+   */
+  async #sample() {
+    const now = this.#clock.now()
+    if (
+      this.#sampledAt !== undefined &&
+      now - this.#sampledAt < SAMPLE_EVERY_MS
+    ) {
+      return
+    }
+    this.#sampledAt = now
+    try {
+      const { rows } = await this.#client.query<QueueStatsRow>(QUEUE_STATS)
+      this.metrics.sampled(
+        rows.map((row) => ({
+          eventName: row.event_name,
+          status: row.status,
+          count: Number(row.count),
+          lagMs: row.lag_ms === null ? null : Math.max(0, Number(row.lag_ms)),
+        }))
+      )
+    } catch (error) {
+      this.options.logger.warn(
+        `Event bus: failed to sample the queue: ${errorMessage(error)}`
+      )
+    }
+  }
+
   async #nextDueAt(): Promise<Date | null> {
-    const { rows } = await this.options.client.query<{ at: Date | null }>(
-      NEXT_DUE_AT
-    )
-    return rows[0]?.at ? new Date(rows[0].at) : null
+    const { rows } = await this.#client.query<{ at: Date | null }>(NEXT_DUE_AT)
+    if (!rows[0]?.at) {
+      // Nothing pending: the queue's depth is known without sampling.
+      this.metrics.drained()
+      return null
+    }
+    return new Date(rows[0].at)
   }
 
   /**
@@ -229,6 +313,7 @@ export class Dispatcher {
       logger.error(
         `Event bus: ${row.event_name} (${row.id}) is dead: its lease expired ${expiredLeases} times without its delivery finishing`
       )
+      this.metrics.dead(row.event_name)
       await this.#write(row, MARK_DEAD, [
         row.id,
         owner,
@@ -247,10 +332,20 @@ export class Dispatcher {
 
     await Promise.all(
       subscribers.map(async ({ id, subscriber }) => {
+        const startedAt = this.#clock.now()
+        const ran = (outcome: "success" | "failure") =>
+          this.metrics.delivered(
+            row.event_name,
+            id,
+            outcome,
+            this.#clock.now() - startedAt
+          )
         try {
           await this.#runWithTimeout(() => subscriber(event), stillRunning)
           completed.add(id)
+          ran("success")
         } catch (error) {
+          ran("failure")
           logger.warn(
             `An error occurred while processing ${row.event_name} in subscriber ${id}: ${errorMessage(error)}`
           )
@@ -274,6 +369,7 @@ export class Dispatcher {
       ? 0
       : backoffDelayMs(row.backoff as EventBusBackoff | null, row.attempts)
     if (dead) {
+      this.metrics.dead(row.event_name)
       logger.error(
         `Event bus: ${row.event_name} (${row.id}) failed ${attempts} of ${row.max_attempts} attempts and is kept as a dead letter`
       )
@@ -302,14 +398,18 @@ export class Dispatcher {
   }
 
   async #deleteAndClaimNext(row: MessageRow) {
-    const { rows } = await this.options.client.query<{
+    const { rows } = await this.#client.query<{
       deleted: number
       next: MessageRow | null
     }>(DELETE_AND_CLAIM_NEXT, [row.id, this.options.owner, this.#leaseMs])
     if (!rows[0]?.deleted) {
       this.#leaseLost(row)
     }
-    return rows[0]?.next ?? undefined
+    const next = rows[0]?.next ?? undefined
+    if (next) {
+      void this.#sample()
+    }
+    return next
   }
 
   #leaseLost(row: MessageRow) {
@@ -330,7 +430,7 @@ export class Dispatcher {
       )
       return
     }
-    const { rowCount } = await this.options.client.query(sql, params)
+    const { rowCount } = await this.#client.query(sql, params)
     if (!rowCount) {
       this.#leaseLost(row)
     }
