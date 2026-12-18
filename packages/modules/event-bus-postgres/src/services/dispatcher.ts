@@ -19,7 +19,9 @@ import {
   QUEUE_STATS,
   QueueStatsRow,
   RECORD_FAILURE,
+  STRANDED_KEYS,
 } from "./sql"
+import { Transaction, withOrderingKeys } from "./ordering"
 import { EventBusMetrics } from "./metrics"
 
 /**
@@ -42,6 +44,10 @@ const MAX_ERROR_LENGTH = 4000
 
 export type DispatcherOptions = {
   client: SqlClient
+  /**
+   * Runs `run` in a transaction on the same database as `client`.
+   */
+  transaction: Transaction
   owner: string
   logger: Logger
   concurrency: number
@@ -66,6 +72,7 @@ export class Dispatcher {
   readonly #periodic: PeriodicTasks
   readonly #leaseMs: number
   readonly #client: SqlClient
+  readonly #transaction: Transaction
   readonly #idle: boolean
   readonly metrics = new EventBusMetrics()
   #sampledAt: number | undefined
@@ -79,6 +86,8 @@ export class Dispatcher {
     // Every statement marks the database as in use, so idle-mode maintenance
     // runs while it is awake anyway.
     this.#client = this.tracked(options.client)
+    this.#transaction = (run) =>
+      options.transaction((client) => run(this.tracked(client)))
 
     this.#loop = new PollingLoop({
       clock: systemClock,
@@ -130,6 +139,12 @@ export class Dispatcher {
         whenActive: true,
         run: () => this.purgeExpiredGroups(),
       },
+      {
+        name: "promote-stranded-keys",
+        everyMs: PURGE_EVERY_MS,
+        whenActive: true,
+        run: () => this.promoteStrandedKeys(),
+      },
     ])
   }
 
@@ -155,6 +170,26 @@ export class Dispatcher {
    */
   async purgeExpiredGroups() {
     await this.#purge(PURGE_EXPIRED_GROUPS)
+  }
+
+  /**
+   * Gives a head to every ordering key that has waiting rows but none
+   * pending. Nothing this provider does leaves such a key, so this only
+   * repairs one left by hand.
+   */
+  async promoteStrandedKeys() {
+    const { rows } = await this.#client.query<{ key: string }>(STRANDED_KEYS)
+    if (!rows.length) {
+      return
+    }
+    const { promoted } = await withOrderingKeys(
+      this.#transaction,
+      rows.map(({ key }) => key),
+      async () => {}
+    )
+    if (promoted) {
+      this.wake()
+    }
   }
 
   async #purge(statement: string) {
@@ -232,7 +267,7 @@ export class Dispatcher {
         `Event bus: ${row.event_name} (${row.id}) is dead: its lease expired ${expiredLeases} times without its delivery finishing`
       )
       this.metrics.dead(row.event_name)
-      await this.#client.query(MARK_DEAD, [
+      await this.#endHead(row, MARK_DEAD, [
         row.id,
         owner,
         `The lease expired ${expiredLeases} times without the delivery finishing`,
@@ -272,7 +307,7 @@ export class Dispatcher {
     )
 
     if (!errors.length) {
-      await this.#client.query(DELETE_DELIVERED, [row.id, owner])
+      await this.#endHead(row, DELETE_DELIVERED, [row.id, owner])
       return
     }
 
@@ -291,14 +326,41 @@ export class Dispatcher {
         `One or more subscribers of ${row.event_name} failed. Retrying in ${delayMs}ms (attempt ${attempts} of ${row.max_attempts})`
       )
     }
-    await this.#client.query(RECORD_FAILURE, [
+    const params = [
       row.id,
       owner,
       JSON.stringify([...completed]),
       dead,
       Math.round(delayMs),
       errors.join("\n").slice(0, MAX_ERROR_LENGTH),
-    ])
+    ]
+    if (dead) {
+      await this.#endHead(row, RECORD_FAILURE, params)
+    } else {
+      // A retry stays its key's head, so the key waits for it.
+      await this.#client.query(RECORD_FAILURE, params)
+    }
+  }
+
+  /**
+   * Runs a statement that deletes the row or makes it dead. A row with an
+   * ordering key is its key's head, so the next row of the key is promoted
+   * with it, in one transaction.
+   */
+  async #endHead(row: MessageRow, statement: string, params: unknown[]) {
+    const key = row.ordering_key
+    if (!key) {
+      await this.#client.query(statement, params)
+      return
+    }
+    const { promoted } = await withOrderingKeys(
+      this.#transaction,
+      [key],
+      (client) => client.query(statement, params)
+    )
+    if (promoted) {
+      this.wake()
+    }
   }
 
   /**

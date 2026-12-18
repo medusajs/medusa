@@ -89,10 +89,35 @@ export type Event<TData = unknown> = {
 }
 
 /**
+ * Options for emitted events. Providers read the options they support and
+ * ignore the rest, so an option of one provider can be passed to any.
+ */
+export type EventBusEmitOptions = {
+  /**
+   * Delivers the events that share this key one at a time, in the order the
+   * event bus received them, such as a product's ID to deliver its events in
+   * order. Events without a key are delivered in parallel, in no set order.
+   *
+   * A retrying or delayed event holds back the later events of its key, and
+   * an event whose delivery fails for good lets them continue. Events emitted
+   * concurrently with the same key can be received in either order.
+   *
+   * Only the Postgres event bus supports it. The local and Redis event buses
+   * ignore it.
+   */
+  orderingKey?: string
+  [key: string]: unknown
+}
+
+/**
  * The details of an event to emit.
  */
 export type Message<TData = unknown> = Event<TData> & {
-  options?: Record<string, unknown>
+  /**
+   * Options for this event, which take precedence over the options passed to
+   * `emit`.
+   */
+  options?: EventBusEmitOptions
 }
 
 export type RawMessageFormat<TData = any> = {

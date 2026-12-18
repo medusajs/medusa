@@ -51,6 +51,11 @@ export type EventBusContractBehaviour = {
    */
   dedup: "none" | "while-pending" | "ttl"
   /**
+   * Whether events of one `orderingKey` are delivered one at a time, in emit
+   * order.
+   */
+  ordering: "per-key" | "ignored"
+  /**
    * `kept`: a delivery that exhausts its attempts is listed by
    * `listDeadLetters` and can be retried. `dropped`: it is logged only.
    */

@@ -16,6 +16,7 @@ const KNOWN_OPTIONS = new Set([
   "jobId",
   "deduplication",
   "debounce",
+  "orderingKey",
 ])
 
 /**
@@ -36,6 +37,7 @@ export type DeliveryOptions = {
    * `job:<jobId>` or `dedup:<deduplication id>`, kept apart as in BullMQ.
    */
   dedupId: string | null
+  orderingKey: string | null
   /**
    * Options whose value was invalid and was replaced by the default.
    */
@@ -79,12 +81,22 @@ export function resolveDeliveryOptions(
     }
   }
 
+  let orderingKey: string | null = null
+  if (merged.orderingKey !== undefined) {
+    if (typeof merged.orderingKey === "string" && merged.orderingKey !== "") {
+      orderingKey = merged.orderingKey
+    } else {
+      invalid.push("orderingKey")
+    }
+  }
+
   return {
     maxAttempts: Number.isInteger(attempts) && attempts >= 1 ? attempts : 1,
     backoff: isBackoff(merged.backoff) ? merged.backoff : null,
     priority,
     delayMs,
     dedupId: dedupIdOf(merged),
+    orderingKey,
     invalid,
   }
 }
