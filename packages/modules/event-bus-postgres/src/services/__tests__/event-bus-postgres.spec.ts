@@ -92,7 +92,7 @@ describe("PostgresEventBusService", () => {
     ])
   })
 
-  it("stores grouped events without running interceptors or in-process subscribers, and keeps them at least a day", async () => {
+  it("stores grouped events without running interceptors or in-process subscribers, keeps them at least a day, and keeps their delay for the release", async () => {
     const { bus, knex, logger } = createBus()
     const interceptor = jest.fn()
     const inProcess = jest.fn()
@@ -116,14 +116,16 @@ describe("PostgresEventBusService", () => {
         status: "grouped",
         event_group_id: "group",
         wait_ms: 24 * 60 * 60 * 1000,
+        delay_ms: 100,
       }),
     ])
     expect(JSON.parse(knex.raw.mock.calls[1][1][0])).toEqual([
-      expect.objectContaining({ wait_ms: 2 * 24 * 60 * 60 * 1000 }),
+      expect.objectContaining({
+        wait_ms: 2 * 24 * 60 * 60 * 1000,
+        delay_ms: null,
+      }),
     ])
-    expect(logger.warn).toHaveBeenCalledWith(
-      'The Postgres event bus ignores "delay" for grouped events.'
-    )
+    expect(logger.warn).not.toHaveBeenCalled()
   })
 
   it("runs interceptors and in-process subscribers when a group is released, and releases only events with a queued subscriber", async () => {
