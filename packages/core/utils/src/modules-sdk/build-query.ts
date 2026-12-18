@@ -50,7 +50,10 @@ export function buildQuery<const T = any>(
   }
 
   if (config.options) {
-    Object.assign(findOptions, config.options)
+    // Only the top-level config.__internal (set by Query) may drive cross-module
+    // join SQL; strip any copy smuggled in through caller-supplied options.
+    const { __internal, ...ormOptions } = config.options
+    Object.assign(findOptions, ormOptions)
   }
 
   return { where, options: findOptions } as Required<DAL.FindOptions<T>>

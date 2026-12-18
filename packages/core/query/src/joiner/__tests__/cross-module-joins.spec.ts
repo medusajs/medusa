@@ -133,10 +133,8 @@ describe("cross-module joins (stage 1 pushdown)", () => {
     ])
     expect(plan.residualCrossModuleFilters).toEqual([])
 
-    // Attached to the root fetch args so the module DAL receives it.
-    expect(getArg(plan, "__internal")?.value).toEqual({
-      crossModuleJoins: plan.crossModuleJoins,
-    })
+    expect(plan.root.crossModuleJoins).toEqual(plan.crossModuleJoins)
+    expect(getArg(plan, "__internal")).toBeUndefined()
 
     // The pushed filter is pruned from the root filters.
     expect(getArg(plan, "filters")?.value ?? {}).toEqual({})
@@ -1360,6 +1358,7 @@ describe("cross-module filtering (stage 2 in-memory residuals)", () => {
     keyField: string
     ids?: unknown[]
     args: Record<string, unknown>
+    crossModuleJoins?: CrossModuleJoinSpec[]
   }
 
   const variants = [
@@ -1433,7 +1432,13 @@ describe("cross-module filtering (stage 2 in-memory residuals)", () => {
         const args = Object.fromEntries(
           (expand.args ?? []).map((arg) => [arg.name, arg.value])
         )
-        calls.push({ service, keyField, ids: ids as unknown[], args })
+        calls.push({
+          service,
+          keyField,
+          ids: ids as unknown[],
+          args,
+          crossModuleJoins: expand.crossModuleJoins,
+        })
 
         let rows = (serviceData[service] ?? []).map((row) => ({ ...row }))
         if (ids) {
@@ -1521,22 +1526,20 @@ describe("cross-module filtering (stage 2 in-memory residuals)", () => {
     })
 
     const rootCall = calls.find((call) => call.service === "product")!
-    expect(rootCall.args.__internal).toEqual({
-      crossModuleJoins: [
-        {
-          link: {
-            table: "product_variant_price_set",
-            sourceKey: "variant_id",
-            targetKey: "price_set_id",
-          },
-          target: {
-            table: "price_set",
-            primaryKey: "id",
-            filters: { currency_code: "usd" },
-          },
+    expect(rootCall.crossModuleJoins).toEqual([
+      {
+        link: {
+          table: "product_variant_price_set",
+          sourceKey: "variant_id",
+          targetKey: "price_set_id",
         },
-      ],
-    })
+        target: {
+          table: "price_set",
+          primaryKey: "id",
+          filters: { currency_code: "usd" },
+        },
+      },
+    ])
     // The residual filter never reaches a module fetch.
     expect(rootCall.args.filters ?? {}).toEqual({})
 
@@ -1613,7 +1616,7 @@ describe("cross-module filtering (stage 2 in-memory residuals)", () => {
 
     // No order-only join spec is pushed down.
     const rootCall = calls.find((call) => call.service === "product")!
-    expect(rootCall.args.__internal).toBeUndefined()
+    expect(rootCall.crossModuleJoins).toBeUndefined()
     expect(rootCall.args.order).toBeUndefined()
 
     expect(result.map((row) => row.id)).toEqual(["v3", "v2", "v1"])
