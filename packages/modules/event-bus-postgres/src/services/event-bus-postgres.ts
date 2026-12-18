@@ -7,12 +7,18 @@ import type {
 import {
   AbstractEventBusModuleService,
   isPresent,
+  MedusaError,
   ModulesSdkUtils,
 } from "@medusajs/framework/utils"
-import { acquireShared, SharedHandle } from "@medusajs/queue-core"
 import {
+  acquireRedisNotifier,
+  Notifier,
+  SharedHandle,
+  WakeMessage,
+} from "@medusajs/queue-core"
+import {
+  acquireQueuePool,
   ApplicationKnex,
-  createQueuePool,
   fromKnex,
   queueChannel,
   SqlClient,
@@ -45,12 +51,37 @@ import {
 
 type InjectedDependencies = {
   logger: Logger
+  /**
+   * The connection events are stored with: the application's, or the
+   * module's own in separate-database mode.
+   */
   eventBusPostgresConnection: ApplicationKnex
+  /**
+   * The database the dispatcher pool is opened on, as a project config.
+   */
   eventBusPostgresConfig?: ConfigModule
+  /**
+   * The application's config, which names the notifier channel. Defaults to
+   * `eventBusPostgresConfig`.
+   */
+  eventBusPostgresAppConfig?: ConfigModule
+  /**
+   * Whether `eventBusPostgresConnection` was opened for this module, and so
+   * is closed with it.
+   */
+  eventBusPostgresOwnsConnection?: boolean
 }
 
 const DEFAULT_CONCURRENCY = 10
 const DEFAULT_POLL_INTERVAL_MS = 1000
+// Below this, polls keep a database that suspends when unused (Neon) awake.
+const MIN_IDLE_POLL_INTERVAL_MS = 5 * 60 * 1000
+// The workflow engine's channel prefix: the event bus wakes a queue of its
+// own on the engine's channel, so the two share one Redis notifier.
+const NOTIFIER_CHANNEL_PREFIX = "workflow_engine"
+const WAKE_QUEUE = "event_bus"
+// How long a won wake keeps other workers from acting on the same wake.
+const WAKE_LOCK_MS = 100
 const DEFAULT_SUBSCRIBER_TIMEOUT_MS = 60_000
 // How long shutdown waits for deliveries in progress. Rows it leaves are
 // delivered again once their lease expires.
@@ -82,16 +113,23 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
   readonly #client: SqlClient
   readonly #knex: ApplicationKnex
   readonly #config: ConfigModule | undefined
+  readonly #appConfig: ConfigModule | undefined
+  readonly #ownsConnection: boolean
   readonly #options: EventBusPostgresModuleOptions
   readonly #warnedOptions = new Set<string>()
+  readonly #owner = `evbus_${randomUUID()}`
   #dispatcher: Dispatcher | undefined
   #pool: SharedHandle<ApplicationKnex | undefined> | undefined
+  #notifier: SharedHandle<Notifier> | undefined
+  #unsubscribe: Promise<(() => Promise<void> | void) | undefined> | undefined
 
   constructor(
     {
       logger,
       eventBusPostgresConnection,
       eventBusPostgresConfig,
+      eventBusPostgresAppConfig,
+      eventBusPostgresOwnsConnection,
     }: InjectedDependencies,
     moduleOptions: EventBusPostgresModuleOptions = {},
     moduleDeclaration: InternalModuleDeclaration
@@ -101,9 +139,36 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
 
     this.logger_ = logger
     this.#knex = eventBusPostgresConnection
-    this.#client = fromKnex(eventBusPostgresConnection)
-    this.#config = eventBusPostgresConfig
     this.#options = moduleOptions ?? {}
+    this.#config = eventBusPostgresConfig
+    this.#appConfig = eventBusPostgresAppConfig ?? eventBusPostgresConfig
+    this.#ownsConnection = !!eventBusPostgresOwnsConnection
+
+    // An emit uses the database, so idle-mode maintenance can run with it.
+    const client = fromKnex(eventBusPostgresConnection)
+    this.#client = {
+      query: (sql, params) => {
+        this.#dispatcher?.activity()
+        return client.query(sql, params)
+      },
+    }
+
+    const notifier = this.#options.notifier
+    if (notifier && (notifier.type !== "redis" || !notifier.url)) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        'The notifier of the Postgres event bus must be { type: "redis", url: "..." }.'
+      )
+    }
+    const idlePollIntervalMs = this.#options.idlePollIntervalMs
+    if (
+      idlePollIntervalMs !== undefined &&
+      idlePollIntervalMs < MIN_IDLE_POLL_INTERVAL_MS
+    ) {
+      this.logger_.warn(
+        `The Postgres event bus polls every ${idlePollIntervalMs}ms while idle (idlePollIntervalMs), which keeps a database that suspends after 5 minutes unused awake.`
+      )
+    }
   }
 
   __hooks = {
@@ -115,6 +180,9 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
     },
     onApplicationShutdown: async () => {
       await this.stopDispatcher()
+      if (this.#ownsConnection) {
+        await this.#knex.destroy?.()
+      }
     },
   }
 
@@ -123,28 +191,25 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
    * mode or already delivers.
    */
   protected startDispatcher() {
+    this.#startNotifier()
     if (!this.isWorkerMode || this.#dispatcher) {
       return
     }
 
-    const channel = queueChannel(
+    // Shared with the workflow engine's dispatchers on the same database.
+    this.#pool = acquireQueuePool(
       poolDriver,
-      "event_bus",
       this.#config,
       this.#knex
-    )
-    this.#pool = acquireShared(
-      `queue-pool:${channel ?? randomUUID()}`,
-      () => createQueuePool(poolDriver, this.#config, this.#knex),
-      (pool) => pool?.destroy?.()
     )
 
     this.#dispatcher = new Dispatcher({
       client: fromKnex(this.#pool.value ?? this.#knex),
-      owner: `evbus_${randomUUID()}`,
+      owner: this.#owner,
       logger: this.logger_,
       concurrency: this.#options.concurrency ?? DEFAULT_CONCURRENCY,
       pollIntervalMs: this.#options.pollIntervalMs ?? DEFAULT_POLL_INTERVAL_MS,
+      idlePollIntervalMs: this.#options.idlePollIntervalMs,
       subscriberTimeoutMs:
         this.#options.subscriberTimeoutMs ?? DEFAULT_SUBSCRIBER_TIMEOUT_MS,
       subscribersOf: (eventName) => [
@@ -158,15 +223,113 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
       }),
     })
     this.#dispatcher.start()
+    this.#subscribeToWakes()
   }
 
   protected async stopDispatcher() {
     const dispatcher = this.#dispatcher
     const pool = this.#pool
+    const notifier = this.#notifier
+    const unsubscribe = this.#unsubscribe
     this.#dispatcher = undefined
     this.#pool = undefined
+    this.#notifier = undefined
+    this.#unsubscribe = undefined
     await dispatcher?.stop(SHUTDOWN_GRACE_MS)
     await pool?.release()
+    await (
+      await unsubscribe
+    )?.()
+    await notifier?.release()
+  }
+
+  /**
+   * Opens the Redis notifier, shared with the workflow engine's when both use
+   * the same URL, on every instance: servers only publish wakes.
+   */
+  #startNotifier() {
+    const url = this.#options.notifier?.url
+    if (!url || this.#notifier) {
+      return
+    }
+    const channel = queueChannel(
+      poolDriver,
+      NOTIFIER_CHANNEL_PREFIX,
+      this.#appConfig,
+      this.#appConfig === this.#config ? this.#knex : undefined
+    )
+    this.#notifier = acquireRedisNotifier({
+      url,
+      channel,
+      // Loaded only when a notifier is configured.
+      connect: (redisUrl) => {
+        const Redis = require("ioredis")
+        return new Redis(redisUrl, { lazyConnect: true })
+      },
+      onConnectionLost: (error) =>
+        this.logger_.warn(
+          `Event bus notifier lost Redis, polling until it is back: ${error.message}`
+        ),
+    })
+  }
+
+  /**
+   * Subscribes in the background, so an unreachable Redis holds up neither
+   * boot nor shutdown. One worker wins each wake.
+   */
+  #subscribeToWakes() {
+    const notifier = this.#notifier?.value
+    if (!notifier || this.#unsubscribe) {
+      return
+    }
+    this.#unsubscribe = notifier
+      .subscribe(
+        (message) => {
+          if (message.type !== "wake") {
+            return
+          }
+          if ((message as WakeMessage).origin === this.#owner) {
+            return
+          }
+          void notifier
+            .claimWake(this.#owner, WAKE_LOCK_MS, WAKE_QUEUE)
+            .then((won) => {
+              if (won) {
+                this.#dispatcher?.wake()
+              }
+            })
+            .catch((error) =>
+              this.logger_.warn(
+                `Event bus: failed to claim a wake-up: ${(error as Error)?.message ?? error}`
+              )
+            )
+        },
+        { queue: WAKE_QUEUE, events: false }
+      )
+      .catch((error) => {
+        this.logger_.warn(
+          `Event bus: failed to subscribe to wake-ups, polling instead: ${(error as Error)?.message ?? error}`
+        )
+        return undefined
+      })
+  }
+
+  /**
+   * Asks a dispatcher to look for due events: this instance's, or another's
+   * through the notifier when this one delivers none.
+   */
+  #wake() {
+    if (this.#dispatcher) {
+      this.#dispatcher.wake()
+      return
+    }
+    this.#notifier?.value
+      .publish({ type: "wake", origin: this.#owner, queue: WAKE_QUEUE })
+      .catch((error) =>
+        this.logger_.warn(
+          `Event bus: failed to publish a wake-up: ${(error as Error)?.message ?? error}`
+        )
+      )
   }
 
   async emit<T = unknown>(
@@ -242,7 +405,7 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
 
     await this.#client.query(INSERT_MESSAGES, [JSON.stringify(rows)])
     if (published.length) {
-      this.#dispatcher?.wake()
+      this.#wake()
     }
   }
 
@@ -318,7 +481,7 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
       released = await this.#releaseGroup(params)
     }
     if (released) {
-      this.#dispatcher?.wake()
+      this.#wake()
     }
   }
 
@@ -374,7 +537,7 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
     }
     const { rows } = await this.#client.query<{ id: string }>(RETRY_DEAD, [ids])
     if (rows.length) {
-      this.#dispatcher?.wake()
+      this.#wake()
     }
     return rows.map((row) => row.id)
   }

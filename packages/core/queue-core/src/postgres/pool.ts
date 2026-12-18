@@ -1,4 +1,5 @@
 import { createHash } from "crypto"
+import { acquireShared, SharedHandle } from "../shared"
 
 /**
  * The parts of a Medusa project config a queue pool is opened from.
@@ -94,6 +95,42 @@ export function createQueuePool<Knex>(
       ...pool,
     },
   })
+}
+
+/**
+ * The dispatcher pool of a database, shared by every consumer in this process
+ * that runs on it, such as the workflow engine and the event bus: they are
+ * keyed by the database, whatever their channel. The first caller's `pool`
+ * settings apply to everyone. The value is undefined when there is no
+ * database configuration to copy, and the caller keeps using the shared
+ * connection.
+ */
+export function acquireQueuePool<Knex extends { destroy?: () => unknown }>(
+  driver: QueuePoolDriver<Knex>,
+  config: QueueDatabaseConfig | undefined,
+  shared: ApplicationKnex | undefined,
+  pool: { max?: number } = {}
+): SharedHandle<Knex | undefined> {
+  const database = queueChannel(driver, "queue-pool", config, shared)
+  const create = () => createQueuePool(driver, config, shared, pool)
+  const close = async (knex: Knex | undefined) => {
+    await knex?.destroy?.()
+  }
+  if (!database) {
+    // Nothing names the database, so the pool is not shared.
+    const knex = create()
+    let released = false
+    return {
+      value: knex,
+      async release() {
+        if (!released) {
+          released = true
+          await close(knex)
+        }
+      },
+    }
+  }
+  return acquireShared(database, create, close)
 }
 
 /**

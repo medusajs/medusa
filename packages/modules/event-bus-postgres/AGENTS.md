@@ -1,6 +1,6 @@
 # @medusajs/event-bus-postgres
 
-Postgres Event Bus Module (`Modules.EVENT_BUS`, container key `"event_bus"`). An `IEventBusModuleService` that stores emitted events in the application's database, one row per event in `event_bus_message`, and delivers them at least once from worker and shared instances. It replaces `@medusajs/event-bus-redis` by config only, without Redis.
+Postgres Event Bus Module (`Modules.EVENT_BUS`, container key `"event_bus"`). An `IEventBusModuleService` that stores emitted events in the application's database (or one of its own), one row per event in `event_bus_message`, and delivers them at least once from worker and shared instances. It replaces `@medusajs/event-bus-redis` by config only, without Redis.
 
 ## Using this package
 
@@ -10,7 +10,10 @@ module.exports = defineConfig({
     {
       resolve: "@medusajs/medusa/event-bus-postgres",
       options: {
-        jobOptions: { attempts: 3, backoff: { type: "exponential", delay: 1000 } },
+        jobOptions: {
+          attempts: 3,
+          backoff: { type: "exponential", delay: 1000 },
+        },
       },
     },
   ],
@@ -19,7 +22,8 @@ module.exports = defineConfig({
 
 Then run `npx medusa db:migrate` to create the `event_bus_message` table.
 
-- Options (`EventBusPostgresModuleOptions`, `src/types/index.ts`): `concurrency` (events an instance delivers at once, default 10), `pollIntervalMs` (default 1000), `subscriberTimeoutMs` (default 60000), `jobOptions` (`{ attempts?, backoff?, delay?, priority? }` defaults for every emit).
+- Options (`EventBusPostgresModuleOptions`, `src/types/index.ts`): `concurrency` (events an instance delivers at once, default 10), `pollIntervalMs` (default 1000), `subscriberTimeoutMs` (default 60000), `jobOptions` (`{ attempts?, backoff?, delay?, priority? }` defaults for every emit), `idlePollIntervalMs` (turns on idle mode and replaces `pollIntervalMs`), `notifier` (`{ type: "redis", url }`, required explicitly; any other value throws), `database` (the modules SDK's per-module database option).
+- Metrics (OpenTelemetry, meter `@medusajs/event-bus-postgres`, `src/services/metrics.ts`): `event_bus.deliveries` (counter: `event_name`, `subscriber_id`, `outcome`), `event_bus.delivery.duration` (histogram, ms), `event_bus.dead_letters` (counter: `event_name`), `event_bus.queue.depth` (gauge: `event_name`, `status`) and `event_bus.queue.lag` (gauge, ms: age of the oldest due pending row per event). No-ops unless the app registers a meter provider (`registerOtel({ metricReaders })`).
 - Emit options (`EventBusPostgresEmitOptions`), with the Redis provider's precedence: message options, then emit options, then `jobOptions`.
   - `attempts` (default 1) and `backoff` (a number of ms, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`).
   - `delay` (ms): sets `available_at`. Ignored, with a warning, for grouped events.
@@ -32,12 +36,15 @@ Then run `npx medusa db:migrate` to create the `event_bus_message` table.
 
 ## Architecture
 
-- `src/loaders/index.ts`: registers the application's knex (`PG_CONNECTION`) as `eventBusPostgresConnection` and the config module as `eventBusPostgresConfig`. Throws without a database connection.
+- `src/loaders/index.ts`: registers the knex events are stored with as `eventBusPostgresConnection`, the database the dispatcher pool opens on (as a project config) as `eventBusPostgresConfig`, and the app's config as `eventBusPostgresAppConfig`. By default that is the application's knex (`PG_CONNECTION`); throws without one. With `database` set by the user (the modules SDK leaves `isSharedConnectionSymbol` off then), it is the knex of the module's own MikroORM connection (`manager`, opened by the SDK's connection loader for a module with models), and `loadDatabaseConfig("event_bus", options)` names the database. `db:migrate` already runs the module's migrations there (`buildMigrationScript` reads `options.database`).
 - `src/models/event-bus-message.ts` + `src/migrations/`: the table. `status` is `pending`, `dead` or `grouped`. `available_at` is the one time column: when a pending row is due, the lease end while `owner` holds it, when a dead row died, and when a grouped row expires. A partial unique index on `dedup_id` where `status = 'pending'` enforces deduplication (`ON CONFLICT ... DO NOTHING` on insert).
 - `src/services/event-bus-postgres.ts`: `emit` runs interceptors and inline subscribers, drops events without a queued subscriber (event name or `"*"`), and inserts the rest in one statement on the application's pool. Row ids come from a monotonic ULID, so one process's rows sort in emit order. `onApplicationStart` starts a `Dispatcher` unless `worker_mode` is `server`; both shutdown hooks stop it, waiting up to 10s for deliveries in progress.
 - Grouped events (`metadata.eventGroupId`) are inserted as `grouped` rows, which the claim never sees; interceptors and inline subscribers don't run yet. `releaseGroupedEvents` reads the group in id order, runs interceptors (`isGrouped: true`) and inline subscribers, then in one statement (`RELEASE_GROUP`) makes pending the rows with a queued subscriber whose `dedup_id` isn't already pending, and deletes the rest. `clearGroupedEvents` deletes the group's rows, or only the named events.
-- `src/services/dispatcher.ts`: a `PollingLoop` and `PeriodicTasks` from `@medusajs/queue-core`, on a dedicated pool from `createQueuePool` (shared per process and database under the `event_bus` channel). A claim (`claimSql`, `FOR UPDATE SKIP LOCKED`) sets `owner` and `available_at = now() + subscriberTimeoutMs + 10s` and increments `deliveries`. Then it runs the subscribers missing from `completed_subscriber_ids`, and deletes the row or records the failure: `attempts + 1`, the completed ids, and either the backoff or `status = 'dead'` once `attempts >= max_attempts`. Every write after the claim is guarded by `owner`.
+- `src/services/dispatcher.ts`: a `PollingLoop` and `PeriodicTasks` from `@medusajs/queue-core`, on a dedicated pool from `acquireQueuePool`, shared per process and database with the workflow engine's dispatchers (the first one sizes it). A claim (`claimSql`, `FOR UPDATE SKIP LOCKED`) sets `owner` and `available_at = now() + subscriberTimeoutMs + 10s` and increments `deliveries`. Then it runs the subscribers missing from `completed_subscriber_ids`, and deletes the row or records the failure: `attempts + 1`, the completed ids, and either the backoff or `status = 'dead'` once `attempts >= max_attempts`. Every write after the claim is guarded by `owner`.
 - `src/services/sql.ts`: every statement. `src/utils/delivery-options.ts`: option precedence and backoff delays (exponential uses queue-core's `retryDelayMs`).
+- Idle mode (`idlePollIntervalMs`): the loop polls at that interval instead of `pollIntervalMs`. Before every sleep it reads `NEXT_DUE_AT` (the polling loop's look-ahead, done in every mode), so it sleeps until a delayed row, a backoff or a lease end is due. Every pass claims everything due. Periodic tasks are `whenActive`: they skip turns unless a statement went to the database in the last minute (the dispatcher's clients and the service's emit client report activity), but run at least every 12 hours. A value under 5 minutes logs a warning.
+- Wakes: an emit, group release or dead-letter retry wakes this instance's dispatcher. Without one (a `server` instance) it publishes a wake through `notifier` instead. The notifier comes from `acquireRedisNotifier`, on the workflow engine's channel (`queueChannel` with the `workflow_engine` prefix, from the app's database), on the `event_bus` queue, so it shares the engine's Redis connections. Worker instances subscribe in the background with `events: false`; one claims each wake (`claimWake`, 100ms).
+- Metrics: a pass samples `QUEUE_STATS` at most every 15 seconds, after its claim, so sampling never wakes an idle database. When the look-ahead finds nothing pending, depth drops to 0 without a sample.
 - Periodic tasks delete dead rows older than 30 days and expired grouped rows, when the dispatcher starts and then hourly.
 - The claim orders by `priority, available_at, id`.
 
@@ -50,7 +57,7 @@ yarn test:integration      # integration-tests/__tests__, needs Postgres (DB_HOS
 yarn migration:create      # after changing the model; never edit migrations by hand
 ```
 
-The integration suite uses `moduleIntegrationTestRunner`, which starts the app and so the module's dispatcher. Tests stop it in `beforeEach` (`medusaApp.onApplicationPrepareShutdown()`) and drive instances they construct on the same database.
+The integration suite uses `moduleIntegrationTestRunner`, which starts the app and so the module's dispatcher. Tests stop it in `beforeEach` (`medusaApp.onApplicationPrepareShutdown()`) and drive instances they construct on the same database. The suite runs twice: with events in the app database, and with `database` pointing at a second database that it creates and migrates through `buildMigrationScript`. The Redis tests need Redis (`REDIS_URL`, default `redis://localhost:6379`). Idle-mode tests count the statements on the shared dispatcher pool and the emit connection (knex `query` events).
 
 ## Gotchas
 
@@ -61,5 +68,7 @@ The integration suite uses `moduleIntegrationTestRunner`, which starts the app a
 - With the default `attempts: 1`, a failed delivery becomes a dead letter at once (the Redis provider drops it). Dead letters are kept 30 days.
 - A subscriber that exceeds `subscriberTimeoutMs` fails its attempt but keeps running in the background: it can't be cancelled.
 - A row whose lease expired 3 times (its worker died while delivering it) becomes dead on its next claim without running its subscribers, so a message that kills its worker can't loop.
-- Wake-ups are in-process only: an event emitted on a `server` instance is found by the worker's next poll (`pollIntervalMs`).
+- A changed index `where` isn't picked up by `migration:create`: rename the index so the generated migration drops and recreates it (as `IDX_event_bus_message_dedup_queued` was).
+- Without `notifier`, wake-ups are in-process only: an event emitted on a `server` instance is found by the worker's next poll (`pollIntervalMs`, or `idlePollIntervalMs` in idle mode). In idle mode, also set `notifier` when server and worker instances are separate.
+- The metrics' gauges are per dispatcher and report the last sample; an instance that doesn't deliver (`server`) reports none.
 - Rows are deleted by id and owner, so a dispatcher that lost its lease (for example, the event loop stalled past `subscriberTimeoutMs + 10s`) can't overwrite the new owner's result; its subscribers have still run twice.

@@ -38,12 +38,12 @@ Postgres Event Bus Module for Medusa: an event bus that stores events in your ap
 
 ## At a glance
 
-| | |
-| --- | --- |
-| Package | `@medusajs/event-bus-postgres` |
-| Type | Infrastructure Module |
-| Module key | `Modules.EVENT_BUS` (`"event_bus"`) |
-| Registered by default | No |
+|                       |                                     |
+| --------------------- | ----------------------------------- |
+| Package               | `@medusajs/event-bus-postgres`      |
+| Type                  | Infrastructure Module               |
+| Module key            | `Modules.EVENT_BUS` (`"event_bus"`) |
+| Registered by default | No                                  |
 
 ## Installation
 
@@ -62,7 +62,10 @@ module.exports = defineConfig({
     {
       resolve: "@medusajs/medusa/event-bus-postgres",
       options: {
-        jobOptions: { attempts: 3, backoff: { type: "exponential", delay: 1000 } },
+        jobOptions: {
+          attempts: 3,
+          backoff: { type: "exponential", delay: 1000 },
+        },
       },
     },
   ],
@@ -75,27 +78,84 @@ Events are delivered by instances whose `workerMode` is `worker` or `shared`.
 
 ## Configuration
 
-| Option | Type | Description | Default |
-| --- | --- | --- | --- |
-| `concurrency` | `number` | How many events an instance delivers at once. | `10` |
-| `pollIntervalMs` | `number` | How often an idle instance checks for due events, in milliseconds. | `1000` |
-| `subscriberTimeoutMs` | `number` | How long a subscriber may run before its attempt counts as failed, in milliseconds. | `60000` |
-| `jobOptions` | `{ attempts?, backoff?, delay?, priority? }` | Defaults for every emitted event. `backoff` is a number of milliseconds, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`. Options passed to `emit` override them. | `{ attempts: 1 }` |
+| Option                | Type                                            | Description                                                                                                                                                                      | Default                                |
+| --------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `concurrency`         | `number`                                        | How many events an instance delivers at once.                                                                                                                                    | `10`                                   |
+| `pollIntervalMs`      | `number`                                        | How often an idle instance checks for due events, in milliseconds. Not used in idle mode.                                                                                        | `1000`                                 |
+| `idlePollIntervalMs`  | `number`                                        | Turns on [idle mode](#idle-mode) and sets how often an idle instance checks for due events, in milliseconds. Set it above your database's suspend delay.                         | None: idle mode is off                 |
+| `notifier`            | `{ type: "redis", url: string }`                | Wakes the delivering instances when an event is emitted on an instance that doesn't deliver. Losing a wake only delays delivery to the next poll.                                | None: wake-ups stay within an instance |
+| `database`            | `{ clientUrl, schema?, driverOptions?, pool? }` | Stores events in a [database of their own](#separate-database) instead of the application's.                                                                                     | The application's database             |
+| `subscriberTimeoutMs` | `number`                                        | How long a subscriber may run before its attempt counts as failed, in milliseconds.                                                                                              | `60000`                                |
+| `jobOptions`          | `{ attempts?, backoff?, delay?, priority? }`    | Defaults for every emitted event. `backoff` is a number of milliseconds, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`. Options passed to `emit` override them. | `{ attempts: 1 }`                      |
 
 ## Emit options
 
 The provider reads the same emit options as `@medusajs/event-bus-redis`, with the same meaning:
 
-| Option | Description |
-| --- | --- |
-| `attempts`, `backoff` | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again. |
-| `delay` | Milliseconds to wait before the event can be delivered. Ignored for grouped events. |
-| `priority` | From `1` to `EventPriority.LOWEST`. A lower number is delivered first. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events. |
+| Option                           | Description                                                                                                                                                                                                      |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `attempts`, `backoff`            | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again.                                                                                     |
+| `delay`                          | Milliseconds to wait before the event can be delivered. Ignored for grouped events.                                                                                                                              |
+| `priority`                       | From `1` to `EventPriority.LOWEST`. A lower number is delivered first. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events.                                                     |
 | `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported. |
 
 Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
 
 Grouped events (emitted with `metadata.eventGroupId`) are stored until `releaseGroupedEvents` makes them deliverable or `clearGroupedEvents` removes them. A group that is never released or cleared is removed after 24 hours, or after `groupedEventsTTL` seconds if that is longer.
+
+## Idle mode
+
+For databases that suspend when unused, such as Neon's scale to zero, set `idlePollIntervalMs`:
+
+```ts
+{
+  resolve: "@medusajs/medusa/event-bus-postgres",
+  options: {
+    idlePollIntervalMs: 10 * 60 * 1000,
+    notifier: { type: "redis", url: process.env.REDIS_URL },
+  },
+}
+```
+
+With no event pending, an instance runs no query until one of these happens:
+
+- An event is emitted on the same instance.
+- A wake arrives through `notifier`, for an event emitted on another instance.
+- The next event that is scheduled for later, such as a delayed event or a retry, is due.
+- `idlePollIntervalMs` passes.
+
+Each time, the instance delivers every event that is due, not only the one that woke it. Maintenance, such as removing old dead letters, runs only while the database is in use, and at least every 12 hours.
+
+An event emitted on a `server` instance reaches a `worker` instance only through `notifier` or the next poll. Deployments with separate server and worker instances should set `notifier`.
+
+## Separate database
+
+To keep event traffic off the application's database, give the module a database of its own with the `database` option, as for any module:
+
+```ts
+{
+  resolve: "@medusajs/medusa/event-bus-postgres",
+  options: {
+    database: { clientUrl: process.env.EVENT_BUS_DATABASE_URL },
+  },
+}
+```
+
+`npx medusa db:migrate` creates the `event_bus_message` table in that database, and every instance stores and delivers events there.
+
+## Metrics
+
+The provider records these metrics through OpenTelemetry. They're exported when the application registers a meter provider, for example with `metricReaders` passed to `registerOtel` in `instrumentation.ts`.
+
+| Metric                        | Type                                                   | Attributes                                                        |
+| ----------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
+| `event_bus.deliveries`        | Counter                                                | `event_name`, `subscriber_id`, `outcome` (`success` or `failure`) |
+| `event_bus.delivery.duration` | Histogram, in ms                                       | `event_name`, `subscriber_id`                                     |
+| `event_bus.dead_letters`      | Counter                                                | `event_name`                                                      |
+| `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending` or `dead`)                      |
+| `event_bus.queue.lag`         | Gauge, in ms: how long the oldest due event has waited | `event_name`                                                      |
+
+Queue depth and lag are sampled while delivering, at most every 15 seconds, so reading them never queries the database.
 
 ## Dead letters
 
@@ -104,7 +164,9 @@ An event whose subscribers still fail after its last attempt is kept for 30 days
 ```ts
 const eventBus = container.resolve(Modules.EVENT_BUS)
 
-const deadLetters = await eventBus.listDeadLetters({ eventName: "order.placed" })
+const deadLetters = await eventBus.listDeadLetters({
+  eventName: "order.placed",
+})
 await eventBus.retryDeadLetters(deadLetters.map((deadLetter) => deadLetter.id))
 ```
 

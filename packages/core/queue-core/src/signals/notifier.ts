@@ -19,6 +19,11 @@ export interface NotifierSubscribeOptions {
    * The queue whose wakes are delivered. Without it, the default queue's.
    */
   queue?: string
+  /**
+   * When false, event messages are not delivered, for a consumer that only
+   * acts on wakes.
+   */
+  events?: boolean
 }
 
 /**

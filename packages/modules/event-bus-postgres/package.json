@@ -32,7 +32,8 @@
   "devDependencies": {
     "@medusajs/framework": "2.24.3",
     "@medusajs/types": "2.24.3",
-    "@medusajs/utils": "2.24.3"
+    "@medusajs/utils": "2.24.3",
+    "@opentelemetry/sdk-metrics": "^3.1.1"
   },
   "scripts": {
     "watch": "yarn run -T tsc --build --watch",
@@ -45,6 +46,7 @@
   },
   "dependencies": {
     "@medusajs/queue-core": "2.24.3",
+    "ioredis": "^6.0.0",
     "ulid": "^3.0.2"
   },
   "peerDependencies": {

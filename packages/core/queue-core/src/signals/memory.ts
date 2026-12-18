@@ -28,8 +28,9 @@ export function createMemoryNotifier<
     async subscribe(listener, options) {
       const filtered = (message: WakeMessage | Event) => {
         if (
-          message.type === "wake" &&
-          (message as WakeMessage).queue !== options?.queue
+          message.type === "wake"
+            ? (message as WakeMessage).queue !== options?.queue
+            : options?.events === false
         ) {
           return
         }

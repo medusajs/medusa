@@ -1,6 +1,11 @@
 export * from "./signals/notifier"
 export { createMemoryNotifier } from "./signals/memory"
 export { createRedisNotifier } from "./signals/redis"
+export { acquireRedisNotifier } from "./signals/shared-redis"
+export type {
+  RedisConnection,
+  SharedRedisNotifierOptions,
+} from "./signals/shared-redis"
 export { acquireShared } from "./shared"
 export type { SharedHandle } from "./shared"
 export { jittered, sleep, systemClock, waitAtMost } from "./runtime/clock"
