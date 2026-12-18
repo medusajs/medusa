@@ -1,5 +1,19 @@
 # @medusajs/loyalty-plugin
 
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies [[`60880e8`](https://github.com/medusajs/medusa/commit/60880e82269f07efe41fa38fc759e7ba0d48b3b3), [`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54), [`93f1c81`](https://github.com/medusajs/medusa/commit/93f1c8126220e8dec166187bc5e7b88bd7b39fbc), [`381cc11`](https://github.com/medusajs/medusa/commit/381cc11fcfc3801827559bbf257f02761b05b2df), [`3a47f58`](https://github.com/medusajs/medusa/commit/3a47f580703e8d11204325a4c525f9aad8884e92), [`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/medusa@2.25.0
+  - @medusajs/dashboard@2.25.0
+  - @medusajs/framework@2.25.0
+  - @medusajs/test-utils@2.25.0
+  - @medusajs/admin-sdk@2.25.0
+  - @medusajs/cli@2.25.0
+  - @medusajs/icons@2.25.0
+  - @medusajs/ui@4.3.7
+
 ## 2.24.3
 
 ### Patch Changes

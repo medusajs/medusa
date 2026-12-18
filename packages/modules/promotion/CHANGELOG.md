@@ -1,5 +1,16 @@
 # @medusajs/promotion
 
+## 2.25.0
+
+### Patch Changes
+
+- [#18397](https://github.com/medusajs/medusa/pull/18397) [`259723d`](https://github.com/medusajs/medusa/commit/259723d3788e442721f4a0302a071f5519527852) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(promotion): count each distinct promotion of a campaign against its usage budget
+
+- [#18385](https://github.com/medusajs/medusa/pull/18385) [`31063de`](https://github.com/medusajs/medusa/commit/31063de59613f374becf96b647fda88be625b611) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(promotion): share the max_quantity of an each allocation between line items of the same variant
+
+- Updated dependencies [[`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/framework@2.25.0
+
 ## 2.24.3
 
 ### Patch Changes

@@ -1,5 +1,13 @@
 # @medusajs/bundler
 
+## 2.25.0
+
+### Patch Changes
+
+- [#18323](https://github.com/medusajs/medusa/pull/18323) [`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(bundler,medusa,types): add bundle.external to keep packages out of the bundle
+
+- [#18400](https://github.com/medusajs/medusa/pull/18400) [`e43074a`](https://github.com/medusajs/medusa/commit/e43074ab251069c479011fff8e8d617f43b86c00) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): respect the JSX runtime configured by workspace packages
+
 ## 2.24.3
 
 ### Patch Changes
