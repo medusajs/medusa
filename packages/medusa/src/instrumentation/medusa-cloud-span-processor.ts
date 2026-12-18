@@ -55,16 +55,16 @@ export function createMedusaCloudSpanProcessor(
     exporter: createExporter(`${endpoint.replace(/\/+$/, "")}/v1/traces`),
   })
 
-  // One merged resource per resource the spans come with, so the exporter
-  // still groups the spans by resource
-  const resources = new WeakMap<Resource, Resource>()
+  // Spans share their provider's resource: merging it once keeps them grouped
+  // under one resource in each export
+  let source: Resource | undefined
+  let merged: Resource | undefined
   const withCloudResource = (span: ReadableSpan): ReadableSpan => {
-    let resource = resources.get(span.resource)
-    if (!resource) {
-      resource = span.resource.merge(cloudResource)
-      resources.set(span.resource, resource!)
+    if (span.resource !== source) {
+      source = span.resource
+      merged = source.merge(cloudResource)
     }
-    return Object.create(span, { resource: { value: resource } })
+    return Object.create(span, { resource: { value: merged } })
   }
 
   return {
