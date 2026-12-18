@@ -95,13 +95,30 @@ The provider reads the same emit options as `@medusajs/event-bus-redis`, with th
 | Option                           | Description                                                                                                                                                                                                      |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `attempts`, `backoff`            | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again.                                                                                     |
-| `delay`                          | Milliseconds to wait before the event can be delivered. Ignored for grouped events.                                                                                                                              |
+| `delay`                          | Milliseconds to wait before the event can be delivered. For a grouped event, counted from the group's release.                                                                                                   |
 | `priority`                       | From `1` to `EventPriority.LOWEST`. A lower number is delivered first. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events.                                                     |
 | `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported. |
 
 Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
 
 Grouped events (emitted with `metadata.eventGroupId`) are stored until `releaseGroupedEvents` makes them deliverable or `clearGroupedEvents` removes them. A group that is never released or cleared is removed after 24 hours, or after `groupedEventsTTL` seconds if that is longer.
+
+## Switching from another event bus
+
+To switch from `@medusajs/medusa/event-bus-redis` or `@medusajs/medusa/event-bus-local`, replace the event bus module's `resolve` in `medusa-config.ts`, move `jobOptions` over (keeping `attempts`, `backoff`, `delay` and `priority`), and run `npx medusa db:migrate`. Subscribers, emit calls, interceptors, inline subscribers and grouped events need no change.
+
+The Redis provider's other options (`redisUrl`, `queueName`, `queueOptions`, `workerOptions`) don't apply. Set `concurrency` in place of `workerOptions.concurrency`.
+
+What behaves differently from the Redis provider:
+
+| Behavior                        | Redis provider                                        | Postgres provider                                                                 |
+| ------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------- |
+| A delivery that fails for good  | Removed                                               | Kept 30 days as a [dead letter](#dead-letters), which can be retried.             |
+| Deduplication                   | Lasts until the event is delivered, or for `ttl`      | Lasts until the event is delivered or dead. `ttl` and debounce modes are ignored. |
+| A subscriber that runs too long | Runs to completion, and holds up the worker           | Fails its attempt after `subscriberTimeoutMs`, which is retried like any failure. |
+| Unreleased groups               | Removed after `groupedEventsTTL` (default 10 minutes) | Removed after 24 hours, or after `groupedEventsTTL` if that is longer.            |
+
+Coming from the local provider, events are also stored and survive restarts, delivered by `worker` and `shared` instances only, retried with `attempts` and `backoff`, and ordered by `priority`. Deduplication applies, and a message's own `options` override the emit's, which the local provider ignores.
 
 ## Idle mode
 

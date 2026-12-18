@@ -35,10 +35,11 @@ export type DeadLetterRow = MessageRow & {
  */
 export const INSERT_MESSAGES = `INSERT INTO ${TABLE}
        (id, event_name, data, metadata, max_attempts, backoff, priority,
-        dedup_id, event_group_id, status, available_at)
+        dedup_id, event_group_id, status, available_at, delay_ms)
        SELECT m.id, m.event_name, m.data, m.metadata, m.max_attempts, m.backoff,
               m.priority, m.dedup_id, m.event_group_id, m.status,
-              now() + ${msInterval("m.wait_ms")}
+              now() + ${msInterval("m.wait_ms")},
+              m.delay_ms
        FROM jsonb_to_recordset($1::jsonb) AS m(
          id text,
          event_name text,
@@ -50,7 +51,8 @@ export const INSERT_MESSAGES = `INSERT INTO ${TABLE}
          dedup_id text,
          event_group_id text,
          status text,
-         wait_ms bigint
+         wait_ms bigint,
+         delay_ms integer
        )
        ON CONFLICT (dedup_id) WHERE ${PENDING} DO NOTHING`
 
@@ -192,14 +194,15 @@ export const SELECT_GROUP = `SELECT id, event_name, data, metadata, dedup_id
 /**
  * $1: a JSON array of `{ id, metadata }` to make pending, $2: every id read
  * from the group. Of those, the ones not made pending are deleted: they had no
- * subscriber, or their dedup id is already pending. Returns how many were
- * made pending.
+ * subscriber, or their dedup id is already pending. A released row is due
+ * after its `delay_ms`, counted from now. Returns how many were made pending.
  */
 export const RELEASE_GROUP = `WITH released AS (
          UPDATE ${TABLE} t
          SET status = 'pending',
              metadata = r.metadata,
-             available_at = now(),
+             available_at = now() + ${msInterval("COALESCE(t.delay_ms, 0)")},
+             delay_ms = NULL,
              updated_at = now()
          FROM jsonb_to_recordset($1::jsonb) AS r(id text, metadata jsonb)
          WHERE t.id = r.id AND ${as("t", GROUPED)}

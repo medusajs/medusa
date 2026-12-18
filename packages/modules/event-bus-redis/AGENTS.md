@@ -45,6 +45,8 @@ yarn test                  # src/services/__tests__/event-bus.ts (mocked BullMQ)
 yarn test:integration      # integration-tests/__tests__/index.spec.ts, needs Redis at REDIS_URL (default localhost:6379); loads the built `dist`, so run `yarn build` first
 ```
 
+The contract suite shared with the other event bus providers lives in `integration-tests/modules` (`helpers/event-bus-contract/`). It asserts the behavior this provider declares in `providers.ts` where providers differ, so a behavior change updates that declaration.
+
 ## Gotchas
 
 - Inline subscribers (`subscribe(..., { inline: true })`) run on the instance that calls `emit` (ignoring `delay`), or `releaseGroupedEvents` for a grouped event, at most once and without retries. `emit` doesn't wait for them, and their errors are logged. They don't count as subscribers for queueing, and `worker_` never runs them.

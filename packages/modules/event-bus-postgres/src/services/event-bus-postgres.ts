@@ -385,12 +385,6 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
       // released, as in the Redis provider.
       ...toGroup.map((message) => {
         const delivery = this.resolveDelivery(message, options)
-        if (delivery.delayMs > 0) {
-          this.warnOnce(
-            "grouped:delay",
-            `The Postgres event bus ignores "delay" for grouped events.`
-          )
-        }
         return this.toRow(message, delivery, {
           status: "grouped",
           eventGroupId: message.metadata!.eventGroupId!,
@@ -597,6 +591,9 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
       event_group_id: eventGroupId ?? null,
       status,
       wait_ms: waitMs,
+      // A grouped event's delay counts from its group's release.
+      delay_ms:
+        status === "grouped" && delivery.delayMs > 0 ? delivery.delayMs : null,
     }
   }
 
