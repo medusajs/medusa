@@ -36,9 +36,12 @@ import {
   unsupportedOptions,
 } from "../utils/delivery-options"
 import { Dispatcher } from "./dispatcher"
+import { Transaction, withOrderingKeys } from "./ordering"
 import {
   CLEAR_GROUP,
+  DEAD_ORDERING_KEYS,
   DeadLetterRow,
+  GROUP_ORDERING_KEYS,
   INSERT_MESSAGES,
   LIST_DEAD,
   MessageRow,
@@ -47,10 +50,18 @@ import {
   RETRY_DEAD,
 } from "./sql"
 
-type ApplicationKnex = Parameters<typeof fromKnex>[0]
-type Transactional = {
-  transaction<T>(run: (trx: unknown) => Promise<T>): Promise<T>
+type KnexLike = Parameters<typeof fromKnex>[0]
+/**
+ * A knex instance. Changes to an ordering key's queue run in a transaction.
+ */
+type ApplicationKnex = KnexLike & {
+  transaction<T>(run: (trx: KnexLike) => Promise<T>): Promise<T>
 }
+
+const transactionOn =
+  (knex: ApplicationKnex): Transaction =>
+  (run) =>
+    knex.transaction((trx) => run(fromKnex(trx)))
 
 type InjectedDependencies = {
   logger: Logger
@@ -123,6 +134,7 @@ export default class PostgresEventBusService
   protected readonly supportsInProcessSubscribers = true
 
   readonly #client: SqlClient
+  readonly #transaction: Transaction
   readonly #knex: ApplicationKnex
   readonly #config: ConfigModule | undefined
   readonly #database: ModulesSdkUtils.DispatcherDatabase | undefined
@@ -167,6 +179,11 @@ export default class PostgresEventBusService
         this.#dispatcher?.activity()
         return client.query(sql, params)
       },
+    }
+    const transaction = transactionOn(eventBusPostgresConnection)
+    this.#transaction = (run) => {
+      this.#dispatcher?.activity()
+      return transaction(run)
     }
 
     const notifier = this.#options.notifier
@@ -244,6 +261,7 @@ export default class PostgresEventBusService
 
     this.#dispatcher = new Dispatcher({
       client: fromKnex(knex),
+      transaction: transactionOn(knex),
       owner: this.#owner,
       logger: this.logger_,
       concurrency: this.#options.concurrency ?? DEFAULT_CONCURRENCY,
@@ -252,10 +270,7 @@ export default class PostgresEventBusService
       // A pass that filled this instance's slots left events behind: another
       // instance may take them.
       onBacklog: () => void this.#forwardWake(),
-      sampleIn: (run) =>
-        (knex as unknown as Transactional).transaction((trx) =>
-          run(fromKnex(trx as ApplicationKnex))
-        ),
+      sampleIn: transactionOn(knex),
       subscriberTimeoutMs:
         this.#options.subscriberTimeoutMs ?? DEFAULT_SUBSCRIBER_TIMEOUT_MS,
       acquireTimeoutMs: acquireTimeoutMs(knex),
@@ -548,7 +563,16 @@ export default class PostgresEventBusService
       return
     }
 
-    await this.#client.query(INSERT_MESSAGES, [JSON.stringify(rows)])
+    const params = [JSON.stringify(rows.map((row, ord) => ({ ...row, ord })))]
+    // A grouped event joins its key only when its group is released.
+    const keys = orderingKeysOf(rows.filter((row) => row.status === "pending"))
+    if (keys.length) {
+      await withOrderingKeys(this.#transaction, keys, (client) =>
+        client.query(INSERT_MESSAGES, params)
+      )
+    } else {
+      await this.#client.query(INSERT_MESSAGES, params)
+    }
     if (published.length) {
       this.#wake()
     }
@@ -566,11 +590,22 @@ export default class PostgresEventBusService
     }
 
     const publishedAt = new Date()
-    const { rows } = await this.#client.query<ReleasedRow>(RELEASE_GROUP, [
-      eventGroupId,
-      this.queuedEventNames(),
-      publishedAt.toISOString(),
-    ])
+    // Read first: the release locks the keys of the group's rows.
+    const keys = (
+      await this.#client.query<{ key: string }>(GROUP_ORDERING_KEYS, [
+        eventGroupId,
+      ])
+    ).rows.map(({ key }) => key)
+    const release = (client: SqlClient) =>
+      client.query<ReleasedRow>(RELEASE_GROUP, [
+        eventGroupId,
+        this.queuedEventNames(),
+        publishedAt.toISOString(),
+        keys,
+      ])
+    const { rows } = keys.length
+      ? (await withOrderingKeys(this.#transaction, keys, release)).result
+      : await release(this.#client)
     if (!rows.length) {
       return
     }
@@ -640,16 +675,26 @@ export default class PostgresEventBusService
     if (!ids.length) {
       return []
     }
+    const retryOnce = async () => {
+      const keys = (
+        await this.#client.query<{ key: string }>(DEAD_ORDERING_KEYS, [ids])
+      ).rows.map(({ key }) => key)
+      const retry = (client: SqlClient) =>
+        client.query<{ id: string }>(RETRY_DEAD, [ids])
+      return keys.length
+        ? (await withOrderingKeys(this.#transaction, keys, retry)).result.rows
+        : (await retry(this.#client)).rows
+    }
     let rows: { id: string }[]
     try {
-      ;({ rows } = await this.#client.query<{ id: string }>(RETRY_DEAD, [ids]))
+      rows = await retryOnce()
     } catch (error) {
       if ((error as { code?: string }).code !== UNIQUE_VIOLATION) {
         throw error
       }
       // A row with the same dedup id became pending after the check: the
       // second run sees it and leaves that dead letter dead.
-      ;({ rows } = await this.#client.query<{ id: string }>(RETRY_DEAD, [ids]))
+      rows = await retryOnce()
     }
     if (rows.length) {
       this.#wake()
@@ -748,6 +793,7 @@ export default class PostgresEventBusService
       priority: delivery.priority,
       dedup_id: delivery.dedupId,
       event_group_id: eventGroupId ?? null,
+      ordering_key: delivery.orderingKey,
       delay_ms: delayMs || null,
       status,
       wait_ms: waitMs,
@@ -818,4 +864,12 @@ function retentionDays(days: number | undefined) {
   return Number.isInteger(days) && days! >= 1
     ? days!
     : DEFAULT_DEAD_LETTER_RETENTION_DAYS
+}
+
+function orderingKeysOf(rows: { ordering_key: string | null }[]): string[] {
+  return [
+    ...new Set(
+      rows.flatMap((row) => (row.ordering_key ? [row.ordering_key] : []))
+    ),
+  ]
 }

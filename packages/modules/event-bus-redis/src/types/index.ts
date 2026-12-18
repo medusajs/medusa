@@ -32,6 +32,12 @@ export type Options = BulkJobOptions &
   LegacyJobOptions & {
     groupedEventsTTL?: number
     internal?: boolean
+    /**
+     * Orders deliveries on the Postgres event bus. Accepted so that emits work
+     * with either provider, but removed before the job reaches BullMQ: events
+     * of a key are not ordered here.
+     */
+    orderingKey?: string
   }
 
 export type BullJob<T> = {

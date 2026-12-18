@@ -27,8 +27,11 @@ import {
   RELEASE_HELD,
   SAMPLE_LOCK,
   SAMPLE_TIMEOUT,
+  STRANDED_KEYS,
+  WAITING_STATS,
 } from "./sql"
-import { EventBusMetrics } from "./metrics"
+import { Transaction, withOrderingKeys } from "./ordering"
+import { EventBusMetrics, QueueStatus } from "./metrics"
 
 /**
  * Deliveries whose lease may expire before a row is dead: a message that
@@ -45,9 +48,15 @@ const PURGE_EVERY_MS = 60 * 60 * 1000
 // In idle mode, how long maintenance may wait for the database to be in use.
 const IDLE_MAINTENANCE_MS = 12 * 60 * 60 * 1000
 // How often a pass also samples the queue for the depth and lag metrics:
-// pending rows often, dead letters, which can be many, less often.
+// pending rows often, waiting rows and dead letters, which can be many, less
+// often.
 const PENDING_SAMPLE_EVERY_MS = 15_000
-const DEAD_SAMPLE_EVERY_MS = 5 * 60 * 1000
+const BACKLOG_SAMPLE_EVERY_MS = 5 * 60 * 1000
+const SAMPLES: Record<QueueStatus, { sql: string; everyMs: number }> = {
+  pending: { sql: PENDING_STATS, everyMs: PENDING_SAMPLE_EVERY_MS },
+  waiting: { sql: WAITING_STATS, everyMs: BACKLOG_SAMPLE_EVERY_MS },
+  dead: { sql: DEAD_STATS, everyMs: BACKLOG_SAMPLE_EVERY_MS },
+}
 // Under the dispatcher pool's 2s acquire wait, so a slow sample doesn't fail
 // the statements queued behind it.
 const SAMPLE_TIMEOUT_MS = 1_000
@@ -62,6 +71,10 @@ export type DispatcherOptions = {
    * Defaults to the system clock. Tests pass a fake one.
    */
   clock?: Clock
+  /**
+   * Runs `run` in a transaction on the same database as `client`.
+   */
+  transaction: Transaction
   owner: string
   logger: Logger
   concurrency: number
@@ -102,10 +115,15 @@ export class Dispatcher {
   readonly #leaseMs: number
   readonly #clock: Clock
   readonly #client: SqlClient
+  readonly #transaction: Transaction
   readonly #idle: boolean
   readonly metrics = new EventBusMetrics()
   // When each kind of sample was last taken.
-  readonly #sampledAt = { pending: -Infinity, dead: -Infinity }
+  readonly #sampledAt: Record<QueueStatus, number> = {
+    pending: -Infinity,
+    waiting: -Infinity,
+    dead: -Infinity,
+  }
   #sampling = false
   #trailingSample: unknown
   // Whether the next pass answers a wake, which reached only this instance.
@@ -133,6 +151,8 @@ export class Dispatcher {
     // Every statement marks the database as in use, so idle-mode maintenance
     // runs while it is awake anyway.
     this.#client = this.tracked(options.client)
+    this.#transaction = (run) =>
+      options.transaction((client) => run(this.tracked(client)))
 
     this.#loop = new PollingLoop({
       clock: this.#clock,
@@ -198,6 +218,12 @@ export class Dispatcher {
         everyMs: PURGE_EVERY_MS,
         whenActive: true,
         run: () => this.purgeExpiredGroups(),
+      },
+      {
+        name: "promote-stranded-keys",
+        everyMs: PURGE_EVERY_MS,
+        whenActive: true,
+        run: () => this.promoteStrandedKeys(),
       },
     ])
   }
@@ -267,6 +293,26 @@ export class Dispatcher {
     await this.#purge(PURGE_EXPIRED_GROUPS)
   }
 
+  /**
+   * Gives a head to every ordering key that has waiting rows but none
+   * pending. Nothing this provider does leaves such a key, so this only
+   * repairs one left by hand.
+   */
+  async promoteStrandedKeys() {
+    const { rows } = await this.#client.query<{ key: string }>(STRANDED_KEYS)
+    if (!rows.length) {
+      return
+    }
+    const { promoted } = await withOrderingKeys(
+      this.#transaction,
+      rows.map(({ key }) => key),
+      async () => {}
+    )
+    if (promoted) {
+      this.wake()
+    }
+  }
+
   async #purge(statement: string, params: unknown[] = []) {
     let deleted = PURGE_BATCH_SIZE
     while (deleted === PURGE_BATCH_SIZE) {
@@ -310,18 +356,16 @@ export class Dispatcher {
 
   /**
    * Samples the queue for the depth and lag metrics, pending rows at most
-   * every `PENDING_SAMPLE_EVERY_MS` and dead letters every
-   * `DEAD_SAMPLE_EVERY_MS`. A claim samples, a pass's or a delivery's, and has
-   * just queried the database, so an idle database is never woken for it. While
-   * another instance samples, this one skips its turn, and a sample is cut off
-   * after `SAMPLE_TIMEOUT_MS`.
+   * every `PENDING_SAMPLE_EVERY_MS`, waiting rows and dead letters every
+   * `BACKLOG_SAMPLE_EVERY_MS`. A claim samples, a pass's or a delivery's, and
+   * has just queried the database, so an idle database is never woken for it.
+   * While another instance samples, this one skips its turn, and a sample is
+   * cut off after `SAMPLE_TIMEOUT_MS`.
    */
   async #sample() {
     const now = this.#clock.now()
-    const due = (["pending", "dead"] as const).filter(
-      (status) =>
-        now - this.#sampledAt[status] >=
-        (status === "pending" ? PENDING_SAMPLE_EVERY_MS : DEAD_SAMPLE_EVERY_MS)
+    const due = (Object.keys(SAMPLES) as QueueStatus[]).filter(
+      (status) => now - this.#sampledAt[status] >= SAMPLES[status].everyMs
     )
     if (this.#stopping) {
       return
@@ -337,10 +381,8 @@ export class Dispatcher {
       for (const status of due) {
         this.#sampledAt[status] = now
         const drains = this.#drains
-        const rows = await this.#sampleRows(
-          status === "pending" ? PENDING_STATS : DEAD_STATS
-        )
-        if (status === "pending" && drains !== this.#drains) {
+        const rows = await this.#sampleRows(SAMPLES[status].sql)
+        if (status !== "dead" && drains !== this.#drains) {
           continue
         }
         if (!rows) {
@@ -402,14 +444,13 @@ export class Dispatcher {
    * Null when another instance is sampling.
    */
   async #sampleRows(statement: string): Promise<QueueStatsRow[] | null> {
-    return await this.options.sampleIn(async (client) => {
-      const tracked = this.tracked(client)
-      const { rows } = await tracked.query<{ locked: boolean }>(SAMPLE_LOCK)
+    return await this.#transaction(async (client) => {
+      const { rows } = await client.query<{ locked: boolean }>(SAMPLE_LOCK)
       if (!rows[0]?.locked) {
         return null
       }
-      await tracked.query(SAMPLE_TIMEOUT, [String(SAMPLE_TIMEOUT_MS)])
-      return (await tracked.query<QueueStatsRow>(statement)).rows
+      await client.query(SAMPLE_TIMEOUT, [String(SAMPLE_TIMEOUT_MS)])
+      return (await client.query<QueueStatsRow>(statement)).rows
     })
   }
 
@@ -450,11 +491,16 @@ export class Dispatcher {
         `Event bus: ${row.event_name} (${row.id}) is dead: its lease expired ${expiredLeases} times without its delivery finishing`
       )
       this.metrics.dead(row.event_name)
-      await this.#write(row, MARK_DEAD, [
-        row.id,
-        owner,
-        `The lease expired ${expiredLeases} times without the delivery finishing`,
-      ])
+      await this.#write(
+        row,
+        MARK_DEAD,
+        [
+          row.id,
+          owner,
+          `The lease expired ${expiredLeases} times without the delivery finishing`,
+        ],
+        true
+      )
       return
     }
 
@@ -492,10 +538,11 @@ export class Dispatcher {
     this.#holdSlotUntilSettled(stillRunning)
 
     if (!errors.length) {
-      if (this.#canTakeNext()) {
+      // A keyed row's delete runs under its key's lock, so it can't claim.
+      if (!row.ordering_key && this.#canTakeNext()) {
         return await this.#deleteAndClaimNext(row)
       }
-      await this.#write(row, DELETE_DELIVERED, [row.id, owner])
+      await this.#write(row, DELETE_DELIVERED, [row.id, owner], true)
       return
     }
 
@@ -514,14 +561,20 @@ export class Dispatcher {
         `One or more subscribers of ${row.event_name} failed. Retrying in ${delayMs}ms (attempt ${attempts} of ${row.max_attempts})`
       )
     }
-    await this.#write(row, RECORD_FAILURE, [
-      row.id,
-      owner,
-      JSON.stringify([...completed]),
-      dead,
-      Math.round(delayMs),
-      errors.join("\n").slice(0, MAX_ERROR_LENGTH),
-    ])
+    // A retry stays its key's head, so the key waits for it.
+    await this.#write(
+      row,
+      RECORD_FAILURE,
+      [
+        row.id,
+        owner,
+        JSON.stringify([...completed]),
+        dead,
+        Math.round(delayMs),
+        errors.join("\n").slice(0, MAX_ERROR_LENGTH),
+      ],
+      dead
+    )
     return undefined
   }
 
@@ -557,16 +610,36 @@ export class Dispatcher {
   /**
    * Runs a write that only the row's owner may make. None matching means the
    * lease expired, or was handed back at shutdown, and another dispatcher may
-   * deliver the row again.
+   * deliver the row again. A write that deletes the row or makes it dead
+   * (`endsHead`) ends a keyed row's turn as its key's head, so the key's next
+   * row is promoted with it, in one transaction.
    */
-  async #write(row: MessageRow, sql: string, params: unknown[]) {
+  async #write(
+    row: MessageRow,
+    sql: string,
+    params: unknown[],
+    endsHead: boolean
+  ) {
     if (this.#handedBack) {
       this.options.logger.debug(
         `Event bus: ${row.event_name} (${row.id}) finished after it was handed back at shutdown`
       )
       return
     }
-    const { rowCount } = await this.#client.query(sql, params)
+    let rowCount: number
+    if (endsHead && row.ordering_key) {
+      const { result, promoted } = await withOrderingKeys(
+        this.#transaction,
+        [row.ordering_key],
+        (client) => client.query(sql, params)
+      )
+      rowCount = result.rowCount
+      if (promoted) {
+        this.wake()
+      }
+    } else {
+      ;({ rowCount } = await this.#client.query(sql, params))
+    }
     if (!rowCount) {
       this.#leaseLost(row)
     }

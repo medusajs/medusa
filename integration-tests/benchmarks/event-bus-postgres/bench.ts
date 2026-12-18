@@ -22,6 +22,9 @@ Usage: node -r ts-node/register/transpile-only bench.ts --database-url <url> [op
 
   --database-url <url>         The application's database. Required.
   --events-database-url <url>  Store events in this database instead (separate-database mode).
+  --scenario <name>            baseline (unordered) or hot-key (every event on one ordering key).
+                               Default: baseline.
+  --ordering-keys <n>          Spread events over n ordering keys; overrides the scenario. 0 = unordered.
   --rate <n>                   Events emitted per second. Default: 750.
   --duration <s>               Seconds of emitting. Default: 60.
   --drain-timeout <s>          Seconds to wait for the backlog after emitting stops. Default: 120.
@@ -46,6 +49,8 @@ const { values: args } = parseArgs({
   options: {
     "database-url": { type: "string" },
     "events-database-url": { type: "string" },
+    scenario: { type: "string", default: "baseline" },
+    "ordering-keys": { type: "string" },
     rate: { type: "string", default: "750" },
     duration: { type: "string", default: "60" },
     "drain-timeout": { type: "string", default: "120" },
@@ -83,8 +88,18 @@ const int = (name: keyof typeof args) => {
 const appUrl = args["database-url"]!
 const eventsUrl = args["events-database-url"] ?? appUrl
 const separate = eventsUrl !== appUrl
+if (!["baseline", "hot-key"].includes(args.scenario!)) {
+  throw new Error(`Unknown scenario ${args.scenario}`)
+}
+const orderingKeys =
+  args["ordering-keys"] !== undefined
+    ? int("ordering-keys")
+    : args.scenario === "hot-key"
+      ? 1
+      : 0
 
 const settings = {
+  scenario: args.scenario!,
   mode: separate ? "separate database" : "same database",
   rate: int("rate"),
   durationS: int("duration"),
@@ -93,6 +108,7 @@ const settings = {
   concurrency: Math.max(1, int("concurrency")),
   pollIntervalMs: int("poll-interval-ms"),
   notifier: args["redis-url"] ? "redis" : "none",
+  orderingKeys,
   subscribers: Math.max(1, int("subscribers")),
   subscriberMs: int("subscriber-ms"),
   batch: Math.max(1, int("batch")),
@@ -111,14 +127,15 @@ type TableStats = {
   backlog: number
 }
 
-// The backlog matches the pending partial indexes, so it's counted from an
-// index rather than the whole table.
+// The backlog matches the partial indexes on these statuses, so it's counted
+// from indexes rather than the whole table.
 const TABLE_STATS = `SELECT pg_total_relation_size(c.oid)::bigint AS total_bytes,
        s.n_live_tup::bigint AS live_tuples,
        s.n_dead_tup::bigint AS dead_tuples,
        s.autovacuum_count::bigint AS autovacuums,
        (SELECT count(*) FROM event_bus_message
-         WHERE status = 'pending' AND deleted_at IS NULL)::bigint AS backlog
+         WHERE status IN ('pending', 'waiting')
+           AND deleted_at IS NULL)::bigint AS backlog
   FROM pg_class c
   JOIN pg_stat_user_tables s ON s.relid = c.oid
  WHERE c.oid = 'event_bus_message'::regclass`
@@ -364,6 +381,9 @@ async function main() {
         emitted_at: emittedAt,
         due_at: dueAt(first + i),
       } satisfies BenchEventData,
+      options: orderingKeys
+        ? { orderingKey: `bench-key-${(first + i) % orderingKeys}` }
+        : undefined,
     }))
     // The batch is issued once its last event is due.
     const batchDueAt = dueAt(first + count - 1)

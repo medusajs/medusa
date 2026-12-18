@@ -99,6 +99,7 @@ The provider reads the same emit options as `@medusajs/event-bus-redis`, with th
 | `delay`                          | Milliseconds to wait before the event can be delivered, at most one year (a longer delay is lowered with a warning). For a grouped event, the wait starts when its group is released, and is at most about 24 days. |
 | `priority`                       | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events.      |
 | `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported.    |
+| `orderingKey`                    | Delivers the events that share this key one at a time, in order. Only this provider reads it. See [Ordering](#ordering).                                                                                            |
 
 Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
 
@@ -130,12 +131,30 @@ From the Redis provider:
 
 | Behavior                        | Redis provider                                        | Postgres provider                                                                 |
 | ------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `orderingKey`                   | Ignored                                               | Events of a key are delivered one at a time, in order. See [Ordering](#ordering). |
 | A delivery that fails for good  | Removed                                               | Kept 30 days as a [dead letter](#dead-letters), which can be retried.             |
 | Deduplication                   | Lasts until the event is delivered, or for `ttl`      | Lasts until the event is delivered or dead. `ttl` and debounce modes are ignored. |
 | A subscriber that runs too long | Runs to completion, and holds up the worker           | Fails its attempt after `subscriberTimeoutMs`, which is retried like any failure. |
 | Unreleased groups               | Removed after `groupedEventsTTL` (default 10 minutes) | Removed after 24 hours, or after `groupedEventsTTL` if that is longer.            |
 
 From the local provider, events are also stored and survive restarts, delivered by `worker` and `shared` instances only, retried with `attempts` and `backoff`, and ordered by `priority`. Deduplication applies, and a message's own `options` override the emit's, which the local provider ignores. Interceptors run when an event is emitted, before its delay, where the local provider runs them at delivery.
+
+## Ordering
+
+Events emitted with the same `orderingKey`, such as a product's ID, are delivered one at a time, in the order the event bus received them, across all instances. Events without a key are delivered in parallel, in no set order.
+
+```ts
+await eventBus.emit({
+  name: "product.updated",
+  data: { id: product.id },
+  options: { orderingKey: product.id },
+})
+```
+
+- An event that is retrying or delayed holds back the later events of its key.
+- An event that becomes a dead letter lets its key continue. Retrying it puts it at the end of its key.
+- Events emitted at the same time with the same key can be received in either order.
+- A grouped event joins its key when its group is released, not when it is emitted.
 
 ## Idle mode
 
@@ -201,7 +220,7 @@ The provider records these metrics through OpenTelemetry. They're exported when 
 | `event_bus.deliveries`        | Counter                                                | `event_name`, `subscriber_id`, `outcome` (`success` or `failure`) |
 | `event_bus.delivery.duration` | Histogram, in ms, buckets at 100ms, 1s and 10s         | `event_name`                                                      |
 | `event_bus.dead_letters`      | Counter                                                | `event_name`                                                      |
-| `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending` or `dead`)                      |
+| `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending`, `waiting` or `dead`)           |
 | `event_bus.queue.lag`         | Gauge, in ms: how long the oldest due event has waited | `event_name`                                                      |
 
 Queue depth and lag are sampled while delivering, pending events at most every 15 seconds and dead letters every 5 minutes, so reading them never queries the database. In idle mode, one more sample follows about 15 seconds after a burst, unless the queue is empty. One instance samples at a time: the others skip their turn and keep their last sample, and a sample that takes longer than a second is cut off. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.

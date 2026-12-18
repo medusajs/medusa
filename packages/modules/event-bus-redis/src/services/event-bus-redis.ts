@@ -46,7 +46,7 @@ type SubscribersMap = Map<string | symbol, EventBusTypes.SubscriberDescriptor[]>
 type IORedisEventType<T = unknown> = {
   name: string
   data: Omit<Event<T>, "name"> // See comment in `buildEvents` method
-  opts: BulkJobOptions & LegacyJobOptions
+  opts: BulkJobOptions & LegacyJobOptions & Pick<Options, "orderingKey">
 }
 
 const GROUPED_EVENTS_CHUNK_SIZE = 1000
@@ -427,7 +427,8 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
   private async addJobs<T>(events: IORedisEventType<T>[]) {
     const jobs = events.map(({ opts, ...event }) => {
-      const { debounce, ...jobOpts } = opts
+      // `orderingKey` only orders deliveries on the Postgres event bus.
+      const { debounce, orderingKey: _orderingKey, ...jobOpts } = opts
 
       return {
         ...event,

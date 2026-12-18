@@ -12,20 +12,27 @@ const withStatus =
     return `${column}status = '${status}' AND ${column}deleted_at IS NULL`
   }
 const pending = withStatus("pending")
+const waiting = withStatus("waiting")
 const dead = withStatus("dead")
 const grouped = withStatus("grouped")
+// Pending or waiting: the rows that hold their dedup id.
+const queued = (alias = "") => {
+  const column = alias ? `${alias}.` : ""
+  return `${column}status IN ('pending', 'waiting') AND ${column}deleted_at IS NULL`
+}
 const PENDING = pending()
+const WAITING = waiting()
 const DEAD = dead()
 const GROUPED = grouped()
 // The dedup index's predicate, which `ON CONFLICT` must name.
-const DEDUP_CONFLICT = `(dedup_id) WHERE ${PENDING} AND dedup_id IS NOT NULL`
+const DEDUP_CONFLICT = `(dedup_id) WHERE ${queued()} AND dedup_id IS NOT NULL`
 
 export const PURGE_BATCH_SIZE = 1000
 
 // The order rows are claimed in, and the columns a claim returns.
 const CLAIM_ORDER = "priority, available_at, id"
 const CLAIMED_COLUMNS =
-  "id, event_name, data, metadata, max_attempts, backoff, attempts, deliveries, completed_subscriber_ids"
+  "id, event_name, data, metadata, max_attempts, backoff, attempts, deliveries, completed_subscriber_ids, ordering_key"
 
 export type MessageRow = {
   id: string
@@ -37,6 +44,7 @@ export type MessageRow = {
   attempts: number
   deliveries: number
   completed_subscriber_ids: string[]
+  ordering_key: string | null
 }
 
 export type DeadLetterRow = Pick<
@@ -53,15 +61,87 @@ export type DeadLetterRow = Pick<
 }
 
 /**
- * $1: a JSON array of rows to insert. A row is due `wait_ms` from now, or, if
- * grouped, expires then. A pending row whose `dedup_id` is already pending is
+ * The last position taken in the key's queue, or 0 when the key has no
+ * pending or waiting row. Positions are only compared within a key, so they
+ * start over once it drains. Read under the key's lock. `key` must be
+ * qualified: unqualified, it would name the subqueries' own column.
+ */
+const lastPosition = (key: string) => `GREATEST(
+         (SELECT h.ordering_seq FROM ${TABLE} h
+          WHERE ${pending("h")} AND h.ordering_key = ${key}),
+         (SELECT max(w.ordering_seq) FROM ${TABLE} w
+          WHERE ${waiting("w")} AND w.ordering_key = ${key}),
+         0)`
+
+/**
+ * $1: ordering keys. Takes their transaction-scoped locks, in one order, so
+ * two transactions that lock several keys can't deadlock. Every statement
+ * that adds a key's rows or removes its head runs under it. A statement's
+ * snapshot is taken before it could wait for the lock, so the lock is taken
+ * by a statement of its own, before them.
+ */
+export const LOCK_ORDERING_KEYS = `SELECT count(pg_advisory_xact_lock(hashtext('${TABLE}'), h))
+       FROM (
+         SELECT DISTINCT hashtext(k) AS h FROM unnest($1::text[]) AS k
+         ORDER BY h
+       ) keys`
+
+/**
+ * $1: ordering keys. Makes the first waiting row of each key that has no
+ * pending row its head. Run under the keys' lock.
+ */
+export const PROMOTE_HEADS = `UPDATE ${TABLE}
+       SET status = 'pending',
+           updated_at = now()
+       WHERE id IN (
+         SELECT (
+           SELECT w.id FROM ${TABLE} w
+           WHERE ${waiting("w")} AND w.ordering_key = k.key
+           ORDER BY w.ordering_seq
+           LIMIT 1
+         )
+         FROM unnest($1::text[]) AS k(key)
+         WHERE NOT EXISTS (
+           SELECT 1 FROM ${TABLE} h
+           WHERE ${pending("h")} AND h.ordering_key = k.key
+         )
+       )`
+
+/**
+ * Keys with waiting rows but no head, which no statement of this provider
+ * leaves behind. Found in case one was, for example by a manual delete.
+ */
+export const STRANDED_KEYS = `SELECT DISTINCT w.ordering_key AS key FROM ${TABLE} w
+       WHERE ${waiting("w")}
+         AND NOT EXISTS (
+           SELECT 1 FROM ${TABLE} h
+           WHERE ${pending("h")} AND h.ordering_key = w.ordering_key
+         )
+       LIMIT ${PURGE_BATCH_SIZE}`
+
+/**
+ * $1: a JSON array of rows to insert, `ord` being each one's place in it. A
+ * row is due `wait_ms` from now, or, if grouped, expires then. A pending row
+ * with an ordering key waits at the end of its key's queue instead, for
+ * `PROMOTE_HEADS` to make it pending; the statement then runs under the
+ * keys' lock. A row whose `dedup_id` is already pending or waiting is
  * dropped, including a later repeat within the same array.
  */
 export const INSERT_MESSAGES = `INSERT INTO ${TABLE}
        (id, event_name, data, metadata, max_attempts, backoff, priority,
-        dedup_id, event_group_id, delay_ms, status, available_at)
+        dedup_id, event_group_id, ordering_key, ordering_seq, delay_ms, status,
+        available_at)
        SELECT m.id, m.event_name, m.data, m.metadata, m.max_attempts, m.backoff,
-              m.priority, m.dedup_id, m.event_group_id, m.delay_ms, m.status,
+              m.priority, m.dedup_id, m.event_group_id, m.ordering_key,
+              CASE WHEN m.status = 'pending' AND m.ordering_key IS NOT NULL
+                THEN ${lastPosition("m.ordering_key")} + row_number() OVER (
+                  PARTITION BY m.ordering_key, m.status ORDER BY m.ord
+                )
+              END,
+              m.delay_ms,
+              CASE WHEN m.status = 'pending' AND m.ordering_key IS NOT NULL
+                THEN 'waiting' ELSE m.status
+              END,
               now() + ${msInterval("m.wait_ms")}
        FROM jsonb_to_recordset($1::jsonb) AS m(
          id text,
@@ -73,11 +153,13 @@ export const INSERT_MESSAGES = `INSERT INTO ${TABLE}
          priority integer,
          dedup_id text,
          event_group_id text,
+         ordering_key text,
          delay_ms integer,
          status text,
-         wait_ms bigint
+         wait_ms bigint,
+         ord integer
        )
-       ORDER BY m.id
+       ORDER BY m.ord
        ON CONFLICT ${DEDUP_CONFLICT} DO NOTHING`
 
 /**
@@ -128,6 +210,14 @@ export const SAMPLE_LOCK = `SELECT pg_try_advisory_xact_lock(hashtext('event_bus
  * $1: the sample's statement timeout, in milliseconds, for its transaction.
  */
 export const SAMPLE_TIMEOUT = `SELECT set_config('statement_timeout', $1, true)`
+
+/**
+ * Rows waiting behind their ordering key's head, per event.
+ */
+export const WAITING_STATS = `SELECT event_name, count(*)::int AS count
+       FROM ${TABLE}
+       WHERE ${WAITING}
+       GROUP BY event_name`
 
 /**
  * Dead letters per event, counted from the dead-letter index.
@@ -232,29 +322,46 @@ export const LIST_DEAD = `SELECT id, event_name, data, metadata, attempts,
        LIMIT $2 OFFSET $3`
 
 /**
- * $1: ids. Completed subscribers are kept, so only the failed ones run again.
- * A dead letter whose dedup id is already pending stays dead, and of several
- * with one dedup id only the oldest is retried.
+ * $1: ids. The ordering keys of those that are dead letters.
  */
-export const RETRY_DEAD = `UPDATE ${TABLE}
-       SET status = 'pending',
+export const DEAD_ORDERING_KEYS = `SELECT DISTINCT ordering_key AS key FROM ${TABLE}
+       WHERE id = ANY($1::text[]) AND ${DEAD} AND ordering_key IS NOT NULL`
+
+/**
+ * $1: ids. Completed subscribers are kept, so only the failed ones run again.
+ * A dead letter whose dedup id is already pending or waiting stays dead, and
+ * of several with one dedup id only the oldest is retried. One with an
+ * ordering key goes to the end of its key's queue, in id order; the statement
+ * then runs under the keys' lock.
+ */
+export const RETRY_DEAD = `UPDATE ${TABLE} t
+       SET status = CASE WHEN t.ordering_key IS NULL
+                      THEN 'pending' ELSE 'waiting' END,
+           ordering_seq = CASE WHEN t.ordering_key IS NULL THEN NULL
+                            ELSE ${lastPosition("t.ordering_key")} + r.position END,
            attempts = 0,
            deliveries = 0,
            owner = NULL,
            available_at = now(),
            last_error = NULL,
            updated_at = now()
-       WHERE id IN (
-         SELECT DISTINCT ON (coalesce(d.dedup_id, d.id)) d.id
-         FROM ${TABLE} d
-         WHERE d.id = ANY($1::text[]) AND ${dead("d")}
-           AND NOT EXISTS (
-             SELECT 1 FROM ${TABLE} p
-             WHERE p.dedup_id = d.dedup_id AND ${pending("p")}
-           )
-         ORDER BY coalesce(d.dedup_id, d.id), d.available_at, d.id
-       )
-       RETURNING id`
+       FROM (
+         SELECT retried.id, row_number() OVER (
+                  PARTITION BY retried.ordering_key ORDER BY retried.id
+                ) AS position
+         FROM (
+           SELECT DISTINCT ON (coalesce(d.dedup_id, d.id)) d.id, d.ordering_key
+           FROM ${TABLE} d
+           WHERE d.id = ANY($1::text[]) AND ${dead("d")}
+             AND NOT EXISTS (
+               SELECT 1 FROM ${TABLE} p
+               WHERE p.dedup_id = d.dedup_id AND ${queued("p")}
+             )
+           ORDER BY coalesce(d.dedup_id, d.id), d.available_at, d.id
+         ) retried
+       ) r
+       WHERE t.id = r.id
+       RETURNING t.id`
 
 export type ReleasedRow = {
   id: string
@@ -265,32 +372,54 @@ export type ReleasedRow = {
 }
 
 /**
+ * $1: event group id. The ordering keys of its rows, which its release locks.
+ */
+export const GROUP_ORDERING_KEYS = `SELECT DISTINCT ordering_key AS key FROM ${TABLE}
+       WHERE ${GROUPED} AND event_group_id = $1 AND ordering_key IS NOT NULL`
+
+/**
  * $1: event group id, $2: the event names with a queued subscriber, or null
- * for all, $3: `published_at`. Takes the whole group, unless it expired, in
- * one statement, so of two releases of a group only one gets its rows. The
- * rows to deliver are inserted again as pending, under the same id and in emit
- * order, which ids follow; `ON CONFLICT` drops those whose dedup id is
- * pending, including a repeat within the group. Returns every row taken, in
- * emit order, and whether it was released.
+ * for all, $3: `published_at`, $4: the ordering keys locked for the release.
+ * Takes the whole group, unless it expired, in one statement, so of two
+ * releases of a group only one gets its rows. The rows to deliver are inserted again as pending, under
+ * the same id and in emit order, which ids follow; `ON CONFLICT` drops those
+ * whose dedup id is pending or waiting, including a repeat within the group.
+ * A row with an ordering key waits at the end of its key's queue instead, for
+ * `PROMOTE_HEADS`; one whose key isn't in $4, added to the group after its
+ * keys were read, stays grouped. Returns every row taken, in emit order, and
+ * whether it was released.
  */
 export const RELEASE_GROUP = `WITH taken AS (
          DELETE FROM ${TABLE}
          WHERE ${GROUPED} AND event_group_id = $1 AND available_at >= now()
+           AND (ordering_key IS NULL OR ordering_key = ANY($4::text[]))
          RETURNING id, event_name, data, metadata, max_attempts, backoff,
-                   priority, dedup_id, event_group_id, delay_ms, created_at
+                   priority, dedup_id, event_group_id, ordering_key, delay_ms,
+                   created_at
        ),
        released AS (
          INSERT INTO ${TABLE}
            (id, event_name, data, metadata, max_attempts, backoff, priority,
-            dedup_id, event_group_id, created_at, available_at)
-         SELECT id, event_name, data,
-                coalesce(metadata, '{}'::jsonb)
+            dedup_id, event_group_id, ordering_key, ordering_seq, status,
+            created_at, available_at)
+         SELECT tk.id, tk.event_name, tk.data,
+                coalesce(tk.metadata, '{}'::jsonb)
                   || jsonb_build_object('published_at', $3::text),
-                max_attempts, backoff, priority, dedup_id, event_group_id,
-                created_at, now() + ${msInterval("coalesce(delay_ms, 0)")}
-         FROM taken
-         WHERE $2::text[] IS NULL OR event_name = ANY($2::text[])
-         ORDER BY id
+                tk.max_attempts, tk.backoff, tk.priority, tk.dedup_id,
+                tk.event_group_id, tk.ordering_key,
+                CASE WHEN tk.ordering_key IS NOT NULL
+                  THEN ${lastPosition("tk.ordering_key")} + row_number() OVER (
+                    PARTITION BY tk.ordering_key ORDER BY tk.id
+                  )
+                END,
+                CASE WHEN tk.ordering_key IS NULL
+                  THEN 'pending' ELSE 'waiting'
+                END,
+                tk.created_at,
+                now() + ${msInterval("coalesce(tk.delay_ms, 0)")}
+         FROM taken tk
+         WHERE $2::text[] IS NULL OR tk.event_name = ANY($2::text[])
+         ORDER BY tk.id
          ON CONFLICT ${DEDUP_CONFLICT} DO NOTHING
          RETURNING id
        )

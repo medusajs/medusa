@@ -151,6 +151,43 @@ describe("RedisEventBusService", () => {
         expect(jobs[0].opts).not.toHaveProperty("debounce")
       })
 
+      it("should not pass the ordering key to BullMQ", async () => {
+        eventBus.subscribe("eventName", () => Promise.resolve())
+
+        await eventBus.emit(
+          [
+            {
+              name: "eventName",
+              data: { hi: "1234" },
+              options: { orderingKey: "prod_1" },
+            },
+          ],
+          { orderingKey: "prod_2", priority: 5 }
+        )
+
+        const [[jobs]] = queue.addBulk.mock.calls
+        expect(jobs[0].opts).not.toHaveProperty("orderingKey")
+        expect(jobs[0].opts.priority).toEqual(5)
+      })
+
+      it("should not pass the ordering key of released grouped events to BullMQ", async () => {
+        eventBus.subscribe("eventName", () => Promise.resolve())
+
+        redis.lrange = jest.fn().mockResolvedValue([
+          JSON.stringify({
+            name: "eventName",
+            data: { data: { hi: "1234" }, metadata: { eventGroupId: "group" } },
+            opts: { orderingKey: "prod_1" },
+          }),
+        ])
+        redis.unlink = jest.fn()
+
+        await eventBus.releaseGroupedEvents("group")
+
+        const [[jobs]] = queue.addBulk.mock.calls
+        expect(jobs[0].opts).not.toHaveProperty("orderingKey")
+      })
+
       it("should replace colons in custom job ids of released grouped events", async () => {
         eventBus.subscribe("eventName", () => Promise.resolve())
 

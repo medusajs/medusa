@@ -15,6 +15,7 @@ import {
   RELEASE_HELD,
   SAMPLE_LOCK,
   SAMPLE_TIMEOUT,
+  WAITING_STATS,
 } from "../sql"
 
 /**
@@ -79,6 +80,7 @@ const row = (overrides: Partial<MessageRow> = {}): MessageRow => ({
   backoff: null,
   attempts: 0,
   deliveries: 1,
+  ordering_key: null,
   completed_subscriber_ids: [],
   ...overrides,
 })
@@ -154,6 +156,7 @@ function setup({
   const clock = fakeClock()
   const dispatcher = new Dispatcher({
     client: client as never,
+    transaction: (run) => run(client as never),
     clock,
     owner: "evbus_owner",
     logger: logger as never,
@@ -210,7 +213,7 @@ describe("Dispatcher", () => {
       rows: [
         row({ id: "a", data: "a" }),
         row({ id: "b", data: "b" }),
-        row({ id: "c", data: "c" }),
+        row({ id: "k", data: "k", ordering_key: "key" }),
       ],
       concurrency: 1,
       subscribers: {
@@ -224,8 +227,9 @@ describe("Dispatcher", () => {
     await until(() => delivered.length === 3)
     await dispatcher.stop(0)
 
-    expect(delivered).toEqual(["a", "b", "c"])
-    // The pass claimed only the first; each delivery claimed the next.
+    expect(delivered).toEqual(["a", "b", "k"])
+    // The pass claimed only the first; each delivery claimed the next. The
+    // keyed one is deleted under its key's lock, so it claims nothing.
     const statements = queries
       .filter(({ sql }) =>
         [CLAIM_MESSAGES, DELETE_AND_CLAIM_NEXT, DELETE_DELIVERED].includes(sql)
@@ -235,7 +239,7 @@ describe("Dispatcher", () => {
       [CLAIM_MESSAGES, "evbus_owner"],
       [DELETE_AND_CLAIM_NEXT, "a"],
       [DELETE_AND_CLAIM_NEXT, "b"],
-      [DELETE_AND_CLAIM_NEXT, "c"],
+      [DELETE_DELIVERED, "k"],
     ])
     expect(
       queries.find(({ sql }) => sql === DELETE_AND_CLAIM_NEXT)?.params
@@ -804,12 +808,21 @@ describe("Dispatcher", () => {
       await settle()
 
       const sample = queries.filter(({ sql }) =>
-        [SAMPLE_LOCK, SAMPLE_TIMEOUT, PENDING_STATS, DEAD_STATS].includes(sql)
+        [
+          SAMPLE_LOCK,
+          SAMPLE_TIMEOUT,
+          PENDING_STATS,
+          WAITING_STATS,
+          DEAD_STATS,
+        ].includes(sql)
       )
       expect(sample.map(({ sql }) => sql)).toEqual([
         SAMPLE_LOCK,
         SAMPLE_TIMEOUT,
         PENDING_STATS,
+        SAMPLE_LOCK,
+        SAMPLE_TIMEOUT,
+        WAITING_STATS,
         SAMPLE_LOCK,
         SAMPLE_TIMEOUT,
         DEAD_STATS,
@@ -830,7 +843,10 @@ describe("Dispatcher", () => {
       expect(queries.some(({ sql }) => sql === SAMPLE_LOCK)).toBe(true)
       expect(queries.some(({ sql }) => sql === PENDING_STATS)).toBe(false)
       // Only the look-ahead's drain.
-      expect(sampled.mock.calls).toEqual([["pending", []]])
+      expect(sampled.mock.calls).toEqual([
+        ["pending", []],
+        ["waiting", []],
+      ])
       await dispatcher.stop(0)
     })
 
