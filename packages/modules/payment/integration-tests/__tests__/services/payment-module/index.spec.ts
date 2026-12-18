@@ -2372,6 +2372,29 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
 
       describe("AccountHolder", () => {
         describe("create", () => {
+          it("scopes the provider idempotency key to the provider", async () => {
+            const createAccountHolderMock = jest.spyOn(
+              (service as any).paymentProviderService_,
+              "createAccountHolder"
+            )
+
+            await service.createAccountHolder({
+              provider_id: "pp_system_default",
+              context: {
+                customer: { id: "cus_scoped", email: "scoped@example.com" },
+              },
+            })
+
+            expect(createAccountHolderMock).toHaveBeenCalledWith(
+              "pp_system_default",
+              {
+                context: expect.objectContaining({
+                  idempotency_key: "pp_system_default:cus_scoped",
+                }),
+              }
+            )
+          })
+
           it("returns the existing account holder when one already exists for the provider and external id", async () => {
             const input = {
               provider_id: "pp_system_default",
