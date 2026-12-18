@@ -25,6 +25,7 @@ import { Promotion } from "@models"
  * @param attributeUsage - the attribute usage in case of use_by_attribute or spend_by_attribute budget
  * @param budgetAllottedAmounts - the amounts already given out per budget id by earlier adjustments
  * in the same computeActions call. Updated with `amount` when a spend or spend_by_attribute adjustment fits.
+ * For usage and use_by_attribute budgets, holds the number of promotions already applied in the call.
  * @returns the exceeded action if the budget is exceeded, otherwise undefined
  */
 export function computeActionForBudgetExceeded(
@@ -63,7 +64,7 @@ export function computeActionForBudgetExceeded(
 
   const totalUsed = isSpend
     ? MathBN.add(campaignBudgetUsed, allottedAmount, amount)
-    : MathBN.add(campaignBudgetUsed, 1)
+    : MathBN.add(campaignBudgetUsed, allottedAmount, 1)
 
   if (campaignBudget.limit && MathBN.gt(totalUsed, campaignBudget.limit)) {
     return {

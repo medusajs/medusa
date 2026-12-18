@@ -1045,6 +1045,54 @@ moduleIntegrationTestRunner({
         expect(result).toEqual([])
       })
 
+      it("should count each promotion of the same campaign against a usage budget", async () => {
+        for (const code of ["USAGE_PROMO_A", "USAGE_PROMO_B"]) {
+          await createDefaultPromotion(service, {
+            code,
+            campaign_id: "campaign-id-2",
+            application_method: {
+              type: "fixed",
+              target_type: "items",
+              allocation: "each",
+              value: 100,
+              max_quantity: 1,
+              target_rules: [],
+            } as any,
+          })
+        }
+
+        await service.updateCampaigns({
+          id: "campaign-id-2",
+          budget: { used: 999, limit: 1000 },
+        })
+
+        const result = await service.computeActions(
+          ["USAGE_PROMO_A", "USAGE_PROMO_B"],
+          {
+            currency_code: "usd",
+            items: [
+              {
+                id: "item_cotton_tshirt",
+                quantity: 1,
+                subtotal: 1000,
+                original_total: 1000,
+                is_discountable: true,
+                product: { id: "prod_tshirt" },
+              },
+            ],
+          }
+        )
+
+        const parsed = JSON.parse(JSON.stringify(result))
+
+        expect(
+          parsed.filter((a) => a.action === "addItemAdjustment")
+        ).toHaveLength(1)
+        expect(
+          parsed.filter((a) => a.action === "campaignBudgetExceeded")
+        ).toHaveLength(1)
+      })
+
       describe("when code is not present in database", () => {
         it("should return empty array when promotion does not exist", async () => {
           const response = await service.computeActions(["DOES_NOT_EXIST"], {
