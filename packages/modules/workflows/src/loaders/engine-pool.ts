@@ -1,6 +1,7 @@
 import type { ConfigModule } from "@medusajs/framework/types"
 import { ModulesSdkUtils } from "@medusajs/framework/utils"
 import {
+  acquireDispatcherPool,
   ApplicationKnex,
   createDispatcherPool,
   databaseChannel,
@@ -46,6 +47,18 @@ export function createEngineKnex(
   pool: { max?: number } = {}
 ): EngineKnex | undefined {
   return createDispatcherPool(driver, configModule, shared, pool)
+}
+
+/**
+ * The engine's checkpoint pool, shared with the other queue dispatchers of
+ * this process on the same database, see `acquireDispatcherPool`.
+ */
+export function acquireEngineKnex(
+  configModule: ConfigModule | undefined,
+  shared: ApplicationKnex | undefined,
+  pool: { max?: number } = {}
+) {
+  return acquireDispatcherPool(driver, configModule, shared, pool)
 }
 
 /**

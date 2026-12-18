@@ -80,6 +80,25 @@ export const CLAIM_MESSAGES = claimSql({
 export const NEXT_DUE_AT = `SELECT min(available_at) AS at FROM ${TABLE}
        WHERE ${PENDING}`
 
+export type QueueStatsRow = {
+  event_name: string
+  status: "pending" | "dead"
+  count: number
+  lag_ms: number | null
+}
+
+/**
+ * Rows per event and status, and how long the oldest due pending row of each
+ * event has waited. A row whose lease is running is not due.
+ */
+export const QUEUE_STATS = `SELECT event_name, status, count(*)::int AS count,
+         (extract(epoch FROM now() - min(available_at)
+           FILTER (WHERE status = 'pending' AND available_at <= now()))
+           * 1000)::float8 AS lag_ms
+       FROM ${TABLE}
+       WHERE status IN ('pending', 'dead') AND deleted_at IS NULL
+       GROUP BY event_name, status`
+
 /**
  * $1: id, $2: owner.
  */
