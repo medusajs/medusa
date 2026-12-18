@@ -1,5 +1,23 @@
 # @medusajs/framework
 
+## 2.25.0
+
+### Patch Changes
+
+- [#18326](https://github.com/medusajs/medusa/pull/18326) [`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework): log a debug message when requested fields are removed by the allowed or disallowed lists
+
+- [#18379](https://github.com/medusajs/medusa/pull/18379) [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(framework): return a 400 instead of a 500 for a repeated or nested locale query
+
+- Updated dependencies [[`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54), [`381cc11`](https://github.com/medusajs/medusa/commit/381cc11fcfc3801827559bbf257f02761b05b2df), [`31063de`](https://github.com/medusajs/medusa/commit/31063de59613f374becf96b647fda88be625b611)]:
+  - @medusajs/types@2.25.0
+  - @medusajs/modules-sdk@2.25.0
+  - @medusajs/orchestration@2.25.0
+  - @medusajs/utils@2.25.0
+  - @medusajs/workflows-sdk@2.25.0
+  - @medusajs/cli@2.25.0
+  - @medusajs/deps@2.25.0
+  - @medusajs/telemetry@2.25.0
+
 ## 2.24.3
 
 ### Patch Changes
