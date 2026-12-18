@@ -1,20 +1,20 @@
 {
 	"schemaVersion": "2.0",
-	"id": 70582,
+	"id": 70603,
 	"name": "module-events",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 70745,
+			"id": 70766,
 			"name": "Cart",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70584,
+					"id": 70605,
 					"name": "CartWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -40,20 +40,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 8,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L8"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L8"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70585,
+							"id": 70606,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70586,
+									"id": 70607,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -102,7 +102,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 19,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L19"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L19"
 										}
 									],
 									"type": {
@@ -112,7 +112,7 @@
 									"defaultValue": "\"cart.created\""
 								},
 								{
-									"id": 70587,
+									"id": 70608,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -161,7 +161,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 30,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L30"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L30"
 										}
 									],
 									"type": {
@@ -171,7 +171,7 @@
 									"defaultValue": "\"cart.updated\""
 								},
 								{
-									"id": 70588,
+									"id": 70609,
 									"name": "CUSTOMER_UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -202,7 +202,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 41,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L41"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L41"
 										}
 									],
 									"type": {
@@ -212,7 +212,7 @@
 									"defaultValue": "\"cart.customer_updated\""
 								},
 								{
-									"id": 70589,
+									"id": 70610,
 									"name": "REGION_UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -269,7 +269,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 53,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L53"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L53"
 										}
 									],
 									"type": {
@@ -279,7 +279,7 @@
 									"defaultValue": "\"cart.region_updated\""
 								},
 								{
-									"id": 70590,
+									"id": 70611,
 									"name": "CUSTOMER_TRANSFERRED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -337,7 +337,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 68,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L68"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L68"
 										}
 									],
 									"type": {
@@ -351,11 +351,11 @@
 								{
 									"title": "Properties",
 									"children": [
-										70586,
-										70587,
-										70588,
-										70589,
-										70590
+										70607,
+										70608,
+										70609,
+										70610,
+										70611
 									]
 								}
 							]
@@ -368,7 +368,7 @@
 				{
 					"title": "Variables",
 					"children": [
-						70584
+						70605
 					]
 				}
 			],
@@ -376,20 +376,20 @@
 				{
 					"title": "Cart",
 					"children": [
-						70584
+						70605
 					]
 				}
 			]
 		},
 		{
-			"id": 70746,
+			"id": 70767,
 			"name": "Customer",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70591,
+					"id": 70612,
 					"name": "CustomerWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -415,20 +415,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 75,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L75"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L75"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70592,
+							"id": 70613,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70593,
+									"id": 70614,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -477,7 +477,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 86,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L86"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L86"
 										}
 									],
 									"type": {
@@ -487,7 +487,7 @@
 									"defaultValue": "\"customer.created\""
 								},
 								{
-									"id": 70594,
+									"id": 70615,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -536,7 +536,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 97,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L97"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L97"
 										}
 									],
 									"type": {
@@ -546,7 +546,7 @@
 									"defaultValue": "\"customer.updated\""
 								},
 								{
-									"id": 70595,
+									"id": 70616,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -595,7 +595,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 108,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L108"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L108"
 										}
 									],
 									"type": {
@@ -609,9 +609,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70593,
-										70594,
-										70595
+										70614,
+										70615,
+										70616
 									]
 								}
 							]
@@ -624,7 +624,7 @@
 				{
 					"title": "Variables",
 					"children": [
-						70591
+						70612
 					]
 				}
 			],
@@ -632,20 +632,20 @@
 				{
 					"title": "Customer",
 					"children": [
-						70591
+						70612
 					]
 				}
 			]
 		},
 		{
-			"id": 70747,
+			"id": 70768,
 			"name": "Order",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70596,
+					"id": 70617,
 					"name": "OrderWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -671,20 +671,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 115,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L115"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L115"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70597,
+							"id": 70618,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70598,
+									"id": 70619,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -733,7 +733,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 127,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L127"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L127"
 										}
 									],
 									"type": {
@@ -743,7 +743,7 @@
 									"defaultValue": "\"order.updated\""
 								},
 								{
-									"id": 70599,
+									"id": 70620,
 									"name": "PLACED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -792,7 +792,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 140,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L140"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L140"
 										}
 									],
 									"type": {
@@ -802,7 +802,7 @@
 									"defaultValue": "\"order.placed\""
 								},
 								{
-									"id": 70600,
+									"id": 70621,
 									"name": "CANCELED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -851,7 +851,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 151,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L151"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L151"
 										}
 									],
 									"type": {
@@ -861,7 +861,7 @@
 									"defaultValue": "\"order.canceled\""
 								},
 								{
-									"id": 70601,
+									"id": 70622,
 									"name": "COMPLETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -910,7 +910,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 162,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L162"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L162"
 										}
 									],
 									"type": {
@@ -920,7 +920,7 @@
 									"defaultValue": "\"order.completed\""
 								},
 								{
-									"id": 70602,
+									"id": 70623,
 									"name": "ARCHIVED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -969,7 +969,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 173,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L173"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L173"
 										}
 									],
 									"type": {
@@ -979,7 +979,7 @@
 									"defaultValue": "\"order.archived\""
 								},
 								{
-									"id": 70603,
+									"id": 70624,
 									"name": "FULFILLMENT_CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1028,7 +1028,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 187,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L187"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L187"
 										}
 									],
 									"type": {
@@ -1038,7 +1038,7 @@
 									"defaultValue": "\"order.fulfillment_created\""
 								},
 								{
-									"id": 70604,
+									"id": 70625,
 									"name": "FULFILLMENT_CANCELED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1087,7 +1087,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 200,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L200"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L200"
 										}
 									],
 									"type": {
@@ -1097,7 +1097,7 @@
 									"defaultValue": "\"order.fulfillment_canceled\""
 								},
 								{
-									"id": 70605,
+									"id": 70626,
 									"name": "RETURN_REQUESTED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1146,7 +1146,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 213,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L213"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L213"
 										}
 									],
 									"type": {
@@ -1156,7 +1156,7 @@
 									"defaultValue": "\"order.return_requested\""
 								},
 								{
-									"id": 70606,
+									"id": 70627,
 									"name": "RETURN_RECEIVED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1205,7 +1205,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 225,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L225"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L225"
 										}
 									],
 									"type": {
@@ -1215,7 +1215,7 @@
 									"defaultValue": "\"order.return_received\""
 								},
 								{
-									"id": 70607,
+									"id": 70628,
 									"name": "CLAIM_CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1264,7 +1264,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 238,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L238"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L238"
 										}
 									],
 									"type": {
@@ -1274,7 +1274,7 @@
 									"defaultValue": "\"order.claim_created\""
 								},
 								{
-									"id": 70608,
+									"id": 70629,
 									"name": "EXCHANGE_CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1323,7 +1323,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 250,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L250"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L250"
 										}
 									],
 									"type": {
@@ -1333,7 +1333,7 @@
 									"defaultValue": "\"order.exchange_created\""
 								},
 								{
-									"id": 70609,
+									"id": 70630,
 									"name": "TRANSFER_REQUESTED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1382,7 +1382,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 264,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L264"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L264"
 										}
 									],
 									"type": {
@@ -1396,18 +1396,18 @@
 								{
 									"title": "Properties",
 									"children": [
-										70598,
-										70599,
-										70600,
-										70601,
-										70602,
-										70603,
-										70604,
-										70605,
-										70606,
-										70607,
-										70608,
-										70609
+										70619,
+										70620,
+										70621,
+										70622,
+										70623,
+										70624,
+										70625,
+										70626,
+										70627,
+										70628,
+										70629,
+										70630
 									]
 								}
 							]
@@ -1416,7 +1416,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70610,
+					"id": 70631,
 					"name": "OrderEditWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -1442,20 +1442,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 271,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L271"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L271"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70611,
+							"id": 70632,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70612,
+									"id": 70633,
 									"name": "REQUESTED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1513,7 +1513,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 286,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L286"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L286"
 										}
 									],
 									"type": {
@@ -1523,7 +1523,7 @@
 									"defaultValue": "\"order-edit.requested\""
 								},
 								{
-									"id": 70613,
+									"id": 70634,
 									"name": "CONFIRMED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1581,7 +1581,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 301,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L301"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L301"
 										}
 									],
 									"type": {
@@ -1591,7 +1591,7 @@
 									"defaultValue": "\"order-edit.confirmed\""
 								},
 								{
-									"id": 70614,
+									"id": 70635,
 									"name": "CANCELED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1649,7 +1649,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 315,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L315"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L315"
 										}
 									],
 									"type": {
@@ -1663,9 +1663,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70612,
-										70613,
-										70614
+										70633,
+										70634,
+										70635
 									]
 								}
 							]
@@ -1678,8 +1678,8 @@
 				{
 					"title": "Variables",
 					"children": [
-						70596,
-						70610
+						70617,
+						70631
 					]
 				}
 			],
@@ -1687,26 +1687,26 @@
 				{
 					"title": "Order",
 					"children": [
-						70596
+						70617
 					]
 				},
 				{
 					"title": "Order Edit",
 					"children": [
-						70610
+						70631
 					]
 				}
 			]
 		},
 		{
-			"id": 70748,
+			"id": 70769,
 			"name": "User",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70615,
+					"id": 70636,
 					"name": "UserWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -1732,20 +1732,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 322,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L322"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L322"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70616,
+							"id": 70637,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70617,
+									"id": 70638,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1794,7 +1794,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 333,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L333"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L333"
 										}
 									],
 									"type": {
@@ -1804,7 +1804,7 @@
 									"defaultValue": "\"user.created\""
 								},
 								{
-									"id": 70618,
+									"id": 70639,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1853,7 +1853,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 344,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L344"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L344"
 										}
 									],
 									"type": {
@@ -1863,7 +1863,7 @@
 									"defaultValue": "\"user.updated\""
 								},
 								{
-									"id": 70619,
+									"id": 70640,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1912,7 +1912,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 355,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L355"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L355"
 										}
 									],
 									"type": {
@@ -1926,9 +1926,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70617,
-										70618,
-										70619
+										70638,
+										70639,
+										70640
 									]
 								}
 							]
@@ -1937,7 +1937,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70688,
+					"id": 70709,
 					"name": "InviteWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -1963,20 +1963,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 974,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L974"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L974"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70689,
+							"id": 70710,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70690,
+									"id": 70711,
 									"name": "ACCEPTED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2025,7 +2025,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 985,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L985"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L985"
 										}
 									],
 									"type": {
@@ -2035,7 +2035,7 @@
 									"defaultValue": "\"invite.accepted\""
 								},
 								{
-									"id": 70691,
+									"id": 70712,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2084,7 +2084,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 997,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L997"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L997"
 										}
 									],
 									"type": {
@@ -2094,7 +2094,7 @@
 									"defaultValue": "\"invite.created\""
 								},
 								{
-									"id": 70692,
+									"id": 70713,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2143,7 +2143,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1008,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1008"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1008"
 										}
 									],
 									"type": {
@@ -2153,7 +2153,7 @@
 									"defaultValue": "\"invite.deleted\""
 								},
 								{
-									"id": 70693,
+									"id": 70714,
 									"name": "RESENT",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2202,7 +2202,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1021,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1021"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1021"
 										}
 									],
 									"type": {
@@ -2216,10 +2216,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										70690,
-										70691,
-										70692,
-										70693
+										70711,
+										70712,
+										70713,
+										70714
 									]
 								}
 							]
@@ -2232,8 +2232,8 @@
 				{
 					"title": "Variables",
 					"children": [
-						70615,
-						70688
+						70636,
+						70709
 					]
 				}
 			],
@@ -2241,26 +2241,26 @@
 				{
 					"title": "User",
 					"children": [
-						70615
+						70636
 					]
 				},
 				{
 					"title": "Invite",
 					"children": [
-						70688
+						70709
 					]
 				}
 			]
 		},
 		{
-			"id": 70749,
+			"id": 70770,
 			"name": "Auth",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70739,
+					"id": 70760,
 					"name": "AuthEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -2286,20 +2286,20 @@
 							"fileName": "auth/events.ts",
 							"line": 5,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/auth/events.ts#L5"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/auth/events.ts#L5"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70740,
+							"id": 70761,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70741,
+									"id": 70762,
 									"name": "MFA_ENABLED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2357,7 +2357,7 @@
 											"fileName": "auth/events.ts",
 											"line": 19,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/auth/events.ts#L19"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/auth/events.ts#L19"
 										}
 									],
 									"type": {
@@ -2367,7 +2367,7 @@
 									"defaultValue": "\"auth.mfa_enabled\""
 								},
 								{
-									"id": 70742,
+									"id": 70763,
 									"name": "MFA_DISABLED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2425,7 +2425,7 @@
 											"fileName": "auth/events.ts",
 											"line": 33,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/auth/events.ts#L33"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/auth/events.ts#L33"
 										}
 									],
 									"type": {
@@ -2435,7 +2435,7 @@
 									"defaultValue": "\"auth.mfa_disabled\""
 								},
 								{
-									"id": 70743,
+									"id": 70764,
 									"name": "MFA_RECOVERY_CODES_GENERATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2493,7 +2493,7 @@
 											"fileName": "auth/events.ts",
 											"line": 46,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/auth/events.ts#L46"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/auth/events.ts#L46"
 										}
 									],
 									"type": {
@@ -2503,7 +2503,7 @@
 									"defaultValue": "\"auth.mfa_recovery_codes_generated\""
 								},
 								{
-									"id": 70744,
+									"id": 70765,
 									"name": "CREDENTIALS_UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2561,7 +2561,7 @@
 											"fileName": "auth/events.ts",
 											"line": 59,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/auth/events.ts#L59"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/auth/events.ts#L59"
 										}
 									],
 									"type": {
@@ -2575,10 +2575,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										70741,
-										70742,
-										70743,
-										70744
+										70762,
+										70763,
+										70764,
+										70765
 									]
 								}
 							]
@@ -2587,7 +2587,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70620,
+					"id": 70641,
 					"name": "AuthWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -2613,20 +2613,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 362,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L362"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L362"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70621,
+							"id": 70642,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70622,
+									"id": 70643,
 									"name": "PASSWORD_RESET",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2675,7 +2675,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 377,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L377"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L377"
 										}
 									],
 									"type": {
@@ -2685,7 +2685,7 @@
 									"defaultValue": "\"auth.password_reset\""
 								},
 								{
-									"id": 70623,
+									"id": 70644,
 									"name": "VERIFICATION_REQUESTED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2783,7 +2783,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 401,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L401"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L401"
 										}
 									],
 									"type": {
@@ -2797,8 +2797,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										70622,
-										70623
+										70643,
+										70644
 									]
 								}
 							]
@@ -2811,8 +2811,8 @@
 				{
 					"title": "Variables",
 					"children": [
-						70739,
-						70620
+						70760,
+						70641
 					]
 				}
 			],
@@ -2820,21 +2820,21 @@
 				{
 					"title": "Auth",
 					"children": [
-						70620,
-						70739
+						70641,
+						70760
 					]
 				}
 			]
 		},
 		{
-			"id": 70750,
+			"id": 70771,
 			"name": "Sales Channel",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70624,
+					"id": 70645,
 					"name": "SalesChannelWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -2860,20 +2860,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 408,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L408"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L408"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70625,
+							"id": 70646,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70626,
+									"id": 70647,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2922,7 +2922,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 419,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L419"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L419"
 										}
 									],
 									"type": {
@@ -2932,7 +2932,7 @@
 									"defaultValue": "\"sales-channel.created\""
 								},
 								{
-									"id": 70627,
+									"id": 70648,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2981,7 +2981,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 430,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L430"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L430"
 										}
 									],
 									"type": {
@@ -2991,7 +2991,7 @@
 									"defaultValue": "\"sales-channel.updated\""
 								},
 								{
-									"id": 70628,
+									"id": 70649,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3040,7 +3040,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 441,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L441"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L441"
 										}
 									],
 									"type": {
@@ -3054,9 +3054,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70626,
-										70627,
-										70628
+										70647,
+										70648,
+										70649
 									]
 								}
 							]
@@ -3069,7 +3069,7 @@
 				{
 					"title": "Variables",
 					"children": [
-						70624
+						70645
 					]
 				}
 			],
@@ -3077,20 +3077,20 @@
 				{
 					"title": "Sales Channel",
 					"children": [
-						70624
+						70645
 					]
 				}
 			]
 		},
 		{
-			"id": 70751,
+			"id": 70772,
 			"name": "Product",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70629,
+					"id": 70650,
 					"name": "ProductCategoryWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -3116,20 +3116,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 448,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L448"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L448"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70630,
+							"id": 70651,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70631,
+									"id": 70652,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3178,7 +3178,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 459,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L459"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L459"
 										}
 									],
 									"type": {
@@ -3188,7 +3188,7 @@
 									"defaultValue": "\"product-category.created\""
 								},
 								{
-									"id": 70632,
+									"id": 70653,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3237,7 +3237,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 470,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L470"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L470"
 										}
 									],
 									"type": {
@@ -3247,7 +3247,7 @@
 									"defaultValue": "\"product-category.updated\""
 								},
 								{
-									"id": 70633,
+									"id": 70654,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3296,7 +3296,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 481,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L481"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L481"
 										}
 									],
 									"type": {
@@ -3310,9 +3310,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70631,
-										70632,
-										70633
+										70652,
+										70653,
+										70654
 									]
 								}
 							]
@@ -3321,7 +3321,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70634,
+					"id": 70655,
 					"name": "ProductCollectionWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -3347,20 +3347,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 488,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L488"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L488"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70635,
+							"id": 70656,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70636,
+									"id": 70657,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3409,7 +3409,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 499,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L499"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L499"
 										}
 									],
 									"type": {
@@ -3419,7 +3419,7 @@
 									"defaultValue": "\"product-collection.created\""
 								},
 								{
-									"id": 70637,
+									"id": 70658,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3468,7 +3468,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 510,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L510"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L510"
 										}
 									],
 									"type": {
@@ -3478,7 +3478,7 @@
 									"defaultValue": "\"product-collection.updated\""
 								},
 								{
-									"id": 70638,
+									"id": 70659,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3527,7 +3527,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 521,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L521"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L521"
 										}
 									],
 									"type": {
@@ -3541,9 +3541,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70636,
-										70637,
-										70638
+										70657,
+										70658,
+										70659
 									]
 								}
 							]
@@ -3552,7 +3552,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70639,
+					"id": 70660,
 					"name": "ProductVariantWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -3578,20 +3578,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 528,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L528"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L528"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70640,
+							"id": 70661,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70641,
+									"id": 70662,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3640,7 +3640,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 539,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L539"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L539"
 										}
 									],
 									"type": {
@@ -3650,7 +3650,7 @@
 									"defaultValue": "\"product-variant.updated\""
 								},
 								{
-									"id": 70642,
+									"id": 70663,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3699,7 +3699,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 550,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L550"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L550"
 										}
 									],
 									"type": {
@@ -3709,7 +3709,7 @@
 									"defaultValue": "\"product-variant.created\""
 								},
 								{
-									"id": 70643,
+									"id": 70664,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3758,7 +3758,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 561,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L561"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L561"
 										}
 									],
 									"type": {
@@ -3772,9 +3772,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70641,
-										70642,
-										70643
+										70662,
+										70663,
+										70664
 									]
 								}
 							]
@@ -3783,7 +3783,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70644,
+					"id": 70665,
 					"name": "ProductWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -3809,20 +3809,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 568,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L568"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L568"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70645,
+							"id": 70666,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70646,
+									"id": 70667,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3871,7 +3871,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 579,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L579"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L579"
 										}
 									],
 									"type": {
@@ -3881,7 +3881,7 @@
 									"defaultValue": "\"product.updated\""
 								},
 								{
-									"id": 70647,
+									"id": 70668,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3930,7 +3930,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 590,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L590"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L590"
 										}
 									],
 									"type": {
@@ -3940,7 +3940,7 @@
 									"defaultValue": "\"product.created\""
 								},
 								{
-									"id": 70648,
+									"id": 70669,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3989,7 +3989,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 601,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L601"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L601"
 										}
 									],
 									"type": {
@@ -4003,9 +4003,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70646,
-										70647,
-										70648
+										70667,
+										70668,
+										70669
 									]
 								}
 							]
@@ -4014,7 +4014,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70649,
+					"id": 70670,
 					"name": "ProductTypeWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -4040,20 +4040,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 608,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L608"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L608"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70650,
+							"id": 70671,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70651,
+									"id": 70672,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4102,7 +4102,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 619,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L619"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L619"
 										}
 									],
 									"type": {
@@ -4112,7 +4112,7 @@
 									"defaultValue": "\"product-type.updated\""
 								},
 								{
-									"id": 70652,
+									"id": 70673,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4161,7 +4161,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 630,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L630"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L630"
 										}
 									],
 									"type": {
@@ -4171,7 +4171,7 @@
 									"defaultValue": "\"product-type.created\""
 								},
 								{
-									"id": 70653,
+									"id": 70674,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4220,7 +4220,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 641,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L641"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L641"
 										}
 									],
 									"type": {
@@ -4234,9 +4234,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70651,
-										70652,
-										70653
+										70672,
+										70673,
+										70674
 									]
 								}
 							]
@@ -4245,7 +4245,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70654,
+					"id": 70675,
 					"name": "ProductTagWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -4271,20 +4271,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 648,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L648"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L648"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70655,
+							"id": 70676,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70656,
+									"id": 70677,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4333,7 +4333,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 659,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L659"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L659"
 										}
 									],
 									"type": {
@@ -4343,7 +4343,7 @@
 									"defaultValue": "\"product-tag.updated\""
 								},
 								{
-									"id": 70657,
+									"id": 70678,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4392,7 +4392,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 670,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L670"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L670"
 										}
 									],
 									"type": {
@@ -4402,7 +4402,7 @@
 									"defaultValue": "\"product-tag.created\""
 								},
 								{
-									"id": 70658,
+									"id": 70679,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4451,7 +4451,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 681,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L681"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L681"
 										}
 									],
 									"type": {
@@ -4465,9 +4465,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70656,
-										70657,
-										70658
+										70677,
+										70678,
+										70679
 									]
 								}
 							]
@@ -4476,7 +4476,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70659,
+					"id": 70680,
 					"name": "ProductOptionWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -4502,20 +4502,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 688,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L688"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L688"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70660,
+							"id": 70681,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70661,
+									"id": 70682,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4564,7 +4564,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 699,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L699"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L699"
 										}
 									],
 									"type": {
@@ -4574,7 +4574,7 @@
 									"defaultValue": "\"product-option.updated\""
 								},
 								{
-									"id": 70662,
+									"id": 70683,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4623,7 +4623,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 710,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L710"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L710"
 										}
 									],
 									"type": {
@@ -4633,7 +4633,7 @@
 									"defaultValue": "\"product-option.created\""
 								},
 								{
-									"id": 70663,
+									"id": 70684,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4682,7 +4682,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 721,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L721"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L721"
 										}
 									],
 									"type": {
@@ -4696,9 +4696,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70661,
-										70662,
-										70663
+										70682,
+										70683,
+										70684
 									]
 								}
 							]
@@ -4707,7 +4707,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70664,
+					"id": 70685,
 					"name": "ProductOptionValueWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -4733,20 +4733,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 728,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L728"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L728"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70665,
+							"id": 70686,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70666,
+									"id": 70687,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4804,7 +4804,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 741,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L741"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L741"
 										}
 									],
 									"type": {
@@ -4814,7 +4814,7 @@
 									"defaultValue": "\"product-option-value.updated\""
 								},
 								{
-									"id": 70667,
+									"id": 70688,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4872,7 +4872,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 754,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L754"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L754"
 										}
 									],
 									"type": {
@@ -4886,8 +4886,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										70666,
-										70667
+										70687,
+										70688
 									]
 								}
 							]
@@ -4900,14 +4900,14 @@
 				{
 					"title": "Variables",
 					"children": [
-						70629,
-						70634,
-						70639,
-						70644,
-						70649,
-						70654,
-						70659,
-						70664
+						70650,
+						70655,
+						70660,
+						70665,
+						70670,
+						70675,
+						70680,
+						70685
 					]
 				}
 			],
@@ -4915,62 +4915,62 @@
 				{
 					"title": "Product Category",
 					"children": [
-						70629
+						70650
 					]
 				},
 				{
 					"title": "Product Collection",
 					"children": [
-						70634
+						70655
 					]
 				},
 				{
 					"title": "Product Variant",
 					"children": [
-						70639
+						70660
 					]
 				},
 				{
 					"title": "Product",
 					"children": [
-						70644
+						70665
 					]
 				},
 				{
 					"title": "Product Type",
 					"children": [
-						70649
+						70670
 					]
 				},
 				{
 					"title": "Product Tag",
 					"children": [
-						70654
+						70675
 					]
 				},
 				{
 					"title": "Product Option",
 					"children": [
-						70659
+						70680
 					]
 				},
 				{
 					"title": "Product Option Value",
 					"children": [
-						70664
+						70685
 					]
 				}
 			]
 		},
 		{
-			"id": 70752,
+			"id": 70773,
 			"name": "Pricing",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70668,
+					"id": 70689,
 					"name": "PriceListWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -4996,20 +4996,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 761,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L761"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L761"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70669,
+							"id": 70690,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70670,
+									"id": 70691,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5067,7 +5067,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 774,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L774"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L774"
 										}
 									],
 									"type": {
@@ -5077,7 +5077,7 @@
 									"defaultValue": "\"price-list.created\""
 								},
 								{
-									"id": 70671,
+									"id": 70692,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5135,7 +5135,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 787,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L787"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L787"
 										}
 									],
 									"type": {
@@ -5145,7 +5145,7 @@
 									"defaultValue": "\"price-list.updated\""
 								},
 								{
-									"id": 70672,
+									"id": 70693,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5203,7 +5203,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 800,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L800"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L800"
 										}
 									],
 									"type": {
@@ -5213,7 +5213,7 @@
 									"defaultValue": "\"price-list.deleted\""
 								},
 								{
-									"id": 70673,
+									"id": 70694,
 									"name": "PRICES_ADDED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5271,7 +5271,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 814,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L814"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L814"
 										}
 									],
 									"type": {
@@ -5281,7 +5281,7 @@
 									"defaultValue": "\"price-list.prices_added\""
 								},
 								{
-									"id": 70674,
+									"id": 70695,
 									"name": "PRICES_UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5339,7 +5339,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 828,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L828"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L828"
 										}
 									],
 									"type": {
@@ -5349,7 +5349,7 @@
 									"defaultValue": "\"price-list.prices_updated\""
 								},
 								{
-									"id": 70675,
+									"id": 70696,
 									"name": "PRICES_REMOVED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5407,7 +5407,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 842,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L842"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L842"
 										}
 									],
 									"type": {
@@ -5421,12 +5421,12 @@
 								{
 									"title": "Properties",
 									"children": [
-										70670,
-										70671,
-										70672,
-										70673,
-										70674,
-										70675
+										70691,
+										70692,
+										70693,
+										70694,
+										70695,
+										70696
 									]
 								}
 							]
@@ -5439,7 +5439,7 @@
 				{
 					"title": "Variables",
 					"children": [
-						70668
+						70689
 					]
 				}
 			],
@@ -5447,20 +5447,20 @@
 				{
 					"title": "Price List",
 					"children": [
-						70668
+						70689
 					]
 				}
 			]
 		},
 		{
-			"id": 70753,
+			"id": 70774,
 			"name": "Promotion",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70676,
+					"id": 70697,
 					"name": "PromotionWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -5486,20 +5486,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 849,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L849"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L849"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70677,
+							"id": 70698,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70678,
+									"id": 70699,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5557,7 +5557,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 862,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L862"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L862"
 										}
 									],
 									"type": {
@@ -5567,7 +5567,7 @@
 									"defaultValue": "\"promotion.created\""
 								},
 								{
-									"id": 70679,
+									"id": 70700,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5625,7 +5625,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 875,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L875"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L875"
 										}
 									],
 									"type": {
@@ -5635,7 +5635,7 @@
 									"defaultValue": "\"promotion.updated\""
 								},
 								{
-									"id": 70680,
+									"id": 70701,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5693,7 +5693,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 888,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L888"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L888"
 										}
 									],
 									"type": {
@@ -5703,7 +5703,7 @@
 									"defaultValue": "\"promotion.deleted\""
 								},
 								{
-									"id": 70681,
+									"id": 70702,
 									"name": "RULES_UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5761,7 +5761,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 906,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L906"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L906"
 										}
 									],
 									"type": {
@@ -5775,10 +5775,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										70678,
-										70679,
-										70680,
-										70681
+										70699,
+										70700,
+										70701,
+										70702
 									]
 								}
 							]
@@ -5787,7 +5787,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70682,
+					"id": 70703,
 					"name": "CampaignWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -5813,20 +5813,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 913,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L913"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L913"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70683,
+							"id": 70704,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70684,
+									"id": 70705,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5884,7 +5884,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 926,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L926"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L926"
 										}
 									],
 									"type": {
@@ -5894,7 +5894,7 @@
 									"defaultValue": "\"campaign.created\""
 								},
 								{
-									"id": 70685,
+									"id": 70706,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5952,7 +5952,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 939,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L939"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L939"
 										}
 									],
 									"type": {
@@ -5962,7 +5962,7 @@
 									"defaultValue": "\"campaign.updated\""
 								},
 								{
-									"id": 70686,
+									"id": 70707,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6020,7 +6020,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 952,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L952"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L952"
 										}
 									],
 									"type": {
@@ -6030,7 +6030,7 @@
 									"defaultValue": "\"campaign.deleted\""
 								},
 								{
-									"id": 70687,
+									"id": 70708,
 									"name": "PROMOTIONS_UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6088,7 +6088,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 967,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L967"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L967"
 										}
 									],
 									"type": {
@@ -6102,10 +6102,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										70684,
-										70685,
-										70686,
-										70687
+										70705,
+										70706,
+										70707,
+										70708
 									]
 								}
 							]
@@ -6118,8 +6118,8 @@
 				{
 					"title": "Variables",
 					"children": [
-						70676,
-						70682
+						70697,
+						70703
 					]
 				}
 			],
@@ -6127,26 +6127,26 @@
 				{
 					"title": "Promotion",
 					"children": [
-						70676
+						70697
 					]
 				},
 				{
 					"title": "Campaign",
 					"children": [
-						70682
+						70703
 					]
 				}
 			]
 		},
 		{
-			"id": 70754,
+			"id": 70775,
 			"name": "Region",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70694,
+					"id": 70715,
 					"name": "RegionWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -6172,20 +6172,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 1028,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1028"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1028"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70695,
+							"id": 70716,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70696,
+									"id": 70717,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6234,7 +6234,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1039,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1039"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1039"
 										}
 									],
 									"type": {
@@ -6244,7 +6244,7 @@
 									"defaultValue": "\"region.updated\""
 								},
 								{
-									"id": 70697,
+									"id": 70718,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6293,7 +6293,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1050,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1050"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1050"
 										}
 									],
 									"type": {
@@ -6303,7 +6303,7 @@
 									"defaultValue": "\"region.created\""
 								},
 								{
-									"id": 70698,
+									"id": 70719,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6352,7 +6352,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1061,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1061"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1061"
 										}
 									],
 									"type": {
@@ -6366,9 +6366,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70696,
-										70697,
-										70698
+										70717,
+										70718,
+										70719
 									]
 								}
 							]
@@ -6381,7 +6381,7 @@
 				{
 					"title": "Variables",
 					"children": [
-						70694
+						70715
 					]
 				}
 			],
@@ -6389,20 +6389,20 @@
 				{
 					"title": "Region",
 					"children": [
-						70694
+						70715
 					]
 				}
 			]
 		},
 		{
-			"id": 70755,
+			"id": 70776,
 			"name": "Fulfillment",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70699,
+					"id": 70720,
 					"name": "FulfillmentWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -6428,20 +6428,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 1068,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1068"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1068"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70700,
+							"id": 70721,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70701,
+									"id": 70722,
 									"name": "SHIPMENT_CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6490,7 +6490,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1080,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1080"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1080"
 										}
 									],
 									"type": {
@@ -6500,7 +6500,7 @@
 									"defaultValue": "\"shipment.created\""
 								},
 								{
-									"id": 70702,
+									"id": 70723,
 									"name": "DELIVERY_CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6549,7 +6549,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1091,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1091"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1091"
 										}
 									],
 									"type": {
@@ -6563,8 +6563,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										70701,
-										70702
+										70722,
+										70723
 									]
 								}
 							]
@@ -6573,7 +6573,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70703,
+					"id": 70724,
 					"name": "ShippingOptionTypeWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -6599,20 +6599,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 1098,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1098"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1098"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70704,
+							"id": 70725,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70705,
+									"id": 70726,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6670,7 +6670,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1111,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1111"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1111"
 										}
 									],
 									"type": {
@@ -6680,7 +6680,7 @@
 									"defaultValue": "\"shipping-option-type.updated\""
 								},
 								{
-									"id": 70706,
+									"id": 70727,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6738,7 +6738,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1124,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1124"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1124"
 										}
 									],
 									"type": {
@@ -6748,7 +6748,7 @@
 									"defaultValue": "\"shipping-option-type.created\""
 								},
 								{
-									"id": 70707,
+									"id": 70728,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6806,7 +6806,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1137,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1137"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1137"
 										}
 									],
 									"type": {
@@ -6820,9 +6820,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70705,
-										70706,
-										70707
+										70726,
+										70727,
+										70728
 									]
 								}
 							]
@@ -6831,7 +6831,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70708,
+					"id": 70729,
 					"name": "ShippingOptionWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -6857,20 +6857,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 1144,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1144"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1144"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70709,
+							"id": 70730,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70710,
+									"id": 70731,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6928,7 +6928,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1157,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1157"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1157"
 										}
 									],
 									"type": {
@@ -6938,7 +6938,7 @@
 									"defaultValue": "\"shipping-option.created\""
 								},
 								{
-									"id": 70711,
+									"id": 70732,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6996,7 +6996,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1170,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1170"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1170"
 										}
 									],
 									"type": {
@@ -7006,7 +7006,7 @@
 									"defaultValue": "\"shipping-option.updated\""
 								},
 								{
-									"id": 70712,
+									"id": 70733,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7064,7 +7064,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1183,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1183"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1183"
 										}
 									],
 									"type": {
@@ -7078,9 +7078,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70710,
-										70711,
-										70712
+										70731,
+										70732,
+										70733
 									]
 								}
 							]
@@ -7093,9 +7093,9 @@
 				{
 					"title": "Variables",
 					"children": [
-						70699,
-						70703,
-						70708
+						70720,
+						70724,
+						70729
 					]
 				}
 			],
@@ -7103,32 +7103,32 @@
 				{
 					"title": "Fulfillment",
 					"children": [
-						70699
+						70720
 					]
 				},
 				{
 					"title": "Shipping Option Type",
 					"children": [
-						70703
+						70724
 					]
 				},
 				{
 					"title": "Shipping Option",
 					"children": [
-						70708
+						70729
 					]
 				}
 			]
 		},
 		{
-			"id": 70756,
+			"id": 70777,
 			"name": "Payment",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70713,
+					"id": 70734,
 					"name": "PaymentEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -7154,20 +7154,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 1190,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1190"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1190"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70714,
+							"id": 70735,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70715,
+									"id": 70736,
 									"name": "CAPTURED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7216,7 +7216,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1201,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1201"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1201"
 										}
 									],
 									"type": {
@@ -7226,7 +7226,7 @@
 									"defaultValue": "\"payment.captured\""
 								},
 								{
-									"id": 70716,
+									"id": 70737,
 									"name": "REFUNDED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7275,7 +7275,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1212,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1212"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1212"
 										}
 									],
 									"type": {
@@ -7285,7 +7285,7 @@
 									"defaultValue": "\"payment.refunded\""
 								},
 								{
-									"id": 70717,
+									"id": 70738,
 									"name": "WEBHOOK_FAILED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7333,7 +7333,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1238,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1238"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1238"
 										}
 									],
 									"type": {
@@ -7347,9 +7347,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70715,
-										70716,
-										70717
+										70736,
+										70737,
+										70738
 									]
 								}
 							]
@@ -7362,7 +7362,7 @@
 				{
 					"title": "Variables",
 					"children": [
-						70713
+						70734
 					]
 				}
 			],
@@ -7370,20 +7370,20 @@
 				{
 					"title": "Payment",
 					"children": [
-						70713
+						70734
 					]
 				}
 			]
 		},
 		{
-			"id": 70757,
+			"id": 70778,
 			"name": "Translation",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70718,
+					"id": 70739,
 					"name": "TranslationWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -7409,20 +7409,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 1245,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1245"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1245"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70719,
+							"id": 70740,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70720,
+									"id": 70741,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7480,7 +7480,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1257,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1257"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1257"
 										}
 									],
 									"type": {
@@ -7490,7 +7490,7 @@
 									"defaultValue": "\"translation.created\""
 								},
 								{
-									"id": 70721,
+									"id": 70742,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7548,7 +7548,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1269,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1269"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1269"
 										}
 									],
 									"type": {
@@ -7558,7 +7558,7 @@
 									"defaultValue": "\"translation.updated\""
 								},
 								{
-									"id": 70722,
+									"id": 70743,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7616,7 +7616,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1281,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1281"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1281"
 										}
 									],
 									"type": {
@@ -7630,9 +7630,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70720,
-										70721,
-										70722
+										70741,
+										70742,
+										70743
 									]
 								}
 							]
@@ -7645,7 +7645,7 @@
 				{
 					"title": "Variables",
 					"children": [
-						70718
+						70739
 					]
 				}
 			],
@@ -7653,20 +7653,20 @@
 				{
 					"title": "Translation",
 					"children": [
-						70718
+						70739
 					]
 				}
 			]
 		},
 		{
-			"id": 70758,
+			"id": 70779,
 			"name": "Inventory",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 70723,
+					"id": 70744,
 					"name": "InventoryItemWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -7692,20 +7692,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 1288,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1288"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1288"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70724,
+							"id": 70745,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70725,
+									"id": 70746,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7763,7 +7763,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1301,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1301"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1301"
 										}
 									],
 									"type": {
@@ -7773,7 +7773,7 @@
 									"defaultValue": "\"inventory-item.created\""
 								},
 								{
-									"id": 70726,
+									"id": 70747,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7831,7 +7831,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1314,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1314"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1314"
 										}
 									],
 									"type": {
@@ -7841,7 +7841,7 @@
 									"defaultValue": "\"inventory-item.updated\""
 								},
 								{
-									"id": 70727,
+									"id": 70748,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7899,7 +7899,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1327,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1327"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1327"
 										}
 									],
 									"type": {
@@ -7913,9 +7913,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70725,
-										70726,
-										70727
+										70746,
+										70747,
+										70748
 									]
 								}
 							]
@@ -7924,7 +7924,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70728,
+					"id": 70749,
 					"name": "InventoryLevelWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -7950,20 +7950,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 1334,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1334"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1334"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70729,
+							"id": 70750,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70730,
+									"id": 70751,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -8021,7 +8021,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1347,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1347"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1347"
 										}
 									],
 									"type": {
@@ -8031,7 +8031,7 @@
 									"defaultValue": "\"inventory-level.created\""
 								},
 								{
-									"id": 70731,
+									"id": 70752,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -8089,7 +8089,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1362,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1362"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1362"
 										}
 									],
 									"type": {
@@ -8099,7 +8099,7 @@
 									"defaultValue": "\"inventory-level.updated\""
 								},
 								{
-									"id": 70732,
+									"id": 70753,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -8157,7 +8157,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1375,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1375"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1375"
 										}
 									],
 									"type": {
@@ -8171,9 +8171,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70730,
-										70731,
-										70732
+										70751,
+										70752,
+										70753
 									]
 								}
 							]
@@ -8182,7 +8182,7 @@
 					"defaultValue": "..."
 				},
 				{
-					"id": 70733,
+					"id": 70754,
 					"name": "ReservationItemWorkflowEvents",
 					"variant": "declaration",
 					"kind": 32,
@@ -8208,20 +8208,20 @@
 							"fileName": "core-flows/events.ts",
 							"line": 1382,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1382"
+							"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1382"
 						}
 					],
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 70734,
+							"id": 70755,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 70735,
+									"id": 70756,
 									"name": "CREATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -8279,7 +8279,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1396,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1396"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1396"
 										}
 									],
 									"type": {
@@ -8289,7 +8289,7 @@
 									"defaultValue": "\"reservation-item.created\""
 								},
 								{
-									"id": 70736,
+									"id": 70757,
 									"name": "UPDATED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -8347,7 +8347,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1410,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1410"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1410"
 										}
 									],
 									"type": {
@@ -8357,7 +8357,7 @@
 									"defaultValue": "\"reservation-item.updated\""
 								},
 								{
-									"id": 70737,
+									"id": 70758,
 									"name": "DELETED",
 									"variant": "declaration",
 									"kind": 1024,
@@ -8415,7 +8415,7 @@
 											"fileName": "core-flows/events.ts",
 											"line": 1424,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/utils/src/core-flows/events.ts#L1424"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/core/utils/src/core-flows/events.ts#L1424"
 										}
 									],
 									"type": {
@@ -8429,9 +8429,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										70735,
-										70736,
-										70737
+										70756,
+										70757,
+										70758
 									]
 								}
 							]
@@ -8444,9 +8444,9 @@
 				{
 					"title": "Variables",
 					"children": [
-						70723,
-						70728,
-						70733
+						70744,
+						70749,
+						70754
 					]
 				}
 			],
@@ -8454,19 +8454,19 @@
 				{
 					"title": "Inventory Item",
 					"children": [
-						70723
+						70744
 					]
 				},
 				{
 					"title": "Inventory Level",
 					"children": [
-						70728
+						70749
 					]
 				},
 				{
 					"title": "Reservation Item",
 					"children": [
-						70733
+						70754
 					]
 				}
 			]
@@ -8476,351 +8476,246 @@
 		{
 			"title": "Modules",
 			"children": [
-				70738,
-				70583
+				70759,
+				70604
 			]
 		},
 		{
 			"title": "Namespaces",
 			"children": [
-				70745,
-				70746,
-				70747,
-				70748,
-				70749,
-				70750,
-				70751,
-				70752,
-				70753,
-				70754,
-				70755,
-				70756,
-				70757,
-				70758
+				70766,
+				70767,
+				70768,
+				70769,
+				70770,
+				70771,
+				70772,
+				70773,
+				70774,
+				70775,
+				70776,
+				70777,
+				70778,
+				70779
 			]
 		}
 	],
 	"packageName": "@medusajs/utils",
 	"symbolIdMap": {
-		"70583": {
+		"70604": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
 			"qualifiedName": ""
 		},
-		"70584": {
+		"70605": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
 			"qualifiedName": "CartWorkflowEvents"
 		},
-		"70585": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
-		},
-		"70586": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
-		},
-		"70587": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
-		},
-		"70588": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CUSTOMER_UPDATED"
-		},
-		"70589": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.REGION_UPDATED"
-		},
-		"70590": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CUSTOMER_TRANSFERRED"
-		},
-		"70591": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "CustomerWorkflowEvents"
-		},
-		"70592": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
-		},
-		"70593": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
-		},
-		"70594": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
-		},
-		"70595": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
-		},
-		"70596": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "OrderWorkflowEvents"
-		},
-		"70597": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
-		},
-		"70598": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
-		},
-		"70599": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.PLACED"
-		},
-		"70600": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CANCELED"
-		},
-		"70601": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.COMPLETED"
-		},
-		"70602": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.ARCHIVED"
-		},
-		"70603": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.FULFILLMENT_CREATED"
-		},
-		"70604": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.FULFILLMENT_CANCELED"
-		},
-		"70605": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.RETURN_REQUESTED"
-		},
 		"70606": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.RETURN_RECEIVED"
+			"qualifiedName": "__object"
 		},
 		"70607": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CLAIM_CREATED"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70608": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.EXCHANGE_CREATED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70609": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.TRANSFER_REQUESTED"
+			"qualifiedName": "__object.CUSTOMER_UPDATED"
 		},
 		"70610": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "OrderEditWorkflowEvents"
+			"qualifiedName": "__object.REGION_UPDATED"
 		},
 		"70611": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.CUSTOMER_TRANSFERRED"
 		},
 		"70612": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.REQUESTED"
+			"qualifiedName": "CustomerWorkflowEvents"
 		},
 		"70613": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CONFIRMED"
+			"qualifiedName": "__object"
 		},
 		"70614": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CANCELED"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70615": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "UserWorkflowEvents"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70616": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70617": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "OrderWorkflowEvents"
 		},
 		"70618": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object"
 		},
 		"70619": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70620": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "AuthWorkflowEvents"
+			"qualifiedName": "__object.PLACED"
 		},
 		"70621": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.CANCELED"
 		},
 		"70622": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.PASSWORD_RESET"
+			"qualifiedName": "__object.COMPLETED"
 		},
 		"70623": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.VERIFICATION_REQUESTED"
+			"qualifiedName": "__object.ARCHIVED"
 		},
 		"70624": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "SalesChannelWorkflowEvents"
+			"qualifiedName": "__object.FULFILLMENT_CREATED"
 		},
 		"70625": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.FULFILLMENT_CANCELED"
 		},
 		"70626": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "__object.RETURN_REQUESTED"
 		},
 		"70627": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object.RETURN_RECEIVED"
 		},
 		"70628": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.CLAIM_CREATED"
 		},
 		"70629": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "ProductCategoryWorkflowEvents"
+			"qualifiedName": "__object.EXCHANGE_CREATED"
 		},
 		"70630": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.TRANSFER_REQUESTED"
 		},
 		"70631": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "OrderEditWorkflowEvents"
 		},
 		"70632": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object"
 		},
 		"70633": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.REQUESTED"
 		},
 		"70634": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "ProductCollectionWorkflowEvents"
+			"qualifiedName": "__object.CONFIRMED"
 		},
 		"70635": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.CANCELED"
 		},
 		"70636": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "UserWorkflowEvents"
 		},
 		"70637": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object"
 		},
 		"70638": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70639": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "ProductVariantWorkflowEvents"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70640": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70641": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "AuthWorkflowEvents"
 		},
 		"70642": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "__object"
 		},
 		"70643": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.PASSWORD_RESET"
 		},
 		"70644": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "ProductWorkflowEvents"
+			"qualifiedName": "__object.VERIFICATION_REQUESTED"
 		},
 		"70645": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "SalesChannelWorkflowEvents"
 		},
 		"70646": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object"
 		},
 		"70647": {
 			"packageName": "@medusajs/utils",
@@ -8830,22 +8725,22 @@
 		"70648": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70649": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "ProductTypeWorkflowEvents"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70650": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "ProductCategoryWorkflowEvents"
 		},
 		"70651": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object"
 		},
 		"70652": {
 			"packageName": "@medusajs/utils",
@@ -8855,22 +8750,22 @@
 		"70653": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70654": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "ProductTagWorkflowEvents"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70655": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "ProductCollectionWorkflowEvents"
 		},
 		"70656": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object"
 		},
 		"70657": {
 			"packageName": "@medusajs/utils",
@@ -8880,102 +8775,102 @@
 		"70658": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70659": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "ProductOptionWorkflowEvents"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70660": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "ProductVariantWorkflowEvents"
 		},
 		"70661": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object"
 		},
 		"70662": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70663": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70664": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "ProductOptionValueWorkflowEvents"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70665": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "ProductWorkflowEvents"
 		},
 		"70666": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object"
 		},
 		"70667": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70668": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "PriceListWorkflowEvents"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70669": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70670": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "ProductTypeWorkflowEvents"
 		},
 		"70671": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object"
 		},
 		"70672": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70673": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.PRICES_ADDED"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70674": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.PRICES_UPDATED"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70675": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.PRICES_REMOVED"
+			"qualifiedName": "ProductTagWorkflowEvents"
 		},
 		"70676": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "PromotionWorkflowEvents"
+			"qualifiedName": "__object"
 		},
 		"70677": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70678": {
 			"packageName": "@medusajs/utils",
@@ -8985,62 +8880,62 @@
 		"70679": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70680": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "ProductOptionWorkflowEvents"
 		},
 		"70681": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.RULES_UPDATED"
+			"qualifiedName": "__object"
 		},
 		"70682": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "CampaignWorkflowEvents"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70683": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70684": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70685": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "ProductOptionValueWorkflowEvents"
 		},
 		"70686": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object"
 		},
 		"70687": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.PROMOTIONS_UPDATED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70688": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "InviteWorkflowEvents"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70689": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "PriceListWorkflowEvents"
 		},
 		"70690": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.ACCEPTED"
+			"qualifiedName": "__object"
 		},
 		"70691": {
 			"packageName": "@medusajs/utils",
@@ -9050,62 +8945,62 @@
 		"70692": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70693": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.RESENT"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70694": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "RegionWorkflowEvents"
+			"qualifiedName": "__object.PRICES_ADDED"
 		},
 		"70695": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.PRICES_UPDATED"
 		},
 		"70696": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object.PRICES_REMOVED"
 		},
 		"70697": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "PromotionWorkflowEvents"
 		},
 		"70698": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object"
 		},
 		"70699": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "FulfillmentWorkflowEvents"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70700": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70701": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.SHIPMENT_CREATED"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70702": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELIVERY_CREATED"
+			"qualifiedName": "__object.RULES_UPDATED"
 		},
 		"70703": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "ShippingOptionTypeWorkflowEvents"
+			"qualifiedName": "CampaignWorkflowEvents"
 		},
 		"70704": {
 			"packageName": "@medusajs/utils",
@@ -9115,12 +9010,12 @@
 		"70705": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70706": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70707": {
 			"packageName": "@medusajs/utils",
@@ -9130,92 +9025,92 @@
 		"70708": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "ShippingOptionWorkflowEvents"
+			"qualifiedName": "__object.PROMOTIONS_UPDATED"
 		},
 		"70709": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "InviteWorkflowEvents"
 		},
 		"70710": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "__object"
 		},
 		"70711": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object.ACCEPTED"
 		},
 		"70712": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70713": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "PaymentEvents"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70714": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.RESENT"
 		},
 		"70715": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CAPTURED"
+			"qualifiedName": "RegionWorkflowEvents"
 		},
 		"70716": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.REFUNDED"
+			"qualifiedName": "__object"
 		},
 		"70717": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.WEBHOOK_FAILED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70718": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "TranslationWorkflowEvents"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70719": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70720": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "FulfillmentWorkflowEvents"
 		},
 		"70721": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object"
 		},
 		"70722": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.SHIPMENT_CREATED"
 		},
 		"70723": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "InventoryItemWorkflowEvents"
+			"qualifiedName": "__object.DELIVERY_CREATED"
 		},
 		"70724": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "ShippingOptionTypeWorkflowEvents"
 		},
 		"70725": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "__object"
 		},
 		"70726": {
 			"packageName": "@medusajs/utils",
@@ -9225,89 +9120,194 @@
 		"70727": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70728": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "InventoryLevelWorkflowEvents"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70729": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "ShippingOptionWorkflowEvents"
 		},
 		"70730": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "__object"
 		},
 		"70731": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object.CREATED"
 		},
 		"70732": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.UPDATED"
 		},
 		"70733": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "ReservationItemWorkflowEvents"
+			"qualifiedName": "__object.DELETED"
 		},
 		"70734": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "PaymentEvents"
 		},
 		"70735": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.CREATED"
+			"qualifiedName": "__object"
 		},
 		"70736": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.UPDATED"
+			"qualifiedName": "__object.CAPTURED"
 		},
 		"70737": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/core-flows/events.ts",
-			"qualifiedName": "__object.DELETED"
+			"qualifiedName": "__object.REFUNDED"
 		},
 		"70738": {
 			"packageName": "@medusajs/utils",
-			"packagePath": "src/auth/events.ts",
-			"qualifiedName": ""
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.WEBHOOK_FAILED"
 		},
 		"70739": {
 			"packageName": "@medusajs/utils",
-			"packagePath": "src/auth/events.ts",
-			"qualifiedName": "AuthEvents"
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "TranslationWorkflowEvents"
 		},
 		"70740": {
 			"packageName": "@medusajs/utils",
-			"packagePath": "src/auth/events.ts",
+			"packagePath": "src/core-flows/events.ts",
 			"qualifiedName": "__object"
 		},
 		"70741": {
 			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.CREATED"
+		},
+		"70742": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.UPDATED"
+		},
+		"70743": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.DELETED"
+		},
+		"70744": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "InventoryItemWorkflowEvents"
+		},
+		"70745": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object"
+		},
+		"70746": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.CREATED"
+		},
+		"70747": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.UPDATED"
+		},
+		"70748": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.DELETED"
+		},
+		"70749": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "InventoryLevelWorkflowEvents"
+		},
+		"70750": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object"
+		},
+		"70751": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.CREATED"
+		},
+		"70752": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.UPDATED"
+		},
+		"70753": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.DELETED"
+		},
+		"70754": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "ReservationItemWorkflowEvents"
+		},
+		"70755": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object"
+		},
+		"70756": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.CREATED"
+		},
+		"70757": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.UPDATED"
+		},
+		"70758": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/core-flows/events.ts",
+			"qualifiedName": "__object.DELETED"
+		},
+		"70759": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/events.ts",
+			"qualifiedName": ""
+		},
+		"70760": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/events.ts",
+			"qualifiedName": "AuthEvents"
+		},
+		"70761": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/auth/events.ts",
+			"qualifiedName": "__object"
+		},
+		"70762": {
+			"packageName": "@medusajs/utils",
 			"packagePath": "src/auth/events.ts",
 			"qualifiedName": "__object.MFA_ENABLED"
 		},
-		"70742": {
+		"70763": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/auth/events.ts",
 			"qualifiedName": "__object.MFA_DISABLED"
 		},
-		"70743": {
+		"70764": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/auth/events.ts",
 			"qualifiedName": "__object.MFA_RECOVERY_CODES_GENERATED"
 		},
-		"70744": {
+		"70765": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/auth/events.ts",
 			"qualifiedName": "__object.CREDENTIALS_UPDATED"
@@ -9319,8 +9319,8 @@
 			"2": "../../../../packages/core/utils/src/auth/events.ts"
 		},
 		"reflections": {
-			"1": 70583,
-			"2": 70738
+			"1": 70604,
+			"2": 70759
 		}
 	}
 }
