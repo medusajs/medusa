@@ -1828,6 +1828,10 @@ export const filesMap = [
     "pathname": "/medusa-cli/commands/build"
   },
   {
+    "filePath": "/www/apps/resources/app/medusa-cli/commands/bundle-analyze/page.mdx",
+    "pathname": "/medusa-cli/commands/bundle-analyze"
+  },
+  {
     "filePath": "/www/apps/resources/app/medusa-cli/commands/codemod/page.mdx",
     "pathname": "/medusa-cli/commands/codemod"
   },

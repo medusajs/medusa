@@ -230,6 +230,68 @@ The method accepts the group's name as a parameter.
 
 In the method, you delete the group from the `groupedEventsMap_` property (added in the previous section), deleting the stored events of it as well.
 
+### Support In-Process Subscribers
+
+<Note>
+
+In-process subscribers are available since Medusa [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1).
+
+</Note>
+
+Code that subscribes to an event can pass the `inProcess: true` option in the subscriber context. An in-process subscriber runs on the instance that emits the event, instead of through your messaging system. Medusa uses it to clear the cache when data changes.
+
+An in-process subscriber:
+
+- Runs at most once and is never retried.
+- Doesn't fail the emit if it throws an error. Medusa logs the error instead.
+- Receives a grouped event only when the group is released.
+- Is lost if the process stops before the subscriber finishes, since nothing is persisted for it.
+
+By default, your Event Module treats an in-process subscriber as a regular one and stores it in the `eventToSubscribersMap_` property. To support in-process subscribers:
+
+1. Set the `supportsInProcessSubscribers` property to `true`. The `AbstractEventBusModuleService` then stores in-process subscribers separately, so they aren't in `eventToSubscribersMap_`.
+2. Call the `runInProcessSubscribers` method with the events whenever you emit events without a group, and when you release a group's events. Don't call it when you stage an event in a group.
+
+For example:
+
+```ts title="src/modules/my-event/service.ts"
+class MyEventService extends AbstractEventBusModuleService {
+  protected readonly supportsInProcessSubscribers = true
+
+  async emit<T>(
+    data: Message<T> | Message<T>[],
+    options: Record<string, unknown>
+  ): Promise<void> {
+    const events = Array.isArray(data) ? data : [data]
+    const ungroupedEvents = events.filter(
+      (event) => !event.metadata?.eventGroupId
+    )
+
+    // runs in-process subscribers without waiting
+    this.runInProcessSubscribers(ungroupedEvents)
+
+    // TODO push the events somewhere
+  }
+
+  async releaseGroupedEvents(eventGroupId: string): Promise<void> {
+    const groupedEvents =
+      this.groupedEventsMap_.get(eventGroupId) || []
+
+    this.runInProcessSubscribers(groupedEvents)
+
+    // TODO emit events
+
+    await this.clearGroupedEvents(eventGroupId)
+  }
+
+  // ...
+}
+```
+
+The `runInProcessSubscribers` method doesn't wait for the subscribers to finish. It runs each subscriber of an event, including subscribers to all events (`*`), and logs their errors.
+
+Since in-process subscribers aren't in `eventToSubscribersMap_`, an event that only in-process subscribers listen to has no subscribers in that map. You can skip pushing such events to your messaging system.
+
 ---
 
 ## 3. Create Module Definition File
