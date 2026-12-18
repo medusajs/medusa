@@ -347,7 +347,11 @@ module.exports = defineConfig({
 
 When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
 
-Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project. Builds without the `--bundle` option ignore `bundle.external`.
+Since Medusa v2.25.1, the `build` command copies a package installed in your project's `node_modules` directory to the same path in the bundle's `node_modules` directory. So, when your project installs several versions of a package, such as with pnpm, the bundle keeps each version, and each package loads the version it was installed with.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project and that no bundled file imports. Builds without the `--bundle` option ignore `bundle.external`.
+
+Since Medusa v2.25.1, the `build` command always keeps the `pg` package out of the bundle, even if you don't list it in `bundle.external`. This allows [OpenTelemetry instrumentation](!docs!/learn/debugging-and-testing/instrumentation) to trace database queries in the bundled application.
 
 <Note title="Tip">
 
