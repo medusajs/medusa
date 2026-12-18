@@ -1,5 +1,13 @@
 # @medusajs/payment
 
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.1
+  - @medusajs/oidc@2.25.1
+
 ## 2.25.0
 
 ### Patch Changes

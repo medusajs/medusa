@@ -1,5 +1,15 @@
 # @medusajs/admin-bundler
 
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/dashboard@2.25.1
+  - @medusajs/admin-shared@2.25.1
+  - @medusajs/admin-vite-plugin@2.25.1
+  - @medusajs/ui-preset@2.25.1
+
 ## 2.25.0
 
 ### Patch Changes

@@ -1,5 +1,78 @@
 # Change Log
 
+## 2.25.1
+
+### Patch Changes
+
+- [#18311](https://github.com/medusajs/medusa/pull/18311) [`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(bundler,medusa,cli): add medusa bundle:analyze to inspect a bundled build
+
+- [#17306](https://github.com/medusajs/medusa/pull/17306) [`658f50e`](https://github.com/medusajs/medusa/commit/658f50e8ee447d1ea04cc61caeded96671e32756) Thanks [@Ishita-Singh-12](https://github.com/Ishita-Singh-12)! - fix(medusa): let Express handle malformed URLs when HTTP instrumentation is enabled.
+
+- [#18411](https://github.com/medusajs/medusa/pull/18411) [`b4d5476`](https://github.com/medusajs/medusa/commit/b4d5476c9c33a53bf14559c0d555205eef9dbf29) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(medusa,types,rbac): require `*:*` to run a workflow from the admin API, return `*:*` from `GET /rbac/me/permissions` to its holders, and remove the unused `workflow_execution:create` policy
+
+- Updated dependencies [[`081a35c`](https://github.com/medusajs/medusa/commit/081a35cdf9986b654e18506be887f204dff89e81), [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19), [`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713), [`f33ce36`](https://github.com/medusajs/medusa/commit/f33ce364ebea0c3f29110f081e02dfc5078332e1), [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19), [`b4d5476`](https://github.com/medusajs/medusa/commit/b4d5476c9c33a53bf14559c0d555205eef9dbf29)]:
+  - @medusajs/inventory@2.25.1
+  - @medusajs/core-flows@2.25.1
+  - @medusajs/caching@2.25.1
+  - @medusajs/bundler@2.25.1
+  - @medusajs/event-bus-local@2.25.1
+  - @medusajs/event-bus-redis@2.25.1
+  - @medusajs/rbac@2.25.1
+  - @medusajs/framework@2.25.1
+  - @medusajs/cloud@2.25.1
+  - @medusajs/draft-order@2.25.1
+  - @medusajs/admin-bundler@2.25.1
+  - @medusajs/analytics@2.25.1
+  - @medusajs/api-key@2.25.1
+  - @medusajs/audit@2.25.1
+  - @medusajs/auth@2.25.1
+  - @medusajs/cart@2.25.1
+  - @medusajs/currency@2.25.1
+  - @medusajs/customer@2.25.1
+  - @medusajs/file@2.25.1
+  - @medusajs/fulfillment@2.25.1
+  - @medusajs/index@2.25.1
+  - @medusajs/link-modules@2.25.1
+  - @medusajs/locking@2.25.1
+  - @medusajs/notification@2.25.1
+  - @medusajs/order@2.25.1
+  - @medusajs/payment@2.25.1
+  - @medusajs/pricing@2.25.1
+  - @medusajs/product@2.25.1
+  - @medusajs/promotion@2.25.1
+  - @medusajs/search-postgres@2.25.1
+  - @medusajs/region@2.25.1
+  - @medusajs/sales-channel@2.25.1
+  - @medusajs/search@2.25.1
+  - @medusajs/settings@2.25.1
+  - @medusajs/stock-location@2.25.1
+  - @medusajs/store@2.25.1
+  - @medusajs/tax@2.25.1
+  - @medusajs/translation@2.25.1
+  - @medusajs/user@2.25.1
+  - @medusajs/workflow-engine-inmemory@2.25.1
+  - @medusajs/workflow-engine-redis@2.25.1
+  - @medusajs/workflows@2.25.1
+  - @medusajs/cache-inmemory@2.25.1
+  - @medusajs/cache-redis@2.25.1
+  - @medusajs/analytics-local@2.25.1
+  - @medusajs/analytics-posthog@2.25.1
+  - @medusajs/auth-emailpass@2.25.1
+  - @medusajs/auth-github@2.25.1
+  - @medusajs/auth-google@2.25.1
+  - @medusajs/auth-oidc@2.25.1
+  - @medusajs/caching-redis@2.25.1
+  - @medusajs/file-local@2.25.1
+  - @medusajs/file-s3@2.25.1
+  - @medusajs/fulfillment-manual@2.25.1
+  - @medusajs/locking-postgres@2.25.1
+  - @medusajs/locking-redis@2.25.1
+  - @medusajs/notification-local@2.25.1
+  - @medusajs/notification-sendgrid@2.25.1
+  - @medusajs/payment-adyen@2.25.1
+  - @medusajs/payment-stripe@2.25.1
+  - @medusajs/telemetry@2.25.1
+
 ## 2.25.0
 
 ### Minor Changes

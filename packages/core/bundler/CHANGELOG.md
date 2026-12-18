@@ -1,5 +1,13 @@
 # @medusajs/bundler
 
+## 2.25.1
+
+### Patch Changes
+
+- [#18311](https://github.com/medusajs/medusa/pull/18311) [`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(bundler,medusa,cli): add medusa bundle:analyze to inspect a bundled build
+
+- [#18389](https://github.com/medusajs/medusa/pull/18389) [`f33ce36`](https://github.com/medusajs/medusa/commit/f33ce364ebea0c3f29110f081e02dfc5078332e1) Thanks [@peterlgh7](https://github.com/peterlgh7)! - feat(bundler): keep pg out of the bundle, copy packages kept out at their installed path
+
 ## 2.25.0
 
 ### Patch Changes

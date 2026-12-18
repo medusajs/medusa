@@ -1,6 +1,6 @@
 {
   "name": "integration-tests-workflow-engine",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "private": true,
   "license": "MIT",
   "scripts": {
