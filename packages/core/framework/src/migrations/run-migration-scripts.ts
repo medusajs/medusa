@@ -95,6 +95,15 @@ export class MigrationScriptsMigrator extends Migrator {
     }
   }
 
+  /**
+   * The scripts to run: those not executed yet whose `shouldRun` export, when
+   * they have one, resolves to true.
+   *
+   * A script can export `shouldRun({ container })` to wait for a condition,
+   * such as a module being installed. While it resolves to false, the script
+   * is neither run nor recorded, so every later run checks it again. It may be
+   * called more than once per run.
+   */
   async getPendingMigrations(migrationPaths: string[]): Promise<string[]> {
     /**
      * A script is only considered executed once it has finished running. Scripts
@@ -108,8 +117,31 @@ export class MigrationScriptsMigrator extends Migrator {
     )
 
     const all = await this.loadMigrationFiles(migrationPaths)
+    const notExecuted = all.filter(
+      (item) => !executedMigrations.has(basename(item))
+    )
 
-    return all.filter((item) => !executedMigrations.has(basename(item)))
+    const pending: string[] = []
+    for (const script of notExecuted) {
+      if (await this.#isDue(script)) {
+        pending.push(script)
+      }
+    }
+    return pending
+  }
+
+  async #isDue(script: string): Promise<boolean> {
+    const scriptFn = await dynamicImport(script)
+    if (typeof scriptFn?.shouldRun !== "function") {
+      return true
+    }
+    const due = !!(await scriptFn.shouldRun({ container: this.container }))
+    if (!due) {
+      logger.debug(
+        `Migration script ${script} is not due yet; it is checked again on the next run`
+      )
+    }
+    return due
   }
 
   protected async createMigrationTable(): Promise<void> {

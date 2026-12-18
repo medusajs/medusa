@@ -308,6 +308,14 @@ describe("MigrationScriptsMigrator", () => {
           `/path/to/${pendingMigration}`,
         ])
 
+      jest.mock(
+        `/path/to/${pendingMigration}`,
+        () => ({ default: jest.fn() }),
+        {
+          virtual: true,
+        }
+      )
+
       const result = await migrator.getPendingMigrations(["/path/to"])
 
       expect(result).toHaveLength(1)
@@ -329,10 +337,89 @@ describe("MigrationScriptsMigrator", () => {
           `/path/to/${unfinishedMigration}`,
         ])
 
+      jest.mock(
+        `/path/to/${unfinishedMigration}`,
+        () => ({ default: jest.fn() }),
+        { virtual: true }
+      )
+
       const result = await migrator.getPendingMigrations(["/path/to"])
 
       expect(result).toHaveLength(1)
       expect(result[0]).toContain(unfinishedMigration)
+    })
+    it("should leave out a script whose shouldRun resolves to false, without recording it", async () => {
+      const waitingScript = "/path/to/waiting.ts"
+      const dueScript = "/path/to/due.ts"
+      const plainScript = "/path/to/plain.ts"
+
+      jest.spyOn(migrator as any, "getExecutedMigrations").mockResolvedValue([])
+      jest
+        .spyOn(migrator as any, "loadMigrationFiles")
+        .mockResolvedValue([waitingScript, dueScript, plainScript])
+
+      const waitingShouldRun = jest.fn().mockResolvedValue(false as never)
+      const dueShouldRun = jest.fn().mockReturnValue(true)
+      jest.mock(
+        waitingScript,
+        () => ({ default: jest.fn(), shouldRun: waitingShouldRun }),
+        { virtual: true }
+      )
+      jest.mock(
+        dueScript,
+        () => ({ default: jest.fn(), shouldRun: dueShouldRun }),
+        { virtual: true }
+      )
+      jest.mock(plainScript, () => ({ default: jest.fn() }), {
+        virtual: true,
+      })
+
+      const result = await migrator.getPendingMigrations(["/path/to"])
+
+      expect(result).toEqual([dueScript, plainScript])
+      expect(waitingShouldRun).toHaveBeenCalledWith({
+        container: mockContainer,
+      })
+      expect(dueShouldRun).toHaveBeenCalledWith({ container: mockContainer })
+      // Nothing is claimed or recorded by listing the pending scripts
+      expect(mockConnection.query).not.toHaveBeenCalled()
+    })
+
+    it("should not run or record a script until its shouldRun resolves to true", async () => {
+      const scriptPath = "/path/to/conditional.ts"
+      let due = false
+      const mockScript = jest.fn()
+
+      jest.spyOn(migrator as any, "getExecutedMigrations").mockResolvedValue([])
+      jest
+        .spyOn(migrator as any, "loadMigrationFiles")
+        .mockResolvedValue([scriptPath])
+      jest
+        .spyOn(migrator as any, "trackDuration")
+        .mockReturnValue({ getSeconds: () => 1 })
+      jest.mock(
+        scriptPath,
+        () => ({ default: mockScript, shouldRun: async () => due }),
+        { virtual: true }
+      )
+
+      await migrator.run([scriptPath])
+
+      expect(mockScript).not.toHaveBeenCalled()
+      expect(mockConnection.query).not.toHaveBeenCalled()
+      expect(mockPgConnection.raw).not.toHaveBeenCalledWith(
+        expect.stringContaining("SET finished_at"),
+        expect.anything()
+      )
+
+      due = true
+      await migrator.run([scriptPath])
+
+      expect(mockScript).toHaveBeenCalledTimes(1)
+      expect(mockPgConnection.raw).toHaveBeenCalledWith(
+        expect.stringContaining("SET finished_at"),
+        [path.basename(scriptPath)]
+      )
     })
   })
 
