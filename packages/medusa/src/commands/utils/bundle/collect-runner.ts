@@ -32,7 +32,6 @@ import { createRequire } from "module"
 import path, { join } from "path"
 import { initializeContainer } from "../../../loaders"
 import { environmentValues, findEnvironmentValue } from "./environment-values"
-import { externalPackages } from "./external-packages"
 import { isPlainData } from "./plain-data"
 import { findLiteralResolves } from "./static-config-resolves"
 import { toManifestJoinerConfig } from "./manifest-joiner-config"
@@ -335,7 +334,7 @@ async function main() {
     loaded: [...loaded],
     configured,
     include: configModule.bundle?.include ?? [],
-    external: externalPackages(configModule.bundle?.external),
+    external: configModule.bundle?.external ?? [],
   }
 
   writeFileSync(outputFile, JSON.stringify(output))

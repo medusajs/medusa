@@ -1358,7 +1358,6 @@ export type ConfigModule = {
      * locate a platform binary or their own files at run time. Each one is copied whole next to the bundle, with its installed
      * dependencies (optional ones included), and loaded from disk, so it gets none of the bundle's boot benefit.
      * Only package names, not paths or subpaths. A package that isn't installed is skipped with a warning.
-     * The `MEDUSA_BUILD_BUNDLE_EXTERNAL` environment variable (comma-separated package names) adds to this list.
      *
      * @example
      * ```ts title="medusa-config.ts"

@@ -303,7 +303,7 @@ describe("resolveExternalPackages", () => {
     })
     const copied = vendorPackages(roots, outDir)
 
-    expect([...names]).toEqual(["dep", "@scope/other"])
+    expect([...names]).toEqual(["pg", "dep", "@scope/other"])
     expect([...copied.keys()].sort()).toEqual(["@scope/other", "dep"])
     expect(notInProject.size).toBe(0)
   })
@@ -319,7 +319,7 @@ describe("resolveExternalPackages", () => {
       directory: root,
     })
 
-    expect([...names]).toEqual(["missing", "dep"])
+    expect([...names]).toEqual(["pg", "missing", "dep"])
     expect(roots.size).toBe(1)
     expect([...notInProject]).toEqual(["missing"])
   })
@@ -350,16 +350,43 @@ describe("resolveExternalPackages", () => {
     expect(logger.warn.mock.calls[0][0]).toContain('"missing"')
   })
 
+  it("always leaves pg out, and never warns about it", async () => {
+    // pg as Medusa installs it under pnpm: only the package using it resolves it
+    const root = createApp({
+      "app/index.js": `require("lib")`,
+      "node_modules/lib/package.json": pkg("lib"),
+      "node_modules/lib/index.js": `require("pg")`,
+      "node_modules/lib/node_modules/pg/package.json": pkg("pg"),
+      "node_modules/lib/node_modules/pg/index.js": "",
+    })
+
+    const { names, notInProject } = resolveExternalPackages({
+      names: [],
+      directory: root,
+    })
+    const { inputs, vendorRoots } = await bundle(root, [...names])
+    warnMissingExternalPackages({ notInProject, vendorRoots, logger })
+
+    expect(inputs.sort()).toEqual(["app/index.js", "node_modules/lib/index.js"])
+    expect([...vendorRoots]).toEqual([
+      path.join(root, "node_modules/lib/node_modules/pg"),
+    ])
+
+    // A project without pg
+    warnMissingExternalPackages({
+      ...resolveExternalPackages({ names: [], directory: tmp() }),
+      vendorRoots: new Set(),
+      logger,
+    })
+    expect(logger.warn).not.toHaveBeenCalled()
+  })
+
   it.each(["./dep", "/abs/dep", "dep/lib/util", "@scope", "..", "dep*", ""])(
     "throws for %p, which is not a package name",
     (name) => {
       expect(() =>
         resolveExternalPackages({ names: [name], directory: tmp() })
-      ).toThrow(
-        `Invalid entry in bundle.external or MEDUSA_BUILD_BUNDLE_EXTERNAL: ${JSON.stringify(
-          name
-        )}`
-      )
+      ).toThrow(`Invalid entry in bundle.external: ${JSON.stringify(name)}`)
     }
   )
 })

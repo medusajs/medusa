@@ -3,12 +3,17 @@ import { createRequire } from "module"
 import path from "path"
 import { findNamedPackageRoot, readPackageName } from "./packages"
 
+// Kept out of every bundle, on top of `bundle.external`. OpenTelemetry's pg
+// instrumentation (`registerOtel`'s `instrument.db`) patches `require("pg")`,
+// which never runs for a package compiled into the bundle.
+const ALWAYS_EXTERNAL_PACKAGES = ["pg"]
+
 // `name` or `@scope/name`: not a path, a subpath or a pattern
 const PACKAGE_NAME = /^(?:@[a-z0-9~-][a-z0-9._~-]*\/)?[a-z0-9~-][a-z0-9._~-]*$/i
 
 /**
- * The packages `bundle.external` names: validated, and resolved from the
- * project as Node would. Every name is kept, so each installed copy the bundle
+ * The packages kept out of the bundle: `pg` and the ones `bundle.external`
+ * names, validated and resolved from the project as Node would. Every name is kept, so each installed copy the bundle
  * meets stays out of it: a package the project doesn't depend on directly
  * (`pg` under pnpm, which only Medusa's packages can resolve) has no root here
  * and is found through the files that import it.
@@ -23,24 +28,26 @@ export function resolveExternalPackages({
   for (const name of names) {
     if (typeof name !== "string" || !PACKAGE_NAME.test(name)) {
       throw new Error(
-        `Invalid entry in bundle.external or MEDUSA_BUILD_BUNDLE_EXTERNAL: ${JSON.stringify(
+        `Invalid entry in bundle.external: ${JSON.stringify(
           name
         )}. Use a package name ("name" or "@scope/name"), not a path or a subpath.`
       )
     }
   }
   const req = createRequire(path.join(directory, "package.json"))
+  const allNames = new Set([...ALWAYS_EXTERNAL_PACKAGES, ...names])
   const roots = new Set<string>()
+  // Only the configured names: a project may not use `pg` at all
   const notInProject = new Set<string>()
-  for (const name of names) {
+  for (const name of allNames) {
     const root = resolvePackageRoot(req, name)
     if (root) {
       roots.add(root)
-    } else {
+    } else if (names.includes(name)) {
       notInProject.add(name)
     }
   }
-  return { names: new Set(names), roots, notInProject }
+  return { names: allNames, roots, notInProject }
 }
 
 /**
