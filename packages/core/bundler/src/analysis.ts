@@ -7,6 +7,7 @@ import {
   EXTERNAL_PREFIX,
   MAIN_FILE_NAME,
 } from "./constants"
+import type { DuplicatePackage } from "./duplicates"
 import { findPackageRoot, packageNameOf } from "./packages"
 import { BUILD_TOOLING } from "./selection"
 
@@ -29,6 +30,7 @@ export type BundleAnalysisExternal = {
   status:
     | "copied"
     | "vendored"
+    | "external"
     | "tooling"
     | "optional"
     | "not-installed"
@@ -47,8 +49,10 @@ export type BundleAnalysis = {
   bytes: number
   /** Every file compiled into the bundle, sorted by key */
   modules: BundleAnalysisModule[]
-  /** What bundled code requires at run time, other than Node's own modules */
+  /** Runtime requests (except builtins) and packages copied for computed requires */
   externals: BundleAnalysisExternal[]
+  /** The build's duplicate Medusa package warnings, with relocatable roots */
+  duplicates: DuplicatePackage[]
   /** Module entries of @medusajs/medusa left out because they weren't enabled */
   leftOut: string[]
 }
@@ -125,6 +129,8 @@ function createOptionalDependencies() {
 }
 
 export function createBundleAnalysis({
+  externalPackages,
+  duplicates,
   outDir,
   nodeModulesRoot,
   metafile,
@@ -132,6 +138,8 @@ export function createBundleAnalysis({
   registry,
   unusedModules,
 }: {
+  externalPackages: ReadonlySet<string>
+  duplicates: DuplicatePackage[]
   outDir: string
   nodeModulesRoot: string
   /** esbuild's metafile of the bundle step */
@@ -178,15 +186,22 @@ export function createBundleAnalysis({
     return resolutions.get(cacheKey)
   }
   const isOptionalDependency = createOptionalDependencies()
+  const withoutImporter = new Set(externalPackages)
   const classify = (
     importer: string,
     imported: string
   ): BundleAnalysisExternal | undefined => {
     if (imported.startsWith(EXTERNAL_PREFIX)) {
       const key = imported.slice(EXTERNAL_PREFIX.length)
+      const request = key.replace(/^nm:/, "")
+      const name = packageOfRequest(request)
+      const configured = name && externalPackages.has(name)
+      if (configured) {
+        withoutImporter.delete(name)
+      }
       return {
-        request: key.replace(/^nm:/, ""),
-        status: "vendored",
+        request,
+        status: configured ? "external" : "vendored",
         resolved: key,
       }
     }
@@ -242,6 +257,11 @@ export function createBundleAnalysis({
       }
     }
   }
+  // bundle.external also copies packages only loaded by computed requires.
+  for (const request of withoutImporter) {
+    const external = { request, status: "external" as const }
+    found.set(externalId(external), external)
+  }
   const ids = [...found.keys()].sort(compare)
   const externals = ids.map((id) => found.get(id)!)
   const indexOfExternal = new Map(ids.map((id, index) => [id, index]))
@@ -274,6 +294,14 @@ export function createBundleAnalysis({
     bytes: statSync(mainFile).size,
     modules,
     externals,
+    duplicates: duplicates.map(({ name, copies, peers }) => ({
+      name,
+      copies: copies.map(({ root, version }) => ({
+        root: toKey(root),
+        version,
+      })),
+      peers,
+    })),
     leftOut: Object.values(unusedModules).sort(compare),
   }
 }

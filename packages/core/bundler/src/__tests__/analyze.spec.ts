@@ -18,6 +18,7 @@ import { ANALYSIS_FILE_NAME } from "../constants"
  * nm:@medusajs/medusa/dist/a.js (a root of a package) -> nm:deep/index.js
  */
 const analysis: BundleAnalysis = {
+  duplicates: [],
   version: 1,
   bytes: 5000,
   modules: [

@@ -35,6 +35,11 @@ const STATUSES: { status: Status; meaning: string; problem: boolean }[] = [
     problem: false,
   },
   {
+    status: "external",
+    meaning: "listed in bundle.external, copied whole",
+    problem: false,
+  },
+  {
     status: "vendored",
     meaning: "has a native addon, copied whole",
     problem: false,
@@ -95,6 +100,7 @@ export function packageOfKey(key: string): string {
 }
 
 export type BundleSummary = {
+  duplicates: BundleAnalysis["duplicates"]
   bytes: number
   modules: number
   packages: { name: string; bytes: number; modules: number }[]
@@ -179,11 +185,13 @@ export function summarizeBundle(
       modules: rest.reduce((sum, item) => sum + item.modules, 0),
     },
     externals,
+    duplicates: analysis.duplicates,
     leftOut: analysis.leftOut,
   }
 }
 
 export type BundleExplanation = {
+  duplicates: BundleAnalysis["duplicates"]
   query: string
   /** Whether the query matched a module or an external */
   found: boolean
@@ -283,6 +291,9 @@ export function explainBundle(
       keys: matched.slice(0, MAX_KEYS).map((module) => module.key),
     },
     chains: findChains(analysis, matchedModules),
+    duplicates: analysis.duplicates.filter(({ name }) =>
+      matched.some(({ key }) => packageOfKey(key) === name)
+    ),
     externals: matchingExternals,
     leftOut,
   }
@@ -413,6 +424,25 @@ function displayKey(key: string): string {
 const plural = (count: number, word: string) =>
   `${count} ${word}${count === 1 ? "" : "s"}`
 
+function formatDuplicates(duplicates: BundleAnalysis["duplicates"]) {
+  if (!duplicates.length) {
+    return []
+  }
+  const lines = ["", "Medusa packages installed more than once:"]
+  for (const { name, copies, peers } of duplicates) {
+    lines.push(`  ${name}`)
+    for (const { root, version } of copies) {
+      lines.push(`    ${version ?? "unknown version"} in ${root}`)
+    }
+    for (const peer of peers) {
+      lines.push(
+        `    Different ${peer.name} versions: ${peer.versions.join(", ")}`
+      )
+    }
+  }
+  return lines
+}
+
 /**
  * The summary as plain text for a terminal.
  */
@@ -436,6 +466,7 @@ export function formatSummary(summary: BundleSummary): string {
   }
   lines.push(...table(rows, ["left", "right", "right"]).map((l) => "  " + l))
 
+  lines.push(...formatDuplicates(summary.duplicates))
   lines.push("", "Loaded from disk at run time:")
   if (!summary.externals.length) {
     lines.push("  nothing")
@@ -502,6 +533,7 @@ export function formatExplanation(explanation: BundleExplanation): string {
   } else {
     lines.push(`${explanation.query} is not compiled into the bundle.`)
   }
+  lines.push(...formatDuplicates(explanation.duplicates))
   if (explanation.leftOut.length) {
     lines.push(
       "",
@@ -521,11 +553,13 @@ export function formatExplanation(explanation: BundleExplanation): string {
         ...(external.resolved
           ? [`    resolved to ${displayKey(external.resolved)}`]
           : []),
-        `    required by ${external.importedBy.map(displayKey).join(", ")}${
-          external.total > external.importedBy.length
-            ? ` and ${external.total - external.importedBy.length} more`
-            : ""
-        }`
+        external.total
+          ? `    required by ${external.importedBy.map(displayKey).join(", ")}${
+              external.total > external.importedBy.length
+                ? ` and ${external.total - external.importedBy.length} more`
+                : ""
+            }`
+          : "    No static import found."
       )
     }
   }

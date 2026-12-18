@@ -470,6 +470,8 @@ export async function bundleBackend({
 
   if (analyze) {
     writeBundleAnalysis({
+      externalPackages: externalPackages.names,
+      duplicates,
       outDir,
       nodeModulesRoot,
       metafile,

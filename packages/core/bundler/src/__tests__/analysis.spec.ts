@@ -1,8 +1,22 @@
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "fs"
+import {
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  realpathSync,
+  rmSync,
+  writeFileSync,
+} from "fs"
 import { tmpdir } from "os"
 import path from "path"
 import { createBundleAnalysis, writeBundleAnalysis } from "../analysis"
+import {
+  explainBundle,
+  formatExplanation,
+  formatSummary,
+  summarizeBundle,
+} from "../analyze"
 import { ANALYSIS_FILE_NAME, MAIN_FILE_NAME } from "../constants"
+import { findDuplicatePackages } from "../duplicates"
 import { createPathKeys } from "../paths"
 import { createTransforms } from "../transforms"
 
@@ -13,7 +27,11 @@ const pkg = (name: string, extra = {}) =>
  * A project with the compiled app in `.medusa/server` and its packages in
  * `node_modules`, bundled as the build does.
  */
-async function build(files: Record<string, string>, copy: string[] = []) {
+async function build(
+  files: Record<string, string>,
+  copy: string[] = [],
+  externalPackages = new Set<string>()
+) {
   const root = realpathSync(
     mkdtempSync(path.join(tmpdir(), "medusa-analysis-"))
   )
@@ -29,6 +47,7 @@ async function build(files: Record<string, string>, copy: string[] = []) {
   const toKey = createPathKeys({ appRoot: outDir, nodeModulesRoot })
   const entryFile = path.join(outDir, "__medusa-entry.js")
   const transform = createTransforms({
+    external: externalPackages,
     outDir,
     entryFile,
     toKey,
@@ -54,6 +73,10 @@ async function build(files: Record<string, string>, copy: string[] = []) {
     }
     const warnings: string[] = []
     const options = {
+      externalPackages,
+      duplicates: findDuplicatePackages(
+        Object.keys(result.metafile.inputs).map((file) => path.resolve(file))
+      ),
       outDir,
       nodeModulesRoot,
       metafile: result.metafile,
@@ -96,6 +119,59 @@ const app = {
 }
 
 describe("the bundle's analysis", () => {
+  it("distinguishes configured externals from native addons", async () => {
+    const { analysis } = await build(
+      {
+        ...app,
+        ".medusa/server/index.js": `require("@scope/lib/sub"); require("native"); require(process.env.DRIVER)`,
+        "node_modules/driver/package.json": pkg("driver"),
+        "node_modules/driver/index.js": "",
+        "node_modules/@scope/lib/package.json": pkg("@scope/lib"),
+        "node_modules/@scope/lib/sub.js": "",
+      },
+      [],
+      new Set(["driver", "@scope/lib"])
+    )
+
+    expect(analysis.externals.map(({ status }) => status)).toEqual([
+      "external",
+      "external",
+      "vendored",
+    ])
+    const explanation = explainBundle(analysis, "@scope/lib")
+    expect(formatExplanation(explanation)).toContain(
+      "listed in bundle.external"
+    )
+    expect(explanation.externals[0].importedBy).toEqual(["app:index.js"])
+    expect(formatExplanation(explainBundle(analysis, "driver"))).toContain(
+      "No static import found."
+    )
+  })
+
+  it("shows duplicate installations with portable locations", async () => {
+    const { analysis, root } = await build({
+      ".medusa/server/index.js": `require("@medusajs/lib"); require("plugin")`,
+      "node_modules/@medusajs/lib/package.json": pkg("@medusajs/lib", {
+        version: "1.0.0",
+      }),
+      "node_modules/@medusajs/lib/index.js": "",
+      "node_modules/plugin/index.js": `require("@medusajs/lib")`,
+      "node_modules/plugin/node_modules/@medusajs/lib/package.json": pkg(
+        "@medusajs/lib",
+        { version: "2.0.0" }
+      ),
+      "node_modules/plugin/node_modules/@medusajs/lib/index.js": "",
+    })
+    const summary = summarizeBundle(analysis, { limit: 1 })
+    expect(formatSummary(summary)).toContain("1.0.0 in nm:@medusajs/lib")
+    const explanation = explainBundle(analysis, "@medusajs/lib")
+    expect(formatExplanation(explanation)).toContain(
+      "2.0.0 in nm:plugin/node_modules/@medusajs/lib"
+    )
+    expect(explainBundle(analysis, "plugin").duplicates).toEqual([])
+    expect(JSON.stringify(analysis)).not.toContain(root)
+  })
+
   it("lists the compiled modules by key with the modules they import", async () => {
     const { analysis } = await build(app)
 
@@ -221,9 +297,9 @@ describe("the bundle's analysis", () => {
   it("writes the same file for the same input and never fails the build", async () => {
     const first = await build(app)
     const second = await build(app)
-    const { analysis } = first
-
-    expect(JSON.stringify(analysis)).toEqual(JSON.stringify(second.analysis))
+    const report = (dir: string) =>
+      readFileSync(path.join(dir, ANALYSIS_FILE_NAME), "utf8")
+    expect(report(first.outDir)).toEqual(report(second.outDir))
 
     // Nowhere to write it
     rmSync(first.outDir, { recursive: true })
