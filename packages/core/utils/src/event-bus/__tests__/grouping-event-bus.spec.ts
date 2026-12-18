@@ -1,4 +1,5 @@
-import { IEventBusModuleService } from "@medusajs/types"
+import { EventBusTypes, IEventBusModuleService } from "@medusajs/types"
+import { AbstractEventBusModuleService } from ".."
 import {
   deliverEvents,
   EventGroupRouter,
@@ -259,5 +260,95 @@ describe("event delivery", () => {
     await deliverEvents(async () => {
       expect(outsideEventDelivery(() => isDeliveringEvents())).toBe(false)
     })
+  })
+})
+
+describe("in-process subscribers of grouped events", () => {
+  const flush = () => new Promise((resolve) => setImmediate(resolve))
+
+  // Runs in-process subscribers the way the providers do: on ungrouped emits only.
+  class InProcessBus extends AbstractEventBusModuleService {
+    protected readonly supportsInProcessSubscribers = true
+    staged: EventBusTypes.Message<unknown>[] = []
+
+    constructor() {
+      super({}, {}, {} as any)
+    }
+
+    async emit(
+      data: EventBusTypes.Message<unknown> | EventBusTypes.Message<unknown>[]
+    ) {
+      const messages = Array.isArray(data) ? data : [data]
+      this.staged.push(...messages.filter((m) => m.metadata?.eventGroupId))
+      this.runInProcessSubscribers(
+        messages.filter((m) => !m.metadata?.eventGroupId)
+      )
+    }
+
+    async releaseGroupedEvents() {}
+
+    async clearGroupedEvents() {}
+  }
+
+  // Stages in memory and publishes like the workflows module's outbox: the
+  // released messages are emitted ungrouped on the wrapped bus.
+  const memoryRouter = (bus: IEventBusModuleService): EventGroupRouter => {
+    const groups = new Map<string, EventBusTypes.Message<unknown>[]>()
+    return {
+      owns: (id) => id === "owned",
+      stage: async (id, messages) => {
+        groups.set(id, [...(groups.get(id) ?? []), ...messages])
+      },
+      release: async (id) => {
+        const messages = groups.get(id) ?? []
+        groups.delete(id)
+        await bus[GROUPED_EVENT_BUS_TARGET].emit(
+          messages.map(({ metadata, ...message }) => {
+            const { eventGroupId, ...rest } = metadata ?? {}
+            void eventGroupId
+            return { ...message, metadata: rest }
+          })
+        )
+      },
+      discard: async (id) => {
+        groups.delete(id)
+      },
+    }
+  }
+
+  it("runs them on release, not on staging, and not at all for a discarded group", async () => {
+    const bus = new InProcessBus()
+    const wrapped = withEventGrouping(bus as IEventBusModuleService)
+    ;(wrapped as any)[SET_EVENT_GROUP_ROUTER](memoryRouter(wrapped))
+
+    const seen: { name: string; delivering: boolean }[] = []
+    wrapped.subscribe(
+      "*",
+      async (event) => {
+        seen.push({ name: event.name, delivering: isDeliveringEvents() })
+      },
+      { inProcess: true }
+    )
+
+    await wrapped.emit([message("a", "owned"), message("b")])
+    await flush()
+
+    expect(seen).toEqual([{ name: "b", delivering: true }])
+
+    await wrapped.releaseGroupedEvents("owned")
+    await flush()
+
+    expect(seen).toEqual([
+      { name: "b", delivering: true },
+      { name: "a", delivering: true },
+    ])
+
+    await wrapped.emit(message("c", "owned"))
+    await wrapped.clearGroupedEvents("owned")
+    await wrapped.releaseGroupedEvents("owned")
+    await flush()
+
+    expect(seen.map(({ name }) => name)).toEqual(["b", "a"])
+    expect(bus.staged).toEqual([])
   })
 })
