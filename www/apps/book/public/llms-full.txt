@@ -17463,6 +17463,45 @@ When you execute a workflow in a subscriber and the workflow fails, the workflow
 
 ***
 
+## In-Process Subscribers
+
+In-process subscribers are available since Medusa [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1).
+
+By default, the Event Module handles a subscriber through its queue. For example, the Redis Event Module adds a job for the event, and a Medusa instance running in `worker` or `shared` mode picks it up.
+
+You can instead run a subscriber in-process, on the Medusa instance that emits the event. To do that, set the `inProcess` property in the `context` of the subscriber's configuration:
+
+```ts title="src/subscribers/clear-product-cache.ts"
+import { SubscriberArgs, type SubscriberConfig } from "@medusajs/framework"
+
+export default async function clearProductCacheHandler({
+  event: { data },
+  container,
+}: SubscriberArgs<{ id: string }>) {
+  // TODO clear a custom in-memory cache
+}
+
+export const config: SubscriberConfig = {
+  event: `product.updated`,
+  context: {
+    inProcess: true,
+  },
+}
+```
+
+An in-process subscriber:
+
+- Runs at most once, and Medusa never retries it.
+- Doesn't fail the flow that emitted the event if it throws an error. Medusa logs the error instead.
+- Receives a grouped event, such as an event emitted in a workflow, only when Medusa releases the group.
+- Is lost for an event if the Medusa application stops or crashes after emitting the event and before the subscriber finishes, since Medusa doesn't persist anything for it.
+
+So, only use in-process subscribers for work that's safe to miss, such as clearing a cache. For example, the [Caching Module](undefined/resources/infrastructure-modules/caching) uses an in-process subscriber to invalidate cached data when data changes.
+
+The Local and Redis Event Modules support in-process subscribers. A custom Event Module that doesn't support them handles an in-process subscriber as a regular subscriber.
+
+***
+
 ## Event Module
 
 The subscription and emitting of events is handled by an Event Module, an Infrastructure Module that implements the pub/sub functionalities of Medusa's event system.
@@ -57018,6 +57057,18 @@ Attach and detach operations (creating or removing a module link) only invalidat
 
 Restore is included because the entity re-enters every list it was soft-deleted out of.
 
+### How is Cache Automatically Invalidated?
+
+Before Medusa [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1), cache invalidation ran as a regular subscriber through the Event Module's queue.
+
+The Caching Module listens to the events that data changes emit, and computes the cache tags to invalidate from them. It subscribes to these events as an in-process subscriber, so invalidation runs on the Medusa instance that emits the event, without adding jobs to the Event Module's queue. Events that only the Caching Module listens to never reach the queue.
+
+The Caching Module batches the tags of events it handles at the same time, such as the events of a released event group, into a single cache clear. After a write on an instance, a later read on the same instance doesn't return the stale cached data.
+
+Since nothing is persisted for an in-process subscriber, invalidation for an event is lost if the Medusa application stops after the event is emitted and before invalidation finishes. In that case, the stale data remains in the cache until it expires based on its TTL.
+
+The Redis and Local Event Modules support in-process subscribers. If you use a custom Event Module that doesn't support them, the Caching Module's subscriber runs as a regular subscriber through that module. Learn more in the [Create Event Module](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/event/create#support-in-process-subscribers) guide.
+
 ### Which Data is Automatically Invalidated?
 
 The Caching Module automatically invalidates your cached data when:
@@ -59130,6 +59181,64 @@ class MyEventService extends AbstractEventBusModuleService {
 The method accepts the group's name as a parameter.
 
 In the method, you delete the group from the `groupedEventsMap_` property (added in the previous section), deleting the stored events of it as well.
+
+### Support In-Process Subscribers
+
+In-process subscribers are available since Medusa [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1).
+
+Code that subscribes to an event can pass the `inProcess: true` option in the subscriber context. An in-process subscriber runs on the instance that emits the event, instead of through your messaging system. Medusa uses it to clear the cache when data changes.
+
+An in-process subscriber:
+
+- Runs at most once and is never retried.
+- Doesn't fail the emit if it throws an error. Medusa logs the error instead.
+- Receives a grouped event only when the group is released.
+- Is lost if the process stops before the subscriber finishes, since nothing is persisted for it.
+
+By default, your Event Module treats an in-process subscriber as a regular one and stores it in the `eventToSubscribersMap_` property. To support in-process subscribers:
+
+1. Set the `supportsInProcessSubscribers` property to `true`. The `AbstractEventBusModuleService` then stores in-process subscribers separately, so they aren't in `eventToSubscribersMap_`.
+2. Call the `runInProcessSubscribers` method with the events whenever you emit events without a group, and when you release a group's events. Don't call it when you stage an event in a group.
+
+For example:
+
+```ts title="src/modules/my-event/service.ts"
+class MyEventService extends AbstractEventBusModuleService {
+  protected readonly supportsInProcessSubscribers = true
+
+  async emit<T>(
+    data: Message<T> | Message<T>[],
+    options: Record<string, unknown>
+  ): Promise<void> {
+    const events = Array.isArray(data) ? data : [data]
+    const ungroupedEvents = events.filter(
+      (event) => !event.metadata?.eventGroupId
+    )
+
+    // runs in-process subscribers without waiting
+    this.runInProcessSubscribers(ungroupedEvents)
+
+    // TODO push the events somewhere
+  }
+
+  async releaseGroupedEvents(eventGroupId: string): Promise<void> {
+    const groupedEvents =
+      this.groupedEventsMap_.get(eventGroupId) || []
+
+    this.runInProcessSubscribers(groupedEvents)
+
+    // TODO emit events
+
+    await this.clearGroupedEvents(eventGroupId)
+  }
+
+  // ...
+}
+```
+
+The `runInProcessSubscribers` method doesn't wait for the subscribers to finish. It runs each subscriber of an event, including subscribers to all events (`*`), and logs their errors.
+
+Since in-process subscribers aren't in `eventToSubscribersMap_`, an event that only in-process subscribers listen to has no subscribers in that map. You can skip pushing such events to your messaging system.
 
 ***
 

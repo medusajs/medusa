@@ -12,7 +12,7 @@ export const generatedEditDates = {
   "app/learn/fundamentals/medusa-container/page.mdx": "2026-08-21T06:05:37.194Z",
   "app/learn/fundamentals/api-routes/page.mdx": "2025-07-25T15:19:33.365Z",
   "app/learn/fundamentals/modules/modules-directory-structure/page.mdx": "2025-07-25T15:40:20.362Z",
-  "app/learn/fundamentals/events-and-subscribers/page.mdx": "2025-12-23T07:31:36.184Z",
+  "app/learn/fundamentals/events-and-subscribers/page.mdx": "2026-12-18T15:31:44.306Z",
   "app/learn/fundamentals/modules/container/page.mdx": "2025-07-31T14:24:04.087Z",
   "app/learn/fundamentals/workflows/execute-another-workflow/page.mdx": "2025-08-01T07:28:51.036Z",
   "app/learn/fundamentals/modules/loaders/page.mdx": "2025-10-09T11:41:31.724Z",
