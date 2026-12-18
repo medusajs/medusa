@@ -1406,7 +1406,9 @@ export default class PaymentModuleService
         input.provider_id,
         {
           context: {
-            idempotency_key: input.context?.customer?.id,
+            idempotency_key: input.context?.customer?.id
+              ? `${input.provider_id}:${input.context.customer.id}`
+              : undefined,
             ...input.context,
           },
         }
