@@ -214,7 +214,7 @@ export const generatedEditDates = {
   "app/commerce-modules/stock-location/links-to-other-modules/page.mdx": "2025-04-17T16:02:51.467Z",
   "app/commerce-modules/store/links-to-other-modules/page.mdx": "2025-12-16T06:36:58.256Z",
   "app/examples/page.mdx": "2026-07-28T05:43:12.326Z",
-  "app/medusa-cli/commands/build/page.mdx": "2026-12-17T15:39:35.490Z",
+  "app/medusa-cli/commands/build/page.mdx": "2026-12-18T10:02:48.758Z",
   "app/js-sdk/page.mdx": "2026-12-17T09:12:04.635Z",
   "app/integrations/guides/sanity/page.mdx": "2026-07-28T05:43:12.317Z",
   "app/integrations/guides/resend/page.mdx": "2025-10-21T11:08:19.352Z",
@@ -528,5 +528,6 @@ export const generatedEditDates = {
   "app/troubleshooting/medusa-admin/error-occurred/page.mdx": "2026-12-01T10:10:51.936Z",
   "app/commerce-modules/store-credit/workflows/page.mdx": "2026-11-27T14:25:19.686Z",
   "app/enterprise/rbac/admin-customizations/page.mdx": "2026-12-17T09:28:40.399Z",
-  "app/enterprise/sso/provider-options/page.mdx": "2026-12-14T12:37:45.046Z"
+  "app/enterprise/sso/provider-options/page.mdx": "2026-12-14T12:37:45.046Z",
+  "app/medusa-cli/commands/bundle-analyze/page.mdx": "2026-12-18T10:03:10.252Z"
 }
