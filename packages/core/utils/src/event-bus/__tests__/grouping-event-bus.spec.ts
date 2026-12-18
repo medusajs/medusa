@@ -263,12 +263,12 @@ describe("event delivery", () => {
   })
 })
 
-describe("inline subscribers of grouped events", () => {
+describe("in-process subscribers of grouped events", () => {
   const flush = () => new Promise((resolve) => setImmediate(resolve))
 
-  // Runs inline subscribers the way the providers do: on ungrouped emits only.
-  class InlineBus extends AbstractEventBusModuleService {
-    protected readonly supportsInlineSubscribers = true
+  // Runs in-process subscribers the way the providers do: on ungrouped emits only.
+  class InProcessBus extends AbstractEventBusModuleService {
+    protected readonly supportsInProcessSubscribers = true
     staged: EventBusTypes.Message<unknown>[] = []
 
     constructor() {
@@ -280,7 +280,7 @@ describe("inline subscribers of grouped events", () => {
     ) {
       const messages = Array.isArray(data) ? data : [data]
       this.staged.push(...messages.filter((m) => m.metadata?.eventGroupId))
-      this.runInlineSubscribers(
+      this.runInProcessSubscribers(
         messages.filter((m) => !m.metadata?.eventGroupId)
       )
     }
@@ -317,7 +317,7 @@ describe("inline subscribers of grouped events", () => {
   }
 
   it("runs them on release, not on staging, and not at all for a discarded group", async () => {
-    const bus = new InlineBus()
+    const bus = new InProcessBus()
     const wrapped = withEventGrouping(bus as IEventBusModuleService)
     ;(wrapped as any)[SET_EVENT_GROUP_ROUTER](memoryRouter(wrapped))
 
@@ -327,7 +327,7 @@ describe("inline subscribers of grouped events", () => {
       async (event) => {
         seen.push({ name: event.name, delivering: isDeliveringEvents() })
       },
-      { inline: true }
+      { inProcess: true }
     )
 
     await wrapped.emit([message("a", "owned"), message("b")])

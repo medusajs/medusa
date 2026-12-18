@@ -71,9 +71,9 @@ moduleIntegrationTestRunner<ICachingModuleService>({
   },
   testSuite: ({ service }) => {
     describe("Cache Invalidation with Entity Relationships", () => {
-      it("subscribes to every event as an inline subscriber", () => {
+      it("subscribes to every event as an in-process subscriber", () => {
         expect(subscribeSpy).toHaveBeenCalledWith("*", expect.any(Function), {
-          inline: true,
+          inProcess: true,
         })
       })
 

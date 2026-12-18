@@ -23,17 +23,17 @@ export abstract class AbstractEventBusModuleService
    * Subscribers that run in-process on the emitting instance. They are kept
    * out of `eventToSubscribersMap`, so nothing is queued for them.
    */
-  protected inlineSubscribers_: Map<
+  protected inProcessSubscribers_: Map<
     string | symbol,
     EventBusTypes.SubscriberDescriptor[]
   > = new Map()
 
   /**
-   * Set by providers that call `runInlineSubscribers` when they emit and
-   * release events. Otherwise an inline subscriber is stored as a regular one,
+   * Set by providers that call `runInProcessSubscribers` when they emit and
+   * release events. Otherwise an in-process subscriber is stored as a regular one,
    * so it keeps running on providers that don't know about it.
    */
-  protected readonly supportsInlineSubscribers: boolean = false
+  protected readonly supportsInProcessSubscribers: boolean = false
 
   public get eventToSubscribersMap(): Map<
     string | symbol,
@@ -77,26 +77,26 @@ export abstract class AbstractEventBusModuleService
     event,
     subscriberId,
     subscriber,
-    inline = false,
+    inProcess = false,
   }: {
     event: string | symbol
     subscriberId: string
     subscriber: EventBusTypes.Subscriber
-    inline?: boolean
+    inProcess?: boolean
   }) {
     const newSubscriberDescriptor = { subscriber, id: subscriberId }
 
     const subscriberAlreadyExists = [
       this.eventToSubscribersMap_,
-      this.inlineSubscribers_,
+      this.inProcessSubscribers_,
     ].some((map) => map.get(event)?.some((sub) => sub.id === subscriberId))
 
     if (subscriberAlreadyExists) {
       throw Error(`Subscriber with id ${subscriberId} already exists`)
     }
 
-    const target = inline
-      ? this.inlineSubscribers_
+    const target = inProcess
+      ? this.inProcessSubscribers_
       : this.eventToSubscribersMap_
 
     target.set(event, [...(target.get(event) ?? []), newSubscriberDescriptor])
@@ -124,19 +124,19 @@ export abstract class AbstractEventBusModuleService
       event,
       subscriberId,
       subscriber,
-      inline: this.isInlineSubscription(context),
+      inProcess: this.isInProcessSubscription(context),
     })
 
     return this
   }
 
   /**
-   * Whether `subscribe` stores a subscriber with this context as inline.
+   * Whether `subscribe` stores a subscriber with this context as in-process.
    */
-  protected isInlineSubscription(
+  protected isInProcessSubscription(
     context?: EventBusTypes.SubscriberContext
   ): boolean {
-    return !!context?.inline && this.supportsInlineSubscribers
+    return !!context?.inProcess && this.supportsInProcessSubscribers
   }
 
   unsubscribe(
@@ -147,8 +147,8 @@ export abstract class AbstractEventBusModuleService
     const subscriberId =
       context?.subscriberId ?? (subscriber as any).subscriberId
 
-    // Inline subscribers run in every worker mode, so they are always removed.
-    this.removeSubscriber(this.inlineSubscribers_, eventName, subscriberId)
+    // In-process subscribers run in every worker mode, so they are always removed.
+    this.removeSubscriber(this.inProcessSubscribers_, eventName, subscriberId)
 
     if (!this.isWorkerMode) {
       return this
@@ -174,25 +174,25 @@ export abstract class AbstractEventBusModuleService
   }
 
   /**
-   * Runs the inline subscribers of the given messages on this instance,
+   * Runs the in-process subscribers of the given messages on this instance,
    * without waiting for them. Each runs once, and its errors are logged.
    * Providers call it when an event is emitted ungrouped or its group is
    * released, never when it is staged in a group.
    *
    * @param messages - The messages that are being published.
    */
-  protected runInlineSubscribers(
+  protected runInProcessSubscribers(
     messages: EventBusTypes.Message<unknown>[]
   ): void {
-    if (!this.inlineSubscribers_.size) {
+    if (!this.inProcessSubscribers_.size) {
       return
     }
 
-    const wildcardSubscribers = this.inlineSubscribers_.get("*") ?? []
+    const wildcardSubscribers = this.inProcessSubscribers_.get("*") ?? []
 
     for (const message of messages) {
       const subscribers = [
-        ...(this.inlineSubscribers_.get(message.name) ?? []),
+        ...(this.inProcessSubscribers_.get(message.name) ?? []),
         ...wildcardSubscribers,
       ]
 
@@ -213,7 +213,7 @@ export abstract class AbstractEventBusModuleService
             const logger: Pick<Logger, "error"> =
               (this as { logger_?: Logger }).logger_ ?? console
             logger.error(
-              `An error occurred in an inline subscriber of ${message.name}:`
+              `An error occurred in an in-process subscriber of ${message.name}:`
             )
             logger.error(error)
           })

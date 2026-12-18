@@ -34,16 +34,18 @@ class MockEventBusModuleService extends AbstractEventBusModuleService {
   }
 }
 
-class MockInlineEventBusModuleService extends MockEventBusModuleService {
-  protected readonly supportsInlineSubscribers = true
+class MockInProcessEventBusModuleService extends MockEventBusModuleService {
+  protected readonly supportsInProcessSubscribers = true
   logger_ = { error: jest.fn() }
 
-  get inlineSubscribers() {
-    return this.inlineSubscribers_
+  get inProcessSubscribers() {
+    return this.inProcessSubscribers_
   }
 
-  public testRunInlineSubscribers(messages: EventBusTypes.Message<unknown>[]) {
-    return this.runInlineSubscribers(messages)
+  public testRunInProcessSubscribers(
+    messages: EventBusTypes.Message<unknown>[]
+  ) {
+    return this.runInProcessSubscribers(messages)
   }
 }
 
@@ -77,14 +79,14 @@ describe("AbstractEventBusModuleService", () => {
     expect(eventBus.eventToSubscribersMap.get("test")).toEqual([])
   })
 
-  describe("inline subscribers", () => {
-    it("keeps inline subscribers out of eventToSubscribersMap", () => {
-      const eventBus = new MockInlineEventBusModuleService()
+  describe("in-process subscribers", () => {
+    it("keeps in-process subscribers out of eventToSubscribersMap", () => {
+      const eventBus = new MockInProcessEventBusModuleService()
       const subscriber = jest.fn()
-      eventBus.subscribe("*", subscriber, { inline: true })
+      eventBus.subscribe("*", subscriber, { inProcess: true })
 
       expect(eventBus.eventToSubscribersMap.get("*")).toBeUndefined()
-      expect(eventBus.inlineSubscribers.get("*")).toEqual([
+      expect(eventBus.inProcessSubscribers.get("*")).toEqual([
         { id: (subscriber as any).subscriberId, subscriber },
       ])
     })
@@ -92,7 +94,7 @@ describe("AbstractEventBusModuleService", () => {
     it("stores them as regular subscribers when the provider doesn't support them", () => {
       const eventBus = new MockEventBusModuleService()
       const subscriber = jest.fn()
-      eventBus.subscribe("*", subscriber, { inline: true })
+      eventBus.subscribe("*", subscriber, { inProcess: true })
 
       expect(eventBus.eventToSubscribersMap.get("*")).toEqual([
         { id: (subscriber as any).subscriberId, subscriber },
@@ -100,27 +102,27 @@ describe("AbstractEventBusModuleService", () => {
     })
 
     it("rejects an id already used by a regular subscriber", () => {
-      const eventBus = new MockInlineEventBusModuleService()
+      const eventBus = new MockInProcessEventBusModuleService()
       eventBus.subscribe("test", jest.fn(), { subscriberId: "sub" })
 
       expect(() =>
         eventBus.subscribe("test", jest.fn(), {
           subscriberId: "sub",
-          inline: true,
+          inProcess: true,
         })
       ).toThrow("Subscriber with id sub already exists")
     })
 
-    it("runs matching and wildcard inline subscribers once per message", async () => {
-      const eventBus = new MockInlineEventBusModuleService()
+    it("runs matching and wildcard in-process subscribers once per message", async () => {
+      const eventBus = new MockInProcessEventBusModuleService()
       const named = jest.fn().mockResolvedValue(undefined)
       const wildcard = jest.fn().mockResolvedValue(undefined)
       const other = jest.fn().mockResolvedValue(undefined)
-      eventBus.subscribe("a", named, { inline: true })
-      eventBus.subscribe("*", wildcard, { inline: true })
-      eventBus.subscribe("b", other, { inline: true })
+      eventBus.subscribe("a", named, { inProcess: true })
+      eventBus.subscribe("*", wildcard, { inProcess: true })
+      eventBus.subscribe("b", other, { inProcess: true })
 
-      eventBus.testRunInlineSubscribers([
+      eventBus.testRunInProcessSubscribers([
         { name: "a", data: { id: 1 }, metadata: { source: "test" } },
       ])
       await flush()
@@ -135,35 +137,35 @@ describe("AbstractEventBusModuleService", () => {
       expect(other).not.toHaveBeenCalled()
     })
 
-    it("logs a failing inline subscriber and still runs the others", async () => {
-      const eventBus = new MockInlineEventBusModuleService()
+    it("logs a failing in-process subscriber and still runs the others", async () => {
+      const eventBus = new MockInProcessEventBusModuleService()
       const failing = jest.fn(() => {
         throw new Error("boom")
       })
       const other = jest.fn().mockResolvedValue(undefined)
-      eventBus.subscribe("a", failing as any, { inline: true })
-      eventBus.subscribe("a", other, { inline: true })
+      eventBus.subscribe("a", failing as any, { inProcess: true })
+      eventBus.subscribe("a", other, { inProcess: true })
 
       expect(() =>
-        eventBus.testRunInlineSubscribers([{ name: "a", data: {} }])
+        eventBus.testRunInProcessSubscribers([{ name: "a", data: {} }])
       ).not.toThrow()
       await flush()
 
       expect(other).toHaveBeenCalledTimes(1)
       expect(eventBus.logger_.error).toHaveBeenCalledWith(
-        "An error occurred in an inline subscriber of a:"
+        "An error occurred in an in-process subscriber of a:"
       )
       expect(eventBus.logger_.error).toHaveBeenCalledWith(new Error("boom"))
     })
 
-    it("removes inline subscribers on unsubscribe, in every worker mode", async () => {
-      const eventBus = new MockInlineEventBusModuleService()
+    it("removes in-process subscribers on unsubscribe, in every worker mode", async () => {
+      const eventBus = new MockInProcessEventBusModuleService()
       ;(eventBus as any).isWorkerMode = false
       const subscriber = jest.fn()
-      eventBus.subscribe("a", subscriber, { inline: true })
+      eventBus.subscribe("a", subscriber, { inProcess: true })
       eventBus.unsubscribe("a", subscriber)
 
-      eventBus.testRunInlineSubscribers([{ name: "a", data: {} }])
+      eventBus.testRunInProcessSubscribers([{ name: "a", data: {} }])
       await flush()
 
       expect(subscriber).not.toHaveBeenCalled()

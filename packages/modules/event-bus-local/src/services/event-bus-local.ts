@@ -25,7 +25,7 @@ export default class LocalEventBusService extends AbstractEventBusModuleService 
   protected readonly logger_: Logger
   protected readonly eventEmitter_: EventEmitter
   protected groupedEventsMap_: StagingQueueType
-  protected readonly supportsInlineSubscribers = true
+  protected readonly supportsInProcessSubscribers = true
 
   constructor(
     { logger }: MedusaContainer & InjectedDependencies,
@@ -95,7 +95,7 @@ export default class LocalEventBusService extends AbstractEventBusModuleService 
     if (eventGroupId) {
       await this.groupEvent(eventGroupId, eventData)
     } else {
-      this.runInlineSubscribers([
+      this.runInProcessSubscribers([
         {
           ...eventBody,
           metadata: this.withPublishedAtMetadata(eventBody.metadata),
@@ -151,7 +151,7 @@ export default class LocalEventBusService extends AbstractEventBusModuleService 
 
     const hasStarSubscriber = this.eventEmitter_.listenerCount("*") > 0
 
-    this.runInlineSubscribers(
+    this.runInProcessSubscribers(
       groupedEvents.map(({ options, ...eventBody }) => ({
         ...eventBody,
         metadata: this.withPublishedAtMetadata(
@@ -218,7 +218,7 @@ export default class LocalEventBusService extends AbstractEventBusModuleService 
   ): this {
     super.subscribe(event, subscriber, context)
 
-    if (this.isInlineSubscription(context)) {
+    if (this.isInProcessSubscription(context)) {
       return this
     }
 
