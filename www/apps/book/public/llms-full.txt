@@ -1123,6 +1123,8 @@ npx medusa build --bundle --check-bundle
 
 If your application reads files from a path that it computes at runtime, such as a template that it picks by name, the build can't find them. List such files in the [bundle.include](undefined/learn/configurations/medusa-config#include) option of `medusa-config.ts` so that the build copies them into the bundle.
 
+If a package breaks when the build compiles it into the bundle, such as a package that locates a platform binary or its own files at runtime, list it in the [bundle.external](undefined/learn/configurations/medusa-config#external) option of `medusa-config.ts`. The build then copies the package next to the bundle, and the application loads it from disk.
+
 Learn more in the [build command reference](undefined/resources/medusa-cli/commands/build#bundled-build).
 
 ***
@@ -2998,6 +3000,25 @@ Patterns can't be absolute paths or contain `..`.
 module.exports = defineConfig({
   bundle: {
     include: ["src/templates/**/*.html"],
+  },
+  // ...
+})
+```
+
+### external
+
+The `bundle.external` configuration is an array of names of packages to keep out of the bundle. It's available since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4).
+
+Use it for packages that break when the build compiles them into the bundle, such as packages that locate a platform binary or their own files at runtime. The build copies each listed package whole next to the bundle, with its installed dependencies, including optional ones. The bundled application loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`, not a path or a subpath. The build skips a package that isn't installed and logs a warning.
+
+#### Example
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
   },
   // ...
 })
@@ -9700,8 +9721,8 @@ The next chapters will cover these two topics in detail.
 
 You can't change the code of the Medusa Admin's existing pages, but you can still control what they show without writing code:
 
-- **Layout configurations**: Admin users can hide and reorder the sections of existing pages, the sidebar, and the top navigation bar, either for themselves or as the default layout for their team. Learn more in the [Merchant Guide](https://docs.medusajs.com/user-guide/tips/layout-configurations/index.html.md).
-- **Role-based access control (RBAC)**: With the [RBAC Module](https://docs.medusajs.com/resources/enterprise/rbac/index.html.md), the Medusa Admin hides existing pages, sections, and actions that the admin user's roles don't allow. For example, an admin user without the permission to create refunds doesn't see the refund button on an order's details page. You don't need a middleware or a custom dashboard to restrict access to existing pages.
+- **Layout configurations**: Admin users can hide and reorder the sections of existing pages, the sidebar, and the top navigation bar, either for themselves or as the default layout for their team. Learn more in the [Merchant Guide](undefined/user-guide/tips/layout-configurations).
+- **Role-based access control (RBAC)**: With the [RBAC Module](undefined/resources/enterprise/rbac), the Medusa Admin hides existing pages, sections, and actions that the admin user's roles don't allow. For example, an admin user without the permission to create refunds doesn't see the refund button on an order's details page. You don't need a middleware or a custom dashboard to restrict access to existing pages.
 
 ### What You Can't Customize in the Medusa Admin
 
@@ -11516,6 +11537,18 @@ export default defineMiddlewares({
 Medusa strips a rejected field silently. The request still succeeds, but the response doesn't include the field.
 
 The `order` query parameter is the exception. If you sort by a field that isn't in `allowed`, the request fails with a `400` error. Since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0), Medusa applies the same checks to the `order` field as it does to the `fields` query parameter, so sorting by a field that the route's [disallowed fields](undefined/learn/fundamentals/api-routes/disallowed-fields) block, or that the user's role can't read when you use the RBAC Module, also fails with a `400` error.
+
+### Find Fields Removed from a Query
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), Medusa logs a `debug` message when it removes fields from a request's query. The message includes the request's method, its path, and the removed fields. For example:
+
+```bash
+Fields removed from the query on GET /store/custom because they aren't allowed: owner
+```
+
+The message covers every field that Medusa strips from the query, such as fields that aren't in the route's `allowed` array, fields that the route's [disallowed fields](undefined/learn/fundamentals/api-routes/disallowed-fields) block, and fields that the user's role can't read when you use the RBAC Module. Use it to find out why a response doesn't include a field that you requested.
+
+Medusa only logs `debug` messages when you set the `LOG_LEVEL` environment variable to `debug` or `silly`. Learn how to set it in the [Logging](undefined/learn/debugging-and-testing/logging#log-level) chapter.
 
 ### Allowed Fields and the Relations Limit
 
@@ -13867,7 +13900,7 @@ By prefixing `brand` with an asterisk (`*`), you retrieve all the default fields
 
 Some of Medusa's API routes restrict the fields and relations you can retrieve, which means you can't pass your custom linked data models in the `fields` query parameter. Medusa makes this restriction to ensure the API routes are performant and secure.
 
-Every Store API route sets this restriction. A route only accepts a requested field whose full path is in its allowed list, and a relation in that list doesn't grant access to the fields nested under it. Medusa silently strips every other field from the query.
+Every Store API route sets this restriction. A route only accepts a requested field whose full path is in its allowed list, and a relation in that list doesn't grant access to the fields nested under it. Medusa strips every other field from the query without an error, and only logs the removed fields as a `debug` message.
 
 Learn more about restricting retrievable fields, including how to apply the same restriction to your custom API routes and the full list of restricted core routes, in the [Allowed Fields in API Routes](undefined/learn/fundamentals/api-routes/allowed-fields) chapter.
 
@@ -28587,6 +28620,15 @@ Make sure you're acquiring the same lock key as the nested workflow.
 
 Other Medusa workflows also acquire a lock on the cart's ID. For example, [createPaymentSessionsWorkflow](undefined/resources/references/medusa-workflows/createPaymentSessionsWorkflow) acquires a lock on the ID of the cart that the payment collection belongs to. So, if you execute it as a nested workflow for a cart's payment collection, acquire and release a lock on the cart's ID around its execution.
 
+Similarly, the following order fulfillment workflows acquire a lock on the order's ID to prevent concurrent fulfillment operations on the same order:
+
+- [createOrderFulfillmentWorkflow](undefined/resources/references/medusa-workflows/createOrderFulfillmentWorkflow)
+- [createOrderShipmentWorkflow](undefined/resources/references/medusa-workflows/createOrderShipmentWorkflow)
+- [markOrderFulfillmentAsDeliveredWorkflow](undefined/resources/references/medusa-workflows/markOrderFulfillmentAsDeliveredWorkflow)
+- [cancelOrderFulfillmentWorkflow](undefined/resources/references/medusa-workflows/cancelOrderFulfillmentWorkflow)
+
+If you execute any of these workflows as a nested workflow, acquire and release a lock on the order's ID around its execution.
+
 
 # Long-Running Workflows
 
@@ -32400,7 +32442,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.24.2. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.24.2).
+Medusa's current version is v2.24.3. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.24.3).
 
 ## Medusa Versioning
 
@@ -36781,6 +36823,18 @@ A line item stores some of the product variant’s properties, such as the `prod
 A cart has a shipping and billing address. Both of these addresses are represented by the [Address data model](undefined/references/cart/models/Address).
 
 ![A diagram showcasing the relation between the Cart and Address data models](https://res.cloudinary.com/dza7lstvk/image/upload/v1711532392/Medusa%20Resources/cart-addresses_ls6qmv.jpg)
+
+### Shipping Address Country
+
+The country of a cart's shipping address must be one of the countries of the cart's [region](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/region). Medusa checks the shipping address's `country_code` against the region's countries in the following workflows:
+
+- [createCartWorkflow](undefined/references/medusa-workflows/createCartWorkflow): throws an error if you create a cart with a shipping address whose country isn't in the cart's region.
+- [updateCartWorkflow](undefined/references/medusa-workflows/updateCartWorkflow): throws an error if you update the cart's shipping address with a country that isn't in the cart's region. If you also change the region in the same request, Medusa checks the country against the new region.
+- [completeCartWorkflow](undefined/references/medusa-workflows/completeCartWorkflow): throws an error before placing the order if the shipping address's country isn't in the cart's region.
+
+Medusa compares country codes case-insensitively, so `US` and `us` match. Medusa skips the check if the shipping address has no `country_code` or the region has no countries.
+
+So, in your storefront, only allow customers to choose countries from the cart's region when they enter their shipping address. Refer to the [Checkout Address](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/storefront-development/checkout/address) storefront guide for an example.
 
 ***
 
@@ -44179,7 +44233,11 @@ This flow is only supported if the chosen payment provider has implemented the n
 
 ## Account Holder Idempotency
 
-Account holder creation is idempotent per customer. When the Payment Module calls `createAccountHolder` on the payment provider, it passes `idempotency_key: customer.id` as part of the provider context. This means that if the same customer's account holder is created more than once, the payment provider returns the same result rather than creating a duplicate.
+Account holder creation is idempotent per customer and payment provider. When the Payment Module calls `createAccountHolder` on the payment provider, it passes an `idempotency_key` in the provider context that combines the provider's ID and the customer's ID, in the format `{provider_id}:{customer_id}`. For example, `pp_stripe_stripe:cus_123`. This means that if the same customer's account holder is created more than once in the same provider, the payment provider returns the same result rather than creating a duplicate.
+
+Since Medusa v2.24.4, the idempotency key includes the provider's ID. Before that, the key was only the customer's ID, so two payment providers that share the same third-party account, such as two Stripe providers for different payment methods, could replay each other's account holder creation. If you pass your own `idempotency_key` in the `context` of the Payment Module's `createAccountHolder` method, the Payment Module uses your key instead.
+
+Since Medusa v2.24.4, the Payment Module's `createAccountHolder` method also handles concurrent calls for the same customer. If another call already stored an account holder with the same provider and `external_id`, the method returns that existing account holder instead of throwing an error.
 
 Do not compensate account holder creation with a provider-side delete in your custom workflows. If you call `deleteAccountHolder` in a compensation step, a subsequent retry will ask the provider to create the account holder again. However, the provider may replay the original creation response for the same idempotency key, returning the already-deleted object. This results in an account holder in Medusa that points to a deleted provider-side customer, causing saved payment method flows to fail until the provider's idempotency window expires.
 
@@ -65548,6 +65606,27 @@ The bundle never embeds files that your application reads from your project whil
 
 When the bundled application fails to read a missing file inside the build output or a bundled package's directory, the error message suggests adding the file to `bundle.include` and building again.
 
+### Keep Packages Out of the Bundle
+
+Some packages break when the build compiles them into the bundle, such as packages that locate a platform-specific binary or their own files at runtime. For example, `lightningcss` requires its platform package by a name that it computes at runtime.
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), you can list such packages in the `bundle.external` option of `medusa-config.ts`. For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
+  },
+  // ...
+})
+```
+
+When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project. Builds without the `--bundle` option ignore `bundle.external`.
+
+When the bundled application fails to load a module that isn't in the bundle or on disk, the error message suggests listing the package in `bundle.external` if it loads its own files or platform binaries at runtime.
+
 ### Build with the Same Module Configuration
 
 The `build` command decides what to bundle by loading your compiled application with the configuration in `medusa-config.ts`, without connecting to the database. So, the build must see the same module configuration that your application runs with.
@@ -66387,6 +66466,27 @@ The `build` command throws an error if a pattern is an absolute path or contains
 The bundle never embeds files that your application reads from your project while it loads, such as certificates, secrets, or `.env` files that `medusa-config.ts` reads. It only embeds such files when they belong to an installed package or a bundled plugin. So, make sure these files exist where your application runs.
 
 When the bundled application fails to read a missing file inside the build output or a bundled package's directory, the error message suggests adding the file to `bundle.include` and building again.
+
+### Keep Packages Out of the Bundle
+
+Some packages break when the build compiles them into the bundle, such as packages that locate a platform-specific binary or their own files at runtime. For example, `lightningcss` requires its platform package by a name that it computes at runtime.
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), you can list such packages in the `bundle.external` option of `medusa-config.ts`. For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
+  },
+  // ...
+})
+```
+
+When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project. Builds without the `--bundle` option ignore `bundle.external`.
+
+When the bundled application fails to load a module that isn't in the bundle or on disk, the error message suggests listing the package in `bundle.external` if it loads its own files or platform binaries at runtime.
 
 ### Build with the Same Module Configuration
 
