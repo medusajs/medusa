@@ -61,6 +61,8 @@ The integration suite uses `moduleIntegrationTestRunner`, which starts the app a
 
 The contract suite that holds the local, Redis and Postgres providers to one behavior lives in `integration-tests/modules` (`helpers/event-bus-contract/`, run by `__tests__/event-bus/contract/*.spec.ts`). Each provider declares how it differs (`EventBusContractBehaviour` in `helpers/event-bus-contract/types.ts`), and the tests assert the declared behavior. A change to how this provider behaves where the Redis provider's differs updates its declaration in `providers.ts` and the README's switching table. Run it from `integration-tests/modules` with `npx jest __tests__/event-bus/contract` (needs Postgres and Redis, and the built packages).
 
+The load benchmark (emit latency, delivery lag, table growth, same or separate database) lives in `integration-tests/benchmarks/event-bus-postgres`; its README says how to run it.
+
 ## Gotchas
 
 - Differences from the Redis provider that apps switching see, asserted by the contract suite: failed deliveries are kept as dead letters (BullMQ removes them), deduplication ends once the event is delivered or dead (BullMQ honours `ttl`), and a subscriber past `subscriberTimeoutMs` fails its attempt (BullMQ lets it run).
