@@ -39963,6 +39963,8 @@ This flow is implemented within the [createProductVariantsWorkflow](undefined/re
 
 When a product variant with `manage_inventory` set to `true` is added to the cart, the Medusa application checks whether there's sufficient stocked quantity. If not, an error is thrown and the product variant won't be added to the cart.
 
+If multiple line items in the cart use the same inventory item, such as different variants or bundles that share an [inventory kit](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/inventory/inventory-kit) item, Medusa adds up the quantity that each line item requires from that inventory item. Then, it checks the total quantity against the available stock. This prevents customers from buying more than the available stock by splitting the purchase across line items. Medusa runs the same check when a line item's quantity is updated and when the cart is completed.
+
 This flow is implemented within the [addToCartWorkflow](undefined/references/medusa-workflows/addToCartWorkflow)
 
 ![A diagram showcasing how the Inventory Module is used in the add to cart flow](https://res.cloudinary.com/dza7lstvk/image/upload/v1709711645/Medusa%20Resources/inventory-cart-flow_achwq9.jpg)
@@ -40772,6 +40774,8 @@ For example, if a bicycle variant requires two wheel inventory items, ordering o
 The same lifecycle applies to each reservation in the kit: Medusa releases every reservation of the kit when the item is fulfilled or canceled.
 
 Since inventory items can be shared across variants and products, a reservation on a shared inventory item reduces the available quantity for all variants that use that inventory item.
+
+When an order has multiple line items that use the same inventory item, such as two bundles that share a part, Medusa checks the stock against the total quantity that all these line items require from the inventory item in a location. So, the order can't reserve more than the available quantity, even if each line item alone has enough stock.
 
 
 # Gift Cards Concepts
