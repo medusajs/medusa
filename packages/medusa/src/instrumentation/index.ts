@@ -5,13 +5,23 @@ import {
   Query,
 } from "@medusajs/framework"
 import { ApiLoader, getHttpResponseFromError } from "@medusajs/framework/http"
-import { Span, SpanStatusCode } from "@medusajs/framework/opentelemetry/api"
+import {
+  context,
+  Span,
+  SpanKind,
+  SpanStatusCode,
+  trace,
+} from "@medusajs/framework/opentelemetry/api"
 import type { NodeSDKConfiguration } from "@medusajs/framework/opentelemetry/sdk-node"
 import type { SpanExporter } from "@medusajs/framework/opentelemetry/sdk-trace"
 import { TransactionOrchestrator } from "@medusajs/framework/orchestration"
 import { Tracer } from "@medusajs/framework/telemetry"
 import { ICachingModuleService } from "@medusajs/framework/types"
-import { camelToSnakeCase, FeatureFlag } from "@medusajs/framework/utils"
+import {
+  camelToSnakeCase,
+  FeatureFlag,
+  ModulesSdkUtils,
+} from "@medusajs/framework/utils"
 import CacheModule from "../modules/caching"
 import { configureWorkflowTracing } from "../modules/workflows"
 
@@ -487,6 +497,72 @@ export function instrumentCache() {
   }
 }
 
+type KnexQuery = { __knexQueryUid?: string; sql: string }
+
+/**
+ * A statement without the values written into it: MikroORM puts them in the
+ * SQL text itself, so knex (and pg) never get them separately. String and
+ * number literals become `?`; quoted identifiers and `$1` placeholders stay.
+ */
+function withoutValues(sql: string) {
+  return sql
+    .replace(/'(?:[^']|'')*'/g, "?")
+    .replace(/(?<![\w$."])-?\d+(?:\.\d+)?(?![\w"])/g, "?")
+}
+
+/**
+ * Records a span for each query of the database connections Medusa creates
+ * (`createPgConnection`), from knex's query events. It works the same in
+ * bundled builds, where `pg` is compiled into the bundle and OpenTelemetry's
+ * pg instrumentation, which patches `require("pg")`, never sees it.
+ *
+ * Only queries made inside another span (a request, a workflow) are recorded,
+ * so boot and background queries don't start traces of their own. The
+ * statement is recorded without its values (`withoutValues`). Transaction
+ * statements (`BEGIN`, `COMMIT`) are left out: knex reports when they start,
+ * not when they end.
+ */
+export function instrumentDatabase() {
+  const DatabaseTracer = new Tracer("@medusajs/database", "2.0.0")
+  ModulesSdkUtils.setPgConnectionTracer((connection) => {
+    const spans = new Map<string, Span>()
+    connection.on("query", (query: KnexQuery) => {
+      if (!query.__knexQueryUid || !trace.getSpan(context.active())) {
+        return
+      }
+      const operation = query.sql.match(/^\s*(\w+)/)?.[1]?.toUpperCase()
+      spans.set(
+        query.__knexQueryUid,
+        DatabaseTracer.getOTTracer().startSpan(
+          operation ? `pg.query:${operation}` : "pg.query",
+          {
+            kind: SpanKind.CLIENT,
+            attributes: {
+              "db.system": "postgresql",
+              "db.statement": withoutValues(query.sql),
+              ...(operation ? { "db.operation": operation } : {}),
+            },
+          }
+        )
+      )
+    })
+    connection.on("query-response", (_: unknown, query: KnexQuery) => {
+      const span = spans.get(query.__knexQueryUid!)
+      spans.delete(query.__knexQueryUid!)
+      span?.end()
+    })
+    connection.on("query-error", (error: Error, query: KnexQuery) => {
+      const span = spans.get(query.__knexQueryUid!)
+      spans.delete(query.__knexQueryUid!)
+      if (span) {
+        span.recordException(error)
+        span.setStatus({ code: SpanStatusCode.ERROR, message: error.message })
+        span.end()
+      }
+    })
+  })
+}
+
 let otelSdk: { shutdown(): Promise<void> } | undefined
 
 /**
@@ -499,7 +575,6 @@ let otelSdk: { shutdown(): Promise<void> } | undefined
  * - @opentelemetry/sdk-node
  * - @opentelemetry/resources
  * - @opentelemetry/sdk-trace
- * - @opentelemetry/instrumentation-pg
  * - @opentelemetry/instrumentation
  */
 export function registerOtel(
@@ -537,10 +612,7 @@ export function registerOtel(
   } = require("@medusajs/framework/opentelemetry/sdk-trace")
 
   if (instrument.db) {
-    const {
-      PgInstrumentation,
-    } = require("@medusajs/framework/opentelemetry/instrumentation-pg")
-    instrumentations.push(new PgInstrumentation())
+    instrumentDatabase()
   }
   if (instrument.http) {
     instrumentHttpLayer(

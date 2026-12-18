@@ -3,6 +3,19 @@ import { knex } from "@medusajs/deps/mikro-orm/postgresql"
 
 type Options = ModuleServiceInitializeOptions["database"]
 
+type PgConnectionTracer = (connection: ReturnType<typeof knex>) => void
+
+let tracePgConnection: PgConnectionTracer | undefined
+
+/**
+ * Sets a function that every connection `createPgConnection` creates from then
+ * on is passed to, for instrumentation: `registerOtel` records a span per
+ * query with it.
+ */
+export function setPgConnectionTracer(tracer: PgConnectionTracer | undefined) {
+  tracePgConnection = tracer
+}
+
 /**
  * Create a new knex (pg in the future) connection which can be reused and shared
  * @param options
@@ -24,7 +37,7 @@ export function createPgConnection(options: Options) {
   const keepAlive =
     driverOptions?.keepAlive ?? driverOptions?.connection?.keepAlive ?? true
 
-  return knex<any, any>({
+  const connection = knex<any, any>({
     client: "pg",
     searchPath: schema,
     connection: {
@@ -49,6 +62,8 @@ export function createPgConnection(options: Options) {
       ...(pool ?? {}),
     },
   })
+  tracePgConnection?.(connection)
+  return connection
 }
 
 export const isSharedConnectionSymbol = Symbol.for("isSharedConnection")
