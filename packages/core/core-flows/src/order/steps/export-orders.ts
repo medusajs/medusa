@@ -83,22 +83,7 @@ export const exportOrdersStep = createStep(
     let page = 0
     let hasHeader = false
 
-    const fields = deduplicate([
-      ...input.select,
-      "id",
-      "status",
-      "items.*",
-      "customer.*",
-      "shipping_address.*",
-      "payment_collections.status",
-      "payment_collections.amount",
-      "payment_collections.captured_amount",
-      "payment_collections.refunded_amount",
-      "fulfillments.packed_at",
-      "fulfillments.shipped_at",
-      "fulfillments.delivered_at",
-      "fulfillments.canceled_at",
-    ])
+    const fields = deduplicate(["id", ...input.select])
 
     while (true) {
       const { data: orders } = await query.graph({
@@ -124,8 +109,12 @@ export const exportOrdersStep = createStep(
         const order = orders[i]
         const order_ = order as any
 
-        order_.payment_status = getLastPaymentStatus(order_)
-        order_.fulfillment_status = getLastFulfillmentStatus(order_)
+        if (order_.payment_collections) {
+          order_.payment_status = getLastPaymentStatus(order_)
+        }
+        if (order_.fulfillments) {
+          order_.fulfillment_status = getLastFulfillmentStatus(order_)
+        }
 
         delete order_.version
         delete order.payment_collections
