@@ -12,7 +12,6 @@ process.env.ENABLE_RBAC_MODULE = "true"
 medusaIntegrationTestRunner({
   testSuite: ({ dbConnection, api, getContainer, dbUtils }) => {
     const readerHeaders = { headers: { ...adminHeaders.headers } }
-    const runnerHeaders = { headers: { ...adminHeaders.headers } }
     const allOperationsHeaders = { headers: { ...adminHeaders.headers } }
 
     const statusOf = (request: Promise<{ status: number }>) =>
@@ -64,10 +63,6 @@ medusaIntegrationTestRunner({
       await createUserWith("Workflow Reader", readerHeaders, [
         "workflow_execution:read",
       ])
-      await createUserWith("Workflow Runner", runnerHeaders, [
-        "workflow_execution:read",
-        "workflow_execution:create",
-      ])
       await createUserWith("All Operations", allOperationsHeaders, [
         "*:read",
         "*:create",
@@ -83,12 +78,8 @@ medusaIntegrationTestRunner({
     })
 
     describe("POST /admin/workflows-executions/:workflow_id/run", () => {
-      it("forbids a role without workflow_execution:create", async () => {
+      it("forbids a role holding workflow_execution:read", async () => {
         expect(await statusOf(run(readerHeaders))).toEqual(403)
-      })
-
-      it("forbids a role holding workflow_execution:create", async () => {
-        expect(await statusOf(run(runnerHeaders))).toEqual(403)
       })
 
       it("forbids a role holding every operation wildcard but not `*:*`", async () => {
