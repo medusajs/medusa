@@ -1167,6 +1167,95 @@ describe("a step that starts a child, run again after its instance stopped", () 
     ])
   })
 
+  it.each([
+    ["different inputs", ["a", "b", "c"]],
+    ["the same input", ["same", "same"]],
+  ])(
+    "gives each call of a step that starts several children its own child, with %s",
+    async (_name, items) => {
+      const store = new MemoryStore()
+      const first = engine({ store, pollIntervalMs: 20, instanceId: "first" })
+      const second = engine({ store, pollIntervalMs: 20, instanceId: "second" })
+      let releaseChildren!: () => void
+      const childrenHeld = new Promise<void>(
+        (resolve) => (releaseChildren = resolve)
+      )
+      const attempts: number[] = []
+      let started = 0
+
+      for (const instance of [first, second]) {
+        instance.register(
+          defineWorkflow({
+            id: "item-child",
+            steps: [
+              {
+                id: "hold",
+                invoke: async (ctx) => {
+                  started++
+                  await childrenHeld
+                  return `${(ctx.input as { item: string }).item}:${ctx.transactionId}`
+                },
+              },
+            ],
+            options: { durability: "full", retentionTimeMs: 60_000 },
+            result: (ctx) => ctx.results.get("hold"),
+          })
+        )
+        instance.register(
+          defineWorkflow({
+            id: "fan-out-parent",
+            steps: [
+              {
+                id: "spawn",
+                invoke: async (ctx) => {
+                  attempts.push(ctx.attempt)
+                  return Promise.all(
+                    items.map(async (item, index) => {
+                      const child = await instance.start({
+                        workflowId: "item-child",
+                        transactionId: `item-${index}-attempt-${ctx.attempt}`,
+                        input: { item },
+                        parent: { runId: ctx.runId, stepId: ctx.stepId },
+                      })
+                      return child.result
+                    })
+                  )
+                },
+              },
+            ],
+            options: { durability: "full", retentionTimeMs: 60_000 },
+            result: (ctx) => ctx.results.get("spawn"),
+          })
+        )
+      }
+      await first.boot()
+      await second.boot()
+
+      void first.start({ workflowId: "fan-out-parent" }).catch(() => null)
+      await until(() => started === items.length)
+      const [[parentRun]] = await store.queryRuns({
+        workflowId: "fan-out-parent",
+      })
+
+      await first.shutdown({ graceMs: 0 })
+      await until(() => attempts.length === 2)
+      releaseChildren()
+
+      await until(
+        async () => (await store.loadRun(parentRun.id))!.status === "succeeded"
+      )
+      // Calls with the same input may take each other's child, but each
+      // takes one of the interrupted attempt's children.
+      expect(
+        [...((await store.loadRun(parentRun.id))!.result as string[])].sort()
+      ).toEqual(items.map((item, index) => `${item}:item-${index}-attempt-1`))
+      const [children] = await store.queryRuns({ parentRunId: parentRun.id })
+      expect(children.map((child) => child.transactionId).sort()).toEqual(
+        items.map((_item, index) => `item-${index}-attempt-1`)
+      )
+    }
+  )
+
   it("takes the result of the child the interrupted attempt started when it already finished", async () => {
     const store = new MemoryStore()
     const childWorkflow = defineWorkflow({
