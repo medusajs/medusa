@@ -30,6 +30,15 @@ export const deleteCustomerAddressesStep = createStep(
 
     const service = container.resolve<ICustomerModuleService>(Modules.CUSTOMER)
 
-    await service.createCustomerAddresses(prevAddresses)
+    // listCustomerAddresses includes the nested `customer` relation.
+    // Passing it back to createCustomerAddresses hydrates it as a new
+    // customer entity, so MikroORM tries to insert the existing customer
+    // again and the compensation fails. The flat `customer_id` is enough
+    // to restore the address.
+    const addressesToRestore = prevAddresses.map(
+      ({ customer: _customer, ...address }) => address
+    )
+
+    await service.createCustomerAddresses(addressesToRestore)
   }
 )
