@@ -1,3 +1,4 @@
+import { EventPriority } from "@medusajs/framework/utils"
 import {
   backoffDelayMs,
   resolveDeliveryOptions,
@@ -6,7 +7,14 @@ import {
 
 describe("resolveDeliveryOptions", () => {
   it("defaults to one attempt without backoff, as the Redis provider", () => {
-    expect(resolveDeliveryOptions()).toEqual({ maxAttempts: 1, backoff: null })
+    expect(resolveDeliveryOptions()).toEqual({
+      maxAttempts: 1,
+      backoff: null,
+      priority: EventPriority.DEFAULT,
+      delayMs: 0,
+      dedupId: null,
+      invalid: [],
+    })
   })
 
   it("lets message options win over emit options, and those over module options", () => {
@@ -16,7 +24,7 @@ describe("resolveDeliveryOptions", () => {
         { attempts: 3 },
         { backoff: { type: "exponential", delay: 10 } }
       )
-    ).toEqual({
+    ).toMatchObject({
       maxAttempts: 3,
       backoff: { type: "exponential", delay: 10 },
     })
@@ -28,8 +36,54 @@ describe("resolveDeliveryOptions", () => {
         attempts: 0,
         backoff: { type: "jitter" } as any,
       })
-    ).toEqual({ maxAttempts: 1, backoff: null })
+    ).toMatchObject({ maxAttempts: 1, backoff: null })
     expect(resolveDeliveryOptions({ attempts: 2.5 }).maxAttempts).toBe(1)
+  })
+
+  it("resolves priority and delay with the same precedence", () => {
+    expect(
+      resolveDeliveryOptions(
+        { priority: 50, delay: 100 },
+        { priority: 10 },
+        { delay: 250 }
+      )
+    ).toMatchObject({ priority: 10, delayMs: 250, invalid: [] })
+  })
+
+  it("gives internal events the lowest priority, unless one is set", () => {
+    expect(resolveDeliveryOptions({ internal: true }).priority).toBe(
+      EventPriority.LOWEST
+    )
+    expect(
+      resolveDeliveryOptions({ internal: true }, { priority: 10 }).priority
+    ).toBe(10)
+  })
+
+  it("falls back to the defaults for an invalid priority or delay, as the Redis provider", () => {
+    expect(
+      resolveDeliveryOptions({ internal: true, priority: 0, delay: -1 })
+    ).toMatchObject({
+      priority: EventPriority.DEFAULT,
+      delayMs: 0,
+      invalid: ["priority", "delay"],
+    })
+    expect(
+      resolveDeliveryOptions({ priority: EventPriority.LOWEST + 1 }).invalid
+    ).toEqual(["priority"])
+  })
+
+  it("keeps job ids and deduplication ids apart, and prefers the job id", () => {
+    expect(resolveDeliveryOptions({ jobId: "a" }).dedupId).toBe("job:a")
+    expect(resolveDeliveryOptions({ deduplication: { id: "a" } }).dedupId).toBe(
+      "dedup:a"
+    )
+    expect(resolveDeliveryOptions({ debounce: { id: "a" } }).dedupId).toBe(
+      "dedup:a"
+    )
+    expect(
+      resolveDeliveryOptions({ jobId: "a", deduplication: { id: "b" } }).dedupId
+    ).toBe("job:a")
+    expect(resolveDeliveryOptions({ jobId: "" }).dedupId).toBeNull()
   })
 })
 
@@ -62,8 +116,19 @@ describe("unsupportedOptions", () => {
         groupedEventsTTL: 10,
         delay: 1000,
         priority: 1,
-        jobId: undefined,
+        jobId: "a",
+        removeOnComplete: true,
+        lifo: undefined,
       })
-    ).toEqual(["delay", "priority"])
+    ).toEqual(["removeOnComplete"])
+  })
+
+  it("names the deduplication settings other than the id", () => {
+    expect(
+      unsupportedOptions({
+        deduplication: { id: "a", ttl: 1000, extend: true },
+        debounce: { id: "a", ttl: 10 },
+      })
+    ).toEqual(["deduplication.ttl", "deduplication.extend", "debounce.ttl"])
   })
 })

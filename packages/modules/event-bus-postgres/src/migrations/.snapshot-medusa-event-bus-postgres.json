@@ -85,9 +85,58 @@
           "comment": null,
           "enumItems": [
             "pending",
-            "dead"
+            "dead",
+            "grouped"
           ],
           "mappedType": "enum"
+        },
+        "priority": {
+          "name": "priority",
+          "type": "integer",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": "100",
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "integer"
+        },
+        "dedup_id": {
+          "name": "dedup_id",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "text"
+        },
+        "event_group_id": {
+          "name": "event_group_id",
+          "type": "text",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "text"
         },
         "max_attempts": {
           "name": "max_attempts",
@@ -277,6 +326,33 @@
           "primary": false,
           "unique": false,
           "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_pending\" ON \"event_bus_message\" (\"available_at\") WHERE status = 'pending' AND deleted_at IS NULL"
+        },
+        {
+          "keyName": "IDX_event_bus_message_claim",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_claim\" ON \"event_bus_message\" (\"priority\", \"available_at\") WHERE status = 'pending' AND deleted_at IS NULL"
+        },
+        {
+          "keyName": "IDX_event_bus_message_dedup",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE UNIQUE INDEX IF NOT EXISTS \"IDX_event_bus_message_dedup\" ON \"event_bus_message\" (\"dedup_id\") WHERE status = 'pending' AND deleted_at IS NULL"
+        },
+        {
+          "keyName": "IDX_event_bus_message_group",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_group\" ON \"event_bus_message\" (\"event_group_id\") WHERE status = 'grouped' AND deleted_at IS NULL"
         },
         {
           "keyName": "IDX_event_bus_message_dead",

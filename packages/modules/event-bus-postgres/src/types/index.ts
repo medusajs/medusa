@@ -28,10 +28,44 @@ export type EventBusPostgresEmitOptions = {
   attempts?: number
   backoff?: EventBusBackoff
   /**
-   * Accepted for compatibility with other providers. It doesn't change
-   * delivery.
+   * Marks the event as internal: its default priority becomes the lowest,
+   * `EventPriority.LOWEST`, as in the Redis provider.
    */
   internal?: boolean
+  /**
+   * How long to wait before the event can be delivered, in milliseconds.
+   * Ignored, with a warning, for grouped events.
+   */
+  delay?: number
+  /**
+   * From 1 to `EventPriority.LOWEST`: a lower number is delivered first. An
+   * invalid value falls back to `EventPriority.DEFAULT` with a warning.
+   *
+   * @defaultValue `EventPriority.DEFAULT` (100), or `EventPriority.LOWEST`
+   * when `internal` is set
+   */
+  priority?: number
+  /**
+   * Drops the event while an earlier one with the same `jobId` is still
+   * pending. Once that one is delivered or dead, the id is free again.
+   */
+  jobId?: string
+  /**
+   * Drops the event while an earlier one with the same deduplication id is
+   * still pending. Only `id` is read: windows that outlast the message
+   * (`ttl`) and debounce modes are not supported.
+   */
+  deduplication?: { id: string; [key: string]: unknown }
+  /**
+   * @deprecated Use `deduplication` instead.
+   */
+  debounce?: { id: string; [key: string]: unknown }
+  /**
+   * How long a group of grouped events is kept without being released or
+   * cleared, in seconds. Groups are kept at least 24 hours, so only a longer
+   * value changes anything.
+   */
+  groupedEventsTTL?: number
   [key: string]: unknown
 }
 
@@ -58,7 +92,10 @@ export type EventBusPostgresModuleOptions = {
   /**
    * Defaults for every emitted event. Options passed to `emit` override them.
    */
-  jobOptions?: Pick<EventBusPostgresEmitOptions, "attempts" | "backoff">
+  jobOptions?: Pick<
+    EventBusPostgresEmitOptions,
+    "attempts" | "backoff" | "delay" | "priority"
+  >
 }
 
 /**

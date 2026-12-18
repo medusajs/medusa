@@ -19,19 +19,27 @@ module.exports = defineConfig({
 
 Then run `npx medusa db:migrate` to create the `event_bus_message` table.
 
-- Options (`EventBusPostgresModuleOptions`, `src/types/index.ts`): `concurrency` (events an instance delivers at once, default 10), `pollIntervalMs` (default 1000), `subscriberTimeoutMs` (default 60000), `jobOptions` (`{ attempts?, backoff? }` defaults for every emit).
-- Emit options: `attempts` (default 1) and `backoff` (a number of ms, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`), with the Redis provider's precedence: message options, then emit options, then `jobOptions`. `internal` and `groupedEventsTTL` are accepted and do nothing. Any other option (`delay`, `priority`, `jobId`, BullMQ options) is ignored with one warning per name.
-- Methods: `emit`, `subscribe` (supports `"*"` and `{ inline: true }`), `unsubscribe`, `addInterceptor`, `releaseGroupedEvents` and `clearGroupedEvents` (no-ops, see Gotchas), and, on this provider only, `listDeadLetters({ eventName?, limit?, offset? })` and `retryDeadLetters(ids)`.
+- Options (`EventBusPostgresModuleOptions`, `src/types/index.ts`): `concurrency` (events an instance delivers at once, default 10), `pollIntervalMs` (default 1000), `subscriberTimeoutMs` (default 60000), `jobOptions` (`{ attempts?, backoff?, delay?, priority? }` defaults for every emit).
+- Emit options (`EventBusPostgresEmitOptions`), with the Redis provider's precedence: message options, then emit options, then `jobOptions`.
+  - `attempts` (default 1) and `backoff` (a number of ms, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`).
+  - `delay` (ms): sets `available_at`. Ignored, with a warning, for grouped events.
+  - `priority` (1 to `EventPriority.LOWEST`, lower is claimed first): defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` with `internal: true`. An invalid priority or delay falls back to the default with a warning per event, as in the Redis provider.
+  - `jobId`, `deduplication.id` (or deprecated `debounce.id`): stored as `dedup_id` (`job:<id>` / `dedup:<id>`, kept apart as in BullMQ; `jobId` wins). An emit is dropped while a pending row holds the same `dedup_id`.
+  - `groupedEventsTTL` (seconds): how long an unreleased group is kept, at least 24 hours.
+  - Anything else (BullMQ options, `deduplication.ttl`/`extend`/`replace`) is ignored with one warning per name.
+- Methods: `emit`, `subscribe` (supports `"*"` and `{ inline: true }`), `unsubscribe`, `addInterceptor`, `releaseGroupedEvents`, `clearGroupedEvents(id, { eventNames? })`, and, on this provider only, `listDeadLetters({ eventName?, limit?, offset? })` and `retryDeadLetters(ids)`.
 - Docs: https://docs.medusajs.com/resources/infrastructure-modules/event.md, https://docs.medusajs.com/learn/fundamentals/events-and-subscribers.md
 
 ## Architecture
 
 - `src/loaders/index.ts`: registers the application's knex (`PG_CONNECTION`) as `eventBusPostgresConnection` and the config module as `eventBusPostgresConfig`. Throws without a database connection.
-- `src/models/event-bus-message.ts` + `src/migrations/`: the table. `available_at` is the one time column: when a pending row is due, the lease end while `owner` holds it, and when a dead row died.
-- `src/services/event-bus-postgres.ts`: `emit` runs interceptors and inline subscribers, drops events without a queued subscriber (event name or `"*"`), and inserts the rest in one statement on the application's pool. `onApplicationStart` starts a `Dispatcher` unless `worker_mode` is `server`; both shutdown hooks stop it, waiting up to 10s for deliveries in progress.
+- `src/models/event-bus-message.ts` + `src/migrations/`: the table. `status` is `pending`, `dead` or `grouped`. `available_at` is the one time column: when a pending row is due, the lease end while `owner` holds it, when a dead row died, and when a grouped row expires. A partial unique index on `dedup_id` where `status = 'pending'` enforces deduplication (`ON CONFLICT ... DO NOTHING` on insert).
+- `src/services/event-bus-postgres.ts`: `emit` runs interceptors and inline subscribers, drops events without a queued subscriber (event name or `"*"`), and inserts the rest in one statement on the application's pool. Row ids come from a monotonic ULID, so one process's rows sort in emit order. `onApplicationStart` starts a `Dispatcher` unless `worker_mode` is `server`; both shutdown hooks stop it, waiting up to 10s for deliveries in progress.
+- Grouped events (`metadata.eventGroupId`) are inserted as `grouped` rows, which the claim never sees; interceptors and inline subscribers don't run yet. `releaseGroupedEvents` reads the group in id order, runs interceptors (`isGrouped: true`) and inline subscribers, then in one statement (`RELEASE_GROUP`) makes pending the rows with a queued subscriber whose `dedup_id` isn't already pending, and deletes the rest. `clearGroupedEvents` deletes the group's rows, or only the named events.
 - `src/services/dispatcher.ts`: a `PollingLoop` and `PeriodicTasks` from `@medusajs/queue-core`, on a dedicated pool from `createQueuePool` (shared per process and database under the `event_bus` channel). A claim (`claimSql`, `FOR UPDATE SKIP LOCKED`) sets `owner` and `available_at = now() + subscriberTimeoutMs + 10s` and increments `deliveries`. Then it runs the subscribers missing from `completed_subscriber_ids`, and deletes the row or records the failure: `attempts + 1`, the completed ids, and either the backoff or `status = 'dead'` once `attempts >= max_attempts`. Every write after the claim is guarded by `owner`.
 - `src/services/sql.ts`: every statement. `src/utils/delivery-options.ts`: option precedence and backoff delays (exponential uses queue-core's `retryDelayMs`).
-- A periodic task deletes dead rows older than 30 days, when the dispatcher starts and then hourly.
+- Periodic tasks delete dead rows older than 30 days and expired grouped rows, when the dispatcher starts and then hourly.
+- The claim orders by `priority, available_at, id`.
 
 ## Development
 
@@ -46,7 +54,8 @@ The integration suite uses `moduleIntegrationTestRunner`, which starts the app a
 
 ## Gotchas
 
-- Grouped events are not supported yet: `emit` throws `NOT_ALLOWED` for a message with `metadata.eventGroupId`, and `releaseGroupedEvents`/`clearGroupedEvents` do nothing. `delay`, priority and deduplication are not supported yet either.
+- Deduplication lasts only while the first row is pending (including while it is being delivered). Once it is delivered or dead, the same id is accepted again; windows that outlast the message are not supported. Grouped rows don't hold their id until released, and `retryDeadLetters` skips a dead letter whose id is pending again.
+- Unreleased groups are kept 24 hours by default, not the Redis provider's 10 minutes, so long-running workflows don't lose their events.
 - Delivery is at least once: a subscriber can run more than once, for example after a crash.
 - Subscribers need a stable `subscriberId` for partial retries to survive a restart: a generated id differs per process, so a retry on another process runs that subscriber again.
 - With the default `attempts: 1`, a failed delivery becomes a dead letter at once (the Redis provider drops it). Dead letters are kept 30 days.

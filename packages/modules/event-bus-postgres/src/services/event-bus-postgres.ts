@@ -6,9 +6,7 @@ import type {
 } from "@medusajs/framework/types"
 import {
   AbstractEventBusModuleService,
-  generateEntityId,
   isPresent,
-  MedusaError,
   ModulesSdkUtils,
 } from "@medusajs/framework/utils"
 import { acquireShared, SharedHandle } from "@medusajs/queue-core"
@@ -20,6 +18,7 @@ import {
   SqlClient,
 } from "@medusajs/queue-core/postgres"
 import { randomUUID } from "node:crypto"
+import { monotonicFactory } from "ulid"
 import {
   EventBusDeadLetter,
   EventBusPostgresEmitOptions,
@@ -27,16 +26,21 @@ import {
   ListDeadLettersOptions,
 } from "../types"
 import {
+  DeliveryOptions,
   resolveDeliveryOptions,
   unsupportedOptions,
 } from "../utils/delivery-options"
 import { Dispatcher } from "./dispatcher"
 import {
+  CLEAR_GROUP,
   DeadLetterRow,
+  GroupedRow,
   INSERT_MESSAGES,
   LIST_DEAD,
   MessageRow,
+  RELEASE_GROUP,
   RETRY_DEAD,
+  SELECT_GROUP,
 } from "./sql"
 
 type InjectedDependencies = {
@@ -52,6 +56,14 @@ const DEFAULT_SUBSCRIBER_TIMEOUT_MS = 60_000
 // delivered again once their lease expires.
 const SHUTDOWN_GRACE_MS = 10_000
 const DEFAULT_DEAD_LETTER_PAGE = 50
+// A group never released or cleared is purged after this long, or after
+// `groupedEventsTTL` when that is longer. Redis's 10-minute default would drop
+// the groups of long-running workflows.
+const MIN_GROUP_RETENTION_MS = 24 * 60 * 60 * 1000
+const UNIQUE_VIOLATION = "23505"
+// Monotonic, so the ids of one process sort in emit order, which grouped
+// events are released in and equal priorities are claimed in.
+const nextId = monotonicFactory()
 
 const poolDriver = {
   createPgConnection: ModulesSdkUtils.createPgConnection,
@@ -171,74 +183,161 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
       return
     }
 
-    if (messages.some((message) => isPresent(message.metadata?.eventGroupId))) {
-      throw new MedusaError(
-        MedusaError.Types.NOT_ALLOWED,
-        "The Postgres event bus doesn't support grouped events yet."
-      )
-    }
-
     this.warnUnsupportedOptions(options)
-    messages.forEach((message) => {
-      this.warnUnsupportedOptions(message.options)
-      this.callInterceptors(message, { isGrouped: false })
-    })
+    messages.forEach((message) => this.warnUnsupportedOptions(message.options))
 
-    const published = messages.map((message) => ({
+    const toEmit = messages.filter(
+      (message) => !isPresent(message.metadata?.eventGroupId)
+    )
+    const toGroup = messages.filter((message) =>
+      isPresent(message.metadata?.eventGroupId)
+    )
+
+    toEmit.forEach((message) =>
+      this.callInterceptors(message, { isGrouped: false })
+    )
+    const published = toEmit.map((message) => ({
       ...message,
       metadata: this.withPublishedAtMetadata(message.metadata),
     }))
-
     this.runInlineSubscribers(
       published.map(({ options: _options, ...message }) => message)
     )
 
-    // Inline subscribers are not in this map, so an event only they
-    // subscribe to is not stored.
-    const hasWildcard = !!this.eventToSubscribersMap.get("*")?.length
-    const rows = published
-      .filter(
-        (message) =>
-          hasWildcard || !!this.eventToSubscribersMap.get(message.name)?.length
-      )
-      .map((message) => {
-        const delivery = resolveDeliveryOptions(
-          this.#options.jobOptions,
-          options,
-          message.options as EventBusPostgresEmitOptions | undefined
-        )
-        return {
-          id: generateEntityId(undefined, "evbus"),
-          event_name: message.name,
-          data: message.data ?? null,
-          metadata: message.metadata ?? null,
-          max_attempts: delivery.maxAttempts,
-          backoff: delivery.backoff,
+    const groupExpiresInMs = Math.max(
+      MIN_GROUP_RETENTION_MS,
+      (Number(options.groupedEventsTTL) || 0) * 1000
+    )
+    const rows = [
+      ...published
+        .filter((message) => this.hasQueuedSubscriber(message.name))
+        .map((message) => {
+          const delivery = this.resolveDelivery(message, options)
+          return this.toRow(message, delivery, {
+            status: "pending",
+            waitMs: delivery.delayMs,
+          })
+        }),
+      // Grouped events are filtered by subscriber when their group is
+      // released, as in the Redis provider.
+      ...toGroup.map((message) => {
+        const delivery = this.resolveDelivery(message, options)
+        if (delivery.delayMs > 0) {
+          this.warnOnce(
+            "grouped:delay",
+            `The Postgres event bus ignores "delay" for grouped events.`
+          )
         }
-      })
+        return this.toRow(message, delivery, {
+          status: "grouped",
+          eventGroupId: message.metadata!.eventGroupId!,
+          waitMs: groupExpiresInMs,
+        })
+      }),
+    ]
 
     if (!rows.length) {
       return
     }
 
     await this.#client.query(INSERT_MESSAGES, [JSON.stringify(rows)])
-    this.#dispatcher?.wake()
+    if (published.length) {
+      this.#dispatcher?.wake()
+    }
   }
 
   /**
-   * Grouped events are not staged by this provider yet, so there is never a
-   * group to release.
+   * Makes the group's events deliverable: interceptors and inline subscribers
+   * run now, and events without a queued subscriber, or whose dedup id is
+   * already pending, are dropped.
    */
-  async releaseGroupedEvents(_eventGroupId: string): Promise<void> {}
+  async releaseGroupedEvents(eventGroupId: string): Promise<void> {
+    if (!eventGroupId) {
+      return
+    }
+
+    const { rows } = await this.#client.query<GroupedRow>(SELECT_GROUP, [
+      eventGroupId,
+    ])
+    if (!rows.length) {
+      return
+    }
+
+    const events = rows.map((row) => ({
+      row,
+      event: {
+        name: row.event_name,
+        data: row.data,
+        metadata: this.parseEventMetadataDates(row.metadata ?? undefined),
+      },
+    }))
+    events.forEach(({ event }) =>
+      this.callInterceptors(event, { isGrouped: true, eventGroupId })
+    )
+    const published = events.map(({ row, event }) => ({
+      row,
+      event: {
+        ...event,
+        metadata: this.withPublishedAtMetadata(event.metadata),
+      },
+    }))
+    this.runInlineSubscribers(published.map(({ event }) => event))
+
+    const dedupIds = new Set<string>()
+    const toRelease = published.filter(({ row }) => {
+      if (!this.hasQueuedSubscriber(row.event_name)) {
+        return false
+      }
+      if (row.dedup_id) {
+        if (dedupIds.has(row.dedup_id)) {
+          return false
+        }
+        dedupIds.add(row.dedup_id)
+      }
+      return true
+    })
+
+    const params = [
+      JSON.stringify(
+        toRelease.map(({ row, event }) => ({
+          id: row.id,
+          metadata: event.metadata,
+        }))
+      ),
+      rows.map((row) => row.id),
+    ]
+    let released: number
+    try {
+      released = await this.#releaseGroup(params)
+    } catch (error) {
+      // An emit can make a dedup id pending between the check and the
+      // update; the retry then drops that row.
+      if ((error as { code?: string })?.code !== UNIQUE_VIOLATION) {
+        throw error
+      }
+      released = await this.#releaseGroup(params)
+    }
+    if (released) {
+      this.#dispatcher?.wake()
+    }
+  }
 
   /**
-   * Grouped events are not staged by this provider yet, so there is never a
-   * group to clear.
+   * Removes the group's events that were not released, or only those with the
+   * given names.
    */
   async clearGroupedEvents(
-    _eventGroupId: string,
-    _options?: { eventNames?: string[] }
-  ): Promise<void> {}
+    eventGroupId: string,
+    { eventNames }: { eventNames?: string[] } = {}
+  ): Promise<void> {
+    if (!eventGroupId) {
+      return
+    }
+    await this.#client.query(CLEAR_GROUP, [
+      eventGroupId,
+      eventNames?.length ? eventNames : null,
+    ])
+  }
 
   /**
    * Lists events whose delivery failed for good, newest first. They are kept
@@ -280,15 +379,78 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
     return rows.map((row) => row.id)
   }
 
+  async #releaseGroup(params: unknown[]): Promise<number> {
+    const { rows } = await this.#client.query<{ released: number }>(
+      RELEASE_GROUP,
+      params
+    )
+    return rows[0]?.released ?? 0
+  }
+
+  private hasQueuedSubscriber(eventName: string) {
+    // Inline subscribers are not in this map, so an event only they
+    // subscribe to is not stored.
+    return (
+      !!this.eventToSubscribersMap.get(eventName)?.length ||
+      !!this.eventToSubscribersMap.get("*")?.length
+    )
+  }
+
+  private resolveDelivery(
+    message: Message<unknown>,
+    options: EventBusPostgresEmitOptions
+  ): DeliveryOptions {
+    const delivery = resolveDeliveryOptions(
+      this.#options.jobOptions,
+      options,
+      message.options as EventBusPostgresEmitOptions | undefined
+    )
+    for (const key of delivery.invalid) {
+      this.logger_.warn(
+        `The Postgres event bus ignores the invalid "${key}" of ${message.name}, and uses the default instead.`
+      )
+    }
+    return delivery
+  }
+
+  private toRow(
+    message: Message<unknown>,
+    delivery: DeliveryOptions,
+    {
+      status,
+      eventGroupId,
+      waitMs,
+    }: { status: "pending" | "grouped"; eventGroupId?: string; waitMs: number }
+  ) {
+    return {
+      id: `evbus_${nextId()}`,
+      event_name: message.name,
+      data: message.data ?? null,
+      metadata: message.metadata ?? null,
+      max_attempts: delivery.maxAttempts,
+      backoff: delivery.backoff,
+      priority: delivery.priority,
+      dedup_id: delivery.dedupId,
+      event_group_id: eventGroupId ?? null,
+      status,
+      wait_ms: waitMs,
+    }
+  }
+
   private warnUnsupportedOptions(options: Record<string, unknown> | undefined) {
     for (const key of unsupportedOptions(options)) {
-      if (this.#warnedOptions.has(key)) {
-        continue
-      }
-      this.#warnedOptions.add(key)
-      this.logger_.warn(
+      this.warnOnce(
+        key,
         `The Postgres event bus ignores the emit option "${key}".`
       )
     }
+  }
+
+  private warnOnce(key: string, message: string) {
+    if (this.#warnedOptions.has(key)) {
+      return
+    }
+    this.#warnedOptions.add(key)
+    this.logger_.warn(message)
   }
 }
