@@ -180,16 +180,6 @@ If your application reads files from a path that it computes at runtime, such as
 
 If a package breaks when the build compiles it into the bundle, such as a package that locates a platform binary or its own files at runtime, list it in the [bundle.external](../configurations/medusa-config/page.mdx#external) option of `medusa-config.ts`. The build then copies the package next to the bundle, and the application loads it from disk.
 
-Since Medusa v2.25.1, you can inspect what the bundle contains by passing the `--analyze` option with `--bundle`, then running the [bundle:analyze](!resources!/medusa-cli/commands/bundle-analyze) command. It lists the largest packages in the bundle and the packages that the bundle requires at runtime but are missing, and it explains why a specific package is or isn't in the bundle:
-
-```bash npx2yarn
-npx medusa build --bundle --analyze
-```
-
-```bash npx2yarn
-npx medusa bundle:analyze
-```
-
 Learn more in the [build command reference](!resources!/medusa-cli/commands/build#bundled-build).
 
 ---
