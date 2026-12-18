@@ -366,11 +366,20 @@ export function createTransforms({
     const root = external.size ? findNamedPackageRoot(file) : null
     return root && external.has(readPackageName(root)!) ? root : undefined
   }
-  const externalKey = (root: string, file: string) =>
-    `${EXTERNAL_PREFIX}nm:${readPackageName(root)}/${path
-      .relative(root, file)
-      .split(path.sep)
-      .join("/")}`
+  // Where a file of a package copied next to the bundle (`vendorPackages`) is
+  // loaded from: its installed path in node_modules, or the copy by name of a
+  // package installed elsewhere
+  const externalKey = (root: string, file: string) => {
+    const key = toKey(file)
+    return `${EXTERNAL_PREFIX}${
+      key.startsWith("nm:")
+        ? key
+        : `nm:${readPackageName(root)}/${path
+            .relative(root, file)
+            .split(path.sep)
+            .join("/")}`
+    }`
+  }
 
   return {
     vendorRoots,
@@ -452,7 +461,7 @@ export function createTransforms({
             return { path: args.path, external: true }
           }
           // A package named in `bundle.external`, even build tooling: copied
-          // next to the bundle and loaded from there, by package name
+          // next to the bundle and loaded from there
           const externalRoot = externalRootOf(result.path)
           if (externalRoot) {
             vendorRoots.add(externalRoot)
@@ -473,7 +482,7 @@ export function createTransforms({
             return { path: args.path, external: true }
           }
           // Packages shipping native addons can't be bundled: they're copied
-          // next to the bundle and loaded from there, by package name
+          // next to the bundle and loaded from there
           const root = findPackageRoot(result.path)
           const packageName = root ? readPackageName(root) : undefined
           if (packageName && BUILD_TOOLING.test(packageName)) {
@@ -483,10 +492,7 @@ export function createTransforms({
             if (packageName) {
               vendorRoots.add(root)
               return {
-                path: `${EXTERNAL_PREFIX}nm:${packageName}/${path
-                  .relative(root, result.path)
-                  .split(path.sep)
-                  .join("/")}`,
+                path: externalKey(root, result.path),
                 external: true,
               }
             }

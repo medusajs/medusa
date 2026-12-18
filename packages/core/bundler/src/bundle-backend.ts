@@ -12,7 +12,10 @@ import {
   MAIN_FILE_NAME,
 } from "./constants"
 import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
-import { resolveExternalPackages } from "./external"
+import {
+  resolveExternalPackages,
+  warnMissingExternalPackages,
+} from "./external"
 import { copyIncludedFiles } from "./include"
 import {
   describeManifest,
@@ -96,7 +99,6 @@ export async function bundleBackend({
   const externalPackages = resolveExternalPackages({
     names: external ?? [],
     directory,
-    logger,
   })
   logger.info(describeManifest(manifest))
   const unreadableMessage = describeUnreadable(unreadable)
@@ -421,15 +423,26 @@ export async function bundleBackend({
   // The trace reads the output folder as it was before anything is copied
   // into it
   let trace = await tracing.result
+  warnMissingExternalPackages({
+    notInProject: externalPackages.notInProject,
+    vendorRoots: transform.vendorRoots,
+    logger,
+  })
   // Copied even when no bundled file imports them: they can be loaded through
   // a computed require
   externalPackages.roots.forEach((root) => transform.vendorRoots.add(root))
-  const vendored = vendorPackages(transform.vendorRoots, outDir, logger)
+  const vendored = vendorPackages(
+    transform.vendorRoots,
+    outDir,
+    logger,
+    nodeModulesRoot
+  )
   if (vendored.size) {
+    const names = new Set(
+      [...vendored.values()].map((root) => readPackageName(root))
+    )
     logger.info(
-      `Copied packages that can't be bundled: ${[...vendored.keys()].join(
-        ", "
-      )}`
+      `Copied packages that can't be bundled: ${[...names].join(", ")}`
     )
     // The app itself loads one of them: traced again, now that the app finds
     // the copy next to the bundle
