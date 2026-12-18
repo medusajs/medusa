@@ -37,6 +37,7 @@ import {
   updateCartsStep,
   validateCartItemsStep,
   validateCartPaymentsStep,
+  validateCartShippingCountryStep,
   validateCartTaxCountryStep,
   validateShippingStep,
 } from "../steps"
@@ -432,6 +433,7 @@ export const completeCartWorkflow = createWorkflow(
         shippingOptions: shippingOptionsData.data,
       })
 
+      validateCartShippingCountryStep({ cart: cartData.data })
       validateCartTaxCountryStep({ cart: cartData.data })
 
       const { variants, sales_channel_id } = transform(
