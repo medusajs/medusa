@@ -20,12 +20,13 @@ import {
   systemClock,
   waitAtMost,
 } from "@medusajs/framework/utils/distributed-dispatcher"
-import { randomUUID } from "node:crypto"
+import { createHash, randomUUID } from "node:crypto"
 import { monotonicFactory } from "ulid"
 import {
   EventBusDeadLetter,
   EventBusPostgresEmitOptions,
   EventBusPostgresModuleOptions,
+  ImportedEventBusMessage,
   IPostgresEventBusService,
   ListDeadLettersOptions,
 } from "../types"
@@ -39,6 +40,7 @@ import { Dispatcher } from "./dispatcher"
 import {
   CLEAR_GROUP,
   DeadLetterRow,
+  IMPORT_MESSAGES,
   INSERT_MESSAGES,
   LIST_DEAD,
   MessageRow,
@@ -655,6 +657,52 @@ export default class PostgresEventBusService
       this.#wake()
     }
     return rows.map((row) => row.id)
+  }
+
+  /**
+   * Stores events queued by another event bus, such as the jobs left in the
+   * Redis provider's queue when a project switches providers, with their
+   * attempts and completed subscribers. Interceptors and in-process subscribers
+   * don't run: they ran when the event was first emitted. An event already
+   * imported and still stored is skipped, so importing twice is safe while
+   * nothing delivers in between. Returns how many were inserted.
+   */
+  async importMessages(messages: ImportedEventBusMessage[]): Promise<number> {
+    if (!messages.length) {
+      return 0
+    }
+    const rows = messages.map((message) => {
+      const { delay: _delay, ...options } = message.options ?? {}
+      const delivery = this.resolveDelivery(
+        { name: message.name, data: message.data },
+        options
+      )
+      const attempts = Math.max(0, Math.floor(message.attemptsMade ?? 0))
+      return {
+        id: `evbus_imp_${createHash("sha256")
+          .update(message.sourceId)
+          .digest("hex")
+          .slice(0, 32)}`,
+        event_name: message.name,
+        data: message.data ?? null,
+        metadata: message.metadata ?? null,
+        max_attempts: Math.max(delivery.maxAttempts, attempts + 1),
+        backoff: delivery.backoff,
+        priority: delivery.priority,
+        dedup_id: delivery.dedupId,
+        attempts,
+        completed_subscriber_ids: message.completedSubscriberIds ?? [],
+        available_at: message.availableAt?.toISOString() ?? null,
+      }
+    })
+    const { rows: inserted } = await this.#client.query<{ id: string }>(
+      IMPORT_MESSAGES,
+      [JSON.stringify(rows)]
+    )
+    if (inserted.length) {
+      this.#wake()
+    }
+    return inserted.length
   }
 
   private hasQueuedSubscriber(eventName: string) {
