@@ -55,6 +55,8 @@ If different versions of a native package or its dependencies would be copied to
 - Copies what the bundle still loads from disk (native addons, files read at runtime) next to it, traced with `@vercel/nft`.
 - `bundle.external` in `medusa-config` lists packages that break when compiled into the bundle (e.g. ones that load a platform binary by a computed name, like `lightningcss`). Each is copied whole next to the bundle, with its installed dependencies, and loaded from disk, so it gets none of the bundle's boot benefit.
 - Preserves binary contents, read encodings and byte sizes for small package assets embedded during collection.
+- With `analyze` (`medusa build --bundle --analyze`), writes `medusa-bundle.analysis.json` next to the bundle (every compiled file with its size and imports, what is still required at run time and its status). `medusa bundle:analyze` reads it: largest packages, what is missing, and, with a package name or part of a file's path (`medusa bundle:analyze zod`), the import chains that bring it in or why it is missing.
+- The analyzer distinguishes packages copied by `bundle.external` (`external`) from automatically copied native packages (`vendored`). It also shows duplicate Medusa installations, their versions and locations, and any differing peer dependency versions.
 - `node medusa-bundle.js check` loads everything the build deferred and reports what fails to load; `medusa build --bundle --check-bundle` runs it after bundling and fails the build when it fails.
 
 ## Installation
