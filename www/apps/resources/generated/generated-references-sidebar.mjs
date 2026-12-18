@@ -732,6 +732,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/steps/validateCartShippingCountryStep",
+                  "title": "validateCartShippingCountryStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/steps/validateCartShippingOptionsPriceStep",
                   "title": "validateCartShippingOptionsPriceStep",
                   "description": "",
