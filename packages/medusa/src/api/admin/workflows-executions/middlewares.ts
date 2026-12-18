@@ -13,7 +13,7 @@ import {
   validateAndTransformQuery,
 } from "@medusajs/framework"
 import { authorize, MiddlewareRoute } from "@medusajs/framework/http"
-import { PolicyOperation } from "@medusajs/framework/utils"
+import { PolicyOperation, WILDCARD } from "@medusajs/framework/utils"
 
 export const adminWorkflowsExecutionsMiddlewares: MiddlewareRoute[] = [
   {
@@ -67,12 +67,10 @@ export const adminWorkflowsExecutionsMiddlewares: MiddlewareRoute[] = [
     method: ["POST"],
     matcher: "/admin/workflows-executions/:workflow_id/run",
     middlewares: [
-      authorize([
-        {
-          resource: Entities.workflow_execution,
-          operation: PolicyOperation.create,
-        },
-      ]),
+      // Running a workflow executes any registered workflow with any input,
+      // bypassing the guards of the routes that normally run it, so only the
+      // super admin grant allows it.
+      authorize([{ resource: WILDCARD, operation: WILDCARD }]),
       validateAndTransformBody(AdminCreateWorkflowsRun),
     ],
   },
