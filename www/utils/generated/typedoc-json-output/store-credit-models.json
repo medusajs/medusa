@@ -1,6 +1,6 @@
 {
 	"schemaVersion": "2.0",
-	"id": 71832,
+	"id": 71853,
 	"name": "store-credit-models",
 	"variant": "project",
 	"kind": 1,
@@ -19,7 +19,7 @@
 	},
 	"children": [
 		{
-			"id": 71833,
+			"id": 71854,
 			"name": "AccountTransaction",
 			"variant": "declaration",
 			"kind": 32,
@@ -29,7 +29,7 @@
 					"fileName": "account-transaction.ts",
 					"line": 5,
 					"character": 0,
-					"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L5"
 				}
 			],
 			"type": {
@@ -51,14 +51,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 71834,
+									"id": 71855,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 71835,
+											"id": 71856,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -68,7 +68,7 @@
 													"fileName": "account-transaction.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L8"
 												}
 											],
 											"type": {
@@ -96,7 +96,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71836,
+											"id": 71857,
 											"name": "amount",
 											"variant": "declaration",
 											"kind": 1024,
@@ -106,7 +106,7 @@
 													"fileName": "account-transaction.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L10"
 												}
 											],
 											"type": {
@@ -122,7 +122,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71837,
+											"id": 71858,
 											"name": "type",
 											"variant": "declaration",
 											"kind": 1024,
@@ -132,7 +132,7 @@
 													"fileName": "account-transaction.ts",
 													"line": 11,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L11"
 												}
 											],
 											"type": {
@@ -164,7 +164,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71838,
+											"id": 71859,
 											"name": "reference",
 											"variant": "declaration",
 											"kind": 1024,
@@ -174,7 +174,7 @@
 													"fileName": "account-transaction.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L12"
 												}
 											],
 											"type": {
@@ -190,7 +190,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71839,
+											"id": 71860,
 											"name": "reference_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -200,7 +200,7 @@
 													"fileName": "account-transaction.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L13"
 												}
 											],
 											"type": {
@@ -216,7 +216,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71840,
+											"id": 71861,
 											"name": "note",
 											"variant": "declaration",
 											"kind": 1024,
@@ -228,7 +228,7 @@
 													"fileName": "account-transaction.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L14"
 												}
 											],
 											"type": {
@@ -244,7 +244,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71841,
+											"id": 71862,
 											"name": "account",
 											"variant": "declaration",
 											"kind": 1024,
@@ -254,7 +254,7 @@
 													"fileName": "account-transaction.ts",
 													"line": 16,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L16"
 												}
 											],
 											"type": {
@@ -267,7 +267,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 71860,
+														"target": 71881,
 														"name": "StoreCreditAccount"
 													}
 												],
@@ -277,7 +277,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71856,
+											"id": 71877,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -289,7 +289,7 @@
 													"fileName": "account-transaction.ts",
 													"line": 20,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L20"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L20"
 												}
 											],
 											"type": {
@@ -343,14 +343,14 @@
 										{
 											"title": "Properties",
 											"children": [
-												71835,
-												71836,
-												71837,
-												71838,
-												71839,
-												71840,
-												71841,
-												71856
+												71856,
+												71857,
+												71858,
+												71859,
+												71860,
+												71861,
+												71862,
+												71877
 											]
 										}
 									]
@@ -363,14 +363,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 71857,
+							"id": 71878,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71858,
+									"id": 71879,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -382,7 +382,7 @@
 											"fileName": "account-transaction.ts",
 											"line": 6,
 											"character": 4,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L6"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L6"
 										}
 									],
 									"type": {
@@ -392,7 +392,7 @@
 									"defaultValue": "\"store_credit_account_transaction\""
 								},
 								{
-									"id": 71859,
+									"id": 71880,
 									"name": "name",
 									"variant": "declaration",
 									"kind": 1024,
@@ -404,7 +404,7 @@
 											"fileName": "account-transaction.ts",
 											"line": 6,
 											"character": 51,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L6"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/account-transaction.ts#L6"
 										}
 									],
 									"type": {
@@ -418,8 +418,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										71858,
-										71859
+										71879,
+										71880
 									]
 								}
 							]
@@ -431,7 +431,7 @@
 			}
 		},
 		{
-			"id": 71860,
+			"id": 71881,
 			"name": "StoreCreditAccount",
 			"variant": "declaration",
 			"kind": 32,
@@ -441,7 +441,7 @@
 					"fileName": "store-credit-account.ts",
 					"line": 4,
 					"character": 0,
-					"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L4"
 				}
 			],
 			"type": {
@@ -463,14 +463,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 71861,
+									"id": 71882,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 71862,
+											"id": 71883,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -480,7 +480,7 @@
 													"fileName": "store-credit-account.ts",
 													"line": 8,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L8"
 												}
 											],
 											"type": {
@@ -508,7 +508,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71863,
+											"id": 71884,
 											"name": "code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -520,7 +520,7 @@
 													"fileName": "store-credit-account.ts",
 													"line": 9,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L9"
 												}
 											],
 											"type": {
@@ -536,7 +536,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71864,
+											"id": 71885,
 											"name": "currency_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -546,7 +546,7 @@
 													"fileName": "store-credit-account.ts",
 													"line": 10,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L10"
 												}
 											],
 											"type": {
@@ -562,7 +562,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71865,
+											"id": 71886,
 											"name": "customer_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -574,7 +574,7 @@
 													"fileName": "store-credit-account.ts",
 													"line": 11,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L11"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L11"
 												}
 											],
 											"type": {
@@ -590,7 +590,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71866,
+											"id": 71887,
 											"name": "metadata",
 											"variant": "declaration",
 											"kind": 1024,
@@ -602,7 +602,7 @@
 													"fileName": "store-credit-account.ts",
 													"line": 12,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L12"
 												}
 											],
 											"type": {
@@ -652,7 +652,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 71867,
+											"id": 71888,
 											"name": "transactions",
 											"variant": "declaration",
 											"kind": 1024,
@@ -662,7 +662,7 @@
 													"fileName": "store-credit-account.ts",
 													"line": 14,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L14"
 												}
 											],
 											"type": {
@@ -675,7 +675,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 71833,
+														"target": 71854,
 														"name": "AccountTransaction"
 													}
 												],
@@ -689,12 +689,12 @@
 										{
 											"title": "Properties",
 											"children": [
-												71862,
-												71863,
-												71864,
-												71865,
-												71866,
-												71867
+												71883,
+												71884,
+												71885,
+												71886,
+												71887,
+												71888
 											]
 										}
 									]
@@ -707,14 +707,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 71884,
+							"id": 71905,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71885,
+									"id": 71906,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -726,7 +726,7 @@
 											"fileName": "store-credit-account.ts",
 											"line": 6,
 											"character": 6,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L6"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L6"
 										}
 									],
 									"type": {
@@ -736,7 +736,7 @@
 									"defaultValue": "\"store_credit_account\""
 								},
 								{
-									"id": 71886,
+									"id": 71907,
 									"name": "name",
 									"variant": "declaration",
 									"kind": 1024,
@@ -748,7 +748,7 @@
 											"fileName": "store-credit-account.ts",
 											"line": 6,
 											"character": 41,
-											"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L6"
+											"url": "https://github.com/medusajs/medusa/blob/b3b738209dcb3e70dc9f27136a7444d8a60361e4/packages/plugins/loyalty/src/modules/store-credit/models/store-credit-account.ts#L6"
 										}
 									],
 									"type": {
@@ -762,8 +762,8 @@
 								{
 									"title": "Properties",
 									"children": [
-										71885,
-										71886
+										71906,
+										71907
 									]
 								}
 							]
@@ -779,284 +779,284 @@
 		{
 			"title": "Variables",
 			"children": [
-				71833,
-				71860
+				71854,
+				71881
 			]
 		}
 	],
 	"packageName": "@medusajs/loyalty-plugin",
 	"symbolIdMap": {
-		"71832": {
+		"71853": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/index.ts",
 			"qualifiedName": ""
 		},
-		"71833": {
+		"71854": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
 			"qualifiedName": "default"
 		},
-		"71834": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object"
-		},
-		"71835": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.id"
-		},
-		"71836": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.amount"
-		},
-		"71837": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.type"
-		},
-		"71838": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.reference"
-		},
-		"71839": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.reference_id"
-		},
-		"71840": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.note"
-		},
-		"71841": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.account"
-		},
-		"71842": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__function"
-		},
-		"71843": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__function"
-		},
-		"71844": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object"
-		},
-		"71845": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.id"
-		},
-		"71846": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.code"
-		},
-		"71847": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.currency_code"
-		},
-		"71848": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.customer_id"
-		},
-		"71849": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"71850": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.transactions"
-		},
-		"71851": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__function"
-		},
-		"71852": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__function"
-		},
-		"71853": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object"
-		},
-		"71854": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.tableName"
-		},
 		"71855": {
 			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.name"
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object"
 		},
 		"71856": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.metadata"
+			"qualifiedName": "__object.id"
 		},
 		"71857": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object"
+			"qualifiedName": "__object.amount"
 		},
 		"71858": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.tableName"
+			"qualifiedName": "__object.type"
 		},
 		"71859": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.name"
-		},
-		"71860": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "default"
-		},
-		"71861": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object"
-		},
-		"71862": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.id"
-		},
-		"71863": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.code"
-		},
-		"71864": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.currency_code"
-		},
-		"71865": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.customer_id"
-		},
-		"71866": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.metadata"
-		},
-		"71867": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__object.transactions"
-		},
-		"71868": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__function"
-		},
-		"71869": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
-			"qualifiedName": "__function"
-		},
-		"71870": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object"
-		},
-		"71871": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.id"
-		},
-		"71872": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.amount"
-		},
-		"71873": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
-			"qualifiedName": "__object.type"
-		},
-		"71874": {
-			"packageName": "@medusajs/loyalty-plugin",
-			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
 			"qualifiedName": "__object.reference"
 		},
-		"71875": {
+		"71860": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
 			"qualifiedName": "__object.reference_id"
 		},
-		"71876": {
+		"71861": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
 			"qualifiedName": "__object.note"
 		},
-		"71877": {
+		"71862": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
 			"qualifiedName": "__object.account"
 		},
-		"71878": {
+		"71863": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
 			"qualifiedName": "__function"
 		},
-		"71879": {
+		"71864": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
 			"qualifiedName": "__function"
 		},
-		"71880": {
+		"71865": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object"
+		},
+		"71866": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.id"
+		},
+		"71867": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.code"
+		},
+		"71868": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.currency_code"
+		},
+		"71869": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.customer_id"
+		},
+		"71870": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"71871": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.transactions"
+		},
+		"71872": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__function"
+		},
+		"71873": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__function"
+		},
+		"71874": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object"
+		},
+		"71875": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"71876": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.name"
+		},
+		"71877": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
 			"qualifiedName": "__object.metadata"
 		},
-		"71881": {
+		"71878": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
 			"qualifiedName": "__object"
 		},
-		"71882": {
+		"71879": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
 			"qualifiedName": "__object.tableName"
 		},
-		"71883": {
+		"71880": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
 			"qualifiedName": "__object.name"
 		},
-		"71884": {
+		"71881": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "default"
+		},
+		"71882": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
 			"qualifiedName": "__object"
 		},
+		"71883": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.id"
+		},
+		"71884": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.code"
+		},
 		"71885": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.currency_code"
+		},
+		"71886": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.customer_id"
+		},
+		"71887": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"71888": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object.transactions"
+		},
+		"71889": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__function"
+		},
+		"71890": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__function"
+		},
+		"71891": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object"
+		},
+		"71892": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object.id"
+		},
+		"71893": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object.amount"
+		},
+		"71894": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object.type"
+		},
+		"71895": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object.reference"
+		},
+		"71896": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object.reference_id"
+		},
+		"71897": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object.note"
+		},
+		"71898": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object.account"
+		},
+		"71899": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__function"
+		},
+		"71900": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__function"
+		},
+		"71901": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object.metadata"
+		},
+		"71902": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object"
+		},
+		"71903": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object.tableName"
+		},
+		"71904": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/account-transaction.ts",
+			"qualifiedName": "__object.name"
+		},
+		"71905": {
+			"packageName": "@medusajs/loyalty-plugin",
+			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
+			"qualifiedName": "__object"
+		},
+		"71906": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
 			"qualifiedName": "__object.tableName"
 		},
-		"71886": {
+		"71907": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/modules/store-credit/models/store-credit-account.ts",
 			"qualifiedName": "__object.name"
@@ -1067,7 +1067,7 @@
 			"1": "../../../../packages/plugins/loyalty/src/modules/store-credit/models/index.ts"
 		},
 		"reflections": {
-			"1": 71832
+			"1": 71853
 		}
 	}
 }
