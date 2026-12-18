@@ -1,5 +1,11 @@
 # @medusajs/workflow-engine
 
+## 2.25.1
+
+### Patch Changes
+
+- [#18401](https://github.com/medusajs/medusa/pull/18401) [`8966ff0`](https://github.com/medusajs/medusa/commit/8966ff0b1a28dc807c84e8d8b532e21445803e4b) Thanks [@sradevski](https://github.com/sradevski)! - fix(workflow-engine): a step run again after an interruption takes over the child each of its calls started, not the same one for every call
+
 ## 2.25.0
 
 ## 2.24.3

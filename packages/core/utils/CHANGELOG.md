@@ -1,5 +1,22 @@
 # @medusajs/utils
 
+## 2.25.1
+
+### Patch Changes
+
+- [#18373](https://github.com/medusajs/medusa/pull/18373) [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19) Thanks [@sradevski](https://github.com/sradevski)! - feat(utils,event-bus-local,event-bus-redis,caching): run subscribers in-process on emit with the inProcess subscribe option, and use one for cache invalidation
+
+- [#18415](https://github.com/medusajs/medusa/pull/18415) [`297af7a`](https://github.com/medusajs/medusa/commit/297af7a0427c34f94929d573f1ecd1af629797a1) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(query,utils): carry cross-module join specs on the plan root instead of the `__internal` query arg, and stop accepting `__internal` from query args and ORM options
+
+- [#17177](https://github.com/medusajs/medusa/pull/17177) [`2f8579b`](https://github.com/medusajs/medusa/commit/2f8579b67864da49ca9d0e5fbaf3510b5ce01315) Thanks [@AyeshaWaseemAhmad](https://github.com/AyeshaWaseemAhmad)! - fix(utils,test-utils): create module tables in the configured database schema
+
+  Module migrations run unqualified SQL, but the connection `mikroOrmCreateConnection` builds for them did not set a `search_path`. With a custom `databaseSchema`, only the `mikro_orm_migrations` table landed in that schema and the module tables were created in `public`. The connection now resolves tables in the requested schema.
+
+  `medusaIntegrationTestRunner` exposed a `schema` option but never applied it to the Medusa config. It now sets `projectConfig.databaseSchema` and creates the schema before the migrations run.
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.1
+
 ## 2.25.0
 
 ### Patch Changes

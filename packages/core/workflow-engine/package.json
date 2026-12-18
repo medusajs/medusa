@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/workflow-engine",
-  "version": "2.25.0",
+  "version": "2.25.1",
   "description": "Durable workflow engine with pluggable stores",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

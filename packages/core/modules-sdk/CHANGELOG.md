@@ -1,5 +1,14 @@
 # @medusajs/modules-sdk
 
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies [[`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19), [`297af7a`](https://github.com/medusajs/medusa/commit/297af7a0427c34f94929d573f1ecd1af629797a1), [`2f8579b`](https://github.com/medusajs/medusa/commit/2f8579b67864da49ca9d0e5fbaf3510b5ce01315)]:
+  - @medusajs/utils@2.25.1
+  - @medusajs/query@2.25.1
+  - @medusajs/deps@2.25.1
+
 ## 2.25.0
 
 ### Patch Changes
