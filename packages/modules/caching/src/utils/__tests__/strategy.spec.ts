@@ -88,6 +88,45 @@ describe("DefaultCacheStrategy invalidation", () => {
     ])
   })
 
+  it("starts the clear before the event loop moves on", async () => {
+    void handleEvent(event("product.product.updated", "prod_1"))
+
+    await new Promise<void>((resolve) => process.nextTick(resolve))
+    for (let i = 0; i < 20; i++) {
+      await Promise.resolve()
+    }
+
+    expect(clear).toHaveBeenCalledTimes(1)
+  })
+
+  it("clears the events handled during a running clear together once it's done", async () => {
+    let finishClear!: () => void
+    clear.mockReturnValueOnce(
+      new Promise<void>((resolve) => (finishClear = resolve))
+    )
+
+    const first = handleEvent(event("product.product.updated", "prod_1"))
+    await flush()
+    expect(clear).toHaveBeenCalledTimes(1)
+
+    const others = Promise.all([
+      handleEvent(event("product.product.updated", "prod_2")),
+      handleEvent(event("product.product.updated", "prod_3")),
+    ])
+    await flush()
+    expect(clear).toHaveBeenCalledTimes(1)
+
+    finishClear()
+    await Promise.all([first, others])
+
+    expect(clear).toHaveBeenCalledTimes(2)
+    expect(clear.mock.calls[1][0].tags).toEqual([
+      "Product:prod_2",
+      "Product:list:*",
+      "Product:prod_3",
+    ])
+  })
+
   it("splits a large batch into clears of at most 1000 tags", async () => {
     await Promise.all(
       Array.from({ length: 1500 }, (_, i) =>

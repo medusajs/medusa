@@ -30,6 +30,7 @@ export class DefaultCacheStrategy implements ICachingStrategy {
   #hasher: (data: string) => string
   #pendingTags = new Set<string>()
   #pendingFlush?: Promise<void>
+  #lastFlush: Promise<void> = Promise.resolve()
   #runningInvalidations = new Set<Promise<void>>()
 
   constructor(
@@ -116,16 +117,18 @@ export class DefaultCacheStrategy implements ICachingStrategy {
   }
 
   /**
-   * Adds the tags to the next clear, which runs once the event loop moves on,
-   * so the events of one emit or group release share a single clear. Resolves
-   * once that clear has run.
+   * Adds the tags to the next clear and resolves once it has run. The clear
+   * starts as soon as the previous one is done, so a read that follows a write
+   * on this instance doesn't see the stale entry, while the events handled
+   * meanwhile (e.g. the rest of a group release) share a single clear.
    */
   #queueInvalidation(tags: string[]): Promise<void> {
     tags.forEach((tag) => this.#pendingTags.add(tag))
 
-    this.#pendingFlush ??= new Promise<void>((resolve) =>
-      setImmediate(resolve)
-    ).then(() => this.#flush())
+    if (!this.#pendingFlush) {
+      this.#pendingFlush = this.#lastFlush.then(() => this.#flush())
+      this.#lastFlush = this.#pendingFlush
+    }
 
     return this.#pendingFlush
   }
