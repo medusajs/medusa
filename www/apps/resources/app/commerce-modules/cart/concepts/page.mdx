@@ -66,6 +66,24 @@ A cart has a shipping and billing address. Both of these addresses are represent
 
 ![A diagram showcasing the relation between the Cart and Address data models](https://res.cloudinary.com/dza7lstvk/image/upload/v1711532392/Medusa%20Resources/cart-addresses_ls6qmv.jpg)
 
+### Shipping Address Country
+
+The country of a cart's shipping address must be one of the countries of the cart's [region](../../region/page.mdx). Medusa checks the shipping address's `country_code` against the region's countries in the following workflows:
+
+- [createCartWorkflow](/references/medusa-workflows/createCartWorkflow): throws an error if you create a cart with a shipping address whose country isn't in the cart's region.
+- [updateCartWorkflow](/references/medusa-workflows/updateCartWorkflow): throws an error if you update the cart's shipping address with a country that isn't in the cart's region. If you also change the region in the same request, Medusa checks the country against the new region.
+- [completeCartWorkflow](/references/medusa-workflows/completeCartWorkflow): throws an error before placing the order if the shipping address's country isn't in the cart's region.
+
+Medusa compares country codes case-insensitively, so `US` and `us` match. Medusa skips the check if the shipping address has no `country_code` or the region has no countries.
+
+So, in your storefront, only allow customers to choose countries from the cart's region when they enter their shipping address. Refer to the [Checkout Address](../../../storefront-development/checkout/address/page.mdx) storefront guide for an example.
+
+<Note>
+
+The `createCartWorkflow` and `completeCartWorkflow` checks are available since Medusa v2.24.4.
+
+</Note>
+
 ---
 
 ## Shipping Methods

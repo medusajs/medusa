@@ -4,7 +4,7 @@ export const generatedEditDates = {
   "app/commerce-modules/auth/authentication-route/page.mdx": "2026-12-01T13:48:06.272Z",
   "app/commerce-modules/auth/module-options/page.mdx": "2026-12-15T12:08:14.871Z",
   "app/commerce-modules/auth/page.mdx": "2026-06-09T08:33:36.509Z",
-  "app/commerce-modules/cart/concepts/page.mdx": "2026-09-04T06:48:32.013Z",
+  "app/commerce-modules/cart/concepts/page.mdx": "2026-12-18T06:52:34.472Z",
   "app/commerce-modules/cart/promotions/page.mdx": "2026-12-05T10:06:45.331Z",
   "app/commerce-modules/cart/tax-lines/page.mdx": "2026-11-20T07:40:23.428Z",
   "app/commerce-modules/cart/page.mdx": "2025-04-17T08:48:27.822Z",
