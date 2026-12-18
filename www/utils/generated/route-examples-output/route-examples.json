@@ -5,28 +5,28 @@
   "POST /admin/api-keys": {
     "js-sdk": "sdk.admin.apiKey.create({\n  title: \"Development\",\n  type: \"publishable\"\n})\n.then(({ api_key }) => {\n  console.log(api_key)\n})"
   },
-  "POST /admin/api-keys/{id}/revoke": {
+  "POST /admin/api-keys/{encodeuricomponent(id)}/revoke": {
     "js-sdk": "sdk.admin.apiKey.revoke(\"apk_123\")\n.then(({ api_key }) => {\n  console.log(api_key)\n})"
   },
-  "GET /admin/api-keys/{id}": {
+  "GET /admin/api-keys/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.apiKey.retrieve(\"apk_123\")\n.then(({ api_key }) => {\n  console.log(api_key)\n})"
   },
-  "POST /admin/api-keys/{id}": {
+  "POST /admin/api-keys/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.apiKey.update(\"apk_123\", {\n  title: \"Development\"\n})\n.then(({ api_key }) => {\n  console.log(api_key)\n})"
   },
-  "DELETE /admin/api-keys/{id}": {
+  "DELETE /admin/api-keys/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.apiKey.delete(\"apk_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/api-keys/{id}/sales-channels": {
+  "POST /admin/api-keys/{encodeuricomponent(id)}/sales-channels": {
     "js-sdk": "sdk.admin.apiKey.batchSalesChannels(\"apk_123\", {\n  add: [\"sc_123\"],\n  remove: [\"sc_321\"]\n})\n.then(({ api_key }) => {\n  console.log(api_key)\n})"
   },
   "GET /admin/audit-logs": {
     "js-sdk": "sdk.admin.auditLog.list()\n.then(({ audit_logs, count, limit, offset }) => {\n  console.log(audit_logs)\n})"
   },
-  "GET /admin/audit-logs/{id}": {
+  "GET /admin/audit-logs/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.auditLog.retrieve(\"audlog_123\")\n.then(({ audit_log }) => {\n  console.log(audit_log)\n})"
   },
-  "GET /admin/campaigns/{id}": {
+  "GET /admin/campaigns/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.campaign.retrieve(\"procamp_123\")\n.then(({ campaign }) => {\n  console.log(campaign)\n})"
   },
   "GET /admin/campaigns": {
@@ -35,88 +35,88 @@
   "POST /admin/campaigns": {
     "js-sdk": "sdk.admin.campaign.create({\n  name: \"Summer Campaign\"\n})\n.then(({ campaign }) => {\n  console.log(campaign)\n})"
   },
-  "POST /admin/campaigns/{id}": {
+  "POST /admin/campaigns/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.campaign.update(\"procamp_123\", {\n  name: \"Summer Campaign\"\n})\n.then(({ campaign }) => {\n  console.log(campaign)\n})"
   },
-  "DELETE /admin/campaigns/{id}": {
+  "DELETE /admin/campaigns/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.campaign.delete(\"procamp_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/campaigns/{id}/promotions": {
+  "POST /admin/campaigns/{encodeuricomponent(id)}/promotions": {
     "js-sdk": "sdk.admin.campaign.batchPromotions(\"procamp_123\", {\n  add: [\"prom_123\", \"prom_456\"],\n  remove: [\"prom_789\"]\n})\n.then(({ campaign }) => {\n  console.log(campaign)\n})"
   },
   "GET /admin/claims": {
     "js-sdk": "sdk.admin.claim.list()\n.then(({ claims, count, limit, offset }) => {\n  console.log(claims)\n})"
   },
-  "GET /admin/claims/{id}": {
+  "GET /admin/claims/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.claim.retrieve(\"claim_123\")\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
   "POST /admin/claims": {
     "js-sdk": "sdk.admin.claim.create({\n  type: \"refund\",\n  order_id: \"order_123\",\n})\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "POST /admin/claims/{id}/cancel": {
+  "POST /admin/claims/{encodeuricomponent(id)}/cancel": {
     "js-sdk": "sdk.admin.claim.cancel(\"claim_123\")\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "POST /admin/claims/{id}/claim-items": {
+  "POST /admin/claims/{encodeuricomponent(id)}/claim-items": {
     "js-sdk": "sdk.admin.claim.addItems(\"claim_123\", {\n  items: [\n    {\n      id: \"orli_123\",\n      quantity: 1\n    }\n  ]\n})\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "POST /admin/claims/{id}/claim-items/{actionid}": {
+  "POST /admin/claims/{encodeuricomponent(id)}/claim-items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.claim.updateItem(\n  \"claim_123\", \n  \"ordchact_123\",\n  {\n    quantity: 1\n  }\n  )\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "DELETE /admin/claims/{id}/claim-items/{actionid}": {
+  "DELETE /admin/claims/{encodeuricomponent(id)}/claim-items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.claim.removeItem(\n  \"claim_123\", \n  \"ordchact_123\",\n  )\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "POST /admin/claims/{id}/inbound/items": {
+  "POST /admin/claims/{encodeuricomponent(id)}/inbound/items": {
     "js-sdk": "sdk.admin.claim.addInboundItems(\n  \"claim_123\", \n  {\n    items: [\n      {\n        id: \"orli_123\",\n        quantity: 1\n      }\n    ]\n  },\n  )\n.then(({ return: returnData }) => {\n  console.log(returnData)\n})"
   },
-  "POST /admin/claims/{id}/inbound/items/{actionid}": {
+  "POST /admin/claims/{encodeuricomponent(id)}/inbound/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.claim.updateInboundItem(\n  \"claim_123\", \n  \"ordchact_123\",\n  {\n    quantity: 1\n  },\n  )\n.then(({ return: returnData }) => {\n  console.log(returnData)\n})"
   },
-  "DELETE /admin/claims/{id}/inbound/items/{actionid}": {
+  "DELETE /admin/claims/{encodeuricomponent(id)}/inbound/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.claim.removeInboundItem(\n  \"claim_123\", \n  \"ordchact_123\",\n  )\n.then(({ return: returnData }) => {\n  console.log(returnData)\n})"
   },
-  "POST /admin/claims/{id}/inbound/shipping-method": {
+  "POST /admin/claims/{encodeuricomponent(id)}/inbound/shipping-method": {
     "js-sdk": "sdk.admin.claim.addInboundShipping(\n  \"claim_123\", \n  {\n    shipping_option_id: \"so_123\",\n    custom_amount: 10\n  },\n  )\n.then(({ return: returnData }) => {\n  console.log(returnData)\n})"
   },
-  "POST /admin/claims/{id}/inbound/shipping-method/{actionid}": {
+  "POST /admin/claims/{encodeuricomponent(id)}/inbound/shipping-method/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.claim.updateInboundShipping(\n  \"claim_123\", \n  \"ordchact_123\",\n  {\n    custom_amount: 10\n  },\n  )\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "DELETE /admin/claims/{id}/inbound/shipping-method/{actionid}": {
+  "DELETE /admin/claims/{encodeuricomponent(id)}/inbound/shipping-method/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.claim.deleteInboundShipping(\n  \"claim_123\", \n  \"ordchact_123\",\n  )\n.then(({ return: returnData }) => {\n  console.log(returnData)\n})"
   },
-  "POST /admin/claims/{id}/outbound/items": {
+  "POST /admin/claims/{encodeuricomponent(id)}/outbound/items": {
     "js-sdk": "sdk.admin.claim.addOutboundItems(\n  \"claim_123\", \n  {\n    items: [{\n      id: \"orli_123\",\n      quantity: 1\n    }]\n  },\n  )\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "POST /admin/claims/{id}/outbound/items/{actionid}": {
+  "POST /admin/claims/{encodeuricomponent(id)}/outbound/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.claim.updateOutboundItem(\n  \"claim_123\", \n  \"ordchact_123\",\n  {\n    quantity: 1\n  },\n  )\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "DELETE /admin/claims/{id}/outbound/items/{actionid}": {
+  "DELETE /admin/claims/{encodeuricomponent(id)}/outbound/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.claim.removeOutboundItem(\n  \"claim_123\", \n  \"ordchact_123\",\n)\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "POST /admin/claims/{id}/outbound/shipping-method": {
+  "POST /admin/claims/{encodeuricomponent(id)}/outbound/shipping-method": {
     "js-sdk": "sdk.admin.claim.addOutboundShipping(\n  \"claim_123\", \n  {\n    shipping_option_id: \"so_123\",\n    custom_amount: 10\n  },\n)\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "POST /admin/claims/{id}/outbound/shipping-method/{actionid}": {
+  "POST /admin/claims/{encodeuricomponent(id)}/outbound/shipping-method/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.claim.updateOutboundShipping(\n  \"claim_123\", \n  \"ordchact_123\",\n  {\n    custom_amount: 10\n  },\n)\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "DELETE /admin/claims/{id}/outbound/shipping-method/{actionid}": {
+  "DELETE /admin/claims/{encodeuricomponent(id)}/outbound/shipping-method/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.claim.deleteOutboundShipping(\n  \"claim_123\", \n  \"ordchact_123\",\n)\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "POST /admin/claims/{id}/request": {
+  "POST /admin/claims/{encodeuricomponent(id)}/request": {
     "js-sdk": "sdk.admin.claim.request(\n  \"claim_123\", \n  {},\n)\n.then(({ claim }) => {\n  console.log(claim)\n})"
   },
-  "DELETE /admin/claims/{id}/request": {
+  "DELETE /admin/claims/{encodeuricomponent(id)}/request": {
     "js-sdk": "sdk.admin.claim.cancelRequest(\n  \"claim_123\", \n)\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "GET /admin/currencies": {
     "js-sdk": "sdk.admin.currency.list()\n.then(({ currencies, count, limit, offset }) => {\n  console.log(currencies)\n})"
   },
-  "GET /admin/currencies/{code}": {
+  "GET /admin/currencies/{encodeuricomponent(code)}": {
     "js-sdk": "sdk.admin.currency.retrieve(\"usd\")\n.then(({ currency }) => {\n  console.log(currency)\n})"
   },
   "POST /admin/customers": {
     "js-sdk": "sdk.admin.customer.create({\n  email: \"customer@gmail.com\"\n})\n.then(({ customer }) => {\n  console.log(customer)\n})"
   },
-  "POST /admin/customers/{id}": {
+  "POST /admin/customers/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.customer.update(\"cus_123\", {\n  first_name: \"John\"\n})\n.then(({ customer }) => {\n  console.log(customer)\n})"
   },
   "GET /admin/customers": {
@@ -125,31 +125,31 @@
   "POST /admin/customers/export": {
     "js-sdk": "sdk.admin.customer.export({\n  format: \"json\"\n}, {\n  fields: \"id,email,*addresses,*orders\",\n  id: \"cus_123\"\n})\n.then(({ transaction_id }) => {\n  console.log(transaction_id)\n})"
   },
-  "GET /admin/customers/{id}": {
+  "GET /admin/customers/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.customer.retrieve(\"cus_123\")\n.then(({ customer }) => {\n  console.log(customer)\n})"
   },
-  "DELETE /admin/customers/{id}": {
+  "DELETE /admin/customers/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.customer.delete(\"cus_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/customers/{id}/customer-groups": {
+  "POST /admin/customers/{encodeuricomponent(id)}/customer-groups": {
     "js-sdk": "sdk.admin.customer.batchCustomerGroups(\"cus_123\", {\n  add: [\"cusgroup_123\"],\n  remove: [\"cusgroup_321\"]\n})\n.then(({ customer }) => {\n  console.log(customer)\n})"
   },
-  "POST /admin/customers/{id}/addresses": {
+  "POST /admin/customers/{encodeuricomponent(id)}/addresses": {
     "js-sdk": "sdk.admin.customer.createAddress(\"cus_123\", {\n  address_1: \"123 Main St\",\n  city: \"Anytown\",\n  country_code: \"US\",\n  postal_code: \"12345\"\n})\n.then(({ customer }) => {\n  console.log(customer)\n})"
   },
-  "POST /admin/customers/{id}/addresses/{addressid}": {
+  "POST /admin/customers/{encodeuricomponent(id)}/addresses/{encodeuricomponent(addressid)}": {
     "js-sdk": "sdk.admin.customer.updateAddress(\"cus_123\", \"cus_addr_123\", {\n  address_1: \"123 Main St\",\n  city: \"Anytown\",\n  country_code: \"US\",\n  postal_code: \"12345\"\n})\n.then(({ customer }) => {\n  console.log(customer)\n})"
   },
-  "DELETE /admin/customers/{id}/addresses/{addressid}": {
+  "DELETE /admin/customers/{encodeuricomponent(id)}/addresses/{encodeuricomponent(addressid)}": {
     "js-sdk": "sdk.admin.customer.deleteAddress(\"cus_123\", \"cus_addr_123\")\n.then(({ customer }) => {\n  console.log(customer)\n})"
   },
-  "GET /admin/customers/{id}/addresses/{addressid}": {
+  "GET /admin/customers/{encodeuricomponent(id)}/addresses/{encodeuricomponent(addressid)}": {
     "js-sdk": "sdk.admin.customer.retrieveAddress(\"cus_123\", \"cus_addr_123\")\n.then(({ address }) => {\n  console.log(address)\n})"
   },
-  "GET /admin/customers/{id}/addresses": {
+  "GET /admin/customers/{encodeuricomponent(id)}/addresses": {
     "js-sdk": "sdk.admin.customer.listAddresses(\"cus_123\")\n.then(({ addresses }) => {\n  console.log(addresses)\n})"
   },
-  "GET /admin/customer-groups/{id}": {
+  "GET /admin/customer-groups/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.customerGroup.retrieve(\"cusgroup_123\")\n.then(({ customer_group }) => {\n  console.log(customer_group)\n})"
   },
   "GET /admin/customer-groups": {
@@ -158,16 +158,16 @@
   "POST /admin/customer-groups": {
     "js-sdk": "sdk.admin.customerGroup.create({\n  name: \"VIP\"\n})\n.then(({ customer_group }) => {\n  console.log(customer_group)\n})"
   },
-  "POST /admin/customer-groups/{id}": {
+  "POST /admin/customer-groups/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.customerGroup.update(\"cusgroup_123\", {\n  name: \"VIP\"\n})\n.then(({ customer_group }) => {\n  console.log(customer_group)\n})"
   },
-  "DELETE /admin/customer-groups/{id}": {
+  "DELETE /admin/customer-groups/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.customerGroup.delete(\"cusgroup_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/customer-groups/{id}/customers": {
+  "POST /admin/customer-groups/{encodeuricomponent(id)}/customers": {
     "js-sdk": "sdk.admin.customerGroup.batchCustomers(\"cusgroup_123\", {\n  add: [\"cus_123\"],\n  remove: [\"cus_321\"]\n})\n.then(({ customer_group }) => {\n  console.log(customer_group)\n})"
   },
-  "GET /admin/draft-orders/{id}": {
+  "GET /admin/draft-orders/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.draftOrder.retrieve(\"order_123\")\n.then(({ draft_order }) => {\n  console.log(draft_order)\n})"
   },
   "GET /admin/draft-orders": {
@@ -176,148 +176,148 @@
   "POST /admin/draft-orders": {
     "js-sdk": "sdk.admin.draftOrder.create({\n  email: \"test@test.com\",\n  items: [\n    {\n      variant_id: \"variant_123\",\n      quantity: 1,\n    },\n  ],\n  region_id: \"region_123\",\n  sales_channel_id: \"sc_123\",\n})\n.then(({ draft_order }) => {\n  console.log(draft_order)\n})"
   },
-  "DELETE /admin/draft-orders/{id}": {
+  "DELETE /admin/draft-orders/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.draftOrder.delete(\"order_123\")\n.then(({ id, object, deleted }) => {\n  console.log(id, object, deleted)\n})"
   },
-  "POST /admin/draft-orders/{id}": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.draftOrder.update(\"order_123\", {\n  email: \"test@test.com\",\n})\n.then(({ draft_order }) => {\n  console.log(draft_order)\n})"
   },
-  "POST /admin/draft-orders/{id}/convert-to-order": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}/convert-to-order": {
     "js-sdk": "sdk.admin.draftOrder.convertToOrder(\"order_123\")\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/draft-orders/{id}/edit/items": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}/edit/items": {
     "js-sdk": "sdk.admin.draftOrder.addItems(\"order_123\", {\n  items: [\n    {\n      variant_id: \"variant_123\",\n      quantity: 1,\n    },\n  ],\n})\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "POST /admin/draft-orders/{id}/edit/items/{actionid}": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}/edit/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.draftOrder.updateActionItem(\"order_123\", \"action_123\", {\n  quantity: 2,\n})\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "DELETE /admin/draft-orders/{id}/edit/items/{actionid}": {
+  "DELETE /admin/draft-orders/{encodeuricomponent(id)}/edit/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.draftOrder.removeActionItem(\"order_123\", \"action_123\")\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "POST /admin/draft-orders/{id}/edit/items/item/{itemid}": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}/edit/items/item/{encodeuricomponent(itemid)}": {
     "js-sdk": "sdk.admin.draftOrder.updateItem(\"order_123\", \"item_123\", {\n  quantity: 2,\n})\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "POST /admin/draft-orders/{id}/edit/promotions": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}/edit/promotions": {
     "js-sdk": "sdk.admin.draftOrder.addPromotions(\"order_123\", {\n  promo_codes: [\"PROMO_CODE_1\", \"PROMO_CODE_2\"],\n})\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "DELETE /admin/draft-orders/{id}/edit/promotions": {
+  "DELETE /admin/draft-orders/{encodeuricomponent(id)}/edit/promotions": {
     "js-sdk": "sdk.admin.draftOrder.removePromotions(\"order_123\", {\n  promo_codes: [\"PROMO_CODE_1\", \"PROMO_CODE_2\"],\n})"
   },
-  "POST /admin/draft-orders/{id}/edit/shipping-methods": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}/edit/shipping-methods": {
     "js-sdk": "sdk.admin.draftOrder.addShippingMethod(\"order_123\", {\n  shipping_option_id: \"shipping_option_123\",\n})\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "POST /admin/draft-orders/{id}/edit/shipping-methods/{actionid}": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}/edit/shipping-methods/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.draftOrder.updateShippingMethod(\"order_123\", \"action_123\", {\n  shipping_option_id: \"shipping_option_123\",\n})\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "DELETE /admin/draft-orders/{id}/edit/shipping-methods/{actionid}": {
+  "DELETE /admin/draft-orders/{encodeuricomponent(id)}/edit/shipping-methods/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.draftOrder.removeShippingMethod(\"order_123\", \"action_123\")\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "DELETE /admin/draft-orders/{id}/edit/shipping-methods/method/{shippingmethodid}": {
+  "DELETE /admin/draft-orders/{encodeuricomponent(id)}/edit/shipping-methods/method/{encodeuricomponent(shippingmethodid)}": {
     "js-sdk": "sdk.admin.draftOrder.removeShippingMethod(\n  \"order_123\", \n  \"shipping_method_123\"\n)\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "POST /admin/draft-orders/{id}/edit/shipping-methods/method/{methodid}": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}/edit/shipping-methods/method/{encodeuricomponent(methodid)}": {
     "js-sdk": "sdk.admin.draftOrder.updateShippingMethod(\"order_123\", \"sm_123\", {\n shipping_option_id: \"so_123\",\n})\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "POST /admin/draft-orders/{id}/edit": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}/edit": {
     "js-sdk": "sdk.admin.draftOrder.beginEdit(\"order_123\")\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "DELETE /admin/draft-orders/{id}/edit": {
+  "DELETE /admin/draft-orders/{encodeuricomponent(id)}/edit": {
     "js-sdk": "sdk.admin.draftOrder.cancelEdit(\"order_123\")\n.then(({ id, object, deleted }) => {\n  console.log(id, object, deleted)\n})"
   },
-  "POST /admin/draft-orders/{id}/edit/request": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}/edit/request": {
     "js-sdk": "sdk.admin.draftOrder.requestEdit(\"order_123\")\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
-  "POST /admin/draft-orders/{id}/edit/confirm": {
+  "POST /admin/draft-orders/{encodeuricomponent(id)}/edit/confirm": {
     "js-sdk": "sdk.admin.draftOrder.confirmEdit(\"order_123\")\n.then(({ draft_order_preview }) => {\n  console.log(draft_order_preview)\n})"
   },
   "GET /admin/exchanges": {
     "js-sdk": "sdk.admin.exchange.list()\n.then(({ exchanges, count, limit, offset }) => {\n  console.log(exchanges)\n})"
   },
-  "GET /admin/exchanges/{id}": {
+  "GET /admin/exchanges/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.exchange.retrieve(\"exchange_123\")\n.then(({ exchange }) => {\n  console.log(exchange)\n})"
   },
   "POST /admin/exchanges": {
     "js-sdk": "sdk.admin.exchange.create({\n  order_id: \"order_123\"\n})\n.then(({ exchange }) => {\n  console.log(exchange)\n})"
   },
-  "POST /admin/exchanges/{id}/cancel": {
+  "POST /admin/exchanges/{encodeuricomponent(id)}/cancel": {
     "js-sdk": "sdk.admin.exchange.cancel(\"exchange_123\")\n.then(({ exchange }) => {\n  console.log(exchange)\n})"
   },
-  "POST /admin/exchanges/{id}/inbound/items": {
+  "POST /admin/exchanges/{encodeuricomponent(id)}/inbound/items": {
     "js-sdk": "sdk.admin.exchange.addInboundItems(\"exchange_123\", {\n  items: [{\n    id: \"orli_123\",\n    quantity: 1\n  }]\n})\n.then(({ return: returnData }) => {\n  console.log(returnData)\n})"
   },
-  "POST /admin/exchanges/{id}/inbound/items/{actionid}": {
+  "POST /admin/exchanges/{encodeuricomponent(id)}/inbound/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.exchange.updateInboundItem(\n  \"exchange_123\", \n  \"ordchact_123\",\n  {\n    quantity: 1\n  }\n)\n.then(({ return: returnData }) => {\n  console.log(returnData)\n})"
   },
-  "DELETE /admin/exchanges/{id}/inbound/items/{actionid}": {
+  "DELETE /admin/exchanges/{encodeuricomponent(id)}/inbound/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.exchange.removeInboundItem(\n  \"exchange_123\", \n  \"ordchact_123\",\n)\n.then(({ return: returnData }) => {\n  console.log(returnData)\n})"
   },
-  "POST /admin/exchanges/{id}/inbound/shipping-method": {
+  "POST /admin/exchanges/{encodeuricomponent(id)}/inbound/shipping-method": {
     "js-sdk": "sdk.admin.exchange.addInboundShipping(\"exchange_123\", {\n  shipping_option_id: \"so_123\"\n})\n.then(({ return: returnData }) => {\n  console.log(returnData)\n})"
   },
-  "POST /admin/exchanges/{id}/inbound/shipping-method/{actionid}": {
+  "POST /admin/exchanges/{encodeuricomponent(id)}/inbound/shipping-method/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.exchange.updateInboundShipping(\n  \"exchange_123\",\n  \"ordchact_123\",\n   {\n    custom_amount: 10\n  }\n)\n.then(({ return: returnData }) => {\n  console.log(returnData)\n})"
   },
-  "DELETE /admin/exchanges/{id}/inbound/shipping-method/{actionid}": {
+  "DELETE /admin/exchanges/{encodeuricomponent(id)}/inbound/shipping-method/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.exchange.deleteInboundShipping(\n  \"exchange_123\",\n  \"ordchact_123\",\n)\n.then(({ return: returnData }) => {\n  console.log(returnData)\n})"
   },
-  "POST /admin/exchanges/{id}/outbound/items": {
+  "POST /admin/exchanges/{encodeuricomponent(id)}/outbound/items": {
     "js-sdk": "sdk.admin.exchange.addOutboundItems(\"exchange_123\", {\n  items: [{\n    id: \"variant_123\",\n    quantity: 1\n  }]\n})\n.then(({ exchange }) => {\n  console.log(exchange)\n})"
   },
-  "POST /admin/exchanges/{id}/outbound/items/{actionid}": {
+  "POST /admin/exchanges/{encodeuricomponent(id)}/outbound/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.exchange.updateOutboundItem(\n  \"exchange_123\",\n  \"ordchact_123\",\n  {\n    quantity: 1\n  }\n)\n.then(({ exchange }) => {\n  console.log(exchange)\n})"
   },
-  "DELETE /admin/exchanges/{id}/outbound/items/{actionid}": {
+  "DELETE /admin/exchanges/{encodeuricomponent(id)}/outbound/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.exchange.removeOutboundItem(\n  \"exchange_123\",\n  \"ordchact_123\",\n)\n.then(({ exchange }) => {\n  console.log(exchange)\n})"
   },
-  "POST /admin/exchanges/{id}/outbound/shipping-method": {
+  "POST /admin/exchanges/{encodeuricomponent(id)}/outbound/shipping-method": {
     "js-sdk": "sdk.admin.exchange.addOutboundShipping(\"exchange_123\", {\n  shipping_option_id: \"so_123\"\n})\n.then(({ exchange }) => {\n  console.log(exchange)\n})"
   },
-  "POST /admin/exchanges/{id}/outbound/shipping-method/{actionid}": {
+  "POST /admin/exchanges/{encodeuricomponent(id)}/outbound/shipping-method/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.exchange.updateOutboundShipping(\n  \"exchange_123\",\n  \"ordchact_123\",\n  {\n    custom_amount: 10\n  }\n)\n.then(({ exchange }) => {\n  console.log(exchange)\n})"
   },
-  "DELETE /admin/exchanges/{id}/outbound/shipping-method/{actionid}": {
+  "DELETE /admin/exchanges/{encodeuricomponent(id)}/outbound/shipping-method/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.exchange.deleteOutboundShipping(\n  \"exchange_123\",\n  \"ordchact_123\",\n)\n.then(({ exchange }) => {\n  console.log(exchange)\n})"
   },
-  "POST /admin/exchanges/{id}/request": {
+  "POST /admin/exchanges/{encodeuricomponent(id)}/request": {
     "js-sdk": "sdk.admin.exchange.request(\"exchange_123\", {})\n.then(({ exchange }) => {\n  console.log(exchange)\n})"
   },
-  "DELETE /admin/exchanges/{id}/request": {
+  "DELETE /admin/exchanges/{encodeuricomponent(id)}/request": {
     "js-sdk": "sdk.admin.exchange.cancel(\"exchange_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "POST /admin/fulfillments": {
     "js-sdk": "sdk.admin.fulfillment.create({\n  location_id: \"sloc_123\",\n  provider_id: \"my_fulfillment\",\n  delivery_address: {\n    country_code: \"us\"\n  },\n  items: [\n    {\n      title: \"Shirt\",\n      sku: \"SHIRT\",\n      quantity: 1,\n      barcode: \"123\"\n    }\n  ],\n  labels: [],\n  order: {},\n  order_id: \"order_123\"\n})\n.then(({ fulfillment }) => {\n  console.log(fulfillment)\n})"
   },
-  "POST /admin/fulfillments/{id}/cancel": {
+  "POST /admin/fulfillments/{encodeuricomponent(id)}/cancel": {
     "js-sdk": "sdk.admin.fulfillment.cancel(\"ful_123\")\n.then(({ fulfillment }) => {\n  console.log(fulfillment)\n})"
   },
-  "POST /admin/fulfillments/{id}/shipment": {
+  "POST /admin/fulfillments/{encodeuricomponent(id)}/shipment": {
     "js-sdk": "sdk.admin.fulfillment.createShipment(\"ful_123\", {\n  labels: [\n    {\n      tracking_number: \"123\",\n      tracking_url: \"example.com\",\n      label_url: \"example.com\"\n    }\n  ]\n})\n.then(({ fulfillment }) => {\n  console.log(fulfillment)\n})"
   },
   "GET /admin/fulfillment-providers": {
     "js-sdk": "sdk.admin.fulfillmentProvider.list()\n.then(({ fulfillment_providers, count, limit, offset }) => {\n  console.log(fulfillment_providers)\n})"
   },
-  "GET /admin/fulfillment-providers/{id}/options": {
+  "GET /admin/fulfillment-providers/{encodeuricomponent(id)}/options": {
     "js-sdk": "sdk.admin.fulfillmentProvider.listFulfillmentOptions(\"fp_123\")\n.then(({ fulfillment_options }) => {\n  console.log(fulfillment_options)\n})"
   },
-  "DELETE /admin/fulfillment-sets/{id}": {
+  "DELETE /admin/fulfillment-sets/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.fulfillmentSet.delete(\"fset_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/fulfillment-sets/{id}/service-zones": {
+  "POST /admin/fulfillment-sets/{encodeuricomponent(id)}/service-zones": {
     "js-sdk": "sdk.admin.fulfillmentSet.createServiceZone(\"fset_123\", {\n  name: \"Europe Service Zone\",\n  geo_zones: [{\n    type: \"country\",\n    country_code: \"us\"\n  }]\n})\n.then(({ fulfillment_set }) => {\n  console.log(fulfillment_set)\n})"
   },
-  "GET /admin/fulfillment-sets/{fulfillmentsetid}/service-zones/{servicezoneid}": {
+  "GET /admin/fulfillment-sets/{encodeuricomponent(fulfillmentsetid)}/service-zones/{encodeuricomponent(servicezoneid)}": {
     "js-sdk": "sdk.admin.fulfillmentSet.retrieveServiceZone(\n  \"fset_123\",\n  \"serzo_123\"\n)\n.then(({ service_zone }) => {\n  console.log(service_zone)\n})"
   },
-  "POST /admin/fulfillment-sets/{fulfillmentsetid}/service-zones/{servicezoneid}": {
+  "POST /admin/fulfillment-sets/{encodeuricomponent(fulfillmentsetid)}/service-zones/{encodeuricomponent(servicezoneid)}": {
     "js-sdk": "sdk.admin.fulfillmentSet.updateServiceZone(\n  \"fset_123\", \n  \"serzo_123\",\n  {\n    name: \"Europe Service Zone\",\n  }\n)\n.then(({ fulfillment_set }) => {\n  console.log(fulfillment_set)\n})"
   },
-  "DELETE /admin/fulfillment-sets/{fulfillmentsetid}/service-zones/{servicezoneid}": {
+  "DELETE /admin/fulfillment-sets/{encodeuricomponent(fulfillmentsetid)}/service-zones/{encodeuricomponent(servicezoneid)}": {
     "js-sdk": "sdk.admin.fulfillmentSet.deleteServiceZone(\n  \"fset_123\", \n  \"serzo_123\",\n)\n.then(({ deleted, parent: fulfillmentSet }) => {\n  console.log(deleted, fulfillmentSet)\n})"
   },
   "POST /admin/inventory-items": {
     "js-sdk": "sdk.admin.inventoryItem.create({\n  sku: \"SHIRT\"\n})\n.then(({ inventory_item }) => {\n  console.log(inventory_item)\n})"
   },
-  "POST /admin/inventory-items/{id}": {
+  "POST /admin/inventory-items/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.inventoryItem.update(\"iitem_123\", {\n  sku: \"SHIRT\"\n})\n.then(({ inventory_item }) => {\n  console.log(inventory_item)\n})"
   },
   "POST /admin/inventory-items/export": {
@@ -326,22 +326,22 @@
   "GET /admin/inventory-items": {
     "js-sdk": "sdk.admin.inventoryItem.list()\n.then(({ inventory_items, count, limit, offset }) => {\n  console.log(inventory_items)\n})"
   },
-  "GET /admin/inventory-items/{id}": {
+  "GET /admin/inventory-items/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.inventoryItem.retrieve(\"iitem_123\")\n.then(({ inventory_item }) => {\n  console.log(inventory_item)\n})"
   },
-  "DELETE /admin/inventory-items/{id}": {
+  "DELETE /admin/inventory-items/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.inventoryItem.delete(\"iitem_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "GET /admin/inventory-items/{id}/location-levels": {
+  "GET /admin/inventory-items/{encodeuricomponent(id)}/location-levels": {
     "js-sdk": "sdk.admin.inventoryItem.listLevels(\"iitem_123\")\n.then(({ inventory_levels, count, limit, offset }) => {\n  console.log(inventory_levels)\n})"
   },
-  "POST /admin/inventory-items/{id}/location-levels/{locationid}": {
+  "POST /admin/inventory-items/{encodeuricomponent(id)}/location-levels/{encodeuricomponent(locationid)}": {
     "js-sdk": "sdk.admin.inventoryItem.updateLevel(\n  \"iitem_123\",\n  \"sloc_123\",\n  {\n    stocked_quantity: 10\n  }\n)\n.then(({ inventory_item }) => {\n  console.log(inventory_item)\n})"
   },
-  "DELETE /admin/inventory-items/{id}/location-levels/{locationid}": {
+  "DELETE /admin/inventory-items/{encodeuricomponent(id)}/location-levels/{encodeuricomponent(locationid)}": {
     "js-sdk": "sdk.admin.inventoryItem.deleteLevel(\n  \"iitem_123\",\n  \"sloc_123\",\n)\n.then(({ deleted, parent: inventoryItem }) => {\n  console.log(deleted, inventoryItem)\n})"
   },
-  "POST /admin/inventory-items/{id}/location-levels/batch": {
+  "POST /admin/inventory-items/{encodeuricomponent(id)}/location-levels/batch": {
     "js-sdk": "sdk.admin.inventoryItem.batchInventoryItemLocationLevels(\"iitem_123\", {\n  create: [{\n    location_id: \"sloc_123\",\n    stocked_quantity: 10\n  }],\n  delete: [\"ilvl_123\"]\n})\n.then(({ created, updated, deleted }) => {\n  console.log(created, updated, deleted)\n})"
   },
   "POST /admin/inventory-items/location-levels/batch": {
@@ -353,82 +353,82 @@
   "POST /admin/invites": {
     "js-sdk": "sdk.admin.invite.create({\n  email: \"user@gmail.com\",\n})\n.then(({ invite }) => {\n  console.log(invite)\n})"
   },
-  "GET /admin/invites/{id}": {
+  "GET /admin/invites/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.invite.retrieve(\"invite_123\")\n.then(({ invite }) => {\n  console.log(invite)\n})"
   },
   "GET /admin/invites": {
     "js-sdk": "sdk.admin.invite.list()\n.then(({ invites, count, limit, offset }) => {\n  console.log(invites)\n})"
   },
-  "POST /admin/invites/{id}/resend": {
+  "POST /admin/invites/{encodeuricomponent(id)}/resend": {
     "js-sdk": "sdk.admin.invite.resend(\"invite_123\")\n.then(({ invite }) => {\n  console.log(invite)\n})"
   },
-  "DELETE /admin/invites/{id}": {
+  "DELETE /admin/invites/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.invite.delete(\"invite_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "GET /admin/notifications/{id}": {
+  "GET /admin/notifications/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.notification.retrieve(\"notif_123\")\n.then(({ notification }) => {\n  console.log(notification)\n})"
   },
   "GET /admin/notifications": {
     "js-sdk": "sdk.admin.notification.list()\n.then(({ notifications, count, limit, offset }) => {\n  console.log(notifications)\n})"
   },
-  "GET /admin/orders/{id}": {
+  "GET /admin/orders/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.order.retrieve(\"order_123\")\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/orders/{id}": {
+  "POST /admin/orders/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.order.update(\n  \"order_123\",\n  {\n    email: \"new_email@example.com\",\n    shipping_address: {\n      first_name: \"John\",\n      last_name: \"Doe\",\n      address_1: \"123 Main St\",\n    }\n  }\n)\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "GET /admin/orders/{id}/preview": {
+  "GET /admin/orders/{encodeuricomponent(id)}/preview": {
     "js-sdk": "sdk.admin.order.retrievePreview(\"order_123\")\n.then(({ order }) => {\n  console.log(order)\n})"
   },
   "GET /admin/orders": {
     "js-sdk": "sdk.admin.order.list()\n.then(({ orders, count, limit, offset }) => {\n  console.log(orders)\n})"
   },
-  "POST /admin/orders/{id}/archive": {
+  "POST /admin/orders/{encodeuricomponent(id)}/archive": {
     "js-sdk": "sdk.admin.order.archive(\"order_123\")\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/orders/{id}/cancel": {
+  "POST /admin/orders/{encodeuricomponent(id)}/cancel": {
     "js-sdk": "sdk.admin.order.cancel(\"order_123\")\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/orders/{id}/complete": {
+  "POST /admin/orders/{encodeuricomponent(id)}/complete": {
     "js-sdk": "sdk.admin.order.complete(\"order_123\")\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/orders/{id}/transfer": {
+  "POST /admin/orders/{encodeuricomponent(id)}/transfer": {
     "js-sdk": "sdk.admin.order.requestTransfer(\"order_123\", {\n  customer_id: \"cus_123\",\n  internal_note: \"Internal note\",\n})\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/orders/{id}/transfer/guest": {
+  "POST /admin/orders/{encodeuricomponent(id)}/transfer/guest": {
     "js-sdk": "sdk.admin.order.transferToGuest(\"order_123\", {\n  email: \"customer@example.com\",\n  internal_note: \"Internal note\",\n})\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/orders/{id}/transfer/cancel": {
+  "POST /admin/orders/{encodeuricomponent(id)}/transfer/cancel": {
     "js-sdk": "sdk.admin.order.cancelTransfer(\"order_123\")\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/orders/{id}/fulfillments": {
+  "POST /admin/orders/{encodeuricomponent(id)}/fulfillments": {
     "js-sdk": "sdk.admin.order.createFulfillment(\"order_123\", {\n  items: [\n    {\n      id: \"orli_123\",\n      quantity: 1\n    }\n  ]\n})\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/orders/{id}/fulfillments/{fulfillmentid}/cancel": {
+  "POST /admin/orders/{encodeuricomponent(id)}/fulfillments/{encodeuricomponent(fulfillmentid)}/cancel": {
     "js-sdk": "sdk.admin.order.cancelFulfillment(\n  \"order_123\",\n  \"ful_123\",\n  {\n    no_notification: false\n  }\n)\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/orders/{id}/fulfillments/{fulfillmentid}/shipments": {
+  "POST /admin/orders/{encodeuricomponent(id)}/fulfillments/{encodeuricomponent(fulfillmentid)}/shipments": {
     "js-sdk": "sdk.admin.order.createShipment(\n  \"order_123\",\n  \"ful_123\",\n  {\n    items: [\n      {\n        id: \"fulit_123\",\n        quantity: 1\n      }\n    ]\n  }\n)\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/orders/{id}/fulfillments/{fulfillmentid}/mark-as-delivered": {
+  "POST /admin/orders/{encodeuricomponent(id)}/fulfillments/{encodeuricomponent(fulfillmentid)}/mark-as-delivered": {
     "js-sdk": "sdk.admin.order.markAsDelivered(\n  \"order_123\",\n  \"ful_123\",\n)\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "GET /admin/orders/{id}/shipping-options": {
+  "GET /admin/orders/{encodeuricomponent(id)}/shipping-options": {
     "js-sdk": "sdk.admin.order.listShippingOptions(\"order_123\")\n.then(({ shipping_options }) => {\n  console.log(shipping_options)\n})"
   },
-  "GET /admin/orders/{id}/changes": {
+  "GET /admin/orders/{encodeuricomponent(id)}/changes": {
     "js-sdk": "sdk.admin.order.listChanges(\"order_123\")\n.then(({ order_changes }) => {\n  console.log(order_changes)\n})"
   },
-  "GET /admin/orders/{id}/line-items": {
+  "GET /admin/orders/{encodeuricomponent(id)}/line-items": {
     "js-sdk": "sdk.admin.order.listLineItems(\"order_123\")\n.then(({ order_items }) => {\n  console.log(order_items)\n})"
   },
-  "POST /admin/orders/{orderid}/credit-lines": {
+  "POST /admin/orders/{encodeuricomponent(orderid)}/credit-lines": {
     "js-sdk": "sdk.admin.order.createCreditLine(\n  \"order_123\",\n  {\n    amount: 100,\n    reference: \"order\",\n    reference_id: \"order_123\",\n  }\n)\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /admin/orders/{id}/payment-sessions/authorize": {
+  "POST /admin/orders/{encodeuricomponent(id)}/payment-sessions/authorize": {
     "js-sdk": "sdk.admin.order.authorizePaymentSession(\"order_123\", \"payses_123\")\n.then(({ order, is_authorized }) => {\n  console.log(order, is_authorized)\n})"
   },
-  "POST /admin/order-changes/{id}": {
+  "POST /admin/order-changes/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.order.updateOrderChange(\n  \"ordch_123\",\n  {\n    carry_over_promotions: true\n  }\n)\n.then(({ order_change }) => {\n  console.log(order_change)\n})"
   },
   "POST /admin/orders/export": {
@@ -437,25 +437,25 @@
   "POST /admin/order-edits": {
     "js-sdk": "sdk.admin.orderEdit.initiateRequest({\n  order_id: \"order_123\"\n})\n.then(({ order_change }) => {\n  console.log(order_change)\n})"
   },
-  "POST /admin/order-edits/{id}/request": {
+  "POST /admin/order-edits/{encodeuricomponent(id)}/request": {
     "js-sdk": "sdk.admin.orderEdit.request(\"order_123\", {\n  no_notification: false\n})\n.then(({ order_preview }) => {\n  console.log(order_preview)\n})"
   },
-  "POST /admin/order-edits/{id}/confirm": {
+  "POST /admin/order-edits/{encodeuricomponent(id)}/confirm": {
     "js-sdk": "sdk.admin.orderEdit.confirm(\"order_123\")\n.then(({ order_preview }) => {\n  console.log(order_preview)\n})"
   },
-  "DELETE /admin/order-edits/{id}": {
+  "DELETE /admin/order-edits/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.orderEdit.cancelRequest(\"order_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/order-edits/{id}/items": {
+  "POST /admin/order-edits/{encodeuricomponent(id)}/items": {
     "js-sdk": "sdk.admin.orderEdit.addItems(\"order_123\", {\n  items: [\n    {\n      variant_id: \"variant_123\",\n      quantity: 1\n    }\n  ]\n})\n.then(({ order_preview }) => {\n  console.log(order_preview)\n})"
   },
-  "POST /admin/order-edits/{id}/items/item/{itemid}": {
+  "POST /admin/order-edits/{encodeuricomponent(id)}/items/item/{encodeuricomponent(itemid)}": {
     "js-sdk": "sdk.admin.orderEdit.updateOriginalItem(\n  \"order_123\",\n  \"orli_123\",\n  {\n    quantity: 1\n  }\n)\n.then(({ order_preview }) => {\n  console.log(order_preview)\n})"
   },
-  "POST /admin/order-edits/{id}/items/{actionid}": {
+  "POST /admin/order-edits/{encodeuricomponent(id)}/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.orderEdit.updateAddedItem(\n  \"order_123\",\n  \"orli_123\",\n  {\n    quantity: 1\n  }\n)\n.then(({ order_preview }) => {\n  console.log(order_preview)\n})"
   },
-  "DELETE /admin/order-edits/{id}/items/{actionid}": {
+  "DELETE /admin/order-edits/{encodeuricomponent(id)}/items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.orderEdit.removeAddedItem(\n  \"order_123\",\n  \"orli_123\",\n)\n.then(({ order_preview }) => {\n  console.log(order_preview)\n})"
   },
   "GET /admin/payments": {
@@ -464,25 +464,25 @@
   "GET /admin/payments/payment-providers": {
     "js-sdk": "sdk.admin.payment.listPaymentProviders()\n.then(({ payment_providers, count, limit, offset }) => {\n  console.log(payment_providers)\n})"
   },
-  "GET /admin/payments/{id}": {
+  "GET /admin/payments/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.payment.retrieve(\"pay_123\")\n.then(({ payment }) => {\n  console.log(payment)\n})"
   },
-  "POST /admin/payments/{id}/capture": {
+  "POST /admin/payments/{encodeuricomponent(id)}/capture": {
     "js-sdk": "sdk.admin.payment.capture(\"paycol_123\", {})\n.then(({ payment }) => {\n  console.log(payment)\n})"
   },
-  "POST /admin/payments/{id}/refund": {
+  "POST /admin/payments/{encodeuricomponent(id)}/refund": {
     "js-sdk": "sdk.admin.payment.refund(\"paycol_123\", {})\n.then(({ payment }) => {\n  console.log(payment)\n})"
   },
   "POST /admin/payment-collections": {
     "js-sdk": "sdk.admin.paymentCollection.create({\n  order_id: \"order_123\"\n})\n.then(({ payment_collection }) => {\n  console.log(payment_collection)\n})"
   },
-  "DELETE /admin/payment-collections/{id}": {
+  "DELETE /admin/payment-collections/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.paymentCollection.delete(\"paycol_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/payment-collections/{id}/mark-as-paid": {
+  "POST /admin/payment-collections/{encodeuricomponent(id)}/mark-as-paid": {
     "js-sdk": "sdk.admin.paymentCollection.markAsPaid(\"paycol_123\", {\n  order_id: \"order_123\",\n  // optional: record the payment under a specific provider\n  provider_id: \"pp_system_default\"\n})\n.then(({ payment_collection }) => {\n  console.log(payment_collection)\n})"
   },
-  "POST /admin/payment-collections/{id}/payment-sessions": {
+  "POST /admin/payment-collections/{encodeuricomponent(id)}/payment-sessions": {
     "js-sdk": "sdk.admin.paymentCollection.createPaymentSession(\"paycol_123\", {\n  provider_id: \"pp_stripe_stripe\"\n})\n.then(({ payment_collection }) => {\n  console.log(payment_collection)\n})"
   },
   "GET /admin/modules": {
@@ -491,7 +491,7 @@
   "GET /admin/plugins": {
     "js-sdk": "sdk.admin.plugin.list()\n.then(({ plugins }) => {\n  console.log(plugins)\n})"
   },
-  "GET /admin/price-lists/{id}": {
+  "GET /admin/price-lists/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.priceList.retrieve(\"plist_123\")\n.then(({ price_list }) => {\n  console.log(price_list)\n})"
   },
   "GET /admin/price-lists": {
@@ -500,22 +500,22 @@
   "POST /admin/price-lists": {
     "js-sdk": "sdk.admin.priceList.create({\n  title: \"My Price List\",\n  status: \"active\",\n  type: \"sale\",\n  prices: [\n    {\n      variant_id: \"variant_123\",\n      amount: 10,\n      currency_code: \"usd\",\n      rules: {\n        region_id: \"reg_123\"\n      }\n    }\n  ]\n})\n.then(({ price_list }) => {\n  console.log(price_list)\n})"
   },
-  "POST /admin/price-lists/{id}": {
+  "POST /admin/price-lists/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.priceList.update(\"plist_123\", {\n  title: \"My Price List\",\n})\n.then(({ price_list }) => {\n  console.log(price_list)\n})"
   },
-  "DELETE /admin/price-lists/{id}": {
+  "DELETE /admin/price-lists/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.priceList.delete(\"plist_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/price-lists/{id}/prices/batch": {
+  "POST /admin/price-lists/{encodeuricomponent(id)}/prices/batch": {
     "js-sdk": "sdk.admin.priceList.batchPrices(\"plist_123\", {\n  create: [{\n    variant_id: \"variant_123\",\n    currency_code: \"usd\",\n    amount: 10,\n    rules: {\n      region_id: \"reg_123\"\n    }\n  }],\n  update: [{\n    id: \"price_123\",\n    variant_id: \"variant_123\",\n    amount: 20,\n  }],\n  delete: [\"price_123\"]\n})\n.then(({ created, updated, deleted }) => {\n  console.log(created, updated, deleted)\n})"
   },
-  "GET /admin/price-lists/{id}/prices": {
+  "GET /admin/price-lists/{encodeuricomponent(id)}/prices": {
     "js-sdk": "sdk.admin.priceList.prices(\"plist_123\")\n.then(({ prices }) => {\n  console.log(prices)\n})"
   },
-  "POST /admin/price-lists/{id}/products": {
+  "POST /admin/price-lists/{encodeuricomponent(id)}/products": {
     "js-sdk": "sdk.admin.priceList.linkProducts(\"plist_123\", {\n  remove: [\"prod_123\"]\n})\n.then(({ price_list }) => {\n  console.log(price_list)\n})"
   },
-  "GET /admin/price-preferences/{id}": {
+  "GET /admin/price-preferences/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.pricePreference.retrieve(\"prpref_123\")\n.then(({ price_preference }) => {\n  console.log(price_preference)\n})"
   },
   "GET /admin/price-preferences": {
@@ -524,10 +524,10 @@
   "POST /admin/price-preferences": {
     "js-sdk": "sdk.admin.pricePreference.create({\n  attribute: \"region_id\",\n  value: \"region_123\",\n  is_tax_inclusive: true\n})\n.then(({ price_preference }) => {\n  console.log(price_preference)\n})"
   },
-  "POST /admin/price-preferences/{id}": {
+  "POST /admin/price-preferences/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.pricePreference.update(\"prpref_123\", {\n  is_tax_inclusive: true\n})\n.then(({ price_preference }) => {\n  console.log(price_preference)\n})"
   },
-  "DELETE /admin/price-preferences/{id}": {
+  "DELETE /admin/price-preferences/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.pricePreference.delete(\"prpref_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "POST /admin/products/import": {
@@ -536,7 +536,7 @@
   "POST /admin/products/imports": {
     "js-sdk": "sdk.admin.product.createImport({\n  file // uploaded File instance\n})\n.then(({ transaction_id }) => {\n  console.log(transaction_id)\n})"
   },
-  "POST /admin/products/imports/{transactionid}/confirm": {
+  "POST /admin/products/imports/{encodeuricomponent(transactionid)}/confirm": {
     "js-sdk": "sdk.admin.product.confirmImport(\"transaction_123\")\n.then(() => {\n  console.log(\"Import confirmed\")\n})"
   },
   "POST /admin/products/export": {
@@ -548,121 +548,121 @@
   "POST /admin/products": {
     "js-sdk": "sdk.admin.product.create({\n  title: \"Shirt\",\n  options: [{\n    title: \"Default\",\n    values: [\"Default Option\"]\n  }],\n  variants: [\n    {\n      title: \"Default\",\n      options: {\n        Default: \"Default Option\"\n      },\n      prices: []\n    }\n  ],\n  shipping_profile_id: \"sp_123\"\n})\n.then(({ product }) => {\n  console.log(product)\n})"
   },
-  "POST /admin/products/{id}": {
+  "POST /admin/products/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.product.update(\"prod_123\", {\n  title: \"Shirt\",\n})\n.then(({ product }) => {\n  console.log(product)\n})"
   },
   "GET /admin/products": {
     "js-sdk": "sdk.admin.product.list()\n.then(({ products, count, limit, offset }) => {\n  console.log(products)\n})"
   },
-  "GET /admin/products/{id}": {
+  "GET /admin/products/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.product.retrieve(\"prod_123\")\n.then(({ product }) => {\n  console.log(product)\n})"
   },
-  "DELETE /admin/products/{id}": {
+  "DELETE /admin/products/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.product.delete(\"prod_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/products/{productid}/variants/batch": {
+  "POST /admin/products/{encodeuricomponent(productid)}/variants/batch": {
     "js-sdk": "sdk.admin.product.batchVariants(\"prod_123\", {\n  create: [\n    {\n      title: \"Blue Shirt\",\n      options: {\n        Color: \"Blue\"\n      },\n      prices: []\n    }\n  ],\n  update: [\n    {\n      id: \"variant_123\",\n      title: \"Pants\"\n    }\n  ],\n  delete: [\"variant_123\"]\n})\n.then(({ created, updated, deleted }) => {\n  console.log(created, updated, deleted)\n})"
   },
-  "POST /admin/products/{productid}/variants": {
+  "POST /admin/products/{encodeuricomponent(productid)}/variants": {
     "js-sdk": "sdk.admin.product.createVariant(\"prod_123\", {\n  title: \"Blue Shirt\",\n  options: {\n    Color: \"Blue\"\n  },\n  prices: [\n    {\n      amount: 10,\n      currency_code: \"usd\"\n    }\n  ]\n})\n.then(({ product }) => {\n  console.log(product)\n})"
   },
-  "POST /admin/products/{productid}/variants/{id}": {
+  "POST /admin/products/{encodeuricomponent(productid)}/variants/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.product.updateVariant(\n  \"prod_123\",\n  \"variant_123\",\n    {\n    title: \"Blue Shirt\",\n  }\n)\n.then(({ product }) => {\n  console.log(product)\n})"
   },
-  "GET /admin/products/{productid}/variants": {
+  "GET /admin/products/{encodeuricomponent(productid)}/variants": {
     "js-sdk": "sdk.admin.product.listVariants(\"prod_123\")\n.then(({ variants, count, limit, offset }) => {\n  console.log(variants)\n})"
   },
-  "GET /admin/products/{productid}/variants/{id}": {
+  "GET /admin/products/{encodeuricomponent(productid)}/variants/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.product.retrieveVariant(\n  \"prod_123\",\n  \"variant_123\"\n)\n.then(({ variant }) => {\n  console.log(variant)\n})"
   },
-  "DELETE /admin/products/{productid}/variants/{id}": {
+  "DELETE /admin/products/{encodeuricomponent(productid)}/variants/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.product.deleteVariant(\"prod_123\", \"variant_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/products/{productid}/variants/inventory-items/batch": {
+  "POST /admin/products/{encodeuricomponent(productid)}/variants/inventory-items/batch": {
     "js-sdk": "sdk.admin.product.batchVariantInventoryItems(\n  \"prod_123\",\n  {\n    create: [\n      {\n        inventory_item_id: \"iitem_123\",\n        variant_id: \"variant_123\",\n        required_quantity: 10\n      }\n    ],\n    update: [\n      {\n        inventory_item_id: \"iitem_1234\",\n        variant_id: \"variant_1234\",\n        required_quantity: 20\n      }\n    ],\n    delete: [\n      {\n        inventory_item_id: \"iitem_321\",\n        variant_id: \"variant_321\"\n      }\n    ]\n  }\n)\n.then(({ created, updated, deleted }) => {\n  console.log(created, updated, deleted)\n})"
   },
-  "GET /admin/products/{productid}/options": {
+  "GET /admin/products/{encodeuricomponent(productid)}/options": {
     "js-sdk": "sdk.admin.product.listOptions(\"prod_123\")\n.then(({ product_options, count, limit, offset }) => {\n  console.log(product_options)\n})"
   },
-  "POST /admin/products/{productid}/images/{imageid}/variants/batch": {
+  "POST /admin/products/{encodeuricomponent(productid)}/images/{encodeuricomponent(imageid)}/variants/batch": {
     "js-sdk": "sdk.admin.product.batchImageVariants(\"prod_123\", \"img_123\", {\n  add: [\"variant_123\", \"variant_456\"],\n  remove: [\"variant_789\"]\n})\n.then(({ added, removed }) => {\n  console.log(added, removed)\n})"
   },
-  "POST /admin/products/{productid}/variants/{variantid}/images/batch": {
+  "POST /admin/products/{encodeuricomponent(productid)}/variants/{encodeuricomponent(variantid)}/images/batch": {
     "js-sdk": "sdk.admin.product.batchVariantImages(\"prod_123\", \"variant_123\", {\n  add: [\"img_123\", \"img_456\"],\n  remove: [\"img_789\"]\n})\n.then(({ added, removed }) => {\n  console.log(added, removed)\n})"
   },
-  "POST /admin/products/{productid}/options/batch": {
+  "POST /admin/products/{encodeuricomponent(productid)}/options/batch": {
     "js-sdk": "sdk.admin.product.linkOptions(\"prod_123\", {\n  add: [\n      \"opt_123\",\n      {\n        id: \"opt_123\",\n        value_ids: [\"optval_1\", \"optval_2\"]\n      }\n    ],\n    remove: [\"opt_456\"]\n})\n.then(({ product }) => {\n  console.log(product)\n})"
   },
   "POST /admin/product-categories": {
     "js-sdk": "sdk.admin.productCategory.create({\n  name: \"Shirts\"\n})\n.then(({ product_category }) => {\n  console.log(product_category)\n})"
   },
-  "POST /admin/product-categories/{id}": {
+  "POST /admin/product-categories/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productCategory.update(\"pcat_123\", {\n  name: \"Shirts\"\n})\n.then(({ product_category }) => {\n  console.log(product_category)\n})"
   },
   "GET /admin/product-categories": {
     "js-sdk": "sdk.admin.productCategory.list()\n.then(({ product_categories, count, limit, offset }) => {\n  console.log(product_categories)\n})"
   },
-  "GET /admin/product-categories/{id}": {
+  "GET /admin/product-categories/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productCategory.retrieve(\"pcat_123\")\n.then(({ product_category }) => {\n  console.log(product_category)\n})"
   },
-  "DELETE /admin/product-categories/{id}": {
+  "DELETE /admin/product-categories/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productCategory.delete(\"pcat_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/product-categories/{id}/products": {
+  "POST /admin/product-categories/{encodeuricomponent(id)}/products": {
     "js-sdk": "sdk.admin.productCategory.updateProducts(\"pcat_123\", {\n  add: [\"prod_123\"],\n  remove: [\"prod_321\"]\n})\n.then(({ product_category }) => {\n  console.log(product_category)\n})"
   },
   "POST /admin/collections": {
     "js-sdk": "sdk.admin.productCollection.create({\n  title: \"Summer Collection\"\n})\n.then(({ collection }) => {\n  console.log(collection)\n})"
   },
-  "POST /admin/collections/{id}": {
+  "POST /admin/collections/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productCollection.update(\"pcol_123\", {\n  title: \"Summer Collection\"\n})\n.then(({ collection }) => {\n  console.log(collection)\n})"
   },
   "GET /admin/collections": {
     "js-sdk": "sdk.admin.productCollection.list()\n.then(({ collections, count, limit, offset }) => {\n  console.log(collections)\n})"
   },
-  "GET /admin/collections/{id}": {
+  "GET /admin/collections/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productCollection.retrieve(\"pcol_123\")\n.then(({ collection }) => {\n  console.log(collection)\n})"
   },
-  "DELETE /admin/collections/{id}": {
+  "DELETE /admin/collections/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productCollection.delete(\"pcol_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "POST /admin/collections/{id}/products": {
+  "POST /admin/collections/{encodeuricomponent(id)}/products": {
     "js-sdk": "sdk.admin.productCollection.updateProducts(\"pcol_123\", {\n  add: [\"prod_123\"],\n  remove: [\"prod_321\"]\n})\n.then(({ collection }) => {\n  console.log(collection)\n})"
   },
   "POST /admin/product-tags": {
     "js-sdk": "sdk.admin.productTag.create({\n  value: \"shirt\"\n})\n.then(({ product_tag }) => {\n  console.log(product_tag)\n})"
   },
-  "POST /admin/product-tags/{id}": {
+  "POST /admin/product-tags/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productTag.update(\"ptag_123\", {\n  value: \"shirt\"\n})\n.then(({ product_tag }) => {\n  console.log(product_tag)\n})"
   },
   "GET /admin/product-tags": {
     "js-sdk": "sdk.admin.productTag.list()\n.then(({ product_tags, count, limit, offset }) => {\n  console.log(product_tags)\n})"
   },
-  "GET /admin/product-tags/{id}": {
+  "GET /admin/product-tags/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productTag.retrieve(\"ptag_123\")\n.then(({ product_tag }) => {\n  console.log(product_tag)\n})"
   },
-  "DELETE /admin/product-tags/{id}": {
+  "DELETE /admin/product-tags/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productTag.delete(\"ptag_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "POST /admin/product-types": {
     "js-sdk": "sdk.admin.productType.create({\n  value: \"Clothes\"\n})\n.then(({ product_type }) => {\n  console.log(product_type)\n})"
   },
-  "POST /admin/product-types/{id}": {
+  "POST /admin/product-types/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productType.update(\"ptyp_123\", {\n  value: \"Clothes\"\n})\n.then(({ product_type }) => {\n  console.log(product_type)\n})"
   },
   "GET /admin/product-types": {
     "js-sdk": "sdk.admin.productType.list()\n.then(({ product_types, count, limit, offset }) => {\n  console.log(product_types)\n})"
   },
-  "GET /admin/product-types/{id}": {
+  "GET /admin/product-types/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productType.retrieve(\"ptyp_123\")\n.then(({ product_type }) => {\n  console.log(product_type)\n})"
   },
-  "DELETE /admin/product-types/{id}": {
+  "DELETE /admin/product-types/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productType.delete(\"ptyp_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "GET /admin/product-variants": {
     "js-sdk": "sdk.admin.productVariant.list()\n.then(({ variants, count, limit, offset }) => {\n  console.log(variants)\n})"
   },
-  "GET /admin/promotions/{id}": {
+  "GET /admin/promotions/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.promotion.retrieve(\"promo_123\")\n.then(({ promotion }) => {\n  console.log(promotion)\n})"
   },
   "GET /admin/promotions": {
@@ -671,55 +671,55 @@
   "POST /admin/promotions": {
     "js-sdk": "sdk.admin.promotion.create({\n  name: \"My Promotion\",\n  description: \"This is a test promotion\",\n  code: \"PROMO123\",\n  starts_at: \"2021-01-01\",\n  ends_at: \"2021-01-01\",\n})\n.then(({ promotion }) => {\n  console.log(promotion)\n})"
   },
-  "POST /admin/promotions/{id}": {
+  "POST /admin/promotions/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.promotion.update(\"promo_123\", {\n  code: \"PROMO123\",\n})\n.then(({ promotion }) => {\n  console.log(promotion)\n})"
   },
-  "DELETE /admin/promotions/{id}": {
+  "DELETE /admin/promotions/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.promotion.delete(\"promo_123\")\n.then(({ promotion }) => {\n  console.log(promotion)\n})"
   },
-  "POST /admin/promotions/{id}/{ruletype}/batch": {
+  "POST /admin/promotions/{encodeuricomponent(id)}/{encodeuricomponent(ruletype)}/batch": {
     "js-sdk": "sdk.admin.promotion.removeRules(\"promo_123\", \"rules\", {\n  rule_ids: [\"rule_123\"]\n})\n.then(({ promotion }) => {\n  console.log(promotion)\n})"
   },
-  "GET /admin/promotions/{id}/{ruletype}": {
+  "GET /admin/promotions/{encodeuricomponent(string(id))}/{encodeuricomponent(ruletype)}": {
     "js-sdk": "sdk.admin.promotion.listRules(\"promo_123\", \"rules\")\n.then(({ rules }) => {\n  console.log(rules)\n})"
   },
-  "GET /admin/promotions/rule-attribute-options/{ruletype}": {
+  "GET /admin/promotions/rule-attribute-options/{encodeuricomponent(ruletype)}": {
     "js-sdk": "sdk.admin.promotion.listRuleAttributes(\"rules\", \"standard\")\n.then(({ attributes }) => {\n  console.log(attributes)\n})"
   },
-  "GET /admin/promotions/rule-value-options/{ruletype}/{rulevalue}": {
+  "GET /admin/promotions/rule-value-options/{encodeuricomponent(ruletype)}/{encodeuricomponent(rulevalue)}": {
     "js-sdk": "sdk.admin.promotion.listRuleValues(\"rules\", \"attr_123\")\n.then(({ values }) => {\n  console.log(values)\n})"
   },
   "GET /admin/refund-reasons": {
     "js-sdk": "sdk.admin.refundReason.list()\n.then(({ refund_reasons, count, limit, offset }) => {\n  console.log(refund_reasons)\n})"
   },
-  "GET /admin/refund-reasons/{id}": {
+  "GET /admin/refund-reasons/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.refundReason.retrieve(\"refr_123\")\n.then(({ refund_reason }) => {\n  console.log(refund_reason)\n})"
   },
   "POST /admin/refund-reasons": {
     "js-sdk": "sdk.admin.refundReason.create({\n  code: \"refund\",\n  label: \"Refund\",\n})\n.then(({ refund_reason }) => {\n  console.log(refund_reason)\n})"
   },
-  "POST /admin/refund-reasons/{id}": {
+  "POST /admin/refund-reasons/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.refundReason.update(\"ret_123\", {\n  code: \"refund\",\n  label: \"Refund\",\n})\n.then(({ refund_reason }) => {\n  console.log(refund_reason)\n})"
   },
-  "DELETE /admin/refund-reasons/{id}": {
+  "DELETE /admin/refund-reasons/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.refundReason.delete(\"ret_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "POST /admin/regions": {
     "js-sdk": "sdk.admin.region.create({\n  name: \"United States\",\n  currency_code: \"usd\",\n})\n.then(({ region }) => {\n  console.log(region)\n})"
   },
-  "POST /admin/regions/{id}": {
+  "POST /admin/regions/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.region.update(\"region_123\", {\n  name: \"United States\",\n})\n.then(({ region }) => {\n  console.log(region)\n})"
   },
   "GET /admin/regions": {
     "js-sdk": "sdk.admin.region.list()\n.then(({ regions, count, limit, offset }) => {\n  console.log(regions)\n})"
   },
-  "GET /admin/regions/{id}": {
+  "GET /admin/regions/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.region.retrieve(\"region_123\")\n.then(({ region }) => {\n  console.log(region)\n})"
   },
-  "DELETE /admin/regions/{id}": {
+  "DELETE /admin/regions/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.region.delete(\"region_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "GET /admin/reservations/{id}": {
+  "GET /admin/reservations/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.reservation.retrieve(\"res_123\")\n.then(({ reservation }) => {\n  console.log(reservation)\n})"
   },
   "GET /admin/reservations": {
@@ -728,109 +728,109 @@
   "POST /admin/reservations": {
     "js-sdk": "sdk.admin.reservation.create({\n  inventory_item_id: \"iitem_123\",\n  location_id: \"sloc_123\",\n  quantity: 10,\n})\n.then(({ reservation }) => {\n  console.log(reservation)\n})"
   },
-  "POST /admin/reservations/{id}": {
+  "POST /admin/reservations/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.reservation.update(\"res_123\", {\n  quantity: 20,\n})\n.then(({ reservation }) => {\n  console.log(reservation)\n})"
   },
-  "DELETE /admin/reservations/{id}": {
+  "DELETE /admin/reservations/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.reservation.delete(\"res_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "GET /admin/returns": {
     "js-sdk": "sdk.admin.return.list()\n.then(({ returns, count, limit, offset }) => {\n  console.log(returns)\n})"
   },
-  "GET /admin/returns/{id}": {
+  "GET /admin/returns/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.return.retrieve(\"return_123\")\n.then(({ return }) => {\n  console.log(return)\n})"
   },
   "POST /admin/returns": {
     "js-sdk": "sdk.admin.return.initiateRequest({\n  order_id: \"order_123\",\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/cancel": {
+  "POST /admin/returns/{encodeuricomponent(id)}/cancel": {
     "js-sdk": "sdk.admin.return.cancel(\"return_123\")\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "DELETE /admin/returns/{id}/request": {
+  "DELETE /admin/returns/{encodeuricomponent(id)}/request": {
     "js-sdk": "sdk.admin.return.cancelRequest(\"return_123\")\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/request-items": {
+  "POST /admin/returns/{encodeuricomponent(id)}/request-items": {
     "js-sdk": "sdk.admin.return.addReturnItem(\"return_123\", {\n  id: \"orlitem_123\",\n  quantity: 1,\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/request-items/{actionid}": {
+  "POST /admin/returns/{encodeuricomponent(id)}/request-items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.return.updateReturnItem(\"return_123\", \"orchach_123\", {\n  quantity: 2,\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "DELETE /admin/returns/{id}/request-items/{actionid}": {
+  "DELETE /admin/returns/{encodeuricomponent(id)}/request-items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.return.removeReturnItem(\"return_123\", \"orchach_123\")\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/shipping-method": {
+  "POST /admin/returns/{encodeuricomponent(id)}/shipping-method": {
     "js-sdk": "sdk.admin.return.addReturnShipping(\"return_123\", {\n  shipping_option_id: \"so_123\",\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/shipping-method/{actionid}": {
+  "POST /admin/returns/{encodeuricomponent(id)}/shipping-method/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.return.updateReturnShipping(\"return_123\", \"orchach_123\", {\n  custom_amount: 100,\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "DELETE /admin/returns/{id}/shipping-method/{actionid}": {
+  "DELETE /admin/returns/{encodeuricomponent(id)}/shipping-method/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.return.deleteReturnShipping(\"return_123\", \"orchach_123\")\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}": {
+  "POST /admin/returns/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.return.updateRequest(\"return_123\", {\n  location_id: \"sloc_123\",\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/request": {
+  "POST /admin/returns/{encodeuricomponent(id)}/request": {
     "js-sdk": "sdk.admin.return.confirmRequest(\"return_123\", {\n  no_notification: true,\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/receive": {
+  "POST /admin/returns/{encodeuricomponent(id)}/receive": {
     "js-sdk": "sdk.admin.return.initiateReceive(\"return_123\", {\n  internal_note: \"Return received by the customer\",\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/receive-items": {
+  "POST /admin/returns/{encodeuricomponent(id)}/receive-items": {
     "js-sdk": "sdk.admin.return.receiveItems(\"return_123\", {\n  items: [\n    { id: \"item_123\", quantity: 1 },\n  ],\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/receive-items/{actionid}": {
+  "POST /admin/returns/{encodeuricomponent(id)}/receive-items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.return.updateReceiveItem(\"return_123\", \"orchach_123\", {\n  quantity: 2,\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "DELETE /admin/returns/{id}/receive-items/{actionid}": {
+  "DELETE /admin/returns/{encodeuricomponent(id)}/receive-items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.return.removeReceiveItem(\"return_123\", \"orchach_123\")\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/dismiss-items": {
+  "POST /admin/returns/{encodeuricomponent(id)}/dismiss-items": {
     "js-sdk": "sdk.admin.return.dismissItems(\"return_123\", {\n  items: [\n    { id: \"orli_123\", quantity: 1 },\n  ],\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/dismiss-items/{actionid}": {
+  "POST /admin/returns/{encodeuricomponent(id)}/dismiss-items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.return.updateDismissItem(\"return_123\", \"orchach_123\", {\n  quantity: 2,\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "DELETE /admin/returns/{id}/dismiss-items/{actionid}": {
+  "DELETE /admin/returns/{encodeuricomponent(id)}/dismiss-items/{encodeuricomponent(actionid)}": {
     "js-sdk": "sdk.admin.return.removeDismissItem(\"return_123\", \"orchach_123\")\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "POST /admin/returns/{id}/receive/confirm": {
+  "POST /admin/returns/{encodeuricomponent(id)}/receive/confirm": {
     "js-sdk": "sdk.admin.return.confirmReceive(\"return_123\", {\n  no_notification: true,\n})\n.then(({ return }) => {\n  console.log(return)\n})"
   },
-  "DELETE /admin/returns/{id}/receive": {
+  "DELETE /admin/returns/{encodeuricomponent(id)}/receive": {
     "js-sdk": "sdk.admin.return.cancelReceive(\"return_123\")\n.then(({ return }) => {\n  console.log(return)\n})"
   },
   "GET /admin/return-reasons": {
     "js-sdk": "sdk.admin.returnReason.list()\n.then(({ return_reasons, count, limit, offset }) => {\n  console.log(return_reasons)\n})"
   },
-  "GET /admin/return-reasons/{id}": {
+  "GET /admin/return-reasons/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.returnReason.retrieve(\"ret_123\")\n.then(({ return_reason }) => {\n  console.log(return_reason)\n})"
   },
   "POST /admin/return-reasons": {
     "js-sdk": "sdk.admin.returnReason.create({\n  value: \"refund\",\n  label: \"Refund\",\n})\n.then(({ return_reason }) => {\n  console.log(return_reason)\n})"
   },
-  "POST /admin/return-reasons/{id}": {
+  "POST /admin/return-reasons/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.returnReason.update(\"ret_123\", {\n  value: \"refund\",\n  label: \"Refund\",\n})\n.then(({ return_reason }) => {\n  console.log(return_reason)\n})"
   },
-  "DELETE /admin/return-reasons/{id}": {
+  "DELETE /admin/return-reasons/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.returnReason.delete(\"ret_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "POST /admin/sales-channels": {
     "js-sdk": "sdk.admin.salesChannel.create({\n  name: \"Storefront\",\n})\n.then(({ salesChannel }) => {\n  console.log(salesChannel)\n})"
   },
-  "POST /admin/sales-channels/{id}": {
+  "POST /admin/sales-channels/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.salesChannel.update(\n  \"sc_123\",\n  {\n    name: \"Storefront\",\n  }\n)\n.then(({ salesChannel }) => {\n  console.log(salesChannel)\n})"
   },
-  "DELETE /admin/sales-channels/{id}": {
+  "DELETE /admin/sales-channels/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.salesChannel.delete(\"sc_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "GET /admin/sales-channels/{id}": {
+  "GET /admin/sales-channels/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.salesChannel.retrieve(\"sc_123\")\n.then(({ sales_channel }) => {\n  console.log(sales_channel)\n})"
   },
   "GET /admin/sales-channels": {
     "js-sdk": "sdk.admin.salesChannel.list()\n.then(({ sales_channels, count, limit, offset }) => {\n  console.log(sales_channels)\n})"
   },
-  "POST /admin/sales-channels/{id}/products": {
+  "POST /admin/sales-channels/{encodeuricomponent(id)}/products": {
     "js-sdk": "sdk.admin.salesChannel.batchProducts(\"sc_123\", {\n  add: [\"prod_123\", \"prod_456\"],\n  remove: [\"prod_789\"]\n})\n.then(({ sales_channel }) => {\n  console.log(sales_channel)\n})"
   },
   "GET /admin/search": {
@@ -839,76 +839,76 @@
   "GET /admin/search-indexes": {
     "js-sdk": "sdk.admin.search.listIndexes()\n.then(({ search_indexes, enabled }) => {\n  console.log(search_indexes, enabled)\n})"
   },
-  "DELETE /admin/search-indexes/{id}": {
+  "DELETE /admin/search-indexes/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.search.deleteIndex(\"product\")\n.then(({ deleted, deleted_versions }) => {\n  console.log(deleted, deleted_versions)\n})"
   },
-  "POST /admin/search-indexes/{id}/reindex": {
+  "POST /admin/search-indexes/{encodeuricomponent(id)}/reindex": {
     "js-sdk": "sdk.admin.search.reindex(\"product\")\n.then(({ job_id, indexes }) => {\n  console.log(job_id, indexes)\n})"
   },
   "POST /admin/shipping-options": {
     "js-sdk": "sdk.admin.shippingOption.create({\n  name: \"Standard Shipping\",\n  profile_id: \"shp_123\",\n})\n.then(({ shipping_option }) => {\n  console.log(shipping_option)\n})"
   },
-  "GET /admin/shipping-options/{id}": {
+  "GET /admin/shipping-options/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.shippingOption.retrieve(\"so_123\")\n.then(({ shipping_option }) => {\n  console.log(shipping_option)\n})"
   },
-  "POST /admin/shipping-options/{id}": {
+  "POST /admin/shipping-options/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.shippingOption.update(\"so_123\", {\n  name: \"Standard Shipping\",\n})\n.then(({ shipping_option }) => {\n  console.log(shipping_option)\n})"
   },
-  "DELETE /admin/shipping-options/{id}": {
+  "DELETE /admin/shipping-options/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.shippingOption.delete(\"so_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "GET /admin/shipping-options": {
     "js-sdk": "sdk.admin.shippingOption.list()\n.then(({ shipping_options, count, limit, offset }) => {\n  console.log(shipping_options)\n})"
   },
-  "POST /admin/shipping-options/{id}/rules/batch": {
+  "POST /admin/shipping-options/{encodeuricomponent(id)}/rules/batch": {
     "js-sdk": "sdk.admin.shippingOption.updateRules(\"so_123\", {\n  create: [{ attribute: \"enabled_in_store\", operator: \"eq\", value: \"true\" }],\n})\n.then(({ shipping_option }) => {\n  console.log(shipping_option)\n})"
   },
   "POST /admin/shipping-profiles": {
     "js-sdk": "sdk.admin.shippingProfile.create({\n  name: \"Default Shipping Profile\",\n})\n.then(({ shipping_profile }) => {\n  console.log(shipping_profile)\n})"
   },
-  "POST /admin/shipping-profiles/{id}": {
+  "POST /admin/shipping-profiles/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.shippingProfile.update(\"sp_123\", {\n  name: \"Updated Shipping Profile\",\n})\n.then(({ shipping_profile }) => {\n  console.log(shipping_profile)\n})"
   },
-  "DELETE /admin/shipping-profiles/{id}": {
+  "DELETE /admin/shipping-profiles/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.shippingProfile.delete(\"sp_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "GET /admin/shipping-profiles": {
     "js-sdk": "sdk.admin.shippingProfile.list()\n.then(({ shipping_profiles, count, limit, offset }) => {\n  console.log(shipping_profiles)\n})"
   },
-  "GET /admin/shipping-profiles/{id}": {
+  "GET /admin/shipping-profiles/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.shippingProfile.retrieve(\"sp_123\")\n.then(({ shipping_profile }) => {\n  console.log(shipping_profile)\n})"
   },
   "POST /admin/stock-locations": {
     "js-sdk": "sdk.admin.stockLocation.create({\n  name: \"Main Warehouse\",\n  address_id: \"addr_123\",\n})\n.then(({ stock_location }) => {\n  console.log(stock_location)\n})"
   },
-  "POST /admin/stock-locations/{id}": {
+  "POST /admin/stock-locations/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.stockLocation.update(\"sloc_123\", {\n  name: \"European Warehouse\",\n})\n.then(({ stock_location }) => {\n  console.log(stock_location)\n})"
   },
-  "DELETE /admin/stock-locations/{id}": {
+  "DELETE /admin/stock-locations/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.stockLocation.delete(\"sloc_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "GET /admin/stock-locations/{id}": {
+  "GET /admin/stock-locations/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.stockLocation.retrieve(\"sloc_123\")\n.then(({ stock_location }) => {\n  console.log(stock_location)\n})"
   },
   "GET /admin/stock-locations": {
     "js-sdk": "sdk.admin.stockLocation.list()\n.then(({ stock_locations, count, limit, offset }) => {\n  console.log(stock_locations)\n})"
   },
-  "POST /admin/stock-locations/{id}/sales-channels": {
+  "POST /admin/stock-locations/{encodeuricomponent(id)}/sales-channels": {
     "js-sdk": "sdk.admin.stockLocation.updateSalesChannels(\"sloc_123\", {\n  add: [\"sc_123\"],\n  remove: [\"sc_456\"],\n})\n.then(({ stock_location }) => {\n  console.log(stock_location)\n})"
   },
-  "POST /admin/stock-locations/{id}/fulfillment-sets": {
+  "POST /admin/stock-locations/{encodeuricomponent(id)}/fulfillment-sets": {
     "js-sdk": "sdk.admin.stockLocation.createFulfillmentSet(\"sloc_123\", {\n  name: \"Shipping\",\n  type: \"shipping\",\n})\n.then(({ stock_location }) => {\n  console.log(stock_location)\n})"
   },
-  "POST /admin/stock-locations/{id}/fulfillment-providers": {
+  "POST /admin/stock-locations/{encodeuricomponent(id)}/fulfillment-providers": {
     "js-sdk": "sdk.admin.stockLocation.updateFulfillmentProviders(\"sloc_123\", {\n  add: [\"fp_manual_manual\"],\n  remove: [\"fp_shipstation_shipstation\"],\n})\n.then(({ stock_location }) => {\n  console.log(stock_location)\n})"
   },
-  "GET /admin/stores/{id}": {
+  "GET /admin/stores/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.store.retrieve(\"store_123\")\n.then(({ store }) => {\n  console.log(store)\n})"
   },
   "GET /admin/stores": {
     "js-sdk": "sdk.admin.store.list()\n.then(({ stores, count, limit, offset }) => {\n  console.log(stores)\n})"
   },
-  "POST /admin/stores/{id}": {
+  "POST /admin/stores/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.store.update(\"store_123\", {\n  name: \"My Store\",\n})\n.then(({ store }) => {\n  console.log(store)\n})"
   },
   "GET /admin/tax-providers": {
@@ -917,13 +917,13 @@
   "POST /admin/tax-rates": {
     "js-sdk": "sdk.admin.taxRate.create({\n  name: \"VAT\",\n  tax_region_id: \"txreg_123\",\n  code: \"VAT\",\n  rate: 2, // 2%\n})\n.then(({ tax_rate }) => {\n  console.log(tax_rate)\n})"
   },
-  "POST /admin/tax-rates/{id}": {
+  "POST /admin/tax-rates/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.taxRate.update(\"txrat_123\", {\n  name: \"VAT\",\n  code: \"VAT\",\n})\n.then(({ tax_rate }) => {\n  console.log(tax_rate)\n})"
   },
-  "DELETE /admin/tax-rates/{id}": {
+  "DELETE /admin/tax-rates/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.taxRate.delete(\"txrat_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "GET /admin/tax-rates/{id}": {
+  "GET /admin/tax-rates/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.taxRate.retrieve(\"txrat_123\")\n.then(({ tax_rate }) => {\n  console.log(tax_rate)\n})"
   },
   "GET /admin/tax-rates": {
@@ -932,13 +932,13 @@
   "POST /admin/tax-regions": {
     "js-sdk": "sdk.admin.taxRegion.create({\n  country_code: \"us\",\n  province_code: \"ca\",\n  default_tax_rate: {\n    code: \"VAT\",\n    name: \"VAT\",\n    rate: 20, // 20%\n    is_combinable: true,\n  },\n})\n.then(({ tax_region }) => {\n  console.log(tax_region)\n})"
   },
-  "POST /admin/tax-regions/{id}": {
+  "POST /admin/tax-regions/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.taxRegion.update(\"txreg_123\", {\n  province_code: \"ca\",\n})\n.then(({ tax_region }) => {\n  console.log(tax_region)\n})"
   },
-  "DELETE /admin/tax-regions/{id}": {
+  "DELETE /admin/tax-regions/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.taxRegion.delete(\"txreg_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "GET /admin/tax-regions/{id}": {
+  "GET /admin/tax-regions/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.taxRegion.retrieve(\"txreg_123\")\n.then(({ tax_region }) => {\n  console.log(tax_region)\n})"
   },
   "GET /admin/tax-regions": {
@@ -947,43 +947,43 @@
   "POST /admin/uploads": {
     "js-sdk": "sdk.admin.upload.create(\n  {\n    files: [\n       // file uploaded as a binary string\n      {\n        name: \"test.txt\",\n        content: \"test\", // Should be the binary string of the file\n      },\n      // file uploaded as a File object\n      new File([\"test\"], \"test.txt\", { type: \"text/plain\" })\n    ],\n  }\n)\n.then(({ files }) => {\n  console.log(files)\n})"
   },
-  "GET /admin/uploads/{id}": {
+  "GET /admin/uploads/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.upload.retrieve(\"test.txt\")\n.then(({ file }) => {\n  console.log(file)\n})"
   },
-  "DELETE /admin/uploads/{id}": {
+  "DELETE /admin/uploads/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.upload.delete(\"test.txt\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "POST /admin/uploads/presigned-urls": {
     "js-sdk": "sdk.admin.upload.presignedUrl({\n  name: \"test.txt\",\n  size: 1000,\n  type: \"text/plain\",\n}))"
   },
-  "POST /admin/users/{id}": {
+  "POST /admin/users/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.user.update(\"user_123\", {\n  first_name: \"John\",\n  last_name: \"Doe\",\n})\n.then(({ user }) => {\n  console.log(user)\n})"
   },
   "GET /admin/users": {
     "js-sdk": "sdk.admin.user.list()\n.then(({ users, count, limit, offset }) => {\n  console.log(users)\n})"
   },
-  "GET /admin/users/{id}": {
+  "GET /admin/users/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.user.retrieve(\"user_123\")\n.then(({ user }) => {\n  console.log(user)\n})"
   },
-  "GET /admin/users/{id}/auth-providers": {
+  "GET /admin/users/{encodeuricomponent(id)}/auth-providers": {
     "js-sdk": "sdk.admin.user.listAuthProviders(\"user_123\")\n.then(({ providers }) => {\n  console.log(providers)\n})"
   },
-  "POST /admin/users/{id}/reset-password": {
+  "POST /admin/users/{encodeuricomponent(id)}/reset-password": {
     "js-sdk": "sdk.admin.user.generateResetPasswordToken(\"user_123\")\n.then(({ token }) => {\n  console.log(token)\n})"
   },
-  "GET /admin/users/{id}/roles": {
+  "GET /admin/users/{encodeuricomponent(id)}/roles": {
     "js-sdk": "sdk.admin.user.listRoles(\"user_123\")\n.then(({ roles, count, limit, offset }) => {\n  console.log(roles)\n})"
   },
-  "POST /admin/users/{id}/roles": {
+  "POST /admin/users/{encodeuricomponent(id)}/roles": {
     "js-sdk": "sdk.admin.user.addRoles(\"user_123\", {\n  assignments: [{ role_id: \"role_123\" }]\n})\n.then(({ roles }) => {\n  console.log(roles)\n})"
   },
-  "DELETE /admin/users/{id}/roles/{roleid}": {
+  "DELETE /admin/users/{encodeuricomponent(id)}/roles/{encodeuricomponent(roleid)}": {
     "js-sdk": "sdk.admin.user.removeRole(\"user_123\", \"role_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "DELETE /admin/users/{id}/roles": {
+  "DELETE /admin/users/{encodeuricomponent(id)}/roles": {
     "js-sdk": "sdk.admin.user.removeRoles(\"user_123\", {\n  assignments: [{ role_id: \"role_123\" }]\n})\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "DELETE /admin/users/{id}": {
+  "DELETE /admin/users/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.user.delete(\"user_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "GET /admin/users/me": {
@@ -995,28 +995,28 @@
   "GET /admin/views/entities": {
     "js-sdk": "sdk.admin.views.listEntities()\n.then(({ entities }) => {\n  console.log(entities)\n})"
   },
-  "GET /admin/views/{entity}/columns": {
+  "GET /admin/views/{encodeuricomponent(entity)}/columns": {
     "js-sdk": "const { columns } = await sdk.admin.views.columns(\"orders\")"
   },
-  "GET /admin/views/{entity}/configurations": {
+  "GET /admin/views/{encodeuricomponent(entity)}/configurations": {
     "js-sdk": "sdk.admin.views.listConfigurations(\"orders\")\n.then(({ view_configurations, count, limit, offset }) => {\n  console.log(view_configurations)\n})"
   },
-  "POST /admin/views/{entity}/configurations": {
+  "POST /admin/views/{encodeuricomponent(entity)}/configurations": {
     "js-sdk": "const { view_configuration } = await sdk.admin.views.createConfiguration(\n  \"orders\",\n  {\n    name: \"My Orders View\",\n    configuration: {\n      visible_columns: [\"display_id\", \"status\"],\n      column_order: [\"display_id\", \"status\"],\n    },\n  }\n)"
   },
-  "GET /admin/views/{entity}/configurations/{id}": {
+  "GET /admin/views/{encodeuricomponent(entity)}/configurations/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.views.retrieveConfiguration(\"orders\", \"viewconfig_123\")\n.then(({ view_configuration }) => {\n  console.log(view_configuration)\n})"
   },
-  "POST /admin/views/{entity}/configurations/{id}": {
+  "POST /admin/views/{encodeuricomponent(entity)}/configurations/{encodeuricomponent(id)}": {
     "js-sdk": "const { view_configuration } = await sdk.admin.views.updateConfiguration(\n  \"orders\",\n  \"viewconfig_123\",\n  {\n    name: \"Updated View\",\n  }\n)"
   },
-  "DELETE /admin/views/{entity}/configurations/{id}": {
+  "DELETE /admin/views/{encodeuricomponent(entity)}/configurations/{encodeuricomponent(id)}": {
     "js-sdk": "const { id, object, deleted } = await sdk.admin.views.deleteConfiguration(\n  \"orders\",\n  \"viewconfig_123\"\n)"
   },
-  "GET /admin/views/{entity}/configurations/active": {
+  "GET /admin/views/{encodeuricomponent(entity)}/configurations/active": {
     "js-sdk": "sdk.admin.views.retrieveActiveConfiguration(\"orders\")\n.then(({ view_configuration, active_view_configuration_id }) => {\n  console.log(view_configuration)\n})"
   },
-  "POST /admin/views/{entity}/configurations/active": {
+  "POST /admin/views/{encodeuricomponent(entity)}/configurations/active": {
     "js-sdk": "await sdk.admin.views.setActiveConfiguration(\"orders\", {\n  view_configuration_id: \"viewconfig_123\",\n})"
   },
   "GET /admin/layouts/configurations": {
@@ -1025,28 +1025,28 @@
   "GET /admin/workflows-executions": {
     "js-sdk": "sdk.admin.workflowExecution.list()\n.then(({ workflow_executions, count, limit, offset }) => {\n  console.log(workflow_executions)\n})"
   },
-  "GET /admin/workflows-executions/{id}": {
+  "GET /admin/workflows-executions/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.workflowExecution.retrieve(\"wrk_123\")\n.then(({ workflow_execution }) => {\n  console.log(workflow_execution)\n})"
   },
   "POST /admin/shipping-option-types": {
     "js-sdk": "sdk.admin.shippingOptionType.create({\n  label: \"Standard\",\n  code: \"standard\",\n  description: \"Ship in 2-3 days.\"\n})\n.then(({ shipping_option_type }) => {\n  console.log(shipping_option_type)\n})"
   },
-  "POST /admin/shipping-option-types/{id}": {
+  "POST /admin/shipping-option-types/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.shippingOptionType.update(\"sotype_123\", {\n  code: \"express\"\n})\n.then(({ shipping_option_type }) => {\n  console.log(shipping_option_type)\n})"
   },
   "GET /admin/shipping-option-types": {
     "js-sdk": "sdk.admin.shippingOptionType.list()\n.then(({ shipping_option_types, count, limit, offset }) => {\n  console.log(shipping_option_types)\n})"
   },
-  "GET /admin/shipping-option-types/{id}": {
+  "GET /admin/shipping-option-types/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.shippingOptionType.retrieve(\"sotype_123\")\n.then(({ shipping_option_type }) => {\n  console.log(shipping_option_type)\n})"
   },
-  "DELETE /admin/shipping-option-types/{id}": {
+  "DELETE /admin/shipping-option-types/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.shippingOptionType.delete(\"sotype_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "GET /admin/locales": {
     "js-sdk": "sdk.admin.locale.list()\n.then(({ locales, count, limit, offset }) => {\n  console.log(locales)\n})"
   },
-  "GET /admin/locales/{code}": {
+  "GET /admin/locales/{encodeuricomponent(code)}": {
     "js-sdk": "sdk.admin.locale.retrieve(\"en-US\")\n.then(({ locale }) => {\n  console.log(locale)\n})"
   },
   "GET /admin/translations": {
@@ -1070,28 +1070,28 @@
   "POST /admin/product-options": {
     "js-sdk": "sdk.admin.productOption.create({\n  title: \"Size\",\n  values: [\"S\", \"M\"]\n})\n.then(({ product_option }) => {\n  console.log(product_option)\n})"
   },
-  "POST /admin/product-options/{id}": {
+  "POST /admin/product-options/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productOption.update(\"opt_123\", {\n  title: \"Size\"\n})\n.then(({ product_option }) => {\n  console.log(product_option)\n})"
   },
   "GET /admin/product-options": {
     "js-sdk": "sdk.admin.productOption.list()\n.then(({ product_options, count, limit, offset }) => {\n  console.log(product_options)\n})"
   },
-  "GET /admin/product-options/{id}": {
+  "GET /admin/product-options/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productOption.retrieve(\"opt_123\")\n.then(({ product_option }) => {\n  console.log(product_option)\n})"
   },
-  "DELETE /admin/product-options/{id}": {
+  "DELETE /admin/product-options/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.admin.productOption.delete(\"opt_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
-  "GET /admin/product-options/{optionid}/values": {
+  "GET /admin/product-options/{encodeuricomponent(optionid)}/values": {
     "js-sdk": "sdk.admin.productOption.listValues(\"opt_123\", { q: \"red\" })\n.then(({ product_option_values, count, limit, offset }) => {\n  console.log(product_option_values)\n})"
   },
-  "GET /admin/product-options/{optionid}/values/{valueid}": {
+  "GET /admin/product-options/{encodeuricomponent(optionid)}/values/{encodeuricomponent(valueid)}": {
     "js-sdk": "sdk.admin.productOption.retrieveValue(\"opt_123\", \"optval_123\")\n.then(({ product_option_value }) => {\n  console.log(product_option_value)\n})"
   },
-  "POST /admin/product-options/{optionid}/values/{valueid}": {
+  "POST /admin/product-options/{encodeuricomponent(optionid)}/values/{encodeuricomponent(valueid)}": {
     "js-sdk": "sdk.admin.productOption.updateValue(\"opt_123\", \"optval_123\", {\n  metadata: { is_default: true }\n})\n.then(({ product_option_value }) => {\n  console.log(product_option_value)\n})"
   },
-  "DELETE /admin/product-options/{optionid}/values/{valueid}": {
+  "DELETE /admin/product-options/{encodeuricomponent(optionid)}/values/{encodeuricomponent(valueid)}": {
     "js-sdk": "sdk.admin.productOption.deleteValue(\"opt_123\", \"optval_123\")\n.then(({ deleted }) => {\n  console.log(deleted)\n})"
   },
   "GET /auth/mfa/factors": {
@@ -1100,25 +1100,25 @@
   "POST /auth/mfa/factors": {
     "js-sdk": "const setup = await sdk.auth.mfa.start({\n  provider: \"totp\",\n  label: \"Authenticator app\"\n})\n\n// Render setup.otpauth_url as a QR code or show setup.secret manually."
   },
-  "POST /auth/mfa/factors/{id}/verify": {
+  "POST /auth/mfa/factors/{encodeuricomponent(id)}/verify": {
     "js-sdk": "const { mfa_factor, recovery_codes } = await sdk.auth.mfa.verify(\n  \"authmfa_123\",\n  { code: \"123456\" }\n)"
   },
-  "DELETE /auth/mfa/factors/{id}": {
+  "DELETE /auth/mfa/factors/{encodeuricomponent(id)}": {
     "js-sdk": "const { mfa_factor } = await sdk.auth.mfa.disable(\"authmfa_123\")"
   },
   "POST /auth/mfa/recovery-codes": {
     "js-sdk": "const { recovery_codes } = await sdk.auth.mfa.generateRecoveryCodes({\n  method: \"totp\",\n  code: \"123456\"\n})"
   },
-  "POST /auth/mfa/challenges/{id}/verify": {
+  "POST /auth/mfa/challenges/{encodeuricomponent(id)}/verify": {
     "js-sdk": "const result = await sdk.auth.login(\"user\", \"emailpass\", {\n  email: \"user@example.com\",\n  password: \"secret\"\n})\n\nif (typeof result === \"object\" && \"mfa_challenge\" in result) {\n  await sdk.auth.mfa.verifyChallenge(result.mfa_challenge.id, {\n    method: \"totp\",\n    code: \"123456\"\n  })\n}"
   },
-  "POST /auth/{actor}/{method}/register": {
+  "POST /auth/{encodeuricomponent(actor)}/{encodeuricomponent(method)}/register": {
     "js-sdk": "await sdk.auth.register(\n  \"customer\",\n  \"emailpass\",\n  {\n    email: \"customer@gmail.com\",\n    password: \"supersecret\"\n  }\n)\n\n// all subsequent requests will use the token in the header\nconst { customer } = await sdk.store.customer.create({\n  email: \"customer@gmail.com\",\n  password: \"supersecret\"\n})"
   },
-  "POST /auth/{actor}/{method}": {
+  "POST /auth/{encodeuricomponent(actor)}/{encodeuricomponent(method)}": {
     "js-sdk": "const result = await sdk.auth.login(\n  \"customer\",\n  \"emailpass\",\n  {\n    email: \"customer@gmail.com\",\n    password: \"supersecret\"\n  }\n)\n\nif (typeof result !== \"string\") {\n  alert(\"Authentication requires additional steps\")\n  // replace with the redirect logic of your application\n  window.location.href = result.location\n  return\n}\n\n// customer is now authenticated\n// all subsequent requests will use the token in the header\nconst { customer } = await sdk.store.customer.retrieve()"
   },
-  "GET /auth/{actor}/{method}/callback": {
+  "GET /auth/{encodeuricomponent(actor)}/{encodeuricomponent(method)}/callback": {
     "js-sdk": "await sdk.auth.callback(\n  \"customer\",\n  \"google\",\n  {\n    code: \"123\",\n    state: \"456\"\n  }\n)\n\n// all subsequent requests will use the token in the header\nconst { customer } = await sdk.store.customer.create({\n  email: \"customer@gmail.com\",\n  password: \"supersecret\"\n})"
   },
   "POST /auth/token/refresh": {
@@ -1127,85 +1127,85 @@
   "DELETE /auth/session": {
     "js-sdk": "await sdk.auth.logout()\n\n// user is now logged out\n// you can't send any requests that require authentication"
   },
-  "POST /auth/{actor}/{provider}/reset-password": {
+  "POST /auth/{encodeuricomponent(actor)}/{encodeuricomponent(provider)}/reset-password": {
     "js-sdk": "sdk.auth.resetPassword(\n  \"customer\",\n  \"emailpass\",\n  {\n    identifier: \"customer@gmail.com\"\n  }\n)\n.then(() => {\n  // user receives token\n})"
   },
-  "POST /auth/{actor}/{provider}/update": {
+  "POST /auth/{encodeuricomponent(actor)}/{encodeuricomponent(provider)}/update": {
     "js-sdk": "sdk.auth.updateProvider(\n  \"customer\",\n  \"emailpass\",\n  {\n    password: \"supersecret\"\n  },\n  token\n)\n.then(() => {\n  // password updated\n})"
   },
-  "GET /auth/{actor}/providers": {
+  "GET /auth/{encodeuricomponent(actor)}/providers": {
     "js-sdk": "const { providers } = await sdk.auth.listProviders(\"user\")"
   },
-  "POST /auth/{provider}/user": {
+  "POST /auth/{encodeuricomponent(provider)}/user": {
     "js-sdk": "const token = await sdk.auth.callback(\"user\", \"okta\", queryParams)\nawait sdk.auth.createUser(\"okta\", { Authorization: `Bearer ${token}` })\nawait sdk.auth.refresh()"
   },
   "GET /store/regions": {
     "js-sdk": "sdk.store.region.list()\n.then(({ regions, count, limit, offset }) => {\n  console.log(regions)\n})"
   },
-  "GET /store/regions/{id}": {
+  "GET /store/regions/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.store.region.retrieve(\"reg_123\")\n.then(({ region }) => {\n  console.log(region)\n})"
   },
   "GET /store/collections": {
     "js-sdk": "sdk.store.collection.list()\n.then(({ collections, count, limit, offset }) => {\n  console.log(collections)\n})"
   },
-  "GET /store/collections/{id}": {
+  "GET /store/collections/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.store.collection.retrieve(\"pcol_123\")\n.then(({ collection }) => {\n  console.log(collection)\n})"
   },
   "GET /store/product-categories": {
     "js-sdk": "sdk.store.category.list()\n.then(({ product_categories, count, offset, limit }) => {\n  console.log(product_categories)\n})"
   },
-  "GET /store/product-categories/{id}": {
+  "GET /store/product-categories/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.store.category.retrieve(\"pcat_123\")\n.then(({ product_category }) => {\n  console.log(product_category)\n})"
   },
   "GET /store/product-options": {
     "js-sdk": "sdk.store.productOption.list()\n.then(({ product_options, count, offset, limit }) => {\n  console.log(product_options)\n})"
   },
-  "GET /store/product-options/{id}": {
+  "GET /store/product-options/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.store.productOption.retrieve(\"opt_123\")\n.then(({ product_option }) => {\n  console.log(product_option)\n})"
   },
   "GET /store/products": {
     "js-sdk": "sdk.store.product.list()\n.then(({ products, count, offset, limit }) => {\n  console.log(products)\n})"
   },
-  "GET /store/products/{id}": {
+  "GET /store/products/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.store.product.retrieve(\"prod_123\")\n.then(({ product }) => {\n  console.log(product)\n})"
   },
   "POST /store/carts": {
     "js-sdk": "sdk.store.cart.create({\n  region_id: \"reg_123\"\n})\n.then(({ cart }) => {\n  console.log(cart)\n})"
   },
-  "POST /store/carts/{id}": {
+  "POST /store/carts/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.store.cart.update(\"cart_123\", {\n  region_id: \"reg_123\"\n})\n.then(({ cart }) => {\n  console.log(cart)\n})"
   },
-  "GET /store/carts/{id}": {
+  "GET /store/carts/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.store.cart.retrieve(\"cart_123\")\n.then(({ cart }) => {\n  console.log(cart)\n})"
   },
-  "POST /store/carts/{cartid}/line-items": {
+  "POST /store/carts/{encodeuricomponent(cartid)}/line-items": {
     "js-sdk": "sdk.store.cart.createLineItem(\"cart_123\", {\n  variant_id: \"variant_123\",\n  quantity: 1\n})\n.then(({ cart }) => {\n  console.log(cart)\n})"
   },
-  "POST /store/carts/{cartid}/line-items/{lineitemid}": {
+  "POST /store/carts/{encodeuricomponent(cartid)}/line-items/{encodeuricomponent(lineitemid)}": {
     "js-sdk": "sdk.store.cart.updateLineItem(\n  \"cart_123\",\n  \"li_123\",\n  {\n    quantity: 1\n  }\n)\n.then(({ cart }) => {\n  console.log(cart)\n})"
   },
-  "DELETE /store/carts/{cartid}/line-items/{lineitemid}": {
+  "DELETE /store/carts/{encodeuricomponent(cartid)}/line-items/{encodeuricomponent(lineitemid)}": {
     "js-sdk": "sdk.store.cart.deleteLineItem(\n  \"cart_123\",\n  \"li_123\"\n)\n.then(({ deleted, parent: cart }) => {\n  console.log(deleted, cart)\n})"
   },
-  "POST /store/carts/{cartid}/shipping-methods": {
+  "POST /store/carts/{encodeuricomponent(cartid)}/shipping-methods": {
     "js-sdk": "sdk.store.cart.addShippingMethod(\"cart_123\", {\n  option_id: \"so_123\",\n  data: {\n    // custom data for fulfillment provider.\n  }\n})\n.then(({ cart }) => {\n  console.log(cart)\n})"
   },
-  "POST /store/carts/{cartid}/promotions": {
+  "POST /store/carts/{encodeuricomponent(cartid)}/promotions": {
     "js-sdk": "sdk.store.cart.addPromotions(\"cart_123\", {\n  promo_codes: [\"20OFF\"]\n})\n.then(({ cart }) => {\n  console.log(cart)\n})"
   },
-  "DELETE /store/carts/{cartid}/promotions": {
+  "DELETE /store/carts/{encodeuricomponent(cartid)}/promotions": {
     "js-sdk": "sdk.store.cart.removePromotions(\"cart_123\", {\n  promo_codes: [\"20OFF\"]\n})\n.then(({ cart }) => {\n  console.log(cart)\n})"
   },
-  "POST /store/carts/{cartid}/complete": {
+  "POST /store/carts/{encodeuricomponent(cartid)}/complete": {
     "js-sdk": "sdk.store.cart.complete(\"cart_123\")\n.then((data) => {\n  if(data.type === \"cart\") {\n    // an error occurred\n    console.log(data.error, data.cart)\n  } else {\n    // order placed successfully\n    console.log(data.order)\n  }\n})"
   },
-  "POST /store/carts/{id}/customer": {
+  "POST /store/carts/{encodeuricomponent(id)}/customer": {
     "js-sdk": "// TODO must be authenticated as the customer to set the cart's customer\nsdk.store.cart.transferCart(\"cart_123\")\n.then(({ cart }) => {\n  console.log(cart)\n})"
   },
   "GET /store/shipping-options": {
     "js-sdk": "sdk.store.fulfillment.listCartOptions({\n  cart_id: \"cart_123\"\n})\n.then(({ shipping_options }) => {\n  console.log(shipping_options)\n})"
   },
-  "POST /store/shipping-options/{id}/calculate": {
+  "POST /store/shipping-options/{encodeuricomponent(id)}/calculate": {
     "js-sdk": "sdk.store.fulfillment.calculate(\"so_123\", {\n  cart_id: \"cart_123\"\n})\n.then(({ shipping_option }) => {\n  console.log(shipping_option)\n})"
   },
   "GET /store/payment-providers": {
@@ -1214,25 +1214,25 @@
   "POST /store/payment-collections": {
     "js-sdk": "sdk.store.payment.initiatePaymentSession(\n  cart, // assuming you already have the cart object.\n  {\n    provider_id: \"pp_stripe_stripe\",\n    data: {\n      // any data relevant for the provider.\n    }\n  }\n)\n.then(({ payment_collection }) => {\n  console.log(payment_collection)\n})"
   },
-  "POST /store/payment-collections/{paymentcollectionid}/payment-sessions/{paymentsessionid}": {
+  "POST /store/payment-collections/{encodeuricomponent(paymentcollectionid)}/payment-sessions/{encodeuricomponent(paymentsessionid)}": {
     "js-sdk": "sdk.store.payment.updatePaymentSession(\n  \"paycol_123\",\n  \"payses_123\",\n  {\n    client_data: {\n      // any data relevant for the provider.\n    }\n  }\n)\n.then(({ payment_collection }) => {\n  console.log(payment_collection)\n})"
   },
   "GET /store/orders": {
     "js-sdk": "// TODO must be authenticated as the customer to list their orders\nsdk.store.order.list()\n.then(({ orders, count, offset, limit }) => {\n  console.log(orders)\n})"
   },
-  "GET /store/orders/{id}": {
+  "GET /store/orders/{encodeuricomponent(id)}": {
     "js-sdk": "sdk.store.order.retrieve(\"order_123\")\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /store/orders/{id}/transfer/request": {
+  "POST /store/orders/{encodeuricomponent(id)}/transfer/request": {
     "js-sdk": "// TODO must be authenticated as the customer to request the order transfer\nsdk.store.order.requestTransfer(\n  \"order_123\",\n  {\n    description: \"I want to transfer this order to my friend.\"\n  },\n  {},\n  {\n    Authorization: `Bearer ${token}`\n  }\n)\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /store/orders/{id}/transfer/cancel": {
+  "POST /store/orders/{encodeuricomponent(id)}/transfer/cancel": {
     "js-sdk": "// TODO must be authenticated as the customer to cancel the order transfer\nsdk.store.order.cancelTransfer(\n  \"order_123\",\n  {},\n  {\n    Authorization: `Bearer ${token}`\n  }\n)\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /store/orders/{id}/transfer/accept": {
+  "POST /store/orders/{encodeuricomponent(id)}/transfer/accept": {
     "js-sdk": "sdk.store.order.acceptTransfer(\n  \"order_123\",\n  {\n    token: \"transfer_token\"\n  },\n  {\n    Authorization: `Bearer ${token}`\n  }\n)\n.then(({ order }) => {\n  console.log(order)\n})"
   },
-  "POST /store/orders/{id}/transfer/decline": {
+  "POST /store/orders/{encodeuricomponent(id)}/transfer/decline": {
     "js-sdk": "sdk.store.order.declineTransfer(\n  \"order_123\",\n  {\n    token: \"transfer_token\"\n  },\n  {\n    Authorization: `Bearer ${token}`\n  }\n)\n.then(({ order }) => {\n  console.log(order)\n})"
   },
   "POST /store/customers": {
@@ -1247,16 +1247,16 @@
   "POST /store/customers/me/addresses": {
     "js-sdk": "// TODO must be authenticated as the customer to create an address\nsdk.store.customer.createAddress({\n  country_code: \"us\"\n})\n.then(({ customer }) => {\n  console.log(customer)\n})"
   },
-  "POST /store/customers/me/addresses/{addressid}": {
+  "POST /store/customers/me/addresses/{encodeuricomponent(addressid)}": {
     "js-sdk": "// TODO must be authenticated as the customer to update their address\nsdk.store.customer.updateAddress(\n  \"caddr_123\",\n  {\n    country_code: \"us\"\n  }\n)\n.then(({ customer }) => {\n  console.log(customer)\n})"
   },
   "GET /store/customers/me/addresses": {
     "js-sdk": "// TODO must be authenticated as the customer to list their addresses\nsdk.store.customer.listAddress()\n.then(({ addresses, count, offset, limit }) => {\n  console.log(addresses)\n})"
   },
-  "GET /store/customers/me/addresses/{addressid}": {
+  "GET /store/customers/me/addresses/{encodeuricomponent(addressid)}": {
     "js-sdk": "// TODO must be authenticated as the customer to retrieve their address\nsdk.store.customer.retrieveAddress(\n  \"caddr_123\"\n)\n.then(({ address }) => {\n  console.log(address)\n})"
   },
-  "DELETE /store/customers/me/addresses/{addressid}": {
+  "DELETE /store/customers/me/addresses/{encodeuricomponent(addressid)}": {
     "js-sdk": "// TODO must be authenticated as the customer to delete their address\nsdk.store.customer.deleteAddress(\"caddr_123\")\n.then(({ deleted, parent: customer }) => {\n  console.log(customer)\n})"
   },
   "GET /store/locales": {
