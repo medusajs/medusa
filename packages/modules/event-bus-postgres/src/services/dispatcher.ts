@@ -15,6 +15,7 @@ import {
   NEXT_DUE_AT,
   PURGE_BATCH_SIZE,
   PURGE_DEAD,
+  PURGE_EXPIRED_GROUPS,
   RECORD_FAILURE,
 } from "./sql"
 
@@ -77,6 +78,11 @@ export class Dispatcher {
         everyMs: PURGE_EVERY_MS,
         run: () => this.purgeDeadLetters(),
       },
+      {
+        name: "purge-expired-groups",
+        everyMs: PURGE_EVERY_MS,
+        run: () => this.purgeExpiredGroups(),
+      },
     ])
   }
 
@@ -92,9 +98,21 @@ export class Dispatcher {
    * Deletes dead letters past their retention, in batches.
    */
   async purgeDeadLetters() {
+    await this.#purge(PURGE_DEAD)
+  }
+
+  /**
+   * Deletes grouped events whose group was never released or cleared, in
+   * batches.
+   */
+  async purgeExpiredGroups() {
+    await this.#purge(PURGE_EXPIRED_GROUPS)
+  }
+
+  async #purge(statement: string) {
     let deleted = PURGE_BATCH_SIZE
     while (deleted === PURGE_BATCH_SIZE) {
-      deleted = (await this.options.client.query(PURGE_DEAD)).rowCount
+      deleted = (await this.options.client.query(statement)).rowCount
     }
   }
 

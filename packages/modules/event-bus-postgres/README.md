@@ -71,7 +71,7 @@ module.exports = defineConfig({
 
 Then run `npx medusa db:migrate` to create the `event_bus_message` table.
 
-Events are delivered by instances whose `workerMode` is `worker` or `shared`. Grouped events, delayed events, priorities and deduplication are not supported yet.
+Events are delivered by instances whose `workerMode` is `worker` or `shared`.
 
 ## Configuration
 
@@ -80,7 +80,22 @@ Events are delivered by instances whose `workerMode` is `worker` or `shared`. Gr
 | `concurrency` | `number` | How many events an instance delivers at once. | `10` |
 | `pollIntervalMs` | `number` | How often an idle instance checks for due events, in milliseconds. | `1000` |
 | `subscriberTimeoutMs` | `number` | How long a subscriber may run before its attempt counts as failed, in milliseconds. | `60000` |
-| `jobOptions` | `{ attempts?, backoff? }` | Defaults for every emitted event. `backoff` is a number of milliseconds, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`. Options passed to `emit` override them. | `{ attempts: 1 }` |
+| `jobOptions` | `{ attempts?, backoff?, delay?, priority? }` | Defaults for every emitted event. `backoff` is a number of milliseconds, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`. Options passed to `emit` override them. | `{ attempts: 1 }` |
+
+## Emit options
+
+The provider reads the same emit options as `@medusajs/event-bus-redis`, with the same meaning:
+
+| Option | Description |
+| --- | --- |
+| `attempts`, `backoff` | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again. |
+| `delay` | Milliseconds to wait before the event can be delivered. Ignored for grouped events. |
+| `priority` | From `1` to `EventPriority.LOWEST`. A lower number is delivered first. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events. |
+| `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported. |
+
+Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
+
+Grouped events (emitted with `metadata.eventGroupId`) are stored until `releaseGroupedEvents` makes them deliverable or `clearGroupedEvents` removes them. A group that is never released or cleared is removed after 24 hours, or after `groupedEventsTTL` seconds if that is longer.
 
 ## Dead letters
 
