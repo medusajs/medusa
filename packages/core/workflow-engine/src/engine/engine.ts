@@ -581,7 +581,12 @@ export class Engine {
         const earlier = await this.#childRuns.interruptedAttemptChild(
           compiled.id,
           parentScope,
-          attempt
+          attempt,
+          { transactionId, input: options.input },
+          scope?.runId === parentScope.runId &&
+            scope.stepId === parentScope.stepId
+            ? scope
+            : undefined
         )
         if (earlier) {
           return (await this.#handles.load(earlier.id)).wait()
