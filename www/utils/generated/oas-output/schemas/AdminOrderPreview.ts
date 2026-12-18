@@ -289,6 +289,11 @@
  *     description: The custom display ID of the order.
  *     externalDocs:
  *       url: https://docs.medusajs.com/resources/commerce-modules/order/custom-display-id
+ *   actions:
+ *     type: array
+ *     description: The order preview's actions.
+ *     items:
+ *       $ref: "#/components/schemas/AdminOrderChangeAction"
  * 
 */
 
