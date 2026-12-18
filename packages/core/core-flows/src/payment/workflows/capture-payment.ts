@@ -3,6 +3,7 @@ import { PaymentEvents } from "@medusajs/framework/utils"
 import {
   WorkflowData,
   WorkflowResponse,
+  createHook,
   createWorkflow,
   transform,
   when,
@@ -48,12 +49,14 @@ export const capturePaymentWorkflowId = "capture-payment-workflow"
  * @summary
  *
  * Capture a payment.
+ *
+ * @property hooks.paymentCaptured - This hook is executed after the payment is captured, within
+ * the workflow's transaction. You can consume this hook to perform custom actions on the captured
+ * payment, and they're rolled back with the workflow if a later step fails.
  */
 export const capturePaymentWorkflow = createWorkflow(
   capturePaymentWorkflowId,
-  (
-    input: WorkflowData<CapturePaymentWorkflowInput>
-  ): WorkflowResponse<PaymentDTO> => {
+  (input: WorkflowData<CapturePaymentWorkflowInput>) => {
     const payment = capturePaymentStep(input)
 
     const orderPayment = useRemoteQueryStep({
@@ -89,6 +92,17 @@ export const capturePaymentWorkflow = createWorkflow(
       data: { id: payment.id },
     })
 
-    return new WorkflowResponse(payment)
+    const paymentCaptured = createHook("paymentCaptured", {
+      payment,
+      order_id: transform(
+        { orderPayment },
+        ({ orderPayment }) => orderPayment?.order?.id ?? null
+      ),
+      amount: transform({ input }, ({ input }) => input.amount ?? null),
+    })
+
+    return new WorkflowResponse(payment, {
+      hooks: [paymentCaptured],
+    })
   }
 )
