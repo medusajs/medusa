@@ -491,6 +491,11 @@ export function createTransforms({
               }
             }
           }
+          // Returning a resolved path loses the file's tsconfig JSX settings.
+          // Let esbuild resolve JSX itself so it uses the package's runtime.
+          if (/\.[jt]sx$/.test(result.path)) {
+            return
+          }
           return result
         })
       },
