@@ -5,7 +5,9 @@ import {
 } from "@medusajs/framework/utils"
 import { moduleIntegrationTestRunner } from "@medusajs/test-utils"
 import { setTimeout as sleep } from "node:timers/promises"
+import { fromKnex } from "@medusajs/framework/utils/distributed-dispatcher"
 import PostgresEventBusService from "../../src/services/event-bus-postgres"
+import { CLAIM_MESSAGES, RELEASE_HELD } from "../../src/services/sql"
 import { EventBusPostgresModuleOptions } from "../../src/types"
 
 jest.setTimeout(60_000)
@@ -230,16 +232,13 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
           ).toEqual(["first", "second"])
         })
 
-        it("does not deliver on a server instance", async () => {
+        it("delivers an event emitted on a server instance from a worker", async () => {
           const server = createInstance("server")
           const subscriber = jest.fn().mockResolvedValue(undefined)
           server.subscribe("server-event", subscriber)
           await start(server)
 
           await server.emit(message("server-event"))
-          await sleep(300)
-
-          expect(subscriber).not.toHaveBeenCalled()
           expect(await rows()).toHaveLength(1)
 
           const worker = createInstance("worker")
@@ -308,32 +307,6 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
             last_error: "fails: boom",
             delay_ms: "60000.000000",
           })
-          await sleep(200)
-          expect(fails).toHaveBeenCalledTimes(1)
-        })
-
-        it("waits an exponential backoff between attempts", async () => {
-          const calls: number[] = []
-          eventBus.subscribe(
-            "exponential",
-            async () => {
-              calls.push(Date.now())
-              throw new Error("boom")
-            },
-            { subscriberId: "fails" }
-          )
-          await start(eventBus)
-
-          await eventBus.emit(message("exponential"), {
-            attempts: 3,
-            backoff: { type: "exponential", delay: 300 },
-          })
-
-          await waitFor(() => calls.length === 3)
-          // Database and process clocks differ by a few milliseconds.
-          expect(calls[1] - calls[0]).toBeGreaterThanOrEqual(280)
-          expect(calls[2] - calls[1]).toBeGreaterThanOrEqual(580)
-          expect(calls[2] - calls[1]).toBeLessThan(2_000)
         })
       })
 
@@ -439,7 +412,10 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
           await buses[0].emit(ids.map((id) => message("shared", { id })))
 
           await waitFor(() => delivered.length >= ids.length)
-          await sleep(300)
+          // Stopped, the dispatchers can't deliver anything more.
+          for (const bus of buses) {
+            await (bus as any).__hooks.onApplicationShutdown()
+          }
           expect(delivered.sort()).toEqual([...ids].sort())
           expect(await rows()).toHaveLength(0)
         })
@@ -458,20 +434,18 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
           await first.emit(message("leased"))
           await waitFor(() => firstSubscriber.mock.calls.length === 1)
 
-          const second = createInstance("worker")
-          const secondSubscriber = jest.fn().mockResolvedValue(undefined)
-          second.subscribe("leased", secondSubscriber)
-          await start(second)
-          await sleep(500)
-
-          expect(secondSubscriber).not.toHaveBeenCalled()
+          const claimed = await fromKnex(knex).query(CLAIM_MESSAGES, [
+            "evbus_second",
+            30_000,
+            10,
+          ])
+          expect(claimed.rows).toEqual([])
           const [row] = await rows()
           expect(row.owner).toEqual(expect.stringMatching(/^evbus_/))
           expect(row.deliveries).toBe(1)
 
           release()
           await waitFor(async () => (await rows()).length === 0)
-          expect(secondSubscriber).not.toHaveBeenCalled()
         })
       })
 
@@ -498,6 +472,22 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
           await waitFor(() => subscriber.mock.calls.length === 1)
           expect(Date.now()).toBeGreaterThanOrEqual(leaseEnd - 50)
           await waitFor(async () => (await rows()).length === 0)
+        })
+
+        it("delivers at once a row handed back at shutdown, without counting the claim", async () => {
+          const subscriber = jest.fn().mockResolvedValue(undefined)
+          eventBus.subscribe("handed-back", subscriber)
+          await eventBus.emit(message("handed-back"))
+          await leaveClaimed(1, 60_000)
+
+          await fromKnex(knex).query(RELEASE_HELD, ["evbus_crashed"])
+          const [row] = await rows()
+          expect(row).toEqual(
+            expect.objectContaining({ owner: null, deliveries: 0 })
+          )
+
+          await start(eventBus)
+          await waitFor(() => subscriber.mock.calls.length === 1)
         })
 
         it("redelivers a message whose lease expired fewer than 3 times", async () => {

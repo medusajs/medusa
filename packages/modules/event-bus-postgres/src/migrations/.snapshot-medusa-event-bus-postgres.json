@@ -1,7 +1,5 @@
 {
-  "namespaces": [
-    "public"
-  ],
+  "namespaces": ["public"],
   "name": "public",
   "tables": [
     {
@@ -83,10 +81,7 @@
           "scale": null,
           "default": "'pending'",
           "comment": null,
-          "enumItems": [
-            "pending",
-            "dead"
-          ],
+          "enumItems": ["pending", "dead"],
           "mappedType": "enum"
         },
         "max_attempts": {
@@ -280,9 +275,7 @@
         },
         {
           "keyName": "event_bus_message_pkey",
-          "columnNames": [
-            "id"
-          ],
+          "columnNames": ["id"],
           "composite": false,
           "constraint": true,
           "primary": true,

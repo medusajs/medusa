@@ -20,6 +20,7 @@ import {
   EventBusDeadLetter,
   EventBusPostgresEmitOptions,
   EventBusPostgresModuleOptions,
+  IPostgresEventBusService,
   ListDeadLettersOptions,
 } from "../types"
 import {
@@ -55,7 +56,10 @@ const DEFAULT_DEAD_LETTER_PAGE = 50
  * Stores emitted events in Postgres, one row per event, and delivers them from
  * worker and shared instances, at least once.
  */
-export default class PostgresEventBusService extends AbstractEventBusModuleService {
+export default class PostgresEventBusService
+  extends AbstractEventBusModuleService
+  implements IPostgresEventBusService
+{
   protected readonly logger_: Logger
   protected readonly supportsInProcessSubscribers = true
 
@@ -226,10 +230,6 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
     _options?: { eventNames?: string[] }
   ): Promise<void> {}
 
-  /**
-   * Lists events whose delivery failed for good, newest first. They are kept
-   * for 30 days.
-   */
   async listDeadLetters(
     options: ListDeadLettersOptions = {}
   ): Promise<EventBusDeadLetter[]> {
@@ -242,7 +242,7 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
       id: row.id,
       name: row.event_name,
       data: row.data,
-      metadata: row.metadata,
+      metadata: this.parseEventMetadataDates(row.metadata ?? undefined) ?? null,
       attempts: row.attempts,
       completed_subscriber_ids: row.completed_subscriber_ids,
       last_error: row.last_error,
@@ -250,11 +250,6 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
     }))
   }
 
-  /**
-   * Queues dead letters for delivery again, with their attempts reset. Only
-   * the subscribers that had not succeeded run. Returns the ids that were
-   * dead letters.
-   */
   async retryDeadLetters(ids: string[]): Promise<string[]> {
     if (!ids.length) {
       return []

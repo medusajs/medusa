@@ -1,6 +1,4 @@
-// eslint-disable-next-line @typescript-eslint/ban-ts-comment
-// @ts-ignore
-import type { ModuleOptions } from "@medusajs/types"
+import type { IEventBusModuleService } from "@medusajs/types"
 
 /**
  * How long to wait before retrying a failed delivery, as in BullMQ: a number
@@ -88,6 +86,26 @@ export type ListDeadLettersOptions = {
    */
   limit?: number
   offset?: number
+}
+
+/**
+ * The Postgres event bus, with the dead-letter methods only this provider has.
+ * Resolve it as `container.resolve<IPostgresEventBusService>(Modules.EVENT_BUS)`.
+ */
+export interface IPostgresEventBusService extends IEventBusModuleService {
+  /**
+   * Lists events whose delivery failed for good, newest first. They are kept
+   * for 30 days.
+   */
+  listDeadLetters(
+    options?: ListDeadLettersOptions
+  ): Promise<EventBusDeadLetter[]>
+  /**
+   * Queues dead letters for delivery again, with their attempts reset. Only
+   * the subscribers that had not succeeded run. Returns the ids that were
+   * dead letters.
+   */
+  retryDeadLetters(ids: string[]): Promise<string[]>
 }
 
 declare module "@medusajs/types" {

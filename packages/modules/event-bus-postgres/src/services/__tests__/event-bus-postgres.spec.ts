@@ -70,4 +70,44 @@ describe("PostgresEventBusService", () => {
     expect(inProcess).not.toHaveBeenCalled()
     expect(knex.raw).not.toHaveBeenCalled()
   })
+
+  it("doesn't deliver on a server instance", async () => {
+    const { bus, knex } = createBus()
+    bus.subscribe("a", jest.fn())
+
+    await (bus as any).__hooks.onApplicationStart()
+    await bus.emit({ name: "a", data: {} })
+    await new Promise((resolve) => setTimeout(resolve, 10))
+
+    // Only the insert: no claim, no purge.
+    expect(knex.raw).toHaveBeenCalledTimes(1)
+    expect(knex.raw.mock.calls[0][0]).toContain("INSERT INTO")
+    await (bus as any).__hooks.onApplicationShutdown()
+  })
+
+  it("lists dead letters with their metadata dates restored", async () => {
+    const { bus, knex } = createBus()
+    knex.raw.mockResolvedValueOnce({
+      rows: [
+        {
+          id: "evbus_1",
+          event_name: "a",
+          data: {},
+          metadata: { created_at: "2026-12-01T00:00:00.000Z" },
+          attempts: 1,
+          completed_subscriber_ids: [],
+          last_error: "a: boom",
+          available_at: "2026-12-02T00:00:00.000Z",
+        },
+      ],
+      rowCount: 1,
+    })
+
+    const [deadLetter] = await bus.listDeadLetters()
+
+    expect(deadLetter.metadata?.created_at).toEqual(
+      new Date("2026-12-01T00:00:00.000Z")
+    )
+    expect(deadLetter.failed_at).toEqual(new Date("2026-12-02T00:00:00.000Z"))
+  })
 })
