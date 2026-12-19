@@ -17,7 +17,7 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useFieldArray, useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
@@ -398,6 +398,19 @@ export const ReturnCreateForm = ({
     })
   }, [items])
 
+  const shouldCancelOnUnmount = useRef(false)
+
+  useEffect(() => {
+    /**
+     * Unmount hook
+     */
+    return () => {
+      if (shouldCancelOnUnmount.current) {
+        cancelReturnRequest()
+      }
+    }
+  }, [])
+
   const returnTotal = preview.return_requested_total
 
   const shippingTotal = useMemo(() => {
@@ -422,9 +435,7 @@ export const ReturnCreateForm = ({
     <RouteFocusModal.Form
       form={form}
       onClose={(isSubmitSuccessful) => {
-        if (!isSubmitSuccessful) {
-          cancelReturnRequest()
-        }
+        shouldCancelOnUnmount.current = !isSubmitSuccessful
       }}
     >
       <KeyboundForm onSubmit={handleSubmit} className="flex h-full flex-col">
