@@ -1,7 +1,12 @@
 import PostgresEventBusService from "../event-bus-postgres"
 
 const createBus = () => {
-  const knex = { raw: jest.fn().mockResolvedValue({ rows: [], rowCount: 0 }) }
+  const knex = {
+    raw: jest.fn().mockResolvedValue({ rows: [], rowCount: 0 }),
+    transaction: jest.fn(async (run: (trx: unknown) => Promise<unknown>) =>
+      run(knex)
+    ),
+  }
   const logger = { warn: jest.fn(), error: jest.fn(), info: jest.fn() }
   const bus = new PostgresEventBusService(
     { logger: logger as any, eventBusPostgresConnection: knex },
@@ -45,6 +50,7 @@ describe("PostgresEventBusService", () => {
         priority: 5,
         jobId: "order|1",
         delay: 60_000,
+        orderingKey: "key",
         removeOnComplete: true,
       },
       attemptsMade: 1,
@@ -213,8 +219,90 @@ describe("PostgresEventBusService", () => {
           eventGroupId: "group",
           published_at: expect.any(String),
         }),
+        ord: 0,
       },
     ])
     expect(read).toEqual(["1", "2", "3"])
+    expect(knex.transaction).not.toHaveBeenCalled()
+  })
+
+  it("inserts keyed events under their keys' lock, then promotes their heads, in one transaction", async () => {
+    const { bus, knex } = createBus()
+    bus.subscribe("a", jest.fn())
+
+    await bus.emit([
+      { name: "a", data: {}, options: { orderingKey: "prod_1" } },
+      { name: "a", data: {}, options: { orderingKey: "prod_2" } },
+      { name: "a", data: {}, options: { orderingKey: "prod_1" } },
+      { name: "a", data: {} },
+    ])
+
+    expect(knex.transaction).toHaveBeenCalledTimes(1)
+    const [[lock, [lockKeys]], [insert, [json]], [promote, [promoteKeys]]] =
+      knex.raw.mock.calls
+    expect(lock).toContain("pg_advisory_xact_lock")
+    expect(lockKeys).toEqual(["prod_1", "prod_2"])
+    expect(insert).toContain("INSERT INTO event_bus_message")
+    expect(JSON.parse(json).map((row) => [row.ordering_key, row.ord])).toEqual([
+      ["prod_1", 0],
+      ["prod_2", 1],
+      ["prod_1", 2],
+      [null, 3],
+    ])
+    expect(promote).toContain("SET status = 'pending'")
+    expect(promoteKeys).toEqual(["prod_1", "prod_2"])
+  })
+
+  it("stores the ordering key of grouped events without locking it until the group is released", async () => {
+    const { bus, knex } = createBus()
+    bus.subscribe("a", jest.fn())
+
+    await bus.emit({
+      name: "a",
+      data: {},
+      metadata: { eventGroupId: "group" },
+      options: { orderingKey: "prod_1" },
+    })
+
+    expect(knex.transaction).not.toHaveBeenCalled()
+    expect(JSON.parse(knex.raw.mock.calls[0][1][0])).toEqual([
+      expect.objectContaining({ status: "grouped", ordering_key: "prod_1" }),
+    ])
+
+    knex.raw.mockReset().mockResolvedValue({ rows: [], rowCount: 0 })
+    knex.raw.mockResolvedValueOnce({
+      rows: [
+        {
+          id: "1",
+          event_name: "a",
+          data: {},
+          metadata: { eventGroupId: "group" },
+          dedup_id: null,
+          ordering_key: "prod_1",
+        },
+      ],
+    })
+
+    await bus.releaseGroupedEvents("group")
+
+    expect(knex.transaction).toHaveBeenCalledTimes(1)
+    expect(knex.raw.mock.calls[1][1]).toEqual([["prod_1"]])
+    expect(knex.raw.mock.calls[2][0]).toContain("WITH released AS")
+    expect(knex.raw.mock.calls[3][1]).toEqual([["prod_1"]])
+  })
+
+  it("ignores an ordering key that isn't a non-empty string, with a warning", async () => {
+    const { bus, knex, logger } = createBus()
+    bus.subscribe("a", jest.fn())
+
+    await bus.emit({ name: "a", data: {}, options: { orderingKey: 42 as any } })
+
+    expect(knex.transaction).not.toHaveBeenCalled()
+    expect(JSON.parse(knex.raw.mock.calls[0][1][0])).toEqual([
+      expect.objectContaining({ ordering_key: null }),
+    ])
+    expect(logger.warn).toHaveBeenCalledWith(
+      'The Postgres event bus ignores the invalid "orderingKey" of a, and uses the default instead.'
+    )
   })
 })

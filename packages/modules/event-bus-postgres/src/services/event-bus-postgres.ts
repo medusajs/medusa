@@ -36,8 +36,10 @@ import {
   unsupportedOptions,
 } from "../utils/delivery-options"
 import { Dispatcher } from "./dispatcher"
+import { Transaction, withOrderingKeys } from "./ordering"
 import {
   CLEAR_GROUP,
+  DEAD_ORDERING_KEYS,
   DeadLetterRow,
   GroupedRow,
   IMPORT_MESSAGES,
@@ -49,13 +51,20 @@ import {
   SELECT_GROUP,
 } from "./sql"
 
+/**
+ * A knex instance, which can run a transaction.
+ */
+type TransactionalKnex = ApplicationKnex & {
+  transaction<T>(run: (trx: ApplicationKnex) => Promise<T>): Promise<T>
+}
+
 type InjectedDependencies = {
   logger: Logger
   /**
    * The connection events are stored with: the application's, or the
    * module's own in separate-database mode.
    */
-  eventBusPostgresConnection: ApplicationKnex
+  eventBusPostgresConnection: TransactionalKnex
   /**
    * The database the dispatcher pool is opened on, as a project config.
    */
@@ -71,6 +80,11 @@ type InjectedDependencies = {
    */
   eventBusPostgresOwnsConnection?: boolean
 }
+
+const transactionOn =
+  (knex: TransactionalKnex): Transaction =>
+  (run) =>
+    knex.transaction((trx) => run(fromKnex(trx)))
 
 const DEFAULT_CONCURRENCY = 10
 const DEFAULT_POLL_INTERVAL_MS = 1000
@@ -111,7 +125,8 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
   protected readonly supportsInProcessSubscribers = true
 
   readonly #client: SqlClient
-  readonly #knex: ApplicationKnex
+  readonly #transaction: Transaction
+  readonly #knex: TransactionalKnex
   readonly #config: ConfigModule | undefined
   readonly #appConfig: ConfigModule | undefined
   readonly #ownsConnection: boolean
@@ -119,7 +134,7 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
   readonly #warnedOptions = new Set<string>()
   readonly #owner = `evbus_${randomUUID()}`
   #dispatcher: Dispatcher | undefined
-  #pool: SharedHandle<ApplicationKnex | undefined> | undefined
+  #pool: SharedHandle<TransactionalKnex | undefined> | undefined
   #notifier: SharedHandle<Notifier> | undefined
   #unsubscribe: Promise<(() => Promise<void> | void) | undefined> | undefined
 
@@ -151,6 +166,11 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
         this.#dispatcher?.activity()
         return client.query(sql, params)
       },
+    }
+    const transaction = transactionOn(eventBusPostgresConnection)
+    this.#transaction = (run) => {
+      this.#dispatcher?.activity()
+      return transaction(run)
     }
 
     const notifier = this.#options.notifier
@@ -197,10 +217,16 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
     }
 
     // Shared with the workflow engine's dispatchers on the same database.
-    this.#pool = acquireDispatcherPool(poolDriver, this.#config, this.#knex)
+    this.#pool = acquireDispatcherPool(
+      poolDriver,
+      this.#config,
+      this.#knex
+    ) as SharedHandle<TransactionalKnex | undefined>
 
+    const knex = this.#pool.value ?? this.#knex
     this.#dispatcher = new Dispatcher({
-      client: fromKnex(this.#pool.value ?? this.#knex),
+      client: fromKnex(knex),
+      transaction: transactionOn(knex),
       owner: this.#owner,
       logger: this.logger_,
       concurrency: this.#options.concurrency ?? DEFAULT_CONCURRENCY,
@@ -393,7 +419,21 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
       return
     }
 
-    await this.#client.query(INSERT_MESSAGES, [JSON.stringify(rows)])
+    const params = [JSON.stringify(rows.map((row, ord) => ({ ...row, ord })))]
+    const keys = [
+      ...new Set(
+        rows.flatMap((row) =>
+          row.status === "pending" && row.ordering_key ? [row.ordering_key] : []
+        )
+      ),
+    ]
+    if (keys.length) {
+      await withOrderingKeys(this.#transaction, keys, (client) =>
+        client.query(INSERT_MESSAGES, params)
+      )
+    } else {
+      await this.#client.query(INSERT_MESSAGES, params)
+    }
     if (published.length) {
       this.#wake()
     }
@@ -452,23 +492,31 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
 
     const params = [
       JSON.stringify(
-        toRelease.map(({ row, event }) => ({
+        toRelease.map(({ row, event }, ord) => ({
           id: row.id,
           metadata: event.metadata,
+          ord,
         }))
       ),
       rows.map((row) => row.id),
     ]
+    const keys = [
+      ...new Set(
+        toRelease.flatMap(({ row }) =>
+          row.ordering_key ? [row.ordering_key] : []
+        )
+      ),
+    ]
     let released: number
     try {
-      released = await this.#releaseGroup(params)
+      released = await this.#releaseGroup(params, keys)
     } catch (error) {
       // An emit can make a dedup id pending between the check and the
       // update; the retry then drops that row.
       if ((error as { code?: string })?.code !== UNIQUE_VIOLATION) {
         throw error
       }
-      released = await this.#releaseGroup(params)
+      released = await this.#releaseGroup(params, keys)
     }
     if (released) {
       this.#wake()
@@ -525,7 +573,14 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
     if (!ids.length) {
       return []
     }
-    const { rows } = await this.#client.query<{ id: string }>(RETRY_DEAD, [ids])
+    const keys = (
+      await this.#client.query<{ key: string }>(DEAD_ORDERING_KEYS, [ids])
+    ).rows.map(({ key }) => key)
+    const retry = (client: SqlClient) =>
+      client.query<{ id: string }>(RETRY_DEAD, [ids])
+    const { rows } = keys.length
+      ? (await withOrderingKeys(this.#transaction, keys, retry)).result
+      : await retry(this.#client)
     if (rows.length) {
       this.#wake()
     }
@@ -545,7 +600,11 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
       return 0
     }
     const rows = messages.map((message) => {
-      const { delay: _delay, ...options } = message.options ?? {}
+      const {
+        delay: _delay,
+        orderingKey: _orderingKey,
+        ...options
+      } = message.options ?? {}
       const delivery = this.resolveDelivery(
         { name: message.name, data: message.data },
         options
@@ -580,12 +639,19 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
     return inserted.length
   }
 
-  async #releaseGroup(params: unknown[]): Promise<number> {
-    const { rows } = await this.#client.query<{ released: number }>(
-      RELEASE_GROUP,
-      params
-    )
-    return rows[0]?.released ?? 0
+  async #releaseGroup(params: unknown[], keys: string[]): Promise<number> {
+    const release = async (client: SqlClient) => {
+      const { rows } = await client.query<{ released: number }>(
+        RELEASE_GROUP,
+        params
+      )
+      return rows[0]?.released ?? 0
+    }
+    if (!keys.length) {
+      return await release(this.#client)
+    }
+    const { result } = await withOrderingKeys(this.#transaction, keys, release)
+    return result
   }
 
   private hasQueuedSubscriber(eventName: string) {
@@ -633,6 +699,7 @@ export default class PostgresEventBusService extends AbstractEventBusModuleServi
       priority: delivery.priority,
       dedup_id: delivery.dedupId,
       event_group_id: eventGroupId ?? null,
+      ordering_key: delivery.orderingKey,
       status,
       wait_ms: waitMs,
       // A grouped event's delay counts from its group's release.

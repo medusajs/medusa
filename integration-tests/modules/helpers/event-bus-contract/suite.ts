@@ -613,6 +613,41 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
       })
     })
 
+    describe("ordering", () => {
+      it(`delivers the events of an ordering key in emit order ${declared(
+        behaviour.ordering === "per-key"
+          ? "per key, over priority"
+          : "the key is ignored"
+      )}`, async () => {
+        const subscriber = recorder()
+        await deliverBacklog({
+          concurrency: 1,
+          subscribe: (bus, delivers) =>
+            bus.subscribe(
+              "contract.created",
+              delivers ? subscriber : recorder()
+            ),
+          emit: (bus) =>
+            bus.emit(
+              ["1", "2", "3"].map((id, index) =>
+                message("contract.created", {
+                  data: { id },
+                  options: { orderingKey: "contract-key", priority: 3 - index },
+                })
+              )
+            ),
+        })
+
+        await waitFor(() => subscriber.mock.calls.length === 3)
+        const expected =
+          behaviour.ordering === "per-key" || behaviour.priority === "ignored"
+            ? ["1", "2", "3"]
+            : // Priority alone decides.
+              ["3", "2", "1"]
+        expect(subscriber.ids()).toEqual(expected)
+      })
+    })
+
     describe("grouped events", () => {
       it("are delivered only once their group is released", async () => {
         const bus = await startBus()
