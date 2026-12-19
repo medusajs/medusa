@@ -1,6 +1,6 @@
 # @medusajs/workflow-engine
 
-The runtime behind Medusa workflows: it executes compiled step graphs with retries, timeouts, async steps, compensation, schedules and child runs, and keeps all run state in a store (Postgres in applications, in memory for development and tests). It has no Medusa dependencies. `@medusajs/workflows-sdk` compiles `createWorkflow`/`createStep` code into its definitions, and the Workflow Engine Module (`@medusajs/workflows`) connects it to Medusa. See `ARCHITECTURE.md` for how the parts fit together.
+The runtime behind Medusa workflows: it executes compiled step graphs with retries, timeouts, async steps, compensation, schedules and child runs, and keeps all run state in a store (Postgres in applications, in memory for development and tests). Its only Medusa dependency is `@medusajs/utils`, of which it loads only the distributed dispatcher subpath (`@medusajs/utils/distributed-dispatcher`), though installing it installs all of utils' dependencies. `@medusajs/workflows-sdk` compiles `createWorkflow`/`createStep` code into its definitions, and the Workflow Engine Module (`@medusajs/workflows`) connects it to Medusa. See `ARCHITECTURE.md` for how the parts fit together.
 
 ## Using this package
 
@@ -14,10 +14,11 @@ Docs: https://docs.medusajs.com/resources/infrastructure-modules/workflow-engine
 - `src/engine/`: `createEngine` / `Engine` (start, resume, complete or fail a step, retry, cancel, find runs), run handles, and the timer handler.
 - `src/runtime/`: the `Executor` that drives one run (ready steps, retries, compensation, checkpoints), the run state, the step invoker, the run scope (`AsyncLocalStorage`), and the extension hooks in `middleware.ts`.
 - `src/store/`: the `Store` interface, `PostgresStore` (`src/store/postgres/`, one statement per write, fenced by the lease token), and `MemoryStore`.
-- `src/scheduling/`: the `Dispatcher` that claims due timers and schedules, timer helpers, and cron parsing.
+- `src/scheduling/`: the `Dispatcher` that claims due timers and schedules (on the distributed dispatcher's `PollingLoop`), timer helpers, and cron parsing.
 - `src/recovery/`: heartbeats, the reaper (one elected instance resumes runs of dead instances) and other periodic tasks.
 - `src/outbox/`: stages grouped events with the runs that emit them and publishes them when the root run succeeds.
-- `src/signals/`: the `Notifier` interface and the Redis and in-process notifiers. A wake is coalesced and only one worker claims it. Redis carries `runFinished` and `stepWaiting`; other run events stay on the instance that emits them.
+- `src/signals/`: the engine's notifier message types (`runFinished` and `stepWaiting` events) over the distributed dispatcher's notifiers. A wake is coalesced and only one worker claims it; other run events stay on the instance that emits them.
+- The generic parts (SQL client, claim and backoff SQL, polling loop, notifiers, clock, periodic tasks) come from `@medusajs/utils/distributed-dispatcher` (`packages/core/utils/src/distributed-dispatcher`). Files that moved there stay here as re-exports, since this package's tests import them by path.
 
 ## Development
 

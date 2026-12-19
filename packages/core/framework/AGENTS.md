@@ -9,6 +9,7 @@ Import from the subpaths below, not from the underlying packages (`@medusajs/uti
 | Subpath | What you get |
 | --- | --- |
 | `@medusajs/framework/utils` | `defineConfig`, `Modules`, `ContainerRegistrationKeys`, `model`, `MedusaService`, `Module`, `ModuleProvider`, `defineLink`, `MedusaError`, `QueryContext` (re-export of `@medusajs/utils`) |
+| `@medusajs/framework/utils/distributed-dispatcher` | Internal: the lease-based worker building blocks the workflow engine and the Postgres event bus share (re-export of `@medusajs/utils/distributed-dispatcher`) |
 | `@medusajs/framework/types` | All TS types: `MedusaContainer`, `I<Name>ModuleService`, `HttpTypes`, `ConfigModule` (re-export of `@medusajs/types`) |
 | `@medusajs/framework/workflows-sdk` | `createWorkflow`, `createStep`, `StepResponse`, `WorkflowResponse`, `transform`, `when` |
 | `@medusajs/framework/http` | `MedusaRequest`, `AuthenticatedMedusaRequest`, `MedusaResponse`, `defineMiddlewares`, `authenticate`, `validateAndTransformBody`, `validateAndTransformQuery`, `AuditRouteConfig` |

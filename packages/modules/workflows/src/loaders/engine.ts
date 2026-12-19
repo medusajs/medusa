@@ -13,10 +13,10 @@ import {
 import {
   createEngine,
   createOutbox,
-  createRedisNotifier,
   EngineConfig,
   MemoryStore,
   Notifier,
+  NotifierMessage,
   Store,
 } from "@medusajs/workflow-engine"
 import {
@@ -24,11 +24,13 @@ import {
   PostgresStore,
   SqlClient,
 } from "@medusajs/workflow-engine/postgres"
+import { acquireRedisNotifier } from "@medusajs/framework/utils/distributed-dispatcher"
 import { createEventPublisher } from "../events/event-group-router"
 import { tracingExtension } from "../middleware/tracing"
 import type { WorkflowsModuleOptions } from "../types"
 import { checkLegacyExecutions } from "./check-legacy-executions"
 import {
+  acquireEngineKnex,
   ApplicationKnex,
   createEngineKnex,
   enginePoolSize,
@@ -50,7 +52,7 @@ export type WorkflowEngineLifecycle = {
 
 function createNotifier(
   options: WorkflowsModuleOptions,
-  channel: string | undefined,
+  channel: string,
   logger?: Logger
 ): { notifier?: Notifier; close?: () => void } {
   const notifier = options.notifier
@@ -63,32 +65,24 @@ function createNotifier(
       'The notifier of the workflows module must be { type: "redis", url: "..." }.'
     )
   }
-  // Loaded only when a notifier is configured.
-  const Redis = require("ioredis")
-  const connect = () => {
-    const client = new Redis(notifier.url, { lazyConnect: true })
-    // ioredis reconnects by itself; without a listener a dropped connection
-    // is reported as an unhandled error event. Polling covers the gap.
-    let reported = false
-    client.on("error", (error: Error) => {
-      if (!reported) {
-        reported = true
-        logger?.warn(`Workflow engine notifier lost Redis: ${error.message}`)
-      }
-    })
-    client.on("ready", () => {
-      reported = false
-    })
-    return client
-  }
-  const publisher = connect()
-  const subscriber = connect()
-  return {
-    notifier: createRedisNotifier({ publisher, subscriber, channel }),
-    close: () => {
-      publisher.disconnect()
-      subscriber.disconnect()
+  // Shared with other consumers in this process on the same Redis and
+  // channel.
+  const shared = acquireRedisNotifier<
+    Exclude<NotifierMessage, { type: "wake" }>
+  >({
+    url: notifier.url,
+    channel,
+    // Loaded only when a notifier is configured.
+    connect: (url) => {
+      const Redis = require("ioredis")
+      return new Redis(url, { lazyConnect: true })
     },
+    onConnectionLost: (error) =>
+      logger?.warn(`Workflow engine notifier lost Redis: ${error.message}`),
+  })
+  return {
+    notifier: shared.value,
+    close: () => void shared.release(),
   }
 }
 
@@ -99,7 +93,8 @@ function createNotifier(
 function createStore(
   options: WorkflowsModuleOptions,
   knex: ApplicationKnex | undefined,
-  configModule: ConfigModule | undefined
+  configModule: ConfigModule | undefined,
+  logger?: Logger
 ): { store: Store; client?: SqlClient; close?: () => Promise<void> } {
   const storeType = options.store ?? (knex ? "postgres" : "memory")
   if (storeType === "memory") {
@@ -113,9 +108,11 @@ function createStore(
   }
 
   const clientOptions = { preparedStatements: !!options.preparedStatements }
-  const engineKnex = createEngineKnex(configModule, knex, {
+  const enginePool = acquireEngineKnex(configModule, knex, {
     max: enginePoolSize(options.maxConcurrentRuns),
+    logger,
   })
+  const engineKnex = enginePool.value
   const heartbeatKnex = engineKnex
     ? createEngineKnex(configModule, knex, { max: 1 })
     : undefined
@@ -127,11 +124,9 @@ function createStore(
       : undefined,
     queryClient: fromKnex(knex),
   })
-  const close = engineKnex
-    ? async () => {
-        await Promise.all([engineKnex.destroy(), heartbeatKnex?.destroy()])
-      }
-    : undefined
+  const close = async () => {
+    await Promise.all([enginePool.release(), heartbeatKnex?.destroy()])
+  }
   return { store, client, close }
 }
 
@@ -151,7 +146,7 @@ export default async function engineLoader({
     store,
     client,
     close: closeStore,
-  } = createStore(options, knex, configModule)
+  } = createStore(options, knex, configModule, logger)
   const { notifier, close: closeNotifier } = client
     ? createNotifier(options, notifierChannel(configModule, knex), logger)
     : {}
