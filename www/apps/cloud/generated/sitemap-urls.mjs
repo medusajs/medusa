@@ -112,6 +112,7 @@ export const sitemapUrls = [
   "/search/settings",
   "/security/analytics",
   "/security/data-protection",
+  "/security/firewall",
   "/security",
   "/setup-locally/docker",
   "/setup-locally",

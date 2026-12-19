@@ -665,6 +665,11 @@ export const sidebar = [
               },
               {
                 type: "link",
+                title: "Firewall Rules",
+                path: "/security/firewall",
+              },
+              {
+                type: "link",
                 title: "Data Protection",
                 path: "/security/data-protection",
               },

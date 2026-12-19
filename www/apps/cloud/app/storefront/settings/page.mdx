@@ -48,6 +48,8 @@ CDN caching works as follows:
 - The CDN never caches responses that set cookies, or responses whose `Cache-Control` header has `private` or `no-store`.
 - You choose what to cache with standard `Cache-Control` headers. There's no other configuration.
 
+By default, the CDN treats URLs with different query parameters as different pages. To cache them as the same page, [ignore those query parameters](#ignore-query-parameters-in-the-cdn-cache).
+
 CDN caching also benefits storefronts that already cache pages and `fetch` requests, such as with [Next.js ISR](../page.mdx#nextjs-isr-caching). Those caches still run your storefront's code on every request, while the CDN skips it entirely.
 
 <Note type="warning">
@@ -55,6 +57,20 @@ CDN caching also benefits storefronts that already cache pages and `fetch` reque
 Revalidating with Next.js's `revalidateTag` or `revalidatePath` doesn't clear the CDN cache. To remove pages from the CDN cache when your data changes, [purge the CDN cache](#purge-the-cdn-cache) from your storefront's code.
 
 </Note>
+
+### Ignore Query Parameters in the CDN Cache
+
+<RolesBadge roles={["developer"]} />
+
+You can set query parameters that the CDN ignores when it matches a request with a cached response. This is useful for query parameters that don't change a page's content, such as marketing tracking parameters like `utm_source`. The CDN then serves the same cached page for URLs that differ only in those parameters.
+
+To set the ignored query parameters:
+
+1. [Go to the environment's dashboard](../../environments/page.mdx#view-projects-environments-on-cloud).
+2. Click **Storefront** in the sidebar.
+3. Make sure the CDN caching setting is on. The **Ignored query parameters** field only appears when CDN caching is on.
+4. In the **Ignored query parameters** field, enter one query parameter name per line.
+5. Click **Save** below the field.
 
 ### Purge the CDN Cache
 
