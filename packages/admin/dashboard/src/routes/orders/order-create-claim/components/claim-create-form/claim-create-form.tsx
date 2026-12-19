@@ -548,8 +548,12 @@ export const ClaimCreateForm = ({
       }
 
       const variantIds = inboundItems
-        .map((item) => item?.variant_id)
+        .map((item) => itemsMap.get(item.item_id)?.variant_id)
         .filter(Boolean) as string[]
+
+      if (!variantIds.length) {
+        return ret
+      }
 
       const variants = (
         await sdk.admin.productVariant.list({
