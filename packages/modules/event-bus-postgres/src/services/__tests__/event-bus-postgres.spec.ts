@@ -92,8 +92,8 @@ describe("PostgresEventBusService", () => {
     ])
   })
 
-  it("stores grouped events without running interceptors or in-process subscribers, and keeps them at least a day", async () => {
-    const { bus, knex, logger } = createBus()
+  it("stores grouped events without running interceptors or in-process subscribers, with their delay, and keeps them at least a day", async () => {
+    const { bus, knex } = createBus()
     const interceptor = jest.fn()
     const inProcess = jest.fn()
     bus.addInterceptor(interceptor)
@@ -115,56 +115,94 @@ describe("PostgresEventBusService", () => {
         event_name: "a",
         status: "grouped",
         event_group_id: "group",
+        delay_ms: 100,
         wait_ms: 24 * 60 * 60 * 1000,
       }),
     ])
     expect(JSON.parse(knex.raw.mock.calls[1][1][0])).toEqual([
-      expect.objectContaining({ wait_ms: 2 * 24 * 60 * 60 * 1000 }),
+      expect.objectContaining({
+        delay_ms: null,
+        wait_ms: 2 * 24 * 60 * 60 * 1000,
+      }),
     ])
-    expect(logger.warn).toHaveBeenCalledWith(
-      'The Postgres event bus ignores "delay" for grouped events.'
-    )
   })
 
-  it("runs interceptors and in-process subscribers when a group is released, and releases only events with a queued subscriber", async () => {
+  it("doesn't store a grouped event that no subscriber or interceptor would see", async () => {
+    const { bus, knex } = createBus()
+    bus.subscribe("queued", jest.fn())
+    bus.subscribe("in-process", jest.fn(), { inProcess: true })
+
+    await bus.emit(
+      ["queued", "in-process", "unseen"].map((name) => ({
+        name,
+        data: {},
+        metadata: { eventGroupId: "group" },
+      }))
+    )
+
+    expect(
+      JSON.parse(knex.raw.mock.calls[0][1][0]).map(
+        (row: { event_name: string }) => row.event_name
+      )
+    ).toEqual(["queued", "in-process"])
+  })
+
+  it("takes the group first, then runs interceptors and in-process subscribers on every event of it", async () => {
     const { bus, knex } = createBus()
     const interceptor = jest.fn()
     const inProcess = jest.fn()
     bus.addInterceptor(interceptor)
     bus.subscribe("a", jest.fn())
     bus.subscribe("b", inProcess, { inProcess: true })
-    const row = (id: string, event_name: string, dedup_id: string | null) => ({
+    const row = (id: string, event_name: string, released: boolean) => ({
       id,
       event_name,
       data: { id },
       metadata: { eventGroupId: "group" },
-      dedup_id,
+      released,
     })
-    knex.raw
-      .mockResolvedValueOnce({
-        rows: [row("1", "a", "d"), row("2", "a", "d"), row("3", "b", null)],
-      })
-      .mockResolvedValueOnce({ rows: [{ released: 1 }] })
+    knex.raw.mockResolvedValueOnce({
+      rows: [row("1", "a", true), row("2", "a", false), row("3", "b", false)],
+    })
 
     await bus.releaseGroupedEvents("group")
 
+    expect(knex.raw).toHaveBeenCalledTimes(1)
+    // knex binds parameters in the order they appear in the statement.
+    const bindings = knex.raw.mock.calls[0][1]
+    expect(bindings[0]).toBe("group")
+    expect(bindings).toContainEqual(["a"])
+    const publishedAt = bindings.find(
+      (binding: unknown) => typeof binding === "string" && binding !== "group"
+    )
     expect(interceptor).toHaveBeenCalledTimes(3)
     expect(interceptor).toHaveBeenCalledWith(expect.anything(), {
       isGrouped: true,
       eventGroupId: "group",
     })
     expect(inProcess).toHaveBeenCalledTimes(1)
-    const [released, read] = knex.raw.mock.calls[1][1]
-    expect(JSON.parse(released)).toEqual([
-      {
-        id: "1",
-        metadata: expect.objectContaining({
-          eventGroupId: "group",
-          published_at: expect.any(String),
-        }),
-      },
-    ])
-    expect(read).toEqual(["1", "2", "3"])
+    expect(inProcess.mock.calls[0][0].metadata.published_at).toEqual(
+      new Date(publishedAt)
+    )
+  })
+
+  it("runs nothing for a group another release already took", async () => {
+    const { bus } = createBus()
+    const interceptor = jest.fn()
+    bus.addInterceptor(interceptor)
+
+    await bus.releaseGroupedEvents("group")
+
+    expect(interceptor).not.toHaveBeenCalled()
+  })
+
+  it("keeps every event when a wildcard subscriber is queued", async () => {
+    const { bus, knex } = createBus()
+    bus.subscribe("*", jest.fn())
+
+    await bus.releaseGroupedEvents("group")
+
+    expect(knex.raw.mock.calls[0][1]).toContain(null)
   })
 
   it("doesn't deliver on a server instance", async () => {

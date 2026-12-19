@@ -4,12 +4,21 @@ import {
 } from "@medusajs/framework/utils/distributed-dispatcher"
 
 const TABLE = "event_bus_message"
-// Matches the partial index, which DML scopes to rows not soft-deleted.
-const PENDING = `status = 'pending' AND deleted_at IS NULL`
-const DEAD = `status = 'dead' AND deleted_at IS NULL`
-const GROUPED = `status = 'grouped' AND deleted_at IS NULL`
-const as = (alias: string, condition: string) =>
-  condition.replace(/(status|deleted_at)/g, `${alias}.$1`)
+// Match the partial indexes, which DML scopes to rows not soft-deleted.
+const withStatus =
+  (status: string) =>
+  (alias = "") => {
+    const column = alias ? `${alias}.` : ""
+    return `${column}status = '${status}' AND ${column}deleted_at IS NULL`
+  }
+const pending = withStatus("pending")
+const dead = withStatus("dead")
+const grouped = withStatus("grouped")
+const PENDING = pending()
+const DEAD = dead()
+const GROUPED = grouped()
+// The dedup index's predicate, which `ON CONFLICT` must name.
+const DEDUP_CONFLICT = `(dedup_id) WHERE ${PENDING} AND dedup_id IS NOT NULL`
 
 export const PURGE_BATCH_SIZE = 1000
 
@@ -50,9 +59,9 @@ export type DeadLetterRow = Pick<
  */
 export const INSERT_MESSAGES = `INSERT INTO ${TABLE}
        (id, event_name, data, metadata, max_attempts, backoff, priority,
-        dedup_id, event_group_id, status, available_at)
+        dedup_id, event_group_id, delay_ms, status, available_at)
        SELECT m.id, m.event_name, m.data, m.metadata, m.max_attempts, m.backoff,
-              m.priority, m.dedup_id, m.event_group_id, m.status,
+              m.priority, m.dedup_id, m.event_group_id, m.delay_ms, m.status,
               now() + ${msInterval("m.wait_ms")}
        FROM jsonb_to_recordset($1::jsonb) AS m(
          id text,
@@ -64,10 +73,11 @@ export const INSERT_MESSAGES = `INSERT INTO ${TABLE}
          priority integer,
          dedup_id text,
          event_group_id text,
+         delay_ms integer,
          status text,
          wait_ms bigint
        )
-       ON CONFLICT (dedup_id) WHERE ${PENDING} DO NOTHING`
+       ON CONFLICT ${DEDUP_CONFLICT} DO NOTHING`
 
 /**
  * $1: owner, $2: lease in milliseconds, $3: limit. A claim counts as a
@@ -199,57 +209,58 @@ export const RETRY_DEAD = `UPDATE ${TABLE}
        WHERE id IN (
          SELECT DISTINCT ON (coalesce(d.dedup_id, d.id)) d.id
          FROM ${TABLE} d
-         WHERE d.id = ANY($1::text[]) AND ${as("d", DEAD)}
+         WHERE d.id = ANY($1::text[]) AND ${dead("d")}
            AND NOT EXISTS (
              SELECT 1 FROM ${TABLE} p
-             WHERE p.dedup_id = d.dedup_id AND ${as("p", PENDING)}
+             WHERE p.dedup_id = d.dedup_id AND ${pending("p")}
            )
          ORDER BY coalesce(d.dedup_id, d.id), d.available_at, d.id
        )
        RETURNING id`
 
-export type GroupedRow = {
+export type ReleasedRow = {
   id: string
   event_name: string
   data: unknown
   metadata: Record<string, unknown> | null
-  dedup_id: string | null
+  released: boolean
 }
 
 /**
- * $1: event group id. In emit order, which ids follow.
+ * $1: event group id, $2: the event names with a queued subscriber, or null
+ * for all, $3: `published_at`. Takes the whole group in one statement, so of
+ * two releases of a group only one gets its rows. The rows to deliver are
+ * inserted again as pending, under the same id and in emit order, which ids
+ * follow; `ON CONFLICT` drops those whose dedup id is pending, including a
+ * repeat within the group. Returns every row taken, in emit order, and whether
+ * it was released.
  */
-export const SELECT_GROUP = `SELECT id, event_name, data, metadata, dedup_id
-       FROM ${TABLE}
-       WHERE ${GROUPED} AND event_group_id = $1
-       ORDER BY id`
-
-/**
- * $1: a JSON array of `{ id, metadata }` to make pending, $2: every id read
- * from the group. Of those, the ones not made pending are deleted: they had no
- * subscriber, or their dedup id is already pending. Returns how many were
- * made pending.
- */
-export const RELEASE_GROUP = `WITH released AS (
-         UPDATE ${TABLE} t
-         SET status = 'pending',
-             metadata = r.metadata,
-             available_at = now(),
-             updated_at = now()
-         FROM jsonb_to_recordset($1::jsonb) AS r(id text, metadata jsonb)
-         WHERE t.id = r.id AND ${as("t", GROUPED)}
-           AND NOT EXISTS (
-             SELECT 1 FROM ${TABLE} p
-             WHERE p.dedup_id = t.dedup_id AND ${as("p", PENDING)}
-           )
-         RETURNING t.id
-       ),
-       dropped AS (
+export const RELEASE_GROUP = `WITH taken AS (
          DELETE FROM ${TABLE}
-         WHERE id = ANY($2::text[]) AND ${GROUPED}
-           AND id NOT IN (SELECT id FROM released)
+         WHERE ${GROUPED} AND event_group_id = $1
+         RETURNING id, event_name, data, metadata, max_attempts, backoff,
+                   priority, dedup_id, event_group_id, delay_ms, created_at
+       ),
+       released AS (
+         INSERT INTO ${TABLE}
+           (id, event_name, data, metadata, max_attempts, backoff, priority,
+            dedup_id, event_group_id, created_at, available_at)
+         SELECT id, event_name, data,
+                coalesce(metadata, '{}'::jsonb)
+                  || jsonb_build_object('published_at', $3::text),
+                max_attempts, backoff, priority, dedup_id, event_group_id,
+                created_at, now() + ${msInterval("coalesce(delay_ms, 0)")}
+         FROM taken
+         WHERE $2::text[] IS NULL OR event_name = ANY($2::text[])
+         ORDER BY id
+         ON CONFLICT ${DEDUP_CONFLICT} DO NOTHING
+         RETURNING id
        )
-       SELECT count(*)::int AS released FROM released`
+       SELECT t.id, t.event_name, t.data, t.metadata,
+              r.id IS NOT NULL AS released
+       FROM taken t
+       LEFT JOIN released r ON r.id = t.id
+       ORDER BY t.id`
 
 /**
  * $1: event group id, $2: event names to clear, or null for all.

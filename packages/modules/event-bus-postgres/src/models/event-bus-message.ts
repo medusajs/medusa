@@ -1,4 +1,4 @@
-import { model } from "@medusajs/framework/utils"
+import { EventPriority, model } from "@medusajs/framework/utils"
 
 /**
  * One emitted event, whatever its number of subscribers. Delivered rows are
@@ -15,11 +15,13 @@ export const EventBusMessage = model
     // be released or cleared.
     status: model.enum(["pending", "dead", "grouped"]).default("pending"),
     // Lower is claimed first.
-    priority: model.number().default(100),
+    priority: model.number().default(EventPriority.DEFAULT),
     // `job:<jobId>` or `dedup:<id>`. Unique among pending rows, so an emit
     // with the id of a pending row is dropped.
     dedup_id: model.text().nullable(),
     event_group_id: model.text().nullable(),
+    // A grouped row's `delay`, which starts when its group is released.
+    delay_ms: model.number().nullable(),
     // Resolved from the emit options when the event is stored.
     max_attempts: model.number().default(1),
     backoff: model.json().nullable(),
@@ -54,14 +56,16 @@ export const EventBusMessage = model
     },
     {
       name: "IDX_event_bus_message_claim",
-      on: ["priority", "available_at"],
+      // Matches the claim's order in full: rows of one emit share
+      // `available_at`, and a partial match sorts the whole backlog.
+      on: ["priority", "available_at", "id"],
       where: "status = 'pending'",
     },
     {
       name: "IDX_event_bus_message_dedup",
       on: ["dedup_id"],
       unique: true,
-      where: "status = 'pending'",
+      where: "status = 'pending' AND dedup_id IS NOT NULL",
     },
     {
       name: "IDX_event_bus_message_group",

@@ -31,8 +31,9 @@ export type EventBusPostgresEmitOptions = {
    */
   internal?: boolean
   /**
-   * How long to wait before the event can be delivered, in milliseconds.
-   * Ignored, with a warning, for grouped events.
+   * How long to wait before the event can be delivered, in milliseconds. For
+   * a grouped event, the wait starts when its group is released, and is at
+   * most about 24 days.
    */
   delay?: number
   /**

@@ -31,13 +31,12 @@ import { Dispatcher } from "./dispatcher"
 import {
   CLEAR_GROUP,
   DeadLetterRow,
-  GroupedRow,
   INSERT_MESSAGES,
   LIST_DEAD,
   MessageRow,
   RELEASE_GROUP,
+  ReleasedRow,
   RETRY_DEAD,
-  SELECT_GROUP,
 } from "./sql"
 
 type ApplicationKnex = Parameters<typeof fromKnex>[0]
@@ -63,7 +62,9 @@ const DEFAULT_ACQUIRE_TIMEOUT_MS = 60_000
 // `groupedEventsTTL` when that is longer. Redis's 10-minute default would drop
 // the groups of long-running workflows.
 const MIN_GROUP_RETENTION_MS = 24 * 60 * 60 * 1000
-const UNIQUE_VIOLATION = "23505"
+// `delay_ms` is an integer column: a grouped event's delay is capped at about
+// 24 days.
+const MAX_GROUPED_DELAY_MS = 2_147_483_647
 // Monotonic, so the ids of one process sort in emit order, which grouped
 // events are released in and equal priorities are claimed in.
 const nextId = monotonicFactory()
@@ -213,22 +214,24 @@ export default class PostgresEventBusService
             waitMs: delivery.delayMs,
           })
         }),
-      // Grouped events are filtered by subscriber when their group is
-      // released, as in the Redis provider.
-      ...toGroup.map((message) => {
-        const delivery = this.resolveDelivery(message, options)
-        if (delivery.delayMs > 0) {
-          this.warnOnce(
-            "grouped:delay",
-            `The Postgres event bus ignores "delay" for grouped events.`
-          )
-        }
-        return this.toRow(message, delivery, {
-          status: "grouped",
-          eventGroupId: message.metadata!.eventGroupId!,
-          waitMs: groupExpiresInMs,
-        })
-      }),
+      // Interceptors and in-process subscribers see grouped events at
+      // release too, so only an event nothing will see is dropped here.
+      ...toGroup
+        .filter(
+          (message) =>
+            this.hasQueuedSubscriber(message.name) ||
+            this.hasInProcessSubscriber(message.name) ||
+            this.interceptorSubscribers_.size > 0
+        )
+        .map((message) => {
+          const delivery = this.resolveDelivery(message, options)
+          return this.toRow(message, delivery, {
+            status: "grouped",
+            eventGroupId: message.metadata!.eventGroupId!,
+            waitMs: groupExpiresInMs,
+            delayMs: Math.min(delivery.delayMs, MAX_GROUPED_DELAY_MS),
+          })
+        }),
     ]
 
     if (!rows.length) {
@@ -242,8 +245,9 @@ export default class PostgresEventBusService
   }
 
   /**
-   * Makes the group's events deliverable: interceptors and in-process subscribers
-   * run now, and events without a queued subscriber, or whose dedup id is
+   * Makes the group's events deliverable. The rows are taken first, so when a
+   * group is released twice only one release runs interceptors and in-process
+   * subscribers. Events without a queued subscriber, or whose dedup id is
    * already pending, are dropped.
    */
   async releaseGroupedEvents(eventGroupId: string): Promise<void> {
@@ -251,68 +255,31 @@ export default class PostgresEventBusService
       return
     }
 
-    const { rows } = await this.#client.query<GroupedRow>(SELECT_GROUP, [
+    const publishedAt = new Date()
+    const { rows } = await this.#client.query<ReleasedRow>(RELEASE_GROUP, [
       eventGroupId,
+      this.queuedEventNames(),
+      publishedAt.toISOString(),
     ])
     if (!rows.length) {
       return
     }
 
     const events = rows.map((row) => ({
-      row,
-      event: {
-        name: row.event_name,
-        data: row.data,
-        metadata: this.parseEventMetadataDates(row.metadata ?? undefined),
-      },
+      name: row.event_name,
+      data: row.data,
+      metadata: this.parseEventMetadataDates(row.metadata ?? undefined),
     }))
-    events.forEach(({ event }) =>
+    events.forEach((event) =>
       this.callInterceptors(event, { isGrouped: true, eventGroupId })
     )
-    const published = events.map(({ row, event }) => ({
-      row,
-      event: {
+    this.runInProcessSubscribers(
+      events.map((event) => ({
         ...event,
-        metadata: this.withPublishedAtMetadata(event.metadata),
-      },
-    }))
-    this.runInProcessSubscribers(published.map(({ event }) => event))
-
-    const dedupIds = new Set<string>()
-    const toRelease = published.filter(({ row }) => {
-      if (!this.hasQueuedSubscriber(row.event_name)) {
-        return false
-      }
-      if (row.dedup_id) {
-        if (dedupIds.has(row.dedup_id)) {
-          return false
-        }
-        dedupIds.add(row.dedup_id)
-      }
-      return true
-    })
-
-    const params = [
-      JSON.stringify(
-        toRelease.map(({ row, event }) => ({
-          id: row.id,
-          metadata: event.metadata,
-        }))
-      ),
-      rows.map((row) => row.id),
-    ]
-    let released: number
-    try {
-      released = await this.#releaseGroup(params)
-    } catch (error) {
-      // An emit can make a dedup id pending between the check and the
-      // update; the retry then drops that row.
-      if ((error as { code?: string })?.code !== UNIQUE_VIOLATION) {
-        throw error
-      }
-      released = await this.#releaseGroup(params)
-    }
-    if (released) {
+        metadata: { ...event.metadata, published_at: publishedAt },
+      }))
+    )
+    if (rows.some((row) => row.released)) {
       this.#dispatcher?.wake()
     }
   }
@@ -370,14 +337,6 @@ export default class PostgresEventBusService
     return rows.map((row) => row.id)
   }
 
-  async #releaseGroup(params: unknown[]): Promise<number> {
-    const { rows } = await this.#client.query<{ released: number }>(
-      RELEASE_GROUP,
-      params
-    )
-    return rows[0]?.released ?? 0
-  }
-
   private hasQueuedSubscriber(eventName: string) {
     // In-process subscribers are not in this map, so an event only they
     // subscribe to is not stored.
@@ -385,6 +344,26 @@ export default class PostgresEventBusService
       !!this.eventToSubscribersMap.get(eventName)?.length ||
       !!this.eventToSubscribersMap.get("*")?.length
     )
+  }
+
+  private hasInProcessSubscriber(eventName: string) {
+    return (
+      !!this.inProcessSubscribers_.get(eventName)?.length ||
+      !!this.inProcessSubscribers_.get("*")?.length
+    )
+  }
+
+  /**
+   * The event names a release keeps, or null for all when a wildcard
+   * subscriber is queued.
+   */
+  private queuedEventNames(): string[] | null {
+    if (this.eventToSubscribersMap.get("*")?.length) {
+      return null
+    }
+    return [...this.eventToSubscribersMap]
+      .filter(([, subscribers]) => subscribers.length)
+      .map(([eventName]) => String(eventName))
   }
 
   private resolveDelivery(
@@ -411,7 +390,13 @@ export default class PostgresEventBusService
       status,
       eventGroupId,
       waitMs,
-    }: { status: "pending" | "grouped"; eventGroupId?: string; waitMs: number }
+      delayMs,
+    }: {
+      status: "pending" | "grouped"
+      eventGroupId?: string
+      waitMs: number
+      delayMs?: number
+    }
   ) {
     return {
       id: `evbus_${nextId()}`,
@@ -423,6 +408,7 @@ export default class PostgresEventBusService
       priority: delivery.priority,
       dedup_id: delivery.dedupId,
       event_group_id: eventGroupId ?? null,
+      delay_ms: delayMs || null,
       status,
       wait_ms: waitMs,
     }
