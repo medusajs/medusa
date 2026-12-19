@@ -68,14 +68,16 @@ export function createRedisNotifier<
 >(options: {
   publisher: RedisPublisher
   subscriber: RedisSubscriber
-  channel?: string
+  channel: string
 }): Notifier<Event> {
-  const prefix = options.channel ?? "workflow_engine"
+  const prefix = options.channel
   const wakeChannel = (target?: string) =>
     target === undefined ? `${prefix}:wake` : `${prefix}:wake:${target}`
   const eventsChannel = `${prefix}:events`
   const wakeLock = (target?: string) =>
-    target === undefined ? `${prefix}:wake-lock` : `${prefix}:wake-lock:${target}`
+    target === undefined
+      ? `${prefix}:wake-lock`
+      : `${prefix}:wake-lock:${target}`
   const wakes = createWakeWindows((message) =>
     options.publisher.publish(
       wakeChannel(message.target),
@@ -159,16 +161,25 @@ export function createRedisNotifier<
           // A malformed message is dropped.
         }
       }
-      options.subscriber.on("message", listener)
-      for (const channel of subscribed) {
-        await subscribeChannel(channel)
-      }
-      return async () => {
+      const unsubscribe = async (channels: string[]) => {
         options.subscriber.off?.("message", listener)
-        for (const channel of subscribed) {
+        for (const channel of channels) {
           await unsubscribeChannel(channel)
         }
       }
+      options.subscriber.on("message", listener)
+      const joined: string[] = []
+      try {
+        for (const channel of subscribed) {
+          await subscribeChannel(channel)
+          joined.push(channel)
+        }
+      } catch (error) {
+        // `subscribeChannel` already dropped the channel that failed.
+        await unsubscribe(joined).catch(() => undefined)
+        throw error
+      }
+      return () => unsubscribe(subscribed)
     },
     async claimWake(owner, ttlMs, target) {
       const result = await options.publisher.eval(
@@ -181,7 +192,13 @@ export function createRedisNotifier<
       return Number(result) === 1
     },
     async releaseWake(owner, target) {
-      await options.publisher.eval(RELEASE_WAKE, 1, wakeLock(target), owner, "0")
+      await options.publisher.eval(
+        RELEASE_WAKE,
+        1,
+        wakeLock(target),
+        owner,
+        "0"
+      )
     },
   }
 }

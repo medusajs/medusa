@@ -1,12 +1,19 @@
-import { createRedisNotifier as createQueueRedisNotifier } from "@medusajs/utils/distributed-dispatcher"
+import { createRedisNotifier as createDispatcherRedisNotifier } from "@medusajs/utils/distributed-dispatcher"
 import { Notifier, RunEventMessage } from "./notifier"
 
 /**
  * The engine's Redis notifier, see `createRedisNotifier` in
- * `@medusajs/utils/distributed-dispatcher`.
+ * `@medusajs/utils/distributed-dispatcher`. `channel` defaults to
+ * `workflow_engine`.
  */
 export function createRedisNotifier(
-  options: Parameters<typeof createQueueRedisNotifier>[0]
+  options: Omit<
+    Parameters<typeof createDispatcherRedisNotifier>[0],
+    "channel"
+  > & { channel?: string }
 ): Notifier {
-  return createQueueRedisNotifier<RunEventMessage>(options)
+  return createDispatcherRedisNotifier<RunEventMessage>({
+    ...options,
+    channel: options.channel ?? "workflow_engine",
+  })
 }

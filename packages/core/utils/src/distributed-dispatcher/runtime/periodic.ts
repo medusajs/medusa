@@ -5,8 +5,8 @@ export interface PeriodicTask {
   everyMs: number
   run(): Promise<unknown>
   /**
-   * With `PeriodicTasksOptions.quiet`, the task skips the turns on which the
-   * store had no activity in the last minute, until it has gone
+   * With `PeriodicTasksOptions.quiet`, the task skips the turns on which no
+   * `activity()` was reported in the last minute, until it has gone
    * `quiet.maxIdleMs` without running.
    */
   whenActive?: boolean
@@ -21,8 +21,8 @@ const PERIOD_JITTER = 0.1
 const ACTIVE_WITHIN_MS = 60_000
 
 /**
- * Runs tasks on fixed intervals, each up to 10% shorter. A run never overlaps the previous run of the
- * same task.
+ * Runs tasks on fixed intervals, each up to 10% shorter. A run never overlaps
+ * the previous run of the same task.
  */
 export class PeriodicTasks {
   #handles = new Map<string, unknown>()
@@ -54,7 +54,7 @@ export class PeriodicTasks {
   }
 
   /**
-   * Records that the store was used.
+   * Records that the database was used.
    */
   activity() {
     this.#lastActivity = this.clock.now()

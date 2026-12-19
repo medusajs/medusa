@@ -1,8 +1,9 @@
 import { Clock, jittered, waitAtMost } from "./clock"
 
+// How soon an item that is due but was not claimed is checked again.
+const DUE_RETRY_MS = 1000
 // Polls are up to this much shorter than the interval, so instances that
 // started together do not poll at once.
-const DUE_RETRY_MS = 1000
 const POLL_JITTER = 0.2
 // Bounds the wake-up times kept; the latest ones are dropped first and caught
 // by polling.
@@ -157,7 +158,10 @@ export class PollingLoop {
       capacity > 0
         ? await this.options.nextDueAt().catch((error) => {
             // The poll interval still applies.
-            this.options.onError("Failed to read the next due timer", error)
+            this.options.onError(
+              "Failed to read when the next item is due",
+              error
+            )
             return null
           })
         : null

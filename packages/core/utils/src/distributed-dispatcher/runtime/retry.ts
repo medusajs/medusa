@@ -1,3 +1,9 @@
+/**
+ * Doublings after which the backoff stops growing, so the delay stays finite
+ * before `maxDelayMs` caps it.
+ */
+export const MAX_BACKOFF_DOUBLINGS = 40
+
 export interface RetryPolicy {
   /**
    * The delay after the first failed attempt. It doubles with every attempt.
@@ -19,7 +25,7 @@ export function retryDelayMs(
   failedAttempts: number
 ) {
   return Math.min(
-    policy.baseDelayMs * 2 ** Math.min(failedAttempts, 40),
+    policy.baseDelayMs * 2 ** Math.min(failedAttempts, MAX_BACKOFF_DOUBLINGS),
     policy.maxDelayMs
   )
 }

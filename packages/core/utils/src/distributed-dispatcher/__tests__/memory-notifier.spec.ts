@@ -42,4 +42,18 @@ describe("memory notifier targets", () => {
     await notifier.releaseWake("b", "events")
     expect(await notifier.claimWake("c", 1_000, "events")).toBe(true)
   })
+
+  it("does not deliver wakes to a subscriber that asked for none", async () => {
+    const notifier = createMemoryNotifier<{ type: "event"; origin: string }>()
+    const received: Array<{ type: string }> = []
+    await notifier.subscribe((message) => received.push(message), {
+      wake: false,
+    })
+
+    await notifier.publish({ type: "wake", origin: "a" })
+    await notifier.publish({ type: "event", origin: "a" })
+    await wait(20)
+
+    expect(received).toEqual([{ type: "event", origin: "a" }])
+  })
 })

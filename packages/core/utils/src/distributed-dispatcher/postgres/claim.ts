@@ -1,9 +1,15 @@
+import { MAX_BACKOFF_DOUBLINGS } from "../runtime/retry"
+
 /**
  * A number of milliseconds, a parameter or column, as an interval.
  */
 export const msInterval = (value: string) =>
   `(${value}::bigint * interval '1 millisecond')`
 
+/**
+ * The parts of a claim statement. Values are SQL text: parameters (`$n`),
+ * columns or expressions.
+ */
 export interface ClaimSql {
   table: string
   /**
@@ -14,25 +20,19 @@ export interface ClaimSql {
    * The column that identifies a row. Defaults to `id`.
    */
   key?: string
-  /**
-   * The parameters (`$n`) that hold the owner and the claim's length in
-   * milliseconds.
-   */
+  /** Who claims the rows. */
   owner: string
+  /** How long the claim lasts, in milliseconds. */
   claimMs: string
-  /**
-   * The columns that hold who claimed a row and until when.
-   */
+  /** The column that holds who claimed a row. */
   ownerColumn: string
+  /** The column that holds until when a row is claimed. */
   leaseColumn: string
   /**
    * Assignments made with the claim, such as `updated_at = now()`.
    */
   alsoSet?: string[]
-  /**
-   * Which rows are due, written for a line indented by 10 spaces after
-   * `WHERE`: further lines start with `           AND`.
-   */
+  /** Which rows are due. */
   where: string
   orderBy: string
   limit: string
@@ -72,7 +72,7 @@ export function claimSql(claim: ClaimSql) {
 /**
  * The delay before the next attempt, as an interval: `baseMs` doubled for
  * every earlier failed attempt, at most `maxMs`. The arguments are SQL
- * expressions.
+ * expressions. Matches `retryDelayMs`.
  */
 export function backoffSql(backoff: {
   attempts: string
@@ -80,7 +80,7 @@ export function backoffSql(backoff: {
   maxMs: string
 }) {
   return `LEAST(
-             ${backoff.baseMs}::double precision * power(2, LEAST(${backoff.attempts}, 40)),
+             ${backoff.baseMs}::double precision * power(2, LEAST(${backoff.attempts}, ${MAX_BACKOFF_DOUBLINGS})),
              ${backoff.maxMs}::double precision
            ) * interval '1 millisecond'`
 }
