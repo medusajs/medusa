@@ -87,7 +87,9 @@ Events are delivered by instances whose `workerMode` is `worker` or `shared`. Gr
 An event whose subscribers still fail after its last attempt is kept for 30 days. List and retry dead letters from the module's service:
 
 ```ts
-const eventBus = container.resolve(Modules.EVENT_BUS)
+import type { IPostgresEventBusService } from "@medusajs/medusa/event-bus-postgres"
+
+const eventBus = container.resolve<IPostgresEventBusService>(Modules.EVENT_BUS)
 
 const deadLetters = await eventBus.listDeadLetters({ eventName: "order.placed" })
 await eventBus.retryDeadLetters(deadLetters.map((deadLetter) => deadLetter.id))

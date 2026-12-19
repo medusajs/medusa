@@ -73,8 +73,7 @@ export const DELETE_DELIVERED = `DELETE FROM ${TABLE}
 
 /**
  * $1: id, $2: owner, $3: completed subscriber ids (JSON), $4: whether the row
- * is dead, $5: retry delay in milliseconds, $6: last error. A dead row keeps
- * the time it died in `available_at`.
+ * is dead, $5: retry delay in milliseconds, $6: last error.
  */
 export const RECORD_FAILURE = `UPDATE ${TABLE}
        SET attempts = attempts + 1,
