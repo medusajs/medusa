@@ -1,5 +1,5 @@
 import type {
-  Notifier as QueueNotifier,
+  Notifier as DispatcherNotifier,
   WakeMessage,
 } from "@medusajs/utils/distributed-dispatcher"
 import { RunEventName } from "../events/emitter"
@@ -23,8 +23,6 @@ export type RunEventMessage = {
 export type NotifierMessage = WakeMessage | RunEventMessage
 
 /**
- * Carries wake-ups and run events between instances. Messages may be lost;
- * nothing depends on them for correctness, only for latency. A wake asks one
- * worker to look for due work. Events are `runFinished` and `stepWaiting`.
+ * The distributed dispatcher's notifier, carrying run events.
  */
-export type Notifier = QueueNotifier<RunEventMessage>
+export type Notifier = DispatcherNotifier<RunEventMessage>

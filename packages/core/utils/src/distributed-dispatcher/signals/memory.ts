@@ -29,7 +29,8 @@ export function createMemoryNotifier<
       const filtered = (message: WakeMessage | Event) => {
         if (
           message.type === "wake" &&
-          (message as WakeMessage).target !== options?.target
+          (options?.wake === false ||
+            (message as WakeMessage).target !== options?.target)
         ) {
           return
         }

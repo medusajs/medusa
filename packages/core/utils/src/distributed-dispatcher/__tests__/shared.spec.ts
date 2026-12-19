@@ -24,4 +24,22 @@ describe("acquireShared", () => {
     await again.release()
     await other.release()
   })
+
+  it("keeps nothing when create returns undefined", async () => {
+    const create = jest
+      .fn<{ id: number } | undefined, []>()
+      .mockReturnValueOnce(undefined)
+      .mockReturnValueOnce({ id: 1 })
+    const close = jest.fn()
+
+    const empty = acquireShared("c", create, close)
+    expect(empty.value).toBeUndefined()
+    await empty.release()
+
+    const created = acquireShared("c", create, close)
+    expect(created.value).toEqual({ id: 1 })
+    expect(create).toHaveBeenCalledTimes(2)
+    await created.release()
+    expect(close).toHaveBeenCalledTimes(1)
+  })
 })

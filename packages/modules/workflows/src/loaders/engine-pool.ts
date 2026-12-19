@@ -1,15 +1,11 @@
 import type { ConfigModule } from "@medusajs/framework/types"
 import { ModulesSdkUtils } from "@medusajs/framework/utils"
-import {
-  ApplicationKnex,
-  createDispatcherPool,
-  databaseChannel,
-} from "@medusajs/framework/utils/distributed-dispatcher"
 
 const DEFAULT_MAX_CONCURRENT_RUNS = 50
 const RUNS_PER_CONNECTION = 10
 const MIN_ENGINE_POOL = 2
 const MAX_ENGINE_POOL = 10
+const NOTIFIER_CHANNEL_PREFIX = "workflow_engine"
 
 /**
  * Connections for checkpoints: one per ten runs an instance drives at once,
@@ -23,29 +19,38 @@ export function enginePoolSize(maxConcurrentRuns: number | undefined) {
   )
 }
 
-export type { ApplicationKnex }
-
-export type EngineKnex = ReturnType<typeof ModulesSdkUtils.createPgConnection>
-
-const driver = {
-  createPgConnection: ModulesSdkUtils.createPgConnection,
-  stripSslMode: (url: string | undefined) =>
-    ModulesSdkUtils.stripSslMode(url) || undefined,
+/**
+ * The application's knex instance, as the engine loader resolves it.
+ */
+export type ApplicationKnex = {
+  raw(sql: string, bindings?: unknown[]): Promise<unknown>
 }
 
+export type EngineKnex = ModulesSdkUtils.DispatcherKnex
+
 /**
- * A pool for the workflow engine, separate from the application's: one for
- * checkpoints, sized by `enginePoolSize`, and one of a single connection for
- * heartbeats, so checkpoints cannot delay a lease renewal. Returns undefined
- * when there is no database configuration to copy, and the caller keeps using
- * the shared connection.
+ * A pool for the workflow engine, separate from the application's, see
+ * `createDispatcherPool`. The heartbeat pool is one of these with a single
+ * connection, so checkpoints cannot delay a lease renewal.
  */
 export function createEngineKnex(
   configModule: ConfigModule | undefined,
   shared: ApplicationKnex | undefined,
   pool: { max?: number } = {}
 ): EngineKnex | undefined {
-  return createDispatcherPool(driver, configModule, shared, pool)
+  return ModulesSdkUtils.createDispatcherPool(configModule, shared, pool)
+}
+
+/**
+ * The engine's checkpoint pool, shared with the other dispatchers of this
+ * process on the same database, see `acquireDispatcherPool`.
+ */
+export function acquireEngineKnex(
+  configModule: ConfigModule | undefined,
+  shared: ApplicationKnex | undefined,
+  options: { max?: number; logger?: { warn(message: string): void } } = {}
+) {
+  return ModulesSdkUtils.acquireDispatcherPool(configModule, shared, options)
 }
 
 /**
@@ -54,6 +59,12 @@ export function createEngineKnex(
 export function notifierChannel(
   configModule: ConfigModule | undefined,
   shared: ApplicationKnex | undefined
-): string | undefined {
-  return databaseChannel(driver, "workflow_engine", configModule, shared)
+): string {
+  return (
+    ModulesSdkUtils.databaseChannel(
+      NOTIFIER_CHANNEL_PREFIX,
+      configModule,
+      shared
+    ) ?? NOTIFIER_CHANNEL_PREFIX
+  )
 }

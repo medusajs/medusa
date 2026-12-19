@@ -6,7 +6,7 @@ export interface QueryResult<Row = Record<string, any>> {
 }
 
 /**
- * The only thing the Postgres store needs from a database driver.
+ * The only thing a dispatcher needs from a database driver.
  */
 export interface SqlClient {
   query<Row = Record<string, any>>(
@@ -54,7 +54,7 @@ export interface SqlClientOptions {
  * The name of a statement's prepared form: the same for the same text.
  */
 export function statementName(sql: string) {
-  return `wf_${createHash("sha1").update(sql).digest("hex").slice(0, 24)}`
+  return `medusa_${createHash("sha1").update(sql).digest("hex").slice(0, 24)}`
 }
 
 /**

@@ -1,6 +1,6 @@
 # @medusajs/workflow-engine
 
-The runtime behind Medusa workflows: it executes compiled step graphs with retries, timeouts, async steps, compensation, schedules and child runs, and keeps all run state in a store (Postgres in applications, in memory for development and tests). Its only Medusa dependency is `@medusajs/utils`, and it imports only its distributed dispatcher (`@medusajs/utils/distributed-dispatcher`). `@medusajs/workflows-sdk` compiles `createWorkflow`/`createStep` code into its definitions, and the Workflow Engine Module (`@medusajs/workflows`) connects it to Medusa. See `ARCHITECTURE.md` for how the parts fit together.
+The runtime behind Medusa workflows: it executes compiled step graphs with retries, timeouts, async steps, compensation, schedules and child runs, and keeps all run state in a store (Postgres in applications, in memory for development and tests). Its only Medusa dependency is `@medusajs/utils`, of which it loads only the distributed dispatcher subpath (`@medusajs/utils/distributed-dispatcher`), though installing it installs all of utils' dependencies. `@medusajs/workflows-sdk` compiles `createWorkflow`/`createStep` code into its definitions, and the Workflow Engine Module (`@medusajs/workflows`) connects it to Medusa. See `ARCHITECTURE.md` for how the parts fit together.
 
 ## Using this package
 
@@ -17,8 +17,8 @@ Docs: https://docs.medusajs.com/resources/infrastructure-modules/workflow-engine
 - `src/scheduling/`: the `Dispatcher` that claims due timers and schedules (on the distributed dispatcher's `PollingLoop`), timer helpers, and cron parsing.
 - `src/recovery/`: heartbeats, the reaper (one elected instance resumes runs of dead instances) and other periodic tasks.
 - `src/outbox/`: stages grouped events with the runs that emit them and publishes them when the root run succeeds.
-- The generic parts come from the distributed dispatcher in `@medusajs/utils` (`packages/core/utils/src/distributed-dispatcher`, imported as `@medusajs/utils/distributed-dispatcher`, which loads nothing else from utils): the SQL client (`fromPg`, `fromKnex`), which `./postgres` re-exports, the notifiers (`src/signals/` keeps the engine's message types over them and wakes the default target), the clock and `PeriodicTasks` (`src/runtime/clock.ts` and `src/recovery/periodic.ts` re-export them), the polling loop the `Dispatcher` runs on, the claim and backoff SQL of the Postgres store (`claimSql`, `backoffSql`), and the memory store's backoff (`retryDelayMs`). Files that moved there stay here as re-exports, since this package's tests import them by path.
-- `src/signals/`: the `Notifier` interface and the Redis and in-process notifiers. A wake is coalesced and only one worker claims it. Redis carries `runFinished` and `stepWaiting`; other run events stay on the instance that emits them.
+- `src/signals/`: the engine's notifier message types (`runFinished` and `stepWaiting` events) over the distributed dispatcher's notifiers. A wake is coalesced and only one worker claims it; other run events stay on the instance that emits them.
+- The generic parts (SQL client, claim and backoff SQL, polling loop, notifiers, clock, periodic tasks) come from `@medusajs/utils/distributed-dispatcher` (`packages/core/utils/src/distributed-dispatcher`). Files that moved there stay here as re-exports, since this package's tests import them by path.
 
 ## Development
 

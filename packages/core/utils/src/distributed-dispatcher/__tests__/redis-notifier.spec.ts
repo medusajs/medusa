@@ -67,4 +67,24 @@ describe("redis notifier sharing", () => {
       ["app:wake-lock:events", "app:wake-lock"]
     )
   })
+
+  it("undoes a subscription that failed part way", async () => {
+    const { subscriber, publisher } = fakeRedis()
+    const notifier = createRedisNotifier({
+      publisher,
+      subscriber: subscriber as never,
+      channel: "app",
+    })
+    subscriber.subscribe.mockImplementation(async (channel: string) => {
+      if (channel === "app:wake") {
+        throw new Error("down")
+      }
+      subscriber.subscribed.add(channel)
+    })
+
+    await expect(notifier.subscribe(() => undefined)).rejects.toThrow("down")
+
+    expect(subscriber.subscribed.size).toBe(0)
+    expect(subscriber.listenerCount("message")).toBe(0)
+  })
 })
