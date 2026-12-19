@@ -11,6 +11,8 @@ import { DeprecatedPercentageInput } from "../../../../../components/inputs/perc
 import { RouteDrawer, useRouteModal } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { useUpdatePromotion } from "../../../../../hooks/api/promotions"
+import { formatLocaleCode } from "../../../../../i18n/config"
+import { castNumber } from "../../../../../lib/cast-number"
 import {
   currencies,
   getCurrencySymbol,
@@ -41,7 +43,7 @@ const EditPromotionSchema = zod.object({
 export const EditPromotionDetailsForm = ({
   promotion,
 }: EditPromotionFormProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleSuccess } = useRouteModal()
 
   const form = useForm<zod.infer<typeof EditPromotionSchema>>({
@@ -82,7 +84,7 @@ export const EditPromotionDetailsForm = ({
   const { mutateAsync, isPending } = useUpdatePromotion(promotion.id)
 
   const handleSubmit = form.handleSubmit(async (data) => {
-    const value = parseFloat(String(data.value))
+    const value = castNumber(data.value)
 
     if (isNaN(value) || value < 0) {
       form.setError("value", { message: t("promotions.form.value.invalid") })
@@ -96,7 +98,7 @@ export const EditPromotionDetailsForm = ({
         status: data.status,
         is_tax_inclusive: data.is_tax_inclusive,
         application_method: {
-          value: parseFloat(String(data.value)),
+          value,
           type: data.value_type as any,
           allocation: data.allocation as any,
           max_quantity: data.max_quantity,
@@ -324,8 +326,9 @@ export const EditPromotionDetailsForm = ({
                             <CurrencyInput
                               min={0}
                               onValueChange={(val) => onChange(val)}
-                              decimalSeparator="."
-                              groupSeparator=","
+                              intlConfig={{
+                                locale: formatLocaleCode(i18n.language),
+                              }}
                               decimalScale={currencyInfo.decimal_digits}
                               decimalsLimit={currencyInfo.decimal_digits}
                               code={currencyCode}
