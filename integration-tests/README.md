@@ -45,6 +45,25 @@ yarn test:integration:modules
 
 Extra Jest flags are passed through, for example `yarn test:integration:http -- --shard=1/4`.
 
+CI runs the same HTTP specs in three suites: regular, workflow v2, and bundled.
+Only the workflow v2 suite enables the new engine. The bundled suite uses the
+regular engine so failures can be compared directly with the regular suite.
+From the repo root, build the HTTP apps once after building the workspace,
+then select a shard or a spec. Rebuild when application code changes.
+
+```bash
+MEDUSA_FF_WORKFLOW_ENGINE_V2=false node integration-tests/http/bundle/build.js
+MEDUSA_FF_WORKFLOW_ENGINE_V2=false node integration-tests/http/bundle/run.js --shard=1/4 --maxWorkers=2
+MEDUSA_FF_WORKFLOW_ENGINE_V2=false node integration-tests/http/bundle/run.js modules/admin/modules.spec.ts
+```
+
+CI setup builds the main app and each `__fixtures__/*/medusa-config` app
+once for all bundled shards. Include new optional modules in `http/bundle/build.js`
+so suites can enable them at runtime. Jest selects the files. Each spec runs
+in a fresh process because the bundle modifies Node's module loader.
+The runner selects the bundle after applying the suite environment and
+before loading configuration. The regular and workflow v2 suites use ordinary Jest.
+
 To run a single file or directory, run Jest from the suite's directory:
 
 ```bash
