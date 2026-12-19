@@ -21,7 +21,6 @@ export type ApplicationKnex = {
   client?: {
     config?: {
       connection?: string | Record<string, unknown>
-      searchPath?: string | string[]
     }
   }
 }
@@ -60,6 +59,9 @@ const DISPATCHER_POOL = {
  * connection opened after the pool sat idle gets its whole connect timeout.
  */
 const ACQUIRE_WAIT_MS = 2_000
+// `pgConnectionOptionsSymbol` in `ModulesSdkUtils`, not imported so this
+// folder loads nothing else from utils.
+const PG_CONNECTION_OPTIONS = Symbol.for("medusa:pgConnectionOptions")
 // The connect timeout `createPgConnection` uses when none is configured.
 const DEFAULT_CONNECT_TIMEOUT_MS = 5_000
 
@@ -155,22 +157,19 @@ function dispatcherDatabase(
     }
   }
 
-  const connection = shared?.client?.config?.connection
-  if (!connection) {
+  // A connection opened by `createPgConnection` (`ModulesSdkUtils`) keeps
+  // its options, so the pool gets the same settings, credentials included.
+  const opened = (shared as Record<symbol, unknown> | undefined)?.[
+    PG_CONNECTION_OPTIONS
+  ] as
+    { clientUrl?: string; schema?: string; driverOptions?: unknown } | undefined
+  if (!opened) {
     return undefined
   }
-  const record = typeof connection === "string" ? undefined : connection
   return {
-    clientUrl: stripSslMode(
-      typeof connection === "string"
-        ? connection
-        : stringValue(record?.connectionString)
-    ),
-    schema: schemaOf(shared) || project?.databaseSchema || "public",
-    driverOptions: {
-      ...driverOptionsFrom(project?.databaseDriverOptions),
-      ...driverOptionsFromConnection(record),
-    },
+    clientUrl: stripSslMode(opened.clientUrl),
+    schema: opened.schema || "public",
+    driverOptions: driverOptionsFrom(opened.driverOptions),
   }
 }
 
@@ -181,49 +180,4 @@ function driverOptionsFrom(value: unknown): Record<string, unknown> {
   const options = { ...(value as Record<string, unknown>) }
   delete options.pool
   return options
-}
-
-function driverOptionsFromConnection(
-  connection: Record<string, unknown> | undefined
-): Record<string, unknown> {
-  if (!connection) {
-    return {}
-  }
-  const options: Record<string, unknown> = {}
-  if (connection.ssl !== undefined) {
-    options.ssl = connection.ssl
-    options.connection = { ssl: connection.ssl }
-  }
-  if (typeof connection.password === "function") {
-    options.dynamicPassword = connection.password
-  }
-  if (typeof connection.expirationChecker === "function") {
-    options.expirationChecker = connection.expirationChecker
-  }
-  for (const key of [
-    "idle_in_transaction_session_timeout",
-    "connectionTimeoutMillis",
-    "keepAlive",
-    "keepAliveInitialDelayMillis",
-  ]) {
-    if (connection[key] !== undefined) {
-      options[key] = connection[key]
-    }
-  }
-  return options
-}
-
-function schemaOf(shared: ApplicationKnex | undefined): string | undefined {
-  const searchPath = shared?.client?.config?.searchPath
-  if (typeof searchPath === "string" && searchPath) {
-    return searchPath
-  }
-  if (Array.isArray(searchPath) && typeof searchPath[0] === "string") {
-    return searchPath[0]
-  }
-  return undefined
-}
-
-function stringValue(value: unknown): string | undefined {
-  return typeof value === "string" && value ? value : undefined
 }
