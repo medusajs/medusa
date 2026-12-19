@@ -109,6 +109,8 @@ To switch from `@medusajs/medusa/event-bus-redis` or `@medusajs/medusa/event-bus
 
 The Redis provider's other options (`redisUrl`, `queueName`, `queueOptions`, `workerOptions`) don't apply. Set `concurrency` in place of `workerOptions.concurrency`.
 
+Events still queued in the Redis provider's queue when you switch, such as delayed payment webhooks, are moved over by `db:migrate`. On the first `db:migrate` that loads this provider, the `move-redis-event-bus-jobs` migration script reads the waiting, prioritized and delayed jobs of the queue at `projectConfig.redisUrl` (queue `events-queue`, the Redis provider's default), stores them here with their remaining delay, attempts made and completed subscribers, and removes them from Redis. Stop the instances running the Redis provider before you migrate: events they emit or deliver afterwards aren't moved. Jobs that already failed, jobs being processed, unreleased groups, and queues with another name or Redis URL aren't moved.
+
 What behaves differently from the Redis provider:
 
 | Behavior                        | Redis provider                                        | Postgres provider                                                                 |

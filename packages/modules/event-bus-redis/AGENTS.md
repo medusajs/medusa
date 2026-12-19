@@ -25,6 +25,7 @@ module.exports = defineConfig({
 - Used automatically on Medusa Cloud when `REDIS_URL` is set (with `workerOptions: { concurrency: 1 }`).
 - Emit options (second arg of `emit`): BullMQ job options plus `internal` and `groupedEventsTTL` (seconds, default 600). Per-message `options` override both.
 - Methods: `emit`, `subscribe` (supports `"*"`; `{ inProcess: true }` as the third argument runs it in-process, see Gotchas), `unsubscribe`, `releaseGroupedEvents`, `clearGroupedEvents(eventGroupId, { eventNames? })`, `addInterceptor`.
+- `drainQueuedEvents({ redisUrl, queueName?, prefix?, batchSize? }, move)` (`src/utils/drain-queued-events.ts`): hands the queue's waiting, prioritized and delayed jobs (`QueuedEventJob`: options, `attemptsMade`, `completedSubscriberIds`, due time from the delayed set's score) to `move` in batches, and removes each batch once `move` resolves. Used by `@medusajs/medusa`'s `move-redis-event-bus-jobs` migration script to move the queue to the Postgres event bus; nothing may process the queue meanwhile.
 - No data models, links, or providers.
 - Docs: https://docs.medusajs.com/resources/infrastructure-modules/event/redis.md, https://docs.medusajs.com/resources/infrastructure-modules/event.md
 

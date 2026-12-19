@@ -31,7 +31,7 @@ Then run `npx medusa db:migrate` to create the `event_bus_message` table.
   - `jobId`, `deduplication.id` (or deprecated `debounce.id`): stored as `dedup_id` (`job:<id>` / `dedup:<id>`, kept apart as in BullMQ; `jobId` wins). An emit is dropped while a pending row holds the same `dedup_id`.
   - `groupedEventsTTL` (seconds): how long an unreleased group is kept, at least 24 hours.
   - Anything else (BullMQ options, `deduplication.ttl`/`extend`/`replace`) is ignored with one warning per name.
-- Methods: `emit`, `subscribe` (supports `"*"` and `{ inProcess: true }`), `unsubscribe`, `addInterceptor`, `releaseGroupedEvents`, `clearGroupedEvents(id, { eventNames? })`, and, on this provider only, `listDeadLetters({ eventName?, limit?, offset? })` and `retryDeadLetters(ids)`.
+- Methods: `emit`, `subscribe` (supports `"*"` and `{ inProcess: true }`), `unsubscribe`, `addInterceptor`, `releaseGroupedEvents`, `clearGroupedEvents(id, { eventNames? })`, and, on this provider only, `listDeadLetters({ eventName?, limit?, offset? })`, `retryDeadLetters(ids)` and `importMessages(messages: ImportedEventBusMessage[])`.
 - Docs: https://docs.medusajs.com/resources/infrastructure-modules/event.md, https://docs.medusajs.com/learn/fundamentals/events-and-subscribers.md
 
 ## Architecture
@@ -47,6 +47,7 @@ Then run `npx medusa db:migrate` to create the `event_bus_message` table.
 - Metrics: a pass samples `QUEUE_STATS` at most every 15 seconds, after its claim, so sampling never wakes an idle database. When the look-ahead finds nothing pending, depth drops to 0 without a sample.
 - Periodic tasks delete dead rows older than 30 days and expired grouped rows, when the dispatcher starts and then hourly.
 - The claim orders by `priority, available_at, id`.
+- Cutover from the Redis provider: `importMessages` inserts events queued elsewhere as `pending` rows (`IMPORT_MESSAGES`), with their attempts made, completed subscribers and due time, options read as by `emit` except `delay`. Row ids are a hash of `sourceId` and the insert is `ON CONFLICT DO NOTHING`, so re-importing an event still stored inserts nothing. `@medusajs/medusa`'s `move-redis-event-bus-jobs` migration script (disabled with `defineFileConfig` until this provider is the loaded event bus) feeds it from `drainQueuedEvents` in `@medusajs/event-bus-redis`. `db:migrate` runs scripts in `server` mode, so no dispatcher delivers between the import and the jobs' removal from Redis, which makes a re-run after a crash safe.
 
 ## Development
 
@@ -60,6 +61,8 @@ yarn migration:create      # after changing the model; never edit migrations by 
 The integration suite uses `moduleIntegrationTestRunner`, which starts the app and so the module's dispatcher. Tests stop it in `beforeEach` (`medusaApp.onApplicationPrepareShutdown()`) and drive instances they construct on the same database. The suite runs twice: with events in the app database, and with `database` pointing at a second database that it creates and migrates through `buildMigrationScript`. The Redis tests need Redis (`REDIS_URL`, default `redis://localhost:6379`). Idle-mode tests count the statements on the shared dispatcher pool and the emit connection (knex `query` events).
 
 The contract suite that holds the local, Redis and Postgres providers to one behavior lives in `integration-tests/modules` (`helpers/event-bus-contract/`, run by `__tests__/event-bus/contract/*.spec.ts`). Each provider declares how it differs (`EventBusContractBehaviour` in `helpers/event-bus-contract/types.ts`), and the tests assert the declared behavior. A change to how this provider behaves where the Redis provider's differs updates its declaration in `providers.ts` and the README's switching table. Run it from `integration-tests/modules` with `npx jest __tests__/event-bus/contract` (needs Postgres and Redis, and the built packages).
+
+The load benchmark (emit latency, delivery lag, table growth, same or separate database) lives in `integration-tests/benchmarks/event-bus-postgres`; its README says how to run it.
 
 ## Gotchas
 

@@ -13,3 +13,4 @@ const moduleDefinition: ModuleExports = {
 export default moduleDefinition
 export * from "./initialize"
 export * from "./types"
+export * from "./utils/drain-queued-events"
