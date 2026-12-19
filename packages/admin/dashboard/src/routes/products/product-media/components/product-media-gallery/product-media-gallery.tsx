@@ -13,6 +13,10 @@ import { Link, useLocation } from "react-router-dom"
 import { HttpTypes } from "@medusajs/types"
 import { RouteFocusModal } from "../../../../../components/modals"
 import { useUpdateProduct } from "../../../../../hooks/api/products"
+import {
+  normalizeHorizontalArrowKey,
+  useDocumentDirection,
+} from "../../../../../hooks/use-document-direction"
 
 type ProductMediaGalleryProps = {
   product: HttpTypes.AdminProduct
@@ -106,11 +110,15 @@ export const ProductMediaGallery = ({ product }: ProductMediaGalleryProps) => {
     })
   }
 
+  const direction = useDocumentDirection()
+
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") {
+      const normalizedKey = normalizeHorizontalArrowKey(e.key, direction)
+
+      if (normalizedKey === "ArrowRight") {
         next()
-      } else if (e.key === "ArrowLeft") {
+      } else if (normalizedKey === "ArrowLeft") {
         prev()
       }
     }
@@ -120,7 +128,7 @@ export const ProductMediaGallery = ({ product }: ProductMediaGalleryProps) => {
     return () => {
       document.removeEventListener("keydown", handleKeyDown)
     }
-  }, [next, prev])
+  }, [next, prev, direction])
 
   const noMedia = !media.length
 

@@ -51,3 +51,26 @@ export const useDocumentDirection = (): "ltr" | "rtl" | undefined => {
 
   return direction
 }
+
+/**
+ * Normalizes horizontal arrow keys so physical ArrowLeft/ArrowRight match
+ * logical forward/backward semantics in RTL layouts.
+ */
+export const normalizeHorizontalArrowKey = (
+  key: string,
+  direction?: "ltr" | "rtl"
+): string => {
+  if (direction !== "rtl") {
+    return key
+  }
+
+  if (key === "ArrowLeft") {
+    return "ArrowRight"
+  }
+
+  if (key === "ArrowRight") {
+    return "ArrowLeft"
+  }
+
+  return key
+}

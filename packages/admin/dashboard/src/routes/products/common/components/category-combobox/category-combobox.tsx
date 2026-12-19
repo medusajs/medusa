@@ -23,6 +23,10 @@ import {
 } from "react"
 import { Trans, useTranslation } from "react-i18next"
 import { TextSkeleton } from "../../../../../components/common/skeleton"
+import {
+  normalizeHorizontalArrowKey,
+  useDocumentDirection,
+} from "../../../../../hooks/use-document-direction"
 import { useProductCategories } from "../../../../../hooks/api/categories"
 import { useDebouncedSearch } from "../../../../../hooks/use-debounced-search"
 
@@ -169,6 +173,7 @@ export const CategoryCombobox = forwardRef<
 
   const showLevelUp = !searchValue && level.length > 0
 
+  const direction = useDocumentDirection()
   const [focusedIndex, setFocusedIndex] = useState<number>(-1)
 
   const handleKeyDown = useCallback(
@@ -178,6 +183,7 @@ export const CategoryCombobox = forwardRef<
       }
 
       const optionsLength = showLevelUp ? options.length + 1 : options.length
+      const normalizedKey = normalizeHorizontalArrowKey(e.key, direction)
 
       if (e.key === "ArrowDown") {
         e.preventDefault()
@@ -190,7 +196,7 @@ export const CategoryCombobox = forwardRef<
         setFocusedIndex((prev) => {
           return prev > 0 ? prev - 1 : prev
         })
-      } else if (e.key === "ArrowRight") {
+      } else if (normalizedKey === "ArrowRight") {
         const index = showLevelUp ? focusedIndex - 1 : focusedIndex
         const hasChildren = options[index]?.has_children
 
@@ -221,7 +227,16 @@ export const CategoryCombobox = forwardRef<
         handleSelect(options[index])(e as any)
       }
     },
-    [open, focusedIndex, options, level, handleSelect, searchValue, showLevelUp]
+    [
+      open,
+      focusedIndex,
+      options,
+      level,
+      handleSelect,
+      searchValue,
+      showLevelUp,
+      direction,
+    ]
   )
 
   useEffect(() => {

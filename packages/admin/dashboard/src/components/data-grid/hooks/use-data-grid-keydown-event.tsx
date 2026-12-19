@@ -8,6 +8,10 @@ import type {
   UseFormSetValue,
 } from "react-hook-form"
 import {
+  normalizeHorizontalArrowKey,
+  useDocumentDirection,
+} from "../../../hooks/use-document-direction"
+import {
   DataGridBulkUpdateCommand,
   DataGridMatrix,
   DataGridQueryTool,
@@ -74,6 +78,8 @@ export const useDataGridKeydownEvent = <
   restoreSnapshot,
   createSnapshot,
 }: UseDataGridKeydownEventOptions<TData, TFieldValues>) => {
+  const documentDirection = useDocumentDirection()
+
   const handleKeyboardNavigation = useCallback(
     (e: KeyboardEvent) => {
       if (!anchor) {
@@ -134,7 +140,7 @@ export const useDataGridKeydownEvent = <
       const next = matrix.getValidMovement(
         row,
         col,
-        e.key,
+        normalizeHorizontalArrowKey(e.key, documentDirection),
         e.metaKey || e.ctrlKey
       )
 
@@ -148,6 +154,7 @@ export const useDataGridKeydownEvent = <
       setSingleRange,
       setRangeEnd,
       matrix,
+      documentDirection,
     ]
   )
 
