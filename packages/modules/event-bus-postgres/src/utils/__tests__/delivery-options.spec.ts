@@ -1,5 +1,6 @@
 import {
   backoffDelayMs,
+  MAX_BACKOFF_MS,
   resolveDeliveryOptions,
   unsupportedOptions,
 } from "../delivery-options"
@@ -20,6 +21,16 @@ describe("resolveDeliveryOptions", () => {
       maxAttempts: 3,
       backoff: { type: "exponential", delay: 10 },
     })
+  })
+
+  it("doesn't let an undefined option override a lower layer", () => {
+    expect(
+      resolveDeliveryOptions(
+        { attempts: 3, backoff: 100 },
+        { attempts: undefined },
+        { backoff: undefined }
+      )
+    ).toEqual({ maxAttempts: 3, backoff: 100 })
   })
 
   it("ignores invalid attempts and backoffs", () => {
@@ -49,6 +60,13 @@ describe("backoffDelayMs", () => {
     expect(
       [0, 1, 2, 3].map((failed) => backoffDelayMs(backoff, failed))
     ).toEqual([100, 200, 400, 800])
+  })
+
+  it("waits at most a day", () => {
+    expect(backoffDelayMs({ type: "exponential", delay: 1_000 }, 40)).toBe(
+      MAX_BACKOFF_MS
+    )
+    expect(backoffDelayMs(MAX_BACKOFF_MS * 2, 0)).toBe(MAX_BACKOFF_MS)
   })
 })
 

@@ -25,7 +25,15 @@ export type DeliveryOptions = {
 export function resolveDeliveryOptions(
   ...layers: (EventBusPostgresEmitOptions | undefined)[]
 ): DeliveryOptions {
-  const merged: EventBusPostgresEmitOptions = Object.assign({}, ...layers)
+  const merged: EventBusPostgresEmitOptions = {}
+  for (const layer of layers) {
+    for (const [key, value] of Object.entries(layer ?? {})) {
+      // An option left undefined doesn't override a lower layer.
+      if (value !== undefined) {
+        merged[key] = value
+      }
+    }
+  }
   const attempts = Number(merged.attempts)
   return {
     maxAttempts: Number.isInteger(attempts) && attempts >= 1 ? attempts : 1,
@@ -45,9 +53,16 @@ export function unsupportedOptions(
 }
 
 /**
+ * The longest delay between attempts, so a large exponential backoff still
+ * retries.
+ */
+export const MAX_BACKOFF_MS = 24 * 60 * 60 * 1000
+
+/**
  * The delay before the next attempt, after `failedBefore` earlier failed
- * attempts. As in BullMQ, without a backoff the retry is immediate, and an
- * exponential backoff waits `delay` before the first retry.
+ * attempts, at most `MAX_BACKOFF_MS`. As in BullMQ, without a backoff the
+ * retry is immediate, and an exponential backoff waits `delay` before the
+ * first retry.
  */
 export function backoffDelayMs(
   backoff: EventBusBackoff | null | undefined,
@@ -57,12 +72,12 @@ export function backoffDelayMs(
     return 0
   }
   if (typeof backoff === "number") {
-    return Math.max(0, backoff)
+    return Math.min(Math.max(0, backoff), MAX_BACKOFF_MS)
   }
-  const delay = Math.max(0, backoff.delay ?? 0)
+  const delay = Math.min(Math.max(0, backoff.delay ?? 0), MAX_BACKOFF_MS)
   if (backoff.type === "exponential") {
     return retryDelayMs(
-      { baseDelayMs: delay, maxDelayMs: Number.MAX_SAFE_INTEGER },
+      { baseDelayMs: delay, maxDelayMs: MAX_BACKOFF_MS },
       failedBefore
     )
   }

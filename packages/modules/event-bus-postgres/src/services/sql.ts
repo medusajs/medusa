@@ -55,8 +55,7 @@ export const CLAIM_MESSAGES = claimSql({
   ownerColumn: "owner",
   leaseColumn: "available_at",
   alsoSet: ["deliveries = deliveries + 1", "updated_at = now()"],
-  where: `${PENDING}
-           AND available_at <= now()`,
+  where: `${PENDING} AND available_at <= now()`,
   orderBy: "available_at",
   limit: "$3",
   returning:
@@ -98,6 +97,17 @@ export const MARK_DEAD = `UPDATE ${TABLE}
            last_error = $3,
            updated_at = now()
        WHERE id = $1 AND owner = $2`
+
+/**
+ * $1: owner. Hands back the rows a stopping dispatcher still holds, due at
+ * once. The claim is not counted, so a shutdown is not taken for a crash.
+ */
+export const RELEASE_HELD = `UPDATE ${TABLE}
+       SET owner = NULL,
+           available_at = now(),
+           deliveries = GREATEST(deliveries - 1, 0),
+           updated_at = now()
+       WHERE owner = $1 AND ${PENDING}`
 
 export const PURGE_DEAD = `DELETE FROM ${TABLE}
        WHERE id IN (
