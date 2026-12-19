@@ -250,6 +250,22 @@
           "enumItems": [],
           "mappedType": "datetime"
         },
+        "delay_ms": {
+          "name": "delay_ms",
+          "type": "integer",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "integer"
+        },
         "last_error": {
           "name": "last_error",
           "type": "text",
