@@ -138,6 +138,22 @@
           "enumItems": [],
           "mappedType": "text"
         },
+        "delay_ms": {
+          "name": "delay_ms",
+          "type": "integer",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": true,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": null,
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "integer"
+        },
         "max_attempts": {
           "name": "max_attempts",
           "type": "integer",
@@ -334,7 +350,7 @@
           "constraint": false,
           "primary": false,
           "unique": false,
-          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_claim\" ON \"event_bus_message\" (\"priority\", \"available_at\") WHERE status = 'pending' AND deleted_at IS NULL"
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_claim\" ON \"event_bus_message\" (\"priority\", \"available_at\", \"id\") WHERE status = 'pending' AND deleted_at IS NULL"
         },
         {
           "keyName": "IDX_event_bus_message_dedup",
@@ -343,7 +359,7 @@
           "constraint": false,
           "primary": false,
           "unique": false,
-          "expression": "CREATE UNIQUE INDEX IF NOT EXISTS \"IDX_event_bus_message_dedup\" ON \"event_bus_message\" (\"dedup_id\") WHERE status = 'pending' AND deleted_at IS NULL"
+          "expression": "CREATE UNIQUE INDEX IF NOT EXISTS \"IDX_event_bus_message_dedup\" ON \"event_bus_message\" (\"dedup_id\") WHERE status = 'pending' AND dedup_id IS NOT NULL AND deleted_at IS NULL"
         },
         {
           "keyName": "IDX_event_bus_message_group",

@@ -89,8 +89,8 @@ The provider reads the same emit options as `@medusajs/event-bus-redis`, with th
 | Option | Description |
 | --- | --- |
 | `attempts`, `backoff` | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again. |
-| `delay` | Milliseconds to wait before the event can be delivered. Ignored for grouped events. |
-| `priority` | From `1` to `EventPriority.LOWEST`. A lower number is delivered first. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events. |
+| `delay` | Milliseconds to wait before the event can be delivered. For a grouped event, the wait starts when its group is released. |
+| `priority` | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events. |
 | `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported. |
 
 Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.

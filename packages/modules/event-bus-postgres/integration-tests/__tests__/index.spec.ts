@@ -81,6 +81,25 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
       const start = (bus: PostgresEventBusService) =>
         (bus as any).__hooks.onApplicationStart()
 
+      // Claims as a dispatcher would, without delivering.
+      const claimDue = async () =>
+        (
+          await fromKnex(knex).query(CLAIM_MESSAGES, [
+            "evbus_probe",
+            30_000,
+            10,
+          ])
+        ).rows
+
+      // How long after it was written a row is due, in milliseconds.
+      const dueAfterMs = async () =>
+        (
+          await knex.raw(
+            `SELECT extract(epoch FROM available_at - updated_at) * 1000 AS ms
+             FROM event_bus_message ORDER BY id`
+          )
+        ).rows.map((row: { ms: string }) => Math.round(Number(row.ms)))
+
       beforeAll(() => {
         knex = ModulesSdkUtils.createPgConnection({
           clientUrl: dbConfig.clientUrl,
@@ -183,19 +202,13 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
       })
 
       describe("emit options", () => {
-        it("delivers a delayed event only once its delay has passed", async () => {
-          const subscriber = jest.fn().mockResolvedValue(undefined)
-          eventBus.subscribe("delayed", subscriber)
-          await start(eventBus)
+        it("stores a delayed event as due after its delay, and doesn't claim it before", async () => {
+          eventBus.subscribe("delayed", jest.fn())
 
-          const emittedAt = Date.now()
-          await eventBus.emit(message("delayed"), { delay: 600 })
+          await eventBus.emit(message("delayed"), { delay: 600_000 })
 
-          await sleep(300)
-          expect(subscriber).not.toHaveBeenCalled()
-          await waitFor(() => subscriber.mock.calls.length === 1)
-          // Database and process clocks differ by a few milliseconds.
-          expect(Date.now() - emittedAt).toBeGreaterThanOrEqual(580)
+          expect(await dueAfterMs()).toEqual([600_000])
+          expect(await claimDue()).toEqual([])
         })
 
         it("claims a lower priority number first, and internal events last", async () => {
@@ -302,24 +315,26 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
         it("holds a group until it is released, then delivers it", async () => {
           const subscriber = jest.fn().mockResolvedValue(undefined)
           eventBus.subscribe("grouped", subscriber)
-          await start(eventBus)
+          eventBus.subscribe("in-process-only", jest.fn(), { inProcess: true })
 
           await eventBus.emit([
             grouped("grouped", "group-1", { id: "1" }),
             grouped("grouped", "group-1", { id: "2" }),
             grouped("grouped", "group-2", { id: "3" }),
-            grouped("no-subscriber", "group-1"),
+            grouped("in-process-only", "group-1"),
+            // Nothing would see it, so it isn't stored.
+            grouped("unseen", "group-1"),
           ])
-          await sleep(300)
 
-          expect(subscriber).not.toHaveBeenCalled()
           expect((await rows()).map((row) => row.status)).toEqual([
             "grouped",
             "grouped",
             "grouped",
             "grouped",
           ])
+          expect(await claimDue()).toEqual([])
 
+          await start(eventBus)
           await eventBus.releaseGroupedEvents("group-1")
 
           await waitFor(() => subscriber.mock.calls.length === 2)
@@ -337,7 +352,7 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
               )
             )
           )
-          // The event without a subscriber is dropped at release.
+          // The event without a queued subscriber is dropped at release.
           await waitFor(async () => (await rows()).length === 1)
           expect((await rows())[0]).toEqual(
             expect.objectContaining({
@@ -396,6 +411,42 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
           expect((await rows()).map((row) => [row.data.n, row.status])).toEqual(
             [[3, "pending"]]
           )
+        })
+
+        it("runs in-process subscribers once when a group is released twice at the same time", async () => {
+          const inProcess = jest.fn()
+          const other = createInstance("server")
+          for (const bus of [eventBus, other]) {
+            bus.subscribe("twice", jest.fn())
+            bus.subscribe("twice", inProcess, { inProcess: true })
+          }
+          await eventBus.emit([
+            grouped("twice", "group-1"),
+            grouped("twice", "group-1"),
+          ])
+
+          await Promise.all([
+            eventBus.releaseGroupedEvents("group-1"),
+            other.releaseGroupedEvents("group-1"),
+          ])
+
+          // Both releases have started their in-process subscribers by now.
+          await waitFor(() => inProcess.mock.calls.length > 0)
+          expect(inProcess).toHaveBeenCalledTimes(2)
+          expect((await rows()).map((row) => row.status)).toEqual([
+            "pending",
+            "pending",
+          ])
+        })
+
+        it("applies a grouped event's delay from its release", async () => {
+          eventBus.subscribe("delayed", jest.fn())
+          await eventBus.emit(grouped("delayed", "group-1"), { delay: 600_000 })
+
+          await eventBus.releaseGroupedEvents("group-1")
+
+          expect(await dueAfterMs()).toEqual([600_000])
+          expect(await claimDue()).toEqual([])
         })
 
         it("purges a group that was never released or cleared once it expires", async () => {
