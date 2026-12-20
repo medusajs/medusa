@@ -139,7 +139,7 @@ export function describeFaultScenarios(
       await sim.close()
     })
 
-    function parallelWorkflow(id: string, yGate: Gate) {
+    function parallelWorkflow(id: string, yGate: Gate, yRetries = 1) {
       return defineWorkflow({
         id,
         steps: [
@@ -147,6 +147,7 @@ export function describeFaultScenarios(
           journaled(sim, "y", {
             dependsOn: [],
             run: (attempt) => (attempt === 1 ? yGate.promise : "y"),
+            step: { maxRetries: yRetries },
           }),
           journaled(sim, "z", { dependsOn: ["x", "y"] }),
         ],
@@ -154,12 +155,12 @@ export function describeFaultScenarios(
       })
     }
 
-    async function crashWhileYRuns(workflowId: string) {
+    async function crashWhileYRuns(workflowId: string, yRetries?: number) {
       const yGate = new Gate()
       const a = sim.instance("A")
       const b = sim.instance("B")
       for (const instance of [a, b]) {
-        instance.engine.register(parallelWorkflow(workflowId, yGate))
+        instance.engine.register(parallelWorkflow(workflowId, yGate, yRetries))
       }
       await b.engine.boot()
       startOn(a, workflowId)
@@ -171,7 +172,7 @@ export function describeFaultScenarios(
       return { a, b, runId, yGate }
     }
 
-    it("re-runs a step that was running when its instance died", async () => {
+    it("re-runs a step with retries left that was running when its instance died", async () => {
       const { runId } = await crashWhileYRuns("parallel-crash")
 
       await sim.settle()
@@ -182,7 +183,22 @@ export function describeFaultScenarios(
       expect(await sim.violations()).toEqual([])
     })
 
-    it("fails a step that keeps stopping its instance, and compensates", async () => {
+    it("fails a step without retries that was running when its instance died, and compensates", async () => {
+      const { runId } = await crashWhileYRuns("parallel-crash-no-retries", 0)
+
+      await sim.settle()
+
+      const run = await sim.run(runId)
+      expect(run?.status).toEqual("compensated")
+      expect(invokes(sim, runId, "y")).toEqual(1)
+      expect(invokes(sim, runId, "z")).toEqual(0)
+      expect(run?.errors[0].error.message).toContain('Step "y" was interrupted')
+      expect(compensations(sim, runId, "x")).toEqual(1)
+      expect(compensations(sim, runId, "y")).toEqual(1)
+      expect(await sim.violations()).toEqual([])
+    })
+
+    it("fails a step that keeps stopping its instance once its retries are used up, and compensates", async () => {
       const instances = ["A", "B", "C", "D"].map((id) => sim.instance(id))
       for (const instance of instances) {
         instance.engine.register(
@@ -192,6 +208,7 @@ export function describeFaultScenarios(
               journaled(sim, "first"),
               journaled(sim, "poison", {
                 run: () => new Promise(() => undefined),
+                step: { maxRetries: 2 },
               }),
             ],
             options: { ...RETAINED, durability: "full" },
@@ -223,7 +240,9 @@ export function describeFaultScenarios(
       expect(run?.status).toEqual("compensated")
       expect(invokes(sim, runId, "poison")).toEqual(3)
       expect(run?.flags.interruptions).toEqual({ poison: 3 })
-      expect(run?.errors[0].error.message).toContain("interrupted 3 times")
+      expect(run?.errors[0].error.message).toContain(
+        'Step "poison" was interrupted'
+      )
       expect(compensations(sim, runId, "first")).toEqual(1)
       expect(await sim.violations()).toEqual([])
     })
@@ -361,7 +380,7 @@ export function describeFaultScenarios(
                 }
                 return "ok"
               },
-              step: { maxRetries: 1, retryIntervalMs: 200 },
+              step: { maxRetries: 2, retryIntervalMs: 200 },
             }),
           ],
           options: RETAINED,
@@ -397,7 +416,7 @@ export function describeFaultScenarios(
           journaled(sim, "work", {
             run: (attempt) =>
               attempt === 1 ? new Promise(() => undefined) : "done",
-            step: { async: true },
+            step: { async: true, maxRetries: 1 },
           }),
         ],
         options: RETAINED,
@@ -693,6 +712,7 @@ export function describeFaultScenarios(
             journaled(sim, "slow", {
               dependsOn: [],
               run: () => slow.promise,
+              step: { maxRetries: 1 },
             }),
           ],
           options: RETAINED,
@@ -1334,6 +1354,7 @@ export function describeFaultScenarios(
           steps: [
             journaled(sim, "x", {
               run: (attempt) => (attempt === 1 ? gate.promise : "x"),
+              step: { maxRetries: 1 },
             }),
             journaled(sim, "after"),
           ],
@@ -1372,7 +1393,10 @@ export function describeFaultScenarios(
     it("gives the caller the outcome of a run whose checkpoint failed, not the error", async () => {
       const workflow = defineWorkflow({
         id: "checkpoint-fails",
-        steps: [journaled(sim, "x"), journaled(sim, "y")],
+        steps: [
+          journaled(sim, "x", { step: { maxRetries: 1 } }),
+          journaled(sim, "y"),
+        ],
         options: { ...RETAINED, durability: "full" },
       })
       const a = sim.instance("A")
@@ -1475,6 +1499,7 @@ export function describeFaultScenarios(
           { id: "x", invoke: async (ctx) => await memoised(ctx.memo) },
           {
             id: "y",
+            options: { maxRetries: 1 },
             invoke: async (ctx) => {
               const value = await memoised(ctx.memo)
               if (ctx.attempt === 1) {

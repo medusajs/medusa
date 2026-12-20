@@ -379,7 +379,11 @@ describe("locals", () => {
       defineWorkflow({
         id: "abandoned-locals",
         steps: [
-          { id: "one", invoke: async (ctx) => seen.push(ctx.locals.tag) },
+          {
+            id: "one",
+            invoke: async (ctx) => seen.push(ctx.locals.tag),
+            options: { maxRetries: 1 },
+          },
           { id: "two", invoke: async (ctx) => ctx.locals.tag },
         ],
         options: { durability: "full" },
@@ -1066,7 +1070,7 @@ describe("a nested step run again while its child still runs", () => {
               }
               return waitStep()
             },
-            options: { async: true, nested: true },
+            options: { async: true, nested: true, maxRetries: 1 },
           },
           { id: "after", invoke: async (ctx) => ctx.results.get("spawn") },
         ],
@@ -1114,6 +1118,7 @@ describe("a step that starts a child, run again after its instance stopped", () 
                 await childHeld
                 return "from-child"
               },
+              options: { maxRetries: 1 },
             },
           ],
           options: { durability: "full", retentionTimeMs: 60_000 },
@@ -1138,6 +1143,7 @@ describe("a step that starts a child, run again after its instance stopped", () 
                 })
                 return child.result
               },
+              options: { maxRetries: 1 },
             },
           ],
           options: { durability: "full", retentionTimeMs: 60_000 },
@@ -1195,6 +1201,7 @@ describe("a step that starts a child, run again after its instance stopped", () 
                   await childrenHeld
                   return `${(ctx.input as { item: string }).item}:${ctx.transactionId}`
                 },
+                options: { maxRetries: 1 },
               },
             ],
             options: { durability: "full", retentionTimeMs: 60_000 },
@@ -1221,6 +1228,7 @@ describe("a step that starts a child, run again after its instance stopped", () 
                     })
                   )
                 },
+                options: { maxRetries: 1 },
               },
             ],
             options: { durability: "full", retentionTimeMs: 60_000 },
@@ -1267,6 +1275,7 @@ describe("a step that starts a child, run again after its instance stopped", () 
             await childHeld
             return "from-child"
           },
+          options: { maxRetries: 1 },
         },
       ],
       options: { durability: "full", retentionTimeMs: 60_000 },
@@ -1293,6 +1302,7 @@ describe("a step that starts a child, run again after its instance stopped", () 
               })
               return child.result
             },
+            options: { maxRetries: 1 },
           },
         ],
         options: { durability: "full", retentionTimeMs: 60_000 },

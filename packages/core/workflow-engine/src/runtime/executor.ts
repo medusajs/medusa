@@ -92,9 +92,6 @@ export interface ExecutorRuntime {
 
 // How long a run whose executor failed waits before it is resumed.
 const RESUME_AFTER_ERROR_MS = 5_000
-// How many interrupted attempts of a step are run again even when its retries
-// are used up: an instance stopping is not the step's failure.
-const INTERRUPTED_RERUNS = 2
 // A compensation that waits for an async handler still running is continued
 // when that handler returns or its instance is found dead. This resume only
 // keeps the run from looking stranded meanwhile.
@@ -381,9 +378,9 @@ export class Executor {
 
   /**
    * A step stored as `running` was interrupted: its instance stopped before it
-   * recorded the outcome. It runs again while it has retries left, or for its
-   * first interruptions, and otherwise fails for good. In a compensating run
-   * it is compensated.
+   * recorded the outcome. That counts as a failed attempt, so the step runs
+   * again only while it has retries left. In a compensating run it is
+   * compensated.
    */
   #recoverInterruptedSteps() {
     if (this.state.status === "compensating") {
@@ -399,10 +396,7 @@ export class Executor {
         [node.id]: (this.state.flags.interruptions?.[node.id] ?? 0) + 1,
       }
       this.state.flags.interruptions = interruptions
-      if (
-        step.attempt <= (node.options.maxRetries ?? 0) ||
-        interruptions[node.id] <= INTERRUPTED_RERUNS
-      ) {
+      if (step.attempt <= (node.options.maxRetries ?? 0)) {
         // What the interrupted attempt left behind, such as the messages an
         // async step wrote as it emitted them, goes as for an attempt that
         // failed.
