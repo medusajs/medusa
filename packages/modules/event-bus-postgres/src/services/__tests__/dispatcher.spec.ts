@@ -635,6 +635,29 @@ describe("Dispatcher", () => {
       finishers.splice(0).forEach((resolve) => resolve())
       await dispatcher.stop(0)
     })
+
+    it("reports a pass that filled most of the slots while others were busy", async () => {
+      const onBacklog = jest.fn()
+      const finishers: (() => void)[] = []
+      const { dispatcher, pending } = setup({
+        rows: [row({ id: "a" })],
+        subscribers: {
+          slow: () => new Promise<void>((resolve) => finishers.push(resolve)),
+        },
+        concurrency: 4,
+        onBacklog,
+      })
+      dispatcher.start()
+      await settle()
+      expect(onBacklog).not.toHaveBeenCalled()
+
+      pending.push(row({ id: "b" }), row({ id: "c" }), row({ id: "d" }))
+      dispatcher.wake()
+      await settle()
+      expect(onBacklog).toHaveBeenCalledTimes(1)
+      finishers.splice(0).forEach((resolve) => resolve())
+      await dispatcher.stop(0)
+    })
   })
 
   describe("metrics", () => {

@@ -95,6 +95,7 @@ export class Dispatcher {
   // When each kind of sample was last taken.
   readonly #sampledAt = { pending: -Infinity, dead: -Infinity }
   #sampling = false
+  #stopping = false
   // Events with a timed-out subscriber still running. Each takes a slot, so
   // an event whose subscribers always hang can't pile up past `concurrency`.
   #timedOut = 0
@@ -254,9 +255,14 @@ export class Dispatcher {
     for (const row of rows) {
       track(this.#handle(row), `event ${row.event_name} (${row.id})`)
     }
-    // Only a pass that filled every slot: refilling one freed slot under
-    // steady load would otherwise wake another instance per delivery.
-    if (rows.length > 0 && rows.length === this.#capacity()) {
+    // A pass that filled the slots it had, if they were most of them:
+    // refilling one freed slot under steady load would otherwise wake another
+    // instance per delivery.
+    if (
+      rows.length > 0 &&
+      rows.length === limit &&
+      limit * 2 > this.#capacity()
+    ) {
       this.options.onBacklog?.()
     }
     // Not awaited, so the next claim doesn't wait for it.
@@ -302,6 +308,10 @@ export class Dispatcher {
         )
       }
     } catch (error) {
+      // A sample still running at shutdown fails when the pool closes.
+      if (this.#stopping) {
+        return
+      }
       this.options.logger.warn(
         `Event bus: failed to sample the queue: ${errorMessage(error)}`
       )

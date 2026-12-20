@@ -284,16 +284,16 @@ export default class PostgresEventBusService
   }
 
   /**
-   * Subscribes in the background, so an unreachable Redis holds up neither
-   * boot nor shutdown. One worker wins each wake.
-   */
-  /**
    * Resolves once this instance listens for wakes, or failed to: for tests.
    */
   protected async wakesSubscribed() {
     await this.#unsubscribe
   }
 
+  /**
+   * Subscribes in the background, so an unreachable Redis holds up neither
+   * boot nor shutdown. One worker wins each wake.
+   */
   #subscribeToWakes() {
     const notifier = this.#notifier?.value
     if (!notifier || this.#unsubscribe) {
