@@ -371,6 +371,15 @@
           "expression": "CREATE UNIQUE INDEX IF NOT EXISTS \"IDX_event_bus_message_dedup\" ON \"event_bus_message\" (\"dedup_id\") WHERE status = 'pending' AND dedup_id IS NOT NULL AND deleted_at IS NULL"
         },
         {
+          "keyName": "IDX_event_bus_message_dead",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_dead\" ON \"event_bus_message\" (\"event_name\", \"available_at\") WHERE status = 'dead' AND deleted_at IS NULL"
+        },
+        {
           "keyName": "IDX_event_bus_message_group",
           "columnNames": [],
           "composite": false,

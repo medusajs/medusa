@@ -111,8 +111,9 @@ export type EventBusPostgresModuleOptions = {
   /**
    * Stores events in a database of their own, as with any module's
    * `database` option, instead of the application's. The module's
-   * migrations run there, and the dispatchers open their pool there.
-   * `EVENT_BUS_DATABASE_*` environment variables apply as for other modules.
+   * migrations run there, and the dispatchers open their pool there. As for
+   * other modules, `EVENT_BUS_DATABASE_*` environment variables fill in the
+   * settings this option leaves out; they don't turn the mode on alone.
    */
   database?: ModulesSdkTypes.ModuleServiceInitializeOptions["database"]
   /**

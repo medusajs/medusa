@@ -17,6 +17,16 @@ export interface DispatcherDatabaseConfig {
   }
 }
 
+/**
+ * A database named directly, in place of a project config, such as a
+ * module's own database.
+ */
+export interface DispatcherDatabase {
+  clientUrl: string
+  schema?: string
+  driverOptions?: unknown
+}
+
 export type DispatcherKnex = ReturnType<typeof createPgConnection>
 
 /**
@@ -64,13 +74,16 @@ export function createDispatcherPool(
  * its channel prefix. The pool grows to the largest `max` asked for. A
  * database without a URL to name it, or with a function among its driver
  * options (such as `dynamicPassword`), gets a pool of its own.
+ * `database`, when given, wins over `config` and `shared`.
  */
 export function acquireDispatcherPool(
   config: DispatcherDatabaseConfig | undefined,
   shared: object | undefined,
-  options: { max?: number } = {}
+  options: { max?: number; database?: DispatcherDatabase } = {}
 ): SharedHandle<DispatcherKnex | undefined> {
-  const database = dispatcherDatabase(config, shared)
+  const database = options.database
+    ? databaseFrom(options.database)
+    : dispatcherDatabase(config, shared)
   if (!database) {
     return { value: undefined, release: async () => {} }
   }
@@ -203,13 +216,18 @@ function dispatcherDatabase(
     pgConnectionOptionsSymbol
   ] as
     { clientUrl?: string; schema?: string; driverOptions?: unknown } | undefined
-  if (!opened) {
-    return undefined
-  }
+  return opened ? databaseFrom(opened) : undefined
+}
+
+function databaseFrom(database: {
+  clientUrl?: string
+  schema?: string
+  driverOptions?: unknown
+}): Database {
   return {
-    clientUrl: stripSslMode(opened.clientUrl) || undefined,
-    schema: opened.schema || "public",
-    driverOptions: driverOptionsFrom(opened.driverOptions),
+    clientUrl: stripSslMode(database.clientUrl) || undefined,
+    schema: database.schema || "public",
+    driverOptions: driverOptionsFrom(database.driverOptions),
   }
 }
 

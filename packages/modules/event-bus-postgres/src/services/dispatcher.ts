@@ -20,7 +20,8 @@ import {
   PURGE_BATCH_SIZE,
   PURGE_DEAD,
   PURGE_EXPIRED_GROUPS,
-  QUEUE_STATS,
+  DEAD_STATS,
+  PENDING_STATS,
   QueueStatsRow,
   RECORD_FAILURE,
   RELEASE_HELD,
@@ -41,8 +42,10 @@ export const LEASE_MARGIN_MS = 10_000
 const PURGE_EVERY_MS = 60 * 60 * 1000
 // In idle mode, how long maintenance may wait for the database to be in use.
 const IDLE_MAINTENANCE_MS = 12 * 60 * 60 * 1000
-// How often a pass also samples the queue for the depth and lag metrics.
-const SAMPLE_EVERY_MS = 15_000
+// How often a pass also samples the queue for the depth and lag metrics:
+// pending rows often, dead letters, which can be many, less often.
+const PENDING_SAMPLE_EVERY_MS = 15_000
+const DEAD_SAMPLE_EVERY_MS = 5 * 60 * 1000
 const MAX_ERROR_LENGTH = 4000
 
 export type DispatcherOptions = {
@@ -60,6 +63,11 @@ export type DispatcherOptions = {
    * maintenance runs only while the database is in use.
    */
   idlePollIntervalMs?: number
+  /**
+   * Called when a pass claimed as many events as this instance had room for,
+   * so others may be due: another instance can be woken to take them.
+   */
+  onBacklog?: () => void
   subscriberTimeoutMs: number
   /**
    * The longest a statement waits for a connection, so the final write of a
@@ -84,7 +92,9 @@ export class Dispatcher {
   readonly #client: SqlClient
   readonly #idle: boolean
   readonly metrics = new EventBusMetrics()
-  #sampledAt: number | undefined
+  // When each kind of sample was last taken.
+  readonly #sampledAt = { pending: -Infinity, dead: -Infinity }
+  #sampling = false
   // Events with a timed-out subscriber still running. Each takes a slot, so
   // an event whose subscribers always hang can't pile up past `concurrency`.
   #timedOut = 0
@@ -244,38 +254,59 @@ export class Dispatcher {
     for (const row of rows) {
       track(this.#handle(row), `event ${row.event_name} (${row.id})`)
     }
-    await this.#sample()
+    // Only a pass that filled every slot: refilling one freed slot under
+    // steady load would otherwise wake another instance per delivery.
+    if (rows.length > 0 && rows.length === this.#capacity()) {
+      this.options.onBacklog?.()
+    }
+    // Not awaited, so the next claim doesn't wait for it.
+    void this.#sample()
     return rows.length
   }
 
   /**
-   * Samples the queue for the depth and lag metrics, at most every
-   * `SAMPLE_EVERY_MS`. Only a claim samples, a pass's or a delivery's, and it
-   * has just queried the database, so an idle database is never woken for it.
+   * Samples the queue for the depth and lag metrics, pending rows at most
+   * every `PENDING_SAMPLE_EVERY_MS` and dead letters every
+   * `DEAD_SAMPLE_EVERY_MS`. Only a claim samples, a pass's or a delivery's,
+   * and it has just queried the database, so an idle database is never woken
+   * for it.
    */
   async #sample() {
     const now = this.#clock.now()
-    if (
-      this.#sampledAt !== undefined &&
-      now - this.#sampledAt < SAMPLE_EVERY_MS
-    ) {
+    const due = (["pending", "dead"] as const).filter(
+      (status) =>
+        now - this.#sampledAt[status] >=
+        (status === "pending" ? PENDING_SAMPLE_EVERY_MS : DEAD_SAMPLE_EVERY_MS)
+    )
+    if (this.#sampling || !due.length) {
       return
     }
-    this.#sampledAt = now
+    this.#sampling = true
     try {
-      const { rows } = await this.#client.query<QueueStatsRow>(QUEUE_STATS)
-      this.metrics.sampled(
-        rows.map((row) => ({
-          eventName: row.event_name,
-          status: row.status,
-          count: Number(row.count),
-          lagMs: row.lag_ms === null ? null : Math.max(0, Number(row.lag_ms)),
-        }))
-      )
+      for (const status of due) {
+        this.#sampledAt[status] = now
+        const { rows } = await this.#client.query<QueueStatsRow>(
+          status === "pending" ? PENDING_STATS : DEAD_STATS
+        )
+        this.metrics.sampled(
+          status,
+          rows.map((row) => ({
+            eventName: row.event_name,
+            status,
+            count: Number(row.count),
+            lagMs:
+              row.lag_ms === null || row.lag_ms === undefined
+                ? null
+                : Math.max(0, Number(row.lag_ms)),
+          }))
+        )
+      }
     } catch (error) {
       this.options.logger.warn(
         `Event bus: failed to sample the queue: ${errorMessage(error)}`
       )
+    } finally {
+      this.#sampling = false
     }
   }
 

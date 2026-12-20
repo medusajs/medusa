@@ -142,7 +142,7 @@ To keep event traffic off the application's database, give the module a database
 }
 ```
 
-`npx medusa db:migrate` creates the `event_bus_message` table in that database, and every instance stores and delivers events there.
+`npx medusa db:migrate` creates the `event_bus_message` table in that database, and every instance stores and delivers events there. As for other modules, `EVENT_BUS_DATABASE_*` environment variables fill in settings the option leaves out, but setting them alone doesn't move the events: the `database` option must be set.
 
 ## Metrics
 
@@ -151,12 +151,14 @@ The provider records these metrics through OpenTelemetry. They're exported when 
 | Metric                        | Type                                                   | Attributes                                                        |
 | ----------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
 | `event_bus.deliveries`        | Counter                                                | `event_name`, `subscriber_id`, `outcome` (`success` or `failure`) |
-| `event_bus.delivery.duration` | Histogram, in ms                                       | `event_name`, `subscriber_id`                                     |
+| `event_bus.delivery.duration` | Histogram, in ms                                       | `event_name`                                                      |
 | `event_bus.dead_letters`      | Counter                                                | `event_name`                                                      |
 | `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending` or `dead`)                      |
 | `event_bus.queue.lag`         | Gauge, in ms: how long the oldest due event has waited | `event_name`                                                      |
 
-Queue depth and lag are sampled while delivering, at most every 15 seconds, so reading them never queries the database.
+Queue depth and lag are sampled while delivering, pending events at most every 15 seconds and dead letters every 5 minutes, so reading them never queries the database. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
+
+`subscriber_id` is the subscriber's `subscriberId`. Subscribers in `src/subscribers` get a stable one. Give one to any subscriber you register with `subscribe()`, or each restart reports it under a new id.
 
 ## Dead letters
 

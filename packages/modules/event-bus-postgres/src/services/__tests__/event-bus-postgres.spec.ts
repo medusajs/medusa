@@ -1,13 +1,19 @@
+import { acquireRedisNotifier } from "@medusajs/framework/utils/distributed-dispatcher"
 import { MAX_DELAY_MS } from "../../utils/delivery-options"
 import PostgresEventBusService from "../event-bus-postgres"
 import { RELEASE_GROUP } from "../sql"
 
-const createBus = () => {
+jest.mock("@medusajs/framework/utils/distributed-dispatcher", () => ({
+  ...jest.requireActual("@medusajs/framework/utils/distributed-dispatcher"),
+  acquireRedisNotifier: jest.fn(),
+}))
+
+const createBus = (options: Record<string, unknown> = {}) => {
   const knex = { raw: jest.fn().mockResolvedValue({ rows: [], rowCount: 0 }) }
   const logger = { warn: jest.fn(), error: jest.fn(), info: jest.fn() }
   const bus = new PostgresEventBusService(
     { logger: logger as any, eventBusPostgresConnection: knex },
-    {},
+    options,
     { worker_mode: "server" } as any
   )
   return { bus, knex, logger }
@@ -21,6 +27,8 @@ const paramsOf = (statement: string, [, bindings]: unknown[][]) => {
   })
   return params
 }
+const hooks = (bus: PostgresEventBusService) =>
+  (bus as any).__hooks as Record<string, () => Promise<void>>
 
 describe("PostgresEventBusService", () => {
   it("writes the events of one emit in one statement", async () => {
@@ -345,5 +353,46 @@ describe("PostgresEventBusService", () => {
       [500, 0],
       [1, 2],
     ])
+  })
+
+  describe("on a server instance", () => {
+    const notifier = { publish: jest.fn().mockResolvedValue(undefined) }
+    const release = jest.fn().mockResolvedValue(undefined)
+
+    beforeEach(() => {
+      jest.mocked(acquireRedisNotifier).mockReset()
+      jest
+        .mocked(acquireRedisNotifier)
+        .mockReturnValue({ value: notifier as never, release })
+      notifier.publish.mockClear()
+      release.mockClear()
+    })
+
+    it("wakes the workers through the notifier, and releases it on shutdown", async () => {
+      const { bus } = createBus({
+        notifier: { type: "redis", url: "redis://localhost:6379" },
+      })
+      bus.subscribe("a", jest.fn())
+      await hooks(bus).onApplicationStart()
+
+      await bus.emit({ name: "a", data: {} })
+      expect(notifier.publish).toHaveBeenCalledWith(
+        expect.objectContaining({ type: "wake", target: "event_bus" })
+      )
+
+      await hooks(bus).onApplicationShutdown()
+      expect(release).toHaveBeenCalledTimes(1)
+    })
+
+    it("warns at start that idle mode without a notifier delays its events", async () => {
+      const { bus, logger } = createBus({ idlePollIntervalMs: 600_000 })
+
+      await hooks(bus).onApplicationStart()
+
+      expect(acquireRedisNotifier).not.toHaveBeenCalled()
+      expect(logger.warn).toHaveBeenCalledWith(
+        expect.stringContaining("Set the notifier option")
+      )
+    })
   })
 })

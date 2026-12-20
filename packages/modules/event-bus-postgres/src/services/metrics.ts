@@ -26,7 +26,9 @@ export type DeliveryOutcome = "success" | "failure"
  * with a `metricReader`), and cost nothing otherwise.
  *
  * Queue depth and lag are gauges read from the last sample the dispatcher
- * took during a pass, so reading them never queries the database.
+ * took during a pass, so reading them never queries the database. They
+ * describe the whole queue, so every delivering instance reports the same
+ * values: aggregate them across instances with `max`, not `sum`.
  */
 export class EventBusMetrics {
   #samples = new Map<string, QueueSample>()
@@ -42,7 +44,9 @@ export class EventBusMetrics {
         "Subscriber runs, by event, subscriber and outcome (success or failure)",
     })
     this.#duration = meter.createHistogram("event_bus.delivery.duration", {
-      description: "How long a subscriber ran, by event and subscriber",
+      // Not by subscriber: a subscriber without a `subscriberId` gets a new
+      // generated one per process, and every bucket would repeat per id.
+      description: "How long a subscriber ran, by event",
       unit: "ms",
     })
     this.#deadLetters = meter.createCounter("event_bus.dead_letters", {
@@ -95,9 +99,12 @@ export class EventBusMetrics {
     outcome: DeliveryOutcome,
     durationMs: number
   ) {
-    const attributes = { event_name: eventName, subscriber_id: subscriberId }
-    this.#deliveries.add(1, { ...attributes, outcome })
-    this.#duration.record(durationMs, attributes)
+    this.#deliveries.add(1, {
+      event_name: eventName,
+      subscriber_id: subscriberId,
+      outcome,
+    })
+    this.#duration.record(durationMs, { event_name: eventName })
   }
 
   dead(eventName: string) {
@@ -105,16 +112,26 @@ export class EventBusMetrics {
   }
 
   /**
-   * Replaces the sample. Events missing from it are reported as 0 once, so a
-   * drained queue reads 0 rather than its last depth, then dropped.
+   * Replaces the sample of one status. Events missing from it are reported as
+   * 0 once, so a drained queue reads 0 rather than its last depth, then
+   * dropped.
    */
-  sampled(samples: QueueSample[]) {
+  sampled(status: QueueStatus, samples: QueueSample[]) {
     const next = new Map<string, QueueSample>()
+    for (const [key, previous] of this.#samples) {
+      if (previous.status !== status) {
+        next.set(key, previous)
+      }
+    }
     for (const sample of samples) {
-      next.set(`${sample.status}:${sample.eventName}`, sample)
+      next.set(`${status}:${sample.eventName}`, sample)
     }
     for (const [key, previous] of this.#samples) {
-      if (!next.has(key) && previous.count !== 0) {
+      if (
+        previous.status === status &&
+        !next.has(key) &&
+        previous.count !== 0
+      ) {
         next.set(key, { ...previous, count: 0, lagMs: null })
       }
     }
@@ -123,11 +140,9 @@ export class EventBusMetrics {
 
   /**
    * Nothing is pending: known without a query, from the dispatcher's
-   * look-ahead. Dead letters keep their last sample.
+   * look-ahead.
    */
   drained() {
-    this.sampled(
-      [...this.#samples.values()].filter(({ status }) => status === "dead")
-    )
+    this.sampled("pending", [])
   }
 }

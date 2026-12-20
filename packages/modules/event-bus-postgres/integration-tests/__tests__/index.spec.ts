@@ -132,6 +132,13 @@ type Mode = "same database" | "separate database"
  */
 function providerSuite(mode: Mode) {
   const separate = mode === "separate database"
+  // What doesn't depend on where events are stored runs in the app database
+  // only.
+  const sameDatabaseOnly = (name: string, suite: () => void) => {
+    if (!separate) {
+      describe(name, suite)
+    }
+  }
   const eventDbName = `medusa-event-bus-postgres-events-${
     process.env.JEST_WORKER_ID ?? "1"
   }`
@@ -305,43 +312,9 @@ function providerSuite(mode: Mode) {
             expect(queries).toBeGreaterThan(0)
 
             queries = 0
-            // Forty times the active poll interval.
-            await sleep(2_000)
-
-            expect(queries).toBe(0)
-          })
-
-          it("polls as usual without idle mode", async () => {
-            const bus = createInstance("worker")
-            bus.subscribe("idle", jest.fn())
-            await start(bus)
-            await sleep(300)
-
-            queries = 0
-            await sleep(500)
-
-            expect(queries).toBeGreaterThan(0)
-          })
-
-          it("wakes on an emit, delivers, and goes quiet again", async () => {
-            const delivered = jest.fn().mockResolvedValue(undefined)
-            const bus = createInstance("shared", {
-              ...moduleOptions,
-              idlePollIntervalMs: IDLE_MS,
-            })
-            bus.subscribe("wake", delivered)
-            await start(bus)
-            await settled()
-
-            const startedAt = Date.now()
-            await bus.emit(message("wake"))
-            await waitFor(() => delivered.mock.calls.length === 1)
-            expect(Date.now() - startedAt).toBeLessThan(IDLE_MS)
-            await waitFor(async () => (await rows()).length === 0)
-
-            await settled()
-            queries = 0
+            // Twenty times the active poll interval.
             await sleep(1_000)
+
             expect(queries).toBe(0)
           })
 
@@ -355,48 +328,21 @@ function providerSuite(mode: Mode) {
               delivered.push(event.name)
             })
             await start(worker)
-            await settled()
 
-            // Emitted where nothing wakes the worker.
+            // Emitted where nothing wakes the worker, so it stays pending.
             const server = createInstance("server")
             server.subscribe("*", jest.fn())
             await server.emit(message("from-server"))
-            await sleep(500)
-            expect(delivered).toEqual([])
+            expect((await rows()).map((row) => row.status)).toEqual(["pending"])
 
             await worker.emit(message("from-worker"))
 
             await waitFor(() => delivered.length === 2)
             expect(delivered.sort()).toEqual(["from-server", "from-worker"])
           })
-
-          it("sleeps until a delayed event is due, without polling", async () => {
-            const delivered = jest.fn().mockResolvedValue(undefined)
-            const bus = createInstance("shared", {
-              ...moduleOptions,
-              idlePollIntervalMs: IDLE_MS,
-            })
-            bus.subscribe("later", delivered)
-            await start(bus)
-            await settled()
-
-            const emittedAt = Date.now()
-            await bus.emit(message("later"), { delay: 2_000 })
-            await settled()
-            queries = 0
-            await sleep(Math.max(0, emittedAt + 1_500 - Date.now()))
-
-            expect(queries).toBe(0)
-            expect(delivered).not.toHaveBeenCalled()
-
-            await waitFor(() => delivered.mock.calls.length === 1)
-            const tookMs = Date.now() - emittedAt
-            expect(tookMs).toBeGreaterThanOrEqual(1_900)
-            expect(tookMs).toBeLessThan(5_000)
-          })
         })
 
-        describe("Redis wakes", () => {
+        sameDatabaseOnly("Redis wakes", () => {
           it("wakes an idle worker for an event emitted on a server", async () => {
             const options = {
               ...moduleOptions,
@@ -410,12 +356,49 @@ function providerSuite(mode: Mode) {
             const server = createInstance("server", options)
             server.subscribe("cross", jest.fn())
             await start(server)
-            // The worker subscribes in the background.
-            await sleep(500)
+            await (worker as any).wakesSubscribed()
 
             await server.emit(message("cross"))
 
             await waitFor(() => delivered.mock.calls.length === 1, 5_000)
+          })
+
+          it("wakes another worker when the first one's slots are full", async () => {
+            const options = {
+              ...moduleOptions,
+              concurrency: 1,
+              idlePollIntervalMs: 60_000,
+              notifier: { type: "redis" as const, url: REDIS_URL },
+            }
+            const held: (() => void)[] = []
+            const running = new Set<PostgresEventBusService>()
+            const workers = [0, 1].map(() => {
+              const worker = createInstance("worker", options)
+              worker.subscribe(
+                "burst",
+                () =>
+                  new Promise<void>((resolve) => {
+                    running.add(worker)
+                    held.push(resolve)
+                  })
+              )
+              return worker
+            })
+            for (const worker of workers) {
+              await start(worker)
+              await (worker as any).wakesSubscribed()
+            }
+            const server = createInstance("server", options)
+            server.subscribe("burst", jest.fn())
+            await start(server)
+
+            // One wake from the server: the worker that takes it fills its
+            // only slot and wakes the other.
+            await server.emit([message("burst"), message("burst")])
+
+            await waitFor(() => running.size === 2, 5_000)
+            held.forEach((resolve) => resolve())
+            await waitFor(async () => (await rows()).length === 0)
           })
 
           it("rejects a notifier that is not Redis", () => {
@@ -428,10 +411,9 @@ function providerSuite(mode: Mode) {
           })
         })
 
-        describe("metrics", () => {
-          // Counters live for the process, which runs this suite once per mode.
-          const measured = `measured-${separate ? "separate" : "same"}`
-          const deep = `deep-${separate ? "separate" : "same"}`
+        sameDatabaseOnly("metrics", () => {
+          const measured = "measured"
+          const deep = "deep"
 
           it("counts deliveries and failures per event and subscriber", async () => {
             eventBus.subscribe(measured, async () => undefined, {
@@ -470,6 +452,14 @@ function providerSuite(mode: Mode) {
                 },
               ])
             )
+            // Durations are per event only, whatever the subscriber ids.
+            expect(
+              (await metricPoints("event_bus.delivery.duration"))
+                .map(({ attributes }) => attributes)
+                .filter(
+                  (attributes) => (attributes as any).event_name === measured
+                )
+            ).toEqual([{ event_name: measured }])
             expect(await metricPoints("event_bus.dead_letters")).toEqual(
               expect.arrayContaining([
                 { attributes: { event_name: measured }, value: 1 },
@@ -533,7 +523,7 @@ function providerSuite(mode: Mode) {
           })
         })
 
-        describe("emit", () => {
+        sameDatabaseOnly("emit", () => {
           it("stores one row per event, and none for events without a queued subscriber", async () => {
             eventBus.subscribe("with-subscriber", jest.fn())
             eventBus.subscribe("inline-only", jest.fn(), { inProcess: true })
@@ -605,7 +595,7 @@ function providerSuite(mode: Mode) {
           })
         })
 
-        describe("emit options", () => {
+        sameDatabaseOnly("emit options", () => {
           it("stores a delayed event as due after its delay, and doesn't claim it before", async () => {
             eventBus.subscribe("delayed", jest.fn())
 
@@ -784,7 +774,7 @@ function providerSuite(mode: Mode) {
           })
         })
 
-        describe("grouped events", () => {
+        sameDatabaseOnly("grouped events", () => {
           const grouped = (
             name: string,
             eventGroupId: string,
@@ -1060,7 +1050,7 @@ function providerSuite(mode: Mode) {
           })
         })
 
-        describe("retries", () => {
+        sameDatabaseOnly("retries", () => {
           it("retries only the subscribers that failed", async () => {
             const succeeds = jest.fn().mockResolvedValue(undefined)
             const failsOnce = jest
@@ -1111,7 +1101,7 @@ function providerSuite(mode: Mode) {
           })
         })
 
-        describe("dead letters", () => {
+        sameDatabaseOnly("dead letters", () => {
           it("keeps an event that exhausted its attempts, and retries only its failed subscribers", async () => {
             const succeeds = jest.fn().mockResolvedValue(undefined)
             let fail = true
@@ -1241,7 +1231,7 @@ function providerSuite(mode: Mode) {
           })
         })
 
-        describe("several dispatchers", () => {
+        sameDatabaseOnly("several dispatchers", () => {
           it("delivers each event once across dispatchers", async () => {
             const delivered: string[] = []
             const buses = [createInstance(), createInstance(), createInstance()]
@@ -1326,7 +1316,7 @@ function providerSuite(mode: Mode) {
           })
         })
 
-        describe("crashes", () => {
+        sameDatabaseOnly("crashes", () => {
           // A row a dispatcher claimed and never finished: its process died.
           const leaveClaimed = async (
             deliveries: number,

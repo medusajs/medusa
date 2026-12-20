@@ -32,28 +32,27 @@ export default async ({
       MODULE_NAME,
       options as ModulesSdkTypes.ModuleServiceInitializeOptions
     )
-    // The modules SDK's connection loader has already connected to it, as
-    // for any module with models and its own database.
-    const manager = container.resolve<{ getKnex?: () => unknown } | undefined>(
+    // The modules SDK's connection loader runs before this one, and opens the
+    // module's own connection for a module with models.
+    const manager = container.resolve<{ getKnex(): unknown } | undefined>(
       "manager",
       { allowUnregistered: true }
     )
-    const existing = options!.database!.connection ?? manager?.getKnex?.()
-    const connection = existing ?? ModulesSdkUtils.createPgConnection(database)
+    if (!manager) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        "The Postgres event bus has no connection to its own database."
+      )
+    }
     container.register({
-      eventBusPostgresConnection: asValue(connection),
-      // The dispatcher's pool and the notifier channel are opened from this
-      // database, not the project's.
-      eventBusPostgresConfig: asValue({
-        projectConfig: {
-          databaseUrl: database.clientUrl,
-          databaseSchema: database.schema,
-          databaseDriverOptions: database.driverOptions,
-        },
+      eventBusPostgresConnection: asValue(manager.getKnex()),
+      eventBusPostgresConfig: asValue(config),
+      // The dispatcher's pool is opened on this database, not the app's.
+      eventBusPostgresDatabase: asValue({
+        clientUrl: database.clientUrl,
+        schema: database.schema,
+        driverOptions: database.driverOptions,
       }),
-      eventBusPostgresAppConfig: asValue(config),
-      // A connection passed in, or the module's, is closed by its owner.
-      eventBusPostgresOwnsConnection: asValue(!existing),
     })
     return
   }
@@ -74,7 +73,6 @@ export default async ({
   container.register({
     eventBusPostgresConnection: asValue(connection),
     eventBusPostgresConfig: asValue(config),
-    eventBusPostgresAppConfig: asValue(config),
-    eventBusPostgresOwnsConnection: asValue(false),
+    eventBusPostgresDatabase: asValue(undefined),
   })
 }

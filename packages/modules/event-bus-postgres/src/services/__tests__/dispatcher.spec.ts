@@ -6,6 +6,8 @@ import {
   DELETE_DELIVERED,
   MARK_DEAD,
   MessageRow,
+  NEXT_DUE_AT,
+  PENDING_STATS,
   PURGE_BATCH_SIZE,
   PURGE_DEAD,
   RECORD_FAILURE,
@@ -87,6 +89,11 @@ function setup({
   writeRowCount = 1,
   purgeRowCounts = [] as number[],
   claimError = undefined as Error | undefined,
+  idlePollIntervalMs = undefined as number | undefined,
+  onBacklog = undefined as (() => void) | undefined,
+  // When the next pending row is due, in clock time, or null for none.
+  nextDueAt = (): number | null => null,
+  statsHang = false,
 } = {}) {
   const pending = [...rows]
   const queries: { sql: string; params: unknown[] }[] = []
@@ -109,8 +116,15 @@ function setup({
           rowCount: 1,
         }
       }
-      if (sql.includes("min(available_at)")) {
-        return { rows: [{ at: null }], rowCount: 1 }
+      if (sql === NEXT_DUE_AT) {
+        const at = nextDueAt()
+        return {
+          rows: [{ at: at === null ? null : new Date(at) }],
+          rowCount: 1,
+        }
+      }
+      if (sql === PENDING_STATS && statsHang) {
+        return new Promise<never>(() => {})
       }
       if (sql === PURGE_DEAD) {
         return { rows: [], rowCount: purgeRowCounts.shift() ?? 0 }
@@ -132,6 +146,8 @@ function setup({
     logger: logger as never,
     concurrency,
     pollIntervalMs: 60_000,
+    idlePollIntervalMs,
+    onBacklog,
     subscriberTimeoutMs: 500,
     deadLetterRetentionDays: 30,
     subscribersOf: () =>
@@ -522,5 +538,126 @@ describe("Dispatcher", () => {
     await dispatcher.stop(100)
 
     expect(written(RELEASE_HELD)).toEqual([])
+  })
+
+  describe("idle mode", () => {
+    const IDLE_MS = 10 * 60 * 1000
+
+    it("polls at the idle interval, not the poll interval", async () => {
+      const { dispatcher, clock, claims } = setup({
+        idlePollIntervalMs: IDLE_MS,
+      })
+      dispatcher.start()
+      await settle()
+      const before = claims.length
+
+      // Twice the regular poll interval, under the idle one's jitter.
+      clock.advance(2 * 60_000)
+      await settle()
+      expect(claims.length).toBe(before)
+
+      clock.advance(IDLE_MS)
+      await settle()
+      expect(claims.length).toBe(before + 1)
+      await dispatcher.stop(0)
+    })
+
+    it("sleeps until the next event is due, without polling before", async () => {
+      let dueAt: number | null = 2_000
+      const { dispatcher, clock, claims, pending } = setup({
+        idlePollIntervalMs: IDLE_MS,
+        nextDueAt: () => dueAt,
+      })
+      dispatcher.start()
+      await settle()
+      const before = claims.length
+
+      clock.advance(1_999)
+      await settle()
+      expect(claims.length).toBe(before)
+
+      pending.push(row())
+      dueAt = null
+      clock.advance(1)
+      await settle()
+      expect(claims.length).toBeGreaterThan(before)
+      expect(pending).toHaveLength(0)
+      await dispatcher.stop(0)
+    })
+
+    it("runs maintenance only while the database is in use", async () => {
+      const { dispatcher, clock, written } = setup({
+        // Longer than the test, so no poll counts as activity.
+        idlePollIntervalMs: 24 * 60 * 60 * 1000,
+      })
+      dispatcher.start()
+      clock.advance(0)
+      await settle()
+      expect(written(PURGE_DEAD)).toHaveLength(1)
+
+      clock.advance(61 * 60 * 1000)
+      await settle()
+      expect(written(PURGE_DEAD)).toHaveLength(1)
+
+      // In use for the next hour: the next turn runs.
+      for (let elapsed = 0; elapsed < 61 * 60 * 1000; elapsed += 30_000) {
+        dispatcher.activity()
+        clock.advance(30_000)
+        await settle()
+      }
+      expect(written(PURGE_DEAD)).toHaveLength(2)
+      await dispatcher.stop(0)
+    })
+  })
+
+  describe("backlog", () => {
+    it("reports a pass that filled every slot, and not one that didn't", async () => {
+      const onBacklog = jest.fn()
+      const finishers: (() => void)[] = []
+      const finish = () => finishers.shift()?.()
+      const { dispatcher, pending } = setup({
+        rows: [row({ id: "a" }), row({ id: "b" })],
+        subscribers: {
+          slow: () => new Promise<void>((resolve) => finishers.push(resolve)),
+        },
+        concurrency: 2,
+        onBacklog,
+      })
+      dispatcher.start()
+      await settle()
+      expect(onBacklog).toHaveBeenCalledTimes(1)
+
+      pending.push(row({ id: "c" }))
+      finish()
+      await settle()
+      // One freed slot refilled is not a backlog.
+      expect(onBacklog).toHaveBeenCalledTimes(1)
+      finishers.splice(0).forEach((resolve) => resolve())
+      await dispatcher.stop(0)
+    })
+  })
+
+  describe("metrics", () => {
+    it("claims again without waiting for a queue sample", async () => {
+      const delivered = jest.fn(async () => undefined)
+      const { dispatcher, pending, written } = setup({
+        rows: [row({ id: "first" })],
+        subscribers: { a: delivered },
+        concurrency: 1,
+        statsHang: true,
+      })
+      dispatcher.start()
+      await settle()
+
+      pending.push(row({ id: "second" }))
+      dispatcher.wake()
+      await settle()
+
+      expect(written(DELETE_DELIVERED).map(([id]) => id)).toEqual([
+        "first",
+        "second",
+      ])
+      await dispatcher.stop(0)
+    })
   })
 })
