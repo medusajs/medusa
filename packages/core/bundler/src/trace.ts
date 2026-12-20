@@ -17,6 +17,7 @@ import path from "path"
 import { ENTRY_FILE_NAME } from "./constants"
 import { findPackageRoot, nearestPackageDir, readPackageName } from "./packages"
 import { BUILD_TOOLING, createLeftOut, type LeftOutInput } from "./selection"
+import { analyzeInWorkers } from "./trace-analysis"
 
 /**
  * What the trace needs, as plain data: it runs in another process.
@@ -45,50 +46,20 @@ export type Trace = {
  * native binaries, files read with fs, targets of requires esbuild can't
  * follow. Traced with @vercel/nft (as Next.js's standalone output is).
  */
-export async function traceFiles({
-  entries,
-  outDir,
-  nodeModulesRoot,
-  directory,
-  leftOut: leftOutInput,
-}: TraceInput): Promise<Trace> {
+export async function traceFiles(input: TraceInput): Promise<Trace> {
   const { nodeFileTrace } = require("@vercel/nft")
-  const leftOut = createLeftOut(leftOutInput)
-  // Only the project, its packages and linked ones: paths built at runtime
-  // (e.g. from os.homedir()) would otherwise pull in unrelated folders
-  const roots = new Set([nodeModulesRoot, outDir, directory])
-  for (const entry of entries) {
-    if (!entry.startsWith(nodeModulesRoot + path.sep)) {
-      const root = findPackageRoot(entry)
-      if (root) {
-        roots.add(root)
-      }
-    }
-  }
-  const rootList = [...roots]
-  const withinRoots = (file: string) =>
-    rootList.some((root) => file === root || file.startsWith(root + path.sep))
-  // Asked about the same path for each file that reaches it
-  const entryFile = path.join(outDir, ENTRY_FILE_NAME)
-  const ignored = new Map<string, boolean>()
-  const { fileList, reasons } = await nodeFileTrace(entries, {
-    base: "/",
-    processCwd: directory,
-    mixedModules: true,
-    ignore: (relative: string) => {
-      let result = ignored.get(relative)
-      if (result === undefined) {
-        const file = path.join("/", relative)
-        result =
-          file === entryFile ||
-          !withinRoots(file) ||
-          isBuildToolingPath(file) ||
-          leftOut(file)
-        ignored.set(relative, result)
-      }
-      return result
-    },
-  })
+  const { entries, outDir, directory } = input
+  const { fileList, reasons } = await analyzeInWorkers<{
+    fileList: Set<string>
+    reasons: Map<string, { type: string[]; parents: Set<string> }>
+  }>(input, () =>
+    nodeFileTrace(entries, {
+      base: "/",
+      processCwd: directory,
+      mixedModules: true,
+      ignore: createTraceIgnore(input),
+    })
+  )
 
   const appPrefix = path.relative("/", outDir) + path.sep
   const isAppFile = (relative: string) =>
@@ -113,6 +84,51 @@ export async function traceFiles({
     }
   }
   return { files, dynamic, fromApp }
+}
+
+/**
+ * What @vercel/nft skips: the bundle's entry, anything outside the project
+ * and its packages, build tooling and what the build leaves out on purpose.
+ * Plain data in, so a worker thread can make the same one (trace-analysis.ts).
+ */
+export function createTraceIgnore({
+  entries,
+  outDir,
+  nodeModulesRoot,
+  directory,
+  leftOut: leftOutInput,
+}: TraceInput): (relative: string) => boolean {
+  const leftOut = createLeftOut(leftOutInput)
+  // Only the project, its packages and linked ones: paths built at runtime
+  // (e.g. from os.homedir()) would otherwise pull in unrelated folders
+  const roots = new Set([nodeModulesRoot, outDir, directory])
+  for (const entry of entries) {
+    if (!entry.startsWith(nodeModulesRoot + path.sep)) {
+      const root = findPackageRoot(entry)
+      if (root) {
+        roots.add(root)
+      }
+    }
+  }
+  const rootList = [...roots]
+  const withinRoots = (file: string) =>
+    rootList.some((root) => file === root || file.startsWith(root + path.sep))
+  // Asked about the same path for each file that reaches it
+  const entryFile = path.join(outDir, ENTRY_FILE_NAME)
+  const ignored = new Map<string, boolean>()
+  return (relative: string) => {
+    let result = ignored.get(relative)
+    if (result === undefined) {
+      const file = path.join("/", relative)
+      result =
+        file === entryFile ||
+        !withinRoots(file) ||
+        isBuildToolingPath(file) ||
+        leftOut(file)
+      ignored.set(relative, result)
+    }
+    return result
+  }
 }
 
 /**
