@@ -65,8 +65,8 @@ export async function analyzeInWorkers<T>(
   trace: () => Promise<T>
 ): Promise<T> {
   const workerFile = path.join(__dirname, "trace-analysis-worker.js")
-  const threads = Math.min(MAX_THREADS, availableParallelism() - 1)
-  if (!existsSync(workerFile) || threads < 1) {
+  const availableThreads = Math.min(MAX_THREADS, availableParallelism() - 1)
+  if (!existsSync(workerFile) || availableThreads < 1) {
     return trace()
   }
   let analyzeModule: { default: AnalyzeFunction }
@@ -123,7 +123,7 @@ export async function analyzeInWorkers<T>(
         ts: job.ts,
         mixedModules: job.mixedModules,
       }
-      for (let i = 0; i < threads; i++) {
+      for (let i = 0; i < availableThreads; i++) {
         const worker = new Worker(workerFile, {
           workerData: { input, settings },
         })
@@ -168,7 +168,7 @@ export async function analyzeInWorkers<T>(
     const id = nextId++
     return new Promise<Analysis>((resolve, reject) => {
       pending.set(id, { resolve, reject, file, source, job })
-      workers[id % threads].postMessage({
+      workers[id % availableThreads].postMessage({
         id,
         file,
         source,
