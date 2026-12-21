@@ -1,5 +1,8 @@
+import { dirname } from "path"
+
 const loadConfigMock = jest.fn()
 const getConfigFileMock = jest.fn()
+const discoverAndRegisterFeatureFlagsMock = jest.fn()
 
 jest.mock("@medusajs/framework/config", () => ({
   configManager: {
@@ -13,7 +16,8 @@ jest.mock("@medusajs/framework", () => ({
 
 jest.mock("@medusajs/framework/utils", () => ({
   FeatureFlag: {},
-  discoverAndRegisterFeatureFlags: jest.fn().mockResolvedValue(undefined),
+  discoverAndRegisterFeatureFlags: (...args: unknown[]) =>
+    discoverAndRegisterFeatureFlagsMock(...args),
   getConfigFile: (...args: unknown[]) => getConfigFileMock(...args),
 }))
 
@@ -24,10 +28,15 @@ describe("configLoaderOverride", () => {
 
   const loadedProjectConfig = async (
     override: Parameters<typeof configLoaderOverride>[1],
-    projectConfig: Record<string, unknown> = {}
+    projectConfig: Record<string, unknown> = {},
+    featureFlags?: Record<string, unknown>
   ) => {
     getConfigFileMock.mockResolvedValue({
-      configModule: { projectConfig: { ...projectConfig }, admin: {} },
+      configModule: {
+        projectConfig: { ...projectConfig },
+        admin: {},
+        featureFlags,
+      },
     })
 
     await configLoaderOverride("/project", override)
@@ -62,5 +71,19 @@ describe("configLoaderOverride", () => {
     )
 
     expect(projectConfig.databaseSchema).toBe("from-config")
+  })
+
+  it("should register the app's and the core's feature flags with the values set in the config", async () => {
+    await loadedProjectConfig({ clientUrl }, {}, { workflow_engine_v2: true })
+
+    const flagDirs = discoverAndRegisterFeatureFlagsMock.mock.calls
+      .filter(
+        ([options]) => options.projectConfigFlags.workflow_engine_v2 === true
+      )
+      .map(([options]) => options.flagDir)
+    expect(flagDirs).toEqual([
+      "/project",
+      dirname(require.resolve("@medusajs/medusa")),
+    ])
   })
 })
