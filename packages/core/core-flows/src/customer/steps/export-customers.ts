@@ -12,9 +12,9 @@ import { normalizeCustomerForExport } from "../helpers/normalize-for-export"
 
 export type ExportCustomersStepInput = {
   /**
-   * Additional fields to select and include in the export. These are passed
-   * to Query, so they can be customer properties or any relation/link names
-   * (including custom links).
+   * The fields to include in the export. These are passed to Query, so they
+   * can be customer properties or any relation/link names (including custom
+   * links). The customer's `id` is always included.
    */
   select: string[]
   /**
@@ -51,36 +51,6 @@ export type ExportCustomersStepOutput = {
 }
 
 export const exportCustomersStepId = "export-customers"
-
-/**
- * The default set of customer fields and relations included in the export.
- * These cover the customer's own PII as well as the personal data linked to
- * them across modules (addresses, group membership, orders, carts, and payment
- * account holders).
- */
-const DEFAULT_FIELDS = [
-  "id",
-  "email",
-  "first_name",
-  "last_name",
-  "company_name",
-  "phone",
-  "has_account",
-  "created_by",
-  "created_at",
-  "updated_at",
-  "metadata",
-  "addresses.*",
-  "groups.id",
-  "groups.name",
-  "orders.id",
-  "orders.display_id",
-  "orders.status",
-  "orders.email",
-  "orders.currency_code",
-  "orders.total",
-  "orders.created_at",
-]
 
 const writeToStream = async (writeStream: Writable, data: string) => {
   const ok = writeStream.write(data)
@@ -120,7 +90,7 @@ export const exportCustomersStep = createStep(
       ? parseInt(input?.batch_size as string, 10)
       : 50
 
-    const fields = deduplicate([...DEFAULT_FIELDS, ...(input.select ?? [])])
+    const fields = deduplicate(["id", ...(input.select ?? [])])
 
     let hasHeader = false
     let hasWrittenRecord = false

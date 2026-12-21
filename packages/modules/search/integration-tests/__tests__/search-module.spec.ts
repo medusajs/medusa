@@ -40,8 +40,7 @@ const migrate = (
 
 const definition = (service: SearchService, name: string) =>
   (service as any).indexes_.get(name) as
-    | SearchTypes.ResolvedSearchIndexDefinition
-    | undefined
+    SearchTypes.ResolvedSearchIndexDefinition | undefined
 
 // `SearchIndex`, `SearchIndexVersion` and `SearchIndexSync` are internal to the
 // module — no generated CRUD, nothing on `SearchTypes` — so the bookkeeping is
@@ -194,6 +193,7 @@ moduleIntegrationTestRunner<SearchService>({
             entity: "product",
             provider: "search-postgres",
             status: "ready",
+            last_synced_at: expect.any(Date),
           })
           expect(infos[0].fields.map((field) => field.name).sort()).toEqual(
             [
@@ -218,6 +218,35 @@ moduleIntegrationTestRunner<SearchService>({
             searchable: true,
             sortable: true,
             filterable: false,
+          })
+        })
+
+        it("does not seed on start when seed_on_start is false", async () => {
+          const version = await activeVersion(service, "product")
+          await updateVersionRecords(service, {
+            selector: { id: version.id },
+            data: { status: "pending" },
+          })
+          const syncsBefore = await syncRecords(service, {})
+
+          const moduleOptions = (service as any).moduleOptions_
+          moduleOptions.seed_on_start = false
+          try {
+            await boot(service)
+          } finally {
+            delete moduleOptions.seed_on_start
+          }
+
+          expect((await activeVersion(service, "product")).status).toBe(
+            "pending"
+          )
+          expect(await syncRecords(service, {})).toHaveLength(
+            syncsBefore.length
+          )
+
+          await updateVersionRecords(service, {
+            selector: { id: version.id },
+            data: { status: "ready" },
           })
         })
 
@@ -1334,6 +1363,17 @@ moduleIntegrationTestRunner<SearchService>({
             filters: { q: "running" },
           })
           expect(ids(result).sort()).toEqual(["prod_1", "prod_2"])
+        })
+
+        it("moves last_synced_at forward when a rebuild finishes", async () => {
+          const [before] = await service.listIndexes()
+
+          await service.reindex()
+
+          const [after] = await service.listIndexes()
+          expect(after.last_synced_at!.getTime()).toBeGreaterThan(
+            before.last_synced_at!.getTime()
+          )
         })
 
         it("appends a row per run instead of overwriting", async () => {

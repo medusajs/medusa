@@ -42,9 +42,10 @@
  *         },
  *       })
  * 
- *       const { mfa_factor } = await sdk.auth.mfa.verify("authmfa_123", {
- *         code: "123456"
- *       })
+ *       const { mfa_factor, recovery_codes } = await sdk.auth.mfa.verify(
+ *         "authmfa_123",
+ *         { code: "123456" }
+ *       )
  *   - lang: Shell
  *     label: cURL
  *     source: |-

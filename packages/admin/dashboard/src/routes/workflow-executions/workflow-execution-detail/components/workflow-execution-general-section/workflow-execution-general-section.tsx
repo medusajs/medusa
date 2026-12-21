@@ -8,7 +8,11 @@ import {
   clx,
 } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
-import { getTransactionState, getTransactionStateColor } from "../../../utils"
+import {
+  getExecutionSteps,
+  getTransactionState,
+  getTransactionStateColor,
+} from "../../../utils"
 import { HttpTypes } from "@medusajs/types"
 import { TransactionState, TransactionStepState } from "../../../types"
 
@@ -65,8 +69,6 @@ export const WorkflowExecutionGeneralSection = ({
   )
 }
 
-const ROOT_PREFIX = "_root"
-
 const Progress = ({
   steps,
 }: {
@@ -85,9 +87,7 @@ const Progress = ({
     )
   }
 
-  const actionableSteps = Object.values(steps).filter(
-    (step) => step.id !== ROOT_PREFIX
-  )
+  const actionableSteps = getExecutionSteps(steps)
 
   const completedSteps = actionableSteps.filter(
     (step) => step.invoke.state === TransactionStepState.DONE

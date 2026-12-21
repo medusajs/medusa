@@ -58,10 +58,13 @@ export function OrderCreateFulfillmentForm({
 
   const form = useForm<zod.infer<typeof CreateFulfillmentSchema>>({
     defaultValues: {
-      quantity: fulfillableItems.reduce((acc, item) => {
-        acc[item.id] = getFulfillableQuantity(item)
-        return acc
-      }, {} as Record<string, number>),
+      quantity: fulfillableItems.reduce(
+        (acc, item) => {
+          acc[item.id] = getFulfillableQuantity(item)
+          return acc
+        },
+        {} as Record<string, number>
+      ),
       send_notification: !order.no_notification,
     },
     resolver: zodResolver(CreateFulfillmentSchema),
@@ -217,10 +220,13 @@ export function OrderCreateFulfillmentForm({
       })
     }
 
-    const quantityMap = itemsToFulfill.reduce((acc, item) => {
-      acc[item.id] = getFulfillableQuantity(item)
-      return acc
-    }, {} as Record<string, number>)
+    const quantityMap = itemsToFulfill.reduce(
+      (acc, item) => {
+        acc[item.id] = getFulfillableQuantity(item)
+        return acc
+      },
+      {} as Record<string, number>
+    )
 
     form.setValue("quantity", quantityMap)
   }, [...fulfilledQuantityArray, requiresShipping])
@@ -315,7 +321,7 @@ export function OrderCreateFulfillmentForm({
 
                   {differentOptionSelected && (
                     <Alert className="mt-4 p-4" variant="warning">
-                      <span className="-mt-[3px] block font-medium">
+                      <span className="mt-[-3px] block font-medium">
                         {t("labels.beaware")}
                       </span>
                       <span className="text-ui-fg-muted">
@@ -366,7 +372,7 @@ export function OrderCreateFulfillmentForm({
                   )}
                 </div>
 
-                <div className="mt-8 pt-8 ">
+                <div className="mt-8 pt-8">
                   <Form.Field
                     control={form.control}
                     name="send_notification"
@@ -389,7 +395,7 @@ export function OrderCreateFulfillmentForm({
                               </Form.Control>
                             </Form.Control>
                           </div>
-                          <Form.Hint className="!mt-1">
+                          <Form.Hint className="mt-1!">
                             {t("orders.fulfillment.sendNotificationHint")}
                           </Form.Hint>
                           <Form.ErrorMessage />

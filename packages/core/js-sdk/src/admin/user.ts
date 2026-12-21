@@ -41,7 +41,7 @@ export class User {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminUserResponse>(
-      `/admin/users/${id}`,
+      `/admin/users/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -147,7 +147,7 @@ export class User {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminUserResponse>(
-      `/admin/users/${id}`,
+      `/admin/users/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -173,7 +173,7 @@ export class User {
    */
   async listAuthProviders(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminUserAuthProvidersResponse>(
-      `/admin/users/${id}/auth-providers`,
+      `/admin/users/${encodeURIComponent(id)}/auth-providers`,
       {
         headers,
       }
@@ -203,7 +203,7 @@ export class User {
    */
   async generateResetPasswordToken(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminUserResetPasswordTokenResponse>(
-      `/admin/users/${id}/reset-password`,
+      `/admin/users/${encodeURIComponent(id)}/reset-password`,
       {
         method: "POST",
         headers,
@@ -231,8 +231,8 @@ export class User {
     queryParams?: HttpTypes.AdminRbacRoleUserListParams,
     headers?: ClientHeaders
   ) {
-    return this.client.fetch<HttpTypes.AdminGetUserRolesParams>(
-      `/admin/users/${id}/roles`,
+    return this.client.fetch<HttpTypes.AdminUserRoleListResponse>(
+      `/admin/users/${encodeURIComponent(id)}/roles`,
       {
         query: queryParams,
         headers,
@@ -251,7 +251,7 @@ export class User {
    *
    * @example
    * sdk.admin.user.addRoles("user_123", {
-   *   roles: ["role_123"]
+   *   assignments: [{ role_id: "role_123" }]
    * })
    * .then(({ roles }) => {
    *   console.log(roles)
@@ -263,7 +263,7 @@ export class User {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminUserRolesResponse>(
-      `/admin/users/${id}/roles`,
+      `/admin/users/${encodeURIComponent(id)}/roles`,
       {
         method: "POST",
         headers,
@@ -289,7 +289,7 @@ export class User {
    */
   async removeRole(id: string, roleId: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminUserRoleDeleteResponse>(
-      `/admin/users/${id}/roles/${roleId}`,
+      `/admin/users/${encodeURIComponent(id)}/roles/${encodeURIComponent(roleId)}`,
       {
         method: "DELETE",
         headers,
@@ -308,7 +308,7 @@ export class User {
    *
    * @example
    * sdk.admin.user.removeRoles("user_123", {
-   *   roles: ["role_123"]
+   *   assignments: [{ role_id: "role_123" }]
    * })
    * .then(({ deleted }) => {
    *   console.log(deleted)
@@ -316,11 +316,11 @@ export class User {
    */
   async removeRoles(
     id: string,
-    body: HttpTypes.AdminRemoveUserRoles,
+    body: HttpTypes.AdminUnassignUserRoles,
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminUserRolesDeleteResponse>(
-      `/admin/users/${id}/roles`,
+      `/admin/users/${encodeURIComponent(id)}/roles`,
       {
         method: "DELETE",
         headers,
@@ -346,7 +346,7 @@ export class User {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminUserDeleteResponse>(
-      `/admin/users/${id}`,
+      `/admin/users/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -390,6 +390,40 @@ export class User {
     return this.client.fetch<HttpTypes.AdminUserResponse>(`/admin/users/me`, {
       query,
       headers,
+    })
+  }
+
+  /**
+   * This method updates the currently authenticated user. It sends a request to the
+   * Update Logged-In User API route, which every user may call regardless of its
+   * RBAC permissions.
+   *
+   * @param body - The details of the user to update.
+   * @param query - Configure the fields and relations to retrieve in the user.
+   * @param headers - Headers to pass in the request.
+   * @returns The user's details.
+   *
+   * @example
+   * sdk.admin.user.updateMe({
+   *   first_name: "John",
+   *   last_name: "Doe",
+   * })
+   * .then(({ user }) => {
+   *   console.log(user)
+   * })
+   *
+   * @since 2.23.0
+   */
+  async updateMe(
+    body: HttpTypes.AdminUpdateUser,
+    query?: HttpTypes.AdminUserParams,
+    headers?: ClientHeaders
+  ) {
+    return this.client.fetch<HttpTypes.AdminUserResponse>(`/admin/users/me`, {
+      method: "POST",
+      headers,
+      body,
+      query,
     })
   }
 }

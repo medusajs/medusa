@@ -127,12 +127,23 @@ function fuzzyFields(
   input: SearchTypes.ProviderSearchQuery,
   plan: IndexPlan
 ): string[] {
-  return searchableFields(input, plan).filter((path) => {
-    const schema = plan.schema[path]
-    return (
-      typeof schema === "object" && !!(schema as AttributeSchemaConfig).fuzzy
-    )
-  })
+  return searchableFields(input, plan).filter((path) =>
+    hasFuzzyIndex(plan, path)
+  )
+}
+
+function hasFuzzyIndex(plan: IndexPlan, path: string): boolean {
+  const schema = plan.schema[path]
+  return typeof schema === "object" && !!(schema as AttributeSchemaConfig).fuzzy
+}
+
+// The engine's Fuzzy matches nothing for a word under the one-typo threshold
+function isTypoTolerant(word: string, plan: IndexPlan): boolean {
+  return [...word].length >= plan.typo_tolerance.min_word_size_for_one_typo
+}
+
+function queryWords(input: SearchTypes.ProviderSearchQuery): string[] {
+  return (input.q ?? "").trim().split(/\s+/).filter(Boolean)
 }
 
 function fuzzyMatchFilter(
@@ -140,28 +151,43 @@ function fuzzyMatchFilter(
   plan: IndexPlan
 ): Filter | undefined {
   const fields = fuzzyFields(input, plan)
-  const words = (input.q ?? "").trim().split(/\s+/).filter(Boolean)
+  const words = queryWords(input)
+  // An intolerant word would sink the whole "all"/"last" conjunction
+  const tolerant = (word: string) => isTypoTolerant(word, plan)
 
-  if (!fields.length || !words.length) {
+  if (!fields.length || !words.some(tolerant)) {
     return undefined
   }
 
+  const strategy = input.search_options?.match_strategy
   const maxEditDistance = fuzzyMaxEditDistance(plan)
-  const wordClauses = words.map((word): Filter => {
-    const fieldClauses = fields.map(
-      (path): Filter => [
+  const wordClauses = words.flatMap((word, index): Filter[] => {
+    if (tolerant(word)) {
+      const fieldClauses = fields.map((path): Filter => [
         path,
         "Fuzzy",
         word,
         { max_edit_distance: maxEditDistance, case_sensitive: false },
-      ]
-    )
-    return mergeFilters(fieldClauses, "Or")!
+      ])
+      return [mergeFilters(fieldClauses, "Or")!]
+    }
+
+    if (strategy === "any") {
+      return []
+    }
+
+    // Still required, so it has to match exactly.
+    const last = strategy === "last" && index === words.length - 1
+    return [
+      textMatchFilter(
+        word,
+        searchableFields(input, plan),
+        last ? "last" : undefined
+      )!,
+    ]
   })
 
-  const combinator =
-    input.search_options?.match_strategy === "any" ? "Or" : "And"
-  return mergeFilters(wordClauses, combinator)
+  return mergeFilters(wordClauses, strategy === "any" ? "Or" : "And")
 }
 
 function boostWithTypoTolerance(
@@ -249,9 +275,31 @@ function buildHighlightPlan(
   const snippet = !!highlight.snippet
   const computeAttributes: ComputeAttributes = {}
   const suffix = matchStrategySuffix(input)
-  const rankFragmentsBy = suffix
+  const bm25Fragments = suffix
     ? ["$fragment", "BM25", input.q!, suffix]
     : ["$fragment", "BM25", input.q!]
+  // Without the Fuzzy clauses, a hit that only matched through a typo comes
+  // back with nothing highlighted
+  const typoWords = applyTypoTolerance(input, plan)
+    ? queryWords(input).filter((word) => isTypoTolerant(word, plan))
+    : []
+  const maxEditDistance = fuzzyMaxEditDistance(plan)
+  const typoTolerantFragments = [
+    "Sum",
+    [
+      bm25Fragments,
+      ...typoWords.map((word) => [
+        "Product",
+        TYPO_TOLERANCE_RANK_WEIGHT,
+        [
+          "$fragment",
+          "Fuzzy",
+          word,
+          { max_edit_distance: maxEditDistance, case_sensitive: false },
+        ],
+      ]),
+    ],
+  ]
 
   const fields = highlight.fields.map((path, index) => {
     const field = plan.fields.get(path)
@@ -267,7 +315,10 @@ function buildHighlightPlan(
       path,
       {
         fragment_by: snippet ? "sentence" : "none",
-        rank_fragments_by: rankFragmentsBy,
+        rank_fragments_by:
+          typoWords.length && hasFuzzyIndex(plan, path)
+            ? typoTolerantFragments
+            : bm25Fragments,
         fragment_limit: snippet
           ? SNIPPET_HIGHLIGHT_FRAGMENT_LIMIT
           : DEFAULT_HIGHLIGHT_FRAGMENT_LIMIT,
@@ -490,7 +541,8 @@ export function buildQueryPlan(
     rankBy = ordered ?? (["id", "asc"] as RankBy)
   }
 
-  let limit: number | Limit = skip + take
+  let limit: number | Limit = take
+  let offset: number | undefined = skip || undefined
   const distinct = options.distinct ?? input.index.settings.distinct_attribute
   if (distinct) {
     const planned = plan.fields.get(distinct)
@@ -502,10 +554,13 @@ export function buildQueryPlan(
     if (planned.is_array || planned.field.type === "vector") {
       fail(`The Medusa search provider cannot deduplicate by "${distinct}"`)
     }
+    // Cloud doesn't define `offset` alongside `limit.per`, so deduplicated
+    // pages are still fetched from the top and sliced.
     limit = {
       total: skip + take,
       per: { attributes: [distinct], limit: 1 },
     }
+    offset = undefined
   }
 
   const highlight = resolveHighlightOptions(input, plan)
@@ -519,6 +574,7 @@ export function buildQueryPlan(
       filters: buildQueryFilters(input, plan),
       include_attributes: input.attributes_to_retrieve,
       limit,
+      offset,
       compute_attributes: highlightPlan?.compute_attributes,
     },
     skip,

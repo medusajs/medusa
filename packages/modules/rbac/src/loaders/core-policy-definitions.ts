@@ -1,0 +1,20 @@
+import { CORE_POLICY_RESOURCES } from "@medusajs/framework/types"
+import { buildPolicies } from "@medusajs/framework/utils"
+
+/**
+ * Core `(resource, operation)` pairs that guard nothing, so they are not
+ * seeded. Running a workflow requires `*:*`, so `workflow_execution:create`
+ * would only suggest a grant that has no effect.
+ */
+export const EXCLUDED_CORE_POLICY_KEYS = new Set(["workflow_execution:create"])
+
+/**
+ * The fully expanded core policy list, one policy per
+ * `(core resource, core operation)` pair, minus
+ * {@link EXCLUDED_CORE_POLICY_KEYS}. Keys, names and descriptions are derived
+ * deterministically so that re-running the sync against a database seeded by
+ * an earlier Medusa version is a no-op.
+ */
+export const CORE_POLICY_DEFINITIONS = buildPolicies({
+  resource: CORE_POLICY_RESOURCES,
+}).filter((policy) => !EXCLUDED_CORE_POLICY_KEYS.has(policy.key))

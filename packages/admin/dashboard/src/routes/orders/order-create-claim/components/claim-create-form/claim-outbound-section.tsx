@@ -60,13 +60,8 @@ export const ClaimOutboundSection = ({
   /**
    * HOOKS
    */
-  const { shipping_options = [] } = useOrderShippingOptions(order.id)
-
-  // TODO: filter in the API when boolean filter is supported and fulfillment module support partial rule SO filtering
-  const outboundShippingOptions = shipping_options.filter(
-    (so) =>
-      !so.rules?.find((r) => r.attribute === "is_return" && r.value === "true")
-  )
+  const { shipping_options: outboundShippingOptions = [] } =
+    useOrderShippingOptions(order.id)
 
   const { mutateAsync: addOutboundShipping } = useAddClaimOutboundShipping(
     claim.id,
@@ -299,7 +294,7 @@ export const ClaimOutboundSection = ({
 
         <StackedFocusModal id="outbound-items">
           <StackedFocusModal.Trigger asChild>
-            <a className="focus-visible:shadow-borders-focus transition-fg txt-compact-small-plus cursor-pointer text-blue-500 outline-none hover:text-blue-400">
+            <a className="txt-compact-small-plus cursor-pointer text-blue-500 outline-hidden transition-fg hover:text-blue-400 focus-visible:shadow-borders-focus">
               {t("actions.addItems")}
             </a>
           </StackedFocusModal.Trigger>
@@ -402,7 +397,7 @@ export const ClaimOutboundSection = ({
           <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
             <div>
               <Form.Label>{t("orders.claims.outboundShipping")}</Form.Label>
-              <Form.Hint className="!mt-1">
+              <Form.Hint className="mt-1!">
                 {t("orders.claims.outboundShippingHint")}
               </Form.Hint>
             </div>
@@ -442,10 +437,10 @@ export const ClaimOutboundSection = ({
 
       {showLevelsWarning && (
         <Alert variant="warning" dismissible className="mt-4 p-5">
-          <div className="text-ui-fg-subtle txt-small pb-2 font-medium leading-[20px]">
+          <div className="txt-small pb-2 font-medium leading-[20px] text-ui-fg-subtle">
             {t("orders.returns.noInventoryLevel")}
           </div>
-          <Text className="text-ui-fg-subtle txt-small leading-normal">
+          <Text className="txt-small leading-normal text-ui-fg-subtle">
             {t("orders.returns.noInventoryLevelDesc")}
           </Text>
         </Alert>

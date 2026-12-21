@@ -6,15 +6,17 @@ import {
   brokenLinkCheckerPlugin,
   crossProjectLinksPlugin,
   validateHighlightsPlugin,
+  mdContentOverrideRehypePlugin,
 } from "remark-rehype-plugins"
 import path from "path"
-import { catchBadRedirects } from "build-scripts"
+import { catchBadRedirects, withMdxWebpackLayers } from "build-scripts"
 import { crossProjectLinksOptions } from "./utils/cross-project-links-options.mjs"
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   // Configure `pageExtensions` to include MDX files
   pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
+  agentRules: false,
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || "/api",
   outputFileTracingRoot: new URL("../../", import.meta.url).pathname,
   outputFileTracingExcludes: {
@@ -128,6 +130,7 @@ const withMDX = createMDX({
       ],
       [validateHighlightsPlugin, { verbose: false }],
       [rehypeSlug],
+      [mdContentOverrideRehypePlugin],
     ],
     development: process.env.NODE_ENV === "development",
   },
@@ -137,4 +140,4 @@ const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE_BUNDLE === "true",
 })
 
-export default withMDX(withBundleAnalyzer(nextConfig))
+export default withMdxWebpackLayers(withMDX(withBundleAnalyzer(nextConfig)))

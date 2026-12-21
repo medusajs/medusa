@@ -75,7 +75,7 @@ export class ProductOption {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminProductOptionResponse>(
-      `/admin/product-options/${id}`,
+      `/admin/product-options/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -178,7 +178,7 @@ export class ProductOption {
    */
   async retrieve(id: string, query?: SelectParams, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminProductOptionResponse>(
-      `/admin/product-options/${id}`,
+      `/admin/product-options/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -202,7 +202,7 @@ export class ProductOption {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminProductOptionDeleteResponse>(
-      `/admin/product-options/${id}`,
+      `/admin/product-options/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -231,7 +231,7 @@ export class ProductOption {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminProductOptionValueListResponse>(
-      `/admin/product-options/${optionId}/values`,
+      `/admin/product-options/${encodeURIComponent(optionId)}/values`,
       {
         query,
         headers,
@@ -262,7 +262,7 @@ export class ProductOption {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminProductOptionValueResponse>(
-      `/admin/product-options/${optionId}/values/${valueId}`,
+      `/admin/product-options/${encodeURIComponent(optionId)}/values/${encodeURIComponent(valueId)}`,
       {
         query,
         headers,
@@ -297,7 +297,7 @@ export class ProductOption {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminProductOptionValueResponse>(
-      `/admin/product-options/${optionId}/values/${valueId}`,
+      `/admin/product-options/${encodeURIComponent(optionId)}/values/${encodeURIComponent(valueId)}`,
       {
         method: "POST",
         headers,
@@ -328,7 +328,7 @@ export class ProductOption {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminProductOptionValueDeleteResponse>(
-      `/admin/product-options/${optionId}/values/${valueId}`,
+      `/admin/product-options/${encodeURIComponent(optionId)}/values/${encodeURIComponent(valueId)}`,
       {
         method: "DELETE",
         headers,

@@ -1,5 +1,6 @@
 import {
   ApplicationMethodAllocationValues,
+  ApplicationMethodTargetSelectionStrategyValues,
   ApplicationMethodTargetTypeValues,
   ApplicationMethodTypeValues,
   PromotionRuleOperatorValues,
@@ -64,6 +65,13 @@ export interface AdminCreateApplicationMethod {
    */
   max_quantity?: number | null
   /**
+   * The minimum quantity a single line item must have for the promotion to
+   * apply to it. Quantities aren't aggregated across line items. Only
+   * allowed on `standard` promotions with `target_type` `items`. Lines below
+   * it are excluded before the `allocation` distributes the discount.
+   */
+  line_item_min_quantity?: number | null
+  /**
    * The type of the application method.
    */
   type: ApplicationMethodTypeValues
@@ -94,6 +102,12 @@ export interface AdminCreateApplicationMethod {
    * if the promotion is a "Buy 2 shirts get 1 free", the value of this attribute is 2.
    */
   buy_rules_min_quantity?: number | null
+  /**
+   * How a `buyget` promotion picks the items it discounts. With
+   * `most_expensive_first`, it discounts the most expensive target left over.
+   * With `cheapest_first`, it discounts the cheapest eligible items in the cart.
+   */
+  target_selection_strategy?: ApplicationMethodTargetSelectionStrategyValues
 }
 
 export interface AdminUpdateApplicationMethod {
@@ -109,6 +123,13 @@ export interface AdminUpdateApplicationMethod {
    * The max quantity allowed in the cart for the associated promotion to be applied.
    */
   max_quantity?: number | null
+  /**
+   * The minimum quantity a single line item must have for the promotion to
+   * apply to it. Quantities aren't aggregated across line items. Only
+   * allowed on `standard` promotions with `target_type` `items`. Lines below
+   * it are excluded before the `allocation` distributes the discount.
+   */
+  line_item_min_quantity?: number | null
   /**
    * The currency code of the application method.
    *
@@ -139,6 +160,12 @@ export interface AdminUpdateApplicationMethod {
    * if the promotion is a "Buy 2 shirts get 1 free", the value of this attribute is 2.
    */
   buy_rules_min_quantity?: number | null
+  /**
+   * How a `buyget` promotion picks the items it discounts. With
+   * `most_expensive_first`, it discounts the most expensive target left over.
+   * With `cheapest_first`, it discounts the cheapest eligible items in the cart.
+   */
+  target_selection_strategy?: ApplicationMethodTargetSelectionStrategyValues
 }
 
 export interface AdminCreatePromotion {

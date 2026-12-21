@@ -87,7 +87,7 @@ export class ShippingOption {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminShippingOptionResponse>(
-      `/admin/shipping-options/${id}`,
+      `/admin/shipping-options/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,
@@ -122,7 +122,7 @@ export class ShippingOption {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminShippingOptionResponse>(
-      `/admin/shipping-options/${id}`,
+      `/admin/shipping-options/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -149,7 +149,7 @@ export class ShippingOption {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminShippingOptionDeleteResponse>(
-      `/admin/shipping-options/${id}`,
+      `/admin/shipping-options/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -242,7 +242,7 @@ export class ShippingOption {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminUpdateShippingOptionRulesResponse>(
-      `/admin/shipping-options/${id}/rules/batch`,
+      `/admin/shipping-options/${encodeURIComponent(id)}/rules/batch`,
       {
         method: "POST",
         headers,

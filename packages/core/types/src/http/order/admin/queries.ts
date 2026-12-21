@@ -49,8 +49,7 @@ export interface AdminOrderItemsFilters extends SelectParams {
 }
 
 export interface AdminOrderChangesFilters
-  extends BaseOrderChangesFilters,
-    SelectParams {
+  extends BaseOrderChangesFilters, SelectParams {
   /**
    * Apply filters on the change's creation date.
    */
@@ -111,4 +110,19 @@ export interface AdminOrderChangeParams extends SelectParams {
 /**
  * The filters to apply when retrieving order shipping options.
  */
-export interface AdminGetOrderShippingOptionList {}
+export interface AdminGetOrderShippingOptionList {
+  /**
+   * Whether to retrieve return shipping options instead of outbound ones.
+   *
+   * @defaultValue false
+   */
+  is_return?: boolean
+  /**
+   * Only retrieve the shipping options of this stock location.
+   */
+  stock_location_id?: string
+  /**
+   * Only retrieve the shipping options of this shipping profile.
+   */
+  shipping_profile_id?: string
+}

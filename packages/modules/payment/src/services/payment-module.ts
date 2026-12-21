@@ -32,6 +32,7 @@ import {
   ProviderWebhookPayload,
   RefundDTO,
   RefundReasonDTO,
+  ReplaceAccountHolderDTO,
   UpdateAccountHolderDTO,
   UpdateAccountHolderOutput,
   UpdatePaymentCollectionDTO,
@@ -174,12 +175,10 @@ export default class PaymentModuleService
   ): BigNumberInput {
     let precision: number | undefined = undefined
     try {
-      const formatted = Intl.NumberFormat(undefined, {
+      precision = Intl.NumberFormat(undefined, {
         style: "currency",
         currency: currencyCode,
-      }).format(0.1111111)
-
-      precision = formatted.split(".")[1].length
+      }).resolvedOptions().maximumFractionDigits
     } catch {
       // Unknown currency, keep the full precision
     }
@@ -576,7 +575,11 @@ export default class PaymentModuleService
       session.provider_id,
       {
         data: session.data,
-        context: { idempotency_key: session.id, ...context },
+        context: {
+          idempotency_key: session.id,
+          ...context,
+          session_id: session.id,
+        },
       }
     )
 
@@ -967,6 +970,12 @@ export default class PaymentModuleService
           sharedContext
         )
         await this.refundService_.softDelete({ id: refund.id }, sharedContext)
+        // A concurrent refund may have totaled the collection while this row
+        // was still live, so recompute now that it's excluded.
+        await this.maybeUpdatePaymentCollection_(
+          payment.payment_collection_id,
+          sharedContext
+        )
         throw error
       }
 
@@ -974,12 +983,14 @@ export default class PaymentModuleService
         { id: refund.id, status: RefundStatus.SUCCEEDED },
         sharedContext
       )
-
-      await this.maybeUpdatePaymentCollection_(
-        payment.payment_collection_id,
-        sharedContext
-      )
     }
+
+    // Also runs on a replay: the original attempt may have failed after the
+    // refund succeeded but before the collection totals were updated.
+    await this.maybeUpdatePaymentCollection_(
+      payment.payment_collection_id,
+      sharedContext
+    )
 
     return await this.retrievePayment(
       payment.id,
@@ -1138,7 +1149,7 @@ export default class PaymentModuleService
     )
 
     if (
-      MathBN.lt(
+      MathBN.lte(
         MathBN.sub(capturedAmount, totalRefundedAmount),
         -currencyEpsilon
       )
@@ -1395,7 +1406,9 @@ export default class PaymentModuleService
         input.provider_id,
         {
           context: {
-            idempotency_key: input.context?.customer?.id,
+            idempotency_key: input.context?.customer?.id
+              ? `${input.provider_id}:${input.context.customer.id}`
+              : undefined,
             ...input.context,
           },
         }
@@ -1403,15 +1416,35 @@ export default class PaymentModuleService
 
     // This can be empty when either the method is not supported or an account holder wasn't created
     if (isPresent(providerAccountHolder)) {
-      accountHolder = await this.accountHolderService_.create(
-        {
-          external_id: providerAccountHolder.id,
-          email: input.context.customer?.email,
-          data: providerAccountHolder.data,
-          provider_id: input.provider_id,
-        },
-        sharedContext
-      )
+      try {
+        accountHolder = await this.accountHolderService_.create(
+          {
+            external_id: providerAccountHolder.id,
+            email: input.context.customer?.email,
+            data: providerAccountHolder.data,
+            provider_id: input.provider_id,
+          },
+          sharedContext
+        )
+      } catch (error) {
+        // A concurrent call can insert the same (provider_id, external_id) first.
+        const [existing] = await this.accountHolderService_
+          .list(
+            {
+              provider_id: input.provider_id,
+              external_id: providerAccountHolder.id,
+            },
+            {},
+            sharedContext
+          )
+          .catch(() => [])
+
+        if (!existing) {
+          throw error
+        }
+
+        accountHolder = existing
+      }
     }
 
     return await this.baseRepository_.serialize(accountHolder)
@@ -1452,6 +1485,59 @@ export default class PaymentModuleService
         metadata: input.metadata,
       },
       sharedContext
+    )
+
+    return await this.baseRepository_.serialize(accountHolder)
+  }
+
+  @InjectManager()
+  @EmitEvents()
+  async replaceAccountHolder(
+    input: ReplaceAccountHolderDTO,
+    @MedusaContext() sharedContext?: Context
+  ): Promise<AccountHolderDTO> {
+    const existing = await this.accountHolderService_.retrieve(
+      input.id,
+      { select: ["id", "provider_id", "external_id", "email", "data"] },
+      sharedContext
+    )
+
+    // Providers return the account holder they're given instead of creating one, so it's left out.
+    const { account_holder: _, ...context } = input.context
+
+    const providerAccountHolder =
+      await this.paymentProviderService_.createAccountHolder(
+        input.provider_id,
+        {
+          context: {
+            idempotency_key: `${existing.id}-${existing.external_id}`,
+            ...context,
+          },
+        }
+      )
+
+    if (!isPresent(providerAccountHolder)) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        `Provider ${input.provider_id} does not support account holders`
+      )
+    }
+
+    const accountHolder = await this.accountHolderService_.update(
+      {
+        id: input.id,
+        external_id: providerAccountHolder.id,
+        email: input.context.customer?.email,
+        data: providerAccountHolder.data ?? {},
+      },
+      sharedContext
+    )
+
+    await this.paymentProviderService_.deleteAccountHolder(
+      existing.provider_id,
+      {
+        context: { account_holder: existing },
+      }
     )
 
     return await this.baseRepository_.serialize(accountHolder)

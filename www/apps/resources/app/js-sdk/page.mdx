@@ -398,6 +398,12 @@ For example, to send a request to a custom route at `http://localhost:9000/custo
 
 The `fetch` method accepts as a first parameter the route's path relative to the `baseUrl` configuration you passed when you initialized the SDK.
 
+<Note>
+
+The method only sends requests to the origin of the `baseUrl` configuration. If the path resolves to a different origin, such as a protocol-relative path like `//example.com/custom`, the method throws an error instead of sending the request. This prevents the SDK from sending your authentication headers to other domains. To send requests to other domains, use the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) directly.
+
+</Note>
+
 In the second parameter, you can pass an object of [request configurations](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit). You don't need to configure the content-type to be JSON, or stringify the `body` or `query` value, as that's handled by the method.
 
 The method returns a Promise that, when resolved, has the data returned by the request. If the request returns a JSON object, it'll be automatically parsed to a JavaScript object and returned.
@@ -742,6 +748,12 @@ You can also retrieve the currently set locale using the `getLocale` method:
 const currentLocale = sdk.getLocale()
 console.log(currentLocale) // "fr-FR"
 ```
+
+<Note title="Important">
+
+The `setLocale` method is only available in browser environments. If you call it in a server environment, it logs a warning and doesn't set the locale. Instead, pass the `x-medusa-locale` header in your requests, as explained in the [Localization](../storefront-development/localization/page.mdx#set-locale-in-server-environments) guide.
+
+</Note>
 
 <Note>
 

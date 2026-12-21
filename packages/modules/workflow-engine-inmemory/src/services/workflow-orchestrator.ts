@@ -19,14 +19,20 @@ import {
   TransactionState,
 } from "@medusajs/framework/utils"
 import {
-  type FlowRunOptions,
+  LegacyWorkflowsSdk,
   MedusaWorkflow,
-  resolveValue,
-  ReturnWorkflow,
 } from "@medusajs/framework/workflows-sdk"
 import { WorkflowOrchestratorCancelOptions } from "@types"
 import { ulid } from "ulid"
 import { InMemoryDistributedTransactionStorage } from "../utils"
+
+type FlowRunOptions<T = unknown> = LegacyWorkflowsSdk.FlowRunOptions<T>
+type ReturnWorkflow<
+  TData,
+  TResult,
+  THooks extends any[],
+> = LegacyWorkflowsSdk.ReturnWorkflow<TData, TResult, THooks>
+const { resolveValue } = LegacyWorkflowsSdk
 
 export type WorkflowOrchestratorRunOptions<T> = Omit<
   FlowRunOptions<T>,

@@ -16,18 +16,10 @@ import {
 import { MedusaCloudEmailNotificationProvider } from "../providers/medusa-cloud-email"
 
 const validateCloudOptions = (options: NotificationModuleOptions["cloud"]) => {
-  const { api_key, endpoint, environment_handle, sandbox_handle } =
-    options ?? {}
+  const { api_key, endpoint, environment_handle } = options ?? {}
 
-  if (!environment_handle && !sandbox_handle) {
-    return false
-  }
-
-  if (!api_key || !endpoint) {
-    return false
-  }
-
-  return true
+  // Without a key, the provider sends a Medusa OIDC token, which names the environment
+  return !!endpoint && (!api_key || !!environment_handle)
 }
 
 const registrationFn = async (klass, container, pluginOptions) => {

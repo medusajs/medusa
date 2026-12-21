@@ -44,10 +44,13 @@ The following metrics are tracked and billed as part of your Cloud usage:
 - **Redis Storage**: The disk space used by Redis to store your application's cache and session data, measured in gigabytes (GB).
 - **Build Minutes**: The time taken to build your Medusa applications during deployments, measured in minutes.
 - **Emails**: The number of emails sent from your Medusa applications, including order confirmations, password resets, and marketing emails.
-- **Freetext search requests**: Keyword search requests your Medusa applications make with [Medusa Search](../search/page.mdx).
+- **Freetext Search Writes**: The records that [Medusa Search](../search/page.mdx) writes to your keyword search indexes, whether they're created, updated, or deleted. Each record written counts as one request.
+- **Freetext Search Reads**: Keyword search requests your Medusa applications make with [Medusa Search](../search/page.mdx).
 - **Vector search requests**: [semantic search](../search/semantic-search/page.mdx) requests your Medusa applications make with [Medusa Search](../search/page.mdx).
 - **Storefront Requests**: The number of requests made to your storefront. Every page load or API call to your storefront counts as a request.
 - **Webhooks**: The number of webhook event deliveries sent from your organization to your configured endpoint.
+- **Audit Logs**: The number of [audit logs](../organizations/audit-logs/page.mdx) that Medusa records for your organization while audit logs are turned on.
+- **Image Transformations**: The number of image transformations that your storefronts perform with [image transformation](../storefront/image-transformation/page.mdx), such as resizing an image or converting it to a different format. This includes images that the `/_next/image` route of the Next.js `Image` component transforms.
 
 ### Usage Table Allowance Breakdown
 

@@ -1,6 +1,7 @@
 export enum Entities {
   customer = "customer",
   customer_address = "customer_address",
+  customer_group = "customer_group",
 }
 
 export const defaultAdminCustomerFields = [
@@ -30,8 +31,32 @@ export const listTransformQueryConfig = {
   entity: Entities.customer,
 }
 
+export const defaultAdminExportCustomerFields = [
+  "id",
+  "email",
+  "first_name",
+  "last_name",
+  "company_name",
+  "phone",
+  "has_account",
+  "created_by",
+  "created_at",
+  "updated_at",
+  "metadata",
+  "addresses.*",
+  "groups.id",
+  "groups.name",
+  "orders.id",
+  "orders.display_id",
+  "orders.status",
+  "orders.email",
+  "orders.currency_code",
+  "orders.total",
+  "orders.created_at",
+]
+
 export const exportTransformQueryConfig = {
-  defaults: defaultAdminCustomerFields,
+  defaults: defaultAdminExportCustomerFields,
   isList: true,
   entity: Entities.customer,
 }

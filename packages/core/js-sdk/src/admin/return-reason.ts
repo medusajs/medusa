@@ -114,7 +114,7 @@ export class ReturnReason {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnReasonResponse>(
-      `/admin/return-reasons/${id}`,
+      `/admin/return-reasons/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -184,7 +184,7 @@ export class ReturnReason {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminReturnReasonResponse>(
-      `/admin/return-reasons/${id}`,
+      `/admin/return-reasons/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -216,7 +216,7 @@ export class ReturnReason {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReturnReasonDeleteResponse>(
-      `/admin/return-reasons/${id}`,
+      `/admin/return-reasons/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,

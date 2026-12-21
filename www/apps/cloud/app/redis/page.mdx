@@ -55,7 +55,7 @@ The Caching Module was introduced in [Medusa v2.11.0](https://github.com/medusaj
 
 ### Access Redis Configurations on Cloud
 
-Since Cloud is a managed service, you can't directly access your Redis instance or its configurations. Medusa also doesn't expose the Redis instance connection or configuration details.
+Since Cloud is a managed service, you can't change your Redis instance's configurations. You can still connect to the managed Redis instance with a connection string, as explained in the [Connect to an Environment's Redis](#connect-to-an-environments-redis) section.
 
 ### Override Redis Configurations on Cloud
 
@@ -68,3 +68,67 @@ Then, configure the modules and providers you're overriding in your `medusa-conf
 To set the connection URL of your external Redis instance, refer to the [Manage Environment Variables](../environments/environment-variables/page.mdx) guide to learn how to add environment variables. You can then use these variables in your `medusa-config.ts` file to connect to your Redis instance.
 
 </Note>
+
+---
+
+## Connect to an Environment's Redis
+
+In some cases, you may need to connect to an environment's managed Redis instance directly, such as to inspect its data or troubleshoot issues.
+
+To view an environment's Redis connection details:
+
+1. If you're in a different organization, [switch to the organization](../organizations/page.mdx#switch-organization).
+2. Click **Projects** in the sidebar and select the project that contains the environment you want to view.
+3. In the project's dashboard, click on the name of the environment. For example, "Production".
+4. Click **Redis** in the sidebar under the environment's **Storage** section.
+
+The page shows one of the following, based on how the environment stores Redis data:
+
+- **Managed Redis**: The environment uses a managed Redis instance. The page shows a read-access section and a write-access section, explained in the next sections.
+- **In-memory storage**: The environment uses in-memory storage instead of Redis. The page shows a card with a button that opens the environment or project settings, where you can change the storage type. Preview environments don't show this button.
+- **Unavailable**: Redis isn't available for the environment.
+
+### Get Read Connection String
+
+<RolesBadge roles={["developer"]} />
+
+To get the read connection string of an environment's managed Redis instance:
+
+1. In the Redis page, toggle the switch in the read-access section to enable read access, if it's not already enabled.
+2. Click the reveal button to show the connection string, then confirm in the prompt that opens. The dashboard hides the connection string by default, and Medusa logs every time a member reveals it.
+3. Copy the connection string.
+
+To disable read access, toggle the switch off.
+
+### Get Write Connection String
+
+<RolesBadge />
+
+By default, read access doesn't allow you to modify the data in Redis. If you need to change data directly, the organization owner can enable write access.
+
+<Note title="Important" type="warning">
+
+Redis write access allows direct modification of the data that your Medusa application relies on, such as cached data and workflow executions. Only enable it if you understand the implications.
+
+</Note>
+
+To get the write connection string:
+
+1. In the Redis page, toggle the switch in the write-access section to enable write access.
+2. Click the reveal button to show the connection string, then confirm in the prompt that opens. Like the read connection string, the dashboard hides it by default and logs every reveal.
+3. Copy the connection string.
+
+<Note title="Permission Requirements">
+
+Only the organization owner can enable or disable Redis write access. If the write access toggle is disabled, contact your organization's owner to request access.
+
+</Note>
+
+### Rotate Redis Credentials
+
+If a connection string was exposed, or you want to revoke access for tools that use it, rotate its credentials:
+
+1. In the Redis page, click the **Rotate credentials** button in the read-access or write-access section. The button is only shown when access is enabled.
+2. Confirm the action in the dialog that opens.
+
+Medusa generates a new connection string. Update any tools or scripts that use the old connection string after rotating.
