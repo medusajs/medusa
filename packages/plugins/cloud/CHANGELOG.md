@@ -1,5 +1,33 @@
 # @medusajs/cloud
 
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies [[`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713), [`69399f0`](https://github.com/medusajs/medusa/commit/69399f04a968fd7af922efba33852354a1a746c1), [`b57cacb`](https://github.com/medusajs/medusa/commit/b57cacbc41058497a0dfc57405436cd2885f7adc), [`3437745`](https://github.com/medusajs/medusa/commit/3437745fdb71225424b527a28fbbd26c446727a0), [`9167d7f`](https://github.com/medusajs/medusa/commit/9167d7fceaf8357d79469d88428cf86712316f93), [`258c174`](https://github.com/medusajs/medusa/commit/258c1741850c2f575fd9ea393ef5569f9a5fa2cb), [`5d55b16`](https://github.com/medusajs/medusa/commit/5d55b1628292412af05a29a5bebfdc03b08d0606), [`399e36e`](https://github.com/medusajs/medusa/commit/399e36eefa175ebcd3402858eb9c8db7f57027d1), [`f631728`](https://github.com/medusajs/medusa/commit/f63172847dd66226c181886caaa7681f9fa71817), [`8a07571`](https://github.com/medusajs/medusa/commit/8a0757199d0c8a32bb3a9b1a7da8cffdd54df125), [`2f8579b`](https://github.com/medusajs/medusa/commit/2f8579b67864da49ca9d0e5fbaf3510b5ce01315), [`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63)]:
+  - @medusajs/cli@2.25.1
+  - @medusajs/dashboard@2.25.1
+  - @medusajs/test-utils@2.25.1
+  - @medusajs/framework@2.25.1
+  - @medusajs/js-sdk@2.25.1
+  - @medusajs/admin-sdk@2.25.1
+  - @medusajs/icons@2.25.1
+  - @medusajs/ui@4.3.8
+
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies [[`810fbe7`](https://github.com/medusajs/medusa/commit/810fbe789425bfd2f78d80b7d0f23a890768a79c), [`3a47f58`](https://github.com/medusajs/medusa/commit/3a47f580703e8d11204325a4c525f9aad8884e92), [`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/js-sdk@2.25.0
+  - @medusajs/dashboard@2.25.0
+  - @medusajs/framework@2.25.0
+  - @medusajs/test-utils@2.25.0
+  - @medusajs/admin-sdk@2.25.0
+  - @medusajs/cli@2.25.0
+  - @medusajs/icons@2.25.0
+  - @medusajs/ui@4.3.7
+
 ## 2.24.3
 
 ### Patch Changes

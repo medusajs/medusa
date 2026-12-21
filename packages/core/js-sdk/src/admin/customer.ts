@@ -72,7 +72,7 @@ export class Customer {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}`,
+      `/admin/customers/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -222,7 +222,7 @@ export class Customer {
    */
   async retrieve(id: string, query?: SelectParams, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}`,
+      `/admin/customers/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -247,7 +247,7 @@ export class Customer {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminCustomerDeleteResponse>(
-      `/admin/customers/${id}`,
+      `/admin/customers/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -280,7 +280,7 @@ export class Customer {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}/customer-groups`,
+      `/admin/customers/${encodeURIComponent(id)}/customer-groups`,
       {
         method: "POST",
         headers,
@@ -316,7 +316,7 @@ export class Customer {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}/addresses`,
+      `/admin/customers/${encodeURIComponent(id)}/addresses`,
       {
         method: "POST",
         headers,
@@ -354,7 +354,7 @@ export class Customer {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}/addresses/${addressId}`,
+      `/admin/customers/${encodeURIComponent(id)}/addresses/${encodeURIComponent(addressId)}`,
       {
         method: "POST",
         headers,
@@ -381,7 +381,7 @@ export class Customer {
    */
   async deleteAddress(id: string, addressId: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminCustomerResponse>(
-      `/admin/customers/${id}/addresses/${addressId}`,
+      `/admin/customers/${encodeURIComponent(id)}/addresses/${encodeURIComponent(addressId)}`,
       {
         method: "DELETE",
         headers,
@@ -411,7 +411,7 @@ export class Customer {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCustomerAddressResponse>(
-      `/admin/customers/${id}/addresses/${addressId}`,
+      `/admin/customers/${encodeURIComponent(id)}/addresses/${encodeURIComponent(addressId)}`,
       {
         headers,
       }
@@ -435,7 +435,7 @@ export class Customer {
    */
   async listAddresses(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminCustomerAddressListResponse>(
-      `/admin/customers/${id}/addresses`,
+      `/admin/customers/${encodeURIComponent(id)}/addresses`,
       {
         headers,
       }

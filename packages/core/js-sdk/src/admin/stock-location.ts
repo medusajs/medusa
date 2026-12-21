@@ -75,7 +75,7 @@ export class StockLocation {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminStockLocationResponse>(
-      `/admin/stock-locations/${id}`,
+      `/admin/stock-locations/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -102,7 +102,7 @@ export class StockLocation {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminStockLocationDeleteResponse>(
-      `/admin/stock-locations/${id}`,
+      `/admin/stock-locations/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -145,7 +145,7 @@ export class StockLocation {
    */
   async retrieve(id: string, query?: SelectParams, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminStockLocationResponse>(
-      `/admin/stock-locations/${id}`,
+      `/admin/stock-locations/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,
@@ -240,7 +240,7 @@ export class StockLocation {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminStockLocationResponse>(
-      `/admin/stock-locations/${id}/sales-channels`,
+      `/admin/stock-locations/${encodeURIComponent(id)}/sales-channels`,
       {
         method: "POST",
         headers,
@@ -274,7 +274,7 @@ export class StockLocation {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminStockLocationResponse>(
-      `/admin/stock-locations/${id}/fulfillment-sets`,
+      `/admin/stock-locations/${encodeURIComponent(id)}/fulfillment-sets`,
       {
         method: "POST",
         headers,
@@ -308,7 +308,7 @@ export class StockLocation {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminStockLocationResponse>(
-      `/admin/stock-locations/${id}/fulfillment-providers`,
+      `/admin/stock-locations/${encodeURIComponent(id)}/fulfillment-providers`,
       {
         method: "POST",
         headers,

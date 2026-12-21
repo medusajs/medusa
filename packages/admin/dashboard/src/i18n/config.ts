@@ -14,3 +14,7 @@ export const defaultI18nOptions: InitOptions = {
     escapeValue: false,
   },
 }
+
+export const formatLocaleCode = (code: string) => {
+  return code.replace(/([a-z])([A-Z])/g, "$1-$2")
+}

@@ -15,6 +15,7 @@ Medusa supports integrated payment accounts for your organization with the follo
 - [Medusa Payments account](./medusa-payments/page.mdx): Medusa creates and runs the Stripe account for you, so you don't need a Stripe account.
 - [Stripe account](./stripe/page.mdx): You connect one or more Stripe accounts that you already have, and you manage them in Stripe.
 - [Adyen account](./adyen/page.mdx): You register Medusa's Adyen Module Provider in your Medusa application and configure it with your own Adyen account. Cloud doesn't provide an integrated experience for Adyen.
+- [Kustom Checkout](./kustom/page.mdx): You install Kustom's Kustom Checkout plugin in your Medusa application and configure it with your own Kustom merchant account. Cloud doesn't provide an integrated experience for Kustom.
 
 Learn about the differences between them in the [Differences Between Payment Account Types](#differences-between-payment-account-types) section.
 
@@ -34,7 +35,12 @@ To view your organization's payment accounts:
 2. Make sure you're on the projects overview page of the organization. You can do this by clicking on the organization name at the top left of the dashboard.
 3. Click **Payments** > **Overview** in the sidebar.
 
-The **Payment accounts** page shows the payment accounts that you've set up, or the option to set up a new one if your organization has none.
+The **Payment accounts** page shows the payment accounts that you've set up. If your organization has none, the page shows:
+
+- The **Medusa Payments** card, with the **Set up Medusa Payments** button to [set up a Medusa Payments account](./medusa-payments/page.mdx).
+- The **Other official payment solutions** section, with a card for each of the other options:
+  - **Your Stripe account**: Click **Connect Stripe** to [connect a Stripe account](./stripe/page.mdx) you already have.
+  - **Adyen** and **Kustom**: Click **View guide** to open the guide on setting up [Adyen](./adyen/page.mdx) or [Kustom](./kustom/page.mdx) in your Medusa application.
 
 If your organization has more than one payment account, use the selector at the top right of the page to choose the account to view.
 
@@ -50,7 +56,7 @@ The **Transactions**, **Payouts**, **Disputes**, **Reports**, and **Payment meth
 
 In the Cloud dashboard, your organization takes live payments either with a Medusa Payments account or with its own Stripe accounts. You can't use a Medusa Payments account and your own Stripe accounts at the same time. To switch from one to the other, close or disconnect the accounts you have, then set up the other type.
 
-Adyen is configured separately in your Medusa application, so you can use it alongside a Medusa Payments account or your own Stripe accounts.
+Adyen and Kustom are configured separately in your Medusa application, so you can use them alongside a Medusa Payments account or your own Stripe accounts.
 
 <Table>
   <Table.Header>
@@ -73,6 +79,11 @@ Adyen is configured separately in your Medusa application, so you can use it alo
         [Adyen](./adyen/page.mdx)
 
       </Table.HeaderCell>
+      <Table.HeaderCell>
+
+        [Kustom](./kustom/page.mdx)
+
+      </Table.HeaderCell>
     </Table.Row>
   </Table.Header>
   <Table.Body>
@@ -89,6 +100,9 @@ Adyen is configured separately in your Medusa application, so you can use it alo
       <Table.Cell>
         You register Medusa's Adyen Module Provider in your Medusa application with an Adyen account you already have.
       </Table.Cell>
+      <Table.Cell>
+        You install Kustom's Kustom Checkout plugin in your Medusa application with a Kustom merchant account you already have.
+      </Table.Cell>
     </Table.Row>
     <Table.Row>
       <Table.Cell>
@@ -102,6 +116,9 @@ Adyen is configured separately in your Medusa application, so you can use it alo
       </Table.Cell>
       <Table.Cell>
         Yes, an Adyen account.
+      </Table.Cell>
+      <Table.Cell>
+        Yes, a Kustom merchant account.
       </Table.Cell>
     </Table.Row>
     <Table.Row>
@@ -117,6 +134,9 @@ Adyen is configured separately in your Medusa application, so you can use it alo
       <Table.Cell>
         In Adyen's Customer Area.
       </Table.Cell>
+      <Table.Cell>
+        In the Kustom Portal.
+      </Table.Cell>
     </Table.Row>
     <Table.Row>
       <Table.Cell>
@@ -131,6 +151,9 @@ Adyen is configured separately in your Medusa application, so you can use it alo
       <Table.Cell>
         In Adyen's Customer Area.
       </Table.Cell>
+      <Table.Cell>
+        In the Kustom Portal.
+      </Table.Cell>
     </Table.Row>
     <Table.Row>
       <Table.Cell>
@@ -144,6 +167,9 @@ Adyen is configured separately in your Medusa application, so you can use it alo
       </Table.Cell>
       <Table.Cell>
         One or more per Medusa application, with one provider per merchant account.
+      </Table.Cell>
+      <Table.Cell>
+        One or more per Medusa application, configured in the plugin.
       </Table.Cell>
     </Table.Row>
     <Table.Row>
@@ -163,6 +189,9 @@ Adyen is configured separately in your Medusa application, so you can use it alo
       <Table.Cell>
         Set the provider's credentials in the environment variables of each environment that takes payments with Adyen.
       </Table.Cell>
+      <Table.Cell>
+        Set the plugin's credentials in the environment variables of each environment that takes payments with Kustom.
+      </Table.Cell>
     </Table.Row>
     <Table.Row>
       <Table.Cell>
@@ -176,6 +205,9 @@ Adyen is configured separately in your Medusa application, so you can use it alo
       </Table.Cell>
       <Table.Cell>
         In Adyen's Customer Area. Adyen activity doesn't show in the Cloud dashboard.
+      </Table.Cell>
+      <Table.Cell>
+        In the Kustom Portal, and in the order's Kustom panel in Medusa Admin. Kustom activity doesn't show in the Cloud dashboard.
       </Table.Cell>
     </Table.Row>
     <Table.Row>
@@ -191,6 +223,11 @@ Adyen is configured separately in your Medusa application, so you can use it alo
       <Table.Cell>
 
         Remove the provider from `medusa-config.ts`, or disable it in your regions.
+
+      </Table.Cell>
+      <Table.Cell>
+
+        Remove the plugin and its provider from `medusa-config.ts`, or disable the provider in your regions.
 
       </Table.Cell>
     </Table.Row>

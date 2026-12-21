@@ -1,5 +1,23 @@
 # @medusajs/caching
 
+## 2.25.1
+
+### Patch Changes
+
+- [#18373](https://github.com/medusajs/medusa/pull/18373) [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19) Thanks [@sradevski](https://github.com/sradevski)! - perf(caching): clear the cache tags of events handled together in one batch
+
+- [#18373](https://github.com/medusajs/medusa/pull/18373) [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19) Thanks [@sradevski](https://github.com/sradevski)! - feat(utils,event-bus-local,event-bus-redis,caching): run subscribers in-process on emit with the inProcess subscribe option, and use one for cache invalidation
+
+- Updated dependencies [[`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63)]:
+  - @medusajs/framework@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies [[`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/framework@2.25.0
+
 ## 2.24.3
 
 ### Patch Changes

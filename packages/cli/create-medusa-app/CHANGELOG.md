@@ -1,5 +1,21 @@
 # Change Log
 
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.1
+  - @medusajs/telemetry@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.0
+  - @medusajs/telemetry@2.25.0
+
 ## 2.24.3
 
 ### Patch Changes

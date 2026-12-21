@@ -1,5 +1,39 @@
 # @medusajs/framework
 
+## 2.25.1
+
+### Patch Changes
+
+- [#18450](https://github.com/medusajs/medusa/pull/18450) [`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(framework): never verify bearer tokens with the JWT public key as an HMAC secret
+
+- Updated dependencies [[`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713), [`20a52f4`](https://github.com/medusajs/medusa/commit/20a52f457e8b0ef5b0ca3c8d5e673973a5eda44b), [`8ee8206`](https://github.com/medusajs/medusa/commit/8ee82063d51a0f8b2ec0fd613c5c66efee9ba699), [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19), [`c4351cd`](https://github.com/medusajs/medusa/commit/c4351cda48eb6c76e445ab7ca25e72b5ff56c353), [`297af7a`](https://github.com/medusajs/medusa/commit/297af7a0427c34f94929d573f1ecd1af629797a1), [`2f8579b`](https://github.com/medusajs/medusa/commit/2f8579b67864da49ca9d0e5fbaf3510b5ce01315), [`b4d5476`](https://github.com/medusajs/medusa/commit/b4d5476c9c33a53bf14559c0d555205eef9dbf29)]:
+  - @medusajs/cli@2.25.1
+  - @medusajs/utils@2.25.1
+  - @medusajs/types@2.25.1
+  - @medusajs/modules-sdk@2.25.1
+  - @medusajs/orchestration@2.25.1
+  - @medusajs/workflows-sdk@2.25.1
+  - @medusajs/deps@2.25.1
+  - @medusajs/telemetry@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- [#18326](https://github.com/medusajs/medusa/pull/18326) [`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework): log a debug message when requested fields are removed by the allowed or disallowed lists
+
+- [#18379](https://github.com/medusajs/medusa/pull/18379) [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(framework): return a 400 instead of a 500 for a repeated or nested locale query
+
+- Updated dependencies [[`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54), [`381cc11`](https://github.com/medusajs/medusa/commit/381cc11fcfc3801827559bbf257f02761b05b2df), [`31063de`](https://github.com/medusajs/medusa/commit/31063de59613f374becf96b647fda88be625b611)]:
+  - @medusajs/types@2.25.0
+  - @medusajs/modules-sdk@2.25.0
+  - @medusajs/orchestration@2.25.0
+  - @medusajs/utils@2.25.0
+  - @medusajs/workflows-sdk@2.25.0
+  - @medusajs/cli@2.25.0
+  - @medusajs/deps@2.25.0
+  - @medusajs/telemetry@2.25.0
+
 ## 2.24.3
 
 ### Patch Changes

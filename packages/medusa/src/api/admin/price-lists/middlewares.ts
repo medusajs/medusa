@@ -2,7 +2,12 @@ import {
   validateAndTransformBody,
   validateAndTransformQuery,
 } from "@medusajs/framework"
-import { authorize, MiddlewareRoute } from "@medusajs/framework/http"
+import {
+  authorize,
+  authorizeIfNecessary,
+  MiddlewareRoute,
+} from "@medusajs/framework/http"
+import type { BatchMethodRequest } from "@medusajs/framework/types"
 import { PolicyOperation } from "@medusajs/framework/utils"
 import { DEFAULT_BATCH_ENDPOINTS_SIZE_LIMIT } from "../../../utils/middlewares"
 import { createBatchBody } from "../../utils/validators"
@@ -11,6 +16,8 @@ import { Entities } from "./query-config"
 import {
   AdminCreatePriceList,
   AdminCreatePriceListPrice,
+  AdminCreatePriceListPriceType,
+  AdminCreatePriceListType,
   AdminGetPriceListParams,
   AdminGetPriceListPriceParams,
   AdminGetPriceListPricesParams,
@@ -18,7 +25,13 @@ import {
   AdminRemoveProductsPriceList,
   AdminUpdatePriceList,
   AdminUpdatePriceListPrice,
+  AdminUpdatePriceListPriceType,
 } from "./validators"
+
+type BatchPriceListPricesBody = BatchMethodRequest<
+  AdminCreatePriceListPriceType,
+  AdminUpdatePriceListPriceType
+>
 
 export const adminPriceListsRoutesMiddlewares: MiddlewareRoute[] = [
   {
@@ -80,6 +93,10 @@ export const adminPriceListsRoutesMiddlewares: MiddlewareRoute[] = [
         },
       ]),
       validateAndTransformBody(AdminCreatePriceList),
+      authorizeIfNecessary<AdminCreatePriceListType>(
+        (req) => !!req.validatedBody.prices?.length,
+        { resource: Entities.price, operation: PolicyOperation.create }
+      ),
       validateAndTransformQuery(
         AdminGetPriceListsParams,
         QueryConfig.retrivePriceListQueryConfig
@@ -124,6 +141,10 @@ export const adminPriceListsRoutesMiddlewares: MiddlewareRoute[] = [
           resource: Entities.price_list,
           operation: PolicyOperation.update,
         },
+        {
+          resource: Entities.price,
+          operation: PolicyOperation.delete,
+        },
       ]),
       validateAndTransformBody(AdminRemoveProductsPriceList),
       validateAndTransformQuery(
@@ -157,6 +178,18 @@ export const adminPriceListsRoutesMiddlewares: MiddlewareRoute[] = [
       ]),
       validateAndTransformBody(
         createBatchBody(AdminCreatePriceListPrice, AdminUpdatePriceListPrice)
+      ),
+      authorizeIfNecessary<BatchPriceListPricesBody>(
+        (req) => !!req.validatedBody.create?.length,
+        { resource: Entities.price, operation: PolicyOperation.create }
+      ),
+      authorizeIfNecessary<BatchPriceListPricesBody>(
+        (req) => !!req.validatedBody.update?.length,
+        { resource: Entities.price, operation: PolicyOperation.update }
+      ),
+      authorizeIfNecessary<BatchPriceListPricesBody>(
+        (req) => !!req.validatedBody.delete?.length,
+        { resource: Entities.price, operation: PolicyOperation.delete }
       ),
       validateAndTransformQuery(
         AdminGetPriceListPriceParams,

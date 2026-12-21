@@ -1,5 +1,13 @@
 # @medusajs/js-sdk
 
+## 2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- [#18354](https://github.com/medusajs/medusa/pull/18354) [`810fbe7`](https://github.com/medusajs/medusa/commit/810fbe789425bfd2f78d80b7d0f23a890768a79c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(js-sdk): encode path parameters in SDK methods
+
 ## 2.24.3
 
 ### Patch Changes

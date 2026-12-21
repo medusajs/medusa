@@ -95,7 +95,7 @@ export class Search {
    */
   async deleteIndex(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminSearchIndexDeleteResponse>(
-      `/admin/search-indexes/${id}`,
+      `/admin/search-indexes/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -127,7 +127,7 @@ export class Search {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminSearchIndexReindexResponse>(
-      `/admin/search-indexes/${id}/reindex`,
+      `/admin/search-indexes/${encodeURIComponent(id)}/reindex`,
       {
         method: "POST",
         headers,

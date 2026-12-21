@@ -1,4 +1,4 @@
-import { serializeError } from "../serialization/serializer"
+import { serialize, serializeError } from "../serialization/serializer"
 import { RunChanges, RunRecord, StepOutcome, Store } from "../store/store"
 import { RunState } from "./run-state"
 import { RunScope } from "./scope"
@@ -7,6 +7,11 @@ import { FINAL_RUN_STATUSES, isFinalRunStatus } from "./transitions"
 export interface ParentStep {
   runId: string
   stepId: string
+}
+
+export interface ChildCall {
+  transactionId: string
+  input: unknown
 }
 
 export interface ChildRunsDeps {
@@ -21,6 +26,9 @@ export interface ChildRunsDeps {
  * again after an interruption takes over that attempt's child.
  */
 export class ChildRuns {
+  // Children already reused, per step attempt.
+  readonly #taken = new WeakMap<RunScope, Set<string>>()
+
   constructor(private readonly deps: ChildRunsDeps) {}
 
   /**
@@ -38,17 +46,18 @@ export class ChildRuns {
   }
 
   /**
-   * The child an interrupted earlier attempt of the step started: the step
-   * run again waits on it, or takes its result, rather than starting another.
-   * Recovery continues that child on its own. One that still runs is always
-   * the interrupted attempt's, since a step that starts a child waits for it;
-   * a succeeded one only counts if the step was interrupted, as a step that
-   * failed after its child succeeded is retried with a new child.
+   * Finds the child that an interrupted earlier attempt of the step started
+   * for this call, so the re-run reuses it instead of starting a duplicate.
+   * A call matches a child with the same transaction id or input, and each
+   * child is reused by one call only. A succeeded child is reused only if
+   * the step was interrupted; after a normal failure the retry starts fresh.
    */
   async interruptedAttemptChild(
     workflowId: string,
     parent: ParentStep,
-    attempt: number
+    attempt: number,
+    call: ChildCall,
+    scope?: RunScope
   ): Promise<RunRecord | undefined> {
     const { store } = this.deps
     const [children] = await store.queryRuns({
@@ -58,26 +67,41 @@ export class ChildRuns {
         (status) => status !== "succeeded"
       ),
     })
+    const taken = scope ? this.#taken.get(scope) : undefined
+    const input = serialize(call.input)
     const earlier = children
       .filter(
         (child) =>
           child.parentStepId === parent.stepId &&
           (typeof child.parentStepAttempt !== "number" ||
-            child.parentStepAttempt < attempt)
+            child.parentStepAttempt < attempt) &&
+          !taken?.has(child.id) &&
+          (child.transactionId === call.transactionId ||
+            serialize(child.input) === input)
       )
       .sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
-    const unfinished = earlier.find((child) => !isFinalRunStatus(child.status))
-    if (unfinished) {
-      return unfinished
+    let found = earlier.find((child) => !isFinalRunStatus(child.status))
+    if (!found) {
+      const succeeded = earlier.find((child) => child.status === "succeeded")
+      if (!succeeded) {
+        return undefined
+      }
+      const parentRun = await store.loadRun(parent.runId)
+      if (!parentRun?.flags.interruptions?.[parent.stepId]) {
+        return undefined
+      }
+      // Another call may have taken it while the parent was loading.
+      if (scope && this.#taken.get(scope)?.has(succeeded.id)) {
+        return undefined
+      }
+      found = succeeded
     }
-    const succeeded = earlier.find((child) => child.status === "succeeded")
-    if (!succeeded) {
-      return undefined
+    if (scope) {
+      const set = this.#taken.get(scope) ?? new Set<string>()
+      set.add(found.id)
+      this.#taken.set(scope, set)
     }
-    const parentRun = await store.loadRun(parent.runId)
-    return parentRun?.flags.interruptions?.[parent.stepId]
-      ? succeeded
-      : undefined
+    return found
   }
 
   /**

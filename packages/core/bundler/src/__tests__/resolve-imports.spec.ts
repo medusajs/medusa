@@ -1,4 +1,10 @@
-import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from "fs"
+import {
+  mkdirSync,
+  mkdtempSync,
+  realpathSync,
+  symlinkSync,
+  writeFileSync,
+} from "fs"
 import { tmpdir } from "os"
 import path from "path"
 import { EXTERNAL_PREFIX } from "../constants"
@@ -58,13 +64,44 @@ async function bundle(root: string, entry = "app/index.js") {
     .flatMap((input) => input.imports)
     .filter((imported) => imported.external)
     .map((imported) => imported.path)
-  return { inputs, externals, resolved, vendorRoots: transform.vendorRoots }
+  return {
+    inputs,
+    externals,
+    resolved,
+    vendorRoots: transform.vendorRoots,
+    code: result.outputFiles[0].text,
+  }
 }
 
 const pkg = (name: string, extra = {}) =>
   JSON.stringify({ name, main: "index.js", ...extra })
 
 describe("the build's import resolution", () => {
+  it.each(["tsx", "jsx"])(
+    "uses the workspace package's JSX runtime for .%s exports",
+    async (extension) => {
+      const root = createApp({
+        "app/index.js": `module.exports = require("email")`,
+        "email/package.json": pkg("email", { exports: `./index.${extension}` }),
+        "email/tsconfig.json": JSON.stringify({
+          compilerOptions: { jsx: "react-jsx", jsxImportSource: "custom" },
+        }),
+        [`email/index.${extension}`]: `module.exports = <p>Hello</p>`,
+        "node_modules/custom/jsx-runtime.js": `exports.jsx = (tag, props) => props.children`,
+      })
+      symlinkSync(
+        path.join(root, "email"),
+        path.join(root, "node_modules/email"),
+        "junction"
+      )
+
+      const { code } = await bundle(root)
+      const output = { exports: {} }
+      new Function("module", code)(output)
+      expect(output.exports).toBe("Hello")
+    }
+  )
+
   it("compiles in files and folders imported by path without asking esbuild to resolve them", async () => {
     const root = createApp({
       "app/index.js": `require("./file"); require("./file.js"); require("./folder"); require("./data.json"); require("../app/typed");`,

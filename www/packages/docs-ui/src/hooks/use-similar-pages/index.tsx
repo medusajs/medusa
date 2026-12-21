@@ -25,6 +25,7 @@ export const useSimilarPages = () => {
             indexName: selectedIndex,
             hitsPerPage: 3,
             distinct: true,
+            analytics: false,
           },
         ],
       })

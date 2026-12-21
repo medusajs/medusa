@@ -29,7 +29,8 @@ const s = (input: { script?: Script }, after?: unknown) => ({
 function linear(version: 1 | 2) {
   const a = scriptedStep("linear-a", { maxRetries: 1 })
   const b = scriptedStep("linear-b", { maxRetries: 1 })
-  const c = scriptedStep("linear-c", { maxRetries: 1 })
+  // Two retries: deploy tests hand a run blocked in it over twice.
+  const c = scriptedStep("linear-c", { maxRetries: 2 })
   const d = scriptedStep("linear-d", { maxRetries: 1 })
   const e = scriptedStep("linear-e")
   return createWorkflow(
@@ -66,8 +67,8 @@ const fanout = (() => {
 })()
 
 const grandchild = (() => {
-  const g1 = scriptedStep("grandchild-g1")
-  const g2 = scriptedStep("grandchild-g2")
+  const g1 = scriptedStep("grandchild-g1", { maxRetries: 1 })
+  const g2 = scriptedStep("grandchild-g2", { maxRetries: 1 })
   return createWorkflow(
     { name: WF.grandchild, ...STORED },
     (input: WorkflowInput) =>

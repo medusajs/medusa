@@ -2510,7 +2510,7 @@
 							"fileName": "audit/service.ts",
 							"line": 30,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/types/src/audit/service.ts#L30"
+							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/audit/service.ts#L30"
 						}
 					],
 					"signatures": [
@@ -2560,7 +2560,7 @@
 									"fileName": "audit/service.ts",
 									"line": 30,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/types/src/audit/service.ts#L30"
+									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/audit/service.ts#L30"
 								}
 							],
 							"parameters": [
@@ -2618,7 +2618,7 @@
 							"fileName": "audit/service.ts",
 							"line": 45,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/types/src/audit/service.ts#L45"
+							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/audit/service.ts#L45"
 						}
 					],
 					"signatures": [
@@ -2661,7 +2661,7 @@
 									"fileName": "audit/service.ts",
 									"line": 45,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/types/src/audit/service.ts#L45"
+									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/audit/service.ts#L45"
 								}
 							],
 							"parameters": [
@@ -2747,7 +2747,7 @@
 							"fileName": "audit/service.ts",
 							"line": 64,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/types/src/audit/service.ts#L64"
+							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/audit/service.ts#L64"
 						}
 					],
 					"signatures": [
@@ -2790,7 +2790,7 @@
 									"fileName": "audit/service.ts",
 									"line": 64,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/types/src/audit/service.ts#L64"
+									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/audit/service.ts#L64"
 								}
 							],
 							"parameters": [
@@ -2885,7 +2885,7 @@
 							"fileName": "audit/service.ts",
 							"line": 80,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/types/src/audit/service.ts#L80"
+							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/audit/service.ts#L80"
 						}
 					],
 					"signatures": [
@@ -2936,7 +2936,7 @@
 									"fileName": "audit/service.ts",
 									"line": 80,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/types/src/audit/service.ts#L80"
+									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/audit/service.ts#L80"
 								}
 							],
 							"parameters": [
@@ -3015,7 +3015,7 @@
 							"fileName": "audit/service.ts",
 							"line": 95,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/types/src/audit/service.ts#L95"
+							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/audit/service.ts#L95"
 						}
 					],
 					"signatures": [
@@ -3049,7 +3049,7 @@
 									"fileName": "audit/service.ts",
 									"line": 95,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/types/src/audit/service.ts#L95"
+									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/audit/service.ts#L95"
 								}
 							],
 							"type": {
@@ -3089,7 +3089,7 @@
 					"fileName": "audit/service.ts",
 					"line": 12,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/9b5ca693b14f198dfea0eec9f0ff9cd2163be170/packages/core/types/src/audit/service.ts#L12"
+					"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/audit/service.ts#L12"
 				}
 			],
 			"extendedTypes": [

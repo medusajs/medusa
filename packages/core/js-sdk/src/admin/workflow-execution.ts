@@ -91,7 +91,7 @@ export class WorkflowExecution {
    */
   async retrieve(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminWorkflowExecutionResponse>(
-      `/admin/workflows-executions/${id}`,
+      `/admin/workflows-executions/${encodeURIComponent(id)}`,
       {
         headers,
       }

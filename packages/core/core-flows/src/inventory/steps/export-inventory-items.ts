@@ -71,20 +71,7 @@ export const exportInventoryItemsStep = createStep(
     let page = 0
     let hasHeader = false
 
-    const fields = deduplicate([
-      "id",
-      "sku",
-      // The export creates one row per linked product variant.
-      "variants.id",
-      "variants.title",
-      "variants.barcode",
-      "variants.ean",
-      "variants.upc",
-      ...input.select,
-    ])
-    if (!fields.some((field) => field.includes("location_levels"))) {
-      fields.push("location_levels.*")
-    }
+    const fields = deduplicate(["id", ...input.select])
 
     while (true) {
       const { data: inventoryItems } = await query.graph({

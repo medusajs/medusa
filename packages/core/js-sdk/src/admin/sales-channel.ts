@@ -77,7 +77,7 @@ export class SalesChannel {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminSalesChannelResponse>(
-      `/admin/sales-channels/${id}`,
+      `/admin/sales-channels/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -104,7 +104,7 @@ export class SalesChannel {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminSalesChannelDeleteResponse>(
-      `/admin/sales-channels/${id}`,
+      `/admin/sales-channels/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -151,7 +151,7 @@ export class SalesChannel {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminSalesChannelResponse>(
-      `/admin/sales-channels/${id}`,
+      `/admin/sales-channels/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,
@@ -248,7 +248,7 @@ export class SalesChannel {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminSalesChannelResponse>(
-      `/admin/sales-channels/${id}/products`,
+      `/admin/sales-channels/${encodeURIComponent(id)}/products`,
       {
         method: "POST",
         headers,
@@ -282,7 +282,7 @@ export class SalesChannel {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminSalesChannelResponse>(
-      `/admin/sales-channels/${id}/products`,
+      `/admin/sales-channels/${encodeURIComponent(id)}/products`,
       {
         method: "POST",
         headers,

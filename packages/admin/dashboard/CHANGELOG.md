@@ -1,5 +1,43 @@
 # @medusajs/dashboard
 
+## 2.25.1
+
+### Patch Changes
+
+- [#18432](https://github.com/medusajs/medusa/pull/18432) [`69399f0`](https://github.com/medusajs/medusa/commit/69399f04a968fd7af922efba33852354a1a746c1) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't open a new empty return when cancelling the return form
+
+- [#18429](https://github.com/medusajs/medusa/pull/18429) [`b57cacb`](https://github.com/medusajs/medusa/commit/b57cacbc41058497a0dfc57405436cd2885f7adc) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't warn of missing inventory levels for claim and exchange items
+
+- [#18427](https://github.com/medusajs/medusa/pull/18427) [`3437745`](https://github.com/medusajs/medusa/commit/3437745fdb71225424b527a28fbbd26c446727a0) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show an error toast when saving prices or promotions fails
+
+- [#18431](https://github.com/medusajs/medusa/pull/18431) [`9167d7f`](https://github.com/medusajs/medusa/commit/9167d7fceaf8357d79469d88428cf86712316f93) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): swap the channel counts in the Turkish sales channels availability text
+
+- [#18445](https://github.com/medusajs/medusa/pull/18445) [`258c174`](https://github.com/medusajs/medusa/commit/258c1741850c2f575fd9ea393ef5569f9a5fa2cb) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa,dashboard): require capture:create to mark a payment collection as paid
+
+- [#18428](https://github.com/medusajs/medusa/pull/18428) [`5d55b16`](https://github.com/medusajs/medusa/commit/5d55b1628292412af05a29a5bebfdc03b08d0606) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): read promotion amounts with the admin language's decimal sign
+
+- [#18430](https://github.com/medusajs/medusa/pull/18430) [`399e36e`](https://github.com/medusajs/medusa/commit/399e36eefa175ebcd3402858eb9c8db7f57027d1) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): count only returned units in the estimated difference of RMA forms
+
+- [#18433](https://github.com/medusajs/medusa/pull/18433) [`f631728`](https://github.com/medusajs/medusa/commit/f63172847dd66226c181886caaa7681f9fa71817) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): render list page child routes like create forms only once
+
+- Updated dependencies []:
+  - @medusajs/js-sdk@2.25.1
+  - @medusajs/admin-shared@2.25.1
+  - @medusajs/icons@2.25.1
+  - @medusajs/ui@4.3.8
+
+## 2.25.0
+
+### Patch Changes
+
+- [#18333](https://github.com/medusajs/medusa/pull/18333) [`3a47f58`](https://github.com/medusajs/medusa/commit/3a47f580703e8d11204325a4c525f9aad8884e92) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(dashboard): show country names in the admin's selected language
+
+- Updated dependencies [[`810fbe7`](https://github.com/medusajs/medusa/commit/810fbe789425bfd2f78d80b7d0f23a890768a79c)]:
+  - @medusajs/js-sdk@2.25.0
+  - @medusajs/admin-shared@2.25.0
+  - @medusajs/icons@2.25.0
+  - @medusajs/ui@4.3.7
+
 ## 2.24.3
 
 ### Patch Changes

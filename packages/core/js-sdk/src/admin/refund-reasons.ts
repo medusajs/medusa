@@ -116,7 +116,7 @@ export class RefundReason {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRefundReasonResponse>(
-      `/admin/refund-reasons/${id}`,
+      `/admin/refund-reasons/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -190,7 +190,7 @@ export class RefundReason {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminRefundReasonResponse>(
-      `/admin/refund-reasons/${id}`,
+      `/admin/refund-reasons/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -224,7 +224,7 @@ export class RefundReason {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRefundReasonDeleteResponse>(
-      `/admin/refund-reasons/${id}`,
+      `/admin/refund-reasons/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,

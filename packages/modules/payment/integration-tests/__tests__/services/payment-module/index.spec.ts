@@ -2371,6 +2371,73 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
       })
 
       describe("AccountHolder", () => {
+        describe("create", () => {
+          it("scopes the provider idempotency key to the provider", async () => {
+            const createAccountHolderMock = jest.spyOn(
+              (service as any).paymentProviderService_,
+              "createAccountHolder"
+            )
+
+            await service.createAccountHolder({
+              provider_id: "pp_system_default",
+              context: {
+                customer: { id: "cus_scoped", email: "scoped@example.com" },
+              },
+            })
+
+            expect(createAccountHolderMock).toHaveBeenCalledWith(
+              "pp_system_default",
+              {
+                context: expect.objectContaining({
+                  idempotency_key: "pp_system_default:cus_scoped",
+                }),
+              }
+            )
+          })
+
+          it("returns the existing account holder when one already exists for the provider and external id", async () => {
+            const input = {
+              provider_id: "pp_system_default",
+              context: {
+                customer: { id: "cus_existing", email: "test@example.com" },
+              },
+            }
+
+            const first = await service.createAccountHolder(input)
+            const second = await service.createAccountHolder(input)
+
+            expect(second).toEqual(
+              expect.objectContaining({
+                id: first.id,
+                provider_id: "pp_system_default",
+                external_id: "cus_existing",
+              })
+            )
+            expect(await service.listAccountHolders({})).toHaveLength(1)
+          })
+
+          it("creates a single account holder when called concurrently for the same customer", async () => {
+            const input = {
+              provider_id: "pp_system_default",
+              context: {
+                customer: { id: "cus_concurrent", email: "test@example.com" },
+              },
+            }
+
+            const results = await Promise.all([
+              service.createAccountHolder(input),
+              service.createAccountHolder(input),
+            ])
+
+            const accountHolders = await service.listAccountHolders({})
+            expect(accountHolders).toHaveLength(1)
+            expect(results.map((r) => r.id)).toEqual([
+              accountHolders[0].id,
+              accountHolders[0].id,
+            ])
+          })
+        })
+
         describe("replace", () => {
           it("replaces the account holder in the provider and keeps its id", async () => {
             const accountHolder = await service.createAccountHolder({

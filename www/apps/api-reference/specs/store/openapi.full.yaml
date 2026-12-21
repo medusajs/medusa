@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.24.3
+  version: 2.25.1
   title: Medusa Storefront API
   license:
     name: MIT
@@ -25286,6 +25286,11 @@ components:
           description: The custom display ID of the draft order.
           externalDocs:
             url: https://docs.medusajs.com/resources/commerce-modules/order/custom-display-id
+        actions:
+          type: array
+          description: The draft order preview's actions.
+          items:
+            $ref: '#/components/schemas/AdminOrderChangeAction'
     AdminDraftOrderPreviewResponse:
       type: object
       description: The details of the preview on the draft order.
@@ -28753,6 +28758,11 @@ components:
           description: The custom display ID of the order.
           externalDocs:
             url: https://docs.medusajs.com/resources/commerce-modules/order/custom-display-id
+        actions:
+          type: array
+          description: The order preview's actions.
+          items:
+            $ref: '#/components/schemas/AdminOrderChangeAction'
     AdminOrderPreviewResponse:
       type: object
       description: The preview of an order.

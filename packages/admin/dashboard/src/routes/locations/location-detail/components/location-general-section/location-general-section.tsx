@@ -44,6 +44,7 @@ import { getFormattedAddress } from "../../../../../lib/addresses"
 import {
   StaticCountry,
   countries as staticCountries,
+  getCountryDisplayName,
 } from "../../../../../lib/data/countries"
 import { formatProvider } from "../../../../../lib/format-provider"
 import {
@@ -426,7 +427,7 @@ function ServiceZone({
           <div className="flex items-center gap-2">
             <ListSummary
               variant="base"
-              list={countries.map((c) => c.display_name)}
+              list={countries.map((c) => getCountryDisplayName(c))}
               inline
               n={1}
             />
