@@ -26,8 +26,8 @@ vi.mock("react-i18next", () => ({
 }))
 
 vi.mock("@medusajs/ui", () => {
-  const RadioGroup = () => null
-  RadioGroup.ChoiceBox = () => null
+  const ChoiceBox = () => null
+  const RadioGroup = Object.assign(() => null, { ChoiceBox })
 
   return {
     Button: ({
