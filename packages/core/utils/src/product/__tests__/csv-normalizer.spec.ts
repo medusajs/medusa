@@ -1195,6 +1195,53 @@ describe("CSV processor", () => {
     })
   })
 
+  describe("Variant prices without price columns", () => {
+    it("should not set prices on an existing variant when the file has no price columns", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Id": "prod_1",
+          "Variant Id": "variant_1",
+          "Variant Title": "New title",
+        },
+        1
+      )
+      const result = new CSVNormalizer([normalized]).proccess()
+      const product = UpdateProduct.parse(result.toUpdate["prod_1"])
+
+      expect(product.variants).toEqual([{ id: "variant_1", title: "New title" }])
+    })
+
+    it("should clear the prices of an existing variant when its price columns are empty", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Id": "prod_1",
+          "Variant Id": "variant_1",
+          "Variant Title": "S",
+          "Variant Price USD": "",
+        },
+        1
+      )
+      const result = new CSVNormalizer([normalized]).proccess()
+
+      expect(result.toUpdate["prod_1"].variants[0].prices).toEqual([])
+    })
+
+    it("should default prices to an empty list for a new variant when the file has no price columns", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Handle": "t-shirt",
+          "Product Title": "T-Shirt",
+          "Variant Title": "S",
+        },
+        1
+      )
+      const result = new CSVNormalizer([normalized]).proccess()
+      const product = CreateProduct.parse(result.toCreate["t-shirt"])
+
+      expect(product.variants![0].prices).toEqual([])
+    })
+  })
+
   describe("Variant thumbnail and image columns", () => {
     const variantImageColumns = {
       "Variant Thumbnail": "https://example.com/variant-thumb.png",
@@ -1242,7 +1289,6 @@ describe("CSV processor", () => {
         {
           id: "variant_1",
           title: "S",
-          prices: [],
           thumbnail: "https://example.com/variant-thumb.png",
         },
       ])

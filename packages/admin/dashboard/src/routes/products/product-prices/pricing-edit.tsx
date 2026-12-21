@@ -1,6 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { HttpTypes } from "@medusajs/types"
-import { Button } from "@medusajs/ui"
+import { Button, toast } from "@medusajs/ui"
 import { useMemo } from "react"
 import { useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -121,6 +121,9 @@ export const PricingEdit = ({
     await mutateAsync(reqData, {
       onSuccess: () => {
         handleSuccess("..")
+      },
+      onError: (e) => {
+        toast.error(e.message)
       },
     })
   })
