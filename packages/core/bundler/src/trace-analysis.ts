@@ -46,6 +46,9 @@ type AnalyzeFunction = (
 // the graph on the main thread is then what it waits for
 const MAX_THREADS = 2
 
+const warnOneThread = (reason: string) =>
+  console.warn(`Tracing the bundle's files on one thread: ${reason}`)
+
 /**
  * Runs `trace` with @vercel/nft's analysis of each file (parsing it and
  * finding what it loads, most of a trace's time) in worker threads. nft walks
@@ -66,8 +69,6 @@ export async function analyzeInWorkers<T>(
   if (!existsSync(workerFile) || threads < 1) {
     return trace()
   }
-  const warnOneThread = (reason: string) =>
-    console.warn(`Tracing the bundle's files on one thread: ${reason}`)
   let analyzeModule: { default: AnalyzeFunction }
   try {
     analyzeModule = require("@vercel/nft/out/analyze")
