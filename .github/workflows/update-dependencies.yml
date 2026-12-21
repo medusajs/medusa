@@ -355,6 +355,8 @@ jobs:
           CLAUDE_CODE_DISABLE_BACKGROUND_TASKS: "1"
           BASH_DEFAULT_TIMEOUT_MS: "1800000"
           BASH_MAX_TIMEOUT_MS: "3600000"
+          # TODO: remove with the "Show sandbox mounts" step.
+          SRT_DEBUG: "1"
           CONTEXT7_API_KEY: ${{ secrets.CONTEXT7_API_KEY }}
           # Read-only, for scripts/get_dependency_releases.sh.
           GH_TOKEN: ${{ github.token }}
@@ -450,23 +452,30 @@ jobs:
       - name: Show sandbox mounts
         if: always()
         run: |
-          DEBUG="$RUNNER_TEMP/claude-debug.log"
-          if [[ ! -f "$DEBUG" ]]; then
-            echo "No debug log at $DEBUG"
-            ls -la "$RUNNER_TEMP" ~/.claude/debug 2>&1 | head -40
-            exit 0
+          OUT="$RUNNER_TEMP/claude-execution-output.json"
+          if [[ -f "$OUT" ]]; then
+            echo "::group::Bash calls that hit a read-only file system"
+            jq -r '
+              ([.[] | select(.type == "assistant") | .message.content[]?
+                | select(.type == "tool_use" and .name == "Bash") | {key: .id, value: .input.command}]
+                | from_entries) as $cmds
+              | .[] | select(.type == "user") | .message.content[]?
+              | select(.type == "tool_result" and $cmds[.tool_use_id] != null)
+              | (.content | if type == "array" then map(.text? // "") | join("\n") else tostring end) as $out
+              | select($out | test("EROFS|read-only"; "i"))
+              | "$ \($cmds[.tool_use_id] | .[0:200])\n"
+                + ([$out | split("\n")[] | select(test("EROFS|read-only"; "i")) | .[0:400]] | unique | .[0:15] | join("\n"))
+                + "\n"' "$OUT"
+            echo "::endgroup::"
           fi
-          echo "Debug log: $(wc -l < "$DEBUG") lines, $(grep -ciE 'sandbox|bwrap' "$DEBUG") sandbox lines"
-          echo "::group::Mount arguments"
-          grep -iE 'sandbox|bwrap' "$DEBUG" \
-            | grep -oE -- "--(ro-)?bind(-try)? [^ ]+ [^ ]+|--tmpfs [^ ]+|--remount-ro [^ ]+" \
-            | sort | uniq -c | sort -rn | head -300
-          echo "::endgroup::"
-          echo "::group::Sandbox log lines"
-          grep -iE 'sandbox|bwrap' "$DEBUG" | grep -viE 'command|setenv|token|key' | cut -c1-300 \
-            | sed -E 's/^[0-9TZ:.-]+ //' | sort | uniq -c | sort -rn | head -150
-          echo "::endgroup::"
-          rm -f "$DEBUG"
+          DEBUG="$RUNNER_TEMP/claude-debug.log"
+          if [[ -f "$DEBUG" ]]; then
+            echo "::group::Sandbox debug lines"
+            grep -iE 'sandbox|bwrap|ro-bind|pinned' "$DEBUG" | grep -viE 'setenv|token|key' | cut -c1-400 \
+              | sed -E 's/^[0-9TZ:.-]+ //' | sort | uniq -c | sort -rn | head -200
+            echo "::endgroup::"
+            rm -f "$DEBUG"
+          fi
 
       - name: Package result
         run: |
