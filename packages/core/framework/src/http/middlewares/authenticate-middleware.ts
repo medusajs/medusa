@@ -5,6 +5,7 @@ import {
   Logger,
 } from "@medusajs/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/utils"
+import { createPublicKey, KeyObject } from "crypto"
 import { NextFunction, RequestHandler } from "express"
 import type {
   JwtPayload,
@@ -345,9 +346,11 @@ export const getAuthContextFromJwtToken = (
           options.ignoreNotBefore = false
         }
 
+        // A KeyObject keeps jsonwebtoken from using a public key it can't
+        // parse as an HMAC secret, which would accept HS256 tokens signed with it
         const verified = verify(
           token,
-          jwtPublicKey ?? jwtSecret!,
+          jwtPublicKey ? toPublicKeyObject(jwtPublicKey) : jwtSecret!,
           options
         ) as JwtPayload
         if (isActorTypePermitted(actorTypes, verified.actor_type)) {
@@ -363,6 +366,14 @@ export const getAuthContextFromJwtToken = (
   }
 
   return null
+}
+
+const toPublicKeyObject = (key: Secret): KeyObject => {
+  if (key instanceof KeyObject) {
+    return key
+  }
+
+  return createPublicKey(key as Parameters<typeof createPublicKey>[0])
 }
 
 const isActorTypePermitted = (
