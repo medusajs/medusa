@@ -56,6 +56,7 @@ import { useUpdateReturn } from "../../../../../hooks/api/returns"
 import { useOrderPermissions } from "../../../../../hooks/use-resource-permissions"
 import { sdk } from "../../../../../lib/client"
 import { currencies } from "../../../../../lib/data/currencies"
+import { getEstimatedDifference } from "../../../../../lib/rma"
 import { ReturnShippingPlaceholder } from "../../../common/placeholders"
 import { ClaimOutboundSection } from "./claim-outbound-section"
 import { ItemPlaceholder } from "./item-placeholder"
@@ -597,15 +598,10 @@ export const ClaimCreateForm = ({
     }
   }, [])
 
-  /**
-   * For estimated difference show pending difference and subtract the total of inbound items (assume all items will be returned correctly)
-   * We don't include inbound total in the pending difference because it will be considered returned when the receive flow is completed
-   */
-  const estimatedDifference =
-    preview.summary.pending_difference -
-    inboundPreviewItems.reduce((acc, item) => {
-      return acc + item.total
-    }, 0)
+  const estimatedDifference = getEstimatedDifference(
+    preview,
+    inboundPreviewItems
+  )
 
   const inboundShippingTotal = useMemo(() => {
     const method = preview.shipping_methods.find(
