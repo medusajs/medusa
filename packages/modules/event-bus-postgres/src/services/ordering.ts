@@ -26,3 +26,15 @@ export async function withOrderingKeys<T>(
     return { result, promoted: rowCount }
   })
 }
+
+/**
+ * Gives a head to each of `keys` that has waiting rows and none. Returns how
+ * many rows became pending.
+ */
+export async function promoteHeads(
+  transaction: Transaction,
+  keys: string[]
+): Promise<number> {
+  const { promoted } = await withOrderingKeys(transaction, keys, async () => {})
+  return promoted
+}

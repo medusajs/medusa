@@ -93,13 +93,13 @@ Events are delivered by instances whose `workerMode` is `worker` or `shared`.
 
 The provider reads the same emit options as `@medusajs/event-bus-redis`, with the same meaning:
 
-| Option                           | Description                                                                                                                                                                                                         |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `attempts`, `backoff`            | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again.                                                                                        |
-| `delay`                          | Milliseconds to wait before the event can be delivered, at most one year (a longer delay is lowered with a warning). For a grouped event, the wait starts when its group is released, and is at most about 24 days. |
-| `priority`                       | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events.      |
-| `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported.    |
-| `orderingKey`                    | Delivers the events that share this key one at a time, in order. Only this provider reads it. See [Ordering](#ordering).                                                                                            |
+| Option                           | Description                                                                                                                                                                                                                                          |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `attempts`, `backoff`            | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again.                                                                                                                         |
+| `delay`                          | Milliseconds to wait before the event can be delivered, at most one year (a longer delay is lowered with a warning). For a grouped event, the wait starts when its group is released, and is at most about 24 days.                                  |
+| `priority`                       | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events.                                       |
+| `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending, or waiting behind its ordering key. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported. |
+| `orderingKey`                    | Delivers the events that share this key one at a time, in order. Only this provider reads it. See [Ordering](#ordering).                                                                                                                             |
 
 Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
 
@@ -155,6 +155,10 @@ await eventBus.emit({
 - An event that becomes a dead letter lets its key continue. Retrying it puts it at the end of its key.
 - Events emitted at the same time with the same key can be received in either order.
 - A grouped event joins its key when its group is released, not when it is emitted.
+- Order within a key wins over `priority`: a key's next event waits for the one before it, whatever their priorities. `priority` orders the events of different keys, and events without a key.
+- `orderingKey` can't be a `jobOptions` default, which would deliver every event one at a time. One set there is ignored with a warning.
+
+A keyed emit runs in a transaction that locks its keys, about five round trips to the database instead of one. Events without a key are unaffected. A key delivers about one event per subscriber run plus its own statements; the load benchmark's `hot-key` scenario (`integration-tests/benchmarks/event-bus-postgres`) measures it.
 
 ## Idle mode
 
@@ -223,7 +227,7 @@ The provider records these metrics through OpenTelemetry. They're exported when 
 | `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending`, `waiting` or `dead`)           |
 | `event_bus.queue.lag`         | Gauge, in ms: how long the oldest due event has waited | `event_name`                                                      |
 
-Queue depth and lag are sampled while delivering, pending events at most every 15 seconds and dead letters every 5 minutes, so reading them never queries the database. In idle mode, one more sample follows about 15 seconds after a burst, unless the queue is empty. One instance samples at a time: the others skip their turn and keep their last sample, and a sample that takes longer than a second is cut off. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
+Queue depth and lag are sampled while delivering, pending events at most every 15 seconds, and events waiting behind their ordering key and dead letters every 5 minutes, so reading them never queries the database. In idle mode, one more sample follows about 15 seconds after a burst, unless the queue is empty. One instance samples at a time: the others skip their turn and keep their last sample, and a sample that takes longer than a second is cut off. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
 
 `subscriber_id` is the subscriber's `subscriberId`. Subscribers in `src/subscribers` get a stable one. A subscriber registered with `subscribe()` without one is reported as `anonymous`.
 

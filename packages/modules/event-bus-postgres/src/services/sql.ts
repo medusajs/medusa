@@ -364,30 +364,28 @@ export const RETRY_DEAD = `UPDATE ${TABLE} t
        RETURNING t.id`
 
 export type ReleasedRow = {
-  id: string
+  // Null on the one row returned when nothing was taken.
+  id: string | null
   event_name: string
   data: unknown
   metadata: Record<string, unknown> | null
   released: boolean
+  // The ordering keys of the group's rows this release left grouped.
+  keys_left: string[] | null
 }
-
-/**
- * $1: event group id. The ordering keys of its rows, which its release locks.
- */
-export const GROUP_ORDERING_KEYS = `SELECT DISTINCT ordering_key AS key FROM ${TABLE}
-       WHERE ${GROUPED} AND event_group_id = $1 AND ordering_key IS NOT NULL`
 
 /**
  * $1: event group id, $2: the event names with a queued subscriber, or null
  * for all, $3: `published_at`, $4: the ordering keys locked for the release.
- * Takes the whole group, unless it expired, in one statement, so of two
- * releases of a group only one gets its rows. The rows to deliver are inserted again as pending, under
- * the same id and in emit order, which ids follow; `ON CONFLICT` drops those
- * whose dedup id is pending or waiting, including a repeat within the group.
- * A row with an ordering key waits at the end of its key's queue instead, for
- * `PROMOTE_HEADS`; one whose key isn't in $4, added to the group after its
- * keys were read, stays grouped. Returns every row taken, in emit order, and
- * whether it was released.
+ * Takes the group's unexpired rows without an ordering key or with one in $4,
+ * in one statement, so of two releases of a group only one gets each row.
+ * The rows to deliver are inserted again as pending, under the same id and in
+ * emit order, which ids follow; `ON CONFLICT` drops those whose dedup id is
+ * pending or waiting, including a repeat within the group. A row with an
+ * ordering key waits at the end of its key's queue instead, for
+ * `PROMOTE_HEADS`. Returns every row taken, in emit order, and whether it was
+ * released, each with the keys of the rows left grouped (a single row with a
+ * null id when nothing was taken), which a release under their lock takes.
  */
 export const RELEASE_GROUP = `WITH taken AS (
          DELETE FROM ${TABLE}
@@ -424,8 +422,17 @@ export const RELEASE_GROUP = `WITH taken AS (
          RETURNING id
        )
        SELECT t.id, t.event_name, t.data, t.metadata,
-              r.id IS NOT NULL AS released
-       FROM taken t
+              r.id IS NOT NULL AS released, l.keys AS keys_left
+       FROM (
+         -- The statement's snapshot still holds the rows taken: those of
+         -- other keys are the ones left.
+         SELECT array_agg(DISTINCT g.ordering_key) AS keys
+         FROM ${TABLE} g
+         WHERE ${grouped("g")} AND g.event_group_id = $1
+           AND g.available_at >= now() AND g.ordering_key IS NOT NULL
+           AND NOT g.ordering_key = ANY($4::text[])
+       ) l
+       LEFT JOIN taken t ON true
        LEFT JOIN released r ON r.id = t.id
        ORDER BY t.id`
 

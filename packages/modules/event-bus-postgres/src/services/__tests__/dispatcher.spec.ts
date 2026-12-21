@@ -5,10 +5,12 @@ import {
   DEAD_STATS,
   DELETE_AND_CLAIM_NEXT,
   DELETE_DELIVERED,
+  LOCK_ORDERING_KEYS,
   MARK_DEAD,
   MessageRow,
   NEXT_DUE_AT,
   PENDING_STATS,
+  PROMOTE_HEADS,
   PURGE_BATCH_SIZE,
   PURGE_DEAD,
   RECORD_FAILURE,
@@ -154,9 +156,21 @@ function setup({
     debug: jest.fn(),
   }
   const clock = fakeClock()
+  // The statements of each transaction.
+  const transactions: string[][] = []
+  const transaction = jest.fn((run: (client: never) => Promise<unknown>) => {
+    const statements: string[] = []
+    transactions.push(statements)
+    return run({
+      query: (sql: string, params?: unknown[]) => {
+        statements.push(sql)
+        return client.query(sql, params)
+      },
+    } as never)
+  }) as any
   const dispatcher = new Dispatcher({
     client: client as never,
-    transaction: (run) => run(client as never),
+    transaction,
     clock,
     owner: "evbus_owner",
     logger: logger as never,
@@ -175,7 +189,7 @@ function setup({
       })),
     toEvent: (message) => ({ name: message.event_name, data: message.data }),
   })
-  // A delivered row is deleted by the statement that claims the next.
+  // A delivered unkeyed row is deleted by the statement that claims the next.
   const written = (sql: string) =>
     queries
       .filter(
@@ -188,7 +202,17 @@ function setup({
           ? query.params.slice(0, 2)
           : query.params
       )
-  return { dispatcher, clock, logger, claims, written, pending, queries }
+  return {
+    dispatcher,
+    clock,
+    logger,
+    claims,
+    written,
+    pending,
+    queries,
+    transaction,
+    transactions,
+  }
 }
 
 describe("Dispatcher", () => {
@@ -209,7 +233,7 @@ describe("Dispatcher", () => {
 
   it("deletes a delivered event and claims the next for its slot in one statement", async () => {
     const delivered: unknown[] = []
-    const { dispatcher, queries } = setup({
+    const { dispatcher, queries, transactions } = setup({
       rows: [
         row({ id: "a", data: "a" }),
         row({ id: "b", data: "b" }),
@@ -244,6 +268,9 @@ describe("Dispatcher", () => {
     expect(
       queries.find(({ sql }) => sql === DELETE_AND_CLAIM_NEXT)?.params
     ).toEqual(["a", "evbus_owner", 10_500])
+    expect(
+      transactions.filter((t) => t.includes(LOCK_ORDERING_KEYS))
+    ).toEqual([[LOCK_ORDERING_KEYS, DELETE_DELIVERED, PROMOTE_HEADS]])
   })
 
   it("claims nothing in place of an event delivered while stopping", async () => {
@@ -267,6 +294,45 @@ describe("Dispatcher", () => {
     ).toEqual([["a", "evbus_owner"]])
     expect(queries.some(({ sql }) => sql === DELETE_AND_CLAIM_NEXT)).toBe(false)
     expect(pending.map(({ id }) => id)).toEqual(["b"])
+  })
+
+  it("ends a keyed head and promotes its key's next row in one transaction, and keeps a retrying one as its key's head", async () => {
+    const { dispatcher, queries, transactions } = setup({
+      rows: [
+        row({ id: "delivered", ordering_key: "k" }),
+        row({ id: "retrying", ordering_key: "k2", max_attempts: 2, data: 1 }),
+      ],
+      subscribers: {
+        a: async (event: any) => {
+          if (event.data === 1) {
+            throw new Error("boom")
+          }
+        },
+      },
+    })
+
+    dispatcher.start()
+    await settle()
+    await dispatcher.stop(0)
+
+    // Queue samples run in transactions of their own.
+    expect(
+      transactions.filter((statements) =>
+        statements.includes(LOCK_ORDERING_KEYS)
+      )
+    ).toEqual([[LOCK_ORDERING_KEYS, DELETE_DELIVERED, PROMOTE_HEADS]])
+    // The other delivery's statements can come in between.
+    const ordering = queries.filter(({ sql }) =>
+      [LOCK_ORDERING_KEYS, DELETE_DELIVERED, PROMOTE_HEADS].includes(sql)
+    )
+    expect(ordering).toEqual([
+      { sql: LOCK_ORDERING_KEYS, params: [["k"]] },
+      { sql: DELETE_DELIVERED, params: ["delivered", "evbus_owner"] },
+      { sql: PROMOTE_HEADS, params: [["k"]] },
+    ])
+    expect(
+      queries.find(({ sql }) => sql === RECORD_FAILURE)?.params[0]
+    ).toEqual("retrying")
   })
 
   it("runs only the subscribers that have not succeeded", async () => {

@@ -30,7 +30,7 @@ import {
   STRANDED_KEYS,
   WAITING_STATS,
 } from "./sql"
-import { Transaction, withOrderingKeys } from "./ordering"
+import { promoteHeads, Transaction, withOrderingKeys } from "./ordering"
 import { EventBusMetrics, QueueStatus } from "./metrics"
 
 /**
@@ -303,10 +303,9 @@ export class Dispatcher {
     if (!rows.length) {
       return
     }
-    const { promoted } = await withOrderingKeys(
+    const promoted = await promoteHeads(
       this.#transaction,
-      rows.map(({ key }) => key),
-      async () => {}
+      rows.map(({ key }) => key)
     )
     if (promoted) {
       this.wake()

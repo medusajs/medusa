@@ -1486,7 +1486,9 @@ function providerSuite(mode: Mode) {
           const queueOf = async (key: string) =>
             (
               await knex.raw(
-                `SELECT status, ordering_seq, data FROM event_bus_message
+                `SELECT status, ordering_seq, data, attempts, available_at,
+                      delay_ms
+               FROM event_bus_message
                WHERE ordering_key = ? ORDER BY ordering_seq`,
                 [key]
               )
@@ -1637,7 +1639,15 @@ function providerSuite(mode: Mode) {
             await eventBus.emit(message("unkeyed", { n: "unkeyed" }))
 
             await waitFor(() => delivered.includes("unkeyed"))
-            await sleep(300)
+            // Once the first event's failure is recorded, it stays its key's
+            // head and holds back the next one.
+            await waitFor(async () => (await queueOf("k"))[0]?.attempts === 1)
+            expect(
+              (await queueOf("k")).map((row) => [row.status, row.data.n])
+            ).toEqual([
+              ["pending", "first"],
+              ["waiting", "second"],
+            ])
             expect(delivered).toEqual(["unkeyed"])
             await waitFor(() => delivered.length === 3)
             expect(delivered).toEqual(["unkeyed", "first", "second"])
@@ -1657,7 +1667,15 @@ function providerSuite(mode: Mode) {
             await eventBus.emit(keyed("delayed", "other", { n: "other key" }))
 
             await waitFor(() => delivered.includes("other key"))
-            await sleep(200)
+            // The delayed head isn't due yet, so its key's next event waits.
+            const queue = await queueOf("k")
+            expect(queue.map((row) => [row.status, row.data.n])).toEqual([
+              ["pending", "delayed"],
+              ["waiting", "next"],
+            ])
+            expect(new Date(queue[0].available_at).getTime()).toBeGreaterThan(
+              Date.now()
+            )
             expect(delivered).toEqual(["other key"])
             await waitFor(() => delivered.length === 3)
             expect(delivered).toEqual(["other key", "delayed", "next"])
@@ -1793,6 +1811,80 @@ function providerSuite(mode: Mode) {
               "grouped 1",
               "grouped 2",
             ])
+          })
+
+          it("releases a keyed group once when two releases race, with one head per key", async () => {
+            const releasers = Array.from({ length: 2 }, () =>
+              createInstance("server")
+            )
+            const interceptor = jest.fn()
+            releasers.forEach((bus) => {
+              bus.subscribe("*", jest.fn())
+              bus.addInterceptor(interceptor)
+            })
+            await releasers[0].emit(
+              [1, 2, 3].flatMap((n) => [
+                {
+                  ...keyed("raced", "k1", { n }),
+                  metadata: { eventGroupId: "raced" },
+                },
+                {
+                  ...keyed("raced", "k2", { n }),
+                  metadata: { eventGroupId: "raced" },
+                },
+                {
+                  ...message("raced", { n }),
+                  metadata: { eventGroupId: "raced" },
+                },
+              ])
+            )
+
+            await Promise.all(
+              releasers.map((bus) => bus.releaseGroupedEvents("raced"))
+            )
+
+            for (const key of ["k1", "k2"]) {
+              expect(
+                (await queueOf(key)).map((row) => [
+                  row.status,
+                  row.ordering_seq,
+                  row.data.n,
+                ])
+              ).toEqual([
+                ["pending", 1, 1],
+                ["waiting", 2, 2],
+                ["waiting", 3, 3],
+              ])
+            }
+            expect(
+              (await rows()).filter((row) => row.ordering_key === null)
+            ).toHaveLength(3)
+            // Each row was taken by one release only.
+            expect(interceptor).toHaveBeenCalledTimes(9)
+          })
+
+          it("keeps a keyed grouped event's delay, counted from its release, in its place in the key", async () => {
+            eventBus.subscribe("*", jest.fn())
+            await eventBus.emit(keyed("delayed group", "k", { n: "head" }))
+            await eventBus.emit(
+              {
+                ...keyed("delayed group", "k", { n: "grouped" }),
+                metadata: { eventGroupId: "delayed" },
+              },
+              { delay: 60_000 }
+            )
+
+            const releasedAt = Date.now()
+            await eventBus.releaseGroupedEvents("delayed")
+
+            const queue = await queueOf("k")
+            expect(queue.map((row) => [row.status, row.data.n])).toEqual([
+              ["pending", "head"],
+              ["waiting", "grouped"],
+            ])
+            const dueIn = new Date(queue[1].available_at).getTime() - releasedAt
+            expect(dueIn).toBeGreaterThan(55_000)
+            expect(dueIn).toBeLessThanOrEqual(61_000)
           })
 
           it("gives a head to a key left without one when the dispatcher starts", async () => {

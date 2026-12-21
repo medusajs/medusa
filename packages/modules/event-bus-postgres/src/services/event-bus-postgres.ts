@@ -41,7 +41,6 @@ import {
   CLEAR_GROUP,
   DEAD_ORDERING_KEYS,
   DeadLetterRow,
-  GROUP_ORDERING_KEYS,
   INSERT_MESSAGES,
   LIST_DEAD,
   MessageRow,
@@ -118,6 +117,10 @@ const MIN_GROUP_RETENTION_MS = 24 * 60 * 60 * 1000
 // 24 days.
 const MAX_GROUPED_DELAY_MS = 2_147_483_647
 const UNIQUE_VIOLATION = "23505"
+// A group's release takes its unkeyed rows, then its keyed ones under their
+// keys' lock. Rows added with new keys meanwhile need another pass; past the
+// last, they stay grouped.
+const MAX_RELEASE_PASSES = 3
 // Monotonic, so the ids of one process sort in emit order, which grouped
 // events are released in and equal priorities are claimed in.
 const nextId = monotonicFactory()
@@ -166,7 +169,7 @@ export default class PostgresEventBusService
 
     this.logger_ = logger
     this.#knex = eventBusPostgresConnection
-    this.#options = moduleOptions ?? {}
+    this.#options = withoutDefaultOrderingKey(moduleOptions ?? {}, logger)
     this.#config = eventBusPostgresConfig
     this.#database = eventBusPostgresDatabase
     this.#ownDatabase =
@@ -590,22 +593,7 @@ export default class PostgresEventBusService
     }
 
     const publishedAt = new Date()
-    // Read first: the release locks the keys of the group's rows.
-    const keys = (
-      await this.#client.query<{ key: string }>(GROUP_ORDERING_KEYS, [
-        eventGroupId,
-      ])
-    ).rows.map(({ key }) => key)
-    const release = (client: SqlClient) =>
-      client.query<ReleasedRow>(RELEASE_GROUP, [
-        eventGroupId,
-        this.queuedEventNames(),
-        publishedAt.toISOString(),
-        keys,
-      ])
-    const { rows } = keys.length
-      ? (await withOrderingKeys(this.#transaction, keys, release)).result
-      : await release(this.#client)
+    const rows = await this.#takeGroup(eventGroupId, publishedAt)
     if (!rows.length) {
       return
     }
@@ -627,6 +615,36 @@ export default class PostgresEventBusService
     if (rows.some((row) => row.released)) {
       this.#wake()
     }
+  }
+
+  /**
+   * Takes the group's rows, releasing those with a queued subscriber. The
+   * first pass takes the rows without an ordering key, and reports the keys of
+   * the rest, which a pass under those keys' lock takes: a group without keyed
+   * rows is released in one statement. A keyed row added to the group with a
+   * new key during a pass needs another, up to `MAX_RELEASE_PASSES`.
+   */
+  async #takeGroup(eventGroupId: string, publishedAt: Date) {
+    const taken: ReleasedRow[] = []
+    let keys: string[] = []
+    for (let pass = 0; pass < MAX_RELEASE_PASSES; pass++) {
+      const release = (client: SqlClient) =>
+        client.query<ReleasedRow>(RELEASE_GROUP, [
+          eventGroupId,
+          this.queuedEventNames(),
+          publishedAt.toISOString(),
+          keys,
+        ])
+      const { rows } = keys.length
+        ? (await withOrderingKeys(this.#transaction, keys, release)).result
+        : await release(this.#client)
+      taken.push(...rows.filter((row) => row.id !== null))
+      keys = rows[0]?.keys_left ?? []
+      if (!keys.length) {
+        break
+      }
+    }
+    return taken.sort((a, b) => (a.id! < b.id! ? -1 : 1))
   }
 
   /**
@@ -872,4 +890,26 @@ function orderingKeysOf(rows: { ordering_key: string | null }[]): string[] {
       rows.flatMap((row) => (row.ordering_key ? [row.ordering_key] : []))
     ),
   ]
+}
+
+/**
+ * A default ordering key would put every event on one key, delivering the
+ * whole bus one event at a time. The type leaves it out; a config written in
+ * JavaScript can still set it.
+ */
+function withoutDefaultOrderingKey(
+  options: EventBusPostgresModuleOptions,
+  logger: Logger
+): EventBusPostgresModuleOptions {
+  const jobOptions = options.jobOptions as
+    | (EventBusPostgresModuleOptions["jobOptions"] & { orderingKey?: unknown })
+    | undefined
+  if (jobOptions?.orderingKey === undefined) {
+    return options
+  }
+  logger.warn(
+    'The Postgres event bus ignores "orderingKey" in jobOptions: set it per emit or message.'
+  )
+  const { orderingKey: _orderingKey, ...rest } = jobOptions
+  return { ...options, jobOptions: rest }
 }
