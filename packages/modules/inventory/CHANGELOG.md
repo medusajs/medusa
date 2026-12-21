@@ -1,5 +1,14 @@
 # @medusajs/inventory-next
 
+## 2.25.1
+
+### Patch Changes
+
+- [#18413](https://github.com/medusajs/medusa/pull/18413) [`081a35c`](https://github.com/medusajs/medusa/commit/081a35cdf9986b654e18506be887f204dff89e81) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(inventory,core-flows): check combined quantity when reserving or confirming the same inventory item
+
+- Updated dependencies [[`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63)]:
+  - @medusajs/framework@2.25.1
+
 ## 2.25.0
 
 ### Patch Changes

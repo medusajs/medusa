@@ -1,5 +1,12 @@
 # @medusajs/search-postgres
 
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies [[`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63)]:
+  - @medusajs/framework@2.25.1
+
 ## 2.25.0
 
 ### Patch Changes

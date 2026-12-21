@@ -1,5 +1,7 @@
 # @medusajs/eslint-plugin
 
+## 2.25.1
+
 ## 2.25.0
 
 ## 2.24.3
