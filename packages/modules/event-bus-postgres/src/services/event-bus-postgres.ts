@@ -111,11 +111,7 @@ export default class PostgresEventBusService
       return
     }
 
-    this.#pool = ModulesSdkUtils.acquireDispatcherPool(
-      this.#config,
-      this.#knex,
-      { logger: this.logger_ }
-    )
+    this.#pool = ModulesSdkUtils.acquireDispatcherPool(this.#config, this.#knex)
 
     this.#dispatcher = new Dispatcher({
       client: fromKnex(this.#pool.value ?? this.#knex),
