@@ -51,7 +51,7 @@ type PendingRequest = {
 /** The worker threads of one trace and the files they were sent */
 export class AnalysisPool {
   private workers: Worker[] = []
-  private pending = new Map<number, PendingRequest>()
+  private pendingRequests = new Map<number, PendingRequest>()
   private failure: Error | undefined
   private nextId = 0
 
@@ -77,7 +77,7 @@ export class AnalysisPool {
     }
     const id = this.nextId++
     return new Promise<Analysis>((resolve, reject) => {
-      this.pending.set(id, { resolve, reject, job })
+      this.pendingRequests.set(id, { resolve, reject, job })
       this.workers[id % this.threadCount].postMessage({
         id,
         file,
@@ -126,11 +126,11 @@ export class AnalysisPool {
   }
 
   private answer({ id, result, error, warnings }: AnalysisResponse) {
-    const request = this.pending.get(id)
+    const request = this.pendingRequests.get(id)
     if (!request) {
       return
     }
-    this.pending.delete(id)
+    this.pendingRequests.delete(id)
     for (const warning of warnings) {
       request.job.warnings.add(new Error(warning))
     }
@@ -156,9 +156,9 @@ export class AnalysisPool {
   // fails instead of waiting for them
   private fail(error: Error) {
     this.failure ??= error
-    for (const { reject } of this.pending.values()) {
+    for (const { reject } of this.pendingRequests.values()) {
       reject(this.failure)
     }
-    this.pending.clear()
+    this.pendingRequests.clear()
   }
 }
