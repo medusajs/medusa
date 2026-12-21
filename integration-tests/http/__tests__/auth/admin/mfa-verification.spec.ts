@@ -49,7 +49,7 @@ const createUserWithMfa = async (
     authHeader
   )
 
-  const code = enrollmentCode(setup.data.secret)
+  const code = await enrollmentCode(setup.data.secret)
   await api.post(
     `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
     { code },

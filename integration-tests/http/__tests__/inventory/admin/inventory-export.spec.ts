@@ -7,7 +7,6 @@ import { CommonEvents, Modules } from "@medusajs/utils"
 import fs from "fs/promises"
 import { csv2json } from "json-2-csv"
 import os from "os"
-import path from "path"
 import {
   adminHeaders,
   createAdminUser,
@@ -19,7 +18,8 @@ jest.setTimeout(50000)
 const getCSVContents = async (filePath: string) => {
   const asLocalPath = filePath.replace("http://localhost:9000", os.tmpdir())
   const fileContent = await fs.readFile(asLocalPath, { encoding: "utf-8" })
-  await fs.rm(path.dirname(asLocalPath), { recursive: true, force: true })
+  // The directory is shared with the specs running in parallel
+  await fs.rm(asLocalPath, { force: true })
 
   return csv2json(fileContent)
 }

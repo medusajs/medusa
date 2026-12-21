@@ -26,7 +26,7 @@ const enrollTotpFactor = async (api) => {
     otpauth_url: expect.stringContaining("otpauth://totp/"),
   })
 
-  const code = enrollmentCode(setup.data.secret)
+  const code = await enrollmentCode(setup.data.secret)
   const verified = await api.post(
     `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
     { code },

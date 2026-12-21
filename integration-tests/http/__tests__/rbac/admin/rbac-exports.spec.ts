@@ -11,7 +11,6 @@ import {
 import fs from "fs/promises"
 import { csv2json } from "json-2-csv"
 import os from "os"
-import path from "path"
 import {
   adminHeaders,
   createAdminUser,
@@ -25,7 +24,8 @@ process.env.ENABLE_RBAC_MODULE = "true"
 const readExportFile = async (filePath: string) => {
   const asLocalPath = filePath.replace("http://localhost:9000", os.tmpdir())
   const fileContent = await fs.readFile(asLocalPath, { encoding: "utf-8" })
-  await fs.rm(path.dirname(asLocalPath), { recursive: true, force: true })
+  // The directory is shared with the specs running in parallel
+  await fs.rm(asLocalPath, { force: true })
   return fileContent
 }
 
