@@ -1,8 +1,10 @@
 /** @type {import("../../utils/changelog").ChangelogEntry} */
 export default {
   date: "2026-12-21",
-  title: "Separate freetext search read and write usage",
-  summary: "The Usage settings now track freetext search reads and writes as two metrics, each with its own chart.",
-  image: "https://res.cloudinary.com/dza7lstvk/image/upload/v1797821457/Cloud%20Changelog/december-21-2026-3a0cfc.png",
-  content: `- The Usage settings now show freetext search usage as two separate metrics, **Freetext Search Writes** and **Freetext Search Reads**, each with its own chart, so you can monitor search read and write activity independently. Previously, the Usage settings combined all freetext search activity into a single metric. Refer to [Usage](/usage) for more details.`,
+  title: "Kustom support in Medusa Payments",
+  summary:
+    "Medusa Payments supports Kustom Checkout as an official payment solution, with a guide to set it up in your Medusa application.",
+  image: "https://res.cloudinary.com/dza7lstvk/image/upload/v1797321220/Cloud%20Changelog/dec-15-7bc97d.png",
+  content: `- Medusa Payments now supports [Kustom Checkout](https://docs.medusajs.com/cloud/payments/accounts/kustom) as an official payment solution. The **Payment accounts** page shows a **Kustom** card under **Other official payment solutions**, next to the Stripe and Adyen cards. Click **View guide** to set up Kustom Checkout in your Medusa application.
+- The card to set up a Medusa Payments account is now titled **Medusa Payments**. Previously, it was titled **Managed**.`,
 }
