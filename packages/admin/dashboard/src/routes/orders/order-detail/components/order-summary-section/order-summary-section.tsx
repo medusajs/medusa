@@ -57,6 +57,7 @@ import { useReturns } from "../../../../../hooks/api/returns"
 import { useDate } from "../../../../../hooks/use-date"
 import {
   useOrderChangePermissions,
+  useCapturePermissions,
   useOrderClaimPermissions,
   useOrderExchangePermissions,
   useOrderPermissions,
@@ -99,10 +100,12 @@ export const OrderSummarySection = ({
   const { canUpdate: canUpdatePaymentCollection } =
     usePaymentCollectionPermissions()
   const { canCreate: canCreateRefund } = useRefundPermissions()
+  const { canCreate: canCreateCapture } = useCapturePermissions()
 
   const canReceiveReturn = canUpdateReturn
   const canAllocate = canCreateReservation
-  const canMarkAsPaid = canUpdatePaymentCollection && canUpdateOrder
+  const canMarkAsPaid =
+    canUpdatePaymentCollection && canUpdateOrder && canCreateCapture
   const canRefund = canCreateRefund && canUpdateOrder
 
   const { reservations } = useReservationItems(
