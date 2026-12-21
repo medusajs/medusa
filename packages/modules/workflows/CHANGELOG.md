@@ -1,5 +1,17 @@
 # @medusajs/workflows
 
+## 2.25.1
+
+### Patch Changes
+
+- [#18436](https://github.com/medusajs/medusa/pull/18436) [`be5f736`](https://github.com/medusajs/medusa/commit/be5f736586bf5c83061010243b34963f8ec72cc3) Thanks [@sradevski](https://github.com/sradevski)! - fix(workflow-engine): treat an interrupted step as a failed attempt, run again only while it has retries left
+
+  A step still running when its instance crashes, or when a graceful shutdown hands its run over after `shutdownGraceMs`, now runs again only if it has `maxRetries` left; otherwise the run fails and compensates. A step that runs a child workflow keeps waiting on that child. Give retries to long steps that are safe to repeat, or raise `shutdownGraceMs`, so rolling deploys don't fail them.
+
+- Updated dependencies [[`be5f736`](https://github.com/medusajs/medusa/commit/be5f736586bf5c83061010243b34963f8ec72cc3), [`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63), [`8966ff0`](https://github.com/medusajs/medusa/commit/8966ff0b1a28dc807c84e8d8b532e21445803e4b)]:
+  - @medusajs/workflow-engine@2.25.1
+  - @medusajs/framework@2.25.1
+
 ## 2.25.0
 
 ### Patch Changes

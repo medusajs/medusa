@@ -1,5 +1,18 @@
 # @medusajs/core-flows
 
+## 2.25.1
+
+### Patch Changes
+
+- [#18413](https://github.com/medusajs/medusa/pull/18413) [`081a35c`](https://github.com/medusajs/medusa/commit/081a35cdf9986b654e18506be887f204dff89e81) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(inventory,core-flows): check combined quantity when reserving or confirming the same inventory item
+
+- [#18438](https://github.com/medusajs/medusa/pull/18438) [`6523cc4`](https://github.com/medusajs/medusa/commit/6523cc491712582fed970b47116c0472a5a1d1fc) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): record each recovered refund's order transaction at its own amount
+
+- [#18421](https://github.com/medusajs/medusa/pull/18421) [`3e14d00`](https://github.com/medusajs/medusa/commit/3e14d005efeab13a59e520024c48cfca82436bbf) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): don't read whole cart and order link tables when processing a payment
+
+- Updated dependencies [[`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63)]:
+  - @medusajs/framework@2.25.1
+
 ## 2.25.0
 
 ### Minor Changes
