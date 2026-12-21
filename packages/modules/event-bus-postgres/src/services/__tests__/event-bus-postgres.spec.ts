@@ -102,6 +102,7 @@ describe("PostgresEventBusService", () => {
         attempts: 1,
         completed_subscriber_ids: ["sub-a"],
         available_at: availableAt.toISOString(),
+        position: 0,
       },
     ])
     expect(second[0].id).toBe(first[0].id)

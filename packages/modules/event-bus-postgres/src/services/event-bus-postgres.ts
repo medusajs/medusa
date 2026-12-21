@@ -662,16 +662,17 @@ export default class PostgresEventBusService
   /**
    * Stores events queued by another event bus, such as the jobs left in the
    * Redis provider's queue when a project switches providers, with their
-   * attempts and completed subscribers. Interceptors and in-process subscribers
-   * don't run: they ran when the event was first emitted. An event already
-   * imported and still stored is skipped, so importing twice is safe while
-   * nothing delivers in between. Returns how many were inserted.
+   * attempts and completed subscribers. Events due at the same time are
+   * claimed in the order given. Interceptors and in-process subscribers don't
+   * run: they ran when the event was first emitted. An event already imported
+   * and still stored is skipped, so importing twice is safe while nothing
+   * delivers in between. Returns how many were inserted.
    */
   async importMessages(messages: ImportedEventBusMessage[]): Promise<number> {
     if (!messages.length) {
       return 0
     }
-    const rows = messages.map((message) => {
+    const rows = messages.map((message, position) => {
       const { delay: _delay, ...options } = message.options ?? {}
       const delivery = this.resolveDelivery(
         { name: message.name, data: message.data },
@@ -693,6 +694,7 @@ export default class PostgresEventBusService
         attempts,
         completed_subscriber_ids: message.completedSubscriberIds ?? [],
         available_at: message.availableAt?.toISOString() ?? null,
+        position,
       }
     })
     const { rows: inserted } = await this.#client.query<{ id: string }>(

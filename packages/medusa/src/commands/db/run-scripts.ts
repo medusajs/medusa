@@ -47,6 +47,10 @@ export async function runMigrationScripts({
     const configModule = container.resolve(
       ContainerRegistrationKeys.CONFIG_MODULE
     )
+    // `MEDUSA_WORKER_MODE` loses to a `workerMode` set in the project config:
+    // scripts must run without dispatchers delivering events or workflows
+    // alongside them.
+    configModule.projectConfig.workerMode = "server"
 
     plugins = await getResolvedPlugins(directory, configModule, true)
 

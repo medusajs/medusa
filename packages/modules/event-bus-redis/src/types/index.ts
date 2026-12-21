@@ -15,9 +15,12 @@ import {
 } from "bullmq"
 import { RedisOptions } from "ioredis"
 
+/**
+ * What a job stores: the event without its name, which is the job's name.
+ */
 export type JobData<T> = {
-  eventName: string
   data: T
+  metadata?: Record<string, unknown>
   completedSubscriberIds?: string[] | undefined
 }
 

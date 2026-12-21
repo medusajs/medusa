@@ -110,7 +110,36 @@ To switch from `@medusajs/medusa/event-bus-redis` or `@medusajs/medusa/event-bus
 
 The Redis provider's other options (`redisUrl`, `queueName`, `queueOptions`, `workerOptions`) don't apply. Set `concurrency` in place of `workerOptions.concurrency`.
 
-Events still queued in the Redis provider's queue when you switch, such as delayed payment webhooks, are moved over by `db:migrate`. On the first `db:migrate` that loads this provider, the `move-redis-event-bus-jobs` migration script reads the waiting, prioritized and delayed jobs of the queue at `projectConfig.redisUrl` (queue `events-queue`, the Redis provider's default), stores them here with their remaining delay, attempts made and completed subscribers, and removes them from Redis. Stop the instances running the Redis provider before you migrate: events they emit or deliver afterwards aren't moved. Jobs that already failed, jobs being processed, unreleased groups, and queues with another name or Redis URL aren't moved.
+Events still queued in the Redis provider's queue when you switch, such as delayed payment webhooks, are moved over by `db:migrate`. On the first `db:migrate` that loads this provider, the `move-redis-event-bus-jobs` migration script reads the waiting, prioritized and delayed jobs of the queue `events-queue` (the Redis provider's default) at `projectConfig.redisUrl`, stores them here with their remaining delay, attempts made and completed subscribers, in the order they were added, and removes them from Redis. Its log names the queue and the Redis host it read.
+
+What the script doesn't move:
+
+- Jobs that already failed, jobs being processed, and unreleased groups.
+- A queue with another name, or in another Redis than `projectConfig.redisUrl`, for example when the Redis provider had its own `redisUrl` option.
+- Events that instances still running the Redis provider emit or retry after the script ran, as during a rolling deploy. The script runs once.
+
+To move those, run a script like this with `npx medusa exec ./src/scripts/move-redis-events.ts`, setting the Redis URL and queue name the Redis provider used:
+
+```ts title="src/scripts/move-redis-events.ts"
+import { ExecArgs } from "@medusajs/framework/types"
+import { Modules } from "@medusajs/framework/utils"
+import { IPostgresEventBusService } from "@medusajs/medusa/event-bus-postgres"
+import { drainQueuedEvents } from "@medusajs/medusa/event-bus-redis"
+
+export default async function moveRedisEvents({ container }: ExecArgs) {
+  const eventBus = container.resolve<IPostgresEventBusService>(
+    Modules.EVENT_BUS
+  )
+  await drainQueuedEvents(
+    { redisUrl: process.env.EVENTS_REDIS_URL!, queueName: "events-queue" },
+    async (jobs) => {
+      await eventBus.importMessages(jobs)
+    }
+  )
+}
+```
+
+Each batch is removed from Redis once it's stored, so a run that stops partway can be run again. While workers are delivering, an event stored by the stopped run may be delivered again.
 
 What behaves differently from the Redis provider:
 

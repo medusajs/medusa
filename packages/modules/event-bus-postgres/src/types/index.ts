@@ -180,8 +180,8 @@ export type ImportedEventBusMessage = {
   metadata?: Record<string, unknown> | null
   /**
    * Read as by `emit`: `attempts`, `backoff`, `priority`, `internal`, `jobId`
-   * and `deduplication`. `delay` is ignored: `availableAt` sets when the
-   * event is due.
+   * and `deduplication`, with the module's `jobOptions` filling in what's
+   * missing. `delay` is ignored: `availableAt` sets when the event is due.
    */
   options?: EventBusPostgresEmitOptions
   /**
@@ -233,7 +233,8 @@ export interface IPostgresEventBusService extends IEventBusModuleService {
   retryDeadLetters(ids: string[]): Promise<string[]>
   /**
    * Stores events queued by another event bus, such as the Redis provider's
-   * jobs at a switch. Returns how many were inserted.
+   * jobs at a switch. Events due at the same time are claimed in the order
+   * given. Returns how many were inserted.
    */
   importMessages(messages: ImportedEventBusMessage[]): Promise<number>
 }

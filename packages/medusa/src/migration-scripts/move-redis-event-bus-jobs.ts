@@ -1,3 +1,4 @@
+import type { IPostgresEventBusService } from "@medusajs/event-bus-postgres"
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import { ExecArgs } from "@medusajs/framework/types"
 import {
@@ -6,9 +7,7 @@ import {
   Modules,
 } from "@medusajs/framework/utils"
 
-type ImportingEventBus = {
-  importMessages(messages: unknown[]): Promise<number>
-}
+const QUEUE_NAME = "events-queue"
 
 /**
  * Moves the events still queued in the Redis event bus's BullMQ queue, such as
@@ -18,7 +17,9 @@ type ImportingEventBus = {
  */
 export default async function moveRedisEventBusJobs({ container }: ExecArgs) {
   const logger = container.resolve(ContainerRegistrationKeys.LOGGER)
-  const eventBus = container.resolve<ImportingEventBus>(Modules.EVENT_BUS)
+  const eventBus = container.resolve<IPostgresEventBusService>(
+    Modules.EVENT_BUS
+  )
   const { projectConfig } = container.resolve(
     ContainerRegistrationKeys.CONFIG_MODULE
   )
@@ -31,18 +32,30 @@ export default async function moveRedisEventBusJobs({ container }: ExecArgs) {
 
   // Loaded only here, so other migrations don't load BullMQ.
   const { drainQueuedEvents } = await import("@medusajs/event-bus-redis")
+  let read = 0
   let imported = 0
   const moved = await drainQueuedEvents(
-    { redisUrl: projectConfig.redisUrl },
+    { redisUrl: projectConfig.redisUrl, queueName: QUEUE_NAME },
     async (jobs) => {
+      read += jobs.length
       imported += await eventBus.importMessages(jobs)
     }
   )
   logger.info(
-    `Moved ${moved} events from the Redis event bus queue to the Postgres event bus (${
-      moved - imported
-    } were already there).`
+    `Moved ${moved} events from the Redis event bus queue "${QUEUE_NAME}" at ${redisHost(
+      projectConfig.redisUrl
+    )} to the Postgres event bus. ${
+      read - imported
+    } of them were already stored, or held a deduplication id a pending event holds.`
   )
+}
+
+function redisHost(redisUrl: string) {
+  try {
+    return new URL(redisUrl).host
+  } catch {
+    return "the project's redisUrl"
+  }
 }
 
 /**
@@ -51,8 +64,12 @@ export default async function moveRedisEventBusJobs({ container }: ExecArgs) {
  * first after an upgrade. A disabled script isn't recorded as executed.
  */
 defineFileConfig({
-  isDisabled: () =>
-    typeof MedusaModule.getModuleInstance(Modules.EVENT_BUS)?.[
+  isDisabled: () => {
+    const eventBus = MedusaModule.getModuleInstance(Modules.EVENT_BUS)?.[
       Modules.EVENT_BUS
-    ]?.importMessages !== "function",
+    ]
+    // `in`, not `typeof`: a lazily loaded module's stand-in returns a function
+    // for any property.
+    return !(eventBus && "importMessages" in eventBus)
+  },
 })

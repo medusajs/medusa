@@ -204,7 +204,8 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
       { worker_mode: "server" }
     )
     buses.push(redisBus)
-    // The check the migration runner's import of the script makes.
+    // The check the migration runner's import of the script makes. The
+    // module registry is mocked: it holds the module's loaded service, as here.
     const skippedWith = async (eventBus: unknown) => {
       const spy = jest
         .spyOn(MedusaModule, "getModuleInstance")
@@ -218,6 +219,10 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
 
     expect(await skippedWith(undefined)).toBe(true)
     expect(await skippedWith(redisBus)).toBe(true)
+    // A lazily loaded module's stand-in, which has a function for any name.
+    expect(
+      await skippedWith(new Proxy({}, { get: () => async () => {} }))
+    ).toBe(true)
     expect(await skippedWith(postgresBus())).toBe(false)
   })
 
@@ -239,7 +244,8 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
       }),
       expect.objectContaining({ data: { n: 2 }, priority: 5 }),
       expect.objectContaining({ data: { n: 3 } }),
-      expect.objectContaining({ data: { n: 4 }, dedup_id: "job:order|1" }),
+      // The Redis provider stored the id as "order|1".
+      expect.objectContaining({ data: { n: 4 }, dedup_id: "job:order:1" }),
       expect.objectContaining({
         event_name: "cutover.retry",
         attempts: 1,
@@ -249,11 +255,48 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
       }),
     ])
     const dueIn = (row: any) => new Date(row.available_at).getTime() - startedAt
-    expect(dueIn(moved[0])).toBeLessThan(5_000)
+    // Waiting events keep the time they were added.
+    expect(dueIn(moved[0])).toBeLessThanOrEqual(0)
     // The remaining delay and backoff are kept.
     expect(dueIn(moved[2])).toBeGreaterThan(50_000)
     expect(dueIn(moved[2])).toBeLessThanOrEqual(60_000)
     expect(dueIn(moved[4])).toBeGreaterThan(50_000)
+
+    // Due events are claimed in the order they were added to BullMQ, after
+    // priority.
+    const { rows: claimOrder } = await knex.raw(
+      `SELECT data->>'n' AS n FROM event_bus_message
+       WHERE available_at <= now()
+       ORDER BY priority, available_at, id`
+    )
+    expect(claimOrder.map((row: any) => row.n)).toEqual(["2", "1", "4"])
+  })
+
+  it("keeps the order of waiting jobs added in the same millisecond", async () => {
+    const server = new RedisEventBusService(
+      { logger, ...(await loadRedis()) },
+      {},
+      { worker_mode: "server" }
+    )
+    buses.push(server)
+    server.subscribe("cutover.event", async () => {})
+    const count = 50
+    await server.emit(
+      Array.from({ length: count }, (_, n) => ({
+        name: "cutover.event",
+        data: { n },
+      }))
+    )
+
+    await script.default({ container: containerWith(postgresBus()) })
+
+    const { rows: claimOrder } = await knex.raw(
+      `SELECT (data->>'n')::int AS n FROM event_bus_message
+       ORDER BY priority, available_at, id`
+    )
+    expect(claimOrder.map((row: any) => row.n)).toEqual(
+      Array.from({ length: count }, (_, n) => n)
+    )
   })
 
   it("duplicates nothing when it runs again, even after a run stopped before removing the jobs", async () => {

@@ -16,6 +16,8 @@ export type QueuedEventJob = {
   metadata?: Record<string, unknown>
   /**
    * The job's options, such as `attempts`, `backoff`, `priority` and `jobId`.
+   * `jobId` is the one the event was emitted with: this provider stores it
+   * with `:` replaced by `|`, which is reversed here.
    */
   options: Record<string, unknown>
   /**
@@ -24,8 +26,9 @@ export type QueuedEventJob = {
   attemptsMade: number
   completedSubscriberIds: string[]
   /**
-   * When the job is due: now for a waiting job, or the end of its delay or
-   * backoff for a delayed one.
+   * When the job is due: when it was added for a waiting or prioritized job,
+   * so the jobs keep their order, or the end of its delay or backoff for a
+   * delayed one.
    */
   availableAt: Date
 }
@@ -56,11 +59,11 @@ const DELAYED_SCORE_SHIFT = 0x1000
 
 /**
  * Hands the jobs still queued (waiting, prioritized and delayed, not
- * active, completed or failed) to `move`, a batch at a time, and removes each
- * batch from the queue once `move` resolves. If `move` throws, the batch stays
- * queued. Used to move events to another event bus when a project switches
- * providers; nothing may process the queue meanwhile. Returns how many jobs
- * were moved.
+ * active, completed or failed) to `move`, a batch at a time and in the order
+ * they were added, and removes each batch from the queue once `move` resolves.
+ * If `move` throws, the batch stays queued. Used to move events to another
+ * event bus when a project switches providers; nothing may process the queue
+ * meanwhile. Returns how many jobs were moved and removed.
  */
 export async function drainQueuedEvents(
   options: DrainQueuedEventsOptions,
@@ -91,6 +94,7 @@ export async function drainQueuedEvents(
         break
       }
       batch.forEach((job) => seen.add(job.id!))
+      batch.sort(byAddedOrder)
 
       const now = Date.now()
       const queued = await Promise.all(
@@ -98,18 +102,19 @@ export async function drainQueuedEvents(
           const score = await connection.zscore(queue.keys.delayed, job.id!)
           const dueAt =
             score === null
-              ? now
+              ? job.timestamp
               : Math.max(now, Math.floor(Number(score) / DELAYED_SCORE_SHIFT))
-          const data = (job.data ?? {}) as JobData<unknown> & {
-            data?: unknown
-            metadata?: Record<string, unknown>
+          const data = (job.data ?? {}) as JobData<unknown>
+          const jobOptions: Record<string, unknown> = { ...job.opts }
+          if (typeof jobOptions.jobId === "string") {
+            jobOptions.jobId = jobOptions.jobId.replaceAll("|", ":")
           }
           return {
             sourceId: `${queueName}:${job.id}`,
             name: job.name,
             data: data.data,
             metadata: data.metadata,
-            options: { ...job.opts },
+            options: jobOptions,
             attemptsMade: job.attemptsMade ?? 0,
             completedSubscriberIds: data.completedSubscriberIds ?? [],
             availableAt: new Date(dueAt),
@@ -118,12 +123,26 @@ export async function drainQueuedEvents(
       )
 
       await move(queued)
-      await Promise.all(batch.map((job) => queue.remove(job.id!)))
-      moved += batch.length
+      const removed = await Promise.all(
+        batch.map((job) => queue.remove(job.id!))
+      )
+      moved += removed.filter((code) => code === 1).length
     }
   } finally {
     await queue.close()
     connection.disconnect()
   }
   return moved
+}
+
+/**
+ * Jobs added in the same millisecond keep the order of their generated ids,
+ * which increase.
+ */
+function byAddedOrder(a: Job, b: Job) {
+  if (a.timestamp !== b.timestamp) {
+    return a.timestamp - b.timestamp
+  }
+  const [idA, idB] = [Number(a.id), Number(b.id)]
+  return Number.isInteger(idA) && Number.isInteger(idB) ? idA - idB : 0
 }
