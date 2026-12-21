@@ -2,6 +2,7 @@ import type { Clock } from "@medusajs/framework/utils/distributed-dispatcher"
 import { Dispatcher } from "../dispatcher"
 import {
   CLAIM_MESSAGES,
+  DELETE_AND_CLAIM_NEXT,
   DELETE_DELIVERED,
   MARK_DEAD,
   MessageRow,
@@ -101,6 +102,13 @@ function setup({
         const claimed = pending.splice(0, params[2] as number)
         return { rows: claimed, rowCount: claimed.length }
       }
+      if (sql === DELETE_AND_CLAIM_NEXT) {
+        const [next] = pending.splice(0, 1)
+        return {
+          rows: [{ deleted: writeRowCount, next: next ?? null }],
+          rowCount: 1,
+        }
+      }
       if (sql.includes("min(available_at)")) {
         return { rows: [{ at: null }], rowCount: 1 }
       }
@@ -133,9 +141,20 @@ function setup({
       })),
     toEvent: (message) => ({ name: message.event_name, data: message.data }),
   })
+  // A delivered row is deleted by the statement that claims the next.
   const written = (sql: string) =>
-    queries.filter((query) => query.sql === sql).map((query) => query.params)
-  return { dispatcher, clock, logger, claims, written, pending }
+    queries
+      .filter(
+        (query) =>
+          query.sql === sql ||
+          (sql === DELETE_DELIVERED && query.sql === DELETE_AND_CLAIM_NEXT)
+      )
+      .map((query) =>
+        query.sql === DELETE_AND_CLAIM_NEXT
+          ? query.params.slice(0, 2)
+          : query.params
+      )
+  return { dispatcher, clock, logger, claims, written, pending, queries }
 }
 
 describe("Dispatcher", () => {
@@ -152,6 +171,67 @@ describe("Dispatcher", () => {
     expect(delivered).toHaveBeenCalledTimes(1)
     expect(written(DELETE_DELIVERED)).toEqual([["evbus_1", "evbus_owner"]])
     await dispatcher.stop(0)
+  })
+
+  it("deletes a delivered event and claims the next for its slot in one statement", async () => {
+    const delivered: unknown[] = []
+    const { dispatcher, queries } = setup({
+      rows: [
+        row({ id: "a", data: "a" }),
+        row({ id: "b", data: "b" }),
+        row({ id: "c", data: "c" }),
+      ],
+      concurrency: 1,
+      subscribers: {
+        s: async (event: any) => {
+          delivered.push(event.data)
+        },
+      },
+    })
+
+    dispatcher.start()
+    await until(() => delivered.length === 3)
+    await dispatcher.stop(0)
+
+    expect(delivered).toEqual(["a", "b", "c"])
+    // The pass claimed only the first; each delivery claimed the next.
+    const statements = queries
+      .filter(({ sql }) =>
+        [CLAIM_MESSAGES, DELETE_AND_CLAIM_NEXT, DELETE_DELIVERED].includes(sql)
+      )
+      .map(({ sql, params }) => [sql, params[0]])
+    expect(statements.slice(0, 4)).toEqual([
+      [CLAIM_MESSAGES, "evbus_owner"],
+      [DELETE_AND_CLAIM_NEXT, "a"],
+      [DELETE_AND_CLAIM_NEXT, "b"],
+      [DELETE_AND_CLAIM_NEXT, "c"],
+    ])
+    expect(
+      queries.find(({ sql }) => sql === DELETE_AND_CLAIM_NEXT)?.params
+    ).toEqual(["a", "evbus_owner", 10_500])
+  })
+
+  it("claims nothing in place of an event delivered while stopping", async () => {
+    let finish!: () => void
+    const { dispatcher, queries, pending } = setup({
+      rows: [row({ id: "a" }), row({ id: "b" })],
+      concurrency: 1,
+      subscribers: {
+        s: () => new Promise<void>((resolve) => (finish = resolve)),
+      },
+    })
+
+    dispatcher.start()
+    await until(() => finish !== undefined)
+    const stopped = dispatcher.stop(10_000)
+    finish()
+    await stopped
+
+    expect(
+      queries.filter(({ sql }) => sql === DELETE_DELIVERED).map((q) => q.params)
+    ).toEqual([["a", "evbus_owner"]])
+    expect(queries.some(({ sql }) => sql === DELETE_AND_CLAIM_NEXT)).toBe(false)
+    expect(pending.map(({ id }) => id)).toEqual(["b"])
   })
 
   it("runs only the subscribers that have not succeeded", async () => {

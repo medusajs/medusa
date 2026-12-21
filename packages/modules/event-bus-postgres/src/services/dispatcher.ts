@@ -12,6 +12,7 @@ import { EventBusBackoff } from "../types"
 import { backoffDelayMs } from "../utils/delivery-options"
 import {
   CLAIM_MESSAGES,
+  DELETE_AND_CLAIM_NEXT,
   DELETE_DELIVERED,
   MARK_DEAD,
   MessageRow,
@@ -71,6 +72,7 @@ export class Dispatcher {
   // an event whose subscribers always hang can't pile up past `concurrency`.
   #timedOut = 0
   #saturated = false
+  #stopping = false
   #handedBack = false
 
   constructor(private readonly options: DispatcherOptions) {
@@ -126,6 +128,7 @@ export class Dispatcher {
    * count as a crash.
    */
   async stop(graceMs: number) {
+    this.#stopping = true
     await Promise.all([this.#loop.stop(graceMs), this.#periodic.stop()])
     if (!this.#loop.inflight) {
       return
@@ -188,7 +191,21 @@ export class Dispatcher {
     return rows[0]?.at ? new Date(rows[0].at) : null
   }
 
-  async #handle(row: MessageRow) {
+  /**
+   * Delivers `first`, then, while the slot stays free, the rows each
+   * successful delivery claims in its place.
+   */
+  async #handle(first: MessageRow) {
+    let row: MessageRow | undefined = first
+    while (row) {
+      row = await this.#deliver(row)
+    }
+  }
+
+  /**
+   * Delivers one row. Returns the row claimed in its place, if any.
+   */
+  async #deliver(row: MessageRow): Promise<MessageRow | undefined> {
     const { owner, logger } = this.options
 
     // `deliveries` counts this claim. Each earlier delivery that recorded
@@ -230,6 +247,9 @@ export class Dispatcher {
     this.#holdSlotUntilSettled(stillRunning)
 
     if (!errors.length) {
+      if (this.#canTakeNext()) {
+        return await this.#deleteAndClaimNext(row)
+      }
       await this.#write(row, DELETE_DELIVERED, [row.id, owner])
       return
     }
@@ -256,6 +276,32 @@ export class Dispatcher {
       Math.round(delayMs),
       errors.join("\n").slice(0, MAX_ERROR_LENGTH),
     ])
+    return undefined
+  }
+
+  /**
+   * Whether the slot of a delivery that just finished may take another row:
+   * not while stopping, nor once hung subscribers took the slot.
+   */
+  #canTakeNext() {
+    return !this.#stopping && this.#capacity() - this.#loop.inflight >= 0
+  }
+
+  async #deleteAndClaimNext(row: MessageRow) {
+    const { rows } = await this.options.client.query<{
+      deleted: number
+      next: MessageRow | null
+    }>(DELETE_AND_CLAIM_NEXT, [row.id, this.options.owner, this.#leaseMs])
+    if (!rows[0]?.deleted) {
+      this.#leaseLost(row)
+    }
+    return rows[0]?.next ?? undefined
+  }
+
+  #leaseLost(row: MessageRow) {
+    this.options.logger.warn(
+      `Event bus: ${row.event_name} (${row.id}) was no longer held by this instance when its delivery finished; its subscribers may run again`
+    )
   }
 
   /**
@@ -272,9 +318,7 @@ export class Dispatcher {
     }
     const { rowCount } = await this.options.client.query(sql, params)
     if (!rowCount) {
-      this.options.logger.warn(
-        `Event bus: ${row.event_name} (${row.id}) was no longer held by this instance when its delivery finished; its subscribers may run again`
-      )
+      this.#leaseLost(row)
     }
   }
 
