@@ -41,11 +41,10 @@ export class EventBusMetrics {
     const meter = metrics.getMeter(METER_NAME)
     this.#deliveries = meter.createCounter("event_bus.deliveries", {
       description:
-        "Subscriber runs, by event, subscriber and outcome (success or failure)",
+        "Subscriber runs, by event, subscriber (anonymous without a subscriberId) and outcome (success or failure)",
     })
     this.#duration = meter.createHistogram("event_bus.delivery.duration", {
-      // Not by subscriber: a subscriber without a `subscriberId` gets a new
-      // generated one per process, and every bucket would repeat per id.
+      // Not by subscriber, so the buckets repeat per event only.
       description: "How long a subscriber ran, by event",
       unit: "ms",
     })

@@ -44,15 +44,22 @@ export default async ({
         "The Postgres event bus has no connection to its own database."
       )
     }
+    // A given `connection` is what the module stores events with, whatever
+    // `loadDatabaseConfig` reads from the `DATABASE_URL` variables, so the
+    // dispatcher claims through it too.
     container.register({
       eventBusPostgresConnection: asValue(manager.getKnex()),
       eventBusPostgresConfig: asValue(config),
-      // The dispatcher's pool is opened on this database, not the app's.
-      eventBusPostgresDatabase: asValue({
-        clientUrl: database.clientUrl,
-        schema: database.schema,
-        driverOptions: database.driverOptions,
-      }),
+      eventBusPostgresDatabase: asValue(
+        options.database!.connection
+          ? undefined
+          : {
+              clientUrl: database.clientUrl,
+              schema: database.schema,
+              driverOptions: database.driverOptions,
+            }
+      ),
+      eventBusPostgresOwnDatabase: asValue(true),
     })
     return
   }
@@ -74,5 +81,6 @@ export default async ({
     eventBusPostgresConnection: asValue(connection),
     eventBusPostgresConfig: asValue(config),
     eventBusPostgresDatabase: asValue(undefined),
+    eventBusPostgresOwnDatabase: asValue(false),
   })
 }

@@ -57,7 +57,16 @@ describe("AbstractEventBusModuleService", () => {
     const subscriber = jest.fn()
     eventBus.subscribe("test", subscriber)
     expect(eventBus.eventToSubscribersMap.get("test")).toEqual([
-      { id: (subscriber as any).subscriberId, subscriber },
+      { id: (subscriber as any).subscriberId, subscriber, generatedId: true },
+    ])
+  })
+
+  it("doesn't mark a subscriber registered with an id as generated", () => {
+    const eventBus = new MockEventBusModuleService()
+    const subscriber = jest.fn()
+    eventBus.subscribe("test", subscriber, { subscriberId: "named" })
+    expect(eventBus.eventToSubscribersMap.get("test")).toEqual([
+      { id: "named", subscriber },
     ])
   })
 
@@ -87,7 +96,7 @@ describe("AbstractEventBusModuleService", () => {
 
       expect(eventBus.eventToSubscribersMap.get("*")).toBeUndefined()
       expect(eventBus.inProcessSubscribers.get("*")).toEqual([
-        { id: (subscriber as any).subscriberId, subscriber },
+        { id: (subscriber as any).subscriberId, subscriber, generatedId: true },
       ])
     })
 
@@ -97,7 +106,7 @@ describe("AbstractEventBusModuleService", () => {
       eventBus.subscribe("*", subscriber, { inProcess: true })
 
       expect(eventBus.eventToSubscribersMap.get("*")).toEqual([
-        { id: (subscriber as any).subscriberId, subscriber },
+        { id: (subscriber as any).subscriberId, subscriber, generatedId: true },
       ])
     })
 

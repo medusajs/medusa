@@ -127,7 +127,9 @@ With no event pending, an instance runs no query until one of these happens:
 
 Each time, the instance delivers every event that is due, not only the one that woke it. Maintenance, such as removing old dead letters, runs only while the database is in use, and at least every 12 hours.
 
-An event emitted on a `server` instance reaches a `worker` instance only through `notifier` or the next poll. Deployments with separate server and worker instances should set `notifier`.
+An event emitted on a `server` instance reaches a `worker` instance only through `notifier` or the next poll. Deployments with separate server and worker instances should set `notifier`. While the notifier's Redis connection is down, wakes are lost and events from other instances wait for the next poll; each instance checks for due events once when the connection comes back.
+
+Anyone who can publish on the notifier's Redis can make instances query the database, and so keep a suspended database awake, though not add or change events. Keep that Redis private, behind a password or ACL.
 
 ## Separate database
 
@@ -142,7 +144,20 @@ To keep event traffic off the application's database, give the module a database
 }
 ```
 
-`npx medusa db:migrate` creates the `event_bus_message` table in that database, and every instance stores and delivers events there. As for other modules, `EVENT_BUS_DATABASE_*` environment variables fill in settings the option leaves out, but setting them alone doesn't move the events: the `database` option must be set.
+`npx medusa db:migrate` creates the `event_bus_message` table in that database, and every instance stores and delivers events there. As for other modules, `EVENT_BUS_DATABASE_*` environment variables fill in settings the option leaves out, but setting them alone doesn't move the events: the `database` option must be set. With `database: { connection }`, an existing connection, instances deliver through that connection.
+
+As for other modules, a database URL that isn't on `localhost` gets TLS without certificate verification (`ssl: { rejectUnauthorized: false }`) unless `driverOptions` says otherwise. To verify the events database's certificate, pass your own:
+
+```ts
+database: {
+  clientUrl: process.env.EVENT_BUS_DATABASE_URL,
+  driverOptions: {
+    connection: {
+      ssl: { rejectUnauthorized: true, ca: process.env.EVENT_BUS_DATABASE_CA },
+    },
+  },
+},
+```
 
 ## Metrics
 
@@ -156,9 +171,9 @@ The provider records these metrics through OpenTelemetry. They're exported when 
 | `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending` or `dead`)                      |
 | `event_bus.queue.lag`         | Gauge, in ms: how long the oldest due event has waited | `event_name`                                                      |
 
-Queue depth and lag are sampled while delivering, pending events at most every 15 seconds and dead letters every 5 minutes, so reading them never queries the database. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
+Queue depth and lag are sampled while delivering, pending events at most every 15 seconds and dead letters every 5 minutes, so reading them never queries the database. One instance samples at a time: the others skip their turn and keep their last sample, and a sample that takes longer than a second is cut off. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
 
-`subscriber_id` is the subscriber's `subscriberId`. Subscribers in `src/subscribers` get a stable one. Give one to any subscriber you register with `subscribe()`, or each restart reports it under a new id.
+`subscriber_id` is the subscriber's `subscriberId`. Subscribers in `src/subscribers` get a stable one. A subscriber registered with `subscribe()` without one is reported as `anonymous`.
 
 ## Dead letters
 

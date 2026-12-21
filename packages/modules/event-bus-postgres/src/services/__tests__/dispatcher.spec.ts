@@ -2,6 +2,7 @@ import type { Clock } from "@medusajs/framework/utils/distributed-dispatcher"
 import { Dispatcher } from "../dispatcher"
 import {
   CLAIM_MESSAGES,
+  DEAD_STATS,
   DELETE_AND_CLAIM_NEXT,
   DELETE_DELIVERED,
   MARK_DEAD,
@@ -12,6 +13,8 @@ import {
   PURGE_DEAD,
   RECORD_FAILURE,
   RELEASE_HELD,
+  SAMPLE_LOCK,
+  SAMPLE_TIMEOUT,
 } from "../sql"
 
 /**
@@ -94,6 +97,11 @@ function setup({
   // When the next pending row is due, in clock time, or null for none.
   nextDueAt = (): number | null => null,
   statsHang = false,
+  sampleLocked = true,
+  pendingStats = (): unknown[] | Promise<unknown[]> => [],
+  generatedIds = [] as string[],
+  onHandedBack = undefined as (() => Promise<void> | void) | undefined,
+  releasedRowCount = undefined as number | undefined,
 } = {}) {
   const pending = [...rows]
   const queries: { sql: string; params: unknown[] }[] = []
@@ -123,8 +131,18 @@ function setup({
           rowCount: 1,
         }
       }
-      if (sql === PENDING_STATS && statsHang) {
-        return new Promise<never>(() => {})
+      if (sql === PENDING_STATS) {
+        if (statsHang) {
+          return new Promise<never>(() => {})
+        }
+        const stats = await pendingStats()
+        return { rows: stats, rowCount: stats.length }
+      }
+      if (sql === SAMPLE_LOCK) {
+        return { rows: [{ locked: sampleLocked }], rowCount: 1 }
+      }
+      if (sql === RELEASE_HELD && releasedRowCount !== undefined) {
+        return { rows: [], rowCount: releasedRowCount }
       }
       if (sql === PURGE_DEAD) {
         return { rows: [], rowCount: purgeRowCounts.shift() ?? 0 }
@@ -148,12 +166,15 @@ function setup({
     pollIntervalMs: 60_000,
     idlePollIntervalMs,
     onBacklog,
+    onHandedBack,
+    sampleIn: (run) => run(client as never),
     subscriberTimeoutMs: 500,
     deadLetterRetentionDays: 30,
     subscribersOf: () =>
       Object.entries(subscribers).map(([id, subscriber]) => ({
         id,
         subscriber,
+        generatedId: generatedIds.includes(id),
       })),
     toEvent: (message) => ({ name: message.event_name, data: message.data }),
   })
@@ -527,6 +548,75 @@ describe("Dispatcher", () => {
     )
   })
 
+  it("wakes another instance once it handed rows back, before it stops", async () => {
+    let woken = false
+    const { dispatcher, clock } = setup({
+      rows: [row()],
+      subscribers: { hangs: () => new Promise(() => {}) },
+      onHandedBack: async () => {
+        await tick()
+        woken = true
+      },
+    })
+    dispatcher.start()
+    await settle()
+
+    const stopping = dispatcher.stop(100)
+    await settle()
+    clock.advance(100)
+    await stopping
+
+    expect(woken).toBe(true)
+  })
+
+  it("wakes no one when no row was left to hand back", async () => {
+    const onHandedBack = jest.fn()
+    const { dispatcher, clock } = setup({
+      rows: [row()],
+      subscribers: { hangs: () => new Promise(() => {}) },
+      onHandedBack,
+      releasedRowCount: 0,
+    })
+    dispatcher.start()
+    await settle()
+
+    const stopping = dispatcher.stop(100)
+    await settle()
+    clock.advance(100)
+    await stopping
+
+    expect(onHandedBack).not.toHaveBeenCalled()
+  })
+
+  it("has capacity only with a free slot and while not stopping", async () => {
+    const { dispatcher } = setup({
+      rows: [row()],
+      subscribers: { hangs: () => new Promise(() => {}) },
+      concurrency: 2,
+    })
+    expect(dispatcher.hasCapacity()).toBe(true)
+    dispatcher.start()
+    await settle()
+    expect(dispatcher.hasCapacity()).toBe(true)
+
+    const stopping = dispatcher.stop(0)
+    expect(dispatcher.hasCapacity()).toBe(false)
+    await stopping
+  })
+
+  it("has no capacity once every slot is taken", async () => {
+    const { dispatcher } = setup({
+      rows: [row()],
+      subscribers: { hangs: () => new Promise(() => {}) },
+      concurrency: 1,
+    })
+    dispatcher.start()
+    await settle()
+
+    expect(dispatcher.hasCapacity()).toBe(false)
+    await dispatcher.stop(0)
+  })
+
   it("hands back nothing when no delivery is in progress", async () => {
     const { dispatcher, written } = setup({
       rows: [row()],
@@ -661,6 +751,84 @@ describe("Dispatcher", () => {
   })
 
   describe("metrics", () => {
+    it("samples under the sample lock, with a statement timeout", async () => {
+      const { dispatcher, queries } = setup({ rows: [row()] })
+      dispatcher.start()
+      await settle()
+
+      const sample = queries.filter(({ sql }) =>
+        [SAMPLE_LOCK, SAMPLE_TIMEOUT, PENDING_STATS, DEAD_STATS].includes(sql)
+      )
+      expect(sample.map(({ sql }) => sql)).toEqual([
+        SAMPLE_LOCK,
+        SAMPLE_TIMEOUT,
+        PENDING_STATS,
+        SAMPLE_LOCK,
+        SAMPLE_TIMEOUT,
+        DEAD_STATS,
+      ])
+      expect(sample[1].params).toEqual(["1000"])
+      await dispatcher.stop(0)
+    })
+
+    it("skips its sample while another instance holds the sample lock", async () => {
+      const { dispatcher, queries } = setup({
+        rows: [row()],
+        sampleLocked: false,
+      })
+      const sampled = jest.spyOn(dispatcher.metrics, "sampled")
+      dispatcher.start()
+      await settle()
+
+      expect(queries.some(({ sql }) => sql === SAMPLE_LOCK)).toBe(true)
+      expect(queries.some(({ sql }) => sql === PENDING_STATS)).toBe(false)
+      // Only the look-ahead's drain.
+      expect(sampled.mock.calls).toEqual([["pending", []]])
+      await dispatcher.stop(0)
+    })
+
+    it("drops a pending sample that finished after the queue drained", async () => {
+      let finishStats!: (rows: unknown[]) => void
+      const { dispatcher } = setup({
+        rows: [row()],
+        subscribers: { a: async () => undefined },
+        pendingStats: () => new Promise((resolve) => (finishStats = resolve)),
+      })
+      const sampled = jest.spyOn(dispatcher.metrics, "sampled")
+      dispatcher.start()
+      await until(() => sampled.mock.calls.length > 0)
+
+      finishStats([{ event_name: "order.placed", count: 1, lag_ms: 0 }])
+      await settle()
+
+      expect(
+        sampled.mock.calls.filter(
+          ([status, samples]) => status === "pending" && samples.length
+        )
+      ).toEqual([])
+      await dispatcher.stop(0)
+    })
+
+    it("labels the runs of a subscriber without a subscriberId as anonymous", async () => {
+      const { dispatcher, written } = setup({
+        rows: [row()],
+        subscribers: {
+          "order.placed-01JABC": async () => undefined,
+          named: async () => undefined,
+        },
+        generatedIds: ["order.placed-01JABC"],
+      })
+      const delivered = jest.spyOn(dispatcher.metrics, "delivered")
+      dispatcher.start()
+      await until(() => written(DELETE_DELIVERED).length === 1)
+
+      expect(delivered.mock.calls.map(([, id]) => id).sort()).toEqual([
+        "anonymous",
+        "named",
+      ])
+      await dispatcher.stop(0)
+    })
+
     it("claims again without waiting for a queue sample", async () => {
       const delivered = jest.fn(async () => undefined)
       const { dispatcher, pending, written } = setup({

@@ -14,6 +14,7 @@ import {
   MeterProvider,
   MetricReader,
 } from "@opentelemetry/sdk-metrics"
+import Redis from "ioredis"
 import { setTimeout as sleep } from "node:timers/promises"
 import { fromKnex } from "@medusajs/framework/utils/distributed-dispatcher"
 import PostgresEventBusService from "../../src/services/event-bus-postgres"
@@ -34,6 +35,7 @@ const baseOptions: EventBusPostgresModuleOptions = {
 }
 
 const REDIS_URL = process.env.REDIS_URL ?? "redis://localhost:6379"
+const WAKE_LOCK_HELD_MS = 10_000
 
 /**
  * Collects the provider's metrics. Set as the global meter provider before
@@ -269,6 +271,33 @@ function providerSuite(mode: Mode) {
           })
         }
 
+        if (separate) {
+          it("claims from its own database when it has only a connection to it", async () => {
+            const subscriber = jest.fn().mockResolvedValue(undefined)
+            // As the loader registers `database: { connection }`: the app's
+            // config names the app's database, not this one.
+            const bus = new PostgresEventBusService(
+              {
+                logger,
+                eventBusPostgresConnection: knex,
+                eventBusPostgresConfig: {
+                  projectConfig: { databaseUrl: dbConfig.clientUrl },
+                } as any,
+                eventBusPostgresOwnDatabase: true,
+              },
+              moduleOptions,
+              { worker_mode: "worker" } as any
+            )
+            instances.push(bus)
+            bus.subscribe("own-connection", subscriber)
+            await start(bus)
+
+            await bus.emit(message("own-connection"))
+
+            await waitFor(() => subscriber.mock.calls.length === 1)
+          })
+        }
+
         describe("idle mode", () => {
           const IDLE_MS = 60_000
           let pool: ReturnType<typeof ModulesSdkUtils.acquireDispatcherPool>
@@ -312,7 +341,8 @@ function providerSuite(mode: Mode) {
             expect(queries).toBeGreaterThan(0)
 
             queries = 0
-            // Twenty times the active poll interval.
+            // Twenty times the active poll interval. The maintenance cadence
+            // is covered on a fake clock in dispatcher.spec.ts.
             await sleep(1_000)
 
             expect(queries).toBe(0)
@@ -368,6 +398,8 @@ function providerSuite(mode: Mode) {
               ...moduleOptions,
               concurrency: 1,
               idlePollIntervalMs: 60_000,
+              // Longer than the test waits, so nothing times out.
+              subscriberTimeoutMs: 30_000,
               notifier: { type: "redis" as const, url: REDIS_URL },
             }
             const held: (() => void)[] = []
@@ -382,23 +414,47 @@ function providerSuite(mode: Mode) {
                     held.push(resolve)
                   })
               )
+              // Longer than the test waits: the other worker wins the
+              // forwarded wake only if the first released its claim.
+              ;(worker as any).wakeLockMs_ = WAKE_LOCK_HELD_MS
               return worker
             })
-            for (const worker of workers) {
-              await start(worker)
-              await (worker as any).wakesSubscribed()
+            const redis = new Redis(REDIS_URL)
+            const lock = `${ModulesSdkUtils.databaseChannel("workflow_engine", undefined, knex)}:wake-lock:event_bus`
+            // The pool the workers claim with, shared per database.
+            const pool = ModulesSdkUtils.acquireDispatcherPool(undefined, knex)
+            let queries = 0
+            const count = () => {
+              queries++
             }
-            const server = createInstance("server", options)
-            server.subscribe("burst", jest.fn())
-            await start(server)
+            ;(pool.value as any).on("query", count)
+            try {
+              for (const worker of workers) {
+                await start(worker)
+                await (worker as any).wakesSubscribed()
+              }
+              // Until both workers' first pass and look-ahead ran: one that
+              // saw the burst would claim it on its own after a second.
+              for (let last = -1; last !== queries; await sleep(200)) {
+                last = queries
+              }
+              const server = createInstance("server", options)
+              server.subscribe("burst", jest.fn())
+              await start(server)
 
-            // One wake from the server: the worker that takes it fills its
-            // only slot and wakes the other.
-            await server.emit([message("burst"), message("burst")])
+              // One wake from the server: the worker that takes it fills its
+              // only slot and wakes the other.
+              await server.emit([message("burst"), message("burst")])
 
-            await waitFor(() => running.size === 2, 5_000)
-            held.forEach((resolve) => resolve())
-            await waitFor(async () => (await rows()).length === 0)
+              await waitFor(() => running.size === 2, 2_000)
+              held.forEach((resolve) => resolve())
+              await waitFor(async () => (await rows()).length === 0)
+            } finally {
+              ;(pool.value as any).off("query", count)
+              await pool.release()
+              await redis.del(lock)
+              redis.disconnect()
+            }
           })
 
           it("rejects a notifier that is not Redis", () => {

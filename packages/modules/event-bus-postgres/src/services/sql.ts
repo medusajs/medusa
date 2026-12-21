@@ -119,6 +119,17 @@ export const PENDING_STATS = `SELECT event_name, count(*)::int AS count,
        GROUP BY event_name`
 
 /**
+ * Taken for a sample's transaction: one instance samples at a time, and the
+ * others skip their turn.
+ */
+export const SAMPLE_LOCK = `SELECT pg_try_advisory_xact_lock(hashtext('event_bus_message:sample')) AS locked`
+
+/**
+ * $1: the sample's statement timeout, in milliseconds, for its transaction.
+ */
+export const SAMPLE_TIMEOUT = `SELECT set_config('statement_timeout', $1, true)`
+
+/**
  * Dead letters per event, counted from the dead-letter index.
  */
 export const DEAD_STATS = `SELECT event_name, count(*)::int AS count

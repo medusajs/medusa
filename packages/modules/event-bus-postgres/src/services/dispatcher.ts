@@ -25,6 +25,8 @@ import {
   QueueStatsRow,
   RECORD_FAILURE,
   RELEASE_HELD,
+  SAMPLE_LOCK,
+  SAMPLE_TIMEOUT,
 } from "./sql"
 import { EventBusMetrics } from "./metrics"
 
@@ -46,7 +48,13 @@ const IDLE_MAINTENANCE_MS = 12 * 60 * 60 * 1000
 // pending rows often, dead letters, which can be many, less often.
 const PENDING_SAMPLE_EVERY_MS = 15_000
 const DEAD_SAMPLE_EVERY_MS = 5 * 60 * 1000
+// Under the dispatcher pool's 2s acquire wait, so a slow sample doesn't fail
+// the statements queued behind it.
+const SAMPLE_TIMEOUT_MS = 1_000
 const MAX_ERROR_LENGTH = 4000
+// The metrics label of subscribers registered without a `subscriberId`, whose
+// generated ids differ per process.
+const ANONYMOUS_SUBSCRIBER = "anonymous"
 
 export type DispatcherOptions = {
   client: SqlClient
@@ -68,6 +76,15 @@ export type DispatcherOptions = {
    * so others may be due: another instance can be woken to take them.
    */
   onBacklog?: () => void
+  /**
+   * Called at shutdown after rows still being delivered were handed back, so
+   * another instance can be woken to take them. Awaited.
+   */
+  onHandedBack?: () => Promise<void> | void
+  /**
+   * Runs a queue sample in a transaction on `client`'s database.
+   */
+  sampleIn<T>(run: (client: SqlClient) => Promise<T>): Promise<T>
   subscriberTimeoutMs: number
   /**
    * The longest a statement waits for a connection, so the final write of a
@@ -95,7 +112,9 @@ export class Dispatcher {
   // When each kind of sample was last taken.
   readonly #sampledAt = { pending: -Infinity, dead: -Infinity }
   #sampling = false
-  #stopping = false
+  // Counts look-aheads that found nothing pending, so a sample that started
+  // before one doesn't restore the old depth.
+  #drains = 0
   // Events with a timed-out subscriber still running. Each takes a slot, so
   // an event whose subscribers always hang can't pile up past `concurrency`.
   #timedOut = 0
@@ -201,24 +220,33 @@ export class Dispatcher {
     // The pool is released after this, so deliveries still running can't
     // write. Their rows are handed back here instead.
     this.#handedBack = true
+    let rowCount = 0
     try {
-      const { rowCount } = await this.#client.query(RELEASE_HELD, [
+      ;({ rowCount } = await this.#client.query(RELEASE_HELD, [
         this.options.owner,
-      ])
-      if (rowCount) {
-        this.options.logger.warn(
-          `Event bus: handed back ${rowCount} event(s) still being delivered at shutdown; their subscribers may run again`
-        )
-      }
+      ]))
     } catch (error) {
       this.options.logger.error(
         `Event bus: failed to hand back events at shutdown, they are delivered again when their lease expires: ${errorMessage(error)}`
       )
     }
+    if (rowCount) {
+      this.options.logger.warn(
+        `Event bus: handed back ${rowCount} event(s) still being delivered at shutdown; their subscribers may run again`
+      )
+      await this.options.onHandedBack?.()
+    }
   }
 
   wake() {
     this.#loop.wake()
+  }
+
+  /**
+   * Whether a pass could claim an event now.
+   */
+  hasCapacity() {
+    return !this.#stopping && this.#capacity() - this.#loop.inflight > 0
   }
 
   /**
@@ -275,7 +303,9 @@ export class Dispatcher {
    * every `PENDING_SAMPLE_EVERY_MS` and dead letters every
    * `DEAD_SAMPLE_EVERY_MS`. Only a claim samples, a pass's or a delivery's,
    * and it has just queried the database, so an idle database is never woken
-   * for it.
+   * for it. While another
+   * instance samples, this one skips its turn, and a sample is cut off after
+   * `SAMPLE_TIMEOUT_MS`.
    */
   async #sample() {
     const now = this.#clock.now()
@@ -291,9 +321,13 @@ export class Dispatcher {
     try {
       for (const status of due) {
         this.#sampledAt[status] = now
-        const { rows } = await this.#client.query<QueueStatsRow>(
+        const drains = this.#drains
+        const rows = await this.#sampleRows(
           status === "pending" ? PENDING_STATS : DEAD_STATS
         )
+        if (!rows || (status === "pending" && drains !== this.#drains)) {
+          continue
+        }
         this.metrics.sampled(
           status,
           rows.map((row) => ({
@@ -320,10 +354,26 @@ export class Dispatcher {
     }
   }
 
+  /**
+   * Null when another instance is sampling.
+   */
+  async #sampleRows(statement: string): Promise<QueueStatsRow[] | null> {
+    return await this.options.sampleIn(async (client) => {
+      const tracked = this.tracked(client)
+      const { rows } = await tracked.query<{ locked: boolean }>(SAMPLE_LOCK)
+      if (!rows[0]?.locked) {
+        return null
+      }
+      await tracked.query(SAMPLE_TIMEOUT, [String(SAMPLE_TIMEOUT_MS)])
+      return (await tracked.query<QueueStatsRow>(statement)).rows
+    })
+  }
+
   async #nextDueAt(): Promise<Date | null> {
     const { rows } = await this.#client.query<{ at: Date | null }>(NEXT_DUE_AT)
     if (!rows[0]?.at) {
       // Nothing pending: the queue's depth is known without sampling.
+      this.#drains++
       this.metrics.drained()
       return null
     }
@@ -372,12 +422,12 @@ export class Dispatcher {
     const stillRunning: Promise<unknown>[] = []
 
     await Promise.all(
-      subscribers.map(async ({ id, subscriber }) => {
+      subscribers.map(async ({ id, subscriber, generatedId }) => {
         const startedAt = this.#clock.now()
         const ran = (outcome: "success" | "failure") =>
           this.metrics.delivered(
             row.event_name,
-            id,
+            generatedId ? ANONYMOUS_SUBSCRIBER : id,
             outcome,
             this.#clock.now() - startedAt
           )
