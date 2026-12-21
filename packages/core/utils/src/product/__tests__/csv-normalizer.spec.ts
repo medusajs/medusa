@@ -16,6 +16,33 @@ describe("CSV processor", () => {
     )
   })
 
+  it.each([
+    ["Product Id", "__proto__"],
+    ["Product Id", "constructor"],
+    ["Product Handle", "__proto__"],
+    ["Product Handle", "constructor"],
+  ])(
+    "should not pollute object prototypes when %s is %s",
+    (column, value) => {
+      const processor = new CSVNormalizer([
+        CSVNormalizer.preProcess(
+          { [column]: value, "Product Title": "Polluted" },
+          1
+        ),
+      ])
+
+      const products = processor.proccess()
+      const key = column === "Product Id" ? "toUpdate" : "toCreate"
+
+      expect(({} as any).title).toBeUndefined()
+      expect((Object as any).title).toBeUndefined()
+      expect(Object.keys(products[key])).toEqual([value])
+      expect(products[key][value]).toEqual(
+        expect.objectContaining({ title: "Polluted" })
+      )
+    }
+  )
+
   it("should process a CSV row", async () => {
     const csvData: any[] = await loadFixtureFile("single-row-create.json")
     const processor = new CSVNormalizer(
