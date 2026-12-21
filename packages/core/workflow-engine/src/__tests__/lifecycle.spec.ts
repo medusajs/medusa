@@ -1172,6 +1172,84 @@ describe("a step that starts a child, run again after its instance stopped", () 
     ])
   })
 
+  it("keeps waiting on the child when the step is interrupted again after it took the child over", async () => {
+    const store = new MemoryStore()
+    const instances = ["first", "second", "third"].map((instanceId) =>
+      engine({ store, pollIntervalMs: 20, instanceId })
+    )
+    let releaseChild!: () => void
+    const childHeld = new Promise<void>((resolve) => (releaseChild = resolve))
+    const attempts: number[] = []
+
+    for (const instance of instances) {
+      instance.register(
+        defineWorkflow({
+          id: "twice-held-child",
+          steps: [
+            {
+              id: "hold",
+              invoke: async () => {
+                await childHeld
+                return "from-child"
+              },
+              options: { maxRetries: 2 },
+            },
+          ],
+          options: { durability: "full", retentionTimeMs: 60_000 },
+          result: (ctx) => ctx.results.get("hold"),
+        })
+      )
+      instance.register(
+        defineWorkflow({
+          id: "twice-interrupted-parent",
+          steps: [
+            {
+              id: "spawn",
+              invoke: async (ctx) => {
+                attempts.push(ctx.attempt)
+                const child = await instance.start({
+                  workflowId: "twice-held-child",
+                  transactionId: `twice-child-tx-attempt-${ctx.attempt}`,
+                  parent: { runId: ctx.runId, stepId: ctx.stepId },
+                })
+                return child.result
+              },
+            },
+          ],
+          options: { durability: "full", retentionTimeMs: 60_000 },
+          result: (ctx) => ctx.results.get("spawn"),
+        })
+      )
+    }
+    const [first, second, third] = instances
+    await first.boot()
+    await second.boot()
+
+    void first
+      .start({ workflowId: "twice-interrupted-parent" })
+      .catch(() => null)
+    await until(() => attempts.length === 1)
+    const [[parentRun]] = await store.queryRuns({
+      workflowId: "twice-interrupted-parent",
+    })
+
+    await first.shutdown({ graceMs: 0 })
+    await until(() => attempts.length === 2)
+    await third.boot()
+    await second.shutdown({ graceMs: 0 })
+    await until(() => attempts.length === 3)
+    releaseChild()
+
+    await until(
+      async () => (await store.loadRun(parentRun.id))!.status === "succeeded"
+    )
+    expect((await store.loadRun(parentRun.id))!.result).toEqual("from-child")
+    const [children] = await store.queryRuns({ parentRunId: parentRun.id })
+    expect(children.map((child) => child.transactionId)).toEqual([
+      "twice-child-tx-attempt-1",
+    ])
+  })
+
   it.each([
     ["different inputs", ["a", "b", "c"]],
     ["the same input", ["same", "same"]],

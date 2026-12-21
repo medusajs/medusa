@@ -1251,8 +1251,8 @@ export class Engine {
   }
 
   /**
-   * The interrupted steps whose attempt started a child run that has not
-   * failed. Recovery continues that child, so running the step again only
+   * The interrupted steps whose attempt, or an earlier one it took the child
+   * over from, started a child run that has not failed. Recovery continues that child, so running the step again only
    * takes it over.
    */
   async #interruptedStepsWithChildren(record: RunRecord) {
@@ -1277,7 +1277,7 @@ export class Engine {
           return (
             attempt !== undefined &&
             (typeof child.parentStepAttempt !== "number" ||
-              child.parentStepAttempt === attempt)
+              child.parentStepAttempt <= attempt)
           )
         })
         .map((child) => child.parentStepId!)
