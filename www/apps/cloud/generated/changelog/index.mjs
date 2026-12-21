@@ -4,6 +4,8 @@
 
 /** @type {{ date: string, load: () => Promise<{ default: import("../../utils/changelog").ChangelogEntry }> }[]} */
 export const changelogEntries = [
+  { date: "2026-12-21", load: () => import("./2026-12-21.mjs") },
+  { date: "2026-12-16", load: () => import("./2026-12-16.mjs") },
   { date: "2026-12-15", load: () => import("./2026-12-15.mjs") },
   { date: "2026-12-10", load: () => import("./2026-12-10.mjs") },
   { date: "2026-12-08", load: () => import("./2026-12-08.mjs") },

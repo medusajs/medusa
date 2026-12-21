@@ -4,13 +4,24 @@ import { CORE_LAYOUT_IDS } from "@medusajs/admin-shared"
 import { SingleColumnPageSkeleton } from "../../../components/common/skeleton"
 import { LayoutComposer, detailPageDefaultEntries } from "../../../components/layout-composer"
 import { useWorkflowExecution } from "../../../hooks/api/workflow-executions"
+import { useFeatureFlag } from "../../../providers/feature-flag-provider"
+import { WorkflowExecutionHistorySection as LegacyWorkflowExecutionHistorySection } from "../legacy/workflow-execution-detail/components/workflow-execution-history-section"
+import { WorkflowExecutionTimelineSection as LegacyWorkflowExecutionTimelineSection } from "../legacy/workflow-execution-detail/components/workflow-execution-timeline-section"
 import { WorkflowExecutionGeneralSection } from "./components/workflow-execution-general-section"
-import { WorkflowExecutionHistorySection } from "./components/workflow-execution-history-section"
+import { WorkflowExecutionHistorySection as V2WorkflowExecutionHistorySection } from "./components/workflow-execution-history-section"
 import { WorkflowExecutionPayloadSection } from "./components/workflow-execution-payload-section"
-import { WorkflowExecutionTimelineSection } from "./components/workflow-execution-timeline-section"
+import { WorkflowExecutionTimelineSection as V2WorkflowExecutionTimelineSection } from "./components/workflow-execution-timeline-section"
 
 export const ExecutionDetail = () => {
   const { id } = useParams()
+  // The legacy workflow engine modules store each step's history differently.
+  const workflowEngineV2 = useFeatureFlag("workflow_engine_v2")
+  const WorkflowExecutionTimelineSection = workflowEngineV2
+    ? V2WorkflowExecutionTimelineSection
+    : LegacyWorkflowExecutionTimelineSection
+  const WorkflowExecutionHistorySection = workflowEngineV2
+    ? V2WorkflowExecutionHistorySection
+    : LegacyWorkflowExecutionHistorySection
 
   const { workflow_execution, isLoading, isError, error } =
     useWorkflowExecution(id!)

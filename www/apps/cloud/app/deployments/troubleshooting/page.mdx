@@ -669,16 +669,17 @@ Align React to the version that your storefront requires across all `package.jso
 
 ## Next.js 16 Middlewares Not Supported on Cloud
 
-If you're using a Next.js 16 storefront with a middleware, also known as proxy, your build will fail with the following error:
+If you're using a Next.js 16 storefront with a `proxy.ts` file, your build will fail with the following error:
 
 ```bash
 ERROR Node.js middleware is not currently supported. Consider switching to Edge Middleware.
 ```
 
-This is because Cloud does not currently support Node.js middlewares in Next.js 16. You can either:
+This is because Next.js 16 runs `proxy.ts` in the Node.js runtime, which Cloud does not currently support. Cloud supports the `middleware.ts` file, which runs in the Edge runtime. You can either:
 
-1. Remove the middleware from your Next.js 16 storefront and redeploy.
-2. Downgrade your storefront to Next.js 15, which does not have this limitation.
+1. Rename your `proxy.ts` file back to `middleware.ts` and rename its exported `proxy` function to `middleware`, then redeploy.
+2. Remove the proxy from your Next.js 16 storefront and redeploy.
+3. Downgrade your storefront to Next.js 15, which does not have this limitation.
 
 ---
 

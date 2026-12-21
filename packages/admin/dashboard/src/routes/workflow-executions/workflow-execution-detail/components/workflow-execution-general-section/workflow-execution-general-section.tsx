@@ -8,7 +8,11 @@ import {
   clx,
 } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
-import { getTransactionState, getTransactionStateColor } from "../../../utils"
+import {
+  getExecutionSteps,
+  getTransactionState,
+  getTransactionStateColor,
+} from "../../../utils"
 import { HttpTypes } from "@medusajs/types"
 import { TransactionState, TransactionStepState } from "../../../types"
 
@@ -39,7 +43,7 @@ export const WorkflowExecutionGeneralSection = ({
         </div>
         <StatusBadge color={stateColor}>{translatedState}</StatusBadge>
       </div>
-      <div className="grid grid-cols-2 px-6 py-4 text-ui-fg-subtle">
+      <div className="text-ui-fg-subtle grid grid-cols-2 px-6 py-4">
         <Text size="small" leading="compact" weight="plus">
           {t("workflowExecutions.workflowIdLabel")}
         </Text>
@@ -47,7 +51,7 @@ export const WorkflowExecutionGeneralSection = ({
           {execution.workflow_id}
         </Badge>
       </div>
-      <div className="grid grid-cols-2 px-6 py-4 text-ui-fg-subtle">
+      <div className="text-ui-fg-subtle grid grid-cols-2 px-6 py-4">
         <Text size="small" leading="compact" weight="plus">
           {t("workflowExecutions.transactionIdLabel")}
         </Text>
@@ -55,7 +59,7 @@ export const WorkflowExecutionGeneralSection = ({
           {execution.transaction_id}
         </Badge>
       </div>
-      <div className="grid grid-cols-2 px-6 py-4 text-ui-fg-subtle">
+      <div className="text-ui-fg-subtle grid grid-cols-2 px-6 py-4">
         <Text size="small" leading="compact" weight="plus">
           {t("workflowExecutions.progressLabel")}
         </Text>
@@ -64,8 +68,6 @@ export const WorkflowExecutionGeneralSection = ({
     </Container>
   )
 }
-
-const ROOT_PREFIX = "_root"
 
 const Progress = ({
   steps,
@@ -85,9 +87,7 @@ const Progress = ({
     )
   }
 
-  const actionableSteps = Object.values(steps).filter(
-    (step) => step.id !== ROOT_PREFIX
-  )
+  const actionableSteps = getExecutionSteps(steps)
 
   const completedSteps = actionableSteps.filter(
     (step) => step.invoke.state === TransactionStepState.DONE
@@ -100,7 +100,7 @@ const Progress = ({
           <div
             key={step.id}
             className={clx(
-              "h-3 w-1.5 rounded-full bg-ui-bg-switch-off shadow-details-switch-background",
+              "bg-ui-bg-switch-off shadow-details-switch-background h-3 w-1.5 rounded-full",
               {
                 "bg-ui-fg-muted":
                   step.invoke.state === TransactionStepState.DONE,

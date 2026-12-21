@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Termékexkluzív opció"
+      "exclusiveOption": "Termékexkluzív opció",
+      "globalOption": "Globális opció: értékei más termékekkel is megosztva vannak, ezért az értékeket az opció oldaláról lehet létrehozni és sorrendbe rendezni"
     },
     "edit": {
       "header": "Termékopció szerkesztése",
@@ -1285,6 +1286,7 @@
       "shippingSubtotal": "Szállítás részösszeg",
       "discountSubtotal": "Kedvezmény részösszeg",
       "taxTotal": "Adó összesen",
+      "originalTotal": "Eredeti végösszeg",
       "totalAfterDiscount": "Kedvezmény utáni összeg"
     },
     "transfer": {
@@ -3771,6 +3773,8 @@
   },
   "errors": {
     "serverError": "Szerver hiba - Próbálja újra később.",
+    "passwordLoginBlocked": "A bejelentkezés le lett tiltva. Ha ez a jelszó adatszivárgásban érintett volt, állítsa vissza, vagy használjon másik bejelentkezési módot.",
+    "passwordChangeBlocked": "Ez a kérés le lett tiltva. Próbáljon meg egy egyedi jelszót megadni, amelyet korábban még nem használt.",
     "invalidCredentials": "Helytelen email vagy jelszó"
   },
   "statuses": {

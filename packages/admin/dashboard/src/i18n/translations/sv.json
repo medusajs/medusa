@@ -932,7 +932,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Produktspecifikt alternativ"
+      "exclusiveOption": "Produktspecifikt alternativ",
+      "globalOption": "Globalt alternativ: dess värden delas med andra produkter, så de skapas och sorteras på alternativets sida"
     },
     "edit": {
       "header": "Redigera Produkt alternativ",
@@ -1270,6 +1271,7 @@
       "shippingSubtotal": "Fraktdelsumma",
       "discountSubtotal": "Rabatt, delsumma",
       "taxTotal": "Total moms",
+      "originalTotal": "Original total",
       "totalAfterDiscount": "Totalt efter rabatt"
     },
     "transfer": {
@@ -3751,6 +3753,8 @@
   },
   "errors": {
     "serverError": "Serverfel – försök igen senare.",
+    "passwordLoginBlocked": "Inloggningen blockerades. Om det här lösenordet har exponerats i ett dataintrång kan du återställa det eller använda en annan inloggningsmetod.",
+    "passwordChangeBlocked": "Begäran blockerades. Prova ett unikt lösenord som du inte har använt tidigare.",
     "invalidCredentials": "Fel e-postadress eller lösenord"
   },
   "statuses": {

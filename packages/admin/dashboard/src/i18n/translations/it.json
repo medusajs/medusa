@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opzione esclusiva del prodotto"
+      "exclusiveOption": "Opzione esclusiva del prodotto",
+      "globalOption": "Opzione globale: i suoi valori sono condivisi con altri prodotti, quindi vengono creati e ordinati dalla pagina dell'opzione"
     },
     "edit": {
       "header": "Modifica opzione prodotto",
@@ -1285,6 +1286,7 @@
       "shippingSubtotal": "Subtotale spedizione",
       "discountSubtotal": "Subtotale sconto",
       "taxTotal": "Totale tasse",
+      "originalTotal": "Totale originale",
       "totalAfterDiscount": "Totale dopo lo sconto"
     },
     "transfer": {
@@ -3773,6 +3775,8 @@
   },
   "errors": {
     "serverError": "Errore del server - Riprova più tardi.",
+    "passwordLoginBlocked": "Accesso bloccato. Se questa password è stata esposta in una violazione di dati, reimpostala oppure usa un altro metodo di accesso.",
+    "passwordChangeBlocked": "Questa richiesta è stata bloccata. Prova una password univoca che non hai mai usato prima.",
     "invalidCredentials": "Email o password errati"
   },
   "statuses": {

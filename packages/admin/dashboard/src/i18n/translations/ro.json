@@ -963,7 +963,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opțiune exclusivă produsului"
+      "exclusiveOption": "Opțiune exclusivă produsului",
+      "globalOption": "Opțiune globală: valorile sale sunt partajate cu alte produse, deci sunt create și ordonate din pagina opțiunii"
     },
     "edit": {
       "header": "Editați opțiunea de produs",
@@ -1305,6 +1306,7 @@
       "shippingSubtotal": "Subtotal de livrare",
       "discountSubtotal": "Subtotal reducere",
       "taxTotal": "Total impozit",
+      "originalTotal": "Total original",
       "totalAfterDiscount": "Total după reducere"
     },
     "transfer": {
@@ -3820,6 +3822,8 @@
   },
   "errors": {
     "serverError": "Eroare de server - Încercați din nou mai târziu.",
+    "passwordLoginBlocked": "Autentificarea a fost blocată. Dacă această parolă a fost expusă într-o breșă de date, resetați-o sau utilizați o altă metodă de autentificare.",
+    "passwordChangeBlocked": "Această cerere a fost blocată. Încercați o parolă unică, pe care nu ați mai folosit-o până acum.",
     "invalidCredentials": "E-mail sau parolă greșită"
   },
   "statuses": {

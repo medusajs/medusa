@@ -36,10 +36,9 @@ moduleIntegrationTestRunner<ICachingModuleService>({
     describe("Caching Module with the caching feature flag disabled", () => {
       it("should not subscribe to all events on the event bus", async () => {
         expect(service).toBeDefined()
-        expect(subscribeSpy).not.toHaveBeenCalledWith(
-          "*",
-          expect.any(Function)
-        )
+        expect(
+          subscribeSpy.mock.calls.filter(([event]) => event === "*")
+        ).toEqual([])
       })
     })
   },

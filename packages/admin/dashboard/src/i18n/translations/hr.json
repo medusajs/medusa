@@ -1222,6 +1222,7 @@
       "shippingSubtotal": "Međuzbroj dostave",
       "discountSubtotal": "Međuzbroj popusta",
       "taxTotal": "Ukupno porez",
+      "originalTotal": "Izvorni ukupni iznos",
       "totalAfterDiscount": "Ukupno nakon popusta"
     },
     "transfer": {
@@ -3374,6 +3375,8 @@
   },
   "errors": {
     "serverError": "Pogreška na poslužitelju - pokušajte ponovno kasnije.",
+    "passwordLoginBlocked": "Prijava je blokirana. Ako je ova lozinka bila izložena u curenju podataka, resetirajte je ili upotrijebite drugi način prijave.",
+    "passwordChangeBlocked": "Ovaj zahtjev je blokiran. Pokušajte s jedinstvenom lozinkom koju prije niste koristili.",
     "invalidCredentials": "Pogrešan email ili lozinka"
   },
   "statuses": {
@@ -3670,7 +3673,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opcija specifična za proizvod"
+      "exclusiveOption": "Opcija specifična za proizvod",
+      "globalOption": "Globalna opcija: njezine se vrijednosti dijele s drugim proizvodima, pa se kreiraju i rangiraju sa stranice opcije"
     },
     "edit": {
       "header": "Uredi opciju proizvoda",

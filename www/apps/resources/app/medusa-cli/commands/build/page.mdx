@@ -296,6 +296,31 @@ When the bundled application fails to read a missing file inside the build outpu
 
 </Note>
 
+### Keep Packages Out of the Bundle
+
+Some packages break when the build compiles them into the bundle, such as packages that locate a platform-specific binary or their own files at runtime. For example, `lightningcss` requires its platform package by a name that it computes at runtime.
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), you can list such packages in the `bundle.external` option of `medusa-config.ts`. For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
+  },
+  // ...
+})
+```
+
+When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project. Builds without the `--bundle` option ignore `bundle.external`.
+
+<Note title="Tip">
+
+When the bundled application fails to load a module that isn't in the bundle or on disk, the error message suggests listing the package in `bundle.external` if it loads its own files or platform binaries at runtime.
+
+</Note>
+
 ### Build with the Same Module Configuration
 
 The `build` command decides what to bundle by loading your compiled application with the configuration in `medusa-config.ts`, without connecting to the database. So, the build must see the same module configuration that your application runs with.
@@ -347,5 +372,43 @@ To resolve the warning, use the version of the conflicting dependency that Medus
 <Note>
 
 The warning doesn't fail the build, since the application runs the same way without bundling.
+
+</Note>
+
+### Conflicting Versions of Packages that Can't Be Bundled
+
+The `build` command copies packages that it can't bundle, along with their dependencies, into the bundle's `node_modules` directory. Each package has a single location there, `node_modules/<package-name>`, so the bundle can only keep one copy of each package.
+
+If your project has two different versions of the same package installed, and the bundle needs both of them, the build fails with an error like the following:
+
+```text
+Cannot vendor "some-package": 1.0.0 at "..." and 2.0.0 at "..." both target "node_modules/some-package". Align the installed versions and rebuild.
+```
+
+To resolve the error, make sure your project installs a single version of the package. For example, update the dependencies that require different versions of it, or add a resolution for it in your package manager's configuration. Then, install the dependencies and build again.
+
+If your project has more than one installation of a package with the same version, for example, because the installations have different peer dependencies, the build keeps the first one and logs a warning like the following:
+
+```text
+Multiple installations of "some-package" target "node_modules/some-package". Keeping "..." instead of "...". Check for different peer dependencies.
+```
+
+The warning doesn't fail the build. If the bundled application behaves unexpectedly, check that the installations' peer dependencies resolve to the same versions, then install the dependencies again.
+
+### Ambiguous Package Lookups Warning
+
+The bundle records a single file for each package specifier that your application or its dependencies look up with `require.resolve()`, such as `some-package` or `some-package/template.html`. When the bundled application looks up that specifier, it always gets the recorded file.
+
+If two files in your project look up the same specifier with `require.resolve()` and get different files, for example, because each caller has its own installation of the package, the build keeps the file of the first lookup and logs a warning like the following:
+
+```text
+Bundle warning: ambiguous require.resolve("some-package") from "...": resolved to "...", but the bundle recorded "..." for the first caller "...". The bundle uses one lookup per specifier. Align both callers' installations or use distinct package names.
+```
+
+The build logs the warning once per specifier, and the warning doesn't fail the build. To resolve it, check the two callers in the warning and make sure they resolve the specifier to the same installation, for example, by aligning the versions of their dependencies. Then, install the dependencies and build again.
+
+<Note>
+
+The build only detects lookups that run while it loads your application, and it may not detect lookups that go through custom module resolution hooks. Importing different copies of a package with `require` or `import` doesn't log the warning.
 
 </Note>

@@ -979,7 +979,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Prekei specifinis pasirinkimas"
+      "exclusiveOption": "Prekei specifinis pasirinkimas",
+      "globalOption": "Globalus pasirinkimas: jo reikšmės bendrinamos su kitomis prekėmis, todėl jos kuriamos ir rikiuojamos pasirinkimo puslapyje"
     },
     "edit": {
       "header": "Redaguoti prekės pasirinkimą",
@@ -1325,6 +1326,7 @@
       "shippingSubtotal": "Siuntimas viso",
       "discountSubtotal": "Nuolaida viso",
       "taxTotal": "Mokesčiai viso",
+      "originalTotal": "Originali suma",
       "totalAfterDiscount": "Suma po nuolaidos"
     },
     "transfer": {
@@ -3868,6 +3870,8 @@
   },
   "errors": {
     "serverError": "Serverio klaida - bandykite dar kartą vėliau.",
+    "passwordLoginBlocked": "Prisijungimas buvo užblokuotas. Jei šis slaptažodis buvo atskleistas duomenų nutekėjimo metu, atstatykite jį arba naudokite kitą prisijungimo būdą.",
+    "passwordChangeBlocked": "Ši užklausa buvo užblokuota. Pabandykite unikalų slaptažodį, kurio anksčiau nenaudojote.",
     "invalidCredentials": "Klaidingas el. pašto adresas arba slaptažodis"
   },
   "statuses": {

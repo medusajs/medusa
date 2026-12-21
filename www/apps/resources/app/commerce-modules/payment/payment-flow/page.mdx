@@ -134,6 +134,14 @@ This prevents the workflow from detaching an active payment from its payment col
 
 </Note>
 
+<Note title="Cart locking">
+
+If the payment collection belongs to a cart, `createPaymentSessionsWorkflow` acquires a lock on the cart's ID while it reads the payment collection's amount and creates the payment session. Cart workflows that change the cart's total hold the same lock, so this prevents the workflow from creating a payment session with a stale amount. The workflow doesn't acquire a lock for payment collections of orders.
+
+If you execute `createPaymentSessionsWorkflow` as a nested workflow, the parent workflow must handle this lock. Learn more in the [Locks in Nested Workflows](!docs!/learn/fundamentals/workflows/locks#locks-in-nested-workflows) documentation.
+
+</Note>
+
 For example:
 
 <CodeTabs group="workflow-service">
@@ -209,6 +217,18 @@ const payment = await paymentModuleService.authorizePaymentSession(
 </CodeTabs>
 
 When the payment authorization is successful, a payment is created and returned.
+
+#### Payment Session ID in the Provider Context
+
+When the Payment Module calls the payment provider's `authorizePayment` method, it passes the payment session's ID in the `session_id` property of the provider context, along with the `idempotency_key`. A payment provider can use the `session_id` to find the payment in the third-party service when the session's `data` is missing the third-party payment's ID.
+
+For example, the [Stripe Module Provider](../payment-provider/stripe/page.mdx) stores the session ID in the payment intent's metadata. If the session's `data` doesn't have the payment intent's ID, the provider searches Stripe for the payment intent by the `session_id` and authorizes it.
+
+<Note>
+
+The `session_id` property of the provider context is available since Medusa [v2.24.2](https://github.com/medusajs/medusa/releases/tag/v2.24.2).
+
+</Note>
 
 #### Handling Deferred Authorization
 

@@ -4549,16 +4549,16 @@ medusaIntegrationTestRunner({
           adminHeaders
         )
 
-        const orderChanges = (
-          await api.get(`/admin/orders/${order.id}/changes`, adminHeaders)
-        ).data.order_changes
+        const [transferAction] = await container
+          .resolve(Modules.ORDER)
+          .listOrderChangeActions({
+            order_id: order.id,
+            action: "TRANSFER_CUSTOMER",
+          })
 
         await api.post(
           `/store/orders/${order.id}/transfer/accept`,
-          {
-            token:
-              orderChanges[orderChanges.length - 1].actions[0].details.token,
-          },
+          { token: transferAction.details!.token },
           storeHeaders
         )
 
@@ -4637,6 +4637,9 @@ medusaIntegrationTestRunner({
         const workflow = createWorkflow("test-workflow", () => {
           return new WorkflowResponse(updateOrderShippingMethodsStep([]))
         })
+        await container
+          .resolve(Modules.WORKFLOW_ENGINE)
+          .registerWorkflows?.([workflow])
 
         const { result } = await workflow(container).run()
 

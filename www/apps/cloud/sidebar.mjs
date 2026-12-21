@@ -343,6 +343,16 @@ export const sidebar = [
                 title: "Settings",
                 path: "/storefront/settings",
               },
+              {
+                type: "link",
+                title: "Image Transformation",
+                path: "/storefront/image-transformation",
+              },
+              {
+                type: "link",
+                title: "Troubleshooting",
+                path: "/storefront/troubleshooting",
+              },
             ],
           },
           {
@@ -629,6 +639,11 @@ export const sidebar = [
                 type: "link",
                 title: "HTTP",
                 path: "/monitoring/http",
+              },
+              {
+                type: "link",
+                title: "Images",
+                path: "/monitoring/images",
               },
             ],
           },

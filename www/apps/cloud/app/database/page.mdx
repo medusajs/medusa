@@ -29,6 +29,77 @@ Medusa automatically configures the database for your environments on Cloud. So,
 
 ---
 
+## Database Suspension on Cloud
+
+Depending on your environment's infrastructure specs, Medusa suspends the environment's database after a period without activity. A suspended database doesn't accrue [compute hours](../usage/compute/page.mdx), which lowers your environment's Compute usage.
+
+A suspended database resumes within a few hundred milliseconds when it receives the next query, so your Medusa application keeps working without any changes.
+
+### Idle Period Before Suspension
+
+The idle period before Medusa suspends a database depends on the plan whose infrastructure specs the environment uses:
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Infrastructure specs
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Idle period before suspension
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+        Develop
+      </Table.Cell>
+      <Table.Cell>
+        60 seconds
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        Launch (Production environment)
+      </Table.Cell>
+      <Table.Cell>
+        5 minutes
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        Scale and Enterprise
+      </Table.Cell>
+      <Table.Cell>
+        The database doesn't suspend.
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+You can find the specs an environment uses as a badge next to its name at the top of the environment's dashboard. Learn more in the [Long-Lived Environments](../environments/long-lived/page.mdx) guide.
+
+### What Keeps the Database Active
+
+The database stays active as long as it receives activity within the idle period:
+
+- **Any executed query counts as activity**, including read-only `SELECT` queries. Each query resets the idle timer.
+- **An open connection that doesn't run queries doesn't count as activity.** Idle connections in your application's connection pool don't keep the database active.
+- **A connection that's idle inside an open transaction counts as activity.** Commit or roll back transactions promptly so they don't keep the database active.
+
+<Note title="Tip">
+
+A [scheduled job](!docs!/learn/fundamentals/scheduled-jobs) that queries the database more often than the idle period keeps the database active around the clock. For example, a job that runs every minute prevents a database on Develop specs from ever suspending. To let the database suspend, run such jobs less frequently.
+
+</Note>
+
+### Monitor Database Active Time
+
+The [Monitoring](../monitoring/page.mdx) section of the Cloud dashboard doesn't show database metrics. Instead, the database's active time is part of your organization's Compute usage, which you can view in the [Usage settings](../usage/page.mdx#usage-chart-per-resource).
+
+---
+
 ## Cloud Database Backups
 
 <RolesBadge roles={["developer"]} />
@@ -148,6 +219,12 @@ After the restore completes, [redeploy the environment's live deployment](../dep
 You can't restore a backup while a database import is in progress.
 
 </Note>
+
+### Restore to a Point in Time
+
+On the Launch and Scale plans, you can restore your database to a specific point in time, not just to one of the listed backups. The dashboard doesn't offer this option yet.
+
+To restore your database to a point in time, email [support@medusajs.com](mailto:support@medusajs.com) with the environment and the date and time to restore to. Support performs the restore for you.
 
 ### Trigger a Manual Backup
 

@@ -31,8 +31,14 @@ export const whatsNewItems: WhatsNewItem[] = [
   {
     title: "Kustom support in Medusa Payments",
     tag: "Medusa Cloud",
-    date: "2026-12-15",
+    date: "2026-12-21",
     link: "https://docs.medusajs.com/cloud/payments/accounts/kustom",
+  },
+  {
+    title: "Storefront image transformation",
+    tag: "Medusa Cloud",
+    date: "2026-12-15",
+    link: "https://docs.medusajs.com/cloud/storefront/image-transformation",
   },
   {
     title: "Audit logs in Cloud",

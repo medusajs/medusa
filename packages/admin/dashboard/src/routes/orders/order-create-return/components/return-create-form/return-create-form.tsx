@@ -17,7 +17,7 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useFieldArray, useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
@@ -48,6 +48,7 @@ import { useOrderPermissions } from "../../../../../hooks/use-resource-permissio
 import { sdk } from "../../../../../lib/client"
 import { currencies } from "../../../../../lib/data/currencies"
 import { getStylizedAmount } from "../../../../../lib/money-amount-helpers"
+import { getEstimatedDifference } from "../../../../../lib/rma"
 import { ReturnShippingPlaceholder } from "../../../common/placeholders"
 import { AddReturnItemsTable } from "../add-return-items-table"
 import { ReturnItem } from "./return-item"
@@ -398,6 +399,19 @@ export const ReturnCreateForm = ({
     })
   }, [items])
 
+  const shouldCancelOnUnmount = useRef(false)
+
+  useEffect(() => {
+    /**
+     * Unmount hook
+     */
+    return () => {
+      if (shouldCancelOnUnmount.current) {
+        cancelReturnRequest()
+      }
+    }
+  }, [])
+
   const returnTotal = preview.return_requested_total
 
   const shippingTotal = useMemo(() => {
@@ -408,23 +422,13 @@ export const ReturnCreateForm = ({
     return method?.total || 0
   }, [preview.shipping_methods])
 
-  /**
-   * For estimated difference show pending difference and subtract the total of inbound items (assume all items will be returned correctly)
-   * We don't include inbound total in the pending difference because it will be considered returned when the receive flow is completed
-   */
-  const estimatedDifference =
-    preview.summary.pending_difference -
-    previewItems.reduce((acc, item) => {
-      return acc + item.total
-    }, 0)
+  const estimatedDifference = getEstimatedDifference(preview, previewItems)
 
   return (
     <RouteFocusModal.Form
       form={form}
       onClose={(isSubmitSuccessful) => {
-        if (!isSubmitSuccessful) {
-          cancelReturnRequest()
-        }
+        shouldCancelOnUnmount.current = !isSubmitSuccessful
       }}
     >
       <KeyboundForm onSubmit={handleSubmit} className="flex h-full flex-col">

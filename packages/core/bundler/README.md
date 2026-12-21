@@ -36,12 +36,14 @@
 
 Bundles the compiled backend of a Medusa application into a single file for faster boots. It is specific to Medusa's compiled output and is used through `medusa build --bundle` (or `MEDUSA_BUILD_BUNDLE=true`), not directly.
 
+If different versions of a native package or its dependencies would be copied to the same directory, the build fails. Align the versions and rebuild. Distinct installations with matching or missing versions warn and keep the first copy. Links to the same physical root are allowed.
+
 ## At a glance
 
-| | |
-| --- | --- |
-| Package | `@medusajs/bundler` |
-| Type | Build tooling |
+|         |                                               |
+| ------- | --------------------------------------------- |
+| Package | `@medusajs/bundler`                           |
+| Type    | Build tooling                                 |
 | Used by | `medusa build --bundle` in `@medusajs/medusa` |
 
 ## Features
@@ -51,6 +53,10 @@ Bundles the compiled backend of a Medusa application into a single file for fast
 - Writes V8's code cache for the bundle (`medusa-bundle.main.cache`), so boot doesn't parse the whole file and the process uses less memory. It applies when the app runs on the Node version and architecture it was built with.
 - Warns when a Medusa package is installed in more than one place (e.g. because the app depends on another major version of a package Medusa needs), naming the copies and the dependency that differs.
 - Copies what the bundle still loads from disk (native addons, files read at runtime) next to it, traced with `@vercel/nft`.
+- `bundle.external` in `medusa-config` lists packages that break when compiled into the bundle (e.g. ones that load a platform binary by a computed name, like `lightningcss`). Each is copied whole next to the bundle, with its installed dependencies, and loaded from disk, so it gets none of the bundle's boot benefit. `pg` is always kept out, so OpenTelemetry's `pg` instrumentation (`registerOtel`'s `instrument.db`), which hooks `require("pg")`, records database spans.
+- Preserves binary contents, read encodings and byte sizes for small package assets embedded during collection.
+- With `analyze` (`medusa build --bundle --analyze`), writes `medusa-bundle.analysis.json` next to the bundle (every compiled file with its size and imports, what is still required at run time and its status). `medusa bundle:analyze` reads it: largest packages, what is missing, and, with a package name or part of a file's path (`medusa bundle:analyze zod`), the import chains that bring it in or why it is missing.
+- The analyzer distinguishes packages copied by `bundle.external` (`external`) from automatically copied native packages (`vendored`). It also shows duplicate Medusa installations, their versions and locations, and any differing peer dependency versions.
 - `node medusa-bundle.js check` loads everything the build deferred and reports what fails to load; `medusa build --bundle --check-bundle` runs it after bundling and fails the build when it fails.
 
 ## Installation

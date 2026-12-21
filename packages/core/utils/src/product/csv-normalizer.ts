@@ -325,6 +325,14 @@ const variantWildcardColumns: {
   }>
 } = {
   "variant price": (csvRow, rowColumns, rowNumber, output, context) => {
+    // Without price columns, an existing variant keeps its stored prices
+    if (
+      isPresent(output["id"]) &&
+      !rowColumns.some((rowKey) => rowKey.startsWith("variant price "))
+    ) {
+      return
+    }
+
     const pricesColumns = rowColumns.filter((rowKey) => {
       return rowKey.startsWith("variant price ") && isPresent(csvRow[rowKey])
     })

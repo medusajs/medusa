@@ -1,5 +1,76 @@
 # @medusajs/framework
 
+## 2.25.0
+
+### Patch Changes
+
+- [#18326](https://github.com/medusajs/medusa/pull/18326) [`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework): log a debug message when requested fields are removed by the allowed or disallowed lists
+
+- [#18379](https://github.com/medusajs/medusa/pull/18379) [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(framework): return a 400 instead of a 500 for a repeated or nested locale query
+
+- Updated dependencies [[`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54), [`381cc11`](https://github.com/medusajs/medusa/commit/381cc11fcfc3801827559bbf257f02761b05b2df), [`31063de`](https://github.com/medusajs/medusa/commit/31063de59613f374becf96b647fda88be625b611)]:
+  - @medusajs/types@2.25.0
+  - @medusajs/modules-sdk@2.25.0
+  - @medusajs/orchestration@2.25.0
+  - @medusajs/utils@2.25.0
+  - @medusajs/workflows-sdk@2.25.0
+  - @medusajs/cli@2.25.0
+  - @medusajs/deps@2.25.0
+  - @medusajs/telemetry@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies [[`d771bce`](https://github.com/medusajs/medusa/commit/d771bcec9b66acb6501295ba8a1e7c23e46e18e6)]:
+  - @medusajs/modules-sdk@2.24.3
+  - @medusajs/workflows-sdk@2.24.3
+  - @medusajs/cli@2.24.3
+  - @medusajs/orchestration@2.24.3
+  - @medusajs/types@2.24.3
+  - @medusajs/utils@2.24.3
+  - @medusajs/deps@2.24.3
+  - @medusajs/telemetry@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: keep the in-memory and Redis workflow engine modules as the default, and run workflows on the workflows module behind the `workflow_engine_v2` feature flag
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: add a new workflow engine and the Postgres-backed workflows module that runs it, replacing the in-memory and Redis workflow engine modules
+
+  - `@medusajs/workflow-engine`: the runtime, with Postgres and in-memory stores, timers, schedules, crash recovery, an outbox for grouped events, and a Redis notifier. The engine has its own small database pool for checkpoints and heartbeats, and one elected instance runs retention and recovery.
+  - `@medusajs/workflows`: the Workflow Engine Module on that runtime. The dashboard shows executions from the engine's step graph.
+  - `@medusajs/workflows-sdk`: workflows are compiled for the new engine, the module's run method is typed from the workflow, and running workflows directly is deprecated. `MedusaWorkflow` and the `@medusajs/framework/orchestration` entry point are removed.
+  - `@medusajs/utils`, `@medusajs/modules-sdk`: `defineConfig` replaces the in-memory and Redis workflow engine modules with the workflows module, and loading a removed workflow engine module fails.
+  - `@medusajs/test-utils`: module service methods are bound in the module test runner proxy, so services with private class members work in tests.
+  - `@medusajs/eslint-plugin`: `import-from-framework-not-internal` no longer rewrites `@medusajs/orchestration` imports.
+
+- Updated dependencies [[`53189e7`](https://github.com/medusajs/medusa/commit/53189e7a4f5383bf4dc45408dedb9539b3bdcfbc), [`7993770`](https://github.com/medusajs/medusa/commit/79937704b7132da71d1bb969f913fbfd22539109), [`6ee15bf`](https://github.com/medusajs/medusa/commit/6ee15bfec4f47b61f674263391a25ca03eee2b76), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/types@2.24.2
+  - @medusajs/orchestration@2.24.2
+  - @medusajs/workflows-sdk@2.24.2
+  - @medusajs/utils@2.24.2
+  - @medusajs/modules-sdk@2.24.2
+  - @medusajs/cli@2.24.2
+  - @medusajs/deps@2.24.2
+  - @medusajs/telemetry@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- Updated dependencies [[`3408788`](https://github.com/medusajs/medusa/commit/3408788c4e86f59b30dbd342075aed84d71edd95), [`fb5aa8e`](https://github.com/medusajs/medusa/commit/fb5aa8e7f5c74a186fc060cc7b02648b76bc9c26)]:
+  - @medusajs/types@2.24.1
+  - @medusajs/utils@2.24.1
+  - @medusajs/modules-sdk@2.24.1
+  - @medusajs/orchestration@2.24.1
+  - @medusajs/workflows-sdk@2.24.1
+  - @medusajs/cli@2.24.1
+  - @medusajs/deps@2.24.1
+  - @medusajs/telemetry@2.24.1
+
 ## 2.24.0
 
 ### Patch Changes

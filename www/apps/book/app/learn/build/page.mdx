@@ -178,6 +178,8 @@ npx medusa build --bundle --check-bundle
 
 If your application reads files from a path that it computes at runtime, such as a template that it picks by name, the build can't find them. List such files in the [bundle.include](../configurations/medusa-config/page.mdx#include) option of `medusa-config.ts` so that the build copies them into the bundle.
 
+If a package breaks when the build compiles it into the bundle, such as a package that locates a platform binary or its own files at runtime, list it in the [bundle.external](../configurations/medusa-config/page.mdx#external) option of `medusa-config.ts`. The build then copies the package next to the bundle, and the application loads it from disk.
+
 Learn more in the [build command reference](!resources!/medusa-cli/commands/build#bundled-build).
 
 ---

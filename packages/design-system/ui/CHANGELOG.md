@@ -1,5 +1,35 @@
 # @medusajs/ui
 
+## 4.3.7
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.25.0
+
+## 4.3.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.24.3
+
+## 4.3.5
+
+### Patch Changes
+
+- [#17949](https://github.com/medusajs/medusa/pull/17949) [`9b0b933`](https://github.com/medusajs/medusa/commit/9b0b933d7b0d62c7e36da6b2ba32f557549e3db3) Thanks [@Raksha074](https://github.com/Raksha074)! - fix(ui): expose toast.custom in the public toast API
+
+- Updated dependencies []:
+  - @medusajs/icons@2.24.2
+
+## 4.3.4
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.24.1
+
 ## 4.3.3
 
 ### Patch Changes

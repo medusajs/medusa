@@ -1,5 +1,78 @@
 
 
+# Speed Up Hard Deletes on Large Databases
+
+In this chapter, you'll learn how to speed up hard deletes when your database has large tables.
+
+## Why Hard Deletes Can Be Slow
+
+Medusa creates the indexes on foreign key columns as partial indexes that only cover records that aren't soft-deleted (`WHERE deleted_at IS NULL`). These indexes keep reads fast, but PostgreSQL can't use them when it checks foreign keys during a hard delete.
+
+So, when you hard-delete a record, such as with the `deleteOrders` method of the Order Module's service, PostgreSQL reads every row of each table that references it. This cost grows with the size of the referencing tables. On databases with hundreds of thousands of orders, a single hard delete can take seconds.
+
+Most applications don't need the changes in this chapter. Apply them only if hard deletes are slow in your application.
+
+### When to Apply These Changes
+
+You likely need the changes in this chapter if:
+
+- A scheduled job or script that purges old records, such as for a data retention policy or a customer data deletion request, runs much slower than expected or times out.
+- Your application hard-deletes records often, for example by cleaning up test or abandoned data in bulk, and each delete takes seconds.
+- Delete queries show up as slow queries in your database monitoring or logs, even though the table has an index on the deleted record's ID.
+- Hard deletes got slower as the tables that reference the record grew. For example, deleting an order is considerably slower now than when you had fewer orders and order items.
+
+To confirm, follow [Step 1](#step-1-find-the-slow-foreign-key-checks) to check whether foreign key checks cause the delay. If you rarely hard-delete records, or only soft-delete them, you don't need these changes.
+
+Try the steps in this chapter on a copy of your production data before applying them to production. On Cloud, use a [long-lived](undefined/cloud/environments/long-lived) or [preview](undefined/cloud/environments/preview) environment.
+
+***
+
+## Step 1: Find the Slow Foreign Key Checks
+
+Connect to your database with a user that has write access. On Cloud, use the [write connection string](undefined/cloud/database#get-write-connection-string) of your environment's database.
+
+Then, run `EXPLAIN ANALYZE` on a hard delete inside a transaction that you roll back. `EXPLAIN ANALYZE` executes the statement, so the rollback keeps the record:
+
+```sql
+BEGIN;
+EXPLAIN ANALYZE
+DELETE FROM "order" WHERE id = 'order_123';
+ROLLBACK;
+```
+
+Replace `order_123` with the ID of a record in your database. If lines that start with `Trigger for constraint` take most of the execution time, the foreign key checks cause the slow delete. For example:
+
+```text
+Trigger for constraint order_item_order_id_foreign:
+  time=1032.481 calls=1
+```
+
+The constraint name follows the format `{table}_{column}_foreign`, so this line shows that the check on the `order_id` column of the `order_item` table is slow.
+
+***
+
+## Step 2: Add the Indexes
+
+For each slow constraint from the previous step, add an index on its table and column. For example, the following statement adds an index for the `order_id` column of the `order_item` table:
+
+```sql
+CREATE INDEX CONCURRENTLY IF NOT EXISTS
+  "IDX_custom_order_item_order_id"
+  ON "order_item" (order_id, deleted_at);
+```
+
+Keep in mind that:
+
+- `CONCURRENTLY` creates the index without blocking reads and writes on the table, but it can't run inside a transaction. Run each statement on its own.
+- The index includes the `deleted_at` column so that queries that exclude soft-deleted records stay as fast as with Medusa's partial index.
+- Use a name prefix such as `IDX_custom_` so that your index names don't conflict with the names of indexes that Medusa creates. Medusa's migrations don't remove indexes they didn't create.
+- Only add indexes for the slow constraints. Each index uses storage and slightly slows down soft deletes on its table.
+
+Then, repeat the delete from [Step 1](#step-1-find-the-slow-foreign-key-checks) to confirm that the `Trigger for constraint` lines no longer take most of the execution time.
+
+If a `CREATE INDEX CONCURRENTLY` statement fails or you cancel it, PostgreSQL keeps an invalid index with that name, and `IF NOT EXISTS` skips it on the next run. Drop it with `DROP INDEX CONCURRENTLY "IDX_custom_order_item_order_id";`, then run the `CREATE INDEX` statement again.
+
+
 # Best Practices for Third-Party Syncing
 
 In this chapter, you'll learn about best practices for syncing data between Medusa and third-party systems.
@@ -63,7 +136,7 @@ After defining your syncing logic in a workflow, or choosing a Medusa workflow t
 
 If you've set up [server and worker instances](undefined/learn/production/worker-mode), the worker will handle the execution. So, the syncing execution won't block the main server process.
 
-[Cloud](undefined/cloud) creates server and worker instances for your project automatically, so you don't need to set this up manually.
+[Cloud](undefined/cloud) sets up worker mode for your project automatically, so you don't need to set this up manually. Environments that use the Scale or Enterprise [infrastructure specs](undefined/cloud/environments/long-lived#change-infrastructure-specifications-for-long-lived-environment) get separate worker instances, while environments that use the Develop or Launch specs run background tasks on their server instances.
 
 In the scheduled job or subscriber, you retrieve the data to be synced from the third-party service or from Medusa itself. Then, you execute the workflow, passing it the data to be synced.
 
@@ -1050,6 +1123,8 @@ npx medusa build --bundle --check-bundle
 
 If your application reads files from a path that it computes at runtime, such as a template that it picks by name, the build can't find them. List such files in the [bundle.include](undefined/learn/configurations/medusa-config#include) option of `medusa-config.ts` so that the build copies them into the bundle.
 
+If a package breaks when the build compiles it into the bundle, such as a package that locates a platform binary or its own files at runtime, list it in the [bundle.external](undefined/learn/configurations/medusa-config#external) option of `medusa-config.ts`. The build then copies the package next to the bundle, and the application loads it from disk.
+
 Learn more in the [build command reference](undefined/resources/medusa-cli/commands/build#bundled-build).
 
 ***
@@ -2004,7 +2079,7 @@ module.exports = defineConfig({
 })
 ```
 
-When you disable `rejectUnauthorized`, make sure to also add `?ssl_mode=disable` to the end of the [databaseUrl](#databaseUrl) as well.
+If your database doesn't support SSL, such as a PostgreSQL Docker container, add `?sslmode=disable` to the end of the [databaseUrl](#databaseUrl) to disable SSL. Don't add it when your database requires SSL, since it overrides the `ssl` option. Learn more in the [Database Errors troubleshooting guide](undefined/resources/troubleshooting/database-errors).
 
 #### AWS RDS IAM Database Authentication
 
@@ -2925,6 +3000,25 @@ Patterns can't be absolute paths or contain `..`.
 module.exports = defineConfig({
   bundle: {
     include: ["src/templates/**/*.html"],
+  },
+  // ...
+})
+```
+
+### external
+
+The `bundle.external` configuration is an array of names of packages to keep out of the bundle. It's available since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4).
+
+Use it for packages that break when the build compiles them into the bundle, such as packages that locate a platform binary or their own files at runtime. The build copies each listed package whole next to the bundle, with its installed dependencies, including optional ones. The bundled application loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`, not a path or a subpath. The build skips a package that isn't installed and logs a warning.
+
+#### Example
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
   },
   // ...
 })
@@ -8700,7 +8794,7 @@ In this guide, you'll learn how to deploy your Medusa application to Cloud, and,
 
 When you deploy to Cloud, Medusa:
 
-- Creates the [server and worker instances](undefined/learn/production/worker-mode) of your Medusa application.
+- Creates the server instances of your Medusa application, and separate [worker instances](undefined/learn/production/worker-mode) for environments that use the Scale or Enterprise specs.
 - Provisions and connects the [PostgreSQL database](undefined/cloud/database) and [Redis](undefined/cloud/redis).
 - Sets up production modules and providers, such as the Redis Caching, Event, Locking, and Workflow Engine modules, and the S3 File Module Provider.
 - Auto-scales your application's resources based on the traffic it receives.
@@ -9623,9 +9717,16 @@ You can customize the Medusa Admin dashboard by:
 
 The next chapters will cover these two topics in detail.
 
+### Hide and Reorder Content in Existing Pages
+
+You can't change the code of the Medusa Admin's existing pages, but you can still control what they show without writing code:
+
+- **Layout configurations**: Admin users can hide and reorder the sections of existing pages, the sidebar, and the top navigation bar, either for themselves or as the default layout for their team. Learn more in the [Merchant Guide](undefined/user-guide/tips/layout-configurations).
+- **Role-based access control (RBAC)**: With the [RBAC Module](undefined/resources/enterprise/rbac), the Medusa Admin hides existing pages, sections, and actions that the admin user's roles don't allow. For example, an admin user without the permission to create refunds doesn't see the refund button on an order's details page. You don't need a middleware or a custom dashboard to restrict access to existing pages.
+
 ### What You Can't Customize in the Medusa Admin
 
-You can't customize the admin dashboard's layout, design, or the content of the existing pages (aside from injecting widgets). This includes the dashboard's branding:
+You can't customize the admin dashboard's design or the code of the existing pages (aside from injecting widgets). This includes the dashboard's branding:
 
 - **Logo**: You can't replace the Medusa logo used in the admin dashboard.
 - **Fonts**: You can't change the fonts used across the admin dashboard.
@@ -11437,6 +11538,18 @@ Medusa strips a rejected field silently. The request still succeeds, but the res
 
 The `order` query parameter is the exception. If you sort by a field that isn't in `allowed`, the request fails with a `400` error. Since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0), Medusa applies the same checks to the `order` field as it does to the `fields` query parameter, so sorting by a field that the route's [disallowed fields](undefined/learn/fundamentals/api-routes/disallowed-fields) block, or that the user's role can't read when you use the RBAC Module, also fails with a `400` error.
 
+### Find Fields Removed from a Query
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), Medusa logs a `debug` message when it removes fields from a request's query. The message includes the request's method, its path, and the removed fields. For example:
+
+```bash
+Fields removed from the query on GET /store/custom because they aren't allowed: owner
+```
+
+The message covers every field that Medusa strips from the query, such as fields that aren't in the route's `allowed` array, fields that the route's [disallowed fields](undefined/learn/fundamentals/api-routes/disallowed-fields) block, and fields that the user's role can't read when you use the RBAC Module. Use it to find out why a response doesn't include a field that you requested.
+
+Medusa only logs `debug` messages when you set the `LOG_LEVEL` environment variable to `debug` or `silly`. Learn how to set it in the [Logging](undefined/learn/debugging-and-testing/logging#log-level) chapter.
+
 ### Allowed Fields and the Relations Limit
 
 An allowed field must also comply with the [http.storeRelationsLimit](undefined/learn/configurations/medusa-config#httpstorerelationslimit) configuration, which caps how many relations a Store API route expands in one request. The two restrictions are separate:
@@ -12752,7 +12865,7 @@ If the above approaches do not meet your needs, you can consider the approaches 
 
 ## Replicate, Don't Override API Routes
 
-If the approaches mentioned in the [section above](#approaches-to-consider-before-overriding-api-routes) do not meet your needs, you can replicate an existing API route and modify it to suit your requirements.
+If the approaches mentioned in the [section above](#approaches-to-consider-instead-of-overriding-api-routes) do not meet your needs, you can replicate an existing API route and modify it to suit your requirements.
 
 By replicating instead of overriding, the original API route remains intact, allowing you to easily revert to the original functionality if needed. You can also update your Medusa version without worrying about breaking changes in the original API route.
 
@@ -13787,7 +13900,7 @@ By prefixing `brand` with an asterisk (`*`), you retrieve all the default fields
 
 Some of Medusa's API routes restrict the fields and relations you can retrieve, which means you can't pass your custom linked data models in the `fields` query parameter. Medusa makes this restriction to ensure the API routes are performant and secure.
 
-Every Store API route sets this restriction. A route only accepts a requested field whose full path is in its allowed list, and a relation in that list doesn't grant access to the fields nested under it. Medusa silently strips every other field from the query.
+Every Store API route sets this restriction. A route only accepts a requested field whose full path is in its allowed list, and a relation in that list doesn't grant access to the fields nested under it. Medusa strips every other field from the query without an error, and only logs the removed fields as a `debug` message.
 
 Learn more about restricting retrievable fields, including how to apply the same restriction to your custom API routes and the full list of restricted core routes, in the [Allowed Fields in API Routes](undefined/learn/fundamentals/api-routes/allowed-fields) chapter.
 
@@ -28505,6 +28618,17 @@ In the example above, the `customCompleteCartWorkflow` acquires a lock on the ca
 
 Make sure you're acquiring the same lock key as the nested workflow.
 
+Other Medusa workflows also acquire a lock on the cart's ID. For example, [createPaymentSessionsWorkflow](undefined/resources/references/medusa-workflows/createPaymentSessionsWorkflow) acquires a lock on the ID of the cart that the payment collection belongs to. So, if you execute it as a nested workflow for a cart's payment collection, acquire and release a lock on the cart's ID around its execution.
+
+Similarly, the following order fulfillment workflows acquire a lock on the order's ID to prevent concurrent fulfillment operations on the same order:
+
+- [createOrderFulfillmentWorkflow](undefined/resources/references/medusa-workflows/createOrderFulfillmentWorkflow)
+- [createOrderShipmentWorkflow](undefined/resources/references/medusa-workflows/createOrderShipmentWorkflow)
+- [markOrderFulfillmentAsDeliveredWorkflow](undefined/resources/references/medusa-workflows/markOrderFulfillmentAsDeliveredWorkflow)
+- [cancelOrderFulfillmentWorkflow](undefined/resources/references/medusa-workflows/cancelOrderFulfillmentWorkflow)
+
+If you execute any of these workflows as a nested workflow, acquire and release a lock on the order's ID around its execution.
+
 
 # Long-Running Workflows
 
@@ -31642,7 +31766,10 @@ By default, the Medusa application runs in `shared` mode, which runs:
 
 While this setup is suitable for development, it is not optimal for production environments where background tasks can be long-running or resource-intensive.
 
-If you deploy your Medusa application to [Cloud](undefined/cloud), you don't need to configure worker mode. Cloud runs separate [server and worker instances](undefined/cloud/environments/long-lived) for each environment, and sets the `MEDUSA_WORKER_MODE` environment variable of each instance for you.
+If you deploy your Medusa application to [Cloud](undefined/cloud), you don't need to configure worker mode. Cloud sets the `MEDUSA_WORKER_MODE` environment variable of each instance for you, based on the environment's [infrastructure specs](undefined/cloud/environments/long-lived#change-infrastructure-specifications-for-long-lived-environment):
+
+- Production and long-lived environments that use the Scale or Enterprise specs run separate server and worker instances.
+- Environments that use the Develop or Launch specs, and preview environments, run only server instances in `shared` mode. The server instances also process scheduled jobs and subscribers.
 
 You can monitor these instances in the [Servers](undefined/cloud/monitoring/servers) and [Workers](undefined/cloud/monitoring/workers) dashboards.
 
@@ -31962,7 +32089,7 @@ The workspace has the following two directories:
   - `api-reference`: includes the codebase and content for the [API reference](undefined/api/store).
   - `ui`: includes the codebase and content for the [Medusa UI documentation](undefined/ui).
   - `user-guide`: includes the codebase and content for the [Merchant Guide documentation](undefined/user-guide).
-  - `cloud`: includes the codebase and content for the [Medusa Cloud documentation](undefined/cloud).
+  - `cloud`: includes the codebase and content for the [Cloud documentation](undefined/cloud).
 - `packages`: this directory holds the shared packages and components necessary for the development of the projects in the `apps` directory.
   - `docs-ui` includes the shared React components between the different apps.
   - `remark-rehype-plugins` includes Remark and Rehype plugins used by the documentation projects.
@@ -32315,7 +32442,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.23.2. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.23.2).
+Medusa's current version is v2.24.3. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.24.3).
 
 ## Medusa Versioning
 
@@ -33203,7 +33330,11 @@ module.exports = defineConfig({
   modules: [
     {
       resolve: "@medusajs/medusa/auth",
-      dependencies: [Modules.CACHE, ContainerRegistrationKeys.LOGGER],
+      dependencies: [
+        ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
+      ],
       options: {
         mfa: {
           encryption_key: process.env.AUTH_MFA_ENCRYPTION_KEY,
@@ -33290,7 +33421,11 @@ module.exports = defineConfig({
   modules: [
     {
       resolve: "@medusajs/medusa/auth",
-      dependencies: [Modules.CACHE, ContainerRegistrationKeys.LOGGER],
+      dependencies: [
+        ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
+      ],
       options: {
         mfa: {
           encryption_key: process.env.AUTH_MFA_ENCRYPTION_KEY,
@@ -33457,7 +33592,11 @@ module.exports = defineConfig({
     // ...
     {
       resolve: "@medusajs/medusa/auth",
-      dependencies: [Modules.CACHE, ContainerRegistrationKeys.LOGGER],
+      dependencies: [
+        ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
+      ],
       options: {
         mfa: {
           encryption_key: process.env.AUTH_MFA_ENCRYPTION_KEY,
@@ -35237,7 +35376,11 @@ module.exports = defineConfig({
   modules: [
     {
       resolve: "@medusajs/medusa/auth",
-      dependencies: [Modules.CACHE, ContainerRegistrationKeys.LOGGER],
+      dependencies: [
+        ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
+      ],
       options: {
         mfa: {
           encryption_key: process.env.AUTH_MFA_ENCRYPTION_KEY,
@@ -35646,7 +35789,11 @@ module.exports = defineConfig({
   modules: [
     {
       resolve: "@medusajs/medusa/auth",
-      dependencies: [Modules.CACHE, ContainerRegistrationKeys.LOGGER],
+      dependencies: [
+        ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
+      ],
       options: {
         mfa: {
           encryption_key: process.env.AUTH_MFA_ENCRYPTION_KEY,
@@ -35704,7 +35851,11 @@ module.exports = defineConfig({
   modules: [
     {
       resolve: "@medusajs/medusa/auth",
-      dependencies: [Modules.CACHE, ContainerRegistrationKeys.LOGGER],
+      dependencies: [
+        ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
+      ],
       options: {
         mfa: {
           encryption_key: process.env.AUTH_MFA_ENCRYPTION_KEY,
@@ -36672,6 +36823,18 @@ A line item stores some of the product variant’s properties, such as the `prod
 A cart has a shipping and billing address. Both of these addresses are represented by the [Address data model](undefined/references/cart/models/Address).
 
 ![A diagram showcasing the relation between the Cart and Address data models](https://res.cloudinary.com/dza7lstvk/image/upload/v1711532392/Medusa%20Resources/cart-addresses_ls6qmv.jpg)
+
+### Shipping Address Country
+
+The country of a cart's shipping address must be one of the countries of the cart's [region](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/region). Medusa checks the shipping address's `country_code` against the region's countries in the following workflows:
+
+- [createCartWorkflow](undefined/references/medusa-workflows/createCartWorkflow): throws an error if you create a cart with a shipping address whose country isn't in the cart's region.
+- [updateCartWorkflow](undefined/references/medusa-workflows/updateCartWorkflow): throws an error if you update the cart's shipping address with a country that isn't in the cart's region. If you also change the region in the same request, Medusa checks the country against the new region.
+- [completeCartWorkflow](undefined/references/medusa-workflows/completeCartWorkflow): throws an error before placing the order if the shipping address's country isn't in the cart's region.
+
+Medusa compares country codes case-insensitively, so `US` and `us` match. Medusa skips the check if the shipping address has no `country_code` or the region has no countries.
+
+So, in your storefront, only allow customers to choose countries from the cart's region when they enter their shipping address. Refer to the [Checkout Address](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/storefront-development/checkout/address) storefront guide for an example.
 
 ***
 
@@ -38247,6 +38410,8 @@ Execute the workflow in your login flow after the auth provider creates the auth
 When a guest customer registers, use the [createCustomerAccountWorkflow](undefined/references/medusa-workflows/createCustomerAccountWorkflow) to create a registered customer with the same email. The workflow also sets the customer's ID in the auth identity's app metadata. It doesn't change the existing guest customer.
 
 The guest customer's orders stay linked to the guest customer. To move them to the registered customer, the customer can request an order transfer using the [Request Order Transfer API route](undefined/api/store/orders/request-order-transfer).
+
+A customer can only request the transfer of a guest customer's order. If the order belongs to a registered customer, the `requestOrderTransferWorkflow` throws a `not_allowed` error. Admin users can still request the transfer of any order using the [Request Order Transfer admin API route](undefined/api/admin/orders/request-transfer).
 
 ### Email Must Match the Auth Identity
 
@@ -43963,6 +44128,8 @@ The `transferOrderToGuestWorkflow` is intended for admin users and applies the t
 
 The `requestOrderTransferWorkflow`, on the other hand, sends a transfer request that the recipient customer must accept before the transfer is applied. Use that workflow when transferring an order to a registered customer account.
 
+When a customer requests the transfer, rather than an admin user, the `requestOrderTransferWorkflow` only allows transferring orders that belong to guest customers. If the order belongs to a registered customer, the workflow throws a `not_allowed` error.
+
 
 # Commerce Modules
 
@@ -44066,7 +44233,11 @@ This flow is only supported if the chosen payment provider has implemented the n
 
 ## Account Holder Idempotency
 
-Account holder creation is idempotent per customer. When the Payment Module calls `createAccountHolder` on the payment provider, it passes `idempotency_key: customer.id` as part of the provider context. This means that if the same customer's account holder is created more than once, the payment provider returns the same result rather than creating a duplicate.
+Account holder creation is idempotent per customer and payment provider. When the Payment Module calls `createAccountHolder` on the payment provider, it passes an `idempotency_key` in the provider context that combines the provider's ID and the customer's ID, in the format `{provider_id}:{customer_id}`. For example, `pp_stripe_stripe:cus_123`. This means that if the same customer's account holder is created more than once in the same provider, the payment provider returns the same result rather than creating a duplicate.
+
+Since Medusa v2.24.4, the idempotency key includes the provider's ID. Before that, the key was only the customer's ID, so two payment providers that share the same third-party account, such as two Stripe providers for different payment methods, could replay each other's account holder creation. If you pass your own `idempotency_key` in the `context` of the Payment Module's `createAccountHolder` method, the Payment Module uses your key instead.
+
+Since Medusa v2.24.4, the Payment Module's `createAccountHolder` method also handles concurrent calls for the same customer. If another call already stored an account holder with the same provider and `external_id`, the method returns that existing account holder instead of throwing an error.
 
 Do not compensate account holder creation with a provider-side delete in your custom workflows. If you call `deleteAccountHolder` in a compensation step, a subsequent retry will ask the provider to create the account holder again. However, the provider may replay the original creation response for the same idempotency key, returning the already-deleted object. This results in an account holder in Medusa that points to a deleted provider-side customer, causing saved payment method flows to fail until the provider's idempotency window expires.
 
@@ -44496,7 +44667,7 @@ In this document, you'll learn about the options you can pass to the Payment Mod
 |---|---|---|---|
 |`webhook_delay`|A number indicating the delay in milliseconds before processing a webhook event.|No|`5000`|
 |`webhook_retries`|The number of times to retry the webhook event processing in case of an error.|No|`3`|
-|`providers`|An array of payment providers to install and register. Learn more [in this section](#providers).|No|-|
+|`providers`|An array of payment providers to install and register. Learn more [in this section](#providers-option).|No|-|
 
 ***
 
@@ -44877,6 +45048,10 @@ Medusa doesn't support split payments, so `createPaymentSessionsWorkflow` delete
 
 This prevents the workflow from detaching an active payment from its payment collection. To change the payment provider in this case, cancel or fully refund the existing payment first.
 
+If the payment collection belongs to a cart, `createPaymentSessionsWorkflow` acquires a lock on the cart's ID while it reads the payment collection's amount and creates the payment session. Cart workflows that change the cart's total hold the same lock, so this prevents the workflow from creating a payment session with a stale amount. The workflow doesn't acquire a lock for payment collections of orders.
+
+If you execute `createPaymentSessionsWorkflow` as a nested workflow, the parent workflow must handle this lock. Learn more in the [Locks in Nested Workflows](undefined/docs/learn/fundamentals/workflows/locks#locks-in-nested-workflows) documentation.
+
 For example:
 
 ### Using Workflow
@@ -44942,6 +45117,14 @@ const payment = await paymentModuleService.authorizePaymentSession(
 ```
 
 When the payment authorization is successful, a payment is created and returned.
+
+#### Payment Session ID in the Provider Context
+
+When the Payment Module calls the payment provider's `authorizePayment` method, it passes the payment session's ID in the `session_id` property of the provider context, along with the `idempotency_key`. A payment provider can use the `session_id` to find the payment in the third-party service when the session's `data` is missing the third-party payment's ID.
+
+For example, the [Stripe Module Provider](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/payment/payment-provider/stripe) stores the session ID in the payment intent's metadata. If the session's `data` doesn't have the payment intent's ID, the provider searches Stripe for the payment intent by the `session_id` and authorizes it.
+
+The `session_id` property of the provider context is available since Medusa [v2.24.2](https://github.com/medusajs/medusa/releases/tag/v2.24.2).
 
 #### Handling Deferred Authorization
 
@@ -45762,6 +45945,8 @@ When a payment is refunded, a refund, represented by the [Refund data model](und
 
 A payment can be refunded multiple times, and each time a refund record is created.
 
+Since Medusa v2.22.0, a refund has a `status` property that holds its status at the payment provider. A refund is `pending` until the provider answers, then `succeeded` or `failed`. Learn more in the [Payment Flow](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/payment/payment-flow#refund-payments) guide.
+
 ![A diagram showcasing how a payment's multiple refunds are stored](https://res.cloudinary.com/dza7lstvk/image/upload/v1711565555/Medusa%20Resources/payment-refund_lgfvyy.jpg)
 
 ***
@@ -45855,6 +46040,7 @@ import type {
   SubscriberArgs,
   SubscriberConfig,
 } from "@medusajs/framework"
+import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 
 type WebhookFailedData = {
   provider: string
@@ -45870,7 +46056,9 @@ export default async function paymentWebhookFailedHandler({
   event: { data },
   container,
 }: SubscriberArgs<WebhookFailedData>) {
-  const logger = container.resolve("logger")
+  const logger = container.resolve(
+    ContainerRegistrationKeys.LOGGER
+  )
 
   logger.warn(
     `Webhook from ${data.provider} failed: ${data.error.message}`
@@ -47854,6 +48042,7 @@ Where:
 - `images` is an array of objects with a `url` property. Medusa stores the images in the order of the array.
 - If you don't pass a `thumbnail`, Medusa uses the URL of the first image as the thumbnail.
 - If you don't pass a `handle`, Medusa generates it from the `title`.
+- Medusa orders the product's options in the order of the `options` array. If you don't pass an option's `ranks`, Medusa orders its values in the order of its `values` array.
 - Each variant requires a `title` and a `prices` array. The keys of a variant's `options` object are option titles, and the values are one of that option's `values`.
 - Amounts in `prices` are the actual amounts, such as `20` for $20. Learn more in the [Pricing Module's documentation](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/pricing).
 - `manage_inventory` defaults to `true`. Learn more in the [Product Variant Inventory](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/product/variant-inventory) guide.
@@ -47965,6 +48154,66 @@ The `add` array accepts one of the following for each item:
 - An object with the `title` and `values` of a new option to create.
 
 The `remove` array accepts the IDs of options to remove from the product.
+
+Medusa places the options that you add after the product's existing options, in the order of the `add` array, unless you pass `ranks` as explained in the [Set Option Ranks When Linking Options](#set-option-ranks-when-linking-options) section.
+
+### Change the Order of a Product's Options
+
+This feature is available since [Medusa v2.24.2](https://github.com/medusajs/medusa/releases/tag/v2.24.2).
+
+To change the order of a product's options, pass the `option_ids` field to the `sdk.admin.product.update` method. Medusa orders the product's options in the order of the `option_ids` array.
+
+For example, to show the Color option before the Size option:
+
+```ts
+const { product } = await sdk.admin.product.update(
+  "prod_123",
+  {
+    // Color option, then Size option
+    option_ids: ["opt_color", "opt_size"],
+  }
+)
+```
+
+The `option_ids` array is the full list of the product's options. So, pass all the options that the product should keep:
+
+- Medusa adds to the product the options in the array that the product doesn't have.
+- Medusa removes from the product the options that you don't pass in the array.
+
+When you retrieve a product with its `options` or its variants' `options`, Medusa returns them in the product's option order. It also returns each option's values in the order of their rank.
+
+To change the order of an option's values, update the option's `ranks` using the [Update Product Option API route](undefined/api/admin/product-options/update-a-product-option). If the option isn't exclusive to the product, the new order applies to every product that uses the option. For an exclusive option, you can also rank its values when you link options, as explained in the next section.
+
+### Set Option Ranks When Linking Options
+
+This feature is available since [Medusa v2.24.2](https://github.com/medusajs/medusa/releases/tag/v2.24.2).
+
+You can also order a product's options and the values of its exclusive options in the same `sdk.admin.product.linkOptions` request that adds or removes options:
+
+```ts
+const { product } = await sdk.admin.product.linkOptions(
+  "prod_123",
+  {
+    add: [{ title: "Color", values: ["Blue", "Red"] }],
+    update: [
+      {
+        product_option_id: "opt_size",
+        ranks: { S: 0, M: 1, L: 2 },
+      },
+    ],
+    // Color option, then Size option
+    ranks: { Color: 0, Size: 1 },
+  }
+)
+```
+
+Where:
+
+- `ranks` sets the rank of each of the product's options. Its keys are the options' titles, and its values are their ranks. Medusa applies the ranks after it adds and removes options, so you can rank the options that you add in the same request.
+- Options that you don't pass in `ranks` keep their current position as their rank. If two options have the same rank, they keep their current order.
+- `update[].ranks` sets the rank of an option's values. Its keys are the option's values, and its values are their ranks. You can only pass it for options exclusive to the product. To rank the values of an option shared with other products, update the option itself as explained in the previous tip.
+
+Medusa throws an error if a title in `ranks` doesn't belong to one of the product's options, or if more than one of the product's options has that title. In that case, use the `option_ids` field explained in the [previous section](#change-the-order-of-a-products-options) instead.
 
 ### Remove an Option from a Product with Variants
 
@@ -51693,6 +51942,17 @@ curl http://localhost:9000/store/products \
 
 The Medusa application infers the associated sales channels and ensures that only data relevant to the sales channel are used.
 
+### Products Expanded Through Other Entities
+
+This scoping also applies to Store API routes that return products as a relation of another entity. These routes are:
+
+- [List Collections](undefined/api/store/collections/list-collections) and [Get a Collection](undefined/api/store/collections/get-a-collection).
+- [List Product Categories](undefined/api/store/product-categories/list-product-categories) and [Get a Product Category](undefined/api/store/product-categories/get-a-product-category).
+- [List Product Tags](undefined/api/store/product-tags/list-product-tags) and [Get a Product Tag](undefined/api/store/product-tags/get-a-product-tag).
+- [List Product Types](undefined/api/store/product-types/list-product-types) and [Get a Product Type](undefined/api/store/product-types/get-a-product-type).
+
+When you expand the `products` relation in these routes, for example, with `?fields=*products`, the response only includes published products that are available in at least one of the publishable API key's sales channels. If the publishable API key has no sales channels, the expanded `products` array is empty.
+
 ***
 
 ## How to Create a Publishable API Key?
@@ -51732,6 +51992,8 @@ export async function GET(
 In this example, you retrieve the scope's sales channel IDs using `req.publishable_key_context.sales_channel_ids`, whose value is an array of IDs.
 
 You can then use these IDs based on your business logic. For example, you can retrieve the sales channels' details using [Query](undefined/docs/learn/fundamentals/query).
+
+Medusa doesn't scope products to the publishable API key's sales channels in custom API routes. If your custom Store API route returns products as a relation of another entity, such as a collection, filter the products yourself. For example, use Query to retrieve the product IDs that match the `sales_channels.id` filter with the key's sales channel IDs, then remove the other products from the response.
 
 Notice that the request object's type is `MedusaStoreRequest` instead of `MedusaRequest` to ensure the availability of the `publishable_key_context` property.
 
@@ -62114,7 +62376,7 @@ export const brandIndex = defineSearchIndex({
 - [`graphSeed`](#fill-the-index-from-query-with-graphseed) reads the entity's records to fill the index for the first time.
 - [`graphConsume`](#consume-events-from-query-with-graphconsume) reads the records that an event changed to keep the index current.
 
-Most indexes are a projection of an entity that Query already exposes, so the helpers cover them. Refer to [Custom `seed` and `consume` Implementation](#custom-seed-and-consume-implementation) for an index whose data doesn't come from Query.
+Most indexes are a projection of an entity that Query already exposes, so the helpers cover them. Refer to [Custom `seed` and `consume` Implementation](#custom-seed-and-consume) for an index whose data doesn't come from Query.
 
 If you're using the [PostgreSQL Search Module Provider](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/search/providers/postgres) or a provider that makes changes to the database, you must also run the migrations that create the necessary tables:
 
@@ -65344,6 +65606,27 @@ The bundle never embeds files that your application reads from your project whil
 
 When the bundled application fails to read a missing file inside the build output or a bundled package's directory, the error message suggests adding the file to `bundle.include` and building again.
 
+### Keep Packages Out of the Bundle
+
+Some packages break when the build compiles them into the bundle, such as packages that locate a platform-specific binary or their own files at runtime. For example, `lightningcss` requires its platform package by a name that it computes at runtime.
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), you can list such packages in the `bundle.external` option of `medusa-config.ts`. For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
+  },
+  // ...
+})
+```
+
+When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project. Builds without the `--bundle` option ignore `bundle.external`.
+
+When the bundled application fails to load a module that isn't in the bundle or on disk, the error message suggests listing the package in `bundle.external` if it loads its own files or platform binaries at runtime.
+
 ### Build with the Same Module Configuration
 
 The `build` command decides what to bundle by loading your compiled application with the configuration in `medusa-config.ts`, without connecting to the database. So, the build must see the same module configuration that your application runs with.
@@ -65385,6 +65668,40 @@ Each copy keeps its own state, which causes errors that are hard to trace, wheth
 To resolve the warning, use the version of the conflicting dependency that Medusa needs, or remove the dependency from your project. Then, install the dependencies again.
 
 The warning doesn't fail the build, since the application runs the same way without bundling.
+
+### Conflicting Versions of Packages that Can't Be Bundled
+
+The `build` command copies packages that it can't bundle, along with their dependencies, into the bundle's `node_modules` directory. Each package has a single location there, `node_modules/<package-name>`, so the bundle can only keep one copy of each package.
+
+If your project has two different versions of the same package installed, and the bundle needs both of them, the build fails with an error like the following:
+
+```text
+Cannot vendor "some-package": 1.0.0 at "..." and 2.0.0 at "..." both target "node_modules/some-package". Align the installed versions and rebuild.
+```
+
+To resolve the error, make sure your project installs a single version of the package. For example, update the dependencies that require different versions of it, or add a resolution for it in your package manager's configuration. Then, install the dependencies and build again.
+
+If your project has more than one installation of a package with the same version, for example, because the installations have different peer dependencies, the build keeps the first one and logs a warning like the following:
+
+```text
+Multiple installations of "some-package" target "node_modules/some-package". Keeping "..." instead of "...". Check for different peer dependencies.
+```
+
+The warning doesn't fail the build. If the bundled application behaves unexpectedly, check that the installations' peer dependencies resolve to the same versions, then install the dependencies again.
+
+### Ambiguous Package Lookups Warning
+
+The bundle records a single file for each package specifier that your application or its dependencies look up with `require.resolve()`, such as `some-package` or `some-package/template.html`. When the bundled application looks up that specifier, it always gets the recorded file.
+
+If two files in your project look up the same specifier with `require.resolve()` and get different files, for example, because each caller has its own installation of the package, the build keeps the file of the first lookup and logs a warning like the following:
+
+```text
+Bundle warning: ambiguous require.resolve("some-package") from "...": resolved to "...", but the bundle recorded "..." for the first caller "...". The bundle uses one lookup per specifier. Align both callers' installations or use distinct package names.
+```
+
+The build logs the warning once per specifier, and the warning doesn't fail the build. To resolve it, check the two callers in the warning and make sure they resolve the specifier to the same installation, for example, by aligning the versions of their dependencies. Then, install the dependencies and build again.
+
+The build only detects lookups that run while it loads your application, and it may not detect lookups that go through custom module resolution hooks. Importing different copies of a package with `require` or `import` doesn't log the warning.
 
 
 # codemod Command - Medusa CLI Reference
@@ -66150,6 +66467,27 @@ The bundle never embeds files that your application reads from your project whil
 
 When the bundled application fails to read a missing file inside the build output or a bundled package's directory, the error message suggests adding the file to `bundle.include` and building again.
 
+### Keep Packages Out of the Bundle
+
+Some packages break when the build compiles them into the bundle, such as packages that locate a platform-specific binary or their own files at runtime. For example, `lightningcss` requires its platform package by a name that it computes at runtime.
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), you can list such packages in the `bundle.external` option of `medusa-config.ts`. For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
+  },
+  // ...
+})
+```
+
+When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project. Builds without the `--bundle` option ignore `bundle.external`.
+
+When the bundled application fails to load a module that isn't in the bundle or on disk, the error message suggests listing the package in `bundle.external` if it loads its own files or platform binaries at runtime.
+
 ### Build with the Same Module Configuration
 
 The `build` command decides what to bundle by loading your compiled application with the configuration in `medusa-config.ts`, without connecting to the database. So, the build must see the same module configuration that your application runs with.
@@ -66191,6 +66529,40 @@ Each copy keeps its own state, which causes errors that are hard to trace, wheth
 To resolve the warning, use the version of the conflicting dependency that Medusa needs, or remove the dependency from your project. Then, install the dependencies again.
 
 The warning doesn't fail the build, since the application runs the same way without bundling.
+
+### Conflicting Versions of Packages that Can't Be Bundled
+
+The `build` command copies packages that it can't bundle, along with their dependencies, into the bundle's `node_modules` directory. Each package has a single location there, `node_modules/<package-name>`, so the bundle can only keep one copy of each package.
+
+If your project has two different versions of the same package installed, and the bundle needs both of them, the build fails with an error like the following:
+
+```text
+Cannot vendor "some-package": 1.0.0 at "..." and 2.0.0 at "..." both target "node_modules/some-package". Align the installed versions and rebuild.
+```
+
+To resolve the error, make sure your project installs a single version of the package. For example, update the dependencies that require different versions of it, or add a resolution for it in your package manager's configuration. Then, install the dependencies and build again.
+
+If your project has more than one installation of a package with the same version, for example, because the installations have different peer dependencies, the build keeps the first one and logs a warning like the following:
+
+```text
+Multiple installations of "some-package" target "node_modules/some-package". Keeping "..." instead of "...". Check for different peer dependencies.
+```
+
+The warning doesn't fail the build. If the bundled application behaves unexpectedly, check that the installations' peer dependencies resolve to the same versions, then install the dependencies again.
+
+### Ambiguous Package Lookups Warning
+
+The bundle records a single file for each package specifier that your application or its dependencies look up with `require.resolve()`, such as `some-package` or `some-package/template.html`. When the bundled application looks up that specifier, it always gets the recorded file.
+
+If two files in your project look up the same specifier with `require.resolve()` and get different files, for example, because each caller has its own installation of the package, the build keeps the file of the first lookup and logs a warning like the following:
+
+```text
+Bundle warning: ambiguous require.resolve("some-package") from "...": resolved to "...", but the bundle recorded "..." for the first caller "...". The bundle uses one lookup per specifier. Align both callers' installations or use distinct package names.
+```
+
+The build logs the warning once per specifier, and the warning doesn't fail the build. To resolve it, check the two callers in the warning and make sure they resolve the specifier to the same installation, for example, by aligning the versions of their dependencies. Then, install the dependencies and build again.
+
+The build only detects lookups that run while it loads your application, and it may not detect lookups that go through custom module resolution hooks. Importing different copies of a package with `require` or `import` doesn't log the warning.
 
 
 # codemod Command - Medusa CLI Reference
@@ -67238,6 +67610,8 @@ sdk.client.fetch(`/custom`, {
 ```
 
 The `fetch` method accepts as a first parameter the route's path relative to the `baseUrl` configuration you passed when you initialized the SDK.
+
+The method only sends requests to the origin of the `baseUrl` configuration. If the path resolves to a different origin, such as a protocol-relative path like `//example.com/custom`, the method throws an error instead of sending the request. This prevents the SDK from sending your authentication headers to other domains. To send requests to other domains, use the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) directly.
 
 In the second parameter, you can pass an object of [request configurations](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit). You don't need to configure the content-type to be JSON, or stringify the `body` or `query` value, as that's handled by the method.
 
@@ -93616,8 +93990,9 @@ module.exports = defineConfig({
     {
       resolve: "@medusajs/medusa/auth",
       dependencies: [
-        Modules.CACHE, 
-        ContainerRegistrationKeys.LOGGER, 
+        ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
         Modules.EVENT_BUS,
       ],
       options: {
@@ -93643,7 +94018,7 @@ module.exports = defineConfig({
 
 To pass an Auth Module Provider to the Auth Module, you add the `modules` property to the Medusa configuration and pass the Auth Module in its value.
 
-The Auth Module accepts a `dependencies` option, allowing you to inject dependencies into the containers of the module and its providers. The Auth Module requires passing the [Cache Module](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/cache) and Logger, but you also inject the `event_bus` dependency to use the Event Module's service in the Phone Authentication Module Provider.
+The Auth Module accepts a `dependencies` option, allowing you to inject dependencies into the containers of the module and its providers. The Auth Module depends on the Logger, the [Caching Module](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/caching), and the [Locking Module](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/locking), but you also inject the `event_bus` dependency to use the Event Module's service in the Phone Authentication Module Provider.
 
 The Auth Module also accepts a `providers` option, which is an array of Auth Module Providers to register. You register the `emailpass` provider, which is registered by default when you don't provide any other providers.
 
@@ -122988,8 +123363,9 @@ module.exports = defineConfig({
     {
       resolve: "@medusajs/medusa/auth",
       dependencies: [
-        Modules.CACHE,
         ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
       ],
       options: {
         providers: [
@@ -155294,7 +155670,7 @@ This component is based on the \`div\` element and supports all of its props
 
 ## Usage Outside Medusa Admin
 
-If you're using the `CodeBlock` component in a project other than the Medusa Admin, make sure to include the `TooltipProvider` somewhere up in your component tree, as the `CodeBlock.Header` component uses a [Tooltip](undefined/home/runner/work/medusa/medusa/www/apps/ui/app/components/tooltip#usage-outside-medusa-admin):
+If you're using the `CodeBlock` component in a project other than the Medusa Admin, make sure to include the `TooltipProvider` somewhere up in your component tree, as the `CodeBlock.Header` component uses a [Tooltip](undefined/home/runner/work/medusa/medusa/www/apps/ui/app/components/tooltip#usage-outside-medusa-admin-with-tooltipprovider):
 
 ```tsx
 <TooltipProvider>
@@ -155610,7 +155986,7 @@ This component is based on the div element and supports all of its props
 
 ## Usage Outside Medusa Admin
 
-If you're using the `Command` component in a project other than the Medusa Admin, make sure to include the `TooltipProvider` somewhere up in your component tree, as the `Command.Copy` component uses a [Tooltip](undefined/home/runner/work/medusa/medusa/www/apps/ui/app/components/tooltip#usage-outside-medusa-admin):
+If you're using the `Command` component in a project other than the Medusa Admin, make sure to include the `TooltipProvider` somewhere up in your component tree, as the `Command.Copy` component uses a [Tooltip](undefined/home/runner/work/medusa/medusa/www/apps/ui/app/components/tooltip#usage-outside-medusa-admin-with-tooltipprovider):
 
 ```tsx
 <TooltipProvider>
@@ -155735,7 +156111,7 @@ This component is based on the \`button\` element and supports all of its props
 
 ## Usage Outside Medusa Admin
 
-If you're using the `Copy` component in a project other than the Medusa Admin, make sure to include the `TooltipProvider` somewhere up in your component tree, as the `Copy` component uses a [Tooltip](undefined/home/runner/work/medusa/medusa/www/apps/ui/app/components/tooltip#usage-outside-medusa-admin):
+If you're using the `Copy` component in a project other than the Medusa Admin, make sure to include the `TooltipProvider` somewhere up in your component tree, as the `Copy` component uses a [Tooltip](undefined/home/runner/work/medusa/medusa/www/apps/ui/app/components/tooltip#usage-outside-medusa-admin-with-tooltipprovider):
 
 ```tsx
 <TooltipProvider>

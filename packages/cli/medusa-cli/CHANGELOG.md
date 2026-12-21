@@ -1,5 +1,41 @@
 # Change Log
 
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/utils@2.25.0
+  - @medusajs/deps@2.25.0
+  - @medusajs/telemetry@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/utils@2.24.3
+  - @medusajs/deps@2.24.3
+  - @medusajs/telemetry@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- Updated dependencies [[`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/utils@2.24.2
+  - @medusajs/deps@2.24.2
+  - @medusajs/telemetry@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- Updated dependencies [[`fb5aa8e`](https://github.com/medusajs/medusa/commit/fb5aa8e7f5c74a186fc060cc7b02648b76bc9c26)]:
+  - @medusajs/utils@2.24.1
+  - @medusajs/deps@2.24.1
+  - @medusajs/telemetry@2.24.1
+
 ## 2.24.0
 
 ### Patch Changes

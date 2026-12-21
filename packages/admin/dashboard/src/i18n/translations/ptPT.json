@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opção exclusiva do produto"
+      "exclusiveOption": "Opção exclusiva do produto",
+      "globalOption": "Opção global: os seus valores são partilhados com outros produtos, por isso são criados e ordenados na página da opção"
     },
     "edit": {
       "header": "Editar Opção de Produto",
@@ -1285,6 +1286,7 @@
       "shippingSubtotal": "Subtotal de envio",
       "discountSubtotal": "Subtotal de desconto",
       "taxTotal": "Total de impostos",
+      "originalTotal": "Total original",
       "totalAfterDiscount": "Total após desconto"
     },
     "transfer": {
@@ -3766,6 +3768,8 @@
   },
   "errors": {
     "serverError": "Erro do servidor - Tenta novamente mais tarde.",
+    "passwordLoginBlocked": "O início de sessão foi bloqueado. Se esta palavra-passe tiver sido exposta numa violação de dados, repõe-na ou usa outro método de início de sessão.",
+    "passwordChangeBlocked": "Este pedido foi bloqueado. Tenta uma palavra-passe única que ainda não tenhas usado antes.",
     "invalidCredentials": "Email ou palavra-passe incorretos"
   },
   "statuses": {

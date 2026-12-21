@@ -946,7 +946,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "产品专属选项"
+      "exclusiveOption": "产品专属选项",
+      "globalOption": "全局选项：其值与其他产品共享，因此需在选项页面中创建和排序这些值"
     },
     "edit": {
       "header": "编辑产品选项",
@@ -1284,6 +1285,7 @@
       "shippingSubtotal": "运费小计",
       "discountSubtotal": "折扣小计",
       "taxTotal": "税费总计",
+      "originalTotal": "原始总计",
       "totalAfterDiscount": "折扣后总计"
     },
     "transfer": {
@@ -3758,6 +3760,8 @@
   },
   "errors": {
     "serverError": "服务器错误 - 请稍后重试。",
+    "passwordLoginBlocked": "登录已被阻止。如果此密码已在数据泄露事件中暴露，请重置密码或使用其他登录方式。",
+    "passwordChangeBlocked": "此请求已被阻止。请尝试使用您之前从未用过的唯一密码。",
     "invalidCredentials": "电子邮件或密码错误"
   },
   "statuses": {

@@ -158,6 +158,7 @@
  *   - products.options.is_exclusive
  *   - products.options.values.id
  *   - products.options.values.value
+ *   - products.options.values.rank
  *   - products.images.id
  *   - products.images.url
  *   - products.images.rank

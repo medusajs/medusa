@@ -1,5 +1,47 @@
 # @medusajs/payment
 
+## 2.25.0
+
+### Patch Changes
+
+- [#18396](https://github.com/medusajs/medusa/pull/18396) [`ab7408e`](https://github.com/medusajs/medusa/commit/ab7408ee5e785d0d77b32408bdd2cb30edb6cdf8) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(payment): return the existing account holder when a concurrent create inserts it first
+
+- [#18395](https://github.com/medusajs/medusa/pull/18395) [`274d9cb`](https://github.com/medusajs/medusa/commit/274d9cb11beaec9051da528d1d8572722f93ee1c) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(payment): scope the account holder idempotency key to the payment provider
+
+- Updated dependencies [[`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/framework@2.25.0
+  - @medusajs/oidc@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.3
+  - @medusajs/oidc@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- [#18241](https://github.com/medusajs/medusa/pull/18241) [`6ee15bf`](https://github.com/medusajs/medusa/commit/6ee15bfec4f47b61f674263391a25ca03eee2b76) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(types,payment,payment-stripe): pass the payment session id in the provider context on authorize, and let Stripe find a payment intent by it when the session is missing the intent id
+
+- Updated dependencies [[`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/framework@2.24.2
+  - @medusajs/oidc@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- [#18246](https://github.com/medusajs/medusa/pull/18246) [`8b1ab78`](https://github.com/medusajs/medusa/commit/8b1ab785ff1147c86216b50bf379d165a32c858f) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows,payment): refuse a refund one minor unit over the captured amount
+
+- [#18261](https://github.com/medusajs/medusa/pull/18261) [`3e0780a`](https://github.com/medusajs/medusa/commit/3e0780afc6dbae70de7f6c5d294aa6f73a4159a5) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(payment): update collection totals when replaying a succeeded refund
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.1
+  - @medusajs/oidc@2.24.1
+
 ## 2.24.0
 
 ### Patch Changes

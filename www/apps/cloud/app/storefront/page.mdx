@@ -49,6 +49,7 @@ Cloud's storefront hosting includes the following features:
 6. **SSL Certificates**: Cloud automatically provisions and renews SSL certificates for your custom domains, ensuring secure connections for your customers.
 8. **Environment-specific configurations**: Each environment (production, staging, previews) has its own configuration, allowing you to test changes without affecting the live storefront.
 9. **Performance settings**: Serve your storefront's pages from a CDN, run your storefront close to your Medusa backend, and more. Learn more in the [Storefront Settings](./settings/page.mdx) guide.
+10. **Image transformation**: Resize and convert your storefront's images, such as product images, with plain image URLs. Learn more in the [Image Transformation](./image-transformation/page.mdx) guide.
 
 ---
 
@@ -64,7 +65,7 @@ Exceeding these limits may incur [Flex Usage](../usage/page.mdx#what-is-flex-usa
 
 Cloud currently supports deploying storefronts built with the following frameworks:
 
-1. [Next.js](https://nextjs.org/) v15. v16 is also supported if you're not using a [proxy](https://nextjs.org/docs/app/getting-started/proxy).
+1. [Next.js](https://nextjs.org/) v15. v16 is also supported if you're not using a [proxy](https://nextjs.org/docs/app/getting-started/proxy) in a `proxy.ts` file. Use a `middleware.ts` file instead.
   - Cloud also supports Incremental Static Regeneration (ISR) for Next.js storefronts with revalidation. Learn more in the [Next.js ISR Caching](#nextjs-isr-caching) section.
 2. [SvelteKit](https://kit.svelte.dev/) v2.40.0+
 3. [Tanstack Start](https://tanstack.com/start) v1.132.0+ (React and Solid)
@@ -153,9 +154,16 @@ To reduce the requests your middleware sends:
 
 ### Next.js Image Optimization
 
-Cloud currently does not support Next.js image optimization for storefronts. The image optimization feature that uses the Next.js Image component's automatic optimization capabilities will not function as expected when deployed on Cloud.
+Next.js storefronts on Cloud support Next.js image optimization. The `/_next/image` route of the Next.js `Image` component resizes images following the `images` configuration in your `next.config` file, such as `remotePatterns` and `formats`.
 
-If your storefront relies on Next.js image optimization, you should configure an external image optimization service or disable the feature in your Next.js configuration.
+On Cloud, `/_next/image` resizes and converts images with [image transformation](./image-transformation/page.mdx), not with Next.js's `sharp`-based optimizer. So:
+
+- `/_next/image` only resizes images while [image transformation is on](./image-transformation/page.mdx#turn-image-transformation-on-or-off). When it's off, `/_next/image` serves the original images.
+- Its image transformations count toward your organization's [usage](../usage/page.mdx).
+- Next.js's `experimental.imgOptTimeoutInSeconds`, `imgOptMaxInputPixels`, and `imgOptConcurrency` options have no effect.
+- When you add `image/avif` to `images.formats`, large images may be served as WebP or JPEG instead. Learn more in the [AVIF Fallback for Large Images](./image-transformation/page.mdx#avif-fallback-for-large-images) section.
+
+To resize images in storefronts built with other frameworks, use [image transformation](./image-transformation/page.mdx).
 
 ### Injected Environment Variables
 

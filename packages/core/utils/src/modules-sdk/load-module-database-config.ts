@@ -107,19 +107,22 @@ export function loadDatabaseConfig(
     )
   }
 
-  /**
-   * Remove the ssl_mode parameter since it is not supported by
-   * the database
-   * driver but rather an internal parameter used by us.
-   */
-  database.clientUrl = database.clientUrl?.replace(
+  database.clientUrl = stripSslMode(database.clientUrl)
+  return database
+}
+
+/**
+ * Removes the `ssl_mode` query parameter from a database URL. It is Medusa's
+ * own parameter, which the database driver rejects.
+ */
+export function stripSslMode<T extends string | undefined>(url: T): T {
+  return url?.replace(
     /(\?|&)ssl_mode=[^&]*(&|$)/gi,
-    (match, prefix, suffix) => {
+    (_match, prefix: string, suffix: string) => {
       if (prefix === "?" && suffix === "&") return "?"
       if (prefix === "?" && suffix === "") return ""
       if (prefix === "&") return suffix
       return ""
     }
-  )
-  return database
+  ) as T
 }

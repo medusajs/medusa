@@ -244,6 +244,7 @@ jobs:
     timeout-minutes: 180
     permissions:
       contents: read
+      id-token: write
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -356,29 +357,39 @@ jobs:
           DB_HOST: localhost
           DB_USERNAME: postgres
         with:
-          anthropic_api_key: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
+          anthropic_federation_rule_id: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_UPDATE_DEPENDENCIES }}
+          anthropic_organization_id: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+          anthropic_service_account_id: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          # The env scrub forces the sandbox's write isolation on, and Edit/Write denies become read-only
+          # mounts for Bash too: anchor them to the workspace with only a trailing /**, or they reach
+          # node_modules and yarn fails with EROFS. check-patch.mjs still rejects migrations changes.
           settings: |
             {
               "permissions": {
                 "deny": [
                   "Read(//proc/**)",
-                  "Write(//**/.claude/**)",
-                  "Edit(//**/.claude/**)",
-                  "Write(//**/.github/**)",
-                  "Edit(//**/.github/**)",
-                  "Write(//**/.mcp.json)",
-                  "Edit(//**/.mcp.json)",
-                  "Write(//**/scripts/**)",
-                  "Edit(//**/scripts/**)",
-                  "Write(//**/migrations/**)",
-                  "Edit(//**/migrations/**)",
-                  "Write(//**/.yarnrc.yml)",
-                  "Edit(//**/.yarnrc.yml)",
-                  "Write(//**/.yarn/**)",
-                  "Edit(//**/.yarn/**)",
-                  "Write(//**/www/**)",
-                  "Edit(//**/www/**)"
+                  "Write(/${{ github.workspace }}/.claude/**)",
+                  "Edit(/${{ github.workspace }}/.claude/**)",
+                  "Write(/${{ github.workspace }}/.github/**)",
+                  "Edit(/${{ github.workspace }}/.github/**)",
+                  "Write(/${{ github.workspace }}/.mcp.json)",
+                  "Edit(/${{ github.workspace }}/.mcp.json)",
+                  "Write(/${{ github.workspace }}/scripts/**)",
+                  "Edit(/${{ github.workspace }}/scripts/**)",
+                  "Write(/${{ github.workspace }}/.yarnrc.yml)",
+                  "Edit(/${{ github.workspace }}/.yarnrc.yml)",
+                  "Write(/${{ github.workspace }}/.yarn/releases/**)",
+                  "Edit(/${{ github.workspace }}/.yarn/releases/**)",
+                  "Write(/${{ github.workspace }}/.yarn/patches/**)",
+                  "Edit(/${{ github.workspace }}/.yarn/patches/**)",
+                  "Write(/${{ github.workspace }}/www/**)",
+                  "Edit(/${{ github.workspace }}/www/**)"
                 ]
+              },
+              "sandbox": {
+                "filesystem": {
+                  "allowWrite": ["~/.yarn/berry"]
+                }
               }
             }
           claude_args: >-

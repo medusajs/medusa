@@ -63,6 +63,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
   protected queue_: Queue
   protected bullWorker_: Worker
+  protected readonly supportsInProcessSubscribers = true
 
   constructor(
     {
@@ -247,6 +248,15 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
         this.callInterceptors(eventData, { isGrouped: false })
       )
 
+      this.runInProcessSubscribers(
+        eventsToEmit.map(({ options, ...eventData }) => ({
+          ...eventData,
+          metadata: this.withPublishedAtMetadata(eventData.metadata),
+        }))
+      )
+
+      // In-process subscribers are not in this map, so an event only they
+      // subscribe to is not queued.
       const eventsWithSubscribers = eventsToEmit
         .filter((eventData) => {
           const eventSubscribers =
@@ -344,6 +354,16 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
         }
       )
     })
+
+    this.runInProcessSubscribers(
+      groupedEvents.map((jobData) => ({
+        name: jobData.name,
+        data: jobData.data.data,
+        metadata: this.withPublishedAtMetadata(
+          this.parseEventMetadataDates(jobData.data.metadata)
+        ),
+      }))
+    )
 
     const eventsWithSubscribers = groupedEvents
       .filter((jobData) => {

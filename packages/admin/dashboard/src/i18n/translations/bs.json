@@ -963,7 +963,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Ekskluzivna opcija proizvoda"
+      "exclusiveOption": "Ekskluzivna opcija proizvoda",
+      "globalOption": "Globalna opcija: njene vrijednosti se dijele s drugim proizvodima, pa se kreiraju i poredaju na stranici opcije"
     },
     "edit": {
       "header": "Uredi opciju proizvoda",
@@ -1305,6 +1306,7 @@
       "shippingSubtotal": "Međuzbroj dostave",
       "discountSubtotal": "Međuzbroj popusta",
       "taxTotal": "Ukupno porez",
+      "originalTotal": "Originalni ukupni iznos",
       "totalAfterDiscount": "Ukupno nakon popusta"
     },
     "transfer": {
@@ -3818,6 +3820,8 @@
   },
   "errors": {
     "serverError": "Greška na serveru - Pokušajte ponovo kasnije.",
+    "passwordLoginBlocked": "Prijava je blokirana. Ako je ova lozinka bila kompromitirana u curenju podataka, resetirajte je ili koristite drugi način prijave.",
+    "passwordChangeBlocked": "Ovaj zahtjev je blokiran. Pokušajte s jedinstvenom lozinkom koju prije niste koristili.",
     "invalidCredentials": "Pogrešan email ili lozinka"
   },
   "statuses": {

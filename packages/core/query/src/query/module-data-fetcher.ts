@@ -181,7 +181,8 @@ export class ModuleDataFetcher implements IRemoteDataFetcher {
     const service = this.modulesMap.get(serviceConfig.serviceName)!
 
     let filters = {}
-    const options = getAllFieldsAndRelations(expand)
+    const options: FieldsAndRelations & Record<string, any> =
+      getAllFieldsAndRelations(expand)
 
     const availableOptions = [
       "skip",
@@ -193,7 +194,6 @@ export class ModuleDataFetcher implements IRemoteDataFetcher {
       "order",
       "withDeleted",
       "options",
-      "__internal",
     ]
     const availableOptionsAlias = new Map([
       ["limit", "take"],
@@ -211,6 +211,17 @@ export class ModuleDataFetcher implements IRemoteDataFetcher {
           : arg.name
         options[argName] = arg.value
       }
+    }
+
+    // __internal drives raw cross-module join SQL, so it must only ever come
+    // from the joins Query compiled, never from caller-supplied args/options.
+    if (options.options) {
+      const { __internal, ...ormOptions } = options.options
+      options.options = ormOptions
+    }
+
+    if (expand.crossModuleJoins?.length) {
+      options.__internal = { crossModuleJoins: expand.crossModuleJoins }
     }
 
     delete options.args?.[BASE_PREFIX]

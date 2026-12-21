@@ -964,7 +964,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opcja przypisana tylko do produktu"
+      "exclusiveOption": "Opcja przypisana tylko do produktu",
+      "globalOption": "Opcja globalna: jej wartości są współdzielone z innymi produktami, dlatego tworzy się je i ustala ich kolejność na stronie opcji"
     },
     "edit": {
       "header": "Edytuj opcję produktu",
@@ -1705,6 +1706,7 @@
       "shippingSubtotal": "Koszt wysyłki",
       "discountSubtotal": "Wartość rabatów",
       "taxTotal": "Kwota podatku",
+      "originalTotal": "Łączna kwota pierwotna",
       "totalAfterDiscount": "Razem po rabacie"
     },
     "transfer": {
@@ -3847,6 +3849,8 @@
   },
   "errors": {
     "serverError": "Błąd serwera — spróbuj ponownie później.",
+    "passwordLoginBlocked": "Logowanie zostało zablokowane. Jeśli to hasło wyciekło w wyniku naruszenia danych, zresetuj je lub użyj innej metody logowania.",
+    "passwordChangeBlocked": "To żądanie zostało zablokowane. Spróbuj użyć unikalnego hasła, którego nie użyto wcześniej.",
     "invalidCredentials": "Zły adres e-mail lub hasło"
   },
   "statuses": {

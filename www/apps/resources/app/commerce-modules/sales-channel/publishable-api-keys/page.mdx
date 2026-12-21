@@ -26,6 +26,17 @@ curl http://localhost:9000/store/products \
 
 The Medusa application infers the associated sales channels and ensures that only data relevant to the sales channel are used.
 
+### Products Expanded Through Other Entities
+
+This scoping also applies to Store API routes that return products as a relation of another entity. These routes are:
+
+- [List Collections](!api!/store/collections/list-collections) and [Get a Collection](!api!/store/collections/get-a-collection).
+- [List Product Categories](!api!/store/product-categories/list-product-categories) and [Get a Product Category](!api!/store/product-categories/get-a-product-category).
+- [List Product Tags](!api!/store/product-tags/list-product-tags) and [Get a Product Tag](!api!/store/product-tags/get-a-product-tag).
+- [List Product Types](!api!/store/product-types/list-product-types) and [Get a Product Type](!api!/store/product-types/get-a-product-type).
+
+When you expand the `products` relation in these routes, for example, with `?fields=*products`, the response only includes published products that are available in at least one of the publishable API key's sales channels. If the publishable API key has no sales channels, the expanded `products` array is empty.
+
 ---
 
 ## How to Create a Publishable API Key?
@@ -65,6 +76,12 @@ export async function GET(
 In this example, you retrieve the scope's sales channel IDs using `req.publishable_key_context.sales_channel_ids`, whose value is an array of IDs.
 
 You can then use these IDs based on your business logic. For example, you can retrieve the sales channels' details using [Query](!docs!/learn/fundamentals/query).
+
+<Note>
+
+Medusa doesn't scope products to the publishable API key's sales channels in custom API routes. If your custom Store API route returns products as a relation of another entity, such as a collection, filter the products yourself. For example, use Query to retrieve the product IDs that match the `sales_channels.id` filter with the key's sales channel IDs, then remove the other products from the response.
+
+</Note>
 
 <Note title="Tip">
 

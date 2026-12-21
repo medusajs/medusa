@@ -1,9 +1,10 @@
-import { setBuildManifest } from "@medusajs/utils"
+import { GraphQLUtils, setBuildManifest } from "@medusajs/utils"
 import {
   cleanAndMergeSchema,
   getLastMergedSchemaInput,
   getLoadedSchema,
   getLoadedSchemaHash,
+  getSortedLoadedSchema,
   mergeLoadedSchema,
 } from "../medusa-app"
 import { MedusaModule } from "../medusa-module"
@@ -63,6 +64,27 @@ describe("schema merging", () => {
     } as any)
 
     expect(getLoadedSchemaHash()).toBe(hash)
+  })
+
+  it("gives the schemas in the same order whatever order they registered in", () => {
+    const printMerged = () =>
+      GraphQLUtils.print(mergeLoadedSchema(getSortedLoadedSchema()).typeDefs)
+    const sorted = getSortedLoadedSchema()
+    const merged = printMerged()
+    expect(sorted).toBe(`${orderSchema}\n${productSchema}`)
+
+    MedusaModule.clearInstances()
+    MedusaModule.setJoinerConfig("product", {
+      serviceName: "product",
+      schema: productSchema,
+    } as any)
+    MedusaModule.setJoinerConfig("order", {
+      serviceName: "order",
+      schema: orderSchema,
+    } as any)
+
+    expect(getSortedLoadedSchema()).toBe(sorted)
+    expect(printMerged()).toBe(merged)
   })
 
   it("changes the hash when a schema changes", () => {

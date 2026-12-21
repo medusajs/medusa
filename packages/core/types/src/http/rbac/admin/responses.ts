@@ -155,6 +155,7 @@ export interface AdminRbacAssignablePoliciesListResponse {
 export interface AdminRbacMePermissionsResponse {
   /**
    * The actor's effective `resource:operation` permissions, with wildcards already expanded.
+   * Includes `*:*` when the actor holds the super admin grant.
    */
   permissions: string[]
   /**

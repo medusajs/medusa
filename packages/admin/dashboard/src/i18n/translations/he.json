@@ -979,7 +979,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "אפשרות בלעדית למוצר"
+      "exclusiveOption": "אפשרות בלעדית למוצר",
+      "globalOption": "אפשרות גלובלית: הערכים שלה משותפים עם מוצרים אחרים, ולכן הם נוצרים וממוינים מדף האפשרות"
     },
     "edit": {
       "header": "ערוך אפשרות מוצר",
@@ -1325,6 +1326,7 @@
       "shippingSubtotal": "סכום ביניים משלוח",
       "discountSubtotal": "סכום ביניים הנחה",
       "taxTotal": "סך מס",
+      "originalTotal": "סה\"כ מקורי",
       "totalAfterDiscount": "סה\"כ לאחר הנחה"
     },
     "transfer": {
@@ -3864,6 +3866,8 @@
   },
   "errors": {
     "serverError": "שגיאת שרת - נסה שוב מאוחר יותר.",
+    "passwordLoginBlocked": "ההתחברות נחסמה. אם הסיסמה הזו נחשפה בפריצת נתונים, אפס אותה או השתמש בשיטת התחברות אחרת.",
+    "passwordChangeBlocked": "הבקשה נחסמה. נסה סיסמה ייחודית שלא השתמשת בה בעבר.",
     "invalidCredentials": "אימייל או סיסמה שגויים"
   },
   "statuses": {

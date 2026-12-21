@@ -442,6 +442,20 @@ export const generatedSidebars = [
                 "title": "Settings",
                 "path": "/storefront/settings",
                 "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Image Transformation",
+                "path": "/storefront/image-transformation",
+                "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Troubleshooting",
+                "path": "/storefront/troubleshooting",
+                "children": []
               }
             ]
           },
@@ -823,6 +837,13 @@ export const generatedSidebars = [
                 "type": "link",
                 "title": "HTTP",
                 "path": "/monitoring/http",
+                "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Images",
+                "path": "/monitoring/images",
                 "children": []
               }
             ]

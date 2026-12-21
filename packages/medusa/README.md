@@ -48,7 +48,7 @@
 ## Features
 
 - **Commerce server**: Express-based HTTP server with the Store API (`/store`), Admin API (`/admin`), Auth API (`/auth`), and webhook routes (`/hooks`).
-- **CLI commands**: implementations of `develop`, `start`, `build`, `exec`, `user`, `lint`, `db:*`, and `plugin:*`, run through the `medusa` binary from `@medusajs/cli`.
+- **CLI commands**: implementations of `develop`, `start`, `build`, `exec`, `user`, `lint`, `bundle:analyze`, `db:*`, and `plugin:*`, run through the `medusa` binary from `@medusajs/cli`.
 - **Default modules**: re-exports every official module and provider (Cart, Product, Order, Payment, Auth, File, Event Bus, Workflow Engine, and more) at `@medusajs/medusa/<name>`, so they need no separate install.
 - **Workflows**: re-exports `@medusajs/core-flows` at `@medusajs/medusa/core-flows`.
 
@@ -63,6 +63,8 @@ npx create-medusa-app@latest my-medusa-store
 Requires Node.js `>=22.22.0`.
 
 ## Usage
+
+`medusa build --bundle` warns when a `require.resolve()` lookup observed during collection conflicts with the first recorded path for that specifier. The build continues with the first path. Check the two callers in the warning and align their dependencies.
 
 Register a module or provider shipped with this package by its `@medusajs/medusa/<name>` path in `medusa-config.ts`:
 

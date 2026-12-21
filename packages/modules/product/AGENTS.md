@@ -19,7 +19,7 @@ await productModuleService.createProducts({
 **Data models** (`src/models`):
 
 - `Product` (`prod_`, `handle`, `status`, `discountable`, customs fields) -> `ProductVariant` (`variant_`, `sku`/`barcode`/`ean`/`upc`, `manage_inventory`, `allow_backorder`, `variant_rank`), `ProductImage` (`img_`, `rank`), many-to-many `ProductTag`, `ProductCategory`, belongs-to `ProductType`, `ProductCollection`.
-- Options (since 2.16.0): `ProductOption` (`opt_`, `is_exclusive`) is linked to products through `ProductProductOption` (`prodopt_`), which selects a subset of the option's `ProductOptionValue`s via `ProductProductOptionValue`. Global options (`is_exclusive: false`) are shared across products; options created inline in `createProducts` default to exclusive.
+- Options (since 2.16.0): `ProductOption` (`opt_`, `is_exclusive`) is linked to products through `ProductProductOption` (`prodopt_`), which selects a subset of the option's `ProductOptionValue`s via `ProductProductOptionValue`. `ProductProductOption.rank` is the option's position on that product; `ProductOptionValue.rank` orders the values of an option for every product linking it. Global options (`is_exclusive: false`) are shared across products; options created inline in `createProducts` default to exclusive.
 - Variants link to option values (many-to-many) and to images via `ProductVariantProductImage`.
 - `ProductCategory` (`pcat_`): tree with `parent_category`, `mpath`, sibling `rank`, `is_active`, `is_internal`.
 
@@ -37,6 +37,7 @@ Docs: https://docs.medusajs.com/resources/commerce-modules/product.md, https://d
 - `src/repositories/product-category.ts` builds the tree from `mpath` (`include_descendants_tree` / `include_ancestors_tree` filters) and reranks siblings on create/update/delete. `src/services/product-category.ts` wraps it.
 - `src/utils/published-products-context.ts`: when filters carry the published-products query context, `products` relations are populated with published products only.
 - `src/utils/compute-option-link-changes.ts`, `resolve-allowed-option-values.ts`, `build-option-value-filter-query.ts`: option/value linking and filtering by option values.
+- `ProductRepository.getOptionOrderByProductIds` (`src/repositories/product.ts`) returns the position of each product's linked options and values in one query; `filterAndSortOptions` applies it to serialized products.
 
 ## Development
 
@@ -59,4 +60,6 @@ yarn migration:create          # after any change in src/models
 - Tags must exist before being associated with a product (`Tag with id ... not found`).
 - Deleting a category with children throws `NOT_ALLOWED`.
 - `variants.images` is computed after loading (`assignImagesToVariants`): each variant gets the product's general images (not assigned to any variant) plus its own assigned ones; the raw m:n relation only holds explicit assignments.
-- `options.values` on a product is filtered to the values that product links through `ProductProductOption`, not every value of a shared option (`filterOptionValues`).
+- `options.values` on a product is filtered to the values that product links through `ProductProductOption`, not every value of a shared option (`filterAndSortOptions`).
+- A product's `options`, their `values` and `variants.options` are sorted after loading (`filterAndSortOptions`), not by the ORM: options by the rank of their link to the product, values by their own rank (unranked last), ties by creation order. `listProductVariants` and `listProductOptions` don't go through it.
+- A product's options are ordered by the array that sets them: `options` in `createProducts`, `option_ids` in `updateProducts` (it also links and unlinks). `addProductOptionToProduct` appends. Value ranks: `ranks` in `updateProductOptionValuesOnProduct` only works for exclusive options; values of a global option are ranked with `updateProductOptions`. Values created without ranks are ranked in the order they are passed.

@@ -979,7 +979,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Možnost exkluzivní pro produkt"
+      "exclusiveOption": "Možnost exkluzivní pro produkt",
+      "globalOption": "Globální možnost: její hodnoty jsou sdíleny s dalšími produkty, proto se vytvářejí a řadí na stránce této možnosti"
     },
     "edit": {
       "header": "Upravit možnost produktu",
@@ -1313,6 +1314,7 @@
       "shippingSubtotal": "Mezisoučet dopravy",
       "discountSubtotal": "Mezisoučet slevy",
       "taxTotal": "DPH celkem",
+      "originalTotal": "Původní celkový součet",
       "totalAfterDiscount": "Celkem po slevě"
     },
     "transfer": {
@@ -3766,6 +3768,8 @@
   },
   "errors": {
     "serverError": "Chyba serveru - Zkuste to později.",
+    "passwordLoginBlocked": "Přihlášení bylo zablokováno. Pokud toto heslo uniklo při úniku dat, obnovte ho, nebo použijte jiný způsob přihlášení.",
+    "passwordChangeBlocked": "Tento požadavek byl zablokován. Zkuste jedinečné heslo, které jste dříve nepoužili.",
     "invalidCredentials": "Špatný e-mail nebo heslo"
   },
   "statuses": {

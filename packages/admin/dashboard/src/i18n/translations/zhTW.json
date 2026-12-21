@@ -946,7 +946,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "商品專屬選項"
+      "exclusiveOption": "商品專屬選項",
+      "globalOption": "全域選項：其值會與其他商品共用，因此需在該選項的頁面建立及排序"
     },
     "edit": {
       "header": "編輯商品選項",
@@ -1284,6 +1285,7 @@
       "shippingSubtotal": "運送小計",
       "discountSubtotal": "折扣小計",
       "taxTotal": "稅金總計",
+      "originalTotal": "原始總計",
       "totalAfterDiscount": "折扣後總計"
     },
     "transfer": {
@@ -3757,6 +3759,8 @@
   },
   "errors": {
     "serverError": "伺服器錯誤 - 請稍後再試。",
+    "passwordLoginBlocked": "登入已被封鎖。如果此密碼曾在資料外洩事件中曝光，請重設密碼或改用其他登入方式。",
+    "passwordChangeBlocked": "此要求已被封鎖。請嘗試使用您先前未曾使用過的獨特密碼。",
     "invalidCredentials": "電子郵件或密碼錯誤"
   },
   "statuses": {

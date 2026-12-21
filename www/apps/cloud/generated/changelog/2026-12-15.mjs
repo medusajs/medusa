@@ -1,10 +1,10 @@
 /** @type {import("../../utils/changelog").ChangelogEntry} */
 export default {
   date: "2026-12-15",
-  title: "Kustom support in Medusa Payments",
+  title: "Storefront image transformation",
   summary:
-    "Medusa Payments supports Kustom Checkout as an official payment solution, with a guide to set it up in your Medusa application.",
-  image: "https://res.cloudinary.com/dza7lstvk/image/upload/v1797321220/Cloud%20Changelog/dec-15-7bc97d.png",
-  content: `- Medusa Payments now supports [Kustom Checkout](https://docs.medusajs.com/cloud/payments/accounts/kustom) as an official payment solution. The **Payment accounts** page shows a **Kustom** card under **Other official payment solutions**, next to the Stripe and Adyen cards. Click **View guide** to set up Kustom Checkout in your Medusa application.
-- The card to set up a Medusa Payments account is now titled **Medusa Payments**. Previously, it was titled **Managed**.`,
+    "Storefronts can resize and convert images at the /medusa-cdn/images path, with per-environment limits and allowed origins.",
+  image: "https://res.cloudinary.com/dza7lstvk/image/upload/v1797236656/Cloud%20Changelog/dec-14-9128ae.png",
+  content: `- Storefronts can now resize and convert images, such as product images, at the \`/medusa-cdn/images/<options>/<source>\` path of their domain. Turn it on or off from the new **Image transformation** section of an environment's **Storefront** page. Medusa turns it on in new storefront environments. Refer to [Storefront Image Transformation](https://docs.medusajs.com/cloud/storefront/image-transformation) for more details.
+- The **Image transformation** section also lets you add other domains to transform images from, and set the widths and qualities that the storefront transforms images to. Refer to [Storefront Image Transformation](https://docs.medusajs.com/cloud/storefront/image-transformation#configure-allowed-widths-and-qualities) for more details.`,
 }

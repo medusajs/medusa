@@ -732,6 +732,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/steps/validateCartShippingCountryStep",
+                  "title": "validateCartShippingCountryStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/steps/validateCartShippingOptionsPriceStep",
                   "title": "validateCartShippingOptionsPriceStep",
                   "description": "",
@@ -5341,6 +5349,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/steps/setProductOptionRanksStep",
+                  "title": "setProductOptionRanksStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/steps/updateCollectionsStep",
                   "title": "updateCollectionsStep",
                   "description": "",
@@ -7994,14 +8010,6 @@ const generatedgeneratedReferencesSidebarSidebar = {
           "initialOpen": true,
           "autogenerate_path": "/references/workflows/functions",
           "children": [
-            {
-              "loaded": true,
-              "type": "link",
-              "path": "/references/workflows/applyStep",
-              "title": "applyStep",
-              "description": "",
-              "children": []
-            },
             {
               "loaded": true,
               "type": "link",

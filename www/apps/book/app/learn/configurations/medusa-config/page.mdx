@@ -198,7 +198,7 @@ module.exports = defineConfig({
 
 <Note title="Tip">
 
-When you disable `rejectUnauthorized`, make sure to also add `?ssl_mode=disable` to the end of the [databaseUrl](#databaseUrl) as well.
+If your database doesn't support SSL, such as a PostgreSQL Docker container, add `?sslmode=disable` to the end of the [databaseUrl](#databaseUrl) to disable SSL. Don't add it when your database requires SSL, since it overrides the `ssl` option. Learn more in the [Database Errors troubleshooting guide](!resources!/troubleshooting/database-errors).
 
 </Note>
 
@@ -1386,6 +1386,25 @@ Patterns can't be absolute paths or contain `..`.
 module.exports = defineConfig({
   bundle: {
     include: ["src/templates/**/*.html"],
+  },
+  // ...
+})
+```
+
+### external
+
+The `bundle.external` configuration is an array of names of packages to keep out of the bundle. It's available since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4).
+
+Use it for packages that break when the build compiles them into the bundle, such as packages that locate a platform binary or their own files at runtime. The build copies each listed package whole next to the bundle, with its installed dependencies, including optional ones. The bundled application loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`, not a path or a subpath. The build skips a package that isn't installed and logs a warning.
+
+#### Example
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
   },
   // ...
 })

@@ -600,6 +600,7 @@
  *   - metadata
  *   - values.id
  *   - values.value
+ *   - values.rank
  * 
 */
 
