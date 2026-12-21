@@ -1,5 +1,5 @@
-import { PeriodicTask, PeriodicTasks } from "../recovery/periodic"
-import { FakeClock, flushPromises } from "./__fixtures__/testing"
+import { PeriodicTask, PeriodicTasks } from ".."
+import { FakeClock, flushPromises } from "../__fixtures__/fake-clock"
 
 const MINUTE = 60_000
 const HOUR = 60 * MINUTE
@@ -35,6 +35,31 @@ describe("PeriodicTasks", () => {
     await flushPromises()
 
     expect(runs.retention).toBe(2)
+  })
+
+  it("does not start a task again while its previous run is going", async () => {
+    let finish!: () => void
+    let started = 0
+    tasks = new PeriodicTasks(clock, () => {})
+    tasks.start([
+      {
+        name: "slow",
+        everyMs: 30 * MINUTE,
+        run: () => {
+          started++
+          return new Promise<void>((resolve) => (finish = resolve))
+        },
+      },
+    ])
+    await clock.advance(0)
+    await clock.advance(2 * HOUR)
+    expect(started).toBe(1)
+
+    finish()
+    await flushPromises()
+    await clock.advance(30 * MINUTE)
+    expect(started).toBe(2)
+    finish()
   })
 
   describe("quiet", () => {

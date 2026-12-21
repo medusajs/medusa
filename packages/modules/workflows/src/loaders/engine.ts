@@ -33,6 +33,7 @@ import {
   acquireEngineKnex,
   ApplicationKnex,
   createEngineKnex,
+  EngineKnex,
   enginePoolSize,
   notifierChannel,
 } from "./engine-pool"
@@ -93,8 +94,7 @@ function createNotifier(
 function createStore(
   options: WorkflowsModuleOptions,
   knex: ApplicationKnex | undefined,
-  configModule: ConfigModule | undefined,
-  logger?: Logger
+  configModule: ConfigModule | undefined
 ): { store: Store; client?: SqlClient; close?: () => Promise<void> } {
   const storeType = options.store ?? (knex ? "postgres" : "memory")
   if (storeType === "memory") {
@@ -110,24 +110,29 @@ function createStore(
   const clientOptions = { preparedStatements: !!options.preparedStatements }
   const enginePool = acquireEngineKnex(configModule, knex, {
     max: enginePoolSize(options.maxConcurrentRuns),
-    logger,
   })
-  const engineKnex = enginePool.value
-  const heartbeatKnex = engineKnex
-    ? createEngineKnex(configModule, knex, { max: 1 })
-    : undefined
-  const client = fromKnex(engineKnex ?? knex, clientOptions)
-  const store = new PostgresStore({
-    client,
-    heartbeatClient: heartbeatKnex
-      ? fromKnex(heartbeatKnex, clientOptions)
-      : undefined,
-    queryClient: fromKnex(knex),
-  })
+  let heartbeatKnex: EngineKnex | undefined
   const close = async () => {
     await Promise.all([enginePool.release(), heartbeatKnex?.destroy()])
   }
-  return { store, client, close }
+  try {
+    const engineKnex = enginePool.value
+    heartbeatKnex = engineKnex
+      ? createEngineKnex(configModule, knex, { max: 1 })
+      : undefined
+    const client = fromKnex(engineKnex ?? knex, clientOptions)
+    const store = new PostgresStore({
+      client,
+      heartbeatClient: heartbeatKnex
+        ? fromKnex(heartbeatKnex, clientOptions)
+        : undefined,
+      queryClient: fromKnex(knex),
+    })
+    return { store, client, close }
+  } catch (error) {
+    void close().catch(() => undefined)
+    throw error
+  }
 }
 
 export default async function engineLoader({
@@ -146,10 +151,21 @@ export default async function engineLoader({
     store,
     client,
     close: closeStore,
-  } = createStore(options, knex, configModule, logger)
-  const { notifier, close: closeNotifier } = client
-    ? createNotifier(options, notifierChannel(configModule, knex), logger)
-    : {}
+  } = createStore(options, knex, configModule)
+  let notifierHandle: ReturnType<typeof createNotifier> = {}
+  try {
+    if (client) {
+      notifierHandle = createNotifier(
+        options,
+        notifierChannel(configModule, knex),
+        logger
+      )
+    }
+  } catch (error) {
+    await closeStore?.()
+    throw error
+  }
+  const { notifier, close: closeNotifier } = notifierHandle
   const workerMode = configModule?.projectConfig?.workerMode ?? "shared"
 
   // Grouped events are staged with the run and published, through the event

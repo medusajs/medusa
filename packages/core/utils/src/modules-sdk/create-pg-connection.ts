@@ -58,7 +58,7 @@ export function createPgConnection(options: Options) {
     },
   })
   Object.defineProperty(connection, pgConnectionOptionsSymbol, {
-    value: options,
+    value: Object.freeze({ ...options, pool: undefined }),
   })
   return connection
 }

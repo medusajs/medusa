@@ -3,7 +3,10 @@ import {
   createDispatcherPool,
   databaseChannel,
 } from "../dispatcher-pool"
-import { createPgConnection } from "../create-pg-connection"
+import {
+  createPgConnection,
+  pgConnectionOptionsSymbol,
+} from "../create-pg-connection"
 
 const URL = "postgres://user:secret@localhost:5432/app"
 const config = (databaseUrl: string, databaseSchema?: string) => ({
@@ -34,6 +37,9 @@ describe("createDispatcherPool", () => {
       expect(knex!.client.config.connection.connectionString).toBe(URL)
       expect(knex!.client.config.searchPath).toBe("store")
       expect(knex!.client.pool.max).toBe(4)
+      expect(Object.isFrozen((shared as any)[pgConnectionOptionsSymbol])).toBe(
+        true
+      )
     } finally {
       await knex?.destroy()
       await shared.destroy()
@@ -67,29 +73,24 @@ describe("databaseChannel", () => {
 })
 
 describe("acquireDispatcherPool", () => {
-  it("shares one pool per database, sized by the first caller", async () => {
-    const warn = jest.fn()
+  it("shares one pool per database and credentials, grown to the largest request", async () => {
     const first = acquireDispatcherPool(config(URL), undefined, { max: 5 })
-    const smaller = acquireDispatcherPool(
+    const smaller = acquireDispatcherPool(config(URL), undefined, { max: 2 })
+    const larger = acquireDispatcherPool(config(URL), undefined, { max: 8 })
+    const otherUser = acquireDispatcherPool(
       config("postgres://other@localhost:5432/app"),
-      undefined,
-      { max: 2, logger: { warn } }
+      undefined
     )
-    const larger = acquireDispatcherPool(config(URL), undefined, {
-      max: 8,
-      logger: { warn },
-    })
-    const other = acquireDispatcherPool(
+    const otherDatabase = acquireDispatcherPool(
       config("postgres://localhost:5432/events"),
       undefined
     )
 
     expect(smaller.value).toBe(first.value)
     expect(larger.value).toBe(first.value)
-    expect(other.value).not.toBe(first.value)
-    expect(first.value!.client.pool.max).toBe(5)
-    expect(warn).toHaveBeenCalledTimes(1)
-    expect(warn.mock.calls[0][0]).toContain("5 connections")
+    expect(otherUser.value).not.toBe(first.value)
+    expect(otherDatabase.value).not.toBe(first.value)
+    expect(first.value!.client.pool.max).toBe(8)
 
     const knex = first.value!
     await first.release()
@@ -98,7 +99,58 @@ describe("acquireDispatcherPool", () => {
     await larger.release()
     // knex drops its pool when destroyed.
     expect(knex.client.pool).toBeUndefined()
-    await other.release()
+    await otherUser.release()
+    await otherDatabase.release()
+  })
+
+  it("shares a pool only between identical connection settings", async () => {
+    const plain = acquireDispatcherPool(config(URL), undefined)
+    const withParams = acquireDispatcherPool(
+      config(`${URL}?application_name=events`),
+      undefined
+    )
+    const withSsl = acquireDispatcherPool(
+      {
+        projectConfig: {
+          databaseUrl: URL,
+          databaseDriverOptions: { ssl: { rejectUnauthorized: false } },
+        },
+      },
+      undefined
+    )
+    const sameSsl = acquireDispatcherPool(
+      {
+        projectConfig: {
+          databaseUrl: URL,
+          databaseDriverOptions: { ssl: { rejectUnauthorized: false } },
+        },
+      },
+      undefined
+    )
+
+    expect(withParams.value).not.toBe(plain.value)
+    expect(withSsl.value).not.toBe(plain.value)
+    expect(sameSsl.value).toBe(withSsl.value)
+    await Promise.all(
+      [plain, withParams, withSsl, sameSsl].map((handle) => handle.release())
+    )
+  })
+
+  it("never shares a pool whose driver options hold a function", async () => {
+    const dynamic = () => ({
+      projectConfig: {
+        databaseUrl: URL,
+        databaseDriverOptions: { dynamicPassword: async () => "secret" },
+      },
+    })
+    const first = acquireDispatcherPool(dynamic(), undefined)
+    const second = acquireDispatcherPool(dynamic(), undefined)
+
+    expect(second.value).not.toBe(first.value)
+    const knex = first.value!
+    await first.release()
+    expect(knex.client.pool).toBeUndefined()
+    await second.release()
   })
 
   it("has no pool for a connection it cannot copy", async () => {

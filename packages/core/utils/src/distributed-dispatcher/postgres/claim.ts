@@ -7,8 +7,10 @@ export const msInterval = (value: string) =>
   `(${value}::bigint * interval '1 millisecond')`
 
 /**
- * The parts of a claim statement. Values are SQL text: parameters (`$n`),
- * columns or expressions.
+ * The parts of a claim statement. `table`, `alias`, `key`, `ownerColumn` and
+ * `leaseColumn` are identifiers. The others are SQL text, such as parameters
+ * (`$n`), columns or expressions, pasted in as is: never build them from
+ * input.
  */
 export interface ClaimSql {
   table: string
@@ -45,19 +47,23 @@ export interface ClaimSql {
  * instances can claim from one table at once.
  */
 export function claimSql(claim: ClaimSql) {
-  const key = claim.key ?? "id"
-  const selected = claim.alias
-    ? `${claim.alias}.${key} FROM ${claim.table} ${claim.alias}`
-    : `${key} FROM ${claim.table}`
-  const lock = claim.alias
-    ? `FOR UPDATE OF ${claim.alias} SKIP LOCKED`
+  const table = identifier(claim.table, "table", true)
+  const alias = claim.alias && identifier(claim.alias, "alias")
+  const key = identifier(claim.key ?? "id", "key")
+  const ownerColumn = identifier(claim.ownerColumn, "ownerColumn")
+  const leaseColumn = identifier(claim.leaseColumn, "leaseColumn")
+  const selected = alias
+    ? `${alias}.${key} FROM ${table} ${alias}`
+    : `${key} FROM ${table}`
+  const lock = alias
+    ? `FOR UPDATE OF ${alias} SKIP LOCKED`
     : `FOR UPDATE SKIP LOCKED`
   const set = [
-    `${claim.ownerColumn} = ${claim.owner}`,
-    `${claim.leaseColumn} = now() + ${msInterval(claim.claimMs)}`,
+    `${ownerColumn} = ${claim.owner}`,
+    `${leaseColumn} = now() + ${msInterval(claim.claimMs)}`,
     ...(claim.alsoSet ?? []),
   ].join(",\n           ")
-  return `UPDATE ${claim.table}
+  return `UPDATE ${table}
        SET ${set}
        WHERE ${key} IN (
          SELECT ${selected}
@@ -67,6 +73,16 @@ export function claimSql(claim: ClaimSql) {
          ${lock}
        )
        RETURNING ${claim.returning}`
+}
+
+const IDENTIFIER = /^[a-z_][a-z0-9_$]*$/i
+
+function identifier(name: string, part: string, qualified = false) {
+  const parts = qualified ? name.split(".") : [name]
+  if (parts.length > 2 || !parts.every((p) => IDENTIFIER.test(p))) {
+    throw new Error(`claimSql: invalid ${part} "${name}"`)
+  }
+  return name
 }
 
 /**

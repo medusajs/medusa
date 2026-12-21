@@ -48,7 +48,7 @@ export function createEngineKnex(
 export function acquireEngineKnex(
   configModule: ConfigModule | undefined,
   shared: ApplicationKnex | undefined,
-  options: { max?: number; logger?: { warn(message: string): void } } = {}
+  options: { max?: number } = {}
 ) {
   return ModulesSdkUtils.acquireDispatcherPool(configModule, shared, options)
 }

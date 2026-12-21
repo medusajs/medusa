@@ -19,10 +19,6 @@ type RedisSubscriber = {
     event: "message",
     listener: (channel: string, message: string) => void
   ): unknown
-  off?(
-    event: "message",
-    listener: (channel: string, message: string) => void
-  ): unknown
   /**
    * The connection's state, as ioredis reports it: "ready" when connected.
    * Without it the notifier counts as connected.
@@ -110,6 +106,32 @@ export function createRedisNotifier<
     await options.subscriber.unsubscribe(channel)
   }
 
+  // One listener on the connection, whatever the number of subscribers.
+  const handlers = new Map<string, Set<(message: string) => void>>()
+  options.subscriber.on("message", (channel, message) => {
+    for (const handle of handlers.get(channel) ?? []) {
+      handle(message)
+    }
+  })
+  const addHandler = (channel: string, handle: (message: string) => void) => {
+    const set = handlers.get(channel)
+    if (set) {
+      set.add(handle)
+    } else {
+      handlers.set(channel, new Set([handle]))
+    }
+  }
+  const removeHandler = (
+    channel: string,
+    handle: (message: string) => void
+  ) => {
+    const set = handlers.get(channel)
+    set?.delete(handle)
+    if (set?.size === 0) {
+      handlers.delete(channel)
+    }
+  }
+
   // Messages are received on the subscriber's connection, and ioredis
   // subscribes it to its channels again when it reconnects.
   const connected = () =>
@@ -151,23 +173,24 @@ export function createRedisNotifier<
       if (subscribeOptions?.wake !== false) {
         subscribed.push(wakeChannel(subscribeOptions?.target))
       }
-      const listener = (incoming: string, message: string) => {
-        if (!subscribed.includes(incoming)) {
-          return
-        }
+      const handle = (message: string) => {
         try {
           handler(JSON.parse(message))
         } catch {
           // A malformed message is dropped.
         }
       }
-      const unsubscribe = async (channels: string[]) => {
-        options.subscriber.off?.("message", listener)
-        for (const channel of channels) {
+      const leave = async (joined: string[]) => {
+        for (const channel of subscribed) {
+          removeHandler(channel, handle)
+        }
+        for (const channel of joined) {
           await unsubscribeChannel(channel)
         }
       }
-      options.subscriber.on("message", listener)
+      for (const channel of subscribed) {
+        addHandler(channel, handle)
+      }
       const joined: string[] = []
       try {
         for (const channel of subscribed) {
@@ -176,10 +199,10 @@ export function createRedisNotifier<
         }
       } catch (error) {
         // `subscribeChannel` already dropped the channel that failed.
-        await unsubscribe(joined).catch(() => undefined)
+        await leave(joined).catch(() => undefined)
         throw error
       }
-      return () => unsubscribe(subscribed)
+      return () => leave(subscribed)
     },
     async claimWake(owner, ttlMs, target) {
       const result = await options.publisher.eval(

@@ -56,4 +56,71 @@ describe("acquireRedisNotifier", () => {
     expect(opened[1].disconnect).toHaveBeenCalled()
     await other.release()
   })
+
+  it("reports a lost connection to every caller until it releases", async () => {
+    const opened: ReturnType<typeof connection>[] = []
+    const connect = () => {
+      const client = connection()
+      opened.push(client)
+      return client as never
+    }
+    const firstLost = jest.fn()
+    const secondLost = jest.fn()
+    const first = acquireRedisNotifier({
+      url: "redis://b",
+      channel: "app",
+      connect,
+      onConnectionLost: firstLost,
+    })
+    const second = acquireRedisNotifier({
+      url: "redis://b",
+      channel: "app",
+      connect,
+      onConnectionLost: secondLost,
+    })
+
+    opened[0].emit("error", new Error("down"))
+    expect(firstLost).toHaveBeenCalledTimes(1)
+    expect(secondLost).toHaveBeenCalledTimes(1)
+
+    await first.release()
+    opened[0].emit("ready")
+    opened[0].emit("error", new Error("down"))
+    expect(firstLost).toHaveBeenCalledTimes(1)
+    expect(secondLost).toHaveBeenCalledTimes(2)
+    await second.release()
+  })
+
+  it("keeps delivering to one caller after another releases", async () => {
+    const opened: ReturnType<typeof connection>[] = []
+    const connect = () => {
+      const client = connection()
+      opened.push(client)
+      return client as never
+    }
+    const first = acquireRedisNotifier<{ type: "event" }>({
+      url: "redis://c",
+      channel: "app",
+      connect,
+    })
+    const second = acquireRedisNotifier<{ type: "event" }>({
+      url: "redis://c",
+      channel: "app",
+      connect,
+    })
+    const firstHandler = jest.fn()
+    const secondHandler = jest.fn()
+    const leaveFirst = await first.value.subscribe(firstHandler)
+    await second.value.subscribe(secondHandler)
+
+    await leaveFirst()
+    await first.release()
+    const subscriber = opened[1]
+    subscriber.emit("message", "app:events", JSON.stringify({ type: "event" }))
+
+    expect(firstHandler).not.toHaveBeenCalled()
+    expect(secondHandler).toHaveBeenCalledWith({ type: "event" })
+    expect(subscriber.disconnect).not.toHaveBeenCalled()
+    await second.release()
+  })
 })

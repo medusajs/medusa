@@ -51,6 +51,31 @@ describe("claimSql", () => {
     expect(sql).toContain("updated_at = now()")
     expect(sql).toContain("FOR UPDATE SKIP LOCKED")
   })
+
+  it("rejects identifiers that are not plain names", () => {
+    const claim = {
+      table: "app.queue",
+      owner: "$1",
+      claimMs: "$2",
+      ownerColumn: "owner",
+      leaseColumn: "until",
+      where: "true",
+      orderBy: "id",
+      limit: "1",
+      returning: "id",
+    }
+    expect(claimSql(claim)).toContain("UPDATE app.queue")
+    expect(() => claimSql({ ...claim, table: "queue; DROP TABLE x" })).toThrow(
+      'invalid table "queue; DROP TABLE x"'
+    )
+    expect(() => claimSql({ ...claim, key: "id) OR (true" })).toThrow(
+      "invalid key"
+    )
+    expect(() => claimSql({ ...claim, alias: "a.b" })).toThrow("invalid alias")
+    expect(() => claimSql({ ...claim, ownerColumn: "x = 1, y" })).toThrow(
+      "invalid ownerColumn"
+    )
+  })
 })
 
 describe("backoff", () => {

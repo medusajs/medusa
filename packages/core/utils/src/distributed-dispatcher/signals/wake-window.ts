@@ -9,7 +9,8 @@ export const WAKE_COALESCE_MS = 50
  */
 export function createWakeWindow(
   deliver: (message: WakeMessage) => Promise<unknown> | unknown,
-  windowMs = WAKE_COALESCE_MS
+  windowMs = WAKE_COALESCE_MS,
+  onClosed?: () => void
 ) {
   let timer: ReturnType<typeof setTimeout> | undefined
   let pending: WakeMessage | undefined
@@ -21,6 +22,7 @@ export function createWakeWindow(
     if (next) {
       void Promise.resolve(deliver(next)).catch(() => undefined)
     }
+    onClosed?.()
   }
 
   return {
@@ -38,7 +40,7 @@ export function createWakeWindow(
 
 /**
  * One wake window per target, so a burst of wakes for one target does not
- * swallow another target's wake.
+ * swallow another target's wake. A window is dropped once it closes.
  */
 export function createWakeWindows(
   deliver: (message: WakeMessage) => Promise<unknown> | unknown,
@@ -49,11 +51,19 @@ export function createWakeWindows(
     ReturnType<typeof createWakeWindow>
   >()
   return {
+    get size() {
+      return windows.size
+    },
     send(message: WakeMessage) {
       let window = windows.get(message.target)
       if (!window) {
-        window = createWakeWindow(deliver, windowMs)
-        windows.set(message.target, window)
+        const created = createWakeWindow(deliver, windowMs, () => {
+          if (windows.get(message.target) === created) {
+            windows.delete(message.target)
+          }
+        })
+        windows.set(message.target, created)
+        window = created
       }
       return window.send(message)
     },

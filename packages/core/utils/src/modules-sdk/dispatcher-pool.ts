@@ -60,21 +60,22 @@ export function createDispatcherPool(
 
 /**
  * The dispatcher pool of a database, shared by every consumer in this process
- * that runs on it, whatever its channel prefix. The first caller's `max`
- * applies; a later caller asking for more is told through `logger`. A
- * database without a URL to name it gets a pool of its own.
+ * that connects to it with the same URL, schema and driver options, whatever
+ * its channel prefix. The pool grows to the largest `max` asked for. A
+ * database without a URL to name it, or with a function among its driver
+ * options (such as `dynamicPassword`), gets a pool of its own.
  */
 export function acquireDispatcherPool(
   config: DispatcherDatabaseConfig | undefined,
   shared: object | undefined,
-  options: { max?: number; logger?: { warn(message: string): void } } = {}
+  options: { max?: number } = {}
 ): SharedHandle<DispatcherKnex | undefined> {
   const database = dispatcherDatabase(config, shared)
   if (!database) {
     return { value: undefined, release: async () => {} }
   }
   const pool = { max: options.max }
-  const key = database.clientUrl && channelOf("dispatcher-pool", database)
+  const key = poolKey(database)
   if (!key) {
     const knex = openPool(database, pool)
     let released = false
@@ -93,10 +94,11 @@ export function acquireDispatcherPool(
     () => ({ knex: openPool(database, pool), max: poolMax(pool) }),
     ({ knex }) => knex.destroy()
   )
-  if (poolMax(pool) > handle.value.max) {
-    options.logger?.warn(
-      `A dispatcher pool of ${handle.value.max} connections is already open on this database; it is shared as is, not resized to ${poolMax(pool)}.`
-    )
+  const requested = poolMax(pool)
+  if (requested > handle.value.max) {
+    // tarn reads `max` whenever it decides to open a connection.
+    handle.value.max = requested
+    handle.value.knex.client.pool.max = requested
   }
   return { value: handle.value.knex, release: handle.release }
 }
@@ -131,6 +133,34 @@ function channelOf(prefix: string, database: Database) {
     .digest("hex")
     .slice(0, 12)
   return `${prefix}:${hash}`
+}
+
+/**
+ * Undefined when the pool must not be shared. Unlike the channel name, it
+ * includes the credentials, and never leaves the process.
+ */
+function poolKey(database: Database) {
+  if (!database.clientUrl) {
+    return undefined
+  }
+  let shareable = true
+  const driverOptions = JSON.stringify(database.driverOptions, (_, value) => {
+    // Functions can't be compared, so the options holding one can't be told
+    // apart from another caller's.
+    if (typeof value === "function") {
+      shareable = false
+    }
+    return value
+  })
+  if (!shareable) {
+    return undefined
+  }
+  const identity = JSON.stringify([
+    database.clientUrl,
+    database.schema,
+    driverOptions,
+  ])
+  return `dispatcher-pool:${createHash("sha256").update(identity).digest("hex")}`
 }
 
 function poolMax(pool: { max?: number }) {
