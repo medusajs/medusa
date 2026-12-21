@@ -451,6 +451,61 @@ medusaIntegrationTestRunner({
         jest.restoreAllMocks()
       })
 
+      it("should record a half-written refund at its own amount when a later refund finishes its bookkeeping", async () => {
+        const orderModule = container.resolve(Modules.ORDER)
+        const paymentModule = container.resolve(Modules.PAYMENT)
+        const payment = order.payment_collections[0].payments[0]
+
+        await api.post(
+          `/admin/payments/${payment.id}/capture`,
+          undefined,
+          adminHeaders
+        )
+
+        jest
+          .spyOn(orderModule, "addOrderTransactions")
+          .mockRejectedValueOnce(new Error("order bookkeeping failed"))
+
+        const failure = await api
+          .post(
+            `/admin/payments/${payment.id}/refund`,
+            { amount: 25, idempotency_key: "rma_1_refund" },
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(failure.response.status).toEqual(500)
+
+        jest.restoreAllMocks()
+
+        await api.post(
+          `/admin/payments/${payment.id}/refund`,
+          { amount: 10, idempotency_key: "rma_2_refund" },
+          adminHeaders
+        )
+
+        const refunds = await paymentModule.listRefunds({
+          payment_id: payment.id,
+        })
+        const transactions = await orderModule.listOrderTransactions({
+          order_id: order.id,
+          reference: "refund",
+        })
+
+        const amountsByKey = Object.fromEntries(
+          refunds.map((refund) => [
+            refund.idempotency_key,
+            transactions.find((t) => t.reference_id === refund.id)?.amount,
+          ])
+        )
+
+        expect(transactions).toHaveLength(2)
+        expect(amountsByKey).toEqual({
+          rma_1_refund: -25,
+          rma_2_refund: -10,
+        })
+      })
+
       it("should reject a replayed idempotency key used for a different amount", async () => {
         const payment = order.payment_collections[0].payments[0]
 
