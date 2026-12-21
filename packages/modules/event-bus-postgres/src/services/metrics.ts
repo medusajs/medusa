@@ -143,12 +143,11 @@ export class EventBusMetrics {
   }
 
   /**
-   * Nothing is pending, so nothing waits either (every key with waiting rows
-   * has a pending head): known without a query, from the dispatcher's
-   * look-ahead.
+   * Nothing is pending: known without a query, from the dispatcher's
+   * look-ahead. Waiting rows are left to their sample, so a key left without
+   * a head still shows.
    */
   drained() {
     this.sampled("pending", [])
-    this.sampled("waiting", [])
   }
 }

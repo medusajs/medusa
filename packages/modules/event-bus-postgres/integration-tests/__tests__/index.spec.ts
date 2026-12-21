@@ -21,6 +21,7 @@ import PostgresEventBusService from "../../src/services/event-bus-postgres"
 import {
   CLAIM_MESSAGES,
   DELETE_DELIVERED,
+  LOCK_ORDERING_KEYS,
   MARK_DEAD,
   RECORD_FAILURE,
   RELEASE_HELD,
@@ -1633,7 +1634,7 @@ function providerSuite(mode: Mode) {
 
             await eventBus.emit(keyed("retrying", "k", { n: "first" }), {
               attempts: 2,
-              backoff: 600,
+              backoff: 60_000,
             })
             await eventBus.emit(keyed("retrying", "k", { n: "second" }))
             await eventBus.emit(message("unkeyed", { n: "unkeyed" }))
@@ -1649,6 +1650,11 @@ function providerSuite(mode: Mode) {
               ["waiting", "second"],
             ])
             expect(delivered).toEqual(["unkeyed"])
+
+            await knex.raw(
+              `UPDATE event_bus_message SET available_at = now()
+               WHERE ordering_key = 'k' AND status = 'pending'`
+            )
             await waitFor(() => delivered.length === 3)
             expect(delivered).toEqual(["unkeyed", "first", "second"])
           })
@@ -1661,7 +1667,7 @@ function providerSuite(mode: Mode) {
             await start(eventBus)
 
             await eventBus.emit(keyed("delayed", "k", { n: "delayed" }), {
-              delay: 500,
+              delay: 60_000,
             })
             await eventBus.emit(keyed("delayed", "k", { n: "next" }))
             await eventBus.emit(keyed("delayed", "other", { n: "other key" }))
@@ -1677,6 +1683,11 @@ function providerSuite(mode: Mode) {
               Date.now()
             )
             expect(delivered).toEqual(["other key"])
+
+            await knex.raw(
+              `UPDATE event_bus_message SET available_at = now()
+               WHERE ordering_key = 'k' AND status = 'pending'`
+            )
             await waitFor(() => delivered.length === 3)
             expect(delivered).toEqual(["other key", "delayed", "next"])
           })
@@ -1885,6 +1896,191 @@ function providerSuite(mode: Mode) {
             const dueIn = new Date(queue[1].available_at).getTime() - releasedAt
             expect(dueIn).toBeGreaterThan(55_000)
             expect(dueIn).toBeLessThanOrEqual(61_000)
+          })
+
+          it("emits, releases and retries more keys than one transaction locks, with one head per key", async () => {
+            eventBus.subscribe("*", jest.fn())
+            const KEYS = 1200
+            const keys = Array.from({ length: KEYS }, (_, k) => `key_${k}`)
+            const perKey = async () =>
+              (
+                await knex.raw(
+                  `SELECT ordering_key,
+                          count(*) FILTER (WHERE status = 'pending')::int AS heads,
+                          array_agg(data->>'n' ORDER BY ordering_seq) AS order
+                   FROM event_bus_message GROUP BY ordering_key`
+                )
+              ).rows
+
+            await eventBus.emit(
+              [0, 1].flatMap((n) =>
+                keys.map((key) => keyed("many", key, { n: String(n) }))
+              )
+            )
+            await eventBus.emit(
+              keys.map((key) => ({
+                ...keyed("many", key, { n: "2" }),
+                metadata: { eventGroupId: "big" },
+              }))
+            )
+            await eventBus.releaseGroupedEvents("big")
+
+            let rowsPerKey = await perKey()
+            expect(rowsPerKey).toHaveLength(KEYS)
+            for (const key of rowsPerKey) {
+              expect(key).toEqual(
+                expect.objectContaining({ heads: 1, order: ["0", "1", "2"] })
+              )
+            }
+
+            const { rows: all } = await knex.raw(
+              `UPDATE event_bus_message SET status = 'dead' RETURNING id`
+            )
+            const retried = await eventBus.retryDeadLetters(
+              all.map(({ id }) => id)
+            )
+            expect(retried).toHaveLength(KEYS * 3)
+            rowsPerKey = await perKey()
+            expect(rowsPerKey).toHaveLength(KEYS)
+            for (const key of rowsPerKey) {
+              expect(key.heads).toBe(1)
+            }
+          })
+
+          it("fails an emit that waits longer than orderingLockTimeoutMs for its key's lock", async () => {
+            const bus = createInstance("server", {
+              ...moduleOptions,
+              orderingLockTimeoutMs: 200,
+            })
+            bus.subscribe("*", jest.fn())
+            let unlock!: () => void
+            let locked!: () => void
+            const isLocked = new Promise<void>((resolve) => (locked = resolve))
+            const holder = knex.transaction(async (trx) => {
+              await fromKnex(trx).query(LOCK_ORDERING_KEYS, [["hot"]])
+              locked()
+              await new Promise<void>((resolve) => (unlock = resolve))
+            })
+            await isLocked
+
+            await expect(
+              bus.emit(keyed("locked", "hot", { n: 1 }))
+            ).rejects.toThrow(
+              "timed out waiting for the lock of 1 ordering key(s) (hot)"
+            )
+            expect(await queueOf("hot")).toEqual([])
+
+            unlock()
+            await holder
+            await bus.emit(keyed("locked", "hot", { n: 2 }))
+            expect((await queueOf("hot")).map((row) => row.data.n)).toEqual([2])
+          })
+
+          it("doesn't start a key's next event before a timed-out subscriber of its head returns", async () => {
+            const events: string[] = []
+            let finish!: () => void
+            eventBus.subscribe(
+              "*",
+              async (event) => {
+                const { n } = event.data as { n: string }
+                events.push(`start ${n}`)
+                if (n === "first") {
+                  await new Promise<void>((resolve) => (finish = resolve))
+                }
+                events.push(`end ${n}`)
+              },
+              { subscriberId: "sub" }
+            )
+            await start(eventBus)
+
+            await eventBus.emit([
+              keyed("timeout", "k", { n: "first" }),
+              keyed("timeout", "k", { n: "second" }),
+            ])
+            await waitFor(() => events.includes("start first"))
+            // Well past the 500ms timeout: the head is still held.
+            await sleep(1500)
+            expect(events).toEqual(["start first"])
+            const [head] = await queueOf("k")
+            expect(head).toEqual(
+              expect.objectContaining({ status: "pending", attempts: 0 })
+            )
+
+            finish()
+            await waitFor(() => events.includes("end second"))
+            expect(events).toEqual([
+              "start first",
+              "end first",
+              "start second",
+              "end second",
+            ])
+            const [deadLetter] = await eventBus.listDeadLetters()
+            expect(deadLetter.last_error).toBe(
+              "sub: Subscriber timed out after 500ms"
+            )
+          })
+
+          it("lets a key continue once its head's lease expired 3 times", async () => {
+            const delivered: string[] = []
+            eventBus.subscribe("*", async (event) => {
+              delivered.push((event.data as { n: string }).n)
+            })
+            await eventBus.emit([
+              keyed("crashed", "k", { n: "poison" }),
+              keyed("crashed", "k", { n: "after" }),
+            ])
+            await knex.raw(
+              `UPDATE event_bus_message
+               SET owner = 'evbus_crashed', deliveries = 3, available_at = now()
+               WHERE status = 'pending'`
+            )
+
+            await start(eventBus)
+
+            await waitFor(() => delivered.length === 1)
+            expect(delivered).toEqual(["after"])
+            const [deadLetter] = await eventBus.listDeadLetters()
+            expect(deadLetter).toEqual(
+              expect.objectContaining({ data: { n: "poison" }, attempts: 0 })
+            )
+          })
+
+          it("leaves dead a keyed row that became dead after the retry read its keys", async () => {
+            let onKeysRead = async () => {}
+            const hooked = {
+              client: knex.client,
+              transaction: (run, config) => knex.transaction(run, config),
+              raw: async (sql: string, bindings: unknown[]) => {
+                const result = await knex.raw(sql, bindings as any)
+                if (sql.includes("SELECT DISTINCT ordering_key AS key")) {
+                  await onKeysRead()
+                }
+                return result
+              },
+            }
+            const bus = new PostgresEventBusService(
+              { logger, eventBusPostgresConnection: hooked as any },
+              moduleOptions,
+              { worker_mode: "server" } as any
+            )
+            instances.push(bus)
+            bus.subscribe("*", jest.fn())
+            await bus.emit(keyed("race", "k", { n: "head" }))
+            const [{ id }] = (
+              await knex.raw(`SELECT id FROM event_bus_message`)
+            ).rows
+            // Its last attempt fails while the retry runs.
+            onKeysRead = async () => {
+              await knex.raw(
+                `UPDATE event_bus_message SET status = 'dead' WHERE id = ?`,
+                [id]
+              )
+            }
+
+            expect(await bus.retryDeadLetters([id])).toEqual([])
+            expect(
+              (await queueOf("k")).map((row) => [row.status, row.data.n])
+            ).toEqual([["dead", "head"]])
           })
 
           it("gives a head to a key left without one when the dispatcher starts", async () => {

@@ -170,6 +170,27 @@ describe("RedisEventBusService", () => {
         expect(jobs[0].opts.priority).toEqual(5)
       })
 
+      it("should warn once that it ignores the ordering key", async () => {
+        eventBus.subscribe("eventName", () => Promise.resolve())
+        const warn = loggerMock.warn as jest.Mock
+        warn.mockClear()
+
+        await eventBus.emit({ name: "eventName", data: {} })
+        await eventBus.emit(
+          { name: "eventName", data: {} },
+          { orderingKey: "prod_1" }
+        )
+        await eventBus.emit(
+          { name: "eventName", data: {} },
+          { orderingKey: "prod_2" }
+        )
+
+        const warnings = warn.mock.calls.filter(([message]) =>
+          String(message).includes("orderingKey")
+        )
+        expect(warnings).toHaveLength(1)
+      })
+
       it("should not pass the ordering key of released grouped events to BullMQ", async () => {
         eventBus.subscribe("eventName", () => Promise.resolve())
 

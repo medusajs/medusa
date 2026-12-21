@@ -87,6 +87,7 @@ Events are delivered by instances whose `workerMode` is `worker` or `shared`.
 | `database`                | `{ clientUrl, schema?, driverOptions?, pool? }` | Stores events in a [database of their own](#separate-database) instead of the application's.                                                                                     | The application's database             |
 | `subscriberTimeoutMs`     | `number`                                        | How long a subscriber may run before its attempt counts as failed, in milliseconds.                                                                                              | `60000`                                |
 | `deadLetterRetentionDays` | `number`                                        | How many days dead letters are kept before they are deleted.                                                                                                                     | `30`                                   |
+| `orderingLockTimeoutMs`   | `number`                                        | How long an emit, group release or dead-letter retry waits for the lock of its events' [ordering keys](#ordering), in milliseconds, before it fails.                             | `5000`                                 |
 | `jobOptions`              | `{ attempts?, backoff?, delay?, priority? }`    | Defaults for every emitted event. `backoff` is a number of milliseconds, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`. Options passed to `emit` override them. | `{ attempts: 1 }`                      |
 
 ## Emit options
@@ -152,13 +153,15 @@ await eventBus.emit({
 ```
 
 - An event that is retrying or delayed holds back the later events of its key.
+- A subscriber that runs past `subscriberTimeoutMs` fails its attempt, but its key's next event waits until it returns. The instance renews the event's lease meanwhile, so a subscriber that never returns holds back its key until the instance stops.
 - An event that becomes a dead letter lets its key continue. Retrying it puts it at the end of its key.
 - Events emitted at the same time with the same key can be received in either order.
 - A grouped event joins its key when its group is released, not when it is emitted.
 - Order within a key wins over `priority`: a key's next event waits for the one before it, whatever their priorities. `priority` orders the events of different keys, and events without a key.
-- `orderingKey` can't be a `jobOptions` default, which would deliver every event one at a time. One set there is ignored with a warning.
+- `orderingKey` can't be a `jobOptions` default, which would deliver every event one at a time. One set there is ignored with a warning. `null` sets no key, also over one passed to `emit`.
+- A key is at most 512 characters long; a longer one fails the emit.
 
-A keyed emit runs in a transaction that locks its keys, about five round trips to the database instead of one. Events without a key are unaffected. A key delivers about one event per subscriber run plus its own statements; the load benchmark's `hot-key` scenario (`integration-tests/benchmarks/event-bus-postgres`) measures it.
+A keyed emit runs in a `read committed` transaction that locks its keys, about six round trips to the database instead of one. Events without a key are unaffected. It waits at most `orderingLockTimeoutMs` (5 seconds) for the lock, which a hot key's other emits and deliveries hold briefly, and fails with an error past it, so a hot key can't hold the application's connections for long. One transaction locks at most 500 keys: an emit, release or retry with more is split into transactions by key, so if it fails partway, the keys of earlier transactions are already stored. A key delivers about one event per subscriber run plus its own statements; the load benchmark's `hot-key` scenario (`integration-tests/benchmarks/event-bus-postgres`) measures it.
 
 ## Idle mode
 

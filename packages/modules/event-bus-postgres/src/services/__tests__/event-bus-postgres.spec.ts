@@ -1,7 +1,7 @@
 import { acquireRedisNotifier } from "@medusajs/framework/utils/distributed-dispatcher"
 import { MAX_DELAY_MS } from "../../utils/delivery-options"
 import PostgresEventBusService from "../event-bus-postgres"
-import { CLAIM_MESSAGES, RELEASE_GROUP, RELEASE_HELD } from "../sql"
+import { CLAIM_MESSAGES, RELEASE_GROUP, RELEASE_HELD, RETRY_DEAD } from "../sql"
 
 jest.mock("@medusajs/framework/utils/distributed-dispatcher", () => ({
   ...jest.requireActual("@medusajs/framework/utils/distributed-dispatcher"),
@@ -304,13 +304,12 @@ describe("PostgresEventBusService", () => {
     knex.raw
       .mockResolvedValueOnce(noKeys)
       .mockRejectedValueOnce(Object.assign(new Error("dup"), { code: "23505" }))
-      .mockResolvedValueOnce(noKeys)
       .mockResolvedValueOnce({ rows: [{ id: "evbus_2" }], rowCount: 1 })
 
     await expect(bus.retryDeadLetters(["evbus_1", "evbus_2"])).resolves.toEqual(
       ["evbus_2"]
     )
-    expect(knex.raw).toHaveBeenCalledTimes(4)
+    expect(knex.raw).toHaveBeenCalledTimes(3)
   })
 
   it("rethrows any other error from a retry", async () => {
@@ -390,8 +389,17 @@ describe("PostgresEventBusService", () => {
     ])
 
     expect(knex.transaction).toHaveBeenCalledTimes(1)
-    const [[lock, [lockKeys]], [insert, [json]], [promote, [promoteKeys]]] =
-      knex.raw.mock.calls
+    expect(knex.transaction).toHaveBeenCalledWith(expect.any(Function), {
+      isolationLevel: "read committed",
+    })
+    const [
+      [timeout, [timeoutMs]],
+      [lock, [lockKeys]],
+      [insert, [json]],
+      [promote, [promoteKeys]],
+    ] = knex.raw.mock.calls
+    expect(timeout).toContain("lock_timeout")
+    expect(timeoutMs).toBe("5000")
     expect(lock).toContain("pg_advisory_xact_lock")
     expect(lockKeys).toEqual(["prod_1", "prod_2"])
     expect(insert).toContain("INSERT INTO event_bus_message")
@@ -439,6 +447,7 @@ describe("PostgresEventBusService", () => {
     knex.raw
       .mockResolvedValueOnce({ rows: [taken("1", ["prod_1"])] })
       .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [] })
       .mockResolvedValueOnce({ rows: [taken("2", null)] })
 
     await bus.releaseGroupedEvents("group")
@@ -446,6 +455,7 @@ describe("PostgresEventBusService", () => {
     expect(knex.transaction).toHaveBeenCalledTimes(1)
     const [
       [first, firstBindings],
+      ,
       [lock, lockBindings],
       [release, releaseBindings],
       [, promote],
@@ -486,10 +496,148 @@ describe("PostgresEventBusService", () => {
     expect(knex.transaction).toHaveBeenCalledTimes(1)
     expect(knex.raw.mock.calls.map(([sql]) => sql)).toEqual([
       expect.stringContaining("SELECT DISTINCT ordering_key"),
+      expect.stringContaining("ordering_seq = CASE"),
+      expect.stringContaining("lock_timeout"),
       expect.stringContaining("pg_advisory_xact_lock"),
       expect.stringContaining("ordering_seq = CASE"),
       expect.stringContaining("SET status = 'pending'"),
     ])
+    // Unkeyed dead letters outside the transaction, then only those of the
+    // locked key.
+    const retries = knex.raw.mock.calls.filter(([sql]) =>
+      sql.includes("ordering_seq = CASE")
+    )
+    expect(
+      retries.map((call) => paramsOf(RETRY_DEAD, call).slice(0, 2))
+    ).toEqual([
+      [["evbus_1"], null],
+      [["evbus_1"], ["prod_1"]],
+    ])
+  })
+
+  it("splits the keys of an emit into transactions of at most 500 keys, keeping each key's rows together", async () => {
+    const { bus, knex } = createBus()
+    bus.subscribe("a", jest.fn())
+
+    const keys = Array.from({ length: 1001 }, (_, k) => `key_${k}`)
+    await bus.emit([
+      { name: "a", data: {} },
+      ...keys.map((key) => ({
+        name: "a",
+        data: {},
+        options: { orderingKey: key },
+      })),
+      { name: "a", data: {}, options: { orderingKey: "key_0" } },
+    ])
+
+    expect(knex.transaction).toHaveBeenCalledTimes(3)
+    const locks = knex.raw.mock.calls.filter(([sql]) =>
+      sql.includes("pg_advisory_xact_lock")
+    )
+    expect(locks.map(([, [batch]]) => batch.length)).toEqual([500, 500, 1])
+    const inserts = knex.raw.mock.calls
+      .filter(([sql]) => sql.includes("INSERT INTO"))
+      .map(([, [json]]) => JSON.parse(json))
+    expect(inserts.map((rows) => rows.length)).toEqual([502, 500, 1])
+    expect(inserts[0][0]).toEqual(
+      expect.objectContaining({ ordering_key: null, ord: 0 })
+    )
+    expect(
+      inserts[0]
+        .filter((row) => row.ordering_key === "key_0")
+        .map((row) => row.ord)
+    ).toEqual([1, 1002])
+  })
+
+  it("fails an emit that waited too long for its keys' lock, with a clear error", async () => {
+    const { bus, knex } = createBus({ orderingLockTimeoutMs: 250 })
+    bus.subscribe("a", jest.fn())
+    knex.raw.mockResolvedValueOnce({ rows: [] }).mockRejectedValueOnce(
+      Object.assign(new Error("canceling statement due to lock timeout"), {
+        code: "55P03",
+      })
+    )
+
+    await expect(
+      bus.emit({ name: "a", data: {}, options: { orderingKey: "hot" } })
+    ).rejects.toThrow(
+      /timed out waiting for the lock of 1 ordering key\(s\) \(hot\)/
+    )
+    expect(knex.raw.mock.calls[0][1]).toEqual(["250"])
+  })
+
+  it("rejects an invalid orderingLockTimeoutMs", () => {
+    expect(() => createBus({ orderingLockTimeoutMs: 0 })).toThrow(
+      "orderingLockTimeoutMs must be a positive number"
+    )
+  })
+
+  it("rejects an ordering key longer than 512 characters before anything runs", async () => {
+    const { bus, knex } = createBus()
+    const interceptor = jest.fn()
+    bus.addInterceptor(interceptor)
+    bus.subscribe("a", jest.fn())
+
+    await expect(
+      bus.emit({ name: "a", data: {} }, { orderingKey: "k".repeat(513) })
+    ).rejects.toThrow("at most 512")
+    expect(interceptor).not.toHaveBeenCalled()
+    expect(knex.raw).not.toHaveBeenCalled()
+
+    await bus.emit({
+      name: "a",
+      data: {},
+      options: { orderingKey: "k".repeat(512) },
+    })
+    expect(knex.transaction).toHaveBeenCalledTimes(1)
+  })
+
+  it("treats a null ordering key as none, without a warning, also over the emit's key", async () => {
+    const { bus, knex, logger } = createBus()
+    bus.subscribe("a", jest.fn())
+
+    await bus.emit(
+      { name: "a", data: {}, options: { orderingKey: null } },
+      {
+        orderingKey: "prod_1",
+      }
+    )
+
+    expect(knex.transaction).not.toHaveBeenCalled()
+    expect(JSON.parse(knex.raw.mock.calls[0][1][0])).toEqual([
+      expect.objectContaining({ ordering_key: null }),
+    ])
+    expect(logger.warn).not.toHaveBeenCalled()
+  })
+
+  it("releases a group's keys a batch at a time, and warns about keys left once its passes run out", async () => {
+    const { bus, knex, logger } = createBus()
+    bus.subscribe("a", jest.fn())
+    const keys = Array.from({ length: 700 }, (_, k) => `key_${k}`)
+    const releasedWith: string[][] = []
+    knex.raw.mockImplementation(async (sql: string, bindings: unknown[]) => {
+      if (!sql.includes("WITH taken AS")) {
+        return { rows: [], rowCount: 0 }
+      }
+      const locked = bindings.find(Array.isArray) as string[]
+      releasedWith.push(locked)
+      // Each pass leaves the keys not locked yet, and a new one keeps coming.
+      const done = new Set(releasedWith.flat())
+      const left = [...keys, `new_${releasedWith.length}`].filter(
+        (key) => !done.has(key)
+      )
+      return { rows: [{ id: null, keys_left: left }] }
+    })
+
+    await bus.releaseGroupedEvents("group")
+
+    // The unkeyed pass, two batches of keys, then one pass for new keys.
+    expect(releasedWith.map((locked) => locked.length)).toEqual([
+      0, 500, 201, 1,
+    ])
+    expect(logger.warn).toHaveBeenCalledWith(
+      expect.stringContaining("1 ordering key(s) of group group got rows")
+    )
   })
 
   it("ignores an ordering key that isn't a non-empty string, with a warning", async () => {

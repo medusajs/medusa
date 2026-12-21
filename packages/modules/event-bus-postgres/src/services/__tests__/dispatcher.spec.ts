@@ -5,6 +5,7 @@ import {
   DEAD_STATS,
   DELETE_AND_CLAIM_NEXT,
   DELETE_DELIVERED,
+  EXTEND_LEASE,
   LOCK_ORDERING_KEYS,
   MARK_DEAD,
   MessageRow,
@@ -431,6 +432,65 @@ describe("Dispatcher", () => {
     expect(claims.length).toBeGreaterThan(before)
     finish()
     await dispatcher.stop(0)
+  })
+
+  it("keeps a keyed head, renewing its lease, until its timed-out subscriber returns", async () => {
+    let finish!: () => void
+    const hangs = jest.fn(
+      () => new Promise<void>((resolve) => (finish = resolve))
+    )
+    const { dispatcher, clock, written, transactions } = setup({
+      rows: [row({ ordering_key: "k" })],
+      subscribers: { hangs },
+    })
+    const leaseMs = 500 + 10_000
+
+    dispatcher.start()
+    await until(() => hangs.mock.calls.length === 1)
+    clock.advance(500)
+    await until(() => written(EXTEND_LEASE).length === 1)
+    expect(written(EXTEND_LEASE)[0]).toEqual([
+      "evbus_1",
+      "evbus_owner",
+      leaseMs,
+    ])
+
+    clock.advance(leaseMs / 2)
+    await until(() => written(EXTEND_LEASE).length === 2)
+    await settle()
+    expect(written(RECORD_FAILURE)).toEqual([])
+    expect(dispatcher.hasCapacity()).toBe(true)
+
+    finish()
+    await until(() => written(RECORD_FAILURE).length === 1)
+    expect(written(RECORD_FAILURE)[0][5]).toBe(
+      "hangs: Subscriber timed out after 500ms"
+    )
+    expect(
+      transactions.filter((statements) =>
+        statements.includes(LOCK_ORDERING_KEYS)
+      )
+    ).toEqual([[LOCK_ORDERING_KEYS, RECORD_FAILURE, PROMOTE_HEADS]])
+    await dispatcher.stop(0)
+  })
+
+  it("stops holding a keyed head whose timed-out subscriber still runs once it is handed back at shutdown", async () => {
+    const hangs = jest.fn(() => new Promise<void>(() => {}))
+    const { dispatcher, clock, written } = setup({
+      rows: [row({ ordering_key: "k" })],
+      subscribers: { hangs },
+    })
+
+    dispatcher.start()
+    await until(() => hangs.mock.calls.length === 1)
+    clock.advance(500)
+    await until(() => written(EXTEND_LEASE).length === 1)
+
+    await dispatcher.stop(0)
+    await settle()
+
+    expect(written(RELEASE_HELD)).toEqual([["evbus_owner"]])
+    expect(written(RECORD_FAILURE)).toEqual([])
   })
 
   it("takes one slot per event, however many of its subscribers time out", async () => {
@@ -908,11 +968,8 @@ describe("Dispatcher", () => {
 
       expect(queries.some(({ sql }) => sql === SAMPLE_LOCK)).toBe(true)
       expect(queries.some(({ sql }) => sql === PENDING_STATS)).toBe(false)
-      // Only the look-ahead's drain.
-      expect(sampled.mock.calls).toEqual([
-        ["pending", []],
-        ["waiting", []],
-      ])
+      // Only the look-ahead's drain, which leaves waiting rows to their sample.
+      expect(sampled.mock.calls).toEqual([["pending", []]])
       await dispatcher.stop(0)
     })
 

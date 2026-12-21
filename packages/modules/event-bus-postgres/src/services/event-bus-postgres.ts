@@ -32,17 +32,24 @@ import {
 import {
   DeliveryOptions,
   MAX_DELAY_MS,
+  MAX_ORDERING_KEY_LENGTH,
   resolveDeliveryOptions,
   unsupportedOptions,
 } from "../utils/delivery-options"
 import { Dispatcher } from "./dispatcher"
-import { Transaction, withOrderingKeys } from "./ordering"
+import {
+  keyBatches,
+  MAX_KEYS_PER_TRANSACTION,
+  Transaction,
+  withOrderingKeys,
+} from "./ordering"
 import {
   CLEAR_GROUP,
   DEAD_ORDERING_KEYS,
   DeadLetterRow,
   INSERT_MESSAGES,
   LIST_DEAD,
+  LOCK_TIMEOUT,
   MessageRow,
   RELEASE_GROUP,
   ReleasedRow,
@@ -54,13 +61,31 @@ type KnexLike = Parameters<typeof fromKnex>[0]
  * A knex instance. Changes to an ordering key's queue run in a transaction.
  */
 type ApplicationKnex = KnexLike & {
-  transaction<T>(run: (trx: KnexLike) => Promise<T>): Promise<T>
+  transaction<T>(
+    run: (trx: KnexLike) => Promise<T>,
+    config?: { isolationLevel?: "read committed" }
+  ): Promise<T>
 }
 
+/**
+ * With `lockTimeoutMs`, waiting for a lock longer than that fails the
+ * transaction.
+ */
 const transactionOn =
-  (knex: ApplicationKnex): Transaction =>
+  (knex: ApplicationKnex, lockTimeoutMs?: number): Transaction =>
   (run) =>
-    knex.transaction((trx) => run(fromKnex(trx)))
+    knex.transaction(
+      async (trx) => {
+        const client = fromKnex(trx)
+        if (lockTimeoutMs) {
+          await client.query(LOCK_TIMEOUT, [String(lockTimeoutMs)])
+        }
+        return await run(client)
+      },
+      // Ordering relies on each statement seeing what committed before it,
+      // whatever the server's default isolation level.
+      { isolationLevel: "read committed" }
+    )
 
 type InjectedDependencies = {
   logger: Logger
@@ -90,7 +115,14 @@ const DEFAULT_CONCURRENCY = 10
 const DEFAULT_POLL_INTERVAL_MS = 1000
 // Below this, polls keep a database that suspends when unused (Neon) awake.
 const MIN_IDLE_POLL_INTERVAL_MS = 5 * 60 * 1000
-const INTERVAL_OPTIONS = ["pollIntervalMs", "idlePollIntervalMs"] as const
+const MS_OPTIONS = [
+  "pollIntervalMs",
+  "idlePollIntervalMs",
+  "orderingLockTimeoutMs",
+] as const
+// How long an emit, release or retry waits for its ordering keys' lock while
+// holding an application connection.
+const DEFAULT_ORDERING_LOCK_TIMEOUT_MS = 5_000
 // The workflow engine's channel prefix: the event bus wakes a target of its
 // own on the engine's channel, so the two share one Redis notifier.
 const NOTIFIER_CHANNEL_PREFIX = "workflow_engine"
@@ -183,7 +215,10 @@ export default class PostgresEventBusService
         return client.query(sql, params)
       },
     }
-    const transaction = transactionOn(eventBusPostgresConnection)
+    const transaction = transactionOn(
+      eventBusPostgresConnection,
+      this.#options.orderingLockTimeoutMs ?? DEFAULT_ORDERING_LOCK_TIMEOUT_MS
+    )
     this.#transaction = (run) => {
       this.#dispatcher?.activity()
       return transaction(run)
@@ -196,7 +231,7 @@ export default class PostgresEventBusService
         'The notifier of the Postgres event bus must be { type: "redis", url: "..." }.'
       )
     }
-    for (const key of INTERVAL_OPTIONS) {
+    for (const key of MS_OPTIONS) {
       const value = this.#options[key]
       if (value !== undefined && !(Number.isFinite(value) && value > 0)) {
         throw new MedusaError(
@@ -506,6 +541,22 @@ export default class PostgresEventBusService
 
     this.warnUnsupportedOptions(options)
     messages.forEach((message) => this.warnUnsupportedOptions(message.options))
+    // Checked before interceptors and in-process subscribers run.
+    for (const message of messages) {
+      const orderingKey =
+        message.options?.orderingKey === undefined
+          ? options.orderingKey
+          : message.options.orderingKey
+      if (
+        typeof orderingKey === "string" &&
+        orderingKey.length > MAX_ORDERING_KEY_LENGTH
+      ) {
+        throw new MedusaError(
+          MedusaError.Types.INVALID_DATA,
+          `The ordering key of ${message.name} is ${orderingKey.length} characters long; the Postgres event bus accepts at most ${MAX_ORDERING_KEY_LENGTH}.`
+        )
+      }
+    }
 
     const toEmit = messages.filter(
       (message) => !isPresent(message.metadata?.eventGroupId)
@@ -566,15 +617,24 @@ export default class PostgresEventBusService
       return
     }
 
-    const params = [JSON.stringify(rows.map((row, ord) => ({ ...row, ord })))]
+    const ordered = rows.map((row, ord) => ({ ...row, ord }))
     // A grouped event joins its key only when its group is released.
-    const keys = orderingKeysOf(rows.filter((row) => row.status === "pending"))
-    if (keys.length) {
-      await withOrderingKeys(this.#transaction, keys, (client) =>
-        client.query(INSERT_MESSAGES, params)
+    const isKeyed = (row: (typeof ordered)[number]) =>
+      row.status === "pending" && !!row.ordering_key
+    const batches = keyBatches(orderingKeysOf(ordered.filter(isKeyed)))
+    if (!batches.length) {
+      await this.#client.query(INSERT_MESSAGES, [JSON.stringify(ordered)])
+    }
+    // A key's rows stay in one batch, in emit order; unkeyed rows go with the
+    // first.
+    for (const [index, batch] of batches.entries()) {
+      const inBatch = new Set(batch)
+      const part = ordered.filter((row) =>
+        isKeyed(row) ? inBatch.has(row.ordering_key!) : index === 0
       )
-    } else {
-      await this.#client.query(INSERT_MESSAGES, params)
+      await withOrderingKeys(this.#transaction, batch, (client) =>
+        client.query(INSERT_MESSAGES, [JSON.stringify(part)])
+      )
     }
     if (published.length) {
       this.#wake()
@@ -620,14 +680,17 @@ export default class PostgresEventBusService
   /**
    * Takes the group's rows, releasing those with a queued subscriber. The
    * first pass takes the rows without an ordering key, and reports the keys of
-   * the rest, which a pass under those keys' lock takes: a group without keyed
-   * rows is released in one statement. A keyed row added to the group with a
-   * new key during a pass needs another, up to `MAX_RELEASE_PASSES`.
+   * the rest, which passes under those keys' lock take, a batch of keys each:
+   * a group without keyed rows is released in one statement. A keyed row
+   * added to the group with a new key during a pass needs another pass, which
+   * `MAX_RELEASE_PASSES` allows beyond the batches.
    */
   async #takeGroup(eventGroupId: string, publishedAt: Date) {
     const taken: ReleasedRow[] = []
     let keys: string[] = []
-    for (let pass = 0; pass < MAX_RELEASE_PASSES; pass++) {
+    let left: string[] = []
+    let passes = MAX_RELEASE_PASSES
+    for (let pass = 0; pass < passes; pass++) {
       const release = (client: SqlClient) =>
         client.query<ReleasedRow>(RELEASE_GROUP, [
           eventGroupId,
@@ -639,10 +702,19 @@ export default class PostgresEventBusService
         ? (await withOrderingKeys(this.#transaction, keys, release)).result
         : await release(this.#client)
       taken.push(...rows.filter((row) => row.id !== null))
-      keys = rows[0]?.keys_left ?? []
+      left = rows[0]?.keys_left ?? []
+      if (pass === 0) {
+        passes += Math.max(0, keyBatches(left).length - 1)
+      }
+      keys = left.slice(0, MAX_KEYS_PER_TRANSACTION)
       if (!keys.length) {
         break
       }
+    }
+    if (left.length) {
+      this.logger_.warn(
+        `Event bus: ${left.length} ordering key(s) of group ${eventGroupId} got rows while the group was released, and they stay grouped; release the group again to deliver them.`
+      )
     }
     return taken.sort((a, b) => (a.id! < b.id! ? -1 : 1))
   }
@@ -693,31 +765,38 @@ export default class PostgresEventBusService
     if (!ids.length) {
       return []
     }
-    const retryOnce = async () => {
-      const keys = (
-        await this.#client.query<{ key: string }>(DEAD_ORDERING_KEYS, [ids])
-      ).rows.map(({ key }) => key)
+    const keys = (
+      await this.#client.query<{ key: string }>(DEAD_ORDERING_KEYS, [ids])
+    ).rows.map(({ key }) => key)
+    const retried: string[] = []
+    // Unkeyed dead letters first, then a batch of keys per transaction. Only
+    // dead letters of the locked keys are retried, so one that became dead
+    // after the keys were read stays dead.
+    for (const batch of [null, ...keyBatches(keys)]) {
       const retry = (client: SqlClient) =>
-        client.query<{ id: string }>(RETRY_DEAD, [ids])
-      return keys.length
-        ? (await withOrderingKeys(this.#transaction, keys, retry)).result.rows
-        : (await retry(this.#client)).rows
-    }
-    let rows: { id: string }[]
-    try {
-      rows = await retryOnce()
-    } catch (error) {
-      if ((error as { code?: string }).code !== UNIQUE_VIOLATION) {
-        throw error
+        client.query<{ id: string }>(RETRY_DEAD, [ids, batch])
+      const retryOnce = async () =>
+        batch
+          ? (await withOrderingKeys(this.#transaction, batch, retry)).result
+              .rows
+          : (await retry(this.#client)).rows
+      let rows: { id: string }[]
+      try {
+        rows = await retryOnce()
+      } catch (error) {
+        if ((error as { code?: string }).code !== UNIQUE_VIOLATION) {
+          throw error
+        }
+        // A row with the same dedup id became pending after the check: the
+        // second run sees it and leaves that dead letter dead.
+        rows = await retryOnce()
       }
-      // A row with the same dedup id became pending after the check: the
-      // second run sees it and leaves that dead letter dead.
-      rows = await retryOnce()
+      retried.push(...rows.map((row) => row.id))
     }
-    if (rows.length) {
+    if (retried.length) {
       this.#wake()
     }
-    return rows.map((row) => row.id)
+    return retried
   }
 
   private hasQueuedSubscriber(eventName: string) {

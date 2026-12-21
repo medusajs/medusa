@@ -125,13 +125,23 @@ describe("resolveDeliveryOptions", () => {
         { orderingKey: "message" }
       ).orderingKey
     ).toEqual("message")
-    for (const orderingKey of ["", 42, null, {}]) {
+    for (const orderingKey of ["", 42, {}]) {
       const options = resolveDeliveryOptions(undefined, {
         orderingKey: orderingKey as any,
       })
       expect(options.orderingKey).toBeNull()
       expect(options.invalid).toEqual(["orderingKey"])
     }
+  })
+
+  it("reads a null ordering key as none, over a lower layer's key", () => {
+    const options = resolveDeliveryOptions(
+      undefined,
+      { orderingKey: "emit" },
+      { orderingKey: null }
+    )
+    expect(options.orderingKey).toBeNull()
+    expect(options.invalid).toEqual([])
   })
 })
 

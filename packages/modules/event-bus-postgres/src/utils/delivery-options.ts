@@ -53,6 +53,8 @@ export type DeliveryOptions = {
  * within what Postgres stores.
  */
 export const MAX_DELAY_MS = 365 * 24 * 60 * 60 * 1000
+// Keeps a key within the btree entry size of the ordering indexes.
+export const MAX_ORDERING_KEY_LENGTH = 512
 
 /**
  * The options a message is delivered with. Message options win over emit
@@ -105,7 +107,7 @@ export function resolveDeliveryOptions(
   }
 
   let orderingKey: string | null = null
-  if (merged.orderingKey !== undefined) {
+  if (merged.orderingKey !== undefined && merged.orderingKey !== null) {
     if (typeof merged.orderingKey === "string" && merged.orderingKey !== "") {
       orderingKey = merged.orderingKey
     } else {

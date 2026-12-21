@@ -22,8 +22,10 @@ export type EventBusBackoff =
  *
  * `orderingKey` delivers the events of a key one at a time, in the order the
  * event bus received them. A grouped event joins its key when its group is
- * released, and a retried dead letter when it is retried. An invalid key (not
- * a non-empty string) is ignored with a warning.
+ * released, and a retried dead letter when it is retried. `null` means no
+ * key, also overriding one passed to `emit`. Any other value that isn't a
+ * non-empty string is ignored with a warning. A key longer than 512
+ * characters fails the emit.
  */
 export type EventBusPostgresEmitOptions = EventBusTypes.EventBusEmitOptions & {
   /**
@@ -124,7 +126,8 @@ export type EventBusPostgresModuleOptions = {
   database?: ModulesSdkTypes.ModuleServiceInitializeOptions["database"]
   /**
    * How long a subscriber may run before its attempt counts as failed, in
-   * milliseconds.
+   * milliseconds. It keeps running, and for an event with an ordering key,
+   * the key's next event waits until it returns.
    *
    * @defaultValue 60000
    */
@@ -136,6 +139,14 @@ export type EventBusPostgresModuleOptions = {
    * @defaultValue 30
    */
   deadLetterRetentionDays?: number
+  /**
+   * How long an emit, group release or dead-letter retry waits for the lock
+   * of its events' ordering keys, in milliseconds, while holding a connection
+   * of the application's pool. Past it, the call fails.
+   *
+   * @defaultValue 5000
+   */
+  orderingLockTimeoutMs?: number
   /**
    * Defaults for every emitted event. Options passed to `emit` override them.
    */

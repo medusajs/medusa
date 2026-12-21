@@ -14,6 +14,7 @@ import {
   CLAIM_MESSAGES,
   DELETE_AND_CLAIM_NEXT,
   DELETE_DELIVERED,
+  EXTEND_LEASE,
   MARK_DEAD,
   MessageRow,
   NEXT_DUE_AT,
@@ -134,6 +135,10 @@ export class Dispatcher {
   // Events with a timed-out subscriber still running. Each takes a slot, so
   // an event whose subscribers always hang can't pile up past `concurrency`.
   #timedOut = 0
+  // Keyed heads waiting for a timed-out subscriber to return. Their delivery
+  // is still in flight, so it holds their slot.
+  #settling = 0
+  readonly #onHandedBack = new Set<() => void>()
   #saturated = false
   #stopping = false
   #handedBack = false
@@ -190,15 +195,15 @@ export class Dispatcher {
   }
 
   #capacity() {
-    const free = this.options.concurrency - this.#timedOut
-    if (free > 0) {
+    const hung = this.#timedOut + this.#settling
+    if (this.options.concurrency - hung > 0) {
       this.#saturated = false
-      return free
+      return this.options.concurrency - this.#timedOut
     }
     if (!this.#saturated) {
       this.#saturated = true
       this.options.logger.error(
-        `Event bus: ${this.#timedOut} event(s) with timed-out subscribers that are still running hold every delivery slot; this instance delivers nothing until they return`
+        `Event bus: ${hung} event(s) with timed-out subscribers that are still running hold every delivery slot; this instance delivers nothing until they return`
       )
     }
     return 0
@@ -245,6 +250,7 @@ export class Dispatcher {
     // The pool is released after this, so deliveries still running can't
     // write. Their rows are handed back here instead.
     this.#handedBack = true
+    this.#onHandedBack.forEach((stopWaiting) => stopWaiting())
     let rowCount = 0
     try {
       ;({ rowCount } = await this.#client.query(RELEASE_HELD, [
@@ -381,7 +387,7 @@ export class Dispatcher {
         this.#sampledAt[status] = now
         const drains = this.#drains
         const rows = await this.#sampleRows(SAMPLES[status].sql)
-        if (status !== "dead" && drains !== this.#drains) {
+        if (status === "pending" && drains !== this.#drains) {
           continue
         }
         if (!rows) {
@@ -534,7 +540,12 @@ export class Dispatcher {
         }
       })
     )
-    this.#holdSlotUntilSettled(stillRunning)
+    if (row.ordering_key && stillRunning.length) {
+      // The key's next event can't start before this one's subscribers return.
+      await this.#holdHeadUntilSettled(row, stillRunning)
+    } else {
+      this.#holdSlotUntilSettled(stillRunning)
+    }
 
     if (!errors.length) {
       // A keyed row's delete runs under its key's lock, so it can't claim.
@@ -641,6 +652,57 @@ export class Dispatcher {
     }
     if (!rowCount) {
       this.#leaseLost(row)
+    }
+  }
+
+  /**
+   * Waits for a keyed head's timed-out subscribers to return, renewing its
+   * lease meanwhile so no one claims it again. Stops early if the lease is
+   * lost or the row is handed back at shutdown.
+   */
+  async #holdHeadUntilSettled(row: MessageRow, running: Promise<unknown>[]) {
+    const settled = Promise.allSettled(running).then(() => true)
+    let stopWaiting = () => {}
+    const handedBack = new Promise<boolean>((resolve) => {
+      stopWaiting = () => resolve(true)
+    })
+    this.#onHandedBack.add(stopWaiting)
+    this.#settling++
+    try {
+      while (!this.#handedBack) {
+        try {
+          const { rowCount } = await this.#client.query(EXTEND_LEASE, [
+            row.id,
+            this.options.owner,
+            this.#leaseMs,
+          ])
+          if (!rowCount) {
+            return
+          }
+        } catch (error) {
+          this.options.logger.warn(
+            `Event bus: failed to renew the lease of ${row.event_name} (${row.id}) while a timed-out subscriber of it runs: ${errorMessage(error)}`
+          )
+        }
+        let handle: unknown
+        const done = await Promise.race([
+          settled,
+          handedBack,
+          new Promise<boolean>((resolve) => {
+            handle = this.#clock.setTimeout(
+              () => resolve(false),
+              this.#leaseMs / 2
+            )
+          }),
+        ])
+        this.#clock.clearTimeout(handle)
+        if (done) {
+          return
+        }
+      }
+    } finally {
+      this.#settling--
+      this.#onHandedBack.delete(stopWaiting)
     }
   }
 

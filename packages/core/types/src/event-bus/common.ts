@@ -105,12 +105,14 @@ export type EventBusEmitOptions = {
    *
    * A retrying or delayed event holds back the later events of its key, and
    * an event whose delivery fails for good lets them continue. Events emitted
-   * concurrently with the same key can be received in either order.
+   * concurrently with the same key can be received in either order. A
+   * subscriber that runs past its timeout holds back its key until it
+   * returns. `null` sets no key, also over one passed to `emit`.
    *
    * Only the Postgres event bus supports it. The local and Redis event buses
    * ignore it.
    */
-  orderingKey?: string
+  orderingKey?: string | null
   [key: string]: unknown
 }
 

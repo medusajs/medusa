@@ -276,6 +276,20 @@ export const RECORD_FAILURE = `UPDATE ${TABLE}
        WHERE id = $1 AND owner = $2`
 
 /**
+ * $1: id, $2: owner, $3: lease in milliseconds. Keeps a keyed head held while
+ * a subscriber of it that timed out still runs.
+ */
+export const EXTEND_LEASE = `UPDATE ${TABLE}
+       SET available_at = now() + ${msInterval("$3")},
+           updated_at = now()
+       WHERE id = $1 AND owner = $2 AND ${PENDING}`
+
+/**
+ * $1: the transaction's lock timeout, in milliseconds.
+ */
+export const LOCK_TIMEOUT = `SELECT set_config('lock_timeout', $1, true)`
+
+/**
  * $1: id, $2: owner, $3: last error. Leaves `attempts` alone: the row's
  * subscribers did not fail, its deliveries never finished.
  */
@@ -328,11 +342,12 @@ export const DEAD_ORDERING_KEYS = `SELECT DISTINCT ordering_key AS key FROM ${TA
        WHERE id = ANY($1::text[]) AND ${DEAD} AND ordering_key IS NOT NULL`
 
 /**
- * $1: ids. Completed subscribers are kept, so only the failed ones run again.
- * A dead letter whose dedup id is already pending or waiting stays dead, and
- * of several with one dedup id only the oldest is retried. One with an
- * ordering key goes to the end of its key's queue, in id order; the statement
- * then runs under the keys' lock.
+ * $1: ids, $2: the ordering keys locked for the retry, or null. Completed
+ * subscribers are kept, so only the failed ones run again. A dead letter
+ * whose dedup id is already pending or waiting stays dead, and of several
+ * with one dedup id only the oldest is retried. With $2 null, only dead
+ * letters without an ordering key are retried; otherwise only those with a
+ * key in $2, each going to the end of its key's queue, in id order.
  */
 export const RETRY_DEAD = `UPDATE ${TABLE} t
        SET status = CASE WHEN t.ordering_key IS NULL
@@ -353,6 +368,8 @@ export const RETRY_DEAD = `UPDATE ${TABLE} t
            SELECT DISTINCT ON (coalesce(d.dedup_id, d.id)) d.id, d.ordering_key
            FROM ${TABLE} d
            WHERE d.id = ANY($1::text[]) AND ${dead("d")}
+             AND CASE WHEN $2::text[] IS NULL THEN d.ordering_key IS NULL
+                      ELSE d.ordering_key = ANY($2::text[]) END
              AND NOT EXISTS (
                SELECT 1 FROM ${TABLE} p
                WHERE p.dedup_id = d.dedup_id AND ${queued("p")}

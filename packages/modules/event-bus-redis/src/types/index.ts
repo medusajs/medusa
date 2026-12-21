@@ -37,7 +37,7 @@ export type Options = BulkJobOptions &
      * with either provider, but removed before the job reaches BullMQ: events
      * of a key are not ordered here.
      */
-    orderingKey?: string
+    orderingKey?: string | null
   }
 
 export type BullJob<T> = {
