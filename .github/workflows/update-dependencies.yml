@@ -397,6 +397,7 @@ jobs:
             --max-turns ${{ matrix.group.kind == 'major' && 300 || 150 }}
             --mcp-config ${{ runner.temp }}/mcp.json
             --strict-mcp-config
+            --debug-file ${{ runner.temp }}/claude-debug.log
             --allowedTools "Read,Write,Edit,Glob,Grep,
             mcp__context7__resolve-library-id,mcp__context7__query-docs,
             Bash(cd:*),Bash(ls:*),Bash(rm:*),
@@ -440,6 +441,16 @@ jobs:
             jq -r '.[] | select(.type == "result") | (.result // "(none)") | .[0:2000] | gsub("```"; "'"'"''"'"''"'"'")' "$FILE"
             echo '```'
           } >> "$GITHUB_STEP_SUMMARY"
+
+      # TODO: remove once the EROFS failures in yarn install are fixed.
+      - name: Show sandbox mounts
+        if: always()
+        run: |
+          DEBUG="$RUNNER_TEMP/claude-debug.log"
+          [[ -f "$DEBUG" ]] || exit 0
+          grep -F '[Sandbox' "$DEBUG" | grep -viE 'command|env' | cut -c1-400 | sort | uniq -c | sort -rn | head -150
+          grep -F '[Sandbox' "$DEBUG" | grep -oE -- "--(ro-)?bind [^ ]+ [^ ]+" | grep -F "$GITHUB_WORKSPACE" | sort | uniq -c | sort -rn | head -150
+          rm -f "$DEBUG"
 
       - name: Package result
         run: |
