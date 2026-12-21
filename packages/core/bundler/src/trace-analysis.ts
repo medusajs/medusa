@@ -69,7 +69,7 @@ export async function analyzeInWorkers<T>(
   const analyzeModule: {
     default: AnalyzeFunction
   } = require("@vercel/nft/out/analyze")
-  const analyzeHere = analyzeModule.default
+  const defaultAnalyze = analyzeModule.default
 
   const workers: Worker[] = []
   const pending = new Map<
@@ -92,7 +92,7 @@ export async function analyzeInWorkers<T>(
 
   // nft calls it through the module's exports object, so replacing the export
   // reaches its calls
-  const analyzeElsewhere: AnalyzeFunction = (file, source, job) => {
+  const multiThreadedAnalyze: AnalyzeFunction = (file, source, job) => {
     if (failure) {
       return Promise.reject(failure)
     }
@@ -160,7 +160,7 @@ export async function analyzeInWorkers<T>(
       } satisfies AnalysisRequest)
     })
   }
-  analyzeModule.default = analyzeElsewhere
+  analyzeModule.default = multiThreadedAnalyze
 
   try {
     const result = await trace()
@@ -172,7 +172,7 @@ export async function analyzeInWorkers<T>(
     }
     return result
   } finally {
-    analyzeModule.default = analyzeHere
+    analyzeModule.default = defaultAnalyze
     for (const worker of workers) {
       worker.removeAllListeners("exit")
       // The trace is over, but an error without a listener would still end
