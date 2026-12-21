@@ -451,9 +451,21 @@ jobs:
         if: always()
         run: |
           DEBUG="$RUNNER_TEMP/claude-debug.log"
-          [[ -f "$DEBUG" ]] || exit 0
-          grep -F '[Sandbox' "$DEBUG" | grep -viE 'command|env' | cut -c1-400 | sort | uniq -c | sort -rn | head -150
-          grep -F '[Sandbox' "$DEBUG" | grep -oE -- "--(ro-)?bind [^ ]+ [^ ]+" | grep -F "$GITHUB_WORKSPACE" | sort | uniq -c | sort -rn | head -150
+          if [[ ! -f "$DEBUG" ]]; then
+            echo "No debug log at $DEBUG"
+            ls -la "$RUNNER_TEMP" ~/.claude/debug 2>&1 | head -40
+            exit 0
+          fi
+          echo "Debug log: $(wc -l < "$DEBUG") lines, $(grep -ciE 'sandbox|bwrap' "$DEBUG") sandbox lines"
+          echo "::group::Mount arguments"
+          grep -iE 'sandbox|bwrap' "$DEBUG" \
+            | grep -oE -- "--(ro-)?bind(-try)? [^ ]+ [^ ]+|--tmpfs [^ ]+|--remount-ro [^ ]+" \
+            | sort | uniq -c | sort -rn | head -300
+          echo "::endgroup::"
+          echo "::group::Sandbox log lines"
+          grep -iE 'sandbox|bwrap' "$DEBUG" | grep -viE 'command|setenv|token|key' | cut -c1-300 \
+            | sed -E 's/^[0-9TZ:.-]+ //' | sort | uniq -c | sort -rn | head -150
+          echo "::endgroup::"
           rm -f "$DEBUG"
 
       - name: Package result
