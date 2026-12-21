@@ -59,6 +59,10 @@ export const adminPaymentCollectionsMiddlewares: MiddlewareRoute[] = [
           resource: Entities.order,
           operation: PolicyOperation.update,
         },
+        {
+          resource: Entities.capture,
+          operation: PolicyOperation.create,
+        },
       ]),
       validateAndTransformBody(AdminMarkPaymentCollectionPaid),
       validateAndTransformQuery(
