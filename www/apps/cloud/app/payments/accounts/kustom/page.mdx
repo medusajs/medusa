@@ -1,0 +1,449 @@
+import { CodeTab, CodeTabs, Note, Prerequisites } from "docs-ui"
+
+export const checkoutHighlights = [
+  ["9", "backendUrl", "The environment's Medusa backend URL."],
+  ["9", "publishableKey", "Your storefront's publishable API key."],
+  ["12", "cart.id", "The ID of the shopper's Medusa cart."],
+  ["13", "\"se\"", "The cart's country code."],
+  ["23", "container", "The HTML element that shows Kustom Checkout."],
+]
+
+export const reactCheckoutHighlights = [
+  ["13", "NEXT_PUBLIC_MEDUSA_BACKEND_URL", "The environment's Medusa backend URL."],
+  ["14", "NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY", "Your storefront's publishable API key."],
+  ["18", "cart", "The shopper's Medusa cart."],
+  ["19", "countryCode", "The cart's country code."],
+  ["23", "containerRef", "The HTML element that shows Kustom Checkout."],
+]
+
+export const metadata = {
+  title: `Kustom Checkout on Cloud`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how to take payments with Kustom Checkout in a Medusa application deployed on Cloud.
+
+<Note title="Agent Hand-off">
+
+Your AI agent can perform the steps in this guide, including the Cloud setup, and walk you through the steps that need your Kustom account. Run the following prompt in your agent from your project's directory:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/cloud/payments/accounts/kustom.md and set up Kustom Checkout in my Medusa application and storefront
+```
+
+</Note>
+
+## Kustom on Cloud
+
+[Kustom](https://www.kustom.co/) Checkout is an all-in-one checkout that you embed in your storefront. Shoppers enter their address, pick a delivery option, and pay in a single flow, without leaving your site. Medusa's Kustom integration is built in partnership with Kustom, so Medusa supports it as an official payment solution.
+
+To connect your Kustom account, use Kustom's official [Kustom Checkout plugin](https://www.npmjs.com/package/@kustom-checkout/medusa-plugin-kustom). You install it in your Medusa application, register its Payment Module Provider, and configure it with your Kustom credentials in each environment's variables.
+
+With the plugin, you get:
+
+- **Embedded checkout**: Shoppers pay in Kustom Checkout on your storefront's checkout page. They enter their address, delivery, and payment details in Kustom's iframe, so no card data passes through your Medusa application.
+- **Automatic order creation**: The plugin creates the Medusa order when Kustom confirms the purchase, so your storefront doesn't complete the cart.
+- **Order management from Medusa Admin**: You capture, refund, edit, and cancel orders in Medusa Admin, and the plugin applies each change at Kustom.
+- **Linked to Medusa**: The plugin identifies every Kustom Checkout order it creates as placed through Medusa.
+
+If you use your own Kustom provider instead, it must identify its requests the same way. Learn more in the [Use a Custom Kustom Provider](#use-a-custom-kustom-provider) section.
+
+Learn how Kustom compares to the other payment account types in the [Differences Between Payment Account Types](../page.mdx#differences-between-payment-account-types) section.
+
+<Note>
+
+The plugin is free, open-source software that Kustom maintains. It isn't part of Kustom's service, so you install, configure, and run it in your own Medusa application.
+
+</Note>
+
+---
+
+## Why Connect Kustom?
+
+- **Trusted across the Nordics**: Kustom is the Nordics' most-used checkout, trusted by businesses from fast-growing brands to global enterprises.
+- **Popular payment methods**: Shoppers pay now or later with cards, Klarna, Vipps, Swish, Google Pay, Apple Pay, MobilePay, bank transfers, and more.
+- **Faster checkout**: A mobile-first checkout with pre-filled details for returning shoppers, address validation, and an express button that fits anywhere, from product page to cart.
+- **Built-in shipping**: Integrations with 12 transport management system (TMS) providers give you local and international delivery options.
+- **B2B support**: Tailor the checkout for business buyers with VAT handling, invoicing, credit limits, and company recognition.
+- **Your brand, every market**: Customize the checkout's colors, buttons, and text, and offer localized currencies and languages wherever you sell.
+
+---
+
+## Set Up Kustom in Your Medusa Application
+
+<Prerequisites
+  items={[
+    {
+      text: "Medusa v2.15.0 or later",
+      link: "!docs!/learn/update",
+    },
+    {
+      text: "Kustom merchant account for the countries and currencies you sell in",
+      link: "https://www.kustom.co/",
+    },
+    {
+      text: "Kustom API credentials (username and password) from the Kustom Portal",
+      link: "https://portal.playground.kustom.co/",
+    },
+    {
+      text: "Storefront with pages at /checkout, /checkout/confirmation, and /terms",
+      link: "#required-storefront-pages",
+    },
+  ]}
+/>
+
+### 1. Install the Plugin and Register Its Provider
+
+Install the plugin in your Medusa application:
+
+```bash npm2yarn
+npm install @kustom-checkout/medusa-plugin-kustom
+```
+
+Then, add the plugin and its Payment Module Provider to your Medusa application's `medusa-config.ts`:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  plugins: [
+    {
+      resolve: "@kustom-checkout/medusa-plugin-kustom",
+      options: {
+        encryptionKey: process.env.KUSTOM_ENCRYPTION_KEY,
+        backendUrl: process.env.MEDUSA_BACKEND_URL,
+        storefrontUrl: process.env.STOREFRONT_URL,
+        defaultEnvironment: process.env.KUSTOM_ENV,
+        defaultUsername: process.env.KUSTOM_USERNAME,
+        defaultPassword: process.env.KUSTOM_PASSWORD,
+      },
+    },
+  ],
+  modules: [
+    {
+      resolve: "@medusajs/medusa/payment",
+      options: {
+        providers: [
+          {
+            resolve:
+              "@kustom-checkout/medusa-plugin-kustom/providers/kustom-payment",
+            id: "kustom",
+            options: {
+              backendUrl: process.env.MEDUSA_BACKEND_URL,
+              storefrontUrl: process.env.STOREFRONT_URL,
+            },
+          },
+        ],
+      },
+    },
+  ],
+})
+```
+
+The provider's `id` must be `kustom`. Refer to the [plugin's README](https://www.npmjs.com/package/@kustom-checkout/medusa-plugin-kustom) for all of its options and features.
+
+### 2. Set Up the Kustom Webhook
+
+Kustom notifies your Medusa application about changes to its orders through a webhook. The plugin verifies each notification with the webhook's signing secret.
+
+To set up the Kustom webhook:
+
+1. In the Kustom Portal, go to **Integrations** > **Webhooks**.
+2. Add a webhook that points to the URL `{backend_url}/kustom/webhooks`, where `{backend_url}` is the environment's Medusa backend URL. You can find it in [the environment's dashboard](../../../environments/long-lived/page.mdx#find-environment-details).
+3. Subscribe the webhook to the order events.
+4. Copy the webhook's signing secret to set it in the next step.
+
+The environment's backend URL doesn't change when you deploy, so you can add the webhook before deploying your changes. Each environment needs its own webhook.
+
+<Note>
+
+The Portal's webhook test fails until you deploy the changes. You can test the webhook after the deployment.
+
+</Note>
+
+### 3. Set the Environment Variables on Cloud
+
+Add the following environment variables to each environment that takes payments with Kustom:
+
+- `KUSTOM_ENCRYPTION_KEY`: A random secret that the plugin uses to encrypt stored credentials and sign checkout data. For example, generate it with `openssl rand -base64 32`. Keep it the same across deployments of an environment.
+- `MEDUSA_BACKEND_URL` and `STOREFRONT_URL`: The environment's Medusa backend URL and storefront URL, as HTTPS origins without a path.
+- `KUSTOM_ENV`: `playground` to take test payments, or `production` to take live payments. Start with `playground` and only switch to `production` when you are ready to take live payments.
+- `KUSTOM_USERNAME` and `KUSTOM_PASSWORD`: Your Kustom API credentials for that Kustom environment.
+- `KUSTOM_WEBHOOK_SECRET`: The signing secret of the webhook you added in the previous step.
+
+Enable both the **Build** and **Runtime** toggles for each variable, and mark `KUSTOM_ENCRYPTION_KEY`, `KUSTOM_PASSWORD`, and `KUSTOM_WEBHOOK_SECRET` as **Sensitive**. Learn how to add them in the [Environment Variables](../../../environments/environment-variables/page.mdx#add-environment-variables-on-cloud) guide.
+
+Use your Playground credentials in environments that customers don't purchase through, such as preview environments. Only use production credentials in environments that customers purchase through, such as your production environment.
+
+### 4. Deploy Your Changes
+
+Push the changes to your project's repository to deploy them. Cloud runs the plugin's [database migrations](../../../database/page.mdx#running-migrations-on-cloud) during the deployment. Learn more in the [Deployments](../../../deployments/page.mdx) guide.
+
+If you change the environment variables later, trigger a new build to apply them: select the environment in the project's dashboard and click **Trigger build** at the top right of the page, or run the Cloud CLI's [`mcloud environments trigger-build`](../../../cli/commands/environments/page.mdx#environments-trigger-build) command. A redeploy reuses the existing build, so it doesn't apply changes to variables available at build time.
+
+After the deployment, confirm that Kustom accepts the credentials:
+
+1. In the environment's Medusa Admin, go to **Settings** > **Kustom**.
+2. In the **Credentials** card, check that the environment and API username are the ones you expect.
+3. Click **Test connection** at the bottom of the page. The plugin shows whether Kustom accepts the credentials.
+4. In the **Webhooks** card, check that the **Endpoint URL** matches the URL you added in the Kustom Portal.
+
+<Note type="warning">
+
+On Cloud, keep the credentials in environment variables and don't save them on the **Kustom** settings page. Credentials saved there are stored in the environment's database and take priority over the environment variables, and [preview environments replicate the Production database](../../../environments/preview/page.mdx#preview-environments-database) by default.
+
+</Note>
+
+### 5. Enable Kustom in Your Regions
+
+Before customers can pay with Kustom, you need to enable it in the regions where it should be available.
+
+In the environment's Medusa Admin, enable the Kustom payment provider in the regions where customers can pay with it. It's listed as **Kustom (KUSTOM)**. Learn how in the [Regions](!user-guide!/settings/regions#edit-region-details) Merchant Guide.
+
+### 6. Accept Kustom Payments in Your Storefront
+
+Your storefront shows Kustom Checkout on its checkout page, and Kustom handles the rest of the purchase inside it.
+
+#### Required Storefront Pages
+
+Kustom requires the following pages in your storefront. Their paths are fixed:
+
+- `/checkout`: The page that shows Kustom Checkout, as explained in the [next section](#show-kustom-checkout-on-the-checkout-page).
+- `/checkout/confirmation`: The page that shoppers land on after they pay. It shows Kustom's confirmation, and waits for the Medusa order if the plugin hasn't created it yet.
+- `/terms`: Your terms and conditions, which Kustom Checkout links to.
+
+<Note>
+
+If your storefront prefixes its routes with a country code, as the [Next.js Starter Storefront](!resources!/nextjs-starter) does, make sure these paths redirect to the prefixed routes and keep the query parameters.
+
+</Note>
+
+#### Show Kustom Checkout on the Checkout Page
+
+The plugin provides browser helpers in `@kustom-checkout/medusa-plugin-kustom/storefront` that work with any JavaScript storefront. To use them, install the plugin in your storefront's directory:
+
+```bash npm2yarn
+npm install @kustom-checkout/medusa-plugin-kustom
+```
+
+Then, add the following code to your storefront's `/checkout` page. It must run in the browser after the page loads the shopper's cart. In a React or Next.js storefront, run it in a `useEffect` hook of a client component:
+
+<CodeTabs group="storefront-framework">
+  <CodeTab label="React" value="react">
+
+```tsx title="KustomCheckout.tsx" highlights={reactCheckoutHighlights}
+"use client"
+
+import { useEffect, useRef } from "react"
+import {
+  mountKustomSnippet,
+  onKustomCheckoutEvents,
+  openKustomCheckout,
+  reportShippingOption,
+  type KustomShippingOptionEvent,
+} from "@kustom-checkout/medusa-plugin-kustom/storefront"
+
+const client = {
+  backendUrl: process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL!,
+  publishableKey: process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY!,
+}
+
+type Props = {
+  cart: { id: string }
+  countryCode: string
+}
+
+export function KustomCheckout({ cart, countryCode }: Props) {
+  const containerRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const container = containerRef.current
+    if (!container) {
+      return
+    }
+
+    const startCheckout = async () => {
+      const session = await openKustomCheckout(client, {
+        cart_id: cart.id,
+        country_code: countryCode,
+      })
+
+      // Keep the receipt token for the confirmation page.
+      sessionStorage.setItem(
+        "kustom_receipt_token",
+        session.receipt_token
+      )
+
+      if (session.html_snippet) {
+        mountKustomSnippet(container, session.html_snippet)
+      }
+
+      // Copy the delivery that the shopper picks onto the cart.
+      onKustomCheckoutEvents({
+        shipping_option_change: (option) =>
+          reportShippingOption(client, {
+            cart_id: cart.id,
+            kustom_order_id: session.order_id,
+            shipping_option:
+              option as KustomShippingOptionEvent,
+          }),
+      })
+    }
+
+    startCheckout()
+  }, [cart.id, countryCode])
+
+  return <div ref={containerRef} />
+}
+```
+
+  </CodeTab>
+  <CodeTab label="JavaScript" value="javascript">
+
+```ts title="Checkout page" highlights={checkoutHighlights}
+import {
+  mountKustomSnippet,
+  onKustomCheckoutEvents,
+  openKustomCheckout,
+  reportShippingOption,
+  type KustomShippingOptionEvent,
+} from "@kustom-checkout/medusa-plugin-kustom/storefront"
+
+const client = { backendUrl, publishableKey }
+
+const session = await openKustomCheckout(client, {
+  cart_id: cart.id,
+  country_code: "se",
+})
+
+// Keep the receipt token for the confirmation page.
+sessionStorage.setItem(
+  "kustom_receipt_token",
+  session.receipt_token
+)
+
+if (session.html_snippet) {
+  mountKustomSnippet(container, session.html_snippet)
+}
+
+// Copy the delivery that the shopper picks onto the Medusa cart.
+onKustomCheckoutEvents({
+  shipping_option_change: (option) =>
+    reportShippingOption(client, {
+      cart_id: cart.id,
+      kustom_order_id: session.order_id,
+      shipping_option: option as KustomShippingOptionEvent,
+    }),
+})
+```
+
+  </CodeTab>
+</CodeTabs>
+
+In this example:
+
+- `backendUrl` is the environment's Medusa backend URL, and `publishableKey` is your storefront's publishable API key. The React example reads them from the `NEXT_PUBLIC_MEDUSA_BACKEND_URL` and `NEXT_PUBLIC_MEDUSA_PUBLISHABLE_KEY` environment variables.
+- `cart` is the shopper's Medusa cart, and the country code is the cart's country code.
+- `container` is the HTML element on the page that shows Kustom Checkout. The React example renders it as a `div` element.
+
+When your storefront changes the cart, call `openKustomCheckout` again with the `order_id` of the open checkout to update it. Learn how to update the checkout and build the confirmation page in the [plugin's README](https://www.npmjs.com/package/@kustom-checkout/medusa-plugin-kustom).
+
+#### Detailed Checkout Flow
+
+The checkout with Kustom works as follows:
+
+```mermaid
+sequenceDiagram
+    actor S as Shopper
+    participant F as Storefront
+    participant M as Medusa
+    participant K as Kustom
+    S->>F: Open the checkout page
+    F->>M: Open a Kustom checkout for the cart
+    M->>K: Create a Kustom Checkout order
+    K-->>M: Checkout HTML snippet
+    M-->>F: Checkout HTML snippet
+    F->>S: Show Kustom Checkout
+    S->>K: Enter address and pick delivery
+    F->>M: Copy the delivery onto the cart
+    S->>K: Pay
+    K->>M: Redirect the shopper after payment
+    M->>M: Create the Medusa order
+    M->>S: Redirect to the confirmation page
+```
+
+1. The shopper opens the storefront's checkout page, which opens a Kustom checkout for the cart and shows Kustom Checkout.
+2. The shopper enters their address and picks their delivery inside Kustom Checkout, so you don't build a shipping selector in your storefront. The storefront copies the delivery that the shopper picks onto the Medusa cart.
+3. If your storefront changes the cart, for example when the shopper changes a quantity, it updates the open checkout instead of opening a new one.
+4. After the shopper pays, the plugin creates the Medusa order and redirects the shopper to `/checkout/confirmation?kustom_order_id={id}` in your storefront.
+
+<Note type="warning">
+
+Don't call Medusa's [Complete Cart](!api!/store#carts_postcartsidcomplete) API route for a cart that's paid with Kustom. The plugin completes the cart itself, and it refuses that request.
+
+</Note>
+
+---
+
+## Manage Kustom Orders
+
+You manage Kustom payments from Medusa Admin. The plugin captures a payment when you [mark its fulfillment as shipped](!user-guide!/orders/fulfillments#add-a-shipment-to-a-fulfillment), refunds it when you [refund the payment](!user-guide!/orders/payments#refund-payment), and cancels it when you [cancel the order](!user-guide!/orders/manage#cancel-an-order).
+
+Learn more about managing orders in the [Orders](!user-guide!/orders) Merchant Guide.
+
+<Note>
+
+Cancel Kustom orders from Medusa Admin. An order that you cancel in the Kustom Portal stays open in Medusa, because Kustom doesn't send a webhook event for it yet.
+
+</Note>
+
+---
+
+## Use a Custom Kustom Provider
+
+If you implement your own Kustom payment provider instead of using the plugin, send the `Kustom-Partner` header with the value `PG000012` in every request that creates a Kustom Checkout order.
+
+For example, using the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API) to send a request to [Kustom's Checkout API](https://docs.kustom.co/checkout/):
+
+```ts highlights={[["8"]]}
+const response = await fetch(
+  `${KUSTOM_API_URL}/checkout/v3/orders`,
+  {
+    method: "POST",
+    headers: {
+      Authorization: `Basic ${auth}`,
+      "Content-Type": "application/json",
+      "Kustom-Partner": "PG000012",
+    },
+    body: JSON.stringify({
+      purchase_country: "SE",
+      purchase_currency: "SEK",
+      locale: "sv-SE",
+      // 100.00 SEK, of which 20.00 SEK is tax
+      order_amount: 10000,
+      order_tax_amount: 2000,
+      order_lines: [
+        // ...
+      ],
+      merchant_urls: {
+        // ...
+      },
+    }),
+  }
+)
+```
+
+This header identifies the orders as placed through Medusa. Pass the value exactly as shown, since Kustom matches it exactly.
+
+Kustom's API also formats values differently than Medusa does, so your provider must convert them:
+
+- **Amounts**: Integers in the currency's smallest unit. For example, `10000` for 100.00 SEK, which Medusa stores as `100`.
+- **Tax rates**: Basis points, which are hundredths of a percent. For example, `2500` for 25%, which Medusa stores as `25`.
+- **Country and currency codes**: Uppercase, such as `SE` and `SEK`. Medusa stores them in lowercase.
+- **URLs**: Public HTTPS URLs only. Kustom refuses `localhost` and plain HTTP.
+
+---
+
+## API Reference
+
+Refer to the [plugin's API reference](https://www.npmjs.com/package/@kustom-checkout/medusa-plugin-kustom#api-reference) for the API routes, events, and browser helpers that the plugin provides, and to [Kustom's Checkout documentation](https://docs.kustom.co/checkout/) for Kustom's API.

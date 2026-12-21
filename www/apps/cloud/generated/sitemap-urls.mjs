@@ -86,6 +86,7 @@ export const sitemapUrls = [
   "/organizations/roles",
   "",
   "/payments/accounts/adyen",
+  "/payments/accounts/kustom",
   "/payments/accounts/medusa-payments",
   "/payments/accounts",
   "/payments/accounts/stripe",
