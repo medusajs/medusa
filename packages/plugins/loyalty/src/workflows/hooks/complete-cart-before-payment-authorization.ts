@@ -1,4 +1,7 @@
-import { StepResponse } from "@medusajs/framework/workflows-sdk"
+import {
+  StepExecutionContext,
+  StepResponse,
+} from "@medusajs/framework/workflows-sdk"
 import { completeCartWorkflow } from "@medusajs/medusa/core-flows"
 import { IStoreCreditModuleService, PluginModule } from "../../types"
 import { confirmCartCreditLinesWorkflow } from "../carts/workflows/confirm-cart-credit-lines"
@@ -23,7 +26,10 @@ import { confirmCartCreditLinesWorkflow } from "../carts/workflows/confirm-cart-
       (result ?? []).map((debit) => debit.id)
     )
   },
-  async (debitIds, { container }) => {
+  async (
+    debitIds: string[] | undefined,
+    { container }: StepExecutionContext
+  ) => {
     if (!debitIds?.length) {
       return
     }
