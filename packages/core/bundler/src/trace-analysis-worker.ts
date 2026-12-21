@@ -4,7 +4,7 @@ import type {
   AnalysisRequest,
   AnalysisResponse,
   AnalysisSettings,
-} from "./trace-analysis"
+} from "./trace-analysis-pool"
 
 // One of the threads analyzeInWorkers sends files to: runs @vercel/nft's
 // analyze with a job that answers what analyze asks of the trace's job
