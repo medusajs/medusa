@@ -1,3 +1,4 @@
+import { DataTableRowData } from "@medusajs/ui"
 import { FieldValues } from "react-hook-form"
 
 import {
@@ -11,12 +12,17 @@ import {
   type DataGridRootProps,
 } from "./components"
 
-interface DataGridProps<TData, TFieldValues extends FieldValues = FieldValues>
-  extends DataGridRootProps<TData, TFieldValues> {
+interface DataGridProps<
+  TData extends DataTableRowData,
+  TFieldValues extends FieldValues = FieldValues,
+> extends DataGridRootProps<TData, TFieldValues> {
   isLoading?: boolean
 }
 
-const _DataGrid = <TData, TFieldValues extends FieldValues = FieldValues>({
+const _DataGrid = <
+  TData extends DataTableRowData,
+  TFieldValues extends FieldValues = FieldValues,
+>({
   isLoading,
   ...props
 }: DataGridProps<TData, TFieldValues>) => {

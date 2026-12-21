@@ -1,4 +1,5 @@
 import { MedusaError } from "@medusajs/framework/utils"
+import { getMedusaOidcToken } from "@medusajs/oidc"
 import { parseRetryAfter } from "../../../utils/rate-limit"
 import type {
   IndexCreateParams,
@@ -108,8 +109,12 @@ export class MedusaSearchClient {
   ): Promise<T> {
     const headers: Record<string, string> = {
       "Content-Type": "application/json",
-      Authorization: `Basic ${this.options_.api_key}`,
-      "x-medusa-environment-handle": this.options_.environment_handle,
+      Authorization: this.options_.api_key
+        ? `Basic ${this.options_.api_key}`
+        : `Bearer ${await getMedusaOidcToken()}`,
+    }
+    if (this.options_.environment_handle) {
+      headers["x-medusa-environment-handle"] = this.options_.environment_handle
     }
 
     const response = await this.fetch_(`${this.options_.endpoint}${path}`, {
@@ -211,17 +216,10 @@ export function resolveMedusaSearchOptions(
   const environmentHandle =
     endpoint.credentials?.environment_handle || options.environment_handle
 
-  if (!apiKey) {
+  if (apiKey && !environmentHandle) {
     throw new MedusaError(
       MedusaError.Types.INVALID_ARGUMENT,
-      'Medusa search requires an explicit "api_key" provider option, or basic auth credentials on the "endpoint" provider option'
-    )
-  }
-
-  if (!environmentHandle) {
-    throw new MedusaError(
-      MedusaError.Types.INVALID_ARGUMENT,
-      'Medusa search requires an explicit "environment_handle" provider option, or basic auth credentials on the "endpoint" provider option'
+      'Medusa search requires an explicit "environment_handle" provider option with the "api_key" provider option'
     )
   }
 
@@ -234,8 +232,9 @@ export function resolveMedusaSearchOptions(
 }
 
 /**
- * Whether the options carry credentials at all, so the module can skip
- * registering Cloud search for an app that is not configured for it.
+ * Whether the options set Cloud search up, so the module can skip registering
+ * it for an app that is not configured for it. An endpoint without a key uses
+ * a Medusa OIDC token.
  */
 export function hasMedusaSearchCredentials(
   options: Partial<MedusaSearchProviderOptions> = {}
@@ -244,12 +243,13 @@ export function hasMedusaSearchCredentials(
     return false
   }
 
-  if (options.api_key && options.environment_handle) {
-    return true
+  if (options.api_key && !options.environment_handle) {
+    return false
   }
 
   try {
-    return !!parseEndpoint(options.endpoint).credentials
+    parseEndpoint(options.endpoint)
+    return true
   } catch {
     return false
   }

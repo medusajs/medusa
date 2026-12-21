@@ -72,6 +72,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "{{title}} uitvouwen",
     "numberOfKeys_one": "{{count}} sleutel",
     "numberOfKeys_other": "{{count}} sleutels",
     "drawer": {
@@ -143,6 +144,7 @@
     "reset": "Resetten",
     "confirm": "Bevestigen",
     "edit": "Bewerken",
+    "view": "Bekijken",
     "addItems": "Items toevoegen",
     "download": "Downloaden",
     "clear": "Wissen",
@@ -282,6 +284,7 @@
         "title": "Navigatie",
         "description": "Navigatiemenu voor het dashboard."
       },
+      "toggleSidebar": "Zijbalk in-/uitschakelen",
       "common": {
         "extensions": "Extensies"
       },
@@ -383,8 +386,8 @@
     "sorting": {
       "alphabeticallyAsc": "A tot Z",
       "alphabeticallyDesc": "Z tot A",
-      "dateAsc": "Nieuwste eerst",
-      "dateDesc": "Oudste eerst"
+      "dateAsc": "Oudste eerst",
+      "dateDesc": "Nieuwste eerst"
     },
     "radio": {
       "yes": "Ja",
@@ -944,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Productexclusieve optie"
+      "exclusiveOption": "Productexclusieve optie",
+      "globalOption": "Globale optie: de waarden worden gedeeld met andere producten, dus ze worden aangemaakt en gesorteerd vanaf de pagina van de optie"
     },
     "edit": {
       "header": "Productoptie bewerken",
@@ -1082,6 +1086,24 @@
       "header": "Klant aanmaken",
       "hint": "Maak een nieuwe klant aan en beheer hun gegevens.",
       "successToast": "Klant {{email}} is succesvol aangemaakt."
+    },
+    "export": {
+      "header": "Klantenlijst exporteren",
+      "description": "Exporteer de klantenlijst naar een bestand.",
+      "success": {
+        "title": "We verwerken uw export",
+        "description": "Het exporteren van gegevens kan enkele minuten duren. We laten u weten wanneer we klaar zijn."
+      },
+      "format": {
+        "label": "Formaat",
+        "description": "Kies het formaat van het geëxporteerde bestand. JSON legt geneste gegevens over modules heen vast zonder verlies, wat aanbevolen is voor verzoeken om toegang tot persoonsgegevens.",
+        "json": "JSON",
+        "csv": "CSV"
+      },
+      "filters": {
+        "title": "Filters",
+        "description": "Pas filters toe in de tabelweergave om deze weergave aan te passen"
+      }
     },
     "groups": {
       "label": "Klantengroepen",
@@ -1264,6 +1286,7 @@
       "shippingSubtotal": "Subtotaal verzending",
       "discountSubtotal": "Subtotaal korting",
       "taxTotal": "Totaal belasting",
+      "originalTotal": "Origineel totaal",
       "totalAfterDiscount": "Totaal na korting"
     },
     "transfer": {
@@ -2254,6 +2277,8 @@
       "method": "Methode",
       "allocation": "Toewijzing",
       "allocationTooltip": "Elk handhaaft de hoeveelheidsbeperking per artikel, terwijl Eénmalig de hoeveelheidsbeperking voor de gehele winkelwagen handhaaft",
+      "targetSelectionStrategy": "Artikelen met korting",
+      "targetSelectionStrategyTooltip": "Welke in aanmerking komende artikelen in de winkelwagen de korting ontvangen",
       "addCondition": "Voorwaarde toevoegen",
       "clearAll": "Alles wissen",
       "taxInclusive": "Belasting inclusief",
@@ -2381,6 +2406,10 @@
         "title": "Maximale hoeveelheid",
         "description": "Maximale hoeveelheid items waarop deze promotie van toepassing is."
       },
+      "line_item_min_quantity": {
+        "title": "Minimale hoeveelheid",
+        "description": "Minimale hoeveelheid die een enkel orderregel moet hebben om deze promotie hierop toe te passen."
+      },
       "type": {
         "standard": {
           "title": "Standaard",
@@ -2403,6 +2432,16 @@
         "once": {
           "title": "Eénmalig",
           "description": "Past waarde toe op een beperkt aantal artikelen"
+        }
+      },
+      "target_selection_strategy": {
+        "most_expensive_first": {
+          "title": "Duurste eerst",
+          "description": "Past korting toe op de duurste in aanmerking komende artikelen in de winkelwagen"
+        },
+        "cheapest_first": {
+          "title": "Goedkoopste eerst",
+          "description": "Past korting toe op de goedkoopste in aanmerking komende artikelen in de winkelwagen"
         }
       },
       "code": {
@@ -2767,7 +2806,7 @@
     "editUser": "Gebruiker bewerken",
     "inviteUser": "Gebruiker uitnodigen",
     "inviteUserHint": "Nodig een nieuwe gebruiker uit voor uw winkel.",
-    "inviteRolesTooltip": "Als er geen rol is geselecteerd, wordt de gebruiker uitgenodigd met een supergebruikersrol.",
+    "inviteRolesTooltip": "Als er geen rol is geselecteerd, wordt de gebruiker uitgenodigd zonder enige machtigingen. U kunt later rollen toewijzen.",
     "sendInvite": "Uitnodiging versturen",
     "pendingInvites": "Openstaande uitnodigingen",
     "deleteInviteWarning": "U staat op het punt de uitnodiging voor {{email}} te verwijderen. Deze actie kan niet ongedaan worden gemaakt.",
@@ -2832,6 +2871,8 @@
     "delete": {
       "title": "Rol verwijderen",
       "description": "U staat op het punt de rol {{name}} te verwijderen. Deze actie kan niet ongedaan worden gemaakt.",
+      "descriptionWithUsers_one": "U staat op het punt de rol {{name}} te verwijderen. {{count}} gebruiker heeft deze rol en verliest de toegang die deze verleent. Deze actie kan niet ongedaan worden gemaakt.",
+      "descriptionWithUsers_other": "U staat op het punt de rol {{name}} te verwijderen. {{count}} gebruikers hebben deze rol en verliezen de toegang die deze verleent. Deze actie kan niet ongedaan worden gemaakt.",
       "successToast": "Rol {{name}} verwijderd"
     },
     "fields": {
@@ -2842,7 +2883,6 @@
     },
     "users": {
       "alreadyAddedTooltip": "Gebruiker heeft deze rol al.",
-      "unassignableRoleTooltip": "U heeft geen toegang om deze rol toe te wijzen — uw machtigingen omvatten niet alle beleidsregels ervan.",
       "add": {
         "successToast_one": "Gebruiker is succesvol toegevoegd aan de rol.",
         "successToast_other": "Gebruikers zijn succesvol toegevoegd aan de rol.",
@@ -2870,6 +2910,140 @@
       "filtered": {
         "heading": "Geen resultaten",
         "description": "Geen machtigingen voldoen aan de huidige filtercriteria."
+      },
+      "manage": {
+        "successToast": "Machtigingen zijn succesvol bijgewerkt."
+      },
+      "matrix": {
+        "groups": {
+          "orders": {
+            "label": "Bestellingen",
+            "description": "Bestellingen, orderwijzigingen, claims, ruilen en retouren"
+          },
+          "payments": {
+            "label": "Betalingen",
+            "description": "Betalingen, betalingsverzamelingen, terugbetalingen en incasso's"
+          },
+          "products": {
+            "label": "Producten",
+            "description": "Producten, varianten, opties, categorieën, collecties, typen en tags"
+          },
+          "inventory": {
+            "label": "Voorraad",
+            "description": "Voorraadartikelen, voorraadniveaus, reserveringen en locaties"
+          },
+          "customers": {
+            "label": "Klanten",
+            "description": "Klanten, adressen en klantengroepen"
+          },
+          "pricing": {
+            "label": "Prijzen en promoties",
+            "description": "Prijslijsten, prijzen, promoties en campagnes"
+          },
+          "shipping": {
+            "label": "Verzending en fulfillment",
+            "description": "Verzendopties en -profielen, fulfillments en servicezones"
+          },
+          "store": {
+            "label": "Winkelinstellingen",
+            "description": "Winkelgegevens, regio's, verkoopkanalen, valuta's, belastingen en vertalingen"
+          },
+          "team": {
+            "label": "Team en toegang",
+            "description": "Gebruikers, uitnodigingen, rollen en API-sleutels"
+          },
+          "system": {
+            "label": "Systeem",
+            "description": "Bestanden, meldingen en workflow-uitvoeringen"
+          },
+          "custom": {
+            "label": "Aangepast",
+            "description": "Machtigingen toegevoegd door uw plugins en aangepaste modules"
+          }
+        },
+        "levels": {
+          "none": "Geen toegang",
+          "view": "Alleen bekijken",
+          "full": "Volledige toegang",
+          "mixed": "Gemengd"
+        },
+        "levelControlLabel": "Toegangsniveau voor {{group}}",
+        "resourceColumn": "Resource",
+        "notAvailable": "n.v.t.",
+        "notAvailableTooltip": "Deze resource definieert deze machtiging niet",
+        "rowToggle": "Alle {{resource}}-machtigingen",
+        "columnToggle": {
+          "on": "{{operation}} inschakelen voor alle {{group}}",
+          "off": "{{operation}} uitschakelen voor alle {{group}}"
+        },
+        "search": {
+          "placeholder": "Machtigingen zoeken",
+          "emptyHeading": "Geen machtigingen gevonden",
+          "emptyDescription": "Probeer een resourcenaam zoals bestellingen of voorraad."
+        },
+        "showKeys": "Machtigingssleutels weergeven",
+        "clearAll": "Alles wissen",
+        "lockedBadge_one": "{{count}} vergrendeld",
+        "lockedBadge_other": "{{count}} vergrendeld",
+        "lockedNote_one": "{{count}} machtiging in deze groep kan niet worden gewijzigd vanuit uw account, omdat u deze zelf niet heeft. Geen toegang, Alleen bekijken en Volledige toegang zijn van toepassing op de rest.",
+        "lockedNote_other": "{{count}} machtigingen in deze groep kunnen niet worden gewijzigd vanuit uw account, omdat u deze zelf niet heeft. Geen toegang, Alleen bekijken en Volledige toegang zijn van toepassing op de rest.",
+        "tooltips": {
+          "cannotGrant": "U kunt dit niet verlenen omdat uw account dit niet heeft.",
+          "cannotRemove": "Deze rol heeft deze machtiging. U kunt dit niet wijzigen omdat uw account dit niet heeft.",
+          "viewRequired": "Andere machtigingen op deze resource vereisen bekijktoegang. Verwijder die eerst."
+        },
+        "noViewAccess": "Geen bekijktoegang",
+        "templates": {
+          "heading": "Begin vanuit een sjabloon",
+          "hint": "Optioneel. Het toepassen van een sjabloon vervangt de huidige selectie.",
+          "full": {
+            "label": "Volledige toegang",
+            "description": "Alles wat u vandaag kunt verlenen, inclusief teaminstellingen en aangepaste machtigingen."
+          },
+          "readonly": {
+            "label": "Alleen lezen",
+            "description": "Bekijk alles wat u vandaag kunt verlenen. Wijzig niets."
+          },
+          "snapshotNote": "Sjablonen gebruiken de machtigingen die vandaag bestaan. Machtigingen die later worden toegevoegd, bijvoorbeeld door een nieuwe plugin, worden niet automatisch opgenomen."
+        },
+        "confirm": {
+          "template": {
+            "title": "Uw selectie vervangen?",
+            "description": "Het toepassen van het sjabloon {{template}} vervangt de machtigingen die u heeft geselecteerd.",
+            "confirm": "Sjabloon toepassen"
+          },
+          "clear": {
+            "title": "Alle machtigingen wissen?",
+            "descriptionCreate": "Dit verwijdert elke machtiging die u heeft geselecteerd.",
+            "descriptionEdit": "Dit verwijdert elke machtiging die u kunt wijzigen uit deze rol. Er wordt niets opgeslagen totdat u op Opslaan klikt."
+          }
+        },
+        "summary": {
+          "heading": "Roloverzicht",
+          "name": "Naam",
+          "permissions": "Machtigingen",
+          "selectedOfTotal": "{{selected}} van {{total}} geselecteerd",
+          "unsavedChanges": "Niet-opgeslagen wijzigingen",
+          "noChanges": "Nog geen wijzigingen",
+          "changes": "{{added}} toegevoegd, {{removed}} verwijderd",
+          "footnote": "Gebieden die zijn ingesteld op Geen toegang zijn verborgen voor leden met deze rol. Volledige toegang omvat de machtigingen die vandaag bestaan. Machtigingen die later worden toegevoegd, moeten hier worden verleend.",
+          "wildcards": "Deze rol heeft ook wildcard-machtigingen ({{keys}}). Ze worden beheerd via de API en worden hier niet weergegeven."
+        },
+        "createHint": "Selecteer ten minste één machtiging om de rol aan te maken.",
+        "custom": {
+          "calloutHeading": "Voeg uw eigen machtigingen toe",
+          "calloutDescription": "Plugins en aangepaste modules kunnen hun eigen machtigingen definiëren. Eenmaal aangemaakt, verschijnen ze in deze groep, klaar om aan elke rol toe te wijzen.",
+          "calloutAction": "Lees de handleiding"
+        },
+        "detail": {
+          "heading": "Machtigingen",
+          "count": "{{selected}} van {{total}} machtigingen",
+          "countOnly_one": "{{count}} machtiging",
+          "countOnly_other": "{{count}} machtigingen",
+          "granted": "Verleend",
+          "notGranted": "Niet verleend",
+          "wildcards": "Deze rol heeft wildcard-machtigingen ({{keys}}). Ze verlenen elke machtiging die ze overeenkomen, inclusief machtigingen die later worden toegevoegd, en worden beheerd via de API."
+        }
       }
     },
     "list": {
@@ -2893,6 +3067,7 @@
     },
     "edit": {
       "header": "Beleidsregel bewerken",
+      "identityHint": "De sleutel, resource en bewerking identificeren het beleid en kunnen niet worden gewijzigd. Maak in plaats daarvan een nieuw beleid aan.",
       "successToast": "Beleidsregel {{key}} bijgewerkt"
     },
     "delete": {
@@ -2921,6 +3096,56 @@
       "empty": {
         "heading": "Geen rollen",
         "description": "Nog geen rollen bevatten deze beleidsregel."
+      }
+    }
+  },
+  "auditLogs": {
+    "domain": "Auditlogboeken",
+    "subtitle": "Bekijk wie wat heeft gedaan in uw winkel, op welke resource, en hoe het is afgelopen.",
+    "impersonatedBy": "Nagebootst door {{id}}",
+    "outcome": {
+      "succeeded": "Geslaagd",
+      "denied": "Geweigerd",
+      "failed": "Mislukt"
+    },
+    "fields": {
+      "time": "Tijd",
+      "actor": "Acteur",
+      "actorType": "Acteurtype",
+      "actorId": "Acteur-ID",
+      "impersonatorId": "Nagebootste ID",
+      "action": "Actie",
+      "resource": "Resource",
+      "resourceType": "Resourcetype",
+      "resourceId": "Resource-ID",
+      "outcome": "Uitkomst",
+      "startedAt": "Gestart om",
+      "endedAt": "Beëindigd om",
+      "requestData": "Verzoekgegevens",
+      "responseData": "Antwoordgegevens"
+    },
+    "request": {
+      "header": "Verzoek",
+      "method": "Methode",
+      "route": "Route",
+      "path": "Pad",
+      "statusCode": "Statuscode",
+      "requestId": "Verzoek-ID",
+      "ipAddress": "IP-adres",
+      "userAgent": "Gebruikersagent",
+      "none": "Dit auditlogboek is niet opgeslagen voor een API-verzoek."
+    },
+    "list": {
+      "empty": {
+        "heading": "Nog geen auditlogboeken",
+        "description": "Acties uitgevoerd in uw winkel worden hier weergegeven."
+      },
+      "filtered": {
+        "heading": "Geen resultaten",
+        "description": "Geen auditlogboeken komen overeen met de huidige filtercriteria."
+      },
+      "searchError": {
+        "heading": "Zoeken mislukt"
       }
     }
   },
@@ -3354,6 +3579,9 @@
     "invalidTokenTitle": "Uw uitnodigingstoken is ongeldig",
     "invalidTokenHint": "Probeer een nieuwe uitnodigingslink aan te vragen.",
     "passwordMismatch": "Wachtwoorden komen niet overeen",
+    "signedInTitle": "U bent al aangemeld",
+    "signedInHint": "U bent aangemeld als {{email}}. Log uit om deze uitnodiging te accepteren.",
+    "signOut": "Uitloggen",
     "toast": {
       "accepted": "Uitnodiging succesvol geaccepteerd"
     }
@@ -3433,6 +3661,7 @@
     "subtitle": "Bekijk geregistreerde zoekindexen en herbouw ze vanuit brongegevens.",
     "fieldsLabel": "Geïndexeerde velden",
     "providerLabel": "Provider",
+    "lastSyncedAtLabel": "Laatst gesynchroniseerd",
     "reindex": "Herindexeren",
     "reindexConfirmationTitle": "{{name}} herindexeren?",
     "reindexConfirmation": "Dit herbouwt de index \"{{name}}\" vanuit zijn brongegevens. Zoekresultaten voor deze index kunnen onvolledig zijn totdat het herbouwen is voltooid.",
@@ -3521,6 +3750,10 @@
     "domain": "Eigenschaplabels",
     "title": "Eigenschaplabels",
     "subtitle": "Beheer aangepaste eigenschaplabels voor configureerbare tabellen van uw entiteiten.",
+    "editTitle": "Eigenschapslabels bewerken",
+    "editDescription": "Pas aan hoe eigenschapsnamen worden weergegeven voor {{entity}}",
+    "customLabel": "Aangepast label",
+    "updateSuccess": "Eigenschapslabels succesvol bijgewerkt",
     "fields": {
       "module": "Module",
       "model": "Model",
@@ -3540,6 +3773,8 @@
   },
   "errors": {
     "serverError": "Serverfout - Probeer het later opnieuw.",
+    "passwordLoginBlocked": "Inloggen is geblokkeerd. Als dit wachtwoord is gelekt bij een datalek, reset het dan of gebruik een andere inlogmethode.",
+    "passwordChangeBlocked": "Dit verzoek is geblokkeerd. Probeer een uniek wachtwoord dat u nog niet eerder heeft gebruikt.",
     "invalidCredentials": "Onjuiste e-mail of wachtwoord"
   },
   "statuses": {
@@ -3568,6 +3803,9 @@
   "fields": {
     "actions": "Acties",
     "amount": "Bedrag",
+    "yes": "Ja",
+    "no": "Nee",
+    "field": "Veld",
     "reference": "Referentie",
     "reference_id": "Referentie-ID",
     "refundAmount": "Terug te betalen bedrag",
@@ -3787,6 +4025,11 @@
       "requiredPermission": "Vereiste machtiging: {{permission}}",
       "action": "U heeft geen toestemming om deze actie uit te voeren."
     },
+    "noPermissions": {
+      "title": "Nog geen machtigingen",
+      "description": "U heeft nog geen machtigingen toegewezen gekregen. Neem contact op met uw beheerder om toegang te vragen tot de gebieden die u nodig heeft.",
+      "noRoleDescription": "U heeft nog geen rol toegewezen gekregen. Vraag uw beheerder om een rol aan u toe te wijzen."
+    },
     "requiredPermissions": {
       "title": "Vereiste machtigingen",
       "none": "Geen machtigingen gedeclareerd in deze weergave.",
@@ -3822,7 +4065,54 @@
       "return_reason": "Retourreden",
       "refund_reason": "Terugbetalingsreden",
       "workflow": "Workflow",
-      "translation": "Vertaling"
+      "translation": "Vertaling",
+      "customer_address": "Klantadressen",
+      "inventory_item": "Voorraadartikelen",
+      "inventory_level": "Voorraadniveaus",
+      "reservation_item": "Reserveringen",
+      "order_item": "Orderregels",
+      "order_change": "Orderwijzigingen",
+      "order_address": "Orderadressen",
+      "order_claim": "Claims",
+      "order_claim_item": "Claimartikelen",
+      "order_exchange": "Ruilen",
+      "order_credit_line": "Orderkredietregels",
+      "return": "Retouren",
+      "payment": "Betalingen",
+      "payment_collection": "Betalingsverzamelingen",
+      "payment_method": "Betaalmethoden",
+      "payment_session": "Betaalsessies",
+      "refund": "Terugbetalingen",
+      "capture": "Incasso's",
+      "price_preference": "Prijsvoorkeuren",
+      "price": "Prijzen",
+      "currency": "Valuta's",
+      "product_variant": "Productvarianten",
+      "product_option": "Productopties",
+      "product_option_value": "Productoptiewaarden",
+      "property_label": "Eigenschapslabels",
+      "shipping_option_type": "Verzendoptietypen",
+      "fulfillment": "Fulfillments",
+      "fulfillment_provider": "Fulfillmentproviders",
+      "fulfillment_set": "Fulfillmentsets",
+      "service_zone": "Servicezones",
+      "file": "Bestanden",
+      "audit_log": "Auditlogboeken",
+      "notification": "Meldingen",
+      "workflow_execution": "Workflow-uitvoeringen",
+      "search_index": "Zoekindexen",
+      "search_index_sync": "Synchronisaties van zoekindexen",
+      "index_engine": "Indexmodule",
+      "view_configuration": "Standaard tabelweergaven",
+      "layout_configuration": "Standaard pagina-indelingen",
+      "store_locale": "Winkellocales",
+      "tax_provider": "Belastingproviders",
+      "tax_rate": "Belastingtarieven",
+      "translation_setting": "Vertaalinstellingen",
+      "invite": "Uitnodigingen",
+      "rbac_role": "Rollen",
+      "rbac_policy": "Machtigingen",
+      "rbac_role_assignment": "Roltoewijzingen"
     },
     "actions": {
       "read": "Bekijken",

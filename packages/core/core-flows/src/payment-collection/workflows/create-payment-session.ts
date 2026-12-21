@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto"
 import {
   AccountHolderDTO,
   CustomerDTO,
@@ -6,17 +7,24 @@ import {
 import { isPresent, Modules } from "@medusajs/framework/utils"
 import {
   createWorkflow,
-  parallelize,
   transform,
   when,
   WorkflowData,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
-import { createRemoteLinkStep, useRemoteQueryStep } from "../../common"
+import {
+  createRemoteLinkStep,
+  useQueryGraphStep,
+  useRemoteQueryStep,
+} from "../../common"
+import { acquireLockStep, releaseLockStep } from "../../locking"
 import {
   createPaymentAccountHolderStep,
   createPaymentSessionStep,
+  replacePaymentAccountHolderStep,
+  tryCreatePaymentSessionStep,
   validatePaymentProviderInRegionStep,
+  validatePaymentSessionsDeletableStep,
 } from "../steps"
 import { deletePaymentSessionsWorkflow } from "./delete-payment-sessions"
 
@@ -76,16 +84,58 @@ export const createPaymentSessionsWorkflow = createWorkflow(
   (
     input: WorkflowData<CreatePaymentSessionsWorkflowInput>
   ): WorkflowResponse<PaymentSessionDTO> => {
+    const { data: cartPaymentCollections } = useQueryGraphStep({
+      entity: "cart_payment_collection",
+      fields: ["cart_id"],
+      filters: { payment_collection_id: input.payment_collection_id },
+    }).config({ name: "get-cart-payment-collection" })
+
+    // Cart workflows that change the cart's total refresh the payment collection's amount
+    // and delete its sessions while holding the cart's lock. Holding the same lock while
+    // reading the amount and creating the session keeps a session from being created
+    // with an amount that a concurrent cart update made stale. Noop for order's payment
+    // collections
+    const lock = transform(
+      { cartPaymentCollections },
+      ({ cartPaymentCollections }) => ({
+        key: cartPaymentCollections[0]?.cart_id,
+        ownerId: `create-payment-sessions:${randomUUID()}`,
+      })
+    )
+
+    acquireLockStep({
+      key: lock.key,
+      ownerId: lock.ownerId,
+      timeout: 5,
+      ttl: 10,
+    })
+
     const paymentCollection = useRemoteQueryStep({
       entry_point: "payment_collection",
-      fields: ["id", "amount", "currency_code", "payment_sessions.*"],
+      fields: [
+        "id",
+        "amount",
+        "currency_code",
+        "payment_sessions.*",
+        "payment_sessions.payment.id",
+        "payment_sessions.payment.canceled_at",
+        "payment_sessions.payment.captured_at",
+        "payment_sessions.payment.amount",
+        "payment_sessions.payment.raw_amount",
+        "payment_sessions.payment.refunds.raw_amount",
+      ],
       variables: { id: input.payment_collection_id },
       list: false,
+      throw_if_key_not_found: true,
     }).config({ name: "get-payment-collection" })
 
     validatePaymentProviderInRegionStep({
       payment_collection_id: input.payment_collection_id,
       provider_id: input.provider_id,
+    })
+
+    validatePaymentSessionsDeletableStep({
+      payment_sessions: paymentCollection.payment_sessions,
     })
 
     const { paymentCustomer, accountHolder, existingAccountHolder } = when(
@@ -204,12 +254,56 @@ export const createPaymentSessionsWorkflow = createWorkflow(
     // for a payment collection as we don't support split payments at the moment.
     // When we are ready to accept split payments, this along with other workflows
     // need to be handled correctly
-    const [created] = parallelize(
-      createPaymentSessionStep(paymentSessionInput),
-      deletePaymentSessionsWorkflow.runAsStep({
-        input: deletePaymentSessionInput,
+    deletePaymentSessionsWorkflow.runAsStep({
+      input: deletePaymentSessionInput,
+    })
+
+    const attempt = tryCreatePaymentSessionStep(paymentSessionInput)
+
+    // The provider can lose an account holder, eg. when the database was copied from a setup that uses another
+    // provider account. The account holder is then replaced, and the payment session is created with it.
+    const retried = when(
+      "account-holder-not-found",
+      { attempt, existingAccountHolder },
+      ({ attempt, existingAccountHolder }) =>
+        attempt.account_holder_not_found && isPresent(existingAccountHolder)
+    ).then(() => {
+      const replacementInput = transform(
+        { input, paymentCustomer, existingAccountHolder },
+        (data) => ({
+          id: data.existingAccountHolder!.id,
+          provider_id: data.input.provider_id,
+          context: { customer: data.paymentCustomer },
+        })
+      )
+
+      const replacement = replacePaymentAccountHolderStep(replacementInput)
+
+      const retryInput = transform(
+        { paymentSessionInput, replacement },
+        (data) => ({
+          ...data.paymentSessionInput,
+          context: {
+            ...data.paymentSessionInput.context,
+            account_holder: data.replacement,
+          },
+        })
+      )
+
+      return createPaymentSessionStep(retryInput).config({
+        name: "create-payment-session-with-replacement-account-holder",
       })
+    })
+
+    const created = transform(
+      { attempt, retried },
+      (data) => (data.retried ?? data.attempt.session) as PaymentSessionDTO
     )
+
+    releaseLockStep({
+      key: lock.key,
+      ownerId: lock.ownerId,
+    })
 
     return new WorkflowResponse(created)
   }

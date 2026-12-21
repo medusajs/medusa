@@ -69,9 +69,10 @@ export const prepareCartToUpdateStep = createStep(
     const regionIsNew = data.region?.id !== data.cartToUpdate.region?.id
     const shippingAddress = data.input.shipping_address
 
-    if (shippingAddress?.country_code) {
+    if (shippingAddress?.country_code && data.region.countries.length) {
+      const countryCode = shippingAddress.country_code.toLowerCase()
       const country = data.region.countries.find(
-        (c: { iso_2: string }) => c.iso_2 === shippingAddress.country_code
+        (c: { iso_2: string }) => c.iso_2.toLowerCase() === countryCode
       )
 
       if (!country) {
@@ -84,6 +85,15 @@ export const prepareCartToUpdateStep = createStep(
       data_.shipping_address = {
         ...shippingAddress,
         country_code: country.iso_2,
+      }
+    } else if (
+      shippingAddress &&
+      !("id" in shippingAddress) &&
+      data.region?.countries?.length === 1
+    ) {
+      data_.shipping_address = {
+        ...shippingAddress,
+        country_code: data.region.countries[0].iso_2,
       }
     }
 
@@ -218,6 +228,7 @@ export const updateCartWorkflow = createWorkflow(
       findOrCreateCustomerStep({
         customerId: cartDataInput.customer_id,
         email: cartDataInput.email,
+        hasAccount: false,
       })
     )
 

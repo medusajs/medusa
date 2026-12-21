@@ -19,6 +19,15 @@ const TERMINAL_SIZE = process.stdout.columns
 const cliPath = path.resolve(MEDUSA_CLI_PATH, "..", "..", "cli.js")
 
 /**
+ * Run from a bundled build (`medusa build --bundle`), the commands run through
+ * the bundle's launcher, since the CLI and the packages it loads aren't
+ * installed next to it.
+ */
+function getCliPath(): string {
+  return (globalThis as any).__MEDUSA_BUNDLE_LAUNCHER__ ?? cliPath
+}
+
+/**
  * A low-level utility to migrate the database. This util should
  * never exit the process implicitly.
  */
@@ -137,7 +146,14 @@ export async function migrate({
      * Run migration scripts
      */
     logger.log(new Array(TERMINAL_SIZE).join("-"))
-    await runCliCommand("db:migrate:scripts", directory)
+    const exitCode = await runCliCommand("db:migrate:scripts", directory)
+
+    // Same reasoning as the search command above: a failed script can leave the
+    // database partway through, and the caller needs to see that instead of a
+    // clean exit that says everything migrated fine.
+    if (exitCode !== 0) {
+      return false
+    }
   }
 
   return true
@@ -148,7 +164,7 @@ async function runCliCommand(
   directory: string,
   args: string[] = []
 ): Promise<number> {
-  const childProcess = fork(cliPath, [command, ...args], {
+  const childProcess = fork(getCliPath(), [command, ...args], {
     cwd: directory,
     env: process.env,
   })

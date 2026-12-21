@@ -1,4 +1,5 @@
 import { deepCopy, isDefined, isProduction } from "@medusajs/utils"
+import { createPublicKey, KeyObject } from "crypto"
 import { logger } from "../logger"
 import { ConfigModule } from "./types"
 
@@ -86,10 +87,28 @@ export class ConfigManager {
     http.storeRelationsLimit = http.storeRelationsLimit ?? 3
 
     http.jwtOptions ??= {}
-    http.jwtOptions.expiresIn = http.jwtExpiresIn
+    http.jwtOptions.expiresIn = http.jwtExpiresIn as NonNullable<
+      ConfigModule["projectConfig"]["http"]["jwtOptions"]
+    >["expiresIn"]
 
     http.jwtSecret = http?.jwtSecret ?? process.env.JWT_SECRET
     http.jwtPublicKey = http?.jwtPublicKey ?? process.env.JWT_PUBLIC_KEY
+
+    if (
+      throwOnValidationError &&
+      http.jwtPublicKey &&
+      !(http.jwtPublicKey instanceof KeyObject)
+    ) {
+      try {
+        createPublicKey(
+          http.jwtPublicKey as Parameters<typeof createPublicKey>[0]
+        )
+      } catch (e) {
+        throw new Error(
+          `[config] http.jwtPublicKey can't be parsed as a public key: ${e.message}. If it's a PEM in an environment variable, make sure its line breaks are actual newlines and not literal "\\n".`
+        )
+      }
+    }
 
     if (
       throwOnValidationError &&
@@ -200,6 +219,7 @@ export class ConfigManager {
       admin: projectConfig.admin ?? {
         path: "/app",
       },
+      bundle: projectConfig.bundle,
       modules: projectConfig.modules ?? {},
       featureFlags: projectConfig.featureFlags ?? {},
       plugins: projectConfig.plugins ?? [],

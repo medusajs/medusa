@@ -266,6 +266,184 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
             })
           )
         })
+
+        it("should round captures to zero decimals for zero-decimal currencies", async () => {
+          const paymentCollection = await service.createPaymentCollections({
+            currency_code: "jpy",
+            amount: 1999.6,
+          })
+
+          const paymentSession = await service.createPaymentSession(
+            paymentCollection.id,
+            {
+              provider_id: "pp_system_default",
+              amount: 1999.6,
+              currency_code: "jpy",
+              data: {},
+            }
+          )
+
+          const payment = await service.authorizePaymentSession(
+            paymentSession.id,
+            {}
+          )
+
+          const captured = await service.capturePayment({
+            amount: 2000,
+            payment_id: payment.id,
+          })
+
+          expect(captured).toEqual(
+            expect.objectContaining({
+              captured_at: expect.any(Date),
+              captures: [expect.objectContaining({ amount: 2000 })],
+            })
+          )
+        })
+
+        it("should round captures to the currency precision regardless of the server locale", async () => {
+          const OriginalNumberFormat = Intl.NumberFormat
+          const numberFormatSpy = jest
+            .spyOn(Intl, "NumberFormat")
+            .mockImplementation(
+              (_locales, options) => new OriginalNumberFormat("de-DE", options)
+            )
+
+          try {
+            const paymentCollection = await service.createPaymentCollections({
+              currency_code: "eur",
+              amount: 200.129,
+            })
+
+            const paymentSession = await service.createPaymentSession(
+              paymentCollection.id,
+              {
+                provider_id: "pp_system_default",
+                amount: 200.129,
+                currency_code: "eur",
+                data: {},
+              }
+            )
+
+            const payment = await service.authorizePaymentSession(
+              paymentSession.id,
+              {}
+            )
+
+            const captured = await service.capturePayment({
+              amount: 200.13,
+              payment_id: payment.id,
+            })
+
+            expect(captured).toEqual(
+              expect.objectContaining({
+                captured_at: expect.any(Date),
+                captures: [expect.objectContaining({ amount: 200.13 })],
+              })
+            )
+          } finally {
+            numberFormatSpy.mockRestore()
+          }
+        })
+
+        it("should mark the payment and collection as captured when the capture rounds to the authorized amount for zero-decimal currencies", async () => {
+          const paymentCollection = await service.createPaymentCollections({
+            currency_code: "jpy",
+            amount: 2000,
+          })
+
+          const paymentSession = await service.createPaymentSession(
+            paymentCollection.id,
+            {
+              provider_id: "pp_system_default",
+              amount: 2000,
+              currency_code: "jpy",
+              data: {},
+            }
+          )
+
+          const payment = await service.authorizePaymentSession(
+            paymentSession.id,
+            {}
+          )
+
+          const captured = await service.capturePayment({
+            amount: 1999.6,
+            payment_id: payment.id,
+          })
+
+          expect(captured).toEqual(
+            expect.objectContaining({
+              captured_at: expect.any(Date),
+              captures: [expect.objectContaining({ amount: 1999.6 })],
+            })
+          )
+
+          const updatedCollection = await service.retrievePaymentCollection(
+            paymentCollection.id
+          )
+
+          expect(updatedCollection).toEqual(
+            expect.objectContaining({
+              status: "completed",
+              completed_at: expect.any(Date),
+            })
+          )
+        })
+
+        it("should set the collection status using the currency precision regardless of the server locale", async () => {
+          const OriginalNumberFormat = Intl.NumberFormat
+          const numberFormatSpy = jest
+            .spyOn(Intl, "NumberFormat")
+            .mockImplementation(
+              (_locales, options) => new OriginalNumberFormat("de-DE", options)
+            )
+
+          try {
+            const paymentCollection = await service.createPaymentCollections({
+              currency_code: "eur",
+              amount: 200.13,
+            })
+
+            const paymentSession = await service.createPaymentSession(
+              paymentCollection.id,
+              {
+                provider_id: "pp_system_default",
+                amount: 200.129,
+                currency_code: "eur",
+                data: {},
+              }
+            )
+
+            const payment = await service.authorizePaymentSession(
+              paymentSession.id,
+              {}
+            )
+
+            const authorizedCollection =
+              await service.retrievePaymentCollection(paymentCollection.id)
+
+            expect(authorizedCollection.status).toBe("authorized")
+
+            await service.capturePayment({
+              amount: 200.129,
+              payment_id: payment.id,
+            })
+
+            const capturedCollection = await service.retrievePaymentCollection(
+              paymentCollection.id
+            )
+
+            expect(capturedCollection).toEqual(
+              expect.objectContaining({
+                status: "completed",
+                completed_at: expect.any(Date),
+              })
+            )
+          } finally {
+            numberFormatSpy.mockRestore()
+          }
+        })
       })
 
       describe("PaymentCollection", () => {
@@ -709,6 +887,52 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
                 }),
               })
             )
+          })
+
+          it("should pass the session id in the provider context", async () => {
+            const collection = await service.createPaymentCollections({
+              amount: 200,
+              currency_code: "usd",
+            })
+
+            const session = await service.createPaymentSession(collection.id, {
+              provider_id: "pp_system_default",
+              amount: 100,
+              currency_code: "usd",
+              data: { foo: "bar" },
+            })
+
+            const authorizePaymentMock = jest
+              .spyOn(
+                (service as any).paymentProviderService_,
+                "authorizePayment"
+              )
+              .mockResolvedValueOnce({
+                data: { id: "external_payment_id" },
+                status: "authorized",
+              })
+
+            const payment = await service.authorizePaymentSession(
+              session.id,
+              {}
+            )
+
+            expect(authorizePaymentMock).toHaveBeenCalledWith(
+              "pp_system_default",
+              {
+                data: { foo: "bar" },
+                context: { idempotency_key: session.id, session_id: session.id },
+              }
+            )
+            expect(payment.data).toEqual({ id: "external_payment_id" })
+
+            const updatedSession = await service.retrievePaymentSession(
+              session.id
+            )
+            expect(updatedSession.data).toEqual({
+              foo: "bar",
+              id: "external_payment_id",
+            })
           })
 
           it("should return null and not create payment when provider returns pending_authorization", async () => {
@@ -1343,6 +1567,484 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
               "You cannot refund more than what is captured on the payment."
             )
           })
+
+          it("should throw if refund exceeds captured amount by exactly one minor unit", async () => {
+            await service.capturePayment({
+              amount: 100,
+              payment_id: "pay-id-1",
+            })
+
+            const error = await service
+              .refundPayment({
+                amount: 100.01,
+                payment_id: "pay-id-1",
+              })
+              .catch((e) => e)
+
+            expect(error.message).toEqual(
+              "You cannot refund more than what is captured on the payment."
+            )
+          })
+
+          describe("idempotency", () => {
+            const spyOnProviderRefund = () =>
+              jest.spyOn(
+                (service as any).paymentProviderService_,
+                "refundPayment"
+              )
+
+            const capture = () =>
+              service.capturePayment({ amount: 100, payment_id: "pay-id-2" })
+
+            const listAllRefunds = (paymentId = "pay-id-2") =>
+              service.listRefunds(
+                { payment_id: paymentId },
+                { withDeleted: true }
+              )
+
+            it("should derive the idempotency key from the refund when the caller doesn't supply one", async () => {
+              await capture()
+
+              const refundPaymentMock = spyOnProviderRefund()
+
+              const payment = await service.refundPayment({
+                amount: 100,
+                payment_id: "pay-id-2",
+              })
+
+              expect(refundPaymentMock).toHaveBeenCalledTimes(1)
+              expect(refundPaymentMock.mock.calls[0][1]).toEqual(
+                expect.objectContaining({
+                  context: expect.objectContaining({
+                    idempotency_key: payment.refunds![0].id,
+                  }),
+                })
+              )
+            })
+
+            it("should forward a caller-supplied idempotency key to the provider", async () => {
+              await capture()
+
+              const refundPaymentMock = spyOnProviderRefund()
+
+              await service.refundPayment({
+                amount: 100,
+                payment_id: "pay-id-2",
+                idempotency_key: "rma_42_refund",
+              })
+
+              expect(refundPaymentMock.mock.calls[0][1]).toEqual(
+                expect.objectContaining({
+                  context: expect.objectContaining({
+                    idempotency_key: "rma_42_refund",
+                  }),
+                })
+              )
+            })
+
+            it("should soft-delete the refund record when the provider call fails", async () => {
+              await capture()
+
+              spyOnProviderRefund().mockRejectedValueOnce(
+                new Error("provider timed out")
+              )
+
+              await expect(
+                service.refundPayment({
+                  amount: 100,
+                  payment_id: "pay-id-2",
+                })
+              ).rejects.toThrow("provider timed out")
+
+              // Invisible to every refund total, but still on record.
+              expect(
+                await service.listRefunds({ payment_id: "pay-id-2" })
+              ).toHaveLength(0)
+
+              const refunds = await listAllRefunds()
+
+              expect(refunds).toHaveLength(1)
+              expect(refunds[0]).toEqual(
+                expect.objectContaining({
+                  amount: 100,
+                  deleted_at: expect.any(Date),
+                })
+              )
+            })
+
+            it("should not count a failed refund toward the refunded total", async () => {
+              await capture()
+
+              spyOnProviderRefund().mockRejectedValueOnce(
+                new Error("provider timed out")
+              )
+
+              await expect(
+                service.refundPayment({
+                  amount: 100,
+                  payment_id: "pay-id-2",
+                })
+              ).rejects.toThrow("provider timed out")
+
+              const payment = await service.refundPayment({
+                amount: 100,
+                payment_id: "pay-id-2",
+              })
+
+              expect(payment.refunds).toEqual([
+                expect.objectContaining({ amount: 100, deleted_at: null }),
+              ])
+            })
+
+            it("should not count a failed refund in the collection's refunded amount when another refund completes before it fails", async () => {
+              await capture()
+
+              spyOnProviderRefund().mockImplementationOnce(async () => {
+                await service.refundPayment({
+                  amount: 50,
+                  payment_id: "pay-id-2",
+                })
+                throw new Error("provider timed out")
+              })
+
+              await expect(
+                service.refundPayment({
+                  amount: 30,
+                  payment_id: "pay-id-2",
+                })
+              ).rejects.toThrow("provider timed out")
+
+              const collection = await service.retrievePaymentCollection(
+                "pay-col-id-2"
+              )
+
+              expect(collection.refunded_amount).toEqual(50)
+            })
+
+            it("should start a new refund when retrying without an idempotency key", async () => {
+              await capture()
+
+              const refundPaymentMock = spyOnProviderRefund()
+              refundPaymentMock.mockRejectedValueOnce(
+                new Error("provider timed out")
+              )
+
+              await expect(
+                service.refundPayment({
+                  amount: 100,
+                  payment_id: "pay-id-2",
+                })
+              ).rejects.toThrow("provider timed out")
+
+              await service.refundPayment({
+                amount: 100,
+                payment_id: "pay-id-2",
+              })
+
+              // A keyless request is never matched against an earlier attempt,
+              // so the retry is a separate refund with its own key.
+              expect(refundPaymentMock).toHaveBeenCalledTimes(2)
+              expect(
+                refundPaymentMock.mock.calls[1][1].context.idempotency_key
+              ).not.toEqual(
+                refundPaymentMock.mock.calls[0][1].context.idempotency_key
+              )
+              expect(await listAllRefunds()).toHaveLength(2)
+              expect(
+                await service.listRefunds({ payment_id: "pay-id-2" })
+              ).toHaveLength(1)
+            })
+
+            it("should reuse the caller-supplied idempotency key when retrying a failed refund", async () => {
+              await capture()
+
+              const refundPaymentMock = spyOnProviderRefund()
+              refundPaymentMock.mockRejectedValueOnce(
+                new Error("provider timed out")
+              )
+
+              const input = {
+                amount: 100,
+                payment_id: "pay-id-2",
+                idempotency_key: "rma_42_refund",
+              }
+
+              await expect(service.refundPayment(input)).rejects.toThrow(
+                "provider timed out"
+              )
+
+              await service.refundPayment(input)
+
+              expect(refundPaymentMock).toHaveBeenCalledTimes(2)
+              expect(
+                refundPaymentMock.mock.calls.map(
+                  (call) => call[1].context.idempotency_key
+                )
+              ).toEqual(["rma_42_refund", "rma_42_refund"])
+            })
+
+            it("should not create a second refund when retrying with the same caller-supplied key", async () => {
+              await capture()
+
+              spyOnProviderRefund().mockRejectedValueOnce(
+                new Error("provider timed out")
+              )
+
+              const input = {
+                amount: 100,
+                payment_id: "pay-id-2",
+                idempotency_key: "rma_42_refund",
+              }
+
+              await expect(service.refundPayment(input)).rejects.toThrow(
+                "provider timed out"
+              )
+
+              const payment = await service.refundPayment(input)
+
+              expect(payment.refunds).toHaveLength(1)
+
+              const refunds = await listAllRefunds()
+
+              expect(refunds).toHaveLength(1)
+              expect(refunds[0]).toEqual(
+                expect.objectContaining({ deleted_at: null })
+              )
+            })
+
+            it("should not call the provider twice for a refund that already succeeded under the same key", async () => {
+              await capture()
+
+              const refundPaymentMock = spyOnProviderRefund()
+
+              const input = {
+                amount: 50,
+                payment_id: "pay-id-2",
+                idempotency_key: "rma_42_refund",
+              }
+
+              await service.refundPayment(input)
+              const payment = await service.refundPayment(input)
+
+              expect(refundPaymentMock).toHaveBeenCalledTimes(1)
+              expect(payment.refunds).toHaveLength(1)
+            })
+
+            it.each([100, 25])(
+              "should update the collection's refunded amount when replaying a succeeded refund of %s whose collection update failed",
+              async (amount) => {
+                await capture()
+
+                const refundPaymentMock = spyOnProviderRefund()
+                jest
+                  .spyOn((service as any).paymentCollectionService_, "update")
+                  .mockRejectedValueOnce(new Error("collection update failed"))
+
+                const input = {
+                  amount,
+                  payment_id: "pay-id-2",
+                  idempotency_key: "rma_42_refund",
+                }
+
+                await expect(service.refundPayment(input)).rejects.toThrow(
+                  "collection update failed"
+                )
+
+                const payment = await service.refundPayment(input)
+
+                expect(refundPaymentMock).toHaveBeenCalledTimes(1)
+                expect(payment.refunds).toEqual([
+                  expect.objectContaining({ amount, status: "succeeded" }),
+                ])
+
+                const collection = await service.retrievePaymentCollection(
+                  "pay-col-id-2"
+                )
+
+                expect(collection.refunded_amount).toEqual(amount)
+              }
+            )
+
+            it("should not let a resumed refund exceed the captured amount", async () => {
+              await capture()
+
+              spyOnProviderRefund().mockRejectedValueOnce(
+                new Error("provider timed out")
+              )
+
+              await expect(
+                service.refundPayment({ amount: 50, payment_id: "pay-id-2" })
+              ).rejects.toThrow("provider timed out")
+
+              await service.refundPayment({
+                amount: 100,
+                payment_id: "pay-id-2",
+              })
+
+              // Resuming the failed 50 would put 150 against 100 captured.
+              await expect(
+                service.refundPayment({ amount: 50, payment_id: "pay-id-2" })
+              ).rejects.toThrow(
+                "You cannot refund more than what is captured on the payment."
+              )
+
+              const live = await service.listRefunds({
+                payment_id: "pay-id-2",
+              })
+              expect(live).toHaveLength(1)
+              expect(live[0].amount).toEqual(100)
+            })
+
+            it("should not let a resumed refund exceed the captured amount with a caller key", async () => {
+              await capture()
+
+              spyOnProviderRefund().mockRejectedValueOnce(
+                new Error("provider timed out")
+              )
+
+              await expect(
+                service.refundPayment({
+                  amount: 50,
+                  payment_id: "pay-id-2",
+                  idempotency_key: "rma_1_refund",
+                })
+              ).rejects.toThrow("provider timed out")
+
+              await service.refundPayment({
+                amount: 100,
+                payment_id: "pay-id-2",
+                idempotency_key: "rma_2_refund",
+              })
+
+              await expect(
+                service.refundPayment({
+                  amount: 50,
+                  payment_id: "pay-id-2",
+                  idempotency_key: "rma_1_refund",
+                })
+              ).rejects.toThrow(
+                "You cannot refund more than what is captured on the payment."
+              )
+            })
+
+            it("should not let an unrelated refund take over a failed one", async () => {
+              await capture()
+
+              spyOnProviderRefund().mockRejectedValueOnce(
+                new Error("provider timed out")
+              )
+
+              await expect(
+                service.refundPayment({
+                  amount: 30,
+                  payment_id: "pay-id-2",
+                  note: "old attempt",
+                })
+              ).rejects.toThrow("provider timed out")
+
+              const payment = await service.refundPayment({
+                amount: 30,
+                payment_id: "pay-id-2",
+                note: "new unrelated refund",
+              })
+
+              expect(payment.refunds).toEqual([
+                expect.objectContaining({
+                  amount: 30,
+                  note: "new unrelated refund",
+                }),
+              ])
+
+              // The old attempt is left behind, not adopted.
+              const all = await listAllRefunds()
+              expect(all).toHaveLength(2)
+            })
+
+            it("should not resume a failed refund even when the request is identical", async () => {
+              await capture()
+
+              const refundPaymentMock = spyOnProviderRefund()
+              refundPaymentMock.mockRejectedValueOnce(
+                new Error("provider timed out")
+              )
+
+              const input = {
+                amount: 30,
+                payment_id: "pay-id-2",
+                note: "same request",
+              }
+
+              await expect(service.refundPayment(input)).rejects.toThrow(
+                "provider timed out"
+              )
+
+              await service.refundPayment(input)
+
+              // Two identical requests are indistinguishable from one request
+              // sent twice, so resuming is only ever driven by an explicit key.
+              expect(await listAllRefunds()).toHaveLength(2)
+              expect(
+                refundPaymentMock.mock.calls[1][1].context.idempotency_key
+              ).not.toEqual(
+                refundPaymentMock.mock.calls[0][1].context.idempotency_key
+              )
+            })
+
+            it("should reject a replay while the first attempt is still in flight", async () => {
+              await capture()
+
+              let releaseProvider: () => void
+              const providerCall = new Promise<void>((resolve) => {
+                releaseProvider = resolve
+              })
+
+              spyOnProviderRefund().mockImplementationOnce(async () => {
+                await providerCall
+                throw new Error("provider timed out")
+              })
+
+              const input = {
+                amount: 50,
+                payment_id: "pay-id-2",
+                idempotency_key: "rma_42_refund",
+              }
+
+              const first = service.refundPayment(input).catch((e) => e)
+
+              // The row is committed before the provider is called, so the
+              // replay below sees an attempt whose outcome isn't known yet.
+              await new Promise((resolve) => setTimeout(resolve, 100))
+
+              await expect(service.refundPayment(input)).rejects.toThrow(
+                "is still in progress"
+              )
+
+              releaseProvider!()
+              await first
+
+              expect(
+                await service.listRefunds({ payment_id: "pay-id-2" })
+              ).toHaveLength(0)
+            })
+
+            it("should treat refunds with different idempotency keys as distinct", async () => {
+              await capture()
+
+              await service.refundPayment({
+                amount: 40,
+                payment_id: "pay-id-2",
+                idempotency_key: "rma_1_refund",
+              })
+
+              const payment = await service.refundPayment({
+                amount: 60,
+                payment_id: "pay-id-2",
+                idempotency_key: "rma_2_refund",
+              })
+
+              expect(payment.refunds).toHaveLength(2)
+            })
+          })
         })
 
         describe("cancel", () => {
@@ -1664,6 +2366,108 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
             })
 
             expect(finalCollection.refunded_amount).toBe(300)
+          })
+        })
+      })
+
+      describe("AccountHolder", () => {
+        describe("create", () => {
+          it("scopes the provider idempotency key to the provider", async () => {
+            const createAccountHolderMock = jest.spyOn(
+              (service as any).paymentProviderService_,
+              "createAccountHolder"
+            )
+
+            await service.createAccountHolder({
+              provider_id: "pp_system_default",
+              context: {
+                customer: { id: "cus_scoped", email: "scoped@example.com" },
+              },
+            })
+
+            expect(createAccountHolderMock).toHaveBeenCalledWith(
+              "pp_system_default",
+              {
+                context: expect.objectContaining({
+                  idempotency_key: "pp_system_default:cus_scoped",
+                }),
+              }
+            )
+          })
+
+          it("returns the existing account holder when one already exists for the provider and external id", async () => {
+            const input = {
+              provider_id: "pp_system_default",
+              context: {
+                customer: { id: "cus_existing", email: "test@example.com" },
+              },
+            }
+
+            const first = await service.createAccountHolder(input)
+            const second = await service.createAccountHolder(input)
+
+            expect(second).toEqual(
+              expect.objectContaining({
+                id: first.id,
+                provider_id: "pp_system_default",
+                external_id: "cus_existing",
+              })
+            )
+            expect(await service.listAccountHolders({})).toHaveLength(1)
+          })
+
+          it("creates a single account holder when called concurrently for the same customer", async () => {
+            const input = {
+              provider_id: "pp_system_default",
+              context: {
+                customer: { id: "cus_concurrent", email: "test@example.com" },
+              },
+            }
+
+            const results = await Promise.all([
+              service.createAccountHolder(input),
+              service.createAccountHolder(input),
+            ])
+
+            const accountHolders = await service.listAccountHolders({})
+            expect(accountHolders).toHaveLength(1)
+            expect(results.map((r) => r.id)).toEqual([
+              accountHolders[0].id,
+              accountHolders[0].id,
+            ])
+          })
+        })
+
+        describe("replace", () => {
+          it("replaces the account holder in the provider and keeps its id", async () => {
+            const accountHolder = await service.createAccountHolder({
+              provider_id: "pp_system_default",
+              context: {
+                customer: { id: "cus_copied", email: "old@example.com" },
+              },
+            })
+
+            const replaced = await service.replaceAccountHolder({
+              id: accountHolder.id,
+              provider_id: "pp_system_default",
+              context: {
+                customer: { id: "cus_123", email: "new@example.com" },
+              },
+            })
+
+            expect(replaced).toEqual(
+              expect.objectContaining({
+                id: accountHolder.id,
+                external_id: "cus_123",
+                email: "new@example.com",
+              })
+            )
+            expect(await service.listAccountHolders({})).toEqual([
+              expect.objectContaining({
+                id: accountHolder.id,
+                external_id: "cus_123",
+              }),
+            ])
           })
         })
       })

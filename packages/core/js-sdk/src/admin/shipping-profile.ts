@@ -74,7 +74,7 @@ export class ShippingProfile {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminShippingProfileResponse>(
-      `/admin/shipping-profiles/${id}`,
+      `/admin/shipping-profiles/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -101,7 +101,7 @@ export class ShippingProfile {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminShippingProfileDeleteResponse>(
-      `/admin/shipping-profiles/${id}`,
+      `/admin/shipping-profiles/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -209,7 +209,7 @@ export class ShippingProfile {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminShippingProfileResponse>(
-      `/admin/shipping-profiles/${id}`,
+      `/admin/shipping-profiles/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,

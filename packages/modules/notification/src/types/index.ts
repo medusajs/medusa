@@ -40,10 +40,12 @@ export type NotificationModuleOptions =
   }
 
 export type MedusaCloudEmailOptions = {
-  api_key: string
+  /**
+   * Without it, the provider sends a Medusa OIDC token from `@medusajs/oidc`.
+   */
+  api_key?: string
   endpoint: string
   environment_handle?: string
-  sandbox_handle?: string
 }
 
 declare module "@medusajs/types" {

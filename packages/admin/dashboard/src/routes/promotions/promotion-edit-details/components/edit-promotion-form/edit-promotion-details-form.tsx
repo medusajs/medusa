@@ -1,6 +1,13 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { AdminPromotion } from "@medusajs/types"
-import { Button, CurrencyInput, Input, RadioGroup, Text } from "@medusajs/ui"
+import {
+  Button,
+  CurrencyInput,
+  Input,
+  RadioGroup,
+  Text,
+  toast,
+} from "@medusajs/ui"
 import { useForm, useWatch } from "react-hook-form"
 import { Trans, useTranslation } from "react-i18next"
 import { useEffect } from "react"
@@ -11,6 +18,8 @@ import { DeprecatedPercentageInput } from "../../../../../components/inputs/perc
 import { RouteDrawer, useRouteModal } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { useUpdatePromotion } from "../../../../../hooks/api/promotions"
+import { formatLocaleCode } from "../../../../../i18n/config"
+import { castNumber } from "../../../../../lib/cast-number"
 import {
   currencies,
   getCurrencySymbol,
@@ -32,12 +41,16 @@ const EditPromotionSchema = zod.object({
   allocation: zod.enum(["each", "across", "once"]),
   target_type: zod.enum(["order", "shipping_methods", "items"]),
   max_quantity: zod.number().min(1).optional().nullable(),
+  target_selection_strategy: zod
+    .enum(["most_expensive_first", "cheapest_first"])
+    .optional(),
+  line_item_min_quantity: zod.number().int().min(1).optional().nullable(),
 })
 
 export const EditPromotionDetailsForm = ({
   promotion,
 }: EditPromotionFormProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleSuccess } = useRouteModal()
 
   const form = useForm<zod.infer<typeof EditPromotionSchema>>({
@@ -51,6 +64,10 @@ export const EditPromotionDetailsForm = ({
       value_type: promotion.application_method!.type,
       target_type: promotion.application_method!.target_type,
       max_quantity: promotion.application_method!.max_quantity,
+      target_selection_strategy:
+        promotion.application_method!.target_selection_strategy,
+      line_item_min_quantity:
+        promotion.application_method!.line_item_min_quantity ?? null,
     },
     resolver: zodResolver(EditPromotionSchema),
   })
@@ -66,12 +83,15 @@ export const EditPromotionDetailsForm = ({
   })
 
   const isFixedValueType = watchValueType === "fixed"
+  const showMinQuantity =
+    promotion.type === "standard" &&
+    promotion.application_method!.target_type === "items"
   const originalAllocation = promotion.application_method!.allocation
 
   const { mutateAsync, isPending } = useUpdatePromotion(promotion.id)
 
   const handleSubmit = form.handleSubmit(async (data) => {
-    const value = parseFloat(String(data.value))
+    const value = castNumber(data.value)
 
     if (isNaN(value) || value < 0) {
       form.setError("value", { message: t("promotions.form.value.invalid") })
@@ -85,15 +105,24 @@ export const EditPromotionDetailsForm = ({
         status: data.status,
         is_tax_inclusive: data.is_tax_inclusive,
         application_method: {
-          value: parseFloat(String(data.value)),
+          value,
           type: data.value_type as any,
           allocation: data.allocation as any,
           max_quantity: data.max_quantity,
+          ...(promotion.type === "buyget" && {
+            target_selection_strategy: data.target_selection_strategy,
+          }),
+          ...(showMinQuantity && {
+            line_item_min_quantity: data.line_item_min_quantity ?? null,
+          }),
         },
       },
       {
         onSuccess: () => {
           handleSuccess()
+        },
+        onError: (e) => {
+          toast.error(e.message)
         },
       }
     )
@@ -307,8 +336,9 @@ export const EditPromotionDetailsForm = ({
                             <CurrencyInput
                               min={0}
                               onValueChange={(val) => onChange(val)}
-                              decimalSeparator="."
-                              groupSeparator=","
+                              intlConfig={{
+                                locale: formatLocaleCode(i18n.language),
+                              }}
                               decimalScale={currencyInfo.decimal_digits}
                               decimalsLimit={currencyInfo.decimal_digits}
                               code={currencyCode}
@@ -431,7 +461,95 @@ export const EditPromotionDetailsForm = ({
                     }}
                   />
                 )}
+                {showMinQuantity && (
+                  <Form.Field
+                    control={form.control}
+                    name="line_item_min_quantity"
+                    render={() => {
+                      return (
+                        <Form.Item>
+                          <Form.Label optional>
+                            {t("promotions.form.line_item_min_quantity.title")}
+                          </Form.Label>
+
+                          <Form.Control>
+                            <Input
+                              {...form.register("line_item_min_quantity", {
+                                setValueAs: (value) =>
+                                  value === "" || value === null
+                                    ? null
+                                    : Number(value),
+                              })}
+                              type="number"
+                              min={1}
+                              placeholder="3"
+                            />
+                          </Form.Control>
+
+                          <Text
+                            size="small"
+                            leading="compact"
+                            className="text-ui-fg-subtle"
+                          >
+                            {t(
+                              "promotions.form.line_item_min_quantity.description"
+                            )}
+                          </Text>
+                          <Form.ErrorMessage />
+                        </Form.Item>
+                      )
+                    }}
+                  />
+                )}
               </>
+            )}
+
+            {promotion.type === "buyget" && (
+              <Form.Field
+                control={form.control}
+                name="target_selection_strategy"
+                render={({ field }) => {
+                  return (
+                    <Form.Item>
+                      <Form.Label
+                        tooltip={t(
+                          "promotions.fields.targetSelectionStrategyTooltip"
+                        )}
+                      >
+                        {t("promotions.fields.targetSelectionStrategy")}
+                      </Form.Label>
+                      <Form.Control>
+                        <RadioGroup
+                          dir={direction}
+                          className="flex-col gap-y-3"
+                          {...field}
+                          onValueChange={field.onChange}
+                        >
+                          <RadioGroup.ChoiceBox
+                            value={"most_expensive_first"}
+                            label={t(
+                              "promotions.form.target_selection_strategy.most_expensive_first.title"
+                            )}
+                            description={t(
+                              "promotions.form.target_selection_strategy.most_expensive_first.description"
+                            )}
+                          />
+                          <RadioGroup.ChoiceBox
+                            value={"cheapest_first"}
+                            label={t(
+                              "promotions.form.target_selection_strategy.cheapest_first.title"
+                            )}
+                            description={t(
+                              "promotions.form.target_selection_strategy.cheapest_first.description"
+                            )}
+                          />
+                        </RadioGroup>
+                      </Form.Control>
+                      <Form.ErrorMessage />
+                    </Form.Item>
+                  )
+                }}
+              />
             )}
           </div>
         </RouteDrawer.Body>

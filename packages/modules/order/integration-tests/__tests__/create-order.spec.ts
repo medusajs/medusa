@@ -456,6 +456,81 @@ moduleIntegrationTestRunner<IOrderModuleService>({
         expect(serializedOrder).toEqual(expectation)
       })
 
+      it("should return the item quantity when only explicit item fields are selected", async function () {
+        const createdOrder = await service.createOrders(input)
+
+        const expectedItems = expect.arrayContaining([
+          expect.objectContaining({ title: "Item 1", quantity: 1 }),
+          expect.objectContaining({ title: "Item 2", quantity: 2 }),
+          expect.objectContaining({ title: "Item 3", quantity: 1 }),
+        ])
+
+        const retrieved = await service.retrieveOrder(createdOrder.id, {
+          select: ["id", "items.id", "items.title", "items.quantity"],
+          relations: ["items"],
+        })
+        expect(normalizeBigNumbers(retrieved).items).toEqual(expectedItems)
+
+        const [listed] = await service.listOrders(
+          { id: createdOrder.id },
+          {
+            select: ["id", "items.id", "items.title", "items.quantity"],
+            relations: ["items"],
+          }
+        )
+        expect(normalizeBigNumbers(listed).items).toEqual(expectedItems)
+
+        const [[paginated]] = await service.listAndCountOrders(
+          { id: createdOrder.id },
+          {
+            select: ["id", "items.id", "items.title", "items.quantity"],
+            relations: ["items"],
+            take: 10,
+          }
+        )
+        expect(normalizeBigNumbers(paginated).items).toEqual(expectedItems)
+      })
+
+      it("should return all order columns on a paginated read with items and no select", async function () {
+        const createdOrder = await service.createOrders({
+          ...input,
+          metadata: { source: "test" },
+        })
+
+        const pickOrderFields = (order: any) => ({
+          id: order.id,
+          email: order.email,
+          status: order.status,
+          currency_code: order.currency_code,
+          metadata: order.metadata,
+          created_at: order.created_at,
+          item_titles: order.items.map((item) => item.title).sort(),
+        })
+
+        const expectedOrder = {
+          id: createdOrder.id,
+          email: "foo@bar.com",
+          status: "pending",
+          currency_code: "usd",
+          metadata: { source: "test" },
+          created_at: expect.any(Date),
+          item_titles: ["Item 1", "Item 2", "Item 3"],
+        }
+
+        const [listed] = await service.listOrders(
+          { email: "foo@bar.com" },
+          { relations: ["items"], take: 10 }
+        )
+        expect(pickOrderFields(listed)).toEqual(expectedOrder)
+
+        const [[paginated], count] = await service.listAndCountOrders(
+          { email: "foo@bar.com" },
+          { relations: ["items"], take: 10, skip: 0 }
+        )
+        expect(count).toEqual(1)
+        expect(pickOrderFields(paginated)).toEqual(expectedOrder)
+      })
+
       it("should return order transactions", async function () {
         const createdOrder = await service.createOrders(input)
         const getOrder = await service.retrieveOrder(createdOrder.id, {

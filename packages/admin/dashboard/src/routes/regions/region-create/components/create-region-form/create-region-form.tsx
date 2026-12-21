@@ -12,6 +12,7 @@ import {
   toast,
 } from "@medusajs/ui"
 import { RowSelectionState, createColumnHelper } from "@tanstack/react-table"
+import { DataTableFeatures } from "../../../../../components/table/data-table/data-table-features"
 import { useMemo, useState } from "react"
 import { useForm, useWatch } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -31,6 +32,7 @@ import { useCreateRegion } from "../../../../../hooks/api/regions"
 import { useDataTable } from "../../../../../hooks/use-data-table"
 import {
   countries as staticCountries,
+  getCountryDisplayName,
   StaticCountry,
 } from "../../../../../lib/data/countries"
 import { CurrencyInfo } from "../../../../../lib/data/currencies"
@@ -156,7 +158,7 @@ export const CreateRegionForm = ({ currencies }: CreateRegionFormProps) => {
       "countries",
       selected.map((key) => ({
         code: key,
-        name: staticCountries.find((c) => c.iso_2 === key)!.display_name,
+        name: getCountryDisplayName(key),
       })),
       { shouldDirty: true, shouldTouch: true }
     )
@@ -322,7 +324,7 @@ export const CreateRegionForm = ({ currencies }: CreateRegionFormProps) => {
                 }}
               />
 
-              <div className="bg-ui-border-base h-px w-full" />
+              <div className="h-px w-full bg-ui-border-base" />
               <div className="flex flex-col gap-y-4">
                 <div>
                   <Text size="small" leading="compact" weight="plus">
@@ -405,7 +407,7 @@ export const CreateRegionForm = ({ currencies }: CreateRegionFormProps) => {
                   </StackedFocusModal.Content>
                 </StackedFocusModal>
               </div>
-              <div className="bg-ui-border-base h-px w-full" />
+              <div className="h-px w-full bg-ui-border-base" />
               <div className="flex flex-col gap-y-4">
                 <div>
                   <Text size="small" leading="compact" weight="plus">
@@ -458,7 +460,7 @@ export const CreateRegionForm = ({ currencies }: CreateRegionFormProps) => {
   )
 }
 
-const columnHelper = createColumnHelper<StaticCountry>()
+const columnHelper = createColumnHelper<DataTableFeatures, StaticCountry>()
 
 const useColumns = () => {
   const base = useCountryTableColumns()
@@ -471,6 +473,7 @@ const useColumns = () => {
           return (
             <Checkbox
               checked={
+                !table.getIsAllPageRowsSelected() &&
                 table.getIsSomePageRowsSelected()
                   ? "indeterminate"
                   : table.getIsAllPageRowsSelected()
@@ -510,14 +513,14 @@ const CountryTag = ({
   onRemove: (code: string) => void
 }) => {
   return (
-    <div className="bg-ui-bg-field shadow-borders-base transition-fg hover:bg-ui-bg-field-hover flex h-7 items-center overflow-hidden rounded-md">
+    <div className="flex h-7 items-center overflow-hidden rounded-md bg-ui-bg-field shadow-borders-base transition-fg hover:bg-ui-bg-field-hover">
       <div className="txt-compact-small-plus flex h-full select-none items-center justify-center px-2 py-0.5">
         {country.name}
       </div>
       <button
         type="button"
         onClick={() => onRemove(country.code)}
-        className="focus-visible:bg-ui-bg-field-hover transition-fg hover:bg-ui-bg-field-hover flex h-full w-7 items-center justify-center border-l outline-none"
+        className="flex h-full w-7 items-center justify-center border-l outline-hidden transition-fg hover:bg-ui-bg-field-hover focus-visible:bg-ui-bg-field-hover"
       >
         <XMarkMini className="text-ui-fg-muted" />
       </button>

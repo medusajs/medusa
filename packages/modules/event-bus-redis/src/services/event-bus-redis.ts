@@ -24,6 +24,7 @@ import {
   BullJob,
   EmitOptions,
   EventBusRedisModuleOptions,
+  LegacyJobOptions,
   Options,
 } from "../types"
 
@@ -39,8 +40,10 @@ type InjectedDependencies = {
 type IORedisEventType<T = unknown> = {
   name: string
   data: Omit<Event<T>, "name"> // See comment in `buildEvents` method
-  opts: BulkJobOptions
+  opts: BulkJobOptions & LegacyJobOptions
 }
+
+const GROUPED_EVENTS_CHUNK_SIZE = 1000
 
 /**
  * Can keep track of multiple subscribers to different events and run the
@@ -60,6 +63,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
   protected queue_: Queue
   protected bullWorker_: Worker
+  protected readonly supportsInProcessSubscribers = true
 
   constructor(
     {
@@ -137,7 +141,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
    * Priority levels (lower number = higher priority):
    * - 10: Critical business events (e.g., order placed)
    * - 100: Default priority for normal events (default)
-   * - 2,097,152: Lowest priority for internal events
+   * - 2,097,151: Lowest priority for internal events
    *
    * Priority override hierarchy (highest to lowest precedence):
    * 1. Message-level options (eventData.options.priority)
@@ -244,6 +248,15 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
         this.callInterceptors(eventData, { isGrouped: false })
       )
 
+      this.runInProcessSubscribers(
+        eventsToEmit.map(({ options, ...eventData }) => ({
+          ...eventData,
+          metadata: this.withPublishedAtMetadata(eventData.metadata),
+        }))
+      )
+
+      // In-process subscribers are not in this map, so an event only they
+      // subscribe to is not queued.
       const eventsWithSubscribers = eventsToEmit
         .filter((eventData) => {
           const eventSubscribers =
@@ -258,7 +271,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
       if (eventsWithSubscribers.length) {
         const emitData = this.buildEvents(eventsWithSubscribers, options)
-        promises.push(this.queue_.addBulk(emitData))
+        promises.push(this.addJobs(emitData))
       }
     }
 
@@ -273,6 +286,24 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
     }
 
     await promiseAll(promises)
+  }
+
+  private async addJobs<T>(events: IORedisEventType<T>[]) {
+    const jobs = events.map(({ opts, ...event }) => {
+      const { debounce, ...jobOpts } = opts
+
+      return {
+        ...event,
+        opts: {
+          ...jobOpts,
+          // BullMQ v6 rejects custom job ids that contain ":" and removed `debounce`
+          jobId: jobOpts.jobId?.replaceAll(":", "|"),
+          deduplication: jobOpts.deduplication ?? debounce,
+        },
+      }
+    })
+
+    return await this.queue_.addBulk(jobs)
   }
 
   private async groupEvents<T = unknown>(
@@ -324,6 +355,16 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       )
     })
 
+    this.runInProcessSubscribers(
+      groupedEvents.map((jobData) => ({
+        name: jobData.name,
+        data: jobData.data.data,
+        metadata: this.withPublishedAtMetadata(
+          this.parseEventMetadataDates(jobData.data.metadata)
+        ),
+      }))
+    )
+
     const eventsWithSubscribers = groupedEvents
       .filter((jobData) => {
         const eventSubscribers =
@@ -340,7 +381,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       }))
 
     if (eventsWithSubscribers.length) {
-      await this.queue_.addBulk(eventsWithSubscribers)
+      await this.addJobs(eventsWithSubscribers)
     }
 
     await this.clearGroupedEvents(eventGroupId)
@@ -364,31 +405,47 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
        * names. which allow to partially clear an event group.
        */
 
-      const eventsToKeep = await this.eventBusRedisConnection_
-        .lrange(`staging:${eventGroupId}`, 0, -1)
-        .then((result) => {
-          return result
-            .map((jsonString) => JSON.parse(jsonString))
-            .filter((event) => !eventNames.includes(event.name))
-        })
+      const [eventsToKeep, ttl] = await promiseAll([
+        this.eventBusRedisConnection_
+          .lrange(`staging:${eventGroupId}`, 0, -1)
+          .then((result) => {
+            return result
+              .map((jsonString) => JSON.parse(jsonString))
+              .filter((event) => !eventNames.includes(event.name))
+          }),
+        this.eventBusRedisConnection_.pttl(`staging:${eventGroupId}`),
+      ])
 
-      // Create a pipeline
-      const pipeline = this.eventBusRedisConnection_.pipeline()
+      // Run the rewrite in a transaction so it can't interleave with other writers
+      const pipeline = this.eventBusRedisConnection_.multi()
 
       // Empty the current list
       pipeline.del(`staging:${eventGroupId}`)
 
       // Add the remaining events to the list, if any.
       // RPUSH with no members is a Redis argument error, so only issue it
-      // when there is at least one event left to keep.
-      if (eventsToKeep.length > 0) {
+      // when there is at least one event left to keep. Push in chunks since
+      // spreading a large list into the call arguments overflows the stack.
+      for (let i = 0; i < eventsToKeep.length; i += GROUPED_EVENTS_CHUNK_SIZE) {
         pipeline.rpush(
           `staging:${eventGroupId}`,
-          ...eventsToKeep.map((event) => JSON.stringify(event))
+          ...eventsToKeep
+            .slice(i, i + GROUPED_EVENTS_CHUNK_SIZE)
+            .map((event) => JSON.stringify(event))
         )
       }
 
-      await pipeline.exec()
+      // Restore the TTL set by groupEvents, which DEL drops
+      if (eventsToKeep.length > 0 && ttl > 0) {
+        pipeline.pexpire(`staging:${eventGroupId}`, ttl)
+      }
+
+      // exec resolves with [err, result] tuples instead of rejecting on a failed command
+      const results = await pipeline.exec()
+      const failed = results?.find(([err]) => err)
+      if (failed) {
+        throw failed[0]
+      }
 
       return
     }

@@ -1,6 +1,7 @@
 import { join } from "node:path"
 import { readFile } from "node:fs/promises"
 import { CSVNormalizer } from "../csv-normalizer"
+import { CreateProduct, UpdateProduct } from "../validators"
 
 async function loadFixtureFile(fileName: string) {
   return JSON.parse(
@@ -15,10 +16,38 @@ describe("CSV processor", () => {
     )
   })
 
+  it.each([
+    ["Product Id", "__proto__"],
+    ["Product Id", "constructor"],
+    ["Product Handle", "__proto__"],
+    ["Product Handle", "constructor"],
+  ])(
+    "should not pollute object prototypes when %s is %s",
+    (column, value) => {
+      const processor = new CSVNormalizer([
+        CSVNormalizer.preProcess(
+          { [column]: value, "Product Title": "Polluted" },
+          1
+        ),
+      ])
+
+      const products = processor.proccess()
+      const key = column === "Product Id" ? "toUpdate" : "toCreate"
+
+      expect(({} as any).title).toBeUndefined()
+      expect((Object as any).title).toBeUndefined()
+      expect(Object.keys(products[key])).toEqual([value])
+      expect(products[key][value]).toEqual(
+        expect.objectContaining({ title: "Polluted" })
+      )
+    }
+  )
+
   it("should process a CSV row", async () => {
     const csvData: any[] = await loadFixtureFile("single-row-create.json")
     const processor = new CSVNormalizer(
-      csvData.map((row, index) => CSVNormalizer.preProcess(row, index + 1))
+      csvData.map((row, index) => CSVNormalizer.preProcess(row, index + 1)),
+      { regions: [{ id: "reg_eu", name: "Europe", currency_code: "eur" }] }
     )
 
     const products = processor.proccess()
@@ -65,6 +94,9 @@ describe("CSV processor", () => {
                   {
                     "amount": 10,
                     "currency_code": "eur",
+                    "rules": {
+                      "region_id": "reg_eu",
+                    },
                   },
                   {
                     "amount": 15,
@@ -1114,6 +1146,179 @@ describe("CSV processor", () => {
       expect(() => processor.proccess()).toThrow(
         'Row 1: Invalid value provided for "variant metadata". Expected a valid JSON string, received "invalid json"'
       )
+    })
+  })
+
+  describe("Variant region price columns", () => {
+    const regions = [
+      { id: "reg_test", name: "Test Region", currency_code: "usd" },
+      { id: "reg_eu", name: "Europe", currency_code: "eur" },
+    ]
+
+    it("should import region prices written by the product export", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Handle": "t-shirt",
+          "Variant Title": "S",
+          "Variant Price USD": 40,
+          "Variant Price Test Region [USD]": 45,
+        },
+        1
+      )
+      const result = new CSVNormalizer([normalized], { regions }).proccess()
+
+      expect(result.toCreate["t-shirt"].variants[0].prices).toEqual([
+        { currency_code: "usd", amount: 40 },
+        { currency_code: "usd", amount: 45, rules: { region_id: "reg_test" } },
+      ])
+    })
+
+    it("should import region prices using the bracketed region name format", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Handle": "t-shirt",
+          "Variant Title": "S",
+          "Variant Price [Europe] EUR": 30,
+        },
+        1
+      )
+      const result = new CSVNormalizer([normalized], { regions }).proccess()
+
+      expect(result.toCreate["t-shirt"].variants[0].prices).toEqual([
+        { currency_code: "eur", amount: 30, rules: { region_id: "reg_eu" } },
+      ])
+    })
+
+    it("should throw when the region in a price column does not exist", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Handle": "t-shirt",
+          "Variant Title": "S",
+          "Variant Price Nonexistent [EUR]": 30,
+        },
+        1
+      )
+      const processor = new CSVNormalizer([normalized], { regions })
+
+      expect(() => processor.proccess()).toThrow(
+        'Row 1: Region with name "nonexistent" not found, used by "variant price nonexistent [eur]"'
+      )
+    })
+
+    it("should throw for region price columns when no regions are provided", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Handle": "t-shirt",
+          "Variant Title": "S",
+          "Variant Price [Europe] EUR": 30,
+        },
+        1
+      )
+      const processor = new CSVNormalizer([normalized])
+
+      expect(() => processor.proccess()).toThrow(
+        'Row 1: Region with name "europe" not found, used by "variant price [europe] eur"'
+      )
+    })
+  })
+
+  describe("Variant prices without price columns", () => {
+    it("should not set prices on an existing variant when the file has no price columns", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Id": "prod_1",
+          "Variant Id": "variant_1",
+          "Variant Title": "New title",
+        },
+        1
+      )
+      const result = new CSVNormalizer([normalized]).proccess()
+      const product = UpdateProduct.parse(result.toUpdate["prod_1"])
+
+      expect(product.variants).toEqual([{ id: "variant_1", title: "New title" }])
+    })
+
+    it("should clear the prices of an existing variant when its price columns are empty", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Id": "prod_1",
+          "Variant Id": "variant_1",
+          "Variant Title": "S",
+          "Variant Price USD": "",
+        },
+        1
+      )
+      const result = new CSVNormalizer([normalized]).proccess()
+
+      expect(result.toUpdate["prod_1"].variants[0].prices).toEqual([])
+    })
+
+    it("should default prices to an empty list for a new variant when the file has no price columns", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Handle": "t-shirt",
+          "Product Title": "T-Shirt",
+          "Variant Title": "S",
+        },
+        1
+      )
+      const result = new CSVNormalizer([normalized]).proccess()
+      const product = CreateProduct.parse(result.toCreate["t-shirt"])
+
+      expect(product.variants![0].prices).toEqual([])
+    })
+  })
+
+  describe("Variant thumbnail and image columns", () => {
+    const variantImageColumns = {
+      "Variant Thumbnail": "https://example.com/variant-thumb.png",
+      "Variant Image 1": "https://example.com/variant-1.png",
+      "Variant Image 2": "https://example.com/variant-2.png",
+    }
+
+    it("should import the variant thumbnail and ignore variant images written by the product export when creating", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Handle": "t-shirt",
+          "Product Title": "T-Shirt",
+          "Variant Title": "S",
+          "Variant Price USD": 10,
+          ...variantImageColumns,
+        },
+        1
+      )
+      const result = new CSVNormalizer([normalized]).proccess()
+      const product = CreateProduct.parse(result.toCreate["t-shirt"])
+
+      expect(product.variants![0]).toEqual(
+        expect.objectContaining({
+          title: "S",
+          thumbnail: "https://example.com/variant-thumb.png",
+        })
+      )
+      expect(product.variants![0]).not.toHaveProperty("images")
+    })
+
+    it("should import the variant thumbnail and ignore variant images written by the product export when updating", () => {
+      const normalized = CSVNormalizer.preProcess(
+        {
+          "Product Id": "prod_1",
+          "Variant Id": "variant_1",
+          "Variant Title": "S",
+          ...variantImageColumns,
+        },
+        1
+      )
+      const result = new CSVNormalizer([normalized]).proccess()
+      const product = UpdateProduct.parse(result.toUpdate["prod_1"])
+
+      expect(product.variants).toEqual([
+        {
+          id: "variant_1",
+          title: "S",
+          thumbnail: "https://example.com/variant-thumb.png",
+        },
+      ])
     })
   })
 

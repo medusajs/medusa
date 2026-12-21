@@ -755,6 +755,219 @@ export const ProductOptionValueWorkflowEvents = {
 } as const
 
 /**
+ * @category Price List
+ * @customNamespace Pricing
+ */
+export const PriceListWorkflowEvents = {
+  /**
+   * Emitted when price lists are created.
+   *
+   * @since 2.21.3
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the price list
+   * }
+   * ```
+   */
+  CREATED: "price-list.created",
+  /**
+   * Emitted when price lists are updated.
+   *
+   * @since 2.21.3
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the price list
+   * }
+   * ```
+   */
+  UPDATED: "price-list.updated",
+  /**
+   * Emitted when price lists are deleted.
+   *
+   * @since 2.21.3
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the price list
+   * }
+   * ```
+   */
+  DELETED: "price-list.deleted",
+  /**
+   * Emitted when prices are added to a price list.
+   *
+   * @since 2.21.3
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the price list
+   *   price_set_ids, // The IDs of the price sets whose prices were added
+   * }
+   * ```
+   */
+  PRICES_ADDED: "price-list.prices_added",
+  /**
+   * Emitted when prices in a price list are updated.
+   *
+   * @since 2.21.3
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the price list
+   *   price_set_ids, // The IDs of the price sets whose prices were updated
+   * }
+   * ```
+   */
+  PRICES_UPDATED: "price-list.prices_updated",
+  /**
+   * Emitted when prices are removed from a price list.
+   *
+   * @since 2.21.3
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the price list
+   *   price_set_ids, // The IDs of the price sets whose prices were removed
+   * }
+   * ```
+   */
+  PRICES_REMOVED: "price-list.prices_removed",
+} as const
+
+/**
+ * @category Promotion
+ * @customNamespace Promotion
+ */
+export const PromotionWorkflowEvents = {
+  /**
+   * Emitted when promotions are created.
+   *
+   * @since 2.22.7
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the promotion
+   * }
+   * ```
+   */
+  CREATED: "promotion.created",
+  /**
+   * Emitted when promotions are updated, including their status.
+   *
+   * @since 2.22.7
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the promotion
+   * }
+   * ```
+   */
+  UPDATED: "promotion.updated",
+  /**
+   * Emitted when promotions are deleted.
+   *
+   * @since 2.22.7
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the promotion
+   * }
+   * ```
+   */
+  DELETED: "promotion.deleted",
+  /**
+   * Emitted when a promotion's rules, target rules, or buy rules
+   * are created, updated, or deleted in a batch.
+   *
+   * @since 2.22.7
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the promotion
+   *   rule_type, // The type of rules changed: "rules", "target_rules", or "buy_rules"
+   *   created, // The IDs of the created rules
+   *   updated, // The IDs of the updated rules
+   *   deleted, // The IDs of the deleted rules
+   * }
+   * ```
+   */
+  RULES_UPDATED: "promotion.rules_updated",
+} as const
+
+/**
+ * @category Campaign
+ * @customNamespace Promotion
+ */
+export const CampaignWorkflowEvents = {
+  /**
+   * Emitted when campaigns are created.
+   *
+   * @since 2.22.7
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the campaign
+   * }
+   * ```
+   */
+  CREATED: "campaign.created",
+  /**
+   * Emitted when campaigns are updated.
+   *
+   * @since 2.22.7
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the campaign
+   * }
+   * ```
+   */
+  UPDATED: "campaign.updated",
+  /**
+   * Emitted when campaigns are deleted.
+   *
+   * @since 2.22.7
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the campaign
+   * }
+   * ```
+   */
+  DELETED: "campaign.deleted",
+  /**
+   * Emitted when promotions are added to or removed from a campaign.
+   *
+   * @since 2.22.7
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the campaign
+   *   added_promotion_ids, // The IDs of the promotions added to the campaign
+   *   removed_promotion_ids, // The IDs of the promotions removed from the campaign
+   * }
+   * ```
+   */
+  PROMOTIONS_UPDATED: "campaign.promotions_updated",
+} as const
+
+/**
  * @category Invite
  * @customNamespace User
  */
@@ -997,6 +1210,32 @@ export const PaymentEvents = {
    * ```
    */
   REFUNDED: "payment.refunded",
+  /**
+   * Emitted when processing a payment provider's webhook fails. It's emitted
+   * once per failed processing attempt, so a webhook retried with the
+   * `webhook_retries` option may emit it more than once.
+   *
+   * @since 2.24.0
+   *
+   * @eventPayload
+   * ```ts
+   * {
+   *   provider, // the ID of the payment provider, as passed in the webhook URL
+   *   payload: {
+   *     data, // the parsed webhook body
+   *     rawData, // the raw webhook body
+   *     headers, // the webhook request's headers
+   *   },
+   *   error: {
+   *     name, // the error's name
+   *     message, // the error's message
+   *     type, // the error's type, for Medusa errors
+   *     code, // the error's code, if any
+   *   },
+   * }
+   * ```
+   */
+  WEBHOOK_FAILED: "payment.webhook_failed",
 } as const
 
 /**
@@ -1008,7 +1247,6 @@ export const TranslationWorkflowEvents = {
    * Emitted when translations are created.
    *
    * @since 2.12.3
-   * @featureFlag translation
    * @eventPayload
    * ```ts
    * {
@@ -1021,7 +1259,6 @@ export const TranslationWorkflowEvents = {
    * Emitted when translations are updated.
    *
    * @since 2.12.3
-   * @featureFlag translation
    * @eventPayload
    * ```ts
    * {
@@ -1034,7 +1271,6 @@ export const TranslationWorkflowEvents = {
    * Emitted when translations are deleted.
    *
    * @since 2.12.3
-   * @featureFlag translation
    * @eventPayload
    * ```ts
    * {

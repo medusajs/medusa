@@ -105,9 +105,21 @@ Medusa strips a rejected field silently. The request still succeeds, but the res
 
 <Note>
 
-The `order` query parameter is the exception. If you sort by a field that isn't in `allowed`, the request fails with a `400` error.
+The `order` query parameter is the exception. If you sort by a field that isn't in `allowed`, the request fails with a `400` error. Since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0), Medusa applies the same checks to the `order` field as it does to the `fields` query parameter, so sorting by a field that the route's [disallowed fields](../disallowed-fields/page.mdx) block, or that the user's role can't read when you use the RBAC Module, also fails with a `400` error.
 
 </Note>
+
+### Find Fields Removed from a Query
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), Medusa logs a `debug` message when it removes fields from a request's query. The message includes the request's method, its path, and the removed fields. For example:
+
+```bash
+Fields removed from the query on GET /store/custom because they aren't allowed: owner
+```
+
+The message covers every field that Medusa strips from the query, such as fields that aren't in the route's `allowed` array, fields that the route's [disallowed fields](../disallowed-fields/page.mdx) block, and fields that the user's role can't read when you use the RBAC Module. Use it to find out why a response doesn't include a field that you requested.
+
+Medusa only logs `debug` messages when you set the `LOG_LEVEL` environment variable to `debug` or `silly`. Learn how to set it in the [Logging](../../../debugging-and-testing/logging/page.mdx#log-level) chapter.
 
 ### Allowed Fields and the Relations Limit
 

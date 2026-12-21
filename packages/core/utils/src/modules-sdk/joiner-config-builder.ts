@@ -12,6 +12,7 @@ import {
   deduplicate,
   getCallerFilePath,
   isObject,
+  isUnsafePathSegment,
   lowerCaseFirst,
   MapToConfig,
   pluralize,
@@ -624,6 +625,13 @@ export function buildLinkConfigFromModelObjects<
       ""
     )
 
+    if (
+      isUnsafePathSegment(lowerCaseFirst(modelName)) ||
+      isUnsafePathSegment(inferredReferenceProperty)
+    ) {
+      continue
+    }
+
     linkConfig[lowerCaseFirst(modelName)] ??= {
       toJSON: function () {
         const linkables = Object.entries(this)
@@ -670,6 +678,13 @@ export function buildLinkConfigFromLinkableKeys<
     )
 
     const keyName = lowerCaseFirst(modelName)
+    if (
+      isUnsafePathSegment(keyName) ||
+      isUnsafePathSegment(inferredReferenceProperty)
+    ) {
+      continue
+    }
+
     const config = {
       linkable: linkable,
       primaryKey: inferredReferenceProperty,

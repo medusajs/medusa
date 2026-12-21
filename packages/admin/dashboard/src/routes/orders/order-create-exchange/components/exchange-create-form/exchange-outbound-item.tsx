@@ -37,12 +37,12 @@ function ExchangeOutboundItem({
   )
 
   return (
-    <div className="bg-ui-bg-subtle shadow-elevation-card-rest my-2 rounded-xl ">
+    <div className="my-2 rounded-xl bg-ui-bg-subtle shadow-elevation-card-rest">
       <div className="flex flex-col items-center gap-x-3 gap-y-2 p-3 text-sm md:flex-row">
         <div className="flex flex-1 items-center gap-x-3">
           <Thumbnail src={previewItem.thumbnail} />
 
-          <div className="flex flex-grow flex-col">
+          <div className="flex grow flex-col">
             <div>
               <Text className="txt-small" as="span" weight="plus">
                 {previewItem.title}{" "}
@@ -52,12 +52,12 @@ function ExchangeOutboundItem({
                 <span>({previewItem.variant_sku})</span>
               )}
             </div>
-            <Text as="div" className="text-ui-fg-subtle txt-small">
+            <Text as="div" className="txt-small text-ui-fg-subtle">
               {previewItem.subtitle}
             </Text>
           </div>
           {appliedPromoCodes.length > 0 && (
-            <div className="flex flex-shrink">
+            <div className="flex shrink">
               <Tooltip
                 content={
                   <span className="text-pretty">
@@ -74,7 +74,7 @@ function ExchangeOutboundItem({
         </div>
 
         <div className="flex flex-1 justify-between">
-          <div className="flex flex-grow items-center gap-2">
+          <div className="flex grow items-center gap-2">
             <Form.Field
               control={form.control}
               name={`outbound_items.${index}.quantity`}
@@ -84,7 +84,7 @@ function ExchangeOutboundItem({
                     <Form.Control>
                       <Input
                         {...field}
-                        className="bg-ui-bg-base txt-small w-[67px] rounded-lg"
+                        className="txt-small w-[67px] rounded-lg bg-ui-bg-base"
                         min={1}
                         // TODO: add max available inventory quantity if present
                         // max={previewItem.quantity}
@@ -111,7 +111,7 @@ function ExchangeOutboundItem({
             </Text>
           </div>
 
-          <div className="text-ui-fg-subtle txt-small mr-2 flex flex-shrink-0">
+          <div className="txt-small mr-2 flex shrink-0 text-ui-fg-subtle">
             <MoneyAmountCell
               currencyCode={currencyCode}
               amount={previewItem.total}

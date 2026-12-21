@@ -15,11 +15,6 @@ export const troubleshootingSidebar = [
     children: [
       {
         type: "link",
-        path: "/troubleshooting/create-medusa-app-errors",
-        title: "Create Medusa App Errors",
-      },
-      {
-        type: "link",
         path: "/troubleshooting/errors-installing-cli",
         title: "Errors Installing CLI",
       },
@@ -126,6 +121,11 @@ export const troubleshootingSidebar = [
           },
           {
             type: "link",
+            path: "/troubleshooting/query/not-assignable-type",
+            title: "Not Assignable to Custom Type",
+          },
+          {
+            type: "link",
             path: "/troubleshooting/query/service-list",
             title: "service.list Error",
           },
@@ -215,6 +215,11 @@ export const troubleshootingSidebar = [
       },
       {
         type: "link",
+        path: "/troubleshooting/medusa-admin/error-occurred",
+        title: "An error occurred",
+      },
+      {
+        type: "link",
         path: "/troubleshooting/medusa-admin/build-error",
         title: "index.html Error",
       },
@@ -229,11 +234,6 @@ export const troubleshootingSidebar = [
         type: "sub-category",
         title: "Next.js Starter",
         children: [
-          {
-            type: "link",
-            path: "/troubleshooting/nextjs-node-25",
-            title: "Errors with Node v25+",
-          },
           {
             type: "link",
             path: "/troubleshooting/nextjs-starter-rewrites",

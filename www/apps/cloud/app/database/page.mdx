@@ -1,4 +1,4 @@
-import { getOsShortcut, Kbd, InlineIcon, Table } from "docs-ui"
+import { getOsShortcut, Kbd, InlineIcon, Note, Table } from "docs-ui"
 import { EllipsisHorizontal } from "@medusajs/icons"
 
 export const metadata = {
@@ -17,6 +17,8 @@ Each project environment has a dedicated PostgreSQL database. These databases ar
 
 This isolation allows you to safely make or test changes in environments without affecting one another, especially the production environment and its data.
 
+When you create a new long-lived environment, its database starts empty rather than as a copy of the Production environment's database. Learn more in the [Long-Lived Environments](../environments/long-lived/page.mdx#new-environments-database) guide.
+
 ![Diagram showcasing isolation between environment databases](https://res.cloudinary.com/dza7lstvk/image/upload/v1750174759/Cloud/databases-cloud_hzjyrn.jpg)
 
 ---
@@ -27,7 +29,80 @@ Medusa automatically configures the database for your environments on Cloud. So,
 
 ---
 
+## Database Suspension on Cloud
+
+Depending on your environment's infrastructure specs, Medusa suspends the environment's database after a period without activity. A suspended database doesn't accrue [compute hours](../usage/compute/page.mdx), which lowers your environment's Compute usage.
+
+A suspended database resumes within a few hundred milliseconds when it receives the next query, so your Medusa application keeps working without any changes.
+
+### Idle Period Before Suspension
+
+The idle period before Medusa suspends a database depends on the plan whose infrastructure specs the environment uses:
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Infrastructure specs
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Idle period before suspension
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+        Develop
+      </Table.Cell>
+      <Table.Cell>
+        60 seconds
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        Launch (Production environment)
+      </Table.Cell>
+      <Table.Cell>
+        5 minutes
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        Scale and Enterprise
+      </Table.Cell>
+      <Table.Cell>
+        The database doesn't suspend.
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+You can find the specs an environment uses as a badge next to its name at the top of the environment's dashboard. Learn more in the [Long-Lived Environments](../environments/long-lived/page.mdx) guide.
+
+### What Keeps the Database Active
+
+The database stays active as long as it receives activity within the idle period:
+
+- **Any executed query counts as activity**, including read-only `SELECT` queries. Each query resets the idle timer.
+- **An open connection that doesn't run queries doesn't count as activity.** Idle connections in your application's connection pool don't keep the database active.
+- **A connection that's idle inside an open transaction counts as activity.** Commit or roll back transactions promptly so they don't keep the database active.
+
+<Note title="Tip">
+
+A [scheduled job](!docs!/learn/fundamentals/scheduled-jobs) that queries the database more often than the idle period keeps the database active around the clock. For example, a job that runs every minute prevents a database on Develop specs from ever suspending. To let the database suspend, run such jobs less frequently.
+
+</Note>
+
+### Monitor Database Active Time
+
+The [Monitoring](../monitoring/page.mdx) section of the Cloud dashboard doesn't show database metrics. Instead, the database's active time is part of your organization's Compute usage, which you can view in the [Usage settings](../usage/page.mdx#usage-chart-per-resource).
+
+---
+
 ## Cloud Database Backups
+
+<RolesBadge roles={["developer"]} />
 
 Medusa provides automatic backups for your environment databases on Cloud. The retention period depends on your plan:
 
@@ -101,6 +176,8 @@ The **Database Backups** section shows a table of available backups with the fol
 
 ### Download a Backup
 
+<RolesBadge roles={["developer"]} />
+
 To download a backup to your device:
 
 1. In the **Database Backups** table, find the backup you want to download.
@@ -113,6 +190,8 @@ pg_restore --no-acl --no-owner --no-privileges --clean --if-exists -d 'postgres:
 ```
 
 ### Restore a Backup
+
+<RolesBadge roles={["developer"]} />
 
 <Note type="warning">
 
@@ -129,13 +208,27 @@ To restore your database from a backup:
 
 Medusa notifies you when the restore completes or if an error occurs.
 
+<Note title="Important" type="warning">
+
+After the restore completes, [redeploy the environment's live deployment](../deployments/page.mdx#redeploy-a-deployment). The restore drops and recreates your database's tables, so the running application can fail with `relation does not exist` errors, or return `401` errors for all requests when it can't read the `api_key` table. These errors can persist after the restore finishes until you redeploy.
+
+</Note>
+
 <Note title="Tip">
 
 You can't restore a backup while a database import is in progress.
 
 </Note>
 
+### Restore to a Point in Time
+
+On the Launch and Scale plans, you can restore your database to a specific point in time, not just to one of the listed backups. The dashboard doesn't offer this option yet.
+
+To restore your database to a point in time, email [support@medusajs.com](mailto:support@medusajs.com) with the environment and the date and time to restore to. Support performs the restore for you.
+
 ### Trigger a Manual Backup
+
+<RolesBadge roles={["developer"]} />
 
 A manual backup is triggered when you export a database dump from the environment settings. Learn how to do that in the [Import/Export Cloud Database Dumps](#importexport-cloud-database-dumps) section below.
 
@@ -148,6 +241,8 @@ In some cases, you may need to access your Cloud project's database directly, su
 Medusa gives you read access to your Cloud project's database, which is useful when you need to export data, perform analytics, or troubleshoot issues.
 
 ### Get Read-Only Connection String
+
+<RolesBadge roles={["developer"]} />
 
 To get the read-only connection string for an environment's database:
 
@@ -162,8 +257,9 @@ You can access the database settings from the [command palette](../command-palet
 3. In the project's dashboard, click on the name of the environment. For example, "Production".
 4. Click **Database** in the sidebar under the environment's section.
 5. In the **Database read-only connection string** section, toggle read access on if it is not already enabled.
-6. Copy the read-only connection string from the code block.
-  
+6. Click the reveal button to show the connection string, then confirm in the prompt that opens. The dashboard hides the connection string by default.
+7. Copy the read-only connection string from the code block.
+
 Then, you can connect to your database using a PostgreSQL client. For example, using the `psql` command-line tool:
 
 ```bash
@@ -173,6 +269,8 @@ psql "postgresql://..."
 After connecting to the database, you can run SQL queries to interact with your data.
 
 ### Rotate Read Password
+
+<RolesBadge roles={["developer"]} />
 
 You can rotate the password for the read-only connection string from the **Database read-only connection string** section. To do that:
 
@@ -206,11 +304,12 @@ You can access the database settings from the [command palette](../command-palet
 3. In the project's dashboard, click on the name of the environment. For example, "Production".
 4. Click **Database** in the sidebar under the environment's section.
 5. In the **Database write-access connection string** section, toggle the switch to enable write access.
-6. Once enabled, copy the write connection string from the code block that appears.
+6. Once enabled, click the reveal button to show the write connection string, then confirm in the prompt that opens. Like the read-only connection string, the dashboard hides it by default.
+7. Copy the write connection string from the code block.
 
 <Note title="Permission Requirements">
 
-Only organization owners can enable or disable database write access. If you can see the option to toggle write access, but it's disabled, contact your organization's owner to request access.
+Only organization owners can enable or disable database write access and reveal the write connection string. If you can see the option to toggle write access, but it's disabled, contact your organization's owner to request access.
 
 </Note>
 
@@ -229,9 +328,40 @@ Organization owners can rotate the password for the write connection string from
 
 Medusa generates a new write connection string. Update any tools or scripts that use the old connection string after rotating.
 
+### Restrict Database Access by IP Address
+
+<RolesBadge roles={["developer"]} />
+
+The **IP Allowlist** section of an environment's database settings lets you control which IP addresses can connect to the environment's database. You can restrict public access to the database entirely, or allow access only from specific IP addresses.
+
+To restrict public access to an environment's database:
+
+<Note title="Tip">
+
+You can access the database settings from the [command palette](../command-palette/page.mdx). Press <Kbd>{getOsShortcut()}</Kbd> + <Kbd>K</Kbd>, then select **Storage**.
+
+</Note>
+
+1. If you're in a different organization, [switch to the organization](../organizations/page.mdx#switch-organization).
+2. Click **Projects** in the sidebar and select the project that contains the environment you want to configure.
+3. In the project's dashboard, click on the name of the environment. For example, "Production".
+4. Click **Database** in the sidebar under the environment's section.
+5. In the **Public Access** section, toggle the **Restrict public access** switch.
+
+Medusa saves the change as soon as you toggle the switch.
+
+To allow access to the database from specific IP addresses:
+
+1. In the **Public Access** section, enter the IP addresses in the text area, with one IP address per line.
+2. Click **Save**.
+
+After saving, you can connect to the database using the [read-only](#get-read-only-connection-string) or [write](#get-write-connection-string) connection string from the allowed IP addresses.
+
 ---
 
 ## Import/Export Cloud Database Dumps
+
+<RolesBadge roles={["developer"]} />
 
 Medusa allows you to export and import database dumps for any environment on Cloud. This is useful for seeding the database with initial data, migrating from other hosting platforms, or debugging issues locally.
 
@@ -258,7 +388,13 @@ pg_dump -Fc -d postgres://postgres:secret@localhost:5432/mydatabase -f mydata.du
 
 <Note>
 
-Make sure you're generating the database dump from PostgreSQL v16 and that [pg_dump](https://www.postgresql.org/docs/16/app-pgdump.html) is compatible with that version.
+Make sure you're generating the database dump from PostgreSQL v16 and that [pg_dump](https://www.postgresql.org/docs/16/app-pgdump.html) is compatible with that version. If your database uses a newer version, such as v17 or v18, restore it into a local PostgreSQL v16 database first, as explained in the [Migrate from Self-Hosted](../migrate-self-hosted/page.mdx#migrate-from-a-newer-postgresql-version) guide.
+
+</Note>
+
+<Note title="Important" type="warning">
+
+After the import completes, [redeploy the environment's live deployment](../deployments/page.mdx#redeploy-a-deployment). The import drops and recreates your database's tables, so the running application can fail with `relation does not exist` errors, or return `401` errors for all requests when it can't read the `api_key` table. These errors can persist after the import finishes until you redeploy.
 
 </Note>
 
@@ -294,12 +430,48 @@ So, if you define new database migrations in your module, define new links, or a
 
 You don't need to add a `predeploy` script to your `package.json`, or run `medusa db:migrate` in your `start` script, to apply migrations on Cloud. If you're moving a self-hosted application that runs migrations this way, remove the `medusa db:migrate` command from your `start` script.
 
+### How Cloud Applies Link Changes
+
+When you run `medusa db:migrate` locally and Medusa detects that a link was removed or changed, the command pauses with a "Select tables to act upon" prompt. The prompt asks you to choose which link tables to delete or update, since those actions can remove data.
+
+Deployments on Cloud are non-interactive, so Medusa never shows this prompt and the deployment doesn't wait for input. Instead, Medusa runs the migrations with the [--execute-all-links](!resources!/medusa-cli/commands/db#dbmigrate) option, which applies all link changes:
+
+- Creates the tables of new links.
+- Updates the tables of changed links.
+- Deletes the tables of removed links, including the data stored in them.
+
+This is equivalent to selecting all tables in the local prompt. To apply the same changes locally without the prompt, run:
+
+```bash
+npx medusa db:migrate --execute-all-links
+```
+
+<Note type="warning">
+
+Deleting a link's table removes the records that associate the two data models. Before you deploy a change that removes or changes a link, review the tables that the local prompt lists, and test the deployment in a [long-lived](../environments/long-lived/page.mdx) or [preview](../environments/preview/page.mdx) environment first.
+
+</Note>
+
 ### How Data Migration Scripts Run on Cloud
 
 Each environment has its own database, so Medusa runs a data migration script once per environment. So:
 
 - A script that completed in a previous deployment doesn't run again in later deployments.
 - A script that throws an error, or that was interrupted, runs again in the next deployment until it completes successfully.
+
+### Failed Data Migration Scripts
+
+Starting from Medusa v2.22.0, a data migration script that throws an error fails the deployment. The deployment's status becomes "Deploy failed", and the previous deployment remains live. Any database migrations and link changes that ran before the script in the same deployment remain applied.
+
+To fix the failure, check the [runtime logs](../logs/page.mdx) for the script's error, fix the script, and deploy the changes again. The script then runs again in the new deployment.
+
+In earlier versions, the deployment goes live even if a data migration script throws an error, and the script runs again in the next deployment.
+
+<Note>
+
+If your data migration script throws an error on purpose so that it runs again in a later deployment, it fails every deployment until it completes successfully. Instead, return from the script without throwing, and move the retry logic into the script itself or into a [scheduled job](!docs!/learn/fundamentals/scheduled-jobs).
+
+</Note>
 
 ### Run One-Off Data Scripts on Cloud
 

@@ -120,7 +120,7 @@ export default class InventoryModuleService
       ({ id }) => !!id
     ) as [
       { id: string }[],
-      { location_id: string; inventory_item_id: string }[]
+      { location_id: string; inventory_item_id: string }[],
     ]
 
     const inventoryLevels = await this.inventoryLevelService_.list(
@@ -171,6 +171,8 @@ export default class InventoryModuleService
     }
 
     if (validateQuantityAtLocation) {
+      const requestedQuantities = new Map<string, BigNumberInput>()
+
       for (const item of data) {
         if (!!item.allow_backorder) {
           continue
@@ -182,7 +184,14 @@ export default class InventoryModuleService
 
         const level = locations?.get(item.location_id)!
 
-        if (MathBN.lt(level.available_quantity, item.quantity!)) {
+        const key = `${item.inventory_item_id}:${item.location_id}`
+        const requestedQuantity = MathBN.add(
+          requestedQuantities.get(key) ?? 0,
+          item.quantity ?? 0
+        )
+        requestedQuantities.set(key, requestedQuantity)
+
+        if (MathBN.lt(level.available_quantity, requestedQuantity)) {
           throw new MedusaError(
             MedusaError.Types.NOT_ALLOWED,
             `Not enough stock available for item ${item.inventory_item_id} at location ${item.location_id}`
@@ -687,6 +696,33 @@ export default class InventoryModuleService
       context
     )
 
+    const previousLocationData = input
+      .map((data) => ({ data, reservation: reservationMap.get(data.id)! }))
+      .filter(
+        ({ data, reservation }) =>
+          isDefined(data.location_id) &&
+          data.location_id !== reservation.location_id
+      )
+      .map(({ reservation }) => ({
+        inventory_item_id: reservation.inventory_item_id,
+        location_id: reservation.location_id,
+      }))
+
+    if (previousLocationData.length) {
+      const loadedLevelIds = new Set(inventoryLevels.map((level) => level.id))
+      const previousLocationLevels = await this.inventoryLevelService_.list(
+        { $or: previousLocationData },
+        {},
+        context
+      )
+
+      inventoryLevels.push(
+        ...previousLocationLevels.filter(
+          (level) => !loadedLevelIds.has(level.id)
+        )
+      )
+    }
+
     const result = await this.reservationItemService_.update(input, context)
 
     const levelAdjustmentUpdates = inventoryLevels
@@ -782,10 +818,14 @@ export default class InventoryModuleService
     config?: RestoreReturn<string>,
     @MedusaContext() context: Context = {}
   ): Promise<void> {
-    await super.restoreReservationItems({ id: ids }, config, context)
-
     const reservations: InventoryTypes.ReservationItemDTO[] =
-      await super.listReservationItems({ id: ids }, {}, context)
+      await this.reservationItemService_.list(
+        { id: ids, deleted_at: { $ne: null } },
+        { withDeleted: true },
+        context
+      )
+
+    await super.restoreReservationItems({ id: ids }, config, context)
 
     await this.adjustInventoryLevelsForReservationsRestore(
       reservations,
@@ -883,17 +923,17 @@ export default class InventoryModuleService
     lineItemId: string | string[],
     @MedusaContext() context: Context = {}
   ): Promise<void> {
+    const reservations: InventoryTypes.ReservationItemDTO[] =
+      await this.reservationItemService_.list(
+        { line_item_id: lineItemId, deleted_at: { $ne: null } },
+        { withDeleted: true },
+        context
+      )
+
     await this.reservationItemService_.restore(
       { line_item_id: lineItemId },
       context
     )
-
-    const reservations: InventoryTypes.ReservationItemDTO[] =
-      await this.reservationItemService_.list(
-        { line_item_id: lineItemId },
-        {},
-        context
-      )
 
     await this.adjustInventoryLevelsForReservationsRestore(
       reservations,

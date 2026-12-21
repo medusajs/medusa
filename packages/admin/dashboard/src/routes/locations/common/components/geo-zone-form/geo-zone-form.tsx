@@ -4,6 +4,7 @@ import {
   RowSelectionState,
   createColumnHelper,
 } from "@tanstack/react-table"
+import { DataTableFeatures } from "../../../../../components/table/data-table/data-table-features"
 import { useEffect, useMemo, useState } from "react"
 import { UseFormReturn, useFieldArray } from "react-hook-form"
 import { useTranslation } from "react-i18next"
@@ -20,6 +21,7 @@ import { useDataTable } from "../../../../../hooks/use-data-table"
 import {
   StaticCountry,
   countries as staticCountries,
+  getCountryDisplayName,
 } from "../../../../../lib/data/countries"
 import { useCountries } from "../../../../regions/common/hooks/use-countries"
 import { useCountryTableColumns } from "../../../../regions/common/hooks/use-country-table-columns"
@@ -89,7 +91,7 @@ const GeoZoneFormImpl = <TForm extends UseFormReturn<any>>({
                 >
                   {fields.map((field, index) => (
                     <ChipGroup.Chip key={field.iso_2} index={index}>
-                      {field.display_name}
+                      {getCountryDisplayName(field)}
                     </ChipGroup.Chip>
                   ))}
                 </ChipGroup>
@@ -270,7 +272,7 @@ const AreaStackedModal = <TForm extends UseFormReturn<any>>({
   )
 }
 
-const columnHelper = createColumnHelper<StaticCountry>()
+const columnHelper = createColumnHelper<DataTableFeatures, StaticCountry>()
 
 const useColumns = () => {
   const base = useCountryTableColumns()
@@ -283,6 +285,7 @@ const useColumns = () => {
           return (
             <Checkbox
               checked={
+                !table.getIsAllPageRowsSelected() &&
                 table.getIsSomePageRowsSelected()
                   ? "indeterminate"
                   : table.getIsAllPageRowsSelected()

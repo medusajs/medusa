@@ -7,7 +7,7 @@ import {
   transform,
 } from "@medusajs/framework/workflows-sdk"
 import type { CustomerDTO, OrderPreviewDTO } from "@medusajs/framework/types"
-import { v4 as uid } from "uuid"
+import { randomUUID as uid } from "crypto"
 
 import { emitEventStep, useRemoteQueryStep } from "../../../common"
 import { createOrderChangeStep } from "../../steps/create-order-change"
@@ -18,7 +18,7 @@ import {
   MedusaError,
   OrderChangeStatus,
   OrderWorkflowEvents,
-} from "@medusajs/utils"
+} from "@medusajs/framework/utils"
 import { previewOrderChangeStep, updateOrderChangesStep } from "../../steps"
 
 /**
@@ -28,11 +28,16 @@ export type RequestOrderTransferValidationStepInput = {
   /**
    * The order to transfer.
    */
-  order: OrderDTO
+  order: OrderDTO & { customer?: Pick<CustomerDTO, "has_account"> | null }
   /**
    * The customer to transfer the order to.
    */
   customer: CustomerDTO
+  /**
+   * The ID of the logged in user requesting the transfer. If it's the
+   * same as the customer's ID, the transfer is requested by the customer.
+   */
+  logged_in_user?: string
 }
 
 /**
@@ -64,6 +69,7 @@ export const requestOrderTransferValidationStep = createStep(
   async function ({
     order,
     customer,
+    logged_in_user,
   }: RequestOrderTransferValidationStepInput) {
     throwIfOrderIsCancelled({ order })
 
@@ -78,6 +84,13 @@ export const requestOrderTransferValidationStep = createStep(
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
         `Order: ${order.id} already belongs to customer: ${customer.id}`
+      )
+    }
+
+    if (logged_in_user === customer.id && order.customer?.has_account) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        `Order: ${order.id} belongs to a registered customer and can't be transferred by another customer`
       )
     }
   }
@@ -112,13 +125,20 @@ export const requestOrderTransferWorkflow = createWorkflow(
   function (
     input: WorkflowData<OrderWorkflow.RequestOrderTransferWorkflowInput>
   ): WorkflowResponse<OrderPreviewDTO> {
-    const order: OrderDTO = useRemoteQueryStep({
-      entry_point: "orders",
-      fields: ["id", "email", "status", "customer_id"],
-      variables: { id: input.order_id },
-      list: false,
-      throw_if_key_not_found: true,
-    })
+    const order: RequestOrderTransferValidationStepInput["order"] =
+      useRemoteQueryStep({
+        entry_point: "orders",
+        fields: [
+          "id",
+          "email",
+          "status",
+          "customer_id",
+          "customer.has_account",
+        ],
+        variables: { id: input.order_id },
+        list: false,
+        throw_if_key_not_found: true,
+      })
 
     const customer: CustomerDTO = useRemoteQueryStep({
       entry_point: "customers",
@@ -128,7 +148,11 @@ export const requestOrderTransferWorkflow = createWorkflow(
       throw_if_key_not_found: true,
     }).config({ name: "customer-query" })
 
-    requestOrderTransferValidationStep({ order, customer })
+    requestOrderTransferValidationStep({
+      order,
+      customer,
+      logged_in_user: input.logged_in_user,
+    })
 
     const orderChangeInput = transform({ input }, ({ input }) => {
       return {

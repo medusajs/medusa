@@ -35,6 +35,13 @@ export type SearchModuleOptions = Partial<ModuleServiceInitializeOptions> & {
     endpoint: string
     /** Not needed when the endpoint carries basic auth credentials. */
     environment_handle?: string
+    /**
+     * @ignore
+     *
+     * Replaces the HTTP transport. It receives the requests that would go to
+     * the Cloud search proxy and must answer as the proxy would.
+     */
+    fetch?: typeof fetch
   }
 
   // For definitions that name no provider. Defaults to the only registered one,
@@ -58,6 +65,14 @@ export type SearchModuleOptions = Partial<ModuleServiceInitializeOptions> & {
     // @default 100
     batch_size?: number
   }
+
+  /**
+   * Whether a worker fills new, empty, failed or changed indexes when the
+   * application starts. When `false`, indexes are only filled by a manual
+   * reindex; events still keep the documents they touch up to date.
+   * @default true
+   */
+  seed_on_start?: boolean
 }
 
 declare module "@medusajs/types" {
