@@ -28,9 +28,9 @@ import {
  */
 export const MAX_CRASH_REDELIVERIES = 3
 /**
- * How much longer than the subscriber timeout a lease lasts, to cover the
- * statements around the subscribers. No subscriber outlives the timeout, so
- * the lease needs no renewal.
+ * How much longer than the subscriber timeout a lease lasts, on top of the
+ * pool's acquire timeout, to cover the statements around the subscribers. No
+ * subscriber outlives the timeout, so the lease needs no renewal.
  */
 export const LEASE_MARGIN_MS = 10_000
 const PURGE_EVERY_MS = 60 * 60 * 1000
@@ -47,6 +47,12 @@ export type DispatcherOptions = {
   concurrency: number
   pollIntervalMs: number
   subscriberTimeoutMs: number
+  /**
+   * The longest a statement waits for a connection, so the final write of a
+   * delivery lands before its lease ends.
+   */
+  acquireTimeoutMs?: number
+  deadLetterRetentionDays: number
   subscribersOf(eventName: string): EventBusTypes.SubscriberDescriptor[]
   toEvent(row: MessageRow): EventBusTypes.Event<unknown>
 }
@@ -61,12 +67,17 @@ export class Dispatcher {
   readonly #periodic: PeriodicTasks
   readonly #leaseMs: number
   readonly #clock: Clock
-  // Subscribers that timed out and are still running. Each takes a slot, so
-  // a subscriber that always hangs can't pile up past `concurrency`.
+  // Events with a timed-out subscriber still running. Each takes a slot, so
+  // an event whose subscribers always hang can't pile up past `concurrency`.
   #timedOut = 0
+  #saturated = false
+  #handedBack = false
 
   constructor(private readonly options: DispatcherOptions) {
-    this.#leaseMs = options.subscriberTimeoutMs + LEASE_MARGIN_MS
+    this.#leaseMs =
+      options.subscriberTimeoutMs +
+      LEASE_MARGIN_MS +
+      (options.acquireTimeoutMs ?? 0)
     this.#clock = options.clock ?? systemClock
     const onError = (message: string, error: unknown) =>
       options.logger.error(`Event bus: ${message}: ${errorMessage(error)}`)
@@ -74,12 +85,27 @@ export class Dispatcher {
     this.#loop = new PollingLoop({
       clock: this.#clock,
       pollIntervalMs: () => options.pollIntervalMs,
-      capacity: () => Math.max(0, options.concurrency - this.#timedOut),
+      capacity: () => this.#capacity(),
       claim: (limit, track) => this.#claim(limit, track),
       nextDueAt: () => this.#nextDueAt(),
       onError,
     })
     this.#periodic = new PeriodicTasks(this.#clock, onError)
+  }
+
+  #capacity() {
+    const free = this.options.concurrency - this.#timedOut
+    if (free > 0) {
+      this.#saturated = false
+      return free
+    }
+    if (!this.#saturated) {
+      this.#saturated = true
+      this.options.logger.error(
+        `Event bus: ${this.#timedOut} event(s) with timed-out subscribers that are still running hold every delivery slot; this instance delivers nothing until they return`
+      )
+    }
+    return 0
   }
 
   start() {
@@ -104,6 +130,9 @@ export class Dispatcher {
     if (!this.#loop.inflight) {
       return
     }
+    // The pool is released after this, so deliveries still running can't
+    // write. Their rows are handed back here instead.
+    this.#handedBack = true
     try {
       const { rowCount } = await this.options.client.query(RELEASE_HELD, [
         this.options.owner,
@@ -130,7 +159,11 @@ export class Dispatcher {
   async purgeDeadLetters() {
     let deleted = PURGE_BATCH_SIZE
     while (deleted === PURGE_BATCH_SIZE) {
-      deleted = (await this.options.client.query(PURGE_DEAD)).rowCount
+      deleted = (
+        await this.options.client.query(PURGE_DEAD, [
+          this.options.deadLetterRetentionDays,
+        ])
+      ).rowCount
     }
   }
 
@@ -179,11 +212,12 @@ export class Dispatcher {
       .filter(({ id }) => !completed.has(id))
     const event = this.options.toEvent(row)
     const errors: string[] = []
+    const stillRunning: Promise<unknown>[] = []
 
     await Promise.all(
       subscribers.map(async ({ id, subscriber }) => {
         try {
-          await this.#runWithTimeout(() => subscriber(event))
+          await this.#runWithTimeout(() => subscriber(event), stillRunning)
           completed.add(id)
         } catch (error) {
           logger.warn(
@@ -193,6 +227,7 @@ export class Dispatcher {
         }
       })
     )
+    this.#holdSlotUntilSettled(stillRunning)
 
     if (!errors.length) {
       await this.#write(row, DELETE_DELIVERED, [row.id, owner])
@@ -229,6 +264,12 @@ export class Dispatcher {
    * deliver the row again.
    */
   async #write(row: MessageRow, sql: string, params: unknown[]) {
+    if (this.#handedBack) {
+      this.options.logger.debug(
+        `Event bus: ${row.event_name} (${row.id}) finished after it was handed back at shutdown`
+      )
+      return
+    }
     const { rowCount } = await this.options.client.query(sql, params)
     if (!rowCount) {
       this.options.logger.warn(
@@ -238,10 +279,28 @@ export class Dispatcher {
   }
 
   /**
-   * A subscriber that outlives the timeout fails the attempt. It can't be
-   * cancelled, so it keeps running in the background, holding a slot.
+   * One slot per event, however many of its subscribers timed out.
    */
-  async #runWithTimeout(run: () => Promise<unknown>) {
+  #holdSlotUntilSettled(running: Promise<unknown>[]) {
+    if (!running.length) {
+      return
+    }
+    this.#timedOut++
+    void Promise.allSettled(running).then(() => {
+      this.#timedOut--
+      this.#loop.wake()
+    })
+  }
+
+  /**
+   * A subscriber that outlives the timeout fails the attempt. It can't be
+   * cancelled, so it keeps running in the background, added to
+   * `stillRunning`.
+   */
+  async #runWithTimeout(
+    run: () => Promise<unknown>,
+    stillRunning: Promise<unknown>[]
+  ) {
     const timeoutMs = this.options.subscriberTimeoutMs
     const running = Promise.resolve().then(run)
     let handle: unknown
@@ -259,13 +318,7 @@ export class Dispatcher {
     } finally {
       this.#clock.clearTimeout(handle)
       if (timedOut) {
-        this.#timedOut++
-        void running
-          .catch(() => undefined)
-          .finally(() => {
-            this.#timedOut--
-            this.#loop.wake()
-          })
+        stillRunning.push(running)
       }
     }
   }

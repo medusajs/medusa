@@ -7,7 +7,13 @@ import { moduleIntegrationTestRunner } from "@medusajs/test-utils"
 import { setTimeout as sleep } from "node:timers/promises"
 import { fromKnex } from "@medusajs/framework/utils/distributed-dispatcher"
 import PostgresEventBusService from "../../src/services/event-bus-postgres"
-import { CLAIM_MESSAGES, RELEASE_HELD } from "../../src/services/sql"
+import {
+  CLAIM_MESSAGES,
+  DELETE_DELIVERED,
+  MARK_DEAD,
+  RECORD_FAILURE,
+  RELEASE_HELD,
+} from "../../src/services/sql"
 import { EventBusPostgresModuleOptions } from "../../src/types"
 
 jest.setTimeout(60_000)
@@ -378,6 +384,50 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
           )
         })
 
+        it("lists dead letters newest first, a page at a time", async () => {
+          eventBus.subscribe("*", jest.fn())
+          await eventBus.emit([
+            message("listed", { n: 1 }),
+            message("listed", { n: 2 }),
+            message("listed", { n: 3 }),
+            message("other", { n: 4 }),
+          ])
+          await knex.raw(
+            `UPDATE event_bus_message SET status = 'dead',
+             available_at = now() - ((data->>'n')::int * interval '1 hour')`
+          )
+          const page = async (options: object) =>
+            (await eventBus.listDeadLetters(options)).map(
+              ({ data }) => (data as { n: number }).n
+            )
+
+          expect(await page({})).toEqual([1, 2, 3, 4])
+          expect(await page({ eventName: "listed" })).toEqual([1, 2, 3])
+          expect(
+            await page({ eventName: "listed", limit: 2, offset: 1 })
+          ).toEqual([2, 3])
+        })
+
+        it("purges dead letters past the configured retention", async () => {
+          const bus = createInstance("worker", {
+            ...moduleOptions,
+            deadLetterRetentionDays: 7,
+          })
+          bus.subscribe("old", jest.fn())
+          await bus.emit([message("old"), message("old")])
+          const [old, recent] = await rows()
+          await knex.raw(
+            `UPDATE event_bus_message SET status = 'dead',
+             available_at = now() - CASE WHEN id = ? THEN interval '8 days' ELSE interval '6 days' END`,
+            [old.id]
+          )
+
+          await start(bus)
+
+          await waitFor(async () => (await rows()).length === 1)
+          expect((await rows())[0].id).toBe(recent.id)
+        })
+
         it("purges dead letters older than 30 days", async () => {
           eventBus.subscribe("old", jest.fn())
           await eventBus.emit([message("old"), message("old")])
@@ -447,6 +497,38 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
           release()
           await waitFor(async () => (await rows()).length === 0)
         })
+
+        it("ignores the writes of a dispatcher that lost its lease", async () => {
+          const client = fromKnex(knex)
+          eventBus.subscribe("lost", jest.fn())
+          await eventBus.emit(message("lost"))
+          const {
+            rows: [claimed],
+          } = await client.query<{ id: string }>(CLAIM_MESSAGES, [
+            "evbus_a",
+            30_000,
+            10,
+          ])
+          // Its lease expired and another dispatcher claimed the row.
+          await knex.raw(`UPDATE event_bus_message SET owner = 'evbus_b'`)
+          const [before] = await rows()
+
+          const writes = await Promise.all([
+            client.query(DELETE_DELIVERED, [claimed.id, "evbus_a"]),
+            client.query(RECORD_FAILURE, [
+              claimed.id,
+              "evbus_a",
+              "[]",
+              true,
+              0,
+              "boom",
+            ]),
+            client.query(MARK_DEAD, [claimed.id, "evbus_a", "dead"]),
+          ])
+
+          expect(writes.map(({ rowCount }) => rowCount)).toEqual([0, 0, 0])
+          expect(await rows()).toEqual([before])
+        })
       })
 
       describe("crashes", () => {
@@ -461,16 +543,28 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
         }
 
         it("delivers a crashed delivery again once its lease expires", async () => {
-          const subscriber = jest.fn().mockResolvedValue(undefined)
-          eventBus.subscribe("crashed", subscriber)
+          const deliveredAfterLease: boolean[] = []
+          let leaseEnd: string
+          // Compared on the database's clock, which sets the lease.
+          eventBus.subscribe("crashed", async () => {
+            const { rows } = await knex.raw(
+              `SELECT now() >= ?::timestamptz AS after`,
+              [leaseEnd]
+            )
+            deliveredAfterLease.push(rows[0].after)
+          })
           await eventBus.emit(message("crashed"))
           await leaveClaimed(1, 500)
-          const leaseEnd = Date.now() + 500
+          leaseEnd = (
+            await knex.raw(
+              `SELECT available_at::text AS at FROM event_bus_message`
+            )
+          ).rows[0].at
 
           await start(eventBus)
 
-          await waitFor(() => subscriber.mock.calls.length === 1)
-          expect(Date.now()).toBeGreaterThanOrEqual(leaseEnd - 50)
+          await waitFor(() => deliveredAfterLease.length === 1)
+          expect(deliveredAfterLease).toEqual([true])
           await waitFor(async () => (await rows()).length === 0)
         })
 
@@ -481,10 +575,13 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
           await leaveClaimed(1, 60_000)
 
           await fromKnex(knex).query(RELEASE_HELD, ["evbus_crashed"])
-          const [row] = await rows()
-          expect(row).toEqual(
-            expect.objectContaining({ owner: null, deliveries: 0 })
-          )
+          const [row] = (
+            await knex.raw(
+              `SELECT owner, deliveries, available_at <= now() AS due
+               FROM event_bus_message`
+            )
+          ).rows
+          expect(row).toEqual({ owner: null, deliveries: 0, due: true })
 
           await start(eventBus)
           await waitFor(() => subscriber.mock.calls.length === 1)

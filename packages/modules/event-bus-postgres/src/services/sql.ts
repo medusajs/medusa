@@ -8,7 +8,6 @@ const TABLE = "event_bus_message"
 const PENDING = `status = 'pending' AND deleted_at IS NULL`
 const DEAD = `status = 'dead' AND deleted_at IS NULL`
 
-export const DEAD_LETTER_RETENTION_DAYS = 30
 export const PURGE_BATCH_SIZE = 1000
 
 export type MessageRow = {
@@ -23,7 +22,15 @@ export type MessageRow = {
   completed_subscriber_ids: string[]
 }
 
-export type DeadLetterRow = MessageRow & {
+export type DeadLetterRow = Pick<
+  MessageRow,
+  | "id"
+  | "event_name"
+  | "data"
+  | "metadata"
+  | "attempts"
+  | "completed_subscriber_ids"
+> & {
   last_error: string | null
   available_at: Date
 }
@@ -108,11 +115,14 @@ export const RELEASE_HELD = `UPDATE ${TABLE}
            updated_at = now()
        WHERE owner = $1 AND ${PENDING}`
 
+/**
+ * $1: retention in days.
+ */
 export const PURGE_DEAD = `DELETE FROM ${TABLE}
        WHERE id IN (
          SELECT id FROM ${TABLE}
          WHERE ${DEAD}
-           AND available_at < now() - interval '${DEAD_LETTER_RETENTION_DAYS} days'
+           AND available_at < now() - ($1::int * interval '1 day')
          LIMIT ${PURGE_BATCH_SIZE}
        )`
 

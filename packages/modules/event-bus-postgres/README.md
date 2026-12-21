@@ -34,7 +34,7 @@
   </a>
 </p>
 
-Postgres Event Bus Module for Medusa: an event bus that stores events in your application's database and runs subscribers from worker instances, at least once, without Redis. Failed subscribers are retried with backoff, only the ones that failed run again, and events that exhaust their attempts are kept as dead letters for 30 days. It ships with `@medusajs/medusa` and is registered as `@medusajs/medusa/event-bus-postgres`.
+Postgres Event Bus Module for Medusa: an event bus that stores events in your application's database and runs subscribers from worker instances, at least once, without Redis. Failed subscribers are retried with backoff, only the ones that failed run again, and events that exhaust their attempts are kept as dead letters, for 30 days by default. It ships with `@medusajs/medusa` and is registered as `@medusajs/medusa/event-bus-postgres`.
 
 ## At a glance
 
@@ -80,11 +80,12 @@ Events are delivered by instances whose `workerMode` is `worker` or `shared`. Gr
 | `concurrency` | `number` | How many events an instance delivers at once. | `10` |
 | `pollIntervalMs` | `number` | How often an idle instance checks for due events, in milliseconds. | `1000` |
 | `subscriberTimeoutMs` | `number` | How long a subscriber may run before its attempt counts as failed, in milliseconds. | `60000` |
+| `deadLetterRetentionDays` | `number` | How many days dead letters are kept before they are deleted. | `30` |
 | `jobOptions` | `{ attempts?, backoff? }` | Defaults for every emitted event. `backoff` is a number of milliseconds, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`. Options passed to `emit` override them. | `{ attempts: 1 }` |
 
 ## Dead letters
 
-An event whose subscribers still fail after its last attempt is kept for 30 days. List and retry dead letters from the module's service:
+An event whose subscribers still fail after its last attempt is kept for `deadLetterRetentionDays` (30 by default). A dead letter stores the event's data and metadata and the error messages of its failed subscribers in plain text, so set the retention to what your data-retention policy allows. List and retry dead letters from the module's service:
 
 ```ts
 import type { IPostgresEventBusService } from "@medusajs/medusa/event-bus-postgres"
@@ -95,7 +96,18 @@ const deadLetters = await eventBus.listDeadLetters({ eventName: "order.placed" }
 await eventBus.retryDeadLetters(deadLetters.map((deadLetter) => deadLetter.id))
 ```
 
-A retry runs only the subscribers that had not succeeded.
+A retry runs only the subscribers that had not succeeded. `listDeadLetters` returns at most 500 dead letters per call.
+
+## Database maintenance
+
+Every event is inserted, updated when it is claimed, and deleted once delivered, so `event_bus_message` accumulates dead tuples quickly under load. Postgres's default autovacuum settings react late on such a table, and a long-running transaction elsewhere on the database (a report, `pg_dump`) holds vacuum back, which slows claims down. On a busy store, vacuum the table more often:
+
+```sql
+ALTER TABLE event_bus_message SET (
+  autovacuum_vacuum_scale_factor = 0.01,
+  autovacuum_vacuum_threshold = 1000
+);
+```
 
 ## Resources
 

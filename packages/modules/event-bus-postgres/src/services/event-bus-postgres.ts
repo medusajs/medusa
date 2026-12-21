@@ -51,6 +51,10 @@ const DEFAULT_SUBSCRIBER_TIMEOUT_MS = 60_000
 // delivered again once their lease expires.
 const SHUTDOWN_GRACE_MS = 10_000
 const DEFAULT_DEAD_LETTER_PAGE = 50
+const MAX_DEAD_LETTER_PAGE = 500
+const DEFAULT_DEAD_LETTER_RETENTION_DAYS = 30
+// knex's default when neither the config nor the pool sets one.
+const DEFAULT_ACQUIRE_TIMEOUT_MS = 60_000
 
 /**
  * Stores emitted events in Postgres, one row per event, and delivers them from
@@ -112,15 +116,20 @@ export default class PostgresEventBusService
     }
 
     this.#pool = ModulesSdkUtils.acquireDispatcherPool(this.#config, this.#knex)
+    const knex = this.#pool.value ?? this.#knex
 
     this.#dispatcher = new Dispatcher({
-      client: fromKnex(this.#pool.value ?? this.#knex),
+      client: fromKnex(knex),
       owner: `evbus_${randomUUID()}`,
       logger: this.logger_,
       concurrency: this.#options.concurrency ?? DEFAULT_CONCURRENCY,
       pollIntervalMs: this.#options.pollIntervalMs ?? DEFAULT_POLL_INTERVAL_MS,
       subscriberTimeoutMs:
         this.#options.subscriberTimeoutMs ?? DEFAULT_SUBSCRIBER_TIMEOUT_MS,
+      acquireTimeoutMs: acquireTimeoutMs(knex),
+      deadLetterRetentionDays: retentionDays(
+        this.#options.deadLetterRetentionDays
+      ),
       subscribersOf: (eventName) => [
         ...(this.eventToSubscribersMap.get(eventName) ?? []),
         ...(this.eventToSubscribersMap.get("*") ?? []),
@@ -229,10 +238,15 @@ export default class PostgresEventBusService
   async listDeadLetters(
     options: ListDeadLettersOptions = {}
   ): Promise<EventBusDeadLetter[]> {
+    const limit = Math.min(
+      Math.max(1, Math.trunc(options.limit ?? DEFAULT_DEAD_LETTER_PAGE)),
+      MAX_DEAD_LETTER_PAGE
+    )
+    const offset = Math.max(0, Math.trunc(options.offset ?? 0))
     const { rows } = await this.#client.query<DeadLetterRow>(LIST_DEAD, [
       options.eventName ?? null,
-      options.limit ?? DEFAULT_DEAD_LETTER_PAGE,
-      options.offset ?? 0,
+      limit,
+      offset,
     ])
     return rows.map((row) => ({
       id: row.id,
@@ -268,4 +282,32 @@ export default class PostgresEventBusService
       )
     }
   }
+}
+
+/**
+ * The acquire timeout knex applies: the smaller of the config's and the
+ * pool's.
+ */
+function acquireTimeoutMs(knex: ApplicationKnex): number {
+  const config = (
+    knex as {
+      client?: {
+        config?: {
+          acquireConnectionTimeout?: number
+          pool?: { acquireTimeoutMillis?: number }
+        }
+      }
+    }
+  ).client?.config
+  const timeouts = [
+    config?.acquireConnectionTimeout,
+    config?.pool?.acquireTimeoutMillis,
+  ].filter((timeout): timeout is number => typeof timeout === "number")
+  return timeouts.length ? Math.min(...timeouts) : DEFAULT_ACQUIRE_TIMEOUT_MS
+}
+
+function retentionDays(days: number | undefined) {
+  return Number.isInteger(days) && days! >= 1
+    ? days!
+    : DEFAULT_DEAD_LETTER_RETENTION_DAYS
 }

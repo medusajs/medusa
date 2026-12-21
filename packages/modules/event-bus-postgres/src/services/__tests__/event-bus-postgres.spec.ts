@@ -110,4 +110,19 @@ describe("PostgresEventBusService", () => {
     )
     expect(deadLetter.failed_at).toEqual(new Date("2026-12-02T00:00:00.000Z"))
   })
+
+  it("bounds the dead-letter page", async () => {
+    const { bus, knex } = createBus()
+
+    await bus.listDeadLetters({ limit: 10_000, offset: -5 })
+    await bus.listDeadLetters({ limit: -1, offset: 2.7 })
+
+    // Limit and offset are the last two bindings.
+    expect(
+      knex.raw.mock.calls.map(([, bindings]) => bindings.slice(-2))
+    ).toEqual([
+      [500, 0],
+      [1, 2],
+    ])
+  })
 })

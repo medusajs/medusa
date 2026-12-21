@@ -1,4 +1,4 @@
-import type { IEventBusModuleService } from "@medusajs/types"
+import type { IEventBusModuleService } from "@medusajs/framework/types"
 
 /**
  * How long to wait before retrying a failed delivery, as in BullMQ: a number
@@ -54,6 +54,13 @@ export type EventBusPostgresModuleOptions = {
    */
   subscriberTimeoutMs?: number
   /**
+   * How many days dead letters are kept. They hold the event's data and
+   * metadata and the subscribers' error messages.
+   *
+   * @defaultValue 30
+   */
+  deadLetterRetentionDays?: number
+  /**
    * Defaults for every emitted event. Options passed to `emit` override them.
    */
   jobOptions?: Pick<EventBusPostgresEmitOptions, "attempts" | "backoff">
@@ -82,6 +89,8 @@ export type EventBusDeadLetter = {
 export type ListDeadLettersOptions = {
   eventName?: string
   /**
+   * At most 500.
+   *
    * @defaultValue 50
    */
   limit?: number
@@ -95,7 +104,7 @@ export type ListDeadLettersOptions = {
 export interface IPostgresEventBusService extends IEventBusModuleService {
   /**
    * Lists events whose delivery failed for good, newest first. They are kept
-   * for 30 days.
+   * for `deadLetterRetentionDays`.
    */
   listDeadLetters(
     options?: ListDeadLettersOptions

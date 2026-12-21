@@ -5,6 +5,8 @@ import {
   DELETE_DELIVERED,
   MARK_DEAD,
   MessageRow,
+  PURGE_BATCH_SIZE,
+  PURGE_DEAD,
   RECORD_FAILURE,
   RELEASE_HELD,
 } from "../sql"
@@ -40,10 +42,26 @@ function fakeClock() {
   return clock
 }
 
+const tick = () => new Promise((resolve) => setImmediate(resolve))
+
+/**
+ * Lets the dispatcher run until nothing more can happen without the clock.
+ * Only for asserting that something did not happen; otherwise use `until`.
+ */
 async function settle() {
   for (let i = 0; i < 20; i++) {
-    await new Promise((resolve) => setImmediate(resolve))
+    await tick()
   }
+}
+
+async function until(condition: () => boolean) {
+  for (let i = 0; i < 1000; i++) {
+    if (condition()) {
+      return
+    }
+    await tick()
+  }
+  throw new Error("Timed out waiting for the condition")
 }
 
 const row = (overrides: Partial<MessageRow> = {}): MessageRow => ({
@@ -66,6 +84,8 @@ function setup({
   subscribers = {} as Record<string, Subscriber>,
   concurrency = 10,
   writeRowCount = 1,
+  purgeRowCounts = [] as number[],
+  claimError = undefined as Error | undefined,
 } = {}) {
   const pending = [...rows]
   const queries: { sql: string; params: unknown[] }[] = []
@@ -75,19 +95,27 @@ function setup({
       queries.push({ sql, params })
       if (sql === CLAIM_MESSAGES) {
         claims.push(params[2] as number)
+        if (claimError) {
+          throw claimError
+        }
         const claimed = pending.splice(0, params[2] as number)
         return { rows: claimed, rowCount: claimed.length }
       }
       if (sql.includes("min(available_at)")) {
         return { rows: [{ at: null }], rowCount: 1 }
       }
-      if (sql.startsWith("DELETE") && sql.includes("LIMIT")) {
-        return { rows: [], rowCount: 0 }
+      if (sql === PURGE_DEAD) {
+        return { rows: [], rowCount: purgeRowCounts.shift() ?? 0 }
       }
       return { rows: [], rowCount: writeRowCount }
     },
   }
-  const logger = { warn: jest.fn(), error: jest.fn(), info: jest.fn() }
+  const logger = {
+    warn: jest.fn(),
+    error: jest.fn(),
+    info: jest.fn(),
+    debug: jest.fn(),
+  }
   const clock = fakeClock()
   const dispatcher = new Dispatcher({
     client: client as never,
@@ -97,6 +125,7 @@ function setup({
     concurrency,
     pollIntervalMs: 60_000,
     subscriberTimeoutMs: 500,
+    deadLetterRetentionDays: 30,
     subscribersOf: () =>
       Object.entries(subscribers).map(([id, subscriber]) => ({
         id,
@@ -118,7 +147,7 @@ describe("Dispatcher", () => {
     })
 
     dispatcher.start()
-    await settle()
+    await until(() => written(DELETE_DELIVERED).length === 1)
 
     expect(delivered).toHaveBeenCalledTimes(1)
     expect(written(DELETE_DELIVERED)).toEqual([["evbus_1", "evbus_owner"]])
@@ -128,13 +157,13 @@ describe("Dispatcher", () => {
   it("runs only the subscribers that have not succeeded", async () => {
     const done = jest.fn(async () => undefined)
     const pending = jest.fn(async () => undefined)
-    const { dispatcher } = setup({
+    const { dispatcher, written } = setup({
       rows: [row({ completed_subscriber_ids: ["done"] })],
       subscribers: { done, pending },
     })
 
     dispatcher.start()
-    await settle()
+    await until(() => written(DELETE_DELIVERED).length === 1)
 
     expect(done).not.toHaveBeenCalled()
     expect(pending).toHaveBeenCalledTimes(1)
@@ -155,7 +184,7 @@ describe("Dispatcher", () => {
     })
 
     dispatcher.start()
-    await settle()
+    await until(() => written(RECORD_FAILURE).length === 2)
 
     expect(
       written(RECORD_FAILURE).map(([id, , completed, dead, delayMs, error]) => [
@@ -183,7 +212,7 @@ describe("Dispatcher", () => {
     })
 
     dispatcher.start()
-    await settle()
+    await until(() => written(RECORD_FAILURE).length === 1)
 
     expect(written(RECORD_FAILURE)[0][3]).toBe(true)
     await dispatcher.stop(0)
@@ -201,9 +230,9 @@ describe("Dispatcher", () => {
     })
 
     dispatcher.start()
-    await settle()
+    await until(() => hangs.mock.calls.length === 1)
     clock.advance(500)
-    await settle()
+    await until(() => written(RECORD_FAILURE).length === 1)
 
     expect(written(RECORD_FAILURE)[0][5]).toBe(
       "hangs: Subscriber timed out after 500ms"
@@ -217,9 +246,75 @@ describe("Dispatcher", () => {
     expect(claims.length).toBe(before)
 
     finish()
-    await settle()
+    await until(() => hangs.mock.calls.length === 2)
     expect(claims.length).toBeGreaterThan(before)
-    expect(hangs).toHaveBeenCalledTimes(2)
+    finish()
+    await dispatcher.stop(0)
+  })
+
+  it("takes one slot per event, however many of its subscribers time out", async () => {
+    const finishers: (() => void)[] = []
+    const hangs = async (event: any) => {
+      if (event.name === "hung") {
+        await new Promise<void>((resolve) => finishers.push(() => resolve()))
+      }
+    }
+    const delivered = jest.fn(async () => undefined)
+    const { dispatcher, clock, written, pending } = setup({
+      rows: [row({ id: "hung", event_name: "hung" })],
+      subscribers: { a: hangs, b: hangs, c: delivered },
+      concurrency: 2,
+    })
+
+    dispatcher.start()
+    await until(() => finishers.length === 2)
+    clock.advance(500)
+    await until(() => written(RECORD_FAILURE).length === 1)
+
+    pending.push(row({ id: "next" }))
+    dispatcher.wake()
+    await until(() => written(DELETE_DELIVERED).length === 1)
+    expect(written(DELETE_DELIVERED)).toEqual([["next", "evbus_owner"]])
+
+    finishers.forEach((finish) => finish())
+    await dispatcher.stop(0)
+  })
+
+  it("logs one error while timed-out subscribers hold every slot", async () => {
+    let finish!: () => void
+    const hangs = jest.fn(
+      () => new Promise<void>((resolve) => (finish = resolve))
+    )
+    const { dispatcher, clock, logger, written, pending } = setup({
+      rows: [row()],
+      subscribers: { hangs },
+      concurrency: 1,
+    })
+    const saturated = () =>
+      logger.error.mock.calls.filter(([message]) =>
+        message.includes("hold every delivery slot")
+      ).length
+
+    dispatcher.start()
+    await until(() => hangs.mock.calls.length === 1)
+    clock.advance(500)
+    await until(() => written(RECORD_FAILURE).length === 1)
+    dispatcher.wake()
+    await until(() => saturated() === 1)
+
+    dispatcher.wake()
+    await settle()
+    dispatcher.wake()
+    await settle()
+    expect(saturated()).toBe(1)
+
+    pending.push(row({ id: "next" }))
+    finish()
+    await until(() => hangs.mock.calls.length === 2)
+    clock.advance(500)
+    await until(() => written(RECORD_FAILURE).length === 2)
+    dispatcher.wake()
+    await until(() => saturated() === 2)
     finish()
     await dispatcher.stop(0)
   })
@@ -232,7 +327,11 @@ describe("Dispatcher", () => {
     })
 
     dispatcher.start()
-    await settle()
+    await until(
+      () =>
+        written(MARK_DEAD).length === 1 &&
+        written(DELETE_DELIVERED).length === 1
+    )
 
     expect(written(MARK_DEAD)).toEqual([
       [
@@ -253,12 +352,39 @@ describe("Dispatcher", () => {
     })
 
     dispatcher.start()
-    await settle()
+    await until(() => logger.warn.mock.calls.length > 0)
 
     expect(logger.warn).toHaveBeenCalledWith(
       expect.stringContaining("was no longer held by this instance")
     )
     await dispatcher.stop(0)
+  })
+
+  it("logs a failed claim and claims again on the next poll", async () => {
+    const { dispatcher, clock, logger, claims } = setup({
+      claimError: new Error("connection lost"),
+    })
+
+    dispatcher.start()
+    await until(() => logger.error.mock.calls.length === 1)
+    expect(logger.error).toHaveBeenCalledWith(
+      expect.stringContaining("connection lost")
+    )
+
+    const before = claims.length
+    clock.advance(60_000)
+    await until(() => claims.length > before)
+    await dispatcher.stop(0)
+  })
+
+  it("purges expired dead letters in batches until a batch is not full", async () => {
+    const { dispatcher, written } = setup({
+      purgeRowCounts: [PURGE_BATCH_SIZE, 3],
+    })
+
+    await dispatcher.purgeDeadLetters()
+
+    expect(written(PURGE_DEAD)).toEqual([[30], [30]])
   })
 
   it("hands back the events still being delivered when it stops", async () => {
@@ -280,13 +406,38 @@ describe("Dispatcher", () => {
     )
   })
 
+  it("skips the write of a delivery that finishes after it was handed back", async () => {
+    let finish!: () => void
+    const slow = jest.fn(
+      () => new Promise<void>((resolve) => (finish = resolve))
+    )
+    const { dispatcher, clock, written, logger } = setup({
+      rows: [row()],
+      subscribers: { slow },
+    })
+    dispatcher.start()
+    await until(() => slow.mock.calls.length === 1)
+
+    const stopping = dispatcher.stop(100)
+    await settle()
+    clock.advance(100)
+    await stopping
+    finish()
+    await until(() => logger.debug.mock.calls.length === 1)
+
+    expect(written(DELETE_DELIVERED)).toEqual([])
+    expect(logger.debug).toHaveBeenCalledWith(
+      expect.stringContaining("finished after it was handed back")
+    )
+  })
+
   it("hands back nothing when no delivery is in progress", async () => {
     const { dispatcher, written } = setup({
       rows: [row()],
       subscribers: { a: async () => undefined },
     })
     dispatcher.start()
-    await settle()
+    await until(() => written(DELETE_DELIVERED).length === 1)
 
     await dispatcher.stop(100)
 

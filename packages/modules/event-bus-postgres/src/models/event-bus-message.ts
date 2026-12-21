@@ -10,7 +10,8 @@ export const EventBusMessage = model
     event_name: model.text(),
     data: model.json().nullable(),
     metadata: model.json().nullable(),
-    // A dead row's delivery failed for good. It is kept for 30 days.
+    // A dead row's delivery failed for good. It is kept for the
+    // `deadLetterRetentionDays` option.
     status: model.enum(["pending", "dead"]).default("pending"),
     // Resolved from the emit options when the event is stored.
     max_attempts: model.number().default(1),
@@ -35,6 +36,13 @@ export const EventBusMessage = model
       name: "IDX_event_bus_message_pending",
       on: ["available_at"],
       where: "status = 'pending'",
+    },
+    {
+      // Serves the purge of expired dead letters and their listing, newest
+      // first, without reading pending rows.
+      name: "IDX_event_bus_message_dead_available_at",
+      on: ["available_at"],
+      where: "status = 'dead'",
     },
   ])
   .skipDeletedAtIndex()

@@ -279,6 +279,15 @@
           "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_pending\" ON \"event_bus_message\" (\"available_at\") WHERE status = 'pending' AND deleted_at IS NULL"
         },
         {
+          "keyName": "IDX_event_bus_message_dead_available_at",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_dead_available_at\" ON \"event_bus_message\" (\"available_at\") WHERE status = 'dead' AND deleted_at IS NULL"
+        },
+        {
           "keyName": "event_bus_message_pkey",
           "columnNames": [
             "id"
