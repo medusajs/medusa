@@ -46,9 +46,6 @@ type AnalyzeFunction = (
 // the graph on the main thread is then what it waits for
 const MAX_THREADS = 2
 
-const warnOneThreadFallback = (reason: string) =>
-  console.warn(`Tracing the bundle's files on one thread: ${reason}`)
-
 /**
  * Runs `trace` with @vercel/nft's analysis of each file (parsing it and
  * finding what it loads, most of a trace's time) in worker threads. nft walks
@@ -56,9 +53,9 @@ const warnOneThreadFallback = (reason: string) =>
  * the TypeScript sources (tests), there is no compiled worker: the analysis
  * stays on this thread.
  *
- * It replaces an nft internal. When nft no longer has it where it was, or a
- * thread fails, the analysis goes on on this thread and a warning says why:
- * the trace is slower, not wrong.
+ * It replaces an nft internal, which is why @vercel/nft is pinned. A thread
+ * that fails fails the trace: the files it was given would otherwise never be
+ * answered.
  */
 export async function analyzeInWorkers<T>(
   input: TraceInput,
@@ -69,18 +66,10 @@ export async function analyzeInWorkers<T>(
   if (!existsSync(workerFile) || availableThreads < 1) {
     return trace()
   }
-  let analyzeModule: { default: AnalyzeFunction }
-  try {
-    analyzeModule = require("@vercel/nft/out/analyze")
-  } catch (error) {
-    warnOneThreadFallback(`unable to load @vercel/nft's analyze (${error})`)
-    return trace()
-  }
-  const analyzeHere = analyzeModule?.default
-  if (typeof analyzeHere !== "function") {
-    warnOneThreadFallback("@vercel/nft's analyze module has no default export")
-    return trace()
-  }
+  const analyzeModule: {
+    default: AnalyzeFunction
+  } = require("@vercel/nft/out/analyze")
+  const analyzeHere = analyzeModule.default
 
   const workers: Worker[] = []
   const pending = new Map<
@@ -88,22 +77,14 @@ export async function analyzeInWorkers<T>(
     {
       resolve: (analysis: Analysis) => void
       reject: (error: Error) => void
-      file: string
-      source: string
       job: Job
     }
   >()
-  let failed = false
-  // Whatever stops a thread, what it was given is analyzed here, as is
-  // everything after
-  const fallBack = (reason: string) => {
-    if (failed) {
-      return
-    }
-    failed = true
-    warnOneThreadFallback(reason)
-    for (const { resolve, reject, file, source, job } of pending.values()) {
-      analyzeHere(file, source, job).then(resolve, reject)
+  let failure: Error | undefined
+  const fail = (error: Error) => {
+    failure ??= error
+    for (const { reject } of pending.values()) {
+      reject(failure)
     }
     pending.clear()
   }
@@ -112,8 +93,8 @@ export async function analyzeInWorkers<T>(
   // nft calls it through the module's exports object, so replacing the export
   // reaches its calls
   const analyzeElsewhere: AnalyzeFunction = (file, source, job) => {
-    if (failed) {
-      return analyzeHere(file, source, job)
+    if (failure) {
+      return Promise.reject(failure)
     }
     if (!workers.length) {
       const settings: AnalysisSettings = {
@@ -157,17 +138,21 @@ export async function analyzeInWorkers<T>(
           }
         )
         worker.on("error", (error) =>
-          fallBack(`a thread failed (${error?.message ?? error})`)
+          fail(
+            new Error(
+              `A trace analysis thread failed: ${error?.message ?? error}`
+            )
+          )
         )
         worker.on("exit", (code) =>
-          fallBack(`a thread stopped (exit code ${code})`)
+          fail(new Error(`A trace analysis thread stopped (exit code ${code})`))
         )
         workers.push(worker)
       }
     }
     const id = nextId++
     return new Promise<Analysis>((resolve, reject) => {
-      pending.set(id, { resolve, reject, file, source, job })
+      pending.set(id, { resolve, reject, job })
       workers[id % availableThreads].postMessage({
         id,
         file,
@@ -175,28 +160,23 @@ export async function analyzeInWorkers<T>(
       } satisfies AnalysisRequest)
     })
   }
-  try {
-    analyzeModule.default = analyzeElsewhere
-  } catch {
-    // An ES module's exports can't be assigned
-  }
-  if (analyzeModule.default !== analyzeElsewhere) {
-    warnOneThreadFallback("unable to replace @vercel/nft's analyze")
-    return trace()
-  }
+  analyzeModule.default = analyzeElsewhere
 
   try {
     const result = await trace()
-    if (!workers.length && !failed && input.entries.length) {
-      warnOneThreadFallback("@vercel/nft no longer calls its analyze export")
+    if (!workers.length && input.entries.length) {
+      // The trace is right, but ran on one thread
+      console.warn(
+        "Tracing the bundle's files on one thread: @vercel/nft no longer calls its analyze export"
+      )
     }
     return result
   } finally {
     analyzeModule.default = analyzeHere
     for (const worker of workers) {
       worker.removeAllListeners("exit")
-      // The trace is over: nothing is left to fall back for, but an error
-      // without a listener would still end the process
+      // The trace is over, but an error without a listener would still end
+      // the process
       worker.removeAllListeners("error")
       worker.on("error", () => {})
     }
