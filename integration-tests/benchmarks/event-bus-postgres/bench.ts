@@ -4,6 +4,7 @@ import path from "node:path"
 import { setTimeout as sleep } from "node:timers/promises"
 import { parseArgs } from "node:util"
 import {
+  BenchEventData,
   connect,
   DeliveryReport,
   EVENT_NAME,
@@ -110,30 +111,45 @@ type TableStats = {
   backlog: number
 }
 
+// The backlog matches the pending partial indexes, so it's counted from an
+// index rather than the whole table.
 const TABLE_STATS = `SELECT pg_total_relation_size(c.oid)::bigint AS total_bytes,
        s.n_live_tup::bigint AS live_tuples,
        s.n_dead_tup::bigint AS dead_tuples,
        s.autovacuum_count::bigint AS autovacuums,
        (SELECT count(*) FROM event_bus_message
-         WHERE status = 'pending')::bigint AS backlog
+         WHERE status = 'pending' AND deleted_at IS NULL)::bigint AS backlog
   FROM pg_class c
   JOIN pg_stat_user_tables s ON s.relid = c.oid
  WHERE c.oid = 'event_bus_message'::regclass`
 
+// What the run left in the table, per event, to tell lost events from ones
+// still queued or kept as dead letters.
+const REMAINING = `SELECT (data->>'seq')::int AS seq, status
+  FROM event_bus_message
+ WHERE event_name = ?`
+
 async function main() {
   console.log(`Settings: ${JSON.stringify(settings)}`)
 
-  await migrate(eventsUrl)
   const eventsKnex = connect(eventsUrl, 2)
   const appKnex = separate ? connect(appUrl, 1) : eventsKnex
 
   // Dispatchers here claim every due row, whatever its event: delivering
   // another app's events without their subscribers would delete them.
-  const { rows: existing } = await eventsKnex.raw(
-    `SELECT event_name = ? AS ours, count(*)::int AS count
-       FROM event_bus_message GROUP BY 1`,
-    [EVENT_NAME]
+  // Checked before migrating, so a wrong database is left untouched.
+  const {
+    rows: [{ exists }],
+  } = await eventsKnex.raw(
+    `SELECT to_regclass('event_bus_message') IS NOT NULL AS exists`
   )
+  const { rows: existing } = exists
+    ? await eventsKnex.raw(
+        `SELECT event_name = ? AS ours, count(*)::int AS count
+           FROM event_bus_message GROUP BY 1`,
+        [EVENT_NAME]
+      )
+    : { rows: [] }
   const foreign = existing.find((row: any) => !row.ours)?.count ?? 0
   const leftover = existing.find((row: any) => row.ours)?.count ?? 0
   if (foreign) {
@@ -141,6 +157,7 @@ async function main() {
       `event_bus_message holds ${foreign} rows of other events. Run the benchmark against a database no app uses.`
     )
   }
+  await migrate(eventsUrl)
   if (leftover) {
     if (!args.reset) {
       throw new Error(
@@ -169,6 +186,7 @@ async function main() {
   let intervalLags: number[] = []
   let intervalDelivered = 0
   const allLags: number[] = []
+  const allDueLags: number[] = []
 
   const workers: ChildProcess[] = []
   let stopping = false
@@ -197,6 +215,7 @@ async function main() {
           }
           intervalLags.push(report.lags[i])
           allLags.push(report.lags[i])
+          allDueLags.push(report.dueLags[i])
         }
         intervalDelivered += report.seqs.length
       })
@@ -253,10 +272,14 @@ async function main() {
 
   let emitted = 0
   let emitErrors = 0
+  const failedSeqs = new Uint8Array(expected)
   let inFlight = 0
   let intervalEmitted = 0
   let intervalEmitLatency: number[] = []
   const allEmitLatency: number[] = []
+  // From when each emit was due to when it returned.
+  const allDueEmitLatency: number[] = []
+  let maxBehindMs = 0
 
   const samples: Record<string, unknown>[] = []
   const startedAt = Date.now()
@@ -329,12 +352,22 @@ async function main() {
     sampling = sampling.then(sample).catch((error) => console.error(error))
   }, settings.sampleMs)
 
+  // When the emit loop first counts the event as due.
+  const dueAt = (seq: number) => startedAt + ((seq + 1) * 1000) / settings.rate
+
   const emitBatch = (first: number, count: number) => {
     const emittedAt = Date.now()
     const messages = Array.from({ length: count }, (_, i) => ({
       name: EVENT_NAME,
-      data: { seq: first + i, emitted_at: emittedAt },
+      data: {
+        seq: first + i,
+        emitted_at: emittedAt,
+        due_at: dueAt(first + i),
+      } satisfies BenchEventData,
     }))
+    // The batch is issued once its last event is due.
+    const batchDueAt = dueAt(first + count - 1)
+    maxBehindMs = Math.max(maxBehindMs, emittedAt - batchDueAt)
     inFlight++
     const callStartedAt = performance.now()
     emitter
@@ -343,9 +376,11 @@ async function main() {
         const ms = performance.now() - callStartedAt
         intervalEmitLatency.push(ms)
         allEmitLatency.push(ms)
+        allDueEmitLatency.push(Date.now() - batchDueAt)
       })
       .catch((error: Error) => {
         emitErrors += count
+        failedSeqs.fill(1, first, first + count)
         if (emitErrors <= 5) {
           console.error(`Emit failed: ${error.message}`)
         }
@@ -404,8 +439,24 @@ async function main() {
   await probeLoop
   await emitter.__hooks.onApplicationShutdown()
 
-  const { rows: after } = await eventsKnex.raw(TABLE_STATS)
-  const leftRows = Number(after[0].backlog)
+  const { rows: remaining } = await eventsKnex.raw(REMAINING, [EVENT_NAME])
+  const stored = new Uint8Array(expected)
+  let leftRows = 0
+  let deadRows = 0
+  for (const row of remaining as { seq: number; status: string }[]) {
+    stored[row.seq] = 1
+    if (row.status === "dead") {
+      deadRows++
+    } else {
+      leftRows++
+    }
+  }
+  let lost = 0
+  for (let seq = 0; seq < emitted; seq++) {
+    if (!failedSeqs[seq] && !deliveredCount[seq] && !stored[seq]) {
+      lost++
+    }
+  }
   await eventsKnex.raw(`DELETE FROM event_bus_message WHERE event_name = ?`, [
     EVENT_NAME,
   ])
@@ -416,16 +467,23 @@ async function main() {
     emitted: emittedOk,
     emit_errors: emitErrors,
     achieved_rate: emitted / settings.durationS,
-    emitter_throttled: throttled > 0,
+    // Emit loop turns that hit --max-in-flight and issued nothing more.
+    emitter_throttled_turns: throttled,
+    // How far behind its schedule the emitter issued an emit, at worst.
+    emitter_max_behind_ms: maxBehindMs,
     delivered,
-    // Emitted but neither delivered nor still queued.
-    lost: Math.max(0, emittedOk - delivered - leftRows),
+    // Emitted, never delivered, and no longer in the table.
+    lost,
     // Still queued when the drain timed out, deleted by the cleanup.
     undelivered_at_end: leftRows,
+    // Kept as dead letters, deleted by the cleanup.
+    dead_letters: deadRows,
     duplicates,
     drained_in_s: delivered >= emittedOk ? drainedInS : null,
     emit_latency_ms: summarize(allEmitLatency),
+    emit_latency_from_due_ms: summarize(allDueEmitLatency),
     delivery_lag_ms: summarize(allLags),
+    delivery_lag_from_due_ms: summarize(allDueLags),
     probe_ms: summarize(allProbe),
     max_table_mb:
       Math.max(...tableSamples.map((s) => s.total_bytes)) / 1024 / 1024,

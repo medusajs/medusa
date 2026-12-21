@@ -1,5 +1,9 @@
 import { IEventBusModuleService } from "@medusajs/types"
 
+// Unique per Jest worker and CI chunk, so concurrent runs don't share a
+// database, a queue or group keys.
+export const runId = `${process.env.JEST_WORKER_ID ?? "1"}-${process.env.CHUNK ?? "1"}`
+
 export type WorkerMode = "shared" | "worker" | "server"
 
 export type CreateBusOptions = {
@@ -12,6 +16,17 @@ export type CreateBusOptions = {
    * Defaults for every emit, as the module's `jobOptions`.
    */
   jobOptions?: Record<string, unknown>
+  /**
+   * For the crash test: the bus treats a delivery as abandoned soon after
+   * its instance stops renewing it, where the provider can configure that.
+   */
+  fastCrashRecovery?: boolean
+}
+
+export type DeadLetter = {
+  id: string
+  data: unknown
+  completed_subscriber_ids: string[]
 }
 
 /**
@@ -60,6 +75,21 @@ export type EventBusContractBehaviour = {
    * when a subscriber may run as long as it takes.
    */
   subscriberTimeoutMs: number | "none"
+  /**
+   * Whether a bus delivers at most `concurrency` events at once.
+   */
+  concurrency: "honoured" | "ignored"
+  /**
+   * `waits`: shutdown resolves once deliveries in progress finish, and they
+   * aren't delivered again. `doesn't-wait`: shutdown resolves at once and
+   * deliveries in progress run on.
+   */
+  shutdown: "waits" | "doesn't-wait"
+  /**
+   * `redelivered`: another instance delivers what an instance that died
+   * mid-delivery left unfinished. `lost`: it dies with the process.
+   */
+  crashRecovery: "redelivered" | "lost"
 }
 
 export type EventBusContractProvider = {
@@ -84,4 +114,27 @@ export type EventBusContractProvider = {
    * Removes every stored event, after the buses of a test are shut down.
    */
   reset: () => Promise<void>
+  /**
+   * How many stored events are due or being delivered, leaving out dead
+   * letters and unreleased groups. Without it, the suite watches longer for
+   * deliveries that must not happen.
+   */
+  pendingCount?: () => Promise<number>
+  /**
+   * Ends a started bus as its process dying mid-delivery would, without
+   * handing anything back, and lets the time pass after which the provider
+   * treats its deliveries as abandoned. Required with `crashRecovery:
+   * "redelivered"`.
+   */
+  crash?: (bus: IEventBusModuleService) => Promise<void>
+  /**
+   * Required with `failedDeliveries: "kept"`.
+   */
+  deadLetters?: {
+    list: (
+      bus: IEventBusModuleService,
+      eventName: string
+    ) => Promise<DeadLetter[]>
+    retry: (bus: IEventBusModuleService, ids: string[]) => Promise<unknown>
+  }
 }

@@ -119,7 +119,7 @@ What behaves differently from the Redis provider:
 | A subscriber that runs too long | Runs to completion, and holds up the worker           | Fails its attempt after `subscriberTimeoutMs`, which is retried like any failure. |
 | Unreleased groups               | Removed after `groupedEventsTTL` (default 10 minutes) | Removed after 24 hours, or after `groupedEventsTTL` if that is longer.            |
 
-Coming from the local provider, events are also stored and survive restarts, delivered by `worker` and `shared` instances only, retried with `attempts` and `backoff`, and ordered by `priority`. Deduplication applies, and a message's own `options` override the emit's, which the local provider ignores.
+Coming from the local provider, events are also stored and survive restarts, delivered by `worker` and `shared` instances only, retried with `attempts` and `backoff`, and ordered by `priority`. Deduplication applies, and a message's own `options` override the emit's, which the local provider ignores. Interceptors run when an event is emitted, before its delay, where the local provider runs them at delivery.
 
 ## Idle mode
 

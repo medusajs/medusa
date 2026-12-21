@@ -1,6 +1,7 @@
 import { setTimeout as sleep } from "node:timers/promises"
 import {
   connect,
+  BenchEventData,
   DeliveryReport,
   EVENT_NAME,
   loadService,
@@ -29,13 +30,21 @@ async function main() {
     { worker_mode: "worker" }
   )
 
-  let report: DeliveryReport = { type: "deliveries", lags: [], seqs: [] }
+  const emptyReport = (): DeliveryReport => ({
+    type: "deliveries",
+    lags: [],
+    dueLags: [],
+    seqs: [],
+  })
+  let report = emptyReport()
   for (let i = 0; i < config.subscribers; i++) {
     bus.subscribe(
       EVENT_NAME,
-      async ({ data }: { data: { seq: number; emitted_at: number } }) => {
+      async ({ data }: { data: BenchEventData }) => {
         if (i === 0) {
-          report.lags.push(Date.now() - data.emitted_at)
+          const now = Date.now()
+          report.lags.push(now - data.emitted_at)
+          report.dueLags.push(now - data.due_at)
           report.seqs.push(data.seq)
         }
         if (config.subscriberMs > 0) {
@@ -49,7 +58,7 @@ async function main() {
   const flush = () => {
     if (report.seqs.length) {
       process.send!(report)
-      report = { type: "deliveries", lags: [], seqs: [] }
+      report = emptyReport()
     }
   }
   const timer = setInterval(flush, 250)

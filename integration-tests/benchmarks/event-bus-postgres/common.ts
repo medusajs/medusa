@@ -17,7 +17,16 @@ export type DeliveryReport = {
   type: "deliveries"
   // Milliseconds from the emit call to the first subscriber starting.
   lags: number[]
+  // The same from when the event was due, which counts the time an emitter
+  // that fell behind took to issue it.
+  dueLags: number[]
   seqs: number[]
+}
+
+export type BenchEventData = {
+  seq: number
+  emitted_at: number
+  due_at: number
 }
 
 export const quietLogger = {

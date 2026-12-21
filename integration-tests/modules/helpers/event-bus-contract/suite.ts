@@ -1,11 +1,17 @@
 import { IEventBusModuleService, Message } from "@medusajs/types"
 import { composeMessage } from "@medusajs/utils"
 import { setTimeout as sleep } from "timers/promises"
-import { CreateBusOptions, EventBusContractProvider } from "./types"
+import {
+  CreateBusOptions,
+  DeadLetter,
+  EventBusContractProvider,
+  runId,
+} from "./types"
 
-const workerId = process.env.JEST_WORKER_ID ?? "1"
 // How long to watch for a delivery that must not happen.
 const QUIET_MS = 1_000
+// The same, once the provider has nothing pending.
+const IDLE_QUIET_MS = 200
 // Longer than a test watches, short enough that a provider holding it in a
 // timer (local) doesn't keep the process alive for long.
 const LONG_DELAY_MS = 3_000
@@ -80,7 +86,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
   describe(`Event bus contract: ${provider.name}`, () => {
     const buses: IEventBusModuleService[] = []
     let groupSeq = 0
-    const groupId = () => `contract-${workerId}-${Date.now()}-${++groupSeq}`
+    const groupId = () => `contract-${runId}-${Date.now()}-${++groupSeq}`
 
     const createBus = async (options?: CreateBusOptions) => {
       const bus = await provider.createBus(options)
@@ -121,6 +127,20 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
       const worker = await createBus({ workerMode: "worker", concurrency })
       subscribe(worker, true)
       await provider.start(worker)
+    }
+
+    /**
+     * Waits for anything that could still be delivered: until the provider
+     * has nothing pending, or for `fallbackMs` when it can't tell.
+     */
+    const settle = async (fallbackMs = QUIET_MS) => {
+      const pendingCount = provider.pendingCount
+      if (!pendingCount) {
+        await sleep(fallbackMs)
+        return
+      }
+      await waitFor(async () => (await pendingCount()) === 0)
+      await sleep(IDLE_QUIET_MS)
     }
 
     beforeAll(async () => {
@@ -192,7 +212,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
         await bus.emit(message("contract.created"))
 
         await waitFor(() => kept.mock.calls.length === 1)
-        await sleep(200)
+        await settle(200)
         expect(removed).not.toHaveBeenCalled()
       })
 
@@ -326,7 +346,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
         await bus.emit(message("contract.created"), { attempts: 3 })
 
         await waitFor(() => queued.mock.calls.length === 1)
-        await sleep(QUIET_MS)
+        await settle()
         expect(inProcess).toHaveBeenCalledTimes(1)
       })
 
@@ -348,7 +368,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
         await bus.releaseGroupedEvents(released)
 
         await waitFor(() => inProcess.mock.calls.length === 1)
-        await sleep(200)
+        await settle(200)
         expect(inProcess).toHaveBeenCalledTimes(1)
         expect(inProcess.mock.calls[0][0].metadata.eventGroupId).toBe(released)
       })
@@ -378,7 +398,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
         } else {
           await waitFor(() => flaky.mock.calls.length === 1)
         }
-        await sleep(QUIET_MS)
+        await settle()
         expect(succeeding).toHaveBeenCalledTimes(1)
         expect(flaky).toHaveBeenCalledTimes(
           behaviour.retries === "failed-only" ? 2 : 1
@@ -399,7 +419,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
 
         const attempts = behaviour.retries === "failed-only" ? 3 : 1
         await waitFor(() => subscriber.mock.calls.length === attempts)
-        await sleep(QUIET_MS)
+        await settle()
         expect(subscriber).toHaveBeenCalledTimes(attempts)
       })
 
@@ -416,7 +436,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
 
         const attempts = behaviour.retries === "failed-only" ? 2 : 1
         await waitFor(() => subscriber.mock.calls.length === attempts)
-        await sleep(QUIET_MS)
+        await settle()
         expect(subscriber).toHaveBeenCalledTimes(attempts)
       })
     })
@@ -434,7 +454,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
           })
 
           await waitFor(() => subscriber.mock.calls.length === 1)
-          await sleep(QUIET_MS)
+          await settle()
           expect(subscriber).toHaveBeenCalledTimes(1)
         })
         return
@@ -466,9 +486,12 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
 
         await waitFor(() => subscriber.mock.calls.length === 3)
         const [first, second, third] = subscriber.at
-        expect(second - first).toBeGreaterThanOrEqual(350)
-        expect(second - first).toBeLessThan(750)
-        expect(third - second).toBeGreaterThanOrEqual(750)
+        const firstGap = second - first
+        const secondGap = third - second
+        expect(firstGap).toBeGreaterThanOrEqual(350)
+        expect(secondGap).toBeGreaterThanOrEqual(750)
+        // Doubled, not fixed: about 400ms longer, with room for scheduling.
+        expect(secondGap - firstGap).toBeGreaterThanOrEqual(200)
       })
     })
 
@@ -578,7 +601,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
             ? ["first", "job-first", "second", "job-second"]
             : ["first", "job-first"]
         await waitFor(() => subscriber.mock.calls.length === expected.length)
-        await sleep(QUIET_MS)
+        await settle()
         expect(subscriber.ids().sort()).toEqual(expected.sort())
       })
 
@@ -599,14 +622,14 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
           options
         )
         await waitFor(() => subscriber.mock.calls.length === 1)
-        // Until the provider has removed the delivered event.
-        await sleep(500)
+        // Until the provider has finished with the delivered event.
+        await settle(500)
         await bus.emit(
           message("contract.created", { data: { id: "second" } }),
           options
         )
 
-        await sleep(QUIET_MS)
+        await settle()
         expect(subscriber.ids()).toEqual(
           behaviour.dedup === "ttl" ? ["first"] : ["first", "second"]
         )
@@ -630,7 +653,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
             eventGroupId: group,
           }),
         ])
-        await sleep(300)
+        await settle(300)
         expect(subscriber).not.toHaveBeenCalled()
 
         await bus.releaseGroupedEvents(group)
@@ -658,7 +681,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
         await bus.clearGroupedEvents(group)
         await bus.releaseGroupedEvents(group)
 
-        await sleep(500)
+        await settle(500)
         expect(subscriber).not.toHaveBeenCalled()
       })
 
@@ -680,7 +703,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
         await bus.releaseGroupedEvents(group)
 
         await waitFor(() => kept.mock.calls.length === 1)
-        await sleep(300)
+        await settle(300)
         expect(cleared).not.toHaveBeenCalled()
       })
 
@@ -704,7 +727,7 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
         await bus.releaseGroupedEvents(released)
 
         await waitFor(() => subscriber.mock.calls.length === 1)
-        await sleep(300)
+        await settle(300)
         expect(subscriber.ids()).toEqual(["released"])
       })
 
@@ -758,27 +781,20 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
         await waitFor(() => failingUntilFixed.mock.calls.length === attempts)
 
         if (behaviour.failedDeliveries === "dropped") {
-          expect((bus as any).listDeadLetters).toBeUndefined()
-          await sleep(QUIET_MS)
+          expect(provider.deadLetters).toBeUndefined()
+          // Nothing is left that could deliver it again.
+          await settle()
           expect(failingUntilFixed).toHaveBeenCalledTimes(attempts)
+          if (provider.pendingCount) {
+            expect(await provider.pendingCount()).toBe(0)
+          }
           return
         }
 
-        const deadLetterBus = bus as IEventBusModuleService & {
-          listDeadLetters: (options: {
-            eventName?: string
-          }) => Promise<
-            { id: string; data: unknown; completed_subscriber_ids: string[] }[]
-          >
-          retryDeadLetters: (ids: string[]) => Promise<string[]>
-        }
-        let deadLetters: Awaited<
-          ReturnType<typeof deadLetterBus.listDeadLetters>
-        > = []
+        const deadLetterApi = provider.deadLetters!
+        let deadLetters: DeadLetter[] = []
         await waitFor(async () => {
-          deadLetters = await deadLetterBus.listDeadLetters({
-            eventName: "contract.failed",
-          })
+          deadLetters = await deadLetterApi.list(bus, "contract.failed")
           return deadLetters.length === 1
         })
         expect(deadLetters[0]).toEqual(
@@ -789,20 +805,195 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
         )
 
         fail = false
-        await deadLetterBus.retryDeadLetters([deadLetters[0].id])
+        await deadLetterApi.retry(bus, [deadLetters[0].id])
 
         await waitFor(
           () => failingUntilFixed.mock.calls.length === attempts + 1
         )
         await waitFor(
           async () =>
-            (
-              await deadLetterBus.listDeadLetters({
-                eventName: "contract.failed",
-              })
-            ).length === 0
+            (await deadLetterApi.list(bus, "contract.failed")).length === 0
         )
         expect(succeeding).toHaveBeenCalledTimes(1)
+      })
+    })
+
+    describe("workers", () => {
+      it(`deliver each event once between them ${declared(
+        behaviour.crossInstance
+          ? "two workers share the backlog"
+          : "one bus delivers what it emits"
+      )}`, async () => {
+        const ids = Array.from({ length: 40 }, (_, i) => String(i))
+        const deliveredBy: string[][] = [[], []]
+        const subscriberOf = (worker: number) =>
+          recorder(async (_, event) => {
+            deliveredBy[worker].push(event.data.id)
+            await sleep(20)
+          })
+        const emit = (bus: IEventBusModuleService) =>
+          bus.emit(
+            ids.map((id) => message("contract.created", { data: { id } }))
+          )
+
+        if (!behaviour.crossInstance) {
+          const bus = await startBus()
+          bus.subscribe("contract.created", subscriberOf(0))
+          await emit(bus)
+        } else {
+          for (const worker of [0, 1]) {
+            const bus = await createBus({
+              workerMode: "worker",
+              concurrency: 4,
+            })
+            bus.subscribe("contract.created", subscriberOf(worker))
+            await provider.start(bus)
+          }
+          const emitter = await createBus({ workerMode: "server" })
+          emitter.subscribe("contract.created", recorder())
+          await emit(emitter)
+        }
+
+        const delivered = () => [...deliveredBy[0], ...deliveredBy[1]]
+        await waitFor(() => delivered().length >= ids.length)
+        await settle()
+        expect(delivered().sort()).toEqual([...ids].sort())
+        if (behaviour.crossInstance) {
+          expect(deliveredBy[0].length).toBeGreaterThan(0)
+          expect(deliveredBy[1].length).toBeGreaterThan(0)
+        }
+      })
+
+      it(`deliver at most concurrency events at once ${declared(
+        behaviour.concurrency === "honoured"
+          ? "concurrency: 3"
+          : "every event at once"
+      )}`, async () => {
+        const total = 9
+        let running = 0
+        let mostRunning = 0
+        const subscriber = recorder(async () => {
+          mostRunning = Math.max(mostRunning, ++running)
+          await sleep(100)
+          running--
+        })
+        await deliverBacklog({
+          concurrency: 3,
+          subscribe: (bus, delivers) =>
+            bus.subscribe(
+              "contract.created",
+              delivers ? subscriber : recorder()
+            ),
+          emit: (bus) =>
+            bus.emit(
+              Array.from({ length: total }, (_, i) =>
+                message("contract.created", { data: { id: String(i) } })
+              )
+            ),
+        })
+
+        await waitFor(() => subscriber.mock.calls.length === total)
+        await waitFor(() => running === 0)
+        expect(mostRunning).toBe(
+          behaviour.concurrency === "honoured" ? 3 : total
+        )
+      })
+    })
+
+    describe("shutdown", () => {
+      it(`lets a delivery in progress finish ${declared(
+        behaviour.shutdown === "waits"
+          ? "and waits for it"
+          : "without waiting for it"
+      )}`, async () => {
+        let release!: () => void
+        const gate = new Promise<void>((resolve) => (release = resolve))
+        let finished = false
+        const subscriber = recorder(async () => {
+          await gate
+          finished = true
+        })
+        const bus = await startBus()
+        bus.subscribe("contract.created", subscriber)
+        await bus.emit(message("contract.created", { data: { id: "1" } }))
+        await waitFor(() => subscriber.mock.calls.length === 1)
+
+        let stopped = false
+        buses.splice(buses.indexOf(bus), 1)
+        const stopping = provider.shutdown(bus).then(() => (stopped = true))
+        // Well within the Postgres subscriber timeout, so the delivery
+        // doesn't fail.
+        await sleep(150)
+        expect(stopped).toBe(behaviour.shutdown === "doesn't-wait")
+        release()
+        await stopping
+        if (behaviour.shutdown === "waits") {
+          expect(finished).toBe(true)
+        }
+        await waitFor(() => finished)
+
+        if (behaviour.crossInstance) {
+          const next = await startBus()
+          const after = recorder()
+          next.subscribe("contract.created", after)
+          await settle()
+          expect(after).not.toHaveBeenCalled()
+        }
+        expect(subscriber).toHaveBeenCalledTimes(1)
+      })
+    })
+
+    describe("crashes", () => {
+      it(`leave a delivery in progress ${declared(
+        behaviour.crashRecovery === "redelivered"
+          ? "delivered again by another instance"
+          : "lost with the process"
+      )}`, async () => {
+        // Never returns: its process is gone.
+        const crashed = recorder(() => new Promise(() => {}))
+        const after = recorder()
+
+        if (behaviour.crashRecovery === "lost") {
+          const bus = await startBus()
+          bus.subscribe("contract.created", crashed)
+          // A provider that retries would deliver it again.
+          await bus.emit(message("contract.created", { data: { id: "1" } }), {
+            attempts: 3,
+          })
+          await waitFor(() => crashed.mock.calls.length === 1)
+          buses.splice(buses.indexOf(bus), 1)
+          await provider.shutdown(bus)
+
+          const next = await startBus()
+          next.subscribe("contract.created", after)
+          await settle()
+          expect(after).not.toHaveBeenCalled()
+          return
+        }
+
+        const emitter = await createBus({ workerMode: "server" })
+        emitter.subscribe("contract.created", recorder())
+        await emitter.emit(message("contract.created", { data: { id: "1" } }))
+        const dying = await createBus({
+          workerMode: "worker",
+          fastCrashRecovery: true,
+        })
+        dying.subscribe("contract.created", crashed)
+        await provider.start(dying)
+        await waitFor(() => crashed.mock.calls.length === 1)
+
+        await provider.crash!(dying)
+
+        const next = await createBus({
+          workerMode: "worker",
+          fastCrashRecovery: true,
+        })
+        next.subscribe("contract.created", after)
+        await provider.start(next)
+        await waitFor(() => after.mock.calls.length === 1)
+        expect(after.ids()).toEqual(["1"])
+        await settle()
+        expect(after).toHaveBeenCalledTimes(1)
       })
     })
 
@@ -827,7 +1018,9 @@ export function eventBusContractSuite(provider: EventBusContractProvider) {
         })
 
         if (timeoutMs === "none") {
-          await sleep(runMs + QUIET_MS)
+          await waitFor(() => slow.mock.calls.length === 1)
+          await sleep(runMs)
+          await settle()
           expect(slow).toHaveBeenCalledTimes(1)
         } else {
           await waitFor(() => slow.mock.calls.length === 2)
