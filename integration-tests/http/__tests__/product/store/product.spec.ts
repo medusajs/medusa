@@ -492,6 +492,96 @@ medusaIntegrationTestRunner({
       })
     })
 
+    describe("Get products based on publishable key with a single sales channel", () => {
+      let salesChannel
+      let linkedProduct
+      let unlinkedProduct
+
+      beforeEach(async () => {
+        const salesChannels = (
+          await api.get("/admin/sales-channels", adminHeaders)
+        ).data.sales_channels
+
+        for (const sc of salesChannels) {
+          await api.delete(`/admin/sales-channels/${sc.id}`, adminHeaders)
+        }
+
+        salesChannel = (
+          await api.post(
+            "/admin/sales-channels",
+            { name: "only channel" },
+            adminHeaders
+          )
+        ).data.sales_channel
+
+        linkedProduct = (
+          await api.post(
+            "/admin/products",
+            getProductFixture({
+              title: "linked",
+              status: "published",
+              shipping_profile_id: shippingProfile.id,
+            }),
+            adminHeaders
+          )
+        ).data.product
+
+        unlinkedProduct = (
+          await api.post(
+            "/admin/products",
+            getProductFixture({
+              title: "unlinked",
+              status: "published",
+              shipping_profile_id: shippingProfile.id,
+            }),
+            adminHeaders
+          )
+        ).data.product
+
+        await api.post(
+          `/admin/sales-channels/${salesChannel.id}/products`,
+          { add: [linkedProduct.id] },
+          adminHeaders
+        )
+
+        await api.post(
+          `/admin/api-keys/${publishableKey.id}/sales-channels`,
+          { add: [salesChannel.id] },
+          adminHeaders
+        )
+      })
+
+      it("should not list published products that aren't in the publishable key's sales channel", async () => {
+        const { count } = (
+          await api.get("/admin/sales-channels", adminHeaders)
+        ).data
+        expect(count).toEqual(1)
+
+        const response = await api.get(`/store/products`, {
+          headers: {
+            ...adminHeaders.headers,
+            "x-publishable-api-key": publishableKey.token,
+          },
+        })
+
+        expect(response.data.count).toEqual(1)
+        expect(response.data.products).toEqual([
+          expect.objectContaining({ id: linkedProduct.id }),
+        ])
+
+        const err = await api
+          .get(`/store/products/${unlinkedProduct.id}`, {
+            headers: {
+              ...adminHeaders.headers,
+              "x-publishable-api-key": publishableKey.token,
+            },
+          })
+          .catch((e) => e)
+
+        expect(err.response.status).toEqual(404)
+      })
+    })
+
     describe("GET /store/products", () => {
       const getOptionValueId = (prod, optionTitle: string, value: string) =>
         prod.options

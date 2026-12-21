@@ -5,16 +5,9 @@ import {
   applyParamsAsFilters,
   authenticate,
   clearFiltersByKey,
-  MedusaNextFunction,
-  MedusaRequest,
-  MedusaResponse,
   MiddlewareRoute,
 } from "@medusajs/framework/http"
-import {
-  ContainerRegistrationKeys,
-  isPresent,
-  ProductStatus,
-} from "@medusajs/framework/utils"
+import { isPresent, ProductStatus } from "@medusajs/framework/utils"
 import {
   filterByValidSalesChannels,
   normalizeDataForContext,
@@ -23,37 +16,6 @@ import {
 } from "../../utils/middlewares"
 import * as QueryConfig from "./query-config"
 import { StoreGetProductsParams } from "./validators"
-
-async function applySalesChannelCrossModuleFilter(
-  req: MedusaRequest,
-  res: MedusaResponse,
-  next: MedusaNextFunction
-) {
-  if (!isPresent(req.filterableFields.sales_channel_id)) {
-    return next()
-  }
-
-  const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
-  const salesChannelsQueryRes = await query.graph({
-    entity: "sales_channels",
-    fields: ["id"],
-    pagination: {
-      skip: 0,
-      take: 1,
-    },
-  })
-
-  const salesChannelCount = salesChannelsQueryRes.metadata?.count ?? 0
-  if (!(salesChannelCount > 1)) {
-    delete req.filterableFields.sales_channel_id
-    return next()
-  }
-
-  return applyCrossModuleFilter({
-    filterableField: "sales_channel_id",
-    relationPath: "sales_channels.id",
-  })(req, res, next)
-}
 
 export const storeProductRoutesMiddlewares: MiddlewareRoute[] = [
   {
@@ -68,7 +30,10 @@ export const storeProductRoutesMiddlewares: MiddlewareRoute[] = [
         QueryConfig.listProductQueryConfig
       ),
       filterByValidSalesChannels(),
-      applySalesChannelCrossModuleFilter,
+      applyCrossModuleFilter({
+        filterableField: "sales_channel_id",
+        relationPath: "sales_channels.id",
+      }),
       applyDefaultFilters({
         status: ProductStatus.PUBLISHED,
         // TODO: the type here seems off and the implementation does not take into account $and and $or possible filters. Might be worth re working (original type used here was StoreGetProductsParamsType)
