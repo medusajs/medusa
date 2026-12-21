@@ -1,5 +1,160 @@
 # @medusajs/workflows-sdk
 
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies [[`20a52f4`](https://github.com/medusajs/medusa/commit/20a52f457e8b0ef5b0ca3c8d5e673973a5eda44b), [`8ee8206`](https://github.com/medusajs/medusa/commit/8ee82063d51a0f8b2ec0fd613c5c66efee9ba699), [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19), [`be5f736`](https://github.com/medusajs/medusa/commit/be5f736586bf5c83061010243b34963f8ec72cc3), [`c4351cd`](https://github.com/medusajs/medusa/commit/c4351cda48eb6c76e445ab7ca25e72b5ff56c353), [`297af7a`](https://github.com/medusajs/medusa/commit/297af7a0427c34f94929d573f1ecd1af629797a1), [`2f8579b`](https://github.com/medusajs/medusa/commit/2f8579b67864da49ca9d0e5fbaf3510b5ce01315), [`8966ff0`](https://github.com/medusajs/medusa/commit/8966ff0b1a28dc807c84e8d8b532e21445803e4b)]:
+  - @medusajs/utils@2.25.1
+  - @medusajs/workflow-engine@2.25.1
+  - @medusajs/modules-sdk@2.25.1
+  - @medusajs/orchestration@2.25.1
+  - @medusajs/deps@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/modules-sdk@2.25.0
+  - @medusajs/orchestration@2.25.0
+  - @medusajs/utils@2.25.0
+  - @medusajs/workflow-engine@2.25.0
+  - @medusajs/deps@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies [[`d771bce`](https://github.com/medusajs/medusa/commit/d771bcec9b66acb6501295ba8a1e7c23e46e18e6), [`0956039`](https://github.com/medusajs/medusa/commit/095603983043aa86ed2e4cacf140b0003407837c), [`0956039`](https://github.com/medusajs/medusa/commit/095603983043aa86ed2e4cacf140b0003407837c)]:
+  - @medusajs/modules-sdk@2.24.3
+  - @medusajs/workflow-engine@2.24.3
+  - @medusajs/orchestration@2.24.3
+  - @medusajs/utils@2.24.3
+  - @medusajs/deps@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: keep the in-memory and Redis workflow engine modules as the default, and run workflows on the workflows module behind the `workflow_engine_v2` feature flag
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: add a new workflow engine and the Postgres-backed workflows module that runs it, replacing the in-memory and Redis workflow engine modules
+
+  - `@medusajs/workflow-engine`: the runtime, with Postgres and in-memory stores, timers, schedules, crash recovery, an outbox for grouped events, and a Redis notifier. The engine has its own small database pool for checkpoints and heartbeats, and one elected instance runs retention and recovery.
+  - `@medusajs/workflows`: the Workflow Engine Module on that runtime. The dashboard shows executions from the engine's step graph.
+  - `@medusajs/workflows-sdk`: workflows are compiled for the new engine, the module's run method is typed from the workflow, and running workflows directly is deprecated. `MedusaWorkflow` and the `@medusajs/framework/orchestration` entry point are removed.
+  - `@medusajs/utils`, `@medusajs/modules-sdk`: `defineConfig` replaces the in-memory and Redis workflow engine modules with the workflows module, and loading a removed workflow engine module fails.
+  - `@medusajs/test-utils`: module service methods are bound in the module test runner proxy, so services with private class members work in tests.
+  - `@medusajs/eslint-plugin`: `import-from-framework-not-internal` no longer rewrites `@medusajs/orchestration` imports.
+
+- Updated dependencies [[`18ec5ff`](https://github.com/medusajs/medusa/commit/18ec5ff26b63a0a2f700e85b272d30fb8bb947b1), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/workflow-engine@2.24.2
+  - @medusajs/orchestration@2.24.2
+  - @medusajs/utils@2.24.2
+  - @medusajs/modules-sdk@2.24.2
+  - @medusajs/deps@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- Updated dependencies [[`fb5aa8e`](https://github.com/medusajs/medusa/commit/fb5aa8e7f5c74a186fc060cc7b02648b76bc9c26)]:
+  - @medusajs/utils@2.24.1
+  - @medusajs/modules-sdk@2.24.1
+  - @medusajs/orchestration@2.24.1
+  - @medusajs/deps@2.24.1
+
+## 2.24.0
+
+### Patch Changes
+
+- Updated dependencies [[`9740f13`](https://github.com/medusajs/medusa/commit/9740f13866cbb663ea3063c8997917ea6a1fae3c), [`31262d7`](https://github.com/medusajs/medusa/commit/31262d7e096225d0e90730b49733921869685db0), [`93dc694`](https://github.com/medusajs/medusa/commit/93dc6941c0392b27e731c6a86eb031f6b505a435), [`b193885`](https://github.com/medusajs/medusa/commit/b193885e63f140e74d76017287d9630e4360879a), [`2d22b87`](https://github.com/medusajs/medusa/commit/2d22b879195c771b347f585b17b02d712f96a680), [`a36c64a`](https://github.com/medusajs/medusa/commit/a36c64aea5bcdf9ff3844fcc7ab8f0d9610a3098), [`4378284`](https://github.com/medusajs/medusa/commit/43782849d52d7bc15618de273fbe3a7cfbd5589b), [`4777a4b`](https://github.com/medusajs/medusa/commit/4777a4b286380d1a1e6c63cdfe7d17a3340114cf), [`86a8608`](https://github.com/medusajs/medusa/commit/86a86085341d79cdc6c99d1c13c5a46f313dd8ca)]:
+  - @medusajs/modules-sdk@2.24.0
+  - @medusajs/utils@2.24.0
+  - @medusajs/deps@2.24.0
+  - @medusajs/orchestration@2.24.0
+
+## 2.23.2
+
+### Patch Changes
+
+- [#17986](https://github.com/medusajs/medusa/pull/17986) [`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(utils,framework,modules-sdk,orchestration,workflows-sdk,medusa,core-flows): load routes, subscribers, workflows and modules on first use from a build manifest
+
+- [#18122](https://github.com/medusajs/medusa/pull/18122) [`ce261a9`](https://github.com/medusajs/medusa/commit/ce261a92153ffae8b2ecb12e62b519b1dc3761c7) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(utils,workflows-sdk,orchestration): load the files a build manifest defers when a workflow to run is not found, once, before reporting it missing
+
+- [#17985](https://github.com/medusajs/medusa/pull/17985) [`54cc9d4`](https://github.com/medusajs/medusa/commit/54cc9d4c73854ca8843e1438fc2edbd684f8f4c5) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(workflows-sdk,utils): keep the outer workflow's composer context when a workflow is defined inside another, and resolve the caller file of code evaluated from a string
+
+- Updated dependencies [[`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e), [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07), [`fae4a8c`](https://github.com/medusajs/medusa/commit/fae4a8c99414c6ae07902451d8c746040df0b030), [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317), [`6791517`](https://github.com/medusajs/medusa/commit/6791517b41d3c8e1d39c6abd7763482a03f3a48d), [`ce261a9`](https://github.com/medusajs/medusa/commit/ce261a92153ffae8b2ecb12e62b519b1dc3761c7), [`e5f9062`](https://github.com/medusajs/medusa/commit/e5f9062e297e8d9945c5c9649f37e54f309a0319), [`54cc9d4`](https://github.com/medusajs/medusa/commit/54cc9d4c73854ca8843e1438fc2edbd684f8f4c5), [`427722f`](https://github.com/medusajs/medusa/commit/427722fa4b611495659ae7fc29db69217738e7ed)]:
+  - @medusajs/utils@2.23.2
+  - @medusajs/modules-sdk@2.23.2
+  - @medusajs/orchestration@2.23.2
+  - @medusajs/deps@2.23.2
+
+## 2.23.1
+
+### Patch Changes
+
+- Updated dependencies [[`50dee3b`](https://github.com/medusajs/medusa/commit/50dee3b8fee83411321b6430fd903ecb2680beff), [`a7b83c0`](https://github.com/medusajs/medusa/commit/a7b83c0c2d22f8b68bc501dc5fca56f384ff8978), [`0a70932`](https://github.com/medusajs/medusa/commit/0a70932759cd2da398bc7b7adb23b0c6ef852934), [`d0cf9a1`](https://github.com/medusajs/medusa/commit/d0cf9a1c0b443422bde97039755ee5d68e269d5d), [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450)]:
+  - @medusajs/utils@2.23.1
+  - @medusajs/modules-sdk@2.23.1
+  - @medusajs/orchestration@2.23.1
+  - @medusajs/deps@2.23.1
+
+## 2.23.0
+
+### Patch Changes
+
+- [#17918](https://github.com/medusajs/medusa/pull/17918) [`1166823`](https://github.com/medusajs/medusa/commit/1166823171588bce9d797864e343061d6f084f29) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(workflows-sdk): revert the parent workflow when a runAsStep workflow fails
+
+- Updated dependencies [[`182cf74`](https://github.com/medusajs/medusa/commit/182cf748cb162ec177df8d9e912319a77ee83111), [`a0c4da4`](https://github.com/medusajs/medusa/commit/a0c4da4ddd112d663679d09b7ba759ca006b7314), [`d42343a`](https://github.com/medusajs/medusa/commit/d42343ac7c17f6c79b4999feb49d6574b23cbde3), [`45ab5b6`](https://github.com/medusajs/medusa/commit/45ab5b68c954ea7c000952a5e3263c60deadfa99), [`2086f3d`](https://github.com/medusajs/medusa/commit/2086f3d573a1357815007c53f6a842227731898f), [`6d76b3b`](https://github.com/medusajs/medusa/commit/6d76b3b55154896d732d4f8ac6fc948bd36d958c), [`840b266`](https://github.com/medusajs/medusa/commit/840b266aaff7fa425a59a28fe154e7aef8409f50), [`964ad71`](https://github.com/medusajs/medusa/commit/964ad715d9c74a8966de01e9cca5625f6f3e1ae7)]:
+  - @medusajs/utils@2.23.0
+  - @medusajs/deps@2.23.0
+  - @medusajs/modules-sdk@2.23.0
+  - @medusajs/orchestration@2.23.0
+
+## 2.22.7
+
+### Patch Changes
+
+- [#17162](https://github.com/medusajs/medusa/pull/17162) [`9e0b69c`](https://github.com/medusajs/medusa/commit/9e0b69cf36b1e0f411728ed1c1de5b83dac68691) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(workflows-sdk): use the renamed step's handler when a step configured with a new name runs inside `when`
+
+- Updated dependencies [[`b810334`](https://github.com/medusajs/medusa/commit/b810334cbf0c0ba3a401d82182ef06f2432e2716), [`75d8121`](https://github.com/medusajs/medusa/commit/75d81218810f5c8a60951a917d2f899bf3967d2f), [`b89101c`](https://github.com/medusajs/medusa/commit/b89101ca53b1ab106549df31e0c38a50e755aefc), [`ce6b88a`](https://github.com/medusajs/medusa/commit/ce6b88a3f01f7537dfa734ebf31e650c114a761d), [`1532c20`](https://github.com/medusajs/medusa/commit/1532c20d65386c4c0b535ec104c6ef309bc176ac), [`fd943bf`](https://github.com/medusajs/medusa/commit/fd943bf0ab1079947dd63758933b8adc5b22c114), [`93d4cc3`](https://github.com/medusajs/medusa/commit/93d4cc370e1b31be28c9b93b465c5dcf176616fb), [`9db3748`](https://github.com/medusajs/medusa/commit/9db37488d4be757b0139aac1e15fb79ed395fc6c), [`a645563`](https://github.com/medusajs/medusa/commit/a645563f7269549feef2265c436c5cdc69ffa1b1), [`08c9355`](https://github.com/medusajs/medusa/commit/08c9355d2008a9d04bd885a89d18a602a9d5e37c), [`90901f3`](https://github.com/medusajs/medusa/commit/90901f39c53ec1ee719dfda825ec576613bf5a1b)]:
+  - @medusajs/utils@2.22.7
+  - @medusajs/modules-sdk@2.22.7
+  - @medusajs/orchestration@2.22.7
+  - @medusajs/deps@2.22.7
+
+## 2.22.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/modules-sdk@2.22.6
+  - @medusajs/orchestration@2.22.6
+  - @medusajs/utils@2.22.6
+  - @medusajs/deps@2.22.6
+
+## 2.22.5
+
+### Patch Changes
+
+- Updated dependencies [[`a639480`](https://github.com/medusajs/medusa/commit/a63948083a6281465d5cf8c66308a1325001b760), [`9bee47a`](https://github.com/medusajs/medusa/commit/9bee47a20d9d2ee9e1c59f0bf5cf94e1dc745609), [`7dd3c28`](https://github.com/medusajs/medusa/commit/7dd3c28fba6b74aaab84612b696cab597e12c667)]:
+  - @medusajs/utils@2.22.5
+  - @medusajs/modules-sdk@2.22.5
+  - @medusajs/orchestration@2.22.5
+  - @medusajs/deps@2.22.5
+
+## 2.22.4
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/modules-sdk@2.22.4
+  - @medusajs/orchestration@2.22.4
+  - @medusajs/utils@2.22.4
+  - @medusajs/deps@2.22.4
+
 ## 2.22.3
 
 ### Patch Changes

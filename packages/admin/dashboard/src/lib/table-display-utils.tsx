@@ -1,6 +1,6 @@
 import { Badge, StatusBadge, Tooltip } from "@medusajs/ui"
 import ReactCountryFlag from "react-country-flag"
-import { getCountryByIso2 } from "./data/countries"
+import { getCountryDisplayName } from "./data/countries"
 import { getStylizedAmount } from "./money-amount-helpers"
 
 // Helper function to get nested value from object using dot notation
@@ -353,14 +353,13 @@ export const COMPUTED_COLUMN_FUNCTIONS = {
     }
 
     // Get country information
-    const country = getCountryByIso2(countryCode)
-    const displayName = country?.display_name || countryCode.toUpperCase()
+    const displayName = getCountryDisplayName(countryCode)
 
     // Display country flag with tooltip - centered in the cell
     return (
       <div className="flex w-full items-center justify-center">
         <Tooltip content={displayName}>
-          <div className="flex size-4 items-center justify-center overflow-hidden rounded-sm">
+          <div className="flex size-4 items-center justify-center overflow-hidden rounded-xs">
             <ReactCountryFlag
               countryCode={countryCode.toUpperCase()}
               svg

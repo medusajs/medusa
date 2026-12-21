@@ -33,7 +33,7 @@ module.exports = defineConfig({
 
 **Custom service methods** (`src/services/payment-module.ts`): `createPaymentSession`, `updatePaymentSession`, `deletePaymentSession`, `authorizePaymentSession`, `capturePayment`, `refundPayment`, `cancelPayment`, `updatePayment`, `completePaymentCollections`, `create/update/deleteAccountHolder`, `list[AndCount]PaymentMethods`, `createPaymentMethods`, `deletePaymentMethods`, `list[AndCount]PaymentProviders`, `getWebhookActionAndData`.
 
-**Events**: `PaymentEvents.CAPTURED` (`payment.captured`) and `PaymentEvents.REFUNDED` (`payment.refunded`) are emitted by core-flows; `POST /hooks/payment/:provider` (`packages/medusa/src/api/hooks/payment/[provider]/route.ts`) emits `payment.webhook_received` (5s delay, 3 attempts by default), handled through `getWebhookActionAndData` + `processPaymentWorkflow`.
+**Events**: `PaymentEvents.CAPTURED` (`payment.captured`) and `PaymentEvents.REFUNDED` (`payment.refunded`) are emitted by core-flows; `POST /hooks/payment/:provider` (`packages/medusa/src/api/hooks/payment/[provider]/route.ts`) emits `payment.webhook_received` (5s delay, 3 attempts by default), handled through `getWebhookActionAndData` + `processPaymentWorkflow`. When that handling throws, the subscriber emits `PaymentEvents.WEBHOOK_FAILED` (`payment.webhook_failed`, payload `{ provider, payload, error: { name, message, type, code } }`) once per failed attempt, then rethrows so the retry still happens.
 
 **Module links** (in `packages/modules/link-modules`): `cart_payment_collection`, `order_payment_collection` (deleting the order cascades to the collection), `region_payment_provider`, `customer_account_holder`. `order_claim_payment_collection` / `order_exchange_payment_collection` definitions exist but are not exported, so they are not loaded.
 
@@ -41,7 +41,7 @@ Docs: https://docs.medusajs.com/resources/commerce-modules/payment.md, https://d
 
 ## Architecture
 
-- `src/loaders/providers.ts`: registers the system provider (`id: "default"`), one Medusa Payments provider (`src/providers/payment-medusa`) per `cloud.payment_accounts` entry when all cloud options are set, then configured providers as `pp_<identifier>_<id>`; upserts all registered IDs into `payment_provider` with `is_enabled: true` and sets `is_enabled: false` on rows no longer registered (never deleted).
+- `src/loaders/providers.ts`: registers the system provider (`id: "default"`), one Medusa Payments provider (`src/providers/payment-medusa`) per `cloud.payment_accounts` entry when `cloud.endpoint` is set with either `api_key`, `webhook_secret` and `environment_handle`, or no `api_key` (it then sends a Medusa OIDC token from `@medusajs/oidc`, which names the environment, and can't take webhooks without `webhook_secret`), then configured providers as `pp_<identifier>_<id>`; upserts all registered IDs into `payment_provider` with `is_enabled: true` and sets `is_enabled: false` on rows no longer registered (never deleted).
 - `src/services/payment-provider.ts` resolves `pp_*` from the container and calls the `AbstractPaymentProvider` methods.
 
 ## Development
@@ -62,7 +62,7 @@ yarn migration:create          # after any change in src/models
 - `createPaymentSession` creates the row, then calls the provider with `session_id` in `data` and `idempotency_key` = session ID; on failure it deletes the provider session and the row.
 - `authorizePaymentSession` is idempotent (returns the existing payment if `authorized_at` is set); returns `null` for `pending` authorization; throws `NOT_ALLOWED` for other non-authorized statuses; a provider `captured` status creates the payment and captures it immediately.
 - `capturePayment` / `refundPayment` lock the payment row (`FOR UPDATE`) and throw `UNEXPECTED_STATE` if not run inside a transaction. Amounts must be > 0; refunds cannot exceed captured minus refunded (within currency epsilon); capture of a canceled payment throws.
-- Refund `idempotency_key`: same key + same amount replays a succeeded refund or retries a failed one, different amount throws, a recent `pending` one throws `CONFLICT` (a stale pending one is retried). Failed provider refunds are marked `failed` and soft-deleted.
+- Refund `idempotency_key`: same key + same amount replays a succeeded refund (without calling the provider, but recomputing the collection totals) or retries a failed one, different amount throws, a recent `pending` one throws `CONFLICT` (a stale pending one is retried). Failed provider refunds are marked `failed`, soft-deleted, and the collection totals are recomputed.
 - Providers removed from config (or whose `id` option is renamed) keep their `payment_provider` row with `is_enabled: false`, so `listPaymentProviders({ is_enabled: true })` no longer returns them.
 - `getWebhookActionAndData` prefixes `pp_` to `provider` if missing.
 - `updatePaymentSession` passes the caller's `data` to the provider's `updatePayment` and deep-merges the returned data into the stored `data`, so providers can only clear keys by setting them to `null`.

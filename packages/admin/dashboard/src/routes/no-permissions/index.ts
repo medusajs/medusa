@@ -1,1 +1,1 @@
-export { NoPermissions as Component } from "./no-permissions"
+export { NoPermissionsRoute as Component } from "./no-permissions"

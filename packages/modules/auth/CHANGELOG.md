@@ -1,5 +1,120 @@
 # @medusajs/auth
 
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies [[`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63)]:
+  - @medusajs/framework@2.25.1
+  - @medusajs/oidc@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies [[`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/framework@2.25.0
+  - @medusajs/oidc@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.3
+  - @medusajs/oidc@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- Updated dependencies [[`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/framework@2.24.2
+  - @medusajs/oidc@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.1
+  - @medusajs/oidc@2.24.1
+
+## 2.24.0
+
+### Minor Changes
+
+- [#18270](https://github.com/medusajs/medusa/pull/18270) [`4777a4b`](https://github.com/medusajs/medusa/commit/4777a4b286380d1a1e6c63cdfe7d17a3340114cf) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(utils,modules-sdk,auth,auth-oidc,caching): replace deprecated Cache Module with Caching Module as default and in Auth Module
+
+### Patch Changes
+
+- [#18180](https://github.com/medusajs/medusa/pull/18180) [`31262d7`](https://github.com/medusajs/medusa/commit/31262d7e096225d0e90730b49733921869685db0) Thanks [@srindom](https://github.com/srindom)! - feat(search,payment,notification,audit,auth,utils): Medusa Cloud providers send a Medusa OIDC token from `@medusajs/oidc` when they have an endpoint but no API key, the Cloud login sends it as a client assertion when it has no secret, and with a token configured, search and payments default to Medusa Cloud's hostnames
+
+- [#18030](https://github.com/medusajs/medusa/pull/18030) [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b) Thanks [@peterlgh7](https://github.com/peterlgh7)! - fix(medusa,auth,types,js-sdk,dashboard): harden MFA against old tokens, attempt-limit resets and code reuse. Token refresh and session creation read the MFA state from the database, an MFA challenge only accepts the token of the login that created it and rejects one issued before a password update before checking its code, failed code checks are counted per auth identity, a TOTP code is accepted only once, and replacing recovery codes requires a current MFA code (the first set is returned when a factor is enabled)
+
+- Updated dependencies [[`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68), [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`cdddf6e`](https://github.com/medusajs/medusa/commit/cdddf6eb215225ddaa5ba5b297ea3194135054db), [`faa67a3`](https://github.com/medusajs/medusa/commit/faa67a3f254bba0f50b3dba5e1758c5b8306d4d4), [`42141ae`](https://github.com/medusajs/medusa/commit/42141aec20db42bd1b963c4d995f4d013c54bf09), [`f3d5606`](https://github.com/medusajs/medusa/commit/f3d5606e1913720219ac1c0d8cbf151763ffe78b), [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40), [`8de7bbd`](https://github.com/medusajs/medusa/commit/8de7bbd8e36f9e79663e9304873be9843caf89f0), [`249ae92`](https://github.com/medusajs/medusa/commit/249ae929984b457787ab9b7f9b6a0ec6d92c170d)]:
+  - @medusajs/framework@2.24.0
+  - @medusajs/oidc@2.24.0
+
+## 2.23.2
+
+### Patch Changes
+
+- [#18033](https://github.com/medusajs/medusa/pull/18033) [`6e28e10`](https://github.com/medusajs/medusa/commit/6e28e10acb9676392315b3ff1a9c7147fce4b5ab) Thanks [@peterlgh7](https://github.com/peterlgh7)! - fix(auth): accept a password reset token and a verification code only once when used concurrently
+
+- Updated dependencies [[`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e), [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07), [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317), [`0b525be`](https://github.com/medusajs/medusa/commit/0b525bed4665d255fbea4928f8d8f2bc4e411ddf), [`2055da4`](https://github.com/medusajs/medusa/commit/2055da4a7b373df1433a35abbf863a9defec2d0c)]:
+  - @medusajs/framework@2.23.2
+
+## 2.23.1
+
+### Patch Changes
+
+- [#17980](https://github.com/medusajs/medusa/pull/17980) [`bfe6632`](https://github.com/medusajs/medusa/commit/bfe6632a059d1ecceb093bea68b867f4a626d147) Thanks [@srindom](https://github.com/srindom)! - feat(core-flows,auth): add validateAuthCallbackWorkflow with an authCallbackValidated hook that receives what the provider got back, and a storeTokens option to keep GitHub tokens out of provider_metadata
+
+- [#17779](https://github.com/medusajs/medusa/pull/17779) [`d0cf9a1`](https://github.com/medusajs/medusa/commit/d0cf9a1c0b443422bde97039755ee5d68e269d5d) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,auth,auth-emailpass,utils,types): store when password was updated for refresh and MFA validation
+
+- Updated dependencies [[`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450)]:
+  - @medusajs/framework@2.23.1
+
+## 2.23.0
+
+### Patch Changes
+
+- [#17853](https://github.com/medusajs/medusa/pull/17853) [`964ad71`](https://github.com/medusajs/medusa/commit/964ad715d9c74a8966de01e9cca5625f6f3e1ae7) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(auth,modules-sdk): verify MFA challenges under a lock so attempts can't be raced
+
+- Updated dependencies [[`00516a1`](https://github.com/medusajs/medusa/commit/00516a135a621293c224594378122d2e2e070c3a), [`542caef`](https://github.com/medusajs/medusa/commit/542caefc231959d2f98fefcea4291521b9aef94a), [`00516a1`](https://github.com/medusajs/medusa/commit/00516a135a621293c224594378122d2e2e070c3a), [`45ab5b6`](https://github.com/medusajs/medusa/commit/45ab5b68c954ea7c000952a5e3263c60deadfa99), [`2086f3d`](https://github.com/medusajs/medusa/commit/2086f3d573a1357815007c53f6a842227731898f), [`6d76b3b`](https://github.com/medusajs/medusa/commit/6d76b3b55154896d732d4f8ac6fc948bd36d958c), [`840b266`](https://github.com/medusajs/medusa/commit/840b266aaff7fa425a59a28fe154e7aef8409f50), [`750659a`](https://github.com/medusajs/medusa/commit/750659aff00ee82bcdf232754a2c4010aed0fad2)]:
+  - @medusajs/framework@2.23.0
+
+## 2.22.7
+
+### Patch Changes
+
+- Updated dependencies [[`3d9104d`](https://github.com/medusajs/medusa/commit/3d9104d131aa56e2490d14e3ed804d93592305fa), [`b810334`](https://github.com/medusajs/medusa/commit/b810334cbf0c0ba3a401d82182ef06f2432e2716), [`beca252`](https://github.com/medusajs/medusa/commit/beca2525ebb9298caa9d7ad2266c12961b3470af), [`48b6d2d`](https://github.com/medusajs/medusa/commit/48b6d2d42089f8f4ba846a30a84f2031eca34b0f), [`db78b61`](https://github.com/medusajs/medusa/commit/db78b61eb2e74218436fe96222f01b93d23dc895), [`beca252`](https://github.com/medusajs/medusa/commit/beca2525ebb9298caa9d7ad2266c12961b3470af), [`afd2820`](https://github.com/medusajs/medusa/commit/afd2820e0ff11193144a8de0e8ee7959784d157c)]:
+  - @medusajs/framework@2.22.7
+
+## 2.22.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.22.6
+
+## 2.22.5
+
+### Patch Changes
+
+- Updated dependencies [[`7dd3c28`](https://github.com/medusajs/medusa/commit/7dd3c28fba6b74aaab84612b696cab597e12c667)]:
+  - @medusajs/framework@2.22.5
+
+## 2.22.4
+
+### Patch Changes
+
+- [#17679](https://github.com/medusajs/medusa/pull/17679) [`d8b4839`](https://github.com/medusajs/medusa/commit/d8b48391d45f8e90090b2f9d43ba70d1ee88bc9c) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(auth,auth-emailpass,test-utils): update scrypt-kdf to 4.0.0
+
+- Updated dependencies [[`3a0cbbb`](https://github.com/medusajs/medusa/commit/3a0cbbb89ff547928a5a98365a4beab16bd57d6f), [`3d85f84`](https://github.com/medusajs/medusa/commit/3d85f848e2f01422efc1e4a8b37e6441fc3f7cc5)]:
+  - @medusajs/framework@2.22.4
+
 ## 2.22.3
 
 ### Patch Changes

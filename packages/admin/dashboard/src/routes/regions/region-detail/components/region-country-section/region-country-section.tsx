@@ -6,6 +6,7 @@ import {
   RowSelectionState,
   createColumnHelper,
 } from "@tanstack/react-table"
+import { DataTableFeatures } from "../../../../../components/table/data-table/data-table-features"
 import { useMemo, useState } from "react"
 import { useTranslation } from "react-i18next"
 import { ActionMenu } from "../../../../../components/common/action-menu"
@@ -16,7 +17,10 @@ import { useRegionPermissions } from "../../../../../hooks/use-resource-permissi
 import { useCountries } from "../../../common/hooks/use-countries"
 import { useCountryTableColumns } from "../../../common/hooks/use-country-table-columns"
 import { useCountryTableQuery } from "../../../common/hooks/use-country-table-query"
-import { StaticCountry } from "../../../../../lib/data/countries"
+import {
+  StaticCountry,
+  getCountryDisplayName,
+} from "../../../../../lib/data/countries"
 
 type RegionCountrySectionProps = {
   region: HttpTypes.AdminRegion
@@ -165,12 +169,14 @@ const CountryActions = ({
     .map((c) => c.iso_2!)
 
   const handleRemove = async () => {
+    const countryName = getCountryDisplayName(country)
+
     const res = await prompt({
       title: t("general.areYouSure"),
       description: t("regions.removeCountryWarning", {
-        name: country.display_name,
+        name: countryName,
       }),
-      verificationText: country.display_name,
+      verificationText: countryName,
       verificationInstruction: t("general.typeToConfirm"),
       cancelText: t("actions.cancel"),
       confirmText: t("actions.remove"),
@@ -212,7 +218,7 @@ const CountryActions = ({
   )
 }
 
-const columnHelper = createColumnHelper<StaticCountry>()
+const columnHelper = createColumnHelper<DataTableFeatures, StaticCountry>()
 
 const useColumns = (canUpdate: boolean) => {
   const base = useCountryTableColumns()
@@ -227,6 +233,7 @@ const useColumns = (canUpdate: boolean) => {
                 return (
                   <Checkbox
                     checked={
+                      !table.getIsAllPageRowsSelected() &&
                       table.getIsSomePageRowsSelected()
                         ? "indeterminate"
                         : table.getIsAllPageRowsSelected()
@@ -270,5 +277,5 @@ const useColumns = (canUpdate: boolean) => {
         : []),
     ],
     [base, canUpdate]
-  ) as ColumnDef<StaticCountry>[]
+  ) as ColumnDef<DataTableFeatures, StaticCountry>[]
 }

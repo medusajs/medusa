@@ -25,7 +25,8 @@ medusaIntegrationTestRunner({
 jest.setTimeout(60 * 1000)
 ```
 
-- Options: `cwd` / `medusaConfigFile` (dir containing `medusa-config`, default `process.cwd()`), `env` (applied to `process.env` for the suite, then restored), `dbName`, `schema` (`"public"`), `moduleName` (only used in the generated DB name), `debug` (DB logging), `hooks.beforeServerStart(container)`.
+- Options: `cwd` / `medusaConfigFile` (dir containing `medusa-config`, default `process.cwd()`), `env` (applied to `process.env` for the suite before `medusa-config` is loaded, so it can turn feature flags on, then restored), `dbName`, `schema` (`"public"`), `moduleName` (only used in the generated DB name), `debug` (DB logging), `hooks.beforeServerStart(container)`.
+- The runner loads the modules before it starts the app, and registers the app's and the core's feature flags with `medusa-config`'s `featureFlags` before that, so the modules see a flag the config turns on (e.g. `workflow_engine_v2`) as they do under `medusa start`.
 - Suite options: `api` (axios bound to `http://localhost:<port>`), `getContainer()`, `getMedusaApp()`, `dbConnection` (knex), `dbConfig`, `dbUtils` (`snapshot`, `restore`, `teardown`, ...), `utils.waitWorkflowExecutions()`.
 
 ### Module tests
@@ -53,7 +54,7 @@ moduleIntegrationTestRunner<BlogModuleService>({
 
 ### Jest preset
 
-Set `preset: "@medusajs/test-utils"` in `jest.config.js`. It sets `testEnvironment: "node"` and `transformIgnorePatterns` so the project's transformer (e.g. `@swc/jest`) compiles the ESM-only packages Medusa depends on to CommonJS. Keep the project's own `transform`; the preset doesn't define one.
+Set `preset: "@medusajs/test-utils"` in `jest.config.js`. It sets `testEnvironment: "node"` and `transformIgnorePatterns` so the project's transformer (e.g. `@swc/jest`) compiles the ESM-only packages Medusa depends on to CommonJS, and a `resolver` that finds packages whose `exports` only declare an `import` condition (e.g. `connect-redis`). Keep the project's own `transform`; the preset doesn't define one.
 
 ### Other exports
 
@@ -63,6 +64,7 @@ Set `preset: "@medusajs/test-utils"` in `jest.config.js`. It sets `testEnvironme
 - `TestDatabaseUtils`, `JestUtils.afterAllHookDropDatabase()`, `initModules`, `MockEventBusService`.
 
 Docs:
+
 - https://docs.medusajs.com/learn/debugging-and-testing/testing-tools.md (Jest config + `test:integration:*` scripts)
 - https://docs.medusajs.com/learn/debugging-and-testing/testing-tools/integration-tests.md
 - https://docs.medusajs.com/learn/debugging-and-testing/testing-tools/modules-tests.md
@@ -70,11 +72,11 @@ Docs:
 
 ## Architecture
 
-- `medusa-test-runner.ts`: `beforeAll` loads `medusa-config` via `configLoaderOverride` (forces `databaseUrl` to the test DB, sets `admin.disable: true`, adds SSL options when the URL isn't `localhost`), creates the DB, runs core migrations, syncs links, registers search indexes, then `startApp` (`medusa-test-runner-utils/bootstrap-app.ts`) runs `@medusajs/medusa/loaders/index` on an Express app on a free port (or `PORT`).
-- DB isolation (full app): the first `beforeEach` snapshots the DB into a Postgres template DB (`<dbName>-template`); every later `beforeEach` restores from it (`medusa-test-runner-utils/postgres-template.ts`). `afterEach` waits for in-flight workflow executions.
-- `module-test-runner.ts`: one pg connection per suite; each test gets a fresh `initModules()` boot, schema setup in `beforeEach`, `clearDatabase()` + shutdown in `afterEach`.
+- `medusa-test-runner.ts`: `beforeAll` applies `env`, then loads `medusa-config` via `configLoaderOverride` (forces `databaseUrl` to the test DB, sets `admin.disable: true`, adds SSL options when the URL isn't `localhost`), creates the DB, runs core migrations, syncs links, registers search indexes, then `startApp` (`medusa-test-runner-utils/bootstrap-app.ts`) runs `@medusajs/medusa/loaders/index` on an Express app on a free port (or `PORT`).
+- DB isolation (full app): the first `beforeEach` snapshots the DB into a Postgres template DB (`<dbName>-template`); every later `beforeEach` restores from it (`medusa-test-runner-utils/postgres-template.ts`) and then calls the workflow engine's `refreshWorkerHeartbeats()` (skipped when the engine doesn't have it) to mark the restored worker heartbeats fresh, so the workflow engine does not take the running app for a dead instance and run its waiting steps again. `afterEach` waits for in-flight workflow executions.
+- `module-test-runner.ts`: one pg connection per suite; each test gets a fresh `initModules()` boot, schema setup in `beforeEach`, `clearDatabase()` + shutdown in `afterEach`. With the shared connection, `initModules`' `shutdown()` does not run the app's shutdown hooks: a module with background work or pools of its own (the workflows module) shuts the app down in its spec's `afterEach` (`medusaApp.onApplicationPrepareShutdown()` / `onApplicationShutdown()`).
 - `database.ts`: `getDatabaseURL`, `getMikroOrmWrapper` (`setupDatabase` / `clearDatabase`), `dbTestUtilFactory`.
-- `jest-preset.ts`: builds the preset from `ESM_ONLY_DEPENDENCIES`; the root `jest-preset.js` re-exports it from `dist` because Jest resolves `<preset>/jest-preset` from the package root.
+- `jest-preset.ts`: builds the preset from `ESM_ONLY_DEPENDENCIES` and points `resolver` at `jest-resolver.ts`; the root `jest-preset.js` re-exports it from `dist` because Jest resolves `<preset>/jest-preset` from the package root.
 
 ## Development
 
@@ -90,5 +92,6 @@ Docs:
 - `moduleIntegrationTestRunner` sets `process.env.LOG_LEVEL = "error"` and the module's `MockEventBusService` drops all events; test event-driven behavior with `medusaIntegrationTestRunner` instead.
 - `waitWorkflowExecutions` (also run in every `afterEach`) polls until no execution is outside `not_started`/`done`/`reverted`/`failed`; its 60s timeout throws from a timer (uncaught), not as a rejection.
 - When a Medusa package starts loading an ESM-only dependency at runtime, add it to `ESM_ONLY_DEPENDENCIES` in `src/jest-preset.ts` in the same PR, or users' Jest suites fail with `ERR_REQUIRE_ESM`. The repo's `define_jest_config.js` builds its patterns from this list too, so the monorepo's suites catch a missing entry; its own `REPO_ESM_DEPENDENCIES` is only for dependencies that this repo's tests use.
-- A project's own `transformIgnorePatterns` replaces the preset's instead of merging with it.
+- Jest compiles `import()` to `require()` and resolves it with CommonJS conditions, so a package with only an `import` export is "not found". `jest-resolver.ts` retries a failed resolution with the `import` condition added; the package must also be in `ESM_ONLY_DEPENDENCIES` so its ESM code is compiled.
+- A project's own `transformIgnorePatterns` or `resolver` replaces the preset's instead of merging with it.
 - `@medusajs/medusa` and `@medusajs/core-flows` are optional peer deps, but the full-app runner `require`s `@medusajs/medusa/loaders/*`, so apps need `@medusajs/medusa` installed.

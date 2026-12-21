@@ -25,7 +25,7 @@ export class Migration20250515161913 extends Migration {
             FOR r IN
                 SELECT tablename
                 FROM pg_tables
-                WHERE schemaname = 'public' AND tablename LIKE 'cat\_%'
+                WHERE schemaname = 'public' AND starts_with(tablename, 'cat_')
             LOOP
                 IF r.tablename <> ALL (protected_tables) THEN
                     EXECUTE format('DROP TABLE IF EXISTS public.%I CASCADE;', r.tablename);

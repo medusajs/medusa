@@ -96,15 +96,23 @@ jobs:
         pr: ${{ fromJson(needs.get-open-prs.outputs.matrix) }}
       max-parallel: 5
       fail-fast: false
+    permissions:
+      contents: read
+      id-token: write
+      issues: read
+      pull-requests: read
     uses: ./.github/workflows/review-pr-action.yml
     with:
       pr_number: "${{ matrix.pr.number }}"
       trigger_reason: "manual workflow dispatch"
     secrets:
+      ANTHROPIC_FEDERATION_RULE_ID_REVIEW_PR_ACTION: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_REVIEW_PR_ACTION }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
-      CLAUDE_CODE_API_TOKEN: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
       SLACK_WEBHOOK_URL_PR_REVIEW: ${{ secrets.SLACK_WEBHOOK_URL_PR_REVIEW }}
+      SLACK_WEBHOOK_URL_OS_BOT_PRS: ${{ secrets.SLACK_WEBHOOK_URL_OS_BOT_PRS }}
 
   # Runs on pull_request_target and issue_comment (@medusajs-bot review) events: determines PR number
   prepare:
@@ -112,7 +120,7 @@ jobs:
       (github.event_name == 'pull_request_target' &&
        github.event.pull_request.draft == false &&
        github.event.pull_request.state == 'open' &&
-       !contains(fromJSON('["github-actions[bot]", "medusa-os-bot[bot]", "medusa-agents[bot]"]'), github.event.pull_request.user.login) &&
+       github.event.pull_request.user.login != 'github-actions[bot]' &&
        (github.event.action != 'unlabeled' || github.event.label.name == 'requires-linked-issue')) ||
       (github.event_name == 'issue_comment' &&
        github.event.issue.pull_request.url != '' &&
@@ -169,9 +177,16 @@ jobs:
               *)         echo "trigger_reason=${{ github.event.action }}" >> $GITHUB_OUTPUT ;;
             esac
 
-            # Team PRs are reviewed once: when opened or marked ready for review.
-            if bash scripts/is_team_member.sh "$AUTHOR" \
-              && [[ "${{ github.event.action }}" != "opened" && "${{ github.event.action }}" != "ready_for_review" ]]; then
+            # Medusa's own bot PRs are reviewed when opened and on new commits.
+            if [[ "$AUTHOR" == "medusa-os-bot[bot]" || "$AUTHOR" == "medusa-agents[bot]" ]]; then
+              if [[ "${{ github.event.action }}" == "opened" || "${{ github.event.action }}" == "synchronize" ]]; then
+                echo "should_review=true" >> $GITHUB_OUTPUT
+              else
+                echo "should_review=false" >> $GITHUB_OUTPUT
+              fi
+            # Team PRs are reviewed when opened, marked ready for review, or on new commits.
+            elif bash scripts/is_team_member.sh "$AUTHOR" \
+              && [[ "${{ github.event.action }}" != "opened" && "${{ github.event.action }}" != "ready_for_review" && "${{ github.event.action }}" != "synchronize" ]]; then
               echo "should_review=false" >> $GITHUB_OUTPUT
             else
               echo "should_review=true" >> $GITHUB_OUTPUT
@@ -182,12 +197,20 @@ jobs:
   review:
     needs: prepare
     if: needs.prepare.result == 'success' && needs.prepare.outputs.should_review == 'true'
+    permissions:
+      contents: read
+      id-token: write
+      issues: read
+      pull-requests: read
     uses: ./.github/workflows/review-pr-action.yml
     with:
       pr_number: ${{ needs.prepare.outputs.pr_number }}
       trigger_reason: ${{ needs.prepare.outputs.trigger_reason }}
     secrets:
+      ANTHROPIC_FEDERATION_RULE_ID_REVIEW_PR_ACTION: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_REVIEW_PR_ACTION }}
+      ANTHROPIC_ORGANIZATION_ID: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
+      ANTHROPIC_SERVICE_ACCOUNT_ID: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
       MEDUSA_APP_ID: ${{ secrets.MEDUSA_APP_ID }}
       MEDUSA_APP_PRIVATE_KEY: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
-      CLAUDE_CODE_API_TOKEN: ${{ secrets.CLAUDE_CODE_API_TOKEN }}
       SLACK_WEBHOOK_URL_PR_REVIEW: ${{ secrets.SLACK_WEBHOOK_URL_PR_REVIEW }}
+      SLACK_WEBHOOK_URL_OS_BOT_PRS: ${{ secrets.SLACK_WEBHOOK_URL_OS_BOT_PRS }}

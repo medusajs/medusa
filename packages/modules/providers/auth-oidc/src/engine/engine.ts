@@ -1,6 +1,6 @@
-import { ICacheService } from "@medusajs/framework/types"
+import { ICachingModuleService } from "@medusajs/framework/types"
 import { isDefined, MedusaError } from "@medusajs/framework/utils"
-import type { TokenEndpointResponse } from "oauth4webapi" with {
+import type { ClientAuth, TokenEndpointResponse } from "oauth4webapi" with {
   "resolution-mode": "import",
 }
 import type { Configuration, ServerMetadata } from "openid-client" with {
@@ -15,7 +15,7 @@ import {
   OidcExchangeCodeResult,
   OidcMappedClaims,
 } from "./types"
-import { assertSecureUrl } from "../utils"
+import { assertSecureUrl, buildBasicAuthorization } from "../utils"
 
 const DEFAULT_SCOPES = ["openid", "email", "profile"]
 const DEFAULT_CLOCK_TOLERANCE_SECONDS = 5
@@ -53,6 +53,17 @@ function loadOAuth(): OAuth {
   return oauth
 }
 
+// The libraries' ClientSecretBasic always form-urlencodes the credentials, which
+// Google and Okta don't decode: any "-", "_" or "." in them fails client authentication.
+function clientSecretBasic(clientSecret: string): ClientAuth {
+  return (_as, client, _body, headers) => {
+    headers.set(
+      "authorization",
+      buildBasicAuthorization(client.client_id, clientSecret)
+    )
+  }
+}
+
 // openid-client throws generic messages ("something went wrong") with the actual reason as the cause,
 // and OAuth error responses carry their details in `error` / `error_description`, not the message
 function getErrorReason(error: {
@@ -80,7 +91,7 @@ export class OidcEngine {
   protected readonly options_: OidcEngineOptions
   protected readonly discoveryCacheTtlMs_: number
   protected readonly httpTimeoutMs_: number
-  protected readonly cache_?: ICacheService
+  protected readonly caching_?: ICachingModuleService
 
   /**
    * The memoized OIDC client configuration. `openid-client` caches the JWKS per
@@ -93,7 +104,7 @@ export class OidcEngine {
   protected clientPromise_?: Promise<Configuration>
   protected clientExpiresAt_ = 0
 
-  constructor(options: OidcEngineOptions, cache?: ICacheService) {
+  constructor(options: OidcEngineOptions, caching?: ICachingModuleService) {
     if (!options?.issuer) {
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
@@ -128,7 +139,7 @@ export class OidcEngine {
     this.discoveryCacheTtlMs_ =
       options.discovery_cache_ttl_ms ?? DEFAULT_DISCOVERY_CACHE_TTL_MS
     this.httpTimeoutMs_ = options.http_timeout_ms ?? DEFAULT_HTTP_TIMEOUT_MS
-    this.cache_ = cache
+    this.caching_ = caching
   }
 
   /**
@@ -212,9 +223,7 @@ export class OidcEngine {
       const response = await oauth.authorizationCodeGrantRequest(
         authorizationServer,
         client,
-        this.options_.client_secret
-          ? oauth.ClientSecretPost(this.options_.client_secret)
-          : oauth.None(),
+        this.clientAuth_(oauth),
         callbackParams,
         redirectUri,
         input.codeVerifier,
@@ -376,9 +385,7 @@ export class OidcEngine {
           this.options_.clock_tolerance_seconds ??
           DEFAULT_CLOCK_TOLERANCE_SECONDS,
       },
-      this.options_.client_secret
-        ? client.ClientSecretPost(this.options_.client_secret)
-        : client.None()
+      this.clientAuth_(client)
     )
 
     config.timeout = this.httpTimeoutMs_ / 1000
@@ -387,6 +394,17 @@ export class OidcEngine {
     }
 
     return config
+  }
+
+  // oauth4webapi and openid-client export the same client authentication helpers
+  protected clientAuth_(lib: OAuth | OpenIdClient) {
+    const { client_secret, token_endpoint_auth_method } = this.options_
+    if (!client_secret) {
+      return lib.None()
+    }
+    return token_endpoint_auth_method === "client_secret_basic"
+      ? clientSecretBasic(client_secret)
+      : lib.ClientSecretPost(client_secret)
   }
 
   // assertSecureUrl already limits http:// to localhost outside production
@@ -430,7 +448,9 @@ export class OidcEngine {
   protected async discoverMetadata_(): Promise<ServerMetadata> {
     const key = `${DISCOVERY_CACHE_KEY_PREFIX}${this.options_.issuer}`
 
-    const cached = await this.cache_?.get<ServerMetadata>(key)
+    const cached = (await this.caching_?.get({
+      key,
+    })) as ServerMetadata | null
     if (cached) {
       return cached
     }
@@ -460,11 +480,13 @@ export class OidcEngine {
     }
     // The spread drops the non-enumerable helper methods so the result is cacheable.
     const metadata = { ...config.serverMetadata() }
-    await this.cache_?.set(
+    await this.caching_?.set({
       key,
-      metadata,
-      Math.floor(this.discoveryCacheTtlMs_ / 1000)
-    )
+      data: metadata,
+      ttl: Math.floor(this.discoveryCacheTtlMs_ / 1000),
+      tags: [],
+      options: { autoInvalidate: false },
+    })
 
     return metadata
   }

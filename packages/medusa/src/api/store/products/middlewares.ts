@@ -1,22 +1,13 @@
 import { validateAndTransformQuery } from "@medusajs/framework"
 import {
+  applyCrossModuleFilter,
   applyDefaultFilters,
   applyParamsAsFilters,
   authenticate,
   clearFiltersByKey,
-  maybeApplyLinkFilter,
-  MedusaNextFunction,
-  MedusaRequest,
-  MedusaResponse,
   MiddlewareRoute,
 } from "@medusajs/framework/http"
-import {
-  ContainerRegistrationKeys,
-  FeatureFlag,
-  isPresent,
-  ProductStatus,
-} from "@medusajs/framework/utils"
-import IndexEngineFeatureFlag from "../../../feature-flags/index-engine"
+import { isPresent, ProductStatus } from "@medusajs/framework/utils"
 import {
   filterByValidSalesChannels,
   normalizeDataForContext,
@@ -25,42 +16,6 @@ import {
 } from "../../utils/middlewares"
 import * as QueryConfig from "./query-config"
 import { StoreGetProductsParams } from "./validators"
-
-async function applyMaybeLinkFilterIfNecessary(
-  req: MedusaRequest,
-  res: MedusaResponse,
-  next: MedusaNextFunction
-) {
-  const canUseIndex = !(
-    isPresent(req.filterableFields.tags) ||
-    isPresent(req.filterableFields.categories)
-  )
-  if (FeatureFlag.isFeatureEnabled(IndexEngineFeatureFlag.key) && canUseIndex) {
-    return next()
-  }
-
-  const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
-  const salesChannelsQueryRes = await query.graph({
-    entity: "sales_channels",
-    fields: ["id"],
-    pagination: {
-      skip: 0,
-      take: 1,
-    },
-  })
-
-  const salesChannelCount = salesChannelsQueryRes.metadata?.count ?? 0
-  if (!(salesChannelCount > 1)) {
-    delete req.filterableFields.sales_channel_id
-    return next()
-  }
-
-  return maybeApplyLinkFilter({
-    entryPoint: "product_sales_channel",
-    resourceId: "product_id",
-    filterableField: "sales_channel_id",
-  })(req, res, next)
-}
 
 export const storeProductRoutesMiddlewares: MiddlewareRoute[] = [
   {
@@ -75,7 +30,10 @@ export const storeProductRoutesMiddlewares: MiddlewareRoute[] = [
         QueryConfig.listProductQueryConfig
       ),
       filterByValidSalesChannels(),
-      applyMaybeLinkFilterIfNecessary,
+      applyCrossModuleFilter({
+        filterableField: "sales_channel_id",
+        relationPath: "sales_channels.id",
+      }),
       applyDefaultFilters({
         status: ProductStatus.PUBLISHED,
         // TODO: the type here seems off and the implementation does not take into account $and and $or possible filters. Might be worth re working (original type used here was StoreGetProductsParamsType)
@@ -109,10 +67,9 @@ export const storeProductRoutesMiddlewares: MiddlewareRoute[] = [
       ),
       applyParamsAsFilters({ id: "id" }),
       filterByValidSalesChannels(),
-      maybeApplyLinkFilter({
-        entryPoint: "product_sales_channel",
-        resourceId: "product_id",
+      applyCrossModuleFilter({
         filterableField: "sales_channel_id",
+        relationPath: "sales_channels.id",
       }),
       applyDefaultFilters({
         status: ProductStatus.PUBLISHED,

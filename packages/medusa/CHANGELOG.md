@@ -1,5 +1,1020 @@
 # Change Log
 
+## 2.25.1
+
+### Patch Changes
+
+- [#18311](https://github.com/medusajs/medusa/pull/18311) [`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(bundler,medusa,cli): add medusa bundle:analyze to inspect a bundled build
+
+- [#18446](https://github.com/medusajs/medusa/pull/18446) [`9177492`](https://github.com/medusajs/medusa/commit/9177492b43d77c8775daade0f85f89b7b8003d0c) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa): require the price policies for price list routes that write prices
+
+- [#17306](https://github.com/medusajs/medusa/pull/17306) [`658f50e`](https://github.com/medusajs/medusa/commit/658f50e8ee447d1ea04cc61caeded96671e32756) Thanks [@Ishita-Singh-12](https://github.com/Ishita-Singh-12)! - fix(medusa): let Express handle malformed URLs when HTTP instrumentation is enabled.
+
+- [#18445](https://github.com/medusajs/medusa/pull/18445) [`258c174`](https://github.com/medusajs/medusa/commit/258c1741850c2f575fd9ea393ef5569f9a5fa2cb) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa,dashboard): require capture:create to mark a payment collection as paid
+
+- [#18447](https://github.com/medusajs/medusa/pull/18447) [`98b526d`](https://github.com/medusajs/medusa/commit/98b526d561bd495b12a4be9f982b768076081561) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa): filter store products by sales channel when only one channel exists
+
+- [#18411](https://github.com/medusajs/medusa/pull/18411) [`b4d5476`](https://github.com/medusajs/medusa/commit/b4d5476c9c33a53bf14559c0d555205eef9dbf29) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(medusa,types,rbac): require `*:*` to run a workflow from the admin API, return `*:*` from `GET /rbac/me/permissions` to its holders, and remove the unused `workflow_execution:create` policy
+
+- Updated dependencies [[`081a35c`](https://github.com/medusajs/medusa/commit/081a35cdf9986b654e18506be887f204dff89e81), [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19), [`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713), [`f33ce36`](https://github.com/medusajs/medusa/commit/f33ce364ebea0c3f29110f081e02dfc5078332e1), [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19), [`be5f736`](https://github.com/medusajs/medusa/commit/be5f736586bf5c83061010243b34963f8ec72cc3), [`6523cc4`](https://github.com/medusajs/medusa/commit/6523cc491712582fed970b47116c0472a5a1d1fc), [`3e14d00`](https://github.com/medusajs/medusa/commit/3e14d005efeab13a59e520024c48cfca82436bbf), [`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63), [`b4d5476`](https://github.com/medusajs/medusa/commit/b4d5476c9c33a53bf14559c0d555205eef9dbf29)]:
+  - @medusajs/inventory@2.25.1
+  - @medusajs/core-flows@2.25.1
+  - @medusajs/caching@2.25.1
+  - @medusajs/bundler@2.25.1
+  - @medusajs/event-bus-local@2.25.1
+  - @medusajs/event-bus-redis@2.25.1
+  - @medusajs/workflows@2.25.1
+  - @medusajs/framework@2.25.1
+  - @medusajs/rbac@2.25.1
+  - @medusajs/cloud@2.25.1
+  - @medusajs/draft-order@2.25.1
+  - @medusajs/admin-bundler@2.25.1
+  - @medusajs/analytics@2.25.1
+  - @medusajs/api-key@2.25.1
+  - @medusajs/audit@2.25.1
+  - @medusajs/auth@2.25.1
+  - @medusajs/cart@2.25.1
+  - @medusajs/currency@2.25.1
+  - @medusajs/customer@2.25.1
+  - @medusajs/file@2.25.1
+  - @medusajs/fulfillment@2.25.1
+  - @medusajs/index@2.25.1
+  - @medusajs/link-modules@2.25.1
+  - @medusajs/locking@2.25.1
+  - @medusajs/notification@2.25.1
+  - @medusajs/order@2.25.1
+  - @medusajs/payment@2.25.1
+  - @medusajs/pricing@2.25.1
+  - @medusajs/product@2.25.1
+  - @medusajs/promotion@2.25.1
+  - @medusajs/search-postgres@2.25.1
+  - @medusajs/region@2.25.1
+  - @medusajs/sales-channel@2.25.1
+  - @medusajs/search@2.25.1
+  - @medusajs/settings@2.25.1
+  - @medusajs/stock-location@2.25.1
+  - @medusajs/store@2.25.1
+  - @medusajs/tax@2.25.1
+  - @medusajs/translation@2.25.1
+  - @medusajs/user@2.25.1
+  - @medusajs/workflow-engine-inmemory@2.25.1
+  - @medusajs/workflow-engine-redis@2.25.1
+  - @medusajs/cache-inmemory@2.25.1
+  - @medusajs/cache-redis@2.25.1
+  - @medusajs/analytics-local@2.25.1
+  - @medusajs/analytics-posthog@2.25.1
+  - @medusajs/auth-emailpass@2.25.1
+  - @medusajs/auth-github@2.25.1
+  - @medusajs/auth-google@2.25.1
+  - @medusajs/auth-oidc@2.25.1
+  - @medusajs/caching-redis@2.25.1
+  - @medusajs/file-local@2.25.1
+  - @medusajs/file-s3@2.25.1
+  - @medusajs/fulfillment-manual@2.25.1
+  - @medusajs/locking-postgres@2.25.1
+  - @medusajs/locking-redis@2.25.1
+  - @medusajs/notification-local@2.25.1
+  - @medusajs/notification-sendgrid@2.25.1
+  - @medusajs/payment-adyen@2.25.1
+  - @medusajs/payment-stripe@2.25.1
+  - @medusajs/telemetry@2.25.1
+
+## 2.25.0
+
+### Minor Changes
+
+- [#18374](https://github.com/medusajs/medusa/pull/18374) [`93f1c81`](https://github.com/medusajs/medusa/commit/93f1c8126220e8dec166187bc5e7b88bd7b39fbc) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,medusa): stop customer, order and inventory export steps from re-adding relations removed by RBAC field filtering
+
+### Patch Changes
+
+- [#18378](https://github.com/medusajs/medusa/pull/18378) [`60880e8`](https://github.com/medusajs/medusa/commit/60880e82269f07efe41fa38fc759e7ba0d48b3b3) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa): issue the admin user reset-password token for the user's own emailpass login instead of any login matching the user's email
+
+- [#18323](https://github.com/medusajs/medusa/pull/18323) [`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(bundler,medusa,types): add bundle.external to keep packages out of the bundle
+
+- [#18366](https://github.com/medusajs/medusa/pull/18366) [`381cc11`](https://github.com/medusajs/medusa/commit/381cc11fcfc3801827559bbf257f02761b05b2df) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,types): stop returning an order transfer's acceptance token from admin order change and preview routes
+
+- Updated dependencies [[`50e676f`](https://github.com/medusajs/medusa/commit/50e676fdda5fd9425de56c3662a41d9a63deeccc), [`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54), [`6eab5a6`](https://github.com/medusajs/medusa/commit/6eab5a6b014d87256945e50ecc08cedc0b19b4b2), [`259723d`](https://github.com/medusajs/medusa/commit/259723d3788e442721f4a0302a071f5519527852), [`93f1c81`](https://github.com/medusajs/medusa/commit/93f1c8126220e8dec166187bc5e7b88bd7b39fbc), [`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`c48790a`](https://github.com/medusajs/medusa/commit/c48790a70c0d216188972e44c79c21eec05aea3b), [`ab7408e`](https://github.com/medusajs/medusa/commit/ab7408ee5e785d0d77b32408bdd2cb30edb6cdf8), [`e43074a`](https://github.com/medusajs/medusa/commit/e43074ab251069c479011fff8e8d617f43b86c00), [`31063de`](https://github.com/medusajs/medusa/commit/31063de59613f374becf96b647fda88be625b611), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61), [`274d9cb`](https://github.com/medusajs/medusa/commit/274d9cb11beaec9051da528d1d8572722f93ee1c)]:
+  - @medusajs/admin-bundler@2.25.0
+  - @medusajs/bundler@2.25.0
+  - @medusajs/core-flows@2.25.0
+  - @medusajs/promotion@2.25.0
+  - @medusajs/framework@2.25.0
+  - @medusajs/payment@2.25.0
+  - @medusajs/event-bus-redis@2.25.0
+  - @medusajs/cloud@2.25.0
+  - @medusajs/draft-order@2.25.0
+  - @medusajs/analytics@2.25.0
+  - @medusajs/api-key@2.25.0
+  - @medusajs/audit@2.25.0
+  - @medusajs/auth@2.25.0
+  - @medusajs/cache-inmemory@2.25.0
+  - @medusajs/cache-redis@2.25.0
+  - @medusajs/caching@2.25.0
+  - @medusajs/cart@2.25.0
+  - @medusajs/currency@2.25.0
+  - @medusajs/customer@2.25.0
+  - @medusajs/event-bus-local@2.25.0
+  - @medusajs/file@2.25.0
+  - @medusajs/fulfillment@2.25.0
+  - @medusajs/index@2.25.0
+  - @medusajs/inventory@2.25.0
+  - @medusajs/link-modules@2.25.0
+  - @medusajs/locking@2.25.0
+  - @medusajs/notification@2.25.0
+  - @medusajs/order@2.25.0
+  - @medusajs/pricing@2.25.0
+  - @medusajs/product@2.25.0
+  - @medusajs/analytics-local@2.25.0
+  - @medusajs/analytics-posthog@2.25.0
+  - @medusajs/auth-emailpass@2.25.0
+  - @medusajs/auth-github@2.25.0
+  - @medusajs/auth-google@2.25.0
+  - @medusajs/auth-oidc@2.25.0
+  - @medusajs/caching-redis@2.25.0
+  - @medusajs/file-local@2.25.0
+  - @medusajs/file-s3@2.25.0
+  - @medusajs/fulfillment-manual@2.25.0
+  - @medusajs/locking-postgres@2.25.0
+  - @medusajs/locking-redis@2.25.0
+  - @medusajs/notification-local@2.25.0
+  - @medusajs/notification-sendgrid@2.25.0
+  - @medusajs/payment-adyen@2.25.0
+  - @medusajs/payment-stripe@2.25.0
+  - @medusajs/search-postgres@2.25.0
+  - @medusajs/rbac@2.25.0
+  - @medusajs/region@2.25.0
+  - @medusajs/sales-channel@2.25.0
+  - @medusajs/search@2.25.0
+  - @medusajs/settings@2.25.0
+  - @medusajs/stock-location@2.25.0
+  - @medusajs/store@2.25.0
+  - @medusajs/tax@2.25.0
+  - @medusajs/translation@2.25.0
+  - @medusajs/user@2.25.0
+  - @medusajs/workflow-engine-inmemory@2.25.0
+  - @medusajs/workflow-engine-redis@2.25.0
+  - @medusajs/workflows@2.25.0
+  - @medusajs/telemetry@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- [#18350](https://github.com/medusajs/medusa/pull/18350) [`3a66a87`](https://github.com/medusajs/medusa/commit/3a66a87cd39be5afa3552035d2cf3e1d8556b474) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa): warn about ambiguous require.resolve lookups observed during bundle collection
+
+- [#18312](https://github.com/medusajs/medusa/pull/18312) [`d771bce`](https://github.com/medusajs/medusa/commit/d771bcec9b66acb6501295ba8a1e7c23e46e18e6) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler,medusa,modules-sdk): give the same bundle for two builds of the same app
+
+- Updated dependencies [[`34b0389`](https://github.com/medusajs/medusa/commit/34b03895c1dca265b17e331a09851bcd55b6ae39), [`c8889f4`](https://github.com/medusajs/medusa/commit/c8889f4b8e348b047c399eeae33f21190109afd4), [`d771bce`](https://github.com/medusajs/medusa/commit/d771bcec9b66acb6501295ba8a1e7c23e46e18e6), [`376582a`](https://github.com/medusajs/medusa/commit/376582aa7e5d0d84c53b119f23e415694fbb723e), [`42a916f`](https://github.com/medusajs/medusa/commit/42a916f6c4e564e6b7b1c89fe4d809f8aa9de5e1), [`0956039`](https://github.com/medusajs/medusa/commit/095603983043aa86ed2e4cacf140b0003407837c)]:
+  - @medusajs/bundler@2.24.3
+  - @medusajs/workflows@2.24.3
+  - @medusajs/framework@2.24.3
+  - @medusajs/cloud@2.24.3
+  - @medusajs/draft-order@2.24.3
+  - @medusajs/admin-bundler@2.24.3
+  - @medusajs/core-flows@2.24.3
+  - @medusajs/analytics@2.24.3
+  - @medusajs/api-key@2.24.3
+  - @medusajs/audit@2.24.3
+  - @medusajs/auth@2.24.3
+  - @medusajs/caching@2.24.3
+  - @medusajs/cart@2.24.3
+  - @medusajs/currency@2.24.3
+  - @medusajs/customer@2.24.3
+  - @medusajs/file@2.24.3
+  - @medusajs/fulfillment@2.24.3
+  - @medusajs/index@2.24.3
+  - @medusajs/inventory@2.24.3
+  - @medusajs/link-modules@2.24.3
+  - @medusajs/locking@2.24.3
+  - @medusajs/notification@2.24.3
+  - @medusajs/order@2.24.3
+  - @medusajs/payment@2.24.3
+  - @medusajs/pricing@2.24.3
+  - @medusajs/product@2.24.3
+  - @medusajs/promotion@2.24.3
+  - @medusajs/search-postgres@2.24.3
+  - @medusajs/rbac@2.24.3
+  - @medusajs/region@2.24.3
+  - @medusajs/sales-channel@2.24.3
+  - @medusajs/search@2.24.3
+  - @medusajs/settings@2.24.3
+  - @medusajs/stock-location@2.24.3
+  - @medusajs/store@2.24.3
+  - @medusajs/tax@2.24.3
+  - @medusajs/translation@2.24.3
+  - @medusajs/user@2.24.3
+  - @medusajs/workflow-engine-inmemory@2.24.3
+  - @medusajs/workflow-engine-redis@2.24.3
+  - @medusajs/cache-inmemory@2.24.3
+  - @medusajs/cache-redis@2.24.3
+  - @medusajs/event-bus-local@2.24.3
+  - @medusajs/event-bus-redis@2.24.3
+  - @medusajs/analytics-local@2.24.3
+  - @medusajs/analytics-posthog@2.24.3
+  - @medusajs/auth-emailpass@2.24.3
+  - @medusajs/auth-github@2.24.3
+  - @medusajs/auth-google@2.24.3
+  - @medusajs/auth-oidc@2.24.3
+  - @medusajs/caching-redis@2.24.3
+  - @medusajs/file-local@2.24.3
+  - @medusajs/file-s3@2.24.3
+  - @medusajs/fulfillment-manual@2.24.3
+  - @medusajs/locking-postgres@2.24.3
+  - @medusajs/locking-redis@2.24.3
+  - @medusajs/notification-local@2.24.3
+  - @medusajs/notification-sendgrid@2.24.3
+  - @medusajs/payment-adyen@2.24.3
+  - @medusajs/payment-stripe@2.24.3
+  - @medusajs/telemetry@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- [#18307](https://github.com/medusajs/medusa/pull/18307) [`aaf8407`](https://github.com/medusajs/medusa/commit/aaf8407e1b16a805239d0420692ec86cacc0e971) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa): require variant and sales channel policies to import products
+
+- [#18142](https://github.com/medusajs/medusa/pull/18142) [`7993770`](https://github.com/medusajs/medusa/commit/79937704b7132da71d1bb969f913fbfd22539109) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows,medusa,types): rank a product's options and the values of its exclusive options from the product options batch route
+
+- [#18129](https://github.com/medusajs/medusa/pull/18129) [`60590be`](https://github.com/medusajs/medusa/commit/60590be91e1be75aea36fd071ac8e68d83e68906) Thanks [@Aryan241006](https://github.com/Aryan241006)! - fix(medusa): return 404 from GET /store/product-categories/:id for missing, inactive, or internal categories
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: keep the in-memory and Redis workflow engine modules as the default, and run workflows on the workflows module behind the `workflow_engine_v2` feature flag
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: add a new workflow engine and the Postgres-backed workflows module that runs it, replacing the in-memory and Redis workflow engine modules
+
+  - `@medusajs/workflow-engine`: the runtime, with Postgres and in-memory stores, timers, schedules, crash recovery, an outbox for grouped events, and a Redis notifier. The engine has its own small database pool for checkpoints and heartbeats, and one elected instance runs retention and recovery.
+  - `@medusajs/workflows`: the Workflow Engine Module on that runtime. The dashboard shows executions from the engine's step graph.
+  - `@medusajs/workflows-sdk`: workflows are compiled for the new engine, the module's run method is typed from the workflow, and running workflows directly is deprecated. `MedusaWorkflow` and the `@medusajs/framework/orchestration` entry point are removed.
+  - `@medusajs/utils`, `@medusajs/modules-sdk`: `defineConfig` replaces the in-memory and Redis workflow engine modules with the workflows module, and loading a removed workflow engine module fails.
+  - `@medusajs/test-utils`: module service methods are bound in the module test runner proxy, so services with private class members work in tests.
+  - `@medusajs/eslint-plugin`: `import-from-framework-not-internal` no longer rewrites `@medusajs/orchestration` imports.
+
+- Updated dependencies [[`53189e7`](https://github.com/medusajs/medusa/commit/53189e7a4f5383bf4dc45408dedb9539b3bdcfbc), [`7993770`](https://github.com/medusajs/medusa/commit/79937704b7132da71d1bb969f913fbfd22539109), [`2a67fe1`](https://github.com/medusajs/medusa/commit/2a67fe158dd707b6d070d29aa8577fe006e55565), [`6ee15bf`](https://github.com/medusajs/medusa/commit/6ee15bfec4f47b61f674263391a25ca03eee2b76), [`18ec5ff`](https://github.com/medusajs/medusa/commit/18ec5ff26b63a0a2f700e85b272d30fb8bb947b1), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/product@2.24.2
+  - @medusajs/core-flows@2.24.2
+  - @medusajs/payment@2.24.2
+  - @medusajs/payment-stripe@2.24.2
+  - @medusajs/workflows@2.24.2
+  - @medusajs/workflow-engine-inmemory@2.24.2
+  - @medusajs/workflow-engine-redis@2.24.2
+  - @medusajs/framework@2.24.2
+  - @medusajs/admin-bundler@2.24.2
+  - @medusajs/cloud@2.24.2
+  - @medusajs/draft-order@2.24.2
+  - @medusajs/event-bus-redis@2.24.2
+  - @medusajs/analytics@2.24.2
+  - @medusajs/api-key@2.24.2
+  - @medusajs/audit@2.24.2
+  - @medusajs/auth@2.24.2
+  - @medusajs/caching@2.24.2
+  - @medusajs/cart@2.24.2
+  - @medusajs/currency@2.24.2
+  - @medusajs/customer@2.24.2
+  - @medusajs/file@2.24.2
+  - @medusajs/fulfillment@2.24.2
+  - @medusajs/index@2.24.2
+  - @medusajs/inventory@2.24.2
+  - @medusajs/link-modules@2.24.2
+  - @medusajs/locking@2.24.2
+  - @medusajs/notification@2.24.2
+  - @medusajs/order@2.24.2
+  - @medusajs/pricing@2.24.2
+  - @medusajs/promotion@2.24.2
+  - @medusajs/search-postgres@2.24.2
+  - @medusajs/rbac@2.24.2
+  - @medusajs/region@2.24.2
+  - @medusajs/sales-channel@2.24.2
+  - @medusajs/search@2.24.2
+  - @medusajs/settings@2.24.2
+  - @medusajs/stock-location@2.24.2
+  - @medusajs/store@2.24.2
+  - @medusajs/tax@2.24.2
+  - @medusajs/translation@2.24.2
+  - @medusajs/user@2.24.2
+  - @medusajs/bundler@2.24.2
+  - @medusajs/cache-inmemory@2.24.2
+  - @medusajs/cache-redis@2.24.2
+  - @medusajs/event-bus-local@2.24.2
+  - @medusajs/analytics-local@2.24.2
+  - @medusajs/analytics-posthog@2.24.2
+  - @medusajs/auth-emailpass@2.24.2
+  - @medusajs/auth-github@2.24.2
+  - @medusajs/auth-google@2.24.2
+  - @medusajs/auth-oidc@2.24.2
+  - @medusajs/caching-redis@2.24.2
+  - @medusajs/file-local@2.24.2
+  - @medusajs/file-s3@2.24.2
+  - @medusajs/fulfillment-manual@2.24.2
+  - @medusajs/locking-postgres@2.24.2
+  - @medusajs/locking-redis@2.24.2
+  - @medusajs/notification-local@2.24.2
+  - @medusajs/notification-sendgrid@2.24.2
+  - @medusajs/payment-adyen@2.24.2
+  - @medusajs/telemetry@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- [#18287](https://github.com/medusajs/medusa/pull/18287) [`2755bec`](https://github.com/medusajs/medusa/commit/2755bec7376912cbeb184f166dd89b718579e34a) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa,bundler): bundle providers that medusa-config enables only at run time
+
+- [#18112](https://github.com/medusajs/medusa/pull/18112) [`7197465`](https://github.com/medusajs/medusa/commit/71974653020707a87afb8954adac4eaaa19f7e86) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa): scope products expanded on store entity routes to the key's channels
+
+- Updated dependencies [[`b2e8f71`](https://github.com/medusajs/medusa/commit/b2e8f71b3ca8d180151a89de31608a46bed60d94), [`2755bec`](https://github.com/medusajs/medusa/commit/2755bec7376912cbeb184f166dd89b718579e34a), [`3057df7`](https://github.com/medusajs/medusa/commit/3057df70fd19c72c502b14c2c1b6f99df265f58a), [`1e6eddd`](https://github.com/medusajs/medusa/commit/1e6edddbc366f0d8b1ebee41f3a3d77654206e8f), [`db83382`](https://github.com/medusajs/medusa/commit/db833825da8b61816e3198553a49074ebc31d5e1), [`adb5fa4`](https://github.com/medusajs/medusa/commit/adb5fa47dbe941c6c7cc563c384f9fca5c28563b), [`7ba36bb`](https://github.com/medusajs/medusa/commit/7ba36bbebf41796518a6c047d287bc2416e7ec7e), [`e2b6add`](https://github.com/medusajs/medusa/commit/e2b6addbf91234ea1c2a40ede62c938f4542355d), [`e45008d`](https://github.com/medusajs/medusa/commit/e45008dc5c89ebb418cc6730aad1cec0b8aab56c), [`8b1ab78`](https://github.com/medusajs/medusa/commit/8b1ab785ff1147c86216b50bf379d165a32c858f), [`3e0780a`](https://github.com/medusajs/medusa/commit/3e0780afc6dbae70de7f6c5d294aa6f73a4159a5)]:
+  - @medusajs/draft-order@2.24.1
+  - @medusajs/bundler@2.24.1
+  - @medusajs/index@2.24.1
+  - @medusajs/core-flows@2.24.1
+  - @medusajs/order@2.24.1
+  - @medusajs/payment@2.24.1
+  - @medusajs/admin-bundler@2.24.1
+  - @medusajs/cloud@2.24.1
+  - @medusajs/framework@2.24.1
+  - @medusajs/event-bus-redis@2.24.1
+  - @medusajs/analytics@2.24.1
+  - @medusajs/api-key@2.24.1
+  - @medusajs/audit@2.24.1
+  - @medusajs/auth@2.24.1
+  - @medusajs/caching@2.24.1
+  - @medusajs/cart@2.24.1
+  - @medusajs/currency@2.24.1
+  - @medusajs/customer@2.24.1
+  - @medusajs/file@2.24.1
+  - @medusajs/fulfillment@2.24.1
+  - @medusajs/inventory@2.24.1
+  - @medusajs/link-modules@2.24.1
+  - @medusajs/locking@2.24.1
+  - @medusajs/notification@2.24.1
+  - @medusajs/pricing@2.24.1
+  - @medusajs/product@2.24.1
+  - @medusajs/promotion@2.24.1
+  - @medusajs/search-postgres@2.24.1
+  - @medusajs/rbac@2.24.1
+  - @medusajs/region@2.24.1
+  - @medusajs/sales-channel@2.24.1
+  - @medusajs/search@2.24.1
+  - @medusajs/settings@2.24.1
+  - @medusajs/stock-location@2.24.1
+  - @medusajs/store@2.24.1
+  - @medusajs/tax@2.24.1
+  - @medusajs/translation@2.24.1
+  - @medusajs/user@2.24.1
+  - @medusajs/workflow-engine-inmemory@2.24.1
+  - @medusajs/workflow-engine-redis@2.24.1
+  - @medusajs/cache-inmemory@2.24.1
+  - @medusajs/cache-redis@2.24.1
+  - @medusajs/event-bus-local@2.24.1
+  - @medusajs/analytics-local@2.24.1
+  - @medusajs/analytics-posthog@2.24.1
+  - @medusajs/auth-emailpass@2.24.1
+  - @medusajs/auth-github@2.24.1
+  - @medusajs/auth-google@2.24.1
+  - @medusajs/auth-oidc@2.24.1
+  - @medusajs/caching-redis@2.24.1
+  - @medusajs/file-local@2.24.1
+  - @medusajs/file-s3@2.24.1
+  - @medusajs/fulfillment-manual@2.24.1
+  - @medusajs/locking-postgres@2.24.1
+  - @medusajs/locking-redis@2.24.1
+  - @medusajs/notification-local@2.24.1
+  - @medusajs/notification-sendgrid@2.24.1
+  - @medusajs/payment-adyen@2.24.1
+  - @medusajs/payment-stripe@2.24.1
+  - @medusajs/telemetry@2.24.1
+
+## 2.24.0
+
+### Minor Changes
+
+- [#18030](https://github.com/medusajs/medusa/pull/18030) [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b) Thanks [@peterlgh7](https://github.com/peterlgh7)! - fix(medusa,auth,types,js-sdk,dashboard): harden MFA against old tokens, attempt-limit resets and code reuse. Token refresh and session creation read the MFA state from the database, an MFA challenge only accepts the token of the login that created it and rejects one issued before a password update before checking its code, failed code checks are counted per auth identity, a TOTP code is accepted only once, and replacing recovery codes requires a current MFA code (the first set is returned when a factor is enabled)
+
+### Patch Changes
+
+- [#18153](https://github.com/medusajs/medusa/pull/18153) [`a42495c`](https://github.com/medusajs/medusa/commit/a42495cbfac9a9032a96c067afc18aad322c70c8) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler,medusa): harden static resource reader and embedded file checks
+
+- [#18140](https://github.com/medusajs/medusa/pull/18140) [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416) Thanks [@josipmatichr](https://github.com/josipmatichr)! - fix(draft-order,core-flows,medusa,types,dashboard): filter order shipping options by stock location, shipping profile, and `is_return` in the API.
+
+- [#18009](https://github.com/medusajs/medusa/pull/18009) [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(telemetry,framework,medusa,create-medusa-app): fix install crash as root, hang without DATABASE_URL, and wrong db:setup default database name
+
+- [#18239](https://github.com/medusajs/medusa/pull/18239) [`64ac900`](https://github.com/medusajs/medusa/commit/64ac900d28160755f4647e31efb44d9dce5aaa1a) Thanks [@sradevski](https://github.com/sradevski)! - fix(medusa): shut down the OpenTelemetry SDK from registerOtel on graceful shutdown
+
+- [#18191](https://github.com/medusajs/medusa/pull/18191) [`cdddf6e`](https://github.com/medusajs/medusa/commit/cdddf6eb215225ddaa5ba5b297ea3194135054db) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa,framework): keep backend HMR dev server alive on recoverable syntax and import errors instead of crash-looping
+
+- [#18190](https://github.com/medusajs/medusa/pull/18190) [`eb6874e`](https://github.com/medusajs/medusa/commit/eb6874ecd4f034a8cf08caf2e1fd295501a19120) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa): reload routes, workflows, subscribers, and jobs that import from a hot-reloaded custom module
+
+- [#18167](https://github.com/medusajs/medusa/pull/18167) [`faa67a3`](https://github.com/medusajs/medusa/commit/faa67a3f254bba0f50b3dba5e1758c5b8306d4d4) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa,framework,cli): make backend HMR reload helper importers, batch reloads, hot-swap routes in place, and transpile faster in HMR mode
+
+- [#18164](https://github.com/medusajs/medusa/pull/18164) [`6ba21d2`](https://github.com/medusajs/medusa/commit/6ba21d2d59acb90d0e94cb0de6327867ecd5ec87) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa): reload the API once per backend HMR change, instead of once for every route file the change affects
+
+- [#18177](https://github.com/medusajs/medusa/pull/18177) [`23c2cab`](https://github.com/medusajs/medusa/commit/23c2cab96cd375d5e0589b5ec8df187b077e0e32) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa): add dev-only GET /__hmr status endpoint, concise batch reload logs, and clearer HMR failure diagnostics
+
+- [#18163](https://github.com/medusajs/medusa/pull/18163) [`e91ea0d`](https://github.com/medusajs/medusa/commit/e91ea0db413ef63fc6f695bbfac3f7cd06be35f2) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa): match backend HMR resource folders by path segment, so they're found on Windows
+
+- [#18273](https://github.com/medusajs/medusa/pull/18273) [`f3a7d7c`](https://github.com/medusajs/medusa/commit/f3a7d7cc915a3816cf5f36f361793bd5aff9e042) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa): run graceful shutdown only once when multiple termination signals are received
+
+- [#18268](https://github.com/medusajs/medusa/pull/18268) [`7d9ec17`](https://github.com/medusajs/medusa/commit/7d9ec176b507d0d8fa9085d37782a9e0d79d89c9) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa): require identity verification before completing an MFA challenge
+
+- [#18249](https://github.com/medusajs/medusa/pull/18249) [`4378284`](https://github.com/medusajs/medusa/commit/43782849d52d7bc15618de273fbe3a7cfbd5589b) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(medusa,utils): emit `payment.webhook_failed` when processing a payment webhook fails
+
+- [#18185](https://github.com/medusajs/medusa/pull/18185) [`73fdf6e`](https://github.com/medusajs/medusa/commit/73fdf6ed20b0b7163ba6d5c841f02115ba4e3b65) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(promotion,types,medusa,dashboard): add `line_item_min_quantity` to promotion application methods, so a standard promotion targeting items applies to a line item only once that line item's own quantity reaches the threshold
+
+- [#18184](https://github.com/medusajs/medusa/pull/18184) [`4cfe96a`](https://github.com/medusajs/medusa/commit/4cfe96ac37245a5ccdae9258ef7688e6343d694e) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(medusa): allow promotion rules to target individual customers via `customer.id`
+
+- [#18159](https://github.com/medusajs/medusa/pull/18159) [`249ae92`](https://github.com/medusajs/medusa/commit/249ae929984b457787ab9b7f9b6a0ec6d92c170d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(framework,medusa): apply field filters to ?order= and RBAC to order sub-routes
+
+- Updated dependencies [[`2cc0206`](https://github.com/medusajs/medusa/commit/2cc0206e3998f6cbeb6b00ab34c065da2c4762a3), [`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68), [`e2e021f`](https://github.com/medusajs/medusa/commit/e2e021fa43b28df08ae8329fd06b25e6a4553f6b), [`a42495c`](https://github.com/medusajs/medusa/commit/a42495cbfac9a9032a96c067afc18aad322c70c8), [`9a30311`](https://github.com/medusajs/medusa/commit/9a303116f854a9f7cc056a262979b19c24514540), [`51e1667`](https://github.com/medusajs/medusa/commit/51e16671116fbcec36c328edf8d20385a3e67722), [`8f182e9`](https://github.com/medusajs/medusa/commit/8f182e9af10a78ab1ed2ec9b3694ab51c981da9d), [`6f10096`](https://github.com/medusajs/medusa/commit/6f1009668857e595a5d476d2137e07dabe26d4ec), [`9740f13`](https://github.com/medusajs/medusa/commit/9740f13866cbb663ea3063c8997917ea6a1fae3c), [`31262d7`](https://github.com/medusajs/medusa/commit/31262d7e096225d0e90730b49733921869685db0), [`2d22b87`](https://github.com/medusajs/medusa/commit/2d22b879195c771b347f585b17b02d712f96a680), [`4bd3b2c`](https://github.com/medusajs/medusa/commit/4bd3b2c7116ba1d0f3f1540503d679d0db53c7a3), [`4b745ab`](https://github.com/medusajs/medusa/commit/4b745ab6e5a7f122cbbf615a02b55783bbf1436f), [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416), [`504f16e`](https://github.com/medusajs/medusa/commit/504f16e3259b845e9169c6a47822e40b18f70b93), [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`8324aab`](https://github.com/medusajs/medusa/commit/8324aabec6ed9befe10203d327111e259c263533), [`cdddf6e`](https://github.com/medusajs/medusa/commit/cdddf6eb215225ddaa5ba5b297ea3194135054db), [`faa67a3`](https://github.com/medusajs/medusa/commit/faa67a3f254bba0f50b3dba5e1758c5b8306d4d4), [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b), [`4591f6a`](https://github.com/medusajs/medusa/commit/4591f6ad78be9655257a7840a4a719232af93780), [`49cff88`](https://github.com/medusajs/medusa/commit/49cff8877ed52b9e830157f958e08ec060c869e1), [`73fdf6e`](https://github.com/medusajs/medusa/commit/73fdf6ed20b0b7163ba6d5c841f02115ba4e3b65), [`f3d5606`](https://github.com/medusajs/medusa/commit/f3d5606e1913720219ac1c0d8cbf151763ffe78b), [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40), [`b4e3671`](https://github.com/medusajs/medusa/commit/b4e3671f473c3bd22fc5104ab7e46abacbe830ec), [`4777a4b`](https://github.com/medusajs/medusa/commit/4777a4b286380d1a1e6c63cdfe7d17a3340114cf), [`ccb098b`](https://github.com/medusajs/medusa/commit/ccb098bb6606fb46cf9f0c5ac46797f52ffca1ed), [`8de7bbd`](https://github.com/medusajs/medusa/commit/8de7bbd8e36f9e79663e9304873be9843caf89f0), [`ce0c4a9`](https://github.com/medusajs/medusa/commit/ce0c4a999ee5654658d4f19ae2afbaa2dfbe149a), [`b574d77`](https://github.com/medusajs/medusa/commit/b574d7764ecb390eb2e9f686ffeaea09b522281d), [`05d3fd9`](https://github.com/medusajs/medusa/commit/05d3fd902d14ce08f0aeef3acdf819df1d3471da), [`e8f592f`](https://github.com/medusajs/medusa/commit/e8f592fa5a263e9265c168771eea83aad07ed243), [`86a8608`](https://github.com/medusajs/medusa/commit/86a86085341d79cdc6c99d1c13c5a46f313dd8ca), [`249ae92`](https://github.com/medusajs/medusa/commit/249ae929984b457787ab9b7f9b6a0ec6d92c170d)]:
+  - @medusajs/cloud@2.24.0
+  - @medusajs/framework@2.24.0
+  - @medusajs/admin-bundler@2.24.0
+  - @medusajs/bundler@2.24.0
+  - @medusajs/caching-redis@2.24.0
+  - @medusajs/caching@2.24.0
+  - @medusajs/core-flows@2.24.0
+  - @medusajs/search@2.24.0
+  - @medusajs/payment@2.24.0
+  - @medusajs/notification@2.24.0
+  - @medusajs/audit@2.24.0
+  - @medusajs/auth@2.24.0
+  - @medusajs/draft-order@2.24.0
+  - @medusajs/file-local@2.24.0
+  - @medusajs/locking@2.24.0
+  - @medusajs/telemetry@2.24.0
+  - @medusajs/auth-oidc@2.24.0
+  - @medusajs/promotion@2.24.0
+  - @medusajs/workflow-engine-redis@2.24.0
+  - @medusajs/search-postgres@2.24.0
+  - @medusajs/payment-stripe@2.24.0
+  - @medusajs/analytics@2.24.0
+  - @medusajs/api-key@2.24.0
+  - @medusajs/cache-inmemory@2.24.0
+  - @medusajs/cache-redis@2.24.0
+  - @medusajs/cart@2.24.0
+  - @medusajs/currency@2.24.0
+  - @medusajs/customer@2.24.0
+  - @medusajs/event-bus-local@2.24.0
+  - @medusajs/event-bus-redis@2.24.0
+  - @medusajs/file@2.24.0
+  - @medusajs/fulfillment@2.24.0
+  - @medusajs/index@2.24.0
+  - @medusajs/inventory@2.24.0
+  - @medusajs/link-modules@2.24.0
+  - @medusajs/order@2.24.0
+  - @medusajs/pricing@2.24.0
+  - @medusajs/product@2.24.0
+  - @medusajs/analytics-local@2.24.0
+  - @medusajs/analytics-posthog@2.24.0
+  - @medusajs/auth-emailpass@2.24.0
+  - @medusajs/auth-github@2.24.0
+  - @medusajs/auth-google@2.24.0
+  - @medusajs/file-s3@2.24.0
+  - @medusajs/fulfillment-manual@2.24.0
+  - @medusajs/locking-postgres@2.24.0
+  - @medusajs/locking-redis@2.24.0
+  - @medusajs/notification-local@2.24.0
+  - @medusajs/notification-sendgrid@2.24.0
+  - @medusajs/payment-adyen@2.24.0
+  - @medusajs/rbac@2.24.0
+  - @medusajs/region@2.24.0
+  - @medusajs/sales-channel@2.24.0
+  - @medusajs/settings@2.24.0
+  - @medusajs/stock-location@2.24.0
+  - @medusajs/store@2.24.0
+  - @medusajs/tax@2.24.0
+  - @medusajs/translation@2.24.0
+  - @medusajs/user@2.24.0
+  - @medusajs/workflow-engine-inmemory@2.24.0
+
+## 2.23.2
+
+### Patch Changes
+
+- [#17986](https://github.com/medusajs/medusa/pull/17986) [`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(utils,framework,modules-sdk,orchestration,workflows-sdk,medusa,core-flows): load routes, subscribers, workflows and modules on first use from a build manifest
+
+- [#17987](https://github.com/medusajs/medusa/pull/17987) [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa): apply the audit settings of middleware files in bundled builds
+
+- [#17987](https://github.com/medusajs/medusa/pull/17987) [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,cli,framework,admin-bundler,utils,modules-sdk,bundler): bundled backend builds with medusa build --bundle
+
+- [#18124](https://github.com/medusajs/medusa/pull/18124) [`fae4a8c`](https://github.com/medusajs/medusa/commit/fae4a8c99414c6ae07902451d8c746040df0b030) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(utils,medusa): compare the build manifest with what route and subscriber files export in the bundle's load check
+
+- [#18123](https://github.com/medusajs/medusa/pull/18123) [`9383640`](https://github.com/medusajs/medusa/commit/9383640d39a2e2e6be121913d2b33ba31a5265c1) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(medusa,bundler): load the application in a bundled build's collection pass with the loaders the CLI registers (ts-node, tsconfig-paths), so applications that depend on them at run time can be bundled
+
+- [#18060](https://github.com/medusajs/medusa/pull/18060) [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,utils,framework,types,bundler): add a `bundle.include` option that ships extra files with a bundled build, and a hint on reads of files the bundle lacks
+
+- [#18059](https://github.com/medusajs/medusa/pull/18059) [`6791517`](https://github.com/medusajs/medusa/commit/6791517b41d3c8e1d39c6abd7763482a03f3a48d) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,utils,bundler): load check for bundled builds (node medusa-bundle.js check), run by medusa build --bundle with --check-bundle
+
+- [#18122](https://github.com/medusajs/medusa/pull/18122) [`ce261a9`](https://github.com/medusajs/medusa/commit/ce261a92153ffae8b2ecb12e62b519b1dc3761c7) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,bundler): read routes, subscribers, workflows and hooks from their compiled source instead of loading them when collecting the bundle's build manifest
+
+- [#18095](https://github.com/medusajs/medusa/pull/18095) [`a5c7165`](https://github.com/medusajs/medusa/commit/a5c7165c11e060a06034c92d40c556c4e92eecc8) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore(medusa,bundler): install the bundler with @medusajs/medusa
+
+- [#18067](https://github.com/medusajs/medusa/pull/18067) [`1646894`](https://github.com/medusajs/medusa/commit/164689460f63161a9ceedc11399f6e90b88dd41b) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa): check the publishable key's sales channels when updating a cart
+
+- [#18031](https://github.com/medusajs/medusa/pull/18031) [`e5f9062`](https://github.com/medusajs/medusa/commit/e5f9062e297e8d9945c5c9649f37e54f309a0319) Thanks [@peterlgh7](https://github.com/peterlgh7)! - feat(medusa,utils): emit auth.credentials_updated after an auth provider update
+
+- [#18068](https://github.com/medusajs/medusa/pull/18068) [`782d82d`](https://github.com/medusajs/medusa/commit/782d82d322e49cfe3626ab614511e2ca8ab575e6) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa): return a JSON error response from the payment webhook route
+
+- [#18075](https://github.com/medusajs/medusa/pull/18075) [`2055da4`](https://github.com/medusajs/medusa/commit/2055da4a7b373df1433a35abbf863a9defec2d0c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework,medusa): reject sessions created before the password was updated
+
+- Updated dependencies [[`57fa4c3`](https://github.com/medusajs/medusa/commit/57fa4c3ab25fe10acf41943dfc6d01d8029a3022), [`3ee8737`](https://github.com/medusajs/medusa/commit/3ee87372b1595ed7084bc8858e2bc30936d55d5e), [`acd86ea`](https://github.com/medusajs/medusa/commit/acd86eaec7670d6ab72dfca94a2850e14e68fc07), [`070868c`](https://github.com/medusajs/medusa/commit/070868c1b23efa70dbca731e256a77d052017999), [`9383640`](https://github.com/medusajs/medusa/commit/9383640d39a2e2e6be121913d2b33ba31a5265c1), [`d33ce49`](https://github.com/medusajs/medusa/commit/d33ce49461c1a90c2d5a8eb18fa330d1a43cd579), [`91ee68c`](https://github.com/medusajs/medusa/commit/91ee68c3aaf78ed7fddd8eaa7828a944b2096317), [`6791517`](https://github.com/medusajs/medusa/commit/6791517b41d3c8e1d39c6abd7763482a03f3a48d), [`ce261a9`](https://github.com/medusajs/medusa/commit/ce261a92153ffae8b2ecb12e62b519b1dc3761c7), [`7211e57`](https://github.com/medusajs/medusa/commit/7211e57c1d32513a4455aafdf57131f5b871c44c), [`a5c7165`](https://github.com/medusajs/medusa/commit/a5c7165c11e060a06034c92d40c556c4e92eecc8), [`0b525be`](https://github.com/medusajs/medusa/commit/0b525bed4665d255fbea4928f8d8f2bc4e411ddf), [`c0a157f`](https://github.com/medusajs/medusa/commit/c0a157f566d2a05bf9fdc69cefcd9f5aad1c6bd0), [`f514d0b`](https://github.com/medusajs/medusa/commit/f514d0b3f6226190119f6a487542649681a2cb9a), [`c95c17b`](https://github.com/medusajs/medusa/commit/c95c17b538b3a3fd2b5079792f2df6f8a999dafb), [`d27125a`](https://github.com/medusajs/medusa/commit/d27125a05542293f7344dff749adcbdfccbad712), [`2055da4`](https://github.com/medusajs/medusa/commit/2055da4a7b373df1433a35abbf863a9defec2d0c), [`a8d77d5`](https://github.com/medusajs/medusa/commit/a8d77d59ddb11c55d94885efce4893d34a1de446), [`427722f`](https://github.com/medusajs/medusa/commit/427722fa4b611495659ae7fc29db69217738e7ed), [`6e28e10`](https://github.com/medusajs/medusa/commit/6e28e10acb9676392315b3ff1a9c7147fce4b5ab), [`ffe8dce`](https://github.com/medusajs/medusa/commit/ffe8dce9ab2b40cf3e38913b750c6eb9a765b2a8)]:
+  - @medusajs/admin-bundler@2.23.2
+  - @medusajs/framework@2.23.2
+  - @medusajs/core-flows@2.23.2
+  - @medusajs/bundler@2.23.2
+  - @medusajs/auth-emailpass@2.23.2
+  - @medusajs/search@2.23.2
+  - @medusajs/auth@2.23.2
+  - @medusajs/payment-stripe@2.23.2
+  - @medusajs/payment@2.23.2
+  - @medusajs/event-bus-redis@2.23.2
+  - @medusajs/cloud@2.23.2
+  - @medusajs/draft-order@2.23.2
+  - @medusajs/analytics@2.23.2
+  - @medusajs/api-key@2.23.2
+  - @medusajs/audit@2.23.2
+  - @medusajs/cache-inmemory@2.23.2
+  - @medusajs/cache-redis@2.23.2
+  - @medusajs/caching@2.23.2
+  - @medusajs/cart@2.23.2
+  - @medusajs/currency@2.23.2
+  - @medusajs/customer@2.23.2
+  - @medusajs/event-bus-local@2.23.2
+  - @medusajs/file@2.23.2
+  - @medusajs/fulfillment@2.23.2
+  - @medusajs/index@2.23.2
+  - @medusajs/inventory@2.23.2
+  - @medusajs/link-modules@2.23.2
+  - @medusajs/locking@2.23.2
+  - @medusajs/notification@2.23.2
+  - @medusajs/order@2.23.2
+  - @medusajs/pricing@2.23.2
+  - @medusajs/product@2.23.2
+  - @medusajs/promotion@2.23.2
+  - @medusajs/analytics-local@2.23.2
+  - @medusajs/analytics-posthog@2.23.2
+  - @medusajs/auth-github@2.23.2
+  - @medusajs/auth-google@2.23.2
+  - @medusajs/auth-oidc@2.23.2
+  - @medusajs/caching-redis@2.23.2
+  - @medusajs/file-local@2.23.2
+  - @medusajs/file-s3@2.23.2
+  - @medusajs/fulfillment-manual@2.23.2
+  - @medusajs/locking-postgres@2.23.2
+  - @medusajs/locking-redis@2.23.2
+  - @medusajs/notification-local@2.23.2
+  - @medusajs/notification-sendgrid@2.23.2
+  - @medusajs/payment-adyen@2.23.2
+  - @medusajs/search-postgres@2.23.2
+  - @medusajs/rbac@2.23.2
+  - @medusajs/region@2.23.2
+  - @medusajs/sales-channel@2.23.2
+  - @medusajs/settings@2.23.2
+  - @medusajs/stock-location@2.23.2
+  - @medusajs/store@2.23.2
+  - @medusajs/tax@2.23.2
+  - @medusajs/translation@2.23.2
+  - @medusajs/user@2.23.2
+  - @medusajs/workflow-engine-inmemory@2.23.2
+  - @medusajs/workflow-engine-redis@2.23.2
+  - @medusajs/telemetry@2.23.2
+
+## 2.23.1
+
+### Patch Changes
+
+- [#17980](https://github.com/medusajs/medusa/pull/17980) [`bfe6632`](https://github.com/medusajs/medusa/commit/bfe6632a059d1ecceb093bea68b867f4a626d147) Thanks [@srindom](https://github.com/srindom)! - feat(core-flows,auth): add validateAuthCallbackWorkflow with an authCallbackValidated hook that receives what the provider got back, and a storeTokens option to keep GitHub tokens out of provider_metadata
+
+- [#17971](https://github.com/medusajs/medusa/pull/17971) [`d017c01`](https://github.com/medusajs/medusa/commit/d017c01981a48d9b5da8d6171a0347573aa032a2) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - chore(medusa): add MEDUSA_LICENSE_CHECK_URL
+
+- [#18013](https://github.com/medusajs/medusa/pull/18013) [`36f0723`](https://github.com/medusajs/medusa/commit/36f0723258038e550d7a98eb6de74d3d16f46ed6) Thanks [@sradevski](https://github.com/sradevski)! - fix(medusa): record the actor, not the email, as the actor of a password update made with a reset token
+
+- [#17779](https://github.com/medusajs/medusa/pull/17779) [`d0cf9a1`](https://github.com/medusajs/medusa/commit/d0cf9a1c0b443422bde97039755ee5d68e269d5d) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,auth,auth-emailpass,utils,types): store when password was updated for refresh and MFA validation
+
+- [#17990](https://github.com/medusajs/medusa/pull/17990) [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore: license core packages under MIT only, limit the Enterprise license to the RBAC, OIDC, and Audit packages
+
+- Updated dependencies [[`bfe6632`](https://github.com/medusajs/medusa/commit/bfe6632a059d1ecceb093bea68b867f4a626d147), [`1606882`](https://github.com/medusajs/medusa/commit/1606882ea2ed144ebe87a4d43f3fd4eff5cfd8a3), [`127d901`](https://github.com/medusajs/medusa/commit/127d901eb1f970ad6e46cdd6b7a06b184e8ddbcd), [`de30abe`](https://github.com/medusajs/medusa/commit/de30abeb8882f7f3add21321fedfb194a667a962), [`b66d364`](https://github.com/medusajs/medusa/commit/b66d36466bdb215d9cd3d25323e16173fe6201c5), [`9229001`](https://github.com/medusajs/medusa/commit/922900146df75106bfb132699b1f4f3aaa4f6a0b), [`e710607`](https://github.com/medusajs/medusa/commit/e710607c1d1f9d086bee8c3574f2f2978181bebd), [`575d91c`](https://github.com/medusajs/medusa/commit/575d91c1c7da0bbec6d3c3023e6be2476ff70382), [`8a43169`](https://github.com/medusajs/medusa/commit/8a43169b555ce1f7b3358ebd50016e076f57f3ba), [`d0cf9a1`](https://github.com/medusajs/medusa/commit/d0cf9a1c0b443422bde97039755ee5d68e269d5d), [`d0f627d`](https://github.com/medusajs/medusa/commit/d0f627df80a83adfe9325238c831166e3fd235f4), [`c43459b`](https://github.com/medusajs/medusa/commit/c43459ba3eb5bce92da937f7867b8311325b229d), [`9ae9e32`](https://github.com/medusajs/medusa/commit/9ae9e32ca558d3a7985f2ec8f655ac182276a450), [`6f84e7e`](https://github.com/medusajs/medusa/commit/6f84e7ed6314db48679f27a0bd1646b051c17eae), [`650231f`](https://github.com/medusajs/medusa/commit/650231f94b0fc1b7bacd1efd1286fce8cd024c7e)]:
+  - @medusajs/auth@2.23.1
+  - @medusajs/auth-github@2.23.1
+  - @medusajs/auth-google@2.23.1
+  - @medusajs/auth-oidc@2.23.1
+  - @medusajs/core-flows@2.23.1
+  - @medusajs/draft-order@2.23.1
+  - @medusajs/order@2.23.1
+  - @medusajs/file-s3@2.23.1
+  - @medusajs/inventory@2.23.1
+  - @medusajs/promotion@2.23.1
+  - @medusajs/auth-emailpass@2.23.1
+  - @medusajs/telemetry@2.23.1
+  - @medusajs/framework@2.23.1
+  - @medusajs/link-modules@2.23.1
+  - @medusajs/rbac@2.23.1
+  - @medusajs/audit@2.23.1
+  - @medusajs/admin-bundler@2.23.1
+  - @medusajs/event-bus-redis@2.23.1
+  - @medusajs/cloud@2.23.1
+  - @medusajs/analytics@2.23.1
+  - @medusajs/api-key@2.23.1
+  - @medusajs/cache-inmemory@2.23.1
+  - @medusajs/cache-redis@2.23.1
+  - @medusajs/caching@2.23.1
+  - @medusajs/cart@2.23.1
+  - @medusajs/currency@2.23.1
+  - @medusajs/customer@2.23.1
+  - @medusajs/event-bus-local@2.23.1
+  - @medusajs/file@2.23.1
+  - @medusajs/fulfillment@2.23.1
+  - @medusajs/index@2.23.1
+  - @medusajs/locking@2.23.1
+  - @medusajs/notification@2.23.1
+  - @medusajs/payment@2.23.1
+  - @medusajs/pricing@2.23.1
+  - @medusajs/product@2.23.1
+  - @medusajs/analytics-local@2.23.1
+  - @medusajs/analytics-posthog@2.23.1
+  - @medusajs/caching-redis@2.23.1
+  - @medusajs/file-local@2.23.1
+  - @medusajs/fulfillment-manual@2.23.1
+  - @medusajs/locking-postgres@2.23.1
+  - @medusajs/locking-redis@2.23.1
+  - @medusajs/notification-local@2.23.1
+  - @medusajs/notification-sendgrid@2.23.1
+  - @medusajs/payment-adyen@2.23.1
+  - @medusajs/payment-stripe@2.23.1
+  - @medusajs/search-postgres@2.23.1
+  - @medusajs/region@2.23.1
+  - @medusajs/sales-channel@2.23.1
+  - @medusajs/search@2.23.1
+  - @medusajs/settings@2.23.1
+  - @medusajs/stock-location@2.23.1
+  - @medusajs/store@2.23.1
+  - @medusajs/tax@2.23.1
+  - @medusajs/translation@2.23.1
+  - @medusajs/user@2.23.1
+  - @medusajs/workflow-engine-inmemory@2.23.1
+  - @medusajs/workflow-engine-redis@2.23.1
+
+## 2.23.0
+
+### Minor Changes
+
+- [#17596](https://github.com/medusajs/medusa/pull/17596) [`2086f3d`](https://github.com/medusajs/medusa/commit/2086f3d573a1357815007c53f6a842227731898f) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(deps,framework,medusa): update OpenTelemetry to SDK 3.0 (`@opentelemetry/sdk-node` 0.301, `@opentelemetry/resources` 3, `@opentelemetry/instrumentation-pg` 0.78, `@opentelemetry/api` 1.10). `@opentelemetry/sdk-trace-node` is replaced by `@opentelemetry/sdk-trace`, so the `@medusajs/framework/opentelemetry/sdk-trace-node` subpath is renamed to `@medusajs/framework/opentelemetry/sdk-trace`. Use `TracerProvider` instead of `NodeTracerProvider`, and pass `{ exporter }` to `SimpleSpanProcessor` and `BatchSpanProcessor`. Exporters passed to `registerOtel` must target SDK 3.0. Traces now also include the `os.*` and `service.instance.id` resource attributes, which the SDK detects by default.
+
+- [#17614](https://github.com/medusajs/medusa/pull/17614) [`6d76b3b`](https://github.com/medusajs/medusa/commit/6d76b3b55154896d732d4f8ac6fc948bd36d958c) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(medusa,framework,utils,types,test-utils,admin-bundler,cli,loyalty-plugin): update express to v5
+
+- [#17628](https://github.com/medusajs/medusa/pull/17628) [`b1911eb`](https://github.com/medusajs/medusa/commit/b1911ebf3aef01dfebe897133dd8c4a320d297a1) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(dashboard,ui,icons,medusa,draft-order,loyalty-plugin): update react to v19
+
+### Patch Changes
+
+- [#17872](https://github.com/medusajs/medusa/pull/17872) [`a80733d`](https://github.com/medusajs/medusa/commit/a80733d0aa30dd1b15428b9c52c92eac4723f2b2) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,types,dashboard): guard admin-wide operations with dedicated RBAC policies instead of `*:*`, and require `search_index:read` to list search indexes
+
+- [#17902](https://github.com/medusajs/medusa/pull/17902) [`750659a`](https://github.com/medusajs/medusa/commit/750659aff00ee82bcdf232754a2c4010aed0fad2) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework,medusa): keep the session and admin middlewares after a backend HMR reload
+
+- [#17876](https://github.com/medusajs/medusa/pull/17876) [`43a1935`](https://github.com/medusajs/medusa/commit/43a1935a7fe9773863f8b0803132cfee903b9983) Thanks [@sradevski](https://github.com/sradevski)! - fix(medusa): stop setting `req.auth_context` in the login route and record who logged in as audit log metadata instead, for OAuth callbacks too
+
+- [#17901](https://github.com/medusajs/medusa/pull/17901) [`5b70bd6`](https://github.com/medusajs/medusa/commit/5b70bd653423ef532b318266b35447f3ef3028a7) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(core-flows,medusa): refresh the cart's payment collection when recalculating taxes, and reject tax recalculation on completed carts
+
+- [#17869](https://github.com/medusajs/medusa/pull/17869) [`e4388b6`](https://github.com/medusajs/medusa/commit/e4388b665257736ca1a2f2736c8a8807f257ef15) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,core-flows,types): scope admin feed notifications to the requesting user and address export and import notifications to the user who started them
+
+- [#17875](https://github.com/medusajs/medusa/pull/17875) [`0f9793f`](https://github.com/medusajs/medusa/commit/0f9793fbc26f6b9ecf32fc67e6a6084723c08f7a) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa): only list entities with active translation settings in GET /admin/translations/entities
+
+- Updated dependencies [[`182cf74`](https://github.com/medusajs/medusa/commit/182cf748cb162ec177df8d9e912319a77ee83111), [`00516a1`](https://github.com/medusajs/medusa/commit/00516a135a621293c224594378122d2e2e070c3a), [`a26679b`](https://github.com/medusajs/medusa/commit/a26679b88e5bdbd52111346eaa54e9b2debe9e66), [`542caef`](https://github.com/medusajs/medusa/commit/542caefc231959d2f98fefcea4291521b9aef94a), [`00516a1`](https://github.com/medusajs/medusa/commit/00516a135a621293c224594378122d2e2e070c3a), [`1f706de`](https://github.com/medusajs/medusa/commit/1f706dedf8796622b6a1b7aac795625099e3f9d8), [`0f579db`](https://github.com/medusajs/medusa/commit/0f579db7254a159b1e5ba444e283b088a8e27309), [`596230d`](https://github.com/medusajs/medusa/commit/596230d2ad16813858cbd09299514e09d9b67c23), [`b6fb70c`](https://github.com/medusajs/medusa/commit/b6fb70c1105ad4d05716b52f197c9a8bfa0eff46), [`015dd2a`](https://github.com/medusajs/medusa/commit/015dd2a5733cdf1396f1f412c8a936946eeb397b), [`6df0683`](https://github.com/medusajs/medusa/commit/6df0683abc1c363ce2bbcb101a345792fe006af8), [`d42343a`](https://github.com/medusajs/medusa/commit/d42343ac7c17f6c79b4999feb49d6574b23cbde3), [`45ab5b6`](https://github.com/medusajs/medusa/commit/45ab5b68c954ea7c000952a5e3263c60deadfa99), [`2086f3d`](https://github.com/medusajs/medusa/commit/2086f3d573a1357815007c53f6a842227731898f), [`6d76b3b`](https://github.com/medusajs/medusa/commit/6d76b3b55154896d732d4f8ac6fc948bd36d958c), [`b1911eb`](https://github.com/medusajs/medusa/commit/b1911ebf3aef01dfebe897133dd8c4a320d297a1), [`22a0676`](https://github.com/medusajs/medusa/commit/22a06766e1ecfbbb210b1e3d630230984c2d2508), [`840b266`](https://github.com/medusajs/medusa/commit/840b266aaff7fa425a59a28fe154e7aef8409f50), [`001bdd3`](https://github.com/medusajs/medusa/commit/001bdd32492cb4ce4328726186c9a3a6217e4a63), [`750659a`](https://github.com/medusajs/medusa/commit/750659aff00ee82bcdf232754a2c4010aed0fad2), [`9f30e68`](https://github.com/medusajs/medusa/commit/9f30e68d9eec3ee718091ca35a61e898cb5ff110), [`964ad71`](https://github.com/medusajs/medusa/commit/964ad715d9c74a8966de01e9cca5625f6f3e1ae7), [`28f3624`](https://github.com/medusajs/medusa/commit/28f36240207b180469b081a10dd3d0d2db075e43), [`5b70bd6`](https://github.com/medusajs/medusa/commit/5b70bd653423ef532b318266b35447f3ef3028a7), [`065a336`](https://github.com/medusajs/medusa/commit/065a3364a13369c7dbae23a518e4140d62d08a53), [`e4388b6`](https://github.com/medusajs/medusa/commit/e4388b665257736ca1a2f2736c8a8807f257ef15), [`0f485ea`](https://github.com/medusajs/medusa/commit/0f485eaaa2bb3f02dda4cf3bdf1917141fbe8b1a), [`71d020e`](https://github.com/medusajs/medusa/commit/71d020e6715b6708c3d3e10da4fc40d206310f6f), [`4f1baa0`](https://github.com/medusajs/medusa/commit/4f1baa07fb117a900400a61ebb2e7c6729717e04)]:
+  - @medusajs/audit@2.23.0
+  - @medusajs/rbac@2.23.0
+  - @medusajs/framework@2.23.0
+  - @medusajs/caching-redis@2.23.0
+  - @medusajs/caching@2.23.0
+  - @medusajs/core-flows@2.23.0
+  - @medusajs/workflow-engine-redis@2.23.0
+  - @medusajs/event-bus-redis@2.23.0
+  - @medusajs/cache-redis@2.23.0
+  - @medusajs/locking-redis@2.23.0
+  - @medusajs/admin-bundler@2.23.0
+  - @medusajs/draft-order@2.23.0
+  - @medusajs/cloud@2.23.0
+  - @medusajs/auth@2.23.0
+  - @medusajs/promotion@2.23.0
+  - @medusajs/product@2.23.0
+  - @medusajs/analytics@2.23.0
+  - @medusajs/api-key@2.23.0
+  - @medusajs/cache-inmemory@2.23.0
+  - @medusajs/cart@2.23.0
+  - @medusajs/currency@2.23.0
+  - @medusajs/customer@2.23.0
+  - @medusajs/event-bus-local@2.23.0
+  - @medusajs/file@2.23.0
+  - @medusajs/fulfillment@2.23.0
+  - @medusajs/index@2.23.0
+  - @medusajs/inventory@2.23.0
+  - @medusajs/link-modules@2.23.0
+  - @medusajs/locking@2.23.0
+  - @medusajs/notification@2.23.0
+  - @medusajs/order@2.23.0
+  - @medusajs/payment@2.23.0
+  - @medusajs/pricing@2.23.0
+  - @medusajs/analytics-local@2.23.0
+  - @medusajs/analytics-posthog@2.23.0
+  - @medusajs/auth-emailpass@2.23.0
+  - @medusajs/auth-github@2.23.0
+  - @medusajs/auth-google@2.23.0
+  - @medusajs/auth-oidc@2.23.0
+  - @medusajs/file-local@2.23.0
+  - @medusajs/file-s3@2.23.0
+  - @medusajs/fulfillment-manual@2.23.0
+  - @medusajs/locking-postgres@2.23.0
+  - @medusajs/notification-local@2.23.0
+  - @medusajs/notification-sendgrid@2.23.0
+  - @medusajs/payment-adyen@2.23.0
+  - @medusajs/payment-stripe@2.23.0
+  - @medusajs/search-postgres@2.23.0
+  - @medusajs/region@2.23.0
+  - @medusajs/sales-channel@2.23.0
+  - @medusajs/search@2.23.0
+  - @medusajs/settings@2.23.0
+  - @medusajs/stock-location@2.23.0
+  - @medusajs/store@2.23.0
+  - @medusajs/tax@2.23.0
+  - @medusajs/translation@2.23.0
+  - @medusajs/user@2.23.0
+  - @medusajs/workflow-engine-inmemory@2.23.0
+  - @medusajs/telemetry@2.23.0
+
+## 2.22.7
+
+### Patch Changes
+
+- [#17795](https://github.com/medusajs/medusa/pull/17795) [`3d9104d`](https://github.com/medusajs/medusa/commit/3d9104d131aa56e2490d14e3ed804d93592305fa) Thanks [@sradevski](https://github.com/sradevski)! - feat(framework,medusa,types,js-sdk,audit): record admin, RBAC, and auth mutations as audit logs, add the `audit` middleware route setting, and add the `GET /admin/audit-logs` API routes
+
+- [#17787](https://github.com/medusajs/medusa/pull/17787) [`b810334`](https://github.com/medusajs/medusa/commit/b810334cbf0c0ba3a401d82182ef06f2432e2716) Thanks [@sradevski](https://github.com/sradevski)! - feat(audit,types,utils,modules-sdk,framework,medusa): add the licensed Audit Module with built-in PostgreSQL and Medusa Cloud storage
+
+- [#17751](https://github.com/medusajs/medusa/pull/17751) [`48b6d2d`](https://github.com/medusajs/medusa/commit/48b6d2d42089f8f4ba846a30a84f2031eca34b0f) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(medusa,types,framework): use cross-module joins instead of the index module
+
+- [#17518](https://github.com/medusajs/medusa/pull/17518) [`b89101c`](https://github.com/medusajs/medusa/commit/b89101ca53b1ab106549df31e0c38a50e755aefc) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(cloud,utils,medusa,admin-shared,dashboard): add Medusa Cloud plugin that shows Cloud announcements in the admin, and a `sidebar.settings.before` injection zone
+
+- [#17096](https://github.com/medusajs/medusa/pull/17096) [`d3fdf50`](https://github.com/medusajs/medusa/commit/d3fdf50eda77fb9bce7c4bc52bbc440a8e8835ad) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,loyalty-plugin): import zod from @medusajs/framework/zod instead of the undeclared zod package
+
+- [#17754](https://github.com/medusajs/medusa/pull/17754) [`93d4cc3`](https://github.com/medusajs/medusa/commit/93d4cc370e1b31be28c9b93b465c5dcf176616fb) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(index,query,medusa,types,utils): deprecate the Index Module
+
+- [#17778](https://github.com/medusajs/medusa/pull/17778) [`33af8f3`](https://github.com/medusajs/medusa/commit/33af8f3b4b581aabb4e655307b3055b7263908ef) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(medusa,types,js-sdk): remove multiple policies from an RBAC role in one request
+
+- [#17741](https://github.com/medusajs/medusa/pull/17741) [`9db3748`](https://github.com/medusajs/medusa/commit/9db37488d4be757b0139aac1e15fb79ed395fc6c) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - chore: remove the translation feature flag and enable the Translation Module by default
+
+- [#17746](https://github.com/medusajs/medusa/pull/17746) [`90901f3`](https://github.com/medusajs/medusa/commit/90901f39c53ec1ee719dfda825ec576613bf5a1b) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(utils,medusa): invalidate cached localized reads and the admin translation list when a translation is created, updated or deleted
+
+- Updated dependencies [[`3d9104d`](https://github.com/medusajs/medusa/commit/3d9104d131aa56e2490d14e3ed804d93592305fa), [`b810334`](https://github.com/medusajs/medusa/commit/b810334cbf0c0ba3a401d82182ef06f2432e2716), [`beca252`](https://github.com/medusajs/medusa/commit/beca2525ebb9298caa9d7ad2266c12961b3470af), [`48b6d2d`](https://github.com/medusajs/medusa/commit/48b6d2d42089f8f4ba846a30a84f2031eca34b0f), [`75d8121`](https://github.com/medusajs/medusa/commit/75d81218810f5c8a60951a917d2f899bf3967d2f), [`6e82fd9`](https://github.com/medusajs/medusa/commit/6e82fd9e45b385bd533d73056ac470772063ccaf), [`acfab9e`](https://github.com/medusajs/medusa/commit/acfab9ef5ee189a45ad36923d6275db8354d14bd), [`b89101c`](https://github.com/medusajs/medusa/commit/b89101ca53b1ab106549df31e0c38a50e755aefc), [`6721eb4`](https://github.com/medusajs/medusa/commit/6721eb4684f4063369373909cf11de846a4c12bc), [`db78b61`](https://github.com/medusajs/medusa/commit/db78b61eb2e74218436fe96222f01b93d23dc895), [`cd22648`](https://github.com/medusajs/medusa/commit/cd226486af5c2e6ed4ed37a58f2186f6c9b173e2), [`7b6acee`](https://github.com/medusajs/medusa/commit/7b6acee3c6a96f295c65c1eaae79b0f73a675f9b), [`fc70e26`](https://github.com/medusajs/medusa/commit/fc70e260c60e8ff9ae39d21a148f4fd1996bdf64), [`0e9a222`](https://github.com/medusajs/medusa/commit/0e9a2222227eb923640a77c5f375cb0404405a34), [`beca252`](https://github.com/medusajs/medusa/commit/beca2525ebb9298caa9d7ad2266c12961b3470af), [`afd2820`](https://github.com/medusajs/medusa/commit/afd2820e0ff11193144a8de0e8ee7959784d157c), [`fd943bf`](https://github.com/medusajs/medusa/commit/fd943bf0ab1079947dd63758933b8adc5b22c114), [`ea7bc2e`](https://github.com/medusajs/medusa/commit/ea7bc2e2068f1cb295dbf4a1c4f0553b4d364eca), [`22e1999`](https://github.com/medusajs/medusa/commit/22e19995e9674be22f9eb1c150cdc12f94d46864), [`1fbc0f2`](https://github.com/medusajs/medusa/commit/1fbc0f2bd117a4629d195c774b36e474248cbb14), [`93d4cc3`](https://github.com/medusajs/medusa/commit/93d4cc370e1b31be28c9b93b465c5dcf176616fb), [`6ee524e`](https://github.com/medusajs/medusa/commit/6ee524ef2ee81c93f6096695342ff1ced232d990), [`9820993`](https://github.com/medusajs/medusa/commit/9820993308fdfece8b01bac080520eecce4bc833), [`41e9e46`](https://github.com/medusajs/medusa/commit/41e9e46d5064fe2d27b340f2b27310803e9a487b), [`45046df`](https://github.com/medusajs/medusa/commit/45046df18aecd14dd2717d23bc78ee4e19610a04), [`33af8f3`](https://github.com/medusajs/medusa/commit/33af8f3b4b581aabb4e655307b3055b7263908ef), [`7d27710`](https://github.com/medusajs/medusa/commit/7d277103cf070e895843751e9b6850b5a715d83f), [`28e20dd`](https://github.com/medusajs/medusa/commit/28e20ddbde369f606348041b4e0af709fd531d0b), [`9db3748`](https://github.com/medusajs/medusa/commit/9db37488d4be757b0139aac1e15fb79ed395fc6c), [`63a9811`](https://github.com/medusajs/medusa/commit/63a9811a38b8b3a7b5ee4d6d31c25c1cfc77940e), [`af5f602`](https://github.com/medusajs/medusa/commit/af5f6021a41fd7ec7afff0a43f0b917bfbc806e6), [`e0795ed`](https://github.com/medusajs/medusa/commit/e0795ed4cdbe63c0387c12635a306ebcd4ff575c), [`1c41c09`](https://github.com/medusajs/medusa/commit/1c41c095f67ea6ad1e5ff869a629bf579d72363f), [`08c9355`](https://github.com/medusajs/medusa/commit/08c9355d2008a9d04bd885a89d18a602a9d5e37c), [`81992a4`](https://github.com/medusajs/medusa/commit/81992a451685bb7e5cca99315a7196d7db906bf3)]:
+  - @medusajs/framework@2.22.7
+  - @medusajs/audit@2.22.7
+  - @medusajs/core-flows@2.22.7
+  - @medusajs/promotion@2.22.7
+  - @medusajs/caching@2.22.7
+  - @medusajs/cloud@2.22.7
+  - @medusajs/payment@2.22.7
+  - @medusajs/payment-stripe@2.22.7
+  - @medusajs/product@2.22.7
+  - @medusajs/index@2.22.7
+  - @medusajs/notification@2.22.7
+  - @medusajs/rbac@2.22.7
+  - @medusajs/event-bus-redis@2.22.7
+  - @medusajs/workflow-engine-redis@2.22.7
+  - @medusajs/link-modules@2.22.7
+  - @medusajs/translation@2.22.7
+  - @medusajs/admin-bundler@2.22.7
+  - @medusajs/analytics@2.22.7
+  - @medusajs/api-key@2.22.7
+  - @medusajs/auth@2.22.7
+  - @medusajs/cache-inmemory@2.22.7
+  - @medusajs/cache-redis@2.22.7
+  - @medusajs/cart@2.22.7
+  - @medusajs/currency@2.22.7
+  - @medusajs/customer@2.22.7
+  - @medusajs/event-bus-local@2.22.7
+  - @medusajs/file@2.22.7
+  - @medusajs/fulfillment@2.22.7
+  - @medusajs/inventory@2.22.7
+  - @medusajs/locking@2.22.7
+  - @medusajs/order@2.22.7
+  - @medusajs/pricing@2.22.7
+  - @medusajs/analytics-local@2.22.7
+  - @medusajs/analytics-posthog@2.22.7
+  - @medusajs/auth-emailpass@2.22.7
+  - @medusajs/auth-github@2.22.7
+  - @medusajs/auth-google@2.22.7
+  - @medusajs/auth-oidc@2.22.7
+  - @medusajs/caching-redis@2.22.7
+  - @medusajs/file-local@2.22.7
+  - @medusajs/file-s3@2.22.7
+  - @medusajs/fulfillment-manual@2.22.7
+  - @medusajs/locking-postgres@2.22.7
+  - @medusajs/locking-redis@2.22.7
+  - @medusajs/notification-local@2.22.7
+  - @medusajs/notification-sendgrid@2.22.7
+  - @medusajs/payment-adyen@2.22.7
+  - @medusajs/search-postgres@2.22.7
+  - @medusajs/region@2.22.7
+  - @medusajs/sales-channel@2.22.7
+  - @medusajs/search@2.22.7
+  - @medusajs/settings@2.22.7
+  - @medusajs/stock-location@2.22.7
+  - @medusajs/store@2.22.7
+  - @medusajs/tax@2.22.7
+  - @medusajs/user@2.22.7
+  - @medusajs/workflow-engine-inmemory@2.22.7
+  - @medusajs/draft-order@2.22.7
+  - @medusajs/telemetry@2.22.7
+
+## 2.22.6
+
+### Patch Changes
+
+- [#17721](https://github.com/medusajs/medusa/pull/17721) [`94774b6`](https://github.com/medusajs/medusa/commit/94774b6cf9ec67b3f5aabbff02a8b118d51a8783) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa): restart the dev server on Windows after a failed boot
+
+- Updated dependencies [[`9d9fd8d`](https://github.com/medusajs/medusa/commit/9d9fd8dbab62395df645a41a8c5db2e94a6e52a2), [`3e35fe3`](https://github.com/medusajs/medusa/commit/3e35fe35392092866945cc360d0b2bc0f7fff642)]:
+  - @medusajs/core-flows@2.22.6
+  - @medusajs/draft-order@2.22.6
+  - @medusajs/analytics@2.22.6
+  - @medusajs/api-key@2.22.6
+  - @medusajs/auth@2.22.6
+  - @medusajs/caching@2.22.6
+  - @medusajs/cart@2.22.6
+  - @medusajs/currency@2.22.6
+  - @medusajs/customer@2.22.6
+  - @medusajs/file@2.22.6
+  - @medusajs/fulfillment@2.22.6
+  - @medusajs/index@2.22.6
+  - @medusajs/inventory@2.22.6
+  - @medusajs/link-modules@2.22.6
+  - @medusajs/locking@2.22.6
+  - @medusajs/notification@2.22.6
+  - @medusajs/order@2.22.6
+  - @medusajs/payment@2.22.6
+  - @medusajs/pricing@2.22.6
+  - @medusajs/product@2.22.6
+  - @medusajs/promotion@2.22.6
+  - @medusajs/search-postgres@2.22.6
+  - @medusajs/rbac@2.22.6
+  - @medusajs/region@2.22.6
+  - @medusajs/sales-channel@2.22.6
+  - @medusajs/search@2.22.6
+  - @medusajs/settings@2.22.6
+  - @medusajs/stock-location@2.22.6
+  - @medusajs/store@2.22.6
+  - @medusajs/tax@2.22.6
+  - @medusajs/translation@2.22.6
+  - @medusajs/user@2.22.6
+  - @medusajs/workflow-engine-inmemory@2.22.6
+  - @medusajs/workflow-engine-redis@2.22.6
+  - @medusajs/admin-bundler@2.22.6
+  - @medusajs/framework@2.22.6
+  - @medusajs/telemetry@2.22.6
+  - @medusajs/cache-inmemory@2.22.6
+  - @medusajs/cache-redis@2.22.6
+  - @medusajs/event-bus-local@2.22.6
+  - @medusajs/event-bus-redis@2.22.6
+  - @medusajs/analytics-local@2.22.6
+  - @medusajs/analytics-posthog@2.22.6
+  - @medusajs/auth-emailpass@2.22.6
+  - @medusajs/auth-github@2.22.6
+  - @medusajs/auth-google@2.22.6
+  - @medusajs/auth-oidc@2.22.6
+  - @medusajs/caching-redis@2.22.6
+  - @medusajs/file-local@2.22.6
+  - @medusajs/file-s3@2.22.6
+  - @medusajs/fulfillment-manual@2.22.6
+  - @medusajs/locking-postgres@2.22.6
+  - @medusajs/locking-redis@2.22.6
+  - @medusajs/notification-local@2.22.6
+  - @medusajs/notification-sendgrid@2.22.6
+  - @medusajs/payment-adyen@2.22.6
+  - @medusajs/payment-stripe@2.22.6
+
+## 2.22.5
+
+### Patch Changes
+
+- [#17563](https://github.com/medusajs/medusa/pull/17563) [`a639480`](https://github.com/medusajs/medusa/commit/a63948083a6281465d5cf8c66308a1325001b760) Thanks [@kristianjakschnltg](https://github.com/kristianjakschnltg)! - feat(promotion,utils,types,medusa,dashboard): add target selection strategy for buy-get promotions
+
+  Adds `application_method.target_selection_strategy` to choose which eligible items a Buy X Get Y promotion discounts. The default, `most_expensive_first`, keeps the current behaviour. `cheapest_first` discounts the cheapest eligible units across the cart: for "buy 3, get 1 free" with eight units priced 100 to 800, the 100 and 200 units are discounted instead of 100 and 500. The option is available in the admin promotion create and edit forms.
+
+- Updated dependencies [[`74a2c09`](https://github.com/medusajs/medusa/commit/74a2c09031afb2f673ce63bc884a55fe35d72c1e), [`a639480`](https://github.com/medusajs/medusa/commit/a63948083a6281465d5cf8c66308a1325001b760), [`f0c6591`](https://github.com/medusajs/medusa/commit/f0c65918e3b619fdc498a577ec0eb52f6b02313b), [`eed32be`](https://github.com/medusajs/medusa/commit/eed32be50329ffa20fd4d6e8385de87d9bff1422), [`7dd3c28`](https://github.com/medusajs/medusa/commit/7dd3c28fba6b74aaab84612b696cab597e12c667), [`10c7d1d`](https://github.com/medusajs/medusa/commit/10c7d1d9ae2e61947423888518305754bac010a9)]:
+  - @medusajs/payment@2.22.5
+  - @medusajs/promotion@2.22.5
+  - @medusajs/draft-order@2.22.5
+  - @medusajs/framework@2.22.5
+  - @medusajs/core-flows@2.22.5
+  - @medusajs/event-bus-redis@2.22.5
+  - @medusajs/admin-bundler@2.22.5
+  - @medusajs/analytics@2.22.5
+  - @medusajs/api-key@2.22.5
+  - @medusajs/auth@2.22.5
+  - @medusajs/cache-inmemory@2.22.5
+  - @medusajs/cache-redis@2.22.5
+  - @medusajs/caching@2.22.5
+  - @medusajs/cart@2.22.5
+  - @medusajs/currency@2.22.5
+  - @medusajs/customer@2.22.5
+  - @medusajs/event-bus-local@2.22.5
+  - @medusajs/file@2.22.5
+  - @medusajs/fulfillment@2.22.5
+  - @medusajs/index@2.22.5
+  - @medusajs/inventory@2.22.5
+  - @medusajs/link-modules@2.22.5
+  - @medusajs/locking@2.22.5
+  - @medusajs/notification@2.22.5
+  - @medusajs/order@2.22.5
+  - @medusajs/pricing@2.22.5
+  - @medusajs/product@2.22.5
+  - @medusajs/analytics-local@2.22.5
+  - @medusajs/analytics-posthog@2.22.5
+  - @medusajs/auth-emailpass@2.22.5
+  - @medusajs/auth-github@2.22.5
+  - @medusajs/auth-google@2.22.5
+  - @medusajs/auth-oidc@2.22.5
+  - @medusajs/caching-redis@2.22.5
+  - @medusajs/file-local@2.22.5
+  - @medusajs/file-s3@2.22.5
+  - @medusajs/fulfillment-manual@2.22.5
+  - @medusajs/locking-postgres@2.22.5
+  - @medusajs/locking-redis@2.22.5
+  - @medusajs/notification-local@2.22.5
+  - @medusajs/notification-sendgrid@2.22.5
+  - @medusajs/payment-adyen@2.22.5
+  - @medusajs/payment-stripe@2.22.5
+  - @medusajs/search-postgres@2.22.5
+  - @medusajs/rbac@2.22.5
+  - @medusajs/region@2.22.5
+  - @medusajs/sales-channel@2.22.5
+  - @medusajs/search@2.22.5
+  - @medusajs/settings@2.22.5
+  - @medusajs/stock-location@2.22.5
+  - @medusajs/store@2.22.5
+  - @medusajs/tax@2.22.5
+  - @medusajs/translation@2.22.5
+  - @medusajs/user@2.22.5
+  - @medusajs/workflow-engine-inmemory@2.22.5
+  - @medusajs/workflow-engine-redis@2.22.5
+  - @medusajs/telemetry@2.22.5
+
+## 2.22.4
+
+### Patch Changes
+
+- [#17655](https://github.com/medusajs/medusa/pull/17655) [`7167fa2`](https://github.com/medusajs/medusa/commit/7167fa2e6b0675000f18267923eca4c61908fed9) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(core-flows,medusa): document RBAC workflows and API routes
+
+- Updated dependencies [[`d8b4839`](https://github.com/medusajs/medusa/commit/d8b48391d45f8e90090b2f9d43ba70d1ee88bc9c), [`3a0cbbb`](https://github.com/medusajs/medusa/commit/3a0cbbb89ff547928a5a98365a4beab16bd57d6f), [`3d85f84`](https://github.com/medusajs/medusa/commit/3d85f848e2f01422efc1e4a8b37e6441fc3f7cc5), [`7167fa2`](https://github.com/medusajs/medusa/commit/7167fa2e6b0675000f18267923eca4c61908fed9), [`62339fd`](https://github.com/medusajs/medusa/commit/62339fd120ac0b3be1fdab8f0f286a4ddd3d5496), [`199c263`](https://github.com/medusajs/medusa/commit/199c2635d3662e9a73c1949ef3d7974a6428d7f9)]:
+  - @medusajs/auth@2.22.4
+  - @medusajs/auth-emailpass@2.22.4
+  - @medusajs/framework@2.22.4
+  - @medusajs/core-flows@2.22.4
+  - @medusajs/notification-sendgrid@2.22.4
+  - @medusajs/draft-order@2.22.4
+  - @medusajs/telemetry@2.22.4
+  - @medusajs/admin-bundler@2.22.4
+  - @medusajs/analytics@2.22.4
+  - @medusajs/api-key@2.22.4
+  - @medusajs/caching@2.22.4
+  - @medusajs/cart@2.22.4
+  - @medusajs/currency@2.22.4
+  - @medusajs/customer@2.22.4
+  - @medusajs/file@2.22.4
+  - @medusajs/fulfillment@2.22.4
+  - @medusajs/index@2.22.4
+  - @medusajs/inventory@2.22.4
+  - @medusajs/link-modules@2.22.4
+  - @medusajs/locking@2.22.4
+  - @medusajs/notification@2.22.4
+  - @medusajs/order@2.22.4
+  - @medusajs/payment@2.22.4
+  - @medusajs/pricing@2.22.4
+  - @medusajs/product@2.22.4
+  - @medusajs/promotion@2.22.4
+  - @medusajs/search-postgres@2.22.4
+  - @medusajs/rbac@2.22.4
+  - @medusajs/region@2.22.4
+  - @medusajs/sales-channel@2.22.4
+  - @medusajs/search@2.22.4
+  - @medusajs/settings@2.22.4
+  - @medusajs/stock-location@2.22.4
+  - @medusajs/store@2.22.4
+  - @medusajs/tax@2.22.4
+  - @medusajs/translation@2.22.4
+  - @medusajs/user@2.22.4
+  - @medusajs/workflow-engine-inmemory@2.22.4
+  - @medusajs/workflow-engine-redis@2.22.4
+  - @medusajs/cache-inmemory@2.22.4
+  - @medusajs/cache-redis@2.22.4
+  - @medusajs/event-bus-local@2.22.4
+  - @medusajs/event-bus-redis@2.22.4
+  - @medusajs/analytics-local@2.22.4
+  - @medusajs/analytics-posthog@2.22.4
+  - @medusajs/auth-github@2.22.4
+  - @medusajs/auth-google@2.22.4
+  - @medusajs/auth-oidc@2.22.4
+  - @medusajs/caching-redis@2.22.4
+  - @medusajs/file-local@2.22.4
+  - @medusajs/file-s3@2.22.4
+  - @medusajs/fulfillment-manual@2.22.4
+  - @medusajs/locking-postgres@2.22.4
+  - @medusajs/locking-redis@2.22.4
+  - @medusajs/notification-local@2.22.4
+  - @medusajs/payment-adyen@2.22.4
+  - @medusajs/payment-stripe@2.22.4
+
 ## 2.22.3
 
 ### Patch Changes

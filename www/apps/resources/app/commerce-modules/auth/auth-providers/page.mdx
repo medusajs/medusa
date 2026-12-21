@@ -53,6 +53,18 @@ Refer to the [Create Auth Module Provider](/references/auth/provider) guide to l
 
 ---
 
+## Use an Auth Module Provider on Cloud
+
+On Cloud, Medusa registers the Emailpass Auth Module Provider by default, the same as locally. To use other auth providers in a deployed environment:
+
+1. Add the provider to the `providers` option of the Auth Module in `medusa-config.ts`.
+2. Add the environment variables that the provider's options use in your Cloud environment's [Environment variables settings](!cloud!/environments/environment-variables#add-environment-variables-on-cloud). Mark secrets, such as API keys, as **Sensitive**, and enable the **Build** toggle, since `medusa-config.ts` reads them during the build. For local development, add the same variables to your `.env` file.
+3. Commit the changes and push them to the branch that your Cloud environment tracks. Cloud then [creates a deployment](!cloud!/deployments#how-are-deployments-created), and the Medusa application registers the provider when it starts.
+
+Each provider's guide, such as the [Google Auth Module Provider](./google/page.mdx) guide, lists the environment variables it needs.
+
+---
+
 ## Configure Allowed Auth Providers of Actor Types
 
 By default, the `user` actor type is restricted to the `emailpass` provider. All other actor types (for example, `customer`) can authenticate with any installed Auth Module Provider unless you explicitly restrict them.
@@ -64,8 +76,8 @@ module.exports = defineConfig({
   projectConfig: {
     http: {
       authMethodsPerActor: {
-        user: ["emailpass", "google"],
-        customer: ["emailpass"],
+        user: ["emailpass"],
+        customer: ["emailpass", "google"],
       },
       // ...
     },
@@ -79,6 +91,19 @@ module.exports = defineConfig({
 When you specify the `authMethodsPerActor` configuration, it overrides the default. So, if you don't specify any providers for an actor type, users of that actor type can't authenticate with any provider.
 
 </Note>
+
+### Public Auth Providers for Admin Users
+
+When an admin logs in to the Medusa Admin with a third-party provider for the first time, Medusa creates an admin user for their account without an invite. The Google and GitHub Auth Module Providers accept any Google or GitHub account, and they don't have an option to restrict the accounts that can authenticate.
+
+So, if you allow the `user` actor type to use them, anyone with a Google or GitHub account can become an admin user of your store.
+
+To let admin users log in with a third-party service, use one of the following instead:
+
+- The [OIDC Auth Module Provider](../../../enterprise/sso/page.mdx) with its [allowed_email_domains option](../../../enterprise/sso/provider-options/page.mdx#allowed_email_domains), which restricts authentication to your organization's email domains.
+- An identity provider that only authenticates the members of your organization, such as Okta or Microsoft Entra ID.
+
+If you already allow the `user` actor type to use a public auth provider, remove the provider from the `user` array, then review the admin users in your store and delete the ones you don't recognize.
 
 ---
 

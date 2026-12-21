@@ -36,7 +36,8 @@ export function getComputedActionsForItems(
   items: PromotionTypes.ComputeActionContext[TargetType.ITEMS],
   appliedPromotionsMap: Map<string, number>,
   allocationOverride?: ApplicationMethodAllocationValues,
-  attributeUsage?: CampaignBudgetUsageDTO
+  attributeUsage?: CampaignBudgetUsageDTO,
+  budgetAllottedAmounts?: Map<string, BigNumberInput>
 ): PromotionTypes.ComputeActions[] {
   validateContext("items", items)
 
@@ -45,7 +46,8 @@ export function getComputedActionsForItems(
     items,
     appliedPromotionsMap,
     allocationOverride,
-    attributeUsage
+    attributeUsage,
+    budgetAllottedAmounts
   )
 }
 
@@ -54,7 +56,8 @@ function applyPromotionToItems(
   items: PromotionTypes.ComputeActionContext[TargetType.ITEMS],
   appliedPromotionsMap: Map<string, BigNumberInput>,
   allocationOverride?: ApplicationMethodAllocationValues,
-  attributeUsage?: CampaignBudgetUsageDTO
+  attributeUsage?: CampaignBudgetUsageDTO,
+  budgetAllottedAmounts?: Map<string, BigNumberInput>
 ): PromotionTypes.ComputeActions[] {
   const { application_method: applicationMethod } = promotion
 
@@ -89,6 +92,9 @@ function applyPromotionToItems(
   const promotionValue = applicationMethod?.value ?? 0
   const maxQuantity = applicationMethod?.max_quantity!
   let remainingQuota = maxQuantity ?? 0
+  const remainingQuotaByVariant = new Map<string, number>()
+  const isEachWithMaxQuantity =
+    allocation === ApplicationMethodAllocation.EACH && maxQuantity != null
 
   let lineItemsAmount = MathBN.convert(0)
   if (allocation === ApplicationMethodAllocation.ACROSS) {
@@ -130,10 +136,18 @@ function applyPromotionToItems(
 
     const appliedPromoValue = appliedPromotionsMap.get(item.id) ?? 0
 
+    const variantKey = item.variant_id ?? item.id
+    const remainingVariantQuota =
+      remainingQuotaByVariant.get(variantKey) ?? maxQuantity
+
+    if (isEachWithMaxQuantity && remainingVariantQuota <= 0) {
+      continue
+    }
+
     const effectiveMaxQuantity =
       allocation === ApplicationMethodAllocation.ONCE
         ? Math.min(remainingQuota ?? 0, Number(item.quantity))
-        : maxQuantity
+        : remainingVariantQuota
 
     // If the allocation is once, we rely on the existing logic for each allocation, as the calculate is the same: apply the promotion value to the line item
     const effectiveAllocation =
@@ -161,7 +175,8 @@ function applyPromotionToItems(
     const budgetExceededAction = computeActionForBudgetExceeded(
       promotion,
       amount,
-      attributeUsage
+      attributeUsage,
+      budgetAllottedAmounts
     )
 
     if (budgetExceededAction) {
@@ -185,6 +200,13 @@ function applyPromotionToItems(
         Number(item.quantity)
       )
       remainingQuota -= quantityApplied
+    }
+
+    if (isEachWithMaxQuantity) {
+      remainingQuotaByVariant.set(
+        variantKey,
+        Math.max(remainingVariantQuota - Number(item.quantity), 0)
+      )
     }
 
     if (isTargetLineItems || isTargetOrder) {
@@ -240,6 +262,16 @@ function getValidItemsForPromotion(
       return false
     }
 
+    if (
+      !isTargetShippingMethod &&
+      !meetsLineItemMinQuantity(
+        item as PromotionTypes.ComputeActionItemLine,
+        promotion.application_method?.line_item_min_quantity
+      )
+    ) {
+      return false
+    }
+
     if (!hasTargetRules) {
       return true
     }
@@ -250,4 +282,20 @@ function getValidItemsForPromotion(
       ApplicationMethodTargetType.ITEMS
     )
   })
+}
+
+/**
+ * Whether the line item's own quantity reaches the application method's
+ * `line_item_min_quantity`. Quantities of other line items are not taken into account,
+ * so two lines of 2 don't satisfy a `line_item_min_quantity` of 3.
+ */
+function meetsLineItemMinQuantity(
+  item: PromotionTypes.ComputeActionItemLine,
+  lineItemMinQuantity: BigNumberInput | null | undefined
+): boolean {
+  if (lineItemMinQuantity === null || lineItemMinQuantity === undefined) {
+    return true
+  }
+
+  return MathBN.gte(item.quantity, lineItemMinQuantity)
 }

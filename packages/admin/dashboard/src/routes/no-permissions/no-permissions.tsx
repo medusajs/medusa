@@ -1,8 +1,21 @@
-import { ExclamationCircle } from "@medusajs/icons"
+import { ExclamationCircle, Spinner } from "@medusajs/icons"
 import { Container, Heading, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
+import { usePermissions } from "../../providers/permissions-provider"
 
-export const NoPermissions = () => {
+export interface NoPermissionsProps {
+  /**
+   * Whether the current user has at least one role assigned. When `false`,
+   * the page asks the user to request a role from an administrator.
+   *
+   * @defaultValue true
+   */
+  hasRoleAssignment?: boolean
+}
+
+export const NoPermissions = ({
+  hasRoleAssignment = true,
+}: NoPermissionsProps) => {
   const { t } = useTranslation()
 
   return (
@@ -15,11 +28,29 @@ export const NoPermissions = () => {
           <div className="flex flex-col gap-y-1">
             <Heading level="h2">{t("permissions.noPermissions.title")}</Heading>
             <Text className="text-ui-fg-subtle">
-              {t("permissions.noPermissions.description")}
+              {hasRoleAssignment
+                ? t("permissions.noPermissions.description")
+                : t("permissions.noPermissions.noRoleDescription")}
             </Text>
           </div>
         </div>
       </Container>
     </div>
   )
+}
+
+export const NoPermissionsRoute = () => {
+  const { policy, isLoading } = usePermissions()
+
+  if (isLoading) {
+    return (
+      <div className="flex min-h-[60vh] w-full items-center justify-center">
+        <Spinner className="text-ui-fg-interactive animate-spin" />
+      </div>
+    )
+  }
+
+  const hasRoleAssignment = policy ? !!policy.roles?.length : true
+
+  return <NoPermissions hasRoleAssignment={hasRoleAssignment} />
 }

@@ -1,5 +1,47 @@
 # @medusajs/http-types-generator
 
+## 2.25.1
+
+## 2.25.0
+
+## 2.24.3
+
+## 2.24.2
+
+## 2.24.1
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18100](https://github.com/medusajs/medusa/pull/18100) [`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68) Thanks [@dependabot](https://github.com/apps/dependabot)! - chore(framework,cli,http-types-generator,admin-bundler): bump glob to 14.0.6 to pick up the fix for GHSA-qxr8-q827-836c
+
+## 2.23.2
+
+## 2.23.1
+
+## 2.23.0
+
+## 2.22.7
+
+### Patch Changes
+
+- [#17752](https://github.com/medusajs/medusa/pull/17752) [`ca52dd8`](https://github.com/medusajs/medusa/commit/ca52dd80d23c43dfe49b512baf3f8fa28762c4b5) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(http-types-generator): emit fields with a `.default()` value as optional
+
+- [#17753](https://github.com/medusajs/medusa/pull/17753) [`4af2ddc`](https://github.com/medusajs/medusa/commit/4af2ddc226e7145f5c8b6d190e35accd0b0b1692) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(http-types-generator): accept tsconfig files with comments and trailing commas
+
+## 2.22.6
+
+## 2.22.5
+
+No changes in this release.
+
+## 2.22.4
+
+### Patch Changes
+
+- [#17647](https://github.com/medusajs/medusa/pull/17647) [`199c263`](https://github.com/medusajs/medusa/commit/199c2635d3662e9a73c1949ef3d7974a6428d7f9) Thanks [@shahednasser](https://github.com/shahednasser)! - chore: upgrade TypeScript to 6.0.3
+
 ## 2.22.3
 
 ### Patch Changes

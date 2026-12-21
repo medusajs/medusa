@@ -693,7 +693,7 @@ function TruncatedCell({ children }: { children: React.ReactNode }) {
     // wraps inside the bubble instead of overflowing it.
     <Tooltip
       content={state.text}
-      hidden={!state.overflow}
+      hidden={!state.overflow || !state.text.trim()}
       className="max-w-[360px] break-words"
     >
       <div ref={ref} className="truncate" onMouseEnter={check}>

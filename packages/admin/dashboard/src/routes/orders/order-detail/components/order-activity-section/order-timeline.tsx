@@ -767,7 +767,7 @@ const OrderActivityCollapsible = ({
       {!open && (
         <div className="grid grid-cols-[20px_1fr] items-start gap-2">
           <div className="flex size-full flex-col items-center">
-            <div className="w-px flex-1 border-ui-border-strong bg-[linear-gradient(var(--border-strong)_33%,rgba(255,255,255,0)_0%)] bg-[length:1px_3px] bg-right bg-repeat-y" />
+            <div className="w-px flex-1 border-ui-border-strong bg-[linear-gradient(var(--border-strong)_33%,rgba(255,255,255,0)_0%)] bg-size-[1px_3px] bg-right bg-repeat-y" />
           </div>
           <div className="pb-4">
             <RadixCollapsible.Trigger className="text-left">
@@ -1003,7 +1003,7 @@ const ClaimBody = ({
     <div>
       {outboundItems > 0 && (
         <Text size="small" className="text-ui-fg-subtle">
-          {t("orders.activity.events.claim.itemsInbound", {
+          {t("orders.activity.events.claim.itemsOutbound", {
             count: outboundItems,
           })}
         </Text>
@@ -1011,7 +1011,7 @@ const ClaimBody = ({
 
       {inboundItems > 0 && (
         <Text size="small" className="text-ui-fg-subtle">
-          {t("orders.activity.events.claim.itemsOutbound", {
+          {t("orders.activity.events.claim.itemsInbound", {
             count: inboundItems,
           })}
         </Text>
@@ -1082,7 +1082,7 @@ const ExchangeBody = ({
     <div>
       {outboundItems > 0 && (
         <Text size="small" className="text-ui-fg-subtle">
-          {t("orders.activity.events.exchange.itemsInbound", {
+          {t("orders.activity.events.exchange.itemsOutbound", {
             count: outboundItems,
           })}
         </Text>
@@ -1090,7 +1090,7 @@ const ExchangeBody = ({
 
       {inboundItems > 0 && (
         <Text size="small" className="text-ui-fg-subtle">
-          {t("orders.activity.events.exchange.itemsOutbound", {
+          {t("orders.activity.events.exchange.itemsInbound", {
             count: inboundItems,
           })}
         </Text>

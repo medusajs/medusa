@@ -52,7 +52,7 @@ export class Campaign {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCampaignResponse>(
-      `/admin/campaigns/${id}`,
+      `/admin/campaigns/${encodeURIComponent(id)}`,
       {
         headers,
         query,
@@ -172,7 +172,7 @@ export class Campaign {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCampaignResponse>(
-      `/admin/campaigns/${id}`,
+      `/admin/campaigns/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -197,7 +197,7 @@ export class Campaign {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.DeleteResponse<"campaign">>(
-      `/admin/campaigns/${id}`,
+      `/admin/campaigns/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -230,7 +230,7 @@ export class Campaign {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminCampaignResponse>(
-      `/admin/campaigns/${id}/promotions`,
+      `/admin/campaigns/${encodeURIComponent(id)}/promotions`,
       {
         method: "POST",
         headers,

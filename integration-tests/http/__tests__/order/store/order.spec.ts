@@ -159,6 +159,29 @@ medusaIntegrationTestRunner({
         expect(response.data.order.shipping_address).toBeTruthy()
       })
 
+      it("should not return fulfillment provider data", async () => {
+        await api.post(
+          `/admin/orders/${order.id}/fulfillments`,
+          {
+            shipping_option_id: seeder.shippingOption.id,
+            location_id: seeder.stockLocation.id,
+            items: [{ id: order.items[0].id, quantity: 1 }],
+          },
+          adminHeaders
+        )
+
+        const response = await api.get(
+          `/store/orders/${order.id}`,
+          storeHeaders
+        )
+
+        expect(response.data.order.fulfillment_status).toEqual("fulfilled")
+        expect(response.data.order.fulfillments).toHaveLength(1)
+        expect(response.data.order.fulfillments[0].data).toBeUndefined()
+        expect(response.data.order.fulfillments[0].metadata).toBeUndefined()
+        expect(response.data.order.fulfillments[0].provider_id).toBeUndefined()
+      })
+
       // TODO: This should have thrown an error, but doesn't seem to.
       it.skip("should throw an error when fetching draft order", async () => {
         const response = await api

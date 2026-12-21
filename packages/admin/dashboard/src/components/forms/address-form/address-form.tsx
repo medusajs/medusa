@@ -4,6 +4,7 @@ import { z } from "zod"
 
 import { HttpTypes } from "@medusajs/types"
 import { Control } from "react-hook-form"
+import { getCountryDisplayName } from "../../../lib/data/countries"
 import { AddressSchema } from "../../../lib/schemas"
 import { Form } from "../../common/form"
 import { CountrySelect } from "../../inputs/country-select"
@@ -206,7 +207,7 @@ export const AddressForm = ({
                                 key={country.iso_2}
                                 value={country.iso_2}
                               >
-                                {country.display_name}
+                                {getCountryDisplayName(country)}
                               </Select.Item>
                             )
                           })}

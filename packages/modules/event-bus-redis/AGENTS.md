@@ -24,7 +24,7 @@ module.exports = defineConfig({
   - `jobOptions`: defaults for every emitted job (BullMQ `JobsOptions`), overridable per `emit`.
 - Used automatically on Medusa Cloud when `REDIS_URL` is set (with `workerOptions: { concurrency: 1 }`).
 - Emit options (second arg of `emit`): BullMQ job options plus `internal` and `groupedEventsTTL` (seconds, default 600). Per-message `options` override both.
-- Methods: `emit`, `subscribe` (supports `"*"`), `unsubscribe`, `releaseGroupedEvents`, `clearGroupedEvents(eventGroupId, { eventNames? })`, `addInterceptor`.
+- Methods: `emit`, `subscribe` (supports `"*"`; `{ inProcess: true }` as the third argument runs it in-process, see Gotchas), `unsubscribe`, `releaseGroupedEvents`, `clearGroupedEvents(eventGroupId, { eventNames? })`, `addInterceptor`.
 - No data models, links, or providers.
 - Docs: https://docs.medusajs.com/resources/infrastructure-modules/event/redis.md, https://docs.medusajs.com/resources/infrastructure-modules/event.md
 
@@ -42,14 +42,16 @@ module.exports = defineConfig({
 ```bash
 yarn build
 yarn test                  # src/services/__tests__/event-bus.ts (mocked BullMQ)
-yarn test:integration      # integration-tests/__tests__/index.spec.ts
+yarn test:integration      # integration-tests/__tests__/index.spec.ts, needs Redis at REDIS_URL (default localhost:6379); loads the built `dist`, so run `yarn build` first
 ```
 
 ## Gotchas
 
-- Events are only queued if the emitting process has a subscriber for that name (or `"*"`). Subscribers are loaded in every worker mode for this reason, even though only worker/shared instances process jobs.
+- In-process subscribers (`subscribe(..., { inProcess: true })`) run on the instance that calls `emit` (ignoring `delay`), or `releaseGroupedEvents` for a grouped event, at most once and without retries. `emit` doesn't wait for them, and their errors are logged. They don't count as subscribers for queueing, and `worker_` never runs them. Nothing is queued for them, so if the instance crashes before one finishes, it misses the event: use them only for work that is safe to miss, such as cache invalidation.
+- Events are only queued if the emitting process has a regular (not in-process) subscriber for that name (or `"*"`). Subscribers are loaded in every worker mode for this reason, even though only worker/shared instances process jobs.
 - With the default `attempts: 1`, failed subscribers are logged and never retried. Set `attempts` (and backoff) in `jobOptions` or per emit.
 - Missing `redisUrl` throws at load time; a failed connection is only logged.
 - Grouped events that are never released expire after `groupedEventsTTL` (600s default). Long-running workflows need a higher TTL.
-- Priorities outside `1..EventPriority.LOWEST` are replaced with the default, with a warning.
+- Priorities outside `1..EventPriority.LOWEST` are replaced with the default, with a warning. `EventPriority.LOWEST` (2,097,151) is BullMQ's maximum priority; BullMQ throws above it.
+- BullMQ v6 rejects custom job ids containing `:`, so `jobId` colons are replaced with `|` before jobs are added (including released grouped events). Look jobs up in BullMQ by the replaced id. The deprecated `debounce` option (removed in v6) is passed as `deduplication`.
 - Event payloads are JSON-serialized into Redis; metadata dates are restored with `parseEventMetadataDates`, but `data` is not.

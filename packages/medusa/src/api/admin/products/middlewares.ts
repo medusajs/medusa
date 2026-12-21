@@ -3,21 +3,20 @@ import {
   validateAndTransformQuery,
 } from "@medusajs/framework"
 import {
+  applyCrossModuleFilter,
   authorize,
   authorizeIfNecessary,
   AuthenticatedMedusaRequest,
-  maybeApplyLinkFilter,
   MiddlewareRoute,
 } from "@medusajs/framework/http"
-import { FeatureFlag, PolicyOperation } from "@medusajs/framework/utils"
+import type { PolicyAction } from "@medusajs/framework/types"
+import { PolicyOperation } from "@medusajs/framework/utils"
 import multer from "multer"
-import IndexEngineFeatureFlag from "../../../feature-flags/index-engine"
 import { DEFAULT_BATCH_ENDPOINTS_SIZE_LIMIT } from "../../../utils/middlewares"
 import { createBatchBody } from "../../utils/validators"
 import { AdminGetProductVariantsParams } from "../product-variants/validators"
 import * as QueryConfig from "./query-config"
 import { Entities } from "./query-config"
-import { maybeApplyPriceListsFilter } from "./utils"
 import {
   AdminBatchCreateVariantInventoryItem,
   AdminBatchDeleteVariantInventoryItem,
@@ -44,6 +43,7 @@ import {
   CreateProduct,
   CreateProductVariant,
 } from "./validators"
+import { paramAuditResource } from "../../utils/audit"
 
 const upload = multer({ storage: multer.memoryStorage() })
 
@@ -105,9 +105,29 @@ const authorizeNestedProductWrites = <TBody>(
   ]
 }
 
+/**
+ * An import writes variants, prices, and sales channels from the file, and its
+ * update rows replace each product's variants, so it needs their policies too.
+ */
+const importProductsPolicies: PolicyAction[] = [
+  {
+    resource: Entities.product,
+    operation: [PolicyOperation.create, PolicyOperation.update],
+  },
+  {
+    resource: Entities.product_variant,
+    operation: [
+      PolicyOperation.create,
+      PolicyOperation.update,
+      PolicyOperation.delete,
+    ],
+  },
+  { resource: "sales_channel", operation: PolicyOperation.update },
+]
+
 export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
   {
-    matcher: "/admin/products/*",
+    matcher: "/admin/products/{*splat}",
     middlewares: [
       authorize([
         {
@@ -118,7 +138,7 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
     ],
   },
   {
-    matcher: "/admin/products/*/variants/*",
+    matcher: "/admin/products/{*splat}/variants/{*splat}",
     middlewares: [
       authorize([
         {
@@ -129,7 +149,7 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
     ],
   },
   {
-    matcher: "/admin/products/*/options/*",
+    matcher: "/admin/products/{*splat}/options/{*splat}",
     middlewares: [
       authorize([
         {
@@ -140,7 +160,8 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
     ],
   },
   {
-    matcher: "/admin/products/*/variants/*/inventory-items/*",
+    matcher:
+      "/admin/products/{*splat}/variants/{*splat}/inventory-items/{*splat}",
     middlewares: [
       authorize([
         {
@@ -164,18 +185,14 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
         AdminGetProductsParams,
         QueryConfig.listProductQueryConfig
       ),
-      (req, res, next) => {
-        if (FeatureFlag.isFeatureEnabled(IndexEngineFeatureFlag.key)) {
-          return next()
-        }
-
-        return maybeApplyLinkFilter({
-          entryPoint: "product_sales_channel",
-          resourceId: "product_id",
-          filterableField: "sales_channel_id",
-        })(req, res, next)
-      },
-      maybeApplyPriceListsFilter(),
+      applyCrossModuleFilter({
+        filterableField: "sales_channel_id",
+        relationPath: "sales_channels.id",
+      }),
+      applyCrossModuleFilter({
+        filterableField: "price_list_id",
+        relationPath: "variants.prices.price_list_id",
+      }),
     ],
   },
   {
@@ -245,52 +262,33 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
   {
     method: ["POST"],
     matcher: "/admin/products/import",
-    middlewares: [
-      authorize([
-        {
-          resource: Entities.product,
-          operation: [PolicyOperation.create, PolicyOperation.update],
-        },
-      ]),
-      upload.single("file"),
-    ],
+    middlewares: [authorize(importProductsPolicies), upload.single("file")],
   },
   {
     method: ["POST"],
     matcher: "/admin/products/imports",
     middlewares: [
-      authorize([
-        {
-          resource: Entities.product,
-          operation: [PolicyOperation.create, PolicyOperation.update],
-        },
-      ]),
+      authorize(importProductsPolicies),
       validateAndTransformBody(AdminImportProducts),
     ],
   },
   {
     method: ["POST"],
     matcher: "/admin/products/import/:transaction_id/confirm",
-    middlewares: [
-      authorize([
-        {
-          resource: Entities.product,
-          operation: [PolicyOperation.create, PolicyOperation.update],
-        },
-      ]),
-    ],
+    audit: {
+      action: "product.import.confirm",
+      resource: paramAuditResource("product_import", "transaction_id"),
+    },
+    middlewares: [authorize(importProductsPolicies)],
   },
   {
     method: ["POST"],
     matcher: "/admin/products/imports/:transaction_id/confirm",
-    middlewares: [
-      authorize([
-        {
-          resource: Entities.product,
-          operation: [PolicyOperation.create, PolicyOperation.update],
-        },
-      ]),
-    ],
+    audit: {
+      action: "product.import.confirm",
+      resource: paramAuditResource("product_import", "transaction_id"),
+    },
+    middlewares: [authorize(importProductsPolicies)],
   },
   {
     method: ["GET"],

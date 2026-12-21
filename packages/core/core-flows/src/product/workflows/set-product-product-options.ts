@@ -78,6 +78,7 @@ export const setProductProductOptionsWorkflow = createWorkflow(
         product_id: input.product_id,
         add: update.add,
         remove: update.remove,
+        ranks: update.ranks,
       }))
     })
 

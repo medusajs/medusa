@@ -31,8 +31,11 @@ export class PermanentStepFailureError extends BaseStepErrror {
 
 export class SkipStepResponse extends BaseStepErrror {
   static isSkipStepResponse(error: Error): error is SkipStepResponse {
+    // The workflows SDK's `StepResponse.skip()` returns its own marker.
     return (
-      error instanceof SkipStepResponse || error?.name === "SkipStepResponse"
+      error instanceof SkipStepResponse ||
+      error?.name === "SkipStepResponse" ||
+      (error as { __type?: string })?.__type === "SkipStepResponse"
     )
   }
 

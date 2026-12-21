@@ -1,6 +1,8 @@
 import { ContainerLike } from "@medusajs/framework"
 import { Logger } from "@medusajs/framework/types"
-import { FlowCancelOptions } from "@medusajs/framework/workflows-sdk"
+import { LegacyWorkflowsSdk } from "@medusajs/framework/workflows-sdk"
+
+type FlowCancelOptions = LegacyWorkflowsSdk.FlowCancelOptions
 
 export type InitializeModuleInjectableDependencies = {
   logger?: Logger

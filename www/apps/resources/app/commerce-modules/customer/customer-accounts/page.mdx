@@ -8,7 +8,7 @@ In this document, you’ll learn how registered and unregistered accounts are di
 
 <Note title="Looking for no-code docs?">
 
-Refer to this [Medusa Admin User Guide](!user-guide!/customers) to learn how to manage customers using the dashboard.
+Refer to this [Merchant Guide](!user-guide!/customers) to learn how to manage customers using the dashboard.
 
 </Note>
 
@@ -148,6 +148,8 @@ Execute the workflow in your login flow after the auth provider creates the auth
 When a guest customer registers, use the [createCustomerAccountWorkflow](/references/medusa-workflows/createCustomerAccountWorkflow) to create a registered customer with the same email. The workflow also sets the customer's ID in the auth identity's app metadata. It doesn't change the existing guest customer.
 
 The guest customer's orders stay linked to the guest customer. To move them to the registered customer, the customer can request an order transfer using the [Request Order Transfer API route](!api!/store/orders/request-order-transfer).
+
+A customer can only request the transfer of a guest customer's order. If the order belongs to a registered customer, the `requestOrderTransferWorkflow` throws a `not_allowed` error. Admin users can still request the transfer of any order using the [Request Order Transfer admin API route](!api!/admin/orders/request-transfer).
 
 ### Email Must Match the Auth Identity
 

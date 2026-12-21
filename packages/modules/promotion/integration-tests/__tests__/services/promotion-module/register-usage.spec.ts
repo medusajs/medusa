@@ -1,5 +1,9 @@
 import { IPromotionModuleService } from "@medusajs/framework/types"
-import { CampaignBudgetType, Modules } from "@medusajs/framework/utils"
+import {
+  CampaignBudgetType,
+  Modules,
+  PromotionStatus,
+} from "@medusajs/framework/utils"
 import { moduleIntegrationTestRunner, SuiteOptions } from "@medusajs/test-utils"
 import { createCampaigns } from "../../../__fixtures__/campaigns"
 import { createDefaultPromotion } from "../../../__fixtures__/promotion"
@@ -209,6 +213,92 @@ moduleIntegrationTestRunner({
           )
         })
 
+        it("should count each distinct promotion of the same campaign for type usage", async () => {
+          const promotionA = await createDefaultPromotion(service, {
+            code: "USAGE_PROMO_A",
+            campaign_id: "campaign-id-2",
+          })
+          const promotionB = await createDefaultPromotion(service, {
+            code: "USAGE_PROMO_B",
+            campaign_id: "campaign-id-2",
+          })
+
+          await service.registerUsage(
+            [
+              { amount: 200, code: promotionA.code! },
+              { amount: 300, code: promotionA.code! },
+              { amount: 500, code: promotionB.code! },
+            ],
+            { customer_email: null, customer_id: null }
+          )
+
+          let campaign = await service.retrieveCampaign("campaign-id-2", {
+            relations: ["budget"],
+          })
+
+          expect(campaign.budget).toEqual(
+            expect.objectContaining({ type: "usage", used: 2 })
+          )
+
+          await service.revertUsage(
+            [
+              { amount: 200, code: promotionA.code! },
+              { amount: 300, code: promotionA.code! },
+              { amount: 500, code: promotionB.code! },
+            ],
+            { customer_email: null, customer_id: null }
+          )
+
+          campaign = await service.retrieveCampaign("campaign-id-2", {
+            relations: ["budget"],
+          })
+
+          expect(campaign.budget).toEqual(
+            expect.objectContaining({ type: "usage", used: 0 })
+          )
+        })
+
+        it("should throw if distinct promotions of the same campaign exceed a usage budget together", async () => {
+          const promotionA = await createDefaultPromotion(service, {
+            code: "USAGE_PROMO_A",
+            campaign_id: "campaign-id-2",
+          })
+          const promotionB = await createDefaultPromotion(service, {
+            code: "USAGE_PROMO_B",
+            campaign_id: "campaign-id-2",
+          })
+
+          await service.updateCampaigns({
+            id: "campaign-id-2",
+            budget: { used: 999, limit: 1000 },
+          })
+
+          const error = await service
+            .registerUsage(
+              [
+                { amount: 200, code: promotionA.code! },
+                { amount: 500, code: promotionB.code! },
+              ],
+              { customer_email: null, customer_id: null }
+            )
+            .catch((e) => e)
+
+          expect(error).toEqual(
+            expect.objectContaining({
+              type: "not_allowed",
+              message: "Promotion usage exceeds the budget limit.",
+            })
+          )
+
+          const campaign = await service.retrieveCampaign("campaign-id-2", {
+            relations: ["budget"],
+          })
+
+          expect(campaign.budget).toEqual(
+            expect.objectContaining({ used: 999 })
+          )
+        })
+
         it("should not throw an error when compute action with code does not exist", async () => {
           const response = await service
             .registerUsage(
@@ -223,6 +313,80 @@ moduleIntegrationTestRunner({
             .catch((e) => e)
 
           expect(response).toEqual(undefined)
+        })
+
+        it("should throw and not register usage when the promotion is not active", async () => {
+          const createdPromotion = await createDefaultPromotion(service, {
+            limit: 1,
+          })
+
+          await service.updatePromotions({
+            id: createdPromotion.id,
+            status: PromotionStatus.INACTIVE,
+          })
+
+          const error = await service
+            .registerUsage([{ amount: 200, code: createdPromotion.code! }], {
+              customer_email: null,
+              customer_id: null,
+            })
+            .catch((e) => e)
+
+          expect(error.type).toEqual("not_allowed")
+          expect(error.message).toEqual(
+            `Promotion ${createdPromotion.code} is not active.`
+          )
+
+          const [promotion, campaign] = await Promise.all([
+            service.retrievePromotion(createdPromotion.id),
+            service.retrieveCampaign("campaign-id-1", {
+              relations: ["budget"],
+            }),
+          ])
+
+          expect(promotion.used).toEqual(0)
+          expect(campaign.budget).toEqual(
+            expect.objectContaining({ used: 0 })
+          )
+        })
+
+        it("should throw when the promotion's campaign has ended", async () => {
+          const createdPromotion = await createDefaultPromotion(service, {})
+
+          await service.updateCampaigns({
+            id: "campaign-id-1",
+            ends_at: new Date(Date.now() - 1000),
+          })
+
+          const error = await service
+            .registerUsage([{ amount: 200, code: createdPromotion.code! }], {
+              customer_email: null,
+              customer_id: null,
+            })
+            .catch((e) => e)
+
+          expect(error.type).toEqual("not_allowed")
+          expect(error.message).toEqual(
+            `Promotion ${createdPromotion.code} is not active.`
+          )
+        })
+
+        it("should throw when the promotion has been deleted", async () => {
+          const createdPromotion = await createDefaultPromotion(service, {})
+
+          await service.softDeletePromotions([createdPromotion.id])
+
+          const error = await service
+            .registerUsage([{ amount: 200, code: createdPromotion.code! }], {
+              customer_email: null,
+              customer_id: null,
+            })
+            .catch((e) => e)
+
+          expect(error.type).toEqual("not_allowed")
+          expect(error.message).toEqual(
+            `Promotion ${createdPromotion.code} is not active.`
+          )
         })
 
         it("should throw if limit is exceeded for type usage", async () => {

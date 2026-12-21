@@ -1,11 +1,13 @@
 export function isEnterprise(featureName: string): boolean {
-  return featureName === "rbac"
+  return featureName === "rbac" || featureName === "audit"
 }
 
 export function getEnterpriseFeatureName(featureName: string): string {
   switch (featureName) {
     case "rbac":
       return "role-based access control feature"
+    case "audit":
+      return "audit logs feature"
     default:
       return featureName
   }
@@ -16,7 +18,7 @@ export function getEnterpriseNotice(featureName: string): string {
     return ""
   }
 
-  return `<EnterpriseNotice beta featureName="${getEnterpriseFeatureName(
+  return `<EnterpriseNotice featureName="${getEnterpriseFeatureName(
     featureName
   )}" />\n\n`
 }

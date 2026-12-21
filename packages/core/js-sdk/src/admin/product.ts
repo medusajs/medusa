@@ -200,7 +200,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<{}>(
-      `/admin/products/imports/${transactionId}/confirm`,
+      `/admin/products/imports/${encodeURIComponent(transactionId)}/confirm`,
       {
         method: "POST",
         headers,
@@ -381,7 +381,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminProductResponse>(
-      `/admin/products/${id}`,
+      `/admin/products/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -485,7 +485,7 @@ export class Product {
    */
   async retrieve(id: string, query?: SelectParams, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminProductResponse>(
-      `/admin/products/${id}`,
+      `/admin/products/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -510,7 +510,7 @@ export class Product {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminProductDeleteResponse>(
-      `/admin/products/${id}`,
+      `/admin/products/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -559,7 +559,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminBatchProductVariantResponse>(
-      `/admin/products/${productId}/variants/batch`,
+      `/admin/products/${encodeURIComponent(productId)}/variants/batch`,
       {
         method: "POST",
         headers,
@@ -604,7 +604,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminProductResponse>(
-      `/admin/products/${productId}/variants`,
+      `/admin/products/${encodeURIComponent(productId)}/variants`,
       {
         method: "POST",
         headers,
@@ -646,7 +646,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminProductResponse>(
-      `/admin/products/${productId}/variants/${id}`,
+      `/admin/products/${encodeURIComponent(productId)}/variants/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -709,7 +709,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminProductVariantListResponse>(
-      `/admin/products/${productId}/variants`,
+      `/admin/products/${encodeURIComponent(productId)}/variants`,
       {
         headers,
         query,
@@ -765,7 +765,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminProductVariantResponse>(
-      `/admin/products/${productId}/variants/${id}`,
+      `/admin/products/${encodeURIComponent(productId)}/variants/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -797,7 +797,7 @@ export class Product {
     query?: SelectParams
   ) {
     return await this.client.fetch<HttpTypes.AdminProductVariantDeleteResponse>(
-      `/admin/products/${productId}/variants/${id}`,
+      `/admin/products/${encodeURIComponent(productId)}/variants/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -857,7 +857,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminBatchProductVariantInventoryItemResponse>(
-      `/admin/products/${productId}/variants/inventory-items/batch`,
+      `/admin/products/${encodeURIComponent(productId)}/variants/inventory-items/batch`,
       {
         method: "POST",
         headers,
@@ -920,7 +920,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminProductOptionListResponse>(
-      `/admin/products/${productId}/options`,
+      `/admin/products/${encodeURIComponent(productId)}/options`,
       {
         headers,
         query,
@@ -957,7 +957,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminBatchImageVariantResponse>(
-      `/admin/products/${productId}/images/${imageId}/variants/batch`,
+      `/admin/products/${encodeURIComponent(productId)}/images/${encodeURIComponent(imageId)}/variants/batch`,
       {
         method: "POST",
         headers,
@@ -995,7 +995,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminBatchVariantImagesResponse>(
-      `/admin/products/${productId}/variants/${variantId}/images/batch`,
+      `/admin/products/${encodeURIComponent(productId)}/variants/${encodeURIComponent(variantId)}/images/batch`,
       {
         method: "POST",
         headers,
@@ -1040,7 +1040,7 @@ export class Product {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminProductResponse>(
-      `/admin/products/${productId}/options/batch`,
+      `/admin/products/${encodeURIComponent(productId)}/options/batch`,
       {
         method: "POST",
         headers,

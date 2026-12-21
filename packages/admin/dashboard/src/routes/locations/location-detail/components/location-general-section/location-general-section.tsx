@@ -44,6 +44,7 @@ import { getFormattedAddress } from "../../../../../lib/addresses"
 import {
   StaticCountry,
   countries as staticCountries,
+  getCountryDisplayName,
 } from "../../../../../lib/data/countries"
 import { formatProvider } from "../../../../../lib/format-provider"
 import {
@@ -419,14 +420,14 @@ function ServiceZone({
           <Map />
         </IconAvatar>
 
-        <div className="grow-1 flex flex-1 flex-col">
+        <div className="grow flex flex-1 flex-col">
           <Text size="small" leading="compact" weight="plus">
             {zone.name}
           </Text>
           <div className="flex items-center gap-2">
             <ListSummary
               variant="base"
-              list={countries.map((c) => c.display_name)}
+              list={countries.map((c) => getCountryDisplayName(c))}
               inline
               n={1}
             />

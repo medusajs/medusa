@@ -56,6 +56,7 @@ import { useUpdateReturn } from "../../../../../hooks/api/returns"
 import { useOrderPermissions } from "../../../../../hooks/use-resource-permissions"
 import { sdk } from "../../../../../lib/client"
 import { currencies } from "../../../../../lib/data/currencies"
+import { getEstimatedDifference } from "../../../../../lib/rma"
 import { ReturnShippingPlaceholder } from "../../../common/placeholders"
 import { ClaimOutboundSection } from "./claim-outbound-section"
 import { ItemPlaceholder } from "./item-placeholder"
@@ -548,8 +549,12 @@ export const ClaimCreateForm = ({
       }
 
       const variantIds = inboundItems
-        .map((item) => item?.variant_id)
+        .map((item) => itemsMap.get(item.item_id)?.variant_id)
         .filter(Boolean) as string[]
+
+      if (!variantIds.length) {
+        return ret
+      }
 
       const variants = (
         await sdk.admin.productVariant.list({
@@ -593,15 +598,10 @@ export const ClaimCreateForm = ({
     }
   }, [])
 
-  /**
-   * For estimated difference show pending difference and subtract the total of inbound items (assume all items will be returned correctly)
-   * We don't include inbound total in the pending difference because it will be considered returned when the receive flow is completed
-   */
-  const estimatedDifference =
-    preview.summary.pending_difference -
-    inboundPreviewItems.reduce((acc, item) => {
-      return acc + item.total
-    }, 0)
+  const estimatedDifference = getEstimatedDifference(
+    preview,
+    inboundPreviewItems
+  )
 
   const inboundShippingTotal = useMemo(() => {
     const method = preview.shipping_methods.find(
@@ -626,14 +626,14 @@ export const ClaimCreateForm = ({
       <KeyboundForm onSubmit={handleSubmit} className="flex h-full flex-col">
         <RouteFocusModal.Header />
         <RouteFocusModal.Body className="flex size-full justify-center overflow-y-auto">
-          <div className="mt-16 w-[720px] max-w-[100%] px-4 md:p-0">
+          <div className="mt-16 w-[720px] max-w-full px-4 md:p-0">
             <Heading level="h1">{t("orders.claims.create")}</Heading>
             <div className="mt-8 flex items-center justify-between">
               <Heading level="h2">{t("orders.returns.inbound")}</Heading>
 
               <StackedFocusModal id="inbound-items">
                 <StackedFocusModal.Trigger asChild>
-                  <a className="txt-compact-small-plus cursor-pointer text-blue-500 outline-none transition-fg hover:text-blue-400 focus-visible:shadow-borders-focus">
+                  <a className="txt-compact-small-plus cursor-pointer text-blue-500 outline-hidden transition-fg hover:text-blue-400 focus-visible:shadow-borders-focus">
                     {t("actions.addItems")}
                   </a>
                 </StackedFocusModal.Trigger>
@@ -745,7 +745,7 @@ export const ClaimCreateForm = ({
                 <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
                   <div>
                     <Form.Label>{t("orders.returns.location")}</Form.Label>
-                    <Form.Hint className="!mt-1">
+                    <Form.Hint className="mt-1!">
                       {t("orders.returns.locationHint")}
                     </Form.Hint>
                   </div>
@@ -792,7 +792,7 @@ export const ClaimCreateForm = ({
                       </Text>
                     </Form.Label>
 
-                    <Form.Hint className="!mt-1">
+                    <Form.Hint className="mt-1!">
                       {t("orders.returns.inboundShippingHint")}
                     </Form.Hint>
                   </div>
@@ -1092,7 +1092,7 @@ export const ClaimCreateForm = ({
                                 </Tooltip>
                               </Form.Hint>
                             </Form.Label>
-                            <Form.Hint className="!mt-1">
+                            <Form.Hint className="mt-1!">
                               {t("orders.claims.carryOverPromotionHint")}
                             </Form.Hint>
                           </div>
@@ -1127,7 +1127,7 @@ export const ClaimCreateForm = ({
                           <Form.Label>
                             {t("orders.returns.sendNotification")}
                           </Form.Label>
-                          <Form.Hint className="!mt-1">
+                          <Form.Hint className="mt-1!">
                             {t("orders.returns.sendNotificationHint")}
                           </Form.Hint>
                         </div>

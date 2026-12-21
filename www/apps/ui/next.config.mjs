@@ -15,6 +15,7 @@ import {
   recmaInjectMdxDataPlugin,
   validateHighlightsPlugin,
   uiRehypePlugin,
+  mdContentOverrideRehypePlugin,
 } from "remark-rehype-plugins"
 import bundleAnalyzer from "@next/bundle-analyzer"
 import { withMdxWebpackLayers } from "build-scripts"
@@ -116,6 +117,7 @@ const withMDX = mdx({
           specsBaseUrl: process.env.UI_SPECS_R2_BASE_URL,
         },
       ],
+      [mdContentOverrideRehypePlugin],
     ],
     remarkPlugins: [
       [remarkFrontmatter],
@@ -132,6 +134,7 @@ const withMDX = mdx({
 const nextConfig = {
   // Configure `pageExtensions` to include MDX files
   pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
+  agentRules: false,
 
   transpilePackages: ["docs-ui"],
   basePath: process.env.NEXT_PUBLIC_BASE_PATH || "/ui",

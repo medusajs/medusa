@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.22.3
+  version: 2.25.1
   title: Medusa Storefront API
   license:
     name: MIT
@@ -6846,6 +6846,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -7046,6 +7047,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -8781,7 +8783,6 @@ paths:
         '500':
           $ref: '#/components/responses/500_error'
       x-since: 2.12.3
-      x-featureFlag: translation
   /store/orders:
     get:
       operationId: GetOrders
@@ -10935,7 +10936,7 @@ paths:
         Initialize and add a payment session to a payment collection. This is used during checkout, where you create a payment collection for the cart, then initialize a payment session for the payment provider that the customer chooses.
         It's highly recommended to have an amount greater than `0` in the payment collection, as some payment providers, such as Stripe, require a non-zero amount to create a payment session. Otherwise, an error will be thrown on the payment provider's side.
         In cases where you want to create a payment session for a payment collection with an amount of `0`, you can use the Manual System Payment Provider instead of third-party payment providers. The Manual System Payment Provider is built into Medusa and allows you to create payment sessions without interacting with an external payment provider.
-        Make sure to configure the Manual System Payment Provider in your store's region. Learn more in the [Manage Region](https://docs.medusajs.com/user-guide/settings/regions#edit-region-details) user guide.
+        Make sure to configure the Manual System Payment Provider in your store's region. Learn more in the [Manage Region](https://docs.medusajs.com/user-guide/settings/regions#edit-region-details) Merchant Guide.
       externalDocs:
         url: https://docs.medusajs.com/resources/storefront-development/checkout/payment
         description: 'Storefront guide: How to implement payment during checkout.'
@@ -13133,6 +13134,7 @@ paths:
         - metadata
         - values.id
         - values.value
+        - values.rank
   /store/product-options/{id}:
     get:
       operationId: GetProductOptionsId
@@ -13243,6 +13245,7 @@ paths:
         - metadata
         - values.id
         - values.value
+        - values.rank
   /store/product-tags:
     get:
       operationId: GetProductTags
@@ -13968,6 +13971,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -14145,6 +14149,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -14888,6 +14893,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -15065,6 +15071,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -17075,6 +17082,7 @@ paths:
         - options.is_exclusive
         - options.values.id
         - options.values.value
+        - options.values.rank
         - images.id
         - images.url
         - images.rank
@@ -17310,6 +17318,7 @@ paths:
         - options.is_exclusive
         - options.values.id
         - options.values.value
+        - options.values.rank
         - images.id
         - images.url
         - images.rank
@@ -19898,6 +19907,16 @@ components:
           type: number
           title: apply_to_quantity
           description: The quantity that results from matching the `buyget` promotion's condition. For example, if the promotion is a "Buy 2 shirts get 1 free", the value of this attribute is `1`.
+        target_selection_strategy:
+          type: string
+          description: The application method's target selection strategy.
+          enum:
+            - most_expensive_first
+            - cheapest_first
+        line_item_min_quantity:
+          type: number
+          title: line_item_min_quantity
+          description: The minimum quantity required for a line item to be eligible for the promotion.
     AdminAssignUserRoles:
       type: object
       description: The RBAC roles to assign to a user.
@@ -19924,6 +19943,130 @@ components:
                 type: string
                 title: scope_id
                 description: The ID of the scope's entity, such as `org_123`. Must be passed with `scope`.
+    AdminAuditLog:
+      type: object
+      description: 'An audit log: one action, who performed it, on which resource, and how it ended.'
+      x-schemaName: AdminAuditLog
+      required:
+        - id
+        - started_at
+        - ended_at
+        - actor_type
+        - actor_id
+        - impersonator_id
+        - action
+        - resource_type
+        - resource_id
+        - outcome
+        - request
+        - request_data
+        - response_data
+        - metadata
+      properties:
+        id:
+          type: string
+          title: id
+          description: The audit log's ID.
+        started_at:
+          type: string
+          title: started_at
+          description: When the action started, such as when the request arrived.
+        ended_at:
+          type: string
+          title: ended_at
+          description: When the action ended, such as when the response was sent.
+        actor_type:
+          type: string
+          title: actor_type
+          description: The type of actor that performed the action.
+        actor_id:
+          type: string
+          title: actor_id
+          description: The ID of the user, API key, or customer that performed the action.
+        impersonator_id:
+          type: string
+          title: impersonator_id
+          description: The ID of the Medusa staff member that performed the action while acting as the actor, on Cloud.
+        action:
+          type: string
+          title: action
+          description: The name of the action, such as `order.cancel` or `POST /admin/orders/:id/cancel`.
+        resource_type:
+          type: string
+          title: resource_type
+          description: The type of resource acted on, such as `order`.
+        resource_id:
+          type: string
+          title: resource_id
+          description: The ID of the resource acted on. It's `null` when the action acts on several resources.
+        outcome:
+          type: string
+          description: How the action ended. `denied` is a `401` or `403` response, and `failed` is any other `4xx` or `5xx` response.
+          enum:
+            - succeeded
+            - denied
+            - failed
+        request:
+          $ref: '#/components/schemas/AdminAuditLogRequest'
+        request_data:
+          type: object
+          description: The request fields that the route chose to keep.
+        response_data:
+          type: object
+          description: The response fields that the route chose to keep.
+        metadata:
+          type: object
+          description: Any other data attached to the audit log.
+    AdminAuditLogRequest:
+      type: object
+      description: The HTTP details of an audit log written for an API request.
+      x-schemaName: AdminAuditLogRequest
+      required:
+        - method
+        - route
+        - path
+        - status_code
+        - request_id
+        - ip_address
+        - user_agent
+      properties:
+        method:
+          type: string
+          title: method
+          description: The HTTP method, such as `POST`.
+        route:
+          type: string
+          title: route
+          description: The route pattern, such as `/admin/orders/:id/cancel`.
+        path:
+          type: string
+          title: path
+          description: The request path without the query string.
+        status_code:
+          type: number
+          title: status_code
+          description: The response status code.
+        request_id:
+          type: string
+          title: request_id
+          description: The request ID, the same one that appears in the application logs.
+        ip_address:
+          type: string
+          title: ip_address
+          description: The client IP address.
+        user_agent:
+          type: string
+          title: user_agent
+          description: The client user agent.
+    AdminAuditLogResponse:
+      type: object
+      description: The audit log's details.
+      x-schemaName: AdminAuditLogResponse
+      required:
+        - audit_log
+      properties:
+        audit_log:
+          $ref: '#/components/schemas/AdminAuditLog'
     AdminAuthorizeOrderPaymentSession:
       type: object
       description: The details for authorizing a payment session for an order.
@@ -20604,7 +20747,7 @@ components:
                 description: The tag's ID.
         variants:
           type: array
-          description: The product's variants. You can add new variants or update existing ones, passing their IDs in the object.
+          description: The product's variants. This replaces the product's full variant list, so existing variants that aren't included are deleted. Pass a variant's `id` to update it, or omit the `id` to create a new variant.
           items:
             oneOf:
               - $ref: '#/components/schemas/AdminCreateProductVariant'
@@ -21167,6 +21310,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminClaimOrderResponse:
       type: object
       description: The created claim's details.
@@ -21379,6 +21523,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminCollectionResponse:
       type: object
       description: The collection's details.
@@ -23646,6 +23791,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminCurrencyResponse:
       type: object
       description: The currency's details.
@@ -24840,6 +24986,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminDraftOrderParams:
       type: object
       description: The parameters for retrieving draft orders.
@@ -25139,6 +25286,11 @@ components:
           description: The custom display ID of the draft order.
           externalDocs:
             url: https://docs.medusajs.com/resources/commerce-modules/order/custom-display-id
+        actions:
+          type: array
+          description: The draft order preview's actions.
+          items:
+            $ref: '#/components/schemas/AdminOrderChangeAction'
     AdminDraftOrderPreviewResponse:
       type: object
       description: The details of the preview on the draft order.
@@ -25957,6 +26109,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminFulfillmentProviderOption:
       type: object
       description: The fulfillment option's details.
@@ -26005,6 +26158,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminFulfillmentResponse:
       type: object
       description: A fulfillment's details.
@@ -26290,6 +26444,7 @@ components:
           title: estimate_count
           description: The gift card's estimate count.
           x-featureFlag: index_engine
+          deprecated: true
     AdminImportProductRequest:
       type: object
       description: The import's details.
@@ -26827,6 +26982,12 @@ components:
           description: The product's update.
           items:
             $ref: '#/components/schemas/AdminUpdateProductOptionValues'
+        ranks:
+          type: object
+          description: The rank of each of the product's options, applied after the options are added and removed. The keys are the options' titles, and the values are their respective ranks. Options left out keep their current position as their rank.
+          example:
+            Size: 0
+            Color: 1
     AdminLocale:
       type: object
       description: The locale's details.
@@ -26889,6 +27050,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
         locales:
           type: array
           description: The list of locales.
@@ -27049,6 +27211,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminNotificationResponse:
       type: object
       description: The notification's details.
@@ -28595,6 +28758,11 @@ components:
           description: The custom display ID of the order.
           externalDocs:
             url: https://docs.medusajs.com/resources/commerce-modules/order/custom-display-id
+        actions:
+          type: array
+          description: The order preview's actions.
+          items:
+            $ref: '#/components/schemas/AdminOrderChangeAction'
     AdminOrderPreviewResponse:
       type: object
       description: The preview of an order.
@@ -29587,6 +29755,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminPriceListPrice:
       type: object
       description: The details of a price list's price.
@@ -29687,6 +29856,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
         prices:
           type: array
           description: The list of prices associated with the price list.
@@ -29801,6 +29971,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminPricePreferenceResponse:
       type: object
       description: The price preference's details.
@@ -30127,6 +30298,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminProductCategoryResponse:
       type: object
       description: The product category's details.
@@ -30483,6 +30655,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminProductTagResponse:
       type: object
       description: The product tag's details.
@@ -30594,6 +30767,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminProductTypeResponse:
       type: object
       description: The product type's details.
@@ -31959,6 +32133,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminReturnReasonResponse:
       type: object
       description: The return reason's details.
@@ -32126,6 +32301,7 @@ components:
         - provider
         - status
         - fields
+        - last_synced_at
       properties:
         name:
           type: string
@@ -32158,6 +32334,11 @@ components:
             description: Learn about search index field types and modifiers
           items:
             $ref: '#/components/schemas/AdminSearchIndexField'
+        last_synced_at:
+          type: string
+          title: last_synced_at
+          description: The timestamp of the last successful synchronization of the search index.
+          format: date-time
     AdminSearchIndexDeleteResponse:
       type: object
       description: The details of deleting a search index. Every physical index built for it is dropped, so the next time search index migrations run, the index is built again from scratch at version 1.
@@ -32829,6 +33010,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
         shipping_option_types:
           type: array
           description: The list of shipping option types.
@@ -33076,6 +33258,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminStockLocationResponse:
       type: object
       description: The stock location's details.
@@ -33250,6 +33433,7 @@ components:
           title: estimate_count
           description: The store credit account's estimate count.
           x-featureFlag: index_engine
+          deprecated: true
     AdminStoreCurrency:
       type: object
       description: The details of a store's currency.
@@ -33330,6 +33514,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminStoreLocale:
       type: object
       description: The details of a store's locale.
@@ -33737,6 +33922,7 @@ components:
           title: estimate_count
           description: The store credit account's estimate count.
           x-featureFlag: index_engine
+          deprecated: true
     AdminTransferOrderToGuest:
       type: object
       description: The details of the order transfer to a guest.
@@ -34730,7 +34916,7 @@ components:
             $ref: '#/components/schemas/AdminUpdateProductOption'
         variants:
           type: array
-          description: The product's variants. You can add new variants or update existing ones, passing their IDs in the object.
+          description: The product's variants. This replaces the product's full variant list, so existing variants that aren't included are deleted. Pass a variant's `id` to update it, or omit the `id` to create a new variant.
           items:
             oneOf:
               - $ref: '#/components/schemas/AdminCreateProductVariant'
@@ -34910,6 +35096,12 @@ components:
             type: string
             title: remove
             description: The ID of the value to remove from the product option.
+        ranks:
+          type: object
+          description: 'The rank of each of the option''s values. The keys are the option values, and the values are their respective ranks. Only allowed for exclusive options: the values of global options are ranked by updating the option itself.'
+          example:
+            S: 0
+            M: 1
     AdminUpdateProductTag:
       type: object
       description: The properties to update in the product tag.
@@ -35958,6 +36150,13 @@ components:
           format: date-time
           title: deleted_at
           description: The date the user was deleted.
+        roles:
+          type: array
+          description: The user's roles.
+          items:
+            type: string
+            title: roles
+            description: The role's roles.
     AdminUserAuthProvidersResponse:
       type: object
       description: The list of auth providers that a user can authenticate with. These represent the auth providers that the user has previously used to log in or register with the system.
@@ -36029,6 +36228,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     AdminUserResetPasswordTokenResponse:
       type: object
       description: The response for the reset password token generation for a user. This response contains the generated reset password token that can be used to reset the user's password.
@@ -36082,6 +36282,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
         roles:
           type: array
           description: The list of roles.
@@ -36253,6 +36454,10 @@ components:
           format: date-time
           title: deleted_at
           description: The date the workflow execution was deleted.
+        run_id:
+          type: string
+          title: run_id
+          description: The workflow execution's run ID.
     AdminWorkflowExecutionExecution:
       type: object
       description: The workflow execution's steps details.
@@ -36291,6 +36496,49 @@ components:
                 type: number
                 title: startedAt
                 description: The timestamp the step started executing.
+              step_id:
+                type: string
+                title: step_id
+                description: The ID of the step, as defined in the workflow.
+              depends_on:
+                type: array
+                description: The IDs of the steps this step runs after. Empty for the first steps.
+                items:
+                  type: string
+                  title: depends_on
+                  description: The ID of a step this step runs after.
+              attempts:
+                type: number
+                title: attempts
+                description: The number of times the step was attempted.
+              failures:
+                type: number
+                title: failures
+                description: The number of failed attempts of the step.
+              lastAttempt:
+                type: number
+                title: lastAttempt
+                description: The date the step's latest attempt was started, in milliseconds.
+              timedOutAt:
+                type: number
+                title: timedOutAt
+                description: The date the step timed out, in milliseconds. Only set when the step timed out.
+        runId:
+          type: string
+          title: runId
+          description: The ID of the workflow execution's run.
+        startedAt:
+          type: number
+          title: startedAt
+          description: The date the workflow execution started, in milliseconds.
+        timedOutAt:
+          type: number
+          title: timedOutAt
+          description: The date the workflow execution timed out, in milliseconds. Only set when the workflow execution timed out.
+        cancelledAt:
+          type: number
+          title: cancelledAt
+          description: The date cancelling the workflow execution was requested, in milliseconds.
     AdminWorkflowExecutionResponse:
       type: object
       description: The workflow execution's details.
@@ -41427,6 +41675,7 @@ components:
         - is_discountable
         - is_giftcard
         - is_tax_inclusive
+        - is_custom_price
         - unit_price
         - quantity
         - detail
@@ -41626,6 +41875,10 @@ components:
         line_item_metadata:
           type: object
           description: Custom key-value pairs on the order's line items.
+        is_custom_price:
+          type: boolean
+          title: is_custom_price
+          description: Indicates whether the line item's unit price is a custom price.
     OrderLineItemAdjustment:
       type: object
       description: The line item adjustment's details.
@@ -43964,6 +44217,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     StoreCurrencyResponse:
       type: object
       description: The currency's details.
@@ -44183,6 +44437,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     StoreCustomerAddressResponse:
       type: object
       description: The address's details.
@@ -45736,6 +45991,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     StoreProductCategoryResponse:
       type: object
       description: The product category's details.
@@ -46020,6 +46276,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     StoreProductTagResponse:
       type: object
       description: The product tag's details.
@@ -46104,6 +46361,7 @@ components:
           title: estimate_count
           description: The estimated count retrieved from the PostgreSQL query planner, which may be inaccurate.
           x-featureFlag: index_engine
+          deprecated: true
     StoreProductTypeResponse:
       type: object
       description: The product type's details.
@@ -46858,6 +47116,7 @@ components:
           title: estimate_count
           description: The store credit account's estimate count.
           x-featureFlag: index_engine
+          deprecated: true
     StoreUpdateCustomer:
       type: object
       description: The details to update in the customer.
@@ -47203,6 +47462,10 @@ components:
           type: number
           title: maxAwaitingRetries
           description: The maximum number of times to retry the step while it's in the `waiting_response` state.
+        action:
+          type: string
+          title: action
+          description: The ID of the step, as defined in the workflow.
     WorkflowExecutionFn:
       type: object
       description: The state of the step's invokation function.

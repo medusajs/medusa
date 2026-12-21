@@ -10,7 +10,7 @@ In this guide, you’ll learn about the main promotion and rule concepts in the 
 
 <Note title="Looking for no-code docs?">
 
-Refer to this [Medusa Admin User Guide](!user-guide!/promotions) to learn how to manage promotions using the dashboard.
+Refer to this [Merchant Guide](!user-guide!/promotions) to learn how to manage promotions using the dashboard.
 
 </Note>
 
@@ -190,7 +190,7 @@ The following table lists the supported attributes for each rule scope:
       </Table.Cell>
       <Table.Cell>
 
-      `customer.groups.id`, `region.id`, `shipping_address.country_code`, `sales_channel_id`, `currency_code`
+      `customer.id`, `customer.groups.id`, `region.id`, `shipping_address.country_code`, `sales_channel_id`, `currency_code`
 
       </Table.Cell>
     </Table.Row>
@@ -232,6 +232,12 @@ The following table lists the supported attributes for each rule scope:
 </Table>
 
 To retrieve the supported attributes programmatically, use the [listRuleAttributes](/references/js_sdk/admin/Promotion/methods/js_sdk.admin.Promotion.listRuleAttributes) JS SDK method or the [List Rule Attribute Options](!api!/admin/promotions/list-potential-rule-attributes) Admin API route.
+
+<Note>
+
+When you use [RBAC](../../../enterprise/rbac/page.mdx), an admin user needs the `customer:read` policy, along with `promotion:read`, to use the `customer.id` attribute. Without it, the List Rule Attribute Options route doesn't return the attribute, the List Rule Value Options route returns a `403` error for it, and the values of existing `customer.id` rules show customer IDs instead of customer emails.
+
+</Note>
 
 ### Restrict a Promotion by Order Value
 
@@ -384,3 +390,9 @@ For example, consider you have the following promotion with a rule that restrict
 ```
 
 When you try to apply this promotion on a cart, the cart's `customer_id` is compared to the promotion rule's value based on the specified operator. So, the promotion will only be applied if the cart's `customer_id` is equal to `cus_123`.
+
+#### Rules on Missing Attributes
+
+If the cart doesn't have a value for a rule's attribute, Medusa considers the rule unsatisfied, and it doesn't apply the promotion. The only exception is a rule with the `ne` (not equal) operator: a missing value isn't equal to any of the rule's values, so the rule passes.
+
+For example, if a promotion has a rule with the attribute `customer.groups.id`, the operator `ne`, and the value `cusgrp_123`, Medusa applies the promotion to a guest cart that has no customer. This behavior is the same for automatic promotions and promotions applied with a code.

@@ -11,6 +11,8 @@ interface BaseToastProps {
   duration?: number
   dismissable?: boolean
   icon?: React.ReactNode
+  onDismiss?: ExternalToast["onDismiss"]
+  onAutoClose?: ExternalToast["onAutoClose"]
 }
 
 interface ToastProps extends BaseToastProps {
@@ -27,6 +29,8 @@ function create(
     position: props.position,
     duration: props.duration,
     dismissible: props.dismissable,
+    onDismiss: props.onDismiss,
+    onAutoClose: props.onAutoClose,
   }
 
   if (props.id) {
@@ -63,8 +67,29 @@ function message(
   return create("message", title, props)
 }
 
-function custom() {
-  return create("message", "Custom")
+function custom(
+  /**
+   * Render function to display in the custom toast.
+   */
+  jsx: (id: string | number) => React.ReactElement,
+  /**
+   * The props of the toast.
+   */
+  props: Omit<BaseToastProps, "icon"> = {}
+) {
+  const external: ExternalToast = {
+    position: props.position ?? DEFAULT_TOAST_POSITION,
+    duration: props.duration,
+    dismissible: props.dismissable,
+    onDismiss: props.onDismiss,
+    onAutoClose: props.onAutoClose,
+  }
+
+  if (props.id) {
+    external.id = props.id
+  }
+
+  return toastFn.custom(jsx, external)
 }
 
 interface VariantToastProps extends Omit<ToastProps, "icon"> {}
@@ -184,6 +209,8 @@ async function promise<TData>(
           : props.loading.description,
       duration: Infinity,
       dismissable: false,
+      onDismiss: props.onDismiss,
+      onAutoClose: props.onAutoClose,
     }
   )
 
@@ -201,6 +228,8 @@ async function promise<TData>(
           typeof props.success === "string"
             ? undefined
             : props.success.description,
+        onDismiss: props.onDismiss,
+        onAutoClose: props.onAutoClose,
       }
     )
   })
@@ -216,6 +245,8 @@ async function promise<TData>(
             typeof props.error === "string"
               ? undefined
               : props.error.description,
+          onDismiss: props.onDismiss,
+          onAutoClose: props.onAutoClose,
         }
       )
     })
@@ -236,5 +267,6 @@ export const toast = Object.assign(message, {
   success,
   promise,
   loading,
+  custom,
   dismiss: toastFn.dismiss,
 })

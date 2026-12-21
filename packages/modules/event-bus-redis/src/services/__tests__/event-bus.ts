@@ -122,6 +122,56 @@ describe("RedisEventBusService", () => {
         ])
       })
 
+      it("should replace colons in custom job ids", async () => {
+        eventBus.subscribe("eventName", () => Promise.resolve())
+
+        await eventBus.emit([{ name: "eventName", data: { hi: "1234" } }], {
+          jobId: "order:123:placed:now",
+        })
+
+        expect(queue.addBulk).toHaveBeenCalledWith([
+          expect.objectContaining({
+            opts: expect.objectContaining({ jobId: "order|123|placed|now" }),
+          }),
+        ])
+      })
+
+      it("should pass the deprecated debounce option as deduplication", async () => {
+        eventBus.subscribe("eventName", () => Promise.resolve())
+
+        await eventBus.emit([{ name: "eventName", data: { hi: "1234" } }], {
+          debounce: { id: "order-123", ttl: 1000 },
+        })
+
+        const [[jobs]] = queue.addBulk.mock.calls
+        expect(jobs[0].opts.deduplication).toEqual({
+          id: "order-123",
+          ttl: 1000,
+        })
+        expect(jobs[0].opts).not.toHaveProperty("debounce")
+      })
+
+      it("should replace colons in custom job ids of released grouped events", async () => {
+        eventBus.subscribe("eventName", () => Promise.resolve())
+
+        redis.lrange = jest.fn().mockResolvedValue([
+          JSON.stringify({
+            name: "eventName",
+            data: { data: { hi: "1234" }, metadata: { eventGroupId: "group" } },
+            opts: { jobId: "order:123" },
+          }),
+        ])
+        redis.unlink = jest.fn()
+
+        await eventBus.releaseGroupedEvents("group")
+
+        expect(queue.addBulk).toHaveBeenCalledWith([
+          expect.objectContaining({
+            opts: { jobId: "order|123" },
+          }),
+        ])
+      })
+
       it("should add job to queue with custom options passed directly upon emitting", async () => {
         eventBus.subscribe("eventName", () => Promise.resolve())
 
@@ -430,7 +480,7 @@ describe("RedisEventBusService", () => {
         ])
       })
 
-      it("should add job to queue with lowest priority (2097152) for internal events", async () => {
+      it("should add job to queue with lowest priority (2097151) for internal events", async () => {
         eventBus.subscribe("eventName", () => Promise.resolve())
 
         await eventBus.emit(
@@ -451,7 +501,7 @@ describe("RedisEventBusService", () => {
             opts: {
               attempts: 1,
               removeOnComplete: true,
-              priority: 2097152,
+              priority: 2097151,
               internal: true,
             },
           },
@@ -807,7 +857,7 @@ describe("RedisEventBusService", () => {
           expect(stagedEvent.opts.priority).toBe(100)
         })
 
-        it("should stage grouped events with lowest priority (2097152) for internal events", async () => {
+        it("should stage grouped events with lowest priority (2097151) for internal events", async () => {
           const event = {
             name: "grouped-event",
             data: { hi: "1234" },
@@ -820,7 +870,7 @@ describe("RedisEventBusService", () => {
           const calledWith = pipelineMock.rpush.mock.calls[0]
           const stagedEvent = JSON.parse(calledWith[1])
 
-          expect(stagedEvent.opts.priority).toBe(2097152)
+          expect(stagedEvent.opts.priority).toBe(2097151)
           expect(stagedEvent.opts.internal).toBe(true)
         })
 
@@ -1348,6 +1398,131 @@ describe("RedisEventBusService", () => {
           "Retrying eventName which has 2 subscribers (1 of them failed)"
         )
       })
+    })
+  })
+
+  describe("In-process subscribers", () => {
+    const flush = () => new Promise((resolve) => setImmediate(resolve))
+
+    beforeEach(() => {
+      jest.clearAllMocks()
+
+      eventBus = new RedisEventBusService(moduleDeps, {}, moduleDeclaration)
+
+      queue = (eventBus as any).queue_
+      queue.addBulk = jest.fn()
+      redis = (eventBus as any).eventBusRedisConnection_
+    })
+
+    it("runs an in-process subscriber once on emit and does not queue an event only it subscribes to", async () => {
+      const inProcess = jest.fn().mockResolvedValue(undefined)
+      eventBus.subscribe("*", inProcess, { inProcess: true })
+
+      await eventBus.emit({ name: "product.updated", data: { id: "prod_1" } })
+      await flush()
+
+      expect(inProcess).toHaveBeenCalledTimes(1)
+      expect(inProcess).toHaveBeenCalledWith({
+        name: "product.updated",
+        data: { id: "prod_1" },
+        metadata: expect.objectContaining({
+          created_at: expect.any(Date),
+          published_at: expect.any(Date),
+        }),
+      })
+      expect(queue.addBulk).not.toHaveBeenCalled()
+      expect(eventBus.eventToSubscribersMap.get("*")).toBeUndefined()
+    })
+
+    it("queues an event with a regular subscriber, and the worker skips in-process subscribers", async () => {
+      const inProcess = jest.fn().mockResolvedValue(undefined)
+      const queued = jest.fn().mockResolvedValue(undefined)
+      eventBus.subscribe("*", inProcess, { inProcess: true })
+      eventBus.subscribe("product.updated", queued)
+
+      await eventBus.emit({ name: "product.updated", data: { id: "prod_1" } })
+      await flush()
+
+      expect(queue.addBulk).toHaveBeenCalledTimes(1)
+      expect(inProcess).toHaveBeenCalledTimes(1)
+
+      await eventBus.worker_({
+        name: "product.updated",
+        data: { data: { id: "prod_1" }, metadata: {} },
+        opts: { attempts: 1 },
+        attemptsMade: 1,
+        updateData: jest.fn(),
+      } as any)
+
+      expect(queued).toHaveBeenCalledTimes(1)
+      expect(inProcess).toHaveBeenCalledTimes(1)
+    })
+
+    it("does not fail emit when an in-process subscriber throws", async () => {
+      const failing = jest.fn().mockRejectedValue(new Error("boom"))
+      const throwing = jest.fn(() => {
+        throw new Error("sync boom")
+      })
+      const other = jest.fn().mockResolvedValue(undefined)
+      eventBus.subscribe("*", failing, { inProcess: true })
+      eventBus.subscribe("*", throwing as any, { inProcess: true })
+      eventBus.subscribe("product.updated", other, { inProcess: true })
+
+      await expect(
+        eventBus.emit({ name: "product.updated", data: { id: "prod_1" } })
+      ).resolves.toBeUndefined()
+      await flush()
+
+      expect(other).toHaveBeenCalledTimes(1)
+      expect(loggerMock.error).toHaveBeenCalledWith(
+        "An error occurred in an in-process subscriber of product.updated:"
+      )
+      expect(loggerMock.error).toHaveBeenCalledWith(new Error("boom"))
+      expect(loggerMock.error).toHaveBeenCalledWith(new Error("sync boom"))
+    })
+
+    it("runs in-process subscribers of grouped events on release only", async () => {
+      const inProcess = jest.fn().mockResolvedValue(undefined)
+      eventBus.subscribe("*", inProcess, { inProcess: true })
+      redis.unlink = jest.fn()
+
+      await eventBus.emit([
+        {
+          name: "product.created",
+          data: { id: "prod_1" },
+          metadata: { eventGroupId: "group-1" },
+        },
+        {
+          name: "product.created",
+          data: { id: "prod_2" },
+          metadata: { eventGroupId: "group-2" },
+        },
+      ])
+      await flush()
+
+      expect(inProcess).not.toHaveBeenCalled()
+      expect(queue.addBulk).not.toHaveBeenCalled()
+
+      const staged = Object.fromEntries(
+        pipelineMock.rpush.mock.calls.map((call) => [call[0], call.slice(1)])
+      )
+      redis.lrange = jest.fn((key) => Promise.resolve(staged[key] ?? []))
+
+      await eventBus.clearGroupedEvents("group-2")
+      await eventBus.releaseGroupedEvents("group-1")
+      await flush()
+
+      expect(inProcess).toHaveBeenCalledTimes(1)
+      expect(inProcess).toHaveBeenCalledWith({
+        name: "product.created",
+        data: { id: "prod_1" },
+        metadata: expect.objectContaining({
+          eventGroupId: "group-1",
+          created_at: expect.any(Date),
+          published_at: expect.any(Date),
+        }),
+      })
+      expect(queue.addBulk).not.toHaveBeenCalled()
     })
   })
 })

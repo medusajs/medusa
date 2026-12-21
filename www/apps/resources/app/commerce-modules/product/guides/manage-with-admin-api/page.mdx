@@ -18,7 +18,7 @@ In this guide, you'll learn how to create and manage products from a client appl
 
 <Note title="Looking for no-code docs?">
 
-Refer to the [Medusa Admin User Guide](!user-guide!/products) to learn how to manage products using the dashboard.
+Refer to the [Merchant Guide](!user-guide!/products) to learn how to manage products using the dashboard.
 
 </Note>
 
@@ -111,7 +111,7 @@ const { product } = await sdk.admin.product.create({
     {
       title: "Small",
       sku: "SHIRT-S",
-      ean: "1234567890123",
+      ean: "1234567890128",
       manage_inventory: true,
       allow_backorder: false,
       options: {
@@ -144,6 +144,7 @@ Where:
 - `images` is an array of objects with a `url` property. Medusa stores the images in the order of the array.
 - If you don't pass a `thumbnail`, Medusa uses the URL of the first image as the thumbnail.
 - If you don't pass a `handle`, Medusa generates it from the `title`.
+- Medusa orders the product's options in the order of the `options` array. If you don't pass an option's `ranks`, Medusa orders its values in the order of its `values` array.
 - Each variant requires a `title` and a `prices` array. The keys of a variant's `options` object are option titles, and the values are one of that option's `values`.
 - Amounts in `prices` are the actual amounts, such as `20` for $20. Learn more in the [Pricing Module's documentation](../../../pricing/page.mdx).
 - `manage_inventory` defaults to `true`. Learn more in the [Product Variant Inventory](../../variant-inventory/page.mdx) guide.
@@ -221,6 +222,7 @@ Keep in mind the following about updates:
 - The order of the `images` array sets the order of the product's images. Pass an existing image's `id` along with its `url` to keep that image.
 - Updating `images` doesn't change the `thumbnail`. Pass `thumbnail` to change it.
 - `metadata` is merged with the product's existing metadata.
+- If you pass `variants`, they replace the product's full variant list, so Medusa deletes existing variants that you don't include. Pass a variant's `id` to update it, or omit the `id` to create a new variant.
 - In the same request, you can update the product's `collection_id`, `type_id`, `shipping_profile_id`, `status`, and other scalar fields.
 
 To manage the product's variants and options, use the dedicated methods explained in the next sections.
@@ -262,6 +264,78 @@ The `add` array accepts one of the following for each item:
 - An object with the `title` and `values` of a new option to create.
 
 The `remove` array accepts the IDs of options to remove from the product.
+
+Medusa places the options that you add after the product's existing options, in the order of the `add` array, unless you pass `ranks` as explained in the [Set Option Ranks When Linking Options](#set-option-ranks-when-linking-options) section.
+
+### Change the Order of a Product's Options
+
+<Note>
+
+This feature is available since [Medusa v2.24.2](https://github.com/medusajs/medusa/releases/tag/v2.24.2).
+
+</Note>
+
+To change the order of a product's options, pass the `option_ids` field to the `sdk.admin.product.update` method. Medusa orders the product's options in the order of the `option_ids` array.
+
+For example, to show the Color option before the Size option:
+
+```ts
+const { product } = await sdk.admin.product.update(
+  "prod_123",
+  {
+    // Color option, then Size option
+    option_ids: ["opt_color", "opt_size"],
+  }
+)
+```
+
+The `option_ids` array is the full list of the product's options. So, pass all the options that the product should keep:
+
+- Medusa adds to the product the options in the array that the product doesn't have.
+- Medusa removes from the product the options that you don't pass in the array.
+
+When you retrieve a product with its `options` or its variants' `options`, Medusa returns them in the product's option order. It also returns each option's values in the order of their rank.
+
+<Note title="Tip">
+
+To change the order of an option's values, update the option's `ranks` using the [Update Product Option API route](!api!/admin/product-options/update-a-product-option). If the option isn't exclusive to the product, the new order applies to every product that uses the option. For an exclusive option, you can also rank its values when you link options, as explained in the next section.
+
+</Note>
+
+### Set Option Ranks When Linking Options
+
+<Note>
+
+This feature is available since [Medusa v2.24.2](https://github.com/medusajs/medusa/releases/tag/v2.24.2).
+
+</Note>
+
+You can also order a product's options and the values of its exclusive options in the same `sdk.admin.product.linkOptions` request that adds or removes options:
+
+```ts
+const { product } = await sdk.admin.product.linkOptions(
+  "prod_123",
+  {
+    add: [{ title: "Color", values: ["Blue", "Red"] }],
+    update: [
+      {
+        product_option_id: "opt_size",
+        ranks: { S: 0, M: 1, L: 2 },
+      },
+    ],
+    // Color option, then Size option
+    ranks: { Color: 0, Size: 1 },
+  }
+)
+```
+
+Where:
+
+- `ranks` sets the rank of each of the product's options. Its keys are the options' titles, and its values are their ranks. Medusa applies the ranks after it adds and removes options, so you can rank the options that you add in the same request.
+- Options that you don't pass in `ranks` keep their current position as their rank. If two options have the same rank, they keep their current order.
+- `update[].ranks` sets the rank of an option's values. Its keys are the option's values, and its values are their ranks. You can only pass it for options exclusive to the product. To rank the values of an option shared with other products, update the option itself as explained in the previous tip.
+
+Medusa throws an error if a title in `ranks` doesn't belong to one of the product's options, or if more than one of the product's options has that title. In that case, use the `option_ids` field explained in the [previous section](#change-the-order-of-a-products-options) instead.
 
 ### Remove an Option from a Product with Variants
 
@@ -320,6 +394,94 @@ To update a single variant, you can also use the `sdk.admin.product.updateVarian
 To set sale prices, create a [price list](../../../pricing/concepts/page.mdx#price-list) instead of changing the variant's base prices.
 
 </Note>
+
+---
+
+## Manage Variant Images
+
+Since Medusa v2.11.2, you can associate a product's images with specific variants, such as showing the images of a red shirt only for the red variants. A variant's images are always images of its product, so first [add the images to the product](#update-a-product), then associate them with the variants by their IDs.
+
+### Associate Images with a Variant
+
+To add images to a variant or remove them from it, use the `sdk.admin.product.batchVariantImages` method. It sends a `POST` request to `/admin/products/:id/variants/:variant_id/images/batch`:
+
+```ts
+const { added, removed } =
+  await sdk.admin.product.batchVariantImages(
+    "prod_123",
+    "variant_123",
+    {
+      add: ["img_123", "img_456"],
+      remove: ["img_789"],
+    }
+  )
+```
+
+The `add` and `remove` arrays accept product image IDs.
+
+### Associate an Image with Multiple Variants
+
+To add an image to multiple variants or remove it from them, use the `sdk.admin.product.batchImageVariants` method. It sends a `POST` request to `/admin/products/:id/images/:image_id/variants/batch`:
+
+```ts
+const { added, removed } =
+  await sdk.admin.product.batchImageVariants(
+    "prod_123",
+    "img_123",
+    {
+      add: ["variant_123", "variant_456"],
+      remove: ["variant_789"],
+    }
+  )
+```
+
+The `add` and `remove` arrays accept variant IDs.
+
+<Note title="Tip">
+
+In workflows, use the [batchVariantImagesWorkflow](/references/medusa-workflows/batchVariantImagesWorkflow) and [batchImageVariantsWorkflow](/references/medusa-workflows/batchImageVariantsWorkflow), which accept the same `add` and `remove` arrays along with a `variant_id` or `image_id`.
+
+</Note>
+
+### Set a Variant's Thumbnail
+
+A variant has a `thumbnail` field that stores an image URL. To set it, pass `thumbnail` when you update the variant with the `sdk.admin.product.updateVariant` or `sdk.admin.product.batchVariants` methods:
+
+```ts
+await sdk.admin.product.updateVariant(
+  "prod_123",
+  "variant_123",
+  {
+    thumbnail: "https://example.com/red-front.png",
+  }
+)
+```
+
+When you remove an image from a variant, Medusa sets the variant's `thumbnail` to `null` if it's the URL of the removed image.
+
+### How Variant Images Are Returned
+
+When you retrieve a variant's `images`, Medusa returns:
+
+- The product's general images, which are images that aren't associated with any variant.
+- The images associated with that variant.
+
+An image associated with one variant isn't returned for the product's other variants. The product's `images` field still returns all of the product's images, including variant-specific ones.
+
+The Admin API's product routes return the variants' images and thumbnails by default.
+
+In the storefront, the Store API's product routes return each variant's `thumbnail`, but not its images. To retrieve the variant images, pass `*variants.images` in the `fields` query parameter of the [List Products](!api!/store/products/list-products) or [Get Product](!api!/store/products/get-a-product) API routes:
+
+```ts
+const { product } = await sdk.store.product.retrieve(
+  "prod_123",
+  {
+    fields: "*variants.images",
+  }
+)
+```
+
+Merchants can also manage variant images from the dashboard, as explained in the [Merchant Guide](!user-guide!/products/variants#manage-product-variant-media).
 
 ---
 
@@ -405,4 +567,4 @@ const { created, updated, deleted } =
 
 Items in `create` accept the same fields as the [create request](#create-a-product). Items in `update` accept the same fields as the [update request](#update-a-product), along with the product's `id`.
 
-To import many products from a CSV file, refer to the [Import Products](!user-guide!/products/import) user guide instead.
+To import many products from a CSV file, refer to the [Import Products](!user-guide!/products/import) Merchant Guide instead.

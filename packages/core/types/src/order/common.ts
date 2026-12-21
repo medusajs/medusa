@@ -836,6 +836,11 @@ export interface OrderLineItemDTO extends OrderLineItemTotalsDTO {
   is_tax_inclusive: boolean
 
   /**
+   * Indicates whether the line item's unit price is a custom price.
+   */
+  is_custom_price: boolean
+
+  /**
    * The compare at unit price of the line item.
    */
   compare_at_unit_price?: number
@@ -3066,6 +3071,10 @@ export interface OrderPreviewDTO extends Omit<
   shipping_methods: (OrderShippingMethodDTO & {
     actions?: OrderChangeActionDTO[]
   })[]
+  /**
+   * The order-level changes made on the order, such as a customer transfer.
+   */
+  actions?: OrderChangeActionDTO[]
   /**
    * The total amount for the requested return.
    */

@@ -18,6 +18,18 @@ export const metadata = {
 
 In this guide, you'll learn how to show or hide content in your admin customizations based on the logged-in admin user's permissions and roles.
 
+## Permissions in Existing Admin Pages
+
+When you install the RBAC Module, the Medusa Admin already checks the admin user's permissions in its existing pages. It hides the pages, sidebar items, sections, and actions that the admin user's roles don't allow.
+
+For example, an admin user without the `refund:create` permission doesn't see the refund button on an order's details page, and an admin user without the `product:read` permission doesn't see the Products page.
+
+So, you don't need to customize the Medusa Admin or add a middleware to restrict access to its existing pages. Instead, [create roles](!user-guide!/settings/roles) with the policies that each admin user needs.
+
+The rest of this guide explains how to apply the same checks in your own widgets and UI routes.
+
+---
+
 ## Permission Utilities Overview
 
 In your [admin customizations](!docs!/learn/fundamentals/admin), such as widgets and UI routes, you can use the following utilities to check the admin user's permissions and roles:
@@ -25,6 +37,7 @@ In your [admin customizations](!docs!/learn/fundamentals/admin), such as widgets
 - `PermissionGuard`: A component that renders its children only if the admin user has the specified permissions.
 - `RoleGuard`: A component that renders its children only if the admin user has the specified roles.
 - `usePermissions`: A hook that returns functions to check the admin user's permissions and roles.
+- `NoPermissions`: A component that renders a message telling the admin user they don't have permissions.
 
 A permission is a string of the format `resource:operation`, such as `customer:create`. It matches the [policies](../concepts/page.mdx#policy) of the admin user's roles, including wildcard policies.
 
@@ -317,4 +330,44 @@ The hook returns an object with the following properties:
     },
   ]}
   sectionTitle="usePermissions Hook"
+/>
+
+---
+
+## NoPermissions Component
+
+The `NoPermissions` component renders the same message that the Medusa Admin shows to admin users who have no permissions. You can use it as the fallback of a guard or in a UI route when the admin user can't access any of its content.
+
+For example:
+
+```tsx
+import {
+  NoPermissions,
+  PermissionGuard,
+} from "@medusajs/dashboard/hooks"
+
+// ...
+
+<PermissionGuard
+  resource="customer"
+  operation="read"
+  fallback={<NoPermissions />}
+>
+  <CustomerReport />
+</PermissionGuard>
+```
+
+The `NoPermissions` component accepts the following props:
+
+<TypeList
+  types={[
+    {
+      name: "hasRoleAssignment",
+      type: "`boolean`",
+      description: "Whether the admin user has at least one role assigned. If `false`, the message asks the admin user to request a role from an administrator instead of requesting access.",
+      optional: true,
+      defaultValue: "true",
+    },
+  ]}
+  sectionTitle="NoPermissions Component"
 />

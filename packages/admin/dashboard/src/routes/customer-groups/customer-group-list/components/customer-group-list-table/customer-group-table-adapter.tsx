@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../../../lib/table/table-adapters"
 import { CustomerGroupListTableActions } from "./customer-group-list-table-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 export function createCustomerGroupTableAdapter({
   t,
@@ -36,14 +37,7 @@ export function createCustomerGroupTableAdapter({
             ...params,
           },
           {
-            placeholderData: (previousData, previousQuery: any) => {
-              const prevFields =
-                previousQuery?.[previousQuery?.length - 1]?.query?.fields
-              if (prevFields && prevFields !== fields) {
-                return undefined
-              }
-              return previousData
-            },
+            placeholderData: keepPreviousDataForFields(fields),
           }
         )
       return { data: customer_groups, count, isLoading, isError, error }

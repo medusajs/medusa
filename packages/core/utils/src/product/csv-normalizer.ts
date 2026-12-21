@@ -273,7 +273,7 @@ const productWildcardColumns: {
  */
 const variantStaticColumns: {
   [columnName: string]: ColumnProcessor<{
-    [K in keyof AdminCreateProductVariant | "id"]?: any
+    [K in keyof AdminCreateProductVariant | "id" | "thumbnail"]?: any
   }>
 } = {
   "variant id": processAsString("variant id", "id"),
@@ -306,6 +306,7 @@ const variantStaticColumns: {
   ),
   "variant width": processAsNumber("variant width", "width"),
   "variant weight": processAsNumber("variant weight", "weight"),
+  "variant thumbnail": processAsString("variant thumbnail", "thumbnail"),
   // System-generated timestamp fields that should be ignored during import
   "variant created at": processAsIgnored(),
   "variant deleted at": processAsIgnored(),
@@ -324,6 +325,14 @@ const variantWildcardColumns: {
   }>
 } = {
   "variant price": (csvRow, rowColumns, rowNumber, output, context) => {
+    // Without price columns, an existing variant keeps its stored prices
+    if (
+      isPresent(output["id"]) &&
+      !rowColumns.some((rowKey) => rowKey.startsWith("variant price "))
+    ) {
+      return
+    }
+
     const pricesColumns = rowColumns.filter((rowKey) => {
       return rowKey.startsWith("variant price ") && isPresent(csvRow[rowKey])
     })
@@ -369,6 +378,9 @@ const variantWildcardColumns: {
       })
     })
   },
+  // Variant images are linked to product images through a separate workflow,
+  // so the "Variant Image N" columns written by the product export are ignored
+  "variant image": processAsIgnored(),
 }
 
 /**
@@ -501,8 +513,9 @@ export class CSVNormalizer {
       }
     }
   } = {
-    toCreate: {},
-    toUpdate: {},
+    // Null prototypes stop ids/handles like "__proto__" from resolving to Object.prototype
+    toCreate: Object.create(null),
+    toUpdate: Object.create(null),
   }
 
   #context: CSVNormalizerContext

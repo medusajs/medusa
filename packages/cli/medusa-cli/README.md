@@ -70,9 +70,10 @@ Run `npx medusa --help` or `npx medusa <command> --help` for the full list of op
 | --- | --- |
 | `new [root] [starter]` | Create a new Medusa project from a starter (defaults to `medusajs/dtc-starter`). Prefer `create-medusa-app`. |
 | `develop` | Start the development server and restart on file changes. |
-| `start` | Start the production server. |
-| `build` | Build the application and admin for production. |
+| `start` | Start the production server. In a bundled build, starts from `medusa-bundle.js`. |
+| `build` | Build the application and admin for production. With `--bundle`, also bundles the backend into `medusa-bundle.js`. |
 | `lint [paths...]` | Lint the project with its ESLint configuration. |
+| `bundle:analyze` | Show what a bundled build (`medusa build --bundle --analyze`) contains and what it still loads from disk. With a name (`medusa bundle:analyze zod`), how that package or file gets into the bundle, or why it is missing. |
 | `user` | Create an admin user or invite. |
 | `exec [file] [args..]` | Run the default-exported function of a script file. |
 | `db:setup` | Create the database, run migrations, and sync links. |
@@ -125,6 +126,8 @@ Run `npx medusa --help` or `npx medusa <command> --help` for the full list of op
 | `--lint` | Run the linter before building. Use `--no-lint` to skip. | `true` if `@medusajs/eslint-plugin` is installed |
 | `--fix` | Auto-fix lint issues before building. | `false` |
 | `--quiet` | Report lint errors only. | `false` |
+| `--bundle` | Bundle the backend into a single self-contained file (`medusa-bundle.js`) that boots faster. Also enabled by `MEDUSA_BUILD_BUNDLE=true`. Requires `@medusajs/bundler` as a dependency of your project, in the same version as `@medusajs/medusa`. | `false` |
+| `--analyze` | With `--bundle`: also write what the bundle is made of (`medusa-bundle.analysis.json`), for `medusa bundle:analyze` to read. | `false` |
 
 ### `db:migrate`
 

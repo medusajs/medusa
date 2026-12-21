@@ -121,6 +121,18 @@ export type AuthMfaFactorResponse = {
 }
 
 /**
+ * Response returned when a pending MFA factor setup is verified.
+ */
+export type AuthMfaVerifyResponse = AuthMfaFactorResponse & {
+  /**
+   * The first set of recovery codes, returned only when the verification
+   * enables the factor. They're only returned once and should be stored by
+   * the user.
+   */
+  recovery_codes?: string[]
+}
+
+/**
  * Response containing newly generated MFA recovery codes.
  */
 export type AuthMfaRecoveryCodesResponse = {
@@ -182,6 +194,14 @@ export type AuthMfaDisablePayload = {
  * Payload used to generate recovery codes.
  */
 export type AuthMfaGenerateRecoveryCodesPayload = {
+  /**
+   * The MFA method used to confirm the request, such as `totp` or `recovery_code`.
+   */
+  method: AuthTypes.AuthMfaChallengeMethod
+  /**
+   * A current verification code for the selected method.
+   */
+  code: string
   /**
    * Number of recovery codes to generate.
    */
@@ -362,22 +382,24 @@ export class Auth {
      * @param id - The ID of the MFA factor to verify.
      * @param body - The verification details.
      * @param headers - Headers to pass in the request.
-     * @returns The verified MFA factor.
+     * @returns The verified MFA factor, and the first set of recovery codes
+     * when the verification enables the factor.
      *
      * @tags auth
      *
      * @example
-     * const { mfa_factor } = await sdk.auth.mfa.verify("authmfa_123", {
-     *   code: "123456"
-     * })
+     * const { mfa_factor, recovery_codes } = await sdk.auth.mfa.verify(
+     *   "authmfa_123",
+     *   { code: "123456" }
+     * )
      */
     verify: async (
       id: string,
       body: AuthMfaVerifyPayload,
       headers?: ClientHeaders
     ) => {
-      return await this.client.fetch<AuthMfaFactorResponse>(
-        `/auth/mfa/factors/${id}/verify`,
+      return await this.client.fetch<AuthMfaVerifyResponse>(
+        `/auth/mfa/factors/${encodeURIComponent(id)}/verify`,
         {
           method: "POST",
           body,
@@ -408,7 +430,7 @@ export class Auth {
       headers?: ClientHeaders
     ) => {
       return await this.client.fetch<AuthMfaFactorResponse>(
-        `/auth/mfa/factors/${id}`,
+        `/auth/mfa/factors/${encodeURIComponent(id)}`,
         {
           method: "DELETE",
           body: body ?? {},
@@ -418,29 +440,33 @@ export class Auth {
     },
 
     /**
-     * This method generates new recovery codes for the authenticated identity.
-     * It sends a request to the
+     * This method replaces the recovery codes of the authenticated identity. It
+     * requires a current MFA code. The first set of recovery codes is returned
+     * by {@link verify} when a factor is enabled. It sends a request to the
      * [Generate MFA Recovery Codes](https://docs.medusajs.com/api/admin/multi-factor-authentication/generate-mfa-recovery-codes)
      * API route.
      *
-     * @param body - Optional recovery code generation details.
+     * @param body - A current MFA code, and optionally how many codes to generate.
      * @param headers - Headers to pass in the request.
      * @returns The generated recovery codes.
      *
      * @tags auth
      *
      * @example
-     * const { recovery_codes } = await sdk.auth.mfa.generateRecoveryCodes()
+     * const { recovery_codes } = await sdk.auth.mfa.generateRecoveryCodes({
+     *   method: "totp",
+     *   code: "123456"
+     * })
      */
     generateRecoveryCodes: async (
-      body?: AuthMfaGenerateRecoveryCodesPayload,
+      body: AuthMfaGenerateRecoveryCodesPayload,
       headers?: ClientHeaders
     ) => {
       return await this.client.fetch<AuthMfaRecoveryCodesResponse>(
         "/auth/mfa/recovery-codes",
         {
           method: "POST",
-          body: body ?? {},
+          body,
           headers,
         }
       )
@@ -481,7 +507,7 @@ export class Auth {
       headers?: ClientHeaders
     ) => {
       const { token } = await this.client.fetch<{ token: string }>(
-        `/auth/mfa/challenges/${id}/verify`,
+        `/auth/mfa/challenges/${encodeURIComponent(id)}/verify`,
         {
           method: "POST",
           body,
@@ -586,7 +612,7 @@ export class Auth {
     payload: HttpTypes.AdminSignUpWithEmailPassword | Record<string, unknown>
   ): Promise<AuthRegisterResponse> => {
     const { token } = await this.client.fetch<AuthProviderResponse>(
-      `/auth/${actor}/${method}/register`,
+      `/auth/${encodeURIComponent(actor)}/${encodeURIComponent(method)}/register`,
       {
         method: "POST",
         body: payload,
@@ -676,7 +702,7 @@ export class Auth {
       verification_required,
       verification,
     } = await this.client.fetch<AuthProviderResponse>(
-      `/auth/${actor}/${method}`,
+      `/auth/${encodeURIComponent(actor)}/${encodeURIComponent(method)}`,
       {
         method: "POST",
         body: payload,
@@ -759,7 +785,7 @@ export class Auth {
   ): Promise<AuthCallbackResponse> => {
     const { token, mfa_challenge, verification_required, verification } =
       await this.client.fetch<AuthProviderResponse>(
-        `/auth/${actor}/${method}/callback`,
+        `/auth/${encodeURIComponent(actor)}/${encodeURIComponent(method)}/callback`,
         {
           method: "GET",
           query,
@@ -901,11 +927,14 @@ export class Auth {
       metadata?: Record<string, unknown>
     }
   ) => {
-    await this.client.fetch(`/auth/${actor}/${provider}/reset-password`, {
-      method: "POST",
-      body,
-      headers: { accept: "text/plain" }, // 201 Created response
-    })
+    await this.client.fetch(
+      `/auth/${encodeURIComponent(actor)}/${encodeURIComponent(provider)}/reset-password`,
+      {
+        method: "POST",
+        body,
+        headers: { accept: "text/plain" }, // 201 Created response
+      }
+    )
   }
 
   /**
@@ -944,16 +973,19 @@ export class Auth {
     body: HttpTypes.AdminUpdateProvider,
     token: string
   ) => {
-    await this.client.fetch(`/auth/${actor}/${provider}/update`, {
-      method: "POST",
-      body,
-      headers: { Authorization: `Bearer ${token}` },
-    })
+    await this.client.fetch(
+      `/auth/${encodeURIComponent(actor)}/${encodeURIComponent(provider)}/update`,
+      {
+        method: "POST",
+        body,
+        headers: { Authorization: `Bearer ${token}` },
+      }
+    )
   }
 
   /**
    * This method lists the authentication providers available for an actor type.
-   * It sends a request to the [List Auth Providers API route](https://docs.medusajs.com/api/admin#auth_getactor_typeproviders).
+   * It sends a request to the [List Auth Providers API route](https://docs.medusajs.com/api/admin/auth/list-providers).
    *
    * This is a public, pre-authentication endpoint. A frontend can use it to
    * render the available login options, such as an email/password form or
@@ -970,7 +1002,7 @@ export class Auth {
    */
   listProviders = async (actor: string, headers?: ClientHeaders) => {
     return await this.client.fetch<HttpTypes.AuthProvidersListResponse>(
-      `/auth/${actor}/providers`,
+      `/auth/${encodeURIComponent(actor)}/providers`,
       {
         method: "GET",
         headers,
@@ -982,7 +1014,7 @@ export class Auth {
    * This method creates or links the `user` (admin) actor for a redirect-based
    * authentication provider after a successful callback. An existing user with
    * a matching, identity-provider-verified email is linked; otherwise a new
-   * user is created. It sends a request to the [Provision Auth User API route](https://docs.medusajs.com/api/admin#auth_postauth_provideruser).
+   * user is created. It sends a request to the [Provision Auth User API route](https://docs.medusajs.com/api/admin/auth/create-admin-user).
    *
    * The token returned by {@link callback} is actorless until the user is
    * provisioned. Pass that token in the `Authorization` header, then call
@@ -1002,7 +1034,7 @@ export class Auth {
    */
   createUser = async (provider: string, headers?: ClientHeaders) => {
     return await this.client.fetch<HttpTypes.AdminUserResponse>(
-      `/auth/${provider}/user`,
+      `/auth/${encodeURIComponent(provider)}/user`,
       {
         method: "POST",
         headers,

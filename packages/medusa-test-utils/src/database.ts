@@ -463,9 +463,15 @@ async function unregisterFrameworkPgConnection(pgConnection: any) {
     return
   }
 
-  const registeredConnection = container.resolve(
-    ContainerRegistrationKeys.PG_CONNECTION
-  )
+  let registeredConnection: unknown
+  try {
+    registeredConnection = container.resolve(
+      ContainerRegistrationKeys.PG_CONNECTION
+    )
+  } catch {
+    // A disposed container no longer resolves anything
+    return
+  }
 
   if (registeredConnection !== pgConnection) {
     return

@@ -17,7 +17,7 @@ import {
   toast,
   usePrompt,
 } from "@medusajs/ui"
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useMemo, useRef, useState } from "react"
 import { useFieldArray, useForm } from "react-hook-form"
 import { useTranslation } from "react-i18next"
 
@@ -48,6 +48,7 @@ import { useOrderPermissions } from "../../../../../hooks/use-resource-permissio
 import { sdk } from "../../../../../lib/client"
 import { currencies } from "../../../../../lib/data/currencies"
 import { getStylizedAmount } from "../../../../../lib/money-amount-helpers"
+import { getEstimatedDifference } from "../../../../../lib/rma"
 import { ReturnShippingPlaceholder } from "../../../common/placeholders"
 import { AddReturnItemsTable } from "../add-return-items-table"
 import { ReturnItem } from "./return-item"
@@ -398,6 +399,19 @@ export const ReturnCreateForm = ({
     })
   }, [items])
 
+  const shouldCancelOnUnmount = useRef(false)
+
+  useEffect(() => {
+    /**
+     * Unmount hook
+     */
+    return () => {
+      if (shouldCancelOnUnmount.current) {
+        cancelReturnRequest()
+      }
+    }
+  }, [])
+
   const returnTotal = preview.return_requested_total
 
   const shippingTotal = useMemo(() => {
@@ -408,35 +422,25 @@ export const ReturnCreateForm = ({
     return method?.total || 0
   }, [preview.shipping_methods])
 
-  /**
-   * For estimated difference show pending difference and subtract the total of inbound items (assume all items will be returned correctly)
-   * We don't include inbound total in the pending difference because it will be considered returned when the receive flow is completed
-   */
-  const estimatedDifference =
-    preview.summary.pending_difference -
-    previewItems.reduce((acc, item) => {
-      return acc + item.total
-    }, 0)
+  const estimatedDifference = getEstimatedDifference(preview, previewItems)
 
   return (
     <RouteFocusModal.Form
       form={form}
       onClose={(isSubmitSuccessful) => {
-        if (!isSubmitSuccessful) {
-          cancelReturnRequest()
-        }
+        shouldCancelOnUnmount.current = !isSubmitSuccessful
       }}
     >
       <KeyboundForm onSubmit={handleSubmit} className="flex h-full flex-col">
         <RouteFocusModal.Header />
         <RouteFocusModal.Body className="flex size-full justify-center overflow-y-auto">
-          <div className="mt-16 w-[720px] max-w-[100%] px-4 md:p-0">
+          <div className="mt-16 w-[720px] max-w-full px-4 md:p-0">
             <Heading level="h1">{t("orders.returns.create")}</Heading>
             <div className="mt-8 flex items-center justify-between">
               <Heading level="h2">{t("orders.returns.inbound")}</Heading>
               <StackedFocusModal id="items">
                 <StackedFocusModal.Trigger asChild>
-                  <a className="txt-compact-small-plus cursor-pointer text-blue-500 outline-none transition-fg hover:text-blue-400 focus-visible:shadow-borders-focus">
+                  <a className="txt-compact-small-plus cursor-pointer text-blue-500 outline-hidden transition-fg hover:text-blue-400 focus-visible:shadow-borders-focus">
                     {t("actions.addItems")}
                   </a>
                 </StackedFocusModal.Trigger>
@@ -545,7 +549,7 @@ export const ReturnCreateForm = ({
                 <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
                   <div>
                     <Form.Label>{t("orders.returns.location")}</Form.Label>
-                    <Form.Hint className="!mt-1">
+                    <Form.Hint className="mt-1!">
                       {t("orders.returns.locationHint")}
                     </Form.Hint>
                   </div>
@@ -592,7 +596,7 @@ export const ReturnCreateForm = ({
                       </Text>
                     </Form.Label>
 
-                    <Form.Hint className="!mt-1">
+                    <Form.Hint className="mt-1!">
                       {t("orders.returns.inboundShippingHint")}
                     </Form.Hint>
                   </div>
@@ -760,7 +764,7 @@ export const ReturnCreateForm = ({
                           <Form.Label>
                             {t("orders.returns.sendNotification")}
                           </Form.Label>
-                          <Form.Hint className="!mt-1">
+                          <Form.Hint className="mt-1!">
                             {t("orders.returns.sendNotificationHint")}
                           </Form.Hint>
                         </div>

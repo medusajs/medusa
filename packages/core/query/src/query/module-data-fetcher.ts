@@ -181,7 +181,8 @@ export class ModuleDataFetcher implements IRemoteDataFetcher {
     const service = this.modulesMap.get(serviceConfig.serviceName)!
 
     let filters = {}
-    const options = getAllFieldsAndRelations(expand)
+    const options: FieldsAndRelations & Record<string, any> =
+      getAllFieldsAndRelations(expand)
 
     const availableOptions = [
       "skip",
@@ -193,7 +194,6 @@ export class ModuleDataFetcher implements IRemoteDataFetcher {
       "order",
       "withDeleted",
       "options",
-      "__internal",
     ]
     const availableOptionsAlias = new Map([
       ["limit", "take"],
@@ -211,6 +211,17 @@ export class ModuleDataFetcher implements IRemoteDataFetcher {
           : arg.name
         options[argName] = arg.value
       }
+    }
+
+    // __internal drives raw cross-module join SQL, so it must only ever come
+    // from the joins Query compiled, never from caller-supplied args/options.
+    if (options.options) {
+      const { __internal, ...ormOptions } = options.options
+      options.options = ormOptions
+    }
+
+    if (expand.crossModuleJoins?.length) {
+      options.__internal = { crossModuleJoins: expand.crossModuleJoins }
     }
 
     delete options.args?.[BASE_PREFIX]
@@ -306,18 +317,30 @@ export class ModuleDataFetcher implements IRemoteDataFetcher {
   }
 }
 
-export function getAllFieldsAndRelations(
-  expand: RemoteExpandProperty | RemoteNestedExpands[number],
-  prefix = BASE_PREFIX,
-  args: JoinerArgument = {} as JoinerArgument
-): {
+type FieldsAndRelations = {
   select?: string[]
   relations: string[]
   args: JoinerArgument
   take?: number | null
-} {
-  expand = JSON.parse(JSON.stringify(expand))
+}
 
+export function getAllFieldsAndRelations(
+  expand: RemoteExpandProperty | RemoteNestedExpands[number],
+  prefix = BASE_PREFIX,
+  args: JoinerArgument = {} as JoinerArgument
+): FieldsAndRelations {
+  return collectFieldsAndRelations(
+    JSON.parse(JSON.stringify(expand)),
+    prefix,
+    args
+  )
+}
+
+function collectFieldsAndRelations(
+  expand: RemoteExpandProperty | RemoteNestedExpands[number],
+  prefix: string,
+  args: JoinerArgument
+): FieldsAndRelations {
   let fields: Set<string> = new Set()
   let relations: string[] = []
 
@@ -340,17 +363,19 @@ export function getAllFieldsAndRelations(
     args[prefix] = expand.args
   }
 
-  for (const property in expand.expands ?? {}) {
+  for (const property of Object.keys(expand.expands ?? {})) {
+    const nestedExpand = expand.expands![property]
+
+    if (!nestedExpand) {
+      continue
+    }
+
     const newPrefix = prefix ? `${prefix}.${property}` : property
 
     relations.push(newPrefix)
     fields.delete(newPrefix)
 
-    const result = getAllFieldsAndRelations(
-      expand.expands![property],
-      newPrefix,
-      args
-    )
+    const result = collectFieldsAndRelations(nestedExpand, newPrefix, args)
 
     result.select?.forEach(fields.add, fields)
     relations = relations.concat(result.relations)

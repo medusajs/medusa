@@ -82,16 +82,18 @@ beforeAll(() => server.listen({ onUnhandledFrame: "warn" }))
 afterAll(() => server.close())
 
 const mockCache = new Map()
-const inMemoryCache = {
-  get: async (key: string) => mockCache.get(key) ?? null,
-  set: async (key: string, data: any, ttl?: number) => {
+const inMemoryCaching = {
+  get: async ({ key }: { key?: string }) =>
+    key ? (mockCache.get(key) ?? null) : null,
+  set: async ({ key, data }: { key: string; data: any; ttl?: number }) => {
     mockCache.set(key, data)
   },
-  invalidate: async (key: string) => {
-    mockCache.delete(key)
-  },
-  clear: async () => {
-    mockCache.clear()
+  clear: async ({ key }: { key?: string }) => {
+    if (key) {
+      mockCache.delete(key)
+    } else {
+      mockCache.clear()
+    }
   },
 }
 
@@ -108,9 +110,9 @@ moduleIntegrationTestRunner<IAuthModuleService>({
       environment_handle: "test-environment",
     },
   },
-  moduleDependencies: [Modules.CACHE],
+  moduleDependencies: [Modules.CACHING],
   injectedDependencies: {
-    [Modules.CACHE]: inMemoryCache,
+    [Modules.CACHING]: inMemoryCaching,
   },
   testSuite: ({ service }) =>
     describe("Medusa Cloud Auth provider", () => {
@@ -360,9 +362,9 @@ moduleIntegrationTestRunner<IAuthModuleService>({
 moduleIntegrationTestRunner<IAuthModuleService>({
   moduleName: Modules.AUTH,
   moduleOptions: {},
-  moduleDependencies: [Modules.CACHE],
+  moduleDependencies: [Modules.CACHING],
   injectedDependencies: {
-    [Modules.CACHE]: inMemoryCache,
+    [Modules.CACHING]: inMemoryCaching,
   },
   testSuite: ({ service }) =>
     describe("Medusa Cloud Auth provider - when cloud options are not provided", () => {
@@ -398,9 +400,9 @@ moduleIntegrationTestRunner<IAuthModuleService>({
       disabled: true,
     },
   },
-  moduleDependencies: [Modules.CACHE],
+  moduleDependencies: [Modules.CACHING],
   injectedDependencies: {
-    [Modules.CACHE]: inMemoryCache,
+    [Modules.CACHING]: inMemoryCaching,
   },
   testSuite: ({ service }) =>
     describe("Medusa Cloud Auth provider - when cloud auth is disabled", () => {
@@ -436,9 +438,9 @@ moduleIntegrationTestRunner<IAuthModuleService>({
       environment_handle: "test-environment",
     },
   },
-  moduleDependencies: [Modules.CACHE],
+  moduleDependencies: [Modules.CACHING],
   injectedDependencies: {
-    [Modules.CACHE]: inMemoryCache,
+    [Modules.CACHING]: inMemoryCaching,
   },
   testSuite: ({ service }) =>
     describe("Medusa Cloud Auth provider - with an OAuth client secret", () => {

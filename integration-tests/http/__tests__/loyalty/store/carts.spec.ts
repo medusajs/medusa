@@ -25,8 +25,11 @@ medusaIntegrationTestRunner({
     let product
     let storeHeaders
     let cart
-    let cheapVariant, veryCheapVariant, expensiveVariant
-    let region, salesChannel
+    let cheapVariant
+    let veryCheapVariant
+    let expensiveVariant
+    let region
+    let salesChannel
 
     beforeAll(async () => {
       await createAdminUser(dbConnection, adminHeaders, getContainer())
@@ -302,13 +305,57 @@ medusaIntegrationTestRunner({
           const {
             data: { cart: cartAfterRejection },
           } = await api.get(
-            `/store/carts/${cart.id}?fields=+credit_line_total,*gift_cards`,
+            `/store/carts/${cart.id}?fields=+credit_line_total,+gift_cards.id`,
             storeHeaders
           )
 
           expect(cartAfterRejection.credit_lines).toHaveLength(0)
           expect(cartAfterRejection.gift_cards).toHaveLength(0)
         })
+      })
+
+      it("should not expose the gift card's purchase reference on the cart", async () => {
+        const purchasedGiftCard = (
+          await api.post(
+            `/admin/gift-cards`,
+            {
+              ...giftCardPayload,
+              code: "PURCHASED",
+              reference: "order",
+              reference_id: "order_123",
+            },
+            adminHeaders
+          )
+        ).data.gift_card
+
+        const {
+          data: { cart: cartWithGiftCard },
+        } = await api.post(
+          `/store/carts/${cart.id}/gift-cards`,
+          { code: purchasedGiftCard.code },
+          storeHeaders
+        )
+
+        expect(cartWithGiftCard.gift_cards).toEqual([
+          expect.objectContaining({ id: purchasedGiftCard.id }),
+        ])
+        expect(cartWithGiftCard.gift_cards[0]).not.toHaveProperty("reference")
+        expect(cartWithGiftCard.gift_cards[0]).not.toHaveProperty(
+          "reference_id"
+        )
+
+        const {
+          data: { cart: requestedCart },
+        } = await api.get(
+          `/store/carts/${cart.id}?fields=*gift_cards,+gift_cards.id,+gift_cards.reference,+gift_cards.reference_id`,
+          storeHeaders
+        )
+
+        expect(requestedCart.gift_cards).toEqual([
+          expect.objectContaining({ id: purchasedGiftCard.id }),
+        ])
+        expect(requestedCart.gift_cards[0]).not.toHaveProperty("reference")
+        expect(requestedCart.gift_cards[0]).not.toHaveProperty("reference_id")
       })
     })
 
@@ -636,6 +683,103 @@ medusaIntegrationTestRunner({
         )
       })
 
+      it("should reject adding or removing a gift card on a completed cart", async () => {
+        const {
+          data: { cart: cartWithPaymentCollection },
+        } = await api.get(
+          `/store/carts/${cart.id}?fields=+payment_collection.id`,
+          storeHeaders
+        )
+
+        await api.post(
+          `/store/payment-collections/${cartWithPaymentCollection.payment_collection.id}/payment-sessions`,
+          { provider_id: "pp_system_default" },
+          storeHeaders
+        )
+
+        await api.post(`/store/carts/${cart.id}/complete`, {}, storeHeaders)
+
+        const { response: removeResponse } = await api
+          .delete(`/store/carts/${cart.id}/gift-cards`, {
+            data: { code: giftCard.code },
+            ...storeHeaders,
+          })
+          .catch((err) => err)
+
+        expect(removeResponse.status).toEqual(400)
+        expect(removeResponse.data.message).toEqual(
+          `Cart ${cart.id} is already completed.`
+        )
+
+        const { response: addResponse } = await api
+          .post(
+            `/store/carts/${cart.id}/gift-cards`,
+            { code: largeGiftCard.code },
+            storeHeaders
+          )
+          .catch((err) => err)
+
+        expect(addResponse.status).toEqual(400)
+        expect(addResponse.data.message).toEqual(
+          `Cart ${cart.id} is already completed.`
+        )
+
+        const giftCardWithStoreCreditAccount = (
+          await api.get(
+            `/store/gift-cards/${giftCard.code}?fields=*store_credit_account`,
+            storeHeaders
+          )
+        ).data.gift_card
+
+        expect(giftCardWithStoreCreditAccount.store_credit_account).toEqual(
+          expect.objectContaining({ balance: 0, debits: 400 })
+        )
+      })
+
+      it("should debit the gift card when it is removed while the cart is being completed", async () => {
+        const {
+          data: { cart: cartWithPaymentCollection },
+        } = await api.get(
+          `/store/carts/${cart.id}?fields=+payment_collection.id`,
+          storeHeaders
+        )
+
+        await api.post(
+          `/store/payment-collections/${cartWithPaymentCollection.payment_collection.id}/payment-sessions`,
+          { provider_id: "pp_system_default" },
+          storeHeaders
+        )
+
+        const [completeResponse] = await Promise.all([
+          api
+            .post(`/store/carts/${cart.id}/complete`, {}, storeHeaders)
+            .catch((err) => err),
+          api
+            .delete(`/store/carts/${cart.id}/gift-cards`, {
+              data: { code: giftCard.code },
+              ...storeHeaders,
+            })
+            .catch((err) => err),
+        ])
+
+        const orderCreditLines =
+          completeResponse.data?.order?.credit_lines ?? []
+        const giftCardCreditTotal = orderCreditLines
+          .filter((creditLine) => creditLine.reference_id === giftCard.id)
+          .reduce((total, creditLine) => total + creditLine.amount, 0)
+
+        const giftCardWithStoreCreditAccount = (
+          await api.get(
+            `/store/gift-cards/${giftCard.code}?fields=*store_credit_account`,
+            storeHeaders
+          )
+        ).data.gift_card
+
+        expect(
+          giftCardWithStoreCreditAccount.store_credit_account.debits
+        ).toEqual(giftCardCreditTotal)
+      })
+
       it("should use multiple gift cards on an order", async () => {
         const gc200 = (
           await api.post(
@@ -716,7 +860,7 @@ medusaIntegrationTestRunner({
         const {
           data: { order },
         } = await api.post(
-          `/store/carts/${cart.id}/complete?fields=+credit_line_total,*gift_cards,*gift_cards.store_credit_account`,
+          `/store/carts/${cart.id}/complete?fields=+credit_line_total,+gift_cards.id,+gift_cards.status,*gift_cards.store_credit_account`,
           {},
           storeHeaders
         )
@@ -1469,7 +1613,7 @@ medusaIntegrationTestRunner({
           })
         )
 
-        let {
+        const {
           data: { cart: cartWithStoreCredits },
         } = await api.post(
           `/store/carts/${cart.id}/store-credits?fields=+credit_line_total`,
@@ -1605,6 +1749,175 @@ medusaIntegrationTestRunner({
             balance: 0, // rest of the credit is used and balance is 0
             credits: 400,
             debits: 400,
+          })
+        )
+      })
+    })
+
+    describe("POST /store/carts/:id with a region in another currency", () => {
+      let jpyRegion
+      let multiCurrencyVariant
+      let storeHeadersWithAuth
+
+      beforeEach(async () => {
+        jpyRegion = (
+          await api.post(
+            "/admin/regions",
+            {
+              payment_providers: ["pp_system_default"],
+              name: "jpy-region",
+              currency_code: "jpy",
+            },
+            adminHeaders
+          )
+        ).data.region
+
+        multiCurrencyVariant = (
+          await api.post(
+            `/admin/products`,
+            {
+              title: "multi currency product",
+              status: ProductStatus.PUBLISHED,
+              options: [{ title: "size", values: ["large"] }],
+              variants: [
+                {
+                  title: "multi currency",
+                  manage_inventory: false,
+                  options: { size: "large" },
+                  prices: [
+                    { amount: 1000, currency_code: "usd" },
+                    { amount: 1000, currency_code: "jpy" },
+                  ],
+                },
+              ],
+            },
+            adminHeaders
+          )
+        ).data.product.variants[0]
+
+        const publishableKey = await generatePublishableKey(getContainer())
+        const newStoreHeaders = generateStoreHeaders({ publishableKey })
+
+        const user = await createAuthenticatedCustomer(api, newStoreHeaders, {
+          email: "currency@customer.com",
+        })
+
+        storeHeadersWithAuth = {
+          ...newStoreHeaders,
+          headers: {
+            ...newStoreHeaders.headers,
+            Authorization: `Bearer ${user.jwt}`,
+          },
+        }
+        customer = user.customer
+
+        cart = (
+          await api.post(
+            `/store/carts`,
+            {
+              region_id: jpyRegion.id,
+              sales_channel_id: salesChannel.id,
+              items: [{ variant_id: multiCurrencyVariant.id, quantity: 1 }],
+            },
+            storeHeadersWithAuth
+          )
+        ).data.cart
+      })
+
+      it("should remove a gift card in another currency when the cart's region changes", async () => {
+        const jpyGiftCard = (
+          await api.post(
+            `/admin/gift-cards`,
+            {
+              ...giftCardPayload,
+              currency_code: "jpy",
+              value: 1000,
+              code: "JPY1",
+            },
+            adminHeaders
+          )
+        ).data.gift_card
+
+        const cartWithGiftCard = (
+          await api.post(
+            `/store/carts/${cart.id}/gift-cards?fields=+credit_line_total`,
+            { code: jpyGiftCard.code },
+            storeHeadersWithAuth
+          )
+        ).data.cart
+
+        expect(cartWithGiftCard).toEqual(
+          expect.objectContaining({
+            currency_code: "jpy",
+            total: 0,
+            credit_line_total: 1000,
+          })
+        )
+
+        const updatedCart = (
+          await api.post(
+            `/store/carts/${cart.id}?fields=+credit_line_total,+gift_cards.code`,
+            { region_id: region.id },
+            storeHeadersWithAuth
+          )
+        ).data.cart
+
+        expect(updatedCart).toEqual(
+          expect.objectContaining({
+            currency_code: "usd",
+            total: 1000,
+            credit_line_total: 0,
+            credit_lines: [],
+            gift_cards: [],
+          })
+        )
+      })
+
+      it("should remove store credits in another currency when the cart's region changes", async () => {
+        const customerAccount = (
+          await api.post(
+            `/admin/store-credit-accounts`,
+            { currency_code: "jpy", customer_id: customer.id },
+            adminHeaders
+          )
+        ).data.store_credit_account
+
+        await api.post(
+          `/admin/store-credit-accounts/${customerAccount.id}/credit`,
+          { amount: 1000, note: "Crediting customers account" },
+          adminHeaders
+        )
+
+        const cartWithStoreCredits = (
+          await api.post(
+            `/store/carts/${cart.id}/store-credits?fields=+credit_line_total`,
+            {},
+            storeHeadersWithAuth
+          )
+        ).data.cart
+
+        expect(cartWithStoreCredits).toEqual(
+          expect.objectContaining({
+            currency_code: "jpy",
+            total: 0,
+            credit_line_total: 1000,
+          })
+        )
+
+        const updatedCart = (
+          await api.post(
+            `/store/carts/${cart.id}?fields=+credit_line_total`,
+            { region_id: region.id },
+            storeHeadersWithAuth
+          )
+        ).data.cart
+
+        expect(updatedCart).toEqual(
+          expect.objectContaining({
+            currency_code: "usd",
+            total: 1000,
+            credit_line_total: 0,
+            credit_lines: [],
           })
         )
       })

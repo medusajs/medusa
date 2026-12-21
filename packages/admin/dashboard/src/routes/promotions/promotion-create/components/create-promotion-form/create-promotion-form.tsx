@@ -1,6 +1,7 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   ApplicationMethodAllocationValues,
+  ApplicationMethodTargetSelectionStrategyValues,
   ApplicationMethodTargetTypeValues,
   ApplicationMethodTypeValues,
   PromotionRuleOperatorValues,
@@ -35,6 +36,8 @@ import {
 } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { useCreatePromotion } from "../../../../../hooks/api/promotions"
+import { formatLocaleCode } from "../../../../../i18n/config"
+import { castNumber } from "../../../../../lib/cast-number"
 import {
   currencies,
   getCurrencySymbol,
@@ -63,6 +66,9 @@ const defaultValues = {
     type: "fixed" as ApplicationMethodTypeValues,
     target_type: "items" as ApplicationMethodTargetTypeValues,
     max_quantity: 1,
+    target_selection_strategy:
+      "most_expensive_first" as ApplicationMethodTargetSelectionStrategyValues,
+    line_item_min_quantity: null,
     target_rules: [],
     buy_rules: [],
   },
@@ -79,7 +85,7 @@ export const CreatePromotionForm = () => {
     [Tab.CAMPAIGN]: "not-started",
   })
 
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const direction = useDocumentDirection()
   const form = useForm<z.infer<typeof CreatePromotionSchema>>({
@@ -104,6 +110,7 @@ export const CreatePromotionForm = () => {
       const {
         target_rules: targetRulesData = [],
         buy_rules: buyRulesData = [],
+        target_selection_strategy,
         ...applicationMethodData
       } = application_method
 
@@ -153,9 +160,12 @@ export const CreatePromotionForm = () => {
           application_method: {
             ...applicationMethodData,
             ...applicationMethodRuleData,
-            value: parseFloat(applicationMethodData.value as string) as number,
+            value: castNumber(applicationMethodData.value),
             target_rules: buildRulesData(targetRulesData),
             buy_rules: buildRulesData(buyRulesData),
+            ...(promotionData.type === "buyget" && {
+              target_selection_strategy,
+            }),
           },
           is_tax_inclusive,
           is_automatic: is_automatic === "true",
@@ -314,6 +324,13 @@ export const CreatePromotionForm = () => {
   })
 
   const isTargetTypeOrder = targetType === "order"
+  const showMinQuantity = isTypeStandard && targetType === "items"
+
+  useEffect(() => {
+    if (!showMinQuantity) {
+      setValue("application_method.line_item_min_quantity", null)
+    }
+  }, [showMinQuantity, setValue])
 
   const watchCampaignChoice = useWatch({
     control: form.control,
@@ -618,7 +635,7 @@ export const CreatePromotionForm = () => {
                                     <Form.Label>
                                       {t("promotions.form.taxInclusive.title")}
                                     </Form.Label>
-                                    <Form.Hint className="!mt-1">
+                                    <Form.Hint className="mt-1!">
                                       {t(
                                         "promotions.form.taxInclusive.description"
                                       )}
@@ -777,6 +794,9 @@ export const CreatePromotionForm = () => {
                                     {...field}
                                     min={0}
                                     code={currencyCode || "USD"}
+                                    intlConfig={{
+                                      locale: formatLocaleCode(i18n.language),
+                                    }}
                                     onValueChange={(_value, _name, values) =>
                                       onChange(values?.value)
                                     }
@@ -883,6 +903,102 @@ export const CreatePromotionForm = () => {
                         }}
                       />
                     </>
+                  )}
+
+                  {isTypeBuyGet && (
+                    <Form.Field
+                      control={form.control}
+                      name="application_method.target_selection_strategy"
+                      render={({ field }) => {
+                        return (
+                          <Form.Item>
+                            <Form.Label
+                              tooltip={t(
+                                "promotions.fields.targetSelectionStrategyTooltip"
+                              )}
+                            >
+                              {t("promotions.fields.targetSelectionStrategy")}
+                            </Form.Label>
+                            <Form.Control>
+                              <RadioGroup
+                                dir={direction}
+                                className="flex gap-y-3"
+                                {...field}
+                                onValueChange={field.onChange}
+                              >
+                                <RadioGroup.ChoiceBox
+                                  value={"most_expensive_first"}
+                                  label={t(
+                                    "promotions.form.target_selection_strategy.most_expensive_first.title"
+                                  )}
+                                  description={t(
+                                    "promotions.form.target_selection_strategy.most_expensive_first.description"
+                                  )}
+                                  className={clx("basis-1/2")}
+                                />
+                                <RadioGroup.ChoiceBox
+                                  value={"cheapest_first"}
+                                  label={t(
+                                    "promotions.form.target_selection_strategy.cheapest_first.title"
+                                  )}
+                                  description={t(
+                                    "promotions.form.target_selection_strategy.cheapest_first.description"
+                                  )}
+                                  className={clx("basis-1/2")}
+                                />
+                              </RadioGroup>
+                            </Form.Control>
+                            <Form.ErrorMessage />
+                          </Form.Item>
+                        )
+                      }}
+                    />
+                  )}
+
+                  {showMinQuantity && (
+                    <Form.Field
+                      control={form.control}
+                      name="application_method.line_item_min_quantity"
+                      render={() => {
+                        return (
+                          <Form.Item className="basis-1/2">
+                            <Form.Label optional>
+                              {t(
+                                "promotions.form.line_item_min_quantity.title"
+                              )}
+                            </Form.Label>
+
+                            <Form.Control>
+                              <Input
+                                {...form.register(
+                                  "application_method.line_item_min_quantity",
+                                  {
+                                    setValueAs: (value) =>
+                                      value === "" || value === null
+                                        ? null
+                                        : Number(value),
+                                  }
+                                )}
+                                type="number"
+                                min={1}
+                                placeholder="3"
+                              />
+                            </Form.Control>
+
+                            <Text
+                              size="small"
+                              leading="compact"
+                              className="text-ui-fg-subtle"
+                            >
+                              {t(
+                                "promotions.form.line_item_min_quantity.description"
+                              )}
+                            </Text>
+                            <Form.ErrorMessage />
+                          </Form.Item>
+                        )
+                      }}
+                    />
                   )}
 
                   {isTypeStandard &&

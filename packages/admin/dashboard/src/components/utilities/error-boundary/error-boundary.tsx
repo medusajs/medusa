@@ -1,17 +1,29 @@
 import { ExclamationCircle, SquareTwoStack } from "@medusajs/icons"
 import { toast, Text, IconButton, Tooltip } from "@medusajs/ui"
 import copy from "copy-to-clipboard"
+import { useEffect } from "react"
 import { useTranslation } from "react-i18next"
 import { Navigate, useLocation, useRouteError } from "react-router-dom"
 
 import { isPermissionError } from "../../../lib/permissions"
 import { isFetchError } from "../../../lib/is-fetch-error"
+import { queryClient } from "../../../lib/query-client"
 import { AccessDenied } from "../../authentication/route-permission-guard"
 
 export const ErrorBoundary = () => {
   const error = useRouteError()
   const location = useLocation()
   const { t } = useTranslation()
+
+  const isUnauthorized = isFetchError(error) && error.status === 401
+
+  // Drop the expired session's cached queries, so their 401 errors aren't
+  // thrown again when the pages remount after signing back in.
+  useEffect(() => {
+    if (isUnauthorized) {
+      queryClient.clear()
+    }
+  }, [isUnauthorized])
 
   let code: number | null = null
 
@@ -29,7 +41,7 @@ export const ErrorBoundary = () => {
   }
 
   if (isFetchError(error)) {
-    if (error.status === 401) {
+    if (isUnauthorized) {
       return <Navigate to="/login" state={{ from: location }} replace />
     }
 
@@ -147,7 +159,7 @@ export const ErrorBoundary = () => {
               <div>
                 <Text
                   size="xsmall"
-                  className="break-words font-mono text-ui-fg-subtle"
+                  className="wrap-break-word font-mono text-ui-fg-subtle"
                 >
                   {errorMessage}
                 </Text>
@@ -161,7 +173,7 @@ export const ErrorBoundary = () => {
                   >
                     Stack Trace
                   </Text>
-                  <pre className="overflow-auto whitespace-pre-wrap break-words text-xs text-ui-fg-subtle">
+                  <pre className="overflow-auto whitespace-pre-wrap wrap-break-word text-xs text-ui-fg-subtle">
                     {errorStack}
                   </pre>
                 </div>

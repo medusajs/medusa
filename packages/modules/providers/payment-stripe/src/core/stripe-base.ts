@@ -38,6 +38,7 @@ import {
   AbstractPaymentProvider,
   isDefined,
   isPresent,
+  MedusaError,
   PaymentActions,
   PaymentSessionStatus,
 } from "@medusajs/framework/utils"
@@ -191,6 +192,16 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
   }
 
   handleStripeError(error: any): HandledErrorType {
+    // The customer doesn't exist in the Stripe account, eg. when the database was copied from a setup that uses
+    // another account. Lets workflows replace the account holder.
+    if (error.code === "resource_missing" && error.param === "customer") {
+      throw new MedusaError(
+        MedusaError.Types.NOT_FOUND,
+        error.message,
+        MedusaError.Codes.ACCOUNT_HOLDER_NOT_FOUND
+      )
+    }
+
     switch (error.type) {
       case "StripeCardError":
         // Stripe has created a payment intent but it failed
@@ -333,7 +344,32 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
   async authorizePayment(
     input: AuthorizePaymentInput
   ): Promise<AuthorizePaymentOutput> {
-    return this.getPaymentStatus(input)
+    if (input.data?.id) {
+      return this.getPaymentStatus(input)
+    }
+
+    // The session can miss the intent id and the intent carries the
+    // session id in its metadata, so we look it up by that.
+    const id = await this.findPaymentIntentIdBySessionId(
+      input.context?.session_id
+    )
+
+    return this.getPaymentStatus({ ...input, data: { ...input.data, id } })
+  }
+
+  private async findPaymentIntentIdBySessionId(
+    sessionId: string | undefined
+  ): Promise<string | undefined> {
+    if (!sessionId) {
+      return undefined
+    }
+
+    const { data } = await this.stripe_.paymentIntents.search({
+      query: `metadata['session_id']:'${sessionId}'`,
+      limit: 1,
+    })
+
+    return data[0]?.id
   }
 
   async cancelPayment(input: CancelPaymentInput): Promise<CancelPaymentOutput> {
@@ -387,11 +423,33 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
   }
 
   async deletePayment(input: DeletePaymentInput): Promise<DeletePaymentOutput> {
-    // A succeeded PaymentIntent can't be canceled, but its session can still be deleted.
-    return await this.cancelPaymentIntent(input, [
+    const result = await this.cancelPaymentIntent(input, [
       ErrorIntentStatus.CANCELED,
       ErrorIntentStatus.SUCCEEDED,
     ])
+    if (result.data?.status !== ErrorIntentStatus.SUCCEEDED) {
+      return result
+    }
+
+    // A succeeded PaymentIntent can't be canceled. Its session may only be deleted once the
+    // money was refunded (e.g. the refund-and-recreate compensation). Otherwise the succeeded
+    // webhook may still be in flight, and the session is the only link to the payment.
+    const id = input.data?.id as string
+    const intent = await this.stripe_.paymentIntents.retrieve(id, {
+      expand: ["latest_charge"],
+    })
+    if ((intent.latest_charge as Stripe.Charge | null)?.refunded) {
+      return { data: intent as unknown as Record<string, unknown> }
+    }
+
+    throw this.buildError(
+      "An error occurred in deletePayment",
+      new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        `PaymentIntent ${id} succeeded and wasn't refunded, so its payment session can't be deleted`,
+        MedusaError.Codes.PAYMENT_SESSION_ALREADY_PAID
+      )
+    )
   }
 
   async refundPayment({
@@ -609,6 +667,10 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
       await this.stripe_.customers.del(accountHolderId)
       return {}
     } catch (e) {
+      // Deleting a customer that's already gone is a no-op.
+      if (e?.code === "resource_missing") {
+        return {}
+      }
       throw this.buildError("An error occurred in deleteAccountHolder", e)
     }
   }
@@ -856,11 +918,15 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
     const errorDetails =
       "raw" in error ? (error.raw as Stripe.StripeRawError) : error
 
-    return new Error(
-      `${message}: ${error.message}. ${
-        "detail" in errorDetails ? errorDetails.detail : ""
-      }`.trim()
-    )
+    const fullMessage = `${message}: ${error.message}. ${
+      "detail" in errorDetails ? errorDetails.detail : ""
+    }`.trim()
+
+    if (MedusaError.isMedusaError(error)) {
+      return new MedusaError(error.type, fullMessage, error.code)
+    }
+
+    return new Error(fullMessage)
   }
 }
 

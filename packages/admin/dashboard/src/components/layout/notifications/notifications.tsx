@@ -79,6 +79,7 @@ export const Notifications = () => {
           variant="transparent"
           size="small"
           className="text-ui-fg-muted hover:text-ui-fg-subtle"
+          aria-label={t("notifications.domain")}
         >
           {hasUnread ? <BellAlertDone /> : <BellAlert />}
         </IconButton>
@@ -170,7 +171,7 @@ const Notification = ({
                 </Text>
                 {unread && (
                   <div
-                    className="h-2 w-2 rounded bg-ui-bg-interactive"
+                    className="h-2 w-2 rounded-sm bg-ui-bg-interactive"
                     role="status"
                   />
                 )}

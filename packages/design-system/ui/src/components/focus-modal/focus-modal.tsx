@@ -127,7 +127,12 @@ const FocusModalHeader = React.forwardRef<
     >
       <div className="flex items-center gap-x-2">
         <RadixDialog.Close asChild>
-          <IconButton size="small" type="button" variant="transparent">
+          <IconButton
+            size="small"
+            type="button"
+            variant="transparent"
+            aria-label="Close"
+          >
             <XMark />
           </IconButton>
         </RadixDialog.Close>

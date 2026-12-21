@@ -7,7 +7,7 @@ import {
   getResolvedPlugins,
   mergePluginModules,
 } from "@medusajs/framework/utils"
-import { dirname, join } from "path"
+import { join } from "path"
 
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import {
@@ -16,6 +16,7 @@ import {
   PluginDetails,
 } from "@medusajs/framework/types"
 import { initializeContainer } from "../../loaders"
+import { registerCoreWorkflows } from "../../loaders/helpers/register-core-workflows"
 import { loadSearchIndexes } from "../../loaders/search"
 import { ensureDbExists } from "../utils"
 
@@ -56,7 +57,9 @@ export async function runMigrationScripts({
     onApplicationShutdown = resources.onApplicationShutdown
 
     const scriptsSourcePaths = [
-      join(dirname(require.resolve("@medusajs/medusa")), "migration-scripts"),
+      // This package's own scripts (dist/migration-scripts), located without
+      // resolving the package so it also works from a bundled build
+      join(__dirname, "..", "..", "migration-scripts"),
       ...plugins.map((plugin) => join(plugin.resolve, "migration-scripts")),
     ]
 
@@ -126,6 +129,7 @@ async function loadResources(
   const onApplicationPrepareShutdown =
     medusaAppResources.onApplicationPrepareShutdown
   const onApplicationShutdown = medusaAppResources.onApplicationShutdown
+  await registerCoreWorkflows(container)
   await medusaAppResources.onApplicationStart()
 
   // Load workflow hooks from all plugins (including the app directory,

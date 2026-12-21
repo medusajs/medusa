@@ -1,5 +1,123 @@
 # @medusajs/ui
 
+## 4.3.8
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.25.1
+
+## 4.3.7
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.25.0
+
+## 4.3.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.24.3
+
+## 4.3.5
+
+### Patch Changes
+
+- [#17949](https://github.com/medusajs/medusa/pull/17949) [`9b0b933`](https://github.com/medusajs/medusa/commit/9b0b933d7b0d62c7e36da6b2ba32f557549e3db3) Thanks [@Raksha074](https://github.com/Raksha074)! - fix(ui): expose toast.custom in the public toast API
+
+- Updated dependencies []:
+  - @medusajs/icons@2.24.2
+
+## 4.3.4
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.24.1
+
+## 4.3.3
+
+### Patch Changes
+
+- [#18169](https://github.com/medusajs/medusa/pull/18169) [`992c07b`](https://github.com/medusajs/medusa/commit/992c07b48d53d5292c92caa51db739c7e7b5238d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(ui): don't show an empty tooltip on DataTable cells without text
+
+- [#18004](https://github.com/medusajs/medusa/pull/18004) [`578f13b`](https://github.com/medusajs/medusa/commit/578f13b44aeea7cbe9bd3df07d5f292ffb38192c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(ui): fix `CodeBlock` line numbers layout in Tailwind v4 apps
+
+- Updated dependencies []:
+  - @medusajs/icons@2.24.0
+
+## 4.3.2
+
+### Patch Changes
+
+- [#18056](https://github.com/medusajs/medusa/pull/18056) [`a55de46`](https://github.com/medusajs/medusa/commit/a55de464e0a7787ccac9de7bdea0563637f03bb8) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(ui): give the Drawer and FocusModal header close buttons an accessible name
+
+- Updated dependencies []:
+  - @medusajs/icons@2.23.2
+
+## 4.3.1
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.23.1
+
+## 4.3.0
+
+### Minor Changes
+
+- [#17628](https://github.com/medusajs/medusa/pull/17628) [`b1911eb`](https://github.com/medusajs/medusa/commit/b1911ebf3aef01dfebe897133dd8c4a320d297a1) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(dashboard,ui,icons,medusa,draft-order,loyalty-plugin): update react to v19
+
+- [#17672](https://github.com/medusajs/medusa/pull/17672) [`940553e`](https://github.com/medusajs/medusa/commit/940553ec2da5d6cb157c3380106e121b79b1a082) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(ui,dashboard,loyalty-plugin): update @tanstack/react-table to v9
+
+### Patch Changes
+
+- [#17568](https://github.com/medusajs/medusa/pull/17568) [`840b266`](https://github.com/medusajs/medusa/commit/840b266aaff7fa425a59a28fe154e7aef8409f50) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(deps): update pinned dependencies (fdir 6.5.0, http-errors 2.0.1, radix-ui 1.8.1, react-hook-form 7.92.0, react-router-dom 7.18.5, @tanstack/react-query 5.107.1, zod 4.6.7, i18next 27.1.1, react-i18next 18.0.1, i18next-browser-languagedetector 8.3.0), fix new data table filter popovers staying hidden with radix-ui 1.8.1, forward all mutation callback arguments in admin hooks, and translate loyalty plugin validation messages with the dashboard's i18n instance
+
+- [#17819](https://github.com/medusajs/medusa/pull/17819) [`cc31b24`](https://github.com/medusajs/medusa/commit/cc31b247bce8640a634aadf7ece469cbda020c8c) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(ui): give the toast dismiss button an accessible name
+
+- [#17818](https://github.com/medusajs/medusa/pull/17818) [`19a7e08`](https://github.com/medusajs/medusa/commit/19a7e083dcb8727cfe3e1c0a1cfdfb4b86595d33) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(ui): forward onDismiss and onAutoClose callbacks from toast utilities
+
+- Updated dependencies [[`b1911eb`](https://github.com/medusajs/medusa/commit/b1911ebf3aef01dfebe897133dd8c4a320d297a1)]:
+  - @medusajs/icons@2.23.0
+
+## 4.2.14
+
+### Patch Changes
+
+- [#17759](https://github.com/medusajs/medusa/pull/17759) [`4380483`](https://github.com/medusajs/medusa/commit/438048300ad25f741789ba06e03883c90233b6c5) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(ui,dashboard): stop DatePicker from calling onChange when its value prop changes and setSearchParams being called twice
+
+- Updated dependencies [[`b89101c`](https://github.com/medusajs/medusa/commit/b89101ca53b1ab106549df31e0c38a50e755aefc)]:
+  - @medusajs/icons@2.22.7
+
+## 4.2.13
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.22.6
+
+## 4.2.12
+
+### Patch Changes
+
+- [#17695](https://github.com/medusajs/medusa/pull/17695) [`43ee8be`](https://github.com/medusajs/medusa/commit/43ee8be5405956a5bc1578b23e3725ef8b84f83e) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(ui): update cva to 1.0.0-beta.12
+
+- [#17702](https://github.com/medusajs/medusa/pull/17702) [`f0c6591`](https://github.com/medusajs/medusa/commit/f0c65918e3b619fdc498a577ec0eb52f6b02313b) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(dashboard,ui,draft-order): replace deprecated lodash.isequal with dequal
+- Updated dependencies []:
+  - @medusajs/icons@2.22.5
+
+## 4.2.11
+
+### Patch Changes
+
+- [#17647](https://github.com/medusajs/medusa/pull/17647) [`199c263`](https://github.com/medusajs/medusa/commit/199c2635d3662e9a73c1949ef3d7974a6428d7f9) Thanks [@shahednasser](https://github.com/shahednasser)! - chore: upgrade TypeScript to 6.0.3
+
+- Updated dependencies [[`199c263`](https://github.com/medusajs/medusa/commit/199c2635d3662e9a73c1949ef3d7974a6428d7f9)]:
+  - @medusajs/icons@2.22.4
+
 ## 4.2.10
 
 ### Patch Changes

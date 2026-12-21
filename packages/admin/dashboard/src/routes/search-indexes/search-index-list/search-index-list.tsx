@@ -17,10 +17,15 @@ import { useTranslation } from "react-i18next"
 import { useNavigate } from "react-router-dom"
 
 import { LayoutComposer } from "../../../components/layout-composer"
+import { useDate } from "../../../hooks/use-date"
 import {
   useDeleteSearchIndex,
   useSearchIndexes,
 } from "../../../hooks/api/search-indexes"
+import {
+  useSearchIndexPermissions,
+  useSearchIndexSyncPermissions,
+} from "../../../hooks/use-resource-permissions"
 import { SearchIndexReindexModal } from "./components/search-index-reindex-modal"
 
 const statusColor = (
@@ -53,6 +58,9 @@ const fieldTooltip = (field: HttpTypes.AdminSearchIndexField) => {
 const SearchIndexCard = ({ index }: { index: HttpTypes.AdminSearchIndex }) => {
   const { t } = useTranslation()
   const prompt = usePrompt()
+  const { getFullDate, getRelativeDate } = useDate()
+  const { canDelete } = useSearchIndexPermissions()
+  const { canCreate: canReindex } = useSearchIndexSyncPermissions()
   const [isReindexModalOpen, setIsReindexModalOpen] = useState(false)
   const { mutateAsync: deleteIndex, isPending: isDeleting } =
     useDeleteSearchIndex()
@@ -87,28 +95,45 @@ const SearchIndexCard = ({ index }: { index: HttpTypes.AdminSearchIndex }) => {
           <Text className="text-ui-fg-subtle" size="small">
             {t("searchIndexes.providerLabel")}: {index.provider}
           </Text>
+          {index.last_synced_at && (
+            <Text className="text-ui-fg-subtle" size="small">
+              {t("searchIndexes.lastSyncedAtLabel")}:{" "}
+              <Tooltip
+                content={getFullDate({
+                  date: index.last_synced_at,
+                  includeTime: true,
+                })}
+              >
+                <span>{getRelativeDate(index.last_synced_at)}</span>
+              </Tooltip>
+            </Text>
+          )}
         </div>
         <div className="flex items-center gap-x-2">
           <StatusBadge color={statusColor(index.status)}>
             {t(`searchIndexes.status.${index.status}`)}
           </StatusBadge>
-          <Button
-            size="small"
-            variant="secondary"
-            onClick={() => setIsReindexModalOpen(true)}
-            disabled={index.status === "building"}
-          >
-            {t("searchIndexes.reindex")}
-          </Button>
-          <Button
-            size="small"
-            variant="danger"
-            onClick={handleDelete}
-            isLoading={isDeleting}
-            disabled={index.status === "building"}
-          >
-            {t("searchIndexes.delete")}
-          </Button>
+          {canReindex && (
+            <Button
+              size="small"
+              variant="secondary"
+              onClick={() => setIsReindexModalOpen(true)}
+              disabled={index.status === "building"}
+            >
+              {t("searchIndexes.reindex")}
+            </Button>
+          )}
+          {canDelete && (
+            <Button
+              size="small"
+              variant="danger"
+              onClick={handleDelete}
+              isLoading={isDeleting}
+              disabled={index.status === "building"}
+            >
+              {t("searchIndexes.delete")}
+            </Button>
+          )}
           {isReindexModalOpen && (
             <SearchIndexReindexModal
               index={index}

@@ -17,6 +17,7 @@ import {
 } from "../../hooks/api/auth"
 import { useAcceptInvite } from "../../hooks/api/invites"
 import { useMe } from "../../hooks/api/users"
+import { isBlockedPasswordRequest } from "../../lib/is-blocked-password-request"
 import { isFetchError } from "../../lib/is-fetch-error"
 import { queryClient } from "../../lib/query-client"
 import { AuthLoginResponse } from "@medusajs/js-sdk"
@@ -63,7 +64,7 @@ export const Invite = () => {
   }
 
   return (
-    <div className="relative flex min-h-dvh w-dvw items-center justify-center bg-ui-bg-subtle p-4">
+    <div className="bg-ui-bg-subtle relative flex min-h-dvh w-dvw items-center justify-center p-4">
       <div className="flex w-full max-w-[360px] flex-col items-center">
         <AvatarBox checked={success} />
         <div className="max-h-[557px] w-full will-change-contents">
@@ -154,7 +155,7 @@ const LoginLink = () => {
       <Link
         key="login-link"
         to="/login"
-        className="hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover txt-small font-medium text-ui-fg-base outline-none transition-fg"
+        className="hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover txt-small text-ui-fg-base transition-fg font-medium outline-hidden"
       >
         {t("invite.backToLogin")}
       </Link>
@@ -169,7 +170,7 @@ const InvalidView = () => {
     <div className="flex flex-col items-center">
       <div className="flex flex-col items-center gap-y-1">
         <Heading>{t("invite.invalidTokenTitle")}</Heading>
-        <Text size="small" className="text-center text-ui-fg-subtle">
+        <Text size="small" className="text-ui-fg-subtle text-center">
           {t("invite.invalidTokenHint")}
         </Text>
       </div>
@@ -197,7 +198,7 @@ const SignedInView = ({ email }: { email: string }) => {
     <div className="flex w-full flex-col items-center gap-y-6">
       <div className="flex flex-col items-center gap-y-1">
         <Heading className="text-center">{t("invite.signedInTitle")}</Heading>
-        <Text size="small" className="text-center text-ui-fg-subtle">
+        <Text size="small" className="text-ui-fg-subtle text-center">
           {t("invite.signedInHint", { email })}
         </Text>
       </div>
@@ -277,7 +278,24 @@ const CreateView = ({
 
   const handleSubmit = form.handleSubmit(async (data) => {
     try {
-      const authResult = await signUpOrLoginEmailPass(data.email, data.password)
+      const authResult = await signUpOrLoginEmailPass(
+        data.email,
+        data.password
+      ).catch((error) => {
+        if (!isBlockedPasswordRequest(error)) {
+          throw error
+        }
+
+        form.setError("password", {
+          type: "manual",
+          message: t("errors.passwordChangeBlocked"),
+        })
+        return null
+      })
+
+      if (authResult === null) {
+        return
+      }
 
       // This should not happen since email verification is not enabled in the admin, but it should be covered as a scenario.
       if (typeof authResult !== "string") {
@@ -331,7 +349,7 @@ const CreateView = ({
     <div className="flex w-full flex-col items-center">
       <div className="mb-4 flex flex-col items-center">
         <Heading>{t("invite.title")}</Heading>
-        <Text size="small" className="text-center text-ui-fg-subtle">
+        <Text size="small" className="text-ui-fg-subtle text-center">
           {t("invite.hint")}
         </Text>
       </div>
@@ -439,7 +457,7 @@ const CreateView = ({
             )}
             {serverError && (
               <Alert
-                className="items-center bg-ui-bg-base p-2"
+                className="bg-ui-bg-base items-center p-2"
                 dismissible
                 variant="error"
               >
@@ -469,7 +487,7 @@ const SuccessView = () => {
     <div className="flex w-full flex-col items-center gap-y-6">
       <div className="flex flex-col items-center gap-y-1">
         <Heading className="text-center">{t("invite.successTitle")}</Heading>
-        <Text size="small" className="text-center text-ui-fg-subtle">
+        <Text size="small" className="text-ui-fg-subtle text-center">
           {t("invite.successHint")}
         </Text>
       </div>
@@ -482,7 +500,7 @@ const SuccessView = () => {
       <Link
         key="login-link"
         to="/login"
-        className="hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover txt-small font-medium text-ui-fg-base outline-none transition-fg"
+        className="hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover txt-small text-ui-fg-base transition-fg font-medium outline-hidden"
       >
         {t("invite.backToLogin")}
       </Link>

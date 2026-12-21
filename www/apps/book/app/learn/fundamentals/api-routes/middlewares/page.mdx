@@ -147,7 +147,7 @@ export default defineMiddlewares({
 The `defineMiddlewares` function accepts a middleware configurations object that has the property `routes`. `routes`'s value is an array of middleware route objects, each having the following properties:
 
 - `matcher`: the API route path to apply the middleware on. Its value can be one of the following:
-    - A string, which Medusa compiles using [path-to-regexp](https://github.com/pillarjs/path-to-regexp). So, the string can include patterns like `/custom*`.
+    - A string, which Medusa compiles using [path-to-regexp](https://github.com/pillarjs/path-to-regexp). So, the string can include patterns like `/custom*`. Learn more in the [String Matcher Syntax](#string-matcher-syntax) section.
     - A regular expression (`RegExp`), which Medusa matches against the request path directly. For example, `/^\/custom(\/.*)?$/`.
 
 - `middlewares`: An array of global and route middleware functions.
@@ -176,6 +176,43 @@ If the middleware didn't run, make sure you've correctly created the middleware 
 
 ---
 
+## String Matcher Syntax
+
+<Note>
+
+This section is applicable starting from [Medusa v2.23.0](https://github.com/medusajs/medusa/releases/tag/v2.23.0), where Medusa's server uses Express 5. Previous versions were using Express 4.
+
+</Note>
+
+Medusa's server is based on Express 5, which uses the [path-to-regexp](https://github.com/pillarjs/path-to-regexp) syntax to match string matchers. To match any path under a route, use a named wildcard, such as `{*splat}`:
+
+```ts title="src/api/middlewares.ts"
+import { defineMiddlewares } from "@medusajs/framework/http"
+
+export default defineMiddlewares({
+  routes: [
+    {
+      matcher: "/custom{*splat}",
+      middlewares: [
+        // ...
+      ],
+    },
+  ],
+})
+```
+
+This middleware applies to `/custom` and any route starting with `/custom`, such as `/custom/products`.
+
+For backward compatibility of Express 4 string matchers, Medusa converts a bare `*` in a string matcher to an optional named wildcard. So, the matchers `/custom*` and `/custom/*` keep working as they did with Express 4. For example, `/custom/*` matches `/custom/` and any nested route, such as `/custom/products/123`.
+
+<Note title="Warning" type="warning">
+
+Express 5 doesn't support other Express 4 string patterns, such as `(products|collections)`, `?`, and `+`. A string matcher that uses these patterns throws an error when the Medusa application starts. Use a [regular expression matcher](#apply-a-middleware-using-a-regular-expression) instead.
+
+</Note>
+
+---
+
 ## Apply a Middleware Using a Regular Expression
 
 You can set the `matcher` property to a regular expression (`RegExp`) to apply a middleware to routes matching a pattern.
@@ -184,7 +221,7 @@ A `RegExp` matcher must account for the full request path, including the leading
 
 ### Global Middleware
 
-For a global middleware (a middleware without a `method`), Medusa registers the `RegExp` using Express's [app.use](https://expressjs.com/en/4x/api.html#app.use) method. Express matches a `RegExp` in `app.use` only if the pattern matches from the start of the request path.
+For a global middleware (a middleware without a `method`), Medusa registers the `RegExp` using Express's [app.use](https://expressjs.com/en/5x/api.html#app.use) method. Express matches a `RegExp` in `app.use` only if the pattern matches from the start of the request path.
 
 So, you must anchor the pattern with `^` and include the leading slash:
 
@@ -227,6 +264,7 @@ Middlewares are useful for:
 - [Validating](../validation/page.mdx) request query and body parameters.
 - [Parsing](../parse-body/page.mdx) request content types other than `application/json`.
 - [Applying CORS](../cors/page.mdx) configurations to custom API routes.
+- [Rate limiting](#rate-limit-api-routes) requests to API routes.
 
 ---
 
@@ -358,6 +396,142 @@ In general, avoid adding trailing backslashes when sending requests to API route
 
 ---
 
+## Rate Limit API Routes
+
+Medusa doesn't include a built-in rate limiting middleware for API routes. This applies to Store and Admin API routes, custom API routes, and authentication routes such as `/auth/customer/emailpass` and `/auth/customer/emailpass/reset-password`. The `emailpass` Auth Module Provider also doesn't lock accounts after failed login attempts.
+
+On Cloud, [Medusa Security](!cloud!/security) protects your projects from malicious traffic with a web application firewall (WAF), DDoS protection, and bot detection. To limit how often a client can send requests to specific routes, such as login, password reset, or a custom store route, create a custom middleware.
+
+### Create a Rate Limit Middleware
+
+When your Medusa application runs on multiple instances, the middleware must store request counts in a shared store, so that all instances count the same requests. You can use the [Caching Module](!resources!/infrastructure-modules/caching) for this. On Cloud, [Medusa Cache](!cloud!/cache) configures the Caching Module with a managed Redis instance after you enable the `caching` feature flag. Locally, you register the Caching Module with a provider, such as Redis, as explained in the [Caching Module](!resources!/infrastructure-modules/caching#install-the-caching-module) guide.
+
+For example, create the file `src/api/rate-limit.ts` with the following content:
+
+export const rateLimitHighlights = [
+  ["21", "resolve", "Resolve the Caching Module's service."],
+  ["26", "key", "Build a key from the name, client IP, and time window."],
+  ["28", "get", "Retrieve the current request count."],
+  ["36", "429", "Reject the request when the limit is exceeded."],
+  ["42", "set", "Store the new count until the window ends."]
+]
+
+```ts title="src/api/rate-limit.ts" highlights={rateLimitHighlights}
+import {
+  MedusaNextFunction,
+  MedusaRequest,
+  MedusaResponse,
+} from "@medusajs/framework/http"
+import { Modules } from "@medusajs/framework/utils"
+
+type RateLimitOptions = {
+  name: string
+  limit: number
+  windowSeconds: number
+}
+
+export function rateLimit(options: RateLimitOptions) {
+  const { name, limit, windowSeconds } = options
+  return async (
+    req: MedusaRequest,
+    res: MedusaResponse,
+    next: MedusaNextFunction
+  ) => {
+    const cachingModuleService = req.scope.resolve(
+      Modules.CACHING
+    )
+    const now = Math.floor(Date.now() / 1000)
+    const window = Math.floor(now / windowSeconds)
+    const key = `rate-limit:${name}:${req.ip}:${window}`
+
+    const entry = (await cachingModuleService.get({
+      key,
+    })) as { count: number } | null
+    const count = (entry?.count ?? 0) + 1
+
+    if (count > limit) {
+      const retryAfter = (window + 1) * windowSeconds - now
+      res.setHeader("Retry-After", String(retryAfter))
+      return res.status(429).json({
+        type: "too_many_requests",
+        message: "Too many requests. Try again later.",
+      })
+    }
+
+    await cachingModuleService.set({
+      key,
+      data: { count },
+      ttl: windowSeconds,
+      tags: [`rate-limit:${name}`],
+      options: { autoInvalidate: false },
+    })
+
+    next()
+  }
+}
+```
+
+The `rateLimit` function returns a middleware that allows up to `limit` requests from the same IP address within a time window of `windowSeconds` seconds. The `name` option separates the counters of different routes.
+
+In the middleware, you:
+
+1. Resolve the Caching Module's service from the [Medusa container](../../medusa-container/page.mdx).
+2. Build a cache key from the name, the client's IP address, and the current time window.
+3. Retrieve the number of requests the client sent in the current window.
+4. If the client exceeded the limit, respond with the `429 Too Many Requests` status code and a `Retry-After` header that holds the number of seconds until the window ends. `MedusaError` doesn't have an error type that maps to the `429` status code, so the middleware sends the response directly instead of throwing an error.
+5. Otherwise, store the new count with a time-to-live (TTL) that matches the window, then call `next` to continue to the route handler.
+
+<Note title="Tip">
+
+The Caching Module's service doesn't increment values atomically. So, when a client sends many requests at the same time, the middleware may allow slightly more requests than the limit. To count by another value, such as the email in a login request's body or the authenticated customer's ID, change how you build the `key`.
+
+</Note>
+
+### Apply the Rate Limit Middleware
+
+Then, apply the middleware to the routes you want to limit in `src/api/middlewares.ts`. You can apply it to Medusa's API routes and to your custom API routes:
+
+```ts title="src/api/middlewares.ts"
+import { defineMiddlewares } from "@medusajs/framework/http"
+import { rateLimit } from "./rate-limit"
+
+export default defineMiddlewares({
+  routes: [
+    {
+      matcher: "/auth/customer/emailpass",
+      method: ["POST"],
+      middlewares: [
+        rateLimit({
+          name: "customer-login",
+          limit: 5,
+          windowSeconds: 60,
+        }),
+      ],
+    },
+    {
+      matcher: "/store/custom",
+      method: ["POST"],
+      middlewares: [
+        rateLimit({
+          name: "store-custom",
+          limit: 20,
+          windowSeconds: 60,
+        }),
+      ],
+    },
+  ],
+})
+```
+
+This applies the rate limit middleware to:
+
+- `POST` requests to `/auth/customer/emailpass`, allowing five login attempts per minute from the same IP address.
+- `POST` requests to the custom `/store/custom` route, allowing 20 requests per minute from the same IP address.
+
+To test the rate limit, send more requests than the limit to one of the routes within a minute. The extra requests receive a response with the `429` status code.
+
+---
+
 ## How Are Middlewares Ordered and Applied?
 
 <Note>
@@ -431,8 +605,8 @@ The global middleware runs first, then the route middleware, and finally the rou
 
 On top of the previous ordering, Medusa sorts global and route middlewares based on their matcher pattern in the following order:
 
-1. Wildcard matchers. For example, `/custom*`.
-2. Regex matchers. For example, `/custom/(products|collections)`.
+1. Wildcard matchers. For example, `/custom*` or `/custom/{*splat}`.
+2. Regex matchers. For example, `/^\/custom\/(products|collections)$/`.
 3. Static matchers without parameters. For example, `/custom`.
 4. Static matchers with parameters. For example, `/custom/:id`.
 

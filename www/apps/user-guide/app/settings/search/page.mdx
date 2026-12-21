@@ -28,11 +28,13 @@ Search indexes are available from [Medusa v2.21.1](https://github.com/medusajs/m
 
 A search index is a copy of some of your store’s data, such as your products, that your storefront searches instead of querying your database directly. This makes search results faster and ranks them by how well they match what the customer typed.
 
-Your technical team decides which data each index holds. In the Medusa Admin, you can see the indexes they set up and rebuild any of them.
+On [Cloud](!cloud!), Medusa sets up search for your store with [Medusa Search](!cloud!/search) by default. Your technical team decides which data each index holds. In the Medusa Admin, you can see the indexes they set up and rebuild any of them.
 
 ---
 
 ## View Search Indexes
+
+<PermissionsBadge permissions={["search_index:read"]} />
 
 To view your store’s search indexes, go to Settings → Search.
 
@@ -100,6 +102,8 @@ Most Medusa stores have a product index that your technical team set up. They ca
 ---
 
 ## Reindex a Search Index
+
+<PermissionsBadge permissions={["search_index:read", "search_index_sync:create"]} />
 
 Medusa keeps an index up to date as your data changes, so you rarely need to rebuild one. Rebuild an index, which is also called reindexing, in the following cases:
 

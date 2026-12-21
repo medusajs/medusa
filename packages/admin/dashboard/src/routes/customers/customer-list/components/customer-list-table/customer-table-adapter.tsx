@@ -8,6 +8,7 @@ import {
 import { TFunction } from "i18next"
 import { useTranslation } from "react-i18next"
 import { CustomerActions } from "./customer-list-table-actions"
+import { keepPreviousDataForFields } from "../../../../../lib/keep-previous-data-for-fields"
 
 export function createCustomerTableAdapter({
   t,
@@ -35,15 +36,7 @@ export function createCustomerTableAdapter({
           ...params,
         },
         {
-          placeholderData: (previousData, previousQuery: any) => {
-            // Only keep placeholder data if the fields haven't changed
-            const prevFields =
-              previousQuery?.[previousQuery?.length - 1]?.query?.fields
-            if (prevFields && prevFields !== fields) {
-              return undefined
-            }
-            return previousData
-          },
+          placeholderData: keepPreviousDataForFields(fields),
         }
       )
       return { data: customers, count, isLoading, isError, error }

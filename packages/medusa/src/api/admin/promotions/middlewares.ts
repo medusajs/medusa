@@ -5,6 +5,9 @@ import {
 import {
   authorize,
   authorizeIfNecessary,
+  AuthenticatedMedusaRequest,
+  MedusaNextFunction,
+  MedusaResponse,
   MiddlewareRoute,
 } from "@medusajs/framework/http"
 import { PolicyOperation } from "@medusajs/framework/utils"
@@ -25,10 +28,35 @@ import {
   AdminUpdatePromotionType,
   AdminUpdatePromotionRule,
 } from "./validators"
+import { ruleQueryConfigurations } from "./utils"
+
+/**
+ * Rule value options list the attribute's entity, so an attribute whose labels
+ * expose sensitive data (e.g. customer emails) also needs that entity's `read`
+ * policy, not only `promotion:read`.
+ */
+const authorizeRuleValueOptions = (
+  req: AuthenticatedMedusaRequest,
+  res: MedusaResponse,
+  next: MedusaNextFunction
+) => {
+  const resource =
+    ruleQueryConfigurations[req.params.rule_attribute_id]?.readPolicyResource
+
+  if (!resource) {
+    return next()
+  }
+
+  return authorize([{ resource, operation: PolicyOperation.read }])(
+    req,
+    res,
+    next
+  )
+}
 
 export const adminPromotionRoutesMiddlewares: MiddlewareRoute[] = [
   {
-    matcher: "/admin/promotions/*",
+    matcher: "/admin/promotions/{*splat}",
     middlewares: [
       authorize([
         {
@@ -203,6 +231,7 @@ export const adminPromotionRoutesMiddlewares: MiddlewareRoute[] = [
     matcher:
       "/admin/promotions/rule-value-options/:rule_type/:rule_attribute_id",
     middlewares: [
+      authorizeRuleValueOptions,
       validateAndTransformQuery(
         AdminGetPromotionsRuleValueParams,
         QueryConfig.listRuleValueTransformQueryConfig

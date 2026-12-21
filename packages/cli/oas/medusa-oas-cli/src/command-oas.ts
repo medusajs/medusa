@@ -100,20 +100,26 @@ export async function execute(cliParams: OptionValues) {
   }
 
   let oas: OpenAPIObject
+  let fallbackOAS: OpenAPIObject | undefined
   console.log(`🟣 Generating OAS - ${apiType}`)
 
+  const getOAS = async (type: ApiType) => {
+    if (local) {
+      return await getOASFromCodebase(type)
+    }
+    const publicOAS = await getPublicOas(type)
+    if (publicOAS.isFallback) {
+      fallbackOAS = publicOAS.oas
+    }
+    return publicOAS.oas
+  }
+
   if (apiType === "combined") {
-    const adminOAS = !local
-      ? await getPublicOas("admin")
-      : await getOASFromCodebase("admin")
-    const storeOAS = !local
-      ? await getPublicOas("store")
-      : await getOASFromCodebase("store")
+    const adminOAS = await getOAS("admin")
+    const storeOAS = await getOAS("store")
     oas = await combineOAS(adminOAS, storeOAS)
   } else {
-    oas = !local
-      ? await getPublicOas(apiType)
-      : await getOASFromCodebase(apiType)
+    oas = await getOAS(apiType)
   }
 
   if (additionalPaths.length || baseFile) {
@@ -126,7 +132,10 @@ export async function execute(cliParams: OptionValues) {
     }
   }
 
-  setMedusaVersion(oas)
+  setMedusaVersion(
+    oas,
+    fallbackOAS ? fallbackOAS.info?.version : getInstalledMedusaVersion()
+  )
 
   await validateOAS(oas, apiType, force)
   if (dryRun) {
@@ -171,9 +180,40 @@ async function getOASFromCodebase(apiType: ApiType): Promise<OpenAPIObject> {
   return (await parse(JSON.parse(gen))) as OpenAPIObject
 }
 
-async function getPublicOas(apiType: ApiType) {
+/**
+ * Downloads the public OAS of the installed `@medusajs/medusa` version, so
+ * that its content matches the version set by `setMedusaVersion`. Falls back
+ * to the latest public OAS only if no spec is published for that version
+ * (404). Other download errors are thrown.
+ */
+async function getPublicOas(
+  apiType: ApiType
+): Promise<{ oas: OpenAPIObject; isFallback: boolean }> {
   const url = `https://docs.medusajs.com/api/download/${apiType}`
-  return (await parse(url)) as OpenAPIObject
+  const medusaVersion = getInstalledMedusaVersion()
+
+  if (medusaVersion) {
+    try {
+      return {
+        oas: (await parse(
+          `${url}?version=${encodeURIComponent(medusaVersion)}`
+        )) as OpenAPIObject,
+        isFallback: false,
+      }
+    } catch (err) {
+      if (!/HTTP ERROR 404\b/.test(err?.message ?? "")) {
+        throw err
+      }
+      console.warn(
+        `🟠 No public OAS is published for version ${medusaVersion} - ${apiType}. Falling back to the latest public OAS.`
+      )
+    }
+  }
+
+  return {
+    oas: (await parse(url)) as OpenAPIObject,
+    isFallback: !!medusaVersion,
+  }
 }
 
 async function getOASFromPaths(
@@ -199,20 +239,15 @@ async function getOASFromPaths(
 }
 
 /**
- * Sets `info.version` to the version of the installed `@medusajs/medusa`
- * package, so that consumers of the OAS can tell which Medusa version the
- * document describes. The version in the base OAS files is a static
+ * Sets `info.version` to the Medusa version the document describes: the
+ * installed `@medusajs/medusa` version, or the version of the latest public
+ * OAS when falling back to it. The version in the base OAS files is a static
  * placeholder, which is why it's overridden here.
  */
-function setMedusaVersion(oas: OpenAPIObject): void {
-  let medusaVersion: string | undefined
-
-  try {
-    medusaVersion = require("@medusajs/medusa/package.json").version
-  } catch {
-    // the version stays as-is if the package can't be resolved
-  }
-
+function setMedusaVersion(
+  oas: OpenAPIObject,
+  medusaVersion: string | undefined
+): void {
   if (!medusaVersion) {
     return
   }
@@ -222,6 +257,15 @@ function setMedusaVersion(oas: OpenAPIObject): void {
     version: medusaVersion,
   }
   console.log(`🔵 Set OAS version to ${medusaVersion}`)
+}
+
+function getInstalledMedusaVersion(): string | undefined {
+  try {
+    return require("@medusajs/medusa/package.json").version
+  } catch {
+    // the package can't be resolved
+    return undefined
+  }
 }
 
 async function validateOAS(

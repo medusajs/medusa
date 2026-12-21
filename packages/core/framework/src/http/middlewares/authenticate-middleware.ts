@@ -1,5 +1,11 @@
-import { ApiKeyDTO, IApiKeyModuleService, Logger } from "@medusajs/types"
+import {
+  ApiKeyDTO,
+  IApiKeyModuleService,
+  IAuthModuleService,
+  Logger,
+} from "@medusajs/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/utils"
+import { createPublicKey, KeyObject } from "crypto"
 import { NextFunction, RequestHandler } from "express"
 import type {
   JwtPayload,
@@ -9,6 +15,7 @@ import type {
 } from "jsonwebtoken"
 import { verify } from "jsonwebtoken"
 import { ConfigModule } from "../../config"
+import { isTokenIssuedBeforeCredentialsUpdate } from "../utils/is-token-issued-before-credentials-update"
 import {
   AuthContext,
   AuthenticatedMedusaRequest,
@@ -30,6 +37,13 @@ type MedusaSession = {
   auth_context: AuthContext
 }
 
+const getOwn = <T extends object, K extends keyof T>(
+  obj: T,
+  key: K
+): T[K] | undefined => {
+  return Object.prototype.hasOwnProperty.call(obj, key) ? obj[key] : undefined
+}
+
 export const authenticate = (
   actorType: string | string[],
   authType: AuthType | AuthType[],
@@ -48,6 +62,10 @@ export const authenticate = (
     const actorTypes = Array.isArray(actorType) ? actorType : [actorType]
     const req_ = req as AuthenticatedMedusaRequest
     const logger = req.scope.resolve(ContainerRegistrationKeys.LOGGER)
+
+    const allowUnauthenticated = getOwn(options, "allowUnauthenticated")
+    const allowUnregistered = getOwn(options, "allowUnregistered")
+    const requireMfaOption = getOwn(options, "requireMfa")
 
     // We only allow authenticating using a secret API key on the admin
     const isExclusivelyUser =
@@ -75,6 +93,14 @@ export const authenticate = (
       actorTypes
     )
 
+    if (
+      authContext &&
+      (await isSessionIssuedBeforeCredentialsUpdate(req, authContext))
+    ) {
+      delete req.session.auth_context
+      authContext = null
+    }
+
     if (!authContext) {
       const {
         projectConfig: { http },
@@ -93,7 +119,7 @@ export const authenticate = (
       )
     }
 
-    const requireMfa = options.requireMfa ?? !options.allowUnauthenticated
+    const requireMfa = requireMfaOption ?? !allowUnauthenticated
 
     if (requireMfa && authContext?.mfa_enabled) {
       const mfaError = getMfaRequirementError(authContext, requireMfa)
@@ -114,7 +140,7 @@ export const authenticate = (
     // We also don't want to allow creating eg. a customer with a token created for a `user` provider.
     if (
       authContext?.auth_identity_id &&
-      options.allowUnregistered &&
+      allowUnregistered &&
       isActorTypePermitted(actorTypes, authContext.actor_type)
     ) {
       req_.auth_context = authContext
@@ -122,7 +148,7 @@ export const authenticate = (
     }
 
     // If we allow unauthenticated requests (i.e public endpoints), just continue
-    if (options.allowUnauthenticated) {
+    if (allowUnauthenticated) {
       return next()
     }
 
@@ -247,6 +273,30 @@ const getAuthContextFromSession = (
   return null
 }
 
+const isSessionIssuedBeforeCredentialsUpdate = async (
+  req: MedusaRequest,
+  authContext: AuthContext
+): Promise<boolean> => {
+  if (!authContext.auth_identity_id || !authContext.auth_provider) {
+    return false
+  }
+
+  const authService = req.scope.resolve<IAuthModuleService>(Modules.AUTH)
+  const [providerIdentity] = await authService.listProviderIdentities(
+    {
+      auth_identity_id: authContext.auth_identity_id,
+      provider: authContext.auth_provider,
+    },
+    { take: 1 }
+  )
+
+  return await isTokenIssuedBeforeCredentialsUpdate(authService, {
+    authContext,
+    authProvider: authContext.auth_provider,
+    providerIdentity,
+  })
+}
+
 export const getAuthContextFromJwtToken = (
   authHeader: string | undefined,
   jwtSecret: Secret,
@@ -296,9 +346,11 @@ export const getAuthContextFromJwtToken = (
           options.ignoreNotBefore = false
         }
 
+        // A KeyObject keeps jsonwebtoken from using a public key it can't
+        // parse as an HMAC secret, which would accept HS256 tokens signed with it
         const verified = verify(
           token,
-          jwtPublicKey ?? jwtSecret!,
+          jwtPublicKey ? toPublicKeyObject(jwtPublicKey) : jwtSecret!,
           options
         ) as JwtPayload
         if (isActorTypePermitted(actorTypes, verified.actor_type)) {
@@ -314,6 +366,14 @@ export const getAuthContextFromJwtToken = (
   }
 
   return null
+}
+
+const toPublicKeyObject = (key: Secret): KeyObject => {
+  if (key instanceof KeyObject) {
+    return key
+  }
+
+  return createPublicKey(key as Parameters<typeof createPublicKey>[0])
 }
 
 const isActorTypePermitted = (

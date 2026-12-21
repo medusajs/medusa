@@ -8,6 +8,7 @@ import {
   TableAdapter,
 } from "../../../lib/table/table-adapters"
 import { LocationListTableActions } from "./location-list-table-actions"
+import { keepPreviousDataForFields } from "../../../lib/keep-previous-data-for-fields"
 // Registers the stock_location_* renderers (address, fulfillment, sales channels).
 import "./location-table-renderers"
 
@@ -32,7 +33,12 @@ export function createLocationTableAdapter({
     },
     useData: (fields, params) => {
       const { stock_locations, count, isError, error, isLoading } =
-        useStockLocations({ fields, ...params })
+        useStockLocations(
+          { fields, ...params },
+          {
+            placeholderData: keepPreviousDataForFields(fields),
+          }
+        )
       return { data: stock_locations, count, isLoading, isError, error }
     },
     getRowHref: (row) => `/settings/locations/${row.id}`,
