@@ -417,6 +417,24 @@ export type MedusaCloudOptions = {
    * The client secret sent to the Medusa Cloud OAuth token endpoint. If not provided, `apiKey` is used.
    */
   oauthClientSecret?: string
+  /**
+   * The OTLP endpoint Medusa Cloud receives traces at. When it's set, `registerOtel` also exports
+   * spans to Medusa Cloud, next to the application's own exporter. Set from
+   * `MEDUSA_CLOUD_OTEL_EXPORTER_OTLP_ENDPOINT` while `MEDUSA_CLOUD_TRACING=true`.
+   */
+  tracesEndpoint?: string
+  /**
+   * The service name of the spans exported to Medusa Cloud.
+   */
+  tracesServiceName?: string
+  /**
+   * The resource attributes added to the spans exported to Medusa Cloud.
+   */
+  tracesResourceAttributes?: Record<string, string>
+  /**
+   * The ratio, from `0` to `1`, of traces exported to Medusa Cloud. Defaults to `1`.
+   */
+  tracesSampleRatio?: number
 }
 
 /**

@@ -55,6 +55,19 @@ const medusaCloudPaymentAccounts = () => {
     : accounts
 }
 
+const medusaCloudTracesResourceAttributes = () => {
+  const attributes: Record<string, string> = {}
+  for (const pair of (
+    process.env.MEDUSA_CLOUD_OTEL_RESOURCE_ATTRIBUTES ?? ""
+  ).split(",")) {
+    const [key, ...value] = pair.split("=")
+    if (key?.trim() && value.length) {
+      attributes[key.trim()] = value.join("=").trim()
+    }
+  }
+  return Object.keys(attributes).length ? attributes : undefined
+}
+
 /**
  * Returns the secret to use for signing tokens/cookies. In production
  * environments we never fall back to the hardcoded `DEFAULT_SECRET` since
@@ -667,6 +680,15 @@ function normalizeProjectConfig(
     oauthJwksUri: process.env.MEDUSA_CLOUD_OAUTH_JWKS_ENDPOINT,
     oauthAudience: process.env.MEDUSA_CLOUD_OAUTH_AUDIENCE,
     oauthClientSecret: process.env.MEDUSA_CLOUD_OAUTH_CLIENT_SECRET,
+    tracesEndpoint:
+      process.env.MEDUSA_CLOUD_TRACING === "true"
+        ? process.env.MEDUSA_CLOUD_OTEL_EXPORTER_OTLP_ENDPOINT || undefined
+        : undefined,
+    tracesServiceName: process.env.MEDUSA_CLOUD_OTEL_SERVICE_NAME,
+    tracesResourceAttributes: medusaCloudTracesResourceAttributes(),
+    tracesSampleRatio: process.env.MEDUSA_CLOUD_OTEL_TRACES_SAMPLER_ARG
+      ? Number(process.env.MEDUSA_CLOUD_OTEL_TRACES_SAMPLER_ARG)
+      : undefined,
     ...cloud,
   }
   const hasCloudOptions = Object.values(mergedCloudOptions).some(

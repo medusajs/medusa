@@ -1,25 +1,27 @@
+import { configManager } from "@medusajs/framework/config"
 import type {
   ReadableSpan,
   SpanProcessor,
 } from "@medusajs/framework/opentelemetry/sdk-trace"
+import type { MedusaCloudOptions } from "@medusajs/framework/types"
 
 type Resource = ReadableSpan["resource"]
 
 /**
- * Medusa Cloud sets `MEDUSA_CLOUD_TRACING=true` and `MEDUSA_CLOUD_OTEL_*`
- * variables on an environment it traces. They have names of their own so the
- * project's `OTEL_*` variables keep configuring the project's own tracing:
- * `registerOtel` adds this processor next to the project's, and it exports to
- * Medusa Cloud with Medusa Cloud's service name, resource attributes and
- * sampling ratio.
+ * Medusa Cloud sets the `traces*` cloud options (from `MEDUSA_CLOUD_TRACING`
+ * and `MEDUSA_CLOUD_OTEL_*` variables) on an environment it traces. They have
+ * names of their own so the project's `OTEL_*` variables keep configuring the
+ * project's own tracing: `registerOtel` adds this processor next to the
+ * project's, and it exports to Medusa Cloud with Medusa Cloud's service name,
+ * resource attributes and sampling ratio.
  *
  * Returns `undefined` when Medusa Cloud doesn't trace the environment.
  */
 export function createMedusaCloudSpanProcessor(
-  env: NodeJS.ProcessEnv = process.env
+  cloud: MedusaCloudOptions | undefined = loadedCloudOptions()
 ): SpanProcessor | undefined {
-  const endpoint = env.MEDUSA_CLOUD_OTEL_EXPORTER_OTLP_ENDPOINT
-  if (env.MEDUSA_CLOUD_TRACING !== "true" || !endpoint) {
+  const endpoint = cloud?.tracesEndpoint
+  if (!endpoint) {
     return
   }
 
@@ -32,21 +34,15 @@ export function createMedusaCloudSpanProcessor(
   } = require("@medusajs/framework/opentelemetry/resources")
   const { ROOT_CONTEXT } = require("@medusajs/framework/opentelemetry/api")
 
-  const attributes: Record<string, string> = {}
-  for (const pair of (env.MEDUSA_CLOUD_OTEL_RESOURCE_ATTRIBUTES ?? "").split(
-    ","
-  )) {
-    const [key, ...value] = pair.split("=")
-    if (key?.trim() && value.length) {
-      attributes[key.trim()] = value.join("=").trim()
-    }
+  const attributes: Record<string, string> = {
+    ...cloud.tracesResourceAttributes,
   }
-  if (env.MEDUSA_CLOUD_OTEL_SERVICE_NAME) {
-    attributes["service.name"] = env.MEDUSA_CLOUD_OTEL_SERVICE_NAME
+  if (cloud.tracesServiceName) {
+    attributes["service.name"] = cloud.tracesServiceName
   }
   const cloudResource = resourceFromAttributes(attributes)
 
-  const ratio = Number(env.MEDUSA_CLOUD_OTEL_TRACES_SAMPLER_ARG || 1)
+  const ratio = cloud.tracesSampleRatio ?? 1
   const sampler = new TraceIdRatioBasedSampler(
     ratio >= 0 && ratio <= 1 ? ratio : 1
   )
@@ -82,6 +78,17 @@ export function createMedusaCloudSpanProcessor(
     },
     forceFlush: () => batch.forceFlush(),
     shutdown: () => batch.shutdown(),
+  }
+}
+
+// `registerOtel` runs from the project's instrumentation file, which `medusa
+// start` loads after the config. Called before that, the config isn't loaded:
+// Medusa Cloud doesn't trace then, instead of failing the start.
+function loadedCloudOptions(): MedusaCloudOptions | undefined {
+  try {
+    return configManager.config?.projectConfig.cloud
+  } catch {
+    return
   }
 }
 
