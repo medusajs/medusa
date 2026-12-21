@@ -1,5 +1,6 @@
 import { StepResponse } from "@medusajs/framework/workflows-sdk"
 import { completeCartWorkflow } from "@medusajs/medusa/core-flows"
+import { IStoreCreditModuleService, PluginModule } from "../../types"
 import { confirmCartCreditLinesWorkflow } from "../carts/workflows/confirm-cart-credit-lines"
 
 ;(completeCartWorkflow.hooks as any).beforePaymentAuthorization(
@@ -17,19 +18,19 @@ import { confirmCartCreditLinesWorkflow } from "../carts/workflows/confirm-cart-
 
     const { result } = transaction
 
-    return new StepResponse(result, stepContext.transactionId)
+    return new StepResponse(
+      result,
+      (result ?? []).map((debit) => debit.id)
+    )
   },
-  async (transactionId, stepContext) => {
-    if (!transactionId) {
+  async (debitIds, { container }) => {
+    if (!debitIds?.length) {
       return
     }
 
-    const { container, ...sharedContext } = stepContext
+    const storeCreditModuleService =
+      container.resolve<IStoreCreditModuleService>(PluginModule.STORE_CREDIT)
 
-    await confirmCartCreditLinesWorkflow(container).cancel({
-      transactionId,
-      container,
-      context: { ...sharedContext },
-    })
+    await storeCreditModuleService.deleteTransactions(debitIds)
   }
 )
