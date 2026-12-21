@@ -26,6 +26,7 @@ jest.setTimeout(60 * 1000)
 ```
 
 - Options: `cwd` / `medusaConfigFile` (dir containing `medusa-config`, default `process.cwd()`), `env` (applied to `process.env` for the suite before `medusa-config` is loaded, so it can turn feature flags on, then restored), `dbName`, `schema` (`"public"`), `moduleName` (only used in the generated DB name), `debug` (DB logging), `hooks.beforeServerStart(container)`.
+- The runner loads the modules before it starts the app, and registers the app's and the core's feature flags with `medusa-config`'s `featureFlags` before that, so the modules see a flag the config turns on (e.g. `workflow_engine_v2`) as they do under `medusa start`.
 - Suite options: `api` (axios bound to `http://localhost:<port>`), `getContainer()`, `getMedusaApp()`, `dbConnection` (knex), `dbConfig`, `dbUtils` (`snapshot`, `restore`, `teardown`, ...), `utils.waitWorkflowExecutions()`.
 
 ### Module tests
@@ -63,6 +64,7 @@ Set `preset: "@medusajs/test-utils"` in `jest.config.js`. It sets `testEnvironme
 - `TestDatabaseUtils`, `JestUtils.afterAllHookDropDatabase()`, `initModules`, `MockEventBusService`.
 
 Docs:
+
 - https://docs.medusajs.com/learn/debugging-and-testing/testing-tools.md (Jest config + `test:integration:*` scripts)
 - https://docs.medusajs.com/learn/debugging-and-testing/testing-tools/integration-tests.md
 - https://docs.medusajs.com/learn/debugging-and-testing/testing-tools/modules-tests.md
