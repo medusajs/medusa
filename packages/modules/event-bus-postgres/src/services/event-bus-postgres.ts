@@ -40,6 +40,7 @@ import { Dispatcher } from "./dispatcher"
 import {
   CLEAR_GROUP,
   DeadLetterRow,
+  DELETE_IMPORTED,
   IMPORT_MESSAGES,
   INSERT_MESSAGES,
   LIST_DEAD,
@@ -672,7 +673,7 @@ export default class PostgresEventBusService
     if (!messages.length) {
       return 0
     }
-    const rows = messages.map((message, position) => {
+    const rows = messages.map((message, index) => {
       const { delay: _delay, ...options } = message.options ?? {}
       const delivery = this.resolveDelivery(
         { name: message.name, data: message.data },
@@ -680,10 +681,7 @@ export default class PostgresEventBusService
       )
       const attempts = Math.max(0, Math.floor(message.attemptsMade ?? 0))
       return {
-        id: `evbus_imp_${createHash("sha256")
-          .update(message.sourceId)
-          .digest("hex")
-          .slice(0, 32)}`,
+        id: importedId(message.sourceId),
         event_name: message.name,
         data: message.data ?? null,
         metadata: message.metadata ?? null,
@@ -694,7 +692,7 @@ export default class PostgresEventBusService
         attempts,
         completed_subscriber_ids: message.completedSubscriberIds ?? [],
         available_at: message.availableAt?.toISOString() ?? null,
-        position,
+        position: message.position ?? index,
       }
     })
     const { rows: inserted } = await this.#client.query<{ id: string }>(
@@ -705,6 +703,21 @@ export default class PostgresEventBusService
       this.#wake()
     }
     return inserted.length
+  }
+
+  /**
+   * Deletes imported events, by `sourceId`, that are still pending and not
+   * claimed: for events that stayed in their source queue after the import.
+   * Returns how many were deleted.
+   */
+  async deleteImportedMessages(sourceIds: string[]): Promise<number> {
+    if (!sourceIds.length) {
+      return 0
+    }
+    const { rows } = await this.#client.query<{ id: string }>(DELETE_IMPORTED, [
+      sourceIds.map(importedId),
+    ])
+    return rows.length
   }
 
   private hasQueuedSubscriber(eventName: string) {
@@ -868,4 +881,11 @@ function retentionDays(days: number | undefined) {
   return Number.isInteger(days) && days! >= 1
     ? days!
     : DEFAULT_DEAD_LETTER_RETENTION_DAYS
+}
+
+function importedId(sourceId: string) {
+  return `evbus_imp_${createHash("sha256")
+    .update(sourceId)
+    .digest("hex")
+    .slice(0, 32)}`
 }

@@ -137,6 +137,37 @@ export type EventBusPostgresModuleOptions = {
     EventBusPostgresEmitOptions,
     "attempts" | "backoff" | "delay" | "priority"
   >
+  /**
+   * Where `@medusajs/medusa`'s `move-redis-event-bus-jobs` migration script
+   * reads the Redis event bus's queue on the first `db:migrate` after a
+   * switch from it, or `false` to skip the move.
+   */
+  moveRedisQueue?: false | EventBusPostgresRedisQueueSource
+}
+
+export type EventBusPostgresRedisQueueSource = {
+  /**
+   * @defaultValue `EVENTS_REDIS_URL`, then `projectConfig.redisUrl`, then
+   * `REDIS_URL`
+   */
+  redisUrl?: string
+  /**
+   * ioredis options, as the Redis event bus's `redisOptions`, such as `tls`
+   * or `family`.
+   */
+  redisOptions?: Record<string, unknown>
+  /**
+   * The Redis event bus's `queueName`.
+   *
+   * @defaultValue "events-queue"
+   */
+  queueName?: string
+  /**
+   * The Redis event bus's `queueOptions.prefix`.
+   *
+   * @defaultValue "RedisEventBusService"
+   */
+  prefix?: string
 }
 
 export type EventBusPostgresNotifierOptions = {
@@ -200,6 +231,13 @@ export type ImportedEventBusMessage = {
    * @defaultValue now
    */
   availableAt?: Date
+  /**
+   * The event's place among all the events imported from its source, which
+   * orders events due at the same time across calls.
+   *
+   * @defaultValue its index in the call
+   */
+  position?: number
 }
 
 export type ListDeadLettersOptions = {
@@ -237,6 +275,12 @@ export interface IPostgresEventBusService extends IEventBusModuleService {
    * given. Returns how many were inserted.
    */
   importMessages(messages: ImportedEventBusMessage[]): Promise<number>
+  /**
+   * Deletes imported events, by `sourceId`, that are still pending and not
+   * claimed, such as those whose source job stayed queued. Returns how many
+   * were deleted.
+   */
+  deleteImportedMessages(sourceIds: string[]): Promise<number>
 }
 
 declare module "@medusajs/types" {

@@ -19,6 +19,10 @@ import { RedisOptions } from "ioredis"
  * What a job stores: the event without its name, which is the job's name.
  */
 export type JobData<T> = {
+  /**
+   * @deprecated Never stored: the event's name is the job's name.
+   */
+  eventName?: string
   data: T
   metadata?: Record<string, unknown>
   completedSubscriberIds?: string[] | undefined
