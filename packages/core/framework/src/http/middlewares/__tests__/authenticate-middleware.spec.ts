@@ -1,7 +1,12 @@
 import { ContainerRegistrationKeys, Modules } from "@medusajs/utils"
+import { generateKeyPairSync } from "crypto"
 import { NextFunction } from "express"
 import { sign } from "jsonwebtoken"
-import { authenticate, AuthType } from "../authenticate-middleware"
+import {
+  authenticate,
+  AuthType,
+  getAuthContextFromJwtToken,
+} from "../authenticate-middleware"
 import { MedusaRequest, MedusaResponse } from "../../types"
 
 type ResolveOverrides = {
@@ -408,6 +413,67 @@ describe("authenticate middleware", () => {
       await authenticate("user", ["session"])(req, res, next)
 
       expect(next).toHaveBeenCalled()
+    })
+  })
+
+  describe("getAuthContextFromJwtToken with a public key", () => {
+    const { publicKey, privateKey } = generateKeyPairSync("rsa", {
+      modulusLength: 2048,
+      publicKeyEncoding: { type: "spki", format: "pem" },
+      privateKeyEncoding: { type: "pkcs8", format: "pem" },
+    })
+    const escapedPublicKey = publicKey.replace(/\n/g, "\\n")
+    const payload = {
+      actor_id: "user_forged",
+      actor_type: "user",
+      auth_identity_id: "authid_1",
+    }
+
+    it("rejects an HS256 token signed with a public key that can't be parsed", () => {
+      const forged = sign(payload, escapedPublicKey, { algorithm: "HS256" })
+
+      const authContext = getAuthContextFromJwtToken(
+        `Bearer ${forged}`,
+        "test-secret",
+        ["bearer"],
+        ["user"],
+        escapedPublicKey,
+        {}
+      )
+
+      expect(authContext).toBeNull()
+    })
+
+    it("rejects an HS256 token signed with the public key", () => {
+      const forged = sign(payload, publicKey, { algorithm: "HS256" })
+
+      const authContext = getAuthContextFromJwtToken(
+        `Bearer ${forged}`,
+        "test-secret",
+        ["bearer"],
+        ["user"],
+        publicKey,
+        {}
+      )
+
+      expect(authContext).toBeNull()
+    })
+
+    it("accepts an RS256 token signed with the private key", () => {
+      const token = sign(payload, privateKey, { algorithm: "RS256" })
+
+      const authContext = getAuthContextFromJwtToken(
+        `Bearer ${token}`,
+        "test-secret",
+        ["bearer"],
+        ["user"],
+        publicKey,
+        {}
+      )
+
+      expect(authContext).toEqual(
+        expect.objectContaining({ actor_id: "user_forged" })
+      )
     })
   })
 
