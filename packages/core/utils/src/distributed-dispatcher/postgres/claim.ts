@@ -44,7 +44,11 @@ export interface ClaimSql {
 /**
  * Claims up to `limit` due rows for `owner` for `claimMs`: a row another
  * transaction has locked is skipped rather than waited for, so any number of
- * instances can claim from one table at once.
+ * instances can claim from one table at once. The rows are picked in a
+ * materialized CTE, which runs once. Picked in an `IN` subquery of the update,
+ * they can be picked again: a plan may run the subquery once per row it scans,
+ * and each run skips the rows already updated and locks the next ones, so one
+ * claim could take many times `limit`.
  */
 export function claimSql(claim: ClaimSql) {
   const table = identifier(claim.table, "table", true)
@@ -63,15 +67,16 @@ export function claimSql(claim: ClaimSql) {
     `${leaseColumn} = now() + ${msInterval(claim.claimMs)}`,
     ...(claim.alsoSet ?? []),
   ].join(",\n           ")
-  return `UPDATE ${table}
-       SET ${set}
-       WHERE ${key} IN (
+  return `WITH claim_picked AS MATERIALIZED (
          SELECT ${selected}
          WHERE ${claim.where}
          ORDER BY ${claim.orderBy}
          LIMIT ${claim.limit}
          ${lock}
        )
+       UPDATE ${table}
+       SET ${set}
+       WHERE ${key} IN (SELECT ${key} FROM claim_picked)
        RETURNING ${claim.returning}`
 }
 

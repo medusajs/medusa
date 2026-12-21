@@ -17,10 +17,7 @@ describe("claimSql", () => {
         limit: "$3",
         returning: "m.id",
       })
-    ).toBe(`UPDATE queue_message
-       SET claimed_by = $1,
-           available_at = now() + ($2::bigint * interval '1 millisecond')
-       WHERE id IN (
+    ).toBe(`WITH claim_picked AS MATERIALIZED (
          SELECT m.id FROM queue_message m
          WHERE m.available_at <= now()
            AND m.status = 'ready'
@@ -28,6 +25,10 @@ describe("claimSql", () => {
          LIMIT $3
          FOR UPDATE OF m SKIP LOCKED
        )
+       UPDATE queue_message
+       SET claimed_by = $1,
+           available_at = now() + ($2::bigint * interval '1 millisecond')
+       WHERE id IN (SELECT id FROM claim_picked)
        RETURNING m.id`)
   })
 
@@ -45,9 +46,8 @@ describe("claimSql", () => {
       limit: "1",
       returning: "*",
     })
-    expect(sql).toContain(
-      "WHERE name IN (\n         SELECT name FROM schedule\n"
-    )
+    expect(sql).toContain("SELECT name FROM schedule\n")
+    expect(sql).toContain("WHERE name IN (SELECT name FROM claim_picked)")
     expect(sql).toContain("updated_at = now()")
     expect(sql).toContain("FOR UPDATE SKIP LOCKED")
   })
