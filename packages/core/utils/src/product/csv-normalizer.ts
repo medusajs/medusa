@@ -513,8 +513,9 @@ export class CSVNormalizer {
       }
     }
   } = {
-    toCreate: {},
-    toUpdate: {},
+    // Null prototypes stop ids/handles like "__proto__" from resolving to Object.prototype
+    toCreate: Object.create(null),
+    toUpdate: Object.create(null),
   }
 
   #context: CSVNormalizerContext
