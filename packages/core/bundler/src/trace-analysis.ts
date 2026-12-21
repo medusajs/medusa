@@ -46,6 +46,31 @@ type AnalyzeFunction = (
 // the graph on the main thread is then what it waits for
 const MAX_THREADS = 2
 
+const WORKER_FILE = path.join(__dirname, "trace-analysis-worker.js")
+
+function startAnalysisThreads(
+  count: number,
+  workerData: { input: TraceInput; settings: AnalysisSettings },
+  onResponse: (response: AnalysisResponse) => void,
+  onFailure: (error: Error) => void
+): Worker[] {
+  return Array.from({ length: count }, () => {
+    const worker = new Worker(WORKER_FILE, { workerData })
+    worker.on("message", onResponse)
+    worker.on("error", (error) =>
+      onFailure(
+        new Error(`A trace analysis thread failed: ${error?.message ?? error}`)
+      )
+    )
+    worker.on("exit", (code) =>
+      onFailure(
+        new Error(`A trace analysis thread stopped (exit code ${code})`)
+      )
+    )
+    return worker
+  })
+}
+
 /**
  * Runs `trace` with @vercel/nft's analysis of each file (parsing it and
  * finding what it loads, most of a trace's time) in worker threads. nft walks
@@ -61,9 +86,8 @@ export async function analyzeInWorkers<T>(
   input: TraceInput,
   trace: () => Promise<T>
 ): Promise<T> {
-  const workerFile = path.join(__dirname, "trace-analysis-worker.js")
   const availableThreads = Math.min(MAX_THREADS, availableParallelism() - 1)
-  if (!existsSync(workerFile) || availableThreads < 1) {
+  if (!existsSync(WORKER_FILE) || availableThreads < 1) {
     return trace()
   }
   const analyzeModule: {
@@ -71,7 +95,7 @@ export async function analyzeInWorkers<T>(
   } = require("@vercel/nft/out/analyze")
   const defaultAnalyze = analyzeModule.default
 
-  const workers: Worker[] = []
+  let workers: Worker[] = []
   const pending = new Map<
     number,
     {
@@ -87,6 +111,32 @@ export async function analyzeInWorkers<T>(
       reject(failure)
     }
     pending.clear()
+  }
+  const answer = ({ id, result, error, warnings }: AnalysisResponse) => {
+    const request = pending.get(id)
+    if (!request) {
+      return
+    }
+    pending.delete(id)
+    for (const warning of warnings) {
+      request.job.warnings.add(new Error(warning))
+    }
+    if (error) {
+      // nft records a RangeError (a file too deep to parse) as a warning and
+      // goes on, and fails the trace on any other error
+      request.reject(
+        error.isRangeError
+          ? new RangeError(error.message)
+          : new Error(error.message)
+      )
+    } else {
+      request.resolve({
+        deps: new Set(result!.deps),
+        imports: new Set(result!.imports),
+        assets: new Set(result!.assets),
+        isESM: result!.isESM,
+      })
+    }
   }
   let nextId = 0
 
@@ -104,51 +154,12 @@ export async function analyzeInWorkers<T>(
         ts: job.ts,
         mixedModules: job.mixedModules,
       }
-      for (let i = 0; i < availableThreads; i++) {
-        const worker = new Worker(workerFile, {
-          workerData: { input, settings },
-        })
-        worker.on(
-          "message",
-          ({ id, result, error, warnings }: AnalysisResponse) => {
-            const request = pending.get(id)
-            if (!request) {
-              return
-            }
-            pending.delete(id)
-            for (const warning of warnings) {
-              request.job.warnings.add(new Error(warning))
-            }
-            if (error) {
-              // nft records a RangeError (a file too deep to parse) as a warning
-              // and goes on, and fails the trace on any other error
-              request.reject(
-                error.isRangeError
-                  ? new RangeError(error.message)
-                  : new Error(error.message)
-              )
-            } else {
-              request.resolve({
-                deps: new Set(result!.deps),
-                imports: new Set(result!.imports),
-                assets: new Set(result!.assets),
-                isESM: result!.isESM,
-              })
-            }
-          }
-        )
-        worker.on("error", (error) =>
-          fail(
-            new Error(
-              `A trace analysis thread failed: ${error?.message ?? error}`
-            )
-          )
-        )
-        worker.on("exit", (code) =>
-          fail(new Error(`A trace analysis thread stopped (exit code ${code})`))
-        )
-        workers.push(worker)
-      }
+      workers = startAnalysisThreads(
+        availableThreads,
+        { input, settings },
+        answer,
+        fail
+      )
     }
     const id = nextId++
     return new Promise<Analysis>((resolve, reject) => {
