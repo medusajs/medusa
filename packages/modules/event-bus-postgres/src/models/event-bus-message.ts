@@ -72,5 +72,11 @@ export const EventBusMessage = model
       on: ["event_group_id"],
       where: "status = 'grouped'",
     },
+    {
+      // Serves the purge of expired groups without reading pending rows.
+      name: "IDX_event_bus_message_group_expiry",
+      on: ["available_at"],
+      where: "status = 'grouped'",
+    },
   ])
   .skipDeletedAtIndex()

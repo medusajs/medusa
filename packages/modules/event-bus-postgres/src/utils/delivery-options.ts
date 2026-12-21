@@ -40,7 +40,17 @@ export type DeliveryOptions = {
    * Options whose value was invalid and was replaced by the default.
    */
   invalid: string[]
+  /**
+   * Options whose value was above its maximum and was lowered to it.
+   */
+  clamped: string[]
 }
+
+/**
+ * The longest `delay` and `groupedEventsTTL`, which keeps `available_at`
+ * within what Postgres stores.
+ */
+export const MAX_DELAY_MS = 365 * 24 * 60 * 60 * 1000
 
 /**
  * The options a message is delivered with. Message options win over emit
@@ -60,6 +70,7 @@ export function resolveDeliveryOptions(
     }
   }
   const invalid: string[] = []
+  const clamped: string[] = []
   const attempts = Number(merged.attempts)
 
   let priority: number = merged.internal
@@ -82,6 +93,10 @@ export function resolveDeliveryOptions(
       merged.delay >= 0
     ) {
       delayMs = Math.round(merged.delay)
+      if (delayMs > MAX_DELAY_MS) {
+        delayMs = MAX_DELAY_MS
+        clamped.push("delay")
+      }
     } else {
       invalid.push("delay")
     }
@@ -94,6 +109,7 @@ export function resolveDeliveryOptions(
     delayMs,
     dedupId: dedupIdOf(merged),
     invalid,
+    clamped,
   }
 }
 

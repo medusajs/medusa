@@ -2,6 +2,7 @@ import { EventPriority } from "@medusajs/framework/utils"
 import {
   backoffDelayMs,
   MAX_BACKOFF_MS,
+  MAX_DELAY_MS,
   resolveDeliveryOptions,
   unsupportedOptions,
 } from "../delivery-options"
@@ -14,6 +15,15 @@ describe("resolveDeliveryOptions", () => {
       priority: EventPriority.DEFAULT,
       delayMs: 0,
       dedupId: null,
+      invalid: [],
+      clamped: [],
+    })
+  })
+
+  it("lowers a delay above the maximum to it", () => {
+    expect(resolveDeliveryOptions({ delay: 1e20 })).toMatchObject({
+      delayMs: MAX_DELAY_MS,
+      clamped: ["delay"],
       invalid: [],
     })
   })

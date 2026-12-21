@@ -24,6 +24,7 @@ import {
 } from "../types"
 import {
   DeliveryOptions,
+  MAX_DELAY_MS,
   resolveDeliveryOptions,
   unsupportedOptions,
 } from "../utils/delivery-options"
@@ -65,6 +66,7 @@ const MIN_GROUP_RETENTION_MS = 24 * 60 * 60 * 1000
 // `delay_ms` is an integer column: a grouped event's delay is capped at about
 // 24 days.
 const MAX_GROUPED_DELAY_MS = 2_147_483_647
+const UNIQUE_VIOLATION = "23505"
 // Monotonic, so the ids of one process sort in emit order, which grouped
 // events are released in and equal priorities are claimed in.
 const nextId = monotonicFactory()
@@ -200,10 +202,7 @@ export default class PostgresEventBusService
       published.map(({ options: _options, ...message }) => message)
     )
 
-    const groupExpiresInMs = Math.max(
-      MIN_GROUP_RETENTION_MS,
-      (Number(options.groupedEventsTTL) || 0) * 1000
-    )
+    const groupExpiresInMs = this.groupExpiresInMs(options.groupedEventsTTL)
     const rows = [
       ...published
         .filter((message) => this.hasQueuedSubscriber(message.name))
@@ -225,6 +224,12 @@ export default class PostgresEventBusService
         )
         .map((message) => {
           const delivery = this.resolveDelivery(message, options)
+          if (delivery.delayMs > MAX_GROUPED_DELAY_MS) {
+            this.warnOnce(
+              "grouped-delay",
+              `The Postgres event bus caps the delay of grouped events at ${MAX_GROUPED_DELAY_MS}ms.`
+            )
+          }
           return this.toRow(message, delivery, {
             status: "grouped",
             eventGroupId: message.metadata!.eventGroupId!,
@@ -330,7 +335,17 @@ export default class PostgresEventBusService
     if (!ids.length) {
       return []
     }
-    const { rows } = await this.#client.query<{ id: string }>(RETRY_DEAD, [ids])
+    let rows: { id: string }[]
+    try {
+      ;({ rows } = await this.#client.query<{ id: string }>(RETRY_DEAD, [ids]))
+    } catch (error) {
+      if ((error as { code?: string }).code !== UNIQUE_VIOLATION) {
+        throw error
+      }
+      // A row with the same dedup id became pending after the check: the
+      // second run sees it and leaves that dead letter dead.
+      ;({ rows } = await this.#client.query<{ id: string }>(RETRY_DEAD, [ids]))
+    }
     if (rows.length) {
       this.#dispatcher?.wake()
     }
@@ -380,7 +395,27 @@ export default class PostgresEventBusService
         `The Postgres event bus ignores the invalid "${key}" of ${message.name}, and uses the default instead.`
       )
     }
+    for (const key of delivery.clamped) {
+      this.logger_.warn(
+        `The Postgres event bus lowers the "${key}" of ${message.name} to its maximum of ${MAX_DELAY_MS}ms.`
+      )
+    }
     return delivery
+  }
+
+  private groupExpiresInMs(ttl: unknown): number {
+    const ttlMs = Number(ttl) * 1000
+    if (!(ttlMs > MIN_GROUP_RETENTION_MS)) {
+      return MIN_GROUP_RETENTION_MS
+    }
+    if (ttlMs > MAX_DELAY_MS) {
+      this.warnOnce(
+        "groupedEventsTTL-max",
+        `The Postgres event bus lowers "groupedEventsTTL" to its maximum of ${MAX_DELAY_MS / 1000}s.`
+      )
+      return MAX_DELAY_MS
+    }
+    return ttlMs
   }
 
   private toRow(

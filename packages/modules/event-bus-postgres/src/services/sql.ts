@@ -55,7 +55,7 @@ export type DeadLetterRow = Pick<
 /**
  * $1: a JSON array of rows to insert. A row is due `wait_ms` from now, or, if
  * grouped, expires then. A pending row whose `dedup_id` is already pending is
- * dropped, including a repeat within the same array.
+ * dropped, including a later repeat within the same array.
  */
 export const INSERT_MESSAGES = `INSERT INTO ${TABLE}
        (id, event_name, data, metadata, max_attempts, backoff, priority,
@@ -77,6 +77,7 @@ export const INSERT_MESSAGES = `INSERT INTO ${TABLE}
          status text,
          wait_ms bigint
        )
+       ORDER BY m.id
        ON CONFLICT ${DEDUP_CONFLICT} DO NOTHING`
 
 /**
@@ -180,6 +181,7 @@ export const PURGE_DEAD = `DELETE FROM ${TABLE}
          WHERE ${DEAD}
            AND available_at < now() - ($1::int * interval '1 day')
          LIMIT ${PURGE_BATCH_SIZE}
+         FOR UPDATE SKIP LOCKED
        )`
 
 /**
@@ -228,16 +230,16 @@ export type ReleasedRow = {
 
 /**
  * $1: event group id, $2: the event names with a queued subscriber, or null
- * for all, $3: `published_at`. Takes the whole group in one statement, so of
- * two releases of a group only one gets its rows. The rows to deliver are
- * inserted again as pending, under the same id and in emit order, which ids
- * follow; `ON CONFLICT` drops those whose dedup id is pending, including a
- * repeat within the group. Returns every row taken, in emit order, and whether
- * it was released.
+ * for all, $3: `published_at`. Takes the whole group, unless it expired, in
+ * one statement, so of two releases of a group only one gets its rows. The
+ * rows to deliver are inserted again as pending, under the same id and in emit
+ * order, which ids follow; `ON CONFLICT` drops those whose dedup id is
+ * pending, including a repeat within the group. Returns every row taken, in
+ * emit order, and whether it was released.
  */
 export const RELEASE_GROUP = `WITH taken AS (
          DELETE FROM ${TABLE}
-         WHERE ${GROUPED} AND event_group_id = $1
+         WHERE ${GROUPED} AND event_group_id = $1 AND available_at >= now()
          RETURNING id, event_name, data, metadata, max_attempts, backoff,
                    priority, dedup_id, event_group_id, delay_ms, created_at
        ),
@@ -274,4 +276,5 @@ export const PURGE_EXPIRED_GROUPS = `DELETE FROM ${TABLE}
          SELECT id FROM ${TABLE}
          WHERE ${GROUPED} AND available_at < now()
          LIMIT ${PURGE_BATCH_SIZE}
+         FOR UPDATE SKIP LOCKED
        )`

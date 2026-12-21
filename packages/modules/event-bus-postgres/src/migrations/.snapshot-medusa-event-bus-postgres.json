@@ -344,6 +344,15 @@
           "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_pending\" ON \"event_bus_message\" (\"available_at\") WHERE status = 'pending' AND deleted_at IS NULL"
         },
         {
+          "keyName": "IDX_event_bus_message_dead_available_at",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_dead_available_at\" ON \"event_bus_message\" (\"available_at\") WHERE status = 'dead' AND deleted_at IS NULL"
+        },
+        {
           "keyName": "IDX_event_bus_message_claim",
           "columnNames": [],
           "composite": false,
@@ -369,6 +378,15 @@
           "primary": false,
           "unique": false,
           "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_group\" ON \"event_bus_message\" (\"event_group_id\") WHERE status = 'grouped' AND deleted_at IS NULL"
+        },
+        {
+          "keyName": "IDX_event_bus_message_group_expiry",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_group_expiry\" ON \"event_bus_message\" (\"available_at\") WHERE status = 'grouped' AND deleted_at IS NULL"
         },
         {
           "keyName": "event_bus_message_pkey",

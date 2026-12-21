@@ -90,13 +90,13 @@ The provider reads the same emit options as `@medusajs/event-bus-redis`, with th
 | Option | Description |
 | --- | --- |
 | `attempts`, `backoff` | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again. |
-| `delay` | Milliseconds to wait before the event can be delivered. For a grouped event, the wait starts when its group is released. |
+| `delay` | Milliseconds to wait before the event can be delivered, at most one year (a longer delay is lowered with a warning). For a grouped event, the wait starts when its group is released, and is at most about 24 days. |
 | `priority` | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events. |
 | `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported. |
 
 Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
 
-Grouped events (emitted with `metadata.eventGroupId`) are stored until `releaseGroupedEvents` makes them deliverable or `clearGroupedEvents` removes them. A group that is never released or cleared is removed after 24 hours, or after `groupedEventsTTL` seconds if that is longer.
+Grouped events (emitted with `metadata.eventGroupId`) are stored until `releaseGroupedEvents` makes them deliverable or `clearGroupedEvents` removes them. A group expires after 24 hours, or after `groupedEventsTTL` seconds if that is longer (at most one year). An expired group can't be released, and is removed within the hour.
 
 ## Dead letters
 
