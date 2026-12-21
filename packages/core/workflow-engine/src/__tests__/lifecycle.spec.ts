@@ -1070,7 +1070,7 @@ describe("a nested step run again while its child still runs", () => {
               }
               return waitStep()
             },
-            options: { async: true, nested: true, maxRetries: 1 },
+            options: { async: true, nested: true },
           },
           { id: "after", invoke: async (ctx) => ctx.results.get("spawn") },
         ],
@@ -1143,7 +1143,6 @@ describe("a step that starts a child, run again after its instance stopped", () 
                 })
                 return child.result
               },
-              options: { maxRetries: 1 },
             },
           ],
           options: { durability: "full", retentionTimeMs: 60_000 },
@@ -1228,7 +1227,6 @@ describe("a step that starts a child, run again after its instance stopped", () 
                     })
                   )
                 },
-                options: { maxRetries: 1 },
               },
             ],
             options: { durability: "full", retentionTimeMs: 60_000 },
@@ -1302,7 +1300,6 @@ describe("a step that starts a child, run again after its instance stopped", () 
               })
               return child.result
             },
-            options: { maxRetries: 1 },
           },
         ],
         options: { durability: "full", retentionTimeMs: 60_000 },

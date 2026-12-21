@@ -50,7 +50,7 @@ describe("failures and compensation", () => {
 
     await c.waitForRun(tx, "compensated")
     const journal = await c.journal(tx)
-    expect(entriesOf(journal, "linear-c").map((e) => e.attempt)).toEqual([1, 2])
+    expect(entriesOf(journal, "linear-c").map((e) => e.attempt)).toEqual([1, 2, 3])
     await c.assertInvariants()
   })
 
