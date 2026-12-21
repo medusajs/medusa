@@ -1,7 +1,7 @@
 import { Note, Prerequisites } from "docs-ui"
 
 export const metadata = {
-  title: `Adyen Account`,
+  title: `Adyen Account on Cloud`,
 }
 
 # {metadata.title}
@@ -9,6 +9,8 @@ export const metadata = {
 In this guide, you'll learn how to take payments with your own Adyen account in a Medusa application deployed on Cloud.
 
 ## Adyen on Cloud
+
+Medusa's Adyen integration is built in partnership with Adyen, so Medusa supports it as an official payment solution.
 
 To connect your Adyen account, use Medusa's official [Adyen Module Provider](!resources!/commerce-modules/payment/payment-provider/adyen). You register it in your Medusa application and configure it with your Adyen credentials in each environment's variables. The provider identifies every payment it sends to Adyen as processed through Medusa, so it automatically connects your Adyen payments to your Cloud account.
 

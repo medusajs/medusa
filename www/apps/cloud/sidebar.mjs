@@ -422,6 +422,11 @@ export const sidebar = [
                 title: "Adyen",
                 path: "/payments/accounts/adyen",
               },
+              {
+                type: "link",
+                title: "Kustom",
+                path: "/payments/accounts/kustom",
+              },
             ],
           },
           {
