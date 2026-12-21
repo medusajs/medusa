@@ -1,6 +1,12 @@
 // @vitest-environment jsdom
 import React from "react"
-import { cleanup, fireEvent, render, waitFor } from "@testing-library/react"
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { Controller } from "react-hook-form"
 import { afterEach, describe, expect, it, vi } from "vitest"
@@ -11,6 +17,8 @@ import { EditPromotionDetailsForm } from "./edit-promotion-details-form"
 const mocks = vi.hoisted(() => ({
   mutateAsync: vi.fn(),
   i18n: { language: "en" },
+  handleSuccess: vi.fn(),
+  toastError: vi.fn(),
 }))
 
 vi.mock("react-i18next", () => ({
@@ -31,6 +39,10 @@ vi.mock("@medusajs/ui", async (importOriginal) => ({
     <button {...props}>{children}</button>
   ),
   RadioGroup: Object.assign(() => null, { ChoiceBox: () => null }),
+  toast: {
+    success: vi.fn(),
+    error: mocks.toastError,
+  },
 }))
 
 vi.mock("../../../../../components/common/form", () => ({
@@ -65,7 +77,7 @@ vi.mock("../../../../../components/modals", () => ({
     ),
     Close: ({ children }: { children: React.ReactNode }) => <>{children}</>,
   },
-  useRouteModal: () => ({ handleSuccess: vi.fn() }),
+  useRouteModal: () => ({ handleSuccess: mocks.handleSuccess }),
 }))
 
 vi.mock("../../../../../components/utilities/keybound-form", () => ({
@@ -138,5 +150,23 @@ describe("EditPromotionDetailsForm", () => {
 
   it("reads a fixed amount with a decimal point when the admin language uses one", async () => {
     expect(await submitAmount("99.90")).toBe(99.9)
+  })
+
+  it("shows the error in a toast when updating the promotion fails", async () => {
+    mocks.mutateAsync.mockImplementation(
+      async (_values: unknown, options?: { onError?: (e: Error) => void }) => {
+        options?.onError?.(new Error("Failed to fetch"))
+      }
+    )
+
+    render(<EditPromotionDetailsForm promotion={promotion} />)
+
+    fireEvent.click(screen.getByRole("button", { name: "actions.save" }))
+
+    await waitFor(() => {
+      expect(mocks.mutateAsync).toHaveBeenCalledTimes(1)
+      expect(mocks.toastError).toHaveBeenCalledWith("Failed to fetch")
+    })
+    expect(mocks.handleSuccess).not.toHaveBeenCalled()
   })
 })
