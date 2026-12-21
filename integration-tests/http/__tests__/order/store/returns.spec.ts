@@ -237,11 +237,49 @@ medusaIntegrationTestRunner({
             shipping_methods: [
               expect.objectContaining({
                 shipping_option_id: returnShippingOption.id,
-                amount: 100,
+                amount: 15,
               }),
             ],
           })
         )
+      })
+
+      it("should use the return shipping option's price instead of a price sent by the customer", async () => {
+        await api.post(
+          `/admin/orders/${order.id}/fulfillments`,
+          {
+            location_id: location.id,
+            items: [
+              {
+                id: item.id,
+                quantity: item.detail.quantity - item.detail.fulfilled_quantity,
+              },
+            ],
+          },
+          adminHeaders
+        )
+
+        const returnResponse = (
+          await api.post(
+            "/store/returns",
+            {
+              order_id: order.id,
+              items: [{ id: order.items[0].id, quantity: 1 }],
+              return_shipping: {
+                option_id: returnShippingOption.id,
+                price: 0,
+              },
+            },
+            storeHeadersWithCustomer
+          )
+        ).data.return
+
+        expect(returnResponse.shipping_methods).toEqual([
+          expect.objectContaining({
+            shipping_option_id: returnShippingOption.id,
+            amount: 15,
+          }),
+        ])
       })
 
       it("should fail to request a return with a shipping option that isn't a return shipping option", async () => {

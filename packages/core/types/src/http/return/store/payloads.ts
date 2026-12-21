@@ -7,6 +7,10 @@ interface StoreCreateReturnItem {
 
 interface StoreCreateReturnShipping {
   option_id: string
+  /**
+   * @deprecated Ignored. The return shipping method's amount
+   * is always the shipping option's price.
+   */
   price?: number
 }
 

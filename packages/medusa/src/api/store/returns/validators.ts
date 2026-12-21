@@ -17,7 +17,6 @@ export const ReturnsParams = createFindParams()
 
 const ReturnShippingSchema = z.object({
   option_id: z.string(),
-  price: z.number().optional(),
 })
 
 const ItemSchema = z.object({
