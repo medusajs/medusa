@@ -57,7 +57,7 @@ export async function traceFiles(input: TraceInput): Promise<Trace> {
       base: "/",
       processCwd: directory,
       mixedModules: true,
-      ignore: createTraceIgnore(input),
+      ignore: createUntraced(input),
     })
   )
 
@@ -91,7 +91,7 @@ export async function traceFiles(input: TraceInput): Promise<Trace> {
  * and its packages, build tooling and what the build leaves out on purpose.
  * Plain data in, so a worker thread can make the same one (trace-analysis.ts).
  */
-export function createTraceIgnore({
+export function createUntraced({
   entries,
   outDir,
   nodeModulesRoot,

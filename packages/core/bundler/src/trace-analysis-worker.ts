@@ -1,5 +1,5 @@
 import { parentPort, workerData } from "worker_threads"
-import { createTraceIgnore, type TraceInput } from "./trace"
+import { createUntraced, type TraceInput } from "./trace"
 import type {
   AnalysisRequest,
   AnalysisResponse,
@@ -20,7 +20,7 @@ const job = {
   log: false,
   warnings: new Set<Error>(),
   stat: (file: string) => fileSystem.stat(file),
-  ignoreFn: createTraceIgnore(input),
+  ignoreFn: createUntraced(input),
 }
 
 parentPort!.on("message", async ({ id, file, source }: AnalysisRequest) => {
