@@ -48,10 +48,7 @@ type PendingRequest = {
   job: Job
 }
 
-/**
- * The worker threads of one trace and the files they were sent. Started on
- * the first file: the settings come from nft's job, which only exists then.
- */
+/** The worker threads of one trace and the files they were sent */
 export class AnalysisPool {
   private workers: Worker[] = []
   private pending = new Map<number, PendingRequest>()
