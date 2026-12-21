@@ -25,10 +25,6 @@ on:
         description: "Run a single group key (patch, minor, or major-<name>). Leave empty for all."
         type: string
         default: ""
-      run_agent:
-        description: "With dry_run, still run the update agent, without opening PRs (any branch)"
-        type: boolean
-        default: false
   issue_comment:
     types: [created]
 
@@ -243,7 +239,7 @@ jobs:
   # diff, which the open-pr job validates before anything reaches the remote.
   update:
     needs: plan
-    if: (needs.plan.outputs.dry_run == 'false' || inputs.run_agent) && needs.plan.outputs.matrix != '[]'
+    if: needs.plan.outputs.dry_run == 'false' && needs.plan.outputs.matrix != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 180
     permissions:
@@ -342,7 +338,8 @@ jobs:
           # The action runs its own setup-node, defaulting to 18.x
           NODE_VERSION: 22
           # TODO: turn back on once Claude Code's scrub sandbox stops mounting yarn.lock read-only (EROFS).
-          # Test code can read the Anthropic credentials meanwhile, but egress is blocked (harden-runner).
+          # Until then, dependency code can read the Anthropic and Context7 credentials and could send them
+          # out through allowlisted hosts such as registry.npmjs.org or api.anthropic.com.
           CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "0"
           CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
           # Headless runs end when the turn ends, so a backgrounded build is never waited on.
