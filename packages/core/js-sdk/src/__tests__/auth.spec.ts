@@ -325,6 +325,26 @@ describe("Auth", () => {
     expect(storage.setItem).toHaveBeenCalledWith(jwtTokenStorageKey, token)
   })
 
+  it("stores the token returned when verifying a factor enables it", async () => {
+    server.use(
+      http.post(
+        `${baseUrl}/auth/mfa/factors/authmfa_123/verify`,
+        async () =>
+          HttpResponse.json({
+            mfa_factor: { id: "authmfa_123", status: "enabled" },
+            recovery_codes: ["code-1"],
+            token,
+          })
+      )
+    )
+
+    const auth = createAuth()
+    const result = await auth.mfa.verify("authmfa_123", { code: "123456" })
+
+    expect(result.token).toBe(token)
+    expect(storage.setItem).toHaveBeenCalledWith(jwtTokenStorageKey, token)
+  })
+
   it("requests and confirms verification", async () => {
     server.use(
       http.post(`${baseUrl}/auth/verification/request`, async ({ request }) => {

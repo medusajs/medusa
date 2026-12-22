@@ -2,8 +2,13 @@ import {
   AuthenticatedMedusaRequest,
   MedusaResponse,
 } from "@medusajs/framework/http"
-import { IAuthModuleService } from "@medusajs/framework/types"
-import { AuthEvents, Modules } from "@medusajs/framework/utils"
+import { ConfigModule, IAuthModuleService } from "@medusajs/framework/types"
+import {
+  AuthEvents,
+  ContainerRegistrationKeys,
+  Modules,
+} from "@medusajs/framework/utils"
+import { generateJwtTokenForAuthIdentity } from "../../../../utils/generate-jwt-token"
 import { AuthMfaVerifyFactorRequestType } from "../../../../validators"
 
 /**
@@ -58,7 +63,34 @@ export const POST = async (
     },
   })
 
+  const { http } = req.scope.resolve<ConfigModule>(
+    ContainerRegistrationKeys.CONFIG_MODULE
+  ).projectConfig
+
+  const authIdentity = await authService.retrieveAuthIdentity(
+    req.auth_context.auth_identity_id,
+    { relations: ["provider_identities"] }
+  )
+
+  // The caller's token or session predates MFA, so it's now rejected on routes
+  // that require MFA. The code just verified counts as a completed challenge.
+  const token = await generateJwtTokenForAuthIdentity(
+    {
+      authIdentity,
+      actorType: req.auth_context.actor_type,
+      authProvider: req.auth_context.auth_provider,
+      container: req.scope,
+      mfaEnabled: true,
+      mfaChallengeCompletedAt: new Date(),
+    },
+    {
+      secret: http.jwtSecret!,
+      expiresIn: http.jwtExpiresIn,
+      options: http.jwtOptions,
+    }
+  )
+
   return res
     .status(200)
-    .json({ mfa_factor: verifiedFactor, recovery_codes: codes })
+    .json({ mfa_factor: verifiedFactor, recovery_codes: codes, token })
 }
