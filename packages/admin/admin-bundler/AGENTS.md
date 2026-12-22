@@ -70,3 +70,4 @@ yarn test    # vitest, specs in src/**/__tests__
 - `__MEDUSA_ADMIN_ADDITIONAL_ALLOWED_HOSTS` (comma-separated) sets Vite `server.allowedHosts`.
 - `css.postcss` is an inline config with no plugins, so Vite doesn't load a `postcss.config.*` from the project or a parent directory (e.g. a leftover Tailwind 3 `tailwindcss: {}` entry would break the build). Add PostCSS plugins through `admin.vite`.
 - `optimizeDeps.exclude` must list every `VIRTUAL_MODULES` id. Vite pre-bundling would otherwise try to resolve them.
+- `resolve.tsconfigPaths` is on in `getViteConfig`, so Vite resolves `paths` aliases with the tsconfig closest to each file. That lets a local plugin's `src/admin` (loaded as source in development) use its own aliases, and it also applies to the host app's own admin customizations, which can now use the host's tsconfig `paths`. `plugin()` doesn't need it: the library build already resolves aliases.
