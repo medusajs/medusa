@@ -2,6 +2,7 @@ import {
   Modules,
   ModulesSdkUtils,
   composeMessage,
+  EventPriority,
 } from "@medusajs/framework/utils"
 import { moduleIntegrationTestRunner } from "@medusajs/test-utils"
 import { setTimeout as sleep } from "node:timers/promises"
@@ -86,6 +87,25 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
 
       const start = (bus: PostgresEventBusService) =>
         (bus as any).__hooks.onApplicationStart()
+
+      // Claims as a dispatcher would, without delivering.
+      const claimDue = async () =>
+        (
+          await fromKnex(knex).query(CLAIM_MESSAGES, [
+            "evbus_probe",
+            30_000,
+            10,
+          ])
+        ).rows
+
+      // How long after it was written a row is due, in milliseconds.
+      const dueAfterMs = async () =>
+        (
+          await knex.raw(
+            `SELECT extract(epoch FROM available_at - updated_at) * 1000 AS ms
+             FROM event_bus_message ORDER BY id`
+          )
+        ).rows.map((row: { ms: string }) => Math.round(Number(row.ms)))
 
       beforeAll(() => {
         knex = ModulesSdkUtils.createPgConnection({
@@ -186,19 +206,381 @@ moduleIntegrationTestRunner<PostgresEventBusService>({
             ["message-options", 4, 100],
           ])
         })
+      })
 
-        it("rejects grouped events", async () => {
-          eventBus.subscribe("grouped", jest.fn())
-          const grouped = message("grouped")
-          grouped.metadata = { ...grouped.metadata, eventGroupId: "group-1" }
+      describe("emit options", () => {
+        it("stores a delayed event as due after its delay, and doesn't claim it before", async () => {
+          eventBus.subscribe("delayed", jest.fn())
 
-          await expect(eventBus.emit(grouped)).rejects.toThrow(
-            "doesn't support grouped events"
+          await eventBus.emit(message("delayed"), { delay: 600_000 })
+
+          expect(await dueAfterMs()).toEqual([600_000])
+          expect(await claimDue()).toEqual([])
+        })
+
+        it("claims a lower priority number first, and internal events last", async () => {
+          const delivered: string[] = []
+          const bus = createInstance("worker", {
+            ...moduleOptions,
+            concurrency: 1,
+          })
+          bus.subscribe("*", async (event) => {
+            delivered.push(event.name)
+          })
+
+          await bus.emit(message("internal"), { internal: true })
+          await bus.emit(message("low"), { priority: 500 })
+          await bus.emit(message("default"))
+          await bus.emit({ ...message("critical"), options: { priority: 10 } })
+          await start(bus)
+
+          await waitFor(() => delivered.length === 4)
+          expect(delivered).toEqual(["critical", "default", "low", "internal"])
+        })
+
+        it("drops an event whose job id or deduplication id is pending, and accepts it again once the first is delivered", async () => {
+          const subscriber = jest.fn().mockResolvedValue(undefined)
+          eventBus.subscribe("dedup", subscriber)
+
+          await eventBus.emit(message("dedup", { n: 1 }), { jobId: "x" })
+          await eventBus.emit([
+            { ...message("dedup", { n: 2 }), options: { jobId: "x" } },
+            {
+              ...message("dedup", { n: 3 }),
+              options: { deduplication: { id: "x" } },
+            },
+            {
+              ...message("dedup", { n: 4 }),
+              options: { deduplication: { id: "x" } },
+            },
+          ])
+          expect(
+            (await rows()).map((row) => [row.data.n, row.dedup_id])
+          ).toEqual([
+            [1, "job:x"],
+            [3, "dedup:x"],
+          ])
+
+          await start(eventBus)
+          await waitFor(() => subscriber.mock.calls.length === 2)
+          await waitFor(async () => (await rows()).length === 0)
+
+          await eventBus.emit(message("dedup", { n: 5 }), { jobId: "x" })
+          await waitFor(() => subscriber.mock.calls.length === 3)
+          expect(subscriber.mock.calls[2][0].data).toEqual({ n: 5 })
+        })
+
+        it("doesn't let a dead letter hold its dedup id, and doesn't retry it while the id is pending", async () => {
+          eventBus.subscribe("dedup-dead", jest.fn())
+          await eventBus.emit(message("dedup-dead"), { jobId: "y" })
+          await knex.raw(`UPDATE event_bus_message SET status = 'dead'`)
+          const [dead] = await rows()
+
+          await eventBus.emit(message("dedup-dead"), { jobId: "y" })
+          expect(await rows()).toHaveLength(2)
+
+          expect(await eventBus.retryDeadLetters([dead.id])).toEqual([])
+          expect((await rows()).find((row) => row.id === dead.id).status).toBe(
+            "dead"
           )
-          await expect(
-            eventBus.releaseGroupedEvents("group-1")
-          ).resolves.toBeUndefined()
-          expect(await rows()).toHaveLength(0)
+        })
+
+        it("leaves a dead letter dead when its dedup id becomes pending while the retry runs", async () => {
+          eventBus.subscribe("dedup-race", jest.fn())
+          await eventBus.emit(message("dedup-race"), { jobId: "r" })
+          await knex.raw(`UPDATE event_bus_message SET status = 'dead'`)
+          const [dead] = await rows()
+
+          let commit!: () => void
+          const committed = new Promise<void>((resolve) => (commit = resolve))
+          let inserted!: () => void
+          const rowInserted = new Promise<void>(
+            (resolve) => (inserted = resolve)
+          )
+          const concurrentEmit = knex.transaction(async (trx) => {
+            await trx.raw(
+              `INSERT INTO event_bus_message (id, event_name, dedup_id, available_at)
+               VALUES ('evbus_race', 'dedup-race', 'job:r', now())`
+            )
+            inserted()
+            await committed
+          })
+          await rowInserted
+
+          // The retry doesn't see the uncommitted row, so it waits on the
+          // dedup index until that row commits.
+          const retry = eventBus.retryDeadLetters([dead.id])
+          await waitFor(
+            async () =>
+              (
+                await knex.raw(
+                  `SELECT 1 FROM pg_stat_activity
+                   WHERE wait_event_type = 'Lock' AND query LIKE 'UPDATE event_bus_message%'`
+                )
+              ).rows.length > 0
+          )
+          commit()
+          await concurrentEmit
+
+          await expect(retry).resolves.toEqual([])
+          expect((await rows()).find((row) => row.id === dead.id).status).toBe(
+            "dead"
+          )
+        })
+
+        it("keeps one row when two emits with the same job id run at once", async () => {
+          const other = createInstance("server")
+          for (const bus of [eventBus, other]) {
+            bus.subscribe("same-job", jest.fn())
+          }
+
+          await Promise.all([
+            eventBus.emit(message("same-job", { n: 1 }), { jobId: "j" }),
+            other.emit(message("same-job", { n: 2 }), { jobId: "j" }),
+          ])
+
+          expect((await rows()).map((row) => row.dedup_id)).toEqual(["job:j"])
+        })
+
+        it("uses the module's jobOptions delay and priority as defaults", async () => {
+          const bus = createInstance("server", {
+            ...moduleOptions,
+            jobOptions: { delay: 600_000, priority: 7 },
+          })
+          bus.subscribe("*", jest.fn())
+
+          await bus.emit(message("module-defaults"))
+          await bus.emit(message("emit-options"), { delay: 0, priority: 3 })
+
+          expect((await rows()).map((row) => row.priority)).toEqual([7, 3])
+          expect(await dueAfterMs()).toEqual([600_000, 0])
+        })
+
+        it("warns once about an option it ignores, and still stores the event", async () => {
+          const warn = jest.fn()
+          const bus = new PostgresEventBusService(
+            {
+              logger: { ...logger, warn },
+              eventBusPostgresConnection: knex,
+            },
+            moduleOptions,
+            { worker_mode: "server" } as any
+          )
+          bus.subscribe("ignored", jest.fn())
+
+          await bus.emit(message("ignored"), { removeOnComplete: true })
+          await bus.emit(message("ignored"), { removeOnComplete: 10 })
+
+          expect(warn).toHaveBeenCalledTimes(1)
+          expect(warn).toHaveBeenCalledWith(
+            'The Postgres event bus ignores the emit option "removeOnComplete".'
+          )
+          expect(await rows()).toHaveLength(2)
+        })
+      })
+
+      describe("grouped events", () => {
+        const grouped = (
+          name: string,
+          eventGroupId: string,
+          data: Record<string, unknown> = {}
+        ) => {
+          const event = message(name, data)
+          event.metadata = { ...event.metadata, eventGroupId }
+          return event
+        }
+
+        it("holds a group until it is released, then delivers it", async () => {
+          const subscriber = jest.fn().mockResolvedValue(undefined)
+          eventBus.subscribe("grouped", subscriber)
+          eventBus.subscribe("in-process-only", jest.fn(), { inProcess: true })
+
+          await eventBus.emit([
+            grouped("grouped", "group-1", { id: "1" }),
+            grouped("grouped", "group-1", { id: "2" }),
+            grouped("grouped", "group-2", { id: "3" }),
+            grouped("in-process-only", "group-1"),
+            // Nothing would see it, so it isn't stored.
+            grouped("unseen", "group-1"),
+          ])
+
+          expect((await rows()).map((row) => row.status)).toEqual([
+            "grouped",
+            "grouped",
+            "grouped",
+            "grouped",
+          ])
+          expect(await claimDue()).toEqual([])
+
+          await start(eventBus)
+          await eventBus.releaseGroupedEvents("group-1")
+
+          await waitFor(() => subscriber.mock.calls.length === 2)
+          // Delivered concurrently, so in either order.
+          expect(subscriber.mock.calls.map(([event]) => event)).toEqual(
+            expect.arrayContaining(
+              ["1", "2"].map((id) =>
+                expect.objectContaining({
+                  data: { id },
+                  metadata: expect.objectContaining({
+                    eventGroupId: "group-1",
+                    published_at: expect.any(Date),
+                  }),
+                })
+              )
+            )
+          )
+          // The event without a queued subscriber is dropped at release.
+          await waitFor(async () => (await rows()).length === 1)
+          expect((await rows())[0]).toEqual(
+            expect.objectContaining({
+              event_group_id: "group-2",
+              status: "grouped",
+            })
+          )
+        })
+
+        it("clears a group, or only the named events of it", async () => {
+          eventBus.subscribe("*", jest.fn())
+          await eventBus.emit([
+            grouped("a", "group-1"),
+            grouped("b", "group-1"),
+            grouped("a", "group-2"),
+          ])
+
+          await eventBus.clearGroupedEvents("group-1", { eventNames: ["a"] })
+          expect(
+            (await rows()).map((row) => [row.event_name, row.event_group_id])
+          ).toEqual([
+            ["b", "group-1"],
+            ["a", "group-2"],
+          ])
+
+          await eventBus.clearGroupedEvents("group-1")
+          expect(
+            (await rows()).map((row) => [row.event_name, row.event_group_id])
+          ).toEqual([["a", "group-2"]])
+
+          await eventBus.releaseGroupedEvents("group-1")
+          expect(await rows()).toHaveLength(1)
+        })
+
+        it("applies deduplication when a group is released", async () => {
+          eventBus.subscribe("dedup", jest.fn())
+          await eventBus.emit(message("dedup", { n: 1 }), { jobId: "z" })
+          await eventBus.emit(
+            [
+              grouped("dedup", "group-1", { n: 2 }),
+              grouped("dedup", "group-2", { n: 3 }),
+              grouped("dedup", "group-2", { n: 4 }),
+            ],
+            { jobId: "z" }
+          )
+          // Grouped events don't hold a dedup id before their release.
+          expect(await rows()).toHaveLength(4)
+
+          await eventBus.releaseGroupedEvents("group-1")
+          expect((await rows()).map((row) => row.data.n)).toEqual([1, 3, 4])
+
+          await knex.raw(
+            `DELETE FROM event_bus_message WHERE status = 'pending'`
+          )
+          await eventBus.releaseGroupedEvents("group-2")
+          expect((await rows()).map((row) => [row.data.n, row.status])).toEqual(
+            [[3, "pending"]]
+          )
+        })
+
+        it("runs in-process subscribers once when a group is released twice at the same time", async () => {
+          const inProcess = jest.fn()
+          const other = createInstance("server")
+          for (const bus of [eventBus, other]) {
+            bus.subscribe("twice", jest.fn())
+            bus.subscribe("twice", inProcess, { inProcess: true })
+          }
+          await eventBus.emit([
+            grouped("twice", "group-1"),
+            grouped("twice", "group-1"),
+          ])
+
+          await Promise.all([
+            eventBus.releaseGroupedEvents("group-1"),
+            other.releaseGroupedEvents("group-1"),
+          ])
+
+          // Both releases have started their in-process subscribers by now.
+          await waitFor(() => inProcess.mock.calls.length > 0)
+          expect(inProcess).toHaveBeenCalledTimes(2)
+          expect((await rows()).map((row) => row.status)).toEqual([
+            "pending",
+            "pending",
+          ])
+        })
+
+        it("applies a grouped event's delay from its release", async () => {
+          eventBus.subscribe("delayed", jest.fn())
+          await eventBus.emit(grouped("delayed", "group-1"), { delay: 600_000 })
+
+          await eventBus.releaseGroupedEvents("group-1")
+
+          expect(await dueAfterMs()).toEqual([600_000])
+          expect(await claimDue()).toEqual([])
+        })
+
+        it("keeps a grouped event's priority through its release", async () => {
+          eventBus.subscribe("*", jest.fn())
+          await eventBus.emit(grouped("internal", "group-1"), {
+            internal: true,
+          })
+          await eventBus.emit(grouped("default", "group-1"))
+          await eventBus.emit(grouped("critical", "group-1"), { priority: 10 })
+
+          await eventBus.releaseGroupedEvents("group-1")
+
+          expect(
+            (await rows()).map((row) => [row.event_name, row.priority])
+          ).toEqual([
+            ["internal", EventPriority.LOWEST],
+            ["default", EventPriority.DEFAULT],
+            ["critical", 10],
+          ])
+        })
+
+        it("doesn't release a group that expired", async () => {
+          const inProcess = jest.fn()
+          eventBus.subscribe("expired", jest.fn())
+          eventBus.subscribe("expired", inProcess, { inProcess: true })
+          await eventBus.emit(grouped("expired", "group-1"))
+          await knex.raw(
+            `UPDATE event_bus_message SET available_at = now() - interval '1 second'`
+          )
+
+          await eventBus.releaseGroupedEvents("group-1")
+
+          expect((await rows()).map((row) => row.status)).toEqual(["grouped"])
+          expect(inProcess).not.toHaveBeenCalled()
+        })
+
+        it("purges a group that was never released or cleared once it expires", async () => {
+          eventBus.subscribe("*", jest.fn())
+          await eventBus.emit([
+            grouped("expired", "group-1"),
+            grouped("kept", "group-2"),
+          ])
+          const [expired] = await rows()
+          expect(
+            new Date(expired.available_at).getTime() - Date.now()
+          ).toBeGreaterThan(23 * 60 * 60 * 1000)
+          await knex.raw(
+            `UPDATE event_bus_message SET available_at = now() - interval '1 second'
+             WHERE event_group_id = 'group-1'`
+          )
+
+          // The purge runs when the dispatcher starts, then hourly.
+          await start(eventBus)
+
+          await waitFor(async () => (await rows()).length === 1)
+          expect((await rows())[0].event_name).toBe("kept")
         })
       })
 

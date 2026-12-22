@@ -1,8 +1,8 @@
-import { model } from "@medusajs/framework/utils"
+import { EventPriority, model } from "@medusajs/framework/utils"
 
 /**
  * One emitted event, whatever its number of subscribers. Delivered rows are
- * deleted, so the table holds only pending rows and dead letters.
+ * deleted, so the table holds only pending rows, grouped rows and dead letters.
  */
 export const EventBusMessage = model
   .define("event_bus_message", {
@@ -11,8 +11,17 @@ export const EventBusMessage = model
     data: model.json().nullable(),
     metadata: model.json().nullable(),
     // A dead row's delivery failed for good. It is kept for the
-    // `deadLetterRetentionDays` option.
-    status: model.enum(["pending", "dead"]).default("pending"),
+    // `deadLetterRetentionDays` option. A grouped row waits for its group to
+    // be released or cleared.
+    status: model.enum(["pending", "dead", "grouped"]).default("pending"),
+    // Lower is claimed first.
+    priority: model.number().default(EventPriority.DEFAULT),
+    // `job:<jobId>` or `dedup:<id>`. Unique among pending rows, so an emit
+    // with the id of a pending row is dropped.
+    dedup_id: model.text().nullable(),
+    event_group_id: model.text().nullable(),
+    // A grouped row's `delay`, which starts when its group is released.
+    delay_ms: model.number().nullable(),
     // Resolved from the emit options when the event is stored.
     max_attempts: model.number().default(1),
     backoff: model.json().nullable(),
@@ -27,7 +36,8 @@ export const EventBusMessage = model
     // dispatcher whose lease expired can't change the row.
     owner: model.text().nullable(),
     // When a pending row is due, or, while `owner` holds it, when the lease
-    // ends. A dead row keeps the time it died.
+    // ends. A dead row keeps the time it died, and a grouped row when it
+    // expires.
     available_at: model.dateTime(),
     last_error: model.text().nullable(),
   })
@@ -43,6 +53,30 @@ export const EventBusMessage = model
       name: "IDX_event_bus_message_dead_available_at",
       on: ["available_at"],
       where: "status = 'dead'",
+    },
+    {
+      name: "IDX_event_bus_message_claim",
+      // Matches the claim's order in full: rows of one emit share
+      // `available_at`, and a partial match sorts the whole backlog.
+      on: ["priority", "available_at", "id"],
+      where: "status = 'pending'",
+    },
+    {
+      name: "IDX_event_bus_message_dedup",
+      on: ["dedup_id"],
+      unique: true,
+      where: "status = 'pending' AND dedup_id IS NOT NULL",
+    },
+    {
+      name: "IDX_event_bus_message_group",
+      on: ["event_group_id"],
+      where: "status = 'grouped'",
+    },
+    {
+      // Serves the purge of expired groups without reading pending rows.
+      name: "IDX_event_bus_message_group_expiry",
+      on: ["available_at"],
+      where: "status = 'grouped'",
     },
   ])
   .skipDeletedAtIndex()

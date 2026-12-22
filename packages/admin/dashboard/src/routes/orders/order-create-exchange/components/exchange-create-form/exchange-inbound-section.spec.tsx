@@ -177,6 +177,9 @@ describe("ExchangeInboundSection inventory level warning", () => {
       expect(query.id?.length).toBeGreaterThan(0)
     }
 
-    expect(screen.queryByText("orders.returns.noInventoryLevel")).toBeNull()
+    // The warning shows until the looked-up levels are rendered
+    await waitFor(() => {
+      expect(screen.queryByText("orders.returns.noInventoryLevel")).toBeNull()
+    })
   })
 })
