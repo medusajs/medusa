@@ -90,6 +90,14 @@ const generatedgeneratedToolsSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/medusa-cli/commands/bundle-analyze",
+                  "title": "bundle:analyze",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/medusa-cli/commands/db",
                   "title": "db",
                   "description": "",
