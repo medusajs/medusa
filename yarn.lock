@@ -5226,17 +5226,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/core@npm:3.2.0":
-  version: 3.2.0
-  resolution: "@opentelemetry/core@npm:3.2.0"
-  dependencies:
-    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
-  peerDependencies:
-    "@opentelemetry/api": ">=1.10.0 <1.11.0"
-  checksum: 10c0/420a553a82937a1ba4b81b1d165193b397c5ab2970e028c9642dbe5bd193690adf35e7270c53bf5cce03ff30622798688b72feb5b15125f21d58b03f1c3b04fa
-  languageName: node
-  linkType: hard
-
 "@opentelemetry/exporter-logs-otlp-grpc@npm:0.301.2":
   version: 0.301.2
   resolution: "@opentelemetry/exporter-logs-otlp-grpc@npm:0.301.2"
@@ -5477,18 +5466,6 @@ __metadata:
   linkType: hard
 
 "@opentelemetry/resources@npm:3.2.0, @opentelemetry/resources@npm:^3.0.0":
-  version: 3.2.0
-  resolution: "@opentelemetry/resources@npm:3.2.0"
-  dependencies:
-    "@opentelemetry/core": "npm:3.2.0"
-    "@opentelemetry/semantic-conventions": "npm:^1.29.0"
-  peerDependencies:
-    "@opentelemetry/api": ">=1.10.0 <1.11.0"
-  checksum: 10c0/1ba42d4ef11ca49a1f6e0bfe71e87ccd88bcb76b8ee4dffedbddbfe4c44e0009845e027914e47f06670fa4a999dcb5de76d7b6e6d50d63336165c43ae0aeb48e
-  languageName: node
-  linkType: hard
-
-"@opentelemetry/resources@npm:3.2.0":
   version: 3.2.0
   resolution: "@opentelemetry/resources@npm:3.2.0"
   dependencies:
