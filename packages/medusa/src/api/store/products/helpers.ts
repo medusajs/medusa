@@ -9,9 +9,15 @@ import {
   applyTranslationsToTaxLines,
   calculateAmountsWithTax,
   ContainerRegistrationKeys,
+  isPresent,
   Modules,
 } from "@medusajs/framework/utils"
 import { transformAndValidateSalesChannelIds } from "../../utils/middlewares"
+import {
+  addNestedCategoryVisibilityFields,
+  isHiddenCategory,
+  removeHiddenNestedCategories,
+} from "../product-categories/helpers"
 import { StoreRequestWithContext } from "../types"
 
 export type RequestWithContext<
@@ -36,11 +42,29 @@ export const filterOutInternalProductCategories = (
     }
 
     product.categories = product.categories.filter(
-      (category) =>
-        !(category as HttpTypes.StoreProductCategory & { is_internal: boolean })
-          .is_internal
+      (category) => !isHiddenCategory(category)
     )
+    removeHiddenNestedCategories(product.categories)
   })
+}
+
+export const addCategoryVisibilityFields = (fields: string[]) =>
+  addNestedCategoryVisibilityFields(fields, ["categories"])
+
+export const restrictToPublicCategories = (filters: Record<string, any>) => {
+  if (isPresent(filters.categories)) {
+    filters.categories = {
+      ...filters.categories,
+      is_internal: false,
+      is_active: true,
+    }
+  }
+
+  for (const operator of ["$and", "$or"]) {
+    if (Array.isArray(filters[operator])) {
+      filters[operator].forEach(restrictToPublicCategories)
+    }
+  }
 }
 
 export const wrapProductsWithTaxPrices = async <T>(

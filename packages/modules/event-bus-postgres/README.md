@@ -104,6 +104,23 @@ Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
 
 Grouped events (emitted with `metadata.eventGroupId`) are stored until `releaseGroupedEvents` makes them deliverable or `clearGroupedEvents` removes them. A group expires after 24 hours, or after `groupedEventsTTL` seconds if that is longer (at most one year). An expired group can't be released, and is removed within the hour.
 
+## Switching from another event bus
+
+To switch from `@medusajs/medusa/event-bus-redis` or `@medusajs/medusa/event-bus-local`, replace the event bus module's `resolve` in `medusa-config.ts`, move `jobOptions` over (keeping `attempts`, `backoff`, `delay` and `priority`), and run `npx medusa db:migrate`. Subscribers, emit calls, interceptors, in-process subscribers and grouped events need no change.
+
+The Redis provider's other options (`redisUrl`, `queueName`, `queueOptions`, `workerOptions`) don't apply. Set `concurrency` in place of `workerOptions.concurrency`.
+
+What behaves differently from the Redis provider:
+
+| Behavior                        | Redis provider                                        | Postgres provider                                                                 |
+| ------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------- |
+| A delivery that fails for good  | Removed                                               | Kept 30 days as a [dead letter](#dead-letters), which can be retried.             |
+| Deduplication                   | Lasts until the event is delivered, or for `ttl`      | Lasts until the event is delivered or dead. `ttl` and debounce modes are ignored. |
+| A subscriber that runs too long | Runs to completion, and holds up the worker           | Fails its attempt after `subscriberTimeoutMs`, which is retried like any failure. |
+| Unreleased groups               | Removed after `groupedEventsTTL` (default 10 minutes) | Removed after 24 hours, or after `groupedEventsTTL` if that is longer.            |
+
+Coming from the local provider, events are also stored and survive restarts, delivered by `worker` and `shared` instances only, retried with `attempts` and `backoff`, and ordered by `priority`. Deduplication applies, and a message's own `options` override the emit's, which the local provider ignores. Interceptors run when an event is emitted, before its delay, where the local provider runs them at delivery.
+
 ## Idle mode
 
 For databases that suspend when unused, such as Neon's scale to zero, set `idlePollIntervalMs`:
