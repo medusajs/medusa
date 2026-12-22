@@ -4,6 +4,7 @@ import {
 } from "@medusajs/framework/opentelemetry/api"
 
 const METER_NAME = "@medusajs/event-bus-postgres"
+const DURATION_BUCKETS_MS = [100, 1_000, 10_000]
 
 export type QueueStatus = "pending" | "dead"
 
@@ -47,6 +48,10 @@ export class EventBusMetrics {
       // Not by subscriber, so the buckets repeat per event only.
       description: "How long a subscriber ran, by event",
       unit: "ms",
+      // Each bucket is a series per event: the default 16 buckets cost 18
+      // series per event, these 6. They split fast, slow and near-timeout
+      // runs; an application's own View overrides them.
+      advice: { explicitBucketBoundaries: DURATION_BUCKETS_MS },
     })
     this.#deadLetters = meter.createCounter("event_bus.dead_letters", {
       description: "Events whose delivery failed for good, by event",

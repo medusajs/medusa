@@ -508,14 +508,26 @@ function providerSuite(mode: Mode) {
                 },
               ])
             )
-            // Durations are per event only, whatever the subscriber ids.
+            // Durations are per event only, whatever the subscriber ids, in
+            // the provider's few buckets.
             expect(
               (await metricPoints("event_bus.delivery.duration"))
-                .map(({ attributes }) => attributes)
                 .filter(
-                  (attributes) => (attributes as any).event_name === measured
+                  ({ attributes }) =>
+                    (attributes as any).event_name === measured
                 )
-            ).toEqual([{ event_name: measured }])
+                .map(({ attributes, value }) => ({
+                  attributes,
+                  boundaries: (value as any).buckets.boundaries,
+                  count: (value as any).count,
+                }))
+            ).toEqual([
+              {
+                attributes: { event_name: measured },
+                boundaries: [100, 1000, 10000],
+                count: 2,
+              },
+            ])
             expect(await metricPoints("event_bus.dead_letters")).toEqual(
               expect.arrayContaining([
                 { attributes: { event_name: measured }, value: 1 },

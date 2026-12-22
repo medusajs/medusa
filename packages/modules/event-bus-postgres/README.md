@@ -93,12 +93,12 @@ Events are delivered by instances whose `workerMode` is `worker` or `shared`.
 
 The provider reads the same emit options as `@medusajs/event-bus-redis`, with the same meaning:
 
-| Option | Description |
-| --- | --- |
-| `attempts`, `backoff` | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again. |
-| `delay` | Milliseconds to wait before the event can be delivered, at most one year (a longer delay is lowered with a warning). For a grouped event, the wait starts when its group is released, and is at most about 24 days. |
-| `priority` | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events. |
-| `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported. |
+| Option                           | Description                                                                                                                                                                                                         |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `attempts`, `backoff`            | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again.                                                                                        |
+| `delay`                          | Milliseconds to wait before the event can be delivered, at most one year (a longer delay is lowered with a warning). For a grouped event, the wait starts when its group is released, and is at most about 24 days. |
+| `priority`                       | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events.      |
+| `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported.    |
 
 Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
 
@@ -166,7 +166,7 @@ The provider records these metrics through OpenTelemetry. They're exported when 
 | Metric                        | Type                                                   | Attributes                                                        |
 | ----------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------- |
 | `event_bus.deliveries`        | Counter                                                | `event_name`, `subscriber_id`, `outcome` (`success` or `failure`) |
-| `event_bus.delivery.duration` | Histogram, in ms                                       | `event_name`                                                      |
+| `event_bus.delivery.duration` | Histogram, in ms, buckets at 100ms, 1s and 10s         | `event_name`                                                      |
 | `event_bus.dead_letters`      | Counter                                                | `event_name`                                                      |
 | `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending` or `dead`)                      |
 | `event_bus.queue.lag`         | Gauge, in ms: how long the oldest due event has waited | `event_name`                                                      |
