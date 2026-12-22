@@ -131,10 +131,11 @@ export type EventBusPostgresModuleOptions = {
    */
   deadLetterRetentionDays?: number
   /**
-   * Logs what this instance delivered, at the `info` level and at most once a
-   * minute, for monitoring that reads logs instead of metrics. Each line is
-   * JSON: one per event and subscriber that ran, and one for the queue. An
-   * instance with nothing to report logs nothing.
+   * Writes what this instance delivered to stdout, at most once a minute, for
+   * monitoring that reads logs instead of metrics. Each line is JSON: one per
+   * event and subscriber that ran, and one for the queue. An instance with
+   * nothing to report writes nothing. The lines don't go through the logger,
+   * so `LOG_LEVEL` doesn't affect them.
    *
    * @defaultValue false
    */

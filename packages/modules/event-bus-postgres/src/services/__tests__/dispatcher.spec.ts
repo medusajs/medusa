@@ -152,6 +152,7 @@ function setup({
     info: jest.fn(),
     debug: jest.fn(),
   }
+  const writeActivity = jest.fn()
   const clock = fakeClock()
   const dispatcher = new Dispatcher({
     client: client as never,
@@ -165,7 +166,7 @@ function setup({
     sampleIn: (run) => run(client as never),
     subscriberTimeoutMs: 500,
     deadLetterRetentionDays: 30,
-    logActivity,
+    writeActivity: logActivity ? writeActivity : undefined,
     subscribersOf: () =>
       Object.entries(subscribers).map(([id, subscriber]) => ({
         id,
@@ -187,7 +188,16 @@ function setup({
           ? query.params.slice(0, 2)
           : query.params
       )
-  return { dispatcher, clock, logger, claims, written, pending, queries }
+  return {
+    dispatcher,
+    clock,
+    logger,
+    writeActivity,
+    claims,
+    written,
+    pending,
+    queries,
+  }
 }
 
 describe("Dispatcher", () => {
@@ -729,14 +739,14 @@ describe("Dispatcher", () => {
   })
 
   describe("activity log", () => {
-    const lines = (logger: { info: jest.Mock }) =>
-      logger.info.mock.calls.map(([line]) => JSON.parse(line))
+    const lines = (write: jest.Mock) =>
+      write.mock.calls.map(([line]) => JSON.parse(line))
     const fails = async () => {
       throw new Error("boom")
     }
 
     it("logs one line per event and subscriber a minute, with runs, dead letters and durations", async () => {
-      const { dispatcher, clock, logger, written } = setup({
+      const { dispatcher, clock, writeActivity, written } = setup({
         rows: [
           row({ id: "a" }),
           row({ id: "b" }),
@@ -748,7 +758,7 @@ describe("Dispatcher", () => {
 
       dispatcher.start()
       await until(() => written(RECORD_FAILURE).length === 3)
-      expect(logger.info).not.toHaveBeenCalled()
+      expect(writeActivity).not.toHaveBeenCalled()
       clock.advance(60_000)
 
       const deliveries = {
@@ -757,7 +767,7 @@ describe("Dispatcher", () => {
         duration_sum_ms: 0,
         duration_max_ms: 0,
       }
-      expect(lines(logger)).toEqual([
+      expect(lines(writeActivity)).toEqual([
         {
           ...deliveries,
           subscriber_id: "ok",
@@ -778,7 +788,7 @@ describe("Dispatcher", () => {
 
     it("sums the time a subscriber ran, and keeps its slowest run", async () => {
       const finish: (() => void)[] = []
-      const { dispatcher, clock, logger } = setup({
+      const { dispatcher, clock, writeActivity } = setup({
         rows: [row({ id: "a" }), row({ id: "b" })],
         subscribers: {
           slow: () => new Promise<void>((resolve) => finish.push(resolve)),
@@ -796,7 +806,7 @@ describe("Dispatcher", () => {
       await settle()
       await dispatcher.stop(0)
 
-      expect(lines(logger)).toContainEqual(
+      expect(lines(writeActivity)).toContainEqual(
         expect.objectContaining({
           subscriber_id: "slow",
           succeeded: 2,
@@ -807,7 +817,7 @@ describe("Dispatcher", () => {
     })
 
     it("names no subscriber for an event whose workers died", async () => {
-      const { dispatcher, logger, written } = setup({
+      const { dispatcher, writeActivity, written } = setup({
         rows: [row({ deliveries: 4 })],
         subscribers: { a: async () => undefined },
         logActivity: true,
@@ -817,14 +827,14 @@ describe("Dispatcher", () => {
       await until(() => written(MARK_DEAD).length === 1)
       await dispatcher.stop(0)
 
-      expect(lines(logger)).toContainEqual(
+      expect(lines(writeActivity)).toContainEqual(
         expect.objectContaining({ subscriber_id: "unknown", dead: 1 })
       )
     })
 
     it("logs the queue's highest depth and lag of the minute, then that it drained, then nothing", async () => {
       let dueAt: number | null = 5_000
-      const { dispatcher, clock, logger, written } = setup({
+      const { dispatcher, clock, writeActivity, written } = setup({
         rows: [row()],
         idlePollIntervalMs: 10 * 60_000,
         nextDueAt: () => dueAt,
@@ -836,7 +846,7 @@ describe("Dispatcher", () => {
         logActivity: true,
       })
       const queue = () =>
-        lines(logger).filter(({ type }) => type === "event_bus.queue")
+        lines(writeActivity).filter(({ type }) => type === "event_bus.queue")
 
       dispatcher.start()
       await until(() => written(DELETE_DELIVERED).length === 1)
@@ -856,17 +866,17 @@ describe("Dispatcher", () => {
         { type: "event_bus.queue", pending: 0, dead: 0, lag_ms: 0 },
       ])
 
-      const logged = logger.info.mock.calls.length
+      const logged = writeActivity.mock.calls.length
       dispatcher.wake()
       await settle()
       clock.advance(60_000)
-      expect(logger.info).toHaveBeenCalledTimes(logged)
+      expect(writeActivity).toHaveBeenCalledTimes(logged)
       await dispatcher.stop(0)
-      expect(logger.info).toHaveBeenCalledTimes(logged)
+      expect(writeActivity).toHaveBeenCalledTimes(logged)
     })
 
     it("logs what is left when it stops", async () => {
-      const { dispatcher, logger, written } = setup({
+      const { dispatcher, writeActivity, written } = setup({
         rows: [row()],
         subscribers: { ok: async () => undefined },
         logActivity: true,
@@ -876,13 +886,13 @@ describe("Dispatcher", () => {
       await until(() => written(DELETE_DELIVERED).length === 1)
       await dispatcher.stop(0)
 
-      expect(lines(logger)).toContainEqual(
+      expect(lines(writeActivity)).toContainEqual(
         expect.objectContaining({ subscriber_id: "ok", succeeded: 1 })
       )
     })
 
     it("logs nothing unless it is on", async () => {
-      const { dispatcher, clock, logger, written } = setup({
+      const { dispatcher, clock, writeActivity, written } = setup({
         rows: [row()],
         subscribers: { fails },
       })
@@ -892,7 +902,7 @@ describe("Dispatcher", () => {
       clock.advance(60_000)
       await dispatcher.stop(0)
 
-      expect(logger.info).not.toHaveBeenCalled()
+      expect(writeActivity).not.toHaveBeenCalled()
     })
   })
 

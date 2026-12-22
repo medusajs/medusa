@@ -472,7 +472,9 @@ function providerSuite(mode: Mode) {
           const deep = "deep"
 
           it("logs deliveries per event and subscriber when logActivity is on, and what is left on shutdown", async () => {
-            const info = jest.spyOn(logger, "info")
+            const stdout = jest
+              .spyOn(process.stdout, "write")
+              .mockReturnValue(true)
             try {
               const bus = createInstance("worker", {
                 ...moduleOptions,
@@ -494,9 +496,10 @@ function providerSuite(mode: Mode) {
               await waitFor(async () => (await rows())[0]?.status === "dead")
               await (bus as any).__hooks.onApplicationPrepareShutdown()
 
-              const lines = info.mock.calls.map(([line]: any) =>
-                JSON.parse(line)
-              )
+              const lines = stdout.mock.calls
+                .map(([line]) => String(line))
+                .filter((line) => line.startsWith('{"type":"event_bus.'))
+                .map((line) => JSON.parse(line))
               expect(lines).toEqual(
                 expect.arrayContaining([
                   expect.objectContaining({
@@ -516,7 +519,7 @@ function providerSuite(mode: Mode) {
                 ])
               )
             } finally {
-              info.mockRestore()
+              stdout.mockRestore()
             }
           })
 

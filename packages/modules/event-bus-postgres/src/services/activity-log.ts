@@ -1,4 +1,3 @@
-import type { Logger } from "@medusajs/framework/types"
 import type { Clock } from "@medusajs/framework/utils/distributed-dispatcher"
 
 export const ACTIVITY_LOG_INTERVAL_MS = 60_000
@@ -21,14 +20,24 @@ type SubscriberActivity = {
 
 type QueueTotals = Record<string, number>
 
+export type WriteLine = (line: string) => void
+
 /**
- * Logs what the event bus did, at most once a minute, for monitoring that
+ * Not the logger: `LOG_LEVEL` or a custom logger would hide lines that
+ * monitoring reads, and `logActivity` already turns them on and off.
+ */
+export const writeToStdout: WriteLine = (line) => {
+  process.stdout.write(`${line}\n`)
+}
+
+/**
+ * Writes what the event bus did, at most once a minute, for monitoring that
  * reads logs instead of metrics. Lines are flat JSON, one per event and
  * subscriber plus one for the queue, because log queries can't sum values
  * nested in a list.
  *
  * The timer starts with the first record, so an instance with nothing to
- * report logs nothing.
+ * report writes nothing.
  */
 export class ActivityLog {
   readonly #subscribers = new Map<string, SubscriberActivity>()
@@ -38,7 +47,7 @@ export class ActivityLog {
   #closed = false
 
   constructor(
-    private readonly logger: Logger,
+    private readonly writeLine: WriteLine,
     private readonly clock: Clock
   ) {}
 
@@ -154,6 +163,6 @@ export class ActivityLog {
   }
 
   #log(type: string, fields: Record<string, unknown>) {
-    this.logger.info(JSON.stringify({ type, ...fields }))
+    this.writeLine(JSON.stringify({ type, ...fields }))
   }
 }

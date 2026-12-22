@@ -28,7 +28,7 @@ import {
   SAMPLE_LOCK,
   SAMPLE_TIMEOUT,
 } from "./sql"
-import { ActivityLog } from "./activity-log"
+import { ActivityLog, WriteLine } from "./activity-log"
 import { EventBusMetrics } from "./metrics"
 
 /**
@@ -89,9 +89,9 @@ export type DispatcherOptions = {
   acquireTimeoutMs?: number
   deadLetterRetentionDays: number
   /**
-   * Whether to log the deliveries and the queue once a minute.
+   * Receives the activity log's lines. Without it, there is no activity log.
    */
-  logActivity?: boolean
+  writeActivity?: WriteLine
   subscribersOf(eventName: string): EventBusTypes.SubscriberDescriptor[]
   toEvent(row: MessageRow): EventBusTypes.Event<unknown>
 }
@@ -133,8 +133,8 @@ export class Dispatcher {
     this.#clock = options.clock ?? systemClock
     this.#idle = options.idlePollIntervalMs !== undefined
     this.metrics = new EventBusMetrics(
-      options.logActivity
-        ? new ActivityLog(options.logger, this.#clock)
+      options.writeActivity
+        ? new ActivityLog(options.writeActivity, this.#clock)
         : undefined
     )
     const onError = (message: string, error: unknown) =>
