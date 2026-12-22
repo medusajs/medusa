@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 53066,
+	"id": 53068,
 	"name": "notification",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 53067,
+			"id": 53069,
 			"name": "AbstractNotificationProviderService",
 			"variant": "declaration",
 			"kind": 128,
@@ -26,7 +26,7 @@
 			},
 			"children": [
 				{
-					"id": 53068,
+					"id": 53070,
 					"name": "identifier",
 					"variant": "declaration",
 					"kind": 1024,
@@ -57,7 +57,7 @@
 							"fileName": "abstract-notification-provider.ts",
 							"line": 60,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/utils/src/notification/abstract-notification-provider.ts#L60"
+							"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/utils/src/notification/abstract-notification-provider.ts#L60"
 						}
 					],
 					"type": {
@@ -66,7 +66,7 @@
 					}
 				},
 				{
-					"id": 53069,
+					"id": 53071,
 					"name": "validateOptions",
 					"variant": "declaration",
 					"kind": 2048,
@@ -78,12 +78,12 @@
 							"fileName": "abstract-notification-provider.ts",
 							"line": 81,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/utils/src/notification/abstract-notification-provider.ts#L81"
+							"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/utils/src/notification/abstract-notification-provider.ts#L81"
 						}
 					],
 					"signatures": [
 						{
-							"id": 53070,
+							"id": 53072,
 							"name": "validateOptions",
 							"variant": "signature",
 							"kind": 4096,
@@ -120,12 +120,12 @@
 									"fileName": "abstract-notification-provider.ts",
 									"line": 81,
 									"character": 9,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/utils/src/notification/abstract-notification-provider.ts#L81"
+									"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/utils/src/notification/abstract-notification-provider.ts#L81"
 								}
 							],
 							"parameters": [
 								{
-									"id": 53071,
+									"id": 53073,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -168,21 +168,21 @@
 					]
 				},
 				{
-					"id": 53072,
+					"id": 53074,
 					"name": "constructor",
 					"variant": "declaration",
 					"kind": 512,
 					"flags": {},
 					"signatures": [
 						{
-							"id": 53073,
+							"id": 53075,
 							"name": "AbstractNotificationProviderService",
 							"variant": "signature",
 							"kind": 16384,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 53067,
+								"target": 53069,
 								"name": "AbstractNotificationProviderService",
 								"package": "@medusajs/utils"
 							}
@@ -190,7 +190,7 @@
 					]
 				},
 				{
-					"id": 53074,
+					"id": 53076,
 					"name": "send",
 					"variant": "declaration",
 					"kind": 2048,
@@ -200,12 +200,12 @@
 							"fileName": "abstract-notification-provider.ts",
 							"line": 114,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/utils/src/notification/abstract-notification-provider.ts#L114"
+							"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/utils/src/notification/abstract-notification-provider.ts#L114"
 						}
 					],
 					"signatures": [
 						{
-							"id": 53075,
+							"id": 53077,
 							"name": "send",
 							"variant": "signature",
 							"kind": 4096,
@@ -243,12 +243,12 @@
 									"fileName": "abstract-notification-provider.ts",
 									"line": 114,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/utils/src/notification/abstract-notification-provider.ts#L114"
+									"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/utils/src/notification/abstract-notification-provider.ts#L114"
 								}
 							],
 							"parameters": [
 								{
-									"id": 53076,
+									"id": 53078,
 									"name": "notification",
 									"variant": "param",
 									"kind": 32768,
@@ -313,20 +313,20 @@
 				{
 					"title": "Constructors",
 					"children": [
-						53072
+						53074
 					]
 				},
 				{
 					"title": "Properties",
 					"children": [
-						53068
+						53070
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						53069,
-						53074
+						53071,
+						53076
 					]
 				}
 			],
@@ -335,7 +335,7 @@
 					"fileName": "abstract-notification-provider.ts",
 					"line": 48,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/utils/src/notification/abstract-notification-provider.ts#L48"
+					"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/utils/src/notification/abstract-notification-provider.ts#L48"
 				}
 			],
 			"implementedTypes": [
@@ -356,53 +356,53 @@
 		{
 			"title": "Classes",
 			"children": [
-				53067
+				53069
 			]
 		}
 	],
 	"packageName": "@medusajs/utils",
 	"symbolIdMap": {
-		"53066": {
+		"53068": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/notification/abstract-notification-provider.ts",
 			"qualifiedName": ""
 		},
-		"53067": {
+		"53069": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/notification/abstract-notification-provider.ts",
 			"qualifiedName": "AbstractNotificationProviderService"
 		},
-		"53068": {
+		"53070": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/notification/abstract-notification-provider.ts",
 			"qualifiedName": "AbstractNotificationProviderService.identifier"
 		},
-		"53069": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/notification/abstract-notification-provider.ts",
-			"qualifiedName": "AbstractNotificationProviderService.validateOptions"
-		},
-		"53070": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/notification/abstract-notification-provider.ts",
-			"qualifiedName": "AbstractNotificationProviderService.validateOptions"
-		},
 		"53071": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/notification/abstract-notification-provider.ts",
+			"qualifiedName": "AbstractNotificationProviderService.validateOptions"
+		},
+		"53072": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/notification/abstract-notification-provider.ts",
+			"qualifiedName": "AbstractNotificationProviderService.validateOptions"
+		},
+		"53073": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/notification/abstract-notification-provider.ts",
 			"qualifiedName": "options"
 		},
-		"53074": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/notification/abstract-notification-provider.ts",
-			"qualifiedName": "AbstractNotificationProviderService.send"
-		},
-		"53075": {
-			"packageName": "@medusajs/utils",
-			"packagePath": "src/notification/abstract-notification-provider.ts",
-			"qualifiedName": "AbstractNotificationProviderService.send"
-		},
 		"53076": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/notification/abstract-notification-provider.ts",
+			"qualifiedName": "AbstractNotificationProviderService.send"
+		},
+		"53077": {
+			"packageName": "@medusajs/utils",
+			"packagePath": "src/notification/abstract-notification-provider.ts",
+			"qualifiedName": "AbstractNotificationProviderService.send"
+		},
+		"53078": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/notification/abstract-notification-provider.ts",
 			"qualifiedName": "notification"
@@ -413,7 +413,7 @@
 			"1": "../../../../packages/core/utils/src/notification/abstract-notification-provider.ts"
 		},
 		"reflections": {
-			"1": 53066
+			"1": 53068
 		}
 	}
 }
