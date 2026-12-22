@@ -2,6 +2,7 @@ import {
   metrics,
   ObservableCallback,
 } from "@medusajs/framework/opentelemetry/api"
+import type { ActivityLog } from "./activity-log"
 
 const METER_NAME = "@medusajs/event-bus-postgres"
 const DURATION_BUCKETS_MS = [100, 1_000, 10_000]
@@ -30,6 +31,8 @@ export type DeliveryOutcome = "success" | "failure"
  * took during a pass, so reading them never queries the database. They
  * describe the whole queue, so every delivering instance reports the same
  * values: aggregate them across instances with `max`, not `sum`.
+ *
+ * With an `activityLog`, the same records also go to the log.
  */
 export class EventBusMetrics {
   #samples = new Map<string, QueueSample>()
@@ -38,7 +41,7 @@ export class EventBusMetrics {
   readonly #deadLetters
   readonly #unobserve: Array<() => void> = []
 
-  constructor() {
+  constructor(private readonly activityLog?: ActivityLog) {
     const meter = metrics.getMeter(METER_NAME)
     this.#deliveries = meter.createCounter("event_bus.deliveries", {
       description:
@@ -92,6 +95,7 @@ export class EventBusMetrics {
    * Stops reporting the gauges, when the dispatcher stops.
    */
   close() {
+    this.activityLog?.close()
     for (const unobserve of this.#unobserve.splice(0)) {
       unobserve()
     }
@@ -109,10 +113,16 @@ export class EventBusMetrics {
       outcome,
     })
     this.#duration.record(durationMs, { event_name: eventName })
+    this.activityLog?.delivered(eventName, subscriberId, outcome, durationMs)
   }
 
-  dead(eventName: string) {
+  /**
+   * `subscriberIds` are the subscribers that failed, none when the event's
+   * workers died.
+   */
+  dead(eventName: string, subscriberIds: string[] = []) {
     this.#deadLetters.add(1, { event_name: eventName })
+    this.activityLog?.dead(eventName, subscriberIds)
   }
 
   /**
@@ -140,6 +150,16 @@ export class EventBusMetrics {
       }
     }
     this.#samples = next
+    this.activityLog?.queue(this.#totals())
+  }
+
+  #totals() {
+    const totals = { pending: 0, dead: 0, lag_ms: 0 }
+    for (const { status, count, lagMs } of this.#samples.values()) {
+      totals[status] += count
+      totals.lag_ms = Math.max(totals.lag_ms, lagMs ?? 0)
+    }
+    return totals
   }
 
   /**

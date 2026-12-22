@@ -87,6 +87,7 @@ Events are delivered by instances whose `workerMode` is `worker` or `shared`.
 | `database`                | `{ clientUrl, schema?, driverOptions?, pool? }` | Stores events in a [database of their own](#separate-database) instead of the application's.                                                                                     | The application's database             |
 | `subscriberTimeoutMs`     | `number`                                        | How long a subscriber may run before its attempt counts as failed, in milliseconds.                                                                                              | `60000`                                |
 | `deadLetterRetentionDays` | `number`                                        | How many days dead letters are kept before they are deleted.                                                                                                                     | `30`                                   |
+| `logActivity`             | `boolean`                                       | Logs what an instance delivered, at most once a minute. See [Activity log](#activity-log).                                                                                       | `false`                                |
 | `jobOptions`              | `{ attempts?, backoff?, delay?, priority? }`    | Defaults for every emitted event. `backoff` is a number of milliseconds, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`. Options passed to `emit` override them. | `{ attempts: 1 }`                      |
 
 ## Emit options
@@ -174,6 +175,22 @@ The provider records these metrics through OpenTelemetry. They're exported when 
 Queue depth and lag are sampled while delivering, pending events at most every 15 seconds and dead letters every 5 minutes, so reading them never queries the database. In idle mode, one more sample follows about 15 seconds after a burst, unless the queue is empty. One instance samples at a time: the others skip their turn and keep their last sample, and a sample that takes longer than a second is cut off. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
 
 `subscriber_id` is the subscriber's `subscriberId`. Subscribers in `src/subscribers` get a stable one. A subscriber registered with `subscribe()` without one is reported as `anonymous`.
+
+Every event and subscriber adds time series: about 11 per event on each instance that delivers it, with one subscriber. If your metrics backend bills by series, consider the [activity log](#activity-log) instead.
+
+## Activity log
+
+Set `logActivity: true` to monitor the event bus from your logs, without a metrics backend. An instance that delivers events then logs these JSON messages at the `info` level, at most once a minute:
+
+```json
+{"type":"event_bus.deliveries","event_name":"order.placed","subscriber_id":"order-placed-email","succeeded":12,"failed":1,"dead":1,"duration_sum_ms":8400,"duration_max_ms":3100}
+{"type":"event_bus.queue","pending":14,"dead":9,"lag_ms":6000}
+```
+
+- `event_bus.deliveries`: one message per event and subscriber that ran since the last one. `succeeded` and `failed` count runs, and `dead` counts the events the subscriber failed for good. An event that several subscribers failed counts once for each. `subscriber_id` is `anonymous` for a subscriber without a `subscriberId`, and `unknown` for an event whose workers died while delivering it.
+- `event_bus.queue`: the highest number of pending events and dead letters, and the highest lag, since the last message. It describes the whole queue, so aggregate it across instances with `max`, not `sum`.
+
+An instance with nothing to report logs nothing, and logging never queries the database. A stopped instance is silent too, so monitor separately that your workers run. A `LOG_LEVEL` above `info` hides these messages.
 
 ## Dead letters
 

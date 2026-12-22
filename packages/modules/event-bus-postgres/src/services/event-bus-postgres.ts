@@ -262,6 +262,7 @@ export default class PostgresEventBusService
       deadLetterRetentionDays: retentionDays(
         this.#options.deadLetterRetentionDays
       ),
+      logActivity: this.#options.logActivity,
       subscribersOf: (eventName) => [
         ...(this.eventToSubscribersMap.get(eventName) ?? []),
         ...(this.eventToSubscribersMap.get("*") ?? []),
