@@ -134,4 +134,39 @@ describe("Compiler with TypeScript 7", () => {
       expect(logger.warn).toHaveBeenCalledWith(expect.stringContaining(message))
     }
   )
+
+  it("replaces the plugin build output with the transformed files", async () => {
+    mockTscRun(0)
+    const transformer = jest.fn(
+      async (file: string) => `transformed:${path.relative(projectRoot, file)}`
+    )
+
+    const succeeded = await new Compiler(
+      projectRoot,
+      logger
+    ).buildPluginBackend(
+      {
+        options: {},
+        fileNames: [
+          path.join(projectRoot, "src/models/item.ts"),
+          path.join(projectRoot, "src/service.ts"),
+          path.join(projectRoot, "src/types.d.ts"),
+          path.join(projectRoot, "src/admin/widget.tsx"),
+        ],
+        errors: [],
+      },
+      transformer
+    )
+
+    expect(succeeded).toBe(true)
+    expect(transformer).toHaveBeenCalledTimes(2)
+    const dist = path.join(projectRoot, ".medusa/server")
+    expect(readFileSync(path.join(dist, "src/models/item.js"), "utf-8")).toBe(
+      "transformed:src/models/item.ts"
+    )
+    expect(readFileSync(path.join(dist, "src/service.js"), "utf-8")).toBe(
+      "transformed:src/service.ts"
+    )
+    expect(existsSync(path.join(dist, "src/admin/widget.js"))).toBe(false)
+  })
 })

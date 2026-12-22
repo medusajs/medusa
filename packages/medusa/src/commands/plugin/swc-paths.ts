@@ -20,8 +20,8 @@ export function getSwcPathsConfig(
   const baseUrl = options.baseUrl
     ? path.resolve(directory, options.baseUrl)
     : typeof options.pathsBasePath === "string"
-    ? options.pathsBasePath
-    : directory
+      ? options.pathsBasePath
+      : directory
 
   const hasPaths = !!options.paths && Object.keys(options.paths).length > 0
   return hasPaths ? { baseUrl, paths: options.paths } : { baseUrl }

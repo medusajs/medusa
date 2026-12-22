@@ -98,7 +98,7 @@ export default async function developPlugin({
     return output.code
   }
 
-  await compiler.buildPluginBackend(parsedConfig)
+  await compiler.buildPluginBackend(parsedConfig, transformFile)
   await compiler.developPluginBackend(transformFile, publishChanges)
 
   /**
