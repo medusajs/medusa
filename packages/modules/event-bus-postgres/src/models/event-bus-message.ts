@@ -68,6 +68,13 @@ export const EventBusMessage = model
       where: "status = 'pending' AND dedup_id IS NOT NULL",
     },
     {
+      // Dead letters per event, for the depth metric and for listing them by
+      // event, without reading the rest of the table.
+      name: "IDX_event_bus_message_dead",
+      on: ["event_name", "available_at"],
+      where: "status = 'dead'",
+    },
+    {
       name: "IDX_event_bus_message_group",
       on: ["event_group_id"],
       where: "status = 'grouped'",

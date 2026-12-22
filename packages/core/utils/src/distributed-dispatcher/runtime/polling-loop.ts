@@ -1,7 +1,11 @@
 import { Clock, jittered, waitAtMost } from "./clock"
+import { retryDelayMs } from "./retry"
 
 // How soon an item that is due but was not claimed is checked again.
 const DUE_RETRY_MS = 1000
+// After an error the poll interval, which may be hours, is not waited out: work
+// may be due, and whatever announced it won't do so again.
+const ERROR_RETRY = { baseDelayMs: 1000, maxDelayMs: 60_000 }
 // Polls are up to this much shorter than the interval, so instances that
 // started together do not poll at once.
 const POLL_JITTER = 0.2
@@ -36,6 +40,7 @@ export interface PollingLoopOptions {
 /**
  * Claims due work until there is none, then sleeps until the poll interval
  * passes, the next item is due, a `wakeAt` time comes, or `wake` is called.
+ * A pass that failed is retried sooner, with a backoff.
  */
 export class PollingLoop {
   #running = false
@@ -47,6 +52,9 @@ export class PollingLoop {
   // current sleep ends.
   #hints: number[] = []
   #sleepUntil: number | undefined
+  #failed = false
+  // Passes in a row that failed.
+  #failures = 0
 
   constructor(private readonly options: PollingLoopOptions) {}
 
@@ -104,10 +112,12 @@ export class PollingLoop {
   async #run() {
     while (this.#running) {
       this.#woken = false
+      this.#failed = false
       let claimed = 0
       try {
         claimed = await this.#claim()
       } catch (error) {
+        this.#failed = true
         this.options.onError("Failed to claim due work", error)
       }
       if (!this.#running) {
@@ -157,7 +167,7 @@ export class PollingLoop {
     const next =
       capacity > 0
         ? await this.options.nextDueAt().catch((error) => {
-            // The poll interval still applies.
+            this.#failed = true
             this.options.onError(
               "Failed to read when the next item is due",
               error
@@ -168,6 +178,11 @@ export class PollingLoop {
     if (next) {
       const until = next.getTime() - clock.now()
       delay = Math.min(delay, until > 0 ? until : DUE_RETRY_MS)
+    }
+    if (this.#failed) {
+      delay = Math.min(delay, retryDelayMs(ERROR_RETRY, this.#failures++))
+    } else {
+      this.#failures = 0
     }
     const now = clock.now()
     while (this.#hints.length && this.#hints[0] <= now) {

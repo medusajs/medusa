@@ -10,6 +10,7 @@ import {
   wrapVariantsWithInventoryQuantityForSalesChannel,
 } from "../../../utils/middlewares"
 import {
+  addCategoryVisibilityFields,
   filterOutInternalProductCategories,
   RequestWithContext,
   wrapProductsWithTaxPrices,
@@ -41,9 +42,7 @@ export const GET = async (
     field.startsWith("categories")
   )
 
-  if (!req.queryConfig.fields.includes("categories.is_internal")) {
-    req.queryConfig.fields.push("categories.is_internal")
-  }
+  addCategoryVisibilityFields(req.queryConfig.fields)
 
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
 

@@ -101,6 +101,42 @@ export const CLAIM_MESSAGES = claimSql({
 export const NEXT_DUE_AT = `SELECT min(available_at) AS at FROM ${TABLE}
        WHERE ${PENDING}`
 
+export type QueueStatsRow = {
+  event_name: string
+  count: number
+  lag_ms?: number | null
+}
+
+/**
+ * Pending rows per event, and how long the oldest due one of each has
+ * waited. A row whose lease is running is not due.
+ */
+export const PENDING_STATS = `SELECT event_name, count(*)::int AS count,
+         (extract(epoch FROM now() - min(available_at)
+           FILTER (WHERE available_at <= now())) * 1000)::float8 AS lag_ms
+       FROM ${TABLE}
+       WHERE ${PENDING}
+       GROUP BY event_name`
+
+/**
+ * Taken for a sample's transaction: one instance samples at a time, and the
+ * others skip their turn.
+ */
+export const SAMPLE_LOCK = `SELECT pg_try_advisory_xact_lock(hashtext('event_bus_message:sample')) AS locked`
+
+/**
+ * $1: the sample's statement timeout, in milliseconds, for its transaction.
+ */
+export const SAMPLE_TIMEOUT = `SELECT set_config('statement_timeout', $1, true)`
+
+/**
+ * Dead letters per event, counted from the dead-letter index.
+ */
+export const DEAD_STATS = `SELECT event_name, count(*)::int AS count
+       FROM ${TABLE}
+       WHERE ${DEAD}
+       GROUP BY event_name`
+
 /**
  * $1: id, $2: owner.
  */

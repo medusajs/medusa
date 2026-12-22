@@ -168,6 +168,12 @@ function applyPromotionToItems(
       lineItemsAmount
     )
 
+    // Units already fully discounted by an earlier promotion still use the quota,
+    // so splitting a variant over several line items can't free it up.
+    if (allocation === ApplicationMethodAllocation.ONCE) {
+      remainingQuota -= effectiveMaxQuantity
+    }
+
     if (MathBN.lte(amount, 0)) {
       continue
     }
@@ -192,15 +198,6 @@ function applyPromotionToItems(
       item.id,
       MathBN.add(appliedPromoValue, appliedAmountExclTax)
     )
-
-    if (allocation === ApplicationMethodAllocation.ONCE) {
-      // We already know exactly how many units we applied via effectiveMaxQuantity
-      const quantityApplied = Math.min(
-        effectiveMaxQuantity,
-        Number(item.quantity)
-      )
-      remainingQuota -= quantityApplied
-    }
 
     if (isEachWithMaxQuantity) {
       remainingQuotaByVariant.set(

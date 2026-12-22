@@ -35,6 +35,14 @@ export function createWakeWindow(
       timer = setTimeout(flushPending, windowMs)
       timer.unref?.()
     },
+    /** Sends the wake that waits for the window to end, if any, now. */
+    async flush() {
+      const next = pending
+      pending = undefined
+      if (next) {
+        await deliver(next)
+      }
+    },
   }
 }
 
@@ -66,6 +74,9 @@ export function createWakeWindows(
         window = created
       }
       return window.send(message)
+    },
+    async flush() {
+      await Promise.all([...windows.values()].map((window) => window.flush()))
     },
   }
 }

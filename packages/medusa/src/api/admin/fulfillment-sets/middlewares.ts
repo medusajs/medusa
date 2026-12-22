@@ -43,7 +43,7 @@ export const adminFulfillmentSetsRoutesMiddlewares: MiddlewareRoute[] = [
       authorize([
         {
           resource: Entities.fulfillment_set,
-          operation: PolicyOperation.create,
+          operation: PolicyOperation.update,
         },
         {
           resource: Entities.service_zone,
