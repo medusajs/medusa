@@ -17520,7 +17520,7 @@ Medusa provides the following Event Modules out of the box:
 
 - [Local Event Module](undefined/resources/infrastructure-modules/event/local), used by default. It's useful for development, as you don't need additional setup to use it.
 - [Redis Event Module](undefined/resources/infrastructure-modules/event/redis), which is useful in production. It uses [Redis](https://redis.io/) to implement Medusa's pub/sub events system.
-- [Postgres Event Module](undefined/resources/infrastructure-modules/event/postgres), which uses your application's PostgreSQL database to implement the pub/sub events system without Redis. It doesn't support grouped events yet.
+- [Postgres Event Module](undefined/resources/infrastructure-modules/event/postgres), which uses your application's PostgreSQL database to implement the pub/sub events system without Redis.
 
 Medusa's [architecture](undefined/learn/introduction/architecture) also allows you to build a custom Event Module that uses a different service or logic to implement the pub/sub system. Learn how to build an Event Module in [this guide](undefined/resources/infrastructure-modules/event/create).
 
@@ -59442,12 +59442,11 @@ Fetch https://docs.medusajs.com/resources/infrastructure-modules/event/postgres.
 
 ## Postgres Event Module Limitations
 
-The Postgres Event Module doesn't support the following features yet:
+The Postgres Event Module has the following limitations:
 
-- Grouped events. Emitting an event with an `eventGroupId` in its metadata throws an error. Medusa groups the events that workflows emit, such as with the [emitEventStep](undefined/references/helper-steps/emitEventStep), so the module can't handle those events yet.
-- Delayed events, priorities, and job deduplication. The module ignores the related emit options, such as `delay`, `priority`, and `jobId`, and logs a warning once for each ignored option.
-
-Delivery is at least once, so a subscriber can run more than once for the same event. For example, a subscriber runs again if the Medusa instance crashes while delivering the event. Write subscribers that are safe to run more than once.
+- Delivery is at least once, so a subscriber can run more than once for the same event. For example, a subscriber runs again if the Medusa instance crashes while delivering the event. Write subscribers that are safe to run more than once.
+- Deduplication only reads the `id` of the `deduplication` option. The module doesn't support deduplication windows that outlast the event, such as `ttl`, or debounce modes, such as `extend` and `replace`. Learn more in the [Deduplicate Events](#deduplicate-events) section.
+- The module ignores emit options that it doesn't support, and logs a warning once for each ignored option.
 
 ***
 
@@ -59505,7 +59504,7 @@ npx medusa db:migrate
 |`pollIntervalMs`|A number indicating how often, in milliseconds, an idle instance checks the database for events to deliver.|No|`1000`|
 |`subscriberTimeoutMs`|A number indicating how long, in milliseconds, a subscriber can run before its attempt counts as failed. The module can't cancel the subscriber, so it keeps running in the background.|No|`60000`|
 |`deadLetterRetentionDays`|A number indicating how many days the module keeps [dead letters](#manage-dead-letters) before deleting them.|No|`30`|
-|`jobOptions`|An object of default delivery options for every emitted event. It accepts the following properties:   `attempts`: A number indicating how many times the module attempts to deliver the event before it becomes a dead letter. Defaults to `1`.  `backoff`: How long to wait before retrying a failed delivery. It's either a number of milliseconds for a fixed delay, or an object with a `type` property set to `fixed` or `exponential`, and a `delay` property in milliseconds. An `exponential` backoff doubles the delay after every failed attempt. The delay is at most one day. Without a backoff, the module retries immediately. Options that you pass to the Event Module's `emit` method override these defaults.|No|`{ attempts: 1 }`|
+|`jobOptions`|An object of default delivery options for every emitted event. It accepts the following properties:   `attempts`: A number indicating how many times the module attempts to deliver the event before it becomes a dead letter. Defaults to `1`.  `backoff`: How long to wait before retrying a failed delivery. It's either a number of milliseconds for a fixed delay, or an object with a `type` property set to `fixed` or `exponential`, and a `delay` property in milliseconds. An `exponential` backoff doubles the delay after every failed attempt. The delay is at most one day. Without a backoff, the module retries immediately.  `delay`: A number of milliseconds to wait before the module can deliver the event. Learn more in the [Delay Events](#delay-events) section.  `priority`: A number indicating the event's delivery priority, where a lower number is delivered first. Learn more in the [Prioritize Events](#prioritize-events) section. Options that you pass to the Event Module's `emit` method override these defaults.|No|`{ attempts: 1 }`|
 
 ***
 
@@ -59520,6 +59519,99 @@ When one or more subscribers of an event fail, the module retries the event unti
 Set a stable `subscriberId` in your [subscriber's configuration](undefined/docs/learn/fundamentals/events-and-subscribers). Otherwise, a retry that runs on another Medusa instance or after a restart runs the subscribers that already succeeded again.
 
 Learn more about how Medusa handles subscriber errors in the [Events and Subscribers](undefined/docs/learn/fundamentals/events-and-subscribers#error-handling-in-subscribers) chapter.
+
+***
+
+## Emit Options
+
+The Postgres Event Module supports the following options when you emit an event, in addition to `attempts` and `backoff`. You can pass them in the `options` property of the [emitEventStep](undefined/references/helper-steps/emitEventStep)'s input, or as the second parameter of the Event Module's `emit` method.
+
+Options of a single event override the options passed to `emit`, which override the module's `jobOptions`.
+
+### Delay Events
+
+The `delay` option is a number of milliseconds to wait before the module can deliver the event. For example:
+
+```ts title="src/workflows/send-reminder.ts"
+emitEventStep({
+  eventName: "cart.reminder",
+  data: { id: cart.id },
+  options: {
+    // deliver the event after one hour
+    delay: 60 * 60 * 1000,
+  },
+})
+```
+
+The delay is at most one year. If you pass a longer delay, the module uses one year and logs a warning. If you pass an invalid delay, such as a negative number, the module ignores it and logs a warning.
+
+For a [grouped event](#grouped-events), the delay starts when Medusa releases the event's group, and it's at most about 24 days.
+
+### Prioritize Events
+
+The `priority` option is a number from `1` to `2097151` that indicates the order in which the module delivers events. The module delivers events with a lower number first, and events with the same priority in the order they were emitted.
+
+You can use the `EventPriority` constant from `@medusajs/framework/utils` to set the priority. It has the following values:
+
+- `CRITICAL`: `10`
+- `HIGH`: `50`
+- `DEFAULT`: `100`, the default priority of events.
+- `LOW`: `500`
+- `LOWEST`: `2097151`, the default priority of events emitted with the `internal` option.
+
+For example:
+
+```ts title="src/workflows/place-order.ts"
+import { EventPriority } from "@medusajs/framework/utils"
+
+// ...
+
+emitEventStep({
+  eventName: "order.placed",
+  data: { id: order.id },
+  options: {
+    priority: EventPriority.HIGH,
+  },
+})
+```
+
+If you pass an invalid priority, the module uses `EventPriority.DEFAULT` and logs a warning.
+
+### Deduplicate Events
+
+The `jobId` and `deduplication` options prevent the module from storing the same event more than once. When you emit an event with a `jobId` or a `deduplication.id` that matches an event still waiting for delivery, the module drops the new event.
+
+Once the module delivers the earlier event, or the earlier event becomes a [dead letter](#manage-dead-letters), you can emit an event with the same ID again.
+
+For example:
+
+```ts title="src/workflows/sync-product.ts"
+emitEventStep({
+  eventName: "product.sync",
+  data: { id: product.id },
+  options: {
+    deduplication: {
+      id: `product-sync-${product.id}`,
+    },
+  },
+})
+```
+
+The `jobId` and `deduplication.id` options don't conflict, so an event with a `jobId` doesn't drop an event with the same `deduplication.id`. The module also accepts the deprecated `debounce.id` option as an alias of `deduplication.id`.
+
+The module only reads the `id` property of the `deduplication` option. It ignores other properties, such as `ttl`, `extend`, and `replace`, and logs a warning.
+
+When you [retry dead letters](#manage-dead-letters), the module keeps a dead letter as is if an event with its deduplication ID is waiting for delivery. If you retry several dead letters with the same deduplication ID, the module only retries the oldest one.
+
+***
+
+## Grouped Events
+
+Medusa groups the events that workflows emit, such as with the [emitEventStep](undefined/references/helper-steps/emitEventStep), and releases the group when the workflow finishes successfully. If the workflow fails, Medusa clears the group, so the module never delivers its events.
+
+The Postgres Event Module stores grouped events in the `event_bus_message` table until Medusa releases or clears their group. When Medusa releases the group, the module delivers its events to their subscribers in the order they were emitted.
+
+If Medusa never releases or clears a group, for example, because the application stopped while a workflow was running, the module deletes the group's events after 24 hours. To keep groups longer, pass the `groupedEventsTTL` option to the Event Module's `emit` method with a number of seconds greater than 24 hours. The module keeps groups for at most one year.
 
 ***
 
@@ -59593,7 +59685,7 @@ You can execute the workflow from an [API route](undefined/docs/learn/fundamenta
 
 ## Database Maintenance
 
-The module inserts every event into the `event_bus_message` table, updates it when an instance claims it for delivery, and deletes it once delivered. So, the table accumulates dead tuples quickly under load, and PostgreSQL's default autovacuum settings may react late, which slows down event delivery.
+The module inserts every event into the `event_bus_message` table, moves grouped events to delivery when Medusa releases their group, updates an event when an instance claims it for delivery, and deletes it once delivered. So, the table accumulates dead tuples quickly under load, and PostgreSQL's default autovacuum settings may react late, which slows down event delivery.
 
 On a busy store, configure PostgreSQL to vacuum the table more often:
 
@@ -59614,7 +59706,7 @@ To test the module, start the Medusa application:
 npm run dev
 ```
 
-Then, emit an event that has a subscriber outside a workflow, since the module doesn't support the grouped events that workflows emit yet. The module stores the event in the `event_bus_message` table and delivers it to its subscribers. Once delivered, the module deletes the event from the table.
+Then, perform an action that emits an event with a subscriber, such as placing an order. The module stores the event in the `event_bus_message` table and delivers it to its subscribers. Once delivered, the module deletes the event from the table.
 
 
 # Redis Event Module

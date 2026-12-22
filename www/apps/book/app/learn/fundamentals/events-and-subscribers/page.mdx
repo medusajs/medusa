@@ -226,6 +226,6 @@ Medusa provides the following Event Modules out of the box:
 
 - [Local Event Module](!resources!/infrastructure-modules/event/local), used by default. It's useful for development, as you don't need additional setup to use it.
 - [Redis Event Module](!resources!/infrastructure-modules/event/redis), which is useful in production. It uses [Redis](https://redis.io/) to implement Medusa's pub/sub events system.
-- [Postgres Event Module](!resources!/infrastructure-modules/event/postgres), which uses your application's PostgreSQL database to implement the pub/sub events system without Redis. It doesn't support grouped events yet.
+- [Postgres Event Module](!resources!/infrastructure-modules/event/postgres), which uses your application's PostgreSQL database to implement the pub/sub events system without Redis.
 
 Medusa's [architecture](../../introduction/architecture/page.mdx) also allows you to build a custom Event Module that uses a different service or logic to implement the pub/sub system. Learn how to build an Event Module in [this guide](!resources!/infrastructure-modules/event/create).
