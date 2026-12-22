@@ -179,14 +179,14 @@ describe("Compiler.developPluginAdminExtensions", () => {
   const mockedWatch = watch as unknown as jest.Mock
 
   const flush = async () => {
-    for (let i = 0; i < 10; i++) {
-      await Promise.resolve()
+    for (let i = 0; i < 50; i++) {
+      await new Promise((resolve) => setImmediate(resolve))
     }
   }
 
   beforeEach(() => {
     jest.clearAllMocks()
-    jest.useFakeTimers()
+    jest.useFakeTimers({ doNotFake: ["setImmediate", "nextTick"] })
     projectRoot = mkdtempSync(path.join(os.tmpdir(), "medusa-compiler-"))
     watcher = new EventEmitter()
     mockedWatch.mockReturnValue(watcher)
