@@ -50203,6 +50203,8 @@ In this scenario, the Promotion Module prioritizes which applicable items the pr
 1. Prioritize items with the lowest price.
 2. Distribute the promotion sequentially until the `max_quantity` is reached.
 
+Units that an earlier promotion already fully discounted still count toward the `max_quantity`, even though this promotion can't discount them further. So, splitting the same product variant across several line items doesn't let the promotion apply to more units than the `max_quantity` allows.
+
 #### Example 1
 
 Consider:
