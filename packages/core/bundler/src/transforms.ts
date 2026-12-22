@@ -4,6 +4,7 @@ import Module, { createRequire } from "module"
 import path from "path"
 import { EXTERNAL_PREFIX } from "./constants"
 import {
+  findNamedPackageRoot,
   findPackageRoot,
   isModulePackage,
   packageNameOf,
@@ -73,12 +74,15 @@ export function createTransforms({
   entryFile,
   toKey,
   isBuildOnlyCommand,
+  external = new Set(),
 }: {
   outDir: string
   entryFile: string
   toKey: (file: string) => string
   /** Commands compiled in as a stub (see createBuildOnlyCommandMatcher) */
   isBuildOnlyCommand: (file: string) => boolean
+  /** Names of the packages `bundle.external` keeps out of the bundle */
+  external?: ReadonlySet<string>
 }) {
   const appPrefix = outDir + path.sep
   const isApp = (file: string) =>
@@ -357,6 +361,25 @@ export function createTransforms({
   }
 
   const vendorRoots = new Set<string>()
+  // The root of a package `bundle.external` names, whichever installed copy
+  const externalRootOf = (file: string): string | undefined => {
+    const root = external.size ? findNamedPackageRoot(file) : null
+    return root && external.has(readPackageName(root)!) ? root : undefined
+  }
+  // Where a file of a package copied next to the bundle (`vendorPackages`) is
+  // loaded from: its installed path in node_modules, or the copy by name of a
+  // package installed elsewhere
+  const externalKey = (root: string, file: string) => {
+    const key = toKey(file)
+    return `${EXTERNAL_PREFIX}${
+      key.startsWith("nm:")
+        ? key
+        : `nm:${readPackageName(root)}/${path
+            .relative(root, file)
+            .split(path.sep)
+            .join("/")}`
+    }`
+  }
 
   return {
     vendorRoots,
@@ -393,10 +416,19 @@ export function createTransforms({
               resolvesToCodeFile(target)
             ) {
               const packageName = root ? readPackageName(root) : undefined
-              if (packageName && BUILD_TOOLING.test(packageName)) {
+              // Resolved below, to name the file it is loaded as
+              const isExternal = !!externalRootOf(target)
+              if (
+                !isExternal &&
+                packageName &&
+                BUILD_TOOLING.test(packageName)
+              ) {
                 return { path: args.path, external: true }
               }
-              if (!root || isApp(target) || !hasNativeAddon(root)) {
+              if (
+                !isExternal &&
+                (!root || isApp(target) || !hasNativeAddon(root))
+              ) {
                 // esbuild reads a `*` in an import as a pattern and can't
                 // resolve the file itself (a route folder named `*`)
                 return args.path.includes("*") && isFile(target)
@@ -428,6 +460,16 @@ export function createTransforms({
           if (result.errors.length) {
             return { path: args.path, external: true }
           }
+          // A package named in `bundle.external`, even build tooling: copied
+          // next to the bundle and loaded from there
+          const externalRoot = externalRootOf(result.path)
+          if (externalRoot) {
+            vendorRoots.add(externalRoot)
+            return {
+              path: externalKey(externalRoot, result.path),
+              external: true,
+            }
+          }
           // Files that aren't code (e.g. a package requiring an .html file)
           // can't be compiled in: left as runtime requires, of the traced
           // files copied next to the bundle
@@ -440,7 +482,7 @@ export function createTransforms({
             return { path: args.path, external: true }
           }
           // Packages shipping native addons can't be bundled: they're copied
-          // next to the bundle and loaded from there, by package name
+          // next to the bundle and loaded from there
           const root = findPackageRoot(result.path)
           const packageName = root ? readPackageName(root) : undefined
           if (packageName && BUILD_TOOLING.test(packageName)) {
@@ -450,13 +492,15 @@ export function createTransforms({
             if (packageName) {
               vendorRoots.add(root)
               return {
-                path: `${EXTERNAL_PREFIX}nm:${packageName}/${path
-                  .relative(root, result.path)
-                  .split(path.sep)
-                  .join("/")}`,
+                path: externalKey(root, result.path),
                 external: true,
               }
             }
+          }
+          // Returning a resolved path loses the file's tsconfig JSX settings.
+          // Let esbuild resolve JSX itself so it uses the package's runtime.
+          if (/\.[jt]sx$/.test(result.path)) {
+            return
           }
           return result
         })

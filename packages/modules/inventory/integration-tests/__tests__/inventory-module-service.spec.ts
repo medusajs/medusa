@@ -179,6 +179,33 @@ moduleIntegrationTestRunner<IInventoryService>({
           expect(inventoryLevel.reserved_quantity).toEqual(3)
         })
 
+        it("should check the combined quantity of reservations for the same item and location", async () => {
+          const reserveMoreThanInStock = service.createReservationItems([
+            {
+              inventory_item_id: inventoryItem.id,
+              location_id: "location-1",
+              quantity: 2,
+            },
+            {
+              inventory_item_id: inventoryItem.id,
+              location_id: "location-1",
+              quantity: 2,
+            },
+          ])
+
+          await expect(reserveMoreThanInStock).rejects.toThrow(
+            `Not enough stock available for item ${inventoryItem.id} at location location-1`
+          )
+
+          const inventoryLevel =
+            await service.retrieveInventoryLevelByItemAndLocation(
+              inventoryItem.id,
+              "location-1"
+            )
+
+          expect(inventoryLevel.reserved_quantity).toEqual(0)
+        })
+
         it("should create reservationItems from array", async () => {
           const data = [
             {
@@ -639,6 +666,32 @@ moduleIntegrationTestRunner<IInventoryService>({
             `Not enough stock available for item ${inventoryItem.id} at location location-1`
           )
         })
+        it("should check the combined quantity increase of updates for the same item and location", async () => {
+          const otherReservationItem = await service.createReservationItems({
+            inventory_item_id: inventoryItem.id,
+            location_id: "location-1",
+            quantity: 1,
+          })
+
+          const error = await service
+            .updateReservationItems([
+              { id: reservationItem.id, quantity: 7 },
+              { id: otherReservationItem.id, quantity: 5 },
+            ])
+            .catch((e) => e)
+
+          expect(error.message).toEqual(
+            `Not enough stock available for item ${inventoryItem.id} at location location-1`
+          )
+
+          const inventoryLevel =
+            await service.retrieveInventoryLevelByItemAndLocation(
+              inventoryItem.id,
+              "location-1"
+            )
+
+          expect(inventoryLevel.reserved_quantity).toEqual(4)
+        })
       })
 
       describe("deleteReservationItems", () => {
@@ -779,7 +832,7 @@ moduleIntegrationTestRunner<IInventoryService>({
             {
               inventory_item_id: inventoryItem.id,
               location_id: "location-1",
-              stocked_quantity: 2,
+              stocked_quantity: 6,
             },
             {
               inventory_item_id: inventoryItem.id,
@@ -906,7 +959,7 @@ moduleIntegrationTestRunner<IInventoryService>({
             {
               inventory_item_id: inventoryItem.id,
               location_id: "location-1",
-              stocked_quantity: 2,
+              stocked_quantity: 4,
             },
             {
               inventory_item_id: inventoryItem.id,

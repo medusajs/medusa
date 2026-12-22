@@ -112,7 +112,7 @@ export class Currency {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminCurrencyResponse>(
-      `/admin/currencies/${code}`,
+      `/admin/currencies/${encodeURIComponent(code)}`,
       {
         headers,
         query,

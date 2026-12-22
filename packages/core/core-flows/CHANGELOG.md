@@ -1,5 +1,49 @@
 # @medusajs/core-flows
 
+## 2.25.2
+
+### Patch Changes
+
+- [#18477](https://github.com/medusajs/medusa/pull/18477) [`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,medusa,dashboard): only authorize payment sessions of the order in the URL
+
+- Updated dependencies [[`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/framework@2.25.2
+
+## 2.25.1
+
+### Patch Changes
+
+- [#18413](https://github.com/medusajs/medusa/pull/18413) [`081a35c`](https://github.com/medusajs/medusa/commit/081a35cdf9986b654e18506be887f204dff89e81) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(inventory,core-flows): check combined quantity when reserving or confirming the same inventory item
+
+- [#18438](https://github.com/medusajs/medusa/pull/18438) [`6523cc4`](https://github.com/medusajs/medusa/commit/6523cc491712582fed970b47116c0472a5a1d1fc) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): record each recovered refund's order transaction at its own amount
+
+- [#18421](https://github.com/medusajs/medusa/pull/18421) [`3e14d00`](https://github.com/medusajs/medusa/commit/3e14d005efeab13a59e520024c48cfca82436bbf) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): don't read whole cart and order link tables when processing a payment
+
+- Updated dependencies [[`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63)]:
+  - @medusajs/framework@2.25.1
+
+## 2.25.0
+
+### Minor Changes
+
+- [#18374](https://github.com/medusajs/medusa/pull/18374) [`93f1c81`](https://github.com/medusajs/medusa/commit/93f1c8126220e8dec166187bc5e7b88bd7b39fbc) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,medusa): stop customer, order and inventory export steps from re-adding relations removed by RBAC field filtering
+
+### Patch Changes
+
+- [#18382](https://github.com/medusajs/medusa/pull/18382) [`6eab5a6`](https://github.com/medusajs/medusa/commit/6eab5a6b014d87256945e50ecc08cedc0b19b4b2) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): reject a shipping address outside the cart's region on cart creation and at cart completion, and compare countries ignoring case and skip regions with no countries on cart update
+
+- [#17398](https://github.com/medusajs/medusa/pull/17398) [`c48790a`](https://github.com/medusajs/medusa/commit/c48790a70c0d216188972e44c79c21eec05aea3b) Thanks [@smit153](https://github.com/smit153)! - fix(core-flows): serialize concurrent order fulfillment operations with a shared per-order lock
+
+- Updated dependencies [[`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/framework@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.3
+
 ## 2.24.2
 
 ### Patch Changes

@@ -189,4 +189,8 @@ export interface AdminOrderPreview extends Omit<
   shipping_methods: (AdminOrderShippingMethod & {
     actions?: AdminOrderChangeAction[]
   })[]
+  /**
+   * The order-level changes made on the order, such as a customer transfer.
+   */
+  actions?: AdminOrderChangeAction[]
 }

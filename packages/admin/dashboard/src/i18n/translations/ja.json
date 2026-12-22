@@ -386,8 +386,8 @@
     "sorting": {
       "alphabeticallyAsc": "A→Z",
       "alphabeticallyDesc": "Z→A",
-      "dateAsc": "新しい順",
-      "dateDesc": "古い順"
+      "dateAsc": "古い順",
+      "dateDesc": "新しい順"
     },
     "radio": {
       "yes": "はい",
@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "商品固有オプション"
+      "exclusiveOption": "商品固有オプション",
+      "globalOption": "グローバルオプション：その値は他の商品と共有されるため、値の作成と並び替えはオプションのページから行います"
     },
     "edit": {
       "header": "商品オプションを編集",

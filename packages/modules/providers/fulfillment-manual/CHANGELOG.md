@@ -1,5 +1,33 @@
 # @medusajs/fulfillment-manual
 
+## 2.25.2
+
+### Patch Changes
+
+- Updated dependencies [[`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/framework@2.25.2
+
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies [[`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63)]:
+  - @medusajs/framework@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies [[`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/framework@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.3
+
 ## 2.24.2
 
 ### Patch Changes

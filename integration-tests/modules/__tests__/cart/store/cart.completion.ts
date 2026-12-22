@@ -1836,6 +1836,64 @@ medusaIntegrationTestRunner({
             expect(unrelatedSessionAfter.status).toBe("pending")
           }
         )
+
+        it.each([
+          ["a payment collection without a cart", false],
+          ["a deleted session", true],
+        ] as const)(
+          "should not query the cart and order link tables without a filter for %s",
+          async (_, deleteSession) => {
+            const [paymentCollection] =
+              await paymentModule.createPaymentCollections([
+                { currency_code: "usd", amount: 100 },
+              ])
+
+            const paymentSession = await paymentModule.createPaymentSession(
+              paymentCollection.id,
+              {
+                provider_id: "pp_system_default",
+                currency_code: "usd",
+                amount: 100,
+                data: {},
+              }
+            )
+
+            if (deleteSession) {
+              await paymentModule.deletePaymentSession(paymentSession.id)
+            }
+
+            const graphSpy = jest.spyOn(query, "graph")
+
+            await processPaymentWorkflow(appContainer).run({
+              input: {
+                action: "authorized",
+                data: {
+                  session_id: paymentSession.id,
+                  amount: 100,
+                },
+              },
+              throwOnError: false,
+            })
+
+            const linkQueries = graphSpy.mock.calls
+              .map(([config]) => config)
+              .filter((config) =>
+                ["order_cart", "cart_payment_collection"].includes(
+                  config.entity
+                )
+              )
+            graphSpy.mockRestore()
+
+            const unfilteredLinkQueries = linkQueries.filter(
+              (config) =>
+                !Object.values(config.filters ?? {}).some(
+                  (value) => value !== undefined
+                )
+            )
+
+            expect(unfilteredLinkQueries).toEqual([])
+          }
+        )
       })
     })
   },

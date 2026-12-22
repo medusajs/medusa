@@ -41,7 +41,7 @@ export class User {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminUserResponse>(
-      `/admin/users/${id}`,
+      `/admin/users/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -147,7 +147,7 @@ export class User {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminUserResponse>(
-      `/admin/users/${id}`,
+      `/admin/users/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -173,7 +173,7 @@ export class User {
    */
   async listAuthProviders(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminUserAuthProvidersResponse>(
-      `/admin/users/${id}/auth-providers`,
+      `/admin/users/${encodeURIComponent(id)}/auth-providers`,
       {
         headers,
       }
@@ -203,7 +203,7 @@ export class User {
    */
   async generateResetPasswordToken(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminUserResetPasswordTokenResponse>(
-      `/admin/users/${id}/reset-password`,
+      `/admin/users/${encodeURIComponent(id)}/reset-password`,
       {
         method: "POST",
         headers,
@@ -232,7 +232,7 @@ export class User {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminUserRoleListResponse>(
-      `/admin/users/${id}/roles`,
+      `/admin/users/${encodeURIComponent(id)}/roles`,
       {
         query: queryParams,
         headers,
@@ -263,7 +263,7 @@ export class User {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminUserRolesResponse>(
-      `/admin/users/${id}/roles`,
+      `/admin/users/${encodeURIComponent(id)}/roles`,
       {
         method: "POST",
         headers,
@@ -289,7 +289,7 @@ export class User {
    */
   async removeRole(id: string, roleId: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminUserRoleDeleteResponse>(
-      `/admin/users/${id}/roles/${roleId}`,
+      `/admin/users/${encodeURIComponent(id)}/roles/${encodeURIComponent(roleId)}`,
       {
         method: "DELETE",
         headers,
@@ -320,7 +320,7 @@ export class User {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminUserRolesDeleteResponse>(
-      `/admin/users/${id}/roles`,
+      `/admin/users/${encodeURIComponent(id)}/roles`,
       {
         method: "DELETE",
         headers,
@@ -346,7 +346,7 @@ export class User {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminUserDeleteResponse>(
-      `/admin/users/${id}`,
+      `/admin/users/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,

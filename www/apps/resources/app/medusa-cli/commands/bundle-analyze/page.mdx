@@ -1,0 +1,266 @@
+---
+sidebar_label: "bundle:analyze"
+sidebar_position: 5
+---
+
+import { Table } from "docs-ui"
+
+export const metadata = {
+  title: `bundle:analyze Command - Medusa CLI Reference`,
+}
+
+# {metadata.title}
+
+Show what a bundled build of your Medusa application contains and what it still loads from disk at runtime.
+
+<Note type="warning" title="Experimental">
+
+The `bundle:analyze` command is available since Medusa v2.25.1. [Bundled builds](../build/page.mdx#bundled-build) are experimental, so the command's behavior and output may change in future releases.
+
+</Note>
+
+```bash npx2yarn
+npx medusa bundle:analyze [name]
+```
+
+The command reads the `.medusa/server/medusa-bundle.analysis.json` file that the [build](../build/page.mdx) command writes when you pass both the `--bundle` and `--analyze` options. So, create a bundled build with the analysis first:
+
+```bash npx2yarn
+npx medusa build --bundle --analyze
+```
+
+The command doesn't load your application's configuration or connect to a database, so it doesn't need any environment variables. It exits with code `1` if the analysis file doesn't exist, or if a different version of Medusa wrote it. In that case, build the application again with the `--bundle` and `--analyze` options.
+
+## Arguments
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Argument
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Required
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `name`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      A package name, such as `lodash` or `@scope/package`, or part of a file's path. When you pass it, the command explains how that package or file gets into the bundle, or why it's missing, instead of showing the summary. Learn more in the [Explain a Package or File](#explain-a-package-or-file) section.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+## Options
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Option
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Default
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `--json`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Print the result as JSON instead of plain text. This is useful to process the result with other tools or scripts.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `false`
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--limit <number>`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The number of packages and runtime requests that the summary lists in each group. Pass `0` to list all of them. The command ignores this option when you pass the `name` argument.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `20`
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+---
+
+## Bundle Summary
+
+When you run the command without the `name` argument, it prints a summary of the bundle:
+
+```bash npx2yarn
+npx medusa bundle:analyze
+```
+
+The summary includes:
+
+- The size of the bundled backend code, `medusa-bundle.main.js`, and the number of modules (files) compiled into it.
+- The largest packages in the bundle, with the bytes and number of modules that each package contributes. Your application's own files are grouped under `(app)`.
+- The Medusa packages (`@medusajs/*`) installed more than once, as explained in the [Duplicate Medusa Packages Warning](../build/page.mdx#duplicate-medusa-packages-warning) section.
+- What the bundle loads from disk at runtime, grouped by status. For the statuses that can be problems, the summary also lists the packages that require each one.
+- The Medusa modules and providers that the build left out because the configuration it saw didn't enable them. Loading them at runtime fails, as explained in the [Build with the Same Module Configuration](../build/page.mdx#build-with-the-same-module-configuration) section.
+
+### Runtime Request Statuses
+
+Each request that the bundle loads from disk at runtime has one of the following statuses, listed from the most to the least likely to cause a problem. The command doesn't list Node.js built-in modules.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Status
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `not-installed`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The package wasn't installed when you built the application, so requiring it fails at runtime unless the code handles the error.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `not-copied`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The file is installed, but it's not in the bundle and the build didn't copy it next to the bundle.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `tooling`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Build tooling, such as bundlers and compilers, that the build leaves out on purpose. It's only a problem if your application needs it at runtime.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `optional`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      An optional dependency of the package that requires it, which wasn't installed when you built the application.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `external`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      A package listed in the [bundle.external](../build/page.mdx#keep-packages-out-of-the-bundle) option of `medusa-config.ts`, which the build copied whole.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `vendored`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      A package with a native addon, which the build copied whole.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `copied`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      A file that the bundle loads from disk, which the build copied next to the bundle.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+---
+
+## Explain a Package or File
+
+Pass a package name or part of a file's path to find out how it gets into the bundle, or why it's missing. For example:
+
+```bash npx2yarn
+npx medusa bundle:analyze lodash
+```
+
+If the argument exactly matches a package name, the command explains that package. Otherwise, it matches every file whose path contains the argument.
+
+The explanation includes:
+
+- Whether the package or file is compiled into the bundle, with the number of matching modules, their size, and their paths.
+- Up to five of the shortest import chains that lead to it, starting from files that the bundle loads by path, such as your application's API routes. Chains that start in your application come first.
+- Whether the package is installed more than once.
+- Whether the build left it out because the configuration it saw didn't enable it.
+- The matching requests that the bundle loads from disk at runtime, with their [status](#runtime-request-statuses), the file each one resolved to, and the files that require it.
+
+If nothing in the bundle matches the argument, the command says so. Check the spelling, or pass part of the file's path instead.

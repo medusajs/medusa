@@ -358,8 +358,8 @@
     "sorting": {
       "alphabeticallyAsc": "A do Z",
       "alphabeticallyDesc": "Z do A",
-      "dateAsc": "Najnovije prvo",
-      "dateDesc": "Najstarije prvo"
+      "dateAsc": "Najstarije prvo",
+      "dateDesc": "Najnovije prvo"
     },
     "radio": {
       "yes": "Da",
@@ -3673,7 +3673,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opcija specifična za proizvod"
+      "exclusiveOption": "Opcija specifična za proizvod",
+      "globalOption": "Globalna opcija: njezine se vrijednosti dijele s drugim proizvodima, pa se kreiraju i rangiraju sa stranice opcije"
     },
     "edit": {
       "header": "Uredi opciju proizvoda",

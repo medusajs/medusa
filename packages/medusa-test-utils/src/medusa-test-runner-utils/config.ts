@@ -1,3 +1,4 @@
+import { dirname } from "path"
 import {
   FeatureFlag,
   getConfigFile,
@@ -6,7 +7,7 @@ import {
 
 export async function configLoaderOverride(
   entryDirectory: string,
-  override: { clientUrl: string; debug?: boolean }
+  override: { clientUrl: string; debug?: boolean; schema?: string }
 ) {
   const { configManager } = await import("@medusajs/framework/config")
   const { logger } = await import("@medusajs/framework")
@@ -26,9 +27,27 @@ export async function configLoaderOverride(
     throw new Error(error.message || "Error during config loading")
   }
 
+  // The runner loads the modules before `startApp` runs the feature flag
+  // loaders, so the flags set in the config, the app's and the core's, have to
+  // be registered here for the modules to see them
+  for (const flagDir of [
+    entryDirectory,
+    dirname(require.resolve("@medusajs/medusa")),
+  ]) {
+    await discoverAndRegisterFeatureFlags({
+      flagDir,
+      projectConfigFlags: configModule.featureFlags ?? {},
+      router: FeatureFlag,
+      logger,
+    })
+  }
+
   configModule.projectConfig.databaseDriverOptions
   configModule.projectConfig.databaseUrl = override.clientUrl
   configModule.projectConfig.databaseLogging = !!override.debug
+  if (override.schema && override.schema !== "public") {
+    configModule.projectConfig.databaseSchema = override.schema
+  }
   configModule.projectConfig.databaseDriverOptions =
     override.clientUrl.includes("localhost")
       ? {}

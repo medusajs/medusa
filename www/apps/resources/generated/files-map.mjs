@@ -1332,6 +1332,10 @@ export const filesMap = [
     "pathname": "/infrastructure-modules/event"
   },
   {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/event/postgres/page.mdx",
+    "pathname": "/infrastructure-modules/event/postgres"
+  },
+  {
     "filePath": "/www/apps/resources/app/infrastructure-modules/event/redis/page.mdx",
     "pathname": "/infrastructure-modules/event/redis"
   },
@@ -1826,6 +1830,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/app/medusa-cli/commands/build/page.mdx",
     "pathname": "/medusa-cli/commands/build"
+  },
+  {
+    "filePath": "/www/apps/resources/app/medusa-cli/commands/bundle-analyze/page.mdx",
+    "pathname": "/medusa-cli/commands/bundle-analyze"
   },
   {
     "filePath": "/www/apps/resources/app/medusa-cli/commands/codemod/page.mdx",
@@ -4160,6 +4168,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/validateCartPaymentsStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartShippingCountryStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateCartShippingCountryStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartShippingOptionsPriceStep/page.json",
     "pathname": "/references/medusa-workflows/steps/validateCartShippingOptionsPriceStep"
   },
@@ -4314,6 +4326,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartPaymentsStepId/page.json",
     "pathname": "/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartPaymentsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartShippingCountryStepId/page.json",
+    "pathname": "/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartShippingCountryStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartShippingOptionsPriceStepId/page.json",
@@ -10582,6 +10598,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartPaymentsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartPaymentsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartShippingCountryStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartShippingCountryStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartShippingOptionsStepInput/page.json",

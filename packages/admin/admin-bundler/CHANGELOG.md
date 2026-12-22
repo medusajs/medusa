@@ -1,5 +1,49 @@
 # @medusajs/admin-bundler
 
+## 2.25.2
+
+### Patch Changes
+
+- [#18467](https://github.com/medusajs/medusa/pull/18467) [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(framework,admin-bundler,http-types-generator,cli): update glob to 15.0.9
+
+- Updated dependencies [[`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee), [`5bde1e5`](https://github.com/medusajs/medusa/commit/5bde1e5a531f9928140d423f965378fd3ab3d6b1), [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9)]:
+  - @medusajs/dashboard@2.25.2
+  - @medusajs/admin-shared@2.25.2
+  - @medusajs/admin-vite-plugin@2.25.2
+  - @medusajs/ui-preset@2.25.2
+
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies [[`69399f0`](https://github.com/medusajs/medusa/commit/69399f04a968fd7af922efba33852354a1a746c1), [`b57cacb`](https://github.com/medusajs/medusa/commit/b57cacbc41058497a0dfc57405436cd2885f7adc), [`3437745`](https://github.com/medusajs/medusa/commit/3437745fdb71225424b527a28fbbd26c446727a0), [`9167d7f`](https://github.com/medusajs/medusa/commit/9167d7fceaf8357d79469d88428cf86712316f93), [`258c174`](https://github.com/medusajs/medusa/commit/258c1741850c2f575fd9ea393ef5569f9a5fa2cb), [`5d55b16`](https://github.com/medusajs/medusa/commit/5d55b1628292412af05a29a5bebfdc03b08d0606), [`399e36e`](https://github.com/medusajs/medusa/commit/399e36eefa175ebcd3402858eb9c8db7f57027d1), [`f631728`](https://github.com/medusajs/medusa/commit/f63172847dd66226c181886caaa7681f9fa71817)]:
+  - @medusajs/dashboard@2.25.1
+  - @medusajs/admin-shared@2.25.1
+  - @medusajs/admin-vite-plugin@2.25.1
+  - @medusajs/ui-preset@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- [#18380](https://github.com/medusajs/medusa/pull/18380) [`50e676f`](https://github.com/medusajs/medusa/commit/50e676fdda5fd9425de56c3662a41d9a63deeccc) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(admin-bundler): build the admin with the production React runtime
+
+- Updated dependencies [[`3a47f58`](https://github.com/medusajs/medusa/commit/3a47f580703e8d11204325a4c525f9aad8884e92)]:
+  - @medusajs/dashboard@2.25.0
+  - @medusajs/admin-shared@2.25.0
+  - @medusajs/admin-vite-plugin@2.25.0
+  - @medusajs/ui-preset@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies [[`5bd43c0`](https://github.com/medusajs/medusa/commit/5bd43c010933533d0c49783281b0d27c6e48767a)]:
+  - @medusajs/dashboard@2.24.3
+  - @medusajs/admin-shared@2.24.3
+  - @medusajs/admin-vite-plugin@2.24.3
+  - @medusajs/ui-preset@2.24.3
+
 ## 2.24.2
 
 ### Patch Changes

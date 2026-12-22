@@ -65,6 +65,7 @@ async function main() {
   const diskLookups = (global as any).__MEDUSA_DISK_LOOKUPS__ as {
     resolutions: Record<string, string>
     reads: Set<string>
+    warnOnConflicts: () => void
   }
 
   // Workflows and hooks defined while the modules load. Defining a workflow
@@ -321,6 +322,7 @@ async function main() {
     loaded.add(file)
   }
 
+  diskLookups.warnOnConflicts()
   const output = {
     manifest,
     kept,
@@ -332,6 +334,7 @@ async function main() {
     loaded: [...loaded],
     configured,
     include: configModule.bundle?.include ?? [],
+    external: configModule.bundle?.external ?? [],
   }
 
   writeFileSync(outputFile, JSON.stringify(output))

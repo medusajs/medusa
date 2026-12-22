@@ -58,10 +58,10 @@
     "description": "Emitted when a cart's details are updated.",
     "workflows": [
       "deleteLineItemsWorkflow",
-      "updateLineItemInCartWorkflow",
-      "updateCartWorkflow",
-      "addToCartWorkflow",
       "addShippingMethodToCartWorkflow",
+      "addToCartWorkflow",
+      "updateCartWorkflow",
+      "updateLineItemInCartWorkflow",
       "updateLineItemInCartWorkflow"
     ],
     "deprecated": false
@@ -210,8 +210,8 @@
     "payload": "```ts\n{\n  order_id, // The ID of the order\n  return_id, // The ID of the return\n}\n```",
     "description": "Emitted when a return request is confirmed.",
     "workflows": [
-      "createAndCompleteReturnOrderWorkflow",
-      "confirmReturnRequestWorkflow"
+      "confirmReturnRequestWorkflow",
+      "createAndCompleteReturnOrderWorkflow"
     ],
     "deprecated": false
   },
@@ -222,8 +222,8 @@
     "payload": "```ts\n{\n  order_id, // The ID of the order\n  return_id, // The ID of the return\n}\n```",
     "description": "Emitted when a return is marked as received.",
     "workflows": [
-      "createAndCompleteReturnOrderWorkflow",
-      "confirmReturnReceiveWorkflow"
+      "confirmReturnReceiveWorkflow",
+      "createAndCompleteReturnOrderWorkflow"
     ],
     "deprecated": false
   },
@@ -461,12 +461,12 @@
     "payload": "```ts\n{\n  id, // The ID of the product variant\n}\n```",
     "description": "Emitted when product variants are updated.",
     "workflows": [
-      "upsertVariantPricesWorkflow",
-      "updateProductVariantsWorkflow",
-      "batchVariantImagesWorkflow",
       "batchImageVariantsWorkflow",
-      "updateProductsWorkflow",
+      "batchVariantImagesWorkflow",
+      "updateProductVariantsWorkflow",
+      "upsertVariantPricesWorkflow",
       "batchProductVariantsWorkflow",
+      "updateProductsWorkflow",
       "batchProductsWorkflow",
       "importProductsWorkflow"
     ],
@@ -480,8 +480,8 @@
     "description": "Emitted when product variants are created.",
     "workflows": [
       "createProductVariantsWorkflow",
-      "createProductsWorkflow",
       "batchProductVariantsWorkflow",
+      "createProductsWorkflow",
       "batchProductsWorkflow",
       "importProductsWorkflow"
     ],
@@ -507,10 +507,10 @@
     "description": "Emitted when products are updated.",
     "workflows": [
       "linkProductsToSalesChannelWorkflow",
-      "updateProductsWorkflow",
-      "createAndLinkProductOptionsToProductWorkflow",
-      "batchLinkProductsToCategoryWorkflow",
       "batchLinkProductsToCollectionWorkflow",
+      "batchLinkProductsToCategoryWorkflow",
+      "createAndLinkProductOptionsToProductWorkflow",
+      "updateProductsWorkflow",
       "batchProductsWorkflow",
       "importProductsWorkflow"
     ],
@@ -1082,8 +1082,8 @@
     "workflows": [
       "createInventoryItemsWorkflow",
       "createProductVariantsWorkflow",
-      "createProductsWorkflow",
       "batchProductVariantsWorkflow",
+      "createProductsWorkflow",
       "batchProductsWorkflow",
       "importProductsWorkflow"
     ],
@@ -1110,10 +1110,10 @@
     "description": "Emitted when inventory items are deleted.",
     "workflows": [
       "deleteInventoryItemWorkflow",
-      "deleteProductsWorkflow",
       "deleteProductVariantsWorkflow",
-      "batchProductsWorkflow",
+      "deleteProductsWorkflow",
       "batchProductVariantsWorkflow",
+      "batchProductsWorkflow",
       "importProductsWorkflow"
     ],
     "since": "2.18.0",
@@ -1126,13 +1126,13 @@
     "payload": "```ts\n{\n  id, // The ID of the inventory level\n}\n```",
     "description": "Emitted when inventory levels are created.",
     "workflows": [
-      "createInventoryLevelsWorkflow",
-      "bulkCreateDeleteLevelsWorkflow",
       "batchInventoryItemLevelsWorkflow",
+      "bulkCreateDeleteLevelsWorkflow",
+      "createInventoryLevelsWorkflow",
       "createInventoryItemsWorkflow",
       "createProductVariantsWorkflow",
-      "createProductsWorkflow",
       "batchProductVariantsWorkflow",
+      "createProductsWorkflow",
       "batchProductsWorkflow",
       "importProductsWorkflow"
     ],
@@ -1146,10 +1146,10 @@
     "payload": "```ts\n{\n  id, // The ID of the inventory level\n  order_id, // (optional) The ID of the order, if the update was triggered by an order flow\n}\n```",
     "description": "Emitted when inventory levels are updated. This includes adjustments to\nthe stocked or reserved quantity, such as during order fulfillment.",
     "workflows": [
-      "createOrderFulfillmentWorkflow",
       "cancelOrderFulfillmentWorkflow",
-      "updateInventoryLevelsWorkflow",
+      "createOrderFulfillmentWorkflow",
       "batchInventoryItemLevelsWorkflow",
+      "updateInventoryLevelsWorkflow",
       "confirmReturnReceiveWorkflow"
     ],
     "since": "2.18.0",
@@ -1163,8 +1163,8 @@
     "description": "Emitted when inventory levels are deleted.",
     "workflows": [
       "deleteInventoryLevelsWorkflow",
-      "bulkCreateDeleteLevelsWorkflow",
-      "batchInventoryItemLevelsWorkflow"
+      "batchInventoryItemLevelsWorkflow",
+      "bulkCreateDeleteLevelsWorkflow"
     ],
     "since": "2.18.0",
     "deprecated": false
@@ -1195,8 +1195,8 @@
     "description": "Emitted when reservations are updated.",
     "workflows": [
       "updateReservationsWorkflow",
-      "createOrderFulfillmentWorkflow",
-      "cancelOrderFulfillmentWorkflow"
+      "cancelOrderFulfillmentWorkflow",
+      "createOrderFulfillmentWorkflow"
     ],
     "since": "2.18.0",
     "deprecated": false
@@ -1208,10 +1208,10 @@
     "payload": "```ts\n{\n  id, // The ID of the reservation\n  order_id, // (optional) The ID of the order, if the reservation was deleted by an order flow\n}\n```",
     "description": "Emitted when reservations are deleted.",
     "workflows": [
-      "deleteReservationsWorkflow",
       "deleteReservationsByLineItemsWorkflow",
-      "createOrderFulfillmentWorkflow",
+      "deleteReservationsWorkflow",
       "cancelOrderWorkflow",
+      "createOrderFulfillmentWorkflow",
       "confirmOrderEditRequestWorkflow",
       "cancelOrderExchangeWorkflow",
       "cancelOrderClaimWorkflow"

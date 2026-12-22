@@ -57,6 +57,7 @@ export interface PrepareCartToCreateStepInput {
    */
   region: {
     id: string
+    name?: string
     currency_code: string
     countries: { iso_2: string }[]
   } | null
@@ -112,6 +113,25 @@ export const prepareCartToCreateStep = createStep(
     }
 
     data_.sales_channel_id = data.salesChannel!.id
+
+    const shippingAddress = data.input.shipping_address
+    if (
+      typeof shippingAddress === "object" &&
+      shippingAddress?.country_code &&
+      data.region.countries.length
+    ) {
+      const countryCode = shippingAddress.country_code.toLowerCase()
+      const isInRegion = data.region.countries.some(
+        (country) => country.iso_2.toLowerCase() === countryCode
+      )
+
+      if (!isInRegion) {
+        throw new MedusaError(
+          MedusaError.Types.INVALID_DATA,
+          `Country with code ${shippingAddress.country_code} is not within region ${data.region.name}`
+        )
+      }
+    }
 
     // If there is only one country in the region, we prepare a shipping address with that country's code.
     if (!data.input.shipping_address && data.region.countries.length === 1) {

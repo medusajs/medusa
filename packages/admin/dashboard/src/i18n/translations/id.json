@@ -385,8 +385,8 @@
     "sorting": {
       "alphabeticallyAsc": "A ke Z",
       "alphabeticallyDesc": "Z ke A",
-      "dateAsc": "Terbaru dulu",
-      "dateDesc": "Terlama dulu"
+      "dateAsc": "Terlama dulu",
+      "dateDesc": "Terbaru dulu"
     },
     "radio": {
       "yes": "Ya",
@@ -946,7 +946,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opsi eksklusif produk"
+      "exclusiveOption": "Opsi eksklusif produk",
+      "globalOption": "Opsi global: nilainya dibagikan dengan produk lain, sehingga nilai dibuat dan diurutkan dari halaman opsi tersebut"
     },
     "edit": {
       "header": "Edit Opsi Produk",

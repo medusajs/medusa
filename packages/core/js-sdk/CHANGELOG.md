@@ -1,5 +1,25 @@
 # @medusajs/js-sdk
 
+## 2.25.2
+
+### Patch Changes
+
+- [#18473](https://github.com/medusajs/medusa/pull/18473) [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework,medusa,js-sdk): require the MFA challenge for tokens and sessions issued before MFA was enabled
+
+## 2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- [#18354](https://github.com/medusajs/medusa/pull/18354) [`810fbe7`](https://github.com/medusajs/medusa/commit/810fbe789425bfd2f78d80b7d0f23a890768a79c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(js-sdk): encode path parameters in SDK methods
+
+## 2.24.3
+
+### Patch Changes
+
+- [#18353](https://github.com/medusajs/medusa/pull/18353) [`9a7947c`](https://github.com/medusajs/medusa/commit/9a7947c8800315cf7fa6ca253fa36bd74da189a9) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(js-sdk): improve request URL handling in the client
+
 ## 2.24.2
 
 ## 2.24.1

@@ -568,6 +568,7 @@ describe("several instances on one store", () => {
               }
               return name
             },
+            options: { maxRetries: 1 },
           },
         ],
         options: { durability: "full", retentionTimeMs: 60_000 },

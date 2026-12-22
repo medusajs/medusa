@@ -581,7 +581,12 @@ export class Engine {
         const earlier = await this.#childRuns.interruptedAttemptChild(
           compiled.id,
           parentScope,
-          attempt
+          attempt,
+          { transactionId, input: options.input },
+          scope?.runId === parentScope.runId &&
+            scope.stepId === parentScope.stepId
+            ? scope
+            : undefined
         )
         if (earlier) {
           return (await this.#handles.load(earlier.id)).wait()
@@ -1234,6 +1239,7 @@ export class Engine {
 
       executor.prepareResume({
         missingSteps: missingSteps(compiled, record),
+        stepsWithChildren: await this.#interruptedStepsWithChildren(record),
         retryStepId: options.retryStepId,
         completeTimer: options.completeTimer,
       })
@@ -1242,6 +1248,40 @@ export class Engine {
       await this.store.releaseLease(lease)
       throw error
     }
+  }
+
+  /**
+   * The interrupted steps whose attempt, or an earlier one it took the child
+   * over from, started a child run that has not failed. Recovery continues that child, so running the step again only
+   * takes it over.
+   */
+  async #interruptedStepsWithChildren(record: RunRecord) {
+    const attempts = new Map(
+      (record.steps ?? [])
+        .filter((step) => step.status === "running")
+        .map((step) => [step.stepId, step.attempt])
+    )
+    if (!attempts.size) {
+      return new Set<string>()
+    }
+    const [children] = await this.store.queryRuns({
+      parentRunId: record.id,
+      statusNot: ["compensated", "cancelled", "failed"],
+    })
+    return new Set(
+      children
+        .filter((child) => {
+          const attempt = child.parentStepId
+            ? attempts.get(child.parentStepId)
+            : undefined
+          return (
+            attempt !== undefined &&
+            (typeof child.parentStepAttempt !== "number" ||
+              child.parentStepAttempt <= attempt)
+          )
+        })
+        .map((child) => child.parentStepId!)
+    )
   }
 
   async #resumeLater(runIds: string[], opts: { onlyEarlier?: boolean } = {}) {

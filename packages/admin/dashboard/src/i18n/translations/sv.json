@@ -371,8 +371,8 @@
     "sorting": {
       "alphabeticallyAsc": "A till Ö",
       "alphabeticallyDesc": "Ö till A",
-      "dateAsc": "Nyaste först",
-      "dateDesc": "Äldsta först"
+      "dateAsc": "Äldsta först",
+      "dateDesc": "Nyaste först"
     },
     "radio": {
       "yes": "Ja",
@@ -932,7 +932,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Produktspecifikt alternativ"
+      "exclusiveOption": "Produktspecifikt alternativ",
+      "globalOption": "Globalt alternativ: dess värden delas med andra produkter, så de skapas och sorteras på alternativets sida"
     },
     "edit": {
       "header": "Redigera Produkt alternativ",

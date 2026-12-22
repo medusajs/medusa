@@ -409,8 +409,8 @@
     "sorting": {
       "alphabeticallyAsc": "A a Z",
       "alphabeticallyDesc": "Z a A",
-      "dateAsc": "Más reciente primero",
-      "dateDesc": "Más antiguo primero"
+      "dateAsc": "Más antiguo primero",
+      "dateDesc": "Más reciente primero"
     },
     "compare": {
       "lessThan": "Menor que",
@@ -979,7 +979,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opción exclusiva del producto"
+      "exclusiveOption": "Opción exclusiva del producto",
+      "globalOption": "Opción global: sus valores se comparten con otros productos, por lo que se crean y ordenan desde la página de la opción"
     },
     "edit": {
       "header": "Editar opción de producto",

@@ -386,8 +386,8 @@
     "sorting": {
       "alphabeticallyAsc": "A a Z",
       "alphabeticallyDesc": "Z a A",
-      "dateAsc": "Mais recentes primeiro",
-      "dateDesc": "Mais antigos primeiro"
+      "dateAsc": "Mais antigos primeiro",
+      "dateDesc": "Mais recentes primeiro"
     },
     "radio": {
       "yes": "Sim",
@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opção exclusiva do produto"
+      "exclusiveOption": "Opção exclusiva do produto",
+      "globalOption": "Opção global: seus valores são compartilhados com outros produtos, por isso são criados e ordenados na página da opção"
     },
     "edit": {
       "header": "Editar opção de produto",

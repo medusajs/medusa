@@ -1,5 +1,13 @@
 # @medusajs/eslint-plugin
 
+## 2.25.2
+
+## 2.25.1
+
+## 2.25.0
+
+## 2.24.3
+
 ## 2.24.2
 
 ### Patch Changes

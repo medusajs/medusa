@@ -398,8 +398,8 @@
     "sorting": {
       "alphabeticallyAsc": "א עד ת",
       "alphabeticallyDesc": "ת עד א",
-      "dateAsc": "החדש ביותר תחילה",
-      "dateDesc": "הישן ביותר תחילה"
+      "dateAsc": "הישן ביותר תחילה",
+      "dateDesc": "החדש ביותר תחילה"
     },
     "radio": {
       "yes": "כן",
@@ -979,7 +979,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "אפשרות בלעדית למוצר"
+      "exclusiveOption": "אפשרות בלעדית למוצר",
+      "globalOption": "אפשרות גלובלית: הערכים שלה משותפים עם מוצרים אחרים, ולכן הם נוצרים וממוינים מדף האפשרות"
     },
     "edit": {
       "header": "ערוך אפשרות מוצר",

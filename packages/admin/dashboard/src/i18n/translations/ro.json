@@ -392,8 +392,8 @@
     "sorting": {
       "alphabeticallyAsc": "A to Z",
       "alphabeticallyDesc": "Z to A",
-      "dateAsc": "Cel mai nou primul",
-      "dateDesc": "Cel mai vechi primul"
+      "dateAsc": "Cel mai vechi primul",
+      "dateDesc": "Cel mai nou primul"
     },
     "radio": {
       "yes": "Da",
@@ -963,7 +963,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opțiune exclusivă produsului"
+      "exclusiveOption": "Opțiune exclusivă produsului",
+      "globalOption": "Opțiune globală: valorile sale sunt partajate cu alte produse, deci sunt create și ordonate din pagina opțiunii"
     },
     "edit": {
       "header": "Editați opțiunea de produs",

@@ -386,8 +386,8 @@
     "sorting": {
       "alphabeticallyAsc": "A tot Z",
       "alphabeticallyDesc": "Z tot A",
-      "dateAsc": "Nieuwste eerst",
-      "dateDesc": "Oudste eerst"
+      "dateAsc": "Oudste eerst",
+      "dateDesc": "Nieuwste eerst"
     },
     "radio": {
       "yes": "Ja",
@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Productexclusieve optie"
+      "exclusiveOption": "Productexclusieve optie",
+      "globalOption": "Globale optie: de waarden worden gedeeld met andere producten, dus ze worden aangemaakt en gesorteerd vanaf de pagina van de optie"
     },
     "edit": {
       "header": "Productoptie bewerken",

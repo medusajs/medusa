@@ -40,6 +40,7 @@ medusaIntegrationTestRunner({
     let salesChannel
     let product
     let shippingProfile
+    let shippingOption
     let cart
 
     beforeAll(async () => {
@@ -159,7 +160,7 @@ medusaIntegrationTestRunner({
         adminHeaders
       )
 
-      const shippingOption = (
+      shippingOption = (
         await api.post(
           "/admin/shipping-options",
           {
@@ -417,6 +418,93 @@ medusaIntegrationTestRunner({
         ).data.order
 
         expect(orderAfter.payment_status).toBe("awaiting")
+      })
+
+      it("should not authorize a payment session that belongs to another order", async () => {
+        const completeCartWithPendingSession = async (cartId: string) => {
+          const paymentCollection = (
+            await api.post(
+              "/store/payment-collections",
+              { cart_id: cartId },
+              storeHeaders
+            )
+          ).data.payment_collection
+
+          await api.post(
+            `/store/payment-collections/${paymentCollection.id}/payment-sessions`,
+            { provider_id: pendingAuthProviderId },
+            storeHeaders
+          )
+
+          return (
+            await api.post(`/store/carts/${cartId}/complete`, {}, storeHeaders)
+          ).data.order
+        }
+
+        const sessionOrder = await completeCartWithPendingSession(cart.id)
+
+        const otherCart = (
+          await api.post(
+            "/store/carts",
+            {
+              currency_code: "usd",
+              sales_channel_id: salesChannel.id,
+              region_id: region.id,
+              shipping_address: shippingAddressData,
+              items: [{ variant_id: product.variants[0].id, quantity: 1 }],
+            },
+            storeHeadersWithCustomer
+          )
+        ).data.cart
+
+        await api.post(
+          `/store/carts/${otherCart.id}/shipping-methods`,
+          { option_id: shippingOption.id },
+          storeHeaders
+        )
+
+        const urlOrder = await completeCartWithPendingSession(otherCart.id)
+
+        const orderBefore = (
+          await api.get(
+            `/admin/orders/${sessionOrder.id}?fields=*payment_collections,*payment_collections.payment_sessions`,
+            adminHeaders
+          )
+        ).data.order
+
+        const sessionId =
+          orderBefore.payment_collections[0].payment_sessions[0].id
+
+        const paymentModule = appContainer.resolve(Modules.PAYMENT)
+        await paymentModule.updatePaymentSession({
+          id: sessionId,
+          currency_code: "usd",
+          amount: orderBefore.payment_collections[0].amount,
+          data: { payment_received: true },
+        })
+
+        const response = await api
+          .post(
+            `/admin/orders/${urlOrder.id}/payment-sessions/authorize`,
+            { payment_session_id: sessionId },
+            adminHeaders
+          )
+          .catch((e) => e.response)
+
+        expect(response.status).toBe(400)
+        expect(response.data.message).toBe(
+          `Payment session ${sessionId} does not belong to order ${urlOrder.id}`
+        )
+
+        const orderAfter = (
+          await api.get(
+            `/admin/orders/${sessionOrder.id}?fields=+payment_status,*payment_collections.payments`,
+            adminHeaders
+          )
+        ).data.order
+
+        expect(orderAfter.payment_status).toBe("awaiting")
+        expect(orderAfter.payment_collections[0].payments).toHaveLength(0)
       })
     })
 

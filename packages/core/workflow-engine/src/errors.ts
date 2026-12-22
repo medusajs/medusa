@@ -153,7 +153,7 @@ export class StepInterruptedError extends WorkflowEngineError {
     public attempts: number
   ) {
     super(
-      `Step "${stepId}" was interrupted ${attempts} times: the instance running it stopped before it finished`
+      `Step "${stepId}" was interrupted: the instance running it stopped before it finished`
     )
   }
 }
