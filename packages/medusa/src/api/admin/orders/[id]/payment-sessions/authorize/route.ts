@@ -21,7 +21,7 @@ export const POST = async (
   const { result: payment } = await authorizePaymentSessionForOrderWorkflow(
     req.scope
   ).run({
-    input: { payment_session_id },
+    input: { payment_session_id, order_id: id },
   })
 
   const order = await getOrderDetailWorkflow(req.scope).run({
