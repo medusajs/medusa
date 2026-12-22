@@ -338,6 +338,7 @@
 - [Event Module](http://localhost:3000/resources/infrastructure-modules/event)
 - [How to Create an Event Module](http://localhost:3000/resources/infrastructure-modules/event/create)
 - [Local Event Module](http://localhost:3000/resources/infrastructure-modules/event/local)
+- [Postgres Event Module](http://localhost:3000/resources/infrastructure-modules/event/postgres)
 - [Redis Event Module](http://localhost:3000/resources/infrastructure-modules/event/redis)
 - [File Module](http://localhost:3000/resources/infrastructure-modules/file)
 - [Local File Module Provider](http://localhost:3000/resources/infrastructure-modules/file/local)

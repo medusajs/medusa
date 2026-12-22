@@ -149,7 +149,7 @@ export const generatedEditDates = {
   "app/commerce-modules/auth/auth-identity-and-actor-types/page.mdx": "2025-01-07T09:02:27.235Z",
   "app/commerce-modules/api-key/page.mdx": "2025-04-17T08:48:16.605Z",
   "app/commerce-modules/auth/create-actor-type/page.mdx": "2026-08-11T20:23:31.801Z",
-  "app/infrastructure-modules/page.mdx": "2026-08-24T08:32:03.166Z",
+  "app/infrastructure-modules/page.mdx": "2026-12-22T03:54:45.990Z",
   "app/infrastructure-modules/workflow-engine/redis/page.mdx": "2026-09-11T07:40:12.302Z",
   "app/infrastructure-modules/notification/sendgrid/page.mdx": "2026-09-11T07:40:12.304Z",
   "app/commerce-modules/api-key/concepts/page.mdx": "2026-07-15T16:14:31.757Z",
@@ -165,7 +165,7 @@ export const generatedEditDates = {
   "app/infrastructure-modules/file/local/page.mdx": "2026-12-08T20:39:25.253Z",
   "app/infrastructure-modules/notification/send-notification/page.mdx": "2025-05-20T07:51:40.714Z",
   "app/infrastructure-modules/file/page.mdx": "2025-04-17T08:29:00.672Z",
-  "app/infrastructure-modules/event/page.mdx": "2025-12-04T13:39:18.058Z",
+  "app/infrastructure-modules/event/page.mdx": "2026-12-22T03:54:44.383Z",
   "app/infrastructure-modules/cache/create/page.mdx": "2025-03-27T14:53:13.309Z",
   "app/admin-widget-injection-zones/page.mdx": "2026-11-13T06:08:52.217Z",
   "app/infrastructure-modules/notification/page.mdx": "2025-06-25T10:48:23.838Z",
@@ -529,5 +529,6 @@ export const generatedEditDates = {
   "app/commerce-modules/store-credit/workflows/page.mdx": "2026-11-27T14:25:19.686Z",
   "app/enterprise/rbac/admin-customizations/page.mdx": "2026-12-17T09:28:40.399Z",
   "app/enterprise/sso/provider-options/page.mdx": "2026-12-14T12:37:45.046Z",
-  "app/medusa-cli/commands/bundle-analyze/page.mdx": "2026-12-18T10:03:10.252Z"
+  "app/medusa-cli/commands/bundle-analyze/page.mdx": "2026-12-18T10:03:10.252Z",
+  "app/infrastructure-modules/event/postgres/page.mdx": "2026-12-22T03:55:00.898Z"
 }

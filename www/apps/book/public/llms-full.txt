@@ -17423,6 +17423,7 @@ Whether Medusa retries the failed subscriber depends on the Event Module you use
 
 - [Local Event Module](undefined/resources/infrastructure-modules/event/local): Medusa never retries the subscriber.
 - [Redis Event Module](undefined/resources/infrastructure-modules/event/redis): By default, Medusa doesn't retry the subscriber and logs a warning that retrying isn't configured. If you set the `attempts` property in the module's `jobOptions` option to a number greater than `1`, Medusa retries the event up to that number of attempts. On retry, only the subscribers that failed run again. Subscribers that succeeded in a previous attempt don't run again.
+- [Postgres Event Module](undefined/resources/infrastructure-modules/event/postgres): By default, Medusa doesn't retry the subscriber and keeps the event as a dead letter. If you set the `attempts` property in the module's `jobOptions` option to a number greater than `1`, Medusa retries the event up to that number of attempts, running only the subscribers that failed.
 
 If a part of your subscriber is independent from the rest, wrap it in a `try...catch` block so that its failure doesn't stop the rest of the subscriber. For example:
 
@@ -17507,7 +17508,7 @@ An in-process subscriber:
 
 So, only use in-process subscribers for work that's safe to miss, such as clearing a cache. For example, the [Caching Module](undefined/resources/infrastructure-modules/caching) uses an in-process subscriber to invalidate cached data when data changes.
 
-The Local and Redis Event Modules support in-process subscribers. A custom Event Module that doesn't support them handles an in-process subscriber as a regular subscriber.
+The Local, Redis, and Postgres Event Modules support in-process subscribers. A custom Event Module that doesn't support them handles an in-process subscriber as a regular subscriber.
 
 ***
 
@@ -17515,10 +17516,11 @@ The Local and Redis Event Modules support in-process subscribers. A custom Event
 
 The subscription and emitting of events is handled by an Event Module, an Infrastructure Module that implements the pub/sub functionalities of Medusa's event system.
 
-Medusa provides two Event Modules out of the box:
+Medusa provides the following Event Modules out of the box:
 
 - [Local Event Module](undefined/resources/infrastructure-modules/event/local), used by default. It's useful for development, as you don't need additional setup to use it.
 - [Redis Event Module](undefined/resources/infrastructure-modules/event/redis), which is useful in production. It uses [Redis](https://redis.io/) to implement Medusa's pub/sub events system.
+- [Postgres Event Module](undefined/resources/infrastructure-modules/event/postgres), which uses your application's PostgreSQL database to implement the pub/sub events system without Redis. It doesn't support grouped events yet.
 
 Medusa's [architecture](undefined/learn/introduction/architecture) also allows you to build a custom Event Module that uses a different service or logic to implement the pub/sub system. Learn how to build an Event Module in [this guide](undefined/resources/infrastructure-modules/event/create).
 
@@ -59419,6 +59421,200 @@ Medusa provides the following Event Modules. You can use one of them, or [Create
 
 - [Local](undefined/infrastructure-modules/event/local)
 - [Redis](undefined/infrastructure-modules/event/redis)
+- [Postgres](undefined/infrastructure-modules/event/postgres)
+
+
+# Postgres Event Module
+
+The Postgres Event Module uses your Medusa application's PostgreSQL database to implement Medusa's pub/sub events system, without Redis.
+
+The module stores each emitted event in a database table. Medusa instances running in `worker` or `shared` mode then deliver the event to its subscribers at least once. The module retries failed subscribers with a backoff, and it keeps events that fail all their attempts as dead letters that you can list and retry.
+
+The Postgres Event Module is available since Medusa [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1).
+
+Your AI agent can perform the steps in this guide. Run the following prompt in your agent from your Medusa application's directory:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/resources/infrastructure-modules/event/postgres.md and set up the Postgres Event Module in my Medusa application
+```
+
+***
+
+## Postgres Event Module Limitations
+
+The Postgres Event Module doesn't support the following features yet:
+
+- Grouped events. Emitting an event with an `eventGroupId` in its metadata throws an error. Medusa groups the events that workflows emit, such as with the [emitEventStep](undefined/references/helper-steps/emitEventStep), so the module can't handle those events yet.
+- Delayed events, priorities, and job deduplication. The module ignores the related emit options, such as `delay`, `priority`, and `jobId`, and logs a warning once for each ignored option.
+
+Delivery is at least once, so a subscriber can run more than once for the same event. For example, a subscriber runs again if the Medusa instance crashes while delivering the event. Write subscribers that are safe to run more than once.
+
+***
+
+## Cloud Considerations
+
+On Cloud, Medusa provisions a managed [Redis](undefined/cloud/redis) instance for each environment and configures the [Redis Event Module](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/event/redis) to use it. So, you don't need to register an Event Module for your deployed application.
+
+***
+
+## Register the Postgres Event Module
+
+### Prerequisites
+
+- [Medusa application set up locally](undefined/cloud/setup-locally)
+
+The module uses your Medusa application's database connection, so it doesn't need a connection URL.
+
+Add the module into the `modules` property of the exported object in `medusa-config.ts`:
+
+```ts title="medusa-config.ts"
+import { defineConfig } from "@medusajs/framework/utils"
+
+// ...
+
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@medusajs/medusa/event-bus-postgres",
+      options: {
+        jobOptions: {
+          attempts: 3,
+          backoff: {
+            type: "exponential",
+            delay: 1000,
+          },
+        },
+      },
+    },
+  ],
+})
+```
+
+Then, run the migrations to create the `event_bus_message` table that the module stores events in:
+
+```bash
+npx medusa db:migrate
+```
+
+### Postgres Event Module Options
+
+|Option|Description|Required|Default|
+|---|---|---|---|
+|`concurrency`|A number indicating how many events a Medusa instance delivers at once.|No|`10`|
+|`pollIntervalMs`|A number indicating how often, in milliseconds, an idle instance checks the database for events to deliver.|No|`1000`|
+|`subscriberTimeoutMs`|A number indicating how long, in milliseconds, a subscriber can run before its attempt counts as failed. The module can't cancel the subscriber, so it keeps running in the background.|No|`60000`|
+|`deadLetterRetentionDays`|A number indicating how many days the module keeps [dead letters](#manage-dead-letters) before deleting them.|No|`30`|
+|`jobOptions`|An object of default delivery options for every emitted event. It accepts the following properties:   `attempts`: A number indicating how many times the module attempts to deliver the event before it becomes a dead letter. Defaults to `1`.  `backoff`: How long to wait before retrying a failed delivery. It's either a number of milliseconds for a fixed delay, or an object with a `type` property set to `fixed` or `exponential`, and a `delay` property in milliseconds. An `exponential` backoff doubles the delay after every failed attempt. The delay is at most one day. Without a backoff, the module retries immediately. Options that you pass to the Event Module's `emit` method override these defaults.|No|`{ attempts: 1 }`|
+
+***
+
+## Retry Failed Subscribers
+
+By default, the Postgres Event Module attempts to deliver each event once. If a subscriber throws an error, the event becomes a [dead letter](#manage-dead-letters) right away.
+
+To retry failed subscribers, set the `attempts` property in the `jobOptions` option to the maximum number of attempts, as shown in the [registration example](#register-the-postgres-event-module).
+
+When one or more subscribers of an event fail, the module retries the event until it reaches the number of attempts. Only the subscribers that failed run again in a retry. Subscribers that succeeded in a previous attempt don't run again.
+
+Set a stable `subscriberId` in your [subscriber's configuration](undefined/docs/learn/fundamentals/events-and-subscribers). Otherwise, a retry that runs on another Medusa instance or after a restart runs the subscribers that already succeeded again.
+
+Learn more about how Medusa handles subscriber errors in the [Events and Subscribers](undefined/docs/learn/fundamentals/events-and-subscribers#error-handling-in-subscribers) chapter.
+
+***
+
+## Manage Dead Letters
+
+When an event's subscribers still fail after its last attempt, the module keeps the event as a dead letter for the number of days in the `deadLetterRetentionDays` option.
+
+A dead letter stores the event's data and metadata, and the error messages of its failed subscribers in plain text. So, set the retention to what your data-retention policy allows.
+
+The Postgres Event Module's service has two methods to manage dead letters:
+
+- `listDeadLetters`: Lists dead letters, newest first. It accepts an optional object with the `eventName`, `limit`, and `offset` properties to filter and paginate the dead letters. The `limit` defaults to `50` and is at most `500`.
+- `retryDeadLetters`: Queues the dead letters with the specified IDs for delivery again, with their attempts reset. Only the subscribers that didn't succeed run again. It returns the IDs of the dead letters it queued.
+
+For example, to retry the dead letters of the `order.placed` event, create a step that uses the methods, then use the step in a workflow:
+
+```ts title="src/workflows/retry-dead-letters.ts"
+import {
+  createStep,
+  createWorkflow,
+  StepResponse,
+  WorkflowResponse,
+} from "@medusajs/framework/workflows-sdk"
+import { Modules } from "@medusajs/framework/utils"
+import type {
+  IPostgresEventBusService,
+} from "@medusajs/medusa/event-bus-postgres"
+
+const retryDeadLettersStep = createStep(
+  "retry-dead-letters",
+  async (_, { container }) => {
+    const eventBus = container
+      .resolve<IPostgresEventBusService>(Modules.EVENT_BUS)
+
+    const deadLetters = await eventBus.listDeadLetters({
+      eventName: "order.placed",
+    })
+
+    const retriedIds = await eventBus.retryDeadLetters(
+      deadLetters.map((deadLetter) => deadLetter.id)
+    )
+
+    return new StepResponse(retriedIds)
+  }
+)
+
+export const retryDeadLettersWorkflow = createWorkflow(
+  "retry-dead-letters",
+  () => {
+    const retriedIds = retryDeadLettersStep()
+
+    return new WorkflowResponse(retriedIds)
+  }
+)
+```
+
+Each dead letter that `listDeadLetters` returns has the following properties:
+
+- `id`: The dead letter's ID.
+- `name`: The event's name.
+- `data`: The event's data payload.
+- `metadata`: The event's metadata.
+- `attempts`: The number of failed attempts.
+- `completed_subscriber_ids`: The IDs of the subscribers that succeeded. Retrying the dead letter skips them.
+- `last_error`: The error messages of the failed subscribers in the last attempt.
+- `failed_at`: The date the event's delivery failed for good.
+
+You can execute the workflow from an [API route](undefined/docs/learn/fundamentals/api-routes) or a [scheduled job](undefined/docs/learn/fundamentals/scheduled-jobs).
+
+***
+
+## Database Maintenance
+
+The module inserts every event into the `event_bus_message` table, updates it when an instance claims it for delivery, and deletes it once delivered. So, the table accumulates dead tuples quickly under load, and PostgreSQL's default autovacuum settings may react late, which slows down event delivery.
+
+On a busy store, configure PostgreSQL to vacuum the table more often:
+
+```sql
+ALTER TABLE event_bus_message SET (
+  autovacuum_vacuum_scale_factor = 0.01,
+  autovacuum_vacuum_threshold = 1000
+);
+```
+
+***
+
+## Test the Module
+
+To test the module, start the Medusa application:
+
+```bash
+npm run dev
+```
+
+Then, emit an event that has a subscriber outside a workflow, since the module doesn't support the grouped events that workflows emit yet. The module stores the event in the `event_bus_message` table and delivers it to its subscribers. Once delivered, the module deletes the event from the table.
 
 
 # Redis Event Module
@@ -61073,6 +61269,7 @@ The following Event modules are provided by Medusa. You can also create your own
 
 - [Redis](undefined/infrastructure-modules/event/redis)
 - [Local](undefined/infrastructure-modules/event/local)
+- [Postgres](undefined/infrastructure-modules/event/postgres)
 
 ***
 

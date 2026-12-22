@@ -1332,6 +1332,10 @@ export const filesMap = [
     "pathname": "/infrastructure-modules/event"
   },
   {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/event/postgres/page.mdx",
+    "pathname": "/infrastructure-modules/event/postgres"
+  },
+  {
     "filePath": "/www/apps/resources/app/infrastructure-modules/event/redis/page.mdx",
     "pathname": "/infrastructure-modules/event/redis"
   },
