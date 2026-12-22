@@ -1,0 +1,526 @@
+import type { Clock } from "@medusajs/framework/utils/distributed-dispatcher"
+import { Dispatcher } from "../dispatcher"
+import {
+  CLAIM_MESSAGES,
+  DELETE_AND_CLAIM_NEXT,
+  DELETE_DELIVERED,
+  MARK_DEAD,
+  MessageRow,
+  PURGE_BATCH_SIZE,
+  PURGE_DEAD,
+  RECORD_FAILURE,
+  RELEASE_HELD,
+} from "../sql"
+
+/**
+ * A clock whose timers fire only when the test advances it.
+ */
+function fakeClock() {
+  let now = 0
+  let nextId = 0
+  const timers = new Map<number, { at: number; fn: () => void }>()
+  const clock: Clock & { advance(ms: number): void } = {
+    now: () => now,
+    setTimeout(fn, ms) {
+      const id = ++nextId
+      timers.set(id, { at: now + Math.max(ms, 0), fn })
+      return id
+    },
+    clearTimeout(handle) {
+      timers.delete(handle as number)
+    },
+    advance(ms) {
+      now += ms
+      for (const [id, timer] of [...timers].sort(
+        ([, a], [, b]) => a.at - b.at
+      )) {
+        if (timer.at <= now && timers.delete(id)) {
+          timer.fn()
+        }
+      }
+    },
+  }
+  return clock
+}
+
+const tick = () => new Promise((resolve) => setImmediate(resolve))
+
+/**
+ * Lets the dispatcher run until nothing more can happen without the clock.
+ * Only for asserting that something did not happen; otherwise use `until`.
+ */
+async function settle() {
+  for (let i = 0; i < 20; i++) {
+    await tick()
+  }
+}
+
+async function until(condition: () => boolean) {
+  for (let i = 0; i < 1000; i++) {
+    if (condition()) {
+      return
+    }
+    await tick()
+  }
+  throw new Error("Timed out waiting for the condition")
+}
+
+const row = (overrides: Partial<MessageRow> = {}): MessageRow => ({
+  id: "evbus_1",
+  event_name: "order.placed",
+  data: {},
+  metadata: null,
+  max_attempts: 1,
+  backoff: null,
+  attempts: 0,
+  deliveries: 1,
+  completed_subscriber_ids: [],
+  ...overrides,
+})
+
+type Subscriber = (event: unknown) => Promise<void>
+
+function setup({
+  rows = [] as MessageRow[],
+  subscribers = {} as Record<string, Subscriber>,
+  concurrency = 10,
+  writeRowCount = 1,
+  purgeRowCounts = [] as number[],
+  claimError = undefined as Error | undefined,
+} = {}) {
+  const pending = [...rows]
+  const queries: { sql: string; params: unknown[] }[] = []
+  const claims: number[] = []
+  const client = {
+    async query(sql: string, params: unknown[] = []) {
+      queries.push({ sql, params })
+      if (sql === CLAIM_MESSAGES) {
+        claims.push(params[2] as number)
+        if (claimError) {
+          throw claimError
+        }
+        const claimed = pending.splice(0, params[2] as number)
+        return { rows: claimed, rowCount: claimed.length }
+      }
+      if (sql === DELETE_AND_CLAIM_NEXT) {
+        const [next] = pending.splice(0, 1)
+        return {
+          rows: [{ deleted: writeRowCount, next: next ?? null }],
+          rowCount: 1,
+        }
+      }
+      if (sql.includes("min(available_at)")) {
+        return { rows: [{ at: null }], rowCount: 1 }
+      }
+      if (sql === PURGE_DEAD) {
+        return { rows: [], rowCount: purgeRowCounts.shift() ?? 0 }
+      }
+      return { rows: [], rowCount: writeRowCount }
+    },
+  }
+  const logger = {
+    warn: jest.fn(),
+    error: jest.fn(),
+    info: jest.fn(),
+    debug: jest.fn(),
+  }
+  const clock = fakeClock()
+  const dispatcher = new Dispatcher({
+    client: client as never,
+    clock,
+    owner: "evbus_owner",
+    logger: logger as never,
+    concurrency,
+    pollIntervalMs: 60_000,
+    subscriberTimeoutMs: 500,
+    deadLetterRetentionDays: 30,
+    subscribersOf: () =>
+      Object.entries(subscribers).map(([id, subscriber]) => ({
+        id,
+        subscriber,
+      })),
+    toEvent: (message) => ({ name: message.event_name, data: message.data }),
+  })
+  // A delivered row is deleted by the statement that claims the next.
+  const written = (sql: string) =>
+    queries
+      .filter(
+        (query) =>
+          query.sql === sql ||
+          (sql === DELETE_DELIVERED && query.sql === DELETE_AND_CLAIM_NEXT)
+      )
+      .map((query) =>
+        query.sql === DELETE_AND_CLAIM_NEXT
+          ? query.params.slice(0, 2)
+          : query.params
+      )
+  return { dispatcher, clock, logger, claims, written, pending, queries }
+}
+
+describe("Dispatcher", () => {
+  it("deletes a delivered event", async () => {
+    const delivered = jest.fn(async () => undefined)
+    const { dispatcher, written } = setup({
+      rows: [row()],
+      subscribers: { a: delivered },
+    })
+
+    dispatcher.start()
+    await until(() => written(DELETE_DELIVERED).length === 1)
+
+    expect(delivered).toHaveBeenCalledTimes(1)
+    expect(written(DELETE_DELIVERED)).toEqual([["evbus_1", "evbus_owner"]])
+    await dispatcher.stop(0)
+  })
+
+  it("deletes a delivered event and claims the next for its slot in one statement", async () => {
+    const delivered: unknown[] = []
+    const { dispatcher, queries } = setup({
+      rows: [
+        row({ id: "a", data: "a" }),
+        row({ id: "b", data: "b" }),
+        row({ id: "c", data: "c" }),
+      ],
+      concurrency: 1,
+      subscribers: {
+        s: async (event: any) => {
+          delivered.push(event.data)
+        },
+      },
+    })
+
+    dispatcher.start()
+    await until(() => delivered.length === 3)
+    await dispatcher.stop(0)
+
+    expect(delivered).toEqual(["a", "b", "c"])
+    // The pass claimed only the first; each delivery claimed the next.
+    const statements = queries
+      .filter(({ sql }) =>
+        [CLAIM_MESSAGES, DELETE_AND_CLAIM_NEXT, DELETE_DELIVERED].includes(sql)
+      )
+      .map(({ sql, params }) => [sql, params[0]])
+    expect(statements.slice(0, 4)).toEqual([
+      [CLAIM_MESSAGES, "evbus_owner"],
+      [DELETE_AND_CLAIM_NEXT, "a"],
+      [DELETE_AND_CLAIM_NEXT, "b"],
+      [DELETE_AND_CLAIM_NEXT, "c"],
+    ])
+    expect(
+      queries.find(({ sql }) => sql === DELETE_AND_CLAIM_NEXT)?.params
+    ).toEqual(["a", "evbus_owner", 10_500])
+  })
+
+  it("claims nothing in place of an event delivered while stopping", async () => {
+    let finish!: () => void
+    const { dispatcher, queries, pending } = setup({
+      rows: [row({ id: "a" }), row({ id: "b" })],
+      concurrency: 1,
+      subscribers: {
+        s: () => new Promise<void>((resolve) => (finish = resolve)),
+      },
+    })
+
+    dispatcher.start()
+    await until(() => finish !== undefined)
+    const stopped = dispatcher.stop(10_000)
+    finish()
+    await stopped
+
+    expect(
+      queries.filter(({ sql }) => sql === DELETE_DELIVERED).map((q) => q.params)
+    ).toEqual([["a", "evbus_owner"]])
+    expect(queries.some(({ sql }) => sql === DELETE_AND_CLAIM_NEXT)).toBe(false)
+    expect(pending.map(({ id }) => id)).toEqual(["b"])
+  })
+
+  it("runs only the subscribers that have not succeeded", async () => {
+    const done = jest.fn(async () => undefined)
+    const pending = jest.fn(async () => undefined)
+    const { dispatcher, written } = setup({
+      rows: [row({ completed_subscriber_ids: ["done"] })],
+      subscribers: { done, pending },
+    })
+
+    dispatcher.start()
+    await until(() => written(DELETE_DELIVERED).length === 1)
+
+    expect(done).not.toHaveBeenCalled()
+    expect(pending).toHaveBeenCalledTimes(1)
+    await dispatcher.stop(0)
+  })
+
+  it("schedules the retry with the exponential backoff of its attempt", async () => {
+    const fails = jest.fn(async () => {
+      throw new Error("boom")
+    })
+    const backoff = { type: "exponential", delay: 300 }
+    const { dispatcher, written } = setup({
+      rows: [
+        row({ id: "first", max_attempts: 3, backoff }),
+        row({ id: "second", max_attempts: 3, backoff, attempts: 1 }),
+      ],
+      subscribers: { fails },
+    })
+
+    dispatcher.start()
+    await until(() => written(RECORD_FAILURE).length === 2)
+
+    expect(
+      written(RECORD_FAILURE).map(([id, , completed, dead, delayMs, error]) => [
+        id,
+        completed,
+        dead,
+        delayMs,
+        error,
+      ])
+    ).toEqual([
+      ["first", "[]", false, 300, "fails: boom"],
+      ["second", "[]", false, 600, "fails: boom"],
+    ])
+    await dispatcher.stop(0)
+  })
+
+  it("makes an event dead on its last failed attempt", async () => {
+    const { dispatcher, written } = setup({
+      rows: [row({ max_attempts: 2, attempts: 1, deliveries: 2 })],
+      subscribers: {
+        fails: async () => {
+          throw new Error("boom")
+        },
+      },
+    })
+
+    dispatcher.start()
+    await until(() => written(RECORD_FAILURE).length === 1)
+
+    expect(written(RECORD_FAILURE)[0][3]).toBe(true)
+    await dispatcher.stop(0)
+  })
+
+  it("fails an attempt whose subscriber times out, and keeps its slot until it returns", async () => {
+    let finish!: () => void
+    const hangs = jest.fn(
+      () => new Promise<void>((resolve) => (finish = resolve))
+    )
+    const { dispatcher, clock, claims, written, pending } = setup({
+      rows: [row()],
+      subscribers: { hangs },
+      concurrency: 1,
+    })
+
+    dispatcher.start()
+    await until(() => hangs.mock.calls.length === 1)
+    clock.advance(500)
+    await until(() => written(RECORD_FAILURE).length === 1)
+
+    expect(written(RECORD_FAILURE)[0][5]).toBe(
+      "hangs: Subscriber timed out after 500ms"
+    )
+
+    // The timed-out subscriber still runs, so nothing more is claimed.
+    pending.push(row({ id: "next" }))
+    const before = claims.length
+    dispatcher.wake()
+    await settle()
+    expect(claims.length).toBe(before)
+
+    finish()
+    await until(() => hangs.mock.calls.length === 2)
+    expect(claims.length).toBeGreaterThan(before)
+    finish()
+    await dispatcher.stop(0)
+  })
+
+  it("takes one slot per event, however many of its subscribers time out", async () => {
+    const finishers: (() => void)[] = []
+    const hangs = async (event: any) => {
+      if (event.name === "hung") {
+        await new Promise<void>((resolve) => finishers.push(() => resolve()))
+      }
+    }
+    const delivered = jest.fn(async () => undefined)
+    const { dispatcher, clock, written, pending } = setup({
+      rows: [row({ id: "hung", event_name: "hung" })],
+      subscribers: { a: hangs, b: hangs, c: delivered },
+      concurrency: 2,
+    })
+
+    dispatcher.start()
+    await until(() => finishers.length === 2)
+    clock.advance(500)
+    await until(() => written(RECORD_FAILURE).length === 1)
+
+    pending.push(row({ id: "next" }))
+    dispatcher.wake()
+    await until(() => written(DELETE_DELIVERED).length === 1)
+    expect(written(DELETE_DELIVERED)).toEqual([["next", "evbus_owner"]])
+
+    finishers.forEach((finish) => finish())
+    await dispatcher.stop(0)
+  })
+
+  it("logs one error while timed-out subscribers hold every slot", async () => {
+    let finish!: () => void
+    const hangs = jest.fn(
+      () => new Promise<void>((resolve) => (finish = resolve))
+    )
+    const { dispatcher, clock, logger, written, pending } = setup({
+      rows: [row()],
+      subscribers: { hangs },
+      concurrency: 1,
+    })
+    const saturated = () =>
+      logger.error.mock.calls.filter(([message]) =>
+        message.includes("hold every delivery slot")
+      ).length
+
+    dispatcher.start()
+    await until(() => hangs.mock.calls.length === 1)
+    clock.advance(500)
+    await until(() => written(RECORD_FAILURE).length === 1)
+    dispatcher.wake()
+    await until(() => saturated() === 1)
+
+    dispatcher.wake()
+    await settle()
+    dispatcher.wake()
+    await settle()
+    expect(saturated()).toBe(1)
+
+    pending.push(row({ id: "next" }))
+    finish()
+    await until(() => hangs.mock.calls.length === 2)
+    clock.advance(500)
+    await until(() => written(RECORD_FAILURE).length === 2)
+    dispatcher.wake()
+    await until(() => saturated() === 2)
+    finish()
+    await dispatcher.stop(0)
+  })
+
+  it("makes an event dead without running it once its lease expired 3 times", async () => {
+    const subscriber = jest.fn(async () => undefined)
+    const { dispatcher, written } = setup({
+      rows: [row({ id: "poison", deliveries: 4 }), row({ deliveries: 3 })],
+      subscribers: { subscriber },
+    })
+
+    dispatcher.start()
+    await until(
+      () =>
+        written(MARK_DEAD).length === 1 &&
+        written(DELETE_DELIVERED).length === 1
+    )
+
+    expect(written(MARK_DEAD)).toEqual([
+      [
+        "poison",
+        "evbus_owner",
+        "The lease expired 3 times without the delivery finishing",
+      ],
+    ])
+    expect(subscriber).toHaveBeenCalledTimes(1)
+    await dispatcher.stop(0)
+  })
+
+  it("logs a delivery that finished after its lease was lost", async () => {
+    const { dispatcher, logger } = setup({
+      rows: [row()],
+      subscribers: { a: async () => undefined },
+      writeRowCount: 0,
+    })
+
+    dispatcher.start()
+    await until(() => logger.warn.mock.calls.length > 0)
+
+    expect(logger.warn).toHaveBeenCalledWith(
+      expect.stringContaining("was no longer held by this instance")
+    )
+    await dispatcher.stop(0)
+  })
+
+  it("logs a failed claim and claims again on the next poll", async () => {
+    const { dispatcher, clock, logger, claims } = setup({
+      claimError: new Error("connection lost"),
+    })
+
+    dispatcher.start()
+    await until(() => logger.error.mock.calls.length === 1)
+    expect(logger.error).toHaveBeenCalledWith(
+      expect.stringContaining("connection lost")
+    )
+
+    const before = claims.length
+    clock.advance(60_000)
+    await until(() => claims.length > before)
+    await dispatcher.stop(0)
+  })
+
+  it("purges expired dead letters in batches until a batch is not full", async () => {
+    const { dispatcher, written } = setup({
+      purgeRowCounts: [PURGE_BATCH_SIZE, 3],
+    })
+
+    await dispatcher.purgeDeadLetters()
+
+    expect(written(PURGE_DEAD)).toEqual([[30], [30]])
+  })
+
+  it("hands back the events still being delivered when it stops", async () => {
+    const { dispatcher, clock, written, logger } = setup({
+      rows: [row()],
+      subscribers: { hangs: () => new Promise(() => {}) },
+    })
+    dispatcher.start()
+    await settle()
+
+    const stopping = dispatcher.stop(100)
+    await settle()
+    clock.advance(100)
+    await stopping
+
+    expect(written(RELEASE_HELD)).toEqual([["evbus_owner"]])
+    expect(logger.warn).toHaveBeenCalledWith(
+      expect.stringContaining("handed back 1 event(s)")
+    )
+  })
+
+  it("skips the write of a delivery that finishes after it was handed back", async () => {
+    let finish!: () => void
+    const slow = jest.fn(
+      () => new Promise<void>((resolve) => (finish = resolve))
+    )
+    const { dispatcher, clock, written, logger } = setup({
+      rows: [row()],
+      subscribers: { slow },
+    })
+    dispatcher.start()
+    await until(() => slow.mock.calls.length === 1)
+
+    const stopping = dispatcher.stop(100)
+    await settle()
+    clock.advance(100)
+    await stopping
+    finish()
+    await until(() => logger.debug.mock.calls.length === 1)
+
+    expect(written(DELETE_DELIVERED)).toEqual([])
+    expect(logger.debug).toHaveBeenCalledWith(
+      expect.stringContaining("finished after it was handed back")
+    )
+  })
+
+  it("hands back nothing when no delivery is in progress", async () => {
+    const { dispatcher, written } = setup({
+      rows: [row()],
+      subscribers: { a: async () => undefined },
+    })
+    dispatcher.start()
+    await until(() => written(DELETE_DELIVERED).length === 1)
+
+    await dispatcher.stop(100)
+
+    expect(written(RELEASE_HELD)).toEqual([])
+  })
+})

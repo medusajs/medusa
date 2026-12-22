@@ -6,7 +6,6 @@ import {
   TestEventUtils,
   medusaIntegrationTestRunner,
 } from "@medusajs/test-utils"
-import path from "path"
 import {
   adminHeaders,
   createAdminUser,
@@ -18,7 +17,7 @@ jest.setTimeout(50000)
 const readExportFile = async (filePath: string) => {
   const asLocalPath = filePath.replace("http://localhost:9000", os.tmpdir())
   const fileContent = await fs.readFile(asLocalPath, { encoding: "utf-8" })
-  await fs.rm(path.dirname(asLocalPath), { recursive: true, force: true })
+  await fs.rm(asLocalPath, { force: true })
   return fileContent
 }
 
