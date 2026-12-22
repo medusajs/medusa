@@ -521,3 +521,95 @@ describe("WorkflowsModuleService operations", () => {
     })
   })
 })
+
+describe("retryCompensation", () => {
+  it("reverts again the steps that failed to revert", async () => {
+    const id = nextId("revert")
+    let canRevert = false
+    const revertible = createStep(
+      `${id}-revertible`,
+      async () => new StepResponse("done"),
+      async () => {
+        if (!canRevert) {
+          throw new Error("cannot revert")
+        }
+      }
+    )
+    const fail = createStep(`${id}-fail`, async () => {
+      throw new Error("broken")
+    })
+    createWorkflow({ name: id, retentionTime: 60 }, () => {
+      revertible()
+      fail()
+      return new WorkflowResponse(undefined)
+    })
+    await engine.service.run(id, { transactionId: "trx", throwOnError: false })
+    const status = async () =>
+      (
+        await engine.service.retrieveWorkflowExecution({
+          workflow_id: id,
+          transaction_id: "trx",
+        })
+      ).status
+
+    expect(await status()).toEqual("failed")
+    const failedAgain = await engine.service.retryCompensation(id, {
+      transactionId: "trx",
+      throwOnError: false,
+    })
+    expect(failedAgain.acknowledgement.hasFailed).toBe(true)
+
+    canRevert = true
+    const { acknowledgement } = await engine.service.retryCompensation(id, {
+      transactionId: "trx",
+    })
+    expect(acknowledgement.hasFailed).toBe(false)
+    expect(await status()).toEqual("compensated")
+
+    await expect(
+      engine.service.retryCompensation(id, { transactionId: "trx" })
+    ).rejects.toEqual(ofType(MedusaError.Types.NOT_ALLOWED))
+  })
+})
+
+describe("listWorkflowJobs", () => {
+  it("lists scheduled workflows with their last kept run", async () => {
+    const id = nextId("job")
+    const step = createStep(`${id}-step`, async () => new StepResponse("done"))
+    const job = sdkCreateWorkflow(
+      {
+        name: id,
+        retentionTime: 60,
+        schedule: { interval: 20, numberOfExecutions: 1 },
+      },
+      () => {
+        step()
+        return new WorkflowResponse(undefined)
+      }
+    )
+    await engine.service.registerWorkflows([job])
+    await engine.service.__hooks.onApplicationStart()
+
+    let jobs = await engine.service.listWorkflowJobs()
+    for (let i = 0; i < 100 && !jobs[0]?.last_execution?.status; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      jobs = await engine.service.listWorkflowJobs()
+    }
+
+    expect(jobs).toEqual([
+      expect.objectContaining({
+        workflow_id: id,
+        cron: null,
+        interval: 20,
+        number_of_executions: 1,
+        remaining_executions: 0,
+        next_run_at: null,
+        last_run_at: expect.any(Date),
+        last_execution: {
+          id: expect.any(String),
+          status: expect.stringMatching(/running|succeeded/),
+        },
+      }),
+    ])
+  })
+})

@@ -884,6 +884,10 @@ export class Engine {
     return this.store.queryRuns(filter, page)
   }
 
+  async listSchedules() {
+    return this.store.listSchedules()
+  }
+
   /**
    * Sets every instance's heartbeat to now, so recovery takes none for dead,
    * such as after the database was restored from a snapshot.

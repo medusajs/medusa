@@ -15,6 +15,10 @@ import { MedusaError } from "@medusajs/framework/utils"
 import { fromLegacyRunState, toLegacyRunState } from "./state"
 import { TransactionView } from "./transaction-view"
 
+function toDate(date?: Date | null) {
+  return date ? new Date(date) : null
+}
+
 /**
  * A run in the shape of the old `workflow_execution` row, which the admin
  * dashboard and the HTTP API read.
@@ -45,6 +49,12 @@ export function toExecutionDTO(
       run.retentionMs === null || run.retentionMs === undefined
         ? null
         : Math.round(run.retentionMs / 1000),
+    status: run.status,
+    result: run.result,
+    finished_at: toDate(run.finishedAt),
+    retain_until: toDate(run.retainUntil),
+    parent_run_id: run.parentRunId ?? null,
+    parent_step_id: run.parentStepId ?? null,
     created_at: new Date(run.createdAt),
     updated_at: new Date(run.updatedAt),
     deleted_at: null,
@@ -57,6 +67,8 @@ const FILTER_KEYS = new Set([
   "workflow_id",
   "transaction_id",
   "state",
+  "status",
+  "parent_run_id",
   "q",
   "created_at",
 ])
@@ -100,9 +112,23 @@ function statuses(states: string[]): RunStatus[] {
   return [...new Set(states.flatMap(fromLegacyRunState))]
 }
 
-function stateFilter(state: unknown, filter: RunFilter) {
+/**
+ * `state` and `status` both filter the run's status, so a run has to match
+ * both.
+ */
+function stateFilter(
+  key: "state" | "status",
+  state: unknown,
+  filter: RunFilter
+) {
+  const toStatuses = (values: string[]) =>
+    key === "state" ? statuses(values) : (values as RunStatus[])
+  const include = (values: string[]) => {
+    filter.status = intersect(filter.status, toStatuses(values)) as RunStatus[]
+  }
+
   if (typeof state !== "object" || state === null || Array.isArray(state)) {
-    filter.status = statuses(list(state))
+    include(list(state))
     return
   }
   let included: string[] | undefined
@@ -116,14 +142,14 @@ function stateFilter(state: unknown, filter: RunFilter) {
     } else if (operator === "$ne" || operator === "$nin") {
       excluded = [...(excluded ?? []), ...list(operand)]
     } else {
-      invalid(`Unsupported operator ${operator} on state`)
+      invalid(`Unsupported operator ${operator} on ${key}`)
     }
   }
   if (included) {
-    filter.status = statuses(included)
+    include(included)
   }
   if (excluded) {
-    filter.statusNot = statuses(excluded)
+    filter.statusNot = [...(filter.statusNot ?? []), ...toStatuses(excluded)]
   }
 }
 
@@ -187,7 +213,11 @@ export function toRunFilter(
         filter.q = String(value)
         break
       case "state":
-        stateFilter(value, filter)
+      case "status":
+        stateFilter(key, value, filter)
+        break
+      case "parent_run_id":
+        filter.parentRunId = String(value)
         break
       case "created_at":
         createdAtFilter(value, filter)

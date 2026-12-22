@@ -1,6 +1,6 @@
 import { Acknowledgement } from "../../../workflows-sdk"
 import { PaginatedResponse } from "../../common/response"
-import { AdminWorkflowExecution } from "./entities"
+import { AdminWorkflowExecution, AdminWorkflowJob } from "./entities"
 
 export interface AdminWorkflowExecutionResponse {
   /**
@@ -18,4 +18,15 @@ export type AdminWorkflowExecutionListResponse = PaginatedResponse<{
 
 export type AdminWorkflowRunResponse = {
   acknowledgement: Acknowledgement
+}
+
+export interface AdminWorkflowJobListResponse {
+  /**
+   * The list of jobs.
+   */
+  workflow_jobs: AdminWorkflowJob[]
+  /**
+   * The total number of jobs.
+   */
+  count: number
 }
