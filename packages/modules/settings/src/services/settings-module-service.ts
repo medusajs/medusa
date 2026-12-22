@@ -27,6 +27,7 @@ import {
   generateEntityColumns,
   getComputedColumnRegistry,
   getEntityOverrideRegistry,
+  mergeDefaultVisibleColumns,
   PropertyLabel as PropertyLabelType,
 } from "@/utils"
 import { SettingsModuleOptions } from "@/types"
@@ -326,11 +327,12 @@ export default class SettingsModuleService
       activeViewPref.value.viewConfigurationId !== null
     ) {
       try {
-        return await this.retrieveViewConfiguration(
+        const view = await this.retrieveViewConfiguration(
           activeViewPref.value.viewConfigurationId,
           {},
           sharedContext
         )
+        return this.withMergedDefaultColumns_(view, entity)
       } catch (error) {
         // View configuration might have been deleted
       }
@@ -359,7 +361,28 @@ export default class SettingsModuleService
       sharedContext
     )
 
-    return systemDefaults.length > 0 ? systemDefaults[0] : null
+    return systemDefaults.length > 0
+      ? this.withMergedDefaultColumns_(systemDefaults[0], entity)
+      : null
+  }
+
+  /**
+   * Merge default-visible columns registered after a system default view was
+   * saved. Personal views are returned unchanged: their column configuration
+   * is entirely user-managed.
+   */
+  protected withMergedDefaultColumns_(
+    view: SettingsTypes.ViewConfigurationDTO,
+    entity: string
+  ): SettingsTypes.ViewConfigurationDTO {
+    if (!view.is_system_default) {
+      return view
+    }
+    return mergeDefaultVisibleColumns(
+      this.entityDiscoveryService_,
+      entity,
+      view
+    )
   }
 
   @InjectManager()
@@ -410,7 +433,9 @@ export default class SettingsModuleService
       sharedContext
     )
 
-    return systemDefaults.length > 0 ? systemDefaults[0] : null
+    return systemDefaults.length > 0
+      ? this.withMergedDefaultColumns_(systemDefaults[0], entity)
+      : null
   }
 
   @InjectManager()

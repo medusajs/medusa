@@ -84,3 +84,4 @@ yarn migration:create           # after any change in src/models
 - A system default view cannot have a `user_id` (`INVALID_DATA`), and only one system default per entity is allowed (`DUPLICATE_ERROR`).
 - `setActiveViewConfiguration` throws if the view belongs to another entity or to another user.
 - `getActiveViewConfiguration` falls back from the stored preference, to the user's oldest personal view, to the system default. A stored `viewConfigurationId: null` skips the personal-view fallback.
+- Saved system default views are merged at read time with newly registered default-visible columns (`mergeDefaultVisibleColumns` in `src/utils/column-merger.ts`): columns unknown to the view are added, ordered by `defaultFieldOrdering` when the saved order still follows the default, otherwise appended at the end; user-hidden columns (in `column_order` but not `visible_columns`) are never re-added. Personal views are returned unchanged. Nothing is persisted.
