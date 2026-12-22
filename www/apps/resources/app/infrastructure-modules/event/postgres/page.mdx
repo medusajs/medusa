@@ -53,7 +53,7 @@ On Cloud, Medusa provisions a managed [Redis](!cloud!/redis) instance for each e
   },
 ]} />
 
-The module uses your Medusa application's database connection, so it doesn't need a connection URL.
+By default, the module uses your Medusa application's database connection, so it doesn't need a connection URL. To store events in another database, refer to the [Store Events in a Separate Database](#store-events-in-a-separate-database) section.
 
 Add the module into the `modules` property of the exported object in `medusa-config.ts`:
 
@@ -141,7 +141,7 @@ npx medusa db:migrate
       </Table.Cell>
       <Table.Cell>
 
-      A number indicating how often, in milliseconds, an idle instance checks the database for events to deliver.
+      A number indicating how often, in milliseconds, an idle instance checks the database for events to deliver. The module ignores it when you set `idlePollIntervalMs`.
 
       </Table.Cell>
       <Table.Cell>
@@ -152,6 +152,72 @@ npx medusa db:migrate
       <Table.Cell>
 
       `1000`
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `idlePollIntervalMs`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      A number of milliseconds that turns on [idle mode](#idle-mode-for-suspending-databases) and sets how often an idle instance checks the database for events to deliver, instead of `pollIntervalMs`. Use it with databases that suspend when unused, such as Neon.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      \-
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `notifier`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      An object that configures a Redis notifier to [wake other Medusa instances](#wake-other-instances-with-redis) when an event is emitted. It has a `type` property that must be `redis`, and a `url` property with the Redis connection URL.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      \-
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `database`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      An object that configures a [separate database](#store-events-in-a-separate-database) to store events in, instead of your Medusa application's database. It accepts the same properties as other modules' `database` option, such as `clientUrl`, `schema`, and `driverOptions`.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      \-
 
       </Table.Cell>
     </Table.Row>
@@ -415,6 +481,221 @@ Each dead letter that `listDeadLetters` returns has the following properties:
 - `failed_at`: The date the event's delivery failed for good.
 
 You can execute the workflow from an [API route](!docs!/learn/fundamentals/api-routes) or a [scheduled job](!docs!/learn/fundamentals/scheduled-jobs).
+
+---
+
+## Idle Mode for Suspending Databases
+
+Some PostgreSQL providers, such as Neon, suspend a database after a few minutes without queries to save costs. By default, the module checks the database for events every second, which keeps such a database awake.
+
+To let the database suspend, set the `idlePollIntervalMs` option. It turns on idle mode, where the module:
+
+- Checks when the next event is due after delivering events, such as a delayed event or a retry, and waits until then.
+- Runs no query while nothing is waiting for delivery, until an event is emitted on the same Medusa instance, another instance [wakes it through the notifier](#wake-other-instances-with-redis), or the `idlePollIntervalMs` interval passes.
+- Runs maintenance tasks, such as deleting old dead letters, only while the database is in use, and at least every 12 hours.
+
+For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@medusajs/medusa/event-bus-postgres",
+      options: {
+        // check for events every 10 minutes while idle
+        idlePollIntervalMs: 10 * 60 * 1000,
+        notifier: {
+          type: "redis",
+          url: process.env.REDIS_URL,
+        },
+      },
+    },
+  ],
+})
+```
+
+Set `idlePollIntervalMs` higher than the time your database waits before it suspends, which is five minutes on Neon. Otherwise, the module's checks keep the database awake. The module logs a warning if you set it below five minutes.
+
+<Note>
+
+When your deployment runs separate `server` and `worker` instances, also set the [notifier](#wake-other-instances-with-redis) option. Otherwise, an event emitted on a `server` instance waits for the worker's next check, which can be as long as `idlePollIntervalMs`. The module logs a warning at startup on a `server` instance in idle mode without a notifier.
+
+</Note>
+
+---
+
+## Wake Other Instances with Redis
+
+Only Medusa instances running in `worker` or `shared` mode deliver events. When you emit an event on a `server` instance, a worker finds it on its next check of the database.
+
+To deliver events at once, set the `notifier` option with a Redis connection URL. When an event is emitted, the module then publishes a wake-up message through Redis, and one worker with free capacity checks the database for the event. When a worker has more due events than it can deliver at once, it also wakes another worker to take the rest.
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@medusajs/medusa/event-bus-postgres",
+      options: {
+        notifier: {
+          type: "redis",
+          url: process.env.REDIS_URL,
+        },
+      },
+    },
+  ],
+})
+```
+
+If the notifier's `type` isn't `redis` or the `url` is missing, Medusa throws an error at startup. When the Workflow Engine Module uses a Redis notifier with the same URL, the two modules share their Redis connections.
+
+The notifier only speeds up delivery. If a wake-up message is lost, for example, while Redis is unreachable, the event waits for a worker's next check of the database.
+
+---
+
+## Store Events in a Separate Database
+
+By default, the module stores events in your Medusa application's database. To store them in a separate database, set the `database` option, as you would for any other module:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  // ...
+  modules: [
+    {
+      resolve: "@medusajs/medusa/event-bus-postgres",
+      options: {
+        database: {
+          clientUrl: process.env.EVENT_BUS_DATABASE_URL,
+        },
+      },
+    },
+  ],
+})
+```
+
+The `db:migrate` command then creates the `event_bus_message` table in that database, and Medusa instances deliver events from it.
+
+As for other modules, `EVENT_BUS_DATABASE_*` environment variables fill in the settings that the `database` option leaves out. The environment variables alone don't turn on a separate database, so you must set the `database` option.
+
+<Note>
+
+If the separate database is remote, set the `ssl` property in the `database` option's `driverOptions` to verify its certificate.
+
+</Note>
+
+---
+
+## Metrics
+
+The module records the following metrics with [OpenTelemetry](!docs!/learn/debugging-and-testing/instrumentation), under the `@medusajs/event-bus-postgres` meter. Medusa exports them only when you configure a metric reader in the `registerOtel` function of your `instrumentation.ts` file. Otherwise, recording them has no cost.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Metric
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Type
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `event_bus.deliveries`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Counter
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The number of subscriber runs, with the `event_name`, `subscriber_id`, and `outcome` (`success` or `failure`) attributes. The `subscriber_id` is `anonymous` for subscribers without a `subscriberId` in their configuration.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `event_bus.delivery.duration`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Histogram
+
+      </Table.Cell>
+      <Table.Cell>
+
+      How long, in milliseconds, a subscriber ran, with the `event_name` attribute. Its buckets are at 100, 1000, and 10000 milliseconds.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `event_bus.dead_letters`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Counter
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The number of events that became [dead letters](#manage-dead-letters), with the `event_name` attribute.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `event_bus.queue.depth`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Gauge
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The number of events in the queue, with the `event_name` and `status` (`pending` or `dead`) attributes.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `event_bus.queue.lag`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Gauge
+
+      </Table.Cell>
+      <Table.Cell>
+
+      How long, in milliseconds, the oldest due event has waited for delivery, with the `event_name` attribute.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+The module reads the gauges from samples of the queue that it takes while delivering events, at most every 15 seconds for pending events and every five minutes for dead letters. So, reading the gauges never queries the database.
+
+The gauges describe the whole queue, and every Medusa instance that delivers events reports the same values. So, aggregate them across instances with `max` rather than `sum`. Instances in `server` mode don't report them.
 
 ---
 
