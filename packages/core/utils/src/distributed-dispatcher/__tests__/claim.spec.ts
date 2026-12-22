@@ -25,10 +25,10 @@ describe("claimSql", () => {
          LIMIT $3
          FOR UPDATE OF m SKIP LOCKED
        )
-       UPDATE queue_message
+       UPDATE queue_message m
        SET claimed_by = $1,
            available_at = now() + ($2::bigint * interval '1 millisecond')
-       WHERE id IN (SELECT id FROM claim_picked)
+       WHERE m.id IN (SELECT id FROM claim_picked)
        RETURNING m.id`)
   })
 

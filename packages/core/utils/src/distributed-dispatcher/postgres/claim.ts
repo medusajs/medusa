@@ -15,7 +15,8 @@ export const msInterval = (value: string) =>
 export interface ClaimSql {
   table: string
   /**
-   * The alias rows are selected under, which the other parts may use.
+   * The alias rows are selected and updated under, which the other parts may
+   * use.
    */
   alias?: string
   /**
@@ -56,9 +57,8 @@ export function claimSql(claim: ClaimSql) {
   const key = identifier(claim.key ?? "id", "key")
   const ownerColumn = identifier(claim.ownerColumn, "ownerColumn")
   const leaseColumn = identifier(claim.leaseColumn, "leaseColumn")
-  const selected = alias
-    ? `${alias}.${key} FROM ${table} ${alias}`
-    : `${key} FROM ${table}`
+  const target = alias ? `${table} ${alias}` : table
+  const targetKey = alias ? `${alias}.${key}` : key
   const lock = alias
     ? `FOR UPDATE OF ${alias} SKIP LOCKED`
     : `FOR UPDATE SKIP LOCKED`
@@ -68,15 +68,15 @@ export function claimSql(claim: ClaimSql) {
     ...(claim.alsoSet ?? []),
   ].join(",\n           ")
   return `WITH claim_picked AS MATERIALIZED (
-         SELECT ${selected}
+         SELECT ${targetKey} FROM ${target}
          WHERE ${claim.where}
          ORDER BY ${claim.orderBy}
          LIMIT ${claim.limit}
          ${lock}
        )
-       UPDATE ${table}
+       UPDATE ${target}
        SET ${set}
-       WHERE ${key} IN (SELECT ${key} FROM claim_picked)
+       WHERE ${targetKey} IN (SELECT ${key} FROM claim_picked)
        RETURNING ${claim.returning}`
 }
 
