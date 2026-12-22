@@ -173,6 +173,22 @@ export default class PaymentModuleService
     amount: BigNumberInput,
     currencyCode: string
   ): BigNumberInput {
+    let numericAmount: number
+    try {
+      numericAmount = new BigNumber(amount).numeric
+    } catch {
+      numericAmount = NaN
+    }
+
+    if (!Number.isFinite(numericAmount) || numericAmount < 0) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        `roundToCurrencyPrecision received an invalid amount: "${amount}". Amount must be a finite, non-negative number.`
+      )
+    }
+
+    currencyCode = currencyCode.toUpperCase()
+
     let precision: number | undefined = undefined
     try {
       precision = Intl.NumberFormat(undefined, {

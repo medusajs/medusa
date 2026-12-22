@@ -37,4 +37,38 @@ describe("roundToCurrencyPrecision", () => {
   it("should keep the full precision for a malformed currency code", () => {
     expect(roundToCurrencyPrecision(200.12345, "xx")).toBe(200.12345)
   })
+
+  it("should still round a valid positive amount", () => {
+    expect(roundToCurrencyPrecision(100.456, "usd")).toBe(100.46)
+  })
+
+  it("should throw for a negative amount", () => {
+    expect(() => roundToCurrencyPrecision(-10, "usd")).toThrow(
+      /invalid amount/i
+    )
+  })
+
+  it("should throw for NaN", () => {
+    expect(() => roundToCurrencyPrecision(NaN, "usd")).toThrow(
+      /invalid amount/i
+    )
+  })
+
+  it('should throw for the string "NaN"', () => {
+    expect(() =>
+      roundToCurrencyPrecision("NaN" as unknown as number, "usd")
+    ).toThrow(/invalid amount/i)
+  })
+
+  it("should throw for null", () => {
+    expect(() =>
+      roundToCurrencyPrecision(null as unknown as number, "usd")
+    ).toThrow(/invalid amount/i)
+  })
+
+  it("should throw for a garbage string", () => {
+    expect(() =>
+      roundToCurrencyPrecision("not-a-number" as unknown as number, "usd")
+    ).toThrow(/invalid amount/i)
+  })
 })
