@@ -130,6 +130,12 @@ export type AuthMfaVerifyResponse = AuthMfaFactorResponse & {
    * the user.
    */
   recovery_codes?: string[]
+  /**
+   * A new token with MFA completed, returned only when the verification
+   * enables the factor. The SDK stores it, since the token or session used
+   * for the request no longer passes routes that require MFA.
+   */
+  token?: string
 }
 
 /**
@@ -383,7 +389,8 @@ export class Auth {
      * @param body - The verification details.
      * @param headers - Headers to pass in the request.
      * @returns The verified MFA factor, and the first set of recovery codes
-     * when the verification enables the factor.
+     * and a new token when the verification enables the factor. The new token
+     * is stored, like after a login.
      *
      * @tags auth
      *
@@ -398,7 +405,7 @@ export class Auth {
       body: AuthMfaVerifyPayload,
       headers?: ClientHeaders
     ) => {
-      return await this.client.fetch<AuthMfaVerifyResponse>(
+      const response = await this.client.fetch<AuthMfaVerifyResponse>(
         `/auth/mfa/factors/${encodeURIComponent(id)}/verify`,
         {
           method: "POST",
@@ -406,6 +413,12 @@ export class Auth {
           headers,
         }
       )
+
+      if (response.token) {
+        await this.setToken_(response.token)
+      }
+
+      return response
     },
 
     /**
