@@ -1,0 +1,624 @@
+import {
+  Modules,
+  ModulesSdkUtils,
+  composeMessage,
+} from "@medusajs/framework/utils"
+import { moduleIntegrationTestRunner } from "@medusajs/test-utils"
+import { setTimeout as sleep } from "node:timers/promises"
+import { fromKnex } from "@medusajs/framework/utils/distributed-dispatcher"
+import PostgresEventBusService from "../../src/services/event-bus-postgres"
+import {
+  CLAIM_MESSAGES,
+  DELETE_DELIVERED,
+  MARK_DEAD,
+  RECORD_FAILURE,
+  RELEASE_HELD,
+} from "../../src/services/sql"
+import { EventBusPostgresModuleOptions } from "../../src/types"
+
+jest.setTimeout(60_000)
+
+const moduleOptions: EventBusPostgresModuleOptions = {
+  pollIntervalMs: 50,
+  subscriberTimeoutMs: 500,
+}
+
+const logger = {
+  info: () => {},
+  warn: () => {},
+  error: () => {},
+  debug: () => {},
+} as any
+
+async function waitFor(
+  condition: () => boolean | Promise<boolean>,
+  timeoutMs = 10_000
+) {
+  const deadline = Date.now() + timeoutMs
+  while (!(await condition())) {
+    if (Date.now() > deadline) {
+      throw new Error("Timed out waiting for the condition")
+    }
+    await sleep(20)
+  }
+}
+
+const message = (name: string, data: Record<string, unknown> = {}) =>
+  composeMessage(name, {
+    data,
+    action: "created",
+    source: "test",
+    object: "test",
+  })
+
+moduleIntegrationTestRunner<PostgresEventBusService>({
+  moduleName: Modules.EVENT_BUS,
+  resolve: __dirname + "/../../src",
+  // The schema comes from the migration, so the suite covers it.
+  pathToMigrations: __dirname + "/../../src/migrations",
+  moduleOptions,
+  testSuite: ({ service: appEventBus, medusaApp, dbConfig }) => {
+    describe("Postgres event bus", () => {
+      let eventBus: PostgresEventBusService
+      let knex: ReturnType<typeof ModulesSdkUtils.createPgConnection>
+      const instances: PostgresEventBusService[] = []
+
+      const rows = async () =>
+        (
+          await knex.raw(
+            `SELECT * FROM event_bus_message ORDER BY created_at, id`
+          )
+        ).rows
+
+      // Another instance on the same database, as a second process would be.
+      const createInstance = (
+        workerMode: "worker" | "server" | "shared" = "worker",
+        options: EventBusPostgresModuleOptions = moduleOptions
+      ) => {
+        const instance = new PostgresEventBusService(
+          { logger, eventBusPostgresConnection: knex },
+          options,
+          { worker_mode: workerMode } as any
+        )
+        instances.push(instance)
+        return instance
+      }
+
+      const start = (bus: PostgresEventBusService) =>
+        (bus as any).__hooks.onApplicationStart()
+
+      beforeAll(() => {
+        knex = ModulesSdkUtils.createPgConnection({
+          clientUrl: dbConfig.clientUrl,
+          schema: dbConfig.schema,
+        })
+      })
+
+      afterAll(async () => {
+        await knex.destroy()
+      })
+
+      // The runner starts the app, so its event bus already dispatches. The
+      // tests drive dispatchers of their own instead.
+      beforeEach(async () => {
+        await medusaApp.onApplicationPrepareShutdown()
+        eventBus = createInstance()
+      })
+
+      afterEach(async () => {
+        await medusaApp.onApplicationShutdown()
+        for (const instance of instances.splice(0)) {
+          await (instance as any).__hooks.onApplicationShutdown()
+        }
+      })
+
+      it("loads as the event bus module and dispatches once the app starts", async () => {
+        const subscriber = jest.fn().mockResolvedValue(undefined)
+        appEventBus.subscribe("booted", subscriber)
+        await medusaApp.onApplicationStart()
+
+        await appEventBus.emit(message("booted"))
+
+        await waitFor(() => subscriber.mock.calls.length === 1)
+        await waitFor(async () => (await rows()).length === 0)
+      })
+
+      describe("emit", () => {
+        it("stores one row per event, and none for events without a queued subscriber", async () => {
+          eventBus.subscribe("with-subscriber", jest.fn())
+          eventBus.subscribe("inline-only", jest.fn(), { inProcess: true })
+
+          await eventBus.emit([
+            message("with-subscriber"),
+            message("without-subscriber"),
+            message("inline-only"),
+          ])
+
+          const stored = await rows()
+          expect(stored).toEqual([
+            expect.objectContaining({
+              event_name: "with-subscriber",
+              status: "pending",
+              attempts: 0,
+              deliveries: 0,
+              max_attempts: 1,
+              owner: null,
+            }),
+          ])
+        })
+
+        it("runs in-process subscribers on the emitting instance without storing a row", async () => {
+          const inProcess = jest.fn().mockResolvedValue(undefined)
+          eventBus.subscribe("inline-event", inProcess, { inProcess: true })
+
+          await eventBus.emit(message("inline-event", { id: "1" }))
+
+          await waitFor(() => inProcess.mock.calls.length === 1)
+          expect(inProcess).toHaveBeenCalledWith(
+            expect.objectContaining({ name: "inline-event", data: { id: "1" } })
+          )
+          expect(await rows()).toHaveLength(0)
+        })
+
+        it("resolves attempts and backoff from message, emit and module options", async () => {
+          const bus = createInstance("server", {
+            ...moduleOptions,
+            jobOptions: { attempts: 2, backoff: 100 },
+          })
+          bus.subscribe("*", jest.fn())
+
+          await bus.emit(message("module-defaults"))
+          await bus.emit(message("emit-options"), {
+            attempts: 3,
+            backoff: { type: "exponential", delay: 50 },
+          })
+          await bus.emit(
+            { ...message("message-options"), options: { attempts: 4 } },
+            { attempts: 3 }
+          )
+
+          const stored = await rows()
+          expect(
+            stored.map((row) => [row.event_name, row.max_attempts, row.backoff])
+          ).toEqual([
+            ["module-defaults", 2, 100],
+            ["emit-options", 3, { type: "exponential", delay: 50 }],
+            ["message-options", 4, 100],
+          ])
+        })
+
+        it("rejects grouped events", async () => {
+          eventBus.subscribe("grouped", jest.fn())
+          const grouped = message("grouped")
+          grouped.metadata = { ...grouped.metadata, eventGroupId: "group-1" }
+
+          await expect(eventBus.emit(grouped)).rejects.toThrow(
+            "doesn't support grouped events"
+          )
+          await expect(
+            eventBus.releaseGroupedEvents("group-1")
+          ).resolves.toBeUndefined()
+          expect(await rows()).toHaveLength(0)
+        })
+      })
+
+      describe("delivery", () => {
+        it("delivers an event and deletes its row", async () => {
+          const subscriber = jest.fn().mockResolvedValue(undefined)
+          eventBus.subscribe("delivered", subscriber)
+          await start(eventBus)
+
+          await eventBus.emit(message("delivered", { id: "1" }))
+
+          await waitFor(() => subscriber.mock.calls.length === 1)
+          expect(subscriber).toHaveBeenCalledWith({
+            name: "delivered",
+            data: { id: "1" },
+            metadata: expect.objectContaining({
+              source: "test",
+              object: "test",
+              action: "created",
+              created_at: expect.any(Date),
+              published_at: expect.any(Date),
+            }),
+          })
+          await waitFor(async () => (await rows()).length === 0)
+        })
+
+        it("delivers to wildcard subscribers", async () => {
+          const wildcard = jest.fn().mockResolvedValue(undefined)
+          eventBus.subscribe("*", wildcard)
+          await start(eventBus)
+
+          await eventBus.emit([message("first"), message("second")])
+
+          await waitFor(() => wildcard.mock.calls.length === 2)
+          expect(
+            wildcard.mock.calls.map(([event]) => event.name).sort()
+          ).toEqual(["first", "second"])
+        })
+
+        it("delivers an event emitted on a server instance from a worker", async () => {
+          const server = createInstance("server")
+          const subscriber = jest.fn().mockResolvedValue(undefined)
+          server.subscribe("server-event", subscriber)
+          await start(server)
+
+          await server.emit(message("server-event"))
+          expect(await rows()).toHaveLength(1)
+
+          const worker = createInstance("worker")
+          worker.subscribe("server-event", subscriber)
+          await start(worker)
+          await waitFor(() => subscriber.mock.calls.length === 1)
+        })
+
+        it("finds events emitted while it was stopped, by polling", async () => {
+          const emitter = createInstance("server")
+          emitter.subscribe("polled", jest.fn())
+          const subscriber = jest.fn().mockResolvedValue(undefined)
+          eventBus.subscribe("polled", subscriber)
+          await start(eventBus)
+
+          // Emitted from another instance, so nothing wakes this dispatcher.
+          await emitter.emit(message("polled"))
+
+          await waitFor(() => subscriber.mock.calls.length === 1)
+        })
+      })
+
+      describe("retries", () => {
+        it("retries only the subscribers that failed", async () => {
+          const succeeds = jest.fn().mockResolvedValue(undefined)
+          const failsOnce = jest
+            .fn()
+            .mockRejectedValueOnce(new Error("boom"))
+            .mockResolvedValue(undefined)
+          eventBus.subscribe("partial", succeeds, { subscriberId: "succeeds" })
+          eventBus.subscribe("partial", failsOnce, {
+            subscriberId: "fails-once",
+          })
+          await start(eventBus)
+
+          await eventBus.emit(message("partial"), { attempts: 2 })
+
+          await waitFor(() => failsOnce.mock.calls.length === 2)
+          await waitFor(async () => (await rows()).length === 0)
+          expect(succeeds).toHaveBeenCalledTimes(1)
+        })
+
+        it("schedules the retry after the backoff", async () => {
+          const fails = jest.fn().mockRejectedValue(new Error("boom"))
+          eventBus.subscribe("backoff", fails, { subscriberId: "fails" })
+          await start(eventBus)
+
+          await eventBus.emit(message("backoff"), {
+            attempts: 3,
+            backoff: { type: "fixed", delay: 60_000 },
+          })
+
+          await waitFor(() => fails.mock.calls.length === 1)
+          await waitFor(async () => (await rows())[0]?.attempts === 1)
+          const [row] = (
+            await knex.raw(
+              `SELECT attempts, owner, completed_subscriber_ids, last_error,
+                    extract(epoch FROM available_at - updated_at) * 1000 AS delay_ms
+             FROM event_bus_message`
+            )
+          ).rows
+          expect(row).toEqual({
+            attempts: 1,
+            owner: null,
+            completed_subscriber_ids: [],
+            last_error: "fails: boom",
+            delay_ms: "60000.000000",
+          })
+        })
+      })
+
+      describe("dead letters", () => {
+        it("keeps an event that exhausted its attempts, and retries only its failed subscribers", async () => {
+          const succeeds = jest.fn().mockResolvedValue(undefined)
+          let fail = true
+          const flaky = jest.fn(async () => {
+            if (fail) {
+              throw new Error("down")
+            }
+          })
+          eventBus.subscribe("dead", succeeds, { subscriberId: "succeeds" })
+          eventBus.subscribe("dead", flaky, { subscriberId: "flaky" })
+          await start(eventBus)
+
+          await eventBus.emit(message("dead", { id: "1" }), { attempts: 2 })
+
+          await waitFor(async () => (await rows())[0]?.status === "dead")
+          expect(flaky).toHaveBeenCalledTimes(2)
+          expect(succeeds).toHaveBeenCalledTimes(1)
+
+          const deadLetters = await eventBus.listDeadLetters()
+          expect(deadLetters).toEqual([
+            {
+              id: expect.stringMatching(/^evbus_/),
+              name: "dead",
+              data: { id: "1" },
+              metadata: expect.objectContaining({ source: "test" }),
+              attempts: 2,
+              completed_subscriber_ids: ["succeeds"],
+              last_error: "flaky: down",
+              failed_at: expect.any(Date),
+            },
+          ])
+          expect(
+            await eventBus.listDeadLetters({ eventName: "other" })
+          ).toEqual([])
+
+          fail = false
+          expect(
+            await eventBus.retryDeadLetters([
+              deadLetters[0].id,
+              "evbus_unknown",
+            ])
+          ).toEqual([deadLetters[0].id])
+
+          await waitFor(() => flaky.mock.calls.length === 3)
+          await waitFor(async () => (await rows()).length === 0)
+          expect(succeeds).toHaveBeenCalledTimes(1)
+        })
+
+        it("fails an attempt whose subscriber times out, without stalling other events", async () => {
+          const hangs = jest.fn(() => new Promise<void>(() => {}))
+          const other = jest.fn().mockResolvedValue(undefined)
+          eventBus.subscribe("hangs", hangs, { subscriberId: "hangs" })
+          eventBus.subscribe("other", other)
+          await start(eventBus)
+
+          await eventBus.emit(message("hangs"))
+          await waitFor(() => hangs.mock.calls.length === 1)
+          await eventBus.emit(message("other"))
+
+          await waitFor(() => other.mock.calls.length === 1)
+          await waitFor(async () => (await rows())[0]?.status === "dead")
+          const [deadLetter] = await eventBus.listDeadLetters()
+          expect(deadLetter.last_error).toBe(
+            "hangs: Subscriber timed out after 500ms"
+          )
+        })
+
+        it("lists dead letters newest first, a page at a time", async () => {
+          eventBus.subscribe("*", jest.fn())
+          await eventBus.emit([
+            message("listed", { n: 1 }),
+            message("listed", { n: 2 }),
+            message("listed", { n: 3 }),
+            message("other", { n: 4 }),
+          ])
+          await knex.raw(
+            `UPDATE event_bus_message SET status = 'dead',
+             available_at = now() - ((data->>'n')::int * interval '1 hour')`
+          )
+          const page = async (options: object) =>
+            (await eventBus.listDeadLetters(options)).map(
+              ({ data }) => (data as { n: number }).n
+            )
+
+          expect(await page({})).toEqual([1, 2, 3, 4])
+          expect(await page({ eventName: "listed" })).toEqual([1, 2, 3])
+          expect(
+            await page({ eventName: "listed", limit: 2, offset: 1 })
+          ).toEqual([2, 3])
+        })
+
+        it("purges dead letters past the configured retention", async () => {
+          const bus = createInstance("worker", {
+            ...moduleOptions,
+            deadLetterRetentionDays: 7,
+          })
+          bus.subscribe("old", jest.fn())
+          await bus.emit([message("old"), message("old")])
+          const [old, recent] = await rows()
+          await knex.raw(
+            `UPDATE event_bus_message SET status = 'dead',
+             available_at = now() - CASE WHEN id = ? THEN interval '8 days' ELSE interval '6 days' END`,
+            [old.id]
+          )
+
+          await start(bus)
+
+          await waitFor(async () => (await rows()).length === 1)
+          expect((await rows())[0].id).toBe(recent.id)
+        })
+
+        it("purges dead letters older than 30 days", async () => {
+          eventBus.subscribe("old", jest.fn())
+          await eventBus.emit([message("old"), message("old")])
+          const [old, recent] = await rows()
+          await knex.raw(
+            `UPDATE event_bus_message SET status = 'dead',
+             available_at = now() - CASE WHEN id = ? THEN interval '31 days' ELSE interval '29 days' END`,
+            [old.id]
+          )
+
+          // The purge runs when the dispatcher starts, then hourly.
+          await start(eventBus)
+
+          await waitFor(async () => (await rows()).length === 1)
+          expect((await rows())[0].id).toBe(recent.id)
+        })
+      })
+
+      describe("several dispatchers", () => {
+        it("delivers each event once across dispatchers", async () => {
+          const delivered: string[] = []
+          const buses = [createInstance(), createInstance(), createInstance()]
+          for (const bus of buses) {
+            bus.subscribe("shared", async (event) => {
+              await sleep(5)
+              delivered.push((event.data as { id: string }).id)
+            })
+            await start(bus)
+          }
+
+          const ids = Array.from({ length: 100 }, (_, i) => String(i))
+          await buses[0].emit(ids.map((id) => message("shared", { id })))
+
+          await waitFor(() => delivered.length >= ids.length)
+          // Stopped, the dispatchers can't deliver anything more.
+          for (const bus of buses) {
+            await (bus as any).__hooks.onApplicationShutdown()
+          }
+          expect(delivered.sort()).toEqual([...ids].sort())
+          expect(await rows()).toHaveLength(0)
+        })
+
+        it("never claims a row another dispatcher holds a lease on", async () => {
+          let release!: () => void
+          const held = new Promise<void>((resolve) => (release = resolve))
+          const first = createInstance("worker", {
+            ...moduleOptions,
+            subscriberTimeoutMs: 30_000,
+          })
+          const firstSubscriber = jest.fn(() => held)
+          first.subscribe("leased", firstSubscriber)
+          await start(first)
+
+          await first.emit(message("leased"))
+          await waitFor(() => firstSubscriber.mock.calls.length === 1)
+
+          const claimed = await fromKnex(knex).query(CLAIM_MESSAGES, [
+            "evbus_second",
+            30_000,
+            10,
+          ])
+          expect(claimed.rows).toEqual([])
+          const [row] = await rows()
+          expect(row.owner).toEqual(expect.stringMatching(/^evbus_/))
+          expect(row.deliveries).toBe(1)
+
+          release()
+          await waitFor(async () => (await rows()).length === 0)
+        })
+
+        it("ignores the writes of a dispatcher that lost its lease", async () => {
+          const client = fromKnex(knex)
+          eventBus.subscribe("lost", jest.fn())
+          await eventBus.emit(message("lost"))
+          const {
+            rows: [claimed],
+          } = await client.query<{ id: string }>(CLAIM_MESSAGES, [
+            "evbus_a",
+            30_000,
+            10,
+          ])
+          // Its lease expired and another dispatcher claimed the row.
+          await knex.raw(`UPDATE event_bus_message SET owner = 'evbus_b'`)
+          const [before] = await rows()
+
+          const writes = await Promise.all([
+            client.query(DELETE_DELIVERED, [claimed.id, "evbus_a"]),
+            client.query(RECORD_FAILURE, [
+              claimed.id,
+              "evbus_a",
+              "[]",
+              true,
+              0,
+              "boom",
+            ]),
+            client.query(MARK_DEAD, [claimed.id, "evbus_a", "dead"]),
+          ])
+
+          expect(writes.map(({ rowCount }) => rowCount)).toEqual([0, 0, 0])
+          expect(await rows()).toEqual([before])
+        })
+      })
+
+      describe("crashes", () => {
+        // A row a dispatcher claimed and never finished: its process died.
+        const leaveClaimed = async (deliveries: number, leaseEndsInMs = 0) => {
+          await knex.raw(
+            `UPDATE event_bus_message
+             SET owner = 'evbus_crashed', deliveries = ?,
+                 available_at = now() + (? * interval '1 millisecond')`,
+            [deliveries, leaseEndsInMs]
+          )
+        }
+
+        it("delivers a crashed delivery again once its lease expires", async () => {
+          const deliveredAfterLease: boolean[] = []
+          let leaseEnd: string
+          // Compared on the database's clock, which sets the lease.
+          eventBus.subscribe("crashed", async () => {
+            const { rows } = await knex.raw(
+              `SELECT now() >= ?::timestamptz AS after`,
+              [leaseEnd]
+            )
+            deliveredAfterLease.push(rows[0].after)
+          })
+          await eventBus.emit(message("crashed"))
+          await leaveClaimed(1, 500)
+          leaseEnd = (
+            await knex.raw(
+              `SELECT available_at::text AS at FROM event_bus_message`
+            )
+          ).rows[0].at
+
+          await start(eventBus)
+
+          await waitFor(() => deliveredAfterLease.length === 1)
+          expect(deliveredAfterLease).toEqual([true])
+          await waitFor(async () => (await rows()).length === 0)
+        })
+
+        it("delivers at once a row handed back at shutdown, without counting the claim", async () => {
+          const subscriber = jest.fn().mockResolvedValue(undefined)
+          eventBus.subscribe("handed-back", subscriber)
+          await eventBus.emit(message("handed-back"))
+          await leaveClaimed(1, 60_000)
+
+          await fromKnex(knex).query(RELEASE_HELD, ["evbus_crashed"])
+          const [row] = (
+            await knex.raw(
+              `SELECT owner, deliveries, available_at <= now() AS due
+               FROM event_bus_message`
+            )
+          ).rows
+          expect(row).toEqual({ owner: null, deliveries: 0, due: true })
+
+          await start(eventBus)
+          await waitFor(() => subscriber.mock.calls.length === 1)
+        })
+
+        it("redelivers a message whose lease expired fewer than 3 times", async () => {
+          const subscriber = jest.fn().mockResolvedValue(undefined)
+          eventBus.subscribe("crashed", subscriber)
+          await eventBus.emit(message("crashed"))
+          await leaveClaimed(2)
+
+          await start(eventBus)
+
+          await waitFor(() => subscriber.mock.calls.length === 1)
+        })
+
+        it("makes a message dead once its lease expired 3 times, without running its subscribers", async () => {
+          const subscriber = jest.fn().mockResolvedValue(undefined)
+          eventBus.subscribe("poison", subscriber)
+          await eventBus.emit(message("poison"))
+          await leaveClaimed(3)
+
+          await start(eventBus)
+
+          await waitFor(async () => (await rows())[0]?.status === "dead")
+          expect(subscriber).not.toHaveBeenCalled()
+          const [deadLetter] = await eventBus.listDeadLetters()
+          expect(deadLetter).toEqual(
+            expect.objectContaining({
+              name: "poison",
+              attempts: 0,
+              last_error:
+                "The lease expired 3 times without the delivery finishing",
+            })
+          )
+        })
+      })
+    })
+  },
+})

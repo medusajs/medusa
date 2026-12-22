@@ -82,6 +82,7 @@
     "@medusajs/customer": "2.25.1",
     "@medusajs/draft-order": "2.25.1",
     "@medusajs/event-bus-local": "2.25.1",
+    "@medusajs/event-bus-postgres": "2.25.1",
     "@medusajs/event-bus-redis": "2.25.1",
     "@medusajs/file": "2.25.1",
     "@medusajs/file-local": "2.25.1",
