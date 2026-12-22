@@ -1,0 +1,228 @@
+import { OperatorMap } from "../dal"
+
+/**
+ * A subscriber registered on this instance.
+ */
+export type EventSubscriberDTO = {
+  /**
+   * The subscriber's ID. It's `null` for a subscriber registered without one,
+   * whose generated ID differs in every process.
+   */
+  id: string | null
+  /**
+   * The events it listens to. `*` is every event.
+   */
+  events: string[]
+  /**
+   * The application file, or the package, that registered it.
+   */
+  source: string | null
+  /**
+   * Whether it runs on the instance that emits the event, instead of through
+   * the queue. The event bus doesn't store its events or failures.
+   */
+  in_process: boolean
+}
+
+/**
+ * The last failure of one subscriber of an event.
+ */
+export type EventSubscriberErrorDTO = {
+  /**
+   * The subscriber's ID. It's `null` for a subscriber registered without one.
+   */
+  subscriber_id: string | null
+  message: string
+  stack: string | null
+}
+
+/**
+ * An event whose delivery failed for good.
+ */
+export type FailedEventDTO = {
+  id: string
+  name: string
+  /**
+   * Failed attempts. It's `0` when the event's workers stopped during delivery.
+   */
+  attempts: number
+  max_attempts: number
+  ordering_key: string | null
+  /**
+   * Subscribers that succeeded. A retry skips them.
+   */
+  completed_subscriber_ids: string[]
+  /**
+   * The failure of each subscriber in the last attempt. It's empty when the
+   * event's workers stopped during delivery.
+   */
+  errors: EventSubscriberErrorDTO[]
+  /**
+   * The failures as one text.
+   */
+  last_error: string | null
+  /**
+   * Failed subscribers that are no longer registered for the event.
+   */
+  missing_subscriber_ids: string[]
+  /**
+   * Whether a retry has a subscriber to run. Without one, it would drop the
+   * event as delivered.
+   */
+  can_retry: boolean
+  created_at: Date
+  failed_at: Date
+  /**
+   * When the event is deleted.
+   */
+  expires_at: Date
+}
+
+/**
+ * A failed event with what its subscribers receive. The data can hold secrets,
+ * such as a password reset token.
+ */
+export type FailedEventWithPayloadDTO = FailedEventDTO & {
+  data: unknown
+  metadata: Record<string, unknown> | null
+}
+
+export type FilterableFailedEventProps = {
+  id?: string | string[]
+  name?: string | string[]
+  /**
+   * The IDs of subscribers that failed.
+   */
+  subscriber_id?: string | string[]
+  failed_at?: Pick<OperatorMap<string>, "$gt" | "$gte" | "$lt" | "$lte">
+}
+
+/**
+ * What a stored event that didn't fail is waiting for:
+ *
+ * - `delivering`: its subscribers are running.
+ * - `queued`: the next free worker.
+ * - `retrying`: the time of its next attempt.
+ * - `scheduled`: the time it was delayed to.
+ * - `blocked`: an earlier event with the same ordering key.
+ * - `held`: the release of its group, such as when its workflow finishes.
+ */
+export type QueuedEventState =
+  "delivering" | "queued" | "retrying" | "scheduled" | "blocked" | "held"
+
+export type QueuedEventDTO = {
+  id: string
+  name: string
+  state: QueuedEventState
+  /**
+   * Failed attempts.
+   */
+  attempts: number
+  max_attempts: number
+  ordering_key: string | null
+  created_at: Date
+  /**
+   * When a `queued` event became due, or a `retrying` or `scheduled` one will
+   * be. It's `null` in other states.
+   */
+  due_at: Date | null
+}
+
+export type FilterableQueuedEventProps = {
+  name?: string | string[]
+  state?: QueuedEventState | QueuedEventState[]
+  ordering_key?: string | string[]
+}
+
+export type EventQueueSummaryDTO = {
+  /**
+   * The number of events in each state.
+   */
+  states: Record<QueuedEventState, number>
+  /**
+   * How long the oldest `queued` event has waited, in milliseconds. It's
+   * `null` when none is queued.
+   */
+  oldest_queued_ms: number | null
+  /**
+   * The number of failed events.
+   */
+  failed: number
+}
+
+export type RetryFailedEventsPreviewDTO = {
+  /**
+   * The number of failed events selected.
+   */
+  count: number
+  /**
+   * How many of them have a subscriber to run. The rest stay failed.
+   */
+  retryable_count: number
+  /**
+   * The failed subscribers of the events that stay failed, which are no longer
+   * registered.
+   */
+  missing_subscriber_ids: string[]
+}
+
+export type RetryFailedEventsResultDTO = {
+  retried_count: number
+  /**
+   * Events left failed: they have no subscriber to run, or an event with the
+   * same deduplication ID is already queued.
+   */
+  skipped_count: number
+}
+
+/**
+ * The methods of an event bus that stores its events until they are
+ * delivered, and keeps those that fail. Only the Postgres event bus has them.
+ */
+export interface IEventBusStoredEvents {
+  /**
+   * Lists the events whose delivery failed for good, newest first, without
+   * their payload.
+   */
+  listAndCountFailedEvents(
+    filters?: FilterableFailedEventProps,
+    config?: { skip?: number; take?: number; order?: "ASC" | "DESC" }
+  ): Promise<[FailedEventDTO[], number]>
+  /**
+   * Retrieves a failed event with its payload.
+   */
+  retrieveFailedEvent(id: string): Promise<FailedEventWithPayloadDTO>
+  /**
+   * Counts the failed events of each subscriber, by its ID.
+   */
+  countFailedEventsBySubscriber(): Promise<Record<string, number>>
+  /**
+   * Tells what `retryFailedEvents` would do, without doing it.
+   */
+  previewFailedEventsRetry(
+    filters: FilterableFailedEventProps
+  ): Promise<RetryFailedEventsPreviewDTO>
+  /**
+   * Queues the failed events that match for delivery again. Subscribers that
+   * succeeded don't run again. An event with no subscriber left to run stays
+   * failed, since delivering it would drop it.
+   */
+  retryFailedEvents(
+    filters: FilterableFailedEventProps
+  ): Promise<RetryFailedEventsResultDTO>
+  /**
+   * Deletes failed events. Returns the IDs deleted.
+   */
+  discardFailedEvents(ids: string[]): Promise<string[]>
+  /**
+   * Lists the stored events that didn't fail, those closest to delivery first.
+   */
+  listAndCountQueuedEvents(
+    filters?: FilterableQueuedEventProps,
+    config?: { skip?: number; take?: number }
+  ): Promise<[QueuedEventDTO[], number]>
+  /**
+   * Counts the stored events.
+   */
+  retrieveQueueSummary(): Promise<EventQueueSummaryDTO>
+}

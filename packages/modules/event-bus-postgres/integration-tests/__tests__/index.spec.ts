@@ -469,6 +469,325 @@ function providerSuite(mode: Mode) {
           })
         })
 
+        describe("stored events", () => {
+          const fails = (message: string) => async () => {
+            throw new Error(message)
+          }
+          const die = async (name: string, count = 1) => {
+            const before = (await rows()).filter(
+              ({ status }) => status === "dead"
+            ).length
+            await eventBus.emit(
+              Array.from({ length: count }, (_, index) =>
+                message(name, { index })
+              )
+            )
+            await waitFor(
+              async () =>
+                (await rows()).filter(({ status }) => status === "dead")
+                  .length ===
+                before + count
+            )
+          }
+
+          it("lists failed events with the error of each subscriber, without the payload", async () => {
+            eventBus.subscribe("mixed", async () => undefined, {
+              subscriberId: "ok",
+            })
+            eventBus.subscribe("mixed", fails("down"), { subscriberId: "erp" })
+            eventBus.subscribe("mixed", fails("no id"))
+            await start(eventBus)
+            await die("mixed")
+
+            const [[event], count] = await eventBus.listAndCountFailedEvents()
+
+            expect(count).toBe(1)
+            expect(event).toEqual({
+              id: expect.stringMatching(/^evbus_/),
+              name: "mixed",
+              attempts: 1,
+              max_attempts: 1,
+              ordering_key: null,
+              completed_subscriber_ids: ["ok"],
+              errors: expect.arrayContaining([
+                {
+                  subscriber_id: "erp",
+                  message: "down",
+                  stack: expect.stringContaining("Error: down"),
+                },
+                {
+                  subscriber_id: null,
+                  message: "no id",
+                  stack: expect.any(String),
+                },
+              ]),
+              last_error: expect.stringContaining("erp: down"),
+              missing_subscriber_ids: [],
+              can_retry: true,
+              created_at: expect.any(Date),
+              failed_at: expect.any(Date),
+              expires_at: new Date(
+                event.failed_at.getTime() + 30 * 24 * 60 * 60 * 1000
+              ),
+            })
+            expect(await eventBus.retrieveFailedEvent(event.id)).toEqual(
+              expect.objectContaining({
+                data: { index: 0 },
+                metadata: expect.objectContaining({ source: "test" }),
+              })
+            )
+            await expect(
+              eventBus.retrieveFailedEvent("evbus_none")
+            ).rejects.toThrow("was not found")
+          })
+
+          it("keeps an error that Postgres couldn't store as it is", async () => {
+            const cut = `${"x".repeat(1999)}\u{1F600}`
+            eventBus.subscribe("odd", fails(`\0${cut}`), {
+              subscriberId: "odd",
+            })
+            await start(eventBus)
+            await die("odd")
+
+            const [[event]] = await eventBus.listAndCountFailedEvents()
+            expect(event.errors[0].message).toMatch(/^x+/)
+          })
+
+          it("filters failed events by name, subscriber and time, and pages them", async () => {
+            eventBus.subscribe("a", fails("a"), { subscriberId: "first" })
+            eventBus.subscribe("b", fails("b"), { subscriberId: "second" })
+            await start(eventBus)
+            await die("a", 3)
+            await die("b")
+
+            const names = async (
+              ...args: Parameters<typeof eventBus.listAndCountFailedEvents>
+            ) => {
+              const [events, count] = await eventBus.listAndCountFailedEvents(
+                ...args
+              )
+              return [events.map(({ name }) => name), count]
+            }
+
+            expect(await names({}, { take: 2 })).toEqual([["b", "a"], 4])
+            expect(await names({}, { take: 2, skip: 3 })).toEqual([["a"], 4])
+            expect(await names({}, { take: 1, order: "ASC" })).toEqual([
+              ["a"],
+              4,
+            ])
+            expect(await names({ name: "b" })).toEqual([["b"], 1])
+            expect(await names({ subscriber_id: ["second"] })).toEqual([
+              ["b"],
+              1,
+            ])
+            expect(
+              await names({
+                failed_at: { $gt: new Date(Date.now() + 60_000).toISOString() },
+              })
+            ).toEqual([[], 0])
+            expect(await eventBus.countFailedEventsBySubscriber()).toEqual({
+              first: 3,
+              second: 1,
+            })
+          })
+
+          it("retries failed events, but not one whose subscriber is gone", async () => {
+            let down = true
+            const flaky = jest.fn(async () => {
+              if (down) {
+                throw new Error("down")
+              }
+            })
+            const removed = fails("gone")
+            eventBus.subscribe("flaky", flaky, { subscriberId: "flaky" })
+            eventBus.subscribe("legacy", removed, { subscriberId: "legacy" })
+            await start(eventBus)
+            await die("flaky", 2)
+            await die("legacy")
+            eventBus.unsubscribe("legacy", removed, { subscriberId: "legacy" })
+            // Another subscriber of the event doesn't make up for it.
+            const other = jest.fn(async () => undefined)
+            eventBus.subscribe("legacy", other, { subscriberId: "other" })
+
+            expect(await eventBus.previewFailedEventsRetry({})).toEqual({
+              count: 3,
+              retryable_count: 2,
+              missing_subscriber_ids: ["legacy"],
+            })
+            down = false
+            expect(await eventBus.retryFailedEvents({})).toEqual({
+              retried_count: 2,
+              skipped_count: 1,
+            })
+
+            await waitFor(async () => (await rows()).length === 1)
+            expect(flaky).toHaveBeenCalledTimes(4)
+            expect(other).not.toHaveBeenCalled()
+            const [[left]] = await eventBus.listAndCountFailedEvents()
+            expect(left).toEqual(
+              expect.objectContaining({
+                name: "legacy",
+                can_retry: false,
+                missing_subscriber_ids: ["legacy"],
+              })
+            )
+          })
+
+          it("retries more events than one batch, each once though they fail again", async () => {
+            const failing = jest.fn(fails("still down"))
+            eventBus.subscribe("many", failing, { subscriberId: "many" })
+            await knex.raw(
+              `INSERT INTO event_bus_message
+                 (id, event_name, status, attempts, available_at, subscriber_errors)
+               SELECT 'evbus_' || lpad(n::text, 5, '0'), 'many', 'dead', 1, now(),
+                 '[{"subscriber_id":"many","message":"down","stack":null}]'
+               FROM generate_series(1, 1100) n`
+            )
+            await start(eventBus)
+
+            expect(await eventBus.retryFailedEvents({ name: "many" })).toEqual({
+              retried_count: 1100,
+              skipped_count: 0,
+            })
+            await waitFor(() => failing.mock.calls.length >= 1100, 30_000)
+            await sleep(200)
+            expect(failing).toHaveBeenCalledTimes(1100)
+          })
+
+          it("keeps the last errors of a retried event until its next attempt", async () => {
+            eventBus.subscribe("kept", fails("first"), { subscriberId: "kept" })
+            await start(eventBus)
+            await die("kept")
+            await (eventBus as any).__hooks.onApplicationPrepareShutdown()
+
+            const [{ id }] = await rows()
+            await eventBus.retryFailedEvents({ id })
+
+            expect(await rows()).toEqual([
+              expect.objectContaining({
+                status: "pending",
+                last_error: "kept: first",
+                subscriber_errors: [
+                  expect.objectContaining({ message: "first" }),
+                ],
+              }),
+            ])
+          })
+
+          it("discards failed events only", async () => {
+            eventBus.subscribe("gone", fails("x"), { subscriberId: "gone" })
+            await start(eventBus)
+            await die("gone")
+            const [{ id }] = await rows()
+            await eventBus.emit(message("gone"), { delay: 60_000 })
+            const pending = (await rows()).find((row) => row.id !== id)
+
+            expect(await eventBus.discardFailedEvents([])).toEqual([])
+            expect(
+              await eventBus.discardFailedEvents([id, pending.id])
+            ).toEqual([id])
+            expect((await rows()).map((row) => row.id)).toEqual([pending.id])
+          })
+
+          it("tells what each queued event waits for", async () => {
+            // Not started, so nothing is delivered.
+            const row = (
+              id: string,
+              columns: Record<string, unknown>,
+              dueInSeconds = 0
+            ) =>
+              knex.raw(
+                `INSERT INTO event_bus_message
+                   (id, event_name, status, owner, attempts, max_attempts,
+                    ordering_key, ordering_seq, available_at)
+                 VALUES (?, ?, ?, ?, ?, 3, ?, ?, now() + ? * interval '1 second')`,
+                [
+                  id,
+                  (columns.name as string) ?? "order.placed",
+                  (columns.status as string) ?? "pending",
+                  (columns.owner as string) ?? null,
+                  (columns.attempts as number) ?? 0,
+                  (columns.key as string) ?? null,
+                  (columns.seq as number) ?? null,
+                  dueInSeconds,
+                ]
+              )
+            await row("held", { status: "grouped" }, 3600)
+            await row("held-expired", { status: "grouped" }, -5)
+            await row("blocked-2", { status: "waiting", key: "k", seq: 3 }, -9)
+            await row("blocked-1", { status: "waiting", key: "k", seq: 2 }, -9)
+            await row("scheduled", { name: "cart.reminder" }, 600)
+            await row("retrying", { attempts: 1 }, 30)
+            await row("retry-due", { attempts: 1 }, -2)
+            await row("lease-expired", { owner: "crashed" }, -20)
+            await row("delivering", { owner: "w", key: "k", seq: 1 }, 30)
+            await row("dead", { status: "dead" })
+
+            const [events, count] = await eventBus.listAndCountQueuedEvents()
+
+            expect(events.map(({ id, state }) => [id, state])).toEqual([
+              ["delivering", "delivering"],
+              ["lease-expired", "queued"],
+              ["retry-due", "queued"],
+              ["retrying", "retrying"],
+              ["scheduled", "scheduled"],
+              ["blocked-1", "blocked"],
+              ["blocked-2", "blocked"],
+              ["held", "held"],
+            ])
+            expect(count).toBe(8)
+            expect(events[0].due_at).toBeNull()
+            expect(events[3].due_at!.getTime()).toBeGreaterThan(Date.now())
+
+            const summary = await eventBus.retrieveQueueSummary()
+            expect(summary).toEqual({
+              states: {
+                delivering: 1,
+                queued: 2,
+                retrying: 1,
+                scheduled: 1,
+                blocked: 2,
+                held: 1,
+              },
+              oldest_queued_ms: expect.any(Number),
+              failed: 1,
+            })
+            expect(summary.oldest_queued_ms).toBeGreaterThanOrEqual(20_000)
+
+            const ids = async (
+              filters: Parameters<typeof eventBus.listAndCountQueuedEvents>[0]
+            ) =>
+              (await eventBus.listAndCountQueuedEvents(filters))[0].map(
+                ({ id }) => id
+              )
+            expect(await ids({ state: ["retrying", "held"] })).toEqual([
+              "retrying",
+              "held",
+            ])
+            expect(await ids({ ordering_key: "k" })).toEqual([
+              "delivering",
+              "blocked-1",
+              "blocked-2",
+            ])
+            expect(await ids({ name: "cart.reminder" })).toEqual(["scheduled"])
+          })
+
+          it("reports an empty queue", async () => {
+            expect(await eventBus.retrieveQueueSummary()).toEqual({
+              states: {
+                delivering: 0,
+                queued: 0,
+                retrying: 0,
+                scheduled: 0,
+                blocked: 0,
+                held: 0,
+              },
+              oldest_queued_ms: null,
+              failed: 0,
+            })
+          })
+        })
+
         sameDatabaseOnly("metrics", () => {
           const measured = "measured"
           const deep = "deep"
@@ -1377,6 +1696,7 @@ function providerSuite(mode: Mode) {
                 true,
                 0,
                 "boom",
+                "[]",
               ]),
               client.query(MARK_DEAD, [claimed.id, "evbus_a", "dead"]),
             ])

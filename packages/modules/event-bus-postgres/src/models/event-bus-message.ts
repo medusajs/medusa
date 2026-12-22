@@ -49,6 +49,11 @@ export const EventBusMessage = model
     // expires.
     available_at: model.dateTime(),
     last_error: model.text().nullable(),
+    // The failures `last_error` joins, one per subscriber. Kept, like it, when
+    // a dead letter is retried.
+    subscriber_errors: model
+      .json<{ subscriber_id: string | null; message: string }[]>()
+      .default([]),
   })
   .indexes([
     {

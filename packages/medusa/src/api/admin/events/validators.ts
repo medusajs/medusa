@@ -1,0 +1,87 @@
+import { z } from "@medusajs/framework/zod"
+import { createFindParams } from "../../utils/validators"
+
+const stringOrArray = z.union([z.string(), z.array(z.string())])
+
+const date = z.string().datetime({ offset: true })
+
+const failedEventFilters = z.object({
+  id: stringOrArray.optional(),
+  name: stringOrArray.optional(),
+  subscriber_id: stringOrArray.optional(),
+  failed_at: z
+    .object({
+      $gt: date.optional(),
+      $gte: date.optional(),
+      $lt: date.optional(),
+      $lte: date.optional(),
+    })
+    .strict()
+    .optional(),
+})
+
+const paginationParams = createFindParams({ offset: 0, limit: 20 }).pick({
+  limit: true,
+  offset: true,
+})
+
+export type AdminGetFailedEventsParamsType = z.infer<
+  typeof AdminGetFailedEventsParams
+>
+export const AdminGetFailedEventsParams = paginationParams
+  .merge(failedEventFilters)
+  .merge(
+    z.object({
+      order: z
+        .enum(["failed_at", "-failed_at"])
+        .optional()
+        .default("-failed_at"),
+    })
+  )
+
+const state = z.enum([
+  "delivering",
+  "queued",
+  "retrying",
+  "scheduled",
+  "blocked",
+  "held",
+])
+
+export type AdminGetQueuedEventsParamsType = z.infer<
+  typeof AdminGetQueuedEventsParams
+>
+export const AdminGetQueuedEventsParams = paginationParams.merge(
+  z.object({
+    name: stringOrArray.optional(),
+    state: z.union([state, z.array(state)]).optional(),
+    ordering_key: stringOrArray.optional(),
+  })
+)
+
+const isFiltering = (value: unknown) =>
+  typeof value === "object" && value !== null
+    ? Object.values(value).some((item) => item !== undefined)
+    : value !== undefined
+
+export type AdminRetryFailedEventsType = z.infer<typeof AdminRetryFailedEvents>
+export const AdminRetryFailedEvents = z.union([
+  z
+    .object({
+      filters: failedEventFilters
+        .strict()
+        .refine(
+          (filters) => Object.values(filters).some(isFiltering),
+          "Pass at least one filter, or `all` to select every failed event"
+        ),
+    })
+    .strict(),
+  z.object({ all: z.literal(true) }).strict(),
+])
+
+export type AdminDiscardFailedEventsType = z.infer<
+  typeof AdminDiscardFailedEvents
+>
+export const AdminDiscardFailedEvents = z
+  .object({ ids: z.array(z.string()).min(1).max(500) })
+  .strict()

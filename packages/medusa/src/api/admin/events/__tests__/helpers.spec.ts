@@ -1,0 +1,130 @@
+import { EventBusTypes } from "@medusajs/framework/types"
+import {
+  getEventSubscribers,
+  getFailedEventSubscribers,
+  HIDDEN_VALUE,
+  maskEventData,
+} from "../helpers"
+
+const ORDER_ID = "order_01KD2M8P4T7ZQ0000000000000"
+
+const subscriber = (
+  overrides: Partial<EventBusTypes.EventSubscriberDTO>
+): EventBusTypes.EventSubscriberDTO => ({
+  id: "send-email",
+  events: ["order.placed"],
+  source: "src/subscribers/send-email.ts",
+  in_process: false,
+  ...overrides,
+})
+
+describe("maskEventData", () => {
+  it("hides the token and email of a password reset", () => {
+    expect(
+      maskEventData({
+        entity_id: "customer@medusa.js",
+        actor_type: "customer",
+        token: "eyJhbGciOiJIUzI1NiJ9.e30.abc",
+      })
+    ).toEqual({
+      entity_id: HIDDEN_VALUE,
+      actor_type: HIDDEN_VALUE,
+      token: HIDDEN_VALUE,
+    })
+  })
+
+  it("keeps generated ids, booleans and nulls, at any depth", () => {
+    expect(
+      maskEventData({
+        id: ORDER_ID,
+        no_notification: true,
+        parent: null,
+        phone: 4512345678,
+        items: [{ id: ORDER_ID, note: "call me" }, "text"],
+      })
+    ).toEqual({
+      id: ORDER_ID,
+      no_notification: true,
+      parent: null,
+      phone: HIDDEN_VALUE,
+      items: [{ id: ORDER_ID, note: HIDDEN_VALUE }, HIDDEN_VALUE],
+    })
+  })
+
+  it("hides data that isn't an object", () => {
+    expect(maskEventData("secret")).toBe(HIDDEN_VALUE)
+    expect(maskEventData(undefined)).toBeNull()
+  })
+})
+
+describe("getFailedEventSubscribers", () => {
+  it("tells what became of each subscriber, and which are gone", () => {
+    const event = {
+      name: "order.placed",
+      completed_subscriber_ids: ["reserve-points"],
+      errors: [
+        { subscriber_id: "send-email", message: "429", stack: "at send" },
+        { subscriber_id: "legacy-sync", message: "down", stack: null },
+      ],
+    } as EventBusTypes.FailedEventDTO
+
+    expect(
+      getFailedEventSubscribers(event, [
+        subscriber({}),
+        subscriber({ id: "reserve-points", source: "src/a.ts" }),
+        subscriber({ id: "audit-all", events: ["*"], source: "src/b.ts" }),
+        subscriber({ id: "other-event", events: ["order.canceled"] }),
+        subscriber({ id: "clear-cache", in_process: true }),
+      ])
+    ).toEqual([
+      {
+        id: "send-email",
+        registered: true,
+        source: "src/subscribers/send-email.ts",
+        status: "failed",
+        error: { message: "429", stack: "at send" },
+      },
+      {
+        id: "legacy-sync",
+        registered: false,
+        source: null,
+        status: "failed",
+        error: { message: "down", stack: null },
+      },
+      {
+        id: "audit-all",
+        registered: true,
+        source: "src/b.ts",
+        status: "unfinished",
+        error: null,
+      },
+      {
+        id: "reserve-points",
+        registered: true,
+        source: "src/a.ts",
+        status: "succeeded",
+        error: null,
+      },
+    ])
+  })
+})
+
+describe("getEventSubscribers", () => {
+  it("adds failure counts, and lists removed subscribers last", () => {
+    expect(
+      getEventSubscribers(
+        [subscriber({ id: null }), subscriber({}), subscriber({ id: "a" })],
+        { "send-email": 2, "legacy-sync": 1 }
+      ).map(({ id, registered, failed_count }) => [
+        id,
+        registered,
+        failed_count,
+      ])
+    ).toEqual([
+      ["a", true, 0],
+      ["send-email", true, 2],
+      [null, true, 0],
+      ["legacy-sync", false, 1],
+    ])
+  })
+})

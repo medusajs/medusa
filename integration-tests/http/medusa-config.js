@@ -149,6 +149,15 @@ const modules = {
   },
 }
 
+// The default event bus keeps no events, so specs for stored ones opt in.
+if (process.env.ENABLE_POSTGRES_EVENT_BUS === "true") {
+  modules[Modules.EVENT_BUS] = {
+    resolve: "@medusajs/medusa/event-bus-postgres",
+    /** @type {import('@medusajs/event-bus-postgres').EventBusPostgresModuleOptions} */
+    options: { pollIntervalMs: 50 },
+  }
+}
+
 // The Caching Module isn't a default module, so specs
 // enabling the caching feature flag get it with the built-in memory provider.
 if (process.env.MEDUSA_FF_CACHING === "true") {
