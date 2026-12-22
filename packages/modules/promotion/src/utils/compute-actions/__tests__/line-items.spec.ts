@@ -77,4 +77,70 @@ describe("getComputedActionsForItems", () => {
     expect(result).toHaveLength(2)
     expect(totalDiscount(result)).toEqual(180)
   })
+
+  describe("once allocation", () => {
+    const oncePromotion = {
+      code: "ONCE",
+      type: "standard",
+      application_method: {
+        type: "fixed",
+        target_type: "items",
+        value: 20,
+        allocation: "once",
+        max_quantity: 4,
+      },
+    } as any
+
+    const buildPricedItem = (
+      id: string,
+      variantId: string,
+      quantity: number,
+      unitPrice: number
+    ) => ({
+      ...buildItem(id, variantId, quantity),
+      subtotal: unitPrice * quantity,
+      original_total: unitPrice * quantity,
+    })
+
+    it("should use the quota of fully discounted units", () => {
+      const items = [
+        buildPricedItem("cheap", "variant_cheap", 4, 30),
+        buildPricedItem("expensive", "variant_expensive", 4, 100),
+      ]
+      const applied = new Map([
+        ["cheap", 90],
+        ["expensive", 90],
+      ])
+
+      const result = getComputedActionsForItems(
+        oncePromotion,
+        items as any,
+        applied
+      )
+
+      expect(totalDiscount(result)).toEqual(30)
+    })
+
+    it("should not discount more when a variant is split over several line items", () => {
+      const items = [
+        buildPricedItem("cheap_a", "variant_cheap", 2, 30),
+        buildPricedItem("cheap_b", "variant_cheap", 2, 30),
+        buildPricedItem("expensive", "variant_expensive", 4, 100),
+      ]
+      const applied = new Map([
+        ["cheap_a", 60],
+        ["cheap_b", 30],
+        ["expensive", 90],
+      ])
+
+      const result = getComputedActionsForItems(
+        oncePromotion,
+        items as any,
+        applied
+      )
+
+      expect(totalDiscount(result)).toEqual(30)
+      expect(result.map((action: any) => action.item_id)).toEqual(["cheap_b"])
+    })
+  })
 })
