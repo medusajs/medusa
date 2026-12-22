@@ -1,4 +1,4 @@
-import { Clock, sleep } from "../runtime/clock"
+import { Clock, sleep } from ".."
 
 describe("sleep", () => {
   it("resolves at once for a signal that is already aborted", async () => {
