@@ -1,5 +1,38 @@
 # integration-tests-http
 
+## 1.1.44
+
+### Patch Changes
+
+- Updated dependencies [[`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174), [`12084b9`](https://github.com/medusajs/medusa/commit/12084b9ecf3dee4d3767b5ef2e9ffd56c8687f93), [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc), [`351590b`](https://github.com/medusajs/medusa/commit/351590bd735c35abdb756cbd0cebb2623de5d074), [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9), [`89d2c04`](https://github.com/medusajs/medusa/commit/89d2c04cf40f1aee478f0a1e22a75f46d811a845), [`d8c9d3b`](https://github.com/medusajs/medusa/commit/d8c9d3bb1dc3105dc1b6f44ffa39f8a8311110a9), [`f24952a`](https://github.com/medusajs/medusa/commit/f24952a90793b4730613f0e7daeb0dd980a7036e), [`b159f75`](https://github.com/medusajs/medusa/commit/b159f755c3fae1757bfa6a47a42edf8225c7e0fc)]:
+  - @medusajs/core-flows@2.25.2
+  - @medusajs/medusa@2.25.2
+  - @medusajs/utils@2.25.2
+  - @medusajs/framework@2.25.2
+  - @medusajs/workflows@2.25.2
+  - @medusajs/event-bus-redis@2.25.2
+  - @medusajs/event-bus-local@2.25.2
+  - @medusajs/test-utils@2.25.2
+  - @medusajs/loyalty-plugin@2.25.2
+  - @medusajs/promotion@2.25.2
+  - @medusajs/cloud@2.25.2
+  - @medusajs/modules-sdk@2.25.2
+  - @medusajs/api-key@2.25.2
+  - @medusajs/auth@2.25.2
+  - @medusajs/cache-inmemory@2.25.2
+  - @medusajs/customer@2.25.2
+  - @medusajs/fulfillment@2.25.2
+  - @medusajs/inventory@2.25.2
+  - @medusajs/pricing@2.25.2
+  - @medusajs/product@2.25.2
+  - @medusajs/fulfillment-manual@2.25.2
+  - @medusajs/region@2.25.2
+  - @medusajs/stock-location@2.25.2
+  - @medusajs/store@2.25.2
+  - @medusajs/tax@2.25.2
+  - @medusajs/translation@2.25.2
+  - @medusajs/user@2.25.2
+
 ## 1.1.43
 
 ### Patch Changes

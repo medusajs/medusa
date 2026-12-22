@@ -1,5 +1,14 @@
 # @medusajs/promotion
 
+## 2.25.2
+
+### Patch Changes
+
+- [#18469](https://github.com/medusajs/medusa/pull/18469) [`f24952a`](https://github.com/medusajs/medusa/commit/f24952a90793b4730613f0e7daeb0dd980a7036e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(promotion): count fully discounted units against the max_quantity of a once allocation
+
+- Updated dependencies [[`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/framework@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes
