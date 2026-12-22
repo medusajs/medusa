@@ -33,6 +33,11 @@ export async function getViteConfig(
     base: options.path,
     resolve: {
       dedupe: ["react", "react-dom"],
+      /**
+       * Resolve the "paths" aliases of the tsconfig closest to each file, so
+       * that the admin source of a local plugin can use its own aliases.
+       */
+      tsconfigPaths: true,
     },
     css: {
       // An inline config stops Vite from loading a postcss.config.* found above the project root.
