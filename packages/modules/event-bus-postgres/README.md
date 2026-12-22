@@ -127,7 +127,7 @@ With no event pending, an instance runs no query until one of these happens:
 
 Each time, the instance delivers every event that is due, not only the one that woke it. Maintenance, such as removing old dead letters, runs only while the database is in use, and at least every 12 hours.
 
-An event emitted on a `server` instance reaches a `worker` instance only through `notifier` or the next poll. Deployments with separate server and worker instances should set `notifier`. While the notifier's Redis connection is down, wakes are lost and events from other instances wait for the next poll; each instance checks for due events once when the connection comes back.
+An event emitted on a `server` instance reaches a `worker` instance only through `notifier` or the next poll. Deployments with separate server and worker instances should set `notifier`. While the notifier's Redis connection is down, wakes are lost and events from other instances wait for the next poll; each instance checks for due events once when the connection comes back. An instance that shuts down wakes another one, which takes over its retries and delayed events. After a crash there is no such wake: the events the instance was delivering, and retries only it knew about, can wait up to `idlePollIntervalMs`, so keep it as low as your database's suspend delay allows. A pass that fails, such as while the database resumes, is retried after a second, then with a backoff of up to a minute.
 
 Anyone who can publish on the notifier's Redis can make instances query the database, and so keep a suspended database awake, though not add or change events. Keep that Redis private, behind a password or ACL.
 
@@ -171,7 +171,7 @@ The provider records these metrics through OpenTelemetry. They're exported when 
 | `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending` or `dead`)                      |
 | `event_bus.queue.lag`         | Gauge, in ms: how long the oldest due event has waited | `event_name`                                                      |
 
-Queue depth and lag are sampled while delivering, pending events at most every 15 seconds and dead letters every 5 minutes, so reading them never queries the database. One instance samples at a time: the others skip their turn and keep their last sample, and a sample that takes longer than a second is cut off. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
+Queue depth and lag are sampled while delivering, pending events at most every 15 seconds and dead letters every 5 minutes, so reading them never queries the database. In idle mode, one more sample follows about 15 seconds after a burst, unless the queue is empty. One instance samples at a time: the others skip their turn and keep their last sample, and a sample that takes longer than a second is cut off. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
 
 `subscriber_id` is the subscriber's `subscriberId`. Subscribers in `src/subscribers` get a stable one. A subscriber registered with `subscribe()` without one is reported as `anonymous`.
 

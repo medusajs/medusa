@@ -57,6 +57,30 @@ describe("acquireRedisNotifier", () => {
     await other.release()
   })
 
+  it("sends the wake held back to be coalesced before it closes", async () => {
+    const opened: ReturnType<typeof connection>[] = []
+    const { value, release } = acquireRedisNotifier({
+      url: "redis://flush",
+      channel: "app",
+      connect: () => {
+        const client = connection()
+        opened.push(client)
+        return client as never
+      },
+    })
+    await value.publish({ type: "wake", origin: "a" })
+    await value.publish({ type: "wake", origin: "b" })
+    const [publisher] = opened
+    expect(publisher.publish).toHaveBeenCalledTimes(1)
+
+    await release()
+
+    expect(publisher.publish).toHaveBeenCalledTimes(2)
+    expect(publisher.publish.mock.invocationCallOrder[1]).toBeLessThan(
+      publisher.disconnect.mock.invocationCallOrder[0]
+    )
+  })
+
   it("reports a lost connection to every caller until it releases", async () => {
     const opened: ReturnType<typeof connection>[] = []
     const connect = () => {

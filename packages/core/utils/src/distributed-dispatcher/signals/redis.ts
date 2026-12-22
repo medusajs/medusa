@@ -161,6 +161,7 @@ export function createRedisNotifier<
         connectionListeners.delete(listener)
       }
     },
+    flush: () => wakes.flush(),
     async publish(message) {
       if (message.type === "wake") {
         await wakes.send(message as WakeMessage)

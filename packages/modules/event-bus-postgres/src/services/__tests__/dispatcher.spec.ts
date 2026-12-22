@@ -100,8 +100,6 @@ function setup({
   sampleLocked = true,
   pendingStats = (): unknown[] | Promise<unknown[]> => [],
   generatedIds = [] as string[],
-  onHandedBack = undefined as (() => Promise<void> | void) | undefined,
-  releasedRowCount = undefined as number | undefined,
 } = {}) {
   const pending = [...rows]
   const queries: { sql: string; params: unknown[] }[] = []
@@ -141,9 +139,6 @@ function setup({
       if (sql === SAMPLE_LOCK) {
         return { rows: [{ locked: sampleLocked }], rowCount: 1 }
       }
-      if (sql === RELEASE_HELD && releasedRowCount !== undefined) {
-        return { rows: [], rowCount: releasedRowCount }
-      }
       if (sql === PURGE_DEAD) {
         return { rows: [], rowCount: purgeRowCounts.shift() ?? 0 }
       }
@@ -166,7 +161,6 @@ function setup({
     pollIntervalMs: 60_000,
     idlePollIntervalMs,
     onBacklog,
-    onHandedBack,
     sampleIn: (run) => run(client as never),
     subscriberTimeoutMs: 500,
     deadLetterRetentionDays: 30,
@@ -548,46 +542,6 @@ describe("Dispatcher", () => {
     )
   })
 
-  it("wakes another instance once it handed rows back, before it stops", async () => {
-    let woken = false
-    const { dispatcher, clock } = setup({
-      rows: [row()],
-      subscribers: { hangs: () => new Promise(() => {}) },
-      onHandedBack: async () => {
-        await tick()
-        woken = true
-      },
-    })
-    dispatcher.start()
-    await settle()
-
-    const stopping = dispatcher.stop(100)
-    await settle()
-    clock.advance(100)
-    await stopping
-
-    expect(woken).toBe(true)
-  })
-
-  it("wakes no one when no row was left to hand back", async () => {
-    const onHandedBack = jest.fn()
-    const { dispatcher, clock } = setup({
-      rows: [row()],
-      subscribers: { hangs: () => new Promise(() => {}) },
-      onHandedBack,
-      releasedRowCount: 0,
-    })
-    dispatcher.start()
-    await settle()
-
-    const stopping = dispatcher.stop(100)
-    await settle()
-    clock.advance(100)
-    await stopping
-
-    expect(onHandedBack).not.toHaveBeenCalled()
-  })
-
   it("has capacity only with a free slot and while not stopping", async () => {
     const { dispatcher } = setup({
       rows: [row()],
@@ -748,9 +702,102 @@ describe("Dispatcher", () => {
       finishers.splice(0).forEach((resolve) => resolve())
       await dispatcher.stop(0)
     })
+
+    it("reports a backlog after a wake, however few slots were free", async () => {
+      const onBacklog = jest.fn()
+      const hangs = () => new Promise<void>(() => {})
+      const { dispatcher, pending } = setup({
+        rows: [row({ id: "1" }), row({ id: "2" }), row({ id: "3" })],
+        subscribers: { hangs },
+        concurrency: 4,
+        onBacklog,
+      })
+      dispatcher.start()
+      await settle()
+      expect(onBacklog).not.toHaveBeenCalled()
+
+      pending.push(row({ id: "4" }), row({ id: "5" }))
+      dispatcher.wake()
+      await settle()
+
+      expect(onBacklog).toHaveBeenCalledTimes(1)
+      expect(pending).toHaveLength(1)
+      await dispatcher.stop(0)
+    })
   })
 
   describe("metrics", () => {
+    it("samples once more after a burst in idle mode, so the gauges don't keep it", async () => {
+      let count = 5
+      const { dispatcher, clock, queries } = setup({
+        idlePollIntervalMs: 600_000,
+        // A delayed event keeps the queue from draining.
+        nextDueAt: () => 3_600_000,
+        pendingStats: () => [{ event_name: "a", count, lag_ms: 0 }],
+      })
+      const sampled = jest.spyOn(dispatcher.metrics, "sampled")
+      const samples = () =>
+        queries.filter(({ sql }) => sql === PENDING_STATS).length
+      dispatcher.start()
+      await settle()
+      expect(samples()).toBe(1)
+
+      count = 1
+      dispatcher.wake()
+      await settle()
+      expect(samples()).toBe(1)
+
+      clock.advance(15_000)
+      await settle()
+      expect(samples()).toBe(2)
+      expect(sampled).toHaveBeenLastCalledWith("pending", [
+        expect.objectContaining({ count: 1 }),
+      ])
+
+      clock.advance(60_000)
+      await settle()
+      expect(samples()).toBe(2)
+      await dispatcher.stop(0)
+    })
+
+    it("samples once more after a pass that ran during a sample", async () => {
+      let finish!: (rows: unknown[]) => void
+      const { dispatcher, clock, queries } = setup({
+        idlePollIntervalMs: 600_000,
+        nextDueAt: () => 3_600_000,
+        pendingStats: () => new Promise((resolve) => (finish = resolve)),
+      })
+      dispatcher.start()
+      await until(() => !!finish)
+      dispatcher.wake()
+      await settle()
+      finish([])
+      await settle()
+
+      clock.advance(15_000)
+      await settle()
+
+      expect(queries.filter(({ sql }) => sql === PENDING_STATS)).toHaveLength(2)
+      finish([])
+      await dispatcher.stop(0)
+    })
+
+    it("takes no further sample once the queue drained", async () => {
+      const { dispatcher, clock, queries } = setup({
+        idlePollIntervalMs: 600_000,
+      })
+      dispatcher.start()
+      await settle()
+      dispatcher.wake()
+      await settle()
+
+      clock.advance(60_000)
+      await settle()
+
+      expect(queries.filter(({ sql }) => sql === PENDING_STATS)).toHaveLength(1)
+      await dispatcher.stop(0)
+    })
+
     it("samples under the sample lock, with a statement timeout", async () => {
       const { dispatcher, queries } = setup({ rows: [row()] })
       dispatcher.start()

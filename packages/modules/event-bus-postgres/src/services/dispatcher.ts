@@ -77,11 +77,6 @@ export type DispatcherOptions = {
    */
   onBacklog?: () => void
   /**
-   * Called at shutdown after rows still being delivered were handed back, so
-   * another instance can be woken to take them. Awaited.
-   */
-  onHandedBack?: () => Promise<void> | void
-  /**
    * Runs a queue sample in a transaction on `client`'s database.
    */
   sampleIn<T>(run: (client: SqlClient) => Promise<T>): Promise<T>
@@ -112,6 +107,9 @@ export class Dispatcher {
   // When each kind of sample was last taken.
   readonly #sampledAt = { pending: -Infinity, dead: -Infinity }
   #sampling = false
+  #trailingSample: unknown
+  // Whether the next pass answers a wake, which reached only this instance.
+  #woken = false
   // Counts look-aheads that found nothing pending, so a sample that started
   // before one doesn't restore the old depth.
   #drains = 0
@@ -212,6 +210,7 @@ export class Dispatcher {
    */
   async stop(graceMs: number) {
     this.#stopping = true
+    this.#cancelTrailingSample()
     await Promise.all([this.#loop.stop(graceMs), this.#periodic.stop()])
     this.metrics.close()
     if (!this.#loop.inflight) {
@@ -234,11 +233,15 @@ export class Dispatcher {
       this.options.logger.warn(
         `Event bus: handed back ${rowCount} event(s) still being delivered at shutdown; their subscribers may run again`
       )
-      await this.options.onHandedBack?.()
     }
   }
 
+  /**
+   * Looks for due events now. A pass a wake causes reports a backlog however
+   * few slots it filled: no other instance knows about the rest.
+   */
   wake() {
+    this.#woken = true
     this.#loop.wake()
   }
 
@@ -275,21 +278,28 @@ export class Dispatcher {
     limit: number,
     track: (task: Promise<void>, description: string) => void
   ): Promise<number> {
-    const { rows } = await this.#client.query<MessageRow>(CLAIM_MESSAGES, [
-      this.options.owner,
-      this.#leaseMs,
-      limit,
-    ])
+    const woken = this.#woken
+    this.#woken = false
+    const { rows } = await this.#client
+      .query<MessageRow>(CLAIM_MESSAGES, [
+        this.options.owner,
+        this.#leaseMs,
+        limit,
+      ])
+      .catch((error) => {
+        this.#woken ||= woken
+        throw error
+      })
     for (const row of rows) {
       track(this.#handle(row), `event ${row.event_name} (${row.id})`)
     }
-    // A pass that filled the slots it had, if they were most of them:
-    // refilling one freed slot under steady load would otherwise wake another
-    // instance per delivery.
+    // Refilling one freed slot under steady load would otherwise wake another
+    // instance per delivery, so a pass no wake caused must have filled most
+    // slots.
     if (
       rows.length > 0 &&
       rows.length === limit &&
-      limit * 2 > this.#capacity()
+      (woken || limit * 2 > this.#capacity())
     ) {
       this.options.onBacklog?.()
     }
@@ -301,11 +311,10 @@ export class Dispatcher {
   /**
    * Samples the queue for the depth and lag metrics, pending rows at most
    * every `PENDING_SAMPLE_EVERY_MS` and dead letters every
-   * `DEAD_SAMPLE_EVERY_MS`. Only a claim samples, a pass's or a delivery's,
-   * and it has just queried the database, so an idle database is never woken
-   * for it. While another
-   * instance samples, this one skips its turn, and a sample is cut off after
-   * `SAMPLE_TIMEOUT_MS`.
+   * `DEAD_SAMPLE_EVERY_MS`. A claim samples, a pass's or a delivery's, and has
+   * just queried the database, so an idle database is never woken for it. While
+   * another instance samples, this one skips its turn, and a sample is cut off
+   * after `SAMPLE_TIMEOUT_MS`.
    */
   async #sample() {
     const now = this.#clock.now()
@@ -314,6 +323,12 @@ export class Dispatcher {
         now - this.#sampledAt[status] >=
         (status === "pending" ? PENDING_SAMPLE_EVERY_MS : DEAD_SAMPLE_EVERY_MS)
     )
+    if (this.#stopping) {
+      return
+    }
+    if (this.#sampling || !due.includes("pending")) {
+      this.#sampleLater()
+    }
     if (this.#sampling || !due.length) {
       return
     }
@@ -325,7 +340,11 @@ export class Dispatcher {
         const rows = await this.#sampleRows(
           status === "pending" ? PENDING_STATS : DEAD_STATS
         )
-        if (!rows || (status === "pending" && drains !== this.#drains)) {
+        if (status === "pending" && drains !== this.#drains) {
+          continue
+        }
+        if (!rows) {
+          this.#sampleLater()
           continue
         }
         this.metrics.sampled(
@@ -355,6 +374,31 @@ export class Dispatcher {
   }
 
   /**
+   * In idle mode the next pass may be hours away, and the gauges would report
+   * a finished burst until then. One more sample follows, soon enough after
+   * the last query not to keep the database awake.
+   */
+  #sampleLater() {
+    if (!this.#idle || this.#stopping || this.#trailingSample !== undefined) {
+      return
+    }
+    const elapsed = this.#clock.now() - this.#sampledAt.pending
+    this.#trailingSample = this.#clock.setTimeout(
+      () => {
+        this.#trailingSample = undefined
+        void this.#sample()
+      },
+      Math.max(0, PENDING_SAMPLE_EVERY_MS - elapsed)
+    )
+    ;(this.#trailingSample as { unref?: () => void }).unref?.()
+  }
+
+  #cancelTrailingSample() {
+    this.#clock.clearTimeout(this.#trailingSample)
+    this.#trailingSample = undefined
+  }
+
+  /**
    * Null when another instance is sampling.
    */
   async #sampleRows(statement: string): Promise<QueueStatsRow[] | null> {
@@ -374,6 +418,7 @@ export class Dispatcher {
     if (!rows[0]?.at) {
       // Nothing pending: the queue's depth is known without sampling.
       this.#drains++
+      this.#cancelTrailingSample()
       this.metrics.drained()
       return null
     }

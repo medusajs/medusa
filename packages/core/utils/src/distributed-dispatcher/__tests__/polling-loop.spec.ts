@@ -123,6 +123,52 @@ describe("PollingLoop", () => {
     await instance.stop()
   })
 
+  it("retries a failed pass with a backoff, not at the next poll", async () => {
+    let failing = true
+    const attempts: number[] = []
+    const { instance, clock } = loop({
+      async claim() {
+        attempts.push(clock.now())
+        if (failing) {
+          throw new Error("connection lost")
+        }
+        return 0
+      },
+    })
+    instance.start()
+    await settle()
+    expect(clock.pending()).toEqual([1_000])
+
+    clock.advance(1_000)
+    await settle()
+    expect(clock.pending()).toEqual([2_000])
+
+    failing = false
+    clock.advance(2_000)
+    await settle()
+    expect(attempts).toEqual([0, 1_000, 3_000])
+    expect(clock.pending()[0]).toBeGreaterThan(40_000)
+
+    failing = true
+    instance.wake()
+    await settle()
+    expect(clock.pending()).toEqual([1_000])
+    await instance.stop()
+  })
+
+  it("retries soon when it can't read when the next item is due", async () => {
+    const { instance, clock } = loop({
+      nextDueAt: async () => {
+        throw new Error("connection lost")
+      },
+    })
+    instance.start()
+    await settle()
+
+    expect(clock.pending()).toEqual([1_000])
+    await instance.stop()
+  })
+
   it("does not claim beyond capacity, counting items in flight", async () => {
     const limits: number[] = []
     const { instance } = loop({

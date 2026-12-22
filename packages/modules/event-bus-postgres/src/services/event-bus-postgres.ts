@@ -17,6 +17,8 @@ import {
   WakeMessage,
   fromKnex,
   SqlClient,
+  systemClock,
+  waitAtMost,
 } from "@medusajs/framework/utils/distributed-dispatcher"
 import { randomUUID } from "node:crypto"
 import { monotonicFactory } from "ulid"
@@ -85,6 +87,9 @@ const NOTIFIER_CHANNEL_PREFIX = "workflow_engine"
 const WAKE_TARGET = "event_bus"
 // How long a won wake keeps other workers from acting on the same wake.
 const WAKE_LOCK_MS = 100
+// While Redis is unreachable its driver holds commands back for over a minute.
+// Neither a wake nor a shutdown waits for them longer than this.
+const REDIS_WAIT_MS = 1_000
 const DEFAULT_SUBSCRIBER_TIMEOUT_MS = 60_000
 // How long shutdown waits for deliveries in progress. Rows it leaves are
 // delivered again once their lease expires.
@@ -199,8 +204,13 @@ export default class PostgresEventBusService
     onApplicationPrepareShutdown: async () => {
       await this.stopDispatcher()
     },
+    // The notifier outlives the dispatcher: other modules drain alongside it,
+    // and the events they emit must still wake another instance.
     onApplicationShutdown: async () => {
       await this.stopDispatcher()
+      const notifier = this.#notifier
+      this.#notifier = undefined
+      await notifier?.release()
     },
   }
 
@@ -242,7 +252,6 @@ export default class PostgresEventBusService
       // A pass that filled this instance's slots left events behind: another
       // instance may take them.
       onBacklog: () => void this.#forwardWake(),
-      onHandedBack: () => this.#forwardWake(),
       sampleIn: (run) =>
         (knex as unknown as Transactional).transaction((trx) =>
           run(fromKnex(trx as ApplicationKnex))
@@ -272,23 +281,25 @@ export default class PostgresEventBusService
     this.#unsubscribe = undefined
     this.#stopConnectionWatch?.()
     this.#stopConnectionWatch = undefined
-    // Stops winning wakes it would no longer act on before draining.
-    await (
-      await unsubscribe
-    )?.()
-
     const dispatcher = this.#dispatcher
     const pool = this.#pool
+    // Without a dispatcher, wakes that still arrive are left to other workers.
     this.#dispatcher = undefined
     this.#pool = undefined
-    // The notifier is still open, so rows handed back here wake another
-    // instance.
-    await dispatcher?.stop(SHUTDOWN_GRACE_MS)
-    await pool?.release()
+    const unsubscribed = unsubscribe
+      ?.then((leave) => leave?.())
+      .catch(() => undefined)
 
-    const notifier = this.#notifier
-    this.#notifier = undefined
-    await notifier?.release()
+    if (dispatcher) {
+      await dispatcher.stop(SHUTDOWN_GRACE_MS)
+      // Another instance takes over what only this one knew was coming: rows
+      // handed back, retries and delayed events.
+      await waitAtMost(systemClock, this.#forwardWake(), REDIS_WAIT_MS)
+    }
+    await pool?.release()
+    if (unsubscribed) {
+      await waitAtMost(systemClock, unsubscribed, REDIS_WAIT_MS)
+    }
   }
 
   /**
@@ -338,11 +349,16 @@ export default class PostgresEventBusService
     if (!notifier || this.#unsubscribe) {
       return
     }
-    // A pass catches up on the wakes lost while disconnected.
-    this.#stopConnectionWatch = notifier.onConnectionChange?.(() =>
+    this.#stopConnectionWatch ??= notifier.onConnectionChange?.((connected) => {
+      if (connected) {
+        // Only if subscribing failed: the driver restores a subscription that
+        // was made.
+        this.#subscribeToWakes()
+      }
+      // A pass catches up on the wakes lost while disconnected.
       this.#dispatcher?.wake()
-    )
-    this.#unsubscribe = notifier
+    })
+    const subscription = notifier
       .subscribe(
         (message) => {
           if (message.type !== "wake") {
@@ -355,27 +371,46 @@ export default class PostgresEventBusService
           if (!this.#dispatcher?.hasCapacity()) {
             return
           }
-          void notifier
-            .claimWake(this.#owner, this.wakeLockMs_, WAKE_TARGET)
-            .then((won) => {
-              if (won) {
-                this.#dispatcher?.wake()
-              }
-            })
-            .catch((error) =>
-              this.logger_.warn(
-                `Event bus: failed to claim a wake-up: ${(error as Error)?.message ?? error}`
-              )
-            )
+          void this.#claimWake(notifier)
         },
         { target: WAKE_TARGET, events: false }
       )
+      .then((unsubscribe) => {
+        // Catches up on the wakes sent before the subscription was made.
+        this.#dispatcher?.wake()
+        return unsubscribe
+      })
       .catch((error) => {
-        this.logger_.warn(
-          `Event bus: failed to subscribe to wake-ups, polling instead: ${(error as Error)?.message ?? error}`
-        )
+        if (this.#unsubscribe === subscription) {
+          this.#unsubscribe = undefined
+          this.logger_.warn(
+            `Event bus: failed to subscribe to wake-ups, polling every ${this.#pollIntervalMs()}ms until Redis reconnects: ${(error as Error)?.message ?? error}`
+          )
+        }
         return undefined
       })
+    this.#unsubscribe = subscription
+  }
+
+  async #claimWake(notifier: Notifier) {
+    let won = false
+    try {
+      won = await within(
+        notifier.claimWake(this.#owner, this.wakeLockMs_, WAKE_TARGET),
+        REDIS_WAIT_MS
+      )
+    } catch (error) {
+      // The claim only spares other workers a pass, so without it every worker
+      // looks, rather than none.
+      this.logger_.warn(
+        `Event bus: failed to claim a wake-up, looking for events anyway: ${(error as Error)?.message ?? error}`
+      )
+      this.#dispatcher?.wake()
+      return
+    }
+    if (won) {
+      this.#wakeOrForward()
+    }
   }
 
   /**
@@ -384,10 +419,21 @@ export default class PostgresEventBusService
    */
   #wake() {
     if (this.#dispatcher) {
-      this.#dispatcher.wake()
+      this.#wakeOrForward()
       return
     }
     void this.#publishWake()
+  }
+
+  /**
+   * Wakes this instance's dispatcher, and another instance's if this one has
+   * no free slot.
+   */
+  #wakeOrForward() {
+    this.#dispatcher?.wake()
+    if (!this.#dispatcher?.hasCapacity()) {
+      void this.#forwardWake()
+    }
   }
 
   /**
@@ -746,6 +792,26 @@ function acquireTimeoutMs(knex: ApplicationKnex): number {
     config?.pool?.acquireTimeoutMillis,
   ].filter((timeout): timeout is number => typeof timeout === "number")
   return timeouts.length ? Math.min(...timeouts) : DEFAULT_ACQUIRE_TIMEOUT_MS
+}
+
+/**
+ * Rejects when the promise takes longer than `ms`.
+ */
+async function within<T>(promise: Promise<T>, ms: number): Promise<T> {
+  let timer: NodeJS.Timeout | undefined
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(
+          () => reject(new Error(`no answer from Redis in ${ms}ms`)),
+          ms
+        )
+      }),
+    ])
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 function retentionDays(days: number | undefined) {
