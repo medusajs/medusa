@@ -12,7 +12,11 @@ import {
   prepareInventoryQuantityFields,
   wrapVariantsWithInventoryQuantityForSalesChannel,
 } from "../../utils/middlewares"
-import { RequestWithContext, wrapProductsWithTaxPrices } from "./helpers"
+import {
+  filterVariantsLocationLevelsBySalesChannel,
+  RequestWithContext,
+  wrapProductsWithTaxPrices,
+} from "./helpers"
 
 export const GET = async (
   req: RequestWithContext<HttpTypes.StoreProductListParams>,
@@ -49,6 +53,11 @@ export const GET = async (
       },
       locale: req.locale,
     }
+  )
+
+  await filterVariantsLocationLevelsBySalesChannel(
+    req,
+    products.flatMap((product) => product.variants ?? [])
   )
 
   if (withInventoryQuantity) {
