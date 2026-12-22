@@ -153,6 +153,21 @@ describe("acquireDispatcherPool", () => {
     await second.release()
   })
 
+  it("opens on a database named directly, whatever the config says", async () => {
+    const handle = acquireDispatcherPool(config(URL), undefined, {
+      database: { clientUrl: "postgres://localhost:5432/events", schema: "ev" },
+    })
+    const sameDatabase = acquireDispatcherPool(
+      config("postgres://localhost:5432/events", "ev"),
+      undefined
+    )
+
+    expect(handle.value!.client.config.searchPath).toBe("ev")
+    expect(sameDatabase.value).toBe(handle.value)
+    await handle.release()
+    await sameDatabase.release()
+  })
+
   it("has no pool for a connection it cannot copy", async () => {
     const handle = acquireDispatcherPool(undefined, { raw: () => {} })
     expect(handle.value).toBeUndefined()

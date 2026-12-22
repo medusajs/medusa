@@ -1,4 +1,7 @@
-import type { IEventBusModuleService } from "@medusajs/framework/types"
+import type {
+  IEventBusModuleService,
+  ModulesSdkTypes,
+} from "@medusajs/framework/types"
 
 /**
  * How long to wait before retrying a failed delivery, as in BullMQ: a number
@@ -77,10 +80,42 @@ export type EventBusPostgresModuleOptions = {
   concurrency?: number
   /**
    * How often an idle dispatcher checks for due events, in milliseconds.
+   * Not used with `idlePollIntervalMs`.
    *
    * @defaultValue 1000
    */
   pollIntervalMs?: number
+  /**
+   * Turns on idle mode, for databases that suspend when unused (such as
+   * Neon's scale to zero), and sets how often an idle dispatcher checks for
+   * due events, in milliseconds, in place of `pollIntervalMs`.
+   *
+   * After each pass, the dispatcher reads when the next event is due and
+   * sleeps until then. With nothing pending, it runs no query until an emit
+   * on the same instance, a wake through `notifier`, or this interval.
+   * Maintenance runs only while the database is in use, at least every 12
+   * hours. Events emitted on a `server` instance reach a worker only through
+   * `notifier` or this interval, so split deployments set `notifier`.
+   *
+   * Set it above the database's suspend delay (5 minutes on Neon), or polls
+   * keep it awake.
+   */
+  idlePollIntervalMs?: number
+  /**
+   * Wakes the dispatchers of other instances when an event is emitted, so
+   * events emitted on a `server` instance are delivered at once. A lost wake
+   * only delays delivery until the next poll. Shares its connections with
+   * the workflows module's notifier when both use the same URL.
+   */
+  notifier?: EventBusPostgresNotifierOptions
+  /**
+   * Stores events in a database of their own, as with any module's
+   * `database` option, instead of the application's. The module's
+   * migrations run there, and the dispatchers open their pool there. As for
+   * other modules, `EVENT_BUS_DATABASE_*` environment variables fill in the
+   * settings this option leaves out; they don't turn the mode on alone.
+   */
+  database?: ModulesSdkTypes.ModuleServiceInitializeOptions["database"]
   /**
    * How long a subscriber may run before its attempt counts as failed, in
    * milliseconds.
@@ -102,6 +137,11 @@ export type EventBusPostgresModuleOptions = {
     EventBusPostgresEmitOptions,
     "attempts" | "backoff" | "delay" | "priority"
   >
+}
+
+export type EventBusPostgresNotifierOptions = {
+  type: "redis"
+  url: string
 }
 
 /**

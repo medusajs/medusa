@@ -1,7 +1,11 @@
 import { createHash } from "crypto"
+import { systemClock, waitAtMost } from "../runtime/clock"
 import { acquireShared, SharedHandle } from "../shared"
 import { Notifier } from "./notifier"
 import { createRedisNotifier } from "./redis"
+
+// How long closing waits for the last wakes to be sent.
+const FLUSH_TIMEOUT_MS = 1000
 
 type RedisNotifierOptions = Parameters<typeof createRedisNotifier>[0]
 
@@ -89,14 +93,18 @@ function connectNotifier(options: SharedRedisNotifierOptions) {
   }
   const publisher = connect()
   const subscriber = connect()
+  const notifier = createRedisNotifier<{ type: string }>({
+    publisher,
+    subscriber,
+    channel: options.channel,
+  })
   return {
-    notifier: createRedisNotifier<{ type: string }>({
-      publisher,
-      subscriber,
-      channel: options.channel,
-    }),
+    notifier,
     onConnectionLost,
-    close: () => {
+    close: async () => {
+      if (notifier.connected?.() !== false) {
+        await waitAtMost(systemClock, notifier.flush!(), FLUSH_TIMEOUT_MS)
+      }
       publisher.disconnect()
       subscriber.disconnect()
     },
