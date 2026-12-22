@@ -36,13 +36,7 @@ export function useColumnState(
     () => {
       if (apiColumns?.length && activeView?.configuration) {
         // If there's an active view, initialize with its configuration
-        const visibility: Record<string, boolean> = {}
-        apiColumns.forEach((column) => {
-          visibility[column.field] =
-            activeView.configuration.visible_columns?.includes(column.field) ||
-            false
-        })
-        return visibility
+        return getViewColumnVisibility(activeView.configuration, apiColumns)
       } else if (apiColumns?.length) {
         return getInitialColumnVisibility(apiColumns)
       }
@@ -53,7 +47,7 @@ export function useColumnState(
   const [columnOrder, setColumnOrder] = useState<string[]>(() => {
     if (activeView?.configuration?.column_order) {
       // If there's an active view, use its column order
-      return activeView.configuration.column_order
+      return getViewColumnOrder(activeView.configuration, apiColumns)
     } else if (apiColumns?.length) {
       return getInitialColumnOrder(apiColumns)
     }
@@ -90,13 +84,10 @@ export function useColumnState(
     (view: ViewConfiguration | null, apiColumns: HttpTypes.AdminColumn[]) => {
       if (view?.configuration) {
         // Apply view configuration
-        const newVisibility: Record<string, boolean> = {}
-        apiColumns.forEach((column) => {
-          newVisibility[column.field] =
-            view.configuration.visible_columns?.includes(column.field) || false
-        })
-        setVisibleColumns(newVisibility)
-        setColumnOrder(view.configuration.column_order || [])
+        setVisibleColumns(
+          getViewColumnVisibility(view.configuration, apiColumns)
+        )
+        setColumnOrder(getViewColumnOrder(view.configuration, apiColumns))
       } else {
         // Reset to default visibility when no view is selected
         setVisibleColumns(getInitialColumnVisibility(apiColumns))
@@ -137,15 +128,12 @@ export function useColumnState(
       if (viewChanged || viewUpdated) {
         if (activeView?.configuration) {
           // Apply the active view's configuration
-          const newVisibility: Record<string, boolean> = {}
-          apiColumns.forEach((column) => {
-            newVisibility[column.field] =
-              activeView.configuration?.visible_columns?.includes(
-                column.field
-              ) || false
-          })
-          setVisibleColumns(newVisibility)
-          setColumnOrder(activeView.configuration?.column_order || [])
+          setVisibleColumns(
+            getViewColumnVisibility(activeView.configuration, apiColumns)
+          )
+          setColumnOrder(
+            getViewColumnOrder(activeView.configuration, apiColumns)
+          )
         } else {
           // No active view - reset to defaults
           setVisibleColumns(getInitialColumnVisibility(apiColumns))
@@ -173,6 +161,61 @@ export function useColumnState(
 // Utility functions
 
 const DEFAULT_COLUMN_ORDER = 500
+
+type ViewColumnConfiguration = {
+  visible_columns?: string[] | null
+  column_order?: string[] | null
+}
+
+/**
+ * A saved view lists every column that existed when it was saved in
+ * `column_order`, hidden ones included. A column missing from that list was
+ * added after the view was saved, so it falls back to its default visibility
+ * instead of being treated as hidden.
+ */
+export function getViewColumnVisibility(
+  configuration: ViewColumnConfiguration,
+  apiColumns: HttpTypes.AdminColumn[]
+): Record<string, boolean> {
+  const visibleColumns = configuration.visible_columns ?? []
+  const savedColumns = new Set(configuration.column_order ?? [])
+
+  const visibility: Record<string, boolean> = {}
+
+  apiColumns.forEach((column) => {
+    if (visibleColumns.includes(column.field)) {
+      visibility[column.field] = true
+    } else if (savedColumns.has(column.field)) {
+      visibility[column.field] = false
+    } else {
+      visibility[column.field] = column.default_visible ?? false
+    }
+  })
+
+  return visibility
+}
+
+/**
+ * Returns the saved column order, with columns added after the view was saved
+ * appended in their default order.
+ */
+export function getViewColumnOrder(
+  configuration: ViewColumnConfiguration,
+  apiColumns: HttpTypes.AdminColumn[] | undefined
+): string[] {
+  const savedOrder = configuration.column_order ?? []
+
+  if (!apiColumns?.length) {
+    return savedOrder
+  }
+
+  const savedColumns = new Set(savedOrder)
+  const newColumns = getInitialColumnOrder(apiColumns).filter(
+    (field) => !savedColumns.has(field)
+  )
+
+  return [...savedOrder, ...newColumns]
+}
 
 /**
  * Gets the initial column visibility state from API columns
