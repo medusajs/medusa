@@ -36,9 +36,9 @@ export const useFailedEventTableFilters = () => {
         type: "multiselect",
         searchable: true,
         label: t("events.fields.subscriber"),
-        options: (subscribers ?? []).flatMap(({ id, in_process }) =>
-          id === null || in_process ? [] : [{ label: id, value: id }]
-        ),
+        options: (subscribers ?? [])
+          .filter(({ id, in_process }) => id !== null && !in_process)
+          .map(({ id }) => ({ label: id!, value: id! })),
       }),
       {
         ...createdAtFilter,

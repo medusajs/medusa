@@ -214,6 +214,7 @@ export default class PostgresEventBusService
     }
     this.#storedEvents = new StoredEvents({
       client: this.#client,
+      logger: this.logger_,
       retentionDays: retentionDays(this.#options.deadLetterRetentionDays),
       subscribersOf: (eventName) => this.#queuedSubscribersOf(eventName),
       retry: (ids) => this.retryDeadLetters(ids),

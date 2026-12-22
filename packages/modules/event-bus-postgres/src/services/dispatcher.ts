@@ -590,7 +590,7 @@ export class Dispatcher {
             message: storableText(errorMessage(error)),
             stack:
               error instanceof Error && error.stack
-                ? storableText(error.stack)
+                ? storableText(String(error.stack))
                 : null,
           })
         }
@@ -929,5 +929,5 @@ function storableText(text: string) {
 }
 
 function errorMessage(error: unknown) {
-  return error instanceof Error ? error.message : String(error)
+  return String(error instanceof Error ? error.message : error)
 }

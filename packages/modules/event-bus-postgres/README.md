@@ -264,9 +264,9 @@ await eventBus.retryDeadLetters(deadLetters.map((deadLetter) => deadLetter.id))
 
 A retry runs only the subscribers that had not succeeded. `listDeadLetters` returns at most 500 dead letters per call.
 
-You can also manage them in the Medusa Admin, under Settings → Events. It lists failed events with the error of each subscriber, retries or discards them, and shows the queue and the registered subscribers. An event whose failed subscriber is no longer registered stays failed there, instead of being dropped by the retry.
+You can also manage them in the Medusa Admin, under Settings → Events. It lists failed events with the error of each subscriber, retries or discards them, and shows the queue and the registered subscribers. An event stays failed there when all its failed subscribers are no longer registered. When only some are, the retry warns that those will never handle it.
 
-With the RBAC Module installed, viewing needs the `event:read` policy, retrying `event:update`, and discarding `event:delete`. Event data is hidden except for IDs, booleans and empty values; revealing it needs `event_payload:read`, and is recorded in the audit logs when the Audit Module is installed.
+With the RBAC Module installed, viewing needs the `event:read` policy, retrying `event:update`, and discarding `event:delete`. Event data is hidden except for IDs, booleans and empty values; revealing it needs `event_payload:read`, and is recorded in the audit logs when the Audit Module is installed. The error messages and stack traces of subscribers are shown as they are to anyone with `event:read`, so don't put secrets in them.
 
 ## Database maintenance
 

@@ -56,9 +56,9 @@ export const useEventSubscriberTableColumns = () => {
           if (!events.length) {
             return "-"
           }
-          const names = events.map((name) =>
-            name === "*" ? t("events.subscribers.everyEvent") : name
-          )
+          const names = events.map((name) => {
+            return name === "*" ? t("events.subscribers.everyEvent") : name
+          })
           if (names.length === 1) {
             return <span className="truncate">{names[0]}</span>
           }

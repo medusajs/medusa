@@ -1,4 +1,4 @@
-import type { EventBusTypes } from "@medusajs/framework/types"
+import type { EventBusTypes, Logger } from "@medusajs/framework/types"
 import { MedusaError } from "@medusajs/framework/utils"
 import type { SqlClient } from "@medusajs/framework/utils/distributed-dispatcher"
 import {
@@ -31,6 +31,7 @@ const DUE_STATES: EventBusTypes.QueuedEventState[] = [
 
 type StoredEventsOptions = {
   client: SqlClient
+  logger: Logger
   retentionDays: number
   subscribersOf(eventName: string): EventBusTypes.SubscriberDescriptor[]
   /**
@@ -94,13 +95,16 @@ export class StoredEvents {
     let count = 0
     let retryableCount = 0
     const missing = new Set<string>()
+    const dropped = new Set<string>()
     for await (const batch of this.#retryCandidates(filters)) {
       for (const row of batch) {
         count++
-        if (this.#canRetry(row)) {
+        const canRetry = this.#canRetry(row)
+        if (canRetry) {
           retryableCount++
-        } else {
-          this.#missingSubscribers(row).forEach((id) => missing.add(id))
+        }
+        for (const id of this.#missingSubscribers(row)) {
+          ;(canRetry ? dropped : missing).add(id)
         }
       }
     }
@@ -108,6 +112,7 @@ export class StoredEvents {
       count,
       retryable_count: retryableCount,
       missing_subscriber_ids: [...missing].sort(),
+      dropped_subscriber_ids: [...dropped].sort(),
     }
   }
 
@@ -116,10 +121,28 @@ export class StoredEvents {
   ): Promise<EventBusTypes.RetryFailedEventsResultDTO> {
     let count = 0
     let retriedCount = 0
+    let failure: unknown
     for await (const batch of this.#retryCandidates(filters)) {
       count += batch.length
       const ids = batch.filter((row) => this.#canRetry(row)).map(({ id }) => id)
-      retriedCount += (await this.options.retry(ids)).length
+      try {
+        retriedCount += (await this.options.retry(ids)).length
+      } catch (error) {
+        // Such as a busy ordering key. Others may still be retried, and part of
+        // these were.
+        failure ??= error
+        this.options.logger.warn(
+          `Event bus: could not retry all failed events: ${error instanceof Error ? error.message : error}`
+        )
+        const { rows } = await this.options.client.query<{ count: number }>(
+          COUNT_FAILED,
+          failedParams({ id: ids })
+        )
+        retriedCount += ids.length - rows[0].count
+      }
+    }
+    if (failure && !retriedCount) {
+      throw failure
     }
     return { retried_count: retriedCount, skipped_count: count - retriedCount }
   }
@@ -270,9 +293,14 @@ export class StoredEvents {
 
   /**
    * A retry deletes the event once the subscribers left have run, so there
-   * must be one, and not all of those that failed may be gone.
+   * must be one, and not all of those that failed may be gone. One that failed
+   * without an id may be registered on worker instances only, as the Index
+   * Module's are, so this instance can't tell that it's gone.
    */
   #canRetry(row: Omit<RetryCandidateRow, "id">) {
+    if (row.failed_subscriber_ids.includes(null)) {
+      return true
+    }
     const completed = new Set(row.completed_subscriber_ids)
     const hasSubscriberLeft = this.options
       .subscribersOf(row.event_name)

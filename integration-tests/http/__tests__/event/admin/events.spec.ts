@@ -187,6 +187,7 @@ medusaIntegrationTestRunner({
           count: 2,
           retryable_count: 2,
           missing_subscriber_ids: [],
+          dropped_subscriber_ids: [],
         })
         expect((await listFailed()).count).toBe(2)
 

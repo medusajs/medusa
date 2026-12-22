@@ -12275,6 +12275,27 @@
             },
             "skipped_other": {
               "type": "string"
+            },
+            "droppedLabel": {
+              "type": "string"
+            },
+            "dropped_zero": {
+              "type": "string"
+            },
+            "dropped_one": {
+              "type": "string"
+            },
+            "dropped_two": {
+              "type": "string"
+            },
+            "dropped_few": {
+              "type": "string"
+            },
+            "dropped_many": {
+              "type": "string"
+            },
+            "dropped_other": {
+              "type": "string"
             }
           },
           "required": [
@@ -12282,7 +12303,8 @@
             "checking",
             "description",
             "nothing",
-            "staysNoSubscriber"
+            "staysNoSubscriber",
+            "droppedLabel"
           ],
           "additionalProperties": false
         },

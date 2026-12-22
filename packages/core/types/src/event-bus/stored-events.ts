@@ -67,7 +67,8 @@ export type FailedEventDTO = {
   missing_subscriber_ids: string[]
   /**
    * Whether a retry has a subscriber to run. Without one, it would drop the
-   * event as delivered.
+   * event as delivered. It's `true` when a subscriber without an ID failed, as
+   * whether that one is still registered can't be told.
    */
   can_retry: boolean
   created_at: Date
@@ -164,13 +165,18 @@ export type RetryFailedEventsPreviewDTO = {
    * registered.
    */
   missing_subscriber_ids: string[]
+  /**
+   * The failed subscribers of the events that can be retried, which are no
+   * longer registered. They never handle these events once the retry succeeds.
+   */
+  dropped_subscriber_ids: string[]
 }
 
 export type RetryFailedEventsResultDTO = {
   retried_count: number
   /**
-   * Events left failed: they have no subscriber to run, or an event with the
-   * same deduplication ID is already queued.
+   * Events left failed: they have no subscriber to run, an event with the same
+   * deduplication ID is already queued, or queueing them failed.
    */
   skipped_count: number
 }

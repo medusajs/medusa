@@ -613,6 +613,7 @@ function providerSuite(mode: Mode) {
               count: 3,
               retryable_count: 2,
               missing_subscriber_ids: ["legacy"],
+              dropped_subscriber_ids: [],
             })
             down = false
             expect(await eventBus.retryFailedEvents({})).toEqual({
@@ -631,6 +632,93 @@ function providerSuite(mode: Mode) {
                 missing_subscriber_ids: ["legacy"],
               })
             )
+          })
+
+          it("tells which removed subscribers a retry drops the event for", async () => {
+            const removed = fails("gone")
+            eventBus.subscribe("both", fails("down"), { subscriberId: "email" })
+            eventBus.subscribe("both", removed, { subscriberId: "legacy" })
+            await start(eventBus)
+            await die("both")
+            eventBus.unsubscribe("both", removed, { subscriberId: "legacy" })
+
+            expect(await eventBus.previewFailedEventsRetry({})).toEqual({
+              count: 1,
+              retryable_count: 1,
+              missing_subscriber_ids: [],
+              dropped_subscriber_ids: ["legacy"],
+            })
+          })
+
+          it("lets a server retry an event of an unnamed subscriber it doesn't have", async () => {
+            const onlyOnWorkers = fails("down")
+            eventBus.subscribe("indexed", onlyOnWorkers)
+            await start(eventBus)
+            await die("indexed")
+            const [descriptor] =
+              eventBus.eventToSubscribersMap.get("indexed") ?? []
+            eventBus.unsubscribe("indexed", onlyOnWorkers, {
+              subscriberId: descriptor.id,
+            })
+
+            const [[event]] = await eventBus.listAndCountFailedEvents()
+            expect(event).toEqual(
+              expect.objectContaining({
+                can_retry: true,
+                missing_subscriber_ids: [],
+              })
+            )
+          })
+
+          it("records the failure of an error whose message isn't text", async () => {
+            const ok = jest.fn(async () => undefined)
+            eventBus.subscribe("odd", ok, { subscriberId: "ok" })
+            eventBus.subscribe(
+              "odd",
+              async () => {
+                throw Object.assign(new Error(), { message: { code: 429 } })
+              },
+              { subscriberId: "api" }
+            )
+            await start(eventBus)
+            await die("odd")
+
+            const [[event]] = await eventBus.listAndCountFailedEvents()
+            expect(event.completed_subscriber_ids).toEqual(["ok"])
+            expect(event.errors).toEqual([
+              expect.objectContaining({
+                subscriber_id: "api",
+                message: "[object Object]",
+              }),
+            ])
+          })
+
+          it("retries the other batches when one fails, and reports the counts", async () => {
+            eventBus.subscribe("many", fails("down"), { subscriberId: "many" })
+            await knex.raw(
+              `INSERT INTO event_bus_message
+                 (id, event_name, status, attempts, available_at, subscriber_errors)
+               SELECT 'evbus_' || lpad(n::text, 5, '0'), 'many', 'dead', 1, now(),
+                 '[{"subscriber_id":"many","message":"down","stack":null}]'
+               FROM generate_series(1, 1100) n`
+            )
+            const retry = eventBus.retryDeadLetters.bind(eventBus)
+            const spy = jest
+              .spyOn(eventBus, "retryDeadLetters")
+              .mockImplementationOnce(retry)
+              .mockRejectedValueOnce(new Error("lock timeout"))
+              .mockImplementation(retry)
+
+            expect(await eventBus.retryFailedEvents({})).toEqual({
+              retried_count: 600,
+              skipped_count: 500,
+            })
+
+            spy.mockReset().mockRejectedValue(new Error("lock timeout"))
+            await expect(eventBus.retryFailedEvents({})).rejects.toThrow(
+              "lock timeout"
+            )
+            spy.mockRestore()
           })
 
           it("retries more events than one batch, each once though they fail again", async () => {

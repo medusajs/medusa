@@ -30,6 +30,7 @@ export const RetryEventsPrompt = ({
     count = 0,
     retryable_count: retryable = 0,
     missing_subscriber_ids: missing = [],
+    dropped_subscriber_ids: dropped = [],
     isFetching,
     error,
   } = useRetryFailedEventsPreview(selection)
@@ -88,19 +89,21 @@ export const RetryEventsPrompt = ({
               {missing.length ? (
                 <>
                   {t("events.retry.staysMissing", { count: missing.length })}
-                  <ul className="mt-1 list-inside list-disc">
-                    {missing.map((id) => (
-                      <li key={id} className="break-all">
-                        <Text as="span" size="small" weight="plus">
-                          {id}
-                        </Text>
-                      </li>
-                    ))}
-                  </ul>
+                  <SubscriberIds ids={missing} />
                 </>
               ) : (
                 t("events.retry.staysNoSubscriber")
               )}
+            </InlineTip>
+          )}
+          {!isFetching && !error && dropped.length > 0 && (
+            <InlineTip
+              variant="warning"
+              label={t("events.retry.droppedLabel")}
+              className="mt-2"
+            >
+              {t("events.retry.dropped", { count: dropped.length })}
+              <SubscriberIds ids={dropped} />
             </InlineTip>
           )}
         </Prompt.Header>
@@ -125,3 +128,15 @@ export const RetryEventsPrompt = ({
     </Prompt>
   )
 }
+
+const SubscriberIds = ({ ids }: { ids: string[] }) => (
+  <ul className="mt-1 list-inside list-disc">
+    {ids.map((id) => (
+      <li key={id} className="break-all">
+        <Text as="span" size="small" weight="plus">
+          {id}
+        </Text>
+      </li>
+    ))}
+  </ul>
+)

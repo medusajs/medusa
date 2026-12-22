@@ -3180,7 +3180,10 @@
       "success_one": "{{count}} event was queued again",
       "success_other": "{{count}} events were queued again",
       "skipped_one": "{{count}} event stayed failed",
-      "skipped_other": "{{count}} events stayed failed"
+      "skipped_other": "{{count}} events stayed failed",
+      "droppedLabel": "Removed subscribers miss out",
+      "dropped_one": "This subscriber failed too, but is no longer registered. It will never handle these events once the others succeed.",
+      "dropped_other": "These subscribers failed too, but are no longer registered. They will never handle these events once the others succeed."
     },
     "discard": {
       "title_one": "Discard {{count}} event?",

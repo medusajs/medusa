@@ -109,6 +109,28 @@ describe("getFailedEventSubscribers", () => {
   })
 })
 
+describe("getFailedEventSubscribers without subscriber ids", () => {
+  it("lists each subscriber once", () => {
+    const event = {
+      name: "order.placed",
+      completed_subscriber_ids: ["order.placed-01KD2M8P4T7ZQ0000000000000"],
+      errors: [{ subscriber_id: null, message: "429", stack: null }],
+    } as unknown as EventBusTypes.FailedEventDTO
+
+    expect(
+      getFailedEventSubscribers(event, [
+        subscriber({ id: null }),
+        subscriber({ id: null, source: "src/b.ts" }),
+        subscriber({ id: null, source: "src/c.ts" }),
+      ]).map(({ id, status }) => [id, status])
+    ).toEqual([
+      [null, "failed"],
+      [null, "unfinished"],
+      [null, "succeeded"],
+    ])
+  })
+})
+
 describe("getEventSubscribers", () => {
   it("adds failure counts, and lists removed subscribers last", () => {
     expect(

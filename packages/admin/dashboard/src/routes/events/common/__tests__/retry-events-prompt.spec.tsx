@@ -11,8 +11,9 @@ const mocks = vi.hoisted(() => ({
 
 vi.mock("react-i18next", () => ({
   useTranslation: () => ({
-    t: (key: string, values?: Record<string, unknown>) =>
-      values ? `${key} ${JSON.stringify(values)}` : key,
+    t: (key: string, values?: Record<string, unknown>) => {
+      return values ? `${key} ${JSON.stringify(values)}` : key
+    },
   }),
 }))
 
@@ -43,6 +44,19 @@ describe("RetryEventsPrompt", () => {
       .getByRole("button", { name: 'events.retry.confirm {"count":8}' })
       .click()
     expect(mocks.retry).toHaveBeenCalledWith(selection, expect.anything())
+  })
+
+  it("warns about removed subscribers that never handle a retried event", () => {
+    mocks.preview = {
+      count: 1,
+      retryable_count: 1,
+      missing_subscriber_ids: [],
+      dropped_subscriber_ids: ["legacy-sync"],
+    }
+    render(<RetryEventsPrompt selection={selection} onClose={vi.fn()} />)
+
+    screen.getByText("legacy-sync")
+    screen.getByText(/events\.retry\.dropped /)
   })
 
   it("can't be confirmed when no event can be retried", () => {

@@ -140,9 +140,10 @@ export const useRetryFailedEvents = (
   return useMutation({
     mutationFn: (body) => sdk.admin.event.retry(body),
     ...options,
-    onSuccess: (data, variables, onMutateResult, context) => {
+    // A request that failed, or timed out, may have retried some.
+    onSettled: (data, error, variables, onMutateResult, context) => {
       invalidateEventLists()
-      options?.onSuccess?.(data, variables, onMutateResult, context)
+      options?.onSettled?.(data, error, variables, onMutateResult, context)
     },
   })
 }

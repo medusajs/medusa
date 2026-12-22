@@ -57,8 +57,9 @@ export function resolveStoredEvents(scope: MedusaContainer) {
 
 export const toRetryFilters = (
   body: HttpTypes.AdminRetryFailedEvents
-): EventBusTypes.FilterableFailedEventProps =>
-  "filters" in body ? body.filters : {}
+): EventBusTypes.FilterableFailedEventProps => {
+  return "filters" in body ? body.filters : {}
+}
 
 /**
  * What became of each subscriber of a failed event: those that succeeded, those
@@ -81,8 +82,12 @@ export function getFailedEventSubscribers(
     }
   }
 
-  const succeeded = event.completed_subscriber_ids
+  // A generated ID differs on every instance, so it says nothing to people.
+  const succeeded = event.completed_subscriber_ids.map((id) => {
+    return isGeneratedId(id, event.name) ? null : id
+  })
   const failed = event.errors.map(({ subscriber_id }) => subscriber_id)
+  const finished = [...failed, ...succeeded]
 
   return [
     ...event.errors.map(({ subscriber_id, message, stack }) => ({
@@ -91,10 +96,13 @@ export function getFailedEventSubscribers(
       error: { message, stack },
     })),
     ...queued
-      .filter(
-        ({ id }) =>
-          !failed.includes(id) && !(id !== null && succeeded.includes(id))
-      )
+      .filter(({ id }) => {
+        const index = finished.indexOf(id)
+        if (index !== -1) {
+          finished.splice(index, 1)
+        }
+        return index === -1
+      })
       .map(({ id }) => ({
         ...describe(id),
         status: "unfinished" as const,
@@ -107,6 +115,17 @@ export function getFailedEventSubscribers(
     })),
   ]
 }
+
+/**
+ * Whether the event bus generated the ID, for a subscriber without one: the
+ * event it was registered for and a ULID.
+ */
+const isGeneratedId = (id: string, eventName: string) =>
+  [eventName, "*"].some(
+    (name) =>
+      id.startsWith(`${name}-`) &&
+      /^[0-9A-HJKMNP-TV-Z]{26}$/.test(id.slice(name.length + 1))
+  )
 
 /**
  * The registered subscribers with their failed events, followed by those that
@@ -143,5 +162,12 @@ export function getEventSubscribers(
   ]
 }
 
-const compareIds = (a: string | null, b: string | null) =>
-  a === null ? (b === null ? 0 : 1) : b === null ? -1 : a.localeCompare(b)
+/**
+ * By ID, with those registered without one last.
+ */
+function compareIds(a: string | null, b: string | null) {
+  if (a === null || b === null) {
+    return Number(a === null) - Number(b === null)
+  }
+  return a.localeCompare(b)
+}

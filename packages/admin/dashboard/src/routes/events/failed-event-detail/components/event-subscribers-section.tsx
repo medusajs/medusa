@@ -84,7 +84,8 @@ const EventSubscriber = ({
           <StatusBadge color={STATUS_COLORS[status]}>
             {t(`events.detail.subscriberStatus.${status}`)}
           </StatusBadge>
-          {status === "succeeded" && (
+          {/* An unnamed one runs again after a restart, under a new ID. */}
+          {status === "succeeded" && id !== null && (
             <Text size="xsmall" className="text-ui-fg-muted">
               {t("events.detail.wontRunAgain")}
             </Text>

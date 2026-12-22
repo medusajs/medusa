@@ -59,10 +59,12 @@ export const AdminGetQueuedEventsParams = paginationParams.merge(
   })
 )
 
-const isFiltering = (value: unknown) =>
-  typeof value === "object" && value !== null
-    ? Object.values(value).some((item) => item !== undefined)
-    : value !== undefined
+const isFiltering = (value: unknown) => {
+  if (typeof value === "object" && value !== null) {
+    return Object.values(value).some((item) => item !== undefined)
+  }
+  return value !== undefined
+}
 
 export type AdminRetryFailedEventsType = z.infer<typeof AdminRetryFailedEvents>
 export const AdminRetryFailedEvents = z.union([
