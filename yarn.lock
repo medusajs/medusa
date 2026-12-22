@@ -3666,6 +3666,7 @@ __metadata:
     "@medusajs/framework": "npm:2.25.1"
     "@medusajs/types": "npm:2.25.1"
     "@medusajs/utils": "npm:2.25.1"
+    ulid: "npm:^3.0.2"
   peerDependencies:
     "@medusajs/framework": 2.25.1
   languageName: unknown
