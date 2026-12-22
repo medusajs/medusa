@@ -1,20 +1,20 @@
 {
 	"schemaVersion": "2.0",
-	"id": 70176,
+	"id": 70179,
 	"name": "cache",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 70177,
+			"id": 70180,
 			"name": "ICacheService",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 70178,
+					"id": 70181,
 					"name": "get",
 					"variant": "declaration",
 					"kind": 2048,
@@ -24,12 +24,12 @@
 							"fileName": "service.ts",
 							"line": 11,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/cache/service.ts#L11"
+							"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/cache/service.ts#L11"
 						}
 					],
 					"signatures": [
 						{
-							"id": 70179,
+							"id": 70182,
 							"name": "get",
 							"variant": "signature",
 							"kind": 4096,
@@ -67,12 +67,12 @@
 									"fileName": "service.ts",
 									"line": 11,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/cache/service.ts#L11"
+									"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/cache/service.ts#L11"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 70180,
+									"id": 70183,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -81,7 +81,7 @@
 							],
 							"parameters": [
 								{
-									"id": 70181,
+									"id": 70184,
 									"name": "key",
 									"variant": "param",
 									"kind": 32768,
@@ -113,7 +113,7 @@
 										"types": [
 											{
 												"type": "reference",
-												"target": 70180,
+												"target": 70183,
 												"name": "T",
 												"package": "@medusajs/types",
 												"refersToTypeParameter": true
@@ -132,7 +132,7 @@
 					]
 				},
 				{
-					"id": 70182,
+					"id": 70185,
 					"name": "set",
 					"variant": "declaration",
 					"kind": 2048,
@@ -142,12 +142,12 @@
 							"fileName": "service.ts",
 							"line": 22,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/cache/service.ts#L22"
+							"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/cache/service.ts#L22"
 						}
 					],
 					"signatures": [
 						{
-							"id": 70183,
+							"id": 70186,
 							"name": "set",
 							"variant": "signature",
 							"kind": 4096,
@@ -176,12 +176,12 @@
 									"fileName": "service.ts",
 									"line": 22,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/cache/service.ts#L22"
+									"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/cache/service.ts#L22"
 								}
 							],
 							"parameters": [
 								{
-									"id": 70184,
+									"id": 70187,
 									"name": "key",
 									"variant": "param",
 									"kind": 32768,
@@ -200,7 +200,7 @@
 									}
 								},
 								{
-									"id": 70185,
+									"id": 70188,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -219,7 +219,7 @@
 									}
 								},
 								{
-									"id": 70186,
+									"id": 70189,
 									"name": "ttl",
 									"variant": "param",
 									"kind": 32768,
@@ -260,7 +260,7 @@
 					]
 				},
 				{
-					"id": 70187,
+					"id": 70190,
 					"name": "invalidate",
 					"variant": "declaration",
 					"kind": 2048,
@@ -270,12 +270,12 @@
 							"fileName": "service.ts",
 							"line": 31,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/cache/service.ts#L31"
+							"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/cache/service.ts#L31"
 						}
 					],
 					"signatures": [
 						{
-							"id": 70188,
+							"id": 70191,
 							"name": "invalidate",
 							"variant": "signature",
 							"kind": 4096,
@@ -304,12 +304,12 @@
 									"fileName": "service.ts",
 									"line": 31,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/cache/service.ts#L31"
+									"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/cache/service.ts#L31"
 								}
 							],
 							"parameters": [
 								{
-									"id": 70189,
+									"id": 70192,
 									"name": "key",
 									"variant": "param",
 									"kind": 32768,
@@ -352,9 +352,9 @@
 				{
 					"title": "Methods",
 					"children": [
-						70178,
-						70182,
-						70187
+						70181,
+						70185,
+						70190
 					]
 				}
 			],
@@ -363,7 +363,7 @@
 					"fileName": "service.ts",
 					"line": 1,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/cache/service.ts#L1"
+					"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/cache/service.ts#L1"
 				}
 			]
 		}
@@ -372,51 +372,36 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				70177
+				70180
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"70176": {
+		"70179": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/cache/service.ts",
 			"qualifiedName": ""
 		},
-		"70177": {
+		"70180": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/cache/service.ts",
 			"qualifiedName": "ICacheService"
 		},
-		"70178": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/cache/service.ts",
-			"qualifiedName": "ICacheService.get"
-		},
-		"70179": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/cache/service.ts",
-			"qualifiedName": "ICacheService.get"
-		},
-		"70180": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/cache/service.ts",
-			"qualifiedName": "T"
-		},
 		"70181": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/cache/service.ts",
-			"qualifiedName": "key"
+			"qualifiedName": "ICacheService.get"
 		},
 		"70182": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/cache/service.ts",
-			"qualifiedName": "ICacheService.set"
+			"qualifiedName": "ICacheService.get"
 		},
 		"70183": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/cache/service.ts",
-			"qualifiedName": "ICacheService.set"
+			"qualifiedName": "T"
 		},
 		"70184": {
 			"packageName": "@medusajs/types",
@@ -426,24 +411,39 @@
 		"70185": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/cache/service.ts",
-			"qualifiedName": "data"
+			"qualifiedName": "ICacheService.set"
 		},
 		"70186": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/cache/service.ts",
-			"qualifiedName": "ttl"
+			"qualifiedName": "ICacheService.set"
 		},
 		"70187": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/cache/service.ts",
-			"qualifiedName": "ICacheService.invalidate"
+			"qualifiedName": "key"
 		},
 		"70188": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/cache/service.ts",
-			"qualifiedName": "ICacheService.invalidate"
+			"qualifiedName": "data"
 		},
 		"70189": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/cache/service.ts",
+			"qualifiedName": "ttl"
+		},
+		"70190": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/cache/service.ts",
+			"qualifiedName": "ICacheService.invalidate"
+		},
+		"70191": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/cache/service.ts",
+			"qualifiedName": "ICacheService.invalidate"
+		},
+		"70192": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/cache/service.ts",
 			"qualifiedName": "key"
@@ -454,7 +454,7 @@
 			"1": "../../../../packages/core/types/src/cache/service.ts"
 		},
 		"reflections": {
-			"1": 70176
+			"1": 70179
 		}
 	}
 }
