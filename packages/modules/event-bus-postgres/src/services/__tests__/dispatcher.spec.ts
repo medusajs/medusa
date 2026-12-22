@@ -859,8 +859,7 @@ describe("Dispatcher", () => {
         { type: "event_bus.queue", pending: 6, dead: 0, lag_ms: 900 },
       ])
 
-      dispatcher.wake()
-      await settle()
+      // Idle, so no later sample reports that the queue drained.
       clock.advance(60_000)
       expect(queue().slice(1)).toEqual([
         { type: "event_bus.queue", pending: 0, dead: 0, lag_ms: 0 },
@@ -889,6 +888,36 @@ describe("Dispatcher", () => {
       expect(lines(writeActivity)).toContainEqual(
         expect.objectContaining({ subscriber_id: "ok", succeeded: 1 })
       )
+    })
+
+    it("logs where the queue ended up when it stops after a burst", async () => {
+      let dueAt: number | null = 5_000
+      const { dispatcher, clock, writeActivity, written } = setup({
+        rows: [row()],
+        idlePollIntervalMs: 10 * 60_000,
+        nextDueAt: () => dueAt,
+        pendingStats: () => [
+          { event_name: "order.placed", count: "4", lag_ms: "900" },
+        ],
+        subscribers: { ok: async () => undefined },
+        logActivity: true,
+      })
+
+      dispatcher.start()
+      await until(() => written(DELETE_DELIVERED).length === 1)
+      await settle()
+      dueAt = null
+      clock.advance(5_000)
+      await settle()
+      await dispatcher.stop(0)
+      clock.advance(60_000)
+
+      expect(
+        lines(writeActivity).filter(({ type }) => type === "event_bus.queue")
+      ).toEqual([
+        { type: "event_bus.queue", pending: 4, dead: 0, lag_ms: 900 },
+        { type: "event_bus.queue", pending: 0, dead: 0, lag_ms: 0 },
+      ])
     })
 
     it("logs nothing unless it is on", async () => {

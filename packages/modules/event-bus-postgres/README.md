@@ -188,7 +188,7 @@ Set `logActivity: true` to monitor the event bus from your logs, without a metri
 ```
 
 - `event_bus.deliveries`: one line per event and subscriber that ran since the last one. `succeeded` and `failed` count runs, and `dead` counts the events the subscriber failed for good. An event that several subscribers failed counts once for each. `subscriber_id` is `anonymous` for a subscriber without a `subscriberId`, and `unknown` for an event whose workers died while delivering it.
-- `event_bus.queue`: the highest number of pending events and dead letters, and the highest lag, since the last line. It describes the whole queue, so aggregate it across instances with `max`, not `sum`.
+- `event_bus.queue`: the highest number of pending events and dead letters, and the highest lag, since the last line. After a burst, one more line reports where the queue ended up. It describes the whole queue, so aggregate it across instances with `max`, not `sum`.
 
 An instance with nothing to report writes nothing, and the activity log never queries the database. A stopped instance is silent too, so monitor separately that your workers run. The lines don't go through the logger, so `LOG_LEVEL` and a custom logger don't affect them.
 

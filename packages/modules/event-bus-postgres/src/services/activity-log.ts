@@ -41,7 +41,9 @@ export const writeToStdout: WriteLine = (line) => {
  */
 export class ActivityLog {
   readonly #subscribers = new Map<string, SubscriberActivity>()
+  // The highest totals since the last write, and the last ones reported.
   #queue: QueueTotals | undefined
+  #latestQueue: QueueTotals | undefined
   #loggedQueue: string | undefined
   #timer: unknown
   #closed = false
@@ -81,6 +83,7 @@ export class ActivityLog {
    * in between still shows.
    */
   queue(totals: QueueTotals) {
+    this.#latestQueue = totals
     const highest = { ...totals }
     for (const [key, value] of Object.entries(this.#queue ?? {})) {
       highest[key] = Math.max(highest[key] ?? 0, value)
@@ -95,8 +98,10 @@ export class ActivityLog {
    * Writes what is left, and ignores later records.
    */
   close() {
-    this.clock.clearTimeout(this.#timer)
+    // The second write reports the latest queue, if the first differed from it.
     this.#write()
+    this.#write()
+    this.clock.clearTimeout(this.#timer)
     this.#closed = true
   }
 
@@ -160,6 +165,16 @@ export class ActivityLog {
       this.#loggedQueue = JSON.stringify(this.#queue)
     }
     this.#queue = undefined
+
+    // An idle instance takes no more samples, so without a line of its own
+    // the end of a burst would go unreported until the next event.
+    if (
+      this.#latestQueue &&
+      this.#loggedQueue !== undefined &&
+      JSON.stringify(this.#latestQueue) !== this.#loggedQueue
+    ) {
+      this.queue(this.#latestQueue)
+    }
   }
 
   #log(type: string, fields: Record<string, unknown>) {
