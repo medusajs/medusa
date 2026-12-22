@@ -1,5 +1,14 @@
 # @medusajs/core-flows
 
+## 2.25.2
+
+### Patch Changes
+
+- [#18477](https://github.com/medusajs/medusa/pull/18477) [`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,medusa,dashboard): only authorize payment sessions of the order in the URL
+
+- Updated dependencies [[`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/framework@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes

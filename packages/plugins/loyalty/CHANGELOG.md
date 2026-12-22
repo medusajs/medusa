@@ -1,5 +1,21 @@
 # @medusajs/loyalty-plugin
 
+## 2.25.2
+
+### Patch Changes
+
+- [#18459](https://github.com/medusajs/medusa/pull/18459) [`d8c9d3b`](https://github.com/medusajs/medusa/commit/d8c9d3bb1dc3105dc1b6f44ffa39f8a8311110a9) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(loyalty-plugin): restore store credit and gift card debits when payment authorization fails
+
+- Updated dependencies [[`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee), [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174), [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc), [`351590b`](https://github.com/medusajs/medusa/commit/351590bd735c35abdb756cbd0cebb2623de5d074), [`5bde1e5`](https://github.com/medusajs/medusa/commit/5bde1e5a531f9928140d423f965378fd3ab3d6b1), [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9), [`89d2c04`](https://github.com/medusajs/medusa/commit/89d2c04cf40f1aee478f0a1e22a75f46d811a845), [`b159f75`](https://github.com/medusajs/medusa/commit/b159f755c3fae1757bfa6a47a42edf8225c7e0fc)]:
+  - @medusajs/medusa@2.25.2
+  - @medusajs/dashboard@2.25.2
+  - @medusajs/framework@2.25.2
+  - @medusajs/cli@2.25.2
+  - @medusajs/test-utils@2.25.2
+  - @medusajs/admin-sdk@2.25.2
+  - @medusajs/icons@2.25.2
+  - @medusajs/ui@4.3.9
+
 ## 2.25.1
 
 ### Patch Changes

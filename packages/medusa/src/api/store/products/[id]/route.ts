@@ -12,6 +12,7 @@ import {
 import {
   addCategoryVisibilityFields,
   filterOutInternalProductCategories,
+  filterVariantsLocationLevelsBySalesChannel,
   RequestWithContext,
   wrapProductsWithTaxPrices,
 } from "../helpers"
@@ -65,6 +66,8 @@ export const GET = async (
       `Product with id: ${req.params.id} was not found`
     )
   }
+
+  await filterVariantsLocationLevelsBySalesChannel(req, product.variants || [])
 
   if (withInventoryQuantity) {
     await wrapVariantsWithInventoryQuantityForSalesChannel(
