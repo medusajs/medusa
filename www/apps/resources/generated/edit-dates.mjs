@@ -117,7 +117,7 @@ export const generatedEditDates = {
   "app/storefront-development/customers/register/page.mdx": "2026-11-27T07:40:23.439Z",
   "app/storefront-development/customers/retrieve/page.mdx": "2025-03-27T14:41:39.996Z",
   "app/storefront-development/products/categories/list/page.mdx": "2026-12-16T10:16:45.937Z",
-  "app/storefront-development/products/categories/nested-categories/page.mdx": "2025-03-27T14:46:51.437Z",
+  "app/storefront-development/products/categories/nested-categories/page.mdx": "2026-12-22T15:05:42.983Z",
   "app/storefront-development/products/categories/products/page.mdx": "2025-03-27T14:46:51.450Z",
   "app/storefront-development/products/categories/retrieve/page.mdx": "2025-03-27T14:46:51.450Z",
   "app/storefront-development/products/collections/list/page.mdx": "2026-12-16T10:16:45.936Z",
