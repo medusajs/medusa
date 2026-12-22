@@ -1,20 +1,20 @@
 {
 	"schemaVersion": "2.0",
-	"id": 70392,
+	"id": 70395,
 	"name": "notification-service",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 70393,
+			"id": 70396,
 			"name": "INotificationModuleService",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 70394,
+					"id": 70397,
 					"name": "createNotifications",
 					"variant": "declaration",
 					"kind": 2048,
@@ -24,18 +24,18 @@
 							"fileName": "notification/service.ts",
 							"line": 29,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/notification/service.ts#L29"
+							"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/notification/service.ts#L29"
 						},
 						{
 							"fileName": "notification/service.ts",
 							"line": 48,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/notification/service.ts#L48"
+							"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/notification/service.ts#L48"
 						}
 					],
 					"signatures": [
 						{
-							"id": 70395,
+							"id": 70398,
 							"name": "createNotifications",
 							"variant": "signature",
 							"kind": 4096,
@@ -73,12 +73,12 @@
 									"fileName": "notification/service.ts",
 									"line": 29,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/notification/service.ts#L29"
+									"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/notification/service.ts#L29"
 								}
 							],
 							"parameters": [
 								{
-									"id": 70396,
+									"id": 70399,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -106,7 +106,7 @@
 									}
 								},
 								{
-									"id": 70397,
+									"id": 70400,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -160,7 +160,7 @@
 							}
 						},
 						{
-							"id": 70398,
+							"id": 70401,
 							"name": "createNotifications",
 							"variant": "signature",
 							"kind": 4096,
@@ -198,12 +198,12 @@
 									"fileName": "notification/service.ts",
 									"line": 48,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/notification/service.ts#L48"
+									"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/notification/service.ts#L48"
 								}
 							],
 							"parameters": [
 								{
-									"id": 70399,
+									"id": 70402,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -228,7 +228,7 @@
 									}
 								},
 								{
-									"id": 70400,
+									"id": 70403,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -281,7 +281,7 @@
 					]
 				},
 				{
-					"id": 70401,
+					"id": 70404,
 					"name": "retrieveNotification",
 					"variant": "declaration",
 					"kind": 2048,
@@ -291,12 +291,12 @@
 							"fileName": "notification/service.ts",
 							"line": 89,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/notification/service.ts#L89"
+							"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/notification/service.ts#L89"
 						}
 					],
 					"signatures": [
 						{
-							"id": 70402,
+							"id": 70405,
 							"name": "retrieveNotification",
 							"variant": "signature",
 							"kind": 4096,
@@ -346,12 +346,12 @@
 									"fileName": "notification/service.ts",
 									"line": 89,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/notification/service.ts#L89"
+									"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/notification/service.ts#L89"
 								}
 							],
 							"parameters": [
 								{
-									"id": 70403,
+									"id": 70406,
 									"name": "notificationId",
 									"variant": "param",
 									"kind": 32768,
@@ -370,7 +370,7 @@
 									}
 								},
 								{
-									"id": 70404,
+									"id": 70407,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -425,7 +425,7 @@
 									}
 								},
 								{
-									"id": 70405,
+									"id": 70408,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -478,7 +478,7 @@
 					]
 				},
 				{
-					"id": 70406,
+					"id": 70409,
 					"name": "listNotifications",
 					"variant": "declaration",
 					"kind": 2048,
@@ -488,12 +488,12 @@
 							"fileName": "notification/service.ts",
 							"line": 149,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/notification/service.ts#L149"
+							"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/notification/service.ts#L149"
 						}
 					],
 					"signatures": [
 						{
-							"id": 70407,
+							"id": 70410,
 							"name": "listNotifications",
 							"variant": "signature",
 							"kind": 4096,
@@ -583,12 +583,12 @@
 									"fileName": "notification/service.ts",
 									"line": 149,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/notification/service.ts#L149"
+									"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/notification/service.ts#L149"
 								}
 							],
 							"parameters": [
 								{
-									"id": 70408,
+									"id": 70411,
 									"name": "filters",
 									"variant": "param",
 									"kind": 32768,
@@ -615,7 +615,7 @@
 									}
 								},
 								{
-									"id": 70409,
+									"id": 70412,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -670,7 +670,7 @@
 									}
 								},
 								{
-									"id": 70410,
+									"id": 70413,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -726,7 +726,7 @@
 					]
 				},
 				{
-					"id": 70411,
+					"id": 70414,
 					"name": "listAndCountNotifications",
 					"variant": "declaration",
 					"kind": 2048,
@@ -736,12 +736,12 @@
 							"fileName": "notification/service.ts",
 							"line": 212,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/notification/service.ts#L212"
+							"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/notification/service.ts#L212"
 						}
 					],
 					"signatures": [
 						{
-							"id": 70412,
+							"id": 70415,
 							"name": "listAndCountNotifications",
 							"variant": "signature",
 							"kind": 4096,
@@ -831,12 +831,12 @@
 									"fileName": "notification/service.ts",
 									"line": 212,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/notification/service.ts#L212"
+									"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/notification/service.ts#L212"
 								}
 							],
 							"parameters": [
 								{
-									"id": 70413,
+									"id": 70416,
 									"name": "filters",
 									"variant": "param",
 									"kind": 32768,
@@ -863,7 +863,7 @@
 									}
 								},
 								{
-									"id": 70414,
+									"id": 70417,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -918,7 +918,7 @@
 									}
 								},
 								{
-									"id": 70415,
+									"id": 70418,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -987,10 +987,10 @@
 				{
 					"title": "Methods",
 					"children": [
-						70394,
-						70401,
-						70406,
-						70411
+						70397,
+						70404,
+						70409,
+						70414
 					]
 				}
 			],
@@ -999,7 +999,7 @@
 					"fileName": "notification/service.ts",
 					"line": 7,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/f01a8c8a54cfe9d6b62cd90c90987487af69575d/packages/core/types/src/notification/service.ts#L7"
+					"url": "https://github.com/medusajs/medusa/blob/817e32e8ba68cd3f8341f006721b67c118a7e08f/packages/core/types/src/notification/service.ts#L7"
 				}
 			],
 			"extendedTypes": [
@@ -1020,41 +1020,26 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				70393
+				70396
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"70392": {
+		"70395": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
 			"qualifiedName": ""
 		},
-		"70393": {
+		"70396": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
 			"qualifiedName": "INotificationModuleService"
 		},
-		"70394": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "INotificationModuleService.createNotifications"
-		},
-		"70395": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "INotificationModuleService.createNotifications"
-		},
-		"70396": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "data"
-		},
 		"70397": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "sharedContext"
+			"qualifiedName": "INotificationModuleService.createNotifications"
 		},
 		"70398": {
 			"packageName": "@medusajs/types",
@@ -1074,74 +1059,89 @@
 		"70401": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "INotificationModuleService.retrieveNotification"
+			"qualifiedName": "INotificationModuleService.createNotifications"
 		},
 		"70402": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "INotificationModuleService.retrieveNotification"
+			"qualifiedName": "data"
 		},
 		"70403": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "notificationId"
+			"qualifiedName": "sharedContext"
 		},
 		"70404": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "config"
+			"qualifiedName": "INotificationModuleService.retrieveNotification"
 		},
 		"70405": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "sharedContext"
+			"qualifiedName": "INotificationModuleService.retrieveNotification"
 		},
 		"70406": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "INotificationModuleService.listNotifications"
+			"qualifiedName": "notificationId"
 		},
 		"70407": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "INotificationModuleService.listNotifications"
+			"qualifiedName": "config"
 		},
 		"70408": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "filters"
+			"qualifiedName": "sharedContext"
 		},
 		"70409": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "config"
+			"qualifiedName": "INotificationModuleService.listNotifications"
 		},
 		"70410": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "sharedContext"
+			"qualifiedName": "INotificationModuleService.listNotifications"
 		},
 		"70411": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "INotificationModuleService.listAndCountNotifications"
+			"qualifiedName": "filters"
 		},
 		"70412": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "INotificationModuleService.listAndCountNotifications"
+			"qualifiedName": "config"
 		},
 		"70413": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "filters"
+			"qualifiedName": "sharedContext"
 		},
 		"70414": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
-			"qualifiedName": "config"
+			"qualifiedName": "INotificationModuleService.listAndCountNotifications"
 		},
 		"70415": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/notification/service.ts",
+			"qualifiedName": "INotificationModuleService.listAndCountNotifications"
+		},
+		"70416": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/notification/service.ts",
+			"qualifiedName": "filters"
+		},
+		"70417": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/notification/service.ts",
+			"qualifiedName": "config"
+		},
+		"70418": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/notification/service.ts",
 			"qualifiedName": "sharedContext"
@@ -1152,7 +1152,7 @@
 			"1": "../../../../packages/core/types/src/notification/service.ts"
 		},
 		"reflections": {
-			"1": 70392
+			"1": 70395
 		}
 	}
 }
