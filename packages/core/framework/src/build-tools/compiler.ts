@@ -237,7 +237,19 @@ export class Compiler {
         const outputPath = path
           .relative(this.#projectRoot, file)
           .replace(/\.ts$/, ".js")
-        await fs.create(outputPath, await transformer(file))
+        try {
+          await fs.create(outputPath, await transformer(file))
+        } catch (error) {
+          /**
+           * Keep the output emitted by TypeScript for this file, so that
+           * a single file that cannot be transformed does not stop the
+           * develop process.
+           */
+          this.#logger.error(
+            `Unable to transform "${path.relative(this.#projectRoot, file)}"`,
+            error
+          )
+        }
       })
     )
   }
@@ -830,7 +842,15 @@ export class Compiler {
     const watcher = watch(["."], {
       ignoreInitial: true,
       cwd: adminDir,
-      ignored: [/(^|[\\/\\])\../, "node_modules"],
+      ignored: [
+        /(^|[\\/\\])\../,
+        "node_modules",
+        /**
+         * The admin vite plugin writes and deletes this file on every
+         * build. Watching it would make every build trigger another one.
+         */
+        /(^|[\\/\\])__admin-extensions__\.js$/,
+      ],
     })
 
     const schedule = (file: string) => {
