@@ -4516,6 +4516,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@medusajs/workflow-engine@workspace:packages/core/workflow-engine"
   dependencies:
+    "@medusajs/utils": "npm:2.25.1"
     "@types/pg": "npm:^8.23.1"
     cron-parser: "npm:^5.10.2"
     ioredis: "npm:^6.0.0"

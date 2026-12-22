@@ -1,3 +1,4 @@
+import { retryDelayMs } from "@medusajs/utils/distributed-dispatcher"
 import { ulid } from "ulid"
 import { LeaseLostError } from "../../errors"
 import { Clock, systemClock } from "../../runtime/clock"
@@ -1205,12 +1206,7 @@ export class MemoryStore implements Store {
         })
         continue
       }
-      row.claimedUntil =
-        now +
-        Math.min(
-          policy.baseDelayMs * 2 ** Math.min(previous, 40),
-          policy.maxDelayMs
-        )
+      row.claimedUntil = now + retryDelayMs(policy, previous)
     }
     return dead
   }
