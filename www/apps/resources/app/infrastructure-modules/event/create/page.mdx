@@ -249,7 +249,7 @@ An in-process subscriber:
 
 By default, your Event Module treats an in-process subscriber as a regular one and stores it in the `eventToSubscribersMap_` property. To support in-process subscribers:
 
-1. Set the `supportsInProcessSubscribers` property to `true`. The `AbstractEventBusModuleService` then stores in-process subscribers separately, so they aren't in `eventToSubscribersMap_`.
+1. Set the `supportsInProcessSubscribers` property to `true` in your Event Module class. The `AbstractEventBusModuleService` then stores in-process subscribers separately, so they aren't in `eventToSubscribersMap_`.
 2. Call the `runInProcessSubscribers` method with the events whenever you emit events without a group, and when you release a group's events. Don't call it when you stage an event in a group.
 
 For example:

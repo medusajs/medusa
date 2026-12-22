@@ -184,12 +184,6 @@ The `view_configuration` and `layout_configuration` policies only guard the syst
 
 The [Execute Workflow API route](!api!/admin/workflows-executions/execute-a-workflow) (`POST /admin/workflows-executions/:workflow_id/run`) requires the `*:*` wildcard policy, such as through the Super Admin role. This route runs any registered workflow with any input, which bypasses the policies of the API routes that normally run that workflow. So, no other policy grants access to it.
 
-<Note>
-
-Earlier Medusa versions guarded this route with a `workflow_execution:create` core policy. Medusa no longer creates that policy, and a migration script deletes it from the database and removes it from the roles that held it when you run database migrations.
-
-</Note>
-
 To show or hide the actions that run a workflow in your dashboard, check whether the [Authenticated Actor's Permissions route](../api-routes/page.mdx#authenticated-actors-permissions-route) returns `*:*` in its `permissions`.
 
 <Note type="warning">

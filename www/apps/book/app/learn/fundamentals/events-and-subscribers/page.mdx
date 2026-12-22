@@ -117,7 +117,6 @@ Whether Medusa retries the failed subscriber depends on the Event Module you use
 
 - [Local Event Module](!resources!/infrastructure-modules/event/local): Medusa never retries the subscriber.
 - [Redis Event Module](!resources!/infrastructure-modules/event/redis): By default, Medusa doesn't retry the subscriber and logs a warning that retrying isn't configured. If you set the `attempts` property in the module's `jobOptions` option to a number greater than `1`, Medusa retries the event up to that number of attempts. On retry, only the subscribers that failed run again. Subscribers that succeeded in a previous attempt don't run again.
-- [Postgres Event Module](!resources!/infrastructure-modules/event/postgres): By default, Medusa doesn't retry the subscriber and keeps the event as a dead letter. If you set the `attempts` property in the module's `jobOptions` option to a number greater than `1`, Medusa retries the event up to that number of attempts, running only the subscribers that failed.
 
 If a part of your subscriber is independent from the rest, wrap it in a `try...catch` block so that its failure doesn't stop the rest of the subscriber. For example:
 
@@ -212,7 +211,7 @@ So, only use in-process subscribers for work that's safe to miss, such as cleari
 
 <Note>
 
-The Local, Redis, and Postgres Event Modules support in-process subscribers. A custom Event Module that doesn't support them handles an in-process subscriber as a regular subscriber.
+The Local and Redis Event Modules support in-process subscribers. A custom Event Module that doesn't support them handles an in-process subscriber as a regular subscriber.
 
 </Note>
 
@@ -222,10 +221,9 @@ The Local, Redis, and Postgres Event Modules support in-process subscribers. A c
 
 The subscription and emitting of events is handled by an Event Module, an Infrastructure Module that implements the pub/sub functionalities of Medusa's event system.
 
-Medusa provides the following Event Modules out of the box:
+Medusa provides two Event Modules out of the box:
 
 - [Local Event Module](!resources!/infrastructure-modules/event/local), used by default. It's useful for development, as you don't need additional setup to use it.
 - [Redis Event Module](!resources!/infrastructure-modules/event/redis), which is useful in production. It uses [Redis](https://redis.io/) to implement Medusa's pub/sub events system.
-- [Postgres Event Module](!resources!/infrastructure-modules/event/postgres), which uses your application's PostgreSQL database to implement the pub/sub events system without Redis.
 
 Medusa's [architecture](../../introduction/architecture/page.mdx) also allows you to build a custom Event Module that uses a different service or logic to implement the pub/sub system. Learn how to build an Event Module in [this guide](!resources!/infrastructure-modules/event/create).
