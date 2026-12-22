@@ -1,13 +1,19 @@
+import { acquireRedisNotifier } from "@medusajs/framework/utils/distributed-dispatcher"
 import { MAX_DELAY_MS } from "../../utils/delivery-options"
 import PostgresEventBusService from "../event-bus-postgres"
-import { RELEASE_GROUP } from "../sql"
+import { CLAIM_MESSAGES, RELEASE_GROUP, RELEASE_HELD } from "../sql"
 
-const createBus = () => {
+jest.mock("@medusajs/framework/utils/distributed-dispatcher", () => ({
+  ...jest.requireActual("@medusajs/framework/utils/distributed-dispatcher"),
+  acquireRedisNotifier: jest.fn(),
+}))
+
+const createBus = (options: Record<string, unknown> = {}) => {
   const knex = { raw: jest.fn().mockResolvedValue({ rows: [], rowCount: 0 }) }
   const logger = { warn: jest.fn(), error: jest.fn(), info: jest.fn() }
   const bus = new PostgresEventBusService(
     { logger: logger as any, eventBusPostgresConnection: knex },
-    {},
+    options,
     { worker_mode: "server" } as any
   )
   return { bus, knex, logger }
@@ -21,6 +27,18 @@ const paramsOf = (statement: string, [, bindings]: unknown[][]) => {
   })
   return params
 }
+async function waitUntil(condition: () => boolean) {
+  for (let i = 0; i < 1000; i++) {
+    if (condition()) {
+      return
+    }
+    await new Promise((resolve) => setImmediate(resolve))
+  }
+  throw new Error("Timed out waiting for the condition")
+}
+
+const hooks = (bus: PostgresEventBusService) =>
+  (bus as any).__hooks as Record<string, () => Promise<void>>
 
 describe("PostgresEventBusService", () => {
   it("writes the events of one emit in one statement", async () => {
@@ -345,5 +363,392 @@ describe("PostgresEventBusService", () => {
       [500, 0],
       [1, 2],
     ])
+  })
+
+  describe("on a server instance", () => {
+    const notifier = { publish: jest.fn().mockResolvedValue(undefined) }
+    const release = jest.fn().mockResolvedValue(undefined)
+
+    beforeEach(() => {
+      jest.mocked(acquireRedisNotifier).mockReset()
+      jest
+        .mocked(acquireRedisNotifier)
+        .mockReturnValue({ value: notifier as never, release })
+      notifier.publish.mockClear()
+      release.mockClear()
+    })
+
+    it("wakes the workers through the notifier, and releases it on shutdown", async () => {
+      const { bus } = createBus({
+        notifier: { type: "redis", url: "redis://localhost:6379" },
+      })
+      bus.subscribe("a", jest.fn())
+      await hooks(bus).onApplicationStart()
+
+      await bus.emit({ name: "a", data: {} })
+      expect(notifier.publish).toHaveBeenCalledWith(
+        expect.objectContaining({ type: "wake", target: "event_bus" })
+      )
+
+      await hooks(bus).onApplicationShutdown()
+      expect(release).toHaveBeenCalledTimes(1)
+    })
+
+    it("still wakes the workers for events emitted while other modules drain", async () => {
+      const { bus } = createBus({
+        notifier: { type: "redis", url: "redis://localhost:6379" },
+      })
+      bus.subscribe("a", jest.fn())
+      await hooks(bus).onApplicationStart()
+      await hooks(bus).onApplicationPrepareShutdown()
+
+      await bus.emit({ name: "a", data: {} })
+
+      expect(notifier.publish).toHaveBeenCalledTimes(1)
+      expect(release).not.toHaveBeenCalled()
+      await hooks(bus).onApplicationShutdown()
+      expect(release).toHaveBeenCalledTimes(1)
+    })
+
+    it("warns at start that idle mode without a notifier delays its events", async () => {
+      const { bus, logger } = createBus({ idlePollIntervalMs: 600_000 })
+
+      await hooks(bus).onApplicationStart()
+
+      expect(acquireRedisNotifier).not.toHaveBeenCalled()
+      expect(logger.warn).toHaveBeenCalledWith(
+        expect.stringContaining("Set the notifier option")
+      )
+    })
+  })
+
+  it.each([0, -1, NaN, Infinity])("rejects a poll interval of %p", (value) => {
+    expect(() => createBus({ pollIntervalMs: value })).toThrow(
+      "pollIntervalMs must be a positive number"
+    )
+    expect(() => createBus({ idlePollIntervalMs: value })).toThrow(
+      "idlePollIntervalMs must be a positive number"
+    )
+  })
+
+  describe("on a worker instance", () => {
+    // As fromKnex sends it.
+    const asSent = (statement: string) => statement.replace(/\$\d+/g, "?")
+    let listener: (message: unknown) => void
+    let connectionChanged: (connected: boolean) => void
+    const unsubscribe = jest.fn()
+    const stopConnectionWatch = jest.fn()
+    const release = jest.fn().mockResolvedValue(undefined)
+    const notifier = {
+      publish: jest.fn().mockResolvedValue(undefined),
+      subscribe: jest.fn(async (handler: (message: unknown) => void) => {
+        listener = handler
+        return unsubscribe
+      }),
+      claimWake: jest.fn().mockResolvedValue(true),
+      releaseWake: jest.fn().mockResolvedValue(undefined),
+      onConnectionChange: jest.fn((handler: (connected: boolean) => void) => {
+        connectionChanged = handler
+        return stopConnectionWatch
+      }),
+    }
+    const wake = { type: "wake", origin: "evbus_other", target: "event_bus" }
+
+    const createWorker = (claimable = 0, releasedRowCount = 0) => {
+      let left = claimable
+      const knex = {
+        raw: jest.fn(async (sql: string) => {
+          if (sql === asSent(CLAIM_MESSAGES) && left > 0) {
+            left--
+            const row = {
+              id: `evbus_${left}`,
+              event_name: "a",
+              data: {},
+              metadata: null,
+              max_attempts: 1,
+              backoff: null,
+              attempts: 0,
+              deliveries: 1,
+              completed_subscriber_ids: [],
+            }
+            return { rows: [row], rowCount: 1 }
+          }
+          if (sql === asSent(RELEASE_HELD)) {
+            return { rows: [], rowCount: releasedRowCount }
+          }
+          return { rows: [], rowCount: 0 }
+        }),
+        transaction: (run: (trx: unknown) => Promise<unknown>) => run(knex),
+      }
+      const logger = { warn: jest.fn(), error: jest.fn(), info: jest.fn() }
+      const bus = new PostgresEventBusService(
+        { logger: logger as any, eventBusPostgresConnection: knex },
+        {
+          concurrency: 1,
+          notifier: { type: "redis", url: "redis://localhost:6379" },
+        },
+        { worker_mode: "worker" } as any
+      )
+      const claims = () =>
+        knex.raw.mock.calls.filter(([sql]) => sql === asSent(CLAIM_MESSAGES))
+          .length
+      return { bus, knex, logger, claims }
+    }
+
+    const order = (mock: jest.Mock) => mock.mock.invocationCallOrder[0]
+
+    beforeEach(() => {
+      jest.mocked(acquireRedisNotifier).mockReset()
+      jest
+        .mocked(acquireRedisNotifier)
+        .mockReturnValue({ value: notifier as never, release })
+      for (const mock of [
+        ...Object.values(notifier),
+        unsubscribe,
+        stopConnectionWatch,
+        release,
+      ]) {
+        mock.mockClear()
+      }
+    })
+
+    afterEach(() => {
+      jest.useRealTimers()
+    })
+
+    it("releases its wake claim before waking another worker for a backlog", async () => {
+      const { bus } = createWorker(2)
+      const finishers: (() => void)[] = []
+      bus.subscribe(
+        "a",
+        () => new Promise<void>((resolve) => finishers.push(resolve))
+      )
+      await hooks(bus).onApplicationStart()
+
+      await waitUntil(() => notifier.publish.mock.calls.length === 1)
+      finishers.forEach((finish) => finish())
+
+      expect(notifier.releaseWake).toHaveBeenCalledWith(
+        expect.stringMatching(/^evbus_/),
+        "event_bus"
+      )
+      expect(order(notifier.releaseWake)).toBeLessThan(order(notifier.publish))
+      expect(notifier.publish).toHaveBeenCalledWith(
+        expect.objectContaining({ type: "wake", target: "event_bus" })
+      )
+      finishers.splice(0).forEach((finish) => finish())
+      await hooks(bus).onApplicationShutdown()
+    })
+
+    it("leaves a wake to other workers while its slots are full", async () => {
+      const { bus } = createWorker(1)
+      let finish!: () => void
+      bus.subscribe(
+        "a",
+        () => new Promise<void>((resolve) => (finish = resolve))
+      )
+      await hooks(bus).onApplicationStart()
+      await (bus as any).wakesSubscribed()
+      await waitUntil(() => !!finish)
+
+      listener(wake)
+      expect(notifier.claimWake).not.toHaveBeenCalled()
+
+      finish()
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      listener(wake)
+      expect(notifier.claimWake).toHaveBeenCalledTimes(1)
+      await hooks(bus).onApplicationShutdown()
+    })
+
+    it("stops listening for wakes before it waits for deliveries at shutdown", async () => {
+      const { bus } = createWorker(1)
+      let finish!: () => void
+      bus.subscribe(
+        "a",
+        () => new Promise<void>((resolve) => (finish = resolve))
+      )
+      await hooks(bus).onApplicationStart()
+      await (bus as any).wakesSubscribed()
+      await waitUntil(() => !!finish)
+
+      let stopped = false
+      const stopping = hooks(bus)
+        .onApplicationShutdown()
+        .then(() => (stopped = true))
+      await waitUntil(() => unsubscribe.mock.calls.length === 1)
+      expect(stopConnectionWatch).toHaveBeenCalledTimes(1)
+      expect(stopped).toBe(false)
+
+      finish()
+      await stopping
+      expect(order(unsubscribe)).toBeLessThan(order(release))
+    })
+
+    it("wakes another worker for the rows it hands back at shutdown, before closing the notifier", async () => {
+      jest.useFakeTimers({ doNotFake: ["setImmediate", "nextTick"] })
+      const { bus } = createWorker(1, 1)
+      let started = false
+      bus.subscribe("a", () => {
+        started = true
+        return new Promise(() => {})
+      })
+      await hooks(bus).onApplicationStart()
+      await waitUntil(() => started)
+      notifier.publish.mockClear()
+      notifier.releaseWake.mockClear()
+
+      const stopping = hooks(bus).onApplicationShutdown()
+      await jest.advanceTimersByTimeAsync(10_000)
+      await stopping
+
+      expect(notifier.publish).toHaveBeenCalledTimes(1)
+      expect(order(notifier.releaseWake)).toBeLessThan(order(notifier.publish))
+      expect(order(notifier.publish)).toBeLessThan(order(release))
+    })
+
+    it("wakes another worker at shutdown for the retries and delayed events it knew of", async () => {
+      const { bus } = createWorker()
+      await hooks(bus).onApplicationStart()
+
+      await hooks(bus).onApplicationPrepareShutdown()
+
+      expect(notifier.publish).toHaveBeenCalledTimes(1)
+      await hooks(bus).onApplicationShutdown()
+    })
+
+    it("shuts down without waiting for an unreachable Redis", async () => {
+      jest.useFakeTimers({ doNotFake: ["setImmediate", "nextTick"] })
+      const { bus, claims } = createWorker()
+      bus.subscribe("a", jest.fn())
+      await hooks(bus).onApplicationStart()
+      await (bus as any).wakesSubscribed()
+      const never = new Promise<never>(() => {})
+      unsubscribe.mockReturnValueOnce(never)
+      notifier.releaseWake.mockReturnValueOnce(never)
+
+      const stopping = hooks(bus).onApplicationPrepareShutdown()
+      await jest.advanceTimersByTimeAsync(2_000)
+      await stopping
+
+      const before = claims()
+      await bus.emit({ name: "a", data: {} })
+      await jest.advanceTimersByTimeAsync(5_000)
+      expect(claims()).toBe(before)
+      await hooks(bus).onApplicationShutdown()
+    })
+
+    it("shuts down when unsubscribing fails", async () => {
+      const { bus } = createWorker()
+      await hooks(bus).onApplicationStart()
+      await (bus as any).wakesSubscribed()
+      unsubscribe.mockRejectedValueOnce(new Error("max retries"))
+
+      await expect(
+        hooks(bus).onApplicationPrepareShutdown()
+      ).resolves.toBeUndefined()
+      await hooks(bus).onApplicationShutdown()
+    })
+
+    it("subscribes to wakes again once Redis is back, if it failed to at boot", async () => {
+      notifier.subscribe.mockRejectedValueOnce(new Error("max retries"))
+      const { bus, claims } = createWorker()
+      await hooks(bus).onApplicationStart()
+      await (bus as any).wakesSubscribed()
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      expect(notifier.subscribe).toHaveBeenCalledTimes(1)
+
+      connectionChanged(true)
+      await (bus as any).wakesSubscribed()
+      connectionChanged(false)
+      connectionChanged(true)
+
+      expect(notifier.subscribe).toHaveBeenCalledTimes(2)
+      expect(notifier.onConnectionChange).toHaveBeenCalledTimes(1)
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      const before = claims()
+      listener(wake)
+      await waitUntil(() => claims() > before)
+      await hooks(bus).onApplicationShutdown()
+    })
+
+    it("wakes another worker for an event it emits while its slots are full", async () => {
+      const { bus } = createWorker(1)
+      let finish!: () => void
+      bus.subscribe(
+        "a",
+        () => new Promise<void>((resolve) => (finish = resolve))
+      )
+      await hooks(bus).onApplicationStart()
+      await waitUntil(() => !!finish)
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      notifier.publish.mockClear()
+      notifier.releaseWake.mockClear()
+
+      await bus.emit({ name: "a", data: {} })
+      await waitUntil(() => notifier.publish.mock.calls.length === 1)
+
+      expect(order(notifier.releaseWake)).toBeLessThan(order(notifier.publish))
+      finish()
+      await hooks(bus).onApplicationShutdown()
+    })
+
+    it("looks for due events when it can't claim a wake", async () => {
+      const { bus, claims } = createWorker()
+      await hooks(bus).onApplicationStart()
+      await (bus as any).wakesSubscribed()
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      const before = claims()
+      notifier.claimWake.mockRejectedValueOnce(new Error("NOPERM"))
+
+      listener(wake)
+
+      await waitUntil(() => claims() > before)
+      await hooks(bus).onApplicationShutdown()
+    })
+
+    it("looks for due events when claiming a wake gets no answer", async () => {
+      jest.useFakeTimers({ doNotFake: ["setImmediate", "nextTick"] })
+      const { bus, logger } = createWorker()
+      await hooks(bus).onApplicationStart()
+      await (bus as any).wakesSubscribed()
+      notifier.claimWake.mockReturnValueOnce(new Promise<never>(() => {}))
+
+      listener(wake)
+      await jest.advanceTimersByTimeAsync(1_000)
+
+      expect(logger.warn).toHaveBeenCalledWith(
+        expect.stringContaining("looking for events anyway")
+      )
+      await hooks(bus).onApplicationShutdown()
+    })
+
+    it("looks for due events when the notifier's connection changes", async () => {
+      const { bus, claims } = createWorker()
+      bus.subscribe("a", jest.fn())
+      await hooks(bus).onApplicationStart()
+      await (bus as any).wakesSubscribed()
+      await new Promise((resolve) => setTimeout(resolve, 10))
+      const before = claims()
+
+      connectionChanged(true)
+
+      await waitUntil(() => claims() > before)
+      await hooks(bus).onApplicationShutdown()
+    })
+
+    it("says how long events from other instances wait while Redis is lost", async () => {
+      const { bus, logger } = createWorker()
+      await hooks(bus).onApplicationStart()
+
+      jest.mocked(acquireRedisNotifier).mock.calls[0][0].onConnectionLost!(
+        new Error("down")
+      )
+
+      expect(logger.warn).toHaveBeenCalledWith(
+        expect.stringContaining("next poll, every 1000ms: down")
+      )
+      await hooks(bus).onApplicationShutdown()
+    })
   })
 })

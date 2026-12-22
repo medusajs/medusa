@@ -19,6 +19,11 @@ export interface NotifierSubscribeOptions {
    * The target whose wakes are delivered. Without it, the default target's.
    */
   target?: string
+  /**
+   * When false, event messages are not delivered, for a consumer that only
+   * acts on wakes.
+   */
+  events?: boolean
 }
 
 /**
@@ -41,6 +46,11 @@ export interface Notifier<Event extends { type: string } = never> {
   claimWake(owner: string, ttlMs: number, target?: string): Promise<boolean>
   /** Drops a claim held by `owner`, so another instance can take the wake. */
   releaseWake(owner: string, target?: string): Promise<void>
+  /**
+   * Sends the wakes held back to be coalesced. For a caller about to close the
+   * notifier.
+   */
+  flush?(): Promise<void>
   /**
    * Whether messages currently get through. Notifiers that cannot tell leave
    * it out and count as connected.

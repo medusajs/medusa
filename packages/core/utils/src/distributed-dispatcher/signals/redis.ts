@@ -161,6 +161,7 @@ export function createRedisNotifier<
         connectionListeners.delete(listener)
       }
     },
+    flush: () => wakes.flush(),
     async publish(message) {
       if (message.type === "wake") {
         await wakes.send(message as WakeMessage)
@@ -169,7 +170,8 @@ export function createRedisNotifier<
       await options.publisher.publish(eventsChannel, JSON.stringify(message))
     },
     async subscribe(handler, subscribeOptions?: NotifierSubscribeOptions) {
-      const subscribed = [eventsChannel]
+      const subscribed =
+        subscribeOptions?.events === false ? [] : [eventsChannel]
       if (subscribeOptions?.wake !== false) {
         subscribed.push(wakeChannel(subscribeOptions?.target))
       }
