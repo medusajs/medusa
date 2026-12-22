@@ -3418,6 +3418,7 @@ __metadata:
     "@medusajs/admin-sdk": "npm:2.25.1"
     "@medusajs/cli": "npm:2.25.1"
     "@medusajs/dashboard": "npm:2.25.1"
+    "@medusajs/event-bus-redis": "npm:2.25.1"
     "@medusajs/framework": "npm:2.25.1"
     "@medusajs/icons": "npm:2.25.1"
     "@medusajs/js-sdk": "npm:2.25.1"

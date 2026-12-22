@@ -88,7 +88,6 @@ Events are delivered by instances whose `workerMode` is `worker` or `shared`.
 | `subscriberTimeoutMs`     | `number`                                        | How long a subscriber may run before its attempt counts as failed, in milliseconds.                                                                                              | `60000`                                |
 | `deadLetterRetentionDays` | `number`                                        | How many days dead letters are kept before they are deleted.                                                                                                                     | `30`                                   |
 | `jobOptions`              | `{ attempts?, backoff?, delay?, priority? }`    | Defaults for every emitted event. `backoff` is a number of milliseconds, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`. Options passed to `emit` override them. | `{ attempts: 1 }`                      |
-| `moveRedisQueue`          | `{ redisUrl?, redisOptions?, queueName?, prefix? }` or `false` | Where `db:migrate` reads the Redis provider's queue after a switch, or `false` to skip the move. See [Moving the Redis provider's queued events](#moving-the-redis-providers-queued-events). | The Redis provider's defaults |
 
 ## Emit options
 
@@ -111,51 +110,17 @@ To switch from `@medusajs/medusa/event-bus-redis` or `@medusajs/medusa/event-bus
 
 The Redis provider's other options (`redisUrl`, `queueName`, `queueOptions`, `workerOptions`) don't apply. Set `concurrency` in place of `workerOptions.concurrency`.
 
-### Moving the Redis provider's queued events
+### Events still queued in the old event bus
 
-Events still queued in the Redis provider's queue when you switch, such as delayed payment webhooks, are moved over by `db:migrate`. On the first `db:migrate` that loads this provider, the `move-redis-event-bus-jobs` migration script reads the waiting, prioritized and delayed jobs of the Redis provider's queue, stores them here with their remaining delay, attempts made and completed subscribers, in the order they were added, and removes them from Redis. Its log names the queue and the Redis host it read.
+Switching doesn't move the events the old event bus still holds, such as delayed payment webhooks or events waiting for a retry. Drain it first:
 
-It reads the queue `events-queue` with the prefix `RedisEventBusService` (the Redis provider's defaults) from the first Redis URL set among `moveRedisQueue.redisUrl`, `EVENTS_REDIS_URL`, `projectConfig.redisUrl` and `REDIS_URL`. If the Redis provider used other settings, point the move at them with this provider's `moveRedisQueue` option:
+1. Stop emitting to the old event bus: scale down the instances that serve traffic, or put the store in maintenance.
+2. Let the old event bus's `worker` or `shared` instances deliver what's queued. For the Redis provider, wait until the BullMQ queue (`RedisEventBusService:events-queue` by default) has no waiting, delayed, prioritized or active jobs. Delayed events and retries are only delivered once their delay ends, so wait for those too.
+3. Deploy with this provider and run `npx medusa db:migrate`.
 
-```ts
-{
-  resolve: "@medusajs/medusa/event-bus-postgres",
-  options: {
-    moveRedisQueue: {
-      redisUrl: process.env.OLD_EVENTS_REDIS_URL, // the Redis provider's `redisUrl`
-      redisOptions: { family: 6 }, // its `redisOptions` (ioredis), if any
-      queueName: "events-queue", // its `queueName`
-      prefix: "RedisEventBusService", // its `queueOptions.prefix`
-    },
-  },
-}
-```
+The local provider keeps nothing between restarts, so there is nothing to drain.
 
-Before running `db:migrate`, scale down the instances that run the Redis provider in `worker` or `shared` mode. An event they take while the script runs stays theirs: the script deletes its copy here and logs a warning with how many.
-
-If the script finds no Redis URL, or no queued events, it logs a warning saying where it looked, and is recorded as done. If it can't reach Redis, `db:migrate` fails with the reason: events not moved yet stay in Redis, and the next `db:migrate` resumes the move. To skip the move, set `moveRedisQueue: false` or the environment variable `MEDUSA_SKIP_REDIS_EVENT_BUS_MOVE=true`.
-
-What the script doesn't move:
-
-- Jobs that already failed, jobs being processed, and unreleased groups.
-- Events that instances still running the Redis provider emit or retry after the script ran, as during a rolling deploy. The script runs once.
-
-To move events after the script ran, or from another queue, run `moveRedisEventBusQueue` with `npx medusa exec ./src/scripts/move-redis-events.ts`. Its second argument takes the same settings as `moveRedisQueue`, and runs the move even when it's turned off:
-
-```ts title="src/scripts/move-redis-events.ts"
-import { ExecArgs } from "@medusajs/framework/types"
-import { moveRedisEventBusQueue } from "@medusajs/medusa/event-bus-postgres"
-
-export default async function moveRedisEvents({ container }: ExecArgs) {
-  await moveRedisEventBusQueue(container, {
-    redisUrl: process.env.EVENTS_REDIS_URL,
-  })
-}
-```
-
-Each batch is removed from Redis once it's stored, so a run that stops partway can be run again.
-
-The move happens at `db:migrate`, before the new version serves traffic. If the deploy then fails and the old version keeps running on the Redis provider, the moved events wait here until a later deploy runs this provider. To go back to the Redis provider for good, deliver those events first: deploy this provider until the `event_bus_message` table has no pending rows.
+On Medusa Cloud, the switch is handled for you: the `@medusajs/cloud` plugin moves the Redis provider's queued events here, including those that instances still on the Redis provider add while the deploy rolls out.
 
 ### What behaves differently
 

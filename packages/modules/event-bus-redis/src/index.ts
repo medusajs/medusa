@@ -14,3 +14,4 @@ export default moduleDefinition
 export * from "./initialize"
 export * from "./types"
 export * from "./utils/drain-queued-events"
+export * from "./utils/sweep-queued-events"

@@ -69,6 +69,37 @@ export type DrainQueuedEventsOptions = {
    * failed removal then fails the drain.
    */
   onNotRemoved?: (jobs: QueuedEventJob[]) => Promise<void>
+  /**
+   * Also moves active jobs whose worker lock expired: their worker stopped
+   * before finishing them, and no worker of this provider is left to retry
+   * them. Jobs a running worker holds stay.
+   */
+  includeOrphanedActive?: boolean
+  /**
+   * Takes a lock in the queue's Redis for the drain, so concurrent drains
+   * don't move the same jobs. A drain that finds the lock taken moves nothing
+   * and returns `busy`.
+   */
+  exclusive?: boolean
+  /**
+   * Stops the drain after the batch being moved.
+   */
+  signal?: AbortSignal
+}
+
+export type DrainQueuedEventsResult = {
+  /**
+   * Jobs handed to `move`.
+   */
+  read: number
+  /**
+   * Jobs handed to `move` and removed from the queue.
+   */
+  moved: number
+  /**
+   * Another exclusive drain held the lock, so nothing was read.
+   */
+  busy: boolean
 }
 
 // A paused queue keeps its jobs in "wait".
@@ -76,6 +107,10 @@ const QUEUED_STATES: JobType[] = ["wait", "prioritized", "delayed"]
 // BullMQ keeps a delayed job's due time in its score, shifted by 12 bits.
 const DELAYED_SCORE_SHIFT = 0x1000
 const CONNECT_ATTEMPTS = 3
+// Longer than any batch takes, so the lock is refreshed before it expires.
+const LOCK_TTL_MS = 60_000
+const REFRESH_LOCK = `if redis.call("get", KEYS[1]) == ARGV[1] then return redis.call("pexpire", KEYS[1], ARGV[2]) end return 0`
+const RELEASE_LOCK = `if redis.call("get", KEYS[1]) == ARGV[1] then return redis.call("del", KEYS[1]) end return 0`
 
 /**
  * Hands the jobs still queued (waiting, prioritized and delayed, not
@@ -84,13 +119,16 @@ const CONNECT_ATTEMPTS = 3
  * If `move` throws, the batch stays queued. Used to move events to another
  * event bus when a project switches providers; workers processing the queue
  * meanwhile can take jobs that were already moved (see `onNotRemoved`).
- * Returns how many jobs were moved and removed.
  */
 export async function drainQueuedEvents(
   options: DrainQueuedEventsOptions,
   move: (jobs: QueuedEventJob[]) => Promise<void>
-): Promise<number> {
+): Promise<DrainQueuedEventsResult> {
   const queueName = options.queueName ?? "events-queue"
+  const prefix = options.prefix ?? "RedisEventBusService"
+  const states: JobType[] = options.includeOrphanedActive
+    ? [...QUEUED_STATES, "active"]
+    : QUEUED_STATES
   // Fails rather than retrying forever when Redis is unreachable or drops.
   const connection = new Redis(options.redisUrl, {
     connectTimeout: 10_000,
@@ -102,31 +140,74 @@ export async function drainQueuedEvents(
   let queue: Queue | undefined
   const perState = Math.max(
     1,
-    Math.floor((options.batchSize ?? 500) / QUEUED_STATES.length)
+    Math.floor((options.batchSize ?? 500) / states.length)
   )
-  let moved = 0
+  const result: DrainQueuedEventsResult = { read: 0, moved: 0, busy: false }
   let position = 0
-  // A job that a worker took or that failed to be removed can come back to
-  // the queued states; it is not read again.
-  const notRemoved = new Set<string>()
+  // Jobs not read again: those a worker took or that failed to be removed,
+  // which can come back to the queued states, and active jobs a worker holds.
+  const skipped = new Set<string>()
+  const lockKey = `${prefix}:${queueName}:drain-lock`
+  const lockToken = `${process.pid}:${Date.now()}:${Math.random()}`
+  let locked = false
 
   try {
     await connection.connect()
-    queue = new Queue(queueName, {
-      prefix: options.prefix ?? "RedisEventBusService",
-      connection,
-    })
-    while (true) {
+    if (options.exclusive) {
+      locked =
+        (await connection.set(lockKey, lockToken, "PX", LOCK_TTL_MS, "NX")) ===
+        "OK"
+      if (!locked) {
+        result.busy = true
+        return result
+      }
+    }
+    queue = new Queue(queueName, { prefix, connection })
+    while (!options.signal?.aborted) {
+      if (
+        locked &&
+        !(await connection.eval(
+          REFRESH_LOCK,
+          1,
+          lockKey,
+          lockToken,
+          LOCK_TTL_MS
+        ))
+      ) {
+        throw new Error(
+          `Lost the lock on the queue "${prefix}:${queueName}" while draining it`
+        )
+      }
       const read = await queue.getJobs(
-        QUEUED_STATES,
+        states,
         0,
-        perState - 1 + notRemoved.size,
+        perState - 1 + skipped.size,
         true
       )
+      const candidates = read.filter(
+        (job): job is Job => !!job?.id && !skipped.has(job.id)
+      )
+      const held = await Promise.all(
+        candidates.map(
+          async (job) =>
+            !!options.includeOrphanedActive &&
+            (await connection.exists(
+              `${prefix}:${queueName}:${job.id}:lock`
+            )) === 1
+        )
+      )
       const batch = sortByAddedOrder(
-        read.filter((job): job is Job => !!job?.id && !notRemoved.has(job.id))
+        candidates.filter((job, index) => {
+          if (held[index]) {
+            skipped.add(job.id!)
+          }
+          return !held[index]
+        })
       )
       if (!batch.length) {
+        if (held.some(Boolean)) {
+          continue
+        }
         break
       }
 
@@ -160,17 +241,18 @@ export async function drainQueuedEvents(
       position += batch.length
 
       await move(queued)
+      result.read += batch.length
       const removals = await Promise.allSettled(
         batch.map((job) => queue!.remove(job.id!))
       )
       const left: QueuedEventJob[] = []
       removals.forEach((removal, index) => {
         if (removal.status !== "fulfilled" || removal.value !== 1) {
-          notRemoved.add(batch[index].id!)
+          skipped.add(batch[index].id!)
           left.push(queued[index])
         }
       })
-      moved += batch.length - left.length
+      result.moved += batch.length - left.length
       if (left.length) {
         await options.onNotRemoved?.(left)
         const failed = removals.find(
@@ -184,9 +266,12 @@ export async function drainQueuedEvents(
     }
   } finally {
     await queue?.close().catch(() => {})
+    if (locked) {
+      await connection.eval(RELEASE_LOCK, 1, lockKey, lockToken).catch(() => {})
+    }
     connection.disconnect()
   }
-  return moved
+  return result
 }
 
 /**

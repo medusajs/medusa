@@ -1,10 +1,6 @@
-import { MedusaModule } from "@medusajs/framework/modules-sdk"
-import {
-  isFileDisabled,
-  Modules,
-  ModulesSdkUtils,
-} from "@medusajs/framework/utils"
+import { Modules, ModulesSdkUtils } from "@medusajs/framework/utils"
 import { TestDatabaseUtils } from "@medusajs/test-utils"
+import { Worker } from "bullmq"
 import path from "path"
 import { setTimeout as sleep } from "timers/promises"
 
@@ -12,12 +8,13 @@ jest.setTimeout(60_000)
 
 /**
  * The cutover from the Redis event bus to the Postgres one, against a real
- * Redis and Postgres: the migration script moves the jobs still queued in
- * BullMQ, loses none, and duplicates none when it runs again.
+ * Redis and Postgres: the sweeper moves the jobs queued in BullMQ, including
+ * those added while it runs, loses none, and duplicates none when it moves
+ * them again.
  */
 
 const workerId = process.env.JEST_WORKER_ID ?? "1"
-// A Redis database of its own: the script reads the provider's default queue.
+// A Redis database of its own: the sweeper reads the provider's default queue.
 const redisUrl = (() => {
   const url = new URL(process.env.REDIS_URL ?? "redis://localhost:6379")
   url.pathname = `/${10 + Number(workerId)}`
@@ -44,16 +41,17 @@ const RedisEventBusService = serviceOf(redisModule)
 const [redisLoader] = (redisModule.default ?? redisModule).loaders
 const postgresModule = require("@medusajs/medusa/event-bus-postgres")
 const PostgresEventBusService = serviceOf(postgresModule)
-// Not exported: loaded from the built package, as `db:migrate` loads it.
-const scriptPath = require.resolve(
-  path.join(
-    path.dirname(require.resolve("@medusajs/medusa")),
-    "migration-scripts/move-redis-event-bus-jobs"
-  )
-)
-const script = require(scriptPath)
-const { moveRedisEventBusQueue } = postgresModule
-const { drainQueuedEvents } = redisModule
+const { drainQueuedEvents, sweepQueuedEvents } = redisModule
+
+async function waitFor(condition: () => Promise<boolean>, timeoutMs = 10_000) {
+  const deadline = Date.now() + timeoutMs
+  while (!(await condition())) {
+    if (Date.now() > deadline) {
+      throw new Error("Timed out waiting for the condition")
+    }
+    await sleep(20)
+  }
+}
 
 async function loadRedis(options: Record<string, unknown> = {}) {
   const registered: Record<string, any> = {}
@@ -100,24 +98,22 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     return bus
   }
 
-  const containerWith = (
-    eventBus: unknown,
-    config: Record<string, any> = { projectConfig: { redisUrl } }
-  ) =>
-    ({
-      resolve: (key: string) => {
-        if (key === Modules.EVENT_BUS) {
-          return eventBus
-        }
-        if (key === "logger") {
-          return logger
-        }
-        if (key === "configModule") {
-          return config
-        }
-        throw new Error(`Unexpected resolve of ${key}`)
-      },
-    }) as any
+  const sweepers: { stop(): Promise<void> }[] = []
+  const sweep = (target: unknown, options: Record<string, unknown> = {}) => {
+    const sweeper = sweepQueuedEvents(
+      { redisUrl, logger, intervalMs: 100, ...options },
+      target
+    )
+    sweepers.push(sweeper)
+    return sweeper
+  }
+  // Sweeps until the queue is empty, then stops.
+  const sweepAll = async (target: unknown) => {
+    const sweeper = sweep(target)
+    await waitFor(async () => (await queuedJobs()) === 0)
+    await sleep(150)
+    await sweeper.stop()
+  }
 
   beforeAll(async () => {
     const admin = ModulesSdkUtils.createPgConnection({
@@ -146,13 +142,14 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
 
   beforeEach(async () => {
     Object.values(logger).forEach((fn: any) => fn.mockClear())
-    delete process.env.EVENTS_REDIS_URL
-    delete process.env.MEDUSA_SKIP_REDIS_EVENT_BUS_MOVE
     await redis.flushdb()
     await knex.raw(`TRUNCATE event_bus_message`)
   })
 
   afterEach(async () => {
+    for (const sweeper of sweepers.splice(0)) {
+      await sweeper.stop()
+    }
     for (const bus of buses.splice(0)) {
       await hooks(bus).onApplicationPrepareShutdown?.()
       await hooks(bus).onApplicationShutdown?.()
@@ -214,40 +211,22 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     expect(await queuedJobs()).toBe(5)
   }
 
-  it("is skipped, and not recorded, until the Postgres event bus is loaded", async () => {
-    const redisBus = new RedisEventBusService(
+  const redisServerBus = async () => {
+    const server = new RedisEventBusService(
       { logger, ...(await loadRedis()) },
       {},
       { worker_mode: "server" }
     )
-    buses.push(redisBus)
-    // The check the migration runner's import of the script makes. The
-    // module registry is mocked: it holds the module's loaded service, as here.
-    const skippedWith = async (eventBus: unknown) => {
-      const spy = jest
-        .spyOn(MedusaModule, "getModuleInstance")
-        .mockReturnValue({ [Modules.EVENT_BUS]: eventBus })
-      try {
-        return isFileDisabled(scriptPath)
-      } finally {
-        spy.mockRestore()
-      }
-    }
-
-    expect(await skippedWith(undefined)).toBe(true)
-    expect(await skippedWith(redisBus)).toBe(true)
-    // A lazily loaded module's stand-in, which has a function for any name.
-    expect(
-      await skippedWith(new Proxy({}, { get: () => async () => {} }))
-    ).toBe(true)
-    expect(await skippedWith(postgresBus())).toBe(false)
-  })
+    buses.push(server)
+    server.subscribe("cutover.event", async () => {})
+    return server
+  }
 
   it("moves every queued job with its progress, and removes it from BullMQ", async () => {
     await fillQueue()
     const startedAt = Date.now()
 
-    await script.default({ container: containerWith(postgresBus()) })
+    await sweepAll(postgresBus())
 
     expect(await queuedJobs()).toBe(0)
     const moved = await rows()
@@ -278,6 +257,9 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     expect(dueIn(moved[2])).toBeGreaterThan(50_000)
     expect(dueIn(moved[2])).toBeLessThanOrEqual(60_000)
     expect(dueIn(moved[4])).toBeGreaterThan(50_000)
+    expect(logged("info")).toContain(
+      'Moved 5 events from the Redis event bus queue "RedisEventBusService:events-queue"'
+    )
 
     // Due events are claimed in the order they were added to BullMQ, after
     // priority.
@@ -289,14 +271,32 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     expect(claimOrder.map((row: any) => row.n)).toEqual(["2", "1", "4"])
   })
 
+  it("moves the jobs instances still running the Redis event bus add after a sweep", async () => {
+    const server = await redisServerBus()
+    sweep(postgresBus())
+
+    for (const n of [1, 2, 3]) {
+      await server.emit({ name: "cutover.event", data: { n } })
+      await waitFor(async () => (await rows()).length === n)
+    }
+
+    expect(await queuedJobs()).toBe(0)
+  })
+
+  it("stops sweeping once nothing was found for its window", async () => {
+    const server = await redisServerBus()
+    sweep(postgresBus(), { intervalMs: 50, windowMs: 300 })
+    await sleep(500)
+
+    await server.emit({ name: "cutover.event", data: { n: 1 } })
+    await sleep(300)
+
+    expect(await queuedJobs()).toBe(1)
+    expect(await rows()).toHaveLength(0)
+  })
+
   it("keeps the order of waiting jobs added in the same millisecond", async () => {
-    const server = new RedisEventBusService(
-      { logger, ...(await loadRedis()) },
-      {},
-      { worker_mode: "server" }
-    )
-    buses.push(server)
-    server.subscribe("cutover.event", async () => {})
+    const server = await redisServerBus()
     const count = 50
     await server.emit(
       Array.from({ length: count }, (_, n) => ({
@@ -305,7 +305,7 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
       }))
     )
 
-    await script.default({ container: containerWith(postgresBus()) })
+    await sweepAll(postgresBus())
 
     const { rows: claimOrder } = await knex.raw(
       `SELECT (data->>'n')::int AS n FROM event_bus_message
@@ -317,13 +317,7 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
   })
 
   it("keeps the order of jobs added in the same millisecond across batches", async () => {
-    const server = new RedisEventBusService(
-      { logger, ...(await loadRedis()) },
-      {},
-      { worker_mode: "server" }
-    )
-    buses.push(server)
-    server.subscribe("cutover.event", async () => {})
+    const server = await redisServerBus()
     const count = 50
     await server.emit(
       Array.from({ length: count }, (_, n) => ({
@@ -350,13 +344,7 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
   })
 
   it("leaves to a running Redis event bus worker the jobs it takes during the move, and deletes their moved copies", async () => {
-    const server = new RedisEventBusService(
-      { logger, ...(await loadRedis()) },
-      {},
-      { worker_mode: "server" }
-    )
-    buses.push(server)
-    server.subscribe("cutover.event", async () => {})
+    const server = await redisServerBus()
     await server.emit(
       [0, 1, 2].map((n) => ({ name: "cutover.event", data: { n } }))
     )
@@ -382,12 +370,16 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     })
 
     const bus = postgresBus()
+    let started = false
     // The worker takes a job between the read and the removal.
     const racing = {
       importMessages: async (jobs: unknown[]) => {
         const inserted = await bus.importMessages(jobs)
-        await hooks(worker).onApplicationStart()
-        await taken
+        if (!started) {
+          started = true
+          await hooks(worker).onApplicationStart()
+          await taken
+        }
         return inserted
       },
       deleteImportedMessages: (ids: string[]) =>
@@ -395,121 +387,88 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     }
 
     try {
-      await script.default({ container: containerWith(racing) })
+      sweep(racing)
+      await waitFor(async () => logged("info").includes("Moved"))
 
       expect(takenByRedis).toHaveLength(1)
       const moved = (await rows()).map((row: any) => row.data.n)
       expect(moved).toHaveLength(2)
       expect(moved).not.toContain(takenByRedis[0])
       expect(await queuedJobs()).toBe(0)
-      expect(logged("warn")).toContain("1 events of the Redis event bus queue")
-      expect(logged("warn")).toContain("(1 moved copies deleted)")
+      expect(logged("info")).toContain(
+        "1 were taken by a Redis event bus worker meanwhile, and left to it (1 moved copies deleted)"
+      )
+      // A sweep while the worker still holds the job leaves it.
+      await sleep(250)
+      expect(await rows()).toHaveLength(2)
     } finally {
       release()
     }
-    while ((await redis.llen(`${QUEUE}:active`)) > 0) {
-      await sleep(20)
-    }
+    await waitFor(async () => (await redis.llen(`${QUEUE}:active`)) === 0)
     expect(takenByRedis).toHaveLength(1)
   })
 
-  it("warns and moves nothing without a Redis URL", async () => {
-    await fillQueue()
-
-    await script.default({
-      container: containerWith(postgresBus(), { projectConfig: {} }),
+  it("moves the active jobs of a worker that stopped, and leaves those a running worker holds", async () => {
+    const server = await redisServerBus()
+    await server.emit(
+      [1, 2, 3].map((n) => ({ name: "cutover.event", data: { n } }))
+    )
+    // Two jobs taken by workers: one whose lock expired with its worker, one
+    // whose worker still runs.
+    const worker = new Worker("events-queue", null, {
+      prefix: "RedisEventBusService",
+      connection: redis.duplicate(),
     })
+    const orphan = await worker.getNextJob("gone")
+    const held = await worker.getNextJob("running")
+    await redis.del(`${QUEUE}:${orphan.id}:lock`)
 
-    expect(await queuedJobs()).toBe(5)
-    expect(await rows()).toHaveLength(0)
-    expect(logged("warn")).toContain("no Redis URL")
+    try {
+      const bus = postgresBus()
+      const result = await drainQueuedEvents(
+        { redisUrl, includeOrphanedActive: true },
+        async (jobs: unknown[]) => {
+          await bus.importMessages(jobs)
+        }
+      )
+
+      expect(result).toEqual({ read: 2, moved: 2, busy: false })
+      expect((await rows()).map((row: any) => row.data.n).sort()).toEqual(
+        [orphan.data.data.n, 3].sort()
+      )
+      expect(await redis.lrange(`${QUEUE}:active`, 0, -1)).toEqual([held.id])
+    } finally {
+      await worker.close(true)
+    }
   })
 
-  it("warns, naming where it looked, when the queue it reads is empty", async () => {
+  it("moves nothing while another sweep holds the lock", async () => {
     await fillQueue()
+    await redis.set(`${QUEUE}:drain-lock`, "another sweep", "PX", 60_000)
 
-    await script.default({
-      container: containerWith(postgresBus(), {
-        projectConfig: { redisUrl },
-        modules: {
-          [Modules.EVENT_BUS]: {
-            options: { moveRedisQueue: { queueName: "elsewhere" } },
-          },
-        },
-      }),
-    })
+    const result = await drainQueuedEvents(
+      { redisUrl, exclusive: true },
+      async () => {
+        throw new Error("moved")
+      }
+    )
 
+    expect(result).toEqual({ read: 0, moved: 0, busy: true })
     expect(await queuedJobs()).toBe(5)
+    expect(await redis.get(`${QUEUE}:drain-lock`)).toBe("another sweep")
+  })
+
+  it("logs and retries when Redis is unreachable", async () => {
+    const sweeper = sweep(postgresBus(), { redisUrl: unreachableRedisUrl })
+    await waitFor(async () => logged("warn").includes("retrying"), 20_000)
+    await sweeper.stop()
+
     expect(logged("warn")).toContain(
-      `No queued events found in the Redis event bus queue "RedisEventBusService:elsewhere" at ${
-        new URL(redisUrl).host
-      }`
+      "Couldn't move the events of the Redis event bus queue"
     )
-    expect(logged("warn")).toContain("moveRedisQueue")
   })
 
-  it("reads the queue from the moveRedisQueue option, then EVENTS_REDIS_URL, before the project's redisUrl", async () => {
-    await fillQueue()
-    const elsewhere = { projectConfig: { redisUrl: unreachableRedisUrl } }
-
-    await script.default({
-      container: containerWith(postgresBus(), {
-        ...elsewhere,
-        modules: {
-          [Modules.EVENT_BUS]: { options: { moveRedisQueue: { redisUrl } } },
-        },
-      }),
-    })
-    expect(await queuedJobs()).toBe(0)
-    expect(await rows()).toHaveLength(5)
-
-    await knex.raw(`TRUNCATE event_bus_message`)
-    await fillQueue()
-    process.env.EVENTS_REDIS_URL = redisUrl
-    await script.default({
-      container: containerWith(postgresBus(), elsewhere),
-    })
-    expect(await queuedJobs()).toBe(0)
-    expect(await rows()).toHaveLength(5)
-  })
-
-  it("fails with what to do when Redis is unreachable, and can be turned off", async () => {
-    const unreachable = { projectConfig: { redisUrl: unreachableRedisUrl } }
-
-    await expect(
-      script.default({ container: containerWith(postgresBus(), unreachable) })
-    ).rejects.toThrow(/moveRedisQueue: false.*MEDUSA_SKIP_REDIS_EVENT_BUS_MOVE/)
-
-    await script.default({
-      container: containerWith(postgresBus(), {
-        ...unreachable,
-        modules: {
-          [Modules.EVENT_BUS]: { options: { moveRedisQueue: false } },
-        },
-      }),
-    })
-    process.env.MEDUSA_SKIP_REDIS_EVENT_BUS_MOVE = "true"
-    await script.default({
-      container: containerWith(postgresBus(), unreachable),
-    })
-    expect(logged("info")).toContain("the move is turned off")
-  })
-
-  it("can be run again by hand, from where the caller says, even when turned off", async () => {
-    await fillQueue()
-    process.env.MEDUSA_SKIP_REDIS_EVENT_BUS_MOVE = "true"
-
-    const result = await moveRedisEventBusQueue(
-      containerWith(postgresBus(), { projectConfig: {} }),
-      { redisUrl }
-    )
-
-    expect(result).toEqual({ read: 5, moved: 5, leftInRedis: 0 })
-    expect(await queuedJobs()).toBe(0)
-    expect(await rows()).toHaveLength(5)
-  })
-
-  it("skips a job whose deduplication id a pending event holds, and says so", async () => {
+  it("skips a job whose deduplication id a pending event holds", async () => {
     const bus = postgresBus()
     bus.subscribe("cutover.event", async () => {})
     await bus.emit({
@@ -519,23 +478,19 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     })
     await fillQueue()
 
-    await script.default({ container: containerWith(bus) })
+    await sweepAll(bus)
 
     expect(await queuedJobs()).toBe(0)
     expect((await rows()).map((row: any) => row.data.n)).toEqual([
       0, 1, 2, 3, 5,
     ])
-    expect(logged("info")).toContain(
-      "Moved 5 events from the Redis event bus queue"
-    )
-    expect(logged("info")).toContain("1 of them were already stored")
   })
 
-  it("duplicates nothing when it runs again, even after a run stopped before removing the jobs", async () => {
+  it("duplicates nothing when it moves jobs again, even after a sweep stopped before removing them", async () => {
     await fillQueue()
     const bus = postgresBus()
 
-    // A run that stores the jobs, then dies before removing them.
+    // A sweep that stores the jobs, then dies before removing them.
     await expect(
       drainQueuedEvents({ redisUrl }, async (jobs: unknown[]) => {
         await bus.importMessages(jobs)
@@ -545,17 +500,14 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     expect(await queuedJobs()).toBe(5)
     expect(await rows()).toHaveLength(5)
 
-    await script.default({ container: containerWith(bus) })
+    await sweepAll(bus)
     expect(await queuedJobs()).toBe(0)
-    expect(await rows()).toHaveLength(5)
-
-    await script.default({ container: containerWith(bus) })
     expect(await rows()).toHaveLength(5)
   })
 
   it("delivers each moved event once, running only the subscribers that had not succeeded", async () => {
     await fillQueue()
-    await script.default({ container: containerWith(postgresBus()) })
+    await sweepAll(postgresBus())
     await knex.raw(`UPDATE event_bus_message SET available_at = now()`)
 
     const delivered: string[] = []
