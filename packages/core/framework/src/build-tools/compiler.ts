@@ -735,6 +735,70 @@ export class Compiler {
     })
   }
 
+  /**
+   * Watches the plugin admin extensions (src/admin) and rebuilds them
+   * using the admin bundler whenever a file changes. Builds never
+   * overlap: changes made during a build trigger one more build
+   * once the current one finishes.
+   *
+   * The "onBuild" argument is called after every successful rebuild
+   * (the initial one included), so that the output can be republished.
+   */
+  async developPluginAdminExtensions(
+    bundler: {
+      plugin: (options: { root: string; outDir: string }) => Promise<void>
+    },
+    onBuild?: () => void
+  ) {
+    const adminDir = path.join(this.#projectRoot, "src/admin")
+    try {
+      await access(adminDir, constants.F_OK)
+    } catch {
+      return
+    }
+
+    let isBuilding = false
+    let rebuildQueued = false
+    let timer: NodeJS.Timeout | undefined
+
+    const rebuild = async () => {
+      if (isBuilding) {
+        rebuildQueued = true
+        return
+      }
+      isBuilding = true
+      try {
+        if (await this.buildPluginAdminExtensions(bundler)) {
+          onBuild?.()
+        }
+      } finally {
+        isBuilding = false
+        if (rebuildQueued) {
+          rebuildQueued = false
+          void rebuild()
+        }
+      }
+    }
+
+    await rebuild()
+
+    const { watch } = await import("chokidar")
+    const watcher = watch(["."], {
+      ignoreInitial: true,
+      cwd: adminDir,
+      ignored: [/(^|[\\/\\])\../, "node_modules"],
+    })
+
+    const schedule = (file: string) => {
+      this.#logger.info(`src/admin/${file} updated: Rebuilding admin`)
+      clearTimeout(timer)
+      timer = setTimeout(() => void rebuild(), 300)
+    }
+    watcher.on("add", schedule)
+    watcher.on("change", schedule)
+    watcher.on("unlink", schedule)
+  }
+
   async buildPluginAdminExtensions(bundler: {
     plugin: (options: { root: string; outDir: string }) => Promise<void>
   }) {

@@ -3,6 +3,7 @@ import { logger } from "@medusajs/framework/logger"
 import * as swcCore from "@swc/core"
 import { execFile } from "child_process"
 import path from "path"
+import { getSwcPathsConfig } from "./swc-paths"
 
 export default async function developPlugin({
   directory,
@@ -91,7 +92,7 @@ export default async function developPlugin({
           },
         },
         keepClassNames: true,
-        baseUrl: directory,
+        ...getSwcPathsConfig(parsedConfig!.options, directory),
       },
     })
     return output.code
@@ -99,4 +100,11 @@ export default async function developPlugin({
 
   await compiler.buildPluginBackend(parsedConfig)
   await compiler.developPluginBackend(transformFile, publishChanges)
+
+  /**
+   * Rebuild the admin extensions on every change to "src/admin" and
+   * republish the output
+   */
+  const bundler = await import("@medusajs/admin-bundler")
+  await compiler.developPluginAdminExtensions(bundler, publishChanges)
 }
