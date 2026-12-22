@@ -15,6 +15,7 @@ import {
 import {
   addCategoryVisibilityFields,
   filterOutInternalProductCategories,
+  filterVariantsLocationLevelsBySalesChannel,
   RequestWithContext,
   wrapProductsWithTaxPrices,
 } from "./helpers"
@@ -55,6 +56,11 @@ export const GET = async (
       },
       locale: req.locale,
     }
+  )
+
+  await filterVariantsLocationLevelsBySalesChannel(
+    req,
+    products.flatMap((product) => product.variants ?? [])
   )
 
   if (withInventoryQuantity) {

@@ -2136,6 +2136,74 @@ medusaIntegrationTestRunner({
           )
         })
 
+        it("should only return location levels of stock locations linked to the requested sales channels", async () => {
+          const location3 = (
+            await api.post(
+              `/admin/stock-locations`,
+              { name: "test location 3" },
+              adminHeaders
+            )
+          ).data.stock_location
+
+          await api.post(
+            `/admin/stock-locations/${location3.id}/sales-channels`,
+            { add: [salesChannel2.id] },
+            adminHeaders
+          )
+
+          await api.post(
+            `/admin/inventory-items/${inventoryItem1.id}/location-levels`,
+            { location_id: location3.id, stocked_quantity: 40 },
+            adminHeaders
+          )
+
+          const fields =
+            "id,variants.id,variants.inventory_items.inventory_item_id,variants.inventory_items.inventory.location_levels.*"
+          const headers = {
+            "x-publishable-api-key": publishableKey1.token,
+          }
+
+          const listResponse = await api.get(
+            `/store/products?fields=${fields}`,
+            { headers }
+          )
+          const retrieveResponse = await api.get(
+            `/store/products/${product.id}?fields=${fields}`,
+            { headers }
+          )
+
+          const listedProduct = listResponse.data.products.find(
+            (p) => p.id === product.id
+          )
+
+          for (const returnedProduct of [
+            listedProduct,
+            retrieveResponse.data.product,
+          ]) {
+            const levelsByItem = Object.fromEntries(
+              returnedProduct.variants
+                .flatMap((v) => v.inventory_items)
+                .map((item) => [
+                  item.inventory_item_id,
+                  item.inventory.location_levels,
+                ])
+            )
+
+            expect(levelsByItem[inventoryItem1.id]).toEqual([
+              expect.objectContaining({
+                location_id: location1.id,
+                stocked_quantity: 20,
+              }),
+            ])
+            expect(levelsByItem[inventoryItem2.id]).toEqual([
+              expect.objectContaining({
+                location_id: location2.id,
+                stocked_quantity: 30,
+              }),
+            ])
+          }
+        })
+
         it("should list all inventory items for a variant in a given sales channel passed as a query param AND when there are multiple sales channels associated with the publishable key", async () => {
           await api.post(
             `/admin/api-keys/${publishableKey1.id}/sales-channels`,
