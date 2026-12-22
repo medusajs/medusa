@@ -120,7 +120,7 @@ Switching doesn't move the events the old event bus still holds, such as delayed
 
 The local provider keeps nothing between restarts, so there is nothing to drain.
 
-On Medusa Cloud, the switch is handled for you: the `@medusajs/cloud` plugin moves the Redis provider's queued events here, including those that instances still on the Redis provider add while the deploy rolls out.
+On Medusa Cloud, the switch is handled for you: `defineConfig` keeps the Redis provider registered in its `moveQueuedEvents` mode, which moves its queued events here, including those that instances still on the Redis provider add while the deploy rolls out.
 
 ### What behaves differently
 

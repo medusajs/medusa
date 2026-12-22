@@ -46,7 +46,6 @@
     "test": "../../../node_modules/.bin/jest --bail --forceExit --testPathPatterns=src"
   },
   "dependencies": {
-    "@medusajs/event-bus-redis": "2.25.1",
     "@medusajs/js-sdk": "2.25.1",
     "@tanstack/react-query": "5.107.1",
     "dompurify": "3.5.0"

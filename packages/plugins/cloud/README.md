@@ -25,8 +25,6 @@ Choose the announcements your team sees in **Settings > Announcements**: securit
 
 If you use role-based access control (RBAC), add the `cloud_announcement:read` policy to a role to let its users see announcements, and `cloud_announcement:update` to let them change these settings.
 
-On Medusa Cloud, when a project switches from the Redis event bus to the Postgres event bus, the plugin moves the events still queued in Redis to Postgres, including those sent while the deploy rolls out.
-
 ## Options
 
 | Option | Env variable | Description |

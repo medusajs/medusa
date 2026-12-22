@@ -79,6 +79,29 @@ module.exports = defineConfig({
 | `queueOptions` | `Omit<QueueOptions, "connection">` | [BullMQ queue options](https://api.docs.bullmq.io/interfaces/v5.QueueOptions.html). | `{}` |
 | `workerOptions` | `Omit<WorkerOptions, "connection">` | [BullMQ worker options](https://api.docs.bullmq.io/interfaces/v5.WorkerOptions.html), such as `concurrency`. | `{}` |
 | `jobOptions` | `JobsOptions` | Default [BullMQ job options](https://api.docs.bullmq.io/interfaces/v5.BaseJobOptions.html) applied to every emitted event, such as `removeOnComplete` and `removeOnFail`. Options passed to `emit` override them. | `{}` |
+| `moveQueuedEvents` | `boolean \| { intervalMs?, windowMs?, batchSize? }` | Moves the events left in the queue to the application's event bus instead of delivering them. See [Moving the queue to another event bus](#moving-the-queue-to-another-event-bus). | - |
+
+## Moving the queue to another event bus
+
+When you switch to an event bus that can import another one's events, such as `@medusajs/medusa/event-bus-postgres`, keep this module registered under its own key with `moveQueuedEvents`:
+
+```ts
+module.exports = defineConfig({
+  modules: [
+    { resolve: "@medusajs/medusa/event-bus-postgres" },
+    {
+      key: "event_bus_redis_queue",
+      resolve: "@medusajs/medusa/event-bus-redis",
+      options: {
+        redisUrl: process.env.EVENTS_REDIS_URL,
+        moveQueuedEvents: true,
+      },
+    },
+  ],
+})
+```
+
+It starts no worker. Its `worker` and `shared` instances move the queued events at start and then every `intervalMs` (1 minute), until a move found nothing for `windowMs` (30 minutes), so the events that instances still on this module add during a rolling deploy are moved too. Remove it once the queue is empty. On Medusa Cloud, `defineConfig` registers it for you when `REDIS_URL` is set and the event bus is the Postgres one.
 
 ## Resources
 

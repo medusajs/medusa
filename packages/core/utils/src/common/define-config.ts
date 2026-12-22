@@ -12,6 +12,7 @@ import {
   LEGACY_WORKFLOW_ENGINE_PACKAGE_NAMES,
   MODULE_PACKAGE_NAMES,
   Modules,
+  POSTGRES_EVENT_BUS_MODULE_PACKAGE_NAME,
   REVERSED_MODULE_PACKAGE_NAMES,
   TEMPORARY_REDIS_MODULE_PACKAGE_NAMES,
   WORKFLOW_ENGINE_V2_FLAG,
@@ -583,10 +584,50 @@ function resolveModules(
 
   applyDefaultAuthMfaOptions(modules, authModuleOptions)
 
-  return transformModules(
+  const resolvedModules = transformModules(
     workflowEngineV2 ? replaceLegacyWorkflowEngines(modules) : modules,
     projectDir
   )
+  if (isCloud) {
+    addRedisEventBusQueueMover(resolvedModules)
+  }
+  return resolvedModules
+}
+
+/**
+ * The key of the Redis event bus registered to move its queued events to the
+ * Postgres event bus.
+ */
+const REDIS_EVENT_BUS_QUEUE_MOVER_KEY = "event_bus_redis_queue"
+
+/**
+ * On Cloud, a project that switches from the Redis event bus to the Postgres
+ * one keeps the Redis event bus registered, in a mode that moves the events
+ * left in its queue to the Postgres one during and after the deploy.
+ */
+function addRedisEventBusQueueMover(
+  modules: Exclude<ConfigModule["modules"], undefined>
+) {
+  const eventBus = modules[Modules.EVENT_BUS]
+  const resolve =
+    isObject(eventBus) && "resolve" in eventBus ? eventBus.resolve : undefined
+  if (
+    !process.env.REDIS_URL ||
+    !isString(resolve) ||
+    (resolve !== POSTGRES_EVENT_BUS_MODULE_PACKAGE_NAME &&
+      resolve !== "@medusajs/event-bus-postgres") ||
+    REDIS_EVENT_BUS_QUEUE_MOVER_KEY in modules
+  ) {
+    return
+  }
+
+  modules[REDIS_EVENT_BUS_QUEUE_MOVER_KEY] = {
+    resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
+    options: {
+      redisUrl: process.env.REDIS_URL,
+      moveQueuedEvents: true,
+    },
+  }
 }
 
 /**

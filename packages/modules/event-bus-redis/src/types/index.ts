@@ -48,6 +48,26 @@ export type BullJob<T> = {
 
 export type EmitOptions = JobsOptions & LegacyJobOptions
 
+export type MoveQueuedEventsOptions = {
+  /**
+   * @defaultValue 60000
+   */
+  intervalMs?: number
+  /**
+   * How long moving goes on after the start, and after the last move that
+   * found events.
+   *
+   * @defaultValue 1800000 (30 minutes)
+   */
+  windowMs?: number
+  /**
+   * How many events are moved at most at once.
+   *
+   * @defaultValue 500
+   */
+  batchSize?: number
+}
+
 export type EventBusRedisModuleOptions = {
   /**
    * Queue name for the event bus
@@ -91,6 +111,29 @@ export type EventBusRedisModuleOptions = {
    * @see https://api.docs.bullmq.io/interfaces/BaseJobOptions.html
    */
   jobOptions?: EmitOptions
+
+  /**
+   * Moves the events left in the queue to the application's event bus
+   * instead of delivering them, for a switch to an event bus that imports
+   * them, such as `@medusajs/medusa/event-bus-postgres`. Register this module
+   * under its own key next to the new event bus:
+   *
+   * ```js
+   * modules: [
+   *   { resolve: "@medusajs/medusa/event-bus-postgres" },
+   *   {
+   *     key: "event_bus_redis_queue",
+   *     resolve: "@medusajs/medusa/event-bus-redis",
+   *     options: { redisUrl: process.env.REDIS_URL, moveQueuedEvents: true },
+   *   },
+   * ]
+   * ```
+   *
+   * Instances in worker or shared mode then move the queued events at start
+   * and every `intervalMs`, until none were found for `windowMs`. The module
+   * starts no worker.
+   */
+  moveQueuedEvents?: boolean | MoveQueuedEventsOptions
 
   // eventOptions?: EventBusEventsOptions
 }

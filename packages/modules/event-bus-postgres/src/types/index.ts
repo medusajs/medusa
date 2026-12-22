@@ -1,4 +1,5 @@
 import type {
+  EventBusTypes,
   IEventBusModuleService,
   ModulesSdkTypes,
 } from "@medusajs/framework/types"
@@ -165,48 +166,17 @@ export type EventBusDeadLetter = {
 }
 
 /**
- * An event queued by another event bus, such as a job left in the Redis
- * provider's queue when a project switches to this provider, imported with
- * the progress it had made.
+ * An event queued by another event bus, imported with the progress it had
+ * made. Its `options` are read as by `emit`: `attempts`, `backoff`,
+ * `priority`, `internal`, `jobId` and `deduplication`, with the module's
+ * `jobOptions` filling in what's missing. `delay` is ignored: `availableAt`
+ * sets when the event is due.
  */
-export type ImportedEventBusMessage = {
-  /**
-   * Identifies the event in its source queue. Importing the same id again
-   * inserts nothing while the first import is still stored.
-   */
-  sourceId: string
-  name: string
-  data: unknown
-  metadata?: Record<string, unknown> | null
-  /**
-   * Read as by `emit`: `attempts`, `backoff`, `priority`, `internal`, `jobId`
-   * and `deduplication`, with the module's `jobOptions` filling in what's
-   * missing. `delay` is ignored: `availableAt` sets when the event is due.
-   */
+export type ImportedEventBusMessage = Omit<
+  EventBusTypes.ImportedEventBusMessage,
+  "options"
+> & {
   options?: EventBusPostgresEmitOptions
-  /**
-   * Failed attempts so far. The event keeps at least one more attempt.
-   *
-   * @defaultValue 0
-   */
-  attemptsMade?: number
-  /**
-   * Subscribers that already succeeded. They don't run again.
-   */
-  completedSubscriberIds?: string[]
-  /**
-   * When the event is due.
-   *
-   * @defaultValue now
-   */
-  availableAt?: Date
-  /**
-   * The event's place among all the events imported from its source, which
-   * orders events due at the same time across calls.
-   *
-   * @defaultValue its index in the call
-   */
-  position?: number
 }
 
 export type ListDeadLettersOptions = {

@@ -1,9 +1,4 @@
-import type { QueuedEventsSweeper } from "@medusajs/event-bus-redis"
-import {
-  ConfigModule,
-  ICachingModuleService,
-  Logger,
-} from "@medusajs/framework/types"
+import { ICachingModuleService, Logger } from "@medusajs/framework/types"
 import {
   ContainerRegistrationKeys,
   MedusaError,
@@ -17,7 +12,6 @@ import {
   CloudPluginOptions,
 } from "../../types"
 import CloudAnnouncementPreference from "./models/cloud-announcement-preference"
-import { startRedisEventBusSweeper } from "./redis-event-bus-sweeper"
 
 export const DEFAULT_CLOUD_API_URL = "https://api.prod.medusajs.cloud"
 export const CLOUD_DASHBOARD_URL = "https://cloud.medusajs.com"
@@ -51,8 +45,6 @@ type RawAnnouncement = {
 type InjectedDependencies = {
   [ContainerRegistrationKeys.LOGGER]: Logger
   [Modules.CACHING]?: ICachingModuleService
-  [ContainerRegistrationKeys.CONFIG_MODULE]?: ConfigModule
-  [Modules.EVENT_BUS]?: unknown
 }
 
 export default class CloudModuleService extends MedusaService({
@@ -60,28 +52,6 @@ export default class CloudModuleService extends MedusaService({
 }) {
   protected readonly container_: InjectedDependencies
   protected readonly options_: CloudPluginOptions
-  protected sweeper_?: Promise<QueuedEventsSweeper | undefined>
-
-  __hooks = {
-    onApplicationStart: async () => {
-      this.sweeper_ = startRedisEventBusSweeper({
-        logger: this.container_[ContainerRegistrationKeys.LOGGER],
-        configModule: this.container_[ContainerRegistrationKeys.CONFIG_MODULE],
-        eventBus: this.container_[Modules.EVENT_BUS],
-      }).catch((error) => {
-        this.container_[ContainerRegistrationKeys.LOGGER].warn(
-          `Couldn't start moving the Redis event bus queue to the Postgres event bus: ${error.message}`
-        )
-        return undefined
-      })
-    },
-    onApplicationPrepareShutdown: async () => {
-      await (await this.sweeper_)?.stop()
-    },
-    onApplicationShutdown: async () => {
-      await (await this.sweeper_)?.stop()
-    },
-  }
 
   constructor(
     container: InjectedDependencies,

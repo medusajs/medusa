@@ -1,5 +1,6 @@
 import {
   Event,
+  IEventBusModuleService,
   // TODO: Comment temporarely and we will re enable it in the near future #14478
   // EventBusEventsOptions,
   InternalModuleDeclaration,
@@ -10,6 +11,7 @@ import {
   AbstractEventBusModuleService,
   EventPriority,
   isPresent,
+  Modules,
   promiseAll,
 } from "@medusajs/framework/utils"
 import {
@@ -27,6 +29,10 @@ import {
   LegacyJobOptions,
   Options,
 } from "../types"
+import {
+  QueuedEventsSweeper,
+  sweepQueuedEvents,
+} from "../utils/sweep-queued-events"
 
 type InjectedDependencies = {
   logger: Logger
@@ -35,6 +41,7 @@ type InjectedDependencies = {
   eventBusRedisQueueOptions: Omit<QueueOptions, "connection">
   eventBusRedisWorkerOptions: Omit<WorkerOptions, "connection">
   eventBusRedisJobOptions: EmitOptions
+  [Modules.EVENT_BUS]?: IEventBusModuleService
 }
 
 type IORedisEventType<T = unknown> = {
@@ -63,6 +70,9 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
   protected queue_: Queue
   protected bullWorker_: Worker
+  protected readonly moduleOptions_: EventBusRedisModuleOptions
+  protected readonly dependencies_: InjectedDependencies
+  protected sweeper_?: QueuedEventsSweeper
   protected readonly supportsInProcessSubscribers = true
 
   constructor(
@@ -74,7 +84,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       eventBusRedisWorkerOptions,
       eventBusRedisJobOptions,
     }: InjectedDependencies,
-    _moduleOptions: EventBusRedisModuleOptions = {},
+    moduleOptions: EventBusRedisModuleOptions = {},
     _moduleDeclaration: InternalModuleDeclaration
   ) {
     // @ts-ignore
@@ -82,6 +92,8 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
     this.eventBusRedisConnection_ = eventBusRedisConnection
     this.logger_ = logger
+    this.moduleOptions_ = moduleOptions
+    this.dependencies_ = arguments[0]
 
     this.queueName_ = eventBusRedisQueueName ?? "events-queue"
     this.queueOptions_ = eventBusRedisQueueOptions ?? {}
@@ -99,8 +111,10 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       connection: eventBusRedisConnection,
     })
 
-    // Register our worker to handle emit calls
-    if (this.isWorkerMode) {
+    // Register our worker to handle emit calls. Moving the queued events
+    // instead must not start one: its subscribers are on the other event bus,
+    // so it would complete jobs without delivering them.
+    if (this.isWorkerMode && !moduleOptions.moveQueuedEvents) {
       this.bullWorker_ = new Worker(this.queueName_, this.worker_, {
         prefix: `${this.constructor.name}`,
         ...this.workerOptions_,
@@ -112,6 +126,11 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
   __hooks = {
     onApplicationStart: async () => {
+      if (this.moduleOptions_.moveQueuedEvents) {
+        this.startMovingQueuedEvents()
+        return
+      }
+
       if (!this.bullWorker_) {
         return
       }
@@ -126,13 +145,51 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       })
     },
     onApplicationShutdown: async () => {
+      await this.sweeper_?.stop()
       await this.queue_.close()
       // eslint-disable-next-line max-len
       this.eventBusRedisConnection_.disconnect()
     },
     onApplicationPrepareShutdown: async () => {
+      await this.sweeper_?.stop()
       await this.bullWorker_?.close()
     },
+  }
+
+  protected startMovingQueuedEvents() {
+    if (!this.isWorkerMode) {
+      return
+    }
+
+    const target = this.dependencies_[Modules.EVENT_BUS]
+    if (
+      !target ||
+      target === this ||
+      !target.importMessages ||
+      !target.deleteImportedMessages
+    ) {
+      this.logger_.warn(
+        `The Redis event bus can't move its queued events: the application's event bus doesn't import events from another event bus. Use an event bus that does, such as @medusajs/medusa/event-bus-postgres.`
+      )
+      return
+    }
+
+    const { moveQueuedEvents, redisUrl, redisOptions } = this.moduleOptions_
+    this.sweeper_ = sweepQueuedEvents(
+      {
+        ...(typeof moveQueuedEvents === "object" ? moveQueuedEvents : {}),
+        redisUrl: redisUrl!,
+        redisOptions,
+        queueName: this.queueName_,
+        prefix: this.queueOptions_.prefix ?? this.constructor.name,
+        logger: this.logger_,
+      },
+      {
+        importMessages: (events) => target.importMessages!(events),
+        deleteImportedMessages: (sourceIds) =>
+          target.deleteImportedMessages!(sourceIds),
+      }
+    )
   }
 
   /**

@@ -1,4 +1,10 @@
-import { Modules, ModulesSdkUtils } from "@medusajs/framework/utils"
+import { MedusaApp } from "@medusajs/framework/modules-sdk"
+import {
+  ContainerRegistrationKeys,
+  defineConfig,
+  Modules,
+  ModulesSdkUtils,
+} from "@medusajs/framework/utils"
 import { TestDatabaseUtils } from "@medusajs/test-utils"
 import { Worker } from "bullmq"
 import path from "path"
@@ -544,5 +550,51 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
       "event:4",
       "sub-b:5",
     ])
+  })
+
+  it("moves the queue through the Redis event bus defineConfig registers on Cloud next to the Postgres one", async () => {
+    await fillQueue()
+    process.env.EXECUTION_CONTEXT = "medusa-cloud"
+    process.env.REDIS_URL = redisUrl
+    const { modules } = defineConfig({
+      modules: [
+        {
+          resolve: "@medusajs/medusa/event-bus-postgres",
+          options: { pollIntervalMs: 50 },
+        },
+      ],
+    })
+    process.env = { ...savedEnv }
+
+    const app = await MedusaApp({
+      workerMode: "shared",
+      modulesConfig: {
+        [Modules.EVENT_BUS]: modules![Modules.EVENT_BUS],
+        event_bus_redis_queue: modules!.event_bus_redis_queue,
+      } as any,
+      injectedDependencies: {
+        [ContainerRegistrationKeys.PG_CONNECTION]: knex,
+        [ContainerRegistrationKeys.LOGGER]: logger,
+      },
+    })
+    try {
+      expect(app.modules.event_bus_redis_queue).toBeInstanceOf(
+        RedisEventBusService
+      )
+      expect(app.modules[Modules.EVENT_BUS]).toBeInstanceOf(
+        PostgresEventBusService
+      )
+
+      await app.onApplicationStart()
+      await waitFor(async () => (await rows()).length === 5)
+
+      expect(await queuedJobs()).toBe(0)
+      expect(logged("info")).toContain(
+        'Moved 5 events from the Redis event bus queue "RedisEventBusService:events-queue" to the Postgres event bus.'
+      )
+    } finally {
+      await app.onApplicationPrepareShutdown()
+      await app.onApplicationShutdown()
+    }
   })
 })

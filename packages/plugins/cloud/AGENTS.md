@@ -49,7 +49,6 @@ module.exports = defineConfig({
   - It stays until it's dismissed with the close button or Esc, or its action is used. The IDs of dismissed announcements are stored per browser in `localStorage`.
   - The first time the admin opens in a browser, the current date is stored in `localStorage` (`getAnnouncementsSince`). Announcements published on or before it never show in the card and aren't marked as new in the topbar drawer, so a new install isn't flooded with old announcements. The drawer still lists them.
   - After one is dismissed, the next matching announcement shows the next time a page opens, not right away.
-- Event bus switch (`src/modules/cloud/redis-event-bus-sweeper.ts`): the `cloud` module's `onApplicationStart` hook calls `startRedisEventBusSweeper`, which, when `EXECUTION_CONTEXT` is `medusa-cloud`, `REDIS_URL` is set, the instance isn't in `server` mode and the loaded event bus has `importMessages` and `deleteImportedMessages` (the Postgres event bus, checked with `in` since a lazy module's stand-in has a function for any name), starts `sweepQueuedEvents` from `@medusajs/event-bus-redis` on the Redis event bus's default queue in `REDIS_URL`. It moves the queued events into the Postgres event bus every minute until nothing was found for 30 minutes, which covers what instances still on the Redis event bus add during a rolling deploy. Both shutdown hooks stop it. `@medusajs/event-bus-redis` is imported only when it starts.
 - `src/admin/lib/sdk.ts`: JS SDK client configured from the admin build globals `__BACKEND_URL__`, `__AUTH_TYPE__`, `__JWT_TOKEN_STORAGE_KEY__` (declared in `src/admin/vite-env.d.ts`).
 - `src/index.ts` and `index.d.ts` are intentional no-ops for the TypeScript compiler.
 
@@ -71,7 +70,6 @@ yarn medusa plugin:db:generate   # generate a migration after changing a model i
 - The `MedusaService` key of a model must match its table name in PascalCase (`CloudAnnouncementPreference` for `cloud_announcement_preference`), or `query.graph` fails with `Method "listCloudAnnouncementPreferences" does not exist on "cloud"`.
 - Until the module's migration runs, `GET /admin/cloud/announcements` fails to read the preferences and returns an empty list.
 - Don't add `@medusajs/medusa` as a dependency: it already depends on this package.
-- The module's lifecycle hooks keep it out of a bundled build's lazy modules, so `onApplicationStart` always runs. Making the module lazy would stop the event bus sweeper.
 - `tsconfig.json` excludes `src/admin`; admin code is type-checked with `src/admin/tsconfig.json` and bundled by `plugin:build`.
 - There is no Tailwind config: the app's admin build compiles the plugin's classes with Tailwind 4, so use v4 class names.
 - `content` is HTML authored in the Cloud admin and forwarded as is. Always render it through `sanitizeHtml` (`src/admin/lib/sanitize.ts`, DOMPurify), never directly.
