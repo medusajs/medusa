@@ -87,6 +87,9 @@ export const POST = async (
       secret: http.jwtSecret!,
       expiresIn: http.jwtExpiresIn,
       options: http.jwtOptions,
+      // An actorless token (e.g. while email verification is pending) must
+      // not be upgraded to one carrying the identity's actor.
+      skipActorType: !req.auth_context.actor_id,
     }
   )
 
