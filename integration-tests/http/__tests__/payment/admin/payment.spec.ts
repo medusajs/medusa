@@ -1072,8 +1072,8 @@ medusaIntegrationTestRunner({
       const captured: Record<string, unknown>[] = []
       const refunded: Record<string, unknown>[] = []
 
-      // hook handlers cannot be deregistered, so they are registered once and
-      // each test clears what they recorded
+      // hook handlers cannot be deregistered and are registered when the suite is
+      // collected, so they also record the runs of the tests above
       capturePaymentWorkflow.hooks.paymentCaptured((data) => {
         captured.push(data)
       })
@@ -1081,7 +1081,7 @@ medusaIntegrationTestRunner({
         refunded.push(data)
       })
 
-      afterEach(() => {
+      beforeEach(() => {
         captured.length = 0
         refunded.length = 0
       })
