@@ -14,6 +14,7 @@ import {
   createDataTableFilterHelper,
   DataTableAction,
   DataTableCellContext,
+  toast,
   Tooltip,
   usePrompt,
 } from "@medusajs/ui"
@@ -248,7 +249,14 @@ const useColumns = (
         return
       }
 
-      await mutateAsync({ variantId: id })
+      await mutateAsync(
+        { variantId: id },
+        {
+          onError: (e) => {
+            toast.error(e.message)
+          },
+        }
+      )
     },
     [mutateAsync, prompt, t]
   )
