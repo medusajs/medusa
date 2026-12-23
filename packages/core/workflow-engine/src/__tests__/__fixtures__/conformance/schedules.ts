@@ -53,38 +53,6 @@ export function schedulesConformance(t: Conformance) {
       expect(await due(["other"])).toBeNull()
     })
 
-    it("lists every schedule by workflow id", async () => {
-      const next = await at(5_000)
-      await store.upsertSchedule(spec({ workflowId: "b" }), next)
-      await store.upsertSchedule(
-        spec({
-          workflowId: "a",
-          intervalMs: null,
-          cron: "0 * * * *",
-          numberOfExecutions: null,
-        }),
-        null
-      )
-
-      expect(await store.listSchedules()).toEqual([
-        expect.objectContaining({
-          workflowId: "a",
-          cron: "0 * * * *",
-          intervalMs: null,
-          remaining: null,
-          nextFireAt: null,
-          lastTransactionId: null,
-        }),
-        expect.objectContaining({
-          workflowId: "b",
-          cron: null,
-          intervalMs: 1000,
-          remaining: 3,
-          nextFireAt: next,
-        }),
-      ])
-    })
-
     it("keeps the next fire across re-registration of the same spec", async () => {
       const first = await at(-1000)
       await store.upsertSchedule(spec(), first)

@@ -3576,10 +3576,6 @@
     "progressLabel": "Progress",
     "stepsCompletedLabel_one": "{{completed}} of {{count}} step",
     "stepsCompletedLabel_other": "{{completed}} of {{count}} steps",
-    "tabs": {
-      "executions": "Executions",
-      "jobs": "Jobs"
-    },
     "views": {
       "label": "Filter by progress",
       "all": "All",
@@ -3628,58 +3624,21 @@
       "compensation_failed": "Revert failed",
       "not_reached": "Not reached"
     },
-    "run": {
-      "again": "Run again",
-      "title": "Run {{name}}?",
-      "confirm": "Run",
-      "againDescription": "This starts a new execution with the same input. Anything the workflow does, such as creating records or sending emails, happens again.",
-      "success": "{{name}} started",
-      "failed": "{{name}} failed"
-    },
-    "cancel": {
-      "action": "Cancel execution",
-      "keep": "Keep running",
-      "title": "Cancel this execution?",
-      "description": "The steps that already completed are reverted, where they support it. You can't resume the execution afterwards.",
-      "success": "Execution cancelled",
-      "revertFailed": "The execution was cancelled, but some steps couldn't be reverted"
-    },
     "notice": {
       "failedTitle": "{{step}} failed",
       "timedOutTitle": "{{step}} timed out",
       "revertFailedTitle_one": "{{count}} step couldn't be reverted, so data may be inconsistent",
       "revertFailedTitle_other": "{{count}} steps couldn't be reverted, so data may be inconsistent",
-      "revertFailedBody": "Reverting {{step}} failed: {{message}}. Fix the cause, then retry the revert.",
+      "revertFailedBody": "Reverting {{step}} failed: {{message}}",
       "failedBody": "The execution stopped and couldn't be reverted.",
-      "retryRevert": "Retry revert",
-      "retryRevertSuccess": "The remaining steps were reverted",
-      "retryRevertFailed": "Some steps still couldn't be reverted",
       "waitingTitle": "Waiting for a response to {{step}}",
       "waitingBody": "This step completes when your application or a user responds.",
       "waitingDeadline": "If nothing responds by {{date}}, the step times out.",
       "retryingTitle": "Retrying {{step}}",
       "retryingBody": "Attempt {{attempt}} failed: {{message}}"
     },
-    "completeStep": {
-      "action": "Complete step",
-      "description": "The execution continues with the steps that run after this one. You can't undo this.",
-      "outputLabel": "Output",
-      "outputHint": "JSON that later steps receive as this step's result.",
-      "invalidJson": "Enter valid JSON",
-      "success": "Step completed"
-    },
-    "failStep": {
-      "action": "Fail step",
-      "title": "Fail {{step}}?",
-      "description": "If the step has no retries left, the execution fails and its completed steps are reverted.",
-      "reason": "Failed manually from the admin",
-      "success": "Step failed"
-    },
     "steps": {
       "title": "Steps",
-      "viewLabel": "Steps view",
-      "timeline": "Timeline",
-      "graph": "Graph",
       "step": "Step",
       "nested": "Nested",
       "async": "Async",
@@ -3700,34 +3659,6 @@
     },
     "inputTitle": "Input",
     "resultTitle": "Result",
-    "jobs": {
-      "subtitle": "View and manage jobs that run on a cron expression or an interval.",
-      "fields": {
-        "job": "Job",
-        "schedule": "Schedule",
-        "nextRun": "Next run",
-        "lastRun": "Last run",
-        "overlap": "If still running",
-        "runsLeft": "Runs left"
-      },
-      "overlap": {
-        "allow": "Run anyway",
-        "forbid": "Skip"
-      },
-      "every": "Every {{duration}}",
-      "everyMinute": "Every minute",
-      "hourly": "Every hour at :{{minute}}",
-      "daily": "Every day at {{time}}",
-      "unlimited": "Unlimited",
-      "runsLeft": "{{remaining}} of {{total}}",
-      "runNow": "Run now",
-      "runNowDescription": "This runs the job once, outside its schedule. The next scheduled run isn't affected.",
-      "empty": {
-        "heading": "No jobs",
-        "description": "Jobs in your Medusa application appear here.",
-        "filtered": "No jobs match the search."
-      }
-    },
     "list": {
       "noRecordsMessage": "No workflows have been executed, yet.",
       "empty": {

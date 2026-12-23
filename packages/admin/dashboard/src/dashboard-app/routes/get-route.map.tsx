@@ -2261,14 +2261,6 @@ export function getRouteMap({
                     import("../../routes/workflow-executions/workflow-execution-list"),
                 },
                 {
-                  path: "jobs",
-                  lazy: () =>
-                    import("../../routes/workflow-executions/workflow-job-list"),
-                  handle: {
-                    breadcrumb: () => t("workflowExecutions.tabs.jobs"),
-                  },
-                },
-                {
                   path: ":id",
                   lazy: async () => {
                     const { Component, Breadcrumb, loader, seo } =

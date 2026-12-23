@@ -1266,14 +1266,6 @@ export class PostgresStore implements Store {
     )
   }
 
-  async listSchedules(): Promise<ScheduleRecord[]> {
-    const { rows } = await this.#queryClient.query(
-      `SELECT ${SCHEDULE_COLUMNS} FROM workflow_schedule
-       WHERE deleted_at IS NULL ORDER BY workflow_id`
-    )
-    return rows.map((row) => this.#toSchedule(row))
-  }
-
   async claimDueSchedules(
     owner: string,
     limit: number,

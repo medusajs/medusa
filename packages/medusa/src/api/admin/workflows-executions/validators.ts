@@ -49,20 +49,6 @@ export const AdminCreateWorkflowsRun = z.object({
   transaction_id: z.string().optional(),
 })
 
-export type AdminCancelWorkflowExecutionType = z.infer<
-  typeof AdminCancelWorkflowExecution
->
-export const AdminCancelWorkflowExecution = z.object({
-  transaction_id: z.string(),
-})
-
-export type AdminRetryWorkflowCompensationType = z.infer<
-  typeof AdminRetryWorkflowCompensation
->
-export const AdminRetryWorkflowCompensation = z.object({
-  transaction_id: z.string(),
-})
-
 export type AdminCreateWorkflowsAsyncResponseType = z.infer<
   typeof AdminCreateWorkflowsAsyncResponse
 >

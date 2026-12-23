@@ -51,7 +51,6 @@ import { viewConfigurationRoutesMiddlewares } from "./admin/views/[entity]/confi
 import { layoutConfigurationRoutesMiddlewares } from "./admin/layouts/[zone]/configuration/middlewares"
 import { layoutConfigurationListRoutesMiddlewares } from "./admin/layouts/configurations/middlewares"
 import { entitiesRoutesMiddlewares } from "./admin/views/entities/middlewares"
-import { adminWorkflowJobsMiddlewares } from "./admin/workflow-jobs/middlewares"
 import { adminWorkflowsExecutionsMiddlewares } from "./admin/workflows-executions/middlewares"
 import { authRoutesMiddlewares } from "./auth/middlewares"
 import { cloudRoutesMiddlewares } from "./cloud/middlewares"
@@ -104,7 +103,6 @@ export default defineMiddlewares([
   ...storePaymentCollectionsMiddlewares,
   ...storeOrderRoutesMiddlewares,
   ...authRoutesMiddlewares,
-  ...adminWorkflowJobsMiddlewares,
   ...adminWorkflowsExecutionsMiddlewares,
   ...adminReturnRoutesMiddlewares,
   ...storeRegionRoutesMiddlewares,

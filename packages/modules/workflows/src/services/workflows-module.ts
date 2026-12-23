@@ -13,7 +13,6 @@ import type {
   WorkflowInputOf,
   WorkflowRunResult,
   WorkflowExecutionDTO,
-  WorkflowJobDTO,
   WorkflowOrchestratorCancelOptionsDTO,
   WorkflowOrchestratorRunDTO,
 } from "@medusajs/framework/types"
@@ -45,7 +44,6 @@ import {
   listAndCountExecutions,
   retrieveExecution,
 } from "../adapters/execution-dto"
-import { listJobs } from "../adapters/job-dto"
 import { toRunOptions } from "../adapters/run-options"
 import {
   fromStepResponse,
@@ -466,32 +464,6 @@ export class WorkflowsModuleService implements IWorkflowEngineService {
     }
 
     return this.#result(handle, "cancel", options, compiled)
-  }
-
-  async retryCompensation(
-    workflowIdOrWorkflow: WorkflowIdOrObject,
-    options: {
-      transactionId: string
-      throwOnError?: boolean
-      logOnError?: boolean
-    },
-    @MedusaContext() _sharedContext: Context = {}
-  ) {
-    const { workflowId, compiled } = await this.#prepare(workflowIdOrWorkflow)
-    const key = { workflowId, transactionId: options.transactionId }
-    const handle = await this.#execute(
-      "retryCompensation",
-      key,
-      undefined,
-      () => this.engine_.retryCompensation(key)
-    )
-    return this.#result(handle, "retryCompensation", options, compiled)
-  }
-
-  async listWorkflowJobs(
-    @MedusaContext() _sharedContext: Context = {}
-  ): Promise<WorkflowJobDTO[]> {
-    return await listJobs(this.engine_)
   }
 
   async subscribe(

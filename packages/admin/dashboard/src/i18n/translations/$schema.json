@@ -13757,19 +13757,6 @@
         "stepsCompletedLabel_other": {
           "type": "string"
         },
-        "tabs": {
-          "type": "object",
-          "properties": {
-            "executions": {
-              "type": "string"
-            },
-            "jobs": {
-              "type": "string"
-            }
-          },
-          "required": ["executions", "jobs"],
-          "additionalProperties": false
-        },
         "views": {
           "type": "object",
           "properties": {
@@ -13955,70 +13942,6 @@
           ],
           "additionalProperties": false
         },
-        "run": {
-          "type": "object",
-          "properties": {
-            "again": {
-              "type": "string"
-            },
-            "title": {
-              "type": "string"
-            },
-            "confirm": {
-              "type": "string"
-            },
-            "againDescription": {
-              "type": "string"
-            },
-            "success": {
-              "type": "string"
-            },
-            "failed": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "again",
-            "title",
-            "confirm",
-            "againDescription",
-            "success",
-            "failed"
-          ],
-          "additionalProperties": false
-        },
-        "cancel": {
-          "type": "object",
-          "properties": {
-            "action": {
-              "type": "string"
-            },
-            "keep": {
-              "type": "string"
-            },
-            "title": {
-              "type": "string"
-            },
-            "description": {
-              "type": "string"
-            },
-            "success": {
-              "type": "string"
-            },
-            "revertFailed": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "action",
-            "keep",
-            "title",
-            "description",
-            "success",
-            "revertFailed"
-          ],
-          "additionalProperties": false
-        },
         "notice": {
           "type": "object",
           "properties": {
@@ -14052,15 +13975,6 @@
             "failedBody": {
               "type": "string"
             },
-            "retryRevert": {
-              "type": "string"
-            },
-            "retryRevertSuccess": {
-              "type": "string"
-            },
-            "retryRevertFailed": {
-              "type": "string"
-            },
             "waitingTitle": {
               "type": "string"
             },
@@ -14082,9 +13996,6 @@
             "timedOutTitle",
             "revertFailedBody",
             "failedBody",
-            "retryRevert",
-            "retryRevertSuccess",
-            "retryRevertFailed",
             "waitingTitle",
             "waitingBody",
             "waitingDeadline",
@@ -14093,73 +14004,10 @@
           ],
           "additionalProperties": false
         },
-        "completeStep": {
-          "type": "object",
-          "properties": {
-            "action": {
-              "type": "string"
-            },
-            "description": {
-              "type": "string"
-            },
-            "outputLabel": {
-              "type": "string"
-            },
-            "outputHint": {
-              "type": "string"
-            },
-            "invalidJson": {
-              "type": "string"
-            },
-            "success": {
-              "type": "string"
-            }
-          },
-          "required": [
-            "action",
-            "description",
-            "outputLabel",
-            "outputHint",
-            "invalidJson",
-            "success"
-          ],
-          "additionalProperties": false
-        },
-        "failStep": {
-          "type": "object",
-          "properties": {
-            "action": {
-              "type": "string"
-            },
-            "title": {
-              "type": "string"
-            },
-            "description": {
-              "type": "string"
-            },
-            "reason": {
-              "type": "string"
-            },
-            "success": {
-              "type": "string"
-            }
-          },
-          "required": ["action", "title", "description", "reason", "success"],
-          "additionalProperties": false
-        },
         "steps": {
           "type": "object",
           "properties": {
             "title": {
-              "type": "string"
-            },
-            "viewLabel": {
-              "type": "string"
-            },
-            "timeline": {
-              "type": "string"
-            },
-            "graph": {
               "type": "string"
             },
             "step": {
@@ -14216,9 +14064,6 @@
           },
           "required": [
             "title",
-            "viewLabel",
-            "timeline",
-            "graph",
             "step",
             "nested",
             "async",
@@ -14244,114 +14089,6 @@
         },
         "resultTitle": {
           "type": "string"
-        },
-        "jobs": {
-          "type": "object",
-          "properties": {
-            "subtitle": {
-              "type": "string"
-            },
-            "fields": {
-              "type": "object",
-              "properties": {
-                "job": {
-                  "type": "string"
-                },
-                "schedule": {
-                  "type": "string"
-                },
-                "nextRun": {
-                  "type": "string"
-                },
-                "lastRun": {
-                  "type": "string"
-                },
-                "overlap": {
-                  "type": "string"
-                },
-                "runsLeft": {
-                  "type": "string"
-                }
-              },
-              "required": [
-                "job",
-                "schedule",
-                "nextRun",
-                "lastRun",
-                "overlap",
-                "runsLeft"
-              ],
-              "additionalProperties": false
-            },
-            "overlap": {
-              "type": "object",
-              "properties": {
-                "allow": {
-                  "type": "string"
-                },
-                "forbid": {
-                  "type": "string"
-                }
-              },
-              "required": ["allow", "forbid"],
-              "additionalProperties": false
-            },
-            "every": {
-              "type": "string"
-            },
-            "everyMinute": {
-              "type": "string"
-            },
-            "hourly": {
-              "type": "string"
-            },
-            "daily": {
-              "type": "string"
-            },
-            "unlimited": {
-              "type": "string"
-            },
-            "runsLeft": {
-              "type": "string"
-            },
-            "runNow": {
-              "type": "string"
-            },
-            "runNowDescription": {
-              "type": "string"
-            },
-            "empty": {
-              "type": "object",
-              "properties": {
-                "heading": {
-                  "type": "string"
-                },
-                "description": {
-                  "type": "string"
-                },
-                "filtered": {
-                  "type": "string"
-                }
-              },
-              "required": ["heading", "description", "filtered"],
-              "additionalProperties": false
-            }
-          },
-          "required": [
-            "subtitle",
-            "fields",
-            "overlap",
-            "every",
-            "everyMinute",
-            "hourly",
-            "daily",
-            "unlimited",
-            "runsLeft",
-            "runNow",
-            "runNowDescription",
-            "empty"
-          ],
-          "additionalProperties": false
         },
         "list": {
           "type": "object",
@@ -14524,7 +14261,6 @@
         "workflowIdLabel",
         "stateLabel",
         "progressLabel",
-        "tabs",
         "views",
         "fields",
         "scheduledFor",
@@ -14533,15 +14269,10 @@
         "startedBy",
         "status",
         "stepStatus",
-        "run",
-        "cancel",
         "notice",
-        "completeStep",
-        "failStep",
         "steps",
         "inputTitle",
         "resultTitle",
-        "jobs",
         "list",
         "history",
         "state",

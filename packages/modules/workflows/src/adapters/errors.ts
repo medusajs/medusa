@@ -1,7 +1,6 @@
 import { MedusaError } from "@medusajs/framework/utils"
 import {
   CancelNotAllowedError,
-  CompensationNotFailedError,
   DefinitionConflictError,
   RunNotFoundError,
   StepNotFoundError,
@@ -12,12 +11,7 @@ import {
 import { toLegacyStepStatus } from "./state"
 
 export type Operation =
-  | "run"
-  | "cancel"
-  | "stepSuccess"
-  | "stepFailure"
-  | "retryStep"
-  | "retryCompensation"
+  "run" | "cancel" | "stepSuccess" | "stepFailure" | "retryStep"
 
 /**
  * The error a caller of the module sees for an engine error.
@@ -42,10 +36,7 @@ export function toMedusaError(error: unknown, operation: Operation): unknown {
   if (error instanceof StepNotFoundError) {
     return new MedusaError(MedusaError.Types.NOT_FOUND, error.message)
   }
-  if (
-    error instanceof CancelNotAllowedError ||
-    error instanceof CompensationNotFailedError
-  ) {
+  if (error instanceof CancelNotAllowedError) {
     return new MedusaError(MedusaError.Types.NOT_ALLOWED, error.message)
   }
   if (error instanceof TransactionAlreadyStartedError) {

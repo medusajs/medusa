@@ -27,7 +27,7 @@ await workflowEngineService.setStepSuccess({
 
 ### Service methods (`src/services/workflows-module.ts`)
 
-`run`, `getRunningTransaction`, `setStepSuccess`, `setStepFailure`, `retryStep`, `retryCompensation` (reverts again the steps of a failed run that couldn't be reverted), `cancel`, `subscribe`, `unsubscribe`, `registerWorkflows`, `unregisterWorkflows`, `listRegisteredWorkflows`, `listWorkflowJobs` (the workflows with a schedule, and when each runs next and ran last), and `listWorkflowExecutions` / `listAndCountWorkflowExecutions` / `retrieveWorkflowExecution`, which return runs in the shape of the old `workflow_execution` rows.
+`run`, `getRunningTransaction`, `setStepSuccess`, `setStepFailure`, `retryStep`, `cancel`, `subscribe`, `unsubscribe`, `registerWorkflows`, `unregisterWorkflows`, `listRegisteredWorkflows`, and `listWorkflowExecutions` / `listAndCountWorkflowExecutions` / `retrieveWorkflowExecution`, which return runs in the shape of the old `workflow_execution` rows.
 
 ### Data models (`src/models/`)
 

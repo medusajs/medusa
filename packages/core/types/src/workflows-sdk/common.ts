@@ -1,9 +1,5 @@
 import { BaseFilterable, OperatorMap } from "../dal"
-import {
-  TransactionState,
-  WorkflowExecutionStatus,
-  WorkflowJobConcurrency,
-} from "../http"
+import { TransactionState, WorkflowExecutionStatus } from "../http"
 
 export interface WorkflowExecutionDTO {
   id: string
@@ -56,31 +52,4 @@ export interface FilterableWorkflowExecutionProps extends BaseFilterable<Filtera
   parent_run_id?: string
   created_at?: string | OperatorMap<string>
   updated_at?: string | OperatorMap<string>
-}
-
-/**
- * A workflow that runs on a schedule.
- */
-export interface WorkflowJobDTO {
-  workflow_id: string
-  cron: string | null
-  /**
-   * The time between runs, in milliseconds.
-   */
-  interval: number | null
-  /**
-   * Whether a run may start while the previous one is still running.
-   */
-  concurrency: WorkflowJobConcurrency
-  /**
-   * How many times the job runs in total. Null when it's not limited.
-   */
-  number_of_executions: number | null
-  remaining_executions: number | null
-  next_run_at: Date | null
-  last_run_at: Date | null
-  /**
-   * The last run, or null once it's no longer kept.
-   */
-  last_execution: Pick<WorkflowExecutionDTO, "id" | "status"> | null
 }

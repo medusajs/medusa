@@ -305,11 +305,7 @@ const LEGACY_WORKFLOW_INJECTION_ZONES = [
   "workflow.list.after",
 ] as const
 
-const WORKFLOW_INJECTION_ZONES = [
-  "workflow.details",
-  "workflow.list",
-  "workflow_job.list",
-] as const
+const WORKFLOW_INJECTION_ZONES = ["workflow.details", "workflow.list"] as const
 
 const SEARCH_INJECTION_ZONES = ["search.list"] as const
 
@@ -369,10 +365,7 @@ const LEGACY_POLICY_INJECTION_ZONES = [
 
 const POLICY_INJECTION_ZONES = ["policy.details", "policy.list"] as const
 
-const AUDIT_LOG_INJECTION_ZONES = [
-  "audit_log.details",
-  "audit_log.list",
-] as const
+const AUDIT_LOG_INJECTION_ZONES = ["audit_log.details", "audit_log.list"] as const
 
 const LEGACY_DRAFT_ORDER_INJECTION_ZONES = [
   "draft_order.details.before",

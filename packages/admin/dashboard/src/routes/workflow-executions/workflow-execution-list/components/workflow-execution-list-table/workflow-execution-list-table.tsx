@@ -8,7 +8,6 @@ import { EXECUTIONS_PATH } from "../../../common/execution"
 import { Segmented } from "../../../common/segmented"
 import { isInProgress } from "../../../common/status"
 import { useNow } from "../../../common/use-now"
-import { WorkflowListHeader } from "../../../common/workflow-list-header"
 import { useWorkflowExecutionTableColumns } from "./use-workflow-execution-table-columns"
 import { useWorkflowExecutionTableFilters } from "./use-workflow-execution-table-filters"
 import {
@@ -55,9 +54,10 @@ export const WorkflowExecutionListTable = () => {
     })
 
   return (
-    <Container className="divide-y p-0">
-      <WorkflowListHeader subtitle={t("workflowExecutions.subtitle")} />
+    <Container className="p-0">
       <DataTable
+        heading={t("workflowExecutions.domain")}
+        subHeading={t("workflowExecutions.subtitle")}
         data={workflow_executions}
         columns={columns}
         filters={filters}

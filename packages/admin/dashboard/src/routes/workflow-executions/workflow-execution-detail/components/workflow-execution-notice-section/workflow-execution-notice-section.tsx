@@ -5,28 +5,22 @@ import {
   XCircleSolid,
 } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
-import { Button, Container, Text, toast, usePrompt } from "@medusajs/ui"
-import { ReactNode, useState } from "react"
+import { Container, Text } from "@medusajs/ui"
+import { ReactNode } from "react"
 import { useTranslation } from "react-i18next"
-import {
-  useRetryWorkflowCompensation,
-  useSetWorkflowStepFailure,
-} from "../../../../../hooks/api/workflow-executions"
 import { useDate } from "../../../../../hooks/use-date"
-import { useWorkflowExecutionPermissions } from "../../../../../hooks/use-resource-permissions"
 import {
   getNotableStep,
   getStepDeadline,
   getStepError,
 } from "../../../common/execution"
 import { getExecutionSteps, getStepName } from "../../../utils"
-import { CompleteStepDrawer } from "./complete-step-drawer"
 
 type Execution = HttpTypes.AdminWorkflowExecution
 type Step = HttpTypes.AdminWorkflowExecutionStep
 
 /**
- * What stopped the execution or holds it up, and what can be done about it.
+ * What stopped the execution or holds it up.
  */
 export const WorkflowExecutionNoticeSection = ({
   execution,
@@ -41,7 +35,7 @@ export const WorkflowExecutionNoticeSection = ({
       return <RevertFailedNotice execution={execution} />
     case "waiting":
       if (step?.status === "waiting") {
-        return <WaitingNotice execution={execution} step={step} />
+        return <WaitingNotice step={step} />
       }
       return step?.status === "retry_scheduled" ? (
         <Notice
@@ -82,8 +76,6 @@ export const WorkflowExecutionNoticeSection = ({
 
 const RevertFailedNotice = ({ execution }: { execution: Execution }) => {
   const { t } = useTranslation()
-  const { canUpdate } = useWorkflowExecutionPermissions()
-  const { mutate, isPending } = useRetryWorkflowCompensation()
 
   const steps = getExecutionSteps(execution.execution?.steps).filter(
     ({ status }) => status === "compensation_failed"
@@ -101,39 +93,12 @@ const RevertFailedNotice = ({ execution }: { execution: Execution }) => {
     )
   }
 
-  const handleRetry = () =>
-    mutate(
-      {
-        workflowId: execution.workflow_id,
-        transactionId: execution.transaction_id,
-      },
-      {
-        onSuccess: ({ acknowledgement }) => {
-          if (acknowledgement.hasFailed) {
-            toast.error(t("workflowExecutions.notice.retryRevertFailed"))
-            return
-          }
-          toast.success(t("workflowExecutions.notice.retryRevertSuccess"))
-        },
-        onError: (error) => {
-          toast.error(error.message)
-        },
-      }
-    )
-
   return (
     <Notice
       icon={icon}
       title={t("workflowExecutions.notice.revertFailedTitle", {
         count: steps.length,
       })}
-      actions={
-        canUpdate && (
-          <Button size="small" isLoading={isPending} onClick={handleRetry}>
-            {t("workflowExecutions.notice.retryRevert")}
-          </Button>
-        )
-      }
     >
       {t("workflowExecutions.notice.revertFailedBody", {
         step: getStepName(steps[0]),
@@ -144,111 +109,45 @@ const RevertFailedNotice = ({ execution }: { execution: Execution }) => {
   )
 }
 
-const WaitingNotice = ({
-  execution,
-  step,
-}: {
-  execution: Execution
-  step: Step
-}) => {
+const WaitingNotice = ({ step }: { step: Step }) => {
   const { t } = useTranslation()
   const { getFullDate } = useDate()
-  const prompt = usePrompt()
-  const { canUpdate } = useWorkflowExecutionPermissions()
-  const { mutate: fail, isPending } = useSetWorkflowStepFailure()
-  const [isCompleting, setIsCompleting] = useState(false)
 
   const name = getStepName(step)
   const deadline = getStepDeadline(step)
 
-  const handleFail = async () => {
-    const confirmed = await prompt({
-      title: t("workflowExecutions.failStep.title", { step: name }),
-      description: t("workflowExecutions.failStep.description"),
-      confirmText: t("workflowExecutions.failStep.action"),
-      cancelText: t("actions.cancel"),
-    })
-    if (!confirmed) {
-      return
-    }
-    fail(
-      {
-        workflowId: execution.workflow_id,
-        transactionId: execution.transaction_id,
-        stepId: name,
-        response: t("workflowExecutions.failStep.reason"),
-      },
-      {
-        onSuccess: () => {
-          toast.success(t("workflowExecutions.failStep.success"))
-        },
-        onError: (error) => {
-          toast.error(error.message)
-        },
-      }
-    )
-  }
-
   return (
-    <>
-      <Notice
-        icon={<Clock className="text-ui-tag-purple-icon" />}
-        title={t("workflowExecutions.notice.waitingTitle", { step: name })}
-        actions={
-          canUpdate && (
-            <>
-              <Button
-                size="small"
-                variant="secondary"
-                isLoading={isPending}
-                onClick={handleFail}
-              >
-                {t("workflowExecutions.failStep.action")}
-              </Button>
-              <Button size="small" onClick={() => setIsCompleting(true)}>
-                {t("workflowExecutions.completeStep.action")}
-              </Button>
-            </>
-          )
-        }
-      >
-        {t("workflowExecutions.notice.waitingBody")}
-        {deadline && (
-          <>
-            {" "}
-            {t("workflowExecutions.notice.waitingDeadline", {
-              date: getFullDate({
-                date: new Date(deadline),
-                includeTime: true,
-              }),
-            })}
-          </>
-        )}
-      </Notice>
-      {isCompleting && (
-        <CompleteStepDrawer
-          execution={execution}
-          stepName={name}
-          onClose={() => setIsCompleting(false)}
-        />
+    <Notice
+      icon={<Clock className="text-ui-tag-purple-icon" />}
+      title={t("workflowExecutions.notice.waitingTitle", { step: name })}
+    >
+      {t("workflowExecutions.notice.waitingBody")}
+      {deadline && (
+        <>
+          {" "}
+          {t("workflowExecutions.notice.waitingDeadline", {
+            date: getFullDate({
+              date: new Date(deadline),
+              includeTime: true,
+            }),
+          })}
+        </>
       )}
-    </>
+    </Notice>
   )
 }
 
 const Notice = ({
   icon,
   title,
-  actions,
   children,
 }: {
   icon: ReactNode
   title: string
-  actions?: ReactNode
   children?: ReactNode
 }) => (
-  <Container className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-4">
-    <div className="flex min-w-0 flex-1 basis-96 gap-x-2.5">
+  <Container className="px-6 py-4">
+    <div className="flex gap-x-2.5">
       <span className="pt-0.5">{icon}</span>
       <div className="flex min-w-0 flex-col gap-y-0.5">
         <Text size="small" weight="plus" className="break-words">
@@ -261,6 +160,5 @@ const Notice = ({
         )}
       </div>
     </div>
-    {actions && <div className="flex items-center gap-x-2">{actions}</div>}
   </Container>
 )

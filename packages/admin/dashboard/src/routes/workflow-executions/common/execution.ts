@@ -6,7 +6,6 @@ type Execution = HttpTypes.AdminWorkflowExecution
 type Step = HttpTypes.AdminWorkflowExecutionStep
 
 export const EXECUTIONS_PATH = "/settings/workflows"
-export const JOBS_PATH = "/settings/workflows/jobs"
 
 /**
  * Fields that only the engine behind the `workflow_engine_v2` flag has.
