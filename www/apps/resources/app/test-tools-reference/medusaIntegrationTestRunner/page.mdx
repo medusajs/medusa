@@ -43,7 +43,7 @@ medusaIntegrationTestRunner({
         {
           type: "`string`",
           name: "schema",
-          description: "The PostgreSQL schema that the database is created in.",
+          description: "The PostgreSQL schema that the database is created in. If you set a schema other than `public`, the test runner creates it if it doesn't exist, then runs the migrations and creates the tables in it. It also overrides the `databaseSchema` option in `medusa-config.ts`. If you keep the default `public` schema, the test runner uses the `databaseSchema` set in `medusa-config.ts`, if any.",
           defaultValue: "public",
           optional: true
         },

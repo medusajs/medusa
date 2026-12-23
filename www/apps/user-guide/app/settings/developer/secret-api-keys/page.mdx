@@ -28,11 +28,13 @@ This guide is mainly useful for developers and technical teams building customiz
 
 A secret API key is an authentication token that allows you to access Medusa's Admin APIs. You can pass it in request headers to send requests as an authenticated admin user. So, it's important to not expose the secret API key in client-side code or public repositories.
 
-To learn how to pass the secret API key in request headers, refer to the [API Reference](!api!/admin#2-api-token).
+To learn how to pass the secret API key in request headers, refer to the [API Reference](!api!/admin/authentication#2-api-token).
 
 ---
 
 ## View Secret API Keys
+
+<PermissionsBadge permissions={["api_key:read"]} />
 
 To view the secret API keys of the currently logged-in user in the Medusa Admin, go to Settings -> Secret API Keys.
 
@@ -43,6 +45,8 @@ Here, you can see a list of all the secret API keys for the logged-in user. You 
 ---
 
 ## Create Secret API Key
+
+<PermissionsBadge permissions={["api_key:create"]} />
 
 When you create a secret API key, you create it for the currently logged-in user.
 
@@ -65,6 +69,8 @@ To create a new secret API key for the currently logged-in user:
 ---
 
 ## View Secret API Key Details
+
+<PermissionsBadge permissions={["api_key:read"]} />
 
 To view the details of a secret API key:
 
@@ -106,6 +112,8 @@ You can see the status of the secret API key in the header of the first section 
 
 ## Edit Secret API Key
 
+<PermissionsBadge permissions={["api_key:update"]} />
+
 To edit a secret API key:
 
 1. Go to the secret API key's details page.
@@ -119,6 +127,8 @@ To edit a secret API key:
 ---
 
 ## Revoke Secret API Key
+
+<PermissionsBadge permissions={["api_key:update"]} />
 
 <Note type="warning">
 
@@ -136,6 +146,8 @@ To revoke a secret API key:
 ---
 
 ## Delete Secret API Key
+
+<PermissionsBadge permissions={["api_key:delete"]} />
 
 <Note type="warning">
 

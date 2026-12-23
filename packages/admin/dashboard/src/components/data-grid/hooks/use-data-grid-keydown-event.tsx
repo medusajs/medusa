@@ -1,3 +1,4 @@
+import { RowData } from "@tanstack/react-table"
 import React, { useCallback } from "react"
 import type {
   FieldValues,
@@ -14,8 +15,11 @@ import {
 } from "../models"
 import { DataGridCoordinates } from "../types"
 
-type UseDataGridKeydownEventOptions<TData, TFieldValues extends FieldValues> = {
-  containerRef: React.RefObject<HTMLDivElement>
+type UseDataGridKeydownEventOptions<
+  TData extends RowData,
+  TFieldValues extends FieldValues,
+> = {
+  containerRef: React.RefObject<HTMLDivElement | null>
   matrix: DataGridMatrix<TData, TFieldValues>
   anchor: DataGridCoordinates | null
   rangeEnd: DataGridCoordinates | null
@@ -46,8 +50,8 @@ const ARROW_KEYS = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]
 const VERTICAL_KEYS = ["ArrowUp", "ArrowDown"]
 
 export const useDataGridKeydownEvent = <
-  TData,
-  TFieldValues extends FieldValues
+  TData extends RowData,
+  TFieldValues extends FieldValues,
 >({
   containerRef,
   matrix,
@@ -110,8 +114,8 @@ export const useDataGridKeydownEvent = <
         direction === "horizontal"
           ? setSingleRange
           : e.shiftKey
-          ? setRangeEnd
-          : setSingleRange
+            ? setRangeEnd
+            : setSingleRange
 
       if (!basis) {
         return
@@ -708,7 +712,7 @@ export const useDataGridKeydownEvent = <
   }
 }
 
-function getFocusableElements(ref: React.RefObject<HTMLDivElement>) {
+function getFocusableElements(ref: React.RefObject<HTMLDivElement | null>) {
   const focusableElements = Array.from(
     document.querySelectorAll<HTMLElement>(
       "[tabindex], a, button, input, select, textarea"

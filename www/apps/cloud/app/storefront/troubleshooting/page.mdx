@@ -1,0 +1,206 @@
+import { CodeTab, CodeTabs, Note } from "docs-ui"
+
+export const metadata = {
+  title: `Troubleshooting Storefront Client-Side Errors`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how to debug errors that happen in the browser when customers use your storefront deployed on Cloud.
+
+<Note title="Agent Hand-off">
+
+Your AI agent can perform the steps in this guide. Run the following prompt in your agent from your project's root directory:
+
+```bash title="Prompt"
+Fetch https://docs.medusajs.com/cloud/storefront/troubleshooting.md and help me debug a client-side error in my storefront
+```
+
+</Note>
+
+## Client-Side Errors Overview
+
+A client-side error happens in the customer's browser, after the browser loads your storefront's JavaScript. For example:
+
+- A React hydration error, such as `Minified React error #418`, when the HTML that the server rendered doesn't match what React renders in the browser.
+- An error thrown by a component or event handler that runs only in the browser.
+- A failed `fetch` request that your client-side code doesn't handle.
+
+When this happens, a Next.js storefront shows a page with the message "Application error: a client-side exception has occurred".
+
+### Why Runtime Logs Don't Show Client-Side Errors
+
+The storefront's [runtime logs](../../logs/page.mdx#view-runtime-logs-on-cloud) only contain messages that your storefront's server writes, such as HTTP requests and errors thrown while rendering a page on the server.
+
+Errors thrown in the browser never reach the server, so they don't appear in the runtime logs. To debug them, use one of the following approaches:
+
+1. [Reproduce the error locally](#reproduce-the-error-locally) to see the full error message.
+2. [Enable source maps](#enable-source-maps-for-production-builds) to see readable stack traces in the browser's developer tools.
+3. [Report client-side errors to the runtime logs](#report-client-side-errors-to-runtime-logs) so they appear in the storefront's runtime logs on Cloud.
+
+---
+
+## Reproduce the Error Locally
+
+Production builds of your storefront are minified. So, error messages are shortened, such as `Minified React error #418`, and stack traces point to compressed code.
+
+In development mode, your storefront shows the full error message and stack trace. For hydration errors, it also shows the difference between the HTML that the server rendered and what React rendered in the browser.
+
+To reproduce the error locally:
+
+1. [Set up your project locally](../../setup-locally/page.mdx), including the storefront.
+2. Run the storefront in development mode from `apps/storefront`:
+
+```bash npm2yarn
+npm run dev
+```
+
+3. Open the page where the error happens, and check the error overlay and the browser's console.
+
+If the error only happens in production, build and start the storefront locally from `apps/storefront` instead:
+
+<CodeTabs group="storefront-framework">
+  <CodeTab label="Next.js" value="nextjs">
+
+```bash
+npx next build
+npx next start -p 8000
+```
+
+  </CodeTab>
+  <CodeTab label="SvelteKit / Tanstack Start" value="sveltekit-tanstack">
+
+```bash
+npx vite build
+npx vite preview --port 8000
+```
+
+  </CodeTab>
+</CodeTabs>
+
+<Note title="Tip">
+
+To find the meaning of a minified React error, open the URL shown in the error message, such as `https://react.dev/errors/418`.
+
+</Note>
+
+### Common Causes of Hydration Errors
+
+Hydration errors happen when the server and the browser render different content. Common causes include:
+
+- Rendering values that differ between the server and the browser, such as `Date.now()`, `Math.random()`, or dates formatted with the visitor's locale or time zone.
+- Reading browser-only values, such as `window` or `localStorage`, while rendering.
+- Invalid HTML nesting, such as a `<div>` inside a `<p>`, or a `<a>` inside another `<a>`.
+- Browser extensions that change the page's HTML before React loads.
+
+---
+
+## Enable Source Maps for Production Builds
+
+Source maps map minified code back to your original source code. When you enable them, the browser's developer tools show stack traces with your original file names and line numbers.
+
+<Note type="warning">
+
+Source maps expose your storefront's client-side source code to anyone who visits the storefront. Enable them in a preview or staging environment, and disable them after you find the cause of the error.
+
+</Note>
+
+To enable source maps, add the following option to your storefront's configuration:
+
+<CodeTabs group="storefront-framework">
+  <CodeTab label="Next.js" value="nextjs">
+
+```ts title="apps/storefront/next.config.ts"
+const nextConfig = {
+  // ...
+  productionBrowserSourceMaps: true,
+}
+```
+
+  </CodeTab>
+  <CodeTab label="SvelteKit / Tanstack Start" value="sveltekit-tanstack">
+
+```ts title="apps/storefront/vite.config.ts"
+export default defineConfig({
+  // ...
+  build: {
+    sourcemap: true,
+  },
+})
+```
+
+  </CodeTab>
+</CodeTabs>
+
+Then, commit the change and push it to the branch that your Cloud environment tracks. Cloud then [creates a deployment](../../deployments/page.mdx#how-are-deployments-created) that builds the storefront with source maps.
+
+After the deployment is live, open the page where the error happens, then check the error's stack trace in the browser's console.
+
+---
+
+## Report Client-Side Errors to Runtime Logs
+
+To see client-side errors in your storefront's runtime logs, send them from the browser to an endpoint in your storefront that logs them. Since the endpoint runs on the storefront's server, its logs appear in the runtime logs.
+
+For example, in a Next.js storefront, create a route handler that logs the errors it receives:
+
+```ts title="apps/storefront/src/app/api/client-errors/route.ts"
+export async function POST(request: Request) {
+  const body = await request.text()
+
+  console.error(
+    "[client-error]",
+    body.slice(0, 4000)
+  )
+
+  return new Response(null, { status: 204 })
+}
+```
+
+The route handler logs the request's body, limited to 4,000 characters to keep log messages small.
+
+Then, create the file `src/instrumentation-client.ts` that sends the browser's unhandled errors to the route handler:
+
+```ts title="apps/storefront/src/instrumentation-client.ts"
+function report(error: unknown) {
+  const err = error instanceof Error
+    ? error
+    : new Error(String(error))
+
+  navigator.sendBeacon(
+    "/api/client-errors",
+    JSON.stringify({
+      message: err.message,
+      stack: err.stack,
+      url: window.location.href,
+    })
+  )
+}
+
+window.addEventListener("error", (event) => {
+  report(event.error ?? event.message)
+})
+
+window.addEventListener(
+  "unhandledrejection",
+  (event) => report(event.reason)
+)
+```
+
+Next.js runs `instrumentation-client.ts` in the browser before your storefront's code. Learn more in the [Next.js documentation](https://nextjs.org/docs/app/api-reference/file-conventions/instrumentation-client).
+
+<Note>
+
+The `instrumentation-client.ts` file is available since Next.js v15.3. If your storefront's `src` directory doesn't exist, create the file in the storefront's root directory.
+
+</Note>
+
+After you deploy the changes, the errors appear in the [storefront's runtime logs](../../logs/page.mdx#switch-between-backend-and-storefront-runtime-logs). Search the logs for `[client-error]` to find them.
+
+To also see readable stack traces in these logs, [enable source maps](#enable-source-maps-for-production-builds). Otherwise, the logged stack traces point to minified code.
+
+<Note title="Tip">
+
+For production storefronts, consider an error-tracking service, such as Sentry, which groups errors, applies source maps, and doesn't expose them publicly.
+
+</Note>

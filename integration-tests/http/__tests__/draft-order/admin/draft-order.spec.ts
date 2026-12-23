@@ -2,6 +2,7 @@ import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { HttpTypes } from "@medusajs/types"
 import {
   ApiKeyType,
+  ChangeActionType,
   ModuleRegistrationName,
   PriceListStatus,
   PriceListType,
@@ -311,6 +312,60 @@ medusaIntegrationTestRunner({
             deleted: true,
           })
         )
+      })
+    })
+
+    describe("POST /draft-orders/:id/edit with a pending order transfer", () => {
+      it("should not treat the pending transfer as a draft order edit", async () => {
+        const container = getContainer()
+        const [customer] = await container
+          .resolve(ModuleRegistrationName.CUSTOMER)
+          .createCustomers([{ email: "transfer@test.com", has_account: true }])
+
+        // The transfer route rejects draft orders, so seed the change directly.
+        await container
+          .resolve(ModuleRegistrationName.ORDER)
+          .createOrderChange({
+            order_id: testDraftOrder.id,
+            change_type: "transfer",
+            actions: [
+              {
+                action: ChangeActionType.TRANSFER_CUSTOMER,
+                reference: "customer",
+                reference_id: customer.id,
+                details: { token: "transfer-token" },
+              },
+            ],
+          })
+
+        const itemsError = await api
+          .post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/items`,
+            { items: [] },
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(itemsError.response.status).toEqual(400)
+
+        const confirmError = await api
+          .post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/confirm`,
+            {},
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(confirmError.response.status).toEqual(400)
+
+        const draftOrder = (
+          await api.get(
+            `/admin/draft-orders/${testDraftOrder.id}?fields=+customer_id`,
+            adminHeaders
+          )
+        ).data.draft_order
+
+        expect(draftOrder.customer_id).not.toEqual(customer.id)
       })
     })
 
@@ -1164,6 +1219,406 @@ medusaIntegrationTestRunner({
         })
       })
 
+      describe("with shipping promotions", () => {
+        let product
+        let promotion
+
+        beforeEach(async () => {
+          product = (
+            await api.post(
+              "/admin/products",
+              {
+                title: "Shipping promo product",
+                status: ProductStatus.PUBLISHED,
+                sales_channels: [{ id: salesChannel.id }],
+                options: [{ title: "size", values: ["large"] }],
+                variants: [
+                  {
+                    title: "L shirt",
+                    options: { size: "large" },
+                    manage_inventory: false,
+                    prices: [{ currency_code: "usd", amount: 10 }],
+                  },
+                ],
+              },
+              adminHeaders
+            )
+          ).data.product
+
+          promotion = (
+            await api.post(
+              "/admin/promotions",
+              {
+                code: "FREE-SHIPPING",
+                type: "standard",
+                status: "active",
+                is_automatic: false,
+                application_method: {
+                  type: "percentage",
+                  target_type: "shipping_methods",
+                  allocation: "each",
+                  currency_code: "usd",
+                  value: 100,
+                  max_quantity: 1,
+                },
+              },
+              adminHeaders
+            )
+          ).data.promotion
+        })
+
+        it("should apply and remove shipping method adjustments for a shipping promotion", async () => {
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit`,
+            {},
+            adminHeaders
+          )
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/items`,
+            { items: [{ variant_id: product.variants[0].id, quantity: 1 }] },
+            adminHeaders
+          )
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/shipping-methods`,
+            { shipping_option_id: shippingOption.id },
+            adminHeaders
+          )
+
+          const preview = (
+            await api.post(
+              `/admin/draft-orders/${testDraftOrder.id}/edit/promotions`,
+              { promo_codes: [promotion.code] },
+              adminHeaders
+            )
+          ).data.draft_order_preview
+
+          expect(preview.shipping_methods[0].adjustments).toEqual([
+            expect.objectContaining({
+              code: promotion.code,
+              amount: 5,
+              promotion_id: promotion.id,
+            }),
+          ])
+
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/confirm`,
+            {},
+            adminHeaders
+          )
+
+          const fields =
+            "+promotions.code,+shipping_discount_total,+shipping_methods.adjustments.*"
+
+          let draftOrder = (
+            await api.get(
+              `/admin/draft-orders/${testDraftOrder.id}?fields=${fields}`,
+              adminHeaders
+            )
+          ).data.draft_order
+
+          expect(draftOrder.promotions).toEqual([
+            expect.objectContaining({ code: promotion.code }),
+          ])
+          expect(draftOrder.shipping_discount_total).toBeGreaterThan(0)
+          expect(draftOrder.shipping_methods[0].adjustments).toEqual([
+            expect.objectContaining({
+              code: promotion.code,
+              amount: 5,
+              promotion_id: promotion.id,
+            }),
+          ])
+
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit`,
+            {},
+            adminHeaders
+          )
+          await api.delete(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/promotions`,
+            { data: { promo_codes: [promotion.code] }, ...adminHeaders }
+          )
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/confirm`,
+            {},
+            adminHeaders
+          )
+
+          draftOrder = (
+            await api.get(
+              `/admin/draft-orders/${testDraftOrder.id}?fields=${fields}`,
+              adminHeaders
+            )
+          ).data.draft_order
+
+          expect(draftOrder.promotions).toEqual([])
+          expect(draftOrder.shipping_discount_total).toBe(0)
+          expect(draftOrder.shipping_methods[0].adjustments).toEqual([])
+        })
+      })
+
+      describe("with automatic promotions", () => {
+        let product
+
+        beforeEach(async () => {
+          product = (
+            await api.post(
+              "/admin/products",
+              {
+                title: "Automatic promo product",
+                status: ProductStatus.PUBLISHED,
+                sales_channels: [{ id: salesChannel.id }],
+                options: [{ title: "size", values: ["large"] }],
+                variants: [
+                  {
+                    title: "L shirt",
+                    options: { size: "large" },
+                    manage_inventory: false,
+                    prices: [{ currency_code: "usd", amount: 1000 }],
+                  },
+                ],
+              },
+              adminHeaders
+            )
+          ).data.product
+        })
+
+        it("should apply an eligible automatic item promotion when items are added and updated without a linked promotion", async () => {
+          const promotion = (
+            await api.post(
+              "/admin/promotions",
+              {
+                code: "AUTO-ITEMS",
+                type: "standard",
+                status: "active",
+                is_automatic: true,
+                is_tax_inclusive: true,
+                application_method: {
+                  type: "fixed",
+                  target_type: "items",
+                  allocation: "each",
+                  currency_code: "usd",
+                  value: 100,
+                  max_quantity: 5,
+                },
+              },
+              adminHeaders
+            )
+          ).data.promotion
+
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit`,
+            {},
+            adminHeaders
+          )
+
+          let preview = (
+            await api.post(
+              `/admin/draft-orders/${testDraftOrder.id}/edit/items`,
+              { items: [{ variant_id: product.variants[0].id, quantity: 1 }] },
+              adminHeaders
+            )
+          ).data.draft_order_preview
+
+          let item = preview.items.find(
+            (i) => i.variant_id === product.variants[0].id
+          )
+
+          expect(item.adjustments).toEqual([
+            expect.objectContaining({
+              code: promotion.code,
+              amount: 100,
+              promotion_id: promotion.id,
+            }),
+          ])
+
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/confirm`,
+            {},
+            adminHeaders
+          )
+
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit`,
+            {},
+            adminHeaders
+          )
+
+          preview = (
+            await api.post(
+              `/admin/draft-orders/${testDraftOrder.id}/edit/items/item/${item.id}`,
+              { quantity: 2 },
+              adminHeaders
+            )
+          ).data.draft_order_preview
+
+          item = preview.items.find((i) => i.id === item.id)
+
+          expect(item.adjustments).toEqual([
+            expect.objectContaining({
+              code: promotion.code,
+              amount: 200,
+              promotion_id: promotion.id,
+            }),
+          ])
+
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/confirm`,
+            {},
+            adminHeaders
+          )
+
+          const draftOrder = (
+            await api.get(
+              `/admin/draft-orders/${testDraftOrder.id}?fields=+discount_total,+items.adjustments.*`,
+              adminHeaders
+            )
+          ).data.draft_order
+
+          expect(draftOrder.discount_total).toBe(200)
+          expect(draftOrder.items[0].adjustments).toEqual([
+            expect.objectContaining({
+              code: promotion.code,
+              amount: 200,
+              promotion_id: promotion.id,
+            }),
+          ])
+        })
+
+        it("should apply an eligible automatic shipping promotion when a shipping method is added without a linked promotion", async () => {
+          const promotion = (
+            await api.post(
+              "/admin/promotions",
+              {
+                code: "AUTO-SHIPPING",
+                type: "standard",
+                status: "active",
+                is_automatic: true,
+                application_method: {
+                  type: "percentage",
+                  target_type: "shipping_methods",
+                  allocation: "each",
+                  currency_code: "usd",
+                  value: 100,
+                  max_quantity: 1,
+                },
+              },
+              adminHeaders
+            )
+          ).data.promotion
+
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit`,
+            {},
+            adminHeaders
+          )
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/items`,
+            { items: [{ variant_id: product.variants[0].id, quantity: 1 }] },
+            adminHeaders
+          )
+
+          const preview = (
+            await api.post(
+              `/admin/draft-orders/${testDraftOrder.id}/edit/shipping-methods`,
+              { shipping_option_id: shippingOption.id },
+              adminHeaders
+            )
+          ).data.draft_order_preview
+
+          expect(preview.shipping_methods[0].adjustments).toEqual([
+            expect.objectContaining({
+              code: promotion.code,
+              amount: 5,
+              promotion_id: promotion.id,
+            }),
+          ])
+        })
+      })
+
+      describe("when cancelling an edit", () => {
+        let promotion
+
+        beforeEach(async () => {
+          promotion = (
+            await api.post(
+              "/admin/promotions",
+              {
+                code: "linked-promo",
+                type: "standard",
+                status: "active",
+                application_method: {
+                  type: "fixed",
+                  target_type: "items",
+                  allocation: "each",
+                  currency_code: "usd",
+                  value: 100,
+                  max_quantity: 5,
+                },
+                is_automatic: false,
+              },
+              adminHeaders
+            )
+          ).data.promotion
+
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit`,
+            {},
+            adminHeaders
+          )
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/promotions`,
+            { promo_codes: [promotion.code] },
+            adminHeaders
+          )
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/confirm`,
+            {},
+            adminHeaders
+          )
+        })
+
+        it("should keep a promotion already linked to the draft order when it is re-added and the edit is cancelled", async () => {
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit`,
+            {},
+            adminHeaders
+          )
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/promotions`,
+            { promo_codes: [promotion.code] },
+            adminHeaders
+          )
+          await api.delete(
+            `/admin/draft-orders/${testDraftOrder.id}/edit`,
+            adminHeaders
+          )
+
+          const draftOrder = (
+            await api.get(
+              `/admin/draft-orders/${testDraftOrder.id}?fields=+promotions.code`,
+              adminHeaders
+            )
+          ).data.draft_order
+
+          expect(draftOrder.promotions).toEqual([
+            expect.objectContaining({ code: promotion.code }),
+          ])
+        })
+
+        it("should not return null promotions when a linked promotion is deleted", async () => {
+          await api.delete(`/admin/promotions/${promotion.id}`, adminHeaders)
+
+          const draftOrder = (
+            await api.get(
+              `/admin/draft-orders/${testDraftOrder.id}?fields=+promotions.code`,
+              adminHeaders
+            )
+          ).data.draft_order
+
+          expect(draftOrder.promotions).toEqual([])
+        })
+      })
+
       describe("with promotion rules", () => {
         let taggedProduct
         let untaggedProduct
@@ -1640,6 +2095,91 @@ medusaIntegrationTestRunner({
                 tax_total: 0.1,
               }),
             ]),
+          })
+        )
+      })
+
+      it("should mark an existing shipping method as custom amount when updated with a custom_amount", async () => {
+        edit = (
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit`,
+            {},
+            adminHeaders
+          )
+        ).data.draft_order_preview
+
+        const methodId = edit.shipping_methods[0].id
+
+        await api.post(
+          `/admin/draft-orders/${testDraftOrder.id}/edit/shipping-methods/method/${methodId}`,
+          { custom_amount: 15 },
+          adminHeaders
+        )
+
+        await api.post(
+          `/admin/draft-orders/${testDraftOrder.id}/edit/confirm`,
+          {},
+          adminHeaders
+        )
+
+        const order = (
+          await api.get(
+            `/admin/draft-orders/${testDraftOrder.id}?fields=+shipping_methods.amount,+shipping_methods.is_custom_amount`,
+            adminHeaders
+          )
+        ).data.draft_order
+
+        expect(order.shipping_methods).toEqual([
+          expect.objectContaining({
+            id: methodId,
+            amount: 15,
+            is_custom_amount: true,
+          }),
+        ])
+      })
+
+      it("should save metadata and description when adding a shipping method", async () => {
+        await api.post(
+          `/admin/draft-orders/${testDraftOrder.id}/edit`,
+          {},
+          adminHeaders
+        )
+
+        const preview = (
+          await api.post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/shipping-methods`,
+            {
+              shipping_option_id: shippingOptionHeavy.id,
+              description: "Leave at the door",
+              metadata: { delivery_option: "pickup" },
+            },
+            adminHeaders
+          )
+        ).data.draft_order_preview
+
+        const addedMethod = preview.shipping_methods.find(
+          (method) => method.shipping_option_id === shippingOptionHeavy.id
+        )
+
+        await api.post(
+          `/admin/draft-orders/${testDraftOrder.id}/edit/confirm`,
+          {},
+          adminHeaders
+        )
+
+        const order = (
+          await api.get(
+            `/admin/draft-orders/${testDraftOrder.id}?fields=+shipping_methods.metadata,+shipping_methods.description`,
+            adminHeaders
+          )
+        ).data.draft_order
+
+        expect(
+          order.shipping_methods.find((method) => method.id === addedMethod.id)
+        ).toEqual(
+          expect.objectContaining({
+            description: "Leave at the door",
+            metadata: { delivery_option: "pickup" },
           })
         )
       })

@@ -17,58 +17,8 @@ import { getItemTaxLinesStep } from "../../tax/steps/get-item-tax-lines"
 import { validateCartStep } from "../steps"
 import { upsertTaxLinesForItemsStep } from "../steps/upsert-tax-lines-for-items"
 import { getTranslatedTaxLinesStep } from "../../common/steps/get-translated-tax-lines"
+import { cartFieldsForRefreshSteps } from "../utils/fields"
 import { taxLineContextResult } from "../utils/schemas"
-
-const cartFields = [
-  "id",
-  "locale",
-  "currency_code",
-  "email",
-  "region.id",
-  "region.automatic_taxes",
-  "items.id",
-  "items.variant_id",
-  "items.product_id",
-  "items.product.is_giftcard",
-  "items.product_title",
-  "items.product_description",
-  "items.product_subtitle",
-  "items.product_type",
-  "items.product_type_id",
-  "items.product_collection",
-  "items.product_handle",
-  "items.variant_sku",
-  "items.variant_barcode",
-  "items.variant_title",
-  "items.title",
-  "items.quantity",
-  "items.unit_price",
-  "items.tax_lines.id",
-  "items.tax_lines.description",
-  "items.tax_lines.code",
-  "items.tax_lines.rate",
-  "items.tax_lines.provider_id",
-  "shipping_methods.tax_lines.id",
-  "shipping_methods.tax_lines.description",
-  "shipping_methods.tax_lines.code",
-  "shipping_methods.tax_lines.rate",
-  "shipping_methods.tax_lines.provider_id",
-  "shipping_methods.shipping_option_id",
-  "shipping_methods.amount",
-  "customer.id",
-  "customer.email",
-  "customer.metadata",
-  "customer.groups.id",
-  "shipping_address.id",
-  "shipping_address.address_1",
-  "shipping_address.address_2",
-  "shipping_address.city",
-  "shipping_address.postal_code",
-  "shipping_address.country_code",
-  "shipping_address.region_code",
-  "shipping_address.province",
-  "shipping_address.metadata",
-]
 
 /**
  * The details of the cart to upsert tax lines for.
@@ -136,7 +86,7 @@ export const upsertTaxLinesWorkflow = createWorkflow(
     }).then(() => {
       const { data: cart } = useQueryGraphStep({
         entity: "cart",
-        fields: cartFields,
+        fields: cartFieldsForRefreshSteps,
         filters: { id: input.cart_id },
         options: {
           throwIfKeyNotFound: true,

@@ -2,43 +2,47 @@ import * as QueryConfig from "./query-config"
 import { Entities } from "./query-config"
 
 import {
+  AdminCancelWorkflowExecution,
   AdminCreateWorkflowsAsyncResponse,
   AdminCreateWorkflowsRun,
   AdminGetWorkflowExecutionDetailsParams,
   AdminGetWorkflowExecutionsParams,
+  AdminRetryWorkflowCompensation,
 } from "./validators"
 
 import {
   validateAndTransformBody,
   validateAndTransformQuery,
 } from "@medusajs/framework"
-import { MiddlewareRoute } from "@medusajs/framework/http"
-import { PolicyOperation } from "@medusajs/framework/utils"
+import { authorize, MiddlewareRoute } from "@medusajs/framework/http"
+import { PolicyOperation, WILDCARD } from "@medusajs/framework/utils"
 
 export const adminWorkflowsExecutionsMiddlewares: MiddlewareRoute[] = [
   {
-    matcher: "/admin/workflows-executions/*",
-    policies: [
-      {
-        resource: Entities.workflow_execution,
-        operation: PolicyOperation.read,
-      },
+    matcher: "/admin/workflows-executions/{*splat}",
+    middlewares: [
+      authorize([
+        {
+          resource: Entities.workflow_execution,
+          operation: PolicyOperation.read,
+        },
+      ]),
     ],
   },
   {
     method: ["GET"],
     matcher: "/admin/workflows-executions",
     middlewares: [
+      authorize([
+        {
+          resource: Entities.workflow_execution,
+          operation: PolicyOperation.read,
+        },
+      ]),
       validateAndTransformQuery(
         AdminGetWorkflowExecutionsParams,
         QueryConfig.listTransformQueryConfig
       ),
-    ],
-    policies: [
-      {
-        resource: Entities.workflow_execution,
-        operation: PolicyOperation.read,
-      },
     ],
   },
   {
@@ -64,17 +68,65 @@ export const adminWorkflowsExecutionsMiddlewares: MiddlewareRoute[] = [
   {
     method: ["POST"],
     matcher: "/admin/workflows-executions/:workflow_id/run",
-    middlewares: [validateAndTransformBody(AdminCreateWorkflowsRun)],
+    middlewares: [
+      // Running a workflow executes any registered workflow with any input,
+      // bypassing the guards of the routes that normally run it, so only the
+      // super admin grant allows it.
+      authorize([{ resource: WILDCARD, operation: WILDCARD }]),
+      validateAndTransformBody(AdminCreateWorkflowsRun),
+    ],
   },
   {
     method: ["POST"],
 
     matcher: "/admin/workflows-executions/:workflow_id/steps/success",
-    middlewares: [validateAndTransformBody(AdminCreateWorkflowsAsyncResponse)],
+    middlewares: [
+      authorize([
+        {
+          resource: Entities.workflow_execution,
+          operation: PolicyOperation.update,
+        },
+      ]),
+      validateAndTransformBody(AdminCreateWorkflowsAsyncResponse),
+    ],
   },
   {
     method: ["POST"],
     matcher: "/admin/workflows-executions/:workflow_id/steps/failure",
-    middlewares: [validateAndTransformBody(AdminCreateWorkflowsAsyncResponse)],
+    middlewares: [
+      authorize([
+        {
+          resource: Entities.workflow_execution,
+          operation: PolicyOperation.update,
+        },
+      ]),
+      validateAndTransformBody(AdminCreateWorkflowsAsyncResponse),
+    ],
+  },
+  {
+    method: ["POST"],
+    matcher: "/admin/workflows-executions/:workflow_id/cancel",
+    middlewares: [
+      authorize([
+        {
+          resource: Entities.workflow_execution,
+          operation: PolicyOperation.update,
+        },
+      ]),
+      validateAndTransformBody(AdminCancelWorkflowExecution),
+    ],
+  },
+  {
+    method: ["POST"],
+    matcher: "/admin/workflows-executions/:workflow_id/compensation/retry",
+    middlewares: [
+      authorize([
+        {
+          resource: Entities.workflow_execution,
+          operation: PolicyOperation.update,
+        },
+      ]),
+      validateAndTransformBody(AdminRetryWorkflowCompensation),
+    ],
   },
 ]

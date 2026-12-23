@@ -22,7 +22,6 @@ import {
 } from "../../order"
 import { prepareShippingMethodUpdate } from "../../order/utils/prepare-shipping-method"
 import { fetchShippingOptionForDraftOrderWorkflow } from "./fetch-draft-order-shipping-option"
-import { getDraftOrderPromotionContextStep } from "../steps/get-draft-order-promotion-context"
 import { validateDraftOrderChangeStep } from "../steps/validate-draft-order-change"
 import { validateDraftOrderShippingMethodActionStep } from "../steps/validate-draft-order-shipping-method-action"
 import { draftOrderFieldsForRefreshSteps } from "../utils/fields"
@@ -81,6 +80,7 @@ export const updateDraftOrderActionShippingMethodWorkflow = createWorkflow(
         filters: {
           order_id: input.order_id,
           status: [OrderChangeStatus.PENDING, OrderChangeStatus.REQUESTED],
+          change_type: "edit",
         },
       },
       list: false,
@@ -146,25 +146,10 @@ export const updateDraftOrderActionShippingMethodWorkflow = createWorkflow(
       updateOrderShippingMethodsStep([updateData.shippingMethod!])
     )
 
-    const context = getDraftOrderPromotionContextStep({
-      order,
-    })
-
-    const appliedPromoCodes: string[] = transform(
-      context,
-      (context) =>
-        (context as any).promotions?.map((promotion) => promotion.code) ?? []
-    )
-
-    when(
-      appliedPromoCodes,
-      (appliedPromoCodes) => appliedPromoCodes.length > 0
-    ).then(() => {
-      computeDraftOrderAdjustmentsWorkflow.runAsStep({
-        input: {
-          order_id: input.order_id,
-        },
-      })
+    computeDraftOrderAdjustmentsWorkflow.runAsStep({
+      input: {
+        order_id: input.order_id,
+      },
     })
 
     releaseLockStep({

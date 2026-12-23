@@ -97,7 +97,7 @@ const FocusModalContent = React.forwardRef<
       <RadixDialog.Content
         ref={ref}
         className={clx(
-          "bg-ui-bg-base shadow-elevation-modal fixed inset-2 flex flex-col overflow-hidden rounded-lg border outline-none",
+          "bg-ui-bg-base shadow-elevation-modal fixed inset-2 flex flex-col overflow-hidden rounded-lg border outline-hidden",
           "data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-0 data-[state=closed]:slide-in-from-bottom-2  duration-200",
           className
         )}
@@ -112,10 +112,23 @@ FocusModalContent.displayName = "FocusModal.Content"
  * This component is used to wrap the header content of the modal.
  * This component is based on the `div` element and supports all of its props
  */
+interface FocusModalHeaderProps extends React.ComponentPropsWithoutRef<"div"> {
+  /**
+   * An optional object of words to use in the header.
+   * Use this to override the default words, or translate them into another language.
+   */
+  translations?: {
+    /**
+     * The accessible label of the close button.
+     */
+    close?: string
+  }
+}
+
 const FocusModalHeader = React.forwardRef<
   HTMLDivElement,
-  React.ComponentPropsWithoutRef<"div">
->(({ children, className, ...props }, ref) => {
+  FocusModalHeaderProps
+>(({ children, className, translations, ...props }, ref) => {
   return (
     <div
       ref={ref}
@@ -127,7 +140,12 @@ const FocusModalHeader = React.forwardRef<
     >
       <div className="flex items-center gap-x-2">
         <RadixDialog.Close asChild>
-          <IconButton size="small" type="button" variant="transparent">
+          <IconButton
+            size="small"
+            type="button"
+            variant="transparent"
+            aria-label={translations?.close ?? "Close"}
+          >
             <XMark />
           </IconButton>
         </RadixDialog.Close>

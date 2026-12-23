@@ -71,6 +71,7 @@
   },
   "json": {
     "header": "JSON",
+    "expand": "展开 {{title}}",
     "numberOfKeys_one": "{{count}} 个键",
     "numberOfKeys_other": "{{count}} 个键",
     "drawer": {
@@ -142,6 +143,7 @@
     "reset": "重置",
     "confirm": "确认",
     "edit": "编辑",
+    "view": "查看",
     "addItems": "添加项目",
     "download": "下载",
     "clear": "清除",
@@ -248,8 +250,8 @@
         "goToSalesChannels": "销售渠道",
         "goToProductTypes": "产品类型",
         "goToLocations": "位置",
-        "goToPublishableApiKeys": "可发布的API密钥",
-        "goToSecretApiKeys": "密钥API密钥",
+        "goToPublishableApiKeys": "可发布 API 密钥",
+        "goToSecretApiKeys": "私密 API 密钥",
         "goToWorkflows": "工作流",
         "goToProfile": "个人资料",
         "goToReturnReasons": "退货原因"
@@ -281,6 +283,7 @@
         "title": "导航",
         "description": "仪表板的导航菜单。"
       },
+      "toggleSidebar": "切换侧边栏",
       "common": {
         "extensions": "扩展"
       },
@@ -382,14 +385,14 @@
     "sorting": {
       "alphabeticallyAsc": "A to Z",
       "alphabeticallyDesc": "Z to A",
-      "dateAsc": "按最新的",
-      "dateDesc": "按最旧的"
+      "dateAsc": "按最旧的",
+      "dateDesc": "按最新的"
     },
     "radio": {
-      "yes": "Yes",
-      "no": "No",
-      "true": "True",
-      "false": "False"
+      "yes": "是",
+      "no": "否",
+      "true": "是",
+      "false": "否"
     },
     "addFilter": "添加筛选"
   },
@@ -406,7 +409,7 @@
     "backToDashboard": "返回仪表板"
   },
   "addresses": {
-    "title": "标题",
+    "title": "地址",
     "shippingAddress": {
       "header": "配送地址",
       "editHeader": "编辑配送地址",
@@ -924,7 +927,7 @@
         "noRecords": "此选项暂无值。"
       },
       "delete": {
-        "confirmation": "您即将删除选项值\"{{value}}\"。此操作无法撤消。",
+        "confirmation": "您即将删除选项值“{{value}}”。此操作无法撤消。",
         "successToast": "选项值已成功删除。"
       }
     },
@@ -936,22 +939,23 @@
     "create": {
       "header": "创建产品选项",
       "hint": "创建新产品选项并管理其值。",
-      "successToast": "产品选项\"{{title}}\"已成功创建。",
+      "successToast": "产品选项“{{title}}”已成功创建。",
       "tabs": {
         "details": "详情",
         "organize": "管理排名"
       }
     },
     "manage": {
-      "exclusiveOption": "产品专属选项"
+      "exclusiveOption": "产品专属选项",
+      "globalOption": "全局选项：其值与其他产品共享，因此需在选项页面中创建和排序这些值"
     },
     "edit": {
       "header": "编辑产品选项",
       "description": "编辑产品选项以更新其详情和关联值。",
-      "successToast": "产品选项\"{{title}}\"已成功更新。"
+      "successToast": "产品选项“{{title}}”已成功更新。"
     },
     "delete": {
-      "confirmation": "您即将删除产品选项\"{{title}}\"。此操作无法撤消。",
+      "confirmation": "您即将删除产品选项“{{title}}”。此操作无法撤消。",
       "successToast": "产品选项已成功删除。"
     },
     "fields": {
@@ -961,7 +965,7 @@
       },
       "values": {
         "label": "值",
-        "placeholder": "S, M, L"
+        "placeholder": "S、M、L"
       }
     }
   },
@@ -990,7 +994,7 @@
     "editItemDetails": "编辑项目详情",
     "quantityAcrossLocations": "{{quantity}} 分布于 {{locations}} 个地点",
     "unitOfMeasurePlaceholder": "lb",
-    "unitOfMeasureHint": "库存持有和计量的单位。在管理后台各处数量旁显示。",
+    "unitOfMeasureHint": "库存计量所使用的单位。该单位会显示在管理后台的数量旁。",
     "levelDeleted": "库存级别已成功删除。",
     "create": {
       "title": "创建库存项目",
@@ -1081,6 +1085,24 @@
       "header": "创建客户",
       "hint": "创建新客户并管理其详细信息。",
       "successToast": "客户 {{email}} 创建成功。"
+    },
+    "export": {
+      "header": "导出客户列表",
+      "description": "将客户列表导出到文件。",
+      "success": {
+        "title": "我们正在处理您的导出",
+        "description": "导出数据可能需要几分钟。完成后我们会通知您。"
+      },
+      "format": {
+        "label": "格式",
+        "description": "选择导出文件的格式。JSON 可无损捕获各模块的嵌套数据，推荐用于数据主体访问请求。",
+        "json": "JSON",
+        "csv": "CSV"
+      },
+      "filters": {
+        "title": "筛选",
+        "description": "在表格概览中应用筛选以调整此视图"
+      }
     },
     "groups": {
       "label": "客户群组",
@@ -1263,6 +1285,7 @@
       "shippingSubtotal": "运费小计",
       "discountSubtotal": "折扣小计",
       "taxTotal": "税费总计",
+      "originalTotal": "原始总计",
       "totalAfterDiscount": "折扣后总计"
     },
     "transfer": {
@@ -1562,7 +1585,7 @@
       "markAsDelivered": "标记为已送达",
       "itemsToFulfillDesc": "选择要履行的商品和数量",
       "locationDescription": "选择您想要从哪个位置履行商品。",
-      "locationUnavailable": "位置已删除/不可用",
+      "locationUnavailable": "位置已删除或不可用",
       "sendNotificationHint": "通知客户关于已创建的履行。",
       "methodDescription": "选择与客户所选不同的配送方式",
       "error": {
@@ -1771,7 +1794,7 @@
     },
     "delete": {
       "confirmation": "您即将删除库存位置 {{name}}。此操作无法撤销。",
-      "successToast": "库存位置\"{{name}}\"已成功删除。"
+      "successToast": "库存位置“{{name}}”已成功删除。"
     },
     "fulfillmentProviders": {
       "header": "履约供应商",
@@ -2250,6 +2273,8 @@
       "method": "方式",
       "allocation": "分配",
       "allocationTooltip": "每件（Each）按商品数量限制，一次（Once）按整个购物车限制",
+      "targetSelectionStrategy": "折扣商品",
+      "targetSelectionStrategyTooltip": "购物车中哪些符合条件的商品将获得折扣",
       "addCondition": "添加条件",
       "clearAll": "清除全部",
       "taxInclusive": "含税",
@@ -2345,7 +2370,7 @@
       },
       "taxInclusive": {
         "title": "促销是否含税？",
-        "description": "启用此字段以在税后应用促销"
+        "description": "启用后，促销将在计税后应用。"
       },
       "status": {
         "label": "状态",
@@ -2377,6 +2402,10 @@
         "title": "最大数量",
         "description": "此促销适用的最大商品数量。"
       },
+      "line_item_min_quantity": {
+        "title": "最低数量",
+        "description": "此促销适用的单个行项目所需的最低数量。"
+      },
       "type": {
         "standard": {
           "title": "标准",
@@ -2399,6 +2428,16 @@
         "once": {
           "title": "一次",
           "description": "将折扣值应用于有限数量的商品"
+        }
+      },
+      "target_selection_strategy": {
+        "most_expensive_first": {
+          "title": "最贵优先",
+          "description": "对购物车中最贵的符合条件的商品进行折扣"
+        },
+        "cheapest_first": {
+          "title": "最便宜优先",
+          "description": "对购物车中最便宜的符合条件的商品进行折扣"
         }
       },
       "code": {
@@ -2763,7 +2802,7 @@
     "editUser": "编辑用户",
     "inviteUser": "邀请用户",
     "inviteUserHint": "邀请新用户到您的商店。",
-    "inviteRolesTooltip": "如果未选择角色，用户将以超级用户角色受邀。",
+    "inviteRolesTooltip": "如果未选择角色，用户将被邀请而不具有任何权限。您可以稍后分配角色。",
     "sendInvite": "发送邀请",
     "pendingInvites": "待处理邀请",
     "deleteInviteWarning": "您即将删除邀请 {{email}}。此操作无法撤销。",
@@ -2771,7 +2810,7 @@
     "copyInviteLink": "复制邀请链接",
     "copyResetPasswordLink": "复制重置密码链接",
     "copyResetPasswordLinkSuccess": "重置密码链接已复制到剪贴板",
-    "copyResetPasswordLinkHint": "该链接即将过期，并使之前发送给此用户的任何重置密码链接失效。",
+    "copyResetPasswordLinkHint": "该链接将在短时间内过期，并会使此前发送给此用户的所有重置密码链接失效。",
     "expiredOnDate": "已过期 {{date}}",
     "validFromUntil": "有效期 <0>{{from}}</0> - <1>{{until}}</1>",
     "acceptedOnDate": "已接受 {{date}}",
@@ -2828,6 +2867,7 @@
     "delete": {
       "title": "删除角色",
       "description": "您即将删除角色 {{name}}。此操作无法撤消。",
+      "descriptionWithUsers_other": "您即将删除角色 {{name}}。{{count}} 个用户拥有此角色，将失去其授予的访问权限。此操作无法撤消。",
       "successToast": "角色 {{name}} 已删除"
     },
     "fields": {
@@ -2838,7 +2878,6 @@
     },
     "users": {
       "alreadyAddedTooltip": "用户已拥有此角色。",
-      "unassignableRoleTooltip": "您无权分配此角色——您的权限未涵盖其所有策略。",
       "add": {
         "successToast_other": "用户已成功添加到角色。",
         "list": {
@@ -2863,6 +2902,137 @@
       "filtered": {
         "heading": "无结果",
         "description": "没有符合当前筛选条件的权限。"
+      },
+      "manage": {
+        "successToast": "权限已成功更新。"
+      },
+      "matrix": {
+        "groups": {
+          "orders": {
+            "label": "订单",
+            "description": "订单、订单变更、索赔、换货和退货"
+          },
+          "payments": {
+            "label": "支付",
+            "description": "支付、支付集合、退款和收款"
+          },
+          "products": {
+            "label": "产品",
+            "description": "产品、变体、选项、分类、系列、类型和标签"
+          },
+          "inventory": {
+            "label": "库存",
+            "description": "库存项目、库存水平、预留和位置"
+          },
+          "customers": {
+            "label": "客户",
+            "description": "客户、地址和客户组"
+          },
+          "pricing": {
+            "label": "定价与促销",
+            "description": "价格列表、价格、促销和营销活动"
+          },
+          "shipping": {
+            "label": "配送与履约",
+            "description": "配送选项和配置文件、履约和服务区域"
+          },
+          "store": {
+            "label": "店铺设置",
+            "description": "店铺详情、地区、销售渠道、货币、税收和翻译"
+          },
+          "team": {
+            "label": "团队与访问",
+            "description": "用户、邀请、角色和 API 密钥"
+          },
+          "system": {
+            "label": "系统",
+            "description": "文件、通知和工作流执行"
+          },
+          "custom": {
+            "label": "自定义",
+            "description": "由插件和自定义模块添加的权限"
+          }
+        },
+        "levels": {
+          "none": "无访问权限",
+          "view": "仅查看",
+          "full": "完全访问",
+          "mixed": "混合"
+        },
+        "levelControlLabel": "{{group}} 的访问级别",
+        "resourceColumn": "资源",
+        "notAvailable": "不适用",
+        "notAvailableTooltip": "此资源未定义该权限",
+        "rowToggle": "所有 {{resource}} 权限",
+        "columnToggle": {
+          "on": "为所有 {{group}} 开启 {{operation}}",
+          "off": "为所有 {{group}} 关闭 {{operation}}"
+        },
+        "search": {
+          "placeholder": "搜索权限",
+          "emptyHeading": "没有符合搜索条件的权限",
+          "emptyDescription": "请尝试输入资源名称，如订单或库存。"
+        },
+        "showKeys": "显示权限密钥",
+        "clearAll": "清除全部",
+        "lockedBadge_other": "{{count}} 个已锁定",
+        "lockedNote_other": "此组中 {{count}} 个权限无法从您的账户更改，因为您自己没有这些权限。无访问权限、仅查看和完全访问适用于其余权限。",
+        "tooltips": {
+          "cannotGrant": "您无法授予此权限，因为您的账户没有该权限。",
+          "cannotRemove": "此角色拥有此权限。由于您的账户没有该权限，您无法更改它。",
+          "viewRequired": "此资源的其他权限需要查看权限，请先移除那些权限。"
+        },
+        "noViewAccess": "无查看权限",
+        "templates": {
+          "heading": "从模板开始",
+          "hint": "可选。应用模板将替换当前选择。",
+          "full": {
+            "label": "完全访问",
+            "description": "您今天可以授予的所有权限，包括团队设置和自定义权限。"
+          },
+          "readonly": {
+            "label": "只读",
+            "description": "查看您今天可以授予的所有内容，不做任何更改。"
+          },
+          "snapshotNote": "模板使用当前存在的权限。之后添加的权限（例如由新插件添加的）不会自动包含在内。"
+        },
+        "confirm": {
+          "template": {
+            "title": "替换您的选择？",
+            "description": "应用 {{template}} 模板将替换您已选择的权限。",
+            "confirm": "应用模板"
+          },
+          "clear": {
+            "title": "清除所有权限？",
+            "descriptionCreate": "这将移除您已选择的所有权限。",
+            "descriptionEdit": "这将移除您能够从此角色更改的所有权限。在您选择保存之前，不会保存任何内容。"
+          }
+        },
+        "summary": {
+          "heading": "角色摘要",
+          "name": "名称",
+          "permissions": "权限",
+          "selectedOfTotal": "已选 {{selected}}/{{total}}",
+          "unsavedChanges": "未保存的更改",
+          "noChanges": "暂无更改",
+          "changes": "已添加 {{added}} 个，已移除 {{removed}} 个",
+          "footnote": "设置为无访问权限的区域对拥有此角色的成员隐藏。完全访问涵盖今天存在的权限，之后添加的权限需要在此处授予。",
+          "wildcards": "此角色还拥有通配符权限（{{keys}}）。这些权限通过 API 管理，此处不显示。"
+        },
+        "createHint": "至少选择一个权限才能创建角色。",
+        "custom": {
+          "calloutHeading": "添加您自己的权限",
+          "calloutDescription": "插件和自定义模块可以定义自己的权限。创建后，它们会出现在此组中，可以分配给任何角色。",
+          "calloutAction": "阅读指南"
+        },
+        "detail": {
+          "heading": "权限",
+          "count": "{{selected}}/{{total}} 个权限",
+          "countOnly_other": "{{count}} 个权限",
+          "granted": "已授予",
+          "notGranted": "未授予",
+          "wildcards": "此角色拥有通配符权限（{{keys}}）。这些权限授予其匹配的所有权限（包括之后添加的），通过 API 管理。"
+        }
       }
     },
     "list": {
@@ -2886,6 +3056,7 @@
     },
     "edit": {
       "header": "编辑策略",
+      "identityHint": "密钥、资源和操作用于标识策略，无法更改。请改为创建新策略。",
       "successToast": "策略 {{key}} 已更新"
     },
     "delete": {
@@ -2914,6 +3085,56 @@
       "empty": {
         "heading": "暂无角色",
         "description": "暂无角色包含此策略。"
+      }
+    }
+  },
+  "auditLogs": {
+    "domain": "审计日志",
+    "subtitle": "查看您的商店中谁执行了什么操作、针对哪个资源以及结果如何。",
+    "impersonatedBy": "由 {{id}} 模拟操作",
+    "outcome": {
+      "succeeded": "成功",
+      "denied": "拒绝",
+      "failed": "失败"
+    },
+    "fields": {
+      "time": "时间",
+      "actor": "操作者",
+      "actorType": "操作者类型",
+      "actorId": "操作者 ID",
+      "impersonatorId": "模拟者 ID",
+      "action": "操作",
+      "resource": "资源",
+      "resourceType": "资源类型",
+      "resourceId": "资源 ID",
+      "outcome": "结果",
+      "startedAt": "开始时间",
+      "endedAt": "结束时间",
+      "requestData": "请求数据",
+      "responseData": "响应数据"
+    },
+    "request": {
+      "header": "请求",
+      "method": "方法",
+      "route": "路由",
+      "path": "路径",
+      "statusCode": "状态码",
+      "requestId": "请求 ID",
+      "ipAddress": "IP 地址",
+      "userAgent": "用户代理",
+      "none": "此审计日志未记录 API 请求。"
+    },
+    "list": {
+      "empty": {
+        "heading": "暂无审计日志",
+        "description": "在您的商店中执行的操作将显示在此处。"
+      },
+      "filtered": {
+        "heading": "无结果",
+        "description": "没有符合当前筛选条件的审计日志。"
+      },
+      "searchError": {
+        "heading": "搜索失败"
       }
     }
   },
@@ -3294,13 +3515,13 @@
       "successToast": "退款原因 {{label}} 已成功更新。"
     },
     "delete": {
-      "confirmation": "您即将删除退款原因\"{{label}}\"。此操作无法撤消。",
+      "confirmation": "您即将删除退款原因“{{label}}”。此操作无法撤消。",
       "successToast": "退款原因已成功删除。"
     },
     "fields": {
       "label": {
         "label": "标签",
-        "placeholder": "善意手势"
+        "placeholder": "善意补偿"
       },
       "code": {
         "label": "代码",
@@ -3345,6 +3566,9 @@
     "invalidTokenTitle": "您的邀请令牌无效",
     "invalidTokenHint": "尝试请求新的邀请链接。",
     "passwordMismatch": "密码不匹配",
+    "signedInTitle": "您已登录",
+    "signedInHint": "您当前以 {{email}} 身份登录。请退出登录后再接受此邀请。",
+    "signOut": "退出登录",
     "toast": {
       "accepted": "邀请已成功接受"
     }
@@ -3424,16 +3648,17 @@
     "subtitle": "查看已注册的搜索索引并从源数据重建它们。",
     "fieldsLabel": "已索引字段",
     "providerLabel": "提供商",
+    "lastSyncedAtLabel": "上次同步时间",
     "reindex": "重建索引",
     "reindexConfirmationTitle": "重建 {{name}} 的索引？",
-    "reindexConfirmation": "这将从源数据重建\"{{name}}\"索引。在重建完成之前，此索引的搜索结果可能不完整。",
+    "reindexConfirmation": "这将从源数据重建“{{name}}”索引。在重建完成之前，此索引的搜索结果可能不完整。",
     "reindexSuccess": "{{name}} 的重建索引已开始",
     "reindexSinceLabel": "起始时间",
     "reindexSinceHint": "仅重建此日期或之后更改的文档。留空则重建所有内容。",
     "reindexEntityIdsLabel": "实体 ID",
     "reindexEntityIdsHint": "以逗号或换行分隔的 ID，仅重建这些文档。是否支持取决于此索引自身的定义。",
     "delete": "删除索引",
-    "deleteWarning": "这将删除\"{{name}}\"索引及其所有历史版本，包括搜索引擎中的数据。在下次迁移从头重建之前，此索引上的内容无法搜索。此操作无法撤消。",
+    "deleteWarning": "这将删除“{{name}}”索引及其所有历史版本，包括搜索引擎中的数据。在下次迁移从头重建之前，此索引上的内容无法搜索。此操作无法撤消。",
     "deleteSuccess": "索引 {{name}} 已删除",
     "noFields": "没有已索引的字段。",
     "list": {
@@ -3459,8 +3684,8 @@
       "successToast": "配送选项类型 {{label}} 已成功更新。"
     },
     "delete": {
-      "confirmation": "您即将删除配送选项类型\"{{label}}\"。此操作无法撤消。",
-      "successToast": "配送选项类型\"{{label}}\"已成功删除。"
+      "confirmation": "您即将删除配送选项类型“{{label}}”。此操作无法撤消。",
+      "successToast": "配送选项类型“{{label}}”已成功删除。"
     },
     "fields": {
       "label": "标签",
@@ -3512,6 +3737,10 @@
     "domain": "属性标签",
     "title": "属性标签",
     "subtitle": "管理实体可配置表格的自定义属性标签。",
+    "editTitle": "编辑属性标签",
+    "editDescription": "自定义{{entity}}的属性名称显示方式",
+    "customLabel": "自定义标签",
+    "updateSuccess": "属性标签更新成功",
     "fields": {
       "module": "模块",
       "model": "模型",
@@ -3531,6 +3760,8 @@
   },
   "errors": {
     "serverError": "服务器错误 - 请稍后重试。",
+    "passwordLoginBlocked": "登录已被阻止。如果此密码已在数据泄露事件中暴露，请重置密码或使用其他登录方式。",
+    "passwordChangeBlocked": "此请求已被阻止。请尝试使用您之前从未用过的唯一密码。",
     "invalidCredentials": "电子邮件或密码错误"
   },
   "statuses": {
@@ -3559,6 +3790,9 @@
   "fields": {
     "actions": "操作",
     "amount": "金额",
+    "yes": "Yes",
+    "no": "No",
+    "field": "字段",
     "reference": "参考",
     "reference_id": "参考 ID",
     "refundAmount": "退款金额",
@@ -3631,7 +3865,7 @@
     "inventory": "库存",
     "optional": "可选",
     "note": "备注",
-    "automaticTaxes": "自动费",
+    "automaticTaxes": "自动税费",
     "taxInclusivePricing": "含税定价",
     "currency": "货币",
     "address": "地址",
@@ -3755,7 +3989,7 @@
       },
       "updateView": {
         "title": "更新视图",
-        "description": "您确定要更新\"{{name}}\"吗？",
+        "description": "您确定要更新“{{name}}”吗？",
         "confirmText": "更新",
         "cancelText": "取消"
       }
@@ -3774,9 +4008,14 @@
   "permissions": {
     "accessDenied": {
       "title": "访问被拒绝",
-      "description": "您没有访问此页面的权限。",
+      "description": "您没有权限访问此页面。",
       "requiredPermission": "所需权限：{{permission}}",
-      "action": "您没有执行此操作的权限。"
+      "action": "您没有权限执行此操作。"
+    },
+    "noPermissions": {
+      "title": "暂无权限",
+      "description": "您尚未分配任何权限。请联系您的管理员申请访问所需区域的权限。",
+      "noRoleDescription": "您尚未分配角色。请联系管理员为您分配角色。"
     },
     "requiredPermissions": {
       "title": "所需权限",
@@ -3813,7 +4052,54 @@
       "return_reason": "退货原因",
       "refund_reason": "退款原因",
       "workflow": "工作流",
-      "translation": "翻译"
+      "translation": "翻译",
+      "customer_address": "客户地址",
+      "inventory_item": "库存项目",
+      "inventory_level": "库存水平",
+      "reservation_item": "预留",
+      "order_item": "订单项目",
+      "order_change": "订单变更",
+      "order_address": "订单地址",
+      "order_claim": "索赔",
+      "order_claim_item": "索赔项目",
+      "order_exchange": "换货",
+      "order_credit_line": "订单信用行",
+      "return": "退货",
+      "payment": "支付",
+      "payment_collection": "支付集合",
+      "payment_method": "支付方式",
+      "payment_session": "支付会话",
+      "refund": "退款",
+      "capture": "收款",
+      "price_preference": "价格偏好",
+      "price": "价格",
+      "currency": "货币",
+      "product_variant": "产品变体",
+      "product_option": "产品选项",
+      "product_option_value": "产品选项值",
+      "property_label": "属性标签",
+      "shipping_option_type": "配送选项类型",
+      "fulfillment": "履约",
+      "fulfillment_provider": "履约提供商",
+      "fulfillment_set": "履约集合",
+      "service_zone": "服务区域",
+      "file": "文件",
+      "audit_log": "审计日志",
+      "notification": "通知",
+      "workflow_execution": "工作流执行",
+      "search_index": "搜索索引",
+      "search_index_sync": "搜索索引同步",
+      "index_engine": "索引模块",
+      "view_configuration": "默认表格视图",
+      "layout_configuration": "默认页面布局",
+      "store_locale": "店铺语言环境",
+      "tax_provider": "税务提供商",
+      "tax_rate": "税率",
+      "translation_setting": "翻译设置",
+      "invite": "邀请",
+      "rbac_role": "角色",
+      "rbac_policy": "权限",
+      "rbac_role_assignment": "角色分配"
     },
     "actions": {
       "read": "查看",

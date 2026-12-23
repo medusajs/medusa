@@ -128,6 +128,7 @@ export const cancelBeginOrderEditWorkflow = createWorkflow(
       filters: {
         order_id: input.order_id,
         status: [OrderChangeStatus.PENDING, OrderChangeStatus.REQUESTED],
+        change_type: "edit",
       },
     }).config({ name: "order-change-query" })
 
@@ -145,7 +146,7 @@ export const cancelBeginOrderEditWorkflow = createWorkflow(
       ({ orderChange, input }) => {
         return (orderChange.actions ?? [])
           .filter((a) => a.action === ChangeActionType.SHIPPING_ADD)
-          .map(({ id }) => id)
+          .map(({ reference_id }) => reference_id)
       }
     )
 

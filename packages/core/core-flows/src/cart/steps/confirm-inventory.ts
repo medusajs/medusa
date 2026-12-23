@@ -71,20 +71,39 @@ export const confirmInventoryStep = createStep(
       Modules.INVENTORY
     )
 
-    // TODO: Should be bulk
-    const promises = data.items.map(async (item) => {
+    const requestedInventory = new Map<
+      string,
+      { quantity: BigNumberInput; location_ids: Set<string> }
+    >()
+
+    for (const item of data.items) {
       if (item.allow_backorder) {
-        return true
+        continue
       }
 
-      const itemQuantity = MathBN.mult(item.quantity, item.required_quantity)
+      const requested = requestedInventory.get(item.inventory_item_id) ?? {
+        quantity: 0,
+        location_ids: new Set<string>(),
+      }
 
-      return await inventoryService.confirmInventory(
-        item.inventory_item_id,
-        item.location_ids,
-        itemQuantity
+      requested.quantity = MathBN.add(
+        requested.quantity,
+        MathBN.mult(item.quantity, item.required_quantity)
       )
-    })
+      item.location_ids.forEach((id) => requested.location_ids.add(id))
+
+      requestedInventory.set(item.inventory_item_id, requested)
+    }
+
+    // TODO: Should be bulk
+    const promises = Array.from(requestedInventory).map(
+      ([inventoryItemId, requested]) =>
+        inventoryService.confirmInventory(
+          inventoryItemId,
+          Array.from(requested.location_ids),
+          requested.quantity
+        )
+    )
 
     const inventoryCoverage = await promiseAll(promises)
 

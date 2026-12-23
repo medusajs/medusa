@@ -8,6 +8,7 @@ import {
   PaymentEvents,
 } from "@medusajs/framework/utils"
 import {
+  createHook,
   createStep,
   createWorkflow,
   transform,
@@ -20,9 +21,13 @@ import {
   useQueryGraphStep,
   useRemoteQueryStep,
 } from "../../common"
+import { acquireLockStep, releaseLockStep } from "../../locking"
 import { addOrderTransactionStep } from "../../order/steps/add-order-transaction"
 import { createOrderRefundCreditLinesWorkflow } from "../../order/workflows/payments/create-order-refund-credit-lines"
 import { refundPaymentStep } from "../steps/refund-payment"
+
+const ORDER_LOCK_TIMEOUT_SECONDS = 30
+const ORDER_LOCK_TTL_SECONDS = 120
 
 /**
  * The data to refund a payment.
@@ -103,7 +108,7 @@ export const validateRefundPaymentExceedsCapturedAmountStep = createStep(
     )
 
     if (
-      MathBN.lt(
+      MathBN.lte(
         MathBN.sub(capturedAmount, totalRefundedAmount),
         -currencyEpsilon
       )
@@ -136,6 +141,13 @@ export const refundPaymentWorkflowId = "refund-payment-workflow"
  * attempt may have gone through can refund twice: only the key tells the provider that
  * the second request is the same request.
  *
+ * The workflow creates the order's refund credit line before it refunds at the payment
+ * provider, since the provider refund can't be undone. If the credit line can't be created,
+ * such as when the order is canceled or has an active order change (an unconfirmed order
+ * edit, return, claim, or exchange), the workflow throws before any funds move. If the
+ * provider refund fails, the credit line is rolled back. The workflow holds the order's lock
+ * while it runs, so concurrent refunds or order changes on the same order wait for it.
+ *
  * @example
  * const { result } = await refundPaymentWorkflow(container)
  * .run({
@@ -148,6 +160,11 @@ export const refundPaymentWorkflowId = "refund-payment-workflow"
  * @summary
  *
  * Refund a payment.
+ *
+ * @property hooks.paymentRefunded - This hook is executed after the payment is refunded, within
+ * the workflow's transaction. You can consume this hook to perform custom actions on the refund.
+ * When `is_replay` is `true`, the refund was already issued by an earlier run with the same
+ * `idempotency_key` and no funds moved, so handlers that record money movements should skip it.
  */
 export const refundPaymentWorkflow = createWorkflow(
   refundPaymentWorkflowId,
@@ -182,6 +199,15 @@ export const refundPaymentWorkflow = createWorkflow(
       list: false,
       throw_if_key_not_found: true,
     }).config({ name: "order-payment-collection" })
+
+    // Held until the refund is recorded, so no other order change is confirmed
+    // between the credit line and the provider refund. Otherwise a failed
+    // provider refund would roll back that change instead of the credit line.
+    acquireLockStep({
+      key: orderPaymentCollection.order.id,
+      timeout: ORDER_LOCK_TIMEOUT_SECONDS,
+      ttl: ORDER_LOCK_TTL_SECONDS,
+    })
 
     const order = useRemoteQueryStep({
       entry_point: "order",
@@ -247,8 +273,6 @@ export const refundPaymentWorkflow = createWorkflow(
       ({ refundTransaction }) => !!refundTransaction?.id
     )
 
-    const refundPayment = refundPaymentStep(input)
-
     const creditLineAmount = transform(
       { order, payment, input },
       ({ order, payment, input }) => {
@@ -270,32 +294,6 @@ export const refundPaymentWorkflow = createWorkflow(
         return amountToRefund
       }
     )
-
-    // Always run, replay or not: the step skips transactions it already wrote,
-    // so a retry after a half-finished attempt still records the refund.
-    when({ orderPaymentCollection }, ({ orderPaymentCollection }) => {
-      return !!orderPaymentCollection?.order?.id
-    }).then(() => {
-      const orderTransactionData = transform(
-        { input, refundPayment, orderPaymentCollection, order },
-        ({ input, refundPayment, orderPaymentCollection, order }) => {
-          return refundPayment.refunds?.map((refund) => {
-            return {
-              order_id: orderPaymentCollection.order.id,
-              amount: MathBN.mult(
-                input.amount ?? refund.raw_amount ?? refund.amount,
-                -1
-              ),
-              currency_code: refundPayment.currency_code ?? order.currency_code,
-              reference_id: refund.id,
-              reference: "refund",
-            }
-          })
-        }
-      )
-
-      addOrderTransactionStep(orderTransactionData)
-    })
 
     when(
       { creditLineAmount, isReplay },
@@ -322,6 +320,49 @@ export const refundPaymentWorkflow = createWorkflow(
       })
     })
 
+    // The provider refund can't be compensated, so it runs after every step
+    // that can fail on the order's state.
+    const refundPayment = refundPaymentStep(input)
+
+    // Always run, replay or not: the step skips transactions it already wrote,
+    // so a retry after a half-finished attempt still records the refund.
+    when({ orderPaymentCollection }, ({ orderPaymentCollection }) => {
+      return !!orderPaymentCollection?.order?.id
+    }).then(() => {
+      const orderTransactionData = transform(
+        { refundPayment, orderPaymentCollection, order },
+        ({ refundPayment, orderPaymentCollection, order }) => {
+          return refundPayment.refunds?.map((refund) => {
+            return {
+              order_id: orderPaymentCollection.order.id,
+              amount: MathBN.mult(refund.raw_amount ?? refund.amount, -1),
+              currency_code: refundPayment.currency_code ?? order.currency_code,
+              reference_id: refund.id,
+              reference: "refund",
+            }
+          })
+        }
+      )
+
+      addOrderTransactionStep(orderTransactionData)
+    })
+
+    const paymentRefunded = createHook("paymentRefunded", {
+      payment: refundPayment,
+      order_id: transform({ order }, ({ order }) => order?.id ?? null),
+      amount: transform({ input }, ({ input }) => input.amount ?? null),
+      credit_line_amount: creditLineAmount,
+      refund_reason: transform(
+        { refundReason },
+        ({ refundReason }) => refundReason ?? null
+      ),
+      is_replay: isReplay,
+    })
+
+    releaseLockStep({
+      key: orderPaymentCollection.order.id,
+    })
+
     when({ isReplay }, ({ isReplay }) => !isReplay).then(() => {
       emitEventStep({
         eventName: PaymentEvents.REFUNDED,
@@ -329,6 +370,8 @@ export const refundPaymentWorkflow = createWorkflow(
       })
     })
 
-    return new WorkflowResponse(payment)
+    return new WorkflowResponse(payment, {
+      hooks: [paymentRefunded],
+    })
   }
 )

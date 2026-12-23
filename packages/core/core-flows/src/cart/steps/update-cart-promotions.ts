@@ -21,9 +21,7 @@ export interface UpdateCartPromotionStepInput {
    * Whether to add, remove, or replace promotion codes.
    */
   action?:
-    | PromotionActions.ADD
-    | PromotionActions.REMOVE
-    | PromotionActions.REPLACE
+    PromotionActions.ADD | PromotionActions.REMOVE | PromotionActions.REPLACE
 }
 
 export const updateCartPromotionsStepId = "update-cart-promotions"
@@ -54,6 +52,7 @@ export const updateCartPromotionsStep = createStep(
 
     const linksToCreate: any[] = []
     const linksToDismiss: any[] = []
+    const targetPromotionIds = new Set<string>()
 
     if (promo_codes?.length) {
       const query = container.resolve(ContainerRegistrationKeys.QUERY)
@@ -76,11 +75,14 @@ export const updateCartPromotionsStep = createStep(
           [Modules.PROMOTION]: { promotion_id: promotion.id },
         }
 
-        if ([PromotionActions.ADD, PromotionActions.REPLACE].includes(action)) {
+        if (action === PromotionActions.REPLACE) {
+          targetPromotionIds.add(promotion.id)
+          if (!promotionLinkMap.has(promotion.id)) {
+            linksToCreate.push(linkObject)
+          }
+        } else if (action === PromotionActions.ADD) {
           linksToCreate.push(linkObject)
-        }
-
-        if (action === PromotionActions.REMOVE) {
+        } else if (action === PromotionActions.REMOVE) {
           const link = promotionLinkMap.get(promotion.id)
 
           if (link) {
@@ -92,10 +94,12 @@ export const updateCartPromotionsStep = createStep(
 
     if (action === PromotionActions.REPLACE) {
       for (const link of existingCartPromotionLinks) {
-        linksToDismiss.push({
-          [Modules.CART]: { cart_id: link.cart_id },
-          [Modules.PROMOTION]: { promotion_id: link.promotion_id },
-        })
+        if (!targetPromotionIds.has(link.promotion_id)) {
+          linksToDismiss.push({
+            [Modules.CART]: { cart_id: link.cart_id },
+            [Modules.PROMOTION]: { promotion_id: link.promotion_id },
+          })
+        }
       }
     }
 
@@ -103,26 +107,26 @@ export const updateCartPromotionsStep = createStep(
       await remoteLink.dismiss(linksToDismiss)
     }
 
-    const createdLinks = linksToCreate.length
-      ? await remoteLink.create(linksToCreate)
-      : []
+    if (linksToCreate.length) {
+      await remoteLink.create(linksToCreate)
+    }
 
     return new StepResponse(null, {
-      // @ts-expect-error
-      createdLinkIds: createdLinks.map((link) => link.id),
+      createdLinks: linksToCreate.filter(
+        (link) => !promotionLinkMap.has(link[Modules.PROMOTION].promotion_id)
+      ),
       dismissedLinks: linksToDismiss,
     })
   },
   async (revertData, { container }) => {
     const remoteLink = container.resolve(ContainerRegistrationKeys.LINK)
 
-    if (revertData?.dismissedLinks?.length) {
-      await remoteLink.create(revertData.dismissedLinks)
+    if (revertData?.createdLinks?.length) {
+      await remoteLink.dismiss(revertData.createdLinks)
     }
 
-    if (revertData?.createdLinkIds?.length) {
-      // @ts-expect-error
-      await remoteLink.delete(revertData.createdLinkIds)
+    if (revertData?.dismissedLinks?.length) {
+      await remoteLink.create(revertData.dismissedLinks)
     }
   }
 )

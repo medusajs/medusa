@@ -1,0 +1,178 @@
+import { Table, CodeTabs, CodeTab } from "docs-ui"
+
+export const metadata = {
+  title: `usage Command - Medusa Cloud CLI Reference`,
+}
+
+# {metadata.title}
+
+In this guide, you'll learn how to view your organization's [resource usage](../../../usage/page.mdx) and charges using the CLI.
+
+## usage
+
+<RolesBadge roles={["developer", "billing"]} />
+
+Show the organization's resource usage and charges per billing cycle. By default, the command shows the current billing cycle.
+
+<CodeTabs group="cli-auth">
+  <CodeTab label="With Flags" value="flags">
+
+  ```bash
+  mcloud usage --organization org_123
+  ```
+
+  </CodeTab>
+  <CodeTab label="Using mcloud use" value="use">
+
+  ```bash
+  # Run once: mcloud use --organization org_123
+
+  mcloud usage
+  ```
+
+  </CodeTab>
+</CodeTabs>
+
+For each billing cycle, the command prints a table with the `RESOURCE`, `USED`, `INCLUDED`, `FLEX`, `CHARGE`, and `FORECAST CHARGE` columns.
+
+For example, to show the usage of a single project between September 1 and December 1, 2026:
+
+```bash
+mcloud usage \
+  --project proj_123 \
+  --from 2026-09-01T00:00:00Z \
+  --to 2026-12-01T00:00:00Z
+```
+
+### Options
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Option
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Required
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Default
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `-o <id>`, `--organization <id>`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      The [ID of the organization](../organizations/page.mdx#find-organization-id) to show usage for.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Yes
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Falls back to the organization in the [active context](../use/page.mdx#set-the-active-context), if set.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `-p <id-or-handle>`, `--project <id-or-handle>`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Only show the usage of the specified [project](../projects/page.mdx#find-project-ids-and-handles).
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      \-
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--from <ISO8601>`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Start of the time range as an ISO 8601 timestamp. Must be used together with `--to`.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Start of the current billing cycle
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--to <ISO8601>`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      End of the time range as an ISO 8601 timestamp. Must be used together with `--from`.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      End of the current billing cycle
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--json`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Print the result as JSON instead of formatted text.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      No
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `false`
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>

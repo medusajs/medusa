@@ -1,5 +1,7 @@
 export enum Entities {
   payment_collection = "payment_collection",
+  order = "order",
+  capture = "capture",
 }
 
 export const defaultPaymentCollectionFields = [

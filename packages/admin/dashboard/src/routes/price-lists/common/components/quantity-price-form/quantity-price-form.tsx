@@ -5,6 +5,7 @@ import { z } from "zod"
 import { Badge, CurrencyInput, Divider, Text } from "@medusajs/ui"
 import { CubeSolid } from "@medusajs/icons"
 import { i18n } from "../../../../../components/utilities/i18n"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { CurrencyInfo } from "../../../../../lib/data/currencies"
 import { PriceListUpdateCurrencyPrice } from "../../schemas"
 import { formatQuantityPrices } from "../../../common/utils"
@@ -49,7 +50,7 @@ interface QuantityPriceFormProps {
 }
 
 const ConditionContainer = ({ children }: { children: ReactNode }) => (
-  <div className="text-ui-fg-subtle txt-small flex flex-wrap items-center gap-1.5">
+  <div className="txt-small flex flex-wrap items-center gap-1.5 text-ui-fg-subtle">
     {children}
   </div>
 )
@@ -138,7 +139,7 @@ const QuantityConditionItem = ({
   control: Control<QuantityPriceFormSchemaType>
   currency: CurrencyInfo
 }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
     <>
@@ -157,6 +158,9 @@ const QuantityConditionItem = ({
               <div className="flex flex-col gap-y-1">
                 <Form.Control>
                   <CurrencyInput
+                    intlConfig={{
+                      locale: getCurrencyInputLocale(i18n.language),
+                    }}
                     className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                     placeholder={formatValue({
                       value: "0",
@@ -189,18 +193,18 @@ const QuantityConditionItem = ({
             label={t("priceLists.quantityPricing.rules.minQuantity")}
             toggleValues={{ active: "", inactive: null }}
             renderInput={({ field: { onChange, ...fieldProps }, value }) => (
-              <div className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-within:bg-ui-bg-field-component-hover shadow-buttons-neutral placeholder-ui-fg-muted text-ui-fg-base transition-fg focus-within:shadow-borders-interactive-with-active relative flex h-8 w-full items-center gap-x-1 overflow-hidden rounded-md">
+              <div className="relative flex h-8 w-full items-center gap-x-1 overflow-hidden rounded-md bg-ui-bg-field-component text-ui-fg-base placeholder-ui-fg-muted shadow-buttons-neutral transition-fg focus-within:bg-ui-bg-field-component-hover focus-within:shadow-borders-interactive-with-active hover:bg-ui-bg-field-component-hover">
                 <span className="flex w-fit min-w-[48px] items-center gap-x-1 border-r px-2 py-[9px]">
                   <Text
                     size="small"
                     leading="compact"
-                    className="text-ui-fg-muted pointer-events-none select-none uppercase"
+                    className="pointer-events-none select-none uppercase text-ui-fg-muted"
                   >
                     {t("priceLists.quantityPricing.rules.qty")}
                   </Text>
                 </span>
                 <input
-                  className="h-full min-w-0 flex-1 appearance-none bg-transparent text-right text-sm outline-none disabled:cursor-not-allowed"
+                  className="h-full min-w-0 flex-1 appearance-none bg-transparent text-right text-sm outline-hidden disabled:cursor-not-allowed"
                   value={value}
                   onChange={(e) => {
                     const val = e.target.value.replace(/\D/g, "")
@@ -233,18 +237,18 @@ const QuantityConditionItem = ({
             label={t("priceLists.quantityPricing.rules.maxQuantity")}
             toggleValues={{ active: "", inactive: null }}
             renderInput={({ field: { onChange, ...fieldProps }, value }) => (
-              <div className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-within:bg-ui-bg-field-component-hover shadow-buttons-neutral placeholder-ui-fg-muted text-ui-fg-base transition-fg focus-within:shadow-borders-interactive-with-active relative flex h-8 w-full items-center gap-x-1 overflow-hidden rounded-md">
+              <div className="relative flex h-8 w-full items-center gap-x-1 overflow-hidden rounded-md bg-ui-bg-field-component text-ui-fg-base placeholder-ui-fg-muted shadow-buttons-neutral transition-fg focus-within:bg-ui-bg-field-component-hover focus-within:shadow-borders-interactive-with-active hover:bg-ui-bg-field-component-hover">
                 <span className="flex w-fit min-w-[48px] items-center gap-x-1 border-r px-2 py-[9px]">
                   <Text
                     size="small"
                     leading="compact"
-                    className="text-ui-fg-muted pointer-events-none select-none uppercase"
+                    className="pointer-events-none select-none uppercase text-ui-fg-muted"
                   >
                     {t("priceLists.quantityPricing.rules.qty")}
                   </Text>
                 </span>
                 <input
-                  className="h-full min-w-0 flex-1 appearance-none bg-transparent text-right text-sm outline-none disabled:cursor-not-allowed"
+                  className="h-full min-w-0 flex-1 appearance-none bg-transparent text-right text-sm outline-hidden disabled:cursor-not-allowed"
                   value={value}
                   onChange={(e) => {
                     const val = e.target.value.replace(/\D/g, "")

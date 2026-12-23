@@ -1674,9 +1674,8 @@ medusaIntegrationTestRunner({
           expect.objectContaining({ amount: 30, deleted_at: expect.any(Date) })
         )
 
-        const paymentCollection = await paymentModule.retrievePaymentCollection(
-          paymentCollectionId
-        )
+        const paymentCollection =
+          await paymentModule.retrievePaymentCollection(paymentCollectionId)
         expect(paymentCollection.refunded_amount).toBe(50)
       })
 
@@ -3851,6 +3850,65 @@ medusaIntegrationTestRunner({
           ])
         )
       })
+
+      it("should filter the shipping options by stock location, shipping profile and is_return", async () => {
+        const so1WithRelations = (
+          await api.get(
+            `/admin/shipping-options/${so1.id}?fields=shipping_profile_id,service_zone_id,service_zone.fulfillment_set.location.id`,
+            adminHeaders
+          )
+        ).data.shipping_option
+        const so1LocationId =
+          so1WithRelations.service_zone.fulfillment_set.location.id
+
+        const returnOption = (
+          await api.post(
+            `/admin/shipping-options`,
+            {
+              name: "Return shipping option",
+              service_zone_id: so1WithRelations.service_zone_id,
+              shipping_profile_id: so1WithRelations.shipping_profile_id,
+              provider_id: "manual_test-provider",
+              price_type: "flat",
+              type: {
+                label: "Test type",
+                description: "Test description",
+                code: "test-code",
+              },
+              prices: [{ currency_code: "usd", amount: 1000 }],
+              rules: [
+                { attribute: "is_return", operator: "eq", value: "true" },
+              ],
+            },
+            adminHeaders
+          )
+        ).data.shipping_option
+
+        const list = async (query: string) =>
+          (
+            await api.get(
+              `/admin/orders/${order.id}/shipping-options?${query}`,
+              adminHeaders
+            )
+          ).data.shipping_options.map((so) => so.id)
+
+        expect(await list(`stock_location_id=${so1LocationId}`)).toEqual([
+          so1.id,
+        ])
+        const so2ProfileId = (
+          await api.get(
+            `/admin/shipping-options/${so2.id}?fields=shipping_profile_id`,
+            adminHeaders
+          )
+        ).data.shipping_option.shipping_profile_id
+        expect(await list(`shipping_profile_id=${so2ProfileId}`)).toEqual([
+          so2.id,
+        ])
+        expect(await list("")).not.toContain(returnOption.id)
+        expect(
+          await list(`is_return=true&stock_location_id=${so1LocationId}`)
+        ).toEqual([returnOption.id])
+      })
     })
 
     describe("POST /orders/:id/fulfillments/:id/mark-as-delivered", () => {
@@ -4491,16 +4549,16 @@ medusaIntegrationTestRunner({
           adminHeaders
         )
 
-        const orderChanges = (
-          await api.get(`/admin/orders/${order.id}/changes`, adminHeaders)
-        ).data.order_changes
+        const [transferAction] = await container
+          .resolve(Modules.ORDER)
+          .listOrderChangeActions({
+            order_id: order.id,
+            action: "TRANSFER_CUSTOMER",
+          })
 
         await api.post(
           `/store/orders/${order.id}/transfer/accept`,
-          {
-            token:
-              orderChanges[orderChanges.length - 1].actions[0].details.token,
-          },
+          { token: transferAction.details!.token },
           storeHeaders
         )
 
@@ -4579,6 +4637,9 @@ medusaIntegrationTestRunner({
         const workflow = createWorkflow("test-workflow", () => {
           return new WorkflowResponse(updateOrderShippingMethodsStep([]))
         })
+        await container
+          .resolve(Modules.WORKFLOW_ENGINE)
+          .registerWorkflows?.([workflow])
 
         const { result } = await workflow(container).run()
 

@@ -3,24 +3,31 @@ import {
   AuthenticationInput,
   AuthenticationResponse,
   AuthIdentityProviderService,
-  ICacheService,
+  ICachingModuleService,
   Logger,
   OidcAuthProviderOptions,
+  OidcTokenEndpointAuthMethod,
 } from "@medusajs/framework/types"
 import {
   AbstractAuthModuleProvider,
+  isDefined,
   MedusaError,
 } from "@medusajs/framework/utils"
 import { OidcEngine } from "../engine"
-import { assertSecureUrl } from "../utils"
+import { assertSecureUrl, basicCredentialsNeedEncoding } from "../utils"
 
 type InjectedDependencies = {
   logger: Logger
-  cache?: ICacheService
+  caching?: ICachingModuleService
 }
 
 // A generic failure message returned to the client; the detailed cause is only ever logged server-side.
 const GENERIC_AUTH_ERROR = "Authentication failed"
+
+const TOKEN_ENDPOINT_AUTH_METHODS: OidcTokenEndpointAuthMethod[] = [
+  "client_secret_post",
+  "client_secret_basic",
+]
 
 export class OidcAuthService extends AbstractAuthModuleProvider {
   static identifier = "oidc"
@@ -53,17 +60,46 @@ export class OidcAuthService extends AbstractAuthModuleProvider {
         "OIDC provider requires a 'callback_url' option"
       )
     }
+
+    const authMethod = options.token_endpoint_auth_method
+    if (isDefined(authMethod)) {
+      if (!TOKEN_ENDPOINT_AUTH_METHODS.includes(authMethod)) {
+        throw new MedusaError(
+          MedusaError.Types.INVALID_DATA,
+          `OIDC provider option 'token_endpoint_auth_method' must be one of: ${TOKEN_ENDPOINT_AUTH_METHODS.join(
+            ", "
+          )}`
+        )
+      }
+
+      if (!options.client_secret) {
+        throw new MedusaError(
+          MedusaError.Types.INVALID_DATA,
+          "OIDC provider option 'token_endpoint_auth_method' requires a 'client_secret' option"
+        )
+      }
+    }
   }
 
   constructor(
-    { logger, cache }: InjectedDependencies,
+    { logger, caching }: InjectedDependencies,
     options: OidcAuthProviderOptions
   ) {
     // @ts-ignore
     super(...arguments)
     this.config_ = options
     this.logger_ = logger
-    this.engine_ = new OidcEngine(options, cache)
+    this.engine_ = new OidcEngine(options, caching)
+
+    if (
+      options.token_endpoint_auth_method === "client_secret_basic" &&
+      options.client_secret &&
+      basicCredentialsNeedEncoding(options.client_id, options.client_secret)
+    ) {
+      this.logger_.warn(
+        `OIDC provider "${this.displayName}": the client ID or secret contains "%", "+", ":" (in the ID) or non-ASCII characters, so client_secret_basic form-urlencodes them as RFC 6749 requires. Identity providers that don't decode Basic credentials (for example Google and Okta) will reject them with invalid_client; use client_secret_post or regenerate the secret if that happens.`
+      )
+    }
   }
 
   // The same OIDC package is registered once per IdP (okta, auth0, ...), so the
@@ -165,7 +201,7 @@ export class OidcAuthService extends AbstractAuthModuleProvider {
     }
 
     try {
-      const { claims } = await this.engine_.exchangeCode({
+      const { claims, tokens } = await this.engine_.exchangeCode({
         // Forward the full authorization-response params.
         params: { ...body, ...query },
         nonce: state.nonce as string,
@@ -197,7 +233,11 @@ export class OidcAuthService extends AbstractAuthModuleProvider {
         }
       }
 
-      return { success: true, authIdentity }
+      return {
+        success: true,
+        authIdentity,
+        providerData: { token: tokens, claims },
+      }
     } catch (error) {
       this.logger_?.error(
         `[auth-oidc] Could not validate authentication callback: ${error.message}`

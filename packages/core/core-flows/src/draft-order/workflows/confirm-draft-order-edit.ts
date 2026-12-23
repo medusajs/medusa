@@ -95,6 +95,7 @@ export const confirmDraftOrderEditWorkflow = createWorkflow(
         filters: {
           order_id: input.order_id,
           status: [OrderChangeStatus.PENDING, OrderChangeStatus.REQUESTED],
+          change_type: "edit",
         },
       },
       list: false,

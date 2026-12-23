@@ -243,7 +243,11 @@ describe("Auth", () => {
         }
       ),
       http.post(`${baseUrl}/auth/mfa/recovery-codes`, async ({ request }) => {
-        expect(await request.json()).toEqual({ count: 8 })
+        expect(await request.json()).toEqual({
+          method: "totp",
+          code: "123456",
+          count: 8,
+        })
 
         return HttpResponse.json({
           recovery_codes: ["code-1", "code-2"],
@@ -285,11 +289,15 @@ describe("Auth", () => {
         status: "disabled",
       },
     })
-    await expect(auth.mfa.generateRecoveryCodes({ count: 8 })).resolves.toEqual(
-      {
-        recovery_codes: ["code-1", "code-2"],
-      }
-    )
+    await expect(
+      auth.mfa.generateRecoveryCodes({
+        method: "totp",
+        code: "123456",
+        count: 8,
+      })
+    ).resolves.toEqual({
+      recovery_codes: ["code-1", "code-2"],
+    })
   })
 
   it("stores the token returned from MFA challenge verification", async () => {
@@ -314,6 +322,26 @@ describe("Auth", () => {
     })
 
     expect(result).toBe(token)
+    expect(storage.setItem).toHaveBeenCalledWith(jwtTokenStorageKey, token)
+  })
+
+  it("stores the token returned when verifying a factor enables it", async () => {
+    server.use(
+      http.post(
+        `${baseUrl}/auth/mfa/factors/authmfa_123/verify`,
+        async () =>
+          HttpResponse.json({
+            mfa_factor: { id: "authmfa_123", status: "enabled" },
+            recovery_codes: ["code-1"],
+            token,
+          })
+      )
+    )
+
+    const auth = createAuth()
+    const result = await auth.mfa.verify("authmfa_123", { code: "123456" })
+
+    expect(result.token).toBe(token)
     expect(storage.setItem).toHaveBeenCalledWith(jwtTokenStorageKey, token)
   })
 

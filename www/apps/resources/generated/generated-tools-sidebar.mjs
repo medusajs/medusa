@@ -90,6 +90,14 @@ const generatedgeneratedToolsSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/medusa-cli/commands/bundle-analyze",
+                  "title": "bundle:analyze",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/medusa-cli/commands/db",
                   "title": "db",
                   "description": "",
@@ -138,13 +146,6 @@ const generatedgeneratedToolsSidebarSidebar = {
               ]
             }
           ]
-        },
-        {
-          "loaded": true,
-          "type": "link",
-          "path": "/medusa-oas-cli",
-          "title": "medusa-oas-cli",
-          "children": []
         }
       ]
     },
@@ -1011,6 +1012,14 @@ const generatedgeneratedToolsSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/js-sdk/admin/auditLog",
+                  "title": "auditLog",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/js-sdk/admin/campaign",
                   "title": "campaign",
                   "description": "",
@@ -1117,6 +1126,14 @@ const generatedgeneratedToolsSidebarSidebar = {
                   "type": "link",
                   "path": "/references/js-sdk/admin/locale",
                   "title": "locale",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/js-sdk/admin/module",
+                  "title": "module",
                   "description": "",
                   "children": []
                 },

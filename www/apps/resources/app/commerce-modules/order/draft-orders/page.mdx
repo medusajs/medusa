@@ -42,7 +42,7 @@ For earlier versions, you can install the plugin manually.
   items={[
     {
       text: "Medusa application >= v2.4.0",
-      link: "!docs!/learn/installation"
+      link: "!cloud!/setup-locally"
     }
   ]}
 />
@@ -81,9 +81,9 @@ If you open the Medusa Admin at `localhost:9000/app` and log in, you'll find an 
 
 ---
 
-## Draft Orders User Guides
+## Draft Orders Merchant Guides
 
-To learn how to use the draft order features in the Medusa Admin, refer to the [Draft Orders](!user-guide!/orders/draft-orders) user guides.
+To learn how to use the draft order features in the Medusa Admin, refer to the [Draft Orders](!user-guide!/orders/draft-orders) Merchant Guides.
 
 ---
 
@@ -118,6 +118,8 @@ Medusa automatically keeps calculated shipping prices up to date during the edit
 - When the edit is confirmed, Medusa reprices any already-applied calculated shipping methods against the final materialized order items.
 
 Shipping methods with a custom amount (`is_custom_amount: true`) and flat-rate methods are never repriced automatically.
+
+When you pass an `amount` to `updateDraftOrderShippingMethodWorkflow` to override a shipping method's price, Medusa sets the method's `is_custom_amount` property to `true`. So, Medusa keeps the amount you set and doesn't reprice the method later.
 
 The `fetchShippingOptionForDraftOrderWorkflow` exposes two hooks you can use to inject additional context before the fulfillment provider calculates the price:
 
