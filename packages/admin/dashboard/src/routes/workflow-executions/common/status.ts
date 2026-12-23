@@ -53,5 +53,15 @@ export const FINISHED_STATUSES: ExecutionStatus[] = [
   "failed",
 ]
 
+/**
+ * The engine cancels a run by reverting it, so one that is already reverting
+ * can't be cancelled.
+ */
+export const CANCELLABLE_STATUSES: ExecutionStatus[] = [
+  "pending",
+  "running",
+  "waiting",
+]
+
 export const isInProgress = (status?: ExecutionStatus) =>
   !!status && IN_PROGRESS_STATUSES.includes(status)

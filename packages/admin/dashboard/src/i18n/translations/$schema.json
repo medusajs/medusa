@@ -13942,6 +13942,70 @@
           ],
           "additionalProperties": false
         },
+        "run": {
+          "type": "object",
+          "properties": {
+            "again": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "confirm": {
+              "type": "string"
+            },
+            "againDescription": {
+              "type": "string"
+            },
+            "success": {
+              "type": "string"
+            },
+            "failed": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "again",
+            "title",
+            "confirm",
+            "againDescription",
+            "success",
+            "failed"
+          ],
+          "additionalProperties": false
+        },
+        "cancel": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string"
+            },
+            "keep": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "success": {
+              "type": "string"
+            },
+            "revertFailed": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "keep",
+            "title",
+            "description",
+            "success",
+            "revertFailed"
+          ],
+          "additionalProperties": false
+        },
         "notice": {
           "type": "object",
           "properties": {
@@ -13975,6 +14039,15 @@
             "failedBody": {
               "type": "string"
             },
+            "retryRevert": {
+              "type": "string"
+            },
+            "retryRevertSuccess": {
+              "type": "string"
+            },
+            "retryRevertFailed": {
+              "type": "string"
+            },
             "waitingTitle": {
               "type": "string"
             },
@@ -13996,12 +14069,69 @@
             "timedOutTitle",
             "revertFailedBody",
             "failedBody",
+            "retryRevert",
+            "retryRevertSuccess",
+            "retryRevertFailed",
             "waitingTitle",
             "waitingBody",
             "waitingDeadline",
             "retryingTitle",
             "retryingBody"
           ],
+          "additionalProperties": false
+        },
+        "completeStep": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "outputLabel": {
+              "type": "string"
+            },
+            "outputHint": {
+              "type": "string"
+            },
+            "invalidJson": {
+              "type": "string"
+            },
+            "success": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "description",
+            "outputLabel",
+            "outputHint",
+            "invalidJson",
+            "success"
+          ],
+          "additionalProperties": false
+        },
+        "failStep": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "success": {
+              "type": "string"
+            }
+          },
+          "required": ["action", "title", "description", "reason", "success"],
           "additionalProperties": false
         },
         "steps": {
@@ -14269,7 +14399,11 @@
         "startedBy",
         "status",
         "stepStatus",
+        "run",
+        "cancel",
         "notice",
+        "completeStep",
+        "failStep",
         "steps",
         "inputTitle",
         "resultTitle",
