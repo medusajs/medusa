@@ -6,6 +6,7 @@ import {
 } from "../../common"
 import {
   AdminProduct,
+  AdminProductImage,
   AdminProductOption,
   AdminProductOptionValue,
   AdminProductVariant,
@@ -145,6 +146,16 @@ export interface AdminBatchImageVariantResponse {
    */
   removed: string[]
 }
+
+/**
+ * @since 2.25.4
+ */
+export type AdminProductVariantImageListResponse = PaginatedResponse<{
+  /**
+   * The list of images linked to the variant.
+   */
+  images: AdminProductImage[]
+}>
 
 export interface AdminBatchVariantImagesResponse {
   /**
