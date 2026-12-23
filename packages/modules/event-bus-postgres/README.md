@@ -110,7 +110,23 @@ To switch from `@medusajs/medusa/event-bus-redis` or `@medusajs/medusa/event-bus
 
 The Redis provider's other options (`redisUrl`, `queueName`, `queueOptions`, `workerOptions`) don't apply. Set `concurrency` in place of `workerOptions.concurrency`.
 
-What behaves differently from the Redis provider:
+### Events still queued in the old event bus
+
+Switching doesn't move the events the old event bus still holds, such as delayed payment webhooks or events waiting for a retry. Drain it first:
+
+1. Stop emitting to the old event bus: scale down the instances that serve traffic, or put the store in maintenance.
+2. Let the old event bus's `worker` or `shared` instances deliver what's queued. For the Redis provider, wait until the BullMQ queue (`RedisEventBusService:events-queue` by default) has no waiting, delayed, prioritized or active jobs. Delayed events and retries are only delivered once their delay ends, so wait for those too.
+3. Deploy with this provider and run `npx medusa db:migrate`.
+
+The local provider keeps nothing between restarts, so there is nothing to drain.
+
+Coming from the Redis provider, you can instead keep it registered in drain mode next to this one (`drainOnly`, see the `@medusajs/event-bus-redis` README). Its workers then deliver the jobs left in its queue with this provider's subscribers, including those that instances still on the Redis provider add while the deploy rolls out, while new events come here. It stops after 10 minutes by default (`durationMs`), and logs how many events it left, such as events delayed past then.
+
+On Medusa Cloud, the platform handles the switch: `MEDUSA_CLOUD_EVENT_BUS` (`postgres` or `redis`) picks the event bus, and with `MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE=redis` and `REDIS_URL` set, `defineConfig` registers the Redis provider in drain mode as `event_bus_redis_drain`. Nothing is drained by default: set it for the switch, and remove it once the queue is drained.
+
+### What behaves differently
+
+From the Redis provider:
 
 | Behavior                        | Redis provider                                        | Postgres provider                                                                 |
 | ------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------- |
@@ -119,7 +135,7 @@ What behaves differently from the Redis provider:
 | A subscriber that runs too long | Runs to completion, and holds up the worker           | Fails its attempt after `subscriberTimeoutMs`, which is retried like any failure. |
 | Unreleased groups               | Removed after `groupedEventsTTL` (default 10 minutes) | Removed after 24 hours, or after `groupedEventsTTL` if that is longer.            |
 
-Coming from the local provider, events are also stored and survive restarts, delivered by `worker` and `shared` instances only, retried with `attempts` and `backoff`, and ordered by `priority`. Deduplication applies, and a message's own `options` override the emit's, which the local provider ignores. Interceptors run when an event is emitted, before its delay, where the local provider runs them at delivery.
+From the local provider, events are also stored and survive restarts, delivered by `worker` and `shared` instances only, retried with `attempts` and `backoff`, and ordered by `priority`. Deduplication applies, and a message's own `options` override the emit's, which the local provider ignores. Interceptors run when an event is emitted, before its delay, where the local provider runs them at delivery.
 
 ## Idle mode
 
