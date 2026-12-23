@@ -26,6 +26,7 @@ import {
   useRefundPayment,
   useRefundReasons,
 } from "../../../../../hooks/api"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { useOrderCreditLinePermissions } from "../../../../../hooks/use-resource-permissions"
 import { currencies } from "../../../../../lib/data/currencies"
 import { formatCurrency } from "../../../../../lib/format-currency"
@@ -61,7 +62,7 @@ export const OrderBalanceSettlementForm = ({
 }: {
   order: AdminOrder
 }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { refund_reasons } = useRefundReasons()
   const [searchParams] = useSearchParams()
   const { handleSuccess } = useRouteModal()
@@ -312,6 +313,9 @@ export const OrderBalanceSettlementForm = ({
 
                         <Form.Control>
                           <CurrencyInput
+                            intlConfig={{
+                              locale: getCurrencyInputLocale(i18n.language),
+                            }}
                             {...field}
                             min={0}
                             placeholder={formatValue({
@@ -403,6 +407,9 @@ export const OrderBalanceSettlementForm = ({
 
                         <Form.Control>
                           <CurrencyInput
+                            intlConfig={{
+                              locale: getCurrencyInputLocale(i18n.language),
+                            }}
                             {...field}
                             min={0}
                             placeholder={formatValue({

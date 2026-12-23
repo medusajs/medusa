@@ -7,6 +7,7 @@ import * as zod from "zod"
 import { Form } from "../../../../../components/common/form"
 import { RouteDrawer, useRouteModal } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { useUpdateCampaign } from "../../../../../hooks/api/campaigns"
 import { getCurrencySymbol } from "../../../../../lib/data/currencies"
 
@@ -21,7 +22,7 @@ const EditCampaignSchema = zod.object({
 export const EditCampaignBudgetForm = ({
   campaign,
 }: EditCampaignBudgetFormProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleSuccess } = useRouteModal()
 
   const form = useForm<zod.infer<typeof EditCampaignSchema>>({
@@ -75,6 +76,9 @@ export const EditCampaignBudgetForm = ({
                     <Form.Control>
                       {campaign.budget?.type === "spend" ? (
                         <CurrencyInput
+                          intlConfig={{
+                            locale: getCurrencyInputLocale(i18n.language),
+                          }}
                           min={0}
                           onValueChange={(value) =>
                             onChange(value ? parseInt(value) : null)
