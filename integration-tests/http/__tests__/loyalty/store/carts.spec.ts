@@ -683,6 +683,77 @@ medusaIntegrationTestRunner({
         )
       })
 
+      it("should restore the gift card balance when payment authorization fails", async () => {
+        const {
+          data: { cart: cartWithPaymentCollection },
+        } = await api.get(
+          `/store/carts/${cart.id}?fields=+payment_collection.id`,
+          storeHeaders
+        )
+
+        await api.post(
+          `/store/payment-collections/${cartWithPaymentCollection.payment_collection.id}/payment-sessions`,
+          { provider_id: "pp_system_default" },
+          storeHeaders
+        )
+
+        const paymentModule = getContainer().resolve(Modules.PAYMENT)
+        const authorizeSpy = jest
+          .spyOn(paymentModule, "authorizePaymentSession")
+          .mockImplementation(() => {
+            throw new MedusaError(
+              MedusaError.Types.PAYMENT_AUTHORIZATION_ERROR,
+              "Payment authorization failed"
+            )
+          })
+
+        try {
+          for (let attempt = 0; attempt < 2; attempt++) {
+            const { response } = await api
+              .post(`/store/carts/${cart.id}/complete`, {}, storeHeaders)
+              .catch((err) => err)
+
+            expect(response?.data?.order).toBeUndefined()
+
+            const giftCardWithStoreCreditAccount = (
+              await api.get(
+                `/store/gift-cards/${giftCard.code}?fields=*store_credit_account`,
+                storeHeaders
+              )
+            ).data.gift_card
+
+            expect(giftCardWithStoreCreditAccount.store_credit_account).toEqual(
+              expect.objectContaining({ balance: 400, debits: 0 })
+            )
+          }
+        } finally {
+          authorizeSpy.mockRestore()
+        }
+
+        const {
+          data: { order },
+        } = await api.post(`/store/carts/${cart.id}/complete`, {}, storeHeaders)
+
+        expect(order.credit_lines).toEqual([
+          expect.objectContaining({
+            amount: 400,
+            reference: "gift-card",
+            reference_id: giftCard.id,
+          }),
+        ])
+
+        const giftCardWithStoreCreditAccount = (
+          await api.get(
+            `/store/gift-cards/${giftCard.code}?fields=*store_credit_account`,
+            storeHeaders
+          )
+        ).data.gift_card
+
+        expect(giftCardWithStoreCreditAccount.store_credit_account).toEqual(
+          expect.objectContaining({ balance: 0, credits: 400, debits: 400 })
+        )
+      })
+
       it("should reject adding or removing a gift card on a completed cart", async () => {
         const {
           data: { cart: cartWithPaymentCollection },

@@ -2087,7 +2087,7 @@ export function getRouteMap({
                           handle: {
                             permissions: [
                               "stock_location:update",
-                              "fulfillment_set:create",
+                              "fulfillment_set:update",
                               "service_zone:create",
                             ],
                           },

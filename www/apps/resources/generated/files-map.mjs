@@ -1332,6 +1332,10 @@ export const filesMap = [
     "pathname": "/infrastructure-modules/event"
   },
   {
+    "filePath": "/www/apps/resources/app/infrastructure-modules/event/postgres/page.mdx",
+    "pathname": "/infrastructure-modules/event/postgres"
+  },
+  {
     "filePath": "/www/apps/resources/app/infrastructure-modules/event/redis/page.mdx",
     "pathname": "/infrastructure-modules/event/redis"
   },
@@ -1826,6 +1830,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/app/medusa-cli/commands/build/page.mdx",
     "pathname": "/medusa-cli/commands/build"
+  },
+  {
+    "filePath": "/www/apps/resources/app/medusa-cli/commands/bundle-analyze/page.mdx",
+    "pathname": "/medusa-cli/commands/bundle-analyze"
   },
   {
     "filePath": "/www/apps/resources/app/medusa-cli/commands/codemod/page.mdx",

@@ -10,7 +10,9 @@ import {
   wrapVariantsWithInventoryQuantityForSalesChannel,
 } from "../../../utils/middlewares"
 import {
+  addCategoryVisibilityFields,
   filterOutInternalProductCategories,
+  filterVariantsLocationLevelsBySalesChannel,
   RequestWithContext,
   wrapProductsWithTaxPrices,
 } from "../helpers"
@@ -41,9 +43,7 @@ export const GET = async (
     field.startsWith("categories")
   )
 
-  if (!req.queryConfig.fields.includes("categories.is_internal")) {
-    req.queryConfig.fields.push("categories.is_internal")
-  }
+  addCategoryVisibilityFields(req.queryConfig.fields)
 
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
 
@@ -66,6 +66,8 @@ export const GET = async (
       `Product with id: ${req.params.id} was not found`
     )
   }
+
+  await filterVariantsLocationLevelsBySalesChannel(req, product.variants || [])
 
   if (withInventoryQuantity) {
     await wrapVariantsWithInventoryQuantityForSalesChannel(

@@ -4,6 +4,14 @@ import { knex } from "@medusajs/deps/mikro-orm/postgresql"
 type Options = ModuleServiceInitializeOptions["database"]
 
 /**
+ * The options a connection from `createPgConnection` was opened with, kept on
+ * the knex instance so another pool can be opened with the same settings.
+ */
+export const pgConnectionOptionsSymbol = Symbol.for(
+  "medusa:pgConnectionOptions"
+)
+
+/**
  * Create a new knex (pg in the future) connection which can be reused and shared
  * @param options
  */
@@ -24,7 +32,7 @@ export function createPgConnection(options: Options) {
   const keepAlive =
     driverOptions?.keepAlive ?? driverOptions?.connection?.keepAlive ?? true
 
-  return knex<any, any>({
+  const connection = knex<any, any>({
     client: "pg",
     searchPath: schema,
     connection: {
@@ -49,6 +57,10 @@ export function createPgConnection(options: Options) {
       ...(pool ?? {}),
     },
   })
+  Object.defineProperty(connection, pgConnectionOptionsSymbol, {
+    value: Object.freeze({ ...options, pool: undefined }),
+  })
+  return connection
 }
 
 export const isSharedConnectionSymbol = Symbol.for("isSharedConnection")

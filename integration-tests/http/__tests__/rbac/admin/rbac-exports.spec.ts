@@ -24,7 +24,6 @@ process.env.ENABLE_RBAC_MODULE = "true"
 const readExportFile = async (filePath: string) => {
   const asLocalPath = filePath.replace("http://localhost:9000", os.tmpdir())
   const fileContent = await fs.readFile(asLocalPath, { encoding: "utf-8" })
-  // The directory is shared with the specs running in parallel
   await fs.rm(asLocalPath, { force: true })
   return fileContent
 }

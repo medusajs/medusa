@@ -155,6 +155,62 @@ medusaIntegrationTestRunner({
         expect(decoded.actor_id).not.toEqual("")
       })
 
+      it("doesn't give an actor to the token returned when an unverified login enables a factor", async () => {
+        const container = getContainer()
+        const email = "mfa-enroll-unverified@medusa.js"
+        const password = "secret_password"
+
+        const signup = await api.post("/auth/user/emailpass/register", {
+          email,
+          password,
+        })
+        const { auth_identity_id } = jwt.decode(signup.data.token) as {
+          auth_identity_id: string
+        }
+
+        const userModule: IUserModuleService = container.resolve(Modules.USER)
+        const authModule: IAuthModuleService = container.resolve(Modules.AUTH)
+        const user = await userModule.createUsers({ email })
+        await authModule.updateAuthIdentities({
+          id: auth_identity_id,
+          app_metadata: { user_id: user.id },
+        })
+
+        const login = await api.post("/auth/user/emailpass", {
+          email,
+          password,
+        })
+
+        expect(login.data.verification_required).toEqual(true)
+
+        const authHeader = {
+          headers: { authorization: `Bearer ${login.data.token}` },
+        }
+        const setup = await api.post(
+          "/auth/mfa/factors",
+          { provider: "totp", label: "Authenticator app" },
+          authHeader
+        )
+        const verified = await api.post(
+          `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
+          { code: await enrollmentCode(setup.data.secret) },
+          authHeader
+        )
+
+        expect(verified.status).toEqual(200)
+
+        const token = jwt.decode(verified.data.token) as Record<string, unknown>
+        expect(token.actor_id).toEqual("")
+
+        const me = await api
+          .get("/admin/users/me", {
+            headers: { authorization: `Bearer ${verified.data.token}` },
+          })
+          .catch((e) => e.response)
+
+        expect(me.status).toEqual(401)
+      })
+
       it("doesn't put an MFA challenge in the token of a login that requires verification", async () => {
         const container = getContainer()
         const email = "mfa-unverified-login@medusa.js"

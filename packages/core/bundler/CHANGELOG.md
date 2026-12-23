@@ -1,5 +1,11 @@
 # @medusajs/bundler
 
+## 2.25.2
+
+### Patch Changes
+
+- [#18434](https://github.com/medusajs/medusa/pull/18434) [`2e4ce80`](https://github.com/medusajs/medusa/commit/2e4ce80391fae04c8f4bf9f986449b376b66cc54) Thanks [@peterlgh7](https://github.com/peterlgh7)! - perf(bundler): analyze the traced files in worker threads
+
 ## 2.25.1
 
 ### Patch Changes

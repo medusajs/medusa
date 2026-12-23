@@ -20,6 +20,12 @@ export const WorkflowExecution = model.define("workflow_execution", {
   context: model.json().nullable(),
   state: model.enum(TransactionState),
   retention_time: model.number().nullable(),
+  status: model.text(),
+  result: model.json().nullable(),
+  finished_at: model.dateTime().nullable(),
+  retain_until: model.dateTime().nullable(),
+  parent_run_id: model.text().nullable(),
+  parent_step_id: model.text().nullable(),
 })
 
 export const joinerConfig = defineJoinerConfig(Modules.WORKFLOW_ENGINE, {

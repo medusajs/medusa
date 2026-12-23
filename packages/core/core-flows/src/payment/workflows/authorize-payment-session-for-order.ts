@@ -20,6 +20,11 @@ export type AuthorizePaymentSessionForOrderInput = {
    * The ID of the payment session to authorize.
    */
   payment_session_id: string
+  /**
+   * The ID of the order the payment session must belong to. If provided,
+   * the workflow throws when the payment session belongs to another order.
+   */
+  order_id?: string
 }
 
 const validatePendingAuthorizationStepId = "validate-pending-authorization-step"
@@ -33,6 +38,28 @@ const validatePendingAuthorizationStep = createStep(
       throw new MedusaError(
         MedusaError.Types.NOT_ALLOWED,
         `Payment session ${input.payment_session_id} is not in pending_authorization status`
+      )
+    }
+
+    return new StepResponse(void 0)
+  }
+)
+
+const validatePaymentSessionOrderStepId = "validate-payment-session-order-step"
+/**
+ * This step validates that the payment session belongs to the expected order.
+ */
+const validatePaymentSessionOrderStep = createStep(
+  validatePaymentSessionOrderStepId,
+  async (input: {
+    payment_session_id: string
+    order_id?: string
+    payment_session_order_id?: string
+  }) => {
+    if (input.order_id && input.order_id !== input.payment_session_order_id) {
+      throw new MedusaError(
+        MedusaError.Types.NOT_ALLOWED,
+        `Payment session ${input.payment_session_id} does not belong to order ${input.order_id}`
       )
     }
 
@@ -70,10 +97,6 @@ export const authorizePaymentSessionForOrderWorkflow = createWorkflow(
       payment_session_id: input.payment_session_id,
     })
 
-    const payment = authorizePaymentSessionStep({
-      id: input.payment_session_id,
-    })
-
     const { data: orderPaymentCollection } = useQueryGraphStep({
       entity: "order_payment_collection",
       fields: ["order.id"],
@@ -82,6 +105,21 @@ export const authorizePaymentSessionForOrderWorkflow = createWorkflow(
       },
       options: { isList: false },
     }).config({ name: "get-order-payment-collection" })
+
+    const validateOrderInput = transform(
+      { input, orderPaymentCollection },
+      ({ input, orderPaymentCollection }) => ({
+        payment_session_id: input.payment_session_id,
+        order_id: input.order_id,
+        payment_session_order_id: orderPaymentCollection?.order?.id,
+      })
+    )
+
+    validatePaymentSessionOrderStep(validateOrderInput)
+
+    const payment = authorizePaymentSessionStep({
+      id: input.payment_session_id,
+    })
 
     when(
       "add-order-transactions",

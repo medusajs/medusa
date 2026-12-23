@@ -50,6 +50,11 @@ export type SubscriberContext = {
 export type SubscriberDescriptor = {
   id: string
   subscriber: Subscriber
+  /**
+   * Whether `id` was generated, because the subscriber was registered
+   * without a `subscriberId`. A generated id differs in every process.
+   */
+  generatedId?: boolean
 }
 
 export type EventMetadata = Record<string, unknown> & {

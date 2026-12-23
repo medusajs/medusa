@@ -16,7 +16,7 @@ Your AI agent can set up the AI Toolkit for you. Run the following prompt in you
 Fetch https://docs.medusajs.com/cloud/ai-toolkit.md and set up the Medusa AI Toolkit for me
 ```
 
-The agent connects the Medusa MCP server, installs the Cloud CLI and Medusa's agent skills, and connects the Docs MCP server, asking you to log in to Medusa in the browser when needed.
+The agent connects the Medusa MCP server, installs the Cloud CLI and Medusa's agent skills, connects the Docs MCP server, and offers to set up agent environments for your project, asking you to log in to Medusa in the browser when needed.
 
 To set it up yourself, follow the [Set Up the AI Toolkit](#set-up-the-ai-toolkit) section.
 
@@ -30,7 +30,7 @@ Medusa's architecture, Framework, and AI tools let developers and non-technical 
 
 1. Create and deploy a Medusa store.
 2. Debug its builds and deployments.
-3. Build features tailored to your business without wrestling with the platform's architecture.
+3. Build features tailored to your business without wrestling with the platform's architecture, and preview them in [agent environments](./agent-environments/page.mdx), isolated copies of your store, before you ship them.
 4. Build storefronts that follow commerce best practices.
 5. Ask about your store's orders, products, customers, and custom data in natural language.
 6. Find accurate answers from the Medusa documentation while you build.
@@ -43,9 +43,11 @@ If you're an AI agent following this guide, use the commands and configuration f
 
 ### Step 1: Connect the Medusa MCP Server
 
-The Medusa MCP server gives your agent access to your store's commerce data and your Cloud projects' deployments, logs, and environment variables.
+The Medusa MCP server gives your agent access to your store's commerce data and your Cloud projects' resources, such as deployments, logs, and environment variables. It also lets your agent build your store in agent environments.
 
-Add the Streamable HTTP MCP server at the following URL to your agent:
+In Claude, add the [Claude Connector](./medusa-mcp/claude/page.mdx) from [Claude's connectors directory](https://claude.ai/directory/medusa).
+
+In other agents, add the Streamable HTTP MCP server at the following URL:
 
 ```text
 https://cloud.medusajs.com/mcp
@@ -54,32 +56,19 @@ https://cloud.medusajs.com/mcp
 For example, in Claude Code:
 
 ```bash
-claude mcp add --transport http medusa-commerce \
+claude mcp add --transport http medusa \
   https://cloud.medusajs.com/mcp
 ```
 
-Then, authenticate the server. In Claude Code, run `/mcp`, select the `medusa-commerce` server, and choose **Authenticate**. In the browser window that opens, log in, select the environments your agent can access, and approve the connection.
+Then, authenticate the server. In Claude Code, run `/mcp`, select the `medusa` server, and choose **Authenticate**. In the browser window that opens, log in, select the environments your agent can access, and approve the connection.
 
 For other agents, prerequisites, and approval details, refer to the [Medusa MCP](./medusa-mcp/page.mdx) guide.
 
-### Step 2: Install the Cloud CLI
-
-The Cloud CLI lets your agent deploy, manage, and debug your Medusa projects. It requires Node.js v22 or later.
-
-Install the CLI globally, then log in:
-
-```bash npm2yarn
-npm install @medusajs/mcloud -g
-mcloud login
-```
-
-`mcloud login` opens the browser to log in. Without a Medusa account, run `mcloud signup` first. Learn more in the [Cloud CLI](../cli/page.mdx) guide.
-
-### Step 3: Install Agent Skills
+### Step 2: Install Agent Skills
 
 Agent skills teach your agent Medusa's best practices for building features and storefronts, and how to use the Cloud CLI.
 
-Run the following command from your Medusa application's directory:
+Run the following command in your terminal, or from your Medusa application's directory if you have the project on your machine:
 
 ```bash npx2yarn
 npx -y skills add medusajs/medusa-agent-skills \
@@ -88,30 +77,23 @@ npx -y skills add medusajs/medusa-agent-skills \
 
 To target a specific agent, pass the `--agent` option, such as `--agent claude-code`, `--agent cursor`, `--agent codex`, or `--agent gemini-cli`. Learn more in the [Agent Skills](./agent-skills/page.mdx) guide.
 
-### Step 4: Connect the Docs MCP Server
+### Step 3: Build with Agent Environments
 
-The Docs MCP server gives your agent accurate answers and implementation guides from the Medusa documentation.
+[Agent environments](./agent-environments/page.mdx) are isolated copies of your Cloud project, where your agent changes and previews your store without touching your deployed environments or setting up the project on your machine. When you're happy with a change, your agent opens a pull request, and merging it deploys the change to Cloud.
 
-Add the Streamable HTTP MCP server at the following URL to your agent:
+Ask your agent to set up agent environments for your project. For example:
 
-```text
-https://docs.medusajs.com/mcp
+```text title="Prompt"
+Set up agent environments for my Medusa project "my-store"
 ```
 
-For example, in Claude Code:
-
-```bash
-claude mcp add --transport http medusa \
-  https://docs.medusajs.com/mcp
-```
-
-For other agents, such as Cursor, Codex, and VS Code, refer to the [Docs MCP](./docs-mcp/page.mdx) guide.
+The agent prepares your project's preview settings and starts your first agent environment. Then, ask it to build features, fix bugs, or change your storefront. Learn more in the [Agent Environments](./agent-environments/page.mdx) guide.
 
 ---
 
 ## AI Toolkit Tools
 
-Choose the right tool for your use case:
+Besides the Medusa MCP server, agent skills, and agent environments, the AI Toolkit includes tools for other use cases, such as building on your machine. Choose the right tool for your use case:
 
 <Table>
   <Table.Header>
@@ -132,6 +114,16 @@ Choose the right tool for your use case:
       <Table.Cell>
 
       [Medusa MCP](./medusa-mcp/page.mdx)
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+        Let your agent build and preview customizations in an isolated copy of your store, then open a pull request
+      </Table.Cell>
+      <Table.Cell>
+
+      [Agent Environments](./agent-environments/page.mdx)
 
       </Table.Cell>
     </Table.Row>

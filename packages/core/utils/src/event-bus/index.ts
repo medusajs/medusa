@@ -78,13 +78,19 @@ export abstract class AbstractEventBusModuleService
     subscriberId,
     subscriber,
     inProcess = false,
+    generatedId = false,
   }: {
     event: string | symbol
     subscriberId: string
     subscriber: EventBusTypes.Subscriber
     inProcess?: boolean
+    generatedId?: boolean
   }) {
-    const newSubscriberDescriptor = { subscriber, id: subscriberId }
+    const newSubscriberDescriptor: EventBusTypes.SubscriberDescriptor = {
+      subscriber,
+      id: subscriberId,
+      ...(generatedId ? { generatedId } : {}),
+    }
 
     const subscriberAlreadyExists = [
       this.eventToSubscribersMap_,
@@ -125,6 +131,7 @@ export abstract class AbstractEventBusModuleService
       subscriberId,
       subscriber,
       inProcess: this.isInProcessSubscription(context),
+      generatedId: !context?.subscriberId,
     })
 
     return this

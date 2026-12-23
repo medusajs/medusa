@@ -1,5 +1,14 @@
 # @medusajs/event-bus-local
 
+## 2.25.2
+
+### Patch Changes
+
+- [#18418](https://github.com/medusajs/medusa/pull/18418) [`12084b9`](https://github.com/medusajs/medusa/commit/12084b9ecf3dee4d3767b5ef2e9ffd56c8687f93) Thanks [@sradevski](https://github.com/sradevski)! - docs(event-bus-postgres,event-bus-redis,event-bus-local): document how the event bus providers differ, held by a shared contract test suite
+
+- Updated dependencies [[`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/framework@2.25.2
+
 ## 2.25.1
 
 ### Patch Changes

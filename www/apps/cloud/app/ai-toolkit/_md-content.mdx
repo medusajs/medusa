@@ -2,12 +2,13 @@
 
 You are an AI coding agent setting up Medusa's AI Toolkit for the user, so you can build, deploy, and manage their Medusa store. Follow this prompt end-to-end. Each section is a discrete step: finish it, verify it, then move to the next.
 
-You set up four tools, in this order:
+You set up four tools, then agent environments, in this order:
 
-1. **Medusa MCP server**: access to the user's store data (orders, products, customers, custom data) and Cloud project data (deployments, build and runtime logs, environment variables).
+1. **Medusa MCP server**: access to the user's store data (orders, products, customers, custom data) and Cloud project resources (deployments, build and runtime logs, environment variables), and agent environments, where you build and preview customizations in an isolated copy of the user's store.
 2. **Cloud CLI (`mcloud`)**: deploy, manage, and debug Cloud projects from the terminal.
 3. **Medusa agent skills**: Medusa's best practices for building features, admin customizations, and storefronts, and for using the Cloud CLI.
 4. **Docs MCP server**: answers and implementation guides from the Medusa documentation.
+5. **Agent environments**: isolated copies of the user's Cloud project, where you build and preview customizations without a local setup, then open a pull request.
 
 ## Operating Rules
 
@@ -28,16 +29,16 @@ The Medusa MCP server is a Streamable HTTP server at `https://cloud.medusajs.com
 
 The user needs a Medusa account to authenticate. If they don't have one, tell them to sign up at https://cloud.medusajs.com/signup. They don't need a project yet: they can connect its environments later. The server can only access environments with a live deployment running Medusa v2.12.4 or later.
 
-Name the server `medusa-commerce`, and add it based on your agent.
+Name the server `medusa`, and add it based on your agent.
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http medusa-commerce \
+claude mcp add --transport http medusa \
   https://cloud.medusajs.com/mcp
 ```
 
-Then, ask the user to run the `/mcp` command, select the `medusa-commerce` server, and choose **Authenticate**.
+Then, ask the user to run the `/mcp` command, select the `medusa` server, and choose **Authenticate**.
 
 ### Cursor
 
@@ -46,14 +47,14 @@ Add the server to `.cursor/mcp.json` in the project, or to the user's Cursor set
 ```json
 {
   "mcpServers": {
-    "medusa-commerce": {
+    "medusa": {
       "url": "https://cloud.medusajs.com/mcp"
     }
   }
 }
 ```
 
-Then, ask the user to open **Settings > Tools & MCPs** and click **Connect** next to the `medusa-commerce` server.
+Then, ask the user to open **Settings > Tools & MCPs** and click **Connect** next to the `medusa` server.
 
 ### VS Code (including GitHub Copilot)
 
@@ -62,7 +63,7 @@ Add the server to `.vscode/mcp.json` in the workspace:
 ```json
 {
   "servers": {
-    "medusa-commerce": {
+    "medusa": {
       "type": "http",
       "url": "https://cloud.medusajs.com/mcp"
     }
@@ -75,11 +76,11 @@ VS Code prompts the user to log in to their Medusa account when the server start
 ### Codex
 
 ```bash
-codex mcp add medusa-commerce \
+codex mcp add medusa \
   --url https://cloud.medusajs.com/mcp
 ```
 
-Then, ask the user to run `codex mcp login medusa-commerce`.
+Then, ask the user to run `codex mcp login medusa`.
 
 ### OpenCode
 
@@ -89,7 +90,7 @@ Add the server to the OpenCode config file, for example, `~/.config/opencode/ope
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "medusa-commerce": {
+    "medusa": {
       "type": "remote",
       "url": "https://cloud.medusajs.com/mcp"
     }
@@ -97,7 +98,7 @@ Add the server to the OpenCode config file, for example, `~/.config/opencode/ope
 }
 ```
 
-Then, ask the user to run `opencode mcp auth medusa-commerce`.
+Then, ask the user to run `opencode mcp auth medusa`.
 
 ### Gemini CLI
 
@@ -122,11 +123,13 @@ When the user authenticates, the browser opens a Medusa login page, then a conse
 2. Check **Write** for each environment where you can also create, update, and delete commerce data.
 3. Click **Approve**.
 
+The consent page also has an **Agent Environments** row: it lets you manage agent environments in the projects the user's role allows, even with no environments selected.
+
 If the consent page has no environments because the user doesn't have a project yet, they can skip authenticating for now. After they create a project, they authenticate the server again and select its environments.
 
 Tell the user to approve the connection only if they started it themselves, since you act as them with their role in each organization.
 
-Don't block on the authentication. Continue to the next step, and verify the connection in Step 5.
+Don't block on the authentication. Continue to the next step, and verify the connection in Step 6.
 
 ---
 
@@ -201,12 +204,12 @@ Confirm the command succeeded and list the installed skills to the user.
 
 The Docs MCP server is a public Streamable HTTP server at `https://docs.medusajs.com/mcp`. It doesn't require authentication.
 
-Name the server `medusa`, and add it based on your agent.
+Name the server `medusa-docs`, and add it based on your agent.
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http medusa \
+claude mcp add --transport http medusa-docs \
   https://docs.medusajs.com/mcp
 ```
 
@@ -217,7 +220,7 @@ Add the server to `.cursor/mcp.json` in the project, or to the user's Cursor set
 ```json
 {
   "mcpServers": {
-    "medusa": {
+    "medusa-docs": {
       "url": "https://docs.medusajs.com/mcp"
     }
   }
@@ -231,7 +234,7 @@ Add the server to `.vscode/mcp.json` in the workspace:
 ```json
 {
   "servers": {
-    "medusa": {
+    "medusa-docs": {
       "type": "http",
       "url": "https://docs.medusajs.com/mcp"
     }
@@ -242,7 +245,7 @@ Add the server to `.vscode/mcp.json` in the workspace:
 ### Codex
 
 ```bash
-codex mcp add medusa --url https://docs.medusajs.com/mcp
+codex mcp add medusa-docs --url https://docs.medusajs.com/mcp
 ```
 
 ### OpenCode
@@ -253,7 +256,7 @@ Add the server to the OpenCode config file, for example, `~/.config/opencode/ope
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "medusa": {
+    "medusa-docs": {
       "type": "remote",
       "url": "https://docs.medusajs.com/mcp"
     }
@@ -267,24 +270,41 @@ Configure the agent to connect to the Streamable HTTP MCP server at `https://doc
 
 ---
 
-## Step 5: Verify and Wrap Up
+## Step 5: Set Up Agent Environments
+
+Agent environments are the main way to build customizations on Cloud. An agent environment is a short-lived copy of a Cloud project with a fork of its database and search data, and a sandbox where the repository is checked out on its own `medusa/<name>` branch. You change and run the code in the sandbox, the user previews the backend and storefront on public URLs, and you submit the changes as a GitHub pull request. Merging the pull request deploys the changes to Cloud.
+
+Set them up only when all of these are true. Otherwise, skip to Step 6 and mention agent environments in the wrap-up:
+
+- The Medusa MCP server is authenticated and its tools, such as `start_agent_environment`, are available. If your agent loads MCP servers only when it starts, ask the user to restart it, then continue from this step.
+- The user has a Cloud project connected to a GitHub repository, and the **Admin** role in its organization.
+- The user agrees. Ask: **"Would you like me to set up agent environments for your project, so I can build and preview customizations without a local setup? (yes / later)"**
+
+On a yes, fetch https://docs.medusajs.com/cloud/ai-toolkit/agent-environments.md and follow its steps from "Step 2: Load the Medusa Skills" through "Step 6: Hand Off to the User". Don't stop after its hand-off. Continue to Step 6 instead.
+
+---
+
+## Step 6: Verify and Wrap Up
 
 Most agents load new MCP servers and skills only when they start. If your agent can't use the new MCP servers yet, ask the user to restart it.
 
 Then, verify each tool:
 
-- **Medusa MCP server**: if its tools are available, call `list_connected_environments` and show the user the environments you can access. If its tools aren't available, remind the user to authenticate the `medusa-commerce` server as explained in Step 1.
+- **Medusa MCP server**: if its tools are available, call `list_connected_environments` and show the user the environments you can access. If its tools aren't available, remind the user to authenticate the `medusa` server as explained in Step 1.
 - **Cloud CLI**: `mcloud whoami --json` shows the user's account.
 - **Agent skills**: the skills from Step 3 are installed.
 - **Docs MCP server**: if its tools are available, call `ask_medusa_question` with a short question, such as "What is a workflow in Medusa?".
+- **Agent environments**: if you set them up in Step 5, `get_agent_environment` shows the environment as `ready`.
 
 Tell the user, in one short message:
 
 - Which tools are set up, and which still need an action from them, such as authenticating the Medusa MCP server or restarting the agent.
+- If you set up agent environments: the agent environment's URLs, which preview settings got placeholder values, and that you build customizations there and open a pull request when they're happy with a change.
+- If you didn't set up agent environments: that you can build customizations in agent environments, isolated copies of their store on Cloud, without the project on their machine. They can ask you to set them up at any time by following https://docs.medusajs.com/cloud/ai-toolkit/agent-environments.md.
 - Any step that was blocked due to permissions or the execution mode, and how to re-run it.
 - Two or three prompts they can try, for example:
   - "Why did my latest deployment fail? Check its build logs."
   - "Show me the 5 most recent orders in my store."
-  - "Add a product reviews feature with admin moderation and a customer-facing form on the storefront."
+  - "Set up agent environments for my project, then add a product reviews feature with admin moderation and a customer-facing form on the storefront."
 
 Stop. Don't start building features unless the user asks.

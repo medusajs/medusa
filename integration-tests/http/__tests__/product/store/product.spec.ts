@@ -833,7 +833,7 @@ medusaIntegrationTestRunner({
 
         const category2 = await createCategory(
           { name: "test2", is_internal: true, is_active: true },
-          [product4.id]
+          [product2.id]
         )
 
         const response = await api.get(
@@ -858,7 +858,7 @@ medusaIntegrationTestRunner({
 
         const category2 = await createCategory(
           { name: "test2", is_internal: true, is_active: true },
-          [product4.id]
+          [product2.id]
         )
 
         const searchParam = qs.stringify({
@@ -877,6 +877,115 @@ medusaIntegrationTestRunner({
             id: product.id,
           }),
         ])
+      })
+
+      it("should not list published products of an internal category", async () => {
+        const category = await createCategory(
+          { name: "internal", is_internal: true, is_active: true },
+          [product2.id]
+        )
+
+        const response = await api.get(
+          `/store/products?category_id[]=${category.id}`,
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        expect(response.data.count).toEqual(0)
+        expect(response.data.products).toEqual([])
+      })
+
+      it("should not list published products of an inactive category", async () => {
+        const category = await createCategory(
+          { name: "inactive", is_internal: false, is_active: false },
+          [product2.id]
+        )
+
+        const response = await api.get(
+          `/store/products?category_id[]=${category.id}`,
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        expect(response.data.count).toEqual(0)
+        expect(response.data.products).toEqual([])
+      })
+
+      it("should not return internal categories of listed products", async () => {
+        const internalCategory = await createCategory(
+          { name: "internal", is_internal: true, is_active: true },
+          [product2.id]
+        )
+        const publicCategory = await createCategory(
+          { name: "public", is_internal: false, is_active: true },
+          [product2.id]
+        )
+
+        const response = await api.get(
+          `/store/products?id=${product2.id}&fields=id,*categories`,
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        const categoryIds = response.data.products[0].categories.map(
+          (category) => category.id
+        )
+        expect(categoryIds).toEqual([publicCategory.id])
+        expect(categoryIds).not.toContain(internalCategory.id)
+      })
+
+      it("should not return the internal parent of a listed product's category", async () => {
+        const internalParent = await createCategory(
+          { name: "internal parent", is_internal: true, is_active: true },
+          [product2.id]
+        )
+        const publicChild = await createCategory(
+          {
+            name: "public child",
+            is_internal: false,
+            is_active: true,
+            parent_category_id: internalParent.id,
+          },
+          [product2.id]
+        )
+
+        const response = await api.get(
+          `/store/products?id=${product2.id}&fields=id,*categories`,
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        const categories = response.data.products[0].categories
+        expect(categories.map((category) => category.id)).toEqual([
+          publicChild.id,
+        ])
+        expect(categories[0].parent_category).toBeFalsy()
+      })
+
+      it("should keep the public parent of a listed product's category", async () => {
+        const publicParent = await createCategory(
+          { name: "public parent", is_internal: false, is_active: true },
+          []
+        )
+        await createCategory(
+          {
+            name: "public child",
+            is_internal: false,
+            is_active: true,
+            parent_category_id: publicParent.id,
+          },
+          [product2.id]
+        )
+
+        const response = await api.get(
+          `/store/products?id=${product2.id}&fields=id,*categories`,
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        expect(response.data.products[0].categories[0].parent_category).toEqual(
+          expect.objectContaining({ id: publicParent.id })
+        )
       })
 
       it("returns a list of ordered products by id ASC", async () => {
@@ -2027,6 +2136,74 @@ medusaIntegrationTestRunner({
           )
         })
 
+        it("should only return location levels of stock locations linked to the requested sales channels", async () => {
+          const location3 = (
+            await api.post(
+              `/admin/stock-locations`,
+              { name: "test location 3" },
+              adminHeaders
+            )
+          ).data.stock_location
+
+          await api.post(
+            `/admin/stock-locations/${location3.id}/sales-channels`,
+            { add: [salesChannel2.id] },
+            adminHeaders
+          )
+
+          await api.post(
+            `/admin/inventory-items/${inventoryItem1.id}/location-levels`,
+            { location_id: location3.id, stocked_quantity: 40 },
+            adminHeaders
+          )
+
+          const fields =
+            "id,variants.id,variants.inventory_items.inventory_item_id,variants.inventory_items.inventory.location_levels.*"
+          const headers = {
+            "x-publishable-api-key": publishableKey1.token,
+          }
+
+          const listResponse = await api.get(
+            `/store/products?fields=${fields}`,
+            { headers }
+          )
+          const retrieveResponse = await api.get(
+            `/store/products/${product.id}?fields=${fields}`,
+            { headers }
+          )
+
+          const listedProduct = listResponse.data.products.find(
+            (p) => p.id === product.id
+          )
+
+          for (const returnedProduct of [
+            listedProduct,
+            retrieveResponse.data.product,
+          ]) {
+            const levelsByItem = Object.fromEntries(
+              returnedProduct.variants
+                .flatMap((v) => v.inventory_items)
+                .map((item) => [
+                  item.inventory_item_id,
+                  item.inventory.location_levels,
+                ])
+            )
+
+            expect(levelsByItem[inventoryItem1.id]).toEqual([
+              expect.objectContaining({
+                location_id: location1.id,
+                stocked_quantity: 20,
+              }),
+            ])
+            expect(levelsByItem[inventoryItem2.id]).toEqual([
+              expect.objectContaining({
+                location_id: location2.id,
+                stocked_quantity: 30,
+              }),
+            ])
+          }
+        })
+
         it("should list all inventory items for a variant in a given sales channel passed as a query param AND when there are multiple sales channels associated with the publishable key", async () => {
           await api.post(
             `/admin/api-keys/${publishableKey1.id}/sales-channels`,
@@ -2389,6 +2566,58 @@ medusaIntegrationTestRunner({
             categories: [],
           })
         )
+      })
+
+      it("should not return the internal parent of a product's category", async () => {
+        const [product] = await createProducts({
+          title: "test category prod",
+          status: ProductStatus.PUBLISHED,
+          options: [{ title: "size", values: ["large"] }],
+          variants: [
+            {
+              title: "test category variant",
+              options: { size: "large" },
+              prices: [
+                {
+                  amount: 3000,
+                  currency_code: "usd",
+                },
+              ],
+            },
+          ],
+        })
+
+        const internalParent = await createCategory(
+          { name: "internal parent", is_internal: true, is_active: true },
+          [product.id]
+        )
+        const publicChild = await createCategory(
+          {
+            name: "public child",
+            is_internal: false,
+            is_active: true,
+            parent_category_id: internalParent.id,
+          },
+          [product.id]
+        )
+
+        await api.post(
+          `/admin/sales-channels/${defaultSalesChannel.id}/products`,
+          { add: [product.id] },
+          adminHeaders
+        )
+
+        const response = await api.get(
+          `/store/products/${product.id}?fields=*categories`,
+          storeHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        const categories = response.data.product.categories
+        expect(categories.map((category) => category.id)).toEqual([
+          publicChild.id,
+        ])
+        expect(categories[0].parent_category).toBeFalsy()
       })
 
       it("should return product without internal category (multicategory example)", async () => {
