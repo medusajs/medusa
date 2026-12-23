@@ -420,6 +420,10 @@ const CreateView = ({
                       <Input
                         autoComplete="new-password"
                         type="password"
+                        translations={{
+                          showPassword: t("general.showPassword"),
+                          hidePassword: t("general.hidePassword"),
+                        }}
                         {...field}
                         className="bg-ui-bg-field-component"
                         placeholder={t("fields.password")}
@@ -439,6 +443,10 @@ const CreateView = ({
                       <Input
                         autoComplete="off"
                         type="password"
+                        translations={{
+                          showPassword: t("general.showPassword"),
+                          hidePassword: t("general.hidePassword"),
+                        }}
                         {...field}
                         className="bg-ui-bg-field-component"
                         placeholder={t("fields.repeatPassword")}
