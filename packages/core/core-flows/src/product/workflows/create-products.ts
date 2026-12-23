@@ -22,6 +22,7 @@ import {
 import { createRemoteLinkStep, emitEventStep } from "../../common"
 import { associateProductsWithSalesChannelsStep } from "../../sales-channel"
 import { createProductsStep } from "../steps/create-products"
+import { syncProductImageAssetReferencesStep } from "../steps/sync-product-image-asset-references"
 import { createProductVariantsWorkflow } from "./create-product-variants"
 
 /**
@@ -183,6 +184,14 @@ export const createProductsWorkflow = createWorkflow(
     validateProductInputStep({ products: input.products })
 
     const createdProducts = createProductsStep(productWithoutExternalRelations)
+
+    const productIdsWithImages = transform({ input, createdProducts }, (data) =>
+      data.createdProducts
+        .filter((_, i) => !!data.input.products[i].images?.length)
+        .map((product) => product.id)
+    )
+
+    syncProductImageAssetReferencesStep({ product_ids: productIdsWithImages })
 
     const salesChannelLinks = transform({ input, createdProducts }, (data) => {
       return data.createdProducts
