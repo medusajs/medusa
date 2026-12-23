@@ -309,7 +309,7 @@ export const generatedEditDates = {
   "app/integrations/guides/magento/page.mdx": "2026-08-21T06:05:37.071Z",
   "app/js-sdk/auth/overview/page.mdx": "2026-08-11T19:51:39.734Z",
   "app/how-to-tutorials/tutorials/loyalty-points/page.mdx": "2026-12-05T10:06:35.450Z",
-  "app/infrastructure-modules/workflow-engine/how-to-use/page.mdx": "2025-09-15T08:06:10.452Z",
+  "app/infrastructure-modules/workflow-engine/how-to-use/page.mdx": "2026-12-23T09:29:57.598Z",
   "app/troubleshooting/api-routes/additional-data-error/page.mdx": "2025-03-27T17:39:10.858Z",
   "app/troubleshooting/api-routes/middleware-registration/page.mdx": "2025-04-17T10:35:42.095Z",
   "app/troubleshooting/query/expression-type-error/page.mdx": "2025-04-17T10:30:39.317Z",
@@ -529,6 +529,5 @@ export const generatedEditDates = {
   "app/commerce-modules/store-credit/workflows/page.mdx": "2026-11-27T14:25:19.686Z",
   "app/enterprise/rbac/admin-customizations/page.mdx": "2026-12-17T09:28:40.399Z",
   "app/enterprise/sso/provider-options/page.mdx": "2026-12-14T12:37:45.046Z",
-  "app/medusa-cli/commands/bundle-analyze/page.mdx": "2026-12-18T10:03:10.252Z",
-  "app/infrastructure-modules/event/postgres/page.mdx": "2026-12-22T09:48:32.814Z"
+  "app/medusa-cli/commands/bundle-analyze/page.mdx": "2026-12-18T10:03:10.252Z"
 }
