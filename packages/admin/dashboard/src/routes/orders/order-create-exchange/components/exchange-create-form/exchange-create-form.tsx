@@ -21,6 +21,7 @@ import {
 } from "../../../../../components/modals"
 
 import { Form } from "../../../../../components/common/form"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { getStylizedAmount } from "../../../../../lib/money-amount-helpers"
 import { CreateExchangeSchemaType, ExchangeCreateSchema } from "./schema"
 
@@ -54,7 +55,7 @@ export const ExchangeCreateForm = ({
   exchange,
   orderReturn,
 }: ReturnCreateFormProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const { canUpdate: canConfirm } = useOrderPermissions()
 
@@ -397,6 +398,9 @@ export const ExchangeCreateForm = ({
 
                   {isInboundShippingPriceEdit ? (
                     <CurrencyInput
+                      intlConfig={{
+                        locale: getCurrencyInputLocale(i18n.language),
+                      }}
                       id="js-inbound-shipping-input"
                       onBlur={() => {
                         let actionId
@@ -473,6 +477,9 @@ export const ExchangeCreateForm = ({
 
                   {isOutboundShippingPriceEdit ? (
                     <CurrencyInput
+                      intlConfig={{
+                        locale: getCurrencyInputLocale(i18n.language),
+                      }}
                       id="js-outbound-shipping-input"
                       onBlur={() => {
                         let actionId
