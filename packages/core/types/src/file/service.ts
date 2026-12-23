@@ -18,6 +18,7 @@ import {
   CreateAssetReferenceDTO,
   CreateFileDTO,
   GetUploadFileUrlDTO,
+  RelocateAssetDTO,
   UpdateAssetDTO,
 } from "./mutations"
 import {
@@ -372,6 +373,56 @@ export interface IFileModuleService extends IModuleService {
    * })
    */
   updateAssets(data: UpdateAssetDTO, sharedContext?: Context): Promise<AssetDTO>
+
+  /**
+   * This method changes where the files of existing assets are located. Use it after the files' URLs change, or after you
+   * copy the files to another File Module Provider. It only updates the assets: it doesn't move the files or check that they exist.
+   *
+   * Records that hold a copy of an asset's URL, such as product images, aren't updated. To update them too, use the
+   * `rewriteAssetUrlsWorkflow` or `transferAssetsWorkflow` instead.
+   *
+   * @since 2.26.0
+   *
+   * @param {RelocateAssetDTO[]} data - The new locations of the assets' files.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<AssetDTO[]>} The updated assets.
+   *
+   * @example
+   * const [asset] = await fileModuleService.relocateAssets([{
+   *   id: "asset_123",
+   *   url: "https://cdn.example.com/product.png",
+   * }])
+   */
+  relocateAssets(
+    data: RelocateAssetDTO[],
+    sharedContext?: Context
+  ): Promise<AssetDTO[]>
+
+  /**
+   * This method changes where the file of an existing asset is located. Use it after the file's URL changes, or after you
+   * copy the file to another File Module Provider. It only updates the asset: it doesn't move the file or check that it exists.
+   *
+   * Records that hold a copy of the asset's URL, such as product images, aren't updated. To update them too, use the
+   * `rewriteAssetUrlsWorkflow` or `transferAssetsWorkflow` instead.
+   *
+   * @since 2.26.0
+   *
+   * @param {RelocateAssetDTO} data - The new location of the asset's file.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<AssetDTO>} The updated asset.
+   *
+   * @example
+   * const asset = await fileModuleService.relocateAssets({
+   *   id: "asset_123",
+   *   file_id: "product.png",
+   *   provider_id: "s3_s3",
+   *   url: "https://bucket.example.com/product.png",
+   * })
+   */
+  relocateAssets(
+    data: RelocateAssetDTO,
+    sharedContext?: Context
+  ): Promise<AssetDTO>
 
   /**
    * This method records that other records use assets, which prevents the assets from being deleted. If a reference already exists,

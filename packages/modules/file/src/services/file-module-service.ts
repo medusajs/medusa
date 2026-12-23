@@ -21,6 +21,7 @@ import {
   EmitEvents,
   InjectManager,
   InjectTransactionManager,
+  isDefined,
   MedusaContext,
   MedusaError,
   MedusaService,
@@ -528,6 +529,49 @@ export default class FileModuleService
     // The other attributes describe the stored file, so they're dropped if passed.
     const toUpdate = input.map(({ id, filename, alt_text, metadata }) =>
       removeUndefined({ id, filename, alt_text, metadata })
+    )
+
+    const assets = await this.assetService_.update(toUpdate, sharedContext)
+    const serialized =
+      await this.baseRepository_.serialize<FileTypes.AssetDTO[]>(assets)
+
+    return Array.isArray(data) ? serialized : serialized[0]
+  }
+
+  relocateAssets(
+    data: FileTypes.RelocateAssetDTO[],
+    sharedContext?: Context
+  ): Promise<FileTypes.AssetDTO[]>
+  relocateAssets(
+    data: FileTypes.RelocateAssetDTO,
+    sharedContext?: Context
+  ): Promise<FileTypes.AssetDTO>
+
+  @InjectManager()
+  @EmitEvents()
+  async relocateAssets(
+    data: FileTypes.RelocateAssetDTO | FileTypes.RelocateAssetDTO[],
+    @MedusaContext() sharedContext: Context = {}
+  ): Promise<FileTypes.AssetDTO | FileTypes.AssetDTO[]> {
+    const input = Array.isArray(data) ? data : [data]
+
+    const incomplete = input.filter(
+      ({ file_id, provider_id }) =>
+        isDefined(file_id) !== isDefined(provider_id)
+    )
+
+    if (incomplete.length) {
+      throw new MedusaError(
+        MedusaError.Types.INVALID_DATA,
+        `file_id and provider_id must be passed together to relocate the following assets: ${incomplete
+          .map((asset) => asset.id)
+          .join(", ")}`
+      )
+    }
+
+    // The provider isn't validated, since the previous one may no longer be configured.
+    const toUpdate = input.map(({ id, url, file_id, provider_id }) =>
+      removeUndefined({ id, url, file_id, provider_id })
     )
 
     const assets = await this.assetService_.update(toUpdate, sharedContext)
