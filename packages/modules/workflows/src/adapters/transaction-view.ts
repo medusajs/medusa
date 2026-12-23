@@ -10,6 +10,7 @@ import type {
   LiveRunError,
   RunRecord,
   StepRecord,
+  StepStatus,
 } from "@medusajs/workflow-engine"
 import { deserializeError, FINAL_RUN_STATUSES } from "@medusajs/workflow-engine"
 import { toLegacyRunState, toLegacyStepStates } from "./state"
@@ -40,7 +41,15 @@ export type ExecutionStepView = WorkflowTransactionStep & {
    */
   depends_on: string[]
   timedOutAt: number | null
+  status: StepStatus
+  /**
+   * When the latest attempt finished. Reverting the step doesn't change it.
+   */
+  finishedAt: number | null
+  error_message: string | null
 }
+
+const UNFINISHED: StepStatus[] = ["pending", "running", "waiting"]
 
 /**
  * The registered definition, only when the run was started with it.
@@ -91,6 +100,10 @@ export function toTransactionStep(
     step_id: step.stepId,
     depends_on: node ? [...node.dependsOn] : [],
     timedOutAt: step.status === "timed_out" ? toMs(step.finishedAt) : null,
+    status: step.status,
+    // A step that runs again keeps when its previous attempt finished.
+    finishedAt: UNFINISHED.includes(step.status) ? null : toMs(step.finishedAt),
+    error_message: step.error?.message ?? null,
   }
 }
 

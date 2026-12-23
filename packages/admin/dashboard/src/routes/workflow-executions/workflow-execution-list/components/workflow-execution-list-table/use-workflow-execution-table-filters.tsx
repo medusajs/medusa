@@ -1,34 +1,35 @@
+import { HttpTypes } from "@medusajs/types"
+import { createDataTableFilterHelper } from "@medusajs/ui"
+import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
-import { Filter } from "../../../../../components/table/data-table"
-import { getTransactionState } from "../../../utils"
-import { TransactionState } from "../../../types"
+import { useDataTableDateFilters } from "../../../../../components/data-table/helpers/general/use-data-table-date-filters"
+import { EXECUTION_STATUS_COLOR, ExecutionStatus } from "../../../common/status"
+
+const filterHelper =
+  createDataTableFilterHelper<HttpTypes.AdminWorkflowExecution>()
 
 export const useWorkflowExecutionTableFilters = () => {
   const { t } = useTranslation()
+  const dateFilters = useDataTableDateFilters()
 
-  const filters: Filter[] = [
-    {
-      label: t("workflowExecutions.workflowIdLabel"),
-      key: "workflow_id",
-      type: "string",
-    },
-    {
-      label: t("workflowExecutions.transactionIdLabel"),
-      key: "transaction_id",
-      type: "string",
-    },
-    {
-      label: t("fields.status"),
-      key: "state",
-      type: "select",
-      multiple: true,
-      options: Object.values(TransactionState).map((state) => ({
-        label: getTransactionState(t, state),
-        value: state,
-      })),
-    },
-    { label: t("fields.createdAt"), key: "created_at", type: "date" },
-  ]
-
-  return filters
+  return useMemo(
+    () => [
+      filterHelper.accessor("status", {
+        type: "multiselect",
+        label: t("fields.status"),
+        options: (Object.keys(EXECUTION_STATUS_COLOR) as ExecutionStatus[]).map(
+          (status) => ({
+            label: t(`workflowExecutions.status.${status}`),
+            value: status,
+          })
+        ),
+      }),
+      filterHelper.accessor("workflow_id", {
+        type: "string",
+        label: t("workflowExecutions.workflowIdLabel"),
+      }),
+      ...dateFilters.filter((filter) => filter.id === "created_at"),
+    ],
+    [dateFilters, t]
+  )
 }

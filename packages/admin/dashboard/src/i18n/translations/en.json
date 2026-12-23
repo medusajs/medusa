@@ -3576,8 +3576,99 @@
     "progressLabel": "Progress",
     "stepsCompletedLabel_one": "{{completed}} of {{count}} step",
     "stepsCompletedLabel_other": "{{completed}} of {{count}} steps",
+    "views": {
+      "label": "Filter by progress",
+      "all": "All",
+      "in_progress": "In progress",
+      "needs_attention": "Needs attention",
+      "finished": "Finished"
+    },
+    "fields": {
+      "workflow": "Workflow",
+      "notableStep": "Current or failed step",
+      "duration": "Duration",
+      "started": "Started",
+      "startedBy": "Started by",
+      "runId": "Run ID",
+      "keptUntil": "Kept until"
+    },
+    "scheduledFor": "Job, {{date}}",
+    "notFinished": "Not finished",
+    "noExpiry": "No expiry date",
+    "startedBy": {
+      "workflow": "Another workflow",
+      "job": "Job schedule",
+      "code": "API or code"
+    },
+    "status": {
+      "pending": "Not started",
+      "running": "Running",
+      "waiting": "Waiting",
+      "compensating": "Reverting",
+      "succeeded": "Succeeded",
+      "compensated": "Reverted",
+      "cancelled": "Cancelled",
+      "failed": "Revert failed"
+    },
+    "stepStatus": {
+      "pending": "Not started",
+      "running": "Running",
+      "waiting": "Waiting",
+      "retry_scheduled": "Retrying",
+      "succeeded": "Succeeded",
+      "skipped": "Skipped",
+      "failed": "Failed",
+      "timed_out": "Timed out",
+      "compensating": "Reverting",
+      "compensated": "Reverted",
+      "compensation_failed": "Revert failed",
+      "not_reached": "Not reached"
+    },
+    "notice": {
+      "failedTitle": "{{step}} failed",
+      "timedOutTitle": "{{step}} timed out",
+      "revertFailedTitle_one": "{{count}} step couldn't be reverted, so data may be inconsistent",
+      "revertFailedTitle_other": "{{count}} steps couldn't be reverted, so data may be inconsistent",
+      "revertFailedBody": "Reverting {{step}} failed: {{message}}",
+      "failedBody": "The execution stopped and couldn't be reverted.",
+      "waitingTitle": "Waiting for a response to {{step}}",
+      "waitingBody": "This step completes when your application or a user responds.",
+      "waitingDeadline": "If nothing responds by {{date}}, the step times out.",
+      "retryingTitle": "Retrying {{step}}",
+      "retryingBody": "Attempt {{attempt}} failed: {{message}}"
+    },
+    "steps": {
+      "title": "Steps",
+      "step": "Step",
+      "nested": "Nested",
+      "async": "Async",
+      "selected": "Selected step",
+      "attempts": "Attempts",
+      "timesOut": "Times out",
+      "maxRetries": "Retries",
+      "revertible": "Can be reverted",
+      "yes": "Yes",
+      "no": "No",
+      "none": "None",
+      "nestedExecution": "Nested execution",
+      "viewExecution": "View {{name}}",
+      "error": "Error",
+      "revertError": "Revert error",
+      "output": "Output",
+      "revertInput": "Revert input"
+    },
+    "inputTitle": "Input",
+    "resultTitle": "Result",
     "list": {
-      "noRecordsMessage": "No workflows have been executed, yet."
+      "noRecordsMessage": "No workflows have been executed, yet.",
+      "empty": {
+        "heading": "No executions",
+        "description": "Executions of workflows that are kept after they finish appear here."
+      },
+      "filtered": {
+        "heading": "No results",
+        "description": "No executions match the current filters."
+      }
     },
     "history": {
       "sectionTitle": "History",
