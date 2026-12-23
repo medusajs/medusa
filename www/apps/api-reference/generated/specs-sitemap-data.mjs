@@ -723,6 +723,8 @@ export const specsSitemapData = {
       "operationSectionIds": [
         "workflows-executions_getworkflowsexecutions",
         "workflows-executions_getworkflowsexecutionsid",
+        "workflows-executions_postworkflowsexecutionsworkflow_idcancel",
+        "workflows-executions_postworkflowsexecutionsworkflow_idcompensationretry",
         "workflows-executions_postworkflowsexecutionsworkflow_idrun",
         "workflows-executions_postworkflowsexecutionsworkflow_idstepsfailure",
         "workflows-executions_postworkflowsexecutionsworkflow_idstepssuccess",

@@ -1028,6 +1028,21 @@
   "GET /admin/workflows-executions/{id}": {
     "js-sdk": "sdk.admin.workflowExecution.retrieve(\"wrk_123\")\n.then(({ workflow_execution }) => {\n  console.log(workflow_execution)\n})"
   },
+  "POST /admin/workflows-executions/{workflowid}/run": {
+    "js-sdk": "sdk.admin.workflowExecution.run(\"create-order\", { input: {} })\n.then((data) => {\n  console.log(data)\n})"
+  },
+  "POST /admin/workflows-executions/{workflowid}/cancel": {
+    "js-sdk": "sdk.admin.workflowExecution.cancel(\"create-order\", { transaction_id: \"123\" })\n.then((data) => {\n  console.log(data)\n})"
+  },
+  "POST /admin/workflows-executions/{workflowid}/compensation/retry": {
+    "js-sdk": "sdk.admin.workflowExecution.retryCompensation(\"create-order\", { transaction_id: \"123\" })\n.then((data) => {\n  console.log(data)\n})"
+  },
+  "POST /admin/workflows-executions/{workflowid}/steps/success": {
+    "js-sdk": "sdk.admin.workflowExecution.setStepSuccess(\"create-order\", { transaction_id: \"123\", step_id: \"step-1\" })\n.then((data) => {\n  console.log(data)\n})"
+  },
+  "POST /admin/workflows-executions/{workflowid}/steps/failure": {
+    "js-sdk": "sdk.admin.workflowExecution.setStepFailure(\"create-order\", { transaction_id: \"123\", step_id: \"step-1\" })\n.then((data) => {\n  console.log(data)\n})"
+  },
   "POST /admin/shipping-option-types": {
     "js-sdk": "sdk.admin.shippingOptionType.create({\n  label: \"Standard\",\n  code: \"standard\",\n  description: \"Ship in 2-3 days.\"\n})\n.then(({ shipping_option_type }) => {\n  console.log(shipping_option_type)\n})"
   },
