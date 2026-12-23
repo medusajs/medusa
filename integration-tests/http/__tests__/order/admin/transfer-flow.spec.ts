@@ -230,6 +230,53 @@ medusaIntegrationTestRunner({
         expect(orderChangesResult.length).toEqual(0)
       })
 
+      it("should not treat a pending order transfer as an order edit", async () => {
+        await api.post(
+          `/admin/orders/${order.id}/transfer`,
+          { customer_id: customer.id },
+          adminHeaders
+        )
+
+        const itemsError = await api
+          .post(
+            `/admin/order-edits/${order.id}/items`,
+            { items: [] },
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(itemsError.response.status).toEqual(400)
+        expect(itemsError.response.data.message).toEqual(
+          "An active Order Change is required to proceed"
+        )
+
+        const confirmError = await api
+          .post(`/admin/order-edits/${order.id}/confirm`, {}, adminHeaders)
+          .catch((e) => e)
+
+        expect(confirmError.response.status).toEqual(400)
+
+        const orderResult = (
+          await api.get(
+            `/admin/orders/${order.id}?fields=+customer_id`,
+            adminHeaders
+          )
+        ).data.order
+
+        expect(orderResult.customer_id).not.toEqual(customer.id)
+
+        const orderChanges = (
+          await api.get(`/admin/orders/${order.id}/changes`, adminHeaders)
+        ).data.order_changes
+
+        expect(orderChanges).toEqual([
+          expect.objectContaining({
+            change_type: "transfer",
+            status: "requested",
+          }),
+        ])
+      })
+
       it("should fail to request order transfer to a guest customer", async () => {
         const customer = (
           await api.post(
