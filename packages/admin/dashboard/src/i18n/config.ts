@@ -18,3 +18,7 @@ export const defaultI18nOptions: InitOptions = {
 export const formatLocaleCode = (code: string) => {
   return code.replace(/([a-z])([A-Z])/g, "$1-$2")
 }
+
+export const getCurrencyInputLocale = (code: string) => {
+  return `${formatLocaleCode(code)}-u-nu-latn`
+}

@@ -5,6 +5,7 @@ import { z } from "zod"
 import { Badge, CurrencyInput, Divider, Text } from "@medusajs/ui"
 import { CubeSolid } from "@medusajs/icons"
 import { i18n } from "../../../../../components/utilities/i18n"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { CurrencyInfo } from "../../../../../lib/data/currencies"
 import { PriceListUpdateCurrencyPrice } from "../../schemas"
 import { formatQuantityPrices } from "../../../common/utils"
@@ -138,7 +139,7 @@ const QuantityConditionItem = ({
   control: Control<QuantityPriceFormSchemaType>
   currency: CurrencyInfo
 }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
 
   return (
     <>
@@ -157,6 +158,9 @@ const QuantityConditionItem = ({
               <div className="flex flex-col gap-y-1">
                 <Form.Control>
                   <CurrencyInput
+                    intlConfig={{
+                      locale: getCurrencyInputLocale(i18n.language),
+                    }}
                     className="bg-ui-bg-field-component hover:bg-ui-bg-field-component-hover focus-visible:bg-ui-bg-field-component-hover"
                     placeholder={formatValue({
                       value: "0",

@@ -4,9 +4,11 @@ import CurrencyInput, {
   formatValue,
 } from "react-currency-input-field"
 import { Controller, ControllerRenderProps } from "react-hook-form"
+import { useTranslation } from "react-i18next"
 
 import { useCallback, useEffect, useState } from "react"
 import { useCombinedRefs } from "../../../hooks/use-combined-refs"
+import { getCurrencyInputLocale } from "../../../i18n/config"
 import { CurrencyInfo, currencies } from "../../../lib/data/currencies"
 import { useDataGridCell, useDataGridCellError } from "../hooks"
 import { DataGridCellProps, InputProps } from "../types"
@@ -64,6 +66,7 @@ const Inner = ({
     onChange,
     ...attributes
   } = inputProps
+  const { i18n } = useTranslation()
 
   const formatter = useCallback(
     (value?: string | number) => {
@@ -135,6 +138,7 @@ const Inner = ({
         onFocus={onFocus}
         decimalScale={currencyInfo.decimal_digits}
         decimalsLimit={currencyInfo.decimal_digits}
+        intlConfig={{ locale: getCurrencyInputLocale(i18n.language) }}
         autoComplete="off"
         tabIndex={-1}
       />
