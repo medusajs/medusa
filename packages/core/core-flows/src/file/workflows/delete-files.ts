@@ -11,6 +11,10 @@ export const deleteFilesWorkflowId = "delete-files"
  * The [File Module Provider](https://docs.medusajs.com/resources/infrastructure-modules/file) installed
  * in your application will be used to delete the file from storage.
  * 
+ * If any of the files is used by other records, such as product images, or was stored by another File Module
+ * Provider, the workflow throws an error and no files are deleted. To protect the files that your custom data models
+ * use, create references to their assets with the `createAssetReferencesStep`.
+ *
  * You can use this workflow within your customizations or your own custom workflows, allowing you to
  * delete files within your custom flows.
  * 

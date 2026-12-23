@@ -132,6 +132,8 @@ await fileModuleService.deleteAssetReferences({
 })
 ```
 
+Admin users can also unlink a record from a file in the Medusa Admin. This deletes the reference and emits the `asset-reference.deleted` event, whose payload is `{ id, asset_id, reference, reference_id }`. Listen to it in a subscriber to update your record, such as to remove a brand's logo.
+
 Medusa manages the references of product images for you.
 
 ## Configuration
