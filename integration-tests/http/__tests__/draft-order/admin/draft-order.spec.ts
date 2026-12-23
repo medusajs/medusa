@@ -314,6 +314,49 @@ medusaIntegrationTestRunner({
       })
     })
 
+    describe("POST /draft-orders/:id/edit with a pending order transfer", () => {
+      it("should not treat the pending transfer as a draft order edit", async () => {
+        const [customer] = await getContainer()
+          .resolve(ModuleRegistrationName.CUSTOMER)
+          .createCustomers([{ email: "transfer@test.com", has_account: true }])
+
+        await api.post(
+          `/admin/orders/${testDraftOrder.id}/transfer`,
+          { customer_id: customer.id },
+          adminHeaders
+        )
+
+        const itemsError = await api
+          .post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/items`,
+            { items: [] },
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(itemsError.response.status).toEqual(400)
+
+        const confirmError = await api
+          .post(
+            `/admin/draft-orders/${testDraftOrder.id}/edit/confirm`,
+            {},
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(confirmError.response.status).toEqual(400)
+
+        const draftOrder = (
+          await api.get(
+            `/admin/draft-orders/${testDraftOrder.id}?fields=+customer_id`,
+            adminHeaders
+          )
+        ).data.draft_order
+
+        expect(draftOrder.customer_id).not.toEqual(customer.id)
+      })
+    })
+
     describe("POST /draft-orders/:id/convert-to-order", () => {
       let product
       let inventoryItemLarge
