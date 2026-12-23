@@ -158,6 +158,16 @@ jobs:
           anthropic_federation_rule_id: ${{ secrets.ANTHROPIC_FEDERATION_RULE_ID_TRIAGE_DEPENDABOT_ALERTS }}
           anthropic_organization_id: ${{ secrets.ANTHROPIC_ORGANIZATION_ID }}
           anthropic_service_account_id: ${{ secrets.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          # The env scrub forces the sandbox's write isolation on: yarn writes to ~/.yarn/berry
+          # and the prompt has Bash create /tmp/dependabot-fix, both outside the repo.
+          settings: |
+            {
+              "sandbox": {
+                "filesystem": {
+                  "allowWrite": ["~/.yarn/berry", "/tmp/dependabot-fix"]
+                }
+              }
+            }
           # Deliberately NO GitHub API access: the alert details are pre-fetched
           # into a file, so Claude needs no token and can only edit files + refresh
           # the lockfile. npm view / yarn are registry ops that need no auth.

@@ -1,5 +1,60 @@
 # Change Log
 
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies [[`67141f7`](https://github.com/medusajs/medusa/commit/67141f70e9f93537039fa1ef7cf878cad3a28eff), [`d8ffb71`](https://github.com/medusajs/medusa/commit/d8ffb71ee45c03bf5e1f8516ded6604f14891b2c), [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/core-flows@2.25.3
+  - @medusajs/medusa@2.25.3
+  - @medusajs/framework@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18417](https://github.com/medusajs/medusa/pull/18417) [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,utils,types,workflows,test-utils): add idle mode, Redis wake-ups, a separate-database mode and metrics to the Postgres event bus, sharing the dispatcher pool and Redis notifier with the workflow engine, and mark generated subscriber ids on their descriptors
+
+- Updated dependencies [[`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee), [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174), [`351590b`](https://github.com/medusajs/medusa/commit/351590bd735c35abdb756cbd0cebb2623de5d074), [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9), [`89d2c04`](https://github.com/medusajs/medusa/commit/89d2c04cf40f1aee478f0a1e22a75f46d811a845), [`b159f75`](https://github.com/medusajs/medusa/commit/b159f755c3fae1757bfa6a47a42edf8225c7e0fc)]:
+  - @medusajs/core-flows@2.25.2
+  - @medusajs/medusa@2.25.2
+  - @medusajs/framework@2.25.2
+
+## 2.25.1
+
+### Patch Changes
+
+- [#18440](https://github.com/medusajs/medusa/pull/18440) [`8a07571`](https://github.com/medusajs/medusa/commit/8a0757199d0c8a32bb3a9b1a7da8cffdd54df125) Thanks [@sradevski](https://github.com/sradevski)! - fix(test-utils): register the feature flags set in the config before the integration test runner loads the modules
+
+- [#17177](https://github.com/medusajs/medusa/pull/17177) [`2f8579b`](https://github.com/medusajs/medusa/commit/2f8579b67864da49ca9d0e5fbaf3510b5ce01315) Thanks [@AyeshaWaseemAhmad](https://github.com/AyeshaWaseemAhmad)! - fix(utils,test-utils): create module tables in the configured database schema
+
+  Module migrations run unqualified SQL, but the connection `mikroOrmCreateConnection` builds for them did not set a `search_path`. With a custom `databaseSchema`, only the `mikro_orm_migrations` table landed in that schema and the module tables were created in `public`. The connection now resolves tables in the requested schema.
+
+  `medusaIntegrationTestRunner` exposed a `schema` option but never applied it to the Medusa config. It now sets `projectConfig.databaseSchema` and creates the schema before the migrations run.
+
+- Updated dependencies [[`081a35c`](https://github.com/medusajs/medusa/commit/081a35cdf9986b654e18506be887f204dff89e81), [`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713), [`9177492`](https://github.com/medusajs/medusa/commit/9177492b43d77c8775daade0f85f89b7b8003d0c), [`658f50e`](https://github.com/medusajs/medusa/commit/658f50e8ee447d1ea04cc61caeded96671e32756), [`258c174`](https://github.com/medusajs/medusa/commit/258c1741850c2f575fd9ea393ef5569f9a5fa2cb), [`6523cc4`](https://github.com/medusajs/medusa/commit/6523cc491712582fed970b47116c0472a5a1d1fc), [`3e14d00`](https://github.com/medusajs/medusa/commit/3e14d005efeab13a59e520024c48cfca82436bbf), [`98b526d`](https://github.com/medusajs/medusa/commit/98b526d561bd495b12a4be9f982b768076081561), [`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63), [`b4d5476`](https://github.com/medusajs/medusa/commit/b4d5476c9c33a53bf14559c0d555205eef9dbf29)]:
+  - @medusajs/core-flows@2.25.1
+  - @medusajs/medusa@2.25.1
+  - @medusajs/framework@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies [[`60880e8`](https://github.com/medusajs/medusa/commit/60880e82269f07efe41fa38fc759e7ba0d48b3b3), [`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54), [`6eab5a6`](https://github.com/medusajs/medusa/commit/6eab5a6b014d87256945e50ecc08cedc0b19b4b2), [`93f1c81`](https://github.com/medusajs/medusa/commit/93f1c8126220e8dec166187bc5e7b88bd7b39fbc), [`381cc11`](https://github.com/medusajs/medusa/commit/381cc11fcfc3801827559bbf257f02761b05b2df), [`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`c48790a`](https://github.com/medusajs/medusa/commit/c48790a70c0d216188972e44c79c21eec05aea3b), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/medusa@2.25.0
+  - @medusajs/core-flows@2.25.0
+  - @medusajs/framework@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies [[`3a66a87`](https://github.com/medusajs/medusa/commit/3a66a87cd39be5afa3552035d2cf3e1d8556b474), [`d771bce`](https://github.com/medusajs/medusa/commit/d771bcec9b66acb6501295ba8a1e7c23e46e18e6)]:
+  - @medusajs/medusa@2.24.3
+  - @medusajs/framework@2.24.3
+  - @medusajs/core-flows@2.24.3
+
 ## 2.24.2
 
 ### Patch Changes

@@ -735,4 +735,58 @@ describe("prepareListQuery", () => {
       })
     })
   })
+
+  describe("dropped fields logging", () => {
+    const buildReq = () => {
+      const logger = { debug: jest.fn() }
+      const req = {
+        method: "GET",
+        path: "/store/products",
+        scope: { resolve: jest.fn(() => logger) },
+      } as any
+
+      return { req, logger }
+    }
+
+    it("should log the fields removed by the allowed and disallowed lists", async () => {
+      const { req, logger } = buildReq()
+
+      const result = await prepareListQuery(
+        {
+          fields: "id,title,brand.id,brand.name,orders.email",
+          limit: 10,
+          offset: 0,
+        },
+        {
+          entity: "product",
+          allowed: ["id", "title", "brand.name", "orders.email"],
+          disallowed: ["orders"],
+          isList: true,
+        },
+        req
+      )
+
+      expect(result.remoteQueryConfig.fields).toEqual([
+        "id",
+        "title",
+        "brand.name",
+      ])
+      expect(logger.debug).toHaveBeenCalledTimes(1)
+      expect(logger.debug).toHaveBeenCalledWith(
+        "Fields removed from the query on GET /store/products because they aren't allowed: brand.id, orders.email"
+      )
+    })
+
+    it("should not log when no field is removed", async () => {
+      const { req, logger } = buildReq()
+
+      await prepareListQuery(
+        { fields: "id,title", limit: 10, offset: 0 },
+        { entity: "product", allowed: ["id", "title"], isList: true },
+        req
+      )
+
+      expect(logger.debug).not.toHaveBeenCalled()
+    })
+  })
 })

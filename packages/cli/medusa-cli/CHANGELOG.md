@@ -1,5 +1,54 @@
 # Change Log
 
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies [[`71ecb40`](https://github.com/medusajs/medusa/commit/71ecb409c7b0964e9f72f27fd85773eb086ffcfc)]:
+  - @medusajs/utils@2.25.3
+  - @medusajs/deps@2.25.3
+  - @medusajs/telemetry@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18467](https://github.com/medusajs/medusa/pull/18467) [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(framework,admin-bundler,http-types-generator,cli): update glob to 15.0.9
+
+- Updated dependencies [[`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc)]:
+  - @medusajs/utils@2.25.2
+  - @medusajs/deps@2.25.2
+  - @medusajs/telemetry@2.25.2
+
+## 2.25.1
+
+### Patch Changes
+
+- [#18311](https://github.com/medusajs/medusa/pull/18311) [`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(bundler,medusa,cli): add medusa bundle:analyze to inspect a bundled build
+
+- Updated dependencies [[`20a52f4`](https://github.com/medusajs/medusa/commit/20a52f457e8b0ef5b0ca3c8d5e673973a5eda44b), [`8ee8206`](https://github.com/medusajs/medusa/commit/8ee82063d51a0f8b2ec0fd613c5c66efee9ba699), [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19), [`c4351cd`](https://github.com/medusajs/medusa/commit/c4351cda48eb6c76e445ab7ca25e72b5ff56c353), [`297af7a`](https://github.com/medusajs/medusa/commit/297af7a0427c34f94929d573f1ecd1af629797a1), [`2f8579b`](https://github.com/medusajs/medusa/commit/2f8579b67864da49ca9d0e5fbaf3510b5ce01315)]:
+  - @medusajs/utils@2.25.1
+  - @medusajs/deps@2.25.1
+  - @medusajs/telemetry@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/utils@2.25.0
+  - @medusajs/deps@2.25.0
+  - @medusajs/telemetry@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/utils@2.24.3
+  - @medusajs/deps@2.24.3
+  - @medusajs/telemetry@2.24.3
+
 ## 2.24.2
 
 ### Patch Changes

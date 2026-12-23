@@ -367,8 +367,8 @@
     "sorting": {
       "alphabeticallyAsc": "A'dan Z'ye",
       "alphabeticallyDesc": "Z'den A'ya",
-      "dateAsc": "Yeniden eskiye",
-      "dateDesc": "Eskiye yeniden"
+      "dateAsc": "Eskiye yeniden",
+      "dateDesc": "Yeniden eskiye"
     },
     "radio": {
       "yes": "Evet",
@@ -435,7 +435,7 @@
     }
   },
   "sales_channels": {
-    "availableIn": "<0>{{x}}</0> satış kanalından <1>{{y}}</1> tanesinde mevcut"
+    "availableIn": "<1>{{y}}</1> satış kanalından <0>{{x}}</0> tanesinde mevcut"
   },
   "products": {
     "domain": "Ürünler",

@@ -99,6 +99,8 @@ export interface RemoteExpandProperty {
   expands?: RemoteNestedExpands
   /** True when this node was synthesized from a fieldAlias rewrite. */
   isAliasMapping?: boolean
+  /** Cross-module joins compiled for the root fetch; set on the root node only. */
+  crossModuleJoins?: CrossModuleJoinSpec[]
 }
 
 export type ExecutionStage = {

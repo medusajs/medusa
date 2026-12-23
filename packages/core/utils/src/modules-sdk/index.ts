@@ -1,6 +1,7 @@
 export * from "./build-query"
 export * from "./create-medusa-mikro-orm-event-subscriber"
 export * from "./create-pg-connection"
+export * from "./dispatcher-pool"
 export * from "./decorators"
 export * from "./define-link"
 export * from "./definition"

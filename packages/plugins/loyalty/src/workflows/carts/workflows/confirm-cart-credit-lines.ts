@@ -288,10 +288,10 @@ export const confirmCartCreditLinesWorkflow = createWorkflow(
       storeCreditAccounts: debitedAccountsQuery.data,
     });
 
-    debitAccountsWorkflow.runAsStep({
+    const debits = debitAccountsWorkflow.runAsStep({
       input: debitAccountsInput,
     });
 
-    return new WorkflowResponse([]);
+    return new WorkflowResponse(debits);
   }
 );

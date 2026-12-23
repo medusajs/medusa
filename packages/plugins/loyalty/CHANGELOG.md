@@ -1,5 +1,77 @@
 # @medusajs/loyalty-plugin
 
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies [[`33ca9c4`](https://github.com/medusajs/medusa/commit/33ca9c417b793915d431f29bde82982892437473), [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/dashboard@2.25.3
+  - @medusajs/medusa@2.25.3
+  - @medusajs/cli@2.25.3
+  - @medusajs/framework@2.25.3
+  - @medusajs/test-utils@2.25.3
+  - @medusajs/admin-sdk@2.25.3
+  - @medusajs/icons@2.25.3
+  - @medusajs/ui@4.3.10
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18459](https://github.com/medusajs/medusa/pull/18459) [`d8c9d3b`](https://github.com/medusajs/medusa/commit/d8c9d3bb1dc3105dc1b6f44ffa39f8a8311110a9) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(loyalty-plugin): restore store credit and gift card debits when payment authorization fails
+
+- Updated dependencies [[`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee), [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174), [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc), [`351590b`](https://github.com/medusajs/medusa/commit/351590bd735c35abdb756cbd0cebb2623de5d074), [`5bde1e5`](https://github.com/medusajs/medusa/commit/5bde1e5a531f9928140d423f965378fd3ab3d6b1), [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9), [`89d2c04`](https://github.com/medusajs/medusa/commit/89d2c04cf40f1aee478f0a1e22a75f46d811a845), [`b159f75`](https://github.com/medusajs/medusa/commit/b159f755c3fae1757bfa6a47a42edf8225c7e0fc)]:
+  - @medusajs/medusa@2.25.2
+  - @medusajs/dashboard@2.25.2
+  - @medusajs/framework@2.25.2
+  - @medusajs/cli@2.25.2
+  - @medusajs/test-utils@2.25.2
+  - @medusajs/admin-sdk@2.25.2
+  - @medusajs/icons@2.25.2
+  - @medusajs/ui@4.3.9
+
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies [[`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713), [`69399f0`](https://github.com/medusajs/medusa/commit/69399f04a968fd7af922efba33852354a1a746c1), [`b57cacb`](https://github.com/medusajs/medusa/commit/b57cacbc41058497a0dfc57405436cd2885f7adc), [`3437745`](https://github.com/medusajs/medusa/commit/3437745fdb71225424b527a28fbbd26c446727a0), [`9167d7f`](https://github.com/medusajs/medusa/commit/9167d7fceaf8357d79469d88428cf86712316f93), [`9177492`](https://github.com/medusajs/medusa/commit/9177492b43d77c8775daade0f85f89b7b8003d0c), [`658f50e`](https://github.com/medusajs/medusa/commit/658f50e8ee447d1ea04cc61caeded96671e32756), [`258c174`](https://github.com/medusajs/medusa/commit/258c1741850c2f575fd9ea393ef5569f9a5fa2cb), [`5d55b16`](https://github.com/medusajs/medusa/commit/5d55b1628292412af05a29a5bebfdc03b08d0606), [`399e36e`](https://github.com/medusajs/medusa/commit/399e36eefa175ebcd3402858eb9c8db7f57027d1), [`f631728`](https://github.com/medusajs/medusa/commit/f63172847dd66226c181886caaa7681f9fa71817), [`98b526d`](https://github.com/medusajs/medusa/commit/98b526d561bd495b12a4be9f982b768076081561), [`8a07571`](https://github.com/medusajs/medusa/commit/8a0757199d0c8a32bb3a9b1a7da8cffdd54df125), [`2f8579b`](https://github.com/medusajs/medusa/commit/2f8579b67864da49ca9d0e5fbaf3510b5ce01315), [`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63), [`b4d5476`](https://github.com/medusajs/medusa/commit/b4d5476c9c33a53bf14559c0d555205eef9dbf29)]:
+  - @medusajs/medusa@2.25.1
+  - @medusajs/cli@2.25.1
+  - @medusajs/dashboard@2.25.1
+  - @medusajs/test-utils@2.25.1
+  - @medusajs/framework@2.25.1
+  - @medusajs/admin-sdk@2.25.1
+  - @medusajs/icons@2.25.1
+  - @medusajs/ui@4.3.8
+
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies [[`60880e8`](https://github.com/medusajs/medusa/commit/60880e82269f07efe41fa38fc759e7ba0d48b3b3), [`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54), [`93f1c81`](https://github.com/medusajs/medusa/commit/93f1c8126220e8dec166187bc5e7b88bd7b39fbc), [`381cc11`](https://github.com/medusajs/medusa/commit/381cc11fcfc3801827559bbf257f02761b05b2df), [`3a47f58`](https://github.com/medusajs/medusa/commit/3a47f580703e8d11204325a4c525f9aad8884e92), [`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/medusa@2.25.0
+  - @medusajs/dashboard@2.25.0
+  - @medusajs/framework@2.25.0
+  - @medusajs/test-utils@2.25.0
+  - @medusajs/admin-sdk@2.25.0
+  - @medusajs/cli@2.25.0
+  - @medusajs/icons@2.25.0
+  - @medusajs/ui@4.3.7
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies [[`3a66a87`](https://github.com/medusajs/medusa/commit/3a66a87cd39be5afa3552035d2cf3e1d8556b474), [`d771bce`](https://github.com/medusajs/medusa/commit/d771bcec9b66acb6501295ba8a1e7c23e46e18e6), [`5bd43c0`](https://github.com/medusajs/medusa/commit/5bd43c010933533d0c49783281b0d27c6e48767a)]:
+  - @medusajs/medusa@2.24.3
+  - @medusajs/dashboard@2.24.3
+  - @medusajs/test-utils@2.24.3
+  - @medusajs/framework@2.24.3
+  - @medusajs/admin-sdk@2.24.3
+  - @medusajs/cli@2.24.3
+  - @medusajs/icons@2.24.3
+  - @medusajs/ui@4.3.6
+
 ## 2.24.2
 
 ### Patch Changes

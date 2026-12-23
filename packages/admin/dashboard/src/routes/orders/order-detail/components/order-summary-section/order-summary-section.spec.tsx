@@ -20,6 +20,7 @@ vi.mock("react-i18next", () => ({
 vi.mock("../../../../../hooks/use-resource-permissions", () => {
   const allowed = () => ({ canCreate: true, canUpdate: true })
   return {
+    useCapturePermissions: allowed,
     useOrderChangePermissions: allowed,
     useOrderClaimPermissions: allowed,
     useOrderExchangePermissions: allowed,

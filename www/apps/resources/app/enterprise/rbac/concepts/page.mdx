@@ -106,18 +106,6 @@ Some operations affect the whole application rather than a single commerce resou
     <Table.Row>
       <Table.Cell>
 
-Running a workflow with the [Execute Workflow API route](!api!/admin/workflows-executions/execute-a-workflow) (`POST /admin/workflows-executions/:workflow_id/run`).
-
-      </Table.Cell>
-      <Table.Cell>
-
-`workflow_execution:create`
-
-      </Table.Cell>
-    </Table.Row>
-    <Table.Row>
-      <Table.Cell>
-
 Listing search indexes (`GET /admin/search-indexes`).
 
       </Table.Cell>
@@ -191,6 +179,12 @@ Setting the default [layout configuration](../../../commerce-modules/settings/la
 </Table>
 
 The `view_configuration` and `layout_configuration` policies only guard the system defaults that apply to every user. Admin users can manage their own personal view and layout configurations without them.
+
+### Running Workflows Requires the Super Admin Policy
+
+The [Execute Workflow API route](!api!/admin/workflows-executions/execute-a-workflow) (`POST /admin/workflows-executions/:workflow_id/run`) requires the `*:*` wildcard policy, such as through the Super Admin role. This route runs any registered workflow with any input, which bypasses the policies of the API routes that normally run that workflow. So, no other policy grants access to it.
+
+To show or hide the actions that run a workflow in your dashboard, check whether the [Authenticated Actor's Permissions route](../api-routes/page.mdx#authenticated-actors-permissions-route) returns `*:*` in its `permissions`.
 
 <Note type="warning">
 

@@ -1828,6 +1828,10 @@ export const filesMap = [
     "pathname": "/medusa-cli/commands/build"
   },
   {
+    "filePath": "/www/apps/resources/app/medusa-cli/commands/bundle-analyze/page.mdx",
+    "pathname": "/medusa-cli/commands/bundle-analyze"
+  },
+  {
     "filePath": "/www/apps/resources/app/medusa-cli/commands/codemod/page.mdx",
     "pathname": "/medusa-cli/commands/codemod"
   },
@@ -4160,6 +4164,10 @@ export const filesMap = [
     "pathname": "/references/medusa-workflows/steps/validateCartPaymentsStep"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartShippingCountryStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/validateCartShippingCountryStep"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartShippingOptionsPriceStep/page.json",
     "pathname": "/references/medusa-workflows/steps/validateCartShippingOptionsPriceStep"
   },
@@ -4314,6 +4322,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartPaymentsStepId/page.json",
     "pathname": "/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartPaymentsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartShippingCountryStepId/page.json",
+    "pathname": "/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartShippingCountryStepId"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/variables/core_flows.Cart.Steps_Cart.validateCartShippingOptionsPriceStepId/page.json",
@@ -10582,6 +10594,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartPaymentsStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartPaymentsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartShippingCountryStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartShippingCountryStepInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/interfaces/core_flows.core_core_flows_src.ValidateCartShippingOptionsStepInput/page.json",
@@ -17508,12 +17524,32 @@ export const filesMap = [
     "pathname": "/references/js_sdk/admin/Views/properties/js_sdk.admin.Views.client"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.cancel/page.json",
+    "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.cancel"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.list/page.json",
     "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.list"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.retrieve/page.json",
     "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.retrieve"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.retryCompensation/page.json",
+    "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.retryCompensation"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.run/page.json",
+    "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.run"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.setStepFailure/page.json",
+    "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.setStepFailure"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.setStepSuccess/page.json",
+    "pathname": "/references/js_sdk/admin/WorkflowExecution/methods/js_sdk.admin.WorkflowExecution.setStepSuccess"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/WorkflowExecution/properties/js_sdk.admin.WorkflowExecution.client/page.json",
@@ -26156,6 +26192,10 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCancelOrderFulfillment"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCancelWorkflowExecution/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCancelWorkflowExecution"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCapturePayment/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminCapturePayment"
   },
@@ -27734,6 +27774,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminReservationResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminReservationResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryWorkflowCompensation/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryWorkflowCompensation"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminReturn/page.json",
@@ -29434,6 +29478,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.TransactionStepStatus/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.TransactionStepStatus"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.WorkflowExecutionStatus/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.WorkflowExecutionStatus"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.WorkflowExecutionStepStatus/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.WorkflowExecutionStepStatus"
   },
   {
     "filePath": "/www/apps/resources/references/types/IndexTypes/interfaces/types.IndexTypes.IIndexService/page.json",

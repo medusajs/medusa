@@ -36,6 +36,8 @@ import {
 } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { useCreatePromotion } from "../../../../../hooks/api/promotions"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
+import { castNumber } from "../../../../../lib/cast-number"
 import {
   currencies,
   getCurrencySymbol,
@@ -83,7 +85,7 @@ export const CreatePromotionForm = () => {
     [Tab.CAMPAIGN]: "not-started",
   })
 
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const direction = useDocumentDirection()
   const form = useForm<z.infer<typeof CreatePromotionSchema>>({
@@ -158,7 +160,7 @@ export const CreatePromotionForm = () => {
           application_method: {
             ...applicationMethodData,
             ...applicationMethodRuleData,
-            value: parseFloat(applicationMethodData.value as string) as number,
+            value: castNumber(applicationMethodData.value),
             target_rules: buildRulesData(targetRulesData),
             buy_rules: buildRulesData(buyRulesData),
             ...(promotionData.type === "buyget" && {
@@ -792,6 +794,11 @@ export const CreatePromotionForm = () => {
                                     {...field}
                                     min={0}
                                     code={currencyCode || "USD"}
+                                    intlConfig={{
+                                      locale: getCurrencyInputLocale(
+                                        i18n.language
+                                      ),
+                                    }}
                                     onValueChange={(_value, _name, values) =>
                                       onChange(values?.value)
                                     }

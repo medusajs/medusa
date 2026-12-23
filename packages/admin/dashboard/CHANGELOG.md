@@ -1,5 +1,87 @@
 # @medusajs/dashboard
 
+## 2.25.3
+
+### Patch Changes
+
+- [#16831](https://github.com/medusajs/medusa/pull/16831) [`33ca9c4`](https://github.com/medusajs/medusa/commit/33ca9c417b793915d431f29bde82982892437473) Thanks [@KevinLaucn](https://github.com/KevinLaucn)! - fix(dashboard): refine Simplified Chinese translations
+
+- [#18502](https://github.com/medusajs/medusa/pull/18502) [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,workflow-engine,types): cancel and rerun workflow executions, complete or fail waiting steps, and retry failed reverts from the admin
+
+- [#18478](https://github.com/medusajs/medusa/pull/18478) [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,types): redesign the workflow pages for the v2 workflow engine, with step timings, errors and results
+
+- Updated dependencies [[`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/js-sdk@2.25.3
+  - @medusajs/admin-shared@2.25.3
+  - @medusajs/icons@2.25.3
+  - @medusajs/ui@4.3.10
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18477](https://github.com/medusajs/medusa/pull/18477) [`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,medusa,dashboard): only authorize payment sessions of the order in the URL
+
+- [#17229](https://github.com/medusajs/medusa/pull/17229) [`5bde1e5`](https://github.com/medusajs/medusa/commit/5bde1e5a531f9928140d423f965378fd3ab3d6b1) Thanks [@RAmPAtel007](https://github.com/RAmPAtel007)! - fix(dashboard): correct reversed date sorting labels in the admin
+
+- [#18474](https://github.com/medusajs/medusa/pull/18474) [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,dashboard): require fulfillment_set:update to add a service zone to a fulfillment set
+
+- Updated dependencies [[`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/js-sdk@2.25.2
+  - @medusajs/admin-shared@2.25.2
+  - @medusajs/icons@2.25.2
+  - @medusajs/ui@4.3.9
+
+## 2.25.1
+
+### Patch Changes
+
+- [#18432](https://github.com/medusajs/medusa/pull/18432) [`69399f0`](https://github.com/medusajs/medusa/commit/69399f04a968fd7af922efba33852354a1a746c1) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't open a new empty return when cancelling the return form
+
+- [#18429](https://github.com/medusajs/medusa/pull/18429) [`b57cacb`](https://github.com/medusajs/medusa/commit/b57cacbc41058497a0dfc57405436cd2885f7adc) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't warn of missing inventory levels for claim and exchange items
+
+- [#18427](https://github.com/medusajs/medusa/pull/18427) [`3437745`](https://github.com/medusajs/medusa/commit/3437745fdb71225424b527a28fbbd26c446727a0) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show an error toast when saving prices or promotions fails
+
+- [#18431](https://github.com/medusajs/medusa/pull/18431) [`9167d7f`](https://github.com/medusajs/medusa/commit/9167d7fceaf8357d79469d88428cf86712316f93) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): swap the channel counts in the Turkish sales channels availability text
+
+- [#18445](https://github.com/medusajs/medusa/pull/18445) [`258c174`](https://github.com/medusajs/medusa/commit/258c1741850c2f575fd9ea393ef5569f9a5fa2cb) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa,dashboard): require capture:create to mark a payment collection as paid
+
+- [#18428](https://github.com/medusajs/medusa/pull/18428) [`5d55b16`](https://github.com/medusajs/medusa/commit/5d55b1628292412af05a29a5bebfdc03b08d0606) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): read promotion amounts with the admin language's decimal sign
+
+- [#18430](https://github.com/medusajs/medusa/pull/18430) [`399e36e`](https://github.com/medusajs/medusa/commit/399e36eefa175ebcd3402858eb9c8db7f57027d1) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): count only returned units in the estimated difference of RMA forms
+
+- [#18433](https://github.com/medusajs/medusa/pull/18433) [`f631728`](https://github.com/medusajs/medusa/commit/f63172847dd66226c181886caaa7681f9fa71817) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): render list page child routes like create forms only once
+
+- Updated dependencies []:
+  - @medusajs/js-sdk@2.25.1
+  - @medusajs/admin-shared@2.25.1
+  - @medusajs/icons@2.25.1
+  - @medusajs/ui@4.3.8
+
+## 2.25.0
+
+### Patch Changes
+
+- [#18333](https://github.com/medusajs/medusa/pull/18333) [`3a47f58`](https://github.com/medusajs/medusa/commit/3a47f580703e8d11204325a4c525f9aad8884e92) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(dashboard): show country names in the admin's selected language
+
+- Updated dependencies [[`810fbe7`](https://github.com/medusajs/medusa/commit/810fbe789425bfd2f78d80b7d0f23a890768a79c)]:
+  - @medusajs/js-sdk@2.25.0
+  - @medusajs/admin-shared@2.25.0
+  - @medusajs/icons@2.25.0
+  - @medusajs/ui@4.3.7
+
+## 2.24.3
+
+### Patch Changes
+
+- [#18341](https://github.com/medusajs/medusa/pull/18341) [`5bd43c0`](https://github.com/medusajs/medusa/commit/5bd43c010933533d0c49783281b0d27c6e48767a) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show region prices in the variant Prices card
+
+- Updated dependencies [[`9a7947c`](https://github.com/medusajs/medusa/commit/9a7947c8800315cf7fa6ca253fa36bd74da189a9)]:
+  - @medusajs/js-sdk@2.24.3
+  - @medusajs/admin-shared@2.24.3
+  - @medusajs/icons@2.24.3
+  - @medusajs/ui@4.3.6
+
 ## 2.24.2
 
 ### Patch Changes

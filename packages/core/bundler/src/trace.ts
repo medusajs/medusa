@@ -17,6 +17,7 @@ import path from "path"
 import { ENTRY_FILE_NAME } from "./constants"
 import { findPackageRoot, nearestPackageDir, readPackageName } from "./packages"
 import { BUILD_TOOLING, createLeftOut, type LeftOutInput } from "./selection"
+import { analyzeInWorkers } from "./trace-analysis"
 
 /**
  * What the trace needs, as plain data: it runs in another process.
@@ -45,50 +46,20 @@ export type Trace = {
  * native binaries, files read with fs, targets of requires esbuild can't
  * follow. Traced with @vercel/nft (as Next.js's standalone output is).
  */
-export async function traceFiles({
-  entries,
-  outDir,
-  nodeModulesRoot,
-  directory,
-  leftOut: leftOutInput,
-}: TraceInput): Promise<Trace> {
+export async function traceFiles(input: TraceInput): Promise<Trace> {
   const { nodeFileTrace } = require("@vercel/nft")
-  const leftOut = createLeftOut(leftOutInput)
-  // Only the project, its packages and linked ones: paths built at runtime
-  // (e.g. from os.homedir()) would otherwise pull in unrelated folders
-  const roots = new Set([nodeModulesRoot, outDir, directory])
-  for (const entry of entries) {
-    if (!entry.startsWith(nodeModulesRoot + path.sep)) {
-      const root = findPackageRoot(entry)
-      if (root) {
-        roots.add(root)
-      }
-    }
-  }
-  const rootList = [...roots]
-  const withinRoots = (file: string) =>
-    rootList.some((root) => file === root || file.startsWith(root + path.sep))
-  // Asked about the same path for each file that reaches it
-  const entryFile = path.join(outDir, ENTRY_FILE_NAME)
-  const ignored = new Map<string, boolean>()
-  const { fileList, reasons } = await nodeFileTrace(entries, {
-    base: "/",
-    processCwd: directory,
-    mixedModules: true,
-    ignore: (relative: string) => {
-      let result = ignored.get(relative)
-      if (result === undefined) {
-        const file = path.join("/", relative)
-        result =
-          file === entryFile ||
-          !withinRoots(file) ||
-          isBuildToolingPath(file) ||
-          leftOut(file)
-        ignored.set(relative, result)
-      }
-      return result
-    },
-  })
+  const { entries, outDir, directory } = input
+  const { fileList, reasons } = await analyzeInWorkers<{
+    fileList: Set<string>
+    reasons: Map<string, { type: string[]; parents: Set<string> }>
+  }>(input, () =>
+    nodeFileTrace(entries, {
+      base: "/",
+      processCwd: directory,
+      mixedModules: true,
+      ignore: createUntraced(input),
+    })
+  )
 
   const appPrefix = path.relative("/", outDir) + path.sep
   const isAppFile = (relative: string) =>
@@ -113,6 +84,51 @@ export async function traceFiles({
     }
   }
   return { files, dynamic, fromApp }
+}
+
+/**
+ * What @vercel/nft skips: the bundle's entry, anything outside the project
+ * and its packages, build tooling and what the build leaves out on purpose.
+ * Plain data in, so a worker thread can make the same one (trace-analysis.ts).
+ */
+export function createUntraced({
+  entries,
+  outDir,
+  nodeModulesRoot,
+  directory,
+  leftOut: leftOutInput,
+}: TraceInput): (relative: string) => boolean {
+  const leftOut = createLeftOut(leftOutInput)
+  // Only the project, its packages and linked ones: paths built at runtime
+  // (e.g. from os.homedir()) would otherwise pull in unrelated folders
+  const roots = new Set([nodeModulesRoot, outDir, directory])
+  for (const entry of entries) {
+    if (!entry.startsWith(nodeModulesRoot + path.sep)) {
+      const root = findPackageRoot(entry)
+      if (root) {
+        roots.add(root)
+      }
+    }
+  }
+  const rootList = [...roots]
+  const withinRoots = (file: string) =>
+    rootList.some((root) => file === root || file.startsWith(root + path.sep))
+  // Asked about the same path for each file that reaches it
+  const entryFile = path.join(outDir, ENTRY_FILE_NAME)
+  const ignored = new Map<string, boolean>()
+  return (relative: string) => {
+    let result = ignored.get(relative)
+    if (result === undefined) {
+      const file = path.join("/", relative)
+      result =
+        file === entryFile ||
+        !withinRoots(file) ||
+        isBuildToolingPath(file) ||
+        leftOut(file)
+      ignored.set(relative, result)
+    }
+    return result
+  }
 }
 
 /**
@@ -268,16 +284,106 @@ function isBuildToolingPath(file: string): boolean {
   return !!match && BUILD_TOOLING.test(match[1].split(path.sep).join("/"))
 }
 
+// A package's own files, without the packages installed inside it: those are
+// copied as packages of their own
+function copyPackage(root: string, destination: string) {
+  mkdirSync(path.dirname(destination), { recursive: true })
+  cpSync(root, destination, {
+    recursive: true,
+    dereference: true,
+    filter: (src) =>
+      !src.slice(root.length).includes(`${path.sep}node_modules`),
+  })
+}
+
+// Calls `found` with each installed dependency (optional ones included) of the
+// package at `root`, and the real root it resolves to from there
+function queueDependencies(
+  root: string,
+  pkg: { dependencies?: object; optionalDependencies?: object },
+  found: (dependency: string, dependencyRoot: string) => void
+) {
+  const req = createRequire(path.join(root, "package.json"))
+  for (const dependency of Object.keys({
+    ...pkg.dependencies,
+    ...pkg.optionalDependencies,
+  })) {
+    let dependencyRoot: string | undefined
+    try {
+      dependencyRoot = path.dirname(req.resolve(`${dependency}/package.json`))
+    } catch {
+      try {
+        dependencyRoot = findPackageRoot(req.resolve(dependency)) ?? undefined
+      } catch {
+        // An optional dependency may not be installed on this platform.
+      }
+    }
+    if (dependencyRoot) {
+      found(dependency, realpathSync(dependencyRoot))
+    }
+  }
+}
+
 /**
  * Copies packages into `<outDir>/node_modules`, with their dependencies.
- * Returns where each copied package is installed, by name.
+ *
+ * A package installed in `nodeModulesRoot` is copied at the same path under
+ * it, with the links (pnpm's) its dependents find it through, so several
+ * versions of one package can be copied and each package finds the version it
+ * was installed with. A package installed anywhere else (a linked workspace
+ * package) is copied to `node_modules/<name>`, where only one version fits.
+ *
+ * Returns the source root of each copied package, by where it's copied in the
+ * output's node_modules.
  */
 export function vendorPackages(
   roots: Iterable<string>,
   outDir: string,
-  logger: { warn(message: string): void } = console
+  logger: { warn(message: string): void } = console,
+  nodeModulesRoot?: string
 ) {
   const target = path.join(outDir, "node_modules")
+  const isInstalled = (dir: string) =>
+    !!nodeModulesRoot &&
+    dir.startsWith(nodeModulesRoot + path.sep) &&
+    !dir.startsWith(target + path.sep)
+  // Where a package's copy goes in the output's node_modules
+  const destinationOf = (root: string, name: string) =>
+    isInstalled(root) ? path.relative(nodeModulesRoot!, root) : name
+  // Recreates, in the output, a link that points at a package that is copied,
+  // pointing at its copy
+  const copyLink = (link: string, root: string, name: string) => {
+    const destination = path.join(target, path.relative(nodeModulesRoot!, link))
+    if (lstatSync(destination, { throwIfNoEntry: false })) {
+      return
+    }
+    mkdirSync(path.dirname(destination), { recursive: true })
+    symlinkSync(
+      path.relative(
+        path.dirname(destination),
+        path.join(target, destinationOf(root, name))
+      ),
+      destination
+    )
+  }
+  // The link a lookup of `dependency` from `root` finds first, as Node looks
+  // it up, if that is a link inside nodeModulesRoot
+  const linkTo = (root: string, dependency: string) => {
+    for (let dir = root; ; dir = path.dirname(dir)) {
+      if (path.basename(dir) !== "node_modules") {
+        const candidate = path.join(dir, "node_modules", dependency)
+        const stat = lstatSync(candidate, { throwIfNoEntry: false })
+        if (stat) {
+          return stat.isSymbolicLink() && isInstalled(candidate)
+            ? candidate
+            : undefined
+        }
+      }
+      if (path.dirname(dir) === dir) {
+        return undefined
+      }
+    }
+  }
   const queue = [...roots]
   const copied = new Map<string, string>()
   const seen = new Set<string>()
@@ -295,6 +401,29 @@ export function vendorPackages(
     const pkg = JSON.parse(
       readFileSync(path.join(root, "package.json"), "utf8")
     )
+    const installed = isInstalled(root)
+    if (installed) {
+      // The project's own link to it (a direct dependency under pnpm), so
+      // the app's files left on disk still find it by name
+      const projectLink = path.join(nodeModulesRoot!, name)
+      if (
+        lstatSync(projectLink, { throwIfNoEntry: false })?.isSymbolicLink() &&
+        realpathSync(projectLink) === root
+      ) {
+        copyLink(projectLink, root, name)
+      }
+      copied.set(destinationOf(root, name), root)
+      copyPackage(root, path.join(target, destinationOf(root, name)))
+      queueDependencies(root, pkg, (dependency, dependencyRoot) => {
+        const link = linkTo(root, dependency)
+        const dependencyName = readPackageName(dependencyRoot)
+        if (link && dependencyName) {
+          copyLink(link, dependencyRoot, dependencyName)
+        }
+        queue.push(dependencyRoot)
+      })
+      continue
+    }
     // The first copy can be unversioned. Still compare all known versions.
     const known = versions.get(name)
     if (typeof pkg.version === "string" && pkg.version) {
@@ -317,31 +446,10 @@ export function vendorPackages(
       continue
     }
     copied.set(name, root)
-    mkdirSync(path.dirname(path.join(target, name)), { recursive: true })
-    cpSync(root, path.join(target, name), {
-      recursive: true,
-      dereference: true,
-      filter: (src) =>
-        !src.slice(root.length).includes(`${path.sep}node_modules`),
-    })
-    const req = createRequire(path.join(root, "package.json"))
-    for (const dependency of Object.keys({
-      ...pkg.dependencies,
-      ...pkg.optionalDependencies,
-    })) {
-      try {
-        queue.push(path.dirname(req.resolve(`${dependency}/package.json`)))
-      } catch {
-        try {
-          const root = findPackageRoot(req.resolve(dependency))
-          if (root) {
-            queue.push(root)
-          }
-        } catch {
-          // An optional dependency may not be installed on this platform.
-        }
-      }
-    }
+    copyPackage(root, path.join(target, name))
+    queueDependencies(root, pkg, (_, dependencyRoot) =>
+      queue.push(dependencyRoot)
+    )
   }
   return copied
 }

@@ -378,6 +378,8 @@ export const specsTagIndex = {
     "workflows-executions": [
       "admin_workflows-executions.yaml",
       "admin_workflows-executions_{id}.yaml",
+      "admin_workflows-executions_{workflow_id}_cancel.yaml",
+      "admin_workflows-executions_{workflow_id}_compensation_retry.yaml",
       "admin_workflows-executions_{workflow_id}_run.yaml",
       "admin_workflows-executions_{workflow_id}_steps_failure.yaml",
       "admin_workflows-executions_{workflow_id}_steps_success.yaml",

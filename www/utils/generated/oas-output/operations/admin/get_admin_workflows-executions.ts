@@ -215,6 +215,46 @@
  *           description: Filter by whether a value exists or not.
  *       title: created_at
  *       description: The workflows execution's created at.
+ *   - name: status
+ *     in: query
+ *     required: false
+ *     schema:
+ *       oneOf:
+ *         - type: string
+ *           description: |-
+ *             Filter by the status of the workflow execution. Only available when the
+ *             `workflow_engine_v2` feature flag is enabled.
+ *           enum:
+ *             - pending
+ *             - running
+ *             - waiting
+ *             - compensating
+ *             - succeeded
+ *             - compensated
+ *             - cancelled
+ *             - failed
+ *         - type: array
+ *           description: Filter by multiple statuses of the workflow execution.
+ *           items:
+ *             type: string
+ *             description: A status of the workflow execution.
+ *             enum:
+ *               - pending
+ *               - running
+ *               - waiting
+ *               - compensating
+ *               - succeeded
+ *               - compensated
+ *               - cancelled
+ *               - failed
+ *   - name: parent_run_id
+ *     in: query
+ *     description: Filter by the ID of the workflow execution that started the workflow executions. Only available when the `workflow_engine_v2` feature flag is enabled.
+ *     required: false
+ *     schema:
+ *       type: string
+ *       title: parent_run_id
+ *       description: Filter by the ID of the workflow execution that started the workflow executions. Only available when the `workflow_engine_v2` feature flag is enabled.
  * security:
  *   - api_token: []
  *   - cookie_auth: []

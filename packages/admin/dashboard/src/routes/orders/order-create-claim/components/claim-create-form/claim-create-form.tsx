@@ -31,6 +31,7 @@ import {
 
 import { Form } from "../../../../../components/common/form"
 import { Combobox } from "../../../../../components/inputs/combobox"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { useShippingOptions } from "../../../../../hooks/api/shipping-options"
 import { useStockLocations } from "../../../../../hooks/api/stock-locations"
 import { getStylizedAmount } from "../../../../../lib/money-amount-helpers"
@@ -56,6 +57,7 @@ import { useUpdateReturn } from "../../../../../hooks/api/returns"
 import { useOrderPermissions } from "../../../../../hooks/use-resource-permissions"
 import { sdk } from "../../../../../lib/client"
 import { currencies } from "../../../../../lib/data/currencies"
+import { getEstimatedDifference } from "../../../../../lib/rma"
 import { ReturnShippingPlaceholder } from "../../../common/placeholders"
 import { ClaimOutboundSection } from "./claim-outbound-section"
 import { ItemPlaceholder } from "./item-placeholder"
@@ -78,7 +80,7 @@ export const ClaimCreateForm = ({
   claim,
   orderReturn,
 }: ReturnCreateFormProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const { canUpdate: canConfirm } = useOrderPermissions()
 
@@ -548,8 +550,12 @@ export const ClaimCreateForm = ({
       }
 
       const variantIds = inboundItems
-        .map((item) => item?.variant_id)
+        .map((item) => itemsMap.get(item.item_id)?.variant_id)
         .filter(Boolean) as string[]
+
+      if (!variantIds.length) {
+        return ret
+      }
 
       const variants = (
         await sdk.admin.productVariant.list({
@@ -593,15 +599,10 @@ export const ClaimCreateForm = ({
     }
   }, [])
 
-  /**
-   * For estimated difference show pending difference and subtract the total of inbound items (assume all items will be returned correctly)
-   * We don't include inbound total in the pending difference because it will be considered returned when the receive flow is completed
-   */
-  const estimatedDifference =
-    preview.summary.pending_difference -
-    inboundPreviewItems.reduce((acc, item) => {
-      return acc + item.total
-    }, 0)
+  const estimatedDifference = getEstimatedDifference(
+    preview,
+    inboundPreviewItems
+  )
 
   const inboundShippingTotal = useMemo(() => {
     const method = preview.shipping_methods.find(
@@ -913,6 +914,9 @@ export const ClaimCreateForm = ({
 
                   {isShippingInboundPriceEdit ? (
                     <CurrencyInput
+                      intlConfig={{
+                        locale: getCurrencyInputLocale(i18n.language),
+                      }}
                       id="js-shipping-inbound-input"
                       onBlur={() => {
                         let actionId
@@ -989,6 +993,9 @@ export const ClaimCreateForm = ({
 
                   {isShippingOutboundPriceEdit ? (
                     <CurrencyInput
+                      intlConfig={{
+                        locale: getCurrencyInputLocale(i18n.language),
+                      }}
                       id="js-shipping-outbound-input"
                       onBlur={() => {
                         let actionId

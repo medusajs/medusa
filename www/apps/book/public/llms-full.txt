@@ -1123,6 +1123,8 @@ npx medusa build --bundle --check-bundle
 
 If your application reads files from a path that it computes at runtime, such as a template that it picks by name, the build can't find them. List such files in the [bundle.include](https://docs.medusajs.com/learn/configurations/medusa-config#include/index.html.md) option of `medusa-config.ts` so that the build copies them into the bundle.
 
+If a package breaks when the build compiles it into the bundle, such as a package that locates a platform binary or its own files at runtime, list it in the [bundle.external](https://docs.medusajs.com/learn/configurations/medusa-config#external/index.html.md) option of `medusa-config.ts`. The build then copies the package next to the bundle, and the application loads it from disk.
+
 Learn more in the [build command reference](https://docs.medusajs.com/resources/medusa-cli/commands/build#bundled-build/index.html.md).
 
 ***
@@ -1648,7 +1650,9 @@ Where:
 - `JWT_AUDIENCE`: (Optional) The audience claim for tokens.
 - `JWT_KEYID`: (Optional) The key ID for JWKS support.
 
-For multiline keys in `.env` files, wrap the key with double quotes and use `\n` for newlines.
+For multiline keys in `.env` files, wrap the key with double quotes and keep its line breaks as shown above. In Cloud, paste the key with its actual line breaks.
+
+Since [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1), Medusa validates `JWT_PUBLIC_KEY` when it loads `medusa-config.ts`. If Medusa can't parse it as a public key, for example because its line breaks are literal `\n` characters instead of actual newlines, the application throws an error and doesn't start.
 
 ***
 
@@ -2242,6 +2246,11 @@ It accepts one of the following values:
 - An object containing the following properties:
   - `key`: A string or `Buffer` containing the public key in PEM format.
   - `passphrase`: A string containing the passphrase for the public key, if applicable.
+- A `KeyObject` created with Node's `crypto.createPublicKey` method.
+
+When you set this option, Medusa only verifies authentication tokens with the public key. It never falls back to using the public key as a symmetric (HMAC) secret.
+
+Since [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1), Medusa validates the public key when it loads the configuration. If Medusa can't parse the value as a public key, it throws an error and the application doesn't start. When you set a PEM key in an environment variable, make sure its line breaks are actual newlines and not literal `\n` characters.
 
 Learn more in the [Asymmetric Encryption chapter](https://docs.medusajs.com/learn/configurations/medusa-config/asymmetric-encryption/index.html.md).
 
@@ -2998,6 +3007,27 @@ Patterns can't be absolute paths or contain `..`.
 module.exports = defineConfig({
   bundle: {
     include: ["src/templates/**/*.html"],
+  },
+  // ...
+})
+```
+
+### external
+
+The `bundle.external` configuration is an array of names of packages to keep out of the bundle. It's available since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4).
+
+Use it for packages that break when the build compiles them into the bundle, such as packages that locate a platform binary or their own files at runtime. The build copies each listed package whole next to the bundle, with its installed dependencies, including optional ones. The bundled application loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Each item must be a package name, such as `name` or `@scope/name`, not a path or a subpath. The build skips a package that isn't installed in your project and that no bundled file imports, and logs a warning.
+
+Since Medusa v2.25.1, the build always keeps the `pg` package out of the bundle, so you don't need to list it. This allows [OpenTelemetry instrumentation](https://docs.medusajs.com/learn/debugging-and-testing/instrumentation/index.html.md) to trace database queries in the bundled application.
+
+#### Example
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
   },
   // ...
 })
@@ -6596,6 +6626,8 @@ medusaIntegrationTestRunner({
 
 Then, the Medusa application will load your customizations hidden behind the feature flag as part of the integration tests.
 
+The integration test runner also applies the feature flags that you enable in the `featureFlags` configuration of `medusa-config.ts`. Since [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1), the test runner registers your application's and Medusa's feature flags before it loads the modules, so your modules see the enabled flags as they do when you run `medusa start`.
+
 
 # Feature Flags
 
@@ -9696,9 +9728,16 @@ You can customize the Medusa Admin dashboard by:
 
 The next chapters will cover these two topics in detail.
 
+### Hide and Reorder Content in Existing Pages
+
+You can't change the code of the Medusa Admin's existing pages, but you can still control what they show without writing code:
+
+- **Layout configurations**: Admin users can hide and reorder the sections of existing pages, the sidebar, and the top navigation bar, either for themselves or as the default layout for their team. Learn more in the [Merchant Guide](https://docs.medusajs.com/user-guide/tips/layout-configurations/index.html.md).
+- **Role-based access control (RBAC)**: With the [RBAC Module](https://docs.medusajs.com/resources/enterprise/rbac/index.html.md), the Medusa Admin hides existing pages, sections, and actions that the admin user's roles don't allow. For example, an admin user without the permission to create refunds doesn't see the refund button on an order's details page. You don't need a middleware or a custom dashboard to restrict access to existing pages.
+
 ### What You Can't Customize in the Medusa Admin
 
-You can't customize the admin dashboard's layout, design, or the content of the existing pages (aside from injecting widgets). This includes the dashboard's branding:
+You can't customize the admin dashboard's design or the code of the existing pages (aside from injecting widgets). This includes the dashboard's branding:
 
 - **Logo**: You can't replace the Medusa logo used in the admin dashboard.
 - **Fonts**: You can't change the fonts used across the admin dashboard.
@@ -11509,6 +11548,18 @@ export default defineMiddlewares({
 Medusa strips a rejected field silently. The request still succeeds, but the response doesn't include the field.
 
 The `order` query parameter is the exception. If you sort by a field that isn't in `allowed`, the request fails with a `400` error. Since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0), Medusa applies the same checks to the `order` field as it does to the `fields` query parameter, so sorting by a field that the route's [disallowed fields](https://docs.medusajs.com/learn/fundamentals/api-routes/disallowed-fields/index.html.md) block, or that the user's role can't read when you use the RBAC Module, also fails with a `400` error.
+
+### Find Fields Removed from a Query
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), Medusa logs a `debug` message when it removes fields from a request's query. The message includes the request's method, its path, and the removed fields. For example:
+
+```bash
+Fields removed from the query on GET /store/custom because they aren't allowed: owner
+```
+
+The message covers every field that Medusa strips from the query, such as fields that aren't in the route's `allowed` array, fields that the route's [disallowed fields](https://docs.medusajs.com/learn/fundamentals/api-routes/disallowed-fields/index.html.md) block, and fields that the user's role can't read when you use the RBAC Module. Use it to find out why a response doesn't include a field that you requested.
+
+Medusa only logs `debug` messages when you set the `LOG_LEVEL` environment variable to `debug` or `silly`. Learn how to set it in the [Logging](https://docs.medusajs.com/learn/debugging-and-testing/logging#log-level/index.html.md) chapter.
 
 ### Allowed Fields and the Relations Limit
 
@@ -13860,7 +13911,7 @@ By prefixing `brand` with an asterisk (`*`), you retrieve all the default fields
 
 Some of Medusa's API routes restrict the fields and relations you can retrieve, which means you can't pass your custom linked data models in the `fields` query parameter. Medusa makes this restriction to ensure the API routes are performant and secure.
 
-Every Store API route sets this restriction. A route only accepts a requested field whose full path is in its allowed list, and a relation in that list doesn't grant access to the fields nested under it. Medusa silently strips every other field from the query.
+Every Store API route sets this restriction. A route only accepts a requested field whose full path is in its allowed list, and a relation in that list doesn't grant access to the fields nested under it. Medusa strips every other field from the query without an error, and only logs the removed fields as a `debug` message.
 
 Learn more about restricting retrievable fields, including how to apply the same restriction to your custom API routes and the full list of restricted core routes, in the [Allowed Fields in API Routes](https://docs.medusajs.com/learn/fundamentals/api-routes/allowed-fields/index.html.md) chapter.
 
@@ -17418,6 +17469,45 @@ export const config: SubscriberConfig = {
 In this example, if the `syncOrderWorkflow` fails, the subscriber logs the error and still executes the `sendOrderConfirmationWorkflow`.
 
 When you execute a workflow in a subscriber and the workflow fails, the workflow's `run` method throws the error by default, which stops the subscriber. Learn more in the [Workflow Errors](https://docs.medusajs.com/learn/fundamentals/workflows/errors/index.html.md) chapter.
+
+***
+
+## In-Process Subscribers
+
+In-process subscribers are available since Medusa [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1).
+
+By default, the Event Module handles a subscriber through its queue. For example, the Redis Event Module adds a job for the event, and a Medusa instance running in `worker` or `shared` mode picks it up.
+
+You can instead run a subscriber in-process, on the Medusa instance that emits the event. To do that, set the `inProcess` property in the `context` of the subscriber's configuration:
+
+```ts title="src/subscribers/clear-product-cache.ts"
+import { SubscriberArgs, type SubscriberConfig } from "@medusajs/framework"
+
+export default async function clearProductCacheHandler({
+  event: { data },
+  container,
+}: SubscriberArgs<{ id: string }>) {
+  // TODO clear a custom in-memory cache
+}
+
+export const config: SubscriberConfig = {
+  event: `product.updated`,
+  context: {
+    inProcess: true,
+  },
+}
+```
+
+An in-process subscriber:
+
+- Runs at most once, and Medusa never retries it.
+- Doesn't fail the flow that emitted the event if it throws an error. Medusa logs the error instead.
+- Receives a grouped event, such as an event emitted in a workflow, only when Medusa releases the group.
+- Is lost for an event if the Medusa application stops or crashes after emitting the event and before the subscriber finishes, since Medusa doesn't persist anything for it.
+
+So, only use in-process subscribers for work that's safe to miss, such as clearing a cache. For example, the [Caching Module](https://docs.medusajs.com/resources/infrastructure-modules/caching/index.html.md) uses an in-process subscriber to invalidate cached data when data changes.
+
+The Local and Redis Event Modules support in-process subscribers. A custom Event Module that doesn't support them handles an in-process subscriber as a regular subscriber.
 
 ***
 
@@ -28580,6 +28670,15 @@ Make sure you're acquiring the same lock key as the nested workflow.
 
 Other Medusa workflows also acquire a lock on the cart's ID. For example, [createPaymentSessionsWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/createPaymentSessionsWorkflow/index.html.md) acquires a lock on the ID of the cart that the payment collection belongs to. So, if you execute it as a nested workflow for a cart's payment collection, acquire and release a lock on the cart's ID around its execution.
 
+Similarly, the following order fulfillment workflows acquire a lock on the order's ID to prevent concurrent fulfillment operations on the same order:
+
+- [createOrderFulfillmentWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/createOrderFulfillmentWorkflow/index.html.md)
+- [createOrderShipmentWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/createOrderShipmentWorkflow/index.html.md)
+- [markOrderFulfillmentAsDeliveredWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/markOrderFulfillmentAsDeliveredWorkflow/index.html.md)
+- [cancelOrderFulfillmentWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/cancelOrderFulfillmentWorkflow/index.html.md)
+
+If you execute any of these workflows as a nested workflow, acquire and release a lock on the order's ID around its execution.
+
 
 # Long-Running Workflows
 
@@ -32393,7 +32492,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.24.1. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.24.1).
+Medusa's current version is v2.24.2. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.24.2).
 
 ## Medusa Versioning
 
@@ -32574,7 +32673,7 @@ If you're a human, copy this prompt and run it in your AI agent:
 Fetch https://docs.medusajs.com/start and create an ecommerce store with Medusa Cloud
 ```
 
-The AI agent will guide you through creating a store on [Cloud](https://docs.medusajs.com/cloud/index.html.md) from a starter or your existing Medusa application, and watch its deployment until it's live. Then, if you want to build custom commerce features, it can set up the project on your machine and help you build them.
+The AI agent will guide you through creating a store on [Cloud](https://docs.medusajs.com/cloud/index.html.md) from a starter or your existing Medusa application, and watch its deployment until it's live. Then, if you want to build custom commerce features, it builds them in [agent environments](https://docs.medusajs.com/cloud/ai-toolkit/agent-environments/index.html.md), isolated copies of your store on Cloud, or sets up the project on your machine if you prefer.
 
 ## FAQ
 
@@ -32582,7 +32681,7 @@ The AI agent will guide you through creating a store on [Cloud](https://docs.med
 
 The prompt instructs the AI agent to fetch this page. When the agent fetches it, it receives step-by-step instructions to set up Medusa.
 
-The AI agent will then execute the instructions, which include signing you in to [Cloud](https://docs.medusajs.com/cloud/index.html.md), guiding you through creating and deploying your project, optionally setting it up locally, and providing next steps to build custom commerce features.
+The AI agent will then execute the instructions, which include signing you in to [Cloud](https://docs.medusajs.com/cloud/index.html.md), guiding you through creating and deploying your project, setting up agent environments or a local project to build customizations, and providing next steps to build custom commerce features.
 
 ### Do I need a Cloud account?
 
@@ -32590,7 +32689,7 @@ Yes, your store is created and hosted on [Cloud](https://docs.medusajs.com/cloud
 
 ### What steps do I perform myself?
 
-The AI agent runs the commands in your terminal, such as installing the Cloud CLI, monitoring the deployment, and setting up the project locally.
+The AI agent runs the commands in your terminal, such as installing the Cloud CLI and monitoring the deployment, and builds your customizations in an agent environment or a local project.
 
 Some steps happen in your browser, such as signing in to Cloud and creating the project from the Cloud dashboard. For those steps, the AI agent tells you exactly what to do and waits for you to confirm before it continues.
 
@@ -36775,6 +36874,18 @@ A cart has a shipping and billing address. Both of these addresses are represent
 
 ![A diagram showcasing the relation between the Cart and Address data models](https://res.cloudinary.com/dza7lstvk/image/upload/v1711532392/Medusa%20Resources/cart-addresses_ls6qmv.jpg)
 
+### Shipping Address Country
+
+The country of a cart's shipping address must be one of the countries of the cart's [region](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/commerce-modules/region/index.html.md). Medusa checks the shipping address's `country_code` against the region's countries in the following workflows:
+
+- [createCartWorkflow](https://docs.medusajs.com/references/medusa-workflows/createCartWorkflow/index.html.md): throws an error if you create a cart with a shipping address whose country isn't in the cart's region.
+- [updateCartWorkflow](https://docs.medusajs.com/references/medusa-workflows/updateCartWorkflow/index.html.md): throws an error if you update the cart's shipping address with a country that isn't in the cart's region. If you also change the region in the same request, Medusa checks the country against the new region.
+- [completeCartWorkflow](https://docs.medusajs.com/references/medusa-workflows/completeCartWorkflow/index.html.md): throws an error before placing the order if the shipping address's country isn't in the cart's region.
+
+Medusa compares country codes case-insensitively, so `US` and `us` match. Medusa skips the check if the shipping address has no `country_code` or the region has no countries.
+
+So, in your storefront, only allow customers to choose countries from the cart's region when they enter their shipping address. Refer to the [Checkout Address](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/storefront-development/checkout/address/index.html.md) storefront guide for an example.
+
 ***
 
 ## Shipping Methods
@@ -39900,6 +40011,8 @@ This flow is implemented within the [createProductVariantsWorkflow](https://docs
 
 When a product variant with `manage_inventory` set to `true` is added to the cart, the Medusa application checks whether there's sufficient stocked quantity. If not, an error is thrown and the product variant won't be added to the cart.
 
+If multiple line items in the cart use the same inventory item, such as different variants or bundles that share an [inventory kit](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/commerce-modules/inventory/inventory-kit/index.html.md) item, Medusa adds up the quantity that each line item requires from that inventory item. Then, it checks the total quantity against the available stock. This prevents customers from buying more than the available stock by splitting the purchase across line items. Medusa runs the same check when a line item's quantity is updated and when the cart is completed.
+
 This flow is implemented within the [addToCartWorkflow](https://docs.medusajs.com/references/medusa-workflows/addToCartWorkflow/index.html.md)
 
 ![A diagram showcasing how the Inventory Module is used in the add to cart flow](https://res.cloudinary.com/dza7lstvk/image/upload/v1709711645/Medusa%20Resources/inventory-cart-flow_achwq9.jpg)
@@ -40709,6 +40822,8 @@ For example, if a bicycle variant requires two wheel inventory items, ordering o
 The same lifecycle applies to each reservation in the kit: Medusa releases every reservation of the kit when the item is fulfilled or canceled.
 
 Since inventory items can be shared across variants and products, a reservation on a shared inventory item reduces the available quantity for all variants that use that inventory item.
+
+When an order has multiple line items that use the same inventory item, such as two bundles that share a part, Medusa checks the stock against the total quantity that all these line items require from the inventory item in a location. So, the order can't reserve more than the available quantity, even if each line item alone has enough stock.
 
 
 # Gift Cards Concepts
@@ -44172,7 +44287,11 @@ This flow is only supported if the chosen payment provider has implemented the n
 
 ## Account Holder Idempotency
 
-Account holder creation is idempotent per customer. When the Payment Module calls `createAccountHolder` on the payment provider, it passes `idempotency_key: customer.id` as part of the provider context. This means that if the same customer's account holder is created more than once, the payment provider returns the same result rather than creating a duplicate.
+Account holder creation is idempotent per customer and payment provider. When the Payment Module calls `createAccountHolder` on the payment provider, it passes an `idempotency_key` in the provider context that combines the provider's ID and the customer's ID, in the format `{provider_id}:{customer_id}`. For example, `pp_stripe_stripe:cus_123`. This means that if the same customer's account holder is created more than once in the same provider, the payment provider returns the same result rather than creating a duplicate.
+
+Since Medusa v2.24.4, the idempotency key includes the provider's ID. Before that, the key was only the customer's ID, so two payment providers that share the same third-party account, such as two Stripe providers for different payment methods, could replay each other's account holder creation. If you pass your own `idempotency_key` in the `context` of the Payment Module's `createAccountHolder` method, the Payment Module uses your key instead.
+
+Since Medusa v2.24.4, the Payment Module's `createAccountHolder` method also handles concurrent calls for the same customer. If another call already stored an account holder with the same provider and `external_id`, the method returns that existing account holder instead of throwing an error.
 
 Do not compensate account holder creation with a provider-side delete in your custom workflows. If you call `deleteAccountHolder` in a compensation step, a subsequent retry will ask the provider to create the account holder again. However, the provider may replay the original creation response for the same idempotency key, returning the already-deleted object. This results in an account holder in Medusa that points to a deleted provider-side customer, causing saved payment method flows to fail until the provider's idempotency window expires.
 
@@ -50081,6 +50200,8 @@ In this scenario, the Promotion Module prioritizes which applicable items the pr
 
 1. Prioritize items with the lowest price.
 2. Distribute the promotion sequentially until the `max_quantity` is reached.
+
+Units that an earlier promotion already fully discounted still count toward the `max_quantity`, even though this promotion can't discount them further. So, splitting the same product variant across several line items doesn't let the promotion apply to more units than the `max_quantity` allows.
 
 #### Example 1
 
@@ -56947,6 +57068,18 @@ Attach and detach operations (creating or removing a module link) only invalidat
 
 Restore is included because the entity re-enters every list it was soft-deleted out of.
 
+### How is Cache Automatically Invalidated?
+
+Before Medusa [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1), cache invalidation ran as a regular subscriber through the Event Module's queue.
+
+The Caching Module listens to the events that data changes emit, and computes the cache tags to invalidate from them. It subscribes to these events as an in-process subscriber, so invalidation runs on the Medusa instance that emits the event, without adding jobs to the Event Module's queue. Events that only the Caching Module listens to never reach the queue.
+
+The Caching Module batches the tags of events it handles at the same time, such as the events of a released event group, into a single cache clear. After a write on an instance, a later read on the same instance doesn't return the stale cached data.
+
+Since nothing is persisted for an in-process subscriber, invalidation for an event is lost if the Medusa application stops after the event is emitted and before invalidation finishes. In that case, the stale data remains in the cache until it expires based on its TTL.
+
+The Redis and Local Event Modules support in-process subscribers. If you use a custom Event Module that doesn't support them, the Caching Module's subscriber runs as a regular subscriber through that module. Learn more in the [Create Event Module](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/infrastructure-modules/event/create#support-in-process-subscribers/index.html.md) guide.
+
 ### Which Data is Automatically Invalidated?
 
 The Caching Module automatically invalidates your cached data when:
@@ -59059,6 +59192,64 @@ class MyEventService extends AbstractEventBusModuleService {
 The method accepts the group's name as a parameter.
 
 In the method, you delete the group from the `groupedEventsMap_` property (added in the previous section), deleting the stored events of it as well.
+
+### Support In-Process Subscribers
+
+In-process subscribers are available since Medusa [v2.25.1](https://github.com/medusajs/medusa/releases/tag/v2.25.1).
+
+Code that subscribes to an event can pass the `inProcess: true` option in the subscriber context. An in-process subscriber runs on the instance that emits the event, instead of through your messaging system. Medusa uses it to clear the cache when data changes.
+
+An in-process subscriber:
+
+- Runs at most once and is never retried.
+- Doesn't fail the emit if it throws an error. Medusa logs the error instead.
+- Receives a grouped event only when the group is released.
+- Is lost if the process stops before the subscriber finishes, since nothing is persisted for it.
+
+By default, your Event Module treats an in-process subscriber as a regular one and stores it in the `eventToSubscribersMap_` property. To support in-process subscribers:
+
+1. Set the `supportsInProcessSubscribers` property to `true` in your Event Module class. The `AbstractEventBusModuleService` then stores in-process subscribers separately, so they aren't in `eventToSubscribersMap_`.
+2. Call the `runInProcessSubscribers` method with the events whenever you emit events without a group, and when you release a group's events. Don't call it when you stage an event in a group.
+
+For example:
+
+```ts title="src/modules/my-event/service.ts"
+class MyEventService extends AbstractEventBusModuleService {
+  protected readonly supportsInProcessSubscribers = true
+
+  async emit<T>(
+    data: Message<T> | Message<T>[],
+    options: Record<string, unknown>
+  ): Promise<void> {
+    const events = Array.isArray(data) ? data : [data]
+    const ungroupedEvents = events.filter(
+      (event) => !event.metadata?.eventGroupId
+    )
+
+    // runs in-process subscribers without waiting
+    this.runInProcessSubscribers(ungroupedEvents)
+
+    // TODO push the events somewhere
+  }
+
+  async releaseGroupedEvents(eventGroupId: string): Promise<void> {
+    const groupedEvents =
+      this.groupedEventsMap_.get(eventGroupId) || []
+
+    this.runInProcessSubscribers(groupedEvents)
+
+    // TODO emit events
+
+    await this.clearGroupedEvents(eventGroupId)
+  }
+
+  // ...
+}
+```
+
+The `runInProcessSubscribers` method doesn't wait for the subscribers to finish. It runs each subscriber of an event, including subscribers to all events (`*`), and logs their errors.
+
+Since in-process subscribers aren't in `eventToSubscribersMap_`, an event that only in-process subscribers listen to has no subscribers in that map. You can skip pushing such events to your messaging system.
 
 ***
 
@@ -65408,6 +65599,7 @@ Refer to the [Build Medusa Application](https://docs.medusajs.com/docs/learn/bui
 |`--quiet` (v2.16.0+)|Report lint errors only, suppressing warnings.|`false`|
 |`--bundle` (v2.23.2+)|Build the admin and backend together, and bundle the backend into a single self-contained file, `medusa-bundle.js`, that boots faster. Setting the `MEDUSA_BUILD_BUNDLE` environment variable to `true` also enables this option. Learn more in the [Bundled Build](#bundled-build) section.|`false`|
 |`--check-bundle` (v2.23.2+)|Use with `--bundle`. After bundling, load everything that the bundle defers to first use, and fail the build if something can't be loaded. Learn more in the [Check the Bundle](#check-the-bundle) section.|`false`|
+|`--analyze` (v2.25.1+)|Use with `--bundle`. After bundling, also write the `medusa-bundle.analysis.json` file that describes what the bundle contains, so that the [bundle:analyze](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/bundle-analyze/index.html.md) command can read it. Learn more in the [Analyze the Bundle](#analyze-the-bundle) section.|`false`|
 
 ***
 
@@ -65463,6 +65655,7 @@ In addition to the usual build output, a bundled build adds the following to the
 - `medusa-bundle.main.js`: The bundled backend code.
 - `medusa-bundle.main.cache`: The V8 code cache of the bundled backend code. The launcher uses it to skip parsing `medusa-bundle.main.js` when the application starts, which reduces the memory that the application uses. If the build can't create the code cache, it logs a warning and the bundle still runs without it.
 - `node_modules`: A small directory with the files that the bundle loads from disk, such as packages that can't be bundled.
+- `medusa-bundle.analysis.json`: Only when you pass the `--analyze` option. The analysis that the [bundle:analyze](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/bundle-analyze/index.html.md) command reads. The application doesn't use it at runtime.
 
 The code cache only applies when you run the bundle with the same Node.js version and CPU architecture as the build, and without different V8 flags. Otherwise, the bundle ignores the cache and parses the backend code as usual, which uses more memory when the application starts. So, build the application in the same environment that runs it.
 
@@ -65512,6 +65705,22 @@ If the check reports a manifest mismatch, build the application again.
 
 The check doesn't cover files that your code requires inside functions at runtime, files that your code reads from disk, or the loaders of modules.
 
+### Analyze the Bundle
+
+Since Medusa v2.25.1, you can inspect what a bundled build contains and what it still loads from disk. First, pass the `--analyze` option with the `--bundle` option:
+
+```bash
+npx medusa build --bundle --analyze
+```
+
+After bundling, the `build` command writes a `medusa-bundle.analysis.json` file to the `.medusa/server` directory. If the build can't write the file, it logs a warning and the build still succeeds.
+
+Then, run the [bundle:analyze](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/bundle-analyze/index.html.md) command to view the analysis, such as the largest packages in the bundle, the packages that the bundle requires at runtime but that are missing, and why a specific package is or isn't in the bundle:
+
+```bash
+npx medusa bundle:analyze
+```
+
 ### Include Files Read at Runtime
 
 The bundle only contains the files that the build finds. If your application reads a file from a path that it computes at runtime, such as an email template that it picks by name, the build doesn't find the file, and the bundled application fails to read it.
@@ -65540,6 +65749,31 @@ The `build` command throws an error if a pattern is an absolute path or contains
 The bundle never embeds files that your application reads from your project while it loads, such as certificates, secrets, or `.env` files that `medusa-config.ts` reads. It only embeds such files when they belong to an installed package or a bundled plugin. So, make sure these files exist where your application runs.
 
 When the bundled application fails to read a missing file inside the build output or a bundled package's directory, the error message suggests adding the file to `bundle.include` and building again.
+
+### Keep Packages Out of the Bundle
+
+Some packages break when the build compiles them into the bundle, such as packages that locate a platform-specific binary or their own files at runtime. For example, `lightningcss` requires its platform package by a name that it computes at runtime.
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), you can list such packages in the `bundle.external` option of `medusa-config.ts`. For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
+  },
+  // ...
+})
+```
+
+When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Since Medusa v2.25.1, the `build` command copies a package installed in your project's `node_modules` directory to the same path in the bundle's `node_modules` directory. So, when your project installs several versions of a package, such as with pnpm, the bundle keeps each version, and each package loads the version it was installed with.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project and that no bundled file imports. Builds without the `--bundle` option ignore `bundle.external`.
+
+Since Medusa v2.25.1, the `build` command always keeps the `pg` package out of the bundle, even if you don't list it in `bundle.external`. This allows [OpenTelemetry instrumentation](https://docs.medusajs.com/docs/learn/debugging-and-testing/instrumentation/index.html.md) to trace database queries in the bundled application.
+
+When the bundled application fails to load a module that isn't in the bundle or on disk, the error message suggests listing the package in `bundle.external` if it loads its own files or platform binaries at runtime.
 
 ### Build with the Same Module Configuration
 
@@ -65582,6 +65816,126 @@ Each copy keeps its own state, which causes errors that are hard to trace, wheth
 To resolve the warning, use the version of the conflicting dependency that Medusa needs, or remove the dependency from your project. Then, install the dependencies again.
 
 The warning doesn't fail the build, since the application runs the same way without bundling.
+
+### Conflicting Versions of Packages that Can't Be Bundled
+
+The `build` command copies packages that it can't bundle, along with their dependencies, into the bundle's `node_modules` directory. Each package has a single location there, `node_modules/<package-name>`, so the bundle can only keep one copy of each package.
+
+If your project has two different versions of the same package installed, and the bundle needs both of them, the build fails with an error like the following:
+
+```text
+Cannot vendor "some-package": 1.0.0 at "..." and 2.0.0 at "..." both target "node_modules/some-package". Align the installed versions and rebuild.
+```
+
+To resolve the error, make sure your project installs a single version of the package. For example, update the dependencies that require different versions of it, or add a resolution for it in your package manager's configuration. Then, install the dependencies and build again.
+
+If your project has more than one installation of a package with the same version, for example, because the installations have different peer dependencies, the build keeps the first one and logs a warning like the following:
+
+```text
+Multiple installations of "some-package" target "node_modules/some-package". Keeping "..." instead of "...". Check for different peer dependencies.
+```
+
+The warning doesn't fail the build. If the bundled application behaves unexpectedly, check that the installations' peer dependencies resolve to the same versions, then install the dependencies again.
+
+### Ambiguous Package Lookups Warning
+
+The bundle records a single file for each package specifier that your application or its dependencies look up with `require.resolve()`, such as `some-package` or `some-package/template.html`. When the bundled application looks up that specifier, it always gets the recorded file.
+
+If two files in your project look up the same specifier with `require.resolve()` and get different files, for example, because each caller has its own installation of the package, the build keeps the file of the first lookup and logs a warning like the following:
+
+```text
+Bundle warning: ambiguous require.resolve("some-package") from "...": resolved to "...", but the bundle recorded "..." for the first caller "...". The bundle uses one lookup per specifier. Align both callers' installations or use distinct package names.
+```
+
+The build logs the warning once per specifier, and the warning doesn't fail the build. To resolve it, check the two callers in the warning and make sure they resolve the specifier to the same installation, for example, by aligning the versions of their dependencies. Then, install the dependencies and build again.
+
+The build only detects lookups that run while it loads your application, and it may not detect lookups that go through custom module resolution hooks. Importing different copies of a package with `require` or `import` doesn't log the warning.
+
+
+# bundle:analyze Command - Medusa CLI Reference
+
+Show what a bundled build of your Medusa application contains and what it still loads from disk at runtime.
+
+The `bundle:analyze` command is available since Medusa v2.25.1. [Bundled builds](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/build#bundled-build/index.html.md) are experimental, so the command's behavior and output may change in future releases.
+
+```bash
+npx medusa bundle:analyze [name]
+```
+
+The command reads the `.medusa/server/medusa-bundle.analysis.json` file that the [build](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/build/index.html.md) command writes when you pass both the `--bundle` and `--analyze` options. So, create a bundled build with the analysis first:
+
+```bash
+npx medusa build --bundle --analyze
+```
+
+The command doesn't load your application's configuration or connect to a database, so it doesn't need any environment variables. It exits with code `1` if the analysis file doesn't exist, or if a different version of Medusa wrote it. In that case, build the application again with the `--bundle` and `--analyze` options.
+
+## Arguments
+
+|Argument|Description|Required|
+|---|---|---|
+|`name`|A package name, such as `lodash` or `@scope/package`, or part of a file's path. When you pass it, the command explains how that package or file gets into the bundle, or why it's missing, instead of showing the summary. Learn more in the [Explain a Package or File](#explain-a-package-or-file) section.|No|
+
+## Options
+
+|Option|Description|Default|
+|---|---|---|
+|`--json`|Print the result as JSON instead of plain text. This is useful to process the result with other tools or scripts.|`false`|
+|`--limit <number>`|The number of packages and runtime requests that the summary lists in each group. Pass `0` to list all of them. The command ignores this option when you pass the `name` argument.|`20`|
+
+***
+
+## Bundle Summary
+
+When you run the command without the `name` argument, it prints a summary of the bundle:
+
+```bash
+npx medusa bundle:analyze
+```
+
+The summary includes:
+
+- The size of the bundled backend code, `medusa-bundle.main.js`, and the number of modules (files) compiled into it.
+- The largest packages in the bundle, with the bytes and number of modules that each package contributes. Your application's own files are grouped under `(app)`.
+- The Medusa packages (`@medusajs/*`) installed more than once, as explained in the [Duplicate Medusa Packages Warning](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/build#duplicate-medusa-packages-warning/index.html.md) section.
+- What the bundle loads from disk at runtime, grouped by status. For the statuses that can be problems, the summary also lists the packages that require each one.
+- The Medusa modules and providers that the build left out because the configuration it saw didn't enable them. Loading them at runtime fails, as explained in the [Build with the Same Module Configuration](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/build#build-with-the-same-module-configuration/index.html.md) section.
+
+### Runtime Request Statuses
+
+Each request that the bundle loads from disk at runtime has one of the following statuses, listed from the most to the least likely to cause a problem. The command doesn't list Node.js built-in modules.
+
+|Status|Description|
+|---|---|
+|`not-installed`|The package wasn't installed when you built the application, so requiring it fails at runtime unless the code handles the error.|
+|`not-copied`|The file is installed, but it's not in the bundle and the build didn't copy it next to the bundle.|
+|`tooling`|Build tooling, such as bundlers and compilers, that the build leaves out on purpose. It's only a problem if your application needs it at runtime.|
+|`optional`|An optional dependency of the package that requires it, which wasn't installed when you built the application.|
+|`external`|A package listed in the [bundle.external](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/build#keep-packages-out-of-the-bundle/index.html.md) option of `medusa-config.ts`, which the build copied whole.|
+|`vendored`|A package with a native addon, which the build copied whole.|
+|`copied`|A file that the bundle loads from disk, which the build copied next to the bundle.|
+
+***
+
+## Explain a Package or File
+
+Pass a package name or part of a file's path to find out how it gets into the bundle, or why it's missing. For example:
+
+```bash
+npx medusa bundle:analyze lodash
+```
+
+If the argument exactly matches a package name, the command explains that package. Otherwise, it matches every file whose path contains the argument.
+
+The explanation includes:
+
+- Whether the package or file is compiled into the bundle, with the number of matching modules, their size, and their paths.
+- Up to five of the shortest import chains that lead to it, starting from files that the bundle loads by path, such as your application's API routes. Chains that start in your application come first.
+- Whether the package is installed more than once.
+- Whether the build left it out because the configuration it saw didn't enable it.
+- The matching requests that the bundle loads from disk at runtime, with their [status](#runtime-request-statuses), the file each one resolved to, and the files that require it.
+
+If nothing in the bundle matches the argument, the command says so. Check the spelling, or pass part of the file's path instead.
 
 
 # codemod Command - Medusa CLI Reference
@@ -66214,6 +66568,7 @@ Refer to the [Build Medusa Application](https://docs.medusajs.com/docs/learn/bui
 |`--quiet` (v2.16.0+)|Report lint errors only, suppressing warnings.|`false`|
 |`--bundle` (v2.23.2+)|Build the admin and backend together, and bundle the backend into a single self-contained file, `medusa-bundle.js`, that boots faster. Setting the `MEDUSA_BUILD_BUNDLE` environment variable to `true` also enables this option. Learn more in the [Bundled Build](#bundled-build) section.|`false`|
 |`--check-bundle` (v2.23.2+)|Use with `--bundle`. After bundling, load everything that the bundle defers to first use, and fail the build if something can't be loaded. Learn more in the [Check the Bundle](#check-the-bundle) section.|`false`|
+|`--analyze` (v2.25.1+)|Use with `--bundle`. After bundling, also write the `medusa-bundle.analysis.json` file that describes what the bundle contains, so that the [bundle:analyze](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/bundle-analyze/index.html.md) command can read it. Learn more in the [Analyze the Bundle](#analyze-the-bundle) section.|`false`|
 
 ***
 
@@ -66269,6 +66624,7 @@ In addition to the usual build output, a bundled build adds the following to the
 - `medusa-bundle.main.js`: The bundled backend code.
 - `medusa-bundle.main.cache`: The V8 code cache of the bundled backend code. The launcher uses it to skip parsing `medusa-bundle.main.js` when the application starts, which reduces the memory that the application uses. If the build can't create the code cache, it logs a warning and the bundle still runs without it.
 - `node_modules`: A small directory with the files that the bundle loads from disk, such as packages that can't be bundled.
+- `medusa-bundle.analysis.json`: Only when you pass the `--analyze` option. The analysis that the [bundle:analyze](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/bundle-analyze/index.html.md) command reads. The application doesn't use it at runtime.
 
 The code cache only applies when you run the bundle with the same Node.js version and CPU architecture as the build, and without different V8 flags. Otherwise, the bundle ignores the cache and parses the backend code as usual, which uses more memory when the application starts. So, build the application in the same environment that runs it.
 
@@ -66318,6 +66674,22 @@ If the check reports a manifest mismatch, build the application again.
 
 The check doesn't cover files that your code requires inside functions at runtime, files that your code reads from disk, or the loaders of modules.
 
+### Analyze the Bundle
+
+Since Medusa v2.25.1, you can inspect what a bundled build contains and what it still loads from disk. First, pass the `--analyze` option with the `--bundle` option:
+
+```bash
+npx medusa build --bundle --analyze
+```
+
+After bundling, the `build` command writes a `medusa-bundle.analysis.json` file to the `.medusa/server` directory. If the build can't write the file, it logs a warning and the build still succeeds.
+
+Then, run the [bundle:analyze](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/bundle-analyze/index.html.md) command to view the analysis, such as the largest packages in the bundle, the packages that the bundle requires at runtime but that are missing, and why a specific package is or isn't in the bundle:
+
+```bash
+npx medusa bundle:analyze
+```
+
 ### Include Files Read at Runtime
 
 The bundle only contains the files that the build finds. If your application reads a file from a path that it computes at runtime, such as an email template that it picks by name, the build doesn't find the file, and the bundled application fails to read it.
@@ -66346,6 +66718,31 @@ The `build` command throws an error if a pattern is an absolute path or contains
 The bundle never embeds files that your application reads from your project while it loads, such as certificates, secrets, or `.env` files that `medusa-config.ts` reads. It only embeds such files when they belong to an installed package or a bundled plugin. So, make sure these files exist where your application runs.
 
 When the bundled application fails to read a missing file inside the build output or a bundled package's directory, the error message suggests adding the file to `bundle.include` and building again.
+
+### Keep Packages Out of the Bundle
+
+Some packages break when the build compiles them into the bundle, such as packages that locate a platform-specific binary or their own files at runtime. For example, `lightningcss` requires its platform package by a name that it computes at runtime.
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), you can list such packages in the `bundle.external` option of `medusa-config.ts`. For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
+  },
+  // ...
+})
+```
+
+When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Since Medusa v2.25.1, the `build` command copies a package installed in your project's `node_modules` directory to the same path in the bundle's `node_modules` directory. So, when your project installs several versions of a package, such as with pnpm, the bundle keeps each version, and each package loads the version it was installed with.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project and that no bundled file imports. Builds without the `--bundle` option ignore `bundle.external`.
+
+Since Medusa v2.25.1, the `build` command always keeps the `pg` package out of the bundle, even if you don't list it in `bundle.external`. This allows [OpenTelemetry instrumentation](https://docs.medusajs.com/docs/learn/debugging-and-testing/instrumentation/index.html.md) to trace database queries in the bundled application.
+
+When the bundled application fails to load a module that isn't in the bundle or on disk, the error message suggests listing the package in `bundle.external` if it loads its own files or platform binaries at runtime.
 
 ### Build with the Same Module Configuration
 
@@ -66388,6 +66785,126 @@ Each copy keeps its own state, which causes errors that are hard to trace, wheth
 To resolve the warning, use the version of the conflicting dependency that Medusa needs, or remove the dependency from your project. Then, install the dependencies again.
 
 The warning doesn't fail the build, since the application runs the same way without bundling.
+
+### Conflicting Versions of Packages that Can't Be Bundled
+
+The `build` command copies packages that it can't bundle, along with their dependencies, into the bundle's `node_modules` directory. Each package has a single location there, `node_modules/<package-name>`, so the bundle can only keep one copy of each package.
+
+If your project has two different versions of the same package installed, and the bundle needs both of them, the build fails with an error like the following:
+
+```text
+Cannot vendor "some-package": 1.0.0 at "..." and 2.0.0 at "..." both target "node_modules/some-package". Align the installed versions and rebuild.
+```
+
+To resolve the error, make sure your project installs a single version of the package. For example, update the dependencies that require different versions of it, or add a resolution for it in your package manager's configuration. Then, install the dependencies and build again.
+
+If your project has more than one installation of a package with the same version, for example, because the installations have different peer dependencies, the build keeps the first one and logs a warning like the following:
+
+```text
+Multiple installations of "some-package" target "node_modules/some-package". Keeping "..." instead of "...". Check for different peer dependencies.
+```
+
+The warning doesn't fail the build. If the bundled application behaves unexpectedly, check that the installations' peer dependencies resolve to the same versions, then install the dependencies again.
+
+### Ambiguous Package Lookups Warning
+
+The bundle records a single file for each package specifier that your application or its dependencies look up with `require.resolve()`, such as `some-package` or `some-package/template.html`. When the bundled application looks up that specifier, it always gets the recorded file.
+
+If two files in your project look up the same specifier with `require.resolve()` and get different files, for example, because each caller has its own installation of the package, the build keeps the file of the first lookup and logs a warning like the following:
+
+```text
+Bundle warning: ambiguous require.resolve("some-package") from "...": resolved to "...", but the bundle recorded "..." for the first caller "...". The bundle uses one lookup per specifier. Align both callers' installations or use distinct package names.
+```
+
+The build logs the warning once per specifier, and the warning doesn't fail the build. To resolve it, check the two callers in the warning and make sure they resolve the specifier to the same installation, for example, by aligning the versions of their dependencies. Then, install the dependencies and build again.
+
+The build only detects lookups that run while it loads your application, and it may not detect lookups that go through custom module resolution hooks. Importing different copies of a package with `require` or `import` doesn't log the warning.
+
+
+# bundle:analyze Command - Medusa CLI Reference
+
+Show what a bundled build of your Medusa application contains and what it still loads from disk at runtime.
+
+The `bundle:analyze` command is available since Medusa v2.25.1. [Bundled builds](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/build#bundled-build/index.html.md) are experimental, so the command's behavior and output may change in future releases.
+
+```bash
+npx medusa bundle:analyze [name]
+```
+
+The command reads the `.medusa/server/medusa-bundle.analysis.json` file that the [build](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/build/index.html.md) command writes when you pass both the `--bundle` and `--analyze` options. So, create a bundled build with the analysis first:
+
+```bash
+npx medusa build --bundle --analyze
+```
+
+The command doesn't load your application's configuration or connect to a database, so it doesn't need any environment variables. It exits with code `1` if the analysis file doesn't exist, or if a different version of Medusa wrote it. In that case, build the application again with the `--bundle` and `--analyze` options.
+
+## Arguments
+
+|Argument|Description|Required|
+|---|---|---|
+|`name`|A package name, such as `lodash` or `@scope/package`, or part of a file's path. When you pass it, the command explains how that package or file gets into the bundle, or why it's missing, instead of showing the summary. Learn more in the [Explain a Package or File](#explain-a-package-or-file) section.|No|
+
+## Options
+
+|Option|Description|Default|
+|---|---|---|
+|`--json`|Print the result as JSON instead of plain text. This is useful to process the result with other tools or scripts.|`false`|
+|`--limit <number>`|The number of packages and runtime requests that the summary lists in each group. Pass `0` to list all of them. The command ignores this option when you pass the `name` argument.|`20`|
+
+***
+
+## Bundle Summary
+
+When you run the command without the `name` argument, it prints a summary of the bundle:
+
+```bash
+npx medusa bundle:analyze
+```
+
+The summary includes:
+
+- The size of the bundled backend code, `medusa-bundle.main.js`, and the number of modules (files) compiled into it.
+- The largest packages in the bundle, with the bytes and number of modules that each package contributes. Your application's own files are grouped under `(app)`.
+- The Medusa packages (`@medusajs/*`) installed more than once, as explained in the [Duplicate Medusa Packages Warning](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/build#duplicate-medusa-packages-warning/index.html.md) section.
+- What the bundle loads from disk at runtime, grouped by status. For the statuses that can be problems, the summary also lists the packages that require each one.
+- The Medusa modules and providers that the build left out because the configuration it saw didn't enable them. Loading them at runtime fails, as explained in the [Build with the Same Module Configuration](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/build#build-with-the-same-module-configuration/index.html.md) section.
+
+### Runtime Request Statuses
+
+Each request that the bundle loads from disk at runtime has one of the following statuses, listed from the most to the least likely to cause a problem. The command doesn't list Node.js built-in modules.
+
+|Status|Description|
+|---|---|
+|`not-installed`|The package wasn't installed when you built the application, so requiring it fails at runtime unless the code handles the error.|
+|`not-copied`|The file is installed, but it's not in the bundle and the build didn't copy it next to the bundle.|
+|`tooling`|Build tooling, such as bundlers and compilers, that the build leaves out on purpose. It's only a problem if your application needs it at runtime.|
+|`optional`|An optional dependency of the package that requires it, which wasn't installed when you built the application.|
+|`external`|A package listed in the [bundle.external](https://docs.medusajs.com/Users/shahednasser/medusa/www/apps/resources/app/medusa-cli/commands/build#keep-packages-out-of-the-bundle/index.html.md) option of `medusa-config.ts`, which the build copied whole.|
+|`vendored`|A package with a native addon, which the build copied whole.|
+|`copied`|A file that the bundle loads from disk, which the build copied next to the bundle.|
+
+***
+
+## Explain a Package or File
+
+Pass a package name or part of a file's path to find out how it gets into the bundle, or why it's missing. For example:
+
+```bash
+npx medusa bundle:analyze lodash
+```
+
+If the argument exactly matches a package name, the command explains that package. Otherwise, it matches every file whose path contains the argument.
+
+The explanation includes:
+
+- Whether the package or file is compiled into the bundle, with the number of matching modules, their size, and their paths.
+- Up to five of the shortest import chains that lead to it, starting from files that the bundle loads by path, such as your application's API routes. Chains that start in your application come first.
+- Whether the package is installed more than once.
+- Whether the build left it out because the configuration it saw didn't enable it.
+- The matching requests that the bundle loads from disk at runtime, with their [status](#runtime-request-statuses), the file each one resolved to, and the files that require it.
+
+If nothing in the bundle matches the argument, the command says so. Check the spelling, or pass part of the file's path instead.
 
 
 # codemod Command - Medusa CLI Reference
@@ -67435,6 +67952,8 @@ sdk.client.fetch(`/custom`, {
 ```
 
 The `fetch` method accepts as a first parameter the route's path relative to the `baseUrl` configuration you passed when you initialized the SDK.
+
+The method only sends requests to the origin of the `baseUrl` configuration. If the path resolves to a different origin, such as a protocol-relative path like `//example.com/custom`, the method throws an error instead of sending the request. This prevents the SDK from sending your authentication headers to other domains. To send requests to other domains, use the [Fetch API](https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch) directly.
 
 In the second parameter, you can pass an object of [request configurations](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit). You don't need to configure the content-type to be JSON, or stringify the `body` or `query` value, as that's handled by the method.
 

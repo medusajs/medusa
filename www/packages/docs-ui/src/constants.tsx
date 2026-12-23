@@ -188,6 +188,11 @@ export const navDropdownItems: NavigationItem[] = [
           },
           {
             type: "link",
+            title: "create-medusa-app",
+            link: "/resources/create-medusa-app",
+          },
+          {
+            type: "link",
             title: "Medusa CLI",
             link: "/resources/medusa-cli",
             sidebar_id: "medusa-cli",

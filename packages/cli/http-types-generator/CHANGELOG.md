@@ -1,5 +1,19 @@
 # @medusajs/http-types-generator
 
+## 2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18467](https://github.com/medusajs/medusa/pull/18467) [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(framework,admin-bundler,http-types-generator,cli): update glob to 15.0.9
+
+## 2.25.1
+
+## 2.25.0
+
+## 2.24.3
+
 ## 2.24.2
 
 ## 2.24.1

@@ -140,6 +140,13 @@ export const generatedSidebars = [
           {
             "loaded": true,
             "type": "link",
+            "title": "Agent Environments",
+            "path": "/ai-toolkit/agent-environments",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
             "path": "/ai-toolkit/docs-mcp",
             "title": "Docs MCP",
             "children": [
@@ -547,6 +554,13 @@ export const generatedSidebars = [
                 "type": "link",
                 "title": "Adyen",
                 "path": "/payments/accounts/adyen",
+                "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Kustom",
+                "path": "/payments/accounts/kustom",
                 "children": []
               }
             ]
