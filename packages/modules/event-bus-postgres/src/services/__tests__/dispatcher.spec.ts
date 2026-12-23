@@ -532,15 +532,23 @@ describe("Dispatcher", () => {
 
       await dispatcher.stop(0)
 
-      expect(written(RECORD_FAILURE)).toEqual([
-        [
-          "evbus_1",
-          "evbus_owner",
-          "[]",
-          true,
-          0,
-          "hangs: Subscriber timed out after 500ms",
-        ],
+      const failures = written(RECORD_FAILURE)
+      expect(failures).toHaveLength(1)
+      const [params] = failures
+      expect(params.slice(0, 6)).toEqual([
+        "evbus_1",
+        "evbus_owner",
+        "[]",
+        true,
+        0,
+        "hangs: Subscriber timed out after 500ms",
+      ])
+      expect(JSON.parse(params[6] as string)).toEqual([
+        {
+          subscriber_id: "hangs",
+          message: "Subscriber timed out after 500ms",
+          stack: expect.any(String),
+        },
       ])
     })
 
