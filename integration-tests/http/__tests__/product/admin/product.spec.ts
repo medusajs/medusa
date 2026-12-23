@@ -4727,6 +4727,88 @@ medusaIntegrationTestRunner({
         })
       })
 
+      describe("GET /admin/products/:id/variants/:variant_id/images", () => {
+        let product
+        let variant1
+        let variant2
+
+        beforeEach(async () => {
+          product = (
+            await api.post(
+              "/admin/products",
+              {
+                title: "product with variant images",
+                options: [{ title: "size", values: ["large", "small"] }],
+                images: [100, 200, 300, 400].map((size) => ({
+                  url: `https://via.placeholder.com/${size}`,
+                })),
+                variants: ["large", "small"].map((size) => ({
+                  title: size,
+                  options: { size },
+                  prices: [],
+                })),
+              },
+              adminHeaders
+            )
+          ).data.product
+          variant1 = product.variants.find((v) => v.title === "large")
+          variant2 = product.variants.find((v) => v.title === "small")
+
+          await api.post(
+            `/admin/products/${product.id}/variants/${variant1.id}/images/batch`,
+            { add: [product.images[0].id, product.images[1].id] },
+            adminHeaders
+          )
+          await api.post(
+            `/admin/products/${product.id}/variants/${variant2.id}/images/batch`,
+            { add: [product.images[1].id, product.images[2].id] },
+            adminHeaders
+          )
+        })
+
+        it("should list only the images linked to the variant", async () => {
+          const response = await api.get(
+            `/admin/products/${product.id}/variants/${variant1.id}/images?order=rank`,
+            adminHeaders
+          )
+
+          expect(response.status).toEqual(200)
+          expect(response.data).toEqual({
+            images: [product.images[0], product.images[1]].map((image) =>
+              expect.objectContaining({ id: image.id, url: image.url })
+            ),
+            count: 2,
+            offset: 0,
+            limit: 50,
+          })
+          expect(response.data.images[0]).not.toHaveProperty("variants")
+        })
+
+        it("should paginate the images and select their fields", async () => {
+          const response = await api.get(
+            `/admin/products/${product.id}/variants/${variant2.id}/images?order=rank&limit=1&offset=1&fields=id`,
+            adminHeaders
+          )
+
+          expect(response.data).toEqual({
+            images: [{ id: product.images[2].id }],
+            count: 2,
+            offset: 1,
+            limit: 1,
+          })
+        })
+
+        it("should not list the images of a variant of another product", async () => {
+          const response = await api.get(
+            `/admin/products/${baseProduct.id}/variants/${variant1.id}/images`,
+            adminHeaders
+          )
+
+          expect(response.data.images).toEqual([])
+          expect(response.data.count).toEqual(0)
+        })
+      })
+
       describe("POST /admin/products/:id/variants/:variant_id/images/batch", () => {
         it("should batch manage images for a specific variant", async () => {
           // Create a product with multiple images and variants

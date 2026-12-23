@@ -7,6 +7,7 @@ export enum Entities {
   product = "product",
   product_option = "product_option",
   product_variant = "product_variant",
+  product_image = "product_image",
   inventory_item = "inventory_item",
   price = "price",
 }
@@ -34,6 +35,28 @@ export const listVariantConfig = {
   defaultLimit: 50,
   isList: true,
   entity: Entities.product_variant,
+}
+
+/**
+ * Default fields for admin product images.
+ */
+export const defaultAdminProductImageFields = [
+  "id",
+  "url",
+  "rank",
+  "metadata",
+  "created_at",
+  "updated_at",
+]
+
+/**
+ * Query configuration for listing the images linked to a product variant.
+ */
+export const listVariantImageConfig = {
+  defaults: defaultAdminProductImageFields,
+  defaultLimit: 50,
+  isList: true,
+  entity: Entities.product_image,
 }
 
 /**
