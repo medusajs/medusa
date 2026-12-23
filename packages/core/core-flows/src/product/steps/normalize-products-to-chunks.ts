@@ -63,6 +63,7 @@ async function processChunk(
     filename: `${fileKey}.json`,
     content: JSON.stringify({ create, update }),
     mimeType: "application/json",
+    track: false,
   })
 
   /**

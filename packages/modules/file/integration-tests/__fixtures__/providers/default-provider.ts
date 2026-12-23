@@ -13,9 +13,14 @@ export class FileProviderServiceFixtures extends AbstractFileProviderService {
       key: file.filename,
     }
   }
-  async delete(file: FileTypes.ProviderDeleteFileDTO): Promise<void> {
-    delete this.storage[file.fileKey]
-    return
+  async delete(
+    fileData:
+      FileTypes.ProviderDeleteFileDTO | FileTypes.ProviderDeleteFileDTO[]
+  ): Promise<void> {
+    const files = Array.isArray(fileData) ? fileData : [fileData]
+    files.forEach((file) => {
+      delete this.storage[file.fileKey]
+    })
   }
 
   async getPresignedDownloadUrl(
