@@ -2,6 +2,7 @@ import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { HttpTypes } from "@medusajs/types"
 import {
   ApiKeyType,
+  ChangeActionType,
   ModuleRegistrationName,
   PriceListStatus,
   PriceListType,
@@ -316,15 +317,26 @@ medusaIntegrationTestRunner({
 
     describe("POST /draft-orders/:id/edit with a pending order transfer", () => {
       it("should not treat the pending transfer as a draft order edit", async () => {
-        const [customer] = await getContainer()
+        const container = getContainer()
+        const [customer] = await container
           .resolve(ModuleRegistrationName.CUSTOMER)
           .createCustomers([{ email: "transfer@test.com", has_account: true }])
 
-        await api.post(
-          `/admin/orders/${testDraftOrder.id}/transfer`,
-          { customer_id: customer.id },
-          adminHeaders
-        )
+        // The transfer route rejects draft orders, so seed the change directly.
+        await container
+          .resolve(ModuleRegistrationName.ORDER)
+          .createOrderChange({
+            order_id: testDraftOrder.id,
+            change_type: "transfer",
+            actions: [
+              {
+                action: ChangeActionType.TRANSFER_CUSTOMER,
+                reference: "customer",
+                reference_id: customer.id,
+                details: { token: "transfer-token" },
+              },
+            ],
+          })
 
         const itemsError = await api
           .post(
