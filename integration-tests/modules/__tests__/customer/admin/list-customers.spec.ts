@@ -140,6 +140,44 @@ medusaIntegrationTestRunner({
         )
       })
 
+      it("should filter customers by phone", async () => {
+        await customerModuleService.createCustomers([
+          {
+            first_name: "Jane",
+            last_name: "Doe",
+            email: "jane@me.com",
+            phone: "555-0100",
+          },
+          {
+            first_name: "John",
+            last_name: "Doe",
+            email: "john@me.com",
+            phone: "555-0101",
+          },
+          {
+            first_name: "LeBron",
+            last_name: "James",
+            email: "lebron@me.com",
+            phone: null,
+          },
+        ])
+
+        const response = await api.get(
+          `/admin/customers?phone=555-0100`,
+          adminHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        expect(response.data.count).toEqual(1)
+        expect(response.data.customers).toContainEqual(
+          expect.objectContaining({
+            id: expect.any(String),
+            first_name: "Jane",
+            phone: "555-0100",
+          })
+        )
+      })
+
       it("should support searching of customers", async () => {
         await customerModuleService.createCustomers([
           {
