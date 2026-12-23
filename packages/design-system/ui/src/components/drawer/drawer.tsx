@@ -126,7 +126,18 @@ const DrawerContent = React.forwardRef<
 })
 DrawerContent.displayName = "Drawer.Content"
 
-interface DrawerHeaderProps extends React.ComponentPropsWithoutRef<"div"> {}
+interface DrawerHeaderProps extends React.ComponentPropsWithoutRef<"div"> {
+  /**
+   * An optional object of words to use in the header.
+   * Use this to override the default words, or translate them into another language.
+   */
+  translations?: {
+    /**
+     * The accessible label of the close button.
+     */
+    close?: string
+  }
+}
 
 /**
  * This component is used to wrap the header content of the drawer.
@@ -135,7 +146,7 @@ interface DrawerHeaderProps extends React.ComponentPropsWithoutRef<"div"> {}
 const DrawerHeader = React.forwardRef<
   HTMLDivElement,
   DrawerHeaderProps
->(({ children, className, ...props }: DrawerHeaderProps, ref) => {
+>(({ children, className, translations, ...props }: DrawerHeaderProps, ref) => {
   return (
     <div
       ref={ref}
@@ -150,7 +161,7 @@ const DrawerHeader = React.forwardRef<
             size="small"
             type="button"
             variant="transparent"
-            aria-label="Close"
+            aria-label={translations?.close ?? "Close"}
           >
             <XMark />
           </IconButton>

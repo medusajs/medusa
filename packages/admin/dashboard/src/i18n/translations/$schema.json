@@ -17,6 +17,12 @@
         "descending": {
           "type": "string"
         },
+        "showPassword": {
+          "type": "string"
+        },
+        "hidePassword": {
+          "type": "string"
+        },
         "add": {
           "type": "string"
         },
@@ -241,6 +247,8 @@
         "fullList",
         "ascending",
         "descending",
+        "showPassword",
+        "hidePassword",
         "add",
         "start",
         "end",
@@ -15764,6 +15772,46 @@
         "updateViewName": {
           "type": "string"
         },
+        "saveDialog": {
+          "type": "object",
+          "properties": {
+            "editTitle": {
+              "type": "string"
+            },
+            "createDescription": {
+              "type": "string"
+            },
+            "editDescription": {
+              "type": "string"
+            },
+            "nameLabel": {
+              "type": "string"
+            },
+            "namePlaceholder": {
+              "type": "string"
+            },
+            "nameRequired": {
+              "type": "string"
+            },
+            "nameEmpty": {
+              "type": "string"
+            },
+            "update": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "editTitle",
+            "createDescription",
+            "editDescription",
+            "nameLabel",
+            "namePlaceholder",
+            "nameRequired",
+            "nameEmpty",
+            "update"
+          ],
+          "additionalProperties": false
+        },
         "prompts": {
           "type": "object",
           "properties": {
@@ -15815,6 +15863,7 @@
         "saveAsNew",
         "updateDefaultForEveryone",
         "updateViewName",
+        "saveDialog",
         "prompts"
       ],
       "additionalProperties": false
