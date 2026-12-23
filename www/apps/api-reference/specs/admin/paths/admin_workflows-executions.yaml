@@ -242,51 +242,48 @@ get:
       schema:
         oneOf:
           - type: string
-            title: status
-            description: The workflows execution's status.
-          - type: string
-            title: status
-            description: The workflows execution's status.
-          - type: string
-            title: status
-            description: The workflows execution's status.
-          - type: string
-            title: status
-            description: The workflows execution's status.
-          - type: string
-            title: status
-            description: The workflows execution's status.
-          - type: string
-            title: status
-            description: The workflows execution's status.
-          - type: string
-            title: status
-            description: The workflows execution's status.
-          - type: string
-            title: status
-            description: The workflows execution's status.
+            description: >-
+              Filter by the status of the workflow execution. Only available
+              when the
+
+              `workflow_engine_v2` feature flag is enabled.
+            enum:
+              - pending
+              - running
+              - waiting
+              - compensating
+              - succeeded
+              - compensated
+              - cancelled
+              - failed
           - type: array
-            description: The workflows execution's status.
+            description: Filter by multiple statuses of the workflow execution.
             items:
               type: string
-              description: The status's details.
+              description: A status of the workflow execution.
               enum:
-                - succeeded
-                - failed
                 - pending
                 - running
                 - waiting
                 - compensating
+                - succeeded
                 - compensated
                 - cancelled
+                - failed
     - name: parent_run_id
       in: query
-      description: The workflows execution's parent run id.
+      description: >-
+        Filter by the ID of the workflow execution that started the workflow
+        executions. Only available when the `workflow_engine_v2` feature flag is
+        enabled.
       required: false
       schema:
         type: string
         title: parent_run_id
-        description: The workflows execution's parent run id.
+        description: >-
+          Filter by the ID of the workflow execution that started the workflow
+          executions. Only available when the `workflow_engine_v2` feature flag
+          is enabled.
   security:
     - api_token: []
     - cookie_auth: []

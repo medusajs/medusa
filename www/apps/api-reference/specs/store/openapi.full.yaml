@@ -21111,7 +21111,7 @@ components:
           $ref: '#/components/schemas/AdminCampaign'
     AdminCancelWorkflowExecution:
       type: object
-      description: SUMMARY
+      description: The details of the workflow execution to cancel.
       x-schemaName: AdminCancelWorkflowExecution
       required:
         - transaction_id
@@ -31900,7 +31900,7 @@ components:
           $ref: '#/components/schemas/AdminReservation'
     AdminRetryWorkflowCompensation:
       type: object
-      description: SUMMARY
+      description: The details of the workflow execution to retry the compensation of.
       x-schemaName: AdminRetryWorkflowCompensation
       required:
         - transaction_id
@@ -36495,25 +36495,26 @@ components:
             - compensating
             - compensated
             - cancelled
-        result: {}
+        result:
+          description: What the workflow returned.
         finished_at:
           type: string
           title: finished_at
-          description: The workflow execution's finished at.
+          description: The date the workflow execution finished.
           format: date-time
         retain_until:
           type: string
           title: retain_until
-          description: The workflow execution's retain until.
+          description: The date the finished workflow execution is deleted.
           format: date-time
         parent_run_id:
           type: string
           title: parent_run_id
-          description: The workflow execution's parent run id.
+          description: The ID of the workflow execution that started this one.
         parent_step_id:
           type: string
           title: parent_step_id
-          description: The workflow execution's parent step id.
+          description: The ID of the step that started this workflow execution.
     AdminWorkflowExecutionExecution:
       type: object
       description: The workflow execution's steps details.
@@ -36599,11 +36600,11 @@ components:
               finishedAt:
                 type: number
                 title: finishedAt
-                description: The step's finishedat.
+                description: The date the step's latest attempt finished, in milliseconds. Only set when the `workflow_engine_v2` feature flag is enabled.
               error_message:
                 type: string
                 title: error_message
-                description: The step's error message.
+                description: The message of the error the step's latest attempt failed with. Only set when the `workflow_engine_v2` feature flag is enabled.
         runId:
           type: string
           title: runId

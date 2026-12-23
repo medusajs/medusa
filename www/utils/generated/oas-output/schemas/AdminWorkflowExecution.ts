@@ -74,25 +74,26 @@
  *       - compensating
  *       - compensated
  *       - cancelled
- *   result: {}
+ *   result:
+ *     description: What the workflow returned.
  *   finished_at:
  *     type: string
  *     title: finished_at
- *     description: The workflow execution's finished at.
+ *     description: The date the workflow execution finished.
  *     format: date-time
  *   retain_until:
  *     type: string
  *     title: retain_until
- *     description: The workflow execution's retain until.
+ *     description: The date the finished workflow execution is deleted.
  *     format: date-time
  *   parent_run_id:
  *     type: string
  *     title: parent_run_id
- *     description: The workflow execution's parent run id.
+ *     description: The ID of the workflow execution that started this one.
  *   parent_step_id:
  *     type: string
  *     title: parent_step_id
- *     description: The workflow execution's parent step id.
+ *     description: The ID of the step that started this workflow execution.
  * 
 */
 

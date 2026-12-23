@@ -5259,18 +5259,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/workflows-executions/add-cancel-to-workflows-execution",
-          "title": "Add Cancel to Workflows Execution",
-          "loaded": true,
-          "badge": {
-            "variant": "blue",
-            "text": "Post"
-          }
-        },
-        {
-          "type": "link",
-          "path": "/admin/workflows-executions/add-retry-to-workflows-execution",
-          "title": "Add Retry to Workflows Execution",
+          "path": "/admin/workflows-executions/cancel-a-workflow-execution",
+          "title": "Cancel a Workflow Execution",
           "loaded": true,
           "badge": {
             "variant": "blue",
@@ -5291,6 +5281,16 @@ const generatedgeneratedAdminSidebarSidebar = {
           "type": "link",
           "path": "/admin/workflows-executions/fail-a-step",
           "title": "Fail a Step",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/workflows-executions/retry-a-workflow-executions-compensation",
+          "title": "Retry a Workflow Execution's Compensation",
           "loaded": true,
           "badge": {
             "variant": "blue",

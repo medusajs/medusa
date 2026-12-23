@@ -90,11 +90,15 @@ properties:
         finishedAt:
           type: number
           title: finishedAt
-          description: The step's finishedat.
+          description: >-
+            The date the step's latest attempt finished, in milliseconds. Only
+            set when the `workflow_engine_v2` feature flag is enabled.
         error_message:
           type: string
           title: error_message
-          description: The step's error message.
+          description: >-
+            The message of the error the step's latest attempt failed with. Only
+            set when the `workflow_engine_v2` feature flag is enabled.
   runId:
     type: string
     title: runId

@@ -1,7 +1,7 @@
 /**
  * @schema AdminCancelWorkflowExecution
  * type: object
- * description: SUMMARY
+ * description: The details of the workflow execution to cancel.
  * x-schemaName: AdminCancelWorkflowExecution
  * required:
  *   - transaction_id

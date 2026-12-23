@@ -1,7 +1,7 @@
 /**
  * @schema AdminRetryWorkflowCompensation
  * type: object
- * description: SUMMARY
+ * description: The details of the workflow execution to retry the compensation of.
  * x-schemaName: AdminRetryWorkflowCompensation
  * required:
  *   - transaction_id
