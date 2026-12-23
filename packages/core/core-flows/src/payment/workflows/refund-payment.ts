@@ -8,6 +8,7 @@ import {
   PaymentEvents,
 } from "@medusajs/framework/utils"
 import {
+  createHook,
   createStep,
   createWorkflow,
   transform,
@@ -159,6 +160,11 @@ export const refundPaymentWorkflowId = "refund-payment-workflow"
  * @summary
  *
  * Refund a payment.
+ *
+ * @property hooks.paymentRefunded - This hook is executed after the payment is refunded, within
+ * the workflow's transaction. You can consume this hook to perform custom actions on the refund.
+ * When `is_replay` is `true`, the refund was already issued by an earlier run with the same
+ * `idempotency_key` and no funds moved, so handlers that record money movements should skip it.
  */
 export const refundPaymentWorkflow = createWorkflow(
   refundPaymentWorkflowId,
@@ -341,6 +347,18 @@ export const refundPaymentWorkflow = createWorkflow(
       addOrderTransactionStep(orderTransactionData)
     })
 
+    const paymentRefunded = createHook("paymentRefunded", {
+      payment: refundPayment,
+      order_id: transform({ order }, ({ order }) => order?.id ?? null),
+      amount: transform({ input }, ({ input }) => input.amount ?? null),
+      credit_line_amount: creditLineAmount,
+      refund_reason: transform(
+        { refundReason },
+        ({ refundReason }) => refundReason ?? null
+      ),
+      is_replay: isReplay,
+    })
+
     releaseLockStep({
       key: orderPaymentCollection.order.id,
     })
@@ -352,6 +370,8 @@ export const refundPaymentWorkflow = createWorkflow(
       })
     })
 
-    return new WorkflowResponse(payment)
+    return new WorkflowResponse(payment, {
+      hooks: [paymentRefunded],
+    })
   }
 )
