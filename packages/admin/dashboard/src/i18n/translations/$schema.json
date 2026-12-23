@@ -13757,14 +13757,373 @@
         "stepsCompletedLabel_other": {
           "type": "string"
         },
+        "views": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "all": {
+              "type": "string"
+            },
+            "in_progress": {
+              "type": "string"
+            },
+            "needs_attention": {
+              "type": "string"
+            },
+            "finished": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "all",
+            "in_progress",
+            "needs_attention",
+            "finished"
+          ],
+          "additionalProperties": false
+        },
+        "fields": {
+          "type": "object",
+          "properties": {
+            "workflow": {
+              "type": "string"
+            },
+            "notableStep": {
+              "type": "string"
+            },
+            "duration": {
+              "type": "string"
+            },
+            "started": {
+              "type": "string"
+            },
+            "startedBy": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "keptUntil": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workflow",
+            "notableStep",
+            "duration",
+            "started",
+            "startedBy",
+            "runId",
+            "keptUntil"
+          ],
+          "additionalProperties": false
+        },
+        "scheduledFor": {
+          "type": "string"
+        },
+        "notFinished": {
+          "type": "string"
+        },
+        "noExpiry": {
+          "type": "string"
+        },
+        "startedBy": {
+          "type": "object",
+          "properties": {
+            "workflow": {
+              "type": "string"
+            },
+            "job": {
+              "type": "string"
+            },
+            "code": {
+              "type": "string"
+            }
+          },
+          "required": ["workflow", "job", "code"],
+          "additionalProperties": false
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "pending": {
+              "type": "string"
+            },
+            "running": {
+              "type": "string"
+            },
+            "waiting": {
+              "type": "string"
+            },
+            "compensating": {
+              "type": "string"
+            },
+            "succeeded": {
+              "type": "string"
+            },
+            "compensated": {
+              "type": "string"
+            },
+            "cancelled": {
+              "type": "string"
+            },
+            "failed": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pending",
+            "running",
+            "waiting",
+            "compensating",
+            "succeeded",
+            "compensated",
+            "cancelled",
+            "failed"
+          ],
+          "additionalProperties": false
+        },
+        "stepStatus": {
+          "type": "object",
+          "properties": {
+            "pending": {
+              "type": "string"
+            },
+            "running": {
+              "type": "string"
+            },
+            "waiting": {
+              "type": "string"
+            },
+            "retry_scheduled": {
+              "type": "string"
+            },
+            "succeeded": {
+              "type": "string"
+            },
+            "skipped": {
+              "type": "string"
+            },
+            "failed": {
+              "type": "string"
+            },
+            "timed_out": {
+              "type": "string"
+            },
+            "compensating": {
+              "type": "string"
+            },
+            "compensated": {
+              "type": "string"
+            },
+            "compensation_failed": {
+              "type": "string"
+            },
+            "not_reached": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pending",
+            "running",
+            "waiting",
+            "retry_scheduled",
+            "succeeded",
+            "skipped",
+            "failed",
+            "timed_out",
+            "compensating",
+            "compensated",
+            "compensation_failed",
+            "not_reached"
+          ],
+          "additionalProperties": false
+        },
+        "notice": {
+          "type": "object",
+          "properties": {
+            "failedTitle": {
+              "type": "string"
+            },
+            "timedOutTitle": {
+              "type": "string"
+            },
+            "revertFailedTitle_zero": {
+              "type": "string"
+            },
+            "revertFailedTitle_one": {
+              "type": "string"
+            },
+            "revertFailedTitle_two": {
+              "type": "string"
+            },
+            "revertFailedTitle_few": {
+              "type": "string"
+            },
+            "revertFailedTitle_many": {
+              "type": "string"
+            },
+            "revertFailedTitle_other": {
+              "type": "string"
+            },
+            "revertFailedBody": {
+              "type": "string"
+            },
+            "failedBody": {
+              "type": "string"
+            },
+            "waitingTitle": {
+              "type": "string"
+            },
+            "waitingBody": {
+              "type": "string"
+            },
+            "waitingDeadline": {
+              "type": "string"
+            },
+            "retryingTitle": {
+              "type": "string"
+            },
+            "retryingBody": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "failedTitle",
+            "timedOutTitle",
+            "revertFailedBody",
+            "failedBody",
+            "waitingTitle",
+            "waitingBody",
+            "waitingDeadline",
+            "retryingTitle",
+            "retryingBody"
+          ],
+          "additionalProperties": false
+        },
+        "steps": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "step": {
+              "type": "string"
+            },
+            "nested": {
+              "type": "string"
+            },
+            "async": {
+              "type": "string"
+            },
+            "selected": {
+              "type": "string"
+            },
+            "attempts": {
+              "type": "string"
+            },
+            "timesOut": {
+              "type": "string"
+            },
+            "maxRetries": {
+              "type": "string"
+            },
+            "revertible": {
+              "type": "string"
+            },
+            "yes": {
+              "type": "string"
+            },
+            "no": {
+              "type": "string"
+            },
+            "none": {
+              "type": "string"
+            },
+            "nestedExecution": {
+              "type": "string"
+            },
+            "viewExecution": {
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            },
+            "revertError": {
+              "type": "string"
+            },
+            "output": {
+              "type": "string"
+            },
+            "revertInput": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "step",
+            "nested",
+            "async",
+            "selected",
+            "attempts",
+            "timesOut",
+            "maxRetries",
+            "revertible",
+            "yes",
+            "no",
+            "none",
+            "nestedExecution",
+            "viewExecution",
+            "error",
+            "revertError",
+            "output",
+            "revertInput"
+          ],
+          "additionalProperties": false
+        },
+        "inputTitle": {
+          "type": "string"
+        },
+        "resultTitle": {
+          "type": "string"
+        },
         "list": {
           "type": "object",
           "properties": {
             "noRecordsMessage": {
               "type": "string"
+            },
+            "empty": {
+              "type": "object",
+              "properties": {
+                "heading": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": ["heading", "description"],
+              "additionalProperties": false
+            },
+            "filtered": {
+              "type": "object",
+              "properties": {
+                "heading": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": ["heading", "description"],
+              "additionalProperties": false
             }
           },
-          "required": ["noRecordsMessage"],
+          "required": ["noRecordsMessage", "empty", "filtered"],
           "additionalProperties": false
         },
         "history": {
@@ -13902,6 +14261,18 @@
         "workflowIdLabel",
         "stateLabel",
         "progressLabel",
+        "views",
+        "fields",
+        "scheduledFor",
+        "notFinished",
+        "noExpiry",
+        "startedBy",
+        "status",
+        "stepStatus",
+        "notice",
+        "steps",
+        "inputTitle",
+        "resultTitle",
         "list",
         "history",
         "state",

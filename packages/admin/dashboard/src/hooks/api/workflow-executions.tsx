@@ -40,11 +40,12 @@ export const useWorkflowExecution = (
       QueryKey
     >,
     "queryKey" | "queryFn"
-  >
+  >,
+  query?: HttpTypes.AdminGetWorkflowExecutionDetailsParams
 ) => {
   const { data, ...rest } = useQuery({
-    queryFn: () => sdk.admin.workflowExecution.retrieve(id),
-    queryKey: workflowExecutionsQueryKeys.detail(id),
+    queryFn: () => sdk.admin.workflowExecution.retrieve(id, {}, query),
+    queryKey: workflowExecutionsQueryKeys.detail(id, query),
     ...options,
   })
 
