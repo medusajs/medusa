@@ -350,17 +350,6 @@ export const refundPaymentWorkflow = createWorkflow(
       addOrderTransactionStep(orderTransactionData)
     })
 
-    releaseLockStep({
-      key: orderPaymentCollection.order.id,
-    })
-
-    when({ isReplay }, ({ isReplay }) => !isReplay).then(() => {
-      emitEventStep({
-        eventName: PaymentEvents.REFUNDED,
-        data: { id: payment.id },
-      })
-    })
-
     const paymentRefunded = createHook("paymentRefunded", {
       payment: refundPayment,
       order_id: transform({ order }, ({ order }) => order?.id ?? null),
@@ -371,6 +360,17 @@ export const refundPaymentWorkflow = createWorkflow(
         ({ refundReason }) => refundReason ?? null
       ),
       is_replay: isReplay,
+    })
+
+    releaseLockStep({
+      key: orderPaymentCollection.order.id,
+    })
+
+    when({ isReplay }, ({ isReplay }) => !isReplay).then(() => {
+      emitEventStep({
+        eventName: PaymentEvents.REFUNDED,
+        data: { id: payment.id },
+      })
     })
 
     return new WorkflowResponse(payment, {
