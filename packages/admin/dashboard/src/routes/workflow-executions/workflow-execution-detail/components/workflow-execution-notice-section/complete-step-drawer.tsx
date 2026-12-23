@@ -63,7 +63,7 @@ export const CompleteStepDrawer = ({
     <Drawer open onOpenChange={(open) => !open && onClose()}>
       <Drawer.Content>
         <form onSubmit={handleSubmit} className="flex flex-1 flex-col">
-          <Drawer.Header>
+          <Drawer.Header translations={{ close: t("actions.close") }}>
             <Drawer.Title asChild>
               <Heading>{t("workflowExecutions.completeStep.action")}</Heading>
             </Drawer.Title>

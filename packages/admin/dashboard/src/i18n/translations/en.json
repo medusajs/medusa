@@ -4,6 +4,8 @@
     "fullList": "All",
     "ascending": "Ascending",
     "descending": "Descending",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "add": "Add",
     "start": "Start",
     "end": "End",
@@ -4076,6 +4078,16 @@
     "saveAsNew": "Save as new view",
     "updateDefaultForEveryone": "Update default for everyone",
     "updateViewName": "Update view",
+    "saveDialog": {
+      "editTitle": "Edit view name",
+      "createDescription": "Save your current configuration as a new view",
+      "editDescription": "Change the name of your saved view",
+      "nameLabel": "View name",
+      "namePlaceholder": "Enter view name",
+      "nameRequired": "Name is required",
+      "nameEmpty": "Name cannot be empty",
+      "update": "Update"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Update default view",

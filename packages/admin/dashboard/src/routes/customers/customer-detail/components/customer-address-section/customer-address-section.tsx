@@ -69,8 +69,8 @@ export const CustomerAddressSection = ({
         <PermissionGuard
           permissions={["customer:update", "customer_address:create"]}
         >
-          <Link to={`create-address`} className="text-xs text-ui-fg-muted">
-            Add
+          <Link to={`create-address`} className="text-ui-fg-muted text-xs">
+            {t("actions.add")}
           </Link>
         </PermissionGuard>
       </div>
