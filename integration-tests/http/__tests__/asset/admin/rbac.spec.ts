@@ -149,6 +149,62 @@ medusaIntegrationTestRunner({
           delete: 200,
         })
       })
+
+      describe("when a product uses an asset as an image", () => {
+        let product
+
+        beforeEach(async () => {
+          product = (
+            await api.post(
+              "/admin/products",
+              {
+                title: "Existing shirt",
+                options: [{ title: "size", values: ["large"] }],
+              },
+              adminHeaders
+            )
+          ).data.product
+        })
+
+        it("omits the images' products from an asset's references without product:read", async () => {
+          await api.post(
+            `/admin/products/${product.id}`,
+            { images: [{ url: asset.url }] },
+            adminHeaders
+          )
+          const url = `/admin/assets/${asset.id}/references?fields=%2Bproduct_image.product.title`
+
+          const { data: visible } = await api.get(url, adminHeaders)
+          expect(visible.references[0].product_image.product.title).toEqual(
+            "Existing shirt"
+          )
+
+          const { data } = await api.get(url, readerHeaders)
+          expect(data.references).toHaveLength(1)
+          expect(data.references[0].product_image?.product).toBeUndefined()
+        })
+
+        it("rejects deleting the file, and references it without file policies", async () => {
+          const productManagerHeaders = { headers: {} }
+          await createUserWithPolicies(
+            productManagerHeaders,
+            "product-manager",
+            ["product:read", "product:update"]
+          )
+          await api.post(
+            `/admin/products/${product.id}`,
+            { images: [{ url: asset.url }] },
+            productManagerHeaders
+          )
+
+          const { response } = await api
+            .delete(`/admin/uploads/${asset.file_id}`, managerHeaders)
+            .catch((e) => e)
+
+          expect(response.status).toEqual(400)
+          expect(response.data.message).toContain("1 product image")
+        })
+      })
     })
   },
 })

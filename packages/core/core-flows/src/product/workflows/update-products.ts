@@ -32,6 +32,7 @@ import {
 import { upsertVariantPricesWorkflow } from "./upsert-variant-prices"
 import { createProductVariantsDefaultInventoryStep } from "../steps/create-product-variants-default-inventory"
 import { dismissProductVariantsInventoryStep } from "../steps/dismiss-product-variants-inventory"
+import { syncProductImageAssetReferencesStep } from "../steps/sync-product-image-asset-references"
 
 /**
  * Update products that match a specified selector, along with custom data that's passed to the workflow's hooks.
@@ -154,7 +155,14 @@ function preparePreviousProductsQuery({
   const hasImages = updates.some((update) => !!update.images)
 
   const fields = hasImages
-    ? ["id", "thumbnail", "images.url", "variants.id", "variants.thumbnail"]
+    ? [
+        "id",
+        "thumbnail",
+        "images.id",
+        "images.url",
+        "variants.id",
+        "variants.thumbnail",
+      ]
     : ["id", "variants.id"]
 
   if ("products" in input) {
@@ -206,6 +214,28 @@ function findRemovedImageUrls({
 
     return urls.length ? [{ product_id: previousProduct.id, urls }] : []
   })
+}
+
+// Only products updating their images can have asset references to create or delete.
+function prepareImageAssetReferencesSync({
+  input,
+  previousProducts,
+  updatedProducts,
+}: {
+  input: UpdateProductWorkflowInput
+  previousProducts: ProductTypes.ProductDTO[]
+  updatedProducts: ProductTypes.ProductDTO[]
+}): { product_ids: string[]; previous_image_ids: string[] } {
+  const getProductUpdate = getProductUpdateResolver(input)
+  const updatesImages = (product: ProductTypes.ProductDTO) =>
+    !!getProductUpdate(product.id)?.images
+
+  return {
+    product_ids: updatedProducts.filter(updatesImages).map((p) => p.id),
+    previous_image_ids: previousProducts
+      .filter(updatesImages)
+      .flatMap((p) => (p.images ?? []).map((image) => image.id)),
+  }
 }
 
 // This helper finds the products and variants whose thumbnail is a removed image, unless the update sets the thumbnail.
@@ -602,6 +632,12 @@ export const updateProductsWorkflow = createWorkflow(
 
     const toUpdateInput = transform({ input }, prepareUpdateProductInput)
     const productsAfterUpdate = updateProductsStep(toUpdateInput)
+
+    const imageAssetReferencesSync = transform(
+      { input, previousProducts, updatedProducts: productsAfterUpdate },
+      prepareImageAssetReferencesSync
+    )
+    syncProductImageAssetReferencesStep(imageAssetReferencesSync)
 
     const removedImageUrls = transform(
       { input, previousProducts, updatedProducts: productsAfterUpdate },

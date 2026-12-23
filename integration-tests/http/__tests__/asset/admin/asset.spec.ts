@@ -1,5 +1,8 @@
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
-import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
+import {
+  medusaIntegrationTestRunner,
+  TestEventUtils,
+} from "@medusajs/test-utils"
 import FormData from "form-data"
 import fs from "fs/promises"
 import os from "os"
@@ -48,6 +51,19 @@ medusaIntegrationTestRunner({
       const { id } = data.files[0].asset
       return (await api.get(`/admin/assets/${id}`, adminHeaders)).data.asset
     }
+
+    const createProduct = async (images: { url: string }[]) =>
+      (
+        await api.post(
+          "/admin/products",
+          {
+            title: "Shirt",
+            options: [{ title: "size", values: ["large"] }],
+            images,
+          },
+          adminHeaders
+        )
+      ).data.product
 
     const createReferences = async (
       assetId: string,
@@ -420,6 +436,97 @@ medusaIntegrationTestRunner({
       })
     })
 
+    describe("DELETE /admin/uploads/:id for a file used by a product image", () => {
+      it("is rejected until the image is removed from the product", async () => {
+        const asset = await createAsset()
+        const product = await createProduct([{ url: asset.url }])
+
+        const { response } = await api
+          .delete(`/admin/uploads/${asset.file_id}`, adminHeaders)
+          .catch((e) => e)
+
+        expect(response.status).toEqual(400)
+        expect(response.data.type).toEqual("not_allowed")
+        expect(response.data.message).toEqual(
+          `The file "shirt.jpeg" can't be deleted because it's used by 1 product image. Remove it from them first.`
+        )
+        expect(await fileExists(asset.file_id)).toEqual(true)
+
+        await api.post(
+          `/admin/products/${product.id}`,
+          { images: [] },
+          adminHeaders
+        )
+        expect(await fileExists(asset.file_id)).toEqual(true)
+
+        const deletion = await api.delete(
+          `/admin/uploads/${asset.file_id}`,
+          adminHeaders
+        )
+
+        expect(deletion.status).toEqual(200)
+        expect(await fileExists(asset.file_id)).toEqual(false)
+
+        const { response: error } = await api
+          .get(`/admin/assets/${asset.id}`, adminHeaders)
+          .catch((e) => e)
+        expect(error.status).toEqual(404)
+      })
+    })
+
+    describe("reference_counts of assets", () => {
+      it("counts the records that use each asset, by data model", async () => {
+        const [unused, usedByProduct, usedByBoth] = [
+          await createAsset("a.jpeg"),
+          await createAsset("b.jpeg"),
+          await createAsset("c.jpeg"),
+        ]
+        await createProduct([
+          { url: usedByProduct.url },
+          { url: usedByBoth.url },
+          { url: usedByBoth.url },
+        ])
+        await createReferences(usedByBoth.id, "brand", ["brand_1"])
+
+        const expected = {
+          [unused.id]: {},
+          [usedByProduct.id]: { product_image: 1 },
+          [usedByBoth.id]: { product_image: 2, brand: 1 },
+        }
+
+        const { assets } = (await api.get("/admin/assets", adminHeaders)).data
+        expect(
+          Object.fromEntries(assets.map((a) => [a.id, a.reference_counts]))
+        ).toEqual(expected)
+
+        for (const [id, reference_counts] of Object.entries(expected)) {
+          const { data } = await api.get(
+            `/admin/assets/${id}?fields=filename`,
+            adminHeaders
+          )
+          expect(data.asset).toEqual({
+            id,
+            filename: expect.any(String),
+            reference_counts,
+          })
+        }
+
+        const { data: updated } = await api.post(
+          `/admin/assets/${usedByBoth.id}`,
+          { alt_text: "A shirt" },
+          adminHeaders
+        )
+        expect(updated.asset.reference_counts).toEqual(expected[usedByBoth.id])
+
+        const { response } = await api
+          .delete(`/admin/uploads/${usedByBoth.file_id}`, adminHeaders)
+          .catch((e) => e)
+        expect(response.data.message).toEqual(
+          `The file "c.jpeg" can't be deleted because it's used by 2 product images and 1 brand. Remove it from them first.`
+        )
+      })
+    })
+
     describe("GET /admin/assets/:id/references", () => {
       it("returns an empty list for an asset without references", async () => {
         const asset = await createAsset()
@@ -475,6 +582,44 @@ medusaIntegrationTestRunner({
           adminHeaders
         )
         expect(several.data.count).toEqual(3)
+      })
+
+      it("expands the product images that use the asset and their products", async () => {
+        const asset = await createAsset()
+        const product = await createProduct([{ url: asset.url }])
+        await createReferences(asset.id, "brand", ["brand_1"])
+
+        const response = await api.get(
+          `/admin/assets/${asset.id}/references?order=-reference&fields=%2Bproduct_image.id,%2Bproduct_image.product.id,%2Bproduct_image.product.title,%2Bproduct_image.product.thumbnail`,
+          adminHeaders
+        )
+
+        expect(response.status).toEqual(200)
+        expect(response.data.references).toEqual([
+          {
+            id: expect.any(String),
+            asset_id: asset.id,
+            reference: "product_image",
+            reference_id: product.images[0].id,
+            created_at: expect.any(String),
+            product_image: expect.objectContaining({
+              id: product.images[0].id,
+              product: expect.objectContaining({
+                id: product.id,
+                title: "Shirt",
+                thumbnail: asset.url,
+              }),
+            }),
+          },
+          // The field is omitted from the references of other data models.
+          {
+            id: expect.any(String),
+            asset_id: asset.id,
+            reference: "brand",
+            reference_id: "brand_1",
+            created_at: expect.any(String),
+          },
+        ])
       })
 
       it("returns 404 for a missing asset", async () => {
@@ -575,5 +720,110 @@ medusaIntegrationTestRunner({
       })
     })
 
+    describe("DELETE /admin/assets/:id/references/:reference_id for a product image", () => {
+      const listReferences = async (assetId: string) =>
+        (await api.get(`/admin/assets/${assetId}/references`, adminHeaders))
+          .data.references
+
+      const getProduct = async (id: string) =>
+        (await api.get(`/admin/products/${id}`, adminHeaders)).data.product
+
+      // Deletes the references at the same time, and waits until the subscriber handled all of their events.
+      const unlink = async (assetId: string, referenceIds: string[]) => {
+        const subscriberExecution = TestEventUtils.waitSubscribersExecution(
+          "asset-reference.deleted",
+          getContainer().resolve(Modules.EVENT_BUS),
+          { triggerCount: referenceIds.length }
+        )
+        await Promise.all(
+          referenceIds.map((id) =>
+            api.delete(
+              `/admin/assets/${assetId}/references/${id}`,
+              adminHeaders
+            )
+          )
+        )
+        await subscriberExecution
+      }
+
+      it("removes the image from its product, and the asset can be deleted", async () => {
+        const asset = await createAsset()
+        const { id } = await createProduct([{ url: asset.url }])
+        expect((await getProduct(id)).thumbnail).toEqual(asset.url)
+        const [reference] = await listReferences(asset.id)
+
+        await unlink(asset.id, [reference.id])
+
+        const product = await getProduct(id)
+        expect(product.images).toEqual([])
+        expect(product.thumbnail).toBeNull()
+
+        const { data } = await api.get(
+          `/admin/assets/${asset.id}`,
+          adminHeaders
+        )
+        expect(data.asset.reference_counts).toEqual({})
+
+        const deletion = await api.delete(
+          `/admin/uploads/${asset.file_id}`,
+          adminHeaders
+        )
+        expect(deletion.status).toEqual(200)
+      })
+
+      it("keeps the product's other images", async () => {
+        const removed = await createAsset("removed.jpeg")
+        const kept = await createAsset("kept.jpeg")
+        const { id, images } = await createProduct([
+          { url: removed.url },
+          { url: kept.url },
+        ])
+        const keptImage = images.find((image) => image.url === kept.url)
+        const [reference] = await listReferences(removed.id)
+
+        await unlink(removed.id, [reference.id])
+
+        expect((await getProduct(id)).images).toEqual([
+          expect.objectContaining({ id: keptImage.id, url: kept.url }),
+        ])
+        expect(await listReferences(kept.id)).toEqual([
+          expect.objectContaining({ reference_id: keptImage.id }),
+        ])
+      })
+
+      it("removes every image when a product's references are deleted at the same time", async () => {
+        const asset = await createAsset()
+        const kept = await createAsset("kept.jpeg")
+        const { id } = await createProduct([
+          { url: asset.url },
+          { url: kept.url },
+          { url: asset.url },
+          { url: asset.url },
+        ])
+        const references = await listReferences(asset.id)
+        expect(references).toHaveLength(3)
+
+        await unlink(
+          asset.id,
+          references.map((reference) => reference.id)
+        )
+
+        expect((await getProduct(id)).images.map((image) => image.url)).toEqual(
+          [kept.url]
+        )
+        expect(await listReferences(asset.id)).toEqual([])
+      })
+
+      it("ignores the reference of an image that doesn't exist", async () => {
+        const asset = await createAsset()
+        const [reference] = await createReferences(asset.id, "product_image", [
+          "img_missing",
+        ])
+
+        await unlink(asset.id, [reference.id])
+
+        expect(await listReferences(asset.id)).toEqual([])
+      })
+    })
   },
 })
