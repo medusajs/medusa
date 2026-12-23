@@ -14,6 +14,7 @@ export type {
 } from "./engine"
 export {
   CancelNotAllowedError,
+  CompensationNotFailedError,
   DefinitionConflictError,
   RunNotFoundError,
   StepNotFoundError,
