@@ -77,6 +77,21 @@ medusaIntegrationTestRunner({
       delete process.env.ENABLE_RBAC_MODULE
     })
 
+    describe("managing executions", () => {
+      const paths = [
+        "/admin/workflows-executions/nope/cancel",
+        "/admin/workflows-executions/nope/compensation/retry",
+      ]
+
+      it.each(paths)("forbids a read-only role on %s", async (path) => {
+        const body = { transaction_id: "trx" }
+        expect(await statusOf(api.post(path, body, readerHeaders))).toEqual(403)
+        expect(
+          await statusOf(api.post(path, body, allOperationsHeaders))
+        ).not.toEqual(403)
+      })
+    })
+
     describe("POST /admin/workflows-executions/:workflow_id/run", () => {
       it("forbids a role holding workflow_execution:read", async () => {
         expect(await statusOf(run(readerHeaders))).toEqual(403)
