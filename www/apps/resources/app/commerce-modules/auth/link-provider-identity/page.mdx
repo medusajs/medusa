@@ -202,7 +202,7 @@ Derive the email from the authenticated auth identity, as shown above, rather th
 
 <Note title="Tip">
 
-The `setAuthAppMetadataStep` throws an error if the auth identity is already associated with the same actor type. So, this workflow only succeeds for a new auth identity that isn't linked to a customer yet.
+The `setAuthAppMetadataStep` throws an error if the auth identity is already associated with the same actor type. So, this workflow only succeeds for an auth identity that isn't linked to a customer, such as a new auth identity or one you [unlinked](#unlink-a-provider) from a customer.
 
 </Note>
 
@@ -329,5 +329,7 @@ setAuthAppMetadataStep({
   value: null,
 })
 ```
+
+The step sets the `customer_id` key in the auth identity's `app_metadata` to `null`. The step treats a `null` key as no association, so you can link the auth identity to a customer again later using the same `linkCustomerIdentityWorkflow`.
 
 Learn more about the `setAuthAppMetadataStep` in the [setAuthAppMetadataWorkflow reference](/references/medusa-workflows/setAuthAppMetadataWorkflow).
