@@ -3711,6 +3711,71 @@
       "value": "Value"
     }
   },
+  "assets": {
+    "domain": "Files",
+    "fields": {
+      "filename": "Filename",
+      "altText": "Alt text",
+      "size": "Size",
+      "access": "Access",
+      "url": "URL"
+    },
+    "access": {
+      "public": "Public",
+      "private": "Private"
+    },
+    "create": {
+      "action": "Upload",
+      "header": "Upload Files",
+      "subtitle": "Upload files to use across your store, such as images, documents, or any other file type.",
+      "uploadLabel": "Upload files",
+      "uploadHint": "Drag and drop files here or click to upload.",
+      "successToast_one": "{{count}} file was successfully uploaded.",
+      "successToast_other": "{{count}} files were successfully uploaded."
+    },
+    "edit": {
+      "header": "Edit File",
+      "subtitle": "Edit the filename and alt text of the file.",
+      "successToast": "File {{filename}} was successfully updated."
+    },
+    "delete": {
+      "confirmation": "You are about to delete the file {{filename}} from storage. This action cannot be undone.",
+      "successToast": "File {{filename}} was successfully deleted."
+    },
+    "copyUrl": {
+      "action": "Copy URL",
+      "successToast": "URL copied to clipboard"
+    },
+    "usedBy": {
+      "header": "References",
+      "empty": "Not used anywhere",
+      "more": "and {{count}} more",
+      "unlink": {
+        "action": "Unlink",
+        "productWarning": "This removes the image that uses this file from {{title}}. The file stays in storage.",
+        "productImageWarning": "This removes the image that uses this file from its product. The file stays in storage.",
+        "referenceWarning": "This removes the reference from {{name}} to this file. The file stays in storage.",
+        "successToast": "The file was unlinked from {{title}}.",
+        "referenceSuccessToast": "The reference was removed."
+      }
+    },
+    "references": {
+      "models": {
+        "product_image_one": "{{count}} product image",
+        "product_image_other": "{{count}} product images"
+      },
+      "otherModel": "{{count}} {{name}}"
+    },
+    "otherProvider": {
+      "badge": "Old storage",
+      "tooltip": "This file is stored by {{provider}}, which is no longer the configured file provider. To edit or delete it, enable {{provider}} again."
+    },
+    "picker": {
+      "action": "Select from uploaded files",
+      "header": "Select files",
+      "subtitle": "Select existing images to add to the product."
+    }
+  },
   "propertyLabels": {
     "domain": "Property Labels",
     "title": "Property Labels",

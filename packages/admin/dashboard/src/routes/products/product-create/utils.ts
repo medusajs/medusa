@@ -9,8 +9,10 @@ export const normalizeProductFormValues = (
   }
 ): HttpTypes.AdminCreateProduct => {
   const thumbnail = values.media?.find((media) => media.isThumbnail)?.url
+  // A picked file, which has no `file` to upload, stays an image when it's the thumbnail, so it's linked to
+  // the product and can't be deleted.
   const images = values.media
-    ?.filter((media) => !media.isThumbnail)
+    ?.filter((media) => !media.isThumbnail || !media.file)
     .map(({ url }) => ({ url }))
 
   const options = values.options.filter((o) => o.title) // clean temp. values

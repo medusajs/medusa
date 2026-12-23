@@ -10,6 +10,7 @@ import {
 import { sdk } from "../../lib/client"
 import { queryClient } from "../../lib/query-client"
 import { queryKeysFactory } from "../../lib/query-key-factory"
+import { productsQueryKeys } from "./products"
 
 const ASSETS_QUERY_KEY = "assets" as const
 const _assetsQueryKeys = queryKeysFactory(ASSETS_QUERY_KEY)
@@ -158,6 +159,30 @@ export const useDeleteAssetLazy = (
       queryClient.invalidateQueries({
         queryKey: assetsQueryKeys.detail(variables.id),
       })
+
+      options?.onSuccess?.(data, variables, onMutateResult, context)
+    },
+    ...options,
+  })
+}
+
+export const useDeleteAssetReference = (
+  assetId: string,
+  options?: UseMutationOptions<
+    HttpTypes.AdminAssetReferenceDeleteResponse,
+    FetchError,
+    string
+  >
+) => {
+  return useMutation({
+    // The ID of the asset reference itself, not of the record that uses the asset.
+    mutationFn: async (referenceId) =>
+      sdk.admin.asset.deleteReference(assetId, referenceId),
+    onSuccess: (data, variables, onMutateResult, context) => {
+      queryClient.invalidateQueries({ queryKey: assetsQueryKeys.all })
+      // Deleting a product image's reference removes the image from its product.
+      queryClient.invalidateQueries({ queryKey: productsQueryKeys.lists() })
+      queryClient.invalidateQueries({ queryKey: productsQueryKeys.details() })
 
       options?.onSuccess?.(data, variables, onMutateResult, context)
     },
