@@ -38,6 +38,25 @@ export type UploadFilesWorkflowInput = {
      * import data.
      */
     access: "public" | "private"
+    /**
+     * The alternative text that describes the file. It's stored in the file's asset.
+     *
+     * @since 2.26.0
+     */
+    alt_text?: string | null
+    /**
+     * Custom data in key-value pairs. It's stored in the file's asset.
+     *
+     * @since 2.26.0
+     */
+    metadata?: Record<string, unknown> | null
+    /**
+     * Whether to record the file as an asset. Defaults to `true`. Pass `false` for
+     * temporary files.
+     *
+     * @since 2.26.0
+     */
+    track?: boolean
   }[]
 }
 
@@ -46,6 +65,9 @@ export const uploadFilesWorkflowId = "upload-files"
  * This workflow uploads one or more files using the installed
  * [File Module Provider](https://docs.medusajs.com/resources/infrastructure-modules/file). The workflow is used by the
  * [Upload Files Admin API Route](https://docs.medusajs.com/api/admin/uploads/upload-files).
+ *
+ * Each file is recorded as an asset, which is returned in the file's `asset` property. To upload a temporary file
+ * without recording it, set its `track` property to `false`.
  *
  * You can use this workflow within your customizations or your own custom workflows, allowing you to
  * upload files within your custom flows.

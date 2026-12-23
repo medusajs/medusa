@@ -1282,6 +1282,33 @@ export const TranslationWorkflowEvents = {
 } as const
 
 /**
+ * @category Asset Reference
+ * @customNamespace File
+ */
+export const AssetReferenceWorkflowEvents = {
+  /**
+   * Emitted when references to assets are deleted with the `deleteAssetReferencesWorkflow`, such as when an
+   * admin user unlinks a record from a file. The event isn't emitted when a record's own workflow deletes its
+   * references, such as when a product is deleted.
+   *
+   * The payload has the reference's details, as it no longer exists. Listen to this event to update the record
+   * that used the asset.
+   *
+   * @since 2.26.0
+   * @eventPayload
+   * ```ts
+   * {
+   *   id, // The ID of the deleted asset reference
+   *   asset_id, // The ID of the asset
+   *   reference, // The snake-case name of the data model that used the asset. For example, `product_image`
+   *   reference_id, // The ID of the record that used the asset
+   * }
+   * ```
+   */
+  DELETED: "asset-reference.deleted",
+} as const
+
+/**
  * @category Inventory Item
  * @customNamespace Inventory
  */
