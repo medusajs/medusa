@@ -10,7 +10,8 @@ export const ProductMedia = () => {
 
   const { product, isLoading, isError, error } = useProduct(id!, {
     // TODO: Remove exclusion once we avoid including unnecessary relations by default in the query config
-    fields: "-type,-collection,-options,-tags,-variants,-sales_channels",
+    fields:
+      "-type,-collection,-options,-tags,-variants,-sales_channels,*images.assets",
   })
 
   const ready = !isLoading && product
