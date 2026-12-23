@@ -132,132 +132,86 @@ export const computeDraftOrderAdjustmentsWorkflow = createWorkflow(
 
     const previewedOrder = previewOrderChangeStep(input.order_id)
 
-    when(
-      { order },
-      ({ order }) => Array.isArray(order.promotions) && !order.promotions.length
-    ).then(() => {
-      const orderChangeActionAdjustmentsInput = transform(
-        { order, previewedOrder, orderChange },
-        ({ order, previewedOrder, orderChange }) => {
-          const itemActions = previewedOrder.items.map((item) => {
-            return {
-              order_id: order.id,
-              order_change_id: orderChange.id,
-              version: orderChange.version,
-              action: ChangeActionType.ITEM_ADJUSTMENTS_REPLACE,
-              details: {
-                reference_id: item.id,
-                adjustments: [],
-              },
-            }
-          })
-
-          const shippingActions = (previewedOrder.shipping_methods ?? []).map(
-            (shippingMethod) => {
-              return {
-                order_id: order.id,
-                order_change_id: orderChange.id,
-                version: orderChange.version,
-                action: ChangeActionType.SHIPPING_ADJUSTMENTS_REPLACE,
-                details: {
-                  reference_id: shippingMethod.id,
-                  adjustments: [],
-                },
-              }
-            }
-          )
-
-          return [...itemActions, ...shippingActions]
-        }
-      )
-
-      createOrderChangeActionsWorkflow
-        .runAsStep({ input: orderChangeActionAdjustmentsInput })
-        .config({ name: "order-change-action-adjustments-input-remove" })
+    const orderPromotions = transform({ order }, ({ order }) => {
+      return (order.promotions ?? [])
+        .map((p) => p.code)
+        .filter((p) => p !== undefined)
     })
 
-    when({ order }, ({ order }) => !!order.promotions?.length).then(() => {
-      const orderPromotions = transform({ order }, ({ order }) => {
-        return order.promotions
-          .map((p) => p.code)
-          .filter((p) => p !== undefined)
-      })
+    const actionsToComputeItemsInput = prepareOrderComputeActionContextStep({
+      order,
+      previewedOrder,
+    })
 
-      const actionsToComputeItemsInput = prepareOrderComputeActionContextStep({
+    const actions = getActionsToComputeFromPromotionsStep({
+      computeActionContext: actionsToComputeItemsInput,
+      promotionCodesToApply: orderPromotions,
+      additional_promotion_context: setPromotionContextResult,
+    })
+
+    const { lineItemAdjustmentsToCreate, shippingMethodAdjustmentsToCreate } =
+      prepareAdjustmentsFromPromotionActionsStep({ actions })
+
+    const orderChangeActionAdjustmentsInput = transform(
+      {
         order,
         previewedOrder,
-      })
+        orderChange,
+        lineItemAdjustmentsToCreate,
+        shippingMethodAdjustmentsToCreate,
+      },
+      ({
+        order,
+        previewedOrder,
+        orderChange,
+        lineItemAdjustmentsToCreate,
+        shippingMethodAdjustmentsToCreate,
+      }) => {
+        const itemActions = previewedOrder.items.map((item) => {
+          const itemAdjustments = lineItemAdjustmentsToCreate.filter(
+            (adjustment) => adjustment.item_id === item.id
+          )
 
-      const actions = getActionsToComputeFromPromotionsStep({
-        computeActionContext: actionsToComputeItemsInput,
-        promotionCodesToApply: orderPromotions,
-        additional_promotion_context: setPromotionContextResult,
-      })
+          return {
+            order_change_id: orderChange.id,
+            order_id: order.id,
+            version: orderChange.version,
+            action: ChangeActionType.ITEM_ADJUSTMENTS_REPLACE,
+            details: {
+              reference_id: item.id,
+              adjustments: itemAdjustments,
+            },
+          }
+        })
 
-      const { lineItemAdjustmentsToCreate, shippingMethodAdjustmentsToCreate } =
-        prepareAdjustmentsFromPromotionActionsStep({ actions })
-
-      const orderChangeActionAdjustmentsInput = transform(
-        {
-          order,
-          previewedOrder,
-          orderChange,
-          lineItemAdjustmentsToCreate,
-          shippingMethodAdjustmentsToCreate,
-        },
-        ({
-          order,
-          previewedOrder,
-          orderChange,
-          lineItemAdjustmentsToCreate,
-          shippingMethodAdjustmentsToCreate,
-        }) => {
-          const itemActions = previewedOrder.items.map((item) => {
-            const itemAdjustments = lineItemAdjustmentsToCreate.filter(
-              (adjustment) => adjustment.item_id === item.id
-            )
+        const shippingActions = (previewedOrder.shipping_methods ?? []).map(
+          (shippingMethod) => {
+            const shippingAdjustments =
+              shippingMethodAdjustmentsToCreate.filter(
+                (adjustment) =>
+                  adjustment.shipping_method_id === shippingMethod.id
+              )
 
             return {
               order_change_id: orderChange.id,
               order_id: order.id,
               version: orderChange.version,
-              action: ChangeActionType.ITEM_ADJUSTMENTS_REPLACE,
+              action: ChangeActionType.SHIPPING_ADJUSTMENTS_REPLACE,
               details: {
-                reference_id: item.id,
-                adjustments: itemAdjustments,
+                reference_id: shippingMethod.id,
+                adjustments: shippingAdjustments,
               },
             }
-          })
+          }
+        )
 
-          const shippingActions = (previewedOrder.shipping_methods ?? []).map(
-            (shippingMethod) => {
-              const shippingAdjustments =
-                shippingMethodAdjustmentsToCreate.filter(
-                  (adjustment) =>
-                    adjustment.shipping_method_id === shippingMethod.id
-                )
+        return [...itemActions, ...shippingActions]
+      }
+    )
 
-              return {
-                order_change_id: orderChange.id,
-                order_id: order.id,
-                version: orderChange.version,
-                action: ChangeActionType.SHIPPING_ADJUSTMENTS_REPLACE,
-                details: {
-                  reference_id: shippingMethod.id,
-                  adjustments: shippingAdjustments,
-                },
-              }
-            }
-          )
-
-          return [...itemActions, ...shippingActions]
-        }
-      )
-
-      createOrderChangeActionsWorkflow
-        .runAsStep({ input: orderChangeActionAdjustmentsInput })
-        .config({ name: "order-change-action-adjustments-input" })
-    })
+    createOrderChangeActionsWorkflow
+      .runAsStep({ input: orderChangeActionAdjustmentsInput })
+      .config({ name: "order-change-action-adjustments-input" })
 
     releaseLockStep({
       key: input.order_id,
