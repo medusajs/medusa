@@ -78,13 +78,23 @@ const lastPosition = (key: string) => `GREATEST(
  * two transactions that lock several keys can't deadlock. Every statement
  * that adds a key's rows or removes its head runs under it. A statement's
  * snapshot is taken before it could wait for the lock, so the lock is taken
- * by a statement of its own, before them.
+ * by a statement of its own, before them. $2: the statement timeout to
+ * restore, which `LIMIT_LOCK_WAIT` returned.
  */
-export const LOCK_ORDERING_KEYS = `SELECT count(pg_advisory_xact_lock(hashtext('${TABLE}'), h))
+export const LOCK_ORDERING_KEYS = `SELECT count(pg_advisory_xact_lock(hashtext('${TABLE}'), h)),
+              set_config('statement_timeout', $2, true)
        FROM (
          SELECT DISTINCT hashtext(k) AS h FROM unnest($1::text[]) AS k
          ORDER BY h
        ) keys`
+
+/**
+ * $1: ordering keys. Takes the locks that are free, without waiting, and
+ * returns their keys. Blocking on others afterwards could deadlock, unless
+ * there is only one key.
+ */
+export const TRY_LOCK_ORDERING_KEYS = `SELECT k AS key FROM unnest($1::text[]) AS k
+       WHERE pg_try_advisory_xact_lock(hashtext('${TABLE}'), hashtext(k))`
 
 /**
  * $1: ordering keys. Makes the first waiting row of each key that has no
@@ -109,7 +119,9 @@ export const PROMOTE_HEADS = `UPDATE ${TABLE}
 
 /**
  * Keys with waiting rows but no head, which no statement of this provider
- * leaves behind. Found in case one was, for example by a manual delete.
+ * leaves behind. An instance on a version before ordering keys does, during a
+ * rolling deploy: it deletes a delivered head without promoting the next row.
+ * So does a manual delete.
  */
 export const STRANDED_KEYS = `SELECT DISTINCT w.ordering_key AS key FROM ${TABLE} w
        WHERE ${waiting("w")}
@@ -122,44 +134,46 @@ export const STRANDED_KEYS = `SELECT DISTINCT w.ordering_key AS key FROM ${TABLE
 /**
  * $1: a JSON array of rows to insert, `ord` being each one's place in it. A
  * row is due `wait_ms` from now, or, if grouped, expires then. A pending row
- * with an ordering key waits at the end of its key's queue instead, for
- * `PROMOTE_HEADS` to make it pending; the statement then runs under the
- * keys' lock. A row whose `dedup_id` is already pending or waiting is
+ * with an ordering key goes to the end of its key's queue, under the keys'
+ * lock: it is pending if the queue was empty and waiting otherwise.
+ * `PROMOTE_HEADS` must follow, for a key whose first row was dropped as a
+ * duplicate. A row whose `dedup_id` is already pending or waiting is
  * dropped, including a later repeat within the same array.
  */
 export const INSERT_MESSAGES = `INSERT INTO ${TABLE}
        (id, event_name, data, metadata, max_attempts, backoff, priority,
         dedup_id, event_group_id, ordering_key, ordering_seq, delay_ms, status,
         available_at)
-       SELECT m.id, m.event_name, m.data, m.metadata, m.max_attempts, m.backoff,
-              m.priority, m.dedup_id, m.event_group_id, m.ordering_key,
-              CASE WHEN m.status = 'pending' AND m.ordering_key IS NOT NULL
-                THEN ${lastPosition("m.ordering_key")} + row_number() OVER (
-                  PARTITION BY m.ordering_key, m.status ORDER BY m.ord
-                )
-              END,
-              m.delay_ms,
-              CASE WHEN m.status = 'pending' AND m.ordering_key IS NOT NULL
-                THEN 'waiting' ELSE m.status
-              END,
-              now() + ${msInterval("m.wait_ms")}
-       FROM jsonb_to_recordset($1::jsonb) AS m(
-         id text,
-         event_name text,
-         data jsonb,
-         metadata jsonb,
-         max_attempts integer,
-         backoff jsonb,
-         priority integer,
-         dedup_id text,
-         event_group_id text,
-         ordering_key text,
-         delay_ms integer,
-         status text,
-         wait_ms bigint,
-         ord integer
-       )
-       ORDER BY m.ord
+       SELECT q.id, q.event_name, q.data, q.metadata, q.max_attempts, q.backoff,
+              q.priority, q.dedup_id, q.event_group_id, q.ordering_key,
+              q.position, q.delay_ms,
+              CASE WHEN q.position > 1 THEN 'waiting' ELSE q.status END,
+              now() + ${msInterval("q.wait_ms")}
+       FROM (
+         SELECT m.*,
+                CASE WHEN m.status = 'pending' AND m.ordering_key IS NOT NULL
+                  THEN ${lastPosition("m.ordering_key")} + row_number() OVER (
+                    PARTITION BY m.ordering_key, m.status ORDER BY m.ord
+                  )
+                END AS position
+         FROM jsonb_to_recordset($1::jsonb) AS m(
+           id text,
+           event_name text,
+           data jsonb,
+           metadata jsonb,
+           max_attempts integer,
+           backoff jsonb,
+           priority integer,
+           dedup_id text,
+           event_group_id text,
+           ordering_key text,
+           delay_ms integer,
+           status text,
+           wait_ms bigint,
+           ord integer
+         )
+       ) q
+       ORDER BY q.ord
        ON CONFLICT ${DEDUP_CONFLICT} DO NOTHING`
 
 /**
@@ -285,9 +299,12 @@ export const EXTEND_LEASE = `UPDATE ${TABLE}
        WHERE id = $1 AND owner = $2 AND ${PENDING}`
 
 /**
- * $1: the transaction's lock timeout, in milliseconds.
+ * $1: the longest `LOCK_ORDERING_KEYS` may wait for all of its locks, in
+ * milliseconds. A statement timeout, since `lock_timeout` starts over for
+ * every lock.
  */
-export const LOCK_TIMEOUT = `SELECT set_config('lock_timeout', $1, true)`
+export const LIMIT_LOCK_WAIT = `SELECT current_setting('statement_timeout') AS previous,
+              set_config('statement_timeout', $1, true)`
 
 /**
  * $1: id, $2: owner, $3: last error. Leaves `attempts` alone: the row's
@@ -399,8 +416,8 @@ export type ReleasedRow = {
  * The rows to deliver are inserted again as pending, under the same id and in
  * emit order, which ids follow; `ON CONFLICT` drops those whose dedup id is
  * pending or waiting, including a repeat within the group. A row with an
- * ordering key waits at the end of its key's queue instead, for
- * `PROMOTE_HEADS`. Returns every row taken, in emit order, and whether it was
+ * ordering key goes to the end of its key's queue, as in `INSERT_MESSAGES`.
+ * Returns every row taken, in emit order, and whether it was
  * released, each with the keys of the rows left grouped (a single row with a
  * null id when nothing was taken), which a release under their lock takes.
  */
@@ -421,19 +438,20 @@ export const RELEASE_GROUP = `WITH taken AS (
                 coalesce(tk.metadata, '{}'::jsonb)
                   || jsonb_build_object('published_at', $3::text),
                 tk.max_attempts, tk.backoff, tk.priority, tk.dedup_id,
-                tk.event_group_id, tk.ordering_key,
-                CASE WHEN tk.ordering_key IS NOT NULL
-                  THEN ${lastPosition("tk.ordering_key")} + row_number() OVER (
-                    PARTITION BY tk.ordering_key ORDER BY tk.id
-                  )
-                END,
-                CASE WHEN tk.ordering_key IS NULL
-                  THEN 'pending' ELSE 'waiting'
-                END,
+                tk.event_group_id, tk.ordering_key, tk.position,
+                CASE WHEN tk.position > 1 THEN 'waiting' ELSE 'pending' END,
                 tk.created_at,
                 now() + ${msInterval("coalesce(tk.delay_ms, 0)")}
-         FROM taken tk
-         WHERE $2::text[] IS NULL OR tk.event_name = ANY($2::text[])
+         FROM (
+           SELECT k.*,
+                  CASE WHEN k.ordering_key IS NOT NULL
+                    THEN ${lastPosition("k.ordering_key")} + row_number() OVER (
+                      PARTITION BY k.ordering_key ORDER BY k.id
+                    )
+                  END AS position
+           FROM taken k
+           WHERE $2::text[] IS NULL OR k.event_name = ANY($2::text[])
+         ) tk
          ORDER BY tk.id
          ON CONFLICT ${DEDUP_CONFLICT} DO NOTHING
          RETURNING id

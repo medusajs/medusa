@@ -18,6 +18,8 @@ import {
   RELEASE_HELD,
   SAMPLE_LOCK,
   SAMPLE_TIMEOUT,
+  STRANDED_KEYS,
+  TRY_LOCK_ORDERING_KEYS,
   WAITING_STATS,
 } from "../sql"
 
@@ -105,6 +107,12 @@ function setup({
   sampleLocked = true,
   pendingStats = (): unknown[] | Promise<unknown[]> => [],
   generatedIds = [] as string[],
+  orderingHoldTimeoutMs = undefined as number | undefined,
+  // Whether another transaction holds the ordering keys' locks.
+  lockTaken = (): boolean => false,
+  promoted = 0,
+  strandedKeys = [] as string[],
+  extendFails = (): boolean => false,
 } = {}) {
   const pending = [...rows]
   const queries: { sql: string; params: unknown[] }[] = []
@@ -144,6 +152,23 @@ function setup({
       if (sql === SAMPLE_LOCK) {
         return { rows: [{ locked: sampleLocked }], rowCount: 1 }
       }
+      if (sql === TRY_LOCK_ORDERING_KEYS) {
+        const keys = lockTaken() ? [] : (params[0] as string[])
+        return { rows: keys.map((key) => ({ key })), rowCount: keys.length }
+      }
+      if (sql === LOCK_ORDERING_KEYS && lockTaken()) {
+        throw Object.assign(new Error("canceling statement"), { code: "57014" })
+      }
+      if (sql === PROMOTE_HEADS) {
+        return { rows: [], rowCount: promoted }
+      }
+      if (sql === STRANDED_KEYS) {
+        const keys = strandedKeys.map((key) => ({ key }))
+        return { rows: keys, rowCount: keys.length }
+      }
+      if (sql === EXTEND_LEASE && extendFails()) {
+        throw new Error("connection reset")
+      }
       if (sql === PURGE_DEAD) {
         return { rows: [], rowCount: purgeRowCounts.shift() ?? 0 }
       }
@@ -181,6 +206,7 @@ function setup({
     onBacklog,
     sampleIn: (run) => run(client as never),
     subscriberTimeoutMs: 500,
+    orderingHoldTimeoutMs,
     deadLetterRetentionDays: 30,
     subscribersOf: () =>
       Object.entries(subscribers).map(([id, subscriber]) => ({
@@ -270,8 +296,8 @@ describe("Dispatcher", () => {
       queries.find(({ sql }) => sql === DELETE_AND_CLAIM_NEXT)?.params
     ).toEqual(["a", "evbus_owner", 10_500])
     expect(
-      transactions.filter((t) => t.includes(LOCK_ORDERING_KEYS))
-    ).toEqual([[LOCK_ORDERING_KEYS, DELETE_DELIVERED, PROMOTE_HEADS]])
+      transactions.filter((t) => t.includes(TRY_LOCK_ORDERING_KEYS))
+    ).toEqual([[TRY_LOCK_ORDERING_KEYS, DELETE_DELIVERED, PROMOTE_HEADS]])
   })
 
   it("claims nothing in place of an event delivered while stopping", async () => {
@@ -319,15 +345,15 @@ describe("Dispatcher", () => {
     // Queue samples run in transactions of their own.
     expect(
       transactions.filter((statements) =>
-        statements.includes(LOCK_ORDERING_KEYS)
+        statements.includes(TRY_LOCK_ORDERING_KEYS)
       )
-    ).toEqual([[LOCK_ORDERING_KEYS, DELETE_DELIVERED, PROMOTE_HEADS]])
+    ).toEqual([[TRY_LOCK_ORDERING_KEYS, DELETE_DELIVERED, PROMOTE_HEADS]])
     // The other delivery's statements can come in between.
     const ordering = queries.filter(({ sql }) =>
-      [LOCK_ORDERING_KEYS, DELETE_DELIVERED, PROMOTE_HEADS].includes(sql)
+      [TRY_LOCK_ORDERING_KEYS, DELETE_DELIVERED, PROMOTE_HEADS].includes(sql)
     )
     expect(ordering).toEqual([
-      { sql: LOCK_ORDERING_KEYS, params: [["k"]] },
+      { sql: TRY_LOCK_ORDERING_KEYS, params: [["k"]] },
       { sql: DELETE_DELIVERED, params: ["delivered", "evbus_owner"] },
       { sql: PROMOTE_HEADS, params: [["k"]] },
     ])
@@ -434,63 +460,233 @@ describe("Dispatcher", () => {
     await dispatcher.stop(0)
   })
 
-  it("keeps a keyed head, renewing its lease, until its timed-out subscriber returns", async () => {
-    let finish!: () => void
-    const hangs = jest.fn(
-      () => new Promise<void>((resolve) => (finish = resolve))
-    )
-    const { dispatcher, clock, written, transactions } = setup({
-      rows: [row({ ordering_key: "k" })],
-      subscribers: { hangs },
-    })
+  describe("a keyed head whose subscriber timed out", () => {
     const leaseMs = 500 + 10_000
+    const lockedWrites = (transactions: string[][]) =>
+      transactions.filter((t) => t.includes(TRY_LOCK_ORDERING_KEYS))
+
+    /**
+     * Runs a keyed head until its subscriber times out and it is held.
+     */
+    const holdHead = async (options: Parameters<typeof setup>[0] = {}) => {
+      let finish!: () => void
+      let fail!: (error: Error) => void
+      const hangs = jest.fn(
+        () =>
+          new Promise<void>((resolve, reject) => {
+            finish = resolve
+            fail = reject
+          })
+      )
+      const context = setup({
+        rows: [row({ ordering_key: "k" })],
+        subscribers: { hangs },
+        ...options,
+      })
+      context.dispatcher.start()
+      await until(() => hangs.mock.calls.length === 1)
+      context.clock.advance(500)
+      await until(() => context.written(EXTEND_LEASE).length === 1)
+      return { ...context, finish: () => finish(), fail: (e: Error) => fail(e) }
+    }
+
+    it("is held, renewing its lease, until the subscriber returns, and is delivered if that succeeded", async () => {
+      const { dispatcher, clock, written, transactions, finish } =
+        await holdHead()
+      expect(written(EXTEND_LEASE)[0]).toEqual([
+        "evbus_1",
+        "evbus_owner",
+        leaseMs,
+      ])
+
+      clock.advance(leaseMs / 2)
+      await until(() => written(EXTEND_LEASE).length === 2)
+      await settle()
+      expect(lockedWrites(transactions)).toEqual([])
+      expect(dispatcher.hasCapacity()).toBe(true)
+
+      finish()
+      await until(() => lockedWrites(transactions).length === 1)
+      await settle()
+      expect(lockedWrites(transactions)).toEqual([
+        [TRY_LOCK_ORDERING_KEYS, DELETE_DELIVERED, PROMOTE_HEADS],
+      ])
+      expect(written(RECORD_FAILURE)).toEqual([])
+      await dispatcher.stop(0)
+    })
+
+    it("fails its attempt if the subscriber fails late", async () => {
+      const { dispatcher, written, fail } = await holdHead()
+
+      fail(new Error("boom"))
+      await until(() => written(RECORD_FAILURE).length === 1)
+
+      expect(written(RECORD_FAILURE)[0][5]).toBe(
+        "hangs: Subscriber timed out after 500ms"
+      )
+      await dispatcher.stop(0)
+    })
+
+    it("records its failed attempt at shutdown, so it can't be redelivered forever", async () => {
+      const { dispatcher, written } = await holdHead()
+
+      await dispatcher.stop(0)
+
+      expect(written(RECORD_FAILURE)).toEqual([
+        [
+          "evbus_1",
+          "evbus_owner",
+          "[]",
+          true,
+          0,
+          "hangs: Subscriber timed out after 500ms",
+        ],
+      ])
+    })
+
+    it("lets its key continue after orderingHoldTimeoutMs, and keeps the slot taken", async () => {
+      const { dispatcher, clock, written, logger, finish } = await holdHead({
+        orderingHoldTimeoutMs: 2_000,
+        concurrency: 1,
+      })
+
+      clock.advance(1_999)
+      await settle()
+      expect(written(RECORD_FAILURE)).toEqual([])
+
+      clock.advance(1)
+      await until(() => written(RECORD_FAILURE).length === 1)
+      await settle()
+      expect(logger.error).toHaveBeenCalledWith(
+        expect.stringContaining("orderingHoldTimeoutMs")
+      )
+      expect(dispatcher.hasCapacity()).toBe(false)
+
+      finish()
+      await settle()
+      expect(dispatcher.hasCapacity()).toBe(true)
+      await dispatcher.stop(0)
+    })
+
+    it("renews its lease again within a second of a failed renewal", async () => {
+      let failing = true
+      const { dispatcher, clock, written, finish } = await holdHead({
+        extendFails: () => failing,
+      })
+      failing = false
+
+      clock.advance(1_000)
+      await until(() => written(EXTEND_LEASE).length === 2)
+
+      // Renewed: the next one is due after half a lease.
+      await settle()
+      clock.advance(1_000)
+      await settle()
+      expect(written(EXTEND_LEASE)).toHaveLength(2)
+      finish()
+      await settle()
+      await dispatcher.stop(0)
+    })
+  })
+
+  it("keeps trying to end a keyed head while its key's lock is taken, without holding a connection", async () => {
+    let taken = true
+    const { dispatcher, clock, written, transactions, logger } = setup({
+      rows: [row({ ordering_key: "k" })],
+      subscribers: { a: async () => undefined },
+      lockTaken: () => taken,
+    })
+    const tries = () =>
+      transactions.filter((t) => t.includes(TRY_LOCK_ORDERING_KEYS)).length
 
     dispatcher.start()
-    await until(() => hangs.mock.calls.length === 1)
-    clock.advance(500)
-    await until(() => written(EXTEND_LEASE).length === 1)
-    expect(written(EXTEND_LEASE)[0]).toEqual([
-      "evbus_1",
-      "evbus_owner",
-      leaseMs,
-    ])
-
-    clock.advance(leaseMs / 2)
-    await until(() => written(EXTEND_LEASE).length === 2)
+    await until(() => tries() === 1)
     await settle()
-    expect(written(RECORD_FAILURE)).toEqual([])
-    expect(dispatcher.hasCapacity()).toBe(true)
+    expect(tries()).toBe(1)
+    expect(written(EXTEND_LEASE)).toHaveLength(1)
 
-    finish()
-    await until(() => written(RECORD_FAILURE).length === 1)
-    expect(written(RECORD_FAILURE)[0][5]).toBe(
-      "hangs: Subscriber timed out after 500ms"
-    )
-    expect(
-      transactions.filter((statements) =>
-        statements.includes(LOCK_ORDERING_KEYS)
-      )
-    ).toEqual([[LOCK_ORDERING_KEYS, RECORD_FAILURE, PROMOTE_HEADS]])
+    clock.advance(250)
+    await until(() => tries() === 2)
+    await settle()
+    expect(written(DELETE_DELIVERED)).toEqual([])
+    expect(logger.warn).toHaveBeenCalledTimes(1)
+
+    taken = false
+    clock.advance(500)
+    await until(() => written(DELETE_DELIVERED).length === 1)
     await dispatcher.stop(0)
   })
 
-  it("stops holding a keyed head whose timed-out subscriber still runs once it is handed back at shutdown", async () => {
-    const hangs = jest.fn(() => new Promise<void>(() => {}))
-    const { dispatcher, clock, written } = setup({
+  it("hands back a delivered keyed head whose lock is still taken at shutdown", async () => {
+    const { dispatcher, written } = setup({
       rows: [row({ ordering_key: "k" })],
-      subscribers: { hangs },
+      subscribers: { a: async () => undefined },
+      lockTaken: () => true,
     })
-
     dispatcher.start()
-    await until(() => hangs.mock.calls.length === 1)
-    clock.advance(500)
     await until(() => written(EXTEND_LEASE).length === 1)
 
     await dispatcher.stop(0)
-    await settle()
 
     expect(written(RELEASE_HELD)).toEqual([["evbus_owner"]])
-    expect(written(RECORD_FAILURE)).toEqual([])
+    expect(written(DELETE_DELIVERED)).toEqual([])
+  })
+
+  it("asks for no other instance when it promotes a key's next row", async () => {
+    const onBacklog = jest.fn()
+    let finish!: () => void
+    const { dispatcher, pending, claims } = setup({
+      rows: [row({ id: "a", ordering_key: "k" }), row({ id: "slow" })],
+      concurrency: 2,
+      promoted: 1,
+      onBacklog,
+      subscribers: {
+        s: async () => {
+          await new Promise<void>((resolve) => (finish ??= resolve))
+        },
+      },
+    })
+    dispatcher.start()
+    await until(() => claims.length > 0 && !!finish)
+    onBacklog.mockClear()
+
+    // The promoted row fills the one slot its predecessor freed.
+    pending.push(row({ id: "b", ordering_key: "k" }))
+    finish()
+    await until(() => pending.length === 0)
+    await settle()
+
+    expect(onBacklog).not.toHaveBeenCalled()
+    await dispatcher.stop(0)
+  })
+
+  it("repairs keys without a head every minute, but doesn't keep an idle database awake with it", async () => {
+    const { dispatcher, clock, queries } = setup({
+      idlePollIntervalMs: 60 * 60_000,
+      strandedKeys: ["k"],
+      promoted: 0,
+    })
+    const repairs = () =>
+      queries.filter(({ sql }) => sql === STRANDED_KEYS).length
+
+    dispatcher.start()
+    clock.advance(0)
+    await until(() => repairs() === 1)
+    for (let i = 0; i < 5; i++) {
+      await settle()
+      dispatcher.activity()
+      clock.advance(60_000)
+    }
+    await settle()
+    expect(repairs()).toBe(6)
+
+    // Without other activity, its own statements don't count.
+    for (let i = 0; i < 10; i++) {
+      clock.advance(60_000)
+      await settle()
+    }
+    expect(repairs()).toBeLessThanOrEqual(7)
+    await dispatcher.stop(0)
   })
 
   it("takes one slot per event, however many of its subscribers time out", async () => {

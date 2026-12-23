@@ -106,22 +106,14 @@ export function resolveDeliveryOptions(
     }
   }
 
-  let orderingKey: string | null = null
-  if (merged.orderingKey !== undefined && merged.orderingKey !== null) {
-    if (typeof merged.orderingKey === "string" && merged.orderingKey !== "") {
-      orderingKey = merged.orderingKey
-    } else {
-      invalid.push("orderingKey")
-    }
-  }
-
   return {
     maxAttempts: Number.isInteger(attempts) && attempts >= 1 ? attempts : 1,
     backoff: isBackoff(merged.backoff) ? merged.backoff : null,
     priority,
     delayMs,
     dedupId: dedupIdOf(merged),
-    orderingKey,
+    // `emit` rejects an invalid one.
+    orderingKey: merged.orderingKey ?? null,
     invalid,
     clamped,
   }

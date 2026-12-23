@@ -24,8 +24,7 @@ export type EventBusBackoff =
  * event bus received them. A grouped event joins its key when its group is
  * released, and a retried dead letter when it is retried. `null` means no
  * key, also overriding one passed to `emit`. Any other value that isn't a
- * non-empty string is ignored with a warning. A key longer than 512
- * characters fails the emit.
+ * string of 1 to 512 characters fails the emit.
  */
 export type EventBusPostgresEmitOptions = EventBusTypes.EventBusEmitOptions & {
   /**
@@ -127,7 +126,8 @@ export type EventBusPostgresModuleOptions = {
   /**
    * How long a subscriber may run before its attempt counts as failed, in
    * milliseconds. It keeps running, and for an event with an ordering key,
-   * the key's next event waits until it returns.
+   * the key's next event waits until it returns (see
+   * `orderingHoldTimeoutMs`). If it then succeeds, it isn't run again.
    *
    * @defaultValue 60000
    */
@@ -140,13 +140,23 @@ export type EventBusPostgresModuleOptions = {
    */
   deadLetterRetentionDays?: number
   /**
-   * How long an emit, group release or dead-letter retry waits for the lock
+   * How long an emit, group release or dead-letter retry waits for the locks
    * of its events' ordering keys, in milliseconds, while holding a connection
-   * of the application's pool. Past it, the call fails.
+   * of the application's pool. Past it, the call fails. The limit is for all
+   * the locks of a transaction, of at most 500 keys. A call that already
+   * stored or released other events waits up to 3 times.
    *
    * @defaultValue 5000
    */
   orderingLockTimeoutMs?: number
+  /**
+   * How long an event with an ordering key waits for a subscriber that ran
+   * past `subscriberTimeoutMs` to return, in milliseconds. Past it, the
+   * attempt is recorded as failed and the key continues, so its next event
+   * can overlap with that subscriber. By default it waits until the
+   * subscriber returns or the instance stops.
+   */
+  orderingHoldTimeoutMs?: number
   /**
    * Defaults for every emitted event. Options passed to `emit` override them.
    */

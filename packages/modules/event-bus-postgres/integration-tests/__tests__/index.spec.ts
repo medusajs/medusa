@@ -26,6 +26,7 @@ import {
   RECORD_FAILURE,
   RELEASE_HELD,
 } from "../../src/services/sql"
+import { withOrderingKeys } from "../../src/services/ordering"
 import { EventBusPostgresModuleOptions } from "../../src/types"
 
 jest.setTimeout(60_000)
@@ -1495,6 +1496,41 @@ function providerSuite(mode: Mode) {
               )
             ).rows
 
+          const heldLocks = new Set<() => Promise<void>>()
+
+          // A test that failed while holding locks would hang the shutdown.
+          afterEach(async () => {
+            for (const release of heldLocks) {
+              await release()
+            }
+          })
+
+          /**
+           * Takes the keys' locks, as another transaction would. Returns what
+           * releases them.
+           */
+          const holdLocks = async (keys: string[]) => {
+            let release!: () => void
+            const released = new Promise<void>((resolve) => (release = resolve))
+            let holding!: Promise<unknown>
+            await new Promise<void>((locked, failed) => {
+              holding = knex
+                .transaction(async (trx) => {
+                  await fromKnex(trx).query(LOCK_ORDERING_KEYS, [keys, "0"])
+                  locked()
+                  await released
+                })
+                .catch(failed)
+            })
+            const releaseLocks = async () => {
+              heldLocks.delete(releaseLocks)
+              release()
+              await holding
+            }
+            heldLocks.add(releaseLocks)
+            return releaseLocks
+          }
+
           it("makes the first event of a key pending and queues the rest behind it, in emit order", async () => {
             eventBus.subscribe("*", jest.fn())
 
@@ -1953,15 +1989,7 @@ function providerSuite(mode: Mode) {
               orderingLockTimeoutMs: 200,
             })
             bus.subscribe("*", jest.fn())
-            let unlock!: () => void
-            let locked!: () => void
-            const isLocked = new Promise<void>((resolve) => (locked = resolve))
-            const holder = knex.transaction(async (trx) => {
-              await fromKnex(trx).query(LOCK_ORDERING_KEYS, [["hot"]])
-              locked()
-              await new Promise<void>((resolve) => (unlock = resolve))
-            })
-            await isLocked
+            const release = await holdLocks(["hot"])
 
             await expect(
               bus.emit(keyed("locked", "hot", { n: 1 }))
@@ -1970,8 +1998,7 @@ function providerSuite(mode: Mode) {
             )
             expect(await queueOf("hot")).toEqual([])
 
-            unlock()
-            await holder
+            await release()
             await bus.emit(keyed("locked", "hot", { n: 2 }))
             expect((await queueOf("hot")).map((row) => row.data.n)).toEqual([2])
           })
@@ -2014,10 +2041,124 @@ function providerSuite(mode: Mode) {
               "start second",
               "end second",
             ])
-            const [deadLetter] = await eventBus.listDeadLetters()
-            expect(deadLetter.last_error).toBe(
-              "sub: Subscriber timed out after 500ms"
+            // It succeeded, only late.
+            await waitFor(async () => (await rows()).length === 0)
+          })
+
+          // Sits through the shutdown grace, so it runs once.
+          sameDatabaseOnly("with a subscriber that never returns", () => {
+            it("records the attempt of a subscriber that never returns at shutdown, so its key continues", async () => {
+              const delivered: string[] = []
+              const subscribe = (bus: PostgresEventBusService) =>
+                bus.subscribe(
+                  "*",
+                  async (event) => {
+                    const { n } = event.data as { n: string }
+                    if (n === "hangs") {
+                      await new Promise(() => {})
+                    }
+                    delivered.push(n)
+                  },
+                  { subscriberId: "sub" }
+                )
+              const first = createInstance("worker")
+              subscribe(first)
+              await first.emit([
+                keyed("hung", "k", { n: "hangs" }),
+                keyed("hung", "k", { n: "next" }),
+              ])
+              await start(first)
+              await sleep(1000)
+              expect(delivered).toEqual([])
+              await (first as any).__hooks.onApplicationPrepareShutdown()
+
+              const second = createInstance("worker")
+              subscribe(second)
+              await start(second)
+              await waitFor(() => delivered.includes("next"))
+              const [deadLetter] = await second.listDeadLetters()
+              expect(deadLetter).toEqual(
+                expect.objectContaining({
+                  data: { n: "hangs" },
+                  attempts: 1,
+                  last_error: "sub: Subscriber timed out after 500ms",
+                })
+              )
+            })
+          })
+
+          it("keeps delivering other events while the locks of finished heads are taken", async () => {
+            const delivered: string[] = []
+            eventBus.subscribe("*", async (event) => {
+              delivered.push((event.data as { n: string }).n)
+            })
+            const keys = ["k1", "k2", "k3", "k4"]
+            await eventBus.emit(
+              keys.map((key) => keyed("held", key, { n: key }))
             )
+            const release = await holdLocks(keys)
+            await start(eventBus)
+            await waitFor(() => delivered.length === keys.length)
+
+            await knex.raw(
+              `INSERT INTO event_bus_message (id, event_name, data, available_at)
+               SELECT 'evbus_plain_' || i, 'plain', '{"n":"plain"}', now()
+               FROM generate_series(1, 10) i`
+            )
+            await waitFor(
+              () => delivered.filter((n) => n === "plain").length === 10
+            )
+            await waitFor(async () => (await rows()).length === keys.length)
+
+            await release()
+            await waitFor(async () => (await rows()).length === 0)
+            // The heads were finished late, not delivered again.
+            expect(delivered).toHaveLength(keys.length + 10)
+          })
+
+          it("limits the wait for all the locks of an emit, not for each, and leaves the statement timeout as it was", async () => {
+            const bus = createInstance("server", {
+              ...moduleOptions,
+              orderingLockTimeoutMs: 600,
+            })
+            bus.subscribe("*", jest.fn())
+            const keys = ["k1", "k2", "k3", "k4"]
+            const { rows: inLockOrder } = await knex.raw(
+              `SELECT k FROM unnest(?::text[]) k ORDER BY hashtext(k)`,
+              [keys]
+            )
+            const releases: (() => Promise<void>)[] = []
+            for (const { k } of inLockOrder) {
+              releases.push(await holdLocks([k]))
+            }
+
+            const emitted = expect(
+              bus.emit(keys.map((key) => keyed("limit", key)))
+            ).rejects.toThrow("timed out waiting for the lock")
+            // No single lock is waited for longer than the limit.
+            for (const release of releases) {
+              await sleep(400)
+              await release()
+            }
+            await emitted
+            expect(await rows()).toEqual([])
+
+            const timeouts: string[] = []
+            await knex.transaction(async (trx) => {
+              await trx.raw(`SET LOCAL statement_timeout = '7s'`)
+              await withOrderingKeys(
+                (run) => run(fromKnex(trx)),
+                keys,
+                600,
+                async (client) => {
+                  const result = await client.query<{ timeout: string }>(
+                    `SELECT current_setting('statement_timeout') AS timeout`
+                  )
+                  timeouts.push(result.rows[0].timeout)
+                }
+              )
+            })
+            expect(timeouts).toEqual(["7s"])
           })
 
           it("lets a key continue once its head's lease expired 3 times", async () => {

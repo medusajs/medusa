@@ -42,6 +42,42 @@ async function waitUntil(condition: () => boolean) {
   throw new Error("Timed out waiting for the condition")
 }
 
+/**
+ * Makes the locks of `keys` time out. Other statements return `rowsOf`.
+ */
+const lockTimesOut = (
+  knex: ReturnType<typeof createBus>["knex"],
+  keys: string[],
+  rowsOf: (sql: string) => unknown[] = () => []
+) =>
+  knex.raw.mockImplementation(async (sql: string, bindings: unknown[]) => {
+    if (
+      sql.includes("(pg_advisory_xact_lock(") &&
+      (bindings.find(Array.isArray) as string[]).some((k) => keys.includes(k))
+    ) {
+      throw Object.assign(new Error("canceling statement"), { code: "57014" })
+    }
+    const rows = rowsOf(sql)
+    return { rows, rowCount: rows.length }
+  })
+
+/**
+ * Counts the wakes a `server` instance publishes.
+ */
+const watchWakes = async (bus: PostgresEventBusService) => {
+  const wake = jest.fn()
+  const notifier = {
+    publish: jest.fn(async () => wake()),
+    releaseWake: jest.fn(async () => undefined),
+  }
+  ;(acquireRedisNotifier as jest.Mock).mockReturnValueOnce({
+    value: notifier,
+    release: jest.fn(),
+  })
+  await hooks(bus).onApplicationStart()
+  return wake
+}
+
 const hooks = (bus: PostgresEventBusService) =>
   (bus as any).__hooks as Record<string, () => Promise<void>>
 
@@ -394,11 +430,11 @@ describe("PostgresEventBusService", () => {
     })
     const [
       [timeout, [timeoutMs]],
-      [lock, [lockKeys]],
+      [lock, [, lockKeys]],
       [insert, [json]],
       [promote, [promoteKeys]],
     ] = knex.raw.mock.calls
-    expect(timeout).toContain("lock_timeout")
+    expect(timeout).toContain("statement_timeout")
     expect(timeoutMs).toBe("5000")
     expect(lock).toContain("pg_advisory_xact_lock")
     expect(lockKeys).toEqual(["prod_1", "prod_2"])
@@ -443,11 +479,10 @@ describe("PostgresEventBusService", () => {
     })
     knex.raw.mockReset().mockResolvedValue({ rows: [], rowCount: 0 })
     // The unkeyed pass takes "1" and leaves prod_1's rows; the keyed pass
-    // takes "2" under prod_1's lock.
+    // takes "2" under prod_1's lock, which is free.
     knex.raw
       .mockResolvedValueOnce({ rows: [taken("1", ["prod_1"])] })
-      .mockResolvedValueOnce({ rows: [] })
-      .mockResolvedValueOnce({ rows: [] })
+      .mockResolvedValueOnce({ rows: [{ key: "prod_1" }] })
       .mockResolvedValueOnce({ rows: [taken("2", null)] })
 
     await bus.releaseGroupedEvents("group")
@@ -455,14 +490,13 @@ describe("PostgresEventBusService", () => {
     expect(knex.transaction).toHaveBeenCalledTimes(1)
     const [
       [first, firstBindings],
-      ,
       [lock, lockBindings],
       [release, releaseBindings],
       [, promote],
     ] = knex.raw.mock.calls
     expect(first).toContain("WITH taken AS")
     expect(firstBindings).toContainEqual([])
-    expect(lock).toContain("pg_advisory_xact_lock")
+    expect(lock).toContain("pg_try_advisory_xact_lock")
     expect(lockBindings).toEqual([["prod_1"]])
     expect(release).toContain("WITH taken AS")
     expect(releaseBindings).toContainEqual(["prod_1"])
@@ -497,7 +531,9 @@ describe("PostgresEventBusService", () => {
     expect(knex.raw.mock.calls.map(([sql]) => sql)).toEqual([
       expect.stringContaining("SELECT DISTINCT ordering_key"),
       expect.stringContaining("ordering_seq = CASE"),
-      expect.stringContaining("lock_timeout"),
+      // Taken, so the lock is waited for, for a limited time.
+      expect.stringContaining("pg_try_advisory_xact_lock"),
+      expect.stringContaining("set_config('statement_timeout'"),
       expect.stringContaining("pg_advisory_xact_lock"),
       expect.stringContaining("ordering_seq = CASE"),
       expect.stringContaining("SET status = 'pending'"),
@@ -532,9 +568,12 @@ describe("PostgresEventBusService", () => {
 
     expect(knex.transaction).toHaveBeenCalledTimes(3)
     const locks = knex.raw.mock.calls.filter(([sql]) =>
-      sql.includes("pg_advisory_xact_lock")
+      sql.includes("(pg_advisory_xact_lock(")
     )
-    expect(locks.map(([, [batch]]) => batch.length)).toEqual([500, 500, 1])
+    // Bindings follow the statement's order: the timeout, then the keys.
+    expect(
+      locks.map(([, bindings]) => bindings.find(Array.isArray).length)
+    ).toEqual([500, 500, 1])
     const inserts = knex.raw.mock.calls
       .filter(([sql]) => sql.includes("INSERT INTO"))
       .map(([, [json]]) => JSON.parse(json))
@@ -552,25 +591,98 @@ describe("PostgresEventBusService", () => {
   it("fails an emit that waited too long for its keys' lock, with a clear error", async () => {
     const { bus, knex } = createBus({ orderingLockTimeoutMs: 250 })
     bus.subscribe("a", jest.fn())
-    knex.raw.mockResolvedValueOnce({ rows: [] }).mockRejectedValueOnce(
-      Object.assign(new Error("canceling statement due to lock timeout"), {
-        code: "55P03",
-      })
-    )
+    lockTimesOut(knex, ["hot"])
 
     await expect(
       bus.emit({ name: "a", data: {}, options: { orderingKey: "hot" } })
     ).rejects.toThrow(
       /timed out waiting for the lock of 1 ordering key\(s\) \(hot\)/
     )
-    expect(knex.raw.mock.calls[0][1]).toEqual(["250"])
+    expect(knex.raw.mock.calls[1][1]).toEqual(["250"])
+    // Nothing is stored yet, so the caller can decide to emit again.
+    expect(knex.transaction).toHaveBeenCalledTimes(1)
   })
 
-  it("rejects an invalid orderingLockTimeoutMs", () => {
-    expect(() => createBus({ orderingLockTimeoutMs: 0 })).toThrow(
-      "orderingLockTimeoutMs must be a positive number"
+  it("still handles the events a release took when the lock of the rest times out, then rejects", async () => {
+    const { bus, knex } = createBus({
+      notifier: { type: "redis", url: "redis://localhost" },
+    })
+    const interceptor = jest.fn()
+    const inProcess = jest.fn()
+    bus.subscribe("a", jest.fn())
+    bus.subscribe("a", inProcess, { inProcess: true } as any)
+    bus.addInterceptor(interceptor)
+    const wake = await watchWakes(bus)
+    lockTimesOut(knex, ["hot"], (sql) =>
+      sql.includes("WITH taken AS")
+        ? [
+            {
+              id: "1",
+              event_name: "a",
+              data: {},
+              metadata: { eventGroupId: "group" },
+              released: true,
+              keys_left: ["hot"],
+            },
+          ]
+        : []
     )
+
+    await expect(bus.releaseGroupedEvents("group")).rejects.toThrow(
+      "timed out waiting for the lock"
+    )
+
+    expect(interceptor).toHaveBeenCalledTimes(1)
+    expect(inProcess).toHaveBeenCalledTimes(1)
+    expect(wake).toHaveBeenCalledTimes(1)
+    // Callers only log a failed release, so the lock is tried 3 times.
+    expect(knex.transaction).toHaveBeenCalledTimes(3)
   })
+
+  it("wakes for the events stored before a later batch of keys fails", async () => {
+    const { bus, knex } = createBus({
+      notifier: { type: "redis", url: "redis://localhost" },
+    })
+    bus.subscribe("a", jest.fn())
+    const wake = await watchWakes(bus)
+    lockTimesOut(knex, ["key_500"])
+
+    await expect(
+      bus.emit(
+        Array.from({ length: 501 }, (_, k) => ({
+          name: "a",
+          data: {},
+          options: { orderingKey: `key_${k}` },
+        }))
+      )
+    ).rejects.toThrow("timed out waiting for the lock")
+
+    expect(wake).toHaveBeenCalledTimes(1)
+    expect(knex.transaction).toHaveBeenCalledTimes(4)
+  })
+
+  it("doesn't wake when nothing was stored", async () => {
+    const { bus, knex } = createBus({
+      notifier: { type: "redis", url: "redis://localhost" },
+    })
+    bus.subscribe("a", jest.fn())
+    const wake = await watchWakes(bus)
+    lockTimesOut(knex, ["hot"])
+
+    await expect(
+      bus.emit({ name: "a", data: {}, options: { orderingKey: "hot" } })
+    ).rejects.toThrow("timed out waiting for the lock")
+    expect(wake).not.toHaveBeenCalled()
+  })
+
+  it.each(["orderingLockTimeoutMs", "orderingHoldTimeoutMs"])(
+    "rejects an invalid %s",
+    (option) => {
+      expect(() => createBus({ [option]: 0 })).toThrow(
+        `${option} must be a positive number`
+      )
+    }
+  )
 
   it("rejects an ordering key longer than 512 characters before anything runs", async () => {
     const { bus, knex } = createBus()
@@ -640,19 +752,23 @@ describe("PostgresEventBusService", () => {
     )
   })
 
-  it("ignores an ordering key that isn't a non-empty string, with a warning", async () => {
-    const { bus, knex, logger } = createBus()
+  it("rejects an ordering key that isn't a non-empty string before anything runs", async () => {
+    const { bus, knex } = createBus()
+    const interceptor = jest.fn()
+    bus.addInterceptor(interceptor)
     bus.subscribe("a", jest.fn())
 
-    await bus.emit({ name: "a", data: {}, options: { orderingKey: 42 as any } })
-
-    expect(knex.transaction).not.toHaveBeenCalled()
-    expect(JSON.parse(knex.raw.mock.calls[0][1][0])).toEqual([
-      expect.objectContaining({ ordering_key: null }),
-    ])
-    expect(logger.warn).toHaveBeenCalledWith(
-      'The Postgres event bus ignores the invalid "orderingKey" of a, and uses the default instead.'
-    )
+    for (const orderingKey of [42, "", {}]) {
+      await expect(
+        bus.emit({
+          name: "a",
+          data: {},
+          options: { orderingKey: orderingKey as any },
+        })
+      ).rejects.toThrow("must be a non-empty string, or null")
+    }
+    expect(interceptor).not.toHaveBeenCalled()
+    expect(knex.raw).not.toHaveBeenCalled()
   })
 
   describe("on a server instance", () => {

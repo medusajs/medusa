@@ -116,7 +116,7 @@ describe("resolveDeliveryOptions", () => {
     expect(resolveDeliveryOptions({ jobId: "" }).dedupId).toBeNull()
   })
 
-  it("reads the ordering key with the same precedence, and drops an invalid one", () => {
+  it("reads the ordering key with the same precedence", () => {
     expect(resolveDeliveryOptions(undefined, {}).orderingKey).toBeNull()
     expect(
       resolveDeliveryOptions(
@@ -125,13 +125,6 @@ describe("resolveDeliveryOptions", () => {
         { orderingKey: "message" }
       ).orderingKey
     ).toEqual("message")
-    for (const orderingKey of ["", 42, {}]) {
-      const options = resolveDeliveryOptions(undefined, {
-        orderingKey: orderingKey as any,
-      })
-      expect(options.orderingKey).toBeNull()
-      expect(options.invalid).toEqual(["orderingKey"])
-    }
   })
 
   it("reads a null ordering key as none, over a lower layer's key", () => {
