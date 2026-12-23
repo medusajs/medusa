@@ -5,50 +5,6 @@ import {
   SubscriberContext,
 } from "./common"
 
-/**
- * An event queued by another event bus, such as a job left in the Redis event
- * bus's queue when a project switches event buses, with the progress it had
- * made.
- */
-export type ImportedEventBusMessage = {
-  /**
-   * Identifies the event in its source queue. Importing the same id again
-   * inserts nothing while the first import is still stored.
-   */
-  sourceId: string
-  name: string
-  data: unknown
-  metadata?: Record<string, unknown> | null
-  /**
-   * The options the event was emitted with, such as `attempts`, `backoff`,
-   * `priority` and `jobId`.
-   */
-  options?: Record<string, unknown>
-  /**
-   * Failed attempts so far. The event keeps at least one more attempt.
-   *
-   * @defaultValue 0
-   */
-  attemptsMade?: number
-  /**
-   * Subscribers that already succeeded. They don't run again.
-   */
-  completedSubscriberIds?: string[]
-  /**
-   * When the event is due.
-   *
-   * @defaultValue now
-   */
-  availableAt?: Date
-  /**
-   * The event's place among all the events imported from its source, which
-   * orders events due at the same time across calls.
-   *
-   * @defaultValue its index in the call
-   */
-  position?: number
-}
-
 export interface IEventBusModuleService {
   /**
    * This method emits one or more events. Subscribers listening to the event(s) are executed asynchronously.
@@ -162,22 +118,4 @@ export interface IEventBusModuleService {
    * })
    */
   removeInterceptor?(interceptor: InterceptorSubscriber): this
-}
-
-/**
- * An event bus that can take over the events another event bus left queued,
- * such as the Postgres event bus for the Redis one's queue when a project
- * switches event buses. Check for it with `isEventBusImportTarget` from
- * `@medusajs/framework/utils`.
- */
-export interface IEventBusImportTarget {
-  /**
-   * Stores events queued by another event bus, with the progress they had
-   * made. Importing an event already imported, by `sourceId`, inserts nothing
-   * while the first import is still stored.
-   *
-   * @param messages - The events to store.
-   * @returns How many events were inserted.
-   */
-  importMessages(messages: ImportedEventBusMessage[]): Promise<number>
 }

@@ -43,7 +43,7 @@ Redis Event Bus Module for Medusa: a production-ready event bus that queues even
 | Package | `@medusajs/event-bus-redis` |
 | Type | Infrastructure Module |
 | Module key | `Modules.EVENT_BUS` (`"event_bus"`) |
-| Registered by default | No (registered automatically on Medusa Cloud when `REDIS_URL` is set, and as `event_bus_redis_queue` to move its queue when the event bus is the Postgres one) |
+| Registered by default | No (registered automatically on Medusa Cloud when `REDIS_URL` is set, and as `event_bus_redis_drain` in drain mode while switching to another event bus) |
 
 ## Installation
 
@@ -79,36 +79,34 @@ module.exports = defineConfig({
 | `queueOptions` | `Omit<QueueOptions, "connection">` | [BullMQ queue options](https://api.docs.bullmq.io/interfaces/v5.QueueOptions.html). | `{}` |
 | `workerOptions` | `Omit<WorkerOptions, "connection">` | [BullMQ worker options](https://api.docs.bullmq.io/interfaces/v5.WorkerOptions.html), such as `concurrency`. | `{}` |
 | `jobOptions` | `JobsOptions` | Default [BullMQ job options](https://api.docs.bullmq.io/interfaces/v5.BaseJobOptions.html) applied to every emitted event, such as `removeOnComplete` and `removeOnFail`. Options passed to `emit` override them. | `{}` |
-| `moveQueuedEvents` | `boolean \| { intervalMs?, windowMs?, batchSize? }` | Moves the events left in the queue to the application's event bus instead of delivering them. See [Moving the queue to another event bus](#moving-the-queue-to-another-event-bus). | - |
+| `drainOnly` | `boolean \| { durationMs? }` | Only delivers the events left in the queue, with the subscribers of the application's event bus, for `durationMs` (10 minutes) after the application starts. See [Draining the queue after switching event buses](#draining-the-queue-after-switching-event-buses). | `false` |
 
-## Moving the queue to another event bus
+## Draining the queue after switching event buses
 
-When you switch to an event bus that can import another one's events, such as `@medusajs/medusa/event-bus-postgres`, keep this module registered under its own key with `moveQueuedEvents`:
+When you switch to another event bus, such as `@medusajs/medusa/event-bus-postgres`, keep this module registered under its own key with `drainOnly`, so the events left in its queue, such as delayed payment webhooks or events waiting for a retry, are still delivered:
 
 ```ts
 module.exports = defineConfig({
   modules: [
     { resolve: "@medusajs/medusa/event-bus-postgres" },
     {
-      key: "event_bus_redis_queue",
+      key: "event_bus_redis_drain",
       resolve: "@medusajs/medusa/event-bus-redis",
       options: {
         redisUrl: process.env.EVENTS_REDIS_URL,
-        moveQueuedEvents: true,
+        drainOnly: true,
       },
     },
   ],
 })
 ```
 
-It starts no worker. Its `worker` and `shared` instances move the queued events at start and then every `intervalMs` (1 minute), until `windowMs` (5 minutes) passes without a move that found events or failed, so the events that instances still on this module add during a rolling deploy are moved too. If you had set `queueName` or `queueOptions.prefix`, set the same ones here. Remove the module once the queue is empty.
+Its `worker` and `shared` instances deliver the queue's jobs as usual, with the subscribers of the new event bus: retries, backoff and delays work as before, and so do the jobs that instances still on this module add while the deploy rolls out. New events go to the new event bus. Every minute it logs how many events are left. After `durationMs` (10 minutes by default, counted from each start) the worker stops and logs how many events it left: those, such as events delayed past then, stay in Redis. Restart or set a longer `durationMs` to deliver them, and remove the module once nothing is left.
 
-- Each job is removed from the queue before it's moved, so a job one of this module's workers takes meanwhile stays with that worker and isn't moved. Removed jobs are kept in Redis until the new event bus has stored them, so a move that fails or stops loses nothing: the next one stores them first.
-- An event can still be delivered twice: when a worker finishes a job in the moment between the move reading it and removing it, or when a move stops right after the new event bus stored a batch and that batch is delivered before the next move stores it again.
-- Grouped events that weren't released yet, such as those of a workflow still running on an instance of this module, aren't moved.
-- Jobs that failed for good stay in Redis. They don't become dead letters of the new event bus.
+- If you had set `queueName` or `queueOptions`, set the same ones here.
+- Grouped events that weren't released yet, such as those of a workflow still running on an instance of this module, aren't delivered.
 
-On Medusa Cloud, `defineConfig` registers it as `event_bus_redis_queue` when `REDIS_URL` is set and the event bus is the Postgres one and `MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE` is `true`.
+On Medusa Cloud, `defineConfig` registers it as `event_bus_redis_drain` when `MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE` is `redis`, `REDIS_URL` is set and the event bus isn't this module.
 
 ## Resources
 

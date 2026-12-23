@@ -15,16 +15,9 @@ import {
 } from "bullmq"
 import { RedisOptions } from "ioredis"
 
-/**
- * What a job stores: the event without its name, which is the job's name.
- */
 export type JobData<T> = {
-  /**
-   * @deprecated Never stored: the event's name is the job's name.
-   */
-  eventName?: string
+  eventName: string
   data: T
-  metadata?: Record<string, unknown>
   completedSubscriberIds?: string[] | undefined
 }
 
@@ -48,24 +41,14 @@ export type BullJob<T> = {
 
 export type EmitOptions = JobsOptions & LegacyJobOptions
 
-export type MoveQueuedEventsOptions = {
+export type DrainOptions = {
   /**
-   * @defaultValue 60000
-   */
-  intervalMs?: number
-  /**
-   * How long moving goes on after the start, and after the last move that
-   * found events or failed.
+   * How long the worker delivers the queue's jobs after the application
+   * starts, in milliseconds.
    *
-   * @defaultValue 300000 (5 minutes)
+   * @defaultValue 600000
    */
-  windowMs?: number
-  /**
-   * How many events are moved at most at once.
-   *
-   * @defaultValue 500
-   */
-  batchSize?: number
+  durationMs?: number
 }
 
 export type EventBusRedisModuleOptions = {
@@ -113,29 +96,29 @@ export type EventBusRedisModuleOptions = {
   jobOptions?: EmitOptions
 
   /**
-   * Moves the events left in the queue to the application's event bus
-   * instead of delivering them, for a switch to an event bus that imports
-   * them, such as `@medusajs/medusa/event-bus-postgres`. Register this module
-   * under its own key next to the new event bus:
+   * Only delivers the events left in the queue, with the subscribers of the
+   * application's event bus, for a switch to another event bus such as
+   * `@medusajs/medusa/event-bus-postgres`. Register this module under its own
+   * key next to the new event bus, with the `queueName` and `queueOptions` it
+   * had:
    *
    * ```js
    * modules: [
    *   { resolve: "@medusajs/medusa/event-bus-postgres" },
    *   {
-   *     key: "event_bus_redis_queue",
+   *     key: "event_bus_redis_drain",
    *     resolve: "@medusajs/medusa/event-bus-redis",
-   *     options: { redisUrl: process.env.REDIS_URL, moveQueuedEvents: true },
+   *     options: { redisUrl: process.env.REDIS_URL, drainOnly: true },
    *   },
    * ]
    * ```
    *
-   * Instances in worker or shared mode then move the queued events at start
-   * and every `intervalMs`, until `windowMs` passes without a move that found
-   * events or failed. The module starts no worker. Grouped events not
-   * released yet are not moved. If the module had a custom `queueName` or
-   * `queueOptions.prefix`, give it the same ones.
+   * Its worker and shared instances deliver the queue's jobs as usual, and
+   * log what's left every minute. After `durationMs` (default 10 minutes)
+   * the worker stops, and jobs still queued, such as events delayed past
+   * then, stay in Redis. Grouped events not released yet are not delivered.
    */
-  moveQueuedEvents?: boolean | MoveQueuedEventsOptions
+  drainOnly?: boolean | DrainOptions
 
   // eventOptions?: EventBusEventsOptions
 }

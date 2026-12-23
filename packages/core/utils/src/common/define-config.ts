@@ -583,16 +583,16 @@ function resolveModules(
     projectDir
   )
   if (isCloud) {
-    addRedisEventBusQueueMover(resolvedModules)
+    addRedisEventBusDrain(resolvedModules)
   }
   return resolvedModules
 }
 
 /**
- * The key of the Redis event bus registered to move its queued events to the
- * Postgres event bus.
+ * The key of the Redis event bus registered to drain its queue after a switch
+ * to another event bus.
  */
-const REDIS_EVENT_BUS_QUEUE_MOVER_KEY = "event_bus_redis_queue"
+const REDIS_EVENT_BUS_DRAIN_KEY = "event_bus_redis_drain"
 
 /**
  * The event bus on Cloud. `MEDUSA_CLOUD_EVENT_BUS` picks it, so the platform
@@ -627,34 +627,43 @@ function cloudEventBus(): InputConfigModules[number] {
 }
 
 /**
- * On Cloud, a project that switches from the Redis event bus to the Postgres
- * one keeps the Redis event bus registered, in a mode that moves the events
- * left in its queue to the Postgres one during and after the deploy.
- * Only with `MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE=true`, so the platform
- * turns it on for the switch and off once the queue is empty.
+ * On Cloud, with `MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE=redis`, a project that
+ * switched from the Redis event bus to another one keeps the Redis event bus
+ * registered in drain mode, delivering the events left in its queue with the
+ * new event bus's subscribers for 10 minutes after each start. The platform
+ * sets it for the switch, and removes it once the queue is drained.
  */
-function addRedisEventBusQueueMover(
+function addRedisEventBusDrain(
   modules: Exclude<ConfigModule["modules"], undefined>
 ) {
+  const drainMode = process.env.MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE
+  if (!drainMode) {
+    return
+  }
+  if (drainMode !== "redis") {
+    console.warn(
+      `Unknown MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE "${drainMode}": only "redis" is supported. No event bus is drained.`
+    )
+    return
+  }
   const eventBus = modules[Modules.EVENT_BUS]
   const resolve =
     isObject(eventBus) && "resolve" in eventBus ? eventBus.resolve : undefined
   if (
     !process.env.REDIS_URL ||
-    process.env.MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE !== "true" ||
-    !isString(resolve) ||
-    (resolve !== POSTGRES_EVENT_BUS_MODULE_PACKAGE_NAME &&
-      resolve !== "@medusajs/event-bus-postgres") ||
-    REDIS_EVENT_BUS_QUEUE_MOVER_KEY in modules
+    resolve === TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] ||
+    resolve === "@medusajs/event-bus-redis" ||
+    REDIS_EVENT_BUS_DRAIN_KEY in modules
   ) {
     return
   }
 
-  modules[REDIS_EVENT_BUS_QUEUE_MOVER_KEY] = {
+  modules[REDIS_EVENT_BUS_DRAIN_KEY] = {
     resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
     options: {
       redisUrl: process.env.REDIS_URL,
-      moveQueuedEvents: true,
+      workerOptions: { concurrency: 1 },
+      drainOnly: true,
     },
   }
 }

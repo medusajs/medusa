@@ -1,5 +1,6 @@
 import {
   Event,
+  EventBusTypes,
   IEventBusModuleService,
   // TODO: Comment temporarely and we will re enable it in the near future #14478
   // EventBusEventsOptions,
@@ -10,7 +11,6 @@ import {
 import {
   AbstractEventBusModuleService,
   EventPriority,
-  isEventBusImportTarget,
   isPresent,
   Modules,
   promiseAll,
@@ -30,10 +30,6 @@ import {
   LegacyJobOptions,
   Options,
 } from "../types"
-import {
-  QueuedEventsSweeper,
-  sweepQueuedEvents,
-} from "../utils/sweep-queued-events"
 
 type InjectedDependencies = {
   logger: Logger
@@ -45,6 +41,8 @@ type InjectedDependencies = {
   [Modules.EVENT_BUS]?: IEventBusModuleService
 }
 
+type SubscribersMap = Map<string | symbol, EventBusTypes.SubscriberDescriptor[]>
+
 type IORedisEventType<T = unknown> = {
   name: string
   data: Omit<Event<T>, "name"> // See comment in `buildEvents` method
@@ -52,6 +50,9 @@ type IORedisEventType<T = unknown> = {
 }
 
 const GROUPED_EVENTS_CHUNK_SIZE = 1000
+const DRAIN_REPORT_INTERVAL_MS = 60_000
+const DEFAULT_DRAIN_DURATION_MS = 10 * 60_000
+const NO_SUBSCRIBERS: SubscribersMap = new Map()
 
 /**
  * Can keep track of multiple subscribers to different events and run the
@@ -71,10 +72,14 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
   protected queue_: Queue
   protected bullWorker_: Worker
-  protected readonly moduleOptions_: EventBusRedisModuleOptions
-  protected readonly dependencies_: InjectedDependencies
-  protected sweeper_?: QueuedEventsSweeper
   protected readonly supportsInProcessSubscribers = true
+  protected readonly drainOnly_: boolean
+  protected readonly drainDurationMs_: number
+  protected readonly dependencies_: InjectedDependencies
+  // In drain mode, the subscribers of the application's event bus.
+  protected drainSubscribers_?: SubscribersMap
+  protected drainReport_?: NodeJS.Timeout
+  protected drainEnd_?: NodeJS.Timeout
 
   constructor(
     {
@@ -93,7 +98,15 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
     this.eventBusRedisConnection_ = eventBusRedisConnection
     this.logger_ = logger
-    this.moduleOptions_ = moduleOptions
+    this.drainOnly_ = !!moduleOptions.drainOnly
+    const durationMs =
+      typeof moduleOptions.drainOnly === "object"
+        ? moduleOptions.drainOnly.durationMs
+        : undefined
+    this.drainDurationMs_ =
+      typeof durationMs === "number" && durationMs > 0
+        ? durationMs
+        : DEFAULT_DRAIN_DURATION_MS
     this.dependencies_ = arguments[0]
 
     this.queueName_ = eventBusRedisQueueName ?? "events-queue"
@@ -112,10 +125,8 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       connection: eventBusRedisConnection,
     })
 
-    // Register our worker to handle emit calls. Moving the queued events
-    // instead must not start one: its subscribers are on the other event bus,
-    // so it would complete jobs without delivering them.
-    if (this.isWorkerMode && !moduleOptions.moveQueuedEvents) {
+    // Register our worker to handle emit calls
+    if (this.isWorkerMode) {
       this.bullWorker_ = new Worker(this.queueName_, this.worker_, {
         prefix: `${this.constructor.name}`,
         ...this.workerOptions_,
@@ -127,12 +138,10 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
   __hooks = {
     onApplicationStart: async () => {
-      if (this.moduleOptions_.moveQueuedEvents) {
-        this.startMovingQueuedEvents()
+      if (!this.bullWorker_) {
         return
       }
-
-      if (!this.bullWorker_) {
+      if (this.drainOnly_ && !this.startDraining()) {
         return
       }
 
@@ -146,42 +155,121 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       })
     },
     onApplicationShutdown: async () => {
-      await this.sweeper_?.stop()
       await this.queue_.close()
       // eslint-disable-next-line max-len
       this.eventBusRedisConnection_.disconnect()
     },
     onApplicationPrepareShutdown: async () => {
-      await this.sweeper_?.stop()
+      clearTimeout(this.drainReport_)
+      clearTimeout(this.drainEnd_)
       await this.bullWorker_?.close()
     },
   }
 
-  protected startMovingQueuedEvents() {
-    if (!this.isWorkerMode) {
-      return
-    }
+  /**
+   * In drain mode, the worker delivers the jobs left in the queue with the
+   * subscribers of the application's event bus, since nothing subscribes to
+   * this module.
+   */
+  public override get eventToSubscribersMap(): SubscribersMap {
+    return this.drainOnly_
+      ? (this.drainSubscribers_ ?? NO_SUBSCRIBERS)
+      : super.eventToSubscribersMap
+  }
 
-    const target = this.dependencies_[Modules.EVENT_BUS]
-    if (target === this || !isEventBusImportTarget(target)) {
+  protected startDraining(): boolean {
+    const eventBus = this.dependencies_[Modules.EVENT_BUS] as
+      Partial<AbstractEventBusModuleService> | undefined
+    const subscribers = eventBus?.eventToSubscribersMap
+    if ((eventBus as unknown) === this || !(subscribers instanceof Map)) {
       this.logger_.warn(
-        `The Redis event bus can't move its queued events: the application's event bus doesn't import events from another event bus. Use an event bus that does, such as @medusajs/medusa/event-bus-postgres.`
+        `The Redis event bus can't drain its queue: the application's event bus doesn't expose its subscribers. Register the Redis event bus in drain mode next to another event bus, such as @medusajs/medusa/event-bus-postgres.`
       )
-      return
+      return false
     }
-
-    const { moveQueuedEvents, redisUrl, redisOptions } = this.moduleOptions_
-    this.sweeper_ = sweepQueuedEvents(
-      {
-        ...(typeof moveQueuedEvents === "object" ? moveQueuedEvents : {}),
-        redisUrl: redisUrl!,
-        redisOptions,
-        queueName: this.queueName_,
-        prefix: this.queueOptions_.prefix ?? this.constructor.name,
-        logger: this.logger_,
-      },
-      target
+    this.drainSubscribers_ = subscribers
+    void this.reportDrain()
+    this.drainEnd_ = setTimeout(
+      () => void this.stopDraining(),
+      this.drainDurationMs_
     )
+    this.drainEnd_.unref()
+    return true
+  }
+
+  /**
+   * Closes the worker once the drain's window ends, waiting for the jobs it's
+   * running. Jobs still queued stay in Redis.
+   */
+  protected async stopDraining() {
+    clearTimeout(this.drainReport_)
+    try {
+      await this.bullWorker_.close()
+    } catch (error) {
+      this.logger_.warn(
+        `Couldn't stop the Redis event bus worker: ${(error as Error).message}`
+      )
+    }
+    const left = await this.countQueued()
+    const minutes = Math.max(1, Math.round(this.drainDurationMs_ / 60_000))
+    const after = `after ${minutes} minute${minutes === 1 ? "" : "s"}`
+    if (left?.total) {
+      this.logger_.warn(
+        `The Redis event bus stopped draining its queue ${after}, with ${left.total} events left (${left.waiting} waiting, ${left.delayed} delayed). They stay in Redis.`
+      )
+    } else {
+      this.logger_.info(
+        `The Redis event bus stopped draining its queue ${after}${
+          left ? ", with every event delivered" : ""
+        }.`
+      )
+    }
+  }
+
+  protected async countQueued() {
+    try {
+      const counts = await this.queue_.getJobCounts(
+        "wait",
+        "prioritized",
+        "delayed",
+        "active"
+      )
+      return {
+        waiting: counts.wait + counts.prioritized,
+        delayed: counts.delayed,
+        active: counts.active,
+        total: Object.values(counts).reduce((sum, n) => sum + n, 0),
+      }
+    } catch (error) {
+      this.logger_.warn(
+        `Couldn't count the events left in the Redis event bus queue: ${
+          (error as Error).message
+        }`
+      )
+      return undefined
+    }
+  }
+
+  /**
+   * Logs what's left in the queue every minute while jobs are left, and once
+   * when it's empty.
+   */
+  protected async reportDrain(wasEmpty = false) {
+    const left = await this.countQueued()
+    if (left?.total) {
+      this.logger_.info(
+        `The Redis event bus has ${left.total} events left to deliver (${left.waiting} waiting, ${left.delayed} delayed, ${left.active} active).`
+      )
+    } else if (left && !wasEmpty) {
+      this.logger_.info(
+        `The Redis event bus delivered every event in its queue.`
+      )
+    }
+    this.drainReport_ = setTimeout(
+      () => void this.reportDrain(left ? !left.total : wasEmpty),
+      DRAIN_REPORT_INTERVAL_MS
+    )
+    this.drainReport_.unref()
   }
 
   /**

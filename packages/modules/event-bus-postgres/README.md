@@ -120,9 +120,9 @@ Switching doesn't move the events the old event bus still holds, such as delayed
 
 The local provider keeps nothing between restarts, so there is nothing to drain.
 
-Coming from the Redis provider, you can instead keep it registered in its `moveQueuedEvents` mode, which moves its queued events here, including those that instances still on the Redis provider add while the deploy rolls out. The `@medusajs/event-bus-redis` README describes what it moves and what it doesn't, such as grouped events not released yet.
+Coming from the Redis provider, you can instead keep it registered in drain mode next to this one (`drainOnly`, see the `@medusajs/event-bus-redis` README). Its workers then deliver the jobs left in its queue with this provider's subscribers, including those that instances still on the Redis provider add while the deploy rolls out, while new events come here. It stops after 10 minutes by default (`durationMs`), and logs how many events it left, such as events delayed past then.
 
-On Medusa Cloud, the platform handles the switch: `MEDUSA_CLOUD_EVENT_BUS` (`postgres` or `redis`) picks the event bus, and with `MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE=true`, `defineConfig` registers that mode as `event_bus_redis_queue` when `REDIS_URL` is set and the event bus is this provider. The move is off by default: turn it on for the switch, and off once the queue is empty.
+On Medusa Cloud, the platform handles the switch: `MEDUSA_CLOUD_EVENT_BUS` (`postgres` or `redis`) picks the event bus, and with `MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE=redis` and `REDIS_URL` set, `defineConfig` registers the Redis provider in drain mode as `event_bus_redis_drain`. Nothing is drained by default: set it for the switch, and remove it once the queue is drained.
 
 ### What behaves differently
 

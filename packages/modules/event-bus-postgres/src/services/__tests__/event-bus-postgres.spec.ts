@@ -60,68 +60,6 @@ describe("PostgresEventBusService", () => {
     ])
   })
 
-  it("imports events with their progress, under ids that stay the same across imports", async () => {
-    const { bus, knex } = createBus()
-    const availableAt = new Date("2026-12-18T10:00:00.000Z")
-    const message = {
-      sourceId: "events-queue:7",
-      name: "a",
-      data: { id: 1 },
-      metadata: { source: "redis" },
-      options: {
-        attempts: 3,
-        backoff: { type: "fixed" as const, delay: 1000 },
-        priority: 5,
-        jobId: "order|1",
-        delay: 60_000,
-        removeOnComplete: true,
-      },
-      attemptsMade: 1,
-      completedSubscriberIds: ["sub-a"],
-      availableAt,
-    }
-
-    await bus.importMessages([message])
-    await bus.importMessages([
-      { ...message, options: { attempts: 1 }, attemptsMade: 2 },
-    ])
-
-    const [first, second] = knex.raw.mock.calls.map(([, [json]]) =>
-      JSON.parse(json)
-    )
-    expect(first).toEqual([
-      {
-        id: expect.stringMatching(/^evbus_imp_[0-9a-f]{32}$/),
-        event_name: "a",
-        data: { id: 1 },
-        metadata: { source: "redis" },
-        max_attempts: 3,
-        backoff: { type: "fixed", delay: 1000 },
-        priority: 5,
-        dedup_id: "job:order|1",
-        attempts: 1,
-        completed_subscriber_ids: ["sub-a"],
-        available_at: availableAt.toISOString(),
-        position: 0,
-      },
-    ])
-    expect(second[0].id).toBe(first[0].id)
-    // An imported event keeps at least one attempt.
-    expect(second[0].max_attempts).toBe(3)
-  })
-
-  it("orders imported events by the position given, across calls", async () => {
-    const { bus, knex } = createBus()
-
-    await bus.importMessages([
-      { sourceId: "q:1", name: "a", data: {}, position: 500 },
-      { sourceId: "q:2", name: "a", data: {} },
-    ])
-
-    const [, [json]] = knex.raw.mock.calls[0]
-    expect(JSON.parse(json).map((row: any) => row.position)).toEqual([500, 1])
-  })
-
   it("doesn't touch the database when no event has a queued subscriber", async () => {
     const { bus, knex } = createBus()
 

@@ -1,5 +1,4 @@
 import type {
-  EventBusTypes,
   IEventBusModuleService,
   ModulesSdkTypes,
 } from "@medusajs/framework/types"
@@ -165,20 +164,6 @@ export type EventBusDeadLetter = {
   failed_at: Date
 }
 
-/**
- * An event queued by another event bus, imported with the progress it had
- * made. Its `options` are read as by `emit`: `attempts`, `backoff`,
- * `priority`, `internal`, `jobId` and `deduplication`, with the module's
- * `jobOptions` filling in what's missing. `delay` is ignored: `availableAt`
- * sets when the event is due.
- */
-export type ImportedEventBusMessage = Omit<
-  EventBusTypes.ImportedEventBusMessage,
-  "options"
-> & {
-  options?: EventBusPostgresEmitOptions
-}
-
 export type ListDeadLettersOptions = {
   eventName?: string
   /**
@@ -194,8 +179,7 @@ export type ListDeadLettersOptions = {
  * The Postgres event bus, with the dead-letter methods only this provider has.
  * Resolve it as `container.resolve<IPostgresEventBusService>(Modules.EVENT_BUS)`.
  */
-export interface IPostgresEventBusService
-  extends IEventBusModuleService, EventBusTypes.IEventBusImportTarget {
+export interface IPostgresEventBusService extends IEventBusModuleService {
   /**
    * Lists events whose delivery failed for good, newest first. They are kept
    * for `deadLetterRetentionDays`.
@@ -209,12 +193,6 @@ export interface IPostgresEventBusService
    * dead letters.
    */
   retryDeadLetters(ids: string[]): Promise<string[]>
-  /**
-   * Stores events queued by another event bus, such as the Redis provider's
-   * jobs at a switch. Events due at the same time are claimed in the order
-   * given. Returns how many were inserted.
-   */
-  importMessages(messages: ImportedEventBusMessage[]): Promise<number>
 }
 
 declare module "@medusajs/types" {

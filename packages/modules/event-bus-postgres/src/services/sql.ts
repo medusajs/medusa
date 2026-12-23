@@ -314,35 +314,3 @@ export const PURGE_EXPIRED_GROUPS = `DELETE FROM ${TABLE}
          LIMIT ${PURGE_BATCH_SIZE}
          FOR UPDATE SKIP LOCKED
        )`
-
-/**
- * $1: a JSON array of rows imported from another queue, made pending as they
- * are. Each row's `position` in the array is added to its due time in
- * microseconds, so rows due in the same millisecond are claimed in array
- * order. A row whose id is already stored, or whose dedup id is pending, is
- * skipped. Returns the ids inserted.
- */
-export const IMPORT_MESSAGES = `INSERT INTO ${TABLE}
-       (id, event_name, data, metadata, max_attempts, backoff, priority,
-        dedup_id, attempts, completed_subscriber_ids, status, available_at)
-       SELECT m.id, m.event_name, m.data, m.metadata, m.max_attempts, m.backoff,
-              m.priority, m.dedup_id, m.attempts, m.completed_subscriber_ids,
-              'pending',
-              COALESCE(m.available_at, now())
-                + m.position * interval '1 microsecond'
-       FROM jsonb_to_recordset($1::jsonb) AS m(
-         id text,
-         event_name text,
-         data jsonb,
-         metadata jsonb,
-         max_attempts integer,
-         backoff jsonb,
-         priority integer,
-         dedup_id text,
-         attempts integer,
-         completed_subscriber_ids jsonb,
-         available_at timestamptz,
-         position integer
-       )
-       ON CONFLICT DO NOTHING
-       RETURNING id`
