@@ -3,6 +3,7 @@ import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "fs"
 import { writeFile } from "fs/promises"
 import { createRequire } from "module"
 import path from "path"
+import { writeBundleAnalysis } from "./analysis"
 import { writeCodeCache } from "./code-cache"
 import {
   BUNDLE_FILE_NAME,
@@ -12,6 +13,10 @@ import {
   MAIN_FILE_NAME,
 } from "./constants"
 import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
+import {
+  resolveExternalPackages,
+  warnMissingExternalPackages,
+} from "./external"
 import { copyIncludedFiles } from "./include"
 import {
   describeManifest,
@@ -37,6 +42,7 @@ import {
   createLeftOut,
   createRegistrable,
   findUnusedModuleEntries,
+  isInExternalPackage,
   packagesResolvedByName,
   scanDirectory,
 } from "./selection"
@@ -70,6 +76,7 @@ export async function bundleBackend({
   logger,
   medusaDist,
   collect,
+  analyze,
 }: BundleBackendOptions) {
   const startedAt = performance.now()
   // The collection pass's files (`medusa build` only): left out of the bundle
@@ -87,8 +94,14 @@ export async function bundleBackend({
     loaded,
     configured,
     include,
+    external,
     unreadable,
   } = await collect()
+  // Fails on an invalid entry before anything is built
+  const externalPackages = resolveExternalPackages({
+    names: external ?? [],
+    directory,
+  })
   logger.info(describeManifest(manifest))
   const unreadableMessage = describeUnreadable(unreadable)
   if (unreadableMessage) {
@@ -119,7 +132,11 @@ export async function bundleBackend({
   // jobs, instrumentation, ...), each module's package (providers, loaders),
   // and whatever else the collection pass loaded
   const registry = new Map<string, string>()
-  const registrable = createRegistrable({ unusedModules, bundleDir })
+  const registrable = createRegistrable({
+    unusedModules,
+    bundleDir,
+    external: externalPackages.names,
+  })
   const add = (file: string) => {
     if (registrable(file)) {
       registry.set(toKey(file), file)
@@ -283,7 +300,12 @@ export async function bundleBackend({
   const resolutionKeys = sortKeys(
     Object.fromEntries(
       Object.entries(resolutions)
-        .filter(([, file]) => path.isAbsolute(file))
+        // A package kept out of the bundle is found on disk, next to it
+        .filter(
+          ([, file]) =>
+            path.isAbsolute(file) &&
+            !isInExternalPackage(file, externalPackages.names)
+        )
         .map(([request, file]) => [request, toKey(file)])
     )
   )
@@ -311,6 +333,7 @@ export async function bundleBackend({
     entryFile,
     toKey,
     isBuildOnlyCommand,
+    external: externalPackages.names,
   })
 
   await writeFile(
@@ -356,7 +379,9 @@ export async function bundleBackend({
     logLevel: "error",
   }
   const bundledFiles = new Set<string>()
+  let metafile: any
   const collectInputs = (result: any) => {
+    metafile = result.metafile
     // esbuild returns its warnings whatever the log level
     warnEmptyImportMeta(result.warnings, logger)
     for (const input of Object.keys(result.metafile.inputs)) {
@@ -402,12 +427,26 @@ export async function bundleBackend({
   // The trace reads the output folder as it was before anything is copied
   // into it
   let trace = await tracing.result
-  const vendored = vendorPackages(transform.vendorRoots, outDir, logger)
+  warnMissingExternalPackages({
+    notInProject: externalPackages.notInProject,
+    vendorRoots: transform.vendorRoots,
+    logger,
+  })
+  // Copied even when no bundled file imports them: they can be loaded through
+  // a computed require
+  externalPackages.roots.forEach((root) => transform.vendorRoots.add(root))
+  const vendored = vendorPackages(
+    transform.vendorRoots,
+    outDir,
+    logger,
+    nodeModulesRoot
+  )
   if (vendored.size) {
+    const names = new Set(
+      [...vendored.values()].map((root) => readPackageName(root))
+    )
     logger.info(
-      `Copied packages that can't be bundled: ${[...vendored.keys()].join(
-        ", "
-      )}`
+      `Copied packages that can't be bundled: ${[...names].join(", ")}`
     )
     // The app itself loads one of them: traced again, now that the app finds
     // the copy next to the bundle
@@ -438,6 +477,20 @@ export async function bundleBackend({
       directory,
       outDir,
       nodeModulesRoot,
+      logger,
+    })
+  }
+
+  if (analyze) {
+    writeBundleAnalysis({
+      externalPackages: externalPackages.names,
+      duplicates,
+      outDir,
+      nodeModulesRoot,
+      metafile,
+      toKey,
+      registry: registry.keys(),
+      unusedModules,
       logger,
     })
   }

@@ -213,6 +213,92 @@ moduleIntegrationTestRunner({
           )
         })
 
+        it("should count each distinct promotion of the same campaign for type usage", async () => {
+          const promotionA = await createDefaultPromotion(service, {
+            code: "USAGE_PROMO_A",
+            campaign_id: "campaign-id-2",
+          })
+          const promotionB = await createDefaultPromotion(service, {
+            code: "USAGE_PROMO_B",
+            campaign_id: "campaign-id-2",
+          })
+
+          await service.registerUsage(
+            [
+              { amount: 200, code: promotionA.code! },
+              { amount: 300, code: promotionA.code! },
+              { amount: 500, code: promotionB.code! },
+            ],
+            { customer_email: null, customer_id: null }
+          )
+
+          let campaign = await service.retrieveCampaign("campaign-id-2", {
+            relations: ["budget"],
+          })
+
+          expect(campaign.budget).toEqual(
+            expect.objectContaining({ type: "usage", used: 2 })
+          )
+
+          await service.revertUsage(
+            [
+              { amount: 200, code: promotionA.code! },
+              { amount: 300, code: promotionA.code! },
+              { amount: 500, code: promotionB.code! },
+            ],
+            { customer_email: null, customer_id: null }
+          )
+
+          campaign = await service.retrieveCampaign("campaign-id-2", {
+            relations: ["budget"],
+          })
+
+          expect(campaign.budget).toEqual(
+            expect.objectContaining({ type: "usage", used: 0 })
+          )
+        })
+
+        it("should throw if distinct promotions of the same campaign exceed a usage budget together", async () => {
+          const promotionA = await createDefaultPromotion(service, {
+            code: "USAGE_PROMO_A",
+            campaign_id: "campaign-id-2",
+          })
+          const promotionB = await createDefaultPromotion(service, {
+            code: "USAGE_PROMO_B",
+            campaign_id: "campaign-id-2",
+          })
+
+          await service.updateCampaigns({
+            id: "campaign-id-2",
+            budget: { used: 999, limit: 1000 },
+          })
+
+          const error = await service
+            .registerUsage(
+              [
+                { amount: 200, code: promotionA.code! },
+                { amount: 500, code: promotionB.code! },
+              ],
+              { customer_email: null, customer_id: null }
+            )
+            .catch((e) => e)
+
+          expect(error).toEqual(
+            expect.objectContaining({
+              type: "not_allowed",
+              message: "Promotion usage exceeds the budget limit.",
+            })
+          )
+
+          const campaign = await service.retrieveCampaign("campaign-id-2", {
+            relations: ["budget"],
+          })
+
+          expect(campaign.budget).toEqual(
+            expect.objectContaining({ used: 999 })
+          )
+        })
+
         it("should not throw an error when compute action with code does not exist", async () => {
           const response = await service
             .registerUsage(

@@ -224,6 +224,20 @@ export interface IWorkflowEngineService extends IModuleService {
   )
 
   /**
+   * Runs the failed compensations of a run again. Only implemented by the
+   * Workflow Engine Module of the `workflow_engine_v2` feature flag.
+   */
+  retryCompensation?(
+    workflowIdOrWorkflow: WorkflowIdOrObject,
+    options: {
+      transactionId: string
+      throwOnError?: boolean
+      logOnError?: boolean
+    },
+    sharedContext?: Context
+  ): Promise<WorkflowRunResult>
+
+  /**
    * Makes workflows runnable on this instance. Registering a workflow again
    * with the same steps is a no-op; different steps under the same id throw.
    */

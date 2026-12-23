@@ -1,6 +1,7 @@
 export const sitemapUrls = [
   "/access-keys",
   "/admin",
+  "/ai-toolkit/agent-environments",
   "/ai-toolkit/agent-skills",
   "/ai-toolkit/ai-friendly-docs",
   "/ai-toolkit/assistant",
@@ -86,6 +87,7 @@ export const sitemapUrls = [
   "/organizations/roles",
   "",
   "/payments/accounts/adyen",
+  "/payments/accounts/kustom",
   "/payments/accounts/medusa-payments",
   "/payments/accounts",
   "/payments/accounts/stripe",

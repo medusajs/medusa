@@ -92,9 +92,6 @@ export interface ExecutorRuntime {
 
 // How long a run whose executor failed waits before it is resumed.
 const RESUME_AFTER_ERROR_MS = 5_000
-// How many interrupted attempts of a step are run again even when its retries
-// are used up: an instance stopping is not the step's failure.
-const INTERRUPTED_RERUNS = 2
 // A compensation that waits for an async handler still running is continued
 // when that handler returns or its instance is found dead. This resume only
 // keeps the run from looking stranded meanwhile.
@@ -120,6 +117,11 @@ export interface ResumeOptions {
    * Step ids of the stored run that the registered definition no longer has.
    */
   missingSteps: string[]
+  /**
+   * Interrupted steps that run again whatever their retries, since the child
+   * run their attempt started goes on.
+   */
+  stepsWithChildren?: ReadonlySet<string>
   retryStepId?: string
   /**
    * A resume timer the next commit deletes, if it still has this generation,
@@ -349,7 +351,7 @@ export class Executor {
         this.#deadlinePassed() ||
         this.state.steps.some((_, index) => this.state.failsRun(index))
       if (!stops) {
-        this.#recoverInterruptedSteps()
+        this.#recoverInterruptedSteps(options.stepsWithChildren)
       }
       this.#recoverStoredFailures()
       this.#recoverPendingFailures()
@@ -381,11 +383,11 @@ export class Executor {
 
   /**
    * A step stored as `running` was interrupted: its instance stopped before it
-   * recorded the outcome. It runs again while it has retries left, or for its
-   * first interruptions, and otherwise fails for good. In a compensating run
-   * it is compensated.
+   * recorded the outcome. That counts as a failed attempt, so the step runs
+   * again only while it has retries left, or when the child run its attempt
+   * started goes on. In a compensating run it is compensated.
    */
-  #recoverInterruptedSteps() {
+  #recoverInterruptedSteps(stepsWithChildren?: ReadonlySet<string>) {
     if (this.state.status === "compensating") {
       return
     }
@@ -401,7 +403,7 @@ export class Executor {
       this.state.flags.interruptions = interruptions
       if (
         step.attempt <= (node.options.maxRetries ?? 0) ||
-        interruptions[node.id] <= INTERRUPTED_RERUNS
+        stepsWithChildren?.has(node.id)
       ) {
         // What the interrupted attempt left behind, such as the messages an
         // async step wrote as it emitted them, goes as for an attempt that

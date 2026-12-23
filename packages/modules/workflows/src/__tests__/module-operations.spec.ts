@@ -521,3 +521,53 @@ describe("WorkflowsModuleService operations", () => {
     })
   })
 })
+
+describe("retryCompensation", () => {
+  it("reverts again the steps that failed to revert", async () => {
+    const id = nextId("revert")
+    let canRevert = false
+    const revertible = createStep(
+      `${id}-revertible`,
+      async () => new StepResponse("done"),
+      async () => {
+        if (!canRevert) {
+          throw new Error("cannot revert")
+        }
+      }
+    )
+    const fail = createStep(`${id}-fail`, async () => {
+      throw new Error("broken")
+    })
+    createWorkflow({ name: id, retentionTime: 60 }, () => {
+      revertible()
+      fail()
+      return new WorkflowResponse(undefined)
+    })
+    await engine.service.run(id, { transactionId: "trx", throwOnError: false })
+    const status = async () =>
+      (
+        await engine.service.retrieveWorkflowExecution({
+          workflow_id: id,
+          transaction_id: "trx",
+        })
+      ).status
+
+    expect(await status()).toEqual("failed")
+    const failedAgain = await engine.service.retryCompensation(id, {
+      transactionId: "trx",
+      throwOnError: false,
+    })
+    expect(failedAgain.acknowledgement.hasFailed).toBe(true)
+
+    canRevert = true
+    const { acknowledgement } = await engine.service.retryCompensation(id, {
+      transactionId: "trx",
+    })
+    expect(acknowledgement.hasFailed).toBe(false)
+    expect(await status()).toEqual("compensated")
+
+    await expect(
+      engine.service.retryCompensation(id, { transactionId: "trx" })
+    ).rejects.toEqual(ofType(MedusaError.Types.NOT_ALLOWED))
+  })
+})

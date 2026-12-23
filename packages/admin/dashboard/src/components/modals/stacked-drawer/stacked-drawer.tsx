@@ -8,6 +8,7 @@ import {
   forwardRef,
   useEffect,
 } from "react"
+import { useTranslation } from "react-i18next"
 import { useStackedModal } from "../stacked-modal-provider"
 
 type StackedDrawerProps = PropsWithChildren<{
@@ -41,7 +42,19 @@ export const Root = ({ id, children }: StackedDrawerProps) => {
 const Close = Drawer.Close
 Close.displayName = "StackedDrawer.Close"
 
-const Header = Drawer.Header
+const Header = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+  (props, ref) => {
+    const { t } = useTranslation()
+
+    return (
+      <Drawer.Header
+        ref={ref}
+        translations={{ close: t("actions.close") }}
+        {...props}
+      />
+    )
+  }
+)
 Header.displayName = "StackedDrawer.Header"
 
 const Body = Drawer.Body
@@ -83,7 +96,7 @@ Content.displayName = "StackedDrawer.Content"
 
 type StackedDrawerComponent = typeof Root & {
   Close: typeof Drawer.Close
-  Header: typeof Drawer.Header
+  Header: typeof Header
   Body: typeof Drawer.Body
   Content: typeof Content
   Trigger: typeof Drawer.Trigger

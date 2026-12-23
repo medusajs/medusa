@@ -27,13 +27,34 @@ export type Subscriber<TData = unknown> = (data: Event<TData>) => Promise<void>
 export type SubscriberContext = {
   /**
    * The ID of the subscriber. Useful when retrying failed subscribers.
+   * A unique ID is generated when it's not provided.
    */
-  subscriberId: string
+  subscriberId?: string
+  /**
+   * Whether the subscriber runs in-process on the instance that emits the
+   * event, instead of through the event bus's queue. An in-process subscriber
+   * runs at most once and is never retried. Its errors are logged and don't
+   * fail the emit. A grouped event reaches it when the group is released.
+   *
+   * Nothing is persisted for an in-process subscriber, so if the process stops
+   * or crashes after the emit and before the subscriber finishes, the event is
+   * lost for it. Only use it for work that is safe to miss, such as clearing a
+   * cache.
+   *
+   * Providers that don't support in-process subscribers treat it as a regular
+   * subscriber.
+   */
+  inProcess?: boolean
 }
 
 export type SubscriberDescriptor = {
   id: string
   subscriber: Subscriber
+  /**
+   * Whether `id` was generated, because the subscriber was registered
+   * without a `subscriberId`. A generated id differs in every process.
+   */
+  generatedId?: boolean
 }
 
 export type EventMetadata = Record<string, unknown> & {

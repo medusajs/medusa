@@ -71,7 +71,7 @@ export const adminInventoryRoutesMiddlewares: MiddlewareRoute[] = [
     middlewares: [
       validateAndTransformQuery(
         AdminGetInventoryItemsParams,
-        QueryConfig.listTransformQueryConfig
+        QueryConfig.exportTransformQueryConfig
       ),
       authorize({
         resource: Entities.inventory_item,

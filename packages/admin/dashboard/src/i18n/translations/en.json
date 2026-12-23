@@ -4,6 +4,8 @@
     "fullList": "All",
     "ascending": "Ascending",
     "descending": "Descending",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "add": "Add",
     "start": "Start",
     "end": "End",
@@ -371,8 +373,8 @@
     "sorting": {
       "alphabeticallyAsc": "A to Z",
       "alphabeticallyDesc": "Z to A",
-      "dateAsc": "Newest first",
-      "dateDesc": "Oldest first"
+      "dateAsc": "Oldest first",
+      "dateDesc": "Newest first"
     },
     "radio": {
       "yes": "Yes",
@@ -3576,8 +3578,133 @@
     "progressLabel": "Progress",
     "stepsCompletedLabel_one": "{{completed}} of {{count}} step",
     "stepsCompletedLabel_other": "{{completed}} of {{count}} steps",
+    "views": {
+      "label": "Filter by progress",
+      "all": "All",
+      "in_progress": "In progress",
+      "needs_attention": "Needs attention",
+      "finished": "Finished"
+    },
+    "fields": {
+      "workflow": "Workflow",
+      "notableStep": "Current or failed step",
+      "duration": "Duration",
+      "started": "Started",
+      "startedBy": "Started by",
+      "runId": "Run ID",
+      "keptUntil": "Kept until"
+    },
+    "scheduledFor": "Job, {{date}}",
+    "notFinished": "Not finished",
+    "noExpiry": "No expiry date",
+    "startedBy": {
+      "workflow": "Another workflow",
+      "job": "Job schedule",
+      "code": "API or code"
+    },
+    "status": {
+      "pending": "Not started",
+      "running": "Running",
+      "waiting": "Waiting",
+      "compensating": "Reverting",
+      "succeeded": "Succeeded",
+      "compensated": "Reverted",
+      "cancelled": "Cancelled",
+      "failed": "Revert failed"
+    },
+    "stepStatus": {
+      "pending": "Not started",
+      "running": "Running",
+      "waiting": "Waiting",
+      "retry_scheduled": "Retrying",
+      "succeeded": "Succeeded",
+      "skipped": "Skipped",
+      "failed": "Failed",
+      "timed_out": "Timed out",
+      "compensating": "Reverting",
+      "compensated": "Reverted",
+      "compensation_failed": "Revert failed",
+      "not_reached": "Not reached"
+    },
+    "run": {
+      "again": "Run again",
+      "title": "Run {{name}}?",
+      "confirm": "Run",
+      "againDescription": "This starts a new execution with the same input. Anything the workflow does, such as creating records or sending emails, happens again.",
+      "success": "{{name}} started",
+      "failed": "{{name}} failed"
+    },
+    "cancel": {
+      "action": "Cancel execution",
+      "keep": "Keep running",
+      "title": "Cancel this execution?",
+      "description": "The steps that already completed are reverted, where they support it. You can't resume the execution afterwards.",
+      "success": "Execution cancelled",
+      "revertFailed": "The execution was cancelled, but some steps couldn't be reverted"
+    },
+    "notice": {
+      "failedTitle": "{{step}} failed",
+      "timedOutTitle": "{{step}} timed out",
+      "revertFailedTitle_one": "{{count}} step couldn't be reverted, so data may be inconsistent",
+      "revertFailedTitle_other": "{{count}} steps couldn't be reverted, so data may be inconsistent",
+      "revertFailedBody": "Reverting {{step}} failed: {{message}}. Fix the cause, then retry the revert.",
+      "failedBody": "The execution stopped and couldn't be reverted.",
+      "retryRevert": "Retry revert",
+      "retryRevertSuccess": "The remaining steps were reverted",
+      "retryRevertFailed": "Some steps still couldn't be reverted",
+      "waitingTitle": "Waiting for a response to {{step}}",
+      "waitingBody": "This step completes when your application or a user responds.",
+      "waitingDeadline": "If nothing responds by {{date}}, the step times out.",
+      "retryingTitle": "Retrying {{step}}",
+      "retryingBody": "Attempt {{attempt}} failed: {{message}}"
+    },
+    "completeStep": {
+      "action": "Complete step",
+      "description": "The execution continues with the steps that run after this one. You can't undo this.",
+      "outputLabel": "Output",
+      "outputHint": "JSON that later steps receive as this step's result.",
+      "invalidJson": "Enter valid JSON",
+      "success": "Step completed"
+    },
+    "failStep": {
+      "action": "Fail step",
+      "title": "Fail {{step}}?",
+      "description": "If the step has no retries left, the execution fails and its completed steps are reverted.",
+      "reason": "Failed manually from the admin",
+      "success": "Step failed"
+    },
+    "steps": {
+      "title": "Steps",
+      "step": "Step",
+      "nested": "Nested",
+      "async": "Async",
+      "selected": "Selected step",
+      "attempts": "Attempts",
+      "timesOut": "Times out",
+      "maxRetries": "Retries",
+      "revertible": "Can be reverted",
+      "yes": "Yes",
+      "no": "No",
+      "none": "None",
+      "nestedExecution": "Nested execution",
+      "viewExecution": "View {{name}}",
+      "error": "Error",
+      "revertError": "Revert error",
+      "output": "Output",
+      "revertInput": "Revert input"
+    },
+    "inputTitle": "Input",
+    "resultTitle": "Result",
     "list": {
-      "noRecordsMessage": "No workflows have been executed, yet."
+      "noRecordsMessage": "No workflows have been executed, yet.",
+      "empty": {
+        "heading": "No executions",
+        "description": "Executions of workflows that are kept after they finish appear here."
+      },
+      "filtered": {
+        "heading": "No results",
+        "description": "No executions match the current filters."
+      }
     },
     "history": {
       "sectionTitle": "History",
@@ -3951,6 +4078,16 @@
     "saveAsNew": "Save as new view",
     "updateDefaultForEveryone": "Update default for everyone",
     "updateViewName": "Update view",
+    "saveDialog": {
+      "editTitle": "Edit view name",
+      "createDescription": "Save your current configuration as a new view",
+      "editDescription": "Change the name of your saved view",
+      "nameLabel": "View name",
+      "namePlaceholder": "Enter view name",
+      "nameRequired": "Name is required",
+      "nameEmpty": "Name cannot be empty",
+      "update": "Update"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Update default view",

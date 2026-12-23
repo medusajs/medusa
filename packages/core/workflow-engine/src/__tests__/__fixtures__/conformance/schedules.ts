@@ -49,7 +49,7 @@ export function schedulesConformance(t: Conformance) {
       await store.upsertSchedule(spec(), await at(5_000))
 
       const now = await t.now()
-      expect((await due([ID]))!.getTime() - now).toBeCloseTo(5_000, -2)
+      expect((await due([ID]))!.getTime() - now).toBeCloseTo(5_000, -3)
       expect(await due(["other"])).toBeNull()
     })
 

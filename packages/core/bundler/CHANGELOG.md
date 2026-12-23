@@ -1,5 +1,29 @@
 # @medusajs/bundler
 
+## 2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18434](https://github.com/medusajs/medusa/pull/18434) [`2e4ce80`](https://github.com/medusajs/medusa/commit/2e4ce80391fae04c8f4bf9f986449b376b66cc54) Thanks [@peterlgh7](https://github.com/peterlgh7)! - perf(bundler): analyze the traced files in worker threads
+
+## 2.25.1
+
+### Patch Changes
+
+- [#18311](https://github.com/medusajs/medusa/pull/18311) [`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(bundler,medusa,cli): add medusa bundle:analyze to inspect a bundled build
+
+- [#18389](https://github.com/medusajs/medusa/pull/18389) [`f33ce36`](https://github.com/medusajs/medusa/commit/f33ce364ebea0c3f29110f081e02dfc5078332e1) Thanks [@peterlgh7](https://github.com/peterlgh7)! - feat(bundler): keep pg out of the bundle, copy packages kept out at their installed path
+
+## 2.25.0
+
+### Patch Changes
+
+- [#18323](https://github.com/medusajs/medusa/pull/18323) [`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(bundler,medusa,types): add bundle.external to keep packages out of the bundle
+
+- [#18400](https://github.com/medusajs/medusa/pull/18400) [`e43074a`](https://github.com/medusajs/medusa/commit/e43074ab251069c479011fff8e8d617f43b86c00) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(bundler): respect the JSX runtime configured by workspace packages
+
 ## 2.24.3
 
 ### Patch Changes

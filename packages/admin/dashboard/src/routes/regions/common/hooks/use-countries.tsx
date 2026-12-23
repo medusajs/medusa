@@ -1,5 +1,8 @@
 import { RegionCountryDTO } from "@medusajs/types"
-import { StaticCountry } from "../../../../lib/data/countries"
+import {
+  StaticCountry,
+  getCountryDisplayName,
+} from "../../../../lib/data/countries"
 import { jsonResponse } from "../../../../lib/json-response"
 
 const acceptedOrderKeys = ["name", "iso_2"]
@@ -53,7 +56,8 @@ export const useCountries = ({
     const results = countries.filter(
       (c) =>
         c.name.toLowerCase().includes(query) ||
-        c.iso_2.toLowerCase().includes(query)
+        c.iso_2.toLowerCase().includes(query) ||
+        getCountryDisplayName(c).toLowerCase().includes(query)
     )
     return {
       countries: results,

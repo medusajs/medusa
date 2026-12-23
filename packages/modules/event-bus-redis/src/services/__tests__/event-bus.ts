@@ -1400,4 +1400,129 @@ describe("RedisEventBusService", () => {
       })
     })
   })
+
+  describe("In-process subscribers", () => {
+    const flush = () => new Promise((resolve) => setImmediate(resolve))
+
+    beforeEach(() => {
+      jest.clearAllMocks()
+
+      eventBus = new RedisEventBusService(moduleDeps, {}, moduleDeclaration)
+
+      queue = (eventBus as any).queue_
+      queue.addBulk = jest.fn()
+      redis = (eventBus as any).eventBusRedisConnection_
+    })
+
+    it("runs an in-process subscriber once on emit and does not queue an event only it subscribes to", async () => {
+      const inProcess = jest.fn().mockResolvedValue(undefined)
+      eventBus.subscribe("*", inProcess, { inProcess: true })
+
+      await eventBus.emit({ name: "product.updated", data: { id: "prod_1" } })
+      await flush()
+
+      expect(inProcess).toHaveBeenCalledTimes(1)
+      expect(inProcess).toHaveBeenCalledWith({
+        name: "product.updated",
+        data: { id: "prod_1" },
+        metadata: expect.objectContaining({
+          created_at: expect.any(Date),
+          published_at: expect.any(Date),
+        }),
+      })
+      expect(queue.addBulk).not.toHaveBeenCalled()
+      expect(eventBus.eventToSubscribersMap.get("*")).toBeUndefined()
+    })
+
+    it("queues an event with a regular subscriber, and the worker skips in-process subscribers", async () => {
+      const inProcess = jest.fn().mockResolvedValue(undefined)
+      const queued = jest.fn().mockResolvedValue(undefined)
+      eventBus.subscribe("*", inProcess, { inProcess: true })
+      eventBus.subscribe("product.updated", queued)
+
+      await eventBus.emit({ name: "product.updated", data: { id: "prod_1" } })
+      await flush()
+
+      expect(queue.addBulk).toHaveBeenCalledTimes(1)
+      expect(inProcess).toHaveBeenCalledTimes(1)
+
+      await eventBus.worker_({
+        name: "product.updated",
+        data: { data: { id: "prod_1" }, metadata: {} },
+        opts: { attempts: 1 },
+        attemptsMade: 1,
+        updateData: jest.fn(),
+      } as any)
+
+      expect(queued).toHaveBeenCalledTimes(1)
+      expect(inProcess).toHaveBeenCalledTimes(1)
+    })
+
+    it("does not fail emit when an in-process subscriber throws", async () => {
+      const failing = jest.fn().mockRejectedValue(new Error("boom"))
+      const throwing = jest.fn(() => {
+        throw new Error("sync boom")
+      })
+      const other = jest.fn().mockResolvedValue(undefined)
+      eventBus.subscribe("*", failing, { inProcess: true })
+      eventBus.subscribe("*", throwing as any, { inProcess: true })
+      eventBus.subscribe("product.updated", other, { inProcess: true })
+
+      await expect(
+        eventBus.emit({ name: "product.updated", data: { id: "prod_1" } })
+      ).resolves.toBeUndefined()
+      await flush()
+
+      expect(other).toHaveBeenCalledTimes(1)
+      expect(loggerMock.error).toHaveBeenCalledWith(
+        "An error occurred in an in-process subscriber of product.updated:"
+      )
+      expect(loggerMock.error).toHaveBeenCalledWith(new Error("boom"))
+      expect(loggerMock.error).toHaveBeenCalledWith(new Error("sync boom"))
+    })
+
+    it("runs in-process subscribers of grouped events on release only", async () => {
+      const inProcess = jest.fn().mockResolvedValue(undefined)
+      eventBus.subscribe("*", inProcess, { inProcess: true })
+      redis.unlink = jest.fn()
+
+      await eventBus.emit([
+        {
+          name: "product.created",
+          data: { id: "prod_1" },
+          metadata: { eventGroupId: "group-1" },
+        },
+        {
+          name: "product.created",
+          data: { id: "prod_2" },
+          metadata: { eventGroupId: "group-2" },
+        },
+      ])
+      await flush()
+
+      expect(inProcess).not.toHaveBeenCalled()
+      expect(queue.addBulk).not.toHaveBeenCalled()
+
+      const staged = Object.fromEntries(
+        pipelineMock.rpush.mock.calls.map((call) => [call[0], call.slice(1)])
+      )
+      redis.lrange = jest.fn((key) => Promise.resolve(staged[key] ?? []))
+
+      await eventBus.clearGroupedEvents("group-2")
+      await eventBus.releaseGroupedEvents("group-1")
+      await flush()
+
+      expect(inProcess).toHaveBeenCalledTimes(1)
+      expect(inProcess).toHaveBeenCalledWith({
+        name: "product.created",
+        data: { id: "prod_1" },
+        metadata: expect.objectContaining({
+          eventGroupId: "group-1",
+          created_at: expect.any(Date),
+          published_at: expect.any(Date),
+        }),
+      })
+      expect(queue.addBulk).not.toHaveBeenCalled()
+    })
+  })
 })

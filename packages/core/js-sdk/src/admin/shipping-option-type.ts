@@ -76,7 +76,7 @@ export class ShippingOptionType {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminShippingOptionTypeResponse>(
-      `/admin/shipping-option-types/${id}`,
+      `/admin/shipping-option-types/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -184,7 +184,7 @@ export class ShippingOptionType {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminShippingOptionTypeResponse>(
-      `/admin/shipping-option-types/${id}`,
+      `/admin/shipping-option-types/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -209,7 +209,7 @@ export class ShippingOptionType {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminShippingOptionTypeDeleteResponse>(
-      `/admin/shipping-option-types/${id}`,
+      `/admin/shipping-option-types/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,

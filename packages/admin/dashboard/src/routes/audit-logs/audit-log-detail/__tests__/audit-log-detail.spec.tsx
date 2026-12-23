@@ -3,7 +3,7 @@ import React from "react"
 import { cleanup, render, screen, within } from "@testing-library/react"
 import { HttpTypes } from "@medusajs/types"
 import { TooltipProvider } from "@medusajs/ui"
-import { afterEach, describe, expect, it, vi } from "vitest"
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import { AuditLogDetail } from "../audit-log-detail"
 
@@ -100,8 +100,15 @@ const renderDetail = (auditLog: HttpTypes.AdminAuditLog) => {
 }
 
 describe("AuditLogDetail", () => {
+  // Copy buttons start timers on render that would otherwise fire after the
+  // test environment is torn down.
+  beforeEach(() => {
+    vi.useFakeTimers()
+  })
+
   afterEach(() => {
     cleanup()
+    vi.useRealTimers()
     mocks.users = []
     mocks.canReadUsers = true
     mocks.usersQuery = undefined

@@ -330,15 +330,12 @@ export const refundPaymentWorkflow = createWorkflow(
       return !!orderPaymentCollection?.order?.id
     }).then(() => {
       const orderTransactionData = transform(
-        { input, refundPayment, orderPaymentCollection, order },
-        ({ input, refundPayment, orderPaymentCollection, order }) => {
+        { refundPayment, orderPaymentCollection, order },
+        ({ refundPayment, orderPaymentCollection, order }) => {
           return refundPayment.refunds?.map((refund) => {
             return {
               order_id: orderPaymentCollection.order.id,
-              amount: MathBN.mult(
-                input.amount ?? refund.raw_amount ?? refund.amount,
-                -1
-              ),
+              amount: MathBN.mult(refund.raw_amount ?? refund.amount, -1),
               currency_code: refundPayment.currency_code ?? order.currency_code,
               reference_id: refund.id,
               reference: "refund",

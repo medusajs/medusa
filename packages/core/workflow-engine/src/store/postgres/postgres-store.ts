@@ -40,7 +40,12 @@ import {
   TriggerScheduleResult,
   WorkerInfo,
 } from "../store"
-import { SqlClient } from "./client"
+import {
+  backoffSql,
+  claimSql,
+  msInterval as ms,
+  SqlClient,
+} from "@medusajs/utils/distributed-dispatcher"
 
 const FINAL = [...FINAL_RUN_STATUSES]
 
@@ -160,8 +165,6 @@ const runInsertValues = (first: number) => {
   CASE WHEN ${$(18)}::text IS NULL THEN NULL ELSE now() + ${ms($(19))} END,
   ${$(20)}, ${$(21)}::integer, ${$(22)}::boolean`
 }
-
-const ms = (value: string) => `(${value}::bigint * interval '1 millisecond')`
 
 /**
  * Deletes the steps and timers of the runs returned by the `runs` CTE.
@@ -1159,13 +1162,15 @@ export class PostgresStore implements Store {
       return []
     }
     const { rows } = await this.#client.query(
-      `UPDATE workflow_timer
-       SET claimed_by = $1,
-           claimed_until = now() + ${ms("$2")},
-           updated_at = now()
-       WHERE id IN (
-         SELECT t.id FROM workflow_timer t
-         WHERE t.due_at <= now()
+      claimSql({
+        table: "workflow_timer",
+        alias: "t",
+        owner: "$1",
+        claimMs: "$2",
+        ownerColumn: "claimed_by",
+        leaseColumn: "claimed_until",
+        alsoSet: ["updated_at = now()"],
+        where: `t.due_at <= now()
            AND t.deleted_at IS NULL
            AND (t.claimed_until IS NULL OR t.claimed_until < now()
              OR ($8::bigint IS NOT NULL AND EXISTS (
@@ -1178,12 +1183,11 @@ export class PostgresStore implements Store {
              WHERE k.workflow_id = t.workflow_id
                AND (t.definition_hash = k.hash
                  OR t.created_at <= now() - ${ms("$5")})
-           ))
-         ORDER BY t.due_at
-         LIMIT $6
-         FOR UPDATE OF t SKIP LOCKED
-       )
-       RETURNING ${TIMER_COLUMNS}`,
+           ))`,
+        orderBy: "t.due_at",
+        limit: "$6",
+        returning: TIMER_COLUMNS,
+      }),
       [
         owner,
         opts.claimMs,
@@ -1272,22 +1276,23 @@ export class PostgresStore implements Store {
       return []
     }
     const { rows } = await this.#client.query(
-      `UPDATE workflow_schedule
-       SET claimed_by = $1,
-           claimed_until = now() + ${ms("$2")},
-           updated_at = now()
-       WHERE workflow_id IN (
-         SELECT workflow_id FROM workflow_schedule
-         WHERE workflow_id = ANY($3::text[])
+      claimSql({
+        table: "workflow_schedule",
+        key: "workflow_id",
+        owner: "$1",
+        claimMs: "$2",
+        ownerColumn: "claimed_by",
+        leaseColumn: "claimed_until",
+        alsoSet: ["updated_at = now()"],
+        where: `workflow_id = ANY($3::text[])
            AND next_fire_at <= now() AND next_fire_at IS NOT NULL
            AND deleted_at IS NULL
            AND (claimed_until IS NULL OR claimed_until < now())
-           AND (remaining IS NULL OR remaining > 0)
-         ORDER BY next_fire_at
-         LIMIT $4
-         FOR UPDATE SKIP LOCKED
-       )
-       RETURNING ${SCHEDULE_COLUMNS}, now() AS db_now`,
+           AND (remaining IS NULL OR remaining > 0)`,
+        orderBy: "next_fire_at",
+        limit: "$4",
+        returning: `${SCHEDULE_COLUMNS}, now() AS db_now`,
+      }),
       [owner, claimMs, workflowIds, limit]
     )
     return rows.map((row) => ({
@@ -1741,20 +1746,21 @@ export class PostgresStore implements Store {
     groupId?: string
   ): Promise<OutboxRow[]> {
     const { rows } = await this.#client.query(
-      `UPDATE workflow_outbox
-       SET claimed_by = $1,
-           claimed_until = now() + ${ms("$2")},
-           updated_at = now()
-       WHERE id IN (
-         SELECT id FROM workflow_outbox
-         WHERE status = 'ready' AND deleted_at IS NULL
+      claimSql({
+        table: "workflow_outbox",
+        owner: "$1",
+        claimMs: "$2",
+        ownerColumn: "claimed_by",
+        leaseColumn: "claimed_until",
+        alsoSet: ["updated_at = now()"],
+        where: `status = 'ready' AND deleted_at IS NULL
            AND ($4::text IS NULL OR group_id = $4)
-           AND (claimed_until IS NULL OR claimed_until < now())
-         ORDER BY claimed_until NULLS FIRST, id
-         LIMIT $3
-         FOR UPDATE SKIP LOCKED
-       )
-       RETURNING id, group_id, run_id, step_id, attempt, message::text AS message`,
+           AND (claimed_until IS NULL OR claimed_until < now())`,
+        orderBy: "claimed_until NULLS FIRST, id",
+        limit: "$3",
+        returning:
+          "id, group_id, run_id, step_id, attempt, message::text AS message",
+      }),
       [owner, claimMs, limit, groupId ?? null]
     )
     return rows
@@ -1803,10 +1809,11 @@ export class PostgresStore implements Store {
          claimed_by = CASE WHEN o.attempts + 1 >= $3 THEN NULL
                            ELSE o.claimed_by END,
          claimed_until = CASE WHEN o.attempts + 1 >= $3 THEN NULL
-           ELSE now() + LEAST(
-             $4::double precision * power(2, LEAST(o.attempts, 40)),
-             $5::double precision
-           ) * interval '1 millisecond' END,
+           ELSE now() + ${backoffSql({
+             attempts: "o.attempts",
+             baseMs: "$4",
+             maxMs: "$5",
+           })} END,
          updated_at = now()
        FROM jsonb_to_recordset($1::jsonb) AS f(id text, error jsonb)
        WHERE o.id = f.id AND o.claimed_by = $2 AND o.status = 'ready'

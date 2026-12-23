@@ -18,6 +18,7 @@ medusaIntegrationTestRunner({
     const universalReaderHeaders = { headers: { ...adminHeaders.headers } }
     const productReaderHeaders = { headers: { ...adminHeaders.headers } }
     const noRolesUserHeaders = { headers: { ...adminHeaders.headers } }
+    const allOperationsHeaders = { headers: { ...adminHeaders.headers } }
 
     // Policy IDs created in setup, used to compose roles below.
     let productReadId: string
@@ -96,6 +97,30 @@ medusaIntegrationTestRunner({
         name: "Read Anything",
       })
 
+      const operationWildcards = await Promise.all(
+        ["create", "update", "delete"].map((operation) =>
+          ensurePolicy({
+            key: `*:${operation}`,
+            resource: "*",
+            operation,
+            name: `${operation} anything`,
+          })
+        )
+      )
+      const allOperationsRole = await rbacModule.createRbacRoles({
+        name: "All Operations",
+      })
+      await rbacModule.createRbacRolePolicies(
+        [universalRead, ...operationWildcards].map((policy) => ({
+          role_id: allOperationsRole.id,
+          policy_id: policy.id,
+        }))
+      )
+      await createAdminUser(dbConnection, allOperationsHeaders, container, {
+        email: "all-operations@medusa.js",
+        roles: [allOperationsRole.id],
+      })
+
       const productManagerRole = await rbacModule.createRbacRoles({
         name: "Product Manager",
       })
@@ -146,6 +171,7 @@ medusaIntegrationTestRunner({
         // Super-admin should receive every concrete permission seeded above.
         expect(response.data.permissions).toEqual(
           expect.arrayContaining([
+            "*:*",
             "product:read",
             "product:create",
             "product:update",
@@ -155,13 +181,23 @@ medusaIntegrationTestRunner({
         )
       })
 
-      it("does not include wildcard-only entries in the response", async () => {
-        const response = await api.get("/rbac/me/permissions", adminHeaders)
+      it("returns `*:*` only to super admins, and no partial wildcards", async () => {
+        const superAdmin = await api.get("/rbac/me/permissions", adminHeaders)
 
-        // `*:*`, `*:read`, `product:*` are grants — the response only carries
-        // concrete `resource:operation` entries.
-        for (const entry of response.data.permissions) {
-          expect(entry).not.toContain("*")
+        expect(
+          superAdmin.data.permissions.filter((entry) => entry.includes("*"))
+        ).toEqual(["*:*"])
+
+        for (const headers of [
+          productManagerHeaders,
+          universalReaderHeaders,
+          productReaderHeaders,
+          allOperationsHeaders,
+        ]) {
+          const response = await api.get("/rbac/me/permissions", headers)
+          for (const entry of response.data.permissions) {
+            expect(entry).not.toContain("*")
+          }
         }
       })
 
@@ -269,6 +305,18 @@ medusaIntegrationTestRunner({
         // product:read alone covers neither product:* nor *:read roles.
         expect(response.data.covered_roles).not.toContain("Product Manager")
         expect(response.data.covered_roles).not.toContain("Universal Reader")
+      })
+
+      it("covers the super admin role only for `*:*` holders", async () => {
+        const superAdmin = await api.get("/rbac/me/permissions", adminHeaders)
+        expect(superAdmin.data.covered_roles).toContain("Super Admin")
+
+        const allOperations = await api.get(
+          "/rbac/me/permissions",
+          allOperationsHeaders
+        )
+        expect(allOperations.data.permissions).not.toContain("*:*")
+        expect(allOperations.data.covered_roles).not.toContain("Super Admin")
       })
 
       it("treats a role without policies as covered by no one", async () => {

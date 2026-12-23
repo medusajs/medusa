@@ -14,6 +14,7 @@ export type {
 } from "./engine"
 export {
   CancelNotAllowedError,
+  CompensationNotFailedError,
   DefinitionConflictError,
   RunNotFoundError,
   StepNotFoundError,
@@ -22,11 +23,7 @@ export {
   WorkflowEngineError,
   WorkflowNotRegisteredError,
 } from "./errors"
-export type {
-  RunEvent,
-  RunEventListener,
-  RunEventName,
-} from "./events/emitter"
+export type { RunEvent, RunEventListener, RunEventName } from "./events/emitter"
 export type { Clock } from "./runtime/clock"
 export type {
   EngineExtension,
@@ -39,7 +36,11 @@ export { isFinalRunStatus, FINAL_RUN_STATUSES } from "./runtime/transitions"
 export { deserializeError } from "./serialization/serializer"
 export type * from "./store/store"
 export { MemoryStore } from "./store/memory/memory-store"
-export type * from "./signals/notifier"
+export type {
+  Notifier,
+  NotifierMessage,
+  NotifierSubscribeOptions,
+} from "./signals/notifier"
 export { createRedisNotifier } from "./signals/redis"
 export { createOutbox } from "./outbox/outbox"
 export type { Outbox, OutboxHost, OutboxOptions } from "./outbox/outbox"
