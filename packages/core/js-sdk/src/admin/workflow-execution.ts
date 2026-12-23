@@ -103,4 +103,145 @@ export class WorkflowExecution {
       }
     )
   }
+
+  /**
+   * This method runs a workflow. Only super admins can run workflows.
+   *
+   * @param workflowId - The ID of the workflow.
+   * @param body - The details of the request.
+   * @param headers - Headers to pass in the request.
+   *
+   * @example
+   * sdk.admin.workflowExecution.run("create-order", { input: {} })
+   * .then((data) => {
+   *   console.log(data)
+   * })
+   */
+  async run(
+    workflowId: string,
+    body: HttpTypes.AdminCreateWorkflowsRun,
+    headers?: ClientHeaders
+  ) {
+    return await this.client.fetch<HttpTypes.AdminWorkflowRunResponse>(
+      `/admin/workflows-executions/${encodeURIComponent(workflowId)}/run`,
+      {
+        method: "POST",
+        headers,
+        body,
+      }
+    )
+  }
+
+  /**
+   * This method cancels a workflow execution and reverts its completed steps.
+   *
+   * @param workflowId - The ID of the workflow.
+   * @param body - The details of the request.
+   * @param headers - Headers to pass in the request.
+   *
+   * @example
+   * sdk.admin.workflowExecution.cancel("create-order", { transaction_id: "123" })
+   * .then((data) => {
+   *   console.log(data)
+   * })
+   */
+  async cancel(
+    workflowId: string,
+    body: HttpTypes.AdminCancelWorkflowExecution,
+    headers?: ClientHeaders
+  ) {
+    return await this.client.fetch<HttpTypes.AdminWorkflowRunResponse>(
+      `/admin/workflows-executions/${encodeURIComponent(workflowId)}/cancel`,
+      {
+        method: "POST",
+        headers,
+        body,
+      }
+    )
+  }
+
+  /**
+   * This method reverts again the steps of a workflow execution that failed to
+   * revert. It requires the `workflow_engine_v2` feature flag.
+   *
+   * @param workflowId - The ID of the workflow.
+   * @param body - The details of the request.
+   * @param headers - Headers to pass in the request.
+   *
+   * @example
+   * sdk.admin.workflowExecution.retryCompensation("create-order", { transaction_id: "123" })
+   * .then((data) => {
+   *   console.log(data)
+   * })
+   */
+  async retryCompensation(
+    workflowId: string,
+    body: HttpTypes.AdminRetryWorkflowCompensation,
+    headers?: ClientHeaders
+  ) {
+    return await this.client.fetch<HttpTypes.AdminWorkflowRunResponse>(
+      `/admin/workflows-executions/${encodeURIComponent(workflowId)}/compensation/retry`,
+      {
+        method: "POST",
+        headers,
+        body,
+      }
+    )
+  }
+
+  /**
+   * This method completes a step that waits for a response.
+   *
+   * @param workflowId - The ID of the workflow.
+   * @param body - The details of the request.
+   * @param headers - Headers to pass in the request.
+   *
+   * @example
+   * sdk.admin.workflowExecution.setStepSuccess("create-order", { transaction_id: "123", step_id: "step-1" })
+   * .then((data) => {
+   *   console.log(data)
+   * })
+   */
+  async setStepSuccess(
+    workflowId: string,
+    body: HttpTypes.AdminCreateWorkflowsAsyncResponse,
+    headers?: ClientHeaders
+  ) {
+    return await this.client.fetch<{ success: boolean }>(
+      `/admin/workflows-executions/${encodeURIComponent(workflowId)}/steps/success`,
+      {
+        method: "POST",
+        headers,
+        body,
+      }
+    )
+  }
+
+  /**
+   * This method fails a step that waits for a response.
+   *
+   * @param workflowId - The ID of the workflow.
+   * @param body - The details of the request.
+   * @param headers - Headers to pass in the request.
+   *
+   * @example
+   * sdk.admin.workflowExecution.setStepFailure("create-order", { transaction_id: "123", step_id: "step-1" })
+   * .then((data) => {
+   *   console.log(data)
+   * })
+   */
+  async setStepFailure(
+    workflowId: string,
+    body: HttpTypes.AdminCreateWorkflowsAsyncResponse,
+    headers?: ClientHeaders
+  ) {
+    return await this.client.fetch<{ success: boolean }>(
+      `/admin/workflows-executions/${encodeURIComponent(workflowId)}/steps/failure`,
+      {
+        method: "POST",
+        headers,
+        body,
+      }
+    )
+  }
 }
