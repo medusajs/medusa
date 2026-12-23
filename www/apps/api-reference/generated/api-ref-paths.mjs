@@ -3439,6 +3439,13 @@ export const apiRefPaths = {
             "title": "Subscribe to Workflow Execution Events",
             "method": "get"
           },
+          "PostWorkflowsExecutionsWorkflow_idCancel": {
+            "slug": "cancel-a-workflow-execution",
+            "path": "/admin/workflows-executions/cancel-a-workflow-execution",
+            "oldHash": "workflows-executions_postworkflowsexecutionsworkflow_idcancel",
+            "title": "Cancel a Workflow Execution",
+            "method": "post"
+          },
           "PostWorkflowsExecutionsWorkflow_idRun": {
             "slug": "execute-a-workflow",
             "path": "/admin/workflows-executions/execute-a-workflow",
@@ -3451,6 +3458,13 @@ export const apiRefPaths = {
             "path": "/admin/workflows-executions/fail-a-step",
             "oldHash": "workflows-executions_postworkflowsexecutionsworkflow_idstepsfailure",
             "title": "Fail a Step",
+            "method": "post"
+          },
+          "PostWorkflowsExecutionsWorkflow_idCompensationRetry": {
+            "slug": "retry-a-workflow-executions-compensation",
+            "path": "/admin/workflows-executions/retry-a-workflow-executions-compensation",
+            "oldHash": "workflows-executions_postworkflowsexecutionsworkflow_idcompensationretry",
+            "title": "Retry a Workflow Execution's Compensation",
             "method": "post"
           },
           "PostWorkflowsExecutionsWorkflow_idStepsSuccess": {
@@ -4736,8 +4750,10 @@ export const apiRefRedirects = {
     "workflows-executions_getworkflowsexecutions": "/admin/workflows-executions/list-workflows-executions",
     "workflows-executions_getworkflowsexecutionsworkflow_idsubscribe": "/admin/workflows-executions/subscribe-to-workflow",
     "workflows-executions_getworkflowsexecutionsworkflow_idtransaction_idsubscribe": "/admin/workflows-executions/subscribe-to-workflow-execution-events",
+    "workflows-executions_postworkflowsexecutionsworkflow_idcancel": "/admin/workflows-executions/cancel-a-workflow-execution",
     "workflows-executions_postworkflowsexecutionsworkflow_idrun": "/admin/workflows-executions/execute-a-workflow",
     "workflows-executions_postworkflowsexecutionsworkflow_idstepsfailure": "/admin/workflows-executions/fail-a-step",
+    "workflows-executions_postworkflowsexecutionsworkflow_idcompensationretry": "/admin/workflows-executions/retry-a-workflow-executions-compensation",
     "workflows-executions_postworkflowsexecutionsworkflow_idstepssuccess": "/admin/workflows-executions/succed-a-step",
     "workflows-executions": "/admin/workflows-executions"
   },
