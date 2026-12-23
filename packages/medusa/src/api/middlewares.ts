@@ -1,5 +1,6 @@
 import { defineMiddlewares } from "../utils/define-middlewares"
 import { adminApiKeyRoutesMiddlewares } from "./admin/api-keys/middlewares"
+import { adminAssetRoutesMiddlewares } from "./admin/assets/middlewares"
 import { adminAuditLogRoutesMiddlewares } from "./admin/audit-logs/middlewares"
 import { adminCampaignRoutesMiddlewares } from "./admin/campaigns/middlewares"
 import { adminClaimRoutesMiddlewares } from "./admin/claims/middlewares"
@@ -135,6 +136,7 @@ export default defineMiddlewares([
   ...adminProductTagRoutesMiddlewares,
   ...adminProductOptionRoutesMiddlewares,
   ...adminUploadRoutesMiddlewares,
+  ...adminAssetRoutesMiddlewares,
   ...adminFulfillmentSetsRoutesMiddlewares,
   ...adminNotificationRoutesMiddlewares,
   ...adminOrderRoutesMiddlewares,

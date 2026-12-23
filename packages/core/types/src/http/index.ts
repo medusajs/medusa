@@ -1,5 +1,6 @@
 export * from "./address"
 export * from "./api-key"
+export * from "./asset"
 export * from "./audit-log"
 export * from "./auth"
 export * from "./campaign"
