@@ -4069,17 +4069,13 @@ export default class ProductModuleService
   protected async addImageToVariant_(
     data: VariantImageInputArray,
     @MedusaContext() sharedContext: Context = {}
-  ): Promise<{ id: string } | { id: string }[]> {
+  ): Promise<{ id: string }[]> {
     // TODO: consider validation that image and variant are on the same product
 
-    const productVariantProductImage =
-      await this.productVariantProductImageService_.create(data, sharedContext)
-
-    return (
-      productVariantProductImage as unknown as InferEntityType<
-        typeof ProductVariantProductImage
-      >[]
-    ).map((vi) => ({ id: vi.id }))
+    return await this.productRepository_.linkImagesToVariants(
+      Array.isArray(data) ? data : [data],
+      sharedContext
+    )
   }
 
   @InjectManager()
