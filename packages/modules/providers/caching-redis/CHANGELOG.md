@@ -1,5 +1,12 @@
 # @medusajs/caching-redis
 
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.3
+
 ## 2.25.2
 
 ### Patch Changes

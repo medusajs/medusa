@@ -2,10 +2,12 @@ import * as QueryConfig from "./query-config"
 import { Entities } from "./query-config"
 
 import {
+  AdminCancelWorkflowExecution,
   AdminCreateWorkflowsAsyncResponse,
   AdminCreateWorkflowsRun,
   AdminGetWorkflowExecutionDetailsParams,
   AdminGetWorkflowExecutionsParams,
+  AdminRetryWorkflowCompensation,
 } from "./validators"
 
 import {
@@ -99,6 +101,32 @@ export const adminWorkflowsExecutionsMiddlewares: MiddlewareRoute[] = [
         },
       ]),
       validateAndTransformBody(AdminCreateWorkflowsAsyncResponse),
+    ],
+  },
+  {
+    method: ["POST"],
+    matcher: "/admin/workflows-executions/:workflow_id/cancel",
+    middlewares: [
+      authorize([
+        {
+          resource: Entities.workflow_execution,
+          operation: PolicyOperation.update,
+        },
+      ]),
+      validateAndTransformBody(AdminCancelWorkflowExecution),
+    ],
+  },
+  {
+    method: ["POST"],
+    matcher: "/admin/workflows-executions/:workflow_id/compensation/retry",
+    middlewares: [
+      authorize([
+        {
+          resource: Entities.workflow_execution,
+          operation: PolicyOperation.update,
+        },
+      ]),
+      validateAndTransformBody(AdminRetryWorkflowCompensation),
     ],
   },
 ]

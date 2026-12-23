@@ -62,6 +62,7 @@ export function timersConformance(t: Conformance) {
         mismatchGraceMs: opts.mismatchGraceMs ?? 60_000,
         scheduledWorkflowIds: [],
       })
+    // Real time passes between the write and the read, so compare within 5s
     const inMs = async (at: Date | null) => at!.getTime() - (await t.now())
 
     it("reports when the next timer it could claim is due, a claimed one once its claim lapses", async () => {
@@ -72,18 +73,18 @@ export function timersConformance(t: Conformance) {
         timer({ delayMs: 60_000 }),
         timer({ workflowId: "other", delayMs: 10_000 }),
       ])
-      expect(await inMs(await nextDue())).toBeCloseTo(60_000, -2)
+      expect(await inMs(await nextDue())).toBeCloseTo(60_000, -4)
 
       await store.scheduleTimers([timer()])
       await claim("a", { claimMs: 30_000 })
-      expect(await inMs(await nextDue())).toBeCloseTo(30_000, -2)
+      expect(await inMs(await nextDue())).toBeCloseTo(30_000, -4)
       expect(await nextDue([])).toBeNull()
     })
 
     it("reports a timer of another definition once its grace passed, unless the workflow is loadable", async () => {
       await store.scheduleTimers([timer({ definitionHash: "other" })])
 
-      expect(await inMs(await nextDue())).toBeCloseTo(60_000, -2)
+      expect(await inMs(await nextDue())).toBeCloseTo(60_000, -4)
       expect(
         await inMs(await nextDue([], { loadable: ["timers"] }))
       ).toBeLessThanOrEqual(0)

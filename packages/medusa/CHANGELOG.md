@@ -1,5 +1,77 @@
 # Change Log
 
+## 2.25.3
+
+### Patch Changes
+
+- [#18502](https://github.com/medusajs/medusa/pull/18502) [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,workflow-engine,types): cancel and rerun workflow executions, complete or fail waiting steps, and retry failed reverts from the admin
+
+- [#18478](https://github.com/medusajs/medusa/pull/18478) [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,types): redesign the workflow pages for the v2 workflow engine, with step timings, errors and results
+
+- Updated dependencies [[`71ecb40`](https://github.com/medusajs/medusa/commit/71ecb409c7b0964e9f72f27fd85773eb086ffcfc), [`67141f7`](https://github.com/medusajs/medusa/commit/67141f70e9f93537039fa1ef7cf878cad3a28eff), [`d8ffb71`](https://github.com/medusajs/medusa/commit/d8ffb71ee45c03bf5e1f8516ded6604f14891b2c), [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/event-bus-redis@2.25.3
+  - @medusajs/core-flows@2.25.3
+  - @medusajs/workflows@2.25.3
+  - @medusajs/admin-bundler@2.25.3
+  - @medusajs/cloud@2.25.3
+  - @medusajs/draft-order@2.25.3
+  - @medusajs/framework@2.25.3
+  - @medusajs/event-bus-postgres@2.25.3
+  - @medusajs/bundler@2.25.3
+  - @medusajs/analytics@2.25.3
+  - @medusajs/api-key@2.25.3
+  - @medusajs/audit@2.25.3
+  - @medusajs/auth@2.25.3
+  - @medusajs/cache-inmemory@2.25.3
+  - @medusajs/cache-redis@2.25.3
+  - @medusajs/caching@2.25.3
+  - @medusajs/cart@2.25.3
+  - @medusajs/currency@2.25.3
+  - @medusajs/customer@2.25.3
+  - @medusajs/event-bus-local@2.25.3
+  - @medusajs/file@2.25.3
+  - @medusajs/fulfillment@2.25.3
+  - @medusajs/index@2.25.3
+  - @medusajs/inventory@2.25.3
+  - @medusajs/link-modules@2.25.3
+  - @medusajs/locking@2.25.3
+  - @medusajs/notification@2.25.3
+  - @medusajs/order@2.25.3
+  - @medusajs/payment@2.25.3
+  - @medusajs/pricing@2.25.3
+  - @medusajs/product@2.25.3
+  - @medusajs/promotion@2.25.3
+  - @medusajs/analytics-local@2.25.3
+  - @medusajs/analytics-posthog@2.25.3
+  - @medusajs/auth-emailpass@2.25.3
+  - @medusajs/auth-github@2.25.3
+  - @medusajs/auth-google@2.25.3
+  - @medusajs/auth-oidc@2.25.3
+  - @medusajs/caching-redis@2.25.3
+  - @medusajs/file-local@2.25.3
+  - @medusajs/file-s3@2.25.3
+  - @medusajs/fulfillment-manual@2.25.3
+  - @medusajs/locking-postgres@2.25.3
+  - @medusajs/locking-redis@2.25.3
+  - @medusajs/notification-local@2.25.3
+  - @medusajs/notification-sendgrid@2.25.3
+  - @medusajs/payment-adyen@2.25.3
+  - @medusajs/payment-stripe@2.25.3
+  - @medusajs/search-postgres@2.25.3
+  - @medusajs/rbac@2.25.3
+  - @medusajs/region@2.25.3
+  - @medusajs/sales-channel@2.25.3
+  - @medusajs/search@2.25.3
+  - @medusajs/settings@2.25.3
+  - @medusajs/stock-location@2.25.3
+  - @medusajs/store@2.25.3
+  - @medusajs/tax@2.25.3
+  - @medusajs/translation@2.25.3
+  - @medusajs/user@2.25.3
+  - @medusajs/workflow-engine-inmemory@2.25.3
+  - @medusajs/workflow-engine-redis@2.25.3
+  - @medusajs/telemetry@2.25.3
+
 ## 2.25.2
 
 ### Patch Changes

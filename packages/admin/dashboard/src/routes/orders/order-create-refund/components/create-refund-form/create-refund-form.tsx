@@ -17,6 +17,7 @@ import * as zod from "zod"
 import { Form } from "../../../../../components/common/form"
 import { RouteDrawer, useRouteModal } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { useRefundPayment, useRefundReasons } from "../../../../../hooks/api"
 import { currencies } from "../../../../../lib/data/currencies"
 import { formatCurrency } from "../../../../../lib/format-currency"
@@ -42,7 +43,7 @@ const CreateRefundSchema = zod.object({
 })
 
 export const CreateRefundForm = ({ order }: CreateRefundFormProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const { refund_reasons } = useRefundReasons()
 
@@ -214,6 +215,9 @@ export const CreateRefundForm = ({ order }: CreateRefundFormProps) => {
 
                     <Form.Control>
                       <CurrencyInput
+                        intlConfig={{
+                          locale: getCurrencyInputLocale(i18n.language),
+                        }}
                         {...field}
                         min={0}
                         placeholder={formatValue({

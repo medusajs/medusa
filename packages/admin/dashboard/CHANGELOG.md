@@ -1,5 +1,21 @@
 # @medusajs/dashboard
 
+## 2.25.3
+
+### Patch Changes
+
+- [#16831](https://github.com/medusajs/medusa/pull/16831) [`33ca9c4`](https://github.com/medusajs/medusa/commit/33ca9c417b793915d431f29bde82982892437473) Thanks [@KevinLaucn](https://github.com/KevinLaucn)! - fix(dashboard): refine Simplified Chinese translations
+
+- [#18502](https://github.com/medusajs/medusa/pull/18502) [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,workflow-engine,types): cancel and rerun workflow executions, complete or fail waiting steps, and retry failed reverts from the admin
+
+- [#18478](https://github.com/medusajs/medusa/pull/18478) [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,types): redesign the workflow pages for the v2 workflow engine, with step timings, errors and results
+
+- Updated dependencies [[`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/js-sdk@2.25.3
+  - @medusajs/admin-shared@2.25.3
+  - @medusajs/icons@2.25.3
+  - @medusajs/ui@4.3.10
+
 ## 2.25.2
 
 ### Patch Changes

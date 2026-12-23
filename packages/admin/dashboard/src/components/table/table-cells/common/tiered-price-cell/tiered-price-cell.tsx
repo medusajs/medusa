@@ -6,10 +6,12 @@ import {
   ControllerRenderProps,
   useWatch,
 } from "react-hook-form"
+import { useTranslation } from "react-i18next"
 import CurrencyInput, {
   CurrencyInputProps,
   formatValue,
 } from "react-currency-input-field"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { currencies, CurrencyInfo } from "../../../../../lib/data/currencies"
 import { TieredPriceControls } from "./tiered-price-controls"
 import { DataGridCellContainer } from "../../../../../components/data-grid/components/data-grid-cell-container"
@@ -139,6 +141,7 @@ const Inner = ({
     onChange,
     ...attributes
   } = inputProps
+  const { i18n } = useTranslation()
 
   const formatter = useCallback(
     (value?: string | number) => {
@@ -208,6 +211,7 @@ const Inner = ({
         onFocus={onFocus}
         decimalScale={currencyInfo.decimal_digits}
         decimalsLimit={currencyInfo.decimal_digits}
+        intlConfig={{ locale: getCurrencyInputLocale(i18n.language) }}
         autoComplete="off"
         tabIndex={-1}
       />

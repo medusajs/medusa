@@ -32673,7 +32673,7 @@ If you're a human, copy this prompt and run it in your AI agent:
 Fetch https://docs.medusajs.com/start and create an ecommerce store with Medusa Cloud
 ```
 
-The AI agent will guide you through creating a store on [Cloud](https://docs.medusajs.com/cloud/index.html.md) from a starter or your existing Medusa application, and watch its deployment until it's live. Then, if you want to build custom commerce features, it can set up the project on your machine and help you build them.
+The AI agent will guide you through creating a store on [Cloud](https://docs.medusajs.com/cloud/index.html.md) from a starter or your existing Medusa application, and watch its deployment until it's live. Then, if you want to build custom commerce features, it builds them in [agent environments](https://docs.medusajs.com/cloud/ai-toolkit/agent-environments/index.html.md), isolated copies of your store on Cloud, or sets up the project on your machine if you prefer.
 
 ## FAQ
 
@@ -32681,7 +32681,7 @@ The AI agent will guide you through creating a store on [Cloud](https://docs.med
 
 The prompt instructs the AI agent to fetch this page. When the agent fetches it, it receives step-by-step instructions to set up Medusa.
 
-The AI agent will then execute the instructions, which include signing you in to [Cloud](https://docs.medusajs.com/cloud/index.html.md), guiding you through creating and deploying your project, optionally setting it up locally, and providing next steps to build custom commerce features.
+The AI agent will then execute the instructions, which include signing you in to [Cloud](https://docs.medusajs.com/cloud/index.html.md), guiding you through creating and deploying your project, setting up agent environments or a local project to build customizations, and providing next steps to build custom commerce features.
 
 ### Do I need a Cloud account?
 
@@ -32689,7 +32689,7 @@ Yes, your store is created and hosted on [Cloud](https://docs.medusajs.com/cloud
 
 ### What steps do I perform myself?
 
-The AI agent runs the commands in your terminal, such as installing the Cloud CLI, monitoring the deployment, and setting up the project locally.
+The AI agent runs the commands in your terminal, such as installing the Cloud CLI and monitoring the deployment, and builds your customizations in an agent environment or a local project.
 
 Some steps happen in your browser, such as signing in to Cloud and creating the project from the Cloud dashboard. For those steps, the AI agent tells you exactly what to do and waits for you to confirm before it continues.
 

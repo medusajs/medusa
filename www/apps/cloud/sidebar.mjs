@@ -107,6 +107,11 @@ export const sidebar = [
           },
           {
             type: "link",
+            title: "Agent Environments",
+            path: "/ai-toolkit/agent-environments",
+          },
+          {
+            type: "link",
             path: "/ai-toolkit/docs-mcp",
             title: "Docs MCP",
             children: [

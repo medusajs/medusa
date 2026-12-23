@@ -36,7 +36,7 @@ import {
 } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { useCreatePromotion } from "../../../../../hooks/api/promotions"
-import { formatLocaleCode } from "../../../../../i18n/config"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { castNumber } from "../../../../../lib/cast-number"
 import {
   currencies,
@@ -795,7 +795,9 @@ export const CreatePromotionForm = () => {
                                     min={0}
                                     code={currencyCode || "USD"}
                                     intlConfig={{
-                                      locale: formatLocaleCode(i18n.language),
+                                      locale: getCurrencyInputLocale(
+                                        i18n.language
+                                      ),
                                     }}
                                     onValueChange={(_value, _name, values) =>
                                       onChange(values?.value)

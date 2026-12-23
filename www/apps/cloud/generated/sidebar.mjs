@@ -140,6 +140,13 @@ export const generatedSidebars = [
           {
             "loaded": true,
             "type": "link",
+            "title": "Agent Environments",
+            "path": "/ai-toolkit/agent-environments",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
             "path": "/ai-toolkit/docs-mcp",
             "title": "Docs MCP",
             "children": [

@@ -1,6 +1,7 @@
 import React, { useState } from "react"
 import { Button, Input, Label, Drawer, Heading, Text } from "@medusajs/ui"
 import { useForm } from "react-hook-form"
+import { useTranslation } from "react-i18next"
 import {
   useViewConfigurations,
   useViewConfiguration,
@@ -35,6 +36,7 @@ export const SaveViewDialog: React.FC<SaveViewDialogProps> = ({
   onClose,
   onSaved,
 }) => {
+  const { t } = useTranslation()
   const { createView } = useViewConfigurations(entity)
   const { updateView } = useViewConfiguration(entity, editingView?.id || "")
   const [isLoading, setIsLoading] = useState(false)
@@ -110,17 +112,19 @@ export const SaveViewDialog: React.FC<SaveViewDialogProps> = ({
   return (
     <Drawer open onOpenChange={onClose}>
       <Drawer.Content className="flex flex-col">
-        <Drawer.Header>
+        <Drawer.Header translations={{ close: t("actions.close") }}>
           <Drawer.Title asChild>
             <Heading>
-              {editingView ? "Edit View Name" : "Save as New View"}
+              {editingView
+                ? t("views.saveDialog.editTitle")
+                : t("views.saveAsNew")}
             </Heading>
           </Drawer.Title>
           <Drawer.Description asChild>
             <Text>
               {editingView
-                ? "Change the name of your saved view"
-                : "Save your current configuration as a new view"}
+                ? t("views.saveDialog.editDescription")
+                : t("views.saveDialog.createDescription")}
             </Text>
           </Drawer.Description>
         </Drawer.Header>
@@ -132,20 +136,20 @@ export const SaveViewDialog: React.FC<SaveViewDialogProps> = ({
           <Drawer.Body className="flex-1">
             <div className="flex flex-col gap-y-2">
               <Label htmlFor="name" weight="plus">
-                View Name
+                {t("views.saveDialog.nameLabel")}
               </Label>
               <Input
                 {...register("name", {
-                  required: "Name is required",
+                  required: t("views.saveDialog.nameRequired"),
                   validate: (value) =>
-                    value.trim().length > 0 || "Name cannot be empty",
+                    value.trim().length > 0 || t("views.saveDialog.nameEmpty"),
                 })}
                 type="text"
-                placeholder="Enter view name"
+                placeholder={t("views.saveDialog.namePlaceholder")}
                 autoFocus
               />
               {errors.name && (
-                <span className="text-sm text-ui-fg-error">
+                <span className="text-ui-fg-error text-sm">
                   {errors.name.message}
                 </span>
               )}
@@ -155,7 +159,7 @@ export const SaveViewDialog: React.FC<SaveViewDialogProps> = ({
           <Drawer.Footer>
             <Drawer.Close asChild>
               <Button variant="secondary" size="small" type="button">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </Drawer.Close>
             <Button
@@ -164,7 +168,7 @@ export const SaveViewDialog: React.FC<SaveViewDialogProps> = ({
               type="submit"
               isLoading={isLoading}
             >
-              {editingView ? "Update" : "Save"}
+              {editingView ? t("views.saveDialog.update") : t("views.save")}
             </Button>
           </Drawer.Footer>
         </form>
