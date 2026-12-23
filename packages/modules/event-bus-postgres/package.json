@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/event-bus-postgres",
-  "version": "2.25.2",
+  "version": "2.25.3",
   "description": "Postgres Event Bus Module for Medusa",
   "main": "dist/index.js",
   "files": [
@@ -30,9 +30,9 @@
   "author": "Medusa",
   "license": "MIT",
   "devDependencies": {
-    "@medusajs/framework": "2.25.2",
-    "@medusajs/types": "2.25.2",
-    "@medusajs/utils": "2.25.2",
+    "@medusajs/framework": "2.25.3",
+    "@medusajs/types": "2.25.3",
+    "@medusajs/utils": "2.25.3",
     "@opentelemetry/sdk-metrics": "^3.1.1"
   },
   "scripts": {
@@ -49,6 +49,6 @@
     "ulid": "^3.0.2"
   },
   "peerDependencies": {
-    "@medusajs/framework": "2.25.2"
+    "@medusajs/framework": "2.25.3"
   }
 }

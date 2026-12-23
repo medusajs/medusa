@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/instantsearch-adapter",
-  "version": "2.25.2",
+  "version": "2.25.3",
   "description": "Algolia InstantSearch adapter for Medusa Search",
   "main": "dist/index.js",
   "module": "dist/index.mjs",

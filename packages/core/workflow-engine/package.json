@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/workflow-engine",
-  "version": "2.25.2",
+  "version": "2.25.3",
   "description": "Durable workflow engine with pluggable stores",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -35,7 +35,7 @@
   "author": "Medusa",
   "license": "MIT",
   "dependencies": {
-    "@medusajs/utils": "2.25.2",
+    "@medusajs/utils": "2.25.3",
     "cron-parser": "^5.10.2",
     "ulid": "^3.0.2"
   },
