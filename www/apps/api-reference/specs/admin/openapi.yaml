@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.2
+  version: 2.25.3
   title: Medusa Admin API
   license:
     name: MIT
@@ -1347,6 +1347,10 @@ paths:
     $ref: paths/admin_workflows-executions.yaml
   /admin/workflows-executions/{id}:
     $ref: paths/admin_workflows-executions_{id}.yaml
+  /admin/workflows-executions/{workflow_id}/cancel:
+    $ref: paths/admin_workflows-executions_{workflow_id}_cancel.yaml
+  /admin/workflows-executions/{workflow_id}/compensation/retry:
+    $ref: paths/admin_workflows-executions_{workflow_id}_compensation_retry.yaml
   /admin/workflows-executions/{workflow_id}/run:
     $ref: paths/admin_workflows-executions_{workflow_id}_run.yaml
   /admin/workflows-executions/{workflow_id}/steps/failure:

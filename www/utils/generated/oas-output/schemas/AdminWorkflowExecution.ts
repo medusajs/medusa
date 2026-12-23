@@ -59,6 +59,40 @@
  *     type: string
  *     title: run_id
  *     description: The workflow execution's run ID.
+ *   status:
+ *     type: string
+ *     description: |-
+ *       The status of the workflow execution. Unlike `state`, it tells running from
+ *       waiting and reverted from cancelled. Only available when the
+ *       `workflow_engine_v2` feature flag is enabled, like the fields below.
+ *     enum:
+ *       - succeeded
+ *       - failed
+ *       - pending
+ *       - running
+ *       - waiting
+ *       - compensating
+ *       - compensated
+ *       - cancelled
+ *   result: {}
+ *   finished_at:
+ *     type: string
+ *     title: finished_at
+ *     description: The workflow execution's finished at.
+ *     format: date-time
+ *   retain_until:
+ *     type: string
+ *     title: retain_until
+ *     description: The workflow execution's retain until.
+ *     format: date-time
+ *   parent_run_id:
+ *     type: string
+ *     title: parent_run_id
+ *     description: The workflow execution's parent run id.
+ *   parent_step_id:
+ *     type: string
+ *     title: parent_step_id
+ *     description: The workflow execution's parent step id.
  * 
 */
 

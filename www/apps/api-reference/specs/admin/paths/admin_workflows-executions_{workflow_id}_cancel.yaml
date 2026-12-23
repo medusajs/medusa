@@ -1,0 +1,84 @@
+post:
+  operationId: PostWorkflowsExecutionsWorkflow_idCancel
+  summary: Add Cancel to Workflows Execution
+  description: Add a Cancel to a workflows execution
+  x-authenticated: true
+  parameters:
+    - name: workflow_id
+      in: path
+      description: The workflows execution's workflow id.
+      required: true
+      schema:
+        type: string
+  security:
+    - api_token: []
+    - cookie_auth: []
+    - jwt_token: []
+  requestBody:
+    content:
+      application/json:
+        schema:
+          $ref: ../components/schemas/AdminCancelWorkflowExecution.yaml
+  x-codeSamples:
+    - lang: JavaScript
+      label: JS SDK
+      source:
+        $ref: ../code_samples/JavaScript/admin_workflows-executions_{workflow_id}_cancel/post.js
+    - lang: Shell
+      label: cURL
+      source:
+        $ref: ../code_samples/Shell/admin_workflows-executions_{workflow_id}_cancel/post.sh
+  tags:
+    - Workflows Executions
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            type: object
+            description: SUMMARY
+            required:
+              - acknowledgement
+            properties:
+              acknowledgement:
+                type: object
+                description: The workflows execution's acknowledgement.
+                required:
+                  - workflowId
+                  - transactionId
+                  - hasFinished
+                  - hasFailed
+                properties:
+                  workflowId:
+                    type: string
+                    title: workflowId
+                    description: The acknowledgement's workflowid.
+                  transactionId:
+                    type: string
+                    title: transactionId
+                    description: The acknowledgement's transactionid.
+                  parentStepIdempotencyKey:
+                    type: string
+                    title: parentStepIdempotencyKey
+                    description: The acknowledgement's parentstepidempotencykey.
+                  hasFinished:
+                    type: boolean
+                    title: hasFinished
+                    description: The acknowledgement's hasfinished.
+                  hasFailed:
+                    type: boolean
+                    title: hasFailed
+                    description: The acknowledgement's hasfailed.
+    '400':
+      $ref: ../components/responses/400_error.yaml
+    '401':
+      $ref: ../components/responses/unauthorized.yaml
+    '404':
+      $ref: ../components/responses/not_found_error.yaml
+    '409':
+      $ref: ../components/responses/invalid_state_error.yaml
+    '422':
+      $ref: ../components/responses/invalid_request_error.yaml
+    '500':
+      $ref: ../components/responses/500_error.yaml

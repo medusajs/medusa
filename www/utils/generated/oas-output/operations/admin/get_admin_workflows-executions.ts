@@ -215,6 +215,57 @@
  *           description: Filter by whether a value exists or not.
  *       title: created_at
  *       description: The workflows execution's created at.
+ *   - name: status
+ *     in: query
+ *     required: false
+ *     schema:
+ *       oneOf:
+ *         - type: string
+ *           title: status
+ *           description: The workflows execution's status.
+ *         - type: string
+ *           title: status
+ *           description: The workflows execution's status.
+ *         - type: string
+ *           title: status
+ *           description: The workflows execution's status.
+ *         - type: string
+ *           title: status
+ *           description: The workflows execution's status.
+ *         - type: string
+ *           title: status
+ *           description: The workflows execution's status.
+ *         - type: string
+ *           title: status
+ *           description: The workflows execution's status.
+ *         - type: string
+ *           title: status
+ *           description: The workflows execution's status.
+ *         - type: string
+ *           title: status
+ *           description: The workflows execution's status.
+ *         - type: array
+ *           description: The workflows execution's status.
+ *           items:
+ *             type: string
+ *             description: The status's details.
+ *             enum:
+ *               - succeeded
+ *               - failed
+ *               - pending
+ *               - running
+ *               - waiting
+ *               - compensating
+ *               - compensated
+ *               - cancelled
+ *   - name: parent_run_id
+ *     in: query
+ *     description: The workflows execution's parent run id.
+ *     required: false
+ *     schema:
+ *       type: string
+ *       title: parent_run_id
+ *       description: The workflows execution's parent run id.
  * security:
  *   - api_token: []
  *   - cookie_auth: []

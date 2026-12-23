@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.2
+  version: 2.25.3
   title: Medusa Storefront API
   license:
     name: MIT
@@ -21109,6 +21109,17 @@ components:
       properties:
         campaign:
           $ref: '#/components/schemas/AdminCampaign'
+    AdminCancelWorkflowExecution:
+      type: object
+      description: SUMMARY
+      x-schemaName: AdminCancelWorkflowExecution
+      required:
+        - transaction_id
+      properties:
+        transaction_id:
+          type: string
+          title: transaction_id
+          description: The ID of the transaction to cancel.
     AdminCapturePayment:
       type: object
       description: The payment's details.
@@ -31887,6 +31898,17 @@ components:
       properties:
         reservation:
           $ref: '#/components/schemas/AdminReservation'
+    AdminRetryWorkflowCompensation:
+      type: object
+      description: SUMMARY
+      x-schemaName: AdminRetryWorkflowCompensation
+      required:
+        - transaction_id
+      properties:
+        transaction_id:
+          type: string
+          title: transaction_id
+          description: The ID of the transaction to retry the failed compensations of.
     AdminReturn:
       type: object
       description: The return's details.
@@ -36458,6 +36480,40 @@ components:
           type: string
           title: run_id
           description: The workflow execution's run ID.
+        status:
+          type: string
+          description: |-
+            The status of the workflow execution. Unlike `state`, it tells running from
+            waiting and reverted from cancelled. Only available when the
+            `workflow_engine_v2` feature flag is enabled, like the fields below.
+          enum:
+            - succeeded
+            - failed
+            - pending
+            - running
+            - waiting
+            - compensating
+            - compensated
+            - cancelled
+        result: {}
+        finished_at:
+          type: string
+          title: finished_at
+          description: The workflow execution's finished at.
+          format: date-time
+        retain_until:
+          type: string
+          title: retain_until
+          description: The workflow execution's retain until.
+          format: date-time
+        parent_run_id:
+          type: string
+          title: parent_run_id
+          description: The workflow execution's parent run id.
+        parent_step_id:
+          type: string
+          title: parent_step_id
+          description: The workflow execution's parent step id.
     AdminWorkflowExecutionExecution:
       type: object
       description: The workflow execution's steps details.
@@ -36523,6 +36579,31 @@ components:
                 type: number
                 title: timedOutAt
                 description: The date the step timed out, in milliseconds. Only set when the step timed out.
+              status:
+                type: string
+                description: |-
+                  The status of the step. Only set when the `workflow_engine_v2` feature
+                  flag is enabled.
+                enum:
+                  - succeeded
+                  - failed
+                  - pending
+                  - running
+                  - waiting
+                  - compensating
+                  - compensated
+                  - skipped
+                  - retry_scheduled
+                  - timed_out
+                  - compensation_failed
+              finishedAt:
+                type: number
+                title: finishedAt
+                description: The step's finishedat.
+              error_message:
+                type: string
+                title: error_message
+                description: The step's error message.
         runId:
           type: string
           title: runId

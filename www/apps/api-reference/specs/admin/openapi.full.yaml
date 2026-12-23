@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.2
+  version: 2.25.3
   title: Medusa Admin API
   license:
     name: MIT
@@ -73451,6 +73451,57 @@ paths:
                 description: Filter by whether a value exists or not.
             title: created_at
             description: The workflows execution's created at.
+        - name: status
+          in: query
+          required: false
+          schema:
+            oneOf:
+              - type: string
+                title: status
+                description: The workflows execution's status.
+              - type: string
+                title: status
+                description: The workflows execution's status.
+              - type: string
+                title: status
+                description: The workflows execution's status.
+              - type: string
+                title: status
+                description: The workflows execution's status.
+              - type: string
+                title: status
+                description: The workflows execution's status.
+              - type: string
+                title: status
+                description: The workflows execution's status.
+              - type: string
+                title: status
+                description: The workflows execution's status.
+              - type: string
+                title: status
+                description: The workflows execution's status.
+              - type: array
+                description: The workflows execution's status.
+                items:
+                  type: string
+                  description: The status's details.
+                  enum:
+                    - succeeded
+                    - failed
+                    - pending
+                    - running
+                    - waiting
+                    - compensating
+                    - compensated
+                    - cancelled
+        - name: parent_run_id
+          in: query
+          description: The workflows execution's parent run id.
+          required: false
+          schema:
+            type: string
+            title: parent_run_id
+            description: The workflows execution's parent run id.
       security:
         - api_token: []
         - cookie_auth: []
@@ -73599,6 +73650,212 @@ paths:
           $ref: '#/components/responses/invalid_request_error'
         '500':
           $ref: '#/components/responses/500_error'
+  /admin/workflows-executions/{workflow_id}/cancel:
+    post:
+      operationId: PostWorkflowsExecutionsWorkflow_idCancel
+      summary: Add Cancel to Workflows Execution
+      description: Add a Cancel to a workflows execution
+      x-authenticated: true
+      parameters:
+        - name: workflow_id
+          in: path
+          description: The workflows execution's workflow id.
+          required: true
+          schema:
+            type: string
+      security:
+        - api_token: []
+        - cookie_auth: []
+        - jwt_token: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminCancelWorkflowExecution'
+      x-codeSamples:
+        - lang: JavaScript
+          label: JS SDK
+          source: |-
+            import Medusa from "@medusajs/js-sdk"
+
+            export const sdk = new Medusa({
+              baseUrl: import.meta.env.VITE_BACKEND_URL || "/",
+              debug: import.meta.env.DEV,
+              auth: {
+                type: "session",
+              },
+            })
+
+            sdk.admin.workflowExecution.cancel("create-order", { transaction_id: "123" })
+            .then((data) => {
+              console.log(data)
+            })
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl -X POST '{backend_url}/admin/workflows-executions/{workflow_id}/cancel' \
+            -H 'Authorization: Bearer {access_token}' \
+            -H 'Content-Type: application/json' \
+            --data-raw '{
+              "transaction_id": "{value}"
+            }'
+      tags:
+        - Workflows Executions
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                description: SUMMARY
+                required:
+                  - acknowledgement
+                properties:
+                  acknowledgement:
+                    type: object
+                    description: The workflows execution's acknowledgement.
+                    required:
+                      - workflowId
+                      - transactionId
+                      - hasFinished
+                      - hasFailed
+                    properties:
+                      workflowId:
+                        type: string
+                        title: workflowId
+                        description: The acknowledgement's workflowid.
+                      transactionId:
+                        type: string
+                        title: transactionId
+                        description: The acknowledgement's transactionid.
+                      parentStepIdempotencyKey:
+                        type: string
+                        title: parentStepIdempotencyKey
+                        description: The acknowledgement's parentstepidempotencykey.
+                      hasFinished:
+                        type: boolean
+                        title: hasFinished
+                        description: The acknowledgement's hasfinished.
+                      hasFailed:
+                        type: boolean
+                        title: hasFailed
+                        description: The acknowledgement's hasfailed.
+        '400':
+          $ref: '#/components/responses/400_error'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not_found_error'
+        '409':
+          $ref: '#/components/responses/invalid_state_error'
+        '422':
+          $ref: '#/components/responses/invalid_request_error'
+        '500':
+          $ref: '#/components/responses/500_error'
+  /admin/workflows-executions/{workflow_id}/compensation/retry:
+    post:
+      operationId: PostWorkflowsExecutionsWorkflow_idCompensationRetry
+      summary: Add Retry to Workflows Execution
+      description: Add a Retry to a workflows execution
+      x-authenticated: true
+      parameters:
+        - name: workflow_id
+          in: path
+          description: The workflows execution's workflow id.
+          required: true
+          schema:
+            type: string
+      security:
+        - api_token: []
+        - cookie_auth: []
+        - jwt_token: []
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdminRetryWorkflowCompensation'
+      x-codeSamples:
+        - lang: JavaScript
+          label: JS SDK
+          source: |-
+            import Medusa from "@medusajs/js-sdk"
+
+            export const sdk = new Medusa({
+              baseUrl: import.meta.env.VITE_BACKEND_URL || "/",
+              debug: import.meta.env.DEV,
+              auth: {
+                type: "session",
+              },
+            })
+
+            sdk.admin.workflowExecution.retryCompensation("create-order", { transaction_id: "123" })
+            .then((data) => {
+              console.log(data)
+            })
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl -X POST '{backend_url}/admin/workflows-executions/{workflow_id}/compensation/retry' \
+            -H 'Authorization: Bearer {access_token}' \
+            -H 'Content-Type: application/json' \
+            --data-raw '{
+              "transaction_id": "{value}"
+            }'
+      tags:
+        - Workflows Executions
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                description: SUMMARY
+                required:
+                  - acknowledgement
+                properties:
+                  acknowledgement:
+                    type: object
+                    description: The workflows execution's acknowledgement.
+                    required:
+                      - workflowId
+                      - transactionId
+                      - hasFinished
+                      - hasFailed
+                    properties:
+                      workflowId:
+                        type: string
+                        title: workflowId
+                        description: The acknowledgement's workflowid.
+                      transactionId:
+                        type: string
+                        title: transactionId
+                        description: The acknowledgement's transactionid.
+                      parentStepIdempotencyKey:
+                        type: string
+                        title: parentStepIdempotencyKey
+                        description: The acknowledgement's parentstepidempotencykey.
+                      hasFinished:
+                        type: boolean
+                        title: hasFinished
+                        description: The acknowledgement's hasfinished.
+                      hasFailed:
+                        type: boolean
+                        title: hasFailed
+                        description: The acknowledgement's hasfailed.
+        '400':
+          $ref: '#/components/responses/400_error'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not_found_error'
+        '409':
+          $ref: '#/components/responses/invalid_state_error'
+        '422':
+          $ref: '#/components/responses/invalid_request_error'
+        '500':
+          $ref: '#/components/responses/500_error'
   /admin/workflows-executions/{workflow_id}/run:
     post:
       operationId: PostWorkflowsExecutionsWorkflow_idRun
@@ -73622,6 +73879,23 @@ paths:
             schema:
               $ref: '#/components/schemas/AdminCreateWorkflowsRun'
       x-codeSamples:
+        - lang: JavaScript
+          label: JS SDK
+          source: |-
+            import Medusa from "@medusajs/js-sdk"
+
+            export const sdk = new Medusa({
+              baseUrl: import.meta.env.VITE_BACKEND_URL || "/",
+              debug: import.meta.env.DEV,
+              auth: {
+                type: "session",
+              },
+            })
+
+            sdk.admin.workflowExecution.run("create-order", { input: {} })
+            .then((data) => {
+              console.log(data)
+            })
         - lang: Shell
           label: cURL
           source: |-
@@ -73705,6 +73979,23 @@ paths:
             schema:
               $ref: '#/components/schemas/AdminCreateWorkflowsAsyncResponse'
       x-codeSamples:
+        - lang: JavaScript
+          label: JS SDK
+          source: |-
+            import Medusa from "@medusajs/js-sdk"
+
+            export const sdk = new Medusa({
+              baseUrl: import.meta.env.VITE_BACKEND_URL || "/",
+              debug: import.meta.env.DEV,
+              auth: {
+                type: "session",
+              },
+            })
+
+            sdk.admin.workflowExecution.setStepFailure("create-order", { transaction_id: "123", step_id: "step-1" })
+            .then((data) => {
+              console.log(data)
+            })
         - lang: Shell
           label: cURL
           source: |-
@@ -73768,6 +74059,23 @@ paths:
             schema:
               $ref: '#/components/schemas/AdminCreateWorkflowsAsyncResponse'
       x-codeSamples:
+        - lang: JavaScript
+          label: JS SDK
+          source: |-
+            import Medusa from "@medusajs/js-sdk"
+
+            export const sdk = new Medusa({
+              baseUrl: import.meta.env.VITE_BACKEND_URL || "/",
+              debug: import.meta.env.DEV,
+              auth: {
+                type: "session",
+              },
+            })
+
+            sdk.admin.workflowExecution.setStepSuccess("create-order", { transaction_id: "123", step_id: "step-1" })
+            .then((data) => {
+              console.log(data)
+            })
         - lang: Shell
           label: cURL
           source: |-
@@ -76826,6 +77134,17 @@ components:
       properties:
         campaign:
           $ref: '#/components/schemas/AdminCampaign'
+    AdminCancelWorkflowExecution:
+      type: object
+      description: SUMMARY
+      x-schemaName: AdminCancelWorkflowExecution
+      required:
+        - transaction_id
+      properties:
+        transaction_id:
+          type: string
+          title: transaction_id
+          description: The ID of the transaction to cancel.
     AdminCapturePayment:
       type: object
       description: The payment's details.
@@ -87604,6 +87923,17 @@ components:
       properties:
         reservation:
           $ref: '#/components/schemas/AdminReservation'
+    AdminRetryWorkflowCompensation:
+      type: object
+      description: SUMMARY
+      x-schemaName: AdminRetryWorkflowCompensation
+      required:
+        - transaction_id
+      properties:
+        transaction_id:
+          type: string
+          title: transaction_id
+          description: The ID of the transaction to retry the failed compensations of.
     AdminReturn:
       type: object
       description: The return's details.
@@ -92175,6 +92505,40 @@ components:
           type: string
           title: run_id
           description: The workflow execution's run ID.
+        status:
+          type: string
+          description: |-
+            The status of the workflow execution. Unlike `state`, it tells running from
+            waiting and reverted from cancelled. Only available when the
+            `workflow_engine_v2` feature flag is enabled, like the fields below.
+          enum:
+            - succeeded
+            - failed
+            - pending
+            - running
+            - waiting
+            - compensating
+            - compensated
+            - cancelled
+        result: {}
+        finished_at:
+          type: string
+          title: finished_at
+          description: The workflow execution's finished at.
+          format: date-time
+        retain_until:
+          type: string
+          title: retain_until
+          description: The workflow execution's retain until.
+          format: date-time
+        parent_run_id:
+          type: string
+          title: parent_run_id
+          description: The workflow execution's parent run id.
+        parent_step_id:
+          type: string
+          title: parent_step_id
+          description: The workflow execution's parent step id.
     AdminWorkflowExecutionExecution:
       type: object
       description: The workflow execution's steps details.
@@ -92240,6 +92604,31 @@ components:
                 type: number
                 title: timedOutAt
                 description: The date the step timed out, in milliseconds. Only set when the step timed out.
+              status:
+                type: string
+                description: |-
+                  The status of the step. Only set when the `workflow_engine_v2` feature
+                  flag is enabled.
+                enum:
+                  - succeeded
+                  - failed
+                  - pending
+                  - running
+                  - waiting
+                  - compensating
+                  - compensated
+                  - skipped
+                  - retry_scheduled
+                  - timed_out
+                  - compensation_failed
+              finishedAt:
+                type: number
+                title: finishedAt
+                description: The step's finishedat.
+              error_message:
+                type: string
+                title: error_message
+                description: The step's error message.
         runId:
           type: string
           title: runId

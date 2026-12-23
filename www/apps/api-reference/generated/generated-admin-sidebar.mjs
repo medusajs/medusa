@@ -5259,6 +5259,26 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
+          "path": "/admin/workflows-executions/add-cancel-to-workflows-execution",
+          "title": "Add Cancel to Workflows Execution",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/workflows-executions/add-retry-to-workflows-execution",
+          "title": "Add Retry to Workflows Execution",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
           "path": "/admin/workflows-executions/execute-a-workflow",
           "title": "Execute a Workflow",
           "loaded": true,
