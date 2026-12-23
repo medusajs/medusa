@@ -43,7 +43,7 @@ Redis Event Bus Module for Medusa: a production-ready event bus that queues even
 | Package | `@medusajs/event-bus-redis` |
 | Type | Infrastructure Module |
 | Module key | `Modules.EVENT_BUS` (`"event_bus"`) |
-| Registered by default | No (registered automatically on Medusa Cloud when `REDIS_URL` is set) |
+| Registered by default | No (registered automatically on Medusa Cloud when `REDIS_URL` is set, and as `event_bus_redis_drain` in drain mode while switching to another event bus) |
 
 ## Installation
 
@@ -79,6 +79,34 @@ module.exports = defineConfig({
 | `queueOptions` | `Omit<QueueOptions, "connection">` | [BullMQ queue options](https://api.docs.bullmq.io/interfaces/v5.QueueOptions.html). | `{}` |
 | `workerOptions` | `Omit<WorkerOptions, "connection">` | [BullMQ worker options](https://api.docs.bullmq.io/interfaces/v5.WorkerOptions.html), such as `concurrency`. | `{}` |
 | `jobOptions` | `JobsOptions` | Default [BullMQ job options](https://api.docs.bullmq.io/interfaces/v5.BaseJobOptions.html) applied to every emitted event, such as `removeOnComplete` and `removeOnFail`. Options passed to `emit` override them. | `{}` |
+| `drainOnly` | `boolean \| { durationMs? }` | Only delivers the events left in the queue, with the subscribers of the application's event bus, for `durationMs` (10 minutes) after the application starts. See [Draining the queue after switching event buses](#draining-the-queue-after-switching-event-buses). | `false` |
+
+## Draining the queue after switching event buses
+
+When you switch to another event bus, such as `@medusajs/medusa/event-bus-postgres`, keep this module registered under its own key with `drainOnly`, so the events left in its queue, such as delayed payment webhooks or events waiting for a retry, are still delivered:
+
+```ts
+module.exports = defineConfig({
+  modules: [
+    { resolve: "@medusajs/medusa/event-bus-postgres" },
+    {
+      key: "event_bus_redis_drain",
+      resolve: "@medusajs/medusa/event-bus-redis",
+      options: {
+        redisUrl: process.env.EVENTS_REDIS_URL,
+        drainOnly: true,
+      },
+    },
+  ],
+})
+```
+
+Its `worker` and `shared` instances deliver the queue's jobs as usual, with the subscribers of the new event bus: retries, backoff and delays work as before, and so do the jobs that instances still on this module add while the deploy rolls out. New events go to the new event bus. Every minute it logs how many events are left. After `durationMs` (10 minutes by default, counted from each start) the worker stops and logs how many events it left: those, such as events delayed past then, stay in Redis. Restart or set a longer `durationMs` to deliver them, and remove the module once nothing is left.
+
+- If you had set `queueName` or `queueOptions`, set the same ones here.
+- Grouped events that weren't released yet, such as those of a workflow still running on an instance of this module, aren't delivered.
+
+On Medusa Cloud, `defineConfig` registers it as `event_bus_redis_drain` when `MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE` is `redis`, `REDIS_URL` is set and the event bus isn't this module.
 
 ## Resources
 
