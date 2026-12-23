@@ -1,3 +1,7 @@
+import {
+  setAuthAppMetadataStep,
+  setAuthAppMetadataWorkflow,
+} from "@medusajs/core-flows"
 import { IAuthModuleService, MedusaContainer } from "@medusajs/types"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import {
@@ -5,6 +9,11 @@ import {
   generateJwtToken,
   Modules,
 } from "@medusajs/framework/utils"
+import {
+  createStep,
+  createWorkflow,
+  WorkflowData,
+} from "@medusajs/framework/workflows-sdk"
 import {
   adminHeaders,
   createAdminUser,
@@ -14,6 +23,26 @@ import {
 import { createAuthenticatedCustomer } from "../../../../modules/helpers/create-authenticated-customer"
 
 jest.setTimeout(50000)
+
+const failAfterLinkStep = createStep(
+  "fail-after-set-auth-app-metadata",
+  async () => {
+    throw new Error("Failing after the actor was linked")
+  }
+)
+
+const linkCustomerThenFailWorkflow = createWorkflow(
+  "link-customer-then-fail",
+  (input: WorkflowData<{ authIdentityId: string; customerId: string }>) => {
+    setAuthAppMetadataStep({
+      authIdentityId: input.authIdentityId,
+      actorType: "customer",
+      value: input.customerId,
+    })
+
+    failAfterLinkStep()
+  }
+)
 
 medusaIntegrationTestRunner({
   testSuite: ({ dbConnection, api, getContainer, dbUtils }) => {
@@ -223,6 +252,50 @@ medusaIntegrationTestRunner({
         expect(customer.response.data.message).toEqual(
           "Request already authenticated as a customer."
         )
+      })
+
+      it("should clear the actor key when linking the customer is rolled back, allowing it to be linked again", async () => {
+        const authModule = appContainer.resolve<IAuthModuleService>(
+          Modules.AUTH
+        )
+        const email = "compensation@medusa.js"
+        const authIdentity = await authModule.createAuthIdentities({
+          provider_identities: [
+            {
+              provider: "emailpass",
+              entity_id: email,
+              user_metadata: { email },
+            },
+          ],
+        })
+
+        const { errors } = await linkCustomerThenFailWorkflow(appContainer).run(
+          {
+            input: {
+              authIdentityId: authIdentity.id,
+              customerId: "cus_first",
+            },
+            throwOnError: false,
+          }
+        )
+
+        expect(errors.length).toBeGreaterThan(0)
+
+        const rolledBack = await authModule.retrieveAuthIdentity(
+          authIdentity.id
+        )
+        expect(rolledBack.app_metadata?.customer_id).toEqual(null)
+
+        await setAuthAppMetadataWorkflow(appContainer).run({
+          input: {
+            authIdentityId: authIdentity.id,
+            actorType: "customer",
+            value: "cus_second",
+          },
+        })
+
+        const relinked = await authModule.retrieveAuthIdentity(authIdentity.id)
+        expect(relinked.app_metadata?.customer_id).toEqual("cus_second")
       })
 
       describe("Email ownership", () => {
