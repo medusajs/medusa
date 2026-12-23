@@ -35,14 +35,18 @@ import {
 } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { useUpdateProduct } from "../../../../../hooks/api/products"
-import { sdk } from "../../../../../lib/client"
 import { UploadMediaFormItem } from "../../../common/components/upload-media-form-item"
+import {
+  UploadedProductMedia,
+  useUploadProductMedia,
+} from "../../../common/hooks/use-upload-product-media"
 import {
   EditProductMediaSchema,
   MediaSchema,
 } from "../../../product-create/constants"
 import { EditProductMediaSchemaType } from "../../../product-create/types"
 import { PermissionGuard } from "../../../../../components/common/permission-guard"
+import { useDeleteUnusedAssetsPrompt } from "../../hooks/use-delete-unused-assets-prompt"
 
 type ProductMediaViewProps = {
   product: HttpTypes.AdminProduct
@@ -101,20 +105,19 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
   }
 
   const { mutateAsync, isPending } = useUpdateProduct(product.id!)
+  const uploadProductMedia = useUploadProductMedia()
+  const promptToDeleteUnusedAssets = useDeleteUnusedAssetsPrompt()
 
   const handleSubmit = form.handleSubmit(async ({ media }) => {
     const filesToUpload = media
       .map((m, i) => ({ file: m.file, index: i }))
       .filter((m) => !!m.file)
 
-    let uploaded: HttpTypes.AdminFile[] = []
+    let uploaded: UploadedProductMedia[] = []
 
     if (filesToUpload.length) {
       try {
-        const { files: uploads } = await sdk.admin.upload.create({
-          files: filesToUpload.map((m) => m.file),
-        })
-        uploaded = uploads
+        uploaded = await uploadProductMedia(filesToUpload.map((m) => m.file))
       } catch (error) {
         form.setError("media", {
           type: "invalid_file",
@@ -129,7 +132,7 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
     const withUpdatedUrls = media.map((entry, i) => {
       const toUploadIndex = filesToUpload.findIndex((m) => m.index === i)
       if (toUploadIndex > -1) {
-        return { ...entry, url: uploaded[toUploadIndex]?.url }
+        return { ...entry, ...uploaded[toUploadIndex] }
       }
       return entry
     })
@@ -138,7 +141,11 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
 
     await mutateAsync(
       {
-        images: withUpdatedUrls.map((file) => ({ url: file.url, id: file.id })),
+        images: withUpdatedUrls.map((entry) => {
+          return entry.file
+            ? { url: entry.url }
+            : { id: entry.id, url: entry.url }
+        }),
         thumbnail: thumbnail || null,
       },
       {
@@ -150,6 +157,13 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
           toast.error(error.message)
         },
       }
+    )
+
+    const keptIds = new Set(media.map((entry) => entry.id))
+    // Not awaited, so the form doesn't stay in its submitting state. The prompt renders outside of the
+    // modal, which is already closing.
+    void promptToDeleteUnusedAssets(
+      product.images?.filter((image) => !keptIds.has(image.id)) || []
     )
   })
 

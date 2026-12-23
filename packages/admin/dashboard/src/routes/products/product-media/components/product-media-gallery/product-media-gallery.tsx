@@ -13,6 +13,7 @@ import { Link, useLocation } from "react-router-dom"
 import { HttpTypes } from "@medusajs/types"
 import { RouteFocusModal } from "../../../../../components/modals"
 import { useUpdateProduct } from "../../../../../hooks/api/products"
+import { useDeleteUnusedAssetsPrompt } from "../../hooks/use-delete-unused-assets-prompt"
 
 type ProductMediaGalleryProps = {
   product: HttpTypes.AdminProduct
@@ -25,6 +26,7 @@ export const ProductMediaGallery = ({ product }: ProductMediaGalleryProps) => {
   const { t } = useTranslation()
   const prompt = usePrompt()
   const { mutateAsync, isPending } = useUpdateProduct(product.id)
+  const promptToDeleteUnusedAssets = useDeleteUnusedAssetsPrompt()
 
   const media = getMedia(product.images, product.thumbnail)
 
@@ -96,6 +98,9 @@ export const ProductMediaGallery = ({ product }: ProductMediaGalleryProps) => {
         ?.filter((i) => i.id !== current.id)
         .map((i) => ({ id: i.id, url: i.url })) || []
 
+    const removedImages =
+      product.images?.filter((i) => i.id === current.id) || []
+
     if (curr === media.length - 1) {
       setCurr((prev) => Math.max(0, prev - 1))
     }
@@ -104,6 +109,8 @@ export const ProductMediaGallery = ({ product }: ProductMediaGalleryProps) => {
       images: mediaToKeep,
       thumbnail: current.isThumbnail ? "" : undefined,
     })
+
+    await promptToDeleteUnusedAssets(removedImages)
   }
 
   useEffect(() => {

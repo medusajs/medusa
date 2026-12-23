@@ -1,4 +1,4 @@
-import { AdminFile, HttpTypes } from "@medusajs/types"
+import { HttpTypes } from "@medusajs/types"
 import { Button, ProgressStatus, ProgressTabs, toast } from "@medusajs/ui"
 import { useEffect, useMemo, useState } from "react"
 import { useWatch } from "react-hook-form"
@@ -10,8 +10,8 @@ import {
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { useExtendableForm } from "../../../../../dashboard-app/forms/hooks"
 import { useCreateProduct } from "../../../../../hooks/api/products"
-import { sdk } from "../../../../../lib/client"
 import { useExtension } from "../../../../../providers/extension-provider"
+import { useUploadProductMedia } from "../../../common/hooks/use-upload-product-media"
 import {
   PRODUCT_CREATE_FORM_DEFAULTS,
   ProductCreateSchema,
@@ -72,6 +72,7 @@ export const ProductCreateForm = ({
   })
 
   const { mutateAsync, isPending } = useCreateProduct()
+  const uploadProductMedia = useUploadProductMedia()
 
   const regionsCurrencyMap = useMemo(() => {
     if (!regions?.length) {
@@ -112,45 +113,18 @@ export const ProductCreateForm = ({
     const media = values.media || []
     const payload = { ...values, media: undefined }
 
-    let uploadedMedia: {
-      id?: string
-      url: string
-      isThumbnail: boolean
-      file: File
-    }[] = []
+    // Picked files are already uploaded.
+    const toUpload = media.filter((m) => m.file)
+
+    let uploadedMedia = media
     try {
-      if (media.length) {
-        const thumbnailReq = media.find((m) => m.isThumbnail)
-        const otherMediaReq = media.filter((m) => !m.isThumbnail)
+      if (toUpload.length) {
+        const uploads = await uploadProductMedia(toUpload.map((m) => m.file))
 
-        const fileReqs = [] as Promise<
-          (AdminFile & {
-            isThumbnail: boolean
-          })[]
-        >[]
-        if (thumbnailReq) {
-          fileReqs.push(
-            sdk.admin.upload
-              .create({ files: [thumbnailReq.file] })
-              .then((r) => r.files.map((f) => ({ ...f, isThumbnail: true })))
-          )
-        }
-        if (otherMediaReq?.length) {
-          fileReqs.push(
-            sdk.admin.upload
-              .create({
-                files: otherMediaReq.map((m) => m.file),
-              })
-              .then((r) => r.files.map((f) => ({ ...f, isThumbnail: false })))
-          )
-        }
-
-        uploadedMedia = (await Promise.all(fileReqs)).flat() as {
-          id?: string
-          url: string
-          isThumbnail: boolean
-          file: File
-        }[]
+        uploadedMedia = media.map((entry) => {
+          const index = toUpload.indexOf(entry)
+          return index > -1 ? { ...entry, ...uploads[index] } : entry
+        })
       }
     } catch (error) {
       form.setError("media", {

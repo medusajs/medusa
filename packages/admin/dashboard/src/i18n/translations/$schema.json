@@ -2250,6 +2250,52 @@
             "successToast": {
               "type": "string"
             },
+            "deleteUnusedFiles": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description_zero": {
+                  "type": "string"
+                },
+                "description_one": {
+                  "type": "string"
+                },
+                "description_two": {
+                  "type": "string"
+                },
+                "description_few": {
+                  "type": "string"
+                },
+                "description_many": {
+                  "type": "string"
+                },
+                "description_other": {
+                  "type": "string"
+                },
+                "successToast_zero": {
+                  "type": "string"
+                },
+                "successToast_one": {
+                  "type": "string"
+                },
+                "successToast_two": {
+                  "type": "string"
+                },
+                "successToast_few": {
+                  "type": "string"
+                },
+                "successToast_many": {
+                  "type": "string"
+                },
+                "successToast_other": {
+                  "type": "string"
+                }
+              },
+              "required": ["title"],
+              "additionalProperties": false
+            },
             "variantImages": {
               "type": "string"
             },
@@ -2282,6 +2328,7 @@
             "deleteImageLabel",
             "emptyState",
             "successToast",
+            "deleteUnusedFiles",
             "variantImages",
             "showAvailableImages",
             "availableImages",
