@@ -27,7 +27,7 @@ const enrollTotpFactor = async (api) => {
 
   const verified = await api.post(
     `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
-    { code: enrollmentCode(setup.data.secret) },
+    { code: await enrollmentCode(setup.data.secret) },
     adminHeaders
   )
 
@@ -118,7 +118,7 @@ medusaIntegrationTestRunner({
 
         const verified = await api.post(
           `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
-          { code: enrollmentCode(setup.data.secret) },
+          { code: await enrollmentCode(setup.data.secret) },
           headers
         )
         expect(verified.data.mfa_factor.status).toEqual("enabled")
@@ -537,7 +537,7 @@ medusaIntegrationTestRunner({
 
         const verified = await api.post(
           `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
-          { code: enrollmentCode(setup.data.secret) },
+          { code: await enrollmentCode(setup.data.secret) },
           registrationHeaders
         )
 

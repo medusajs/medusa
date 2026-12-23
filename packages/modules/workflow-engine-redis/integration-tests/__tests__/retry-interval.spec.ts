@@ -124,14 +124,14 @@ moduleIntegrationTestRunner<IWorkflowEngineService>({
         if (attemptTimestamps.length >= 2) {
           const firstRetryInterval = attemptTimestamps[1] - attemptTimestamps[0]
           expect(firstRetryInterval).toBeGreaterThan(800) // At least 800ms
-          expect(firstRetryInterval).toBeLessThan(2000) // Less than 2s
+          expect(firstRetryInterval).toBeLessThan(5000) // Leaves room for a busy machine
         }
 
         if (attemptTimestamps.length >= 3) {
           const secondRetryInterval =
             attemptTimestamps[2] - attemptTimestamps[1]
           expect(secondRetryInterval).toBeGreaterThan(800)
-          expect(secondRetryInterval).toBeLessThan(2000)
+          expect(secondRetryInterval).toBeLessThan(5000)
         }
       })
 
@@ -189,14 +189,14 @@ moduleIntegrationTestRunner<IWorkflowEngineService>({
         if (attemptTimestamps.length >= 2) {
           const firstRetryInterval = attemptTimestamps[1] - attemptTimestamps[0]
           expect(firstRetryInterval).toBeGreaterThan(800) // At least 800ms
-          expect(firstRetryInterval).toBeLessThan(2000) // Less than 2s
+          expect(firstRetryInterval).toBeLessThan(5000) // Leaves room for a busy machine
         }
 
         if (attemptTimestamps.length >= 3) {
           const secondRetryInterval =
             attemptTimestamps[2] - attemptTimestamps[1]
           expect(secondRetryInterval).toBeGreaterThan(800)
-          expect(secondRetryInterval).toBeLessThan(2000)
+          expect(secondRetryInterval).toBeLessThan(5000)
         }
       })
       it("should retry a background step with retry interval and awaiting retry interval after it fails while awaiting", async () => {

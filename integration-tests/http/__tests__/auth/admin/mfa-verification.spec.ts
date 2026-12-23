@@ -49,7 +49,7 @@ const createUserWithMfa = async (
     authHeader
   )
 
-  const code = enrollmentCode(setup.data.secret)
+  const code = await enrollmentCode(setup.data.secret)
   await api.post(
     `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
     { code },
@@ -193,7 +193,7 @@ medusaIntegrationTestRunner({
         )
         const verified = await api.post(
           `/auth/mfa/factors/${setup.data.mfa_factor.id}/verify`,
-          { code: enrollmentCode(setup.data.secret) },
+          { code: await enrollmentCode(setup.data.secret) },
           authHeader
         )
 
