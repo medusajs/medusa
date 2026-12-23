@@ -967,40 +967,6 @@ export class Product {
   }
 
   /**
-   * This method retrieves a paginated list of the images linked to a variant. The product's general images,
-   * which aren't linked to any variant, aren't included. It sends a request to the
-   * `/admin/products/:id/variants/:variant_id/images` API route.
-   *
-   * @since 2.25.4
-   *
-   * @param productId - The product's ID.
-   * @param variantId - The variant's ID.
-   * @param query - Pagination configurations and fields to retrieve.
-   * @param headers - Headers to pass in the request.
-   * @returns The paginated list of images.
-   *
-   * @example
-   * sdk.admin.product.listVariantImages("prod_123", "variant_123")
-   * .then(({ images, count, limit, offset }) => {
-   *   console.log(images)
-   * })
-   */
-  async listVariantImages(
-    productId: string,
-    variantId: string,
-    query?: HttpTypes.AdminProductVariantImageListParams,
-    headers?: ClientHeaders
-  ) {
-    return await this.client.fetch<HttpTypes.AdminProductVariantImageListResponse>(
-      `/admin/products/${encodeURIComponent(productId)}/variants/${encodeURIComponent(variantId)}/images`,
-      {
-        headers,
-        query,
-      }
-    )
-  }
-
-  /**
    * This method manages variant-image associations for a specific variant. It sends a request to the
    * [Batch Variant Images](https://docs.medusajs.com/api/admin/products/manage-images-of-product-variant)
    * API route.

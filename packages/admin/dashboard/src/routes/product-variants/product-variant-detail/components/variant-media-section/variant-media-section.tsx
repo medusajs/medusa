@@ -4,16 +4,14 @@ import { HttpTypes } from "@medusajs/types"
 import { PencilSquare, ThumbnailBadge } from "@medusajs/icons"
 
 import { ActionMenu } from "../../../../../components/common/action-menu"
-import { Skeleton } from "../../../../../components/common/skeleton"
-import { useProductVariantImages } from "../../../../../hooks/api/products"
 import { usePermissions } from "../../../../../providers/permissions-provider"
-import { VARIANT_IMAGES_QUERY } from "../../constants"
 
 type VariantMediaSectionProps = {
-  variant: Pick<
-    HttpTypes.AdminProductVariant,
-    "id" | "product_id" | "thumbnail"
-  >
+  variant: Omit<HttpTypes.AdminProductVariant, "images"> & {
+    images?: (HttpTypes.AdminProductImage & {
+      variants?: HttpTypes.AdminProductVariant[]
+    })[]
+  }
 }
 
 export const VariantMediaSection = ({ variant }: VariantMediaSectionProps) => {
@@ -24,20 +22,10 @@ export const VariantMediaSection = ({ variant }: VariantMediaSectionProps) => {
     "product_variant:update",
   ])
 
-  const {
-    images: media = [],
-    isPending,
-    isError,
-    error,
-  } = useProductVariantImages(
-    variant.product_id!,
-    variant.id,
-    VARIANT_IMAGES_QUERY
+  // show only variant scoped images
+  const media = (variant.images || []).filter((image) =>
+    image.variants?.some((imageVariant) => imageVariant.id === variant.id)
   )
-
-  if (isError) {
-    throw error
-  }
 
   return (
     <Container className="divide-y p-0">
@@ -59,11 +47,7 @@ export const VariantMediaSection = ({ variant }: VariantMediaSectionProps) => {
           />
         )}
       </div>
-      {isPending ? (
-        <div className="px-6 py-4">
-          <Skeleton className="size-24 rounded-[8px]" />
-        </div>
-      ) : media.length > 0 ? (
+      {media.length > 0 ? (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(96px,1fr))] gap-4 px-6 py-4">
           {media.map((i) => {
             return (

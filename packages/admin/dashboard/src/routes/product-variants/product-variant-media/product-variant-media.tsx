@@ -1,15 +1,9 @@
 import { useParams } from "react-router-dom"
 
 import { RouteFocusModal } from "../../../components/modals"
-import {
-  useProductVariant,
-  useProductVariantImages,
-} from "../../../hooks/api/products"
+import { useProductVariant } from "../../../hooks/api/products"
 import { EditProductVariantMediaForm } from "./components/edit-product-variant-media-form"
-import {
-  ExtendedVariant,
-  VARIANT_IMAGES_QUERY,
-} from "../product-variant-detail/constants"
+import { ExtendedVariant } from "../product-variant-detail/constants"
 
 export const ProductVariantMedia = () => {
   const { id, variant_id } = useParams()
@@ -18,34 +12,20 @@ export const ProductVariantMedia = () => {
     id!,
     variant_id!,
     {
-      fields: "*product,*product.images",
+      fields: "*product,*product.images,*images,+images.variants.id",
     }
   )
 
-  const {
-    images,
-    isFetching: isFetchingImages,
-    isError: isImagesError,
-    error: imagesError,
-  } = useProductVariantImages(id!, variant_id!, VARIANT_IMAGES_QUERY)
-
-  const ready = !isFetching && variant && !isFetchingImages && images
+  const ready = !isFetching && variant
 
   if (isError) {
     throw error
   }
 
-  if (isImagesError) {
-    throw imagesError
-  }
-
   return (
     <RouteFocusModal>
       {ready && (
-        <EditProductVariantMediaForm
-          variant={variant as ExtendedVariant}
-          variantImages={images}
-        />
+        <EditProductVariantMediaForm variant={variant as ExtendedVariant} />
       )}
     </RouteFocusModal>
   )
