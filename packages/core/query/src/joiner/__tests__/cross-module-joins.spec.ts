@@ -133,10 +133,8 @@ describe("cross-module joins (stage 1 pushdown)", () => {
     ])
     expect(plan.residualCrossModuleFilters).toEqual([])
 
-    // Attached to the root fetch args so the module DAL receives it.
-    expect(getArg(plan, "__internal")?.value).toEqual({
-      crossModuleJoins: plan.crossModuleJoins,
-    })
+    expect(plan.root.crossModuleJoins).toEqual(plan.crossModuleJoins)
+    expect(getArg(plan, "__internal")).toBeUndefined()
 
     // The pushed filter is pruned from the root filters.
     expect(getArg(plan, "filters")?.value ?? {}).toEqual({})
@@ -720,6 +718,170 @@ describe("cross-module joins (stage 1 pushdown)", () => {
       })
     })
 
+    it("pushes link filters nested below several module-internal relations", () => {
+      const { plan } = compile({
+        entity: "variant",
+        fields: ["id"],
+        filters: {
+          product: {
+            variants: {
+              price_set: { currency_code: "usd" },
+            },
+          },
+        },
+      })
+
+      expect(plan.crossModuleJoins).toEqual([
+        {
+          link: {
+            table: "product_variant",
+            sourceKey: "id",
+            targetKey: "product_id",
+          },
+          target: {
+            table: "product",
+            primaryKey: "id",
+          },
+        },
+        {
+          parent: "product",
+          link: {
+            table: "product_variant",
+            sourceKey: "product_id",
+            targetKey: "id",
+          },
+          target: {
+            table: "product_variant",
+            primaryKey: "id",
+          },
+        },
+        {
+          parent: "product_variant",
+          link: {
+            table: "product_variant_price_set",
+            sourceKey: "variant_id",
+            targetKey: "price_set_id",
+          },
+          target: {
+            table: "price_set",
+            primaryKey: "id",
+            filters: { currency_code: "usd" },
+          },
+        },
+      ])
+      expect(plan.residualCrossModuleFilters).toEqual([])
+      expect(getArg(plan, "filters")?.value).toEqual({})
+    })
+
+    it("keeps hasMany sibling filters on the same row as the nested link filter", () => {
+      const { plan } = compile({
+        entity: "variant",
+        fields: ["id"],
+        filters: {
+          product: {
+            title: "Shirt",
+            variants: {
+              sku: "SHIRT-S",
+              price_set: { currency_code: "usd" },
+            },
+          },
+        },
+      })
+
+      expect(plan.crossModuleJoins).toEqual([
+        {
+          link: {
+            table: "product_variant",
+            sourceKey: "id",
+            targetKey: "product_id",
+          },
+          target: {
+            table: "product",
+            primaryKey: "id",
+          },
+        },
+        {
+          parent: "product",
+          link: {
+            table: "product_variant",
+            sourceKey: "product_id",
+            targetKey: "id",
+          },
+          target: {
+            table: "product_variant",
+            primaryKey: "id",
+            filters: { sku: "SHIRT-S" },
+          },
+        },
+        {
+          parent: "product_variant",
+          link: {
+            table: "product_variant_price_set",
+            sourceKey: "variant_id",
+            targetKey: "price_set_id",
+          },
+          target: {
+            table: "price_set",
+            primaryKey: "id",
+            filters: { currency_code: "usd" },
+          },
+        },
+      ])
+      expect(getArg(plan, "filters")?.value).toEqual({
+        product: { title: "Shirt" },
+      })
+    })
+
+    it("leaves hasMany filters in place when a sibling cannot be pushed down", () => {
+      const { plan } = compile({
+        entity: "variant",
+        fields: ["id"],
+        filters: {
+          product: {
+            variants: {
+              sku: { $exists: true },
+              price_set: { currency_code: "usd" },
+            },
+          },
+        },
+      })
+
+      expect(plan.crossModuleJoins).toEqual([])
+      expect(plan.residualCrossModuleFilters).toEqual([])
+      expect(getArg(plan, "filters")?.value).toEqual({
+        product: {
+          variants: {
+            sku: { $exists: true },
+            price_set: { currency_code: "usd" },
+          },
+        },
+      })
+    })
+
+    it("leaves nested link filters in place when they cannot be pushed down", () => {
+      const { plan } = compile({
+        entity: "variant",
+        fields: ["id"],
+        filters: {
+          product: {
+            variants: {
+              price_set: { calculated_price: 10 },
+            },
+          },
+        },
+      })
+
+      expect(plan.crossModuleJoins).toEqual([])
+      expect(plan.residualCrossModuleFilters).toEqual([])
+      expect(getArg(plan, "filters")?.value).toEqual({
+        product: {
+          variants: {
+            price_set: { calculated_price: 10 },
+          },
+        },
+      })
+    })
+
     it("supports inverse read-only links (join column on the target table)", () => {
       const { plan } = compile({
         entity: "sales_channel",
@@ -806,6 +968,232 @@ describe("cross-module joins (stage 1 pushdown)", () => {
       ])
       expect(getQueryArg(query, "filters")?.value).toEqual({
         product: { handle: "shirt" },
+      })
+    })
+
+    it("pushes unprefixed read-only links declared on an entity reached through internal relations", () => {
+      const { plan } = compile({
+        entity: "line_item",
+        fields: ["id"],
+        filters: {
+          cart: {
+            sales_channel: { name: "Webshop" },
+          },
+        },
+      })
+
+      expect(plan.crossModuleJoins).toEqual([
+        {
+          link: {
+            table: "cart_line_item",
+            sourceKey: "id",
+            targetKey: "cart_id",
+          },
+          target: {
+            table: "cart",
+            primaryKey: "id",
+          },
+        },
+        {
+          parent: "cart",
+          link: {
+            table: "cart",
+            sourceKey: "id",
+            targetKey: "sales_channel_id",
+          },
+          target: {
+            table: "sales_channel",
+            primaryKey: "id",
+            filters: { name: "Webshop" },
+          },
+        },
+      ])
+      expect(plan.residualCrossModuleFilters).toEqual([])
+    })
+
+    it("rejects unprefixed read-only links declared on a different entity than the traversed one", () => {
+      // `sales_channel` is declared on Cart, so it can't be read off the line
+      // item table reached through `items`.
+      const { crossModuleJoins, residualCrossModuleFilters } = extract({
+        entity: "cart",
+        fields: ["id"],
+        filters: {
+          items: {
+            sales_channel: { name: "Webshop" },
+          },
+        },
+      })
+
+      expect(crossModuleJoins).toEqual([])
+      expect(residualCrossModuleFilters).toEqual([
+        { path: "items.sales_channel", filters: { name: "Webshop" } },
+      ])
+    })
+
+    describe("unprefixed read-only links after a hasMany relation", () => {
+      const variantLinks = (
+        entity?: string,
+        prefix = ""
+      ): ModuleJoinerConfig => ({
+        isLink: true,
+        isReadOnlyLink: true,
+        extends: [
+          {
+            serviceName: "product",
+            entity,
+            relationship: {
+              serviceName: "pricing",
+              entity: "PriceSet",
+              primaryKey: "id",
+              foreignKey: `${prefix}default_price_set_id`,
+              alias: "default_price_set",
+              args: { methodSuffix: "PriceSets" },
+            },
+          },
+          {
+            serviceName: "product",
+            entity,
+            relationship: {
+              serviceName: "cart",
+              entity: "LineItem",
+              primaryKey: "variant_id",
+              foreignKey: "id",
+              alias: "line_items",
+              isList: true,
+              args: { methodSuffix: "LineItems" },
+            },
+          },
+        ],
+      })
+
+      // Registered first so the variant link has to be picked by its
+      // declaring entity, like the per-entity `translations` links.
+      const productLineItemsLink: ModuleJoinerConfig = {
+        isLink: true,
+        isReadOnlyLink: true,
+        extends: [
+          {
+            serviceName: "product",
+            entity: "Product",
+            relationship: {
+              serviceName: "cart",
+              entity: "LineItem",
+              primaryKey: "product_id",
+              foreignKey: "id",
+              alias: "line_items",
+              isList: true,
+              args: { methodSuffix: "LineItems" },
+            },
+          },
+        ],
+      }
+
+      const configs = [
+        ...crossModuleJoinerConfigs,
+        productLineItemsLink,
+        variantLinks("ProductVariant"),
+      ]
+
+      it.each([
+        { variants: { default_price_set: { currency_code: "usd" } } },
+        {
+          variants: {
+            sku: "SHIRT-S",
+            default_price_set: { currency_code: "usd" },
+          },
+        },
+      ])(
+        "pushes a forward link the same way as the dotted foreign key (%j)",
+        (filters) => {
+          const graphInput = { entity: "product", fields: ["id"], filters }
+
+          const unprefixed = compile(graphInput, configs)
+          const dotted = compile(graphInput, [
+            ...crossModuleJoinerConfigs,
+            variantLinks("ProductVariant", "variants."),
+          ])
+
+          expect(unprefixed.plan.crossModuleJoins).toContainEqual({
+            link: {
+              table: "product_variant",
+              sourceKey: "product_id",
+              targetKey: "default_price_set_id",
+            },
+            target: {
+              table: "price_set",
+              primaryKey: "id",
+              filters: { currency_code: "usd" },
+            },
+          })
+          expect(unprefixed.plan.residualCrossModuleFilters).toEqual([])
+          expect(unprefixed.plan.crossModuleJoins).toEqual(
+            dotted.plan.crossModuleJoins
+          )
+          expect(getArg(unprefixed.plan, "filters")).toEqual(
+            getArg(dotted.plan, "filters")
+          )
+        }
+      )
+
+      it("chains an inverse link off the hasMany hop", () => {
+        const { plan } = compile(
+          {
+            entity: "product",
+            fields: ["id"],
+            filters: {
+              variants: { line_items: { title: "Shirt" } },
+            },
+          },
+          configs,
+          new Map([["ProductVariant", new Map([["line_items", "LineItem"]])]])
+        )
+
+        expect(plan.crossModuleJoins).toEqual([
+          {
+            link: {
+              table: "product_variant",
+              sourceKey: "product_id",
+              targetKey: "id",
+            },
+            target: {
+              table: "product_variant",
+              primaryKey: "id",
+            },
+          },
+          {
+            parent: "product_variant",
+            link: {
+              table: "cart_line_item",
+              sourceKey: "variant_id",
+              targetKey: "id",
+            },
+            target: {
+              table: "cart_line_item",
+              primaryKey: "id",
+              filters: { title: "Shirt" },
+            },
+          },
+        ])
+        expect(plan.residualCrossModuleFilters).toEqual([])
+      })
+
+      it("leaves links without a declaring entity in place", () => {
+        const { crossModuleJoins, residualCrossModuleFilters, query } = extract(
+          {
+            entity: "product",
+            fields: ["id"],
+            filters: {
+              variants: { default_price_set: { currency_code: "usd" } },
+            },
+          },
+          [...crossModuleJoinerConfigs, variantLinks()]
+        )
+
+        expect(crossModuleJoins).toEqual([])
+        expect(residualCrossModuleFilters).toEqual([])
+        expect(getQueryArg(query, "filters")?.value).toEqual({
+          variants: { default_price_set: { currency_code: "usd" } },
+        })
       })
     })
 
@@ -970,6 +1358,7 @@ describe("cross-module filtering (stage 2 in-memory residuals)", () => {
     keyField: string
     ids?: unknown[]
     args: Record<string, unknown>
+    crossModuleJoins?: CrossModuleJoinSpec[]
   }
 
   const variants = [
@@ -990,11 +1379,34 @@ describe("cross-module filtering (stage 2 in-memory residuals)", () => {
   // the pricing module; region_id mirrors a column missing from the
   // crossjoinable metadata (like belongsTo FK columns).
   const priceSets = [
-    { id: "ps1", currency_code: "usd", region_id: "reg_1", calculated_price: { calculated_amount: 50 } },
-    { id: "ps2", currency_code: "usd", region_id: "reg_2", calculated_price: { calculated_amount: 150 } },
-    { id: "ps3", currency_code: "eur", region_id: "reg_2", calculated_price: { calculated_amount: 250 } },
-    { id: "bps1", currency_code: "usd", calculated_price: { calculated_amount: 10 } },
-    { id: "bps2", currency_code: "usd", calculated_price: { calculated_amount: 20 } },
+    {
+      id: "ps1",
+      currency_code: "usd",
+      region_id: "reg_1",
+      calculated_price: { calculated_amount: 50 },
+    },
+    {
+      id: "ps2",
+      currency_code: "usd",
+      region_id: "reg_2",
+      calculated_price: { calculated_amount: 150 },
+    },
+    {
+      id: "ps3",
+      currency_code: "eur",
+      region_id: "reg_2",
+      calculated_price: { calculated_amount: 250 },
+    },
+    {
+      id: "bps1",
+      currency_code: "usd",
+      calculated_price: { calculated_amount: 10 },
+    },
+    {
+      id: "bps2",
+      currency_code: "usd",
+      calculated_price: { calculated_amount: 20 },
+    },
   ]
 
   const serviceData: Record<string, any[]> = {
@@ -1020,7 +1432,13 @@ describe("cross-module filtering (stage 2 in-memory residuals)", () => {
         const args = Object.fromEntries(
           (expand.args ?? []).map((arg) => [arg.name, arg.value])
         )
-        calls.push({ service, keyField, ids: ids as unknown[], args })
+        calls.push({
+          service,
+          keyField,
+          ids: ids as unknown[],
+          args,
+          crossModuleJoins: expand.crossModuleJoins,
+        })
 
         let rows = (serviceData[service] ?? []).map((row) => ({ ...row }))
         if (ids) {
@@ -1108,22 +1526,20 @@ describe("cross-module filtering (stage 2 in-memory residuals)", () => {
     })
 
     const rootCall = calls.find((call) => call.service === "product")!
-    expect(rootCall.args.__internal).toEqual({
-      crossModuleJoins: [
-        {
-          link: {
-            table: "product_variant_price_set",
-            sourceKey: "variant_id",
-            targetKey: "price_set_id",
-          },
-          target: {
-            table: "price_set",
-            primaryKey: "id",
-            filters: { currency_code: "usd" },
-          },
+    expect(rootCall.crossModuleJoins).toEqual([
+      {
+        link: {
+          table: "product_variant_price_set",
+          sourceKey: "variant_id",
+          targetKey: "price_set_id",
         },
-      ],
-    })
+        target: {
+          table: "price_set",
+          primaryKey: "id",
+          filters: { currency_code: "usd" },
+        },
+      },
+    ])
     // The residual filter never reaches a module fetch.
     expect(rootCall.args.filters ?? {}).toEqual({})
 
@@ -1200,7 +1616,7 @@ describe("cross-module filtering (stage 2 in-memory residuals)", () => {
 
     // No order-only join spec is pushed down.
     const rootCall = calls.find((call) => call.service === "product")!
-    expect(rootCall.args.__internal).toBeUndefined()
+    expect(rootCall.crossModuleJoins).toBeUndefined()
     expect(rootCall.args.order).toBeUndefined()
 
     expect(result.map((row) => row.id)).toEqual(["v3", "v2", "v1"])

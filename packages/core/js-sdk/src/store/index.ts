@@ -122,7 +122,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreRegionResponse>(
-        `/store/regions/${id}`,
+        `/store/regions/${encodeURIComponent(id)}`,
         {
           query,
           headers,
@@ -235,7 +235,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCollectionResponse>(
-        `/store/collections/${id}`,
+        `/store/collections/${encodeURIComponent(id)}`,
         {
           query,
           headers,
@@ -348,7 +348,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreProductCategoryResponse>(
-        `/store/product-categories/${id}`,
+        `/store/product-categories/${encodeURIComponent(id)}`,
         {
           query,
           headers,
@@ -458,7 +458,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreProductOptionResponse>(
-        `/store/product-options/${id}`,
+        `/store/product-options/${encodeURIComponent(id)}`,
         {
           query,
           headers,
@@ -577,7 +577,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreProductResponse>(
-        `/store/products/${id}`,
+        `/store/products/${encodeURIComponent(id)}`,
         {
           query,
           headers,
@@ -650,7 +650,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${id}`,
+        `/store/carts/${encodeURIComponent(id)}`,
         {
           method: "POST",
           headers,
@@ -699,7 +699,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${id}`,
+        `/store/carts/${encodeURIComponent(id)}`,
         {
           headers,
           query,
@@ -734,7 +734,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${cartId}/line-items`,
+        `/store/carts/${encodeURIComponent(cartId)}/line-items`,
         {
           method: "POST",
           headers,
@@ -776,7 +776,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${cartId}/line-items/${lineItemId}`,
+        `/store/carts/${encodeURIComponent(cartId)}/line-items/${encodeURIComponent(lineItemId)}`,
         {
           method: "POST",
           headers,
@@ -813,7 +813,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreLineItemDeleteResponse>(
-        `/store/carts/${cartId}/line-items/${lineItemId}`,
+        `/store/carts/${encodeURIComponent(cartId)}/line-items/${encodeURIComponent(lineItemId)}`,
         {
           method: "DELETE",
           query,
@@ -851,7 +851,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${cartId}/shipping-methods`,
+        `/store/carts/${encodeURIComponent(cartId)}/shipping-methods`,
         {
           method: "POST",
           headers,
@@ -860,7 +860,6 @@ export class Store {
         }
       )
     },
-
 
     /**
      * This method adds promotion codes to a cart. It sends a request to the
@@ -891,7 +890,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${cartId}/promotions`,
+        `/store/carts/${encodeURIComponent(cartId)}/promotions`,
         {
           method: "POST",
           headers,
@@ -930,7 +929,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${cartId}/promotions`,
+        `/store/carts/${encodeURIComponent(cartId)}/promotions`,
         {
           method: "DELETE",
           headers,
@@ -939,7 +938,7 @@ export class Store {
         }
       )
     },
-    
+
     /**
      * This method completes a cart and places the order. It's the last step of the checkout flow.
      * The method sends a request to the [Complete Cart](https://docs.medusajs.com/api/store/carts/complete-cart)
@@ -970,7 +969,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCompleteCartResponse>(
-        `/store/carts/${cartId}/complete`,
+        `/store/carts/${encodeURIComponent(cartId)}/complete`,
         {
           method: "POST",
           headers,
@@ -1000,7 +999,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${id}/customer`,
+        `/store/carts/${encodeURIComponent(id)}/customer`,
         {
           method: "POST",
           headers,
@@ -1072,7 +1071,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return await this.client.fetch<HttpTypes.StoreShippingOptionResponse>(
-        `/store/shipping-options/${id}/calculate`,
+        `/store/shipping-options/${encodeURIComponent(id)}/calculate`,
         {
           method: "POST",
           headers,
@@ -1211,7 +1210,52 @@ export class Store {
       }
 
       return this.client.fetch<HttpTypes.StorePaymentCollectionResponse>(
-        `/store/payment-collections/${paymentCollectionId}/payment-sessions`,
+        `/store/payment-collections/${encodeURIComponent(paymentCollectionId)}/payment-sessions`,
+        {
+          method: "POST",
+          headers,
+          body,
+          query,
+        }
+      )
+    },
+
+    /**
+     * This method merges client data, such as payment details collected by the provider's
+     * checkout component, into a payment session's `data.client`. It sends a request to the
+     * [Update Payment Session](https://docs.medusajs.com/api/store/payment-collections/update-payment-session)
+     * API route.
+     *
+     * @param paymentCollectionId - The ID of the payment collection that the session belongs to.
+     * @param paymentSessionId - The payment session's ID.
+     * @param body - The client data to merge into the payment session.
+     * @param query - Configure the fields to retrieve in the payment collection.
+     * @param headers - Headers to pass in the request.
+     * @returns The payment collection's details.
+     *
+     * @example
+     * sdk.store.payment.updatePaymentSession(
+     *   "paycol_123",
+     *   "payses_123",
+     *   {
+     *     client_data: {
+     *       // any data relevant for the provider.
+     *     }
+     *   }
+     * )
+     * .then(({ payment_collection }) => {
+     *   console.log(payment_collection)
+     * })
+     */
+    updatePaymentSession: async (
+      paymentCollectionId: string,
+      paymentSessionId: string,
+      body: HttpTypes.StoreUpdatePaymentSession,
+      query?: SelectParams,
+      headers?: ClientHeaders
+    ) => {
+      return this.client.fetch<HttpTypes.StorePaymentCollectionResponse>(
+        `/store/payment-collections/${encodeURIComponent(paymentCollectionId)}/payment-sessions/${encodeURIComponent(paymentSessionId)}`,
         {
           method: "POST",
           headers,
@@ -1326,7 +1370,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<{ order: HttpTypes.StoreOrder }>(
-        `/store/orders/${id}`,
+        `/store/orders/${encodeURIComponent(id)}`,
         {
           headers,
           query,
@@ -1367,7 +1411,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreOrderResponse>(
-        `/store/orders/${id}/transfer/request`,
+        `/store/orders/${encodeURIComponent(id)}/transfer/request`,
         {
           method: "POST",
           headers,
@@ -1405,7 +1449,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreOrderResponse>(
-        `/store/orders/${id}/transfer/cancel`,
+        `/store/orders/${encodeURIComponent(id)}/transfer/cancel`,
         {
           method: "POST",
           headers,
@@ -1443,7 +1487,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreOrderResponse>(
-        `/store/orders/${id}/transfer/accept`,
+        `/store/orders/${encodeURIComponent(id)}/transfer/accept`,
         {
           method: "POST",
           headers,
@@ -1482,7 +1526,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreOrderResponse>(
-        `/store/orders/${id}/transfer/decline`,
+        `/store/orders/${encodeURIComponent(id)}/transfer/decline`,
         {
           method: "POST",
           headers,
@@ -1682,7 +1726,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCustomerResponse>(
-        `/store/customers/me/addresses/${addressId}`,
+        `/store/customers/me/addresses/${encodeURIComponent(addressId)}`,
         {
           method: "POST",
           headers,
@@ -1807,7 +1851,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCustomerAddressResponse>(
-        `/store/customers/me/addresses/${addressId}`,
+        `/store/customers/me/addresses/${encodeURIComponent(addressId)}`,
         {
           query,
           headers,
@@ -1836,7 +1880,7 @@ export class Store {
      */
     deleteAddress: async (addressId: string, headers?: ClientHeaders) => {
       return this.client.fetch<HttpTypes.StoreCustomerAddressDeleteResponse>(
-        `/store/customers/me/addresses/${addressId}`,
+        `/store/customers/me/addresses/${encodeURIComponent(addressId)}`,
         {
           method: "DELETE",
           headers,
@@ -1852,19 +1896,17 @@ export class Store {
     /**
      * This method retrieves the list of supported locales in the store. It sends a request to the
      * [List Locales](https://docs.medusajs.com/api/store/locales/list-locales) API route.
-     * 
+     *
      * @param headers - Headers to pass in the request.
      * @returns The list of supported locales.
-     * 
+     *
      * @example
      * sdk.store.locale.list()
      * .then(({ locales }) => {
      *   console.log(locales)
      * })
      */
-    list: async (
-      headers?: ClientHeaders
-    ) => {
+    list: async (headers?: ClientHeaders) => {
       return this.client.fetch<HttpTypes.StoreLocaleListResponse>(
         `/store/locales`,
         {

@@ -1,12 +1,13 @@
 {
-	"id": 65413,
+	"schemaVersion": "2.0",
+	"id": 70168,
 	"name": "locking",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 65414,
+			"id": 70169,
 			"name": "ILockingProvider",
 			"variant": "declaration",
 			"kind": 256,
@@ -49,7 +50,7 @@
 			},
 			"children": [
 				{
-					"id": 65415,
+					"id": 70170,
 					"name": "execute",
 					"variant": "declaration",
 					"kind": 2048,
@@ -59,12 +60,12 @@
 							"fileName": "index.ts",
 							"line": 173,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L173"
+							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L173"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65416,
+							"id": 70171,
 							"name": "execute",
 							"variant": "signature",
 							"kind": 4096,
@@ -190,12 +191,12 @@
 									"fileName": "index.ts",
 									"line": 173,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L173"
+									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L173"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 65417,
+									"id": 70172,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -212,7 +213,7 @@
 							],
 							"parameters": [
 								{
-									"id": 65418,
+									"id": 70173,
 									"name": "keys",
 									"variant": "param",
 									"kind": 32768,
@@ -243,7 +244,7 @@
 									}
 								},
 								{
-									"id": 65419,
+									"id": 70174,
 									"name": "job",
 									"variant": "param",
 									"kind": 32768,
@@ -259,37 +260,21 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 65420,
+											"id": 70175,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
-											"sources": [
-												{
-													"fileName": "index.ts",
-													"line": 175,
-													"character": 9,
-													"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L175"
-												}
-											],
 											"signatures": [
 												{
-													"id": 65421,
+													"id": 70176,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
 													"flags": {},
-													"sources": [
-														{
-															"fileName": "index.ts",
-															"line": 175,
-															"character": 9,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L175"
-														}
-													],
 													"parameters": [
 														{
-															"id": 65422,
+															"id": 70177,
 															"name": "signal",
 															"variant": "param",
 															"kind": 32768,
@@ -299,7 +284,8 @@
 															"type": {
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.dom.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.dom.d.ts",
 																	"qualifiedName": "AbortSignal"
 																},
 																"name": "AbortSignal",
@@ -310,13 +296,14 @@
 													"type": {
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "Promise"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
-																"target": 65417,
+																"target": 70172,
 																"name": "T",
 																"package": "@medusajs/types",
 																"refersToTypeParameter": true
@@ -331,7 +318,7 @@
 									}
 								},
 								{
-									"id": 65423,
+									"id": 70178,
 									"name": "args",
 									"variant": "param",
 									"kind": 32768,
@@ -349,14 +336,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 65424,
+											"id": 70179,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 65425,
+													"id": 70180,
 													"name": "timeout",
 													"variant": "declaration",
 													"kind": 1024,
@@ -376,7 +363,7 @@
 															"fileName": "index.ts",
 															"line": 181,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L181"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L181"
 														}
 													],
 													"type": {
@@ -385,7 +372,7 @@
 													}
 												},
 												{
-													"id": 65426,
+													"id": 70181,
 													"name": "expire",
 													"variant": "declaration",
 													"kind": 1024,
@@ -405,7 +392,7 @@
 															"fileName": "index.ts",
 															"line": 187,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L187"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L187"
 														}
 													],
 													"type": {
@@ -418,24 +405,16 @@
 												{
 													"title": "Properties",
 													"children": [
-														65425,
-														65426
+														70180,
+														70181
 													]
-												}
-											],
-											"sources": [
-												{
-													"fileName": "index.ts",
-													"line": 176,
-													"character": 11,
-													"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L176"
 												}
 											]
 										}
 									}
 								},
 								{
-									"id": 65427,
+									"id": 70182,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -453,7 +432,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/shared-context.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/shared-context.ts",
 											"qualifiedName": "Context"
 										},
 										"name": "Context",
@@ -464,13 +444,14 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 65417,
+										"target": 70172,
 										"name": "T",
 										"package": "@medusajs/types",
 										"refersToTypeParameter": true
@@ -483,7 +464,7 @@
 					]
 				},
 				{
-					"id": 65428,
+					"id": 70183,
 					"name": "acquire",
 					"variant": "declaration",
 					"kind": 2048,
@@ -491,14 +472,14 @@
 					"sources": [
 						{
 							"fileName": "index.ts",
-							"line": 265,
+							"line": 267,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L265"
+							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L267"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65429,
+							"id": 70184,
 							"name": "acquire",
 							"variant": "signature",
 							"kind": 4096,
@@ -529,7 +510,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "execute",
-										"target": 65415
+										"target": 70170
 									},
 									{
 										"kind": "text",
@@ -541,7 +522,7 @@
 									},
 									{
 										"kind": "text",
-										"text": " object to determine if the lock acquisition has timed out.\n\nIf the lock aquisition isn't canceled, you should aquire the lock, setting its expiry and owner. You should account for the following scenarios:\n\n- The lock doesn't have an owner and you don't pass an owner, in which case the lock can be extended or released by anyone.\n- The lock doesn't have an owner or has the same owner that you pass, in which case you can extend the lock's expiration time and set the owner.\n- The lock has an owner, but you pass a different owner, in which case the method should throw an error."
+										"text": " object to determine if the lock acquisition has timed out.\n\nIf the lock aquisition isn't canceled, you should aquire the lock, setting its expiry and owner. You should account for the following scenarios:\n\n- The lock isn't held or has expired, in which case you acquire it with the owner you pass, or without an owner if you don't pass one.\n- The lock has the same owner that you pass, in which case you extend the lock's expiration time.\n- The lock is held without an owner, in which case the method should throw an error, even if you don't pass an owner. So, callers\nthat don't pass an owner block each other until the lock is released or expires.\n- The lock has an owner, but you pass a different owner or no owner, in which case the method should throw an error."
 									}
 								],
 								"blockTags": [
@@ -632,14 +613,14 @@
 							"sources": [
 								{
 									"fileName": "index.ts",
-									"line": 265,
+									"line": 267,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L265"
+									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L267"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65430,
+									"id": 70185,
 									"name": "keys",
 									"variant": "param",
 									"kind": 32768,
@@ -670,7 +651,7 @@
 									}
 								},
 								{
-									"id": 65431,
+									"id": 70186,
 									"name": "args",
 									"variant": "param",
 									"kind": 32768,
@@ -688,14 +669,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 65432,
+											"id": 70187,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 65433,
+													"id": 70188,
 													"name": "ownerId",
 													"variant": "declaration",
 													"kind": 1024,
@@ -713,27 +694,27 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 271,
+															"line": 273,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L271"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L273"
 														}
 													],
 													"type": {
 														"type": "union",
 														"types": [
 															{
-																"type": "literal",
-																"value": null
-															},
-															{
 																"type": "intrinsic",
 																"name": "string"
+															},
+															{
+																"type": "literal",
+																"value": null
 															}
 														]
 													}
 												},
 												{
-													"id": 65434,
+													"id": 70189,
 													"name": "expire",
 													"variant": "declaration",
 													"kind": 1024,
@@ -751,9 +732,9 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 276,
+															"line": 278,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L276"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L278"
 														}
 													],
 													"type": {
@@ -766,24 +747,16 @@
 												{
 													"title": "Properties",
 													"children": [
-														65433,
-														65434
+														70188,
+														70189
 													]
-												}
-											],
-											"sources": [
-												{
-													"fileName": "index.ts",
-													"line": 267,
-													"character": 11,
-													"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L267"
 												}
 											]
 										}
 									}
 								},
 								{
-									"id": 65435,
+									"id": 70190,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -801,7 +774,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/shared-context.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/shared-context.ts",
 											"qualifiedName": "Context"
 										},
 										"name": "Context",
@@ -812,7 +786,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -828,7 +803,7 @@
 					]
 				},
 				{
-					"id": 65436,
+					"id": 70191,
 					"name": "release",
 					"variant": "declaration",
 					"kind": 2048,
@@ -836,14 +811,14 @@
 					"sources": [
 						{
 							"fileName": "index.ts",
-							"line": 324,
+							"line": 327,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L324"
+							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L327"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65437,
+							"id": 70192,
 							"name": "release",
 							"variant": "signature",
 							"kind": 4096,
@@ -868,7 +843,7 @@
 									},
 									{
 										"kind": "text",
-										"text": " method.\n\nIn this method, you should release the lock on the given keys. If the lock has an owner, you should only release the lock if the owner is the same as the one passed."
+										"text": " method.\n\nIn this method, you should release the lock on the given keys. If the lock has an owner, you should only release the lock if the owner is the same as the one passed.\nIf the lock doesn't have an owner, you should only release it if no owner is passed."
 									}
 								],
 								"blockTags": [
@@ -927,14 +902,14 @@
 							"sources": [
 								{
 									"fileName": "index.ts",
-									"line": 324,
+									"line": 327,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L324"
+									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L327"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65438,
+									"id": 70193,
 									"name": "keys",
 									"variant": "param",
 									"kind": 32768,
@@ -965,7 +940,7 @@
 									}
 								},
 								{
-									"id": 65439,
+									"id": 70194,
 									"name": "args",
 									"variant": "param",
 									"kind": 32768,
@@ -983,14 +958,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 65440,
+											"id": 70195,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 65441,
+													"id": 70196,
 													"name": "ownerId",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1001,28 +976,28 @@
 														"summary": [
 															{
 																"kind": "text",
-																"text": "The ID of the lock's owner. The lock can be released either if it doesn't have an owner, or\nif its owner ID matches the one passed in this property."
+																"text": "The ID of the lock's owner. The lock is released if its owner ID matches the one passed in this property,\nor if it doesn't have an owner and this property isn't passed."
 															}
 														]
 													},
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 331,
+															"line": 334,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L331"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L334"
 														}
 													],
 													"type": {
 														"type": "union",
 														"types": [
 															{
-																"type": "literal",
-																"value": null
-															},
-															{
 																"type": "intrinsic",
 																"name": "string"
+															},
+															{
+																"type": "literal",
+																"value": null
 															}
 														]
 													}
@@ -1032,23 +1007,15 @@
 												{
 													"title": "Properties",
 													"children": [
-														65441
+														70196
 													]
-												}
-											],
-											"sources": [
-												{
-													"fileName": "index.ts",
-													"line": 326,
-													"character": 11,
-													"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L326"
 												}
 											]
 										}
 									}
 								},
 								{
-									"id": 65442,
+									"id": 70197,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -1066,7 +1033,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/shared-context.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/shared-context.ts",
 											"qualifiedName": "Context"
 										},
 										"name": "Context",
@@ -1077,7 +1045,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -1093,7 +1062,7 @@
 					]
 				},
 				{
-					"id": 65443,
+					"id": 70198,
 					"name": "releaseAll",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1101,14 +1070,14 @@
 					"sources": [
 						{
 							"fileName": "index.ts",
-							"line": 364,
+							"line": 367,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L364"
+							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L367"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65444,
+							"id": 70199,
 							"name": "releaseAll",
 							"variant": "signature",
 							"kind": 4096,
@@ -1175,14 +1144,14 @@
 							"sources": [
 								{
 									"fileName": "index.ts",
-									"line": 364,
+									"line": 367,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L364"
+									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L367"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65445,
+									"id": 70200,
 									"name": "args",
 									"variant": "param",
 									"kind": 32768,
@@ -1200,14 +1169,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 65446,
+											"id": 70201,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 65447,
+													"id": 70202,
 													"name": "ownerId",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1225,21 +1194,21 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 369,
+															"line": 372,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L369"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L372"
 														}
 													],
 													"type": {
 														"type": "union",
 														"types": [
 															{
-																"type": "literal",
-																"value": null
-															},
-															{
 																"type": "intrinsic",
 																"name": "string"
+															},
+															{
+																"type": "literal",
+																"value": null
 															}
 														]
 													}
@@ -1249,23 +1218,15 @@
 												{
 													"title": "Properties",
 													"children": [
-														65447
+														70202
 													]
-												}
-											],
-											"sources": [
-												{
-													"fileName": "index.ts",
-													"line": 365,
-													"character": 11,
-													"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L365"
 												}
 											]
 										}
 									}
 								},
 								{
-									"id": 65448,
+									"id": 70203,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -1283,7 +1244,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/shared-context.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/shared-context.ts",
 											"qualifiedName": "Context"
 										},
 										"name": "Context",
@@ -1294,7 +1256,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -1314,10 +1277,10 @@
 				{
 					"title": "Methods",
 					"children": [
-						65415,
-						65428,
-						65436,
-						65443
+						70170,
+						70183,
+						70191,
+						70198
 					]
 				}
 			],
@@ -1326,19 +1289,19 @@
 					"fileName": "index.ts",
 					"line": 63,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L63"
+					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L63"
 				}
 			]
 		},
 		{
-			"id": 65449,
+			"id": 70204,
 			"name": "ILockingModule",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 65450,
+					"id": 70205,
 					"name": "execute",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1346,14 +1309,14 @@
 					"sources": [
 						{
 							"fileName": "index.ts",
-							"line": 411,
+							"line": 414,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L411"
+							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L414"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65451,
+							"id": 70206,
 							"name": "execute",
 							"variant": "signature",
 							"kind": 4096,
@@ -1425,14 +1388,14 @@
 							"sources": [
 								{
 									"fileName": "index.ts",
-									"line": 411,
+									"line": 414,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L411"
+									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L414"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 65452,
+									"id": 70207,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -1449,7 +1412,7 @@
 							],
 							"parameters": [
 								{
-									"id": 65453,
+									"id": 70208,
 									"name": "keys",
 									"variant": "param",
 									"kind": 32768,
@@ -1480,7 +1443,7 @@
 									}
 								},
 								{
-									"id": 65454,
+									"id": 70209,
 									"name": "job",
 									"variant": "param",
 									"kind": 32768,
@@ -1496,37 +1459,21 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 65455,
+											"id": 70210,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
-											"sources": [
-												{
-													"fileName": "index.ts",
-													"line": 413,
-													"character": 9,
-													"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L413"
-												}
-											],
 											"signatures": [
 												{
-													"id": 65456,
+													"id": 70211,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
 													"flags": {},
-													"sources": [
-														{
-															"fileName": "index.ts",
-															"line": 413,
-															"character": 9,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L413"
-														}
-													],
 													"parameters": [
 														{
-															"id": 65457,
+															"id": 70212,
 															"name": "signal",
 															"variant": "param",
 															"kind": 32768,
@@ -1536,7 +1483,8 @@
 															"type": {
 																"type": "reference",
 																"target": {
-																	"sourceFileName": "../../node_modules/typescript/lib/lib.dom.d.ts",
+																	"packageName": "typescript",
+																	"packagePath": "lib/lib.dom.d.ts",
 																	"qualifiedName": "AbortSignal"
 																},
 																"name": "AbortSignal",
@@ -1547,13 +1495,14 @@
 													"type": {
 														"type": "reference",
 														"target": {
-															"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+															"packageName": "typescript",
+															"packagePath": "lib/lib.es5.d.ts",
 															"qualifiedName": "Promise"
 														},
 														"typeArguments": [
 															{
 																"type": "reference",
-																"target": 65452,
+																"target": 70207,
 																"name": "T",
 																"package": "@medusajs/types",
 																"refersToTypeParameter": true
@@ -1568,7 +1517,7 @@
 									}
 								},
 								{
-									"id": 65458,
+									"id": 70213,
 									"name": "args",
 									"variant": "param",
 									"kind": 32768,
@@ -1586,14 +1535,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 65459,
+											"id": 70214,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 65460,
+													"id": 70215,
 													"name": "timeout",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1627,9 +1576,9 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 420,
+															"line": 423,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L420"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L423"
 														}
 													],
 													"type": {
@@ -1638,7 +1587,7 @@
 													}
 												},
 												{
-													"id": 65461,
+													"id": 70216,
 													"name": "expire",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1672,9 +1621,9 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 431,
+															"line": 434,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L431"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L434"
 														}
 													],
 													"type": {
@@ -1683,7 +1632,7 @@
 													}
 												},
 												{
-													"id": 65462,
+													"id": 70217,
 													"name": "provider",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1709,9 +1658,9 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 435,
+															"line": 438,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L435"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L438"
 														}
 													],
 													"type": {
@@ -1724,25 +1673,17 @@
 												{
 													"title": "Properties",
 													"children": [
-														65460,
-														65461,
-														65462
+														70215,
+														70216,
+														70217
 													]
-												}
-											],
-											"sources": [
-												{
-													"fileName": "index.ts",
-													"line": 414,
-													"character": 11,
-													"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L414"
 												}
 											]
 										}
 									}
 								},
 								{
-									"id": 65463,
+									"id": 70218,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -1760,7 +1701,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/shared-context.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/shared-context.ts",
 											"qualifiedName": "Context"
 										},
 										"name": "Context",
@@ -1771,13 +1713,14 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 65452,
+										"target": 70207,
 										"name": "T",
 										"package": "@medusajs/types",
 										"refersToTypeParameter": true
@@ -1790,7 +1733,7 @@
 					]
 				},
 				{
-					"id": 65464,
+					"id": 70219,
 					"name": "acquire",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1798,14 +1741,14 @@
 					"sources": [
 						{
 							"fileName": "index.ts",
-							"line": 475,
+							"line": 481,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L475"
+							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L481"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65465,
+							"id": 70220,
 							"name": "acquire",
 							"variant": "signature",
 							"kind": 4096,
@@ -1830,7 +1773,7 @@
 									},
 									{
 										"kind": "text",
-										"text": " argument. Otherwise, if you pass a\ndifferent owner, the method throws an error."
+										"text": " argument. Otherwise, if you pass a\ndifferent owner or no owner, the method throws an error.\n\nIf you don't pass an owner, the lock is acquired without one. While it's held, acquiring it again throws an error for every caller,\nincluding ones that don't pass an owner, until it's released or expires. Any caller that doesn't pass an owner can release it."
 									}
 								],
 								"blockTags": [
@@ -1917,14 +1860,14 @@
 							"sources": [
 								{
 									"fileName": "index.ts",
-									"line": 475,
+									"line": 481,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L475"
+									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L481"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65466,
+									"id": 70221,
 									"name": "keys",
 									"variant": "param",
 									"kind": 32768,
@@ -1955,7 +1898,7 @@
 									}
 								},
 								{
-									"id": 65467,
+									"id": 70222,
 									"name": "args",
 									"variant": "param",
 									"kind": 32768,
@@ -1973,14 +1916,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 65468,
+											"id": 70223,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 65469,
+													"id": 70224,
 													"name": "ownerId",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1998,27 +1941,27 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 481,
+															"line": 487,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L481"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L487"
 														}
 													],
 													"type": {
 														"type": "union",
 														"types": [
 															{
-																"type": "literal",
-																"value": null
-															},
-															{
 																"type": "intrinsic",
 																"name": "string"
+															},
+															{
+																"type": "literal",
+																"value": null
 															}
 														]
 													}
 												},
 												{
-													"id": 65470,
+													"id": 70225,
 													"name": "expire",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2036,9 +1979,9 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 486,
+															"line": 492,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L486"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L492"
 														}
 													],
 													"type": {
@@ -2047,7 +1990,7 @@
 													}
 												},
 												{
-													"id": 65471,
+													"id": 70226,
 													"name": "provider",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2073,9 +2016,9 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 490,
+															"line": 496,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L490"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L496"
 														}
 													],
 													"type": {
@@ -2088,25 +2031,17 @@
 												{
 													"title": "Properties",
 													"children": [
-														65469,
-														65470,
-														65471
+														70224,
+														70225,
+														70226
 													]
-												}
-											],
-											"sources": [
-												{
-													"fileName": "index.ts",
-													"line": 477,
-													"character": 11,
-													"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L477"
 												}
 											]
 										}
 									}
 								},
 								{
-									"id": 65472,
+									"id": 70227,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -2124,7 +2059,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/shared-context.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/shared-context.ts",
 											"qualifiedName": "Context"
 										},
 										"name": "Context",
@@ -2135,7 +2071,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -2151,7 +2088,7 @@
 					]
 				},
 				{
-					"id": 65473,
+					"id": 70228,
 					"name": "release",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2159,14 +2096,14 @@
 					"sources": [
 						{
 							"fileName": "index.ts",
-							"line": 525,
+							"line": 531,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L525"
+							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L531"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65474,
+							"id": 70229,
 							"name": "release",
 							"variant": "signature",
 							"kind": 4096,
@@ -2270,14 +2207,14 @@
 							"sources": [
 								{
 									"fileName": "index.ts",
-									"line": 525,
+									"line": 531,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L525"
+									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L531"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65475,
+									"id": 70230,
 									"name": "keys",
 									"variant": "param",
 									"kind": 32768,
@@ -2308,7 +2245,7 @@
 									}
 								},
 								{
-									"id": 65476,
+									"id": 70231,
 									"name": "args",
 									"variant": "param",
 									"kind": 32768,
@@ -2326,14 +2263,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 65477,
+											"id": 70232,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 65478,
+													"id": 70233,
 													"name": "ownerId",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2344,34 +2281,34 @@
 														"summary": [
 															{
 																"kind": "text",
-																"text": "The ID of the lock's owner. The lock can be released either if it doesn't have an owner, or\nif its owner ID matches the one passed in this property."
+																"text": "The ID of the lock's owner. The lock is released if its owner ID matches the one passed in this property,\nor if it doesn't have an owner and this property isn't passed."
 															}
 														]
 													},
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 532,
+															"line": 538,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L532"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L538"
 														}
 													],
 													"type": {
 														"type": "union",
 														"types": [
 															{
-																"type": "literal",
-																"value": null
-															},
-															{
 																"type": "intrinsic",
 																"name": "string"
+															},
+															{
+																"type": "literal",
+																"value": null
 															}
 														]
 													}
 												},
 												{
-													"id": 65479,
+													"id": 70234,
 													"name": "provider",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2397,9 +2334,9 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 536,
+															"line": 542,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L536"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L542"
 														}
 													],
 													"type": {
@@ -2412,24 +2349,16 @@
 												{
 													"title": "Properties",
 													"children": [
-														65478,
-														65479
+														70233,
+														70234
 													]
-												}
-											],
-											"sources": [
-												{
-													"fileName": "index.ts",
-													"line": 527,
-													"character": 11,
-													"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L527"
 												}
 											]
 										}
 									}
 								},
 								{
-									"id": 65480,
+									"id": 70235,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -2447,7 +2376,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/shared-context.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/shared-context.ts",
 											"qualifiedName": "Context"
 										},
 										"name": "Context",
@@ -2458,7 +2388,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -2474,7 +2405,7 @@
 					]
 				},
 				{
-					"id": 65481,
+					"id": 70236,
 					"name": "releaseAll",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2482,14 +2413,14 @@
 					"sources": [
 						{
 							"fileName": "index.ts",
-							"line": 568,
+							"line": 574,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L568"
+							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L574"
 						}
 					],
 					"signatures": [
 						{
-							"id": 65482,
+							"id": 70237,
 							"name": "releaseAll",
 							"variant": "signature",
 							"kind": 4096,
@@ -2560,14 +2491,14 @@
 							"sources": [
 								{
 									"fileName": "index.ts",
-									"line": 568,
+									"line": 574,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L568"
+									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L574"
 								}
 							],
 							"parameters": [
 								{
-									"id": 65483,
+									"id": 70238,
 									"name": "args",
 									"variant": "param",
 									"kind": 32768,
@@ -2585,14 +2516,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 65484,
+											"id": 70239,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 65485,
+													"id": 70240,
 													"name": "ownerId",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2610,27 +2541,27 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 573,
+															"line": 579,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L573"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L579"
 														}
 													],
 													"type": {
 														"type": "union",
 														"types": [
 															{
-																"type": "literal",
-																"value": null
-															},
-															{
 																"type": "intrinsic",
 																"name": "string"
+															},
+															{
+																"type": "literal",
+																"value": null
 															}
 														]
 													}
 												},
 												{
-													"id": 65486,
+													"id": 70241,
 													"name": "provider",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2656,9 +2587,9 @@
 													"sources": [
 														{
 															"fileName": "index.ts",
-															"line": 577,
+															"line": 583,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L577"
+															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L583"
 														}
 													],
 													"type": {
@@ -2671,24 +2602,16 @@
 												{
 													"title": "Properties",
 													"children": [
-														65485,
-														65486
+														70240,
+														70241
 													]
-												}
-											],
-											"sources": [
-												{
-													"fileName": "index.ts",
-													"line": 569,
-													"character": 11,
-													"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L569"
 												}
 											]
 										}
 									}
 								},
 								{
-									"id": 65487,
+									"id": 70242,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -2706,7 +2629,8 @@
 									"type": {
 										"type": "reference",
 										"target": {
-											"sourceFileName": "../../../../packages/core/types/src/shared-context.ts",
+											"packageName": "@medusajs/types",
+											"packagePath": "src/shared-context.ts",
 											"qualifiedName": "Context"
 										},
 										"name": "Context",
@@ -2717,7 +2641,8 @@
 							"type": {
 								"type": "reference",
 								"target": {
-									"sourceFileName": "../../node_modules/typescript/lib/lib.es5.d.ts",
+									"packageName": "typescript",
+									"packagePath": "lib/lib.es5.d.ts",
 									"qualifiedName": "Promise"
 								},
 								"typeArguments": [
@@ -2737,19 +2662,19 @@
 				{
 					"title": "Methods",
 					"children": [
-						65450,
-						65464,
-						65473,
-						65481
+						70205,
+						70219,
+						70228,
+						70236
 					]
 				}
 			],
 			"sources": [
 				{
 					"fileName": "index.ts",
-					"line": 375,
+					"line": 378,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/020565398e436a2bc65777a3b1ad347b4735d6df/packages/core/types/src/locking/index.ts#L375"
+					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/locking/index.ts#L378"
 				}
 			]
 		}
@@ -2758,311 +2683,386 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				65414,
-				65449
+				70169,
+				70204
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"65413": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70168": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": ""
 		},
-		"65414": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70169": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingProvider"
 		},
-		"65415": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70170": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingProvider.execute"
 		},
-		"65416": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70171": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingProvider.execute"
 		},
-		"65417": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70172": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "T"
 		},
-		"65418": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70173": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "keys"
 		},
-		"65419": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70174": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "job"
 		},
-		"65420": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70175": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65421": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70176": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65422": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70177": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "signal"
 		},
-		"65423": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70178": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "args"
 		},
-		"65424": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70179": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65425": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70180": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.timeout"
 		},
-		"65426": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70181": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.expire"
 		},
-		"65427": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70182": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"65428": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70183": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingProvider.acquire"
 		},
-		"65429": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70184": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingProvider.acquire"
 		},
-		"65430": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70185": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "keys"
 		},
-		"65431": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70186": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "args"
 		},
-		"65432": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70187": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65433": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70188": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.ownerId"
 		},
-		"65434": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70189": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.expire"
 		},
-		"65435": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70190": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"65436": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70191": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingProvider.release"
 		},
-		"65437": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70192": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingProvider.release"
 		},
-		"65438": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70193": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "keys"
 		},
-		"65439": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70194": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "args"
 		},
-		"65440": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70195": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65441": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70196": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.ownerId"
 		},
-		"65442": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70197": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"65443": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70198": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingProvider.releaseAll"
 		},
-		"65444": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70199": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingProvider.releaseAll"
 		},
-		"65445": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70200": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "args"
 		},
-		"65446": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70201": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65447": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70202": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.ownerId"
 		},
-		"65448": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70203": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"65449": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70204": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingModule"
 		},
-		"65450": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70205": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingModule.execute"
 		},
-		"65451": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70206": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingModule.execute"
 		},
-		"65452": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70207": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "T"
 		},
-		"65453": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70208": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "keys"
 		},
-		"65454": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70209": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "job"
 		},
-		"65455": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70210": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65456": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70211": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65457": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70212": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "signal"
 		},
-		"65458": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70213": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "args"
 		},
-		"65459": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70214": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65460": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70215": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.timeout"
 		},
-		"65461": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70216": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.expire"
 		},
-		"65462": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70217": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.provider"
 		},
-		"65463": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70218": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"65464": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70219": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingModule.acquire"
 		},
-		"65465": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70220": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingModule.acquire"
 		},
-		"65466": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70221": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "keys"
 		},
-		"65467": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70222": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "args"
 		},
-		"65468": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70223": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65469": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70224": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.ownerId"
 		},
-		"65470": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70225": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.expire"
 		},
-		"65471": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70226": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.provider"
 		},
-		"65472": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70227": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"65473": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70228": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingModule.release"
 		},
-		"65474": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70229": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingModule.release"
 		},
-		"65475": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70230": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "keys"
 		},
-		"65476": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70231": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "args"
 		},
-		"65477": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70232": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65478": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70233": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.ownerId"
 		},
-		"65479": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70234": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.provider"
 		},
-		"65480": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70235": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"65481": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70236": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingModule.releaseAll"
 		},
-		"65482": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70237": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "ILockingModule.releaseAll"
 		},
-		"65483": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70238": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "args"
 		},
-		"65484": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70239": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type"
 		},
-		"65485": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70240": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.ownerId"
 		},
-		"65486": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70241": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "__type.provider"
 		},
-		"65487": {
-			"sourceFileName": "../../../../packages/core/types/src/locking/index.ts",
+		"70242": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/locking/index.ts",
 			"qualifiedName": "sharedContext"
 		}
 	},
@@ -3071,7 +3071,7 @@
 			"1": "../../../../packages/core/types/src/locking/index.ts"
 		},
 		"reflections": {
-			"1": 65413
+			"1": 70168
 		}
 	}
 }

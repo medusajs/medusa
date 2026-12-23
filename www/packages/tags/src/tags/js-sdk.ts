@@ -4,6 +4,10 @@ export const jsSdk = [
     "path": "https://docs.medusajs.com/resources/references/js-sdk/admin/apiKey"
   },
   {
+    "title": "auditLog",
+    "path": "https://docs.medusajs.com/resources/references/js-sdk/admin/auditLog"
+  },
+  {
     "title": "campaign",
     "path": "https://docs.medusajs.com/resources/references/js-sdk/admin/campaign"
   },
@@ -58,6 +62,10 @@ export const jsSdk = [
   {
     "title": "locale",
     "path": "https://docs.medusajs.com/resources/references/js-sdk/admin/locale"
+  },
+  {
+    "title": "module",
+    "path": "https://docs.medusajs.com/resources/references/js-sdk/admin/module"
   },
   {
     "title": "notification",

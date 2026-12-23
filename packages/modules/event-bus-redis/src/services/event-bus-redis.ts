@@ -1,5 +1,7 @@
 import {
   Event,
+  EventBusTypes,
+  IEventBusModuleService,
   // TODO: Comment temporarely and we will re enable it in the near future #14478
   // EventBusEventsOptions,
   InternalModuleDeclaration,
@@ -10,6 +12,7 @@ import {
   AbstractEventBusModuleService,
   EventPriority,
   isPresent,
+  Modules,
   promiseAll,
 } from "@medusajs/framework/utils"
 import {
@@ -24,6 +27,7 @@ import {
   BullJob,
   EmitOptions,
   EventBusRedisModuleOptions,
+  LegacyJobOptions,
   Options,
 } from "../types"
 
@@ -34,15 +38,21 @@ type InjectedDependencies = {
   eventBusRedisQueueOptions: Omit<QueueOptions, "connection">
   eventBusRedisWorkerOptions: Omit<WorkerOptions, "connection">
   eventBusRedisJobOptions: EmitOptions
+  [Modules.EVENT_BUS]?: IEventBusModuleService
 }
+
+type SubscribersMap = Map<string | symbol, EventBusTypes.SubscriberDescriptor[]>
 
 type IORedisEventType<T = unknown> = {
   name: string
   data: Omit<Event<T>, "name"> // See comment in `buildEvents` method
-  opts: BulkJobOptions
+  opts: BulkJobOptions & LegacyJobOptions
 }
 
 const GROUPED_EVENTS_CHUNK_SIZE = 1000
+const DRAIN_REPORT_INTERVAL_MS = 60_000
+const DEFAULT_DRAIN_DURATION_MS = 10 * 60_000
+const NO_SUBSCRIBERS: SubscribersMap = new Map()
 
 /**
  * Can keep track of multiple subscribers to different events and run the
@@ -62,6 +72,14 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
   protected queue_: Queue
   protected bullWorker_: Worker
+  protected readonly supportsInProcessSubscribers = true
+  protected readonly drainOnly_: boolean
+  protected readonly drainDurationMs_: number
+  protected readonly dependencies_: InjectedDependencies
+  // In drain mode, the subscribers of the application's event bus.
+  protected drainSubscribers_?: SubscribersMap
+  protected drainReport_?: NodeJS.Timeout
+  protected drainEnd_?: NodeJS.Timeout
 
   constructor(
     {
@@ -72,7 +90,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       eventBusRedisWorkerOptions,
       eventBusRedisJobOptions,
     }: InjectedDependencies,
-    _moduleOptions: EventBusRedisModuleOptions = {},
+    moduleOptions: EventBusRedisModuleOptions = {},
     _moduleDeclaration: InternalModuleDeclaration
   ) {
     // @ts-ignore
@@ -80,6 +98,16 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
     this.eventBusRedisConnection_ = eventBusRedisConnection
     this.logger_ = logger
+    this.drainOnly_ = !!moduleOptions.drainOnly
+    const durationMs =
+      typeof moduleOptions.drainOnly === "object"
+        ? moduleOptions.drainOnly.durationMs
+        : undefined
+    this.drainDurationMs_ =
+      typeof durationMs === "number" && durationMs > 0
+        ? durationMs
+        : DEFAULT_DRAIN_DURATION_MS
+    this.dependencies_ = arguments[0]
 
     this.queueName_ = eventBusRedisQueueName ?? "events-queue"
     this.queueOptions_ = eventBusRedisQueueOptions ?? {}
@@ -113,6 +141,9 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       if (!this.bullWorker_) {
         return
       }
+      if (this.drainOnly_ && !this.startDraining()) {
+        return
+      }
 
       // `run()` only resolves when the worker is closed and must not be awaited
       // during application startup. See https://github.com/taskforcesh/bullmq/issues/2128
@@ -129,8 +160,116 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       this.eventBusRedisConnection_.disconnect()
     },
     onApplicationPrepareShutdown: async () => {
+      clearTimeout(this.drainReport_)
+      clearTimeout(this.drainEnd_)
       await this.bullWorker_?.close()
     },
+  }
+
+  /**
+   * In drain mode, the worker delivers the jobs left in the queue with the
+   * subscribers of the application's event bus, since nothing subscribes to
+   * this module.
+   */
+  public override get eventToSubscribersMap(): SubscribersMap {
+    return this.drainOnly_
+      ? (this.drainSubscribers_ ?? NO_SUBSCRIBERS)
+      : super.eventToSubscribersMap
+  }
+
+  protected startDraining(): boolean {
+    const eventBus = this.dependencies_[Modules.EVENT_BUS] as
+      Partial<AbstractEventBusModuleService> | undefined
+    const subscribers = eventBus?.eventToSubscribersMap
+    if ((eventBus as unknown) === this || !(subscribers instanceof Map)) {
+      this.logger_.warn(
+        `The Redis event bus can't drain its queue: the application's event bus doesn't expose its subscribers. Register the Redis event bus in drain mode next to another event bus, such as @medusajs/medusa/event-bus-postgres.`
+      )
+      return false
+    }
+    this.drainSubscribers_ = subscribers
+    void this.reportDrain()
+    this.drainEnd_ = setTimeout(
+      () => void this.stopDraining(),
+      this.drainDurationMs_
+    )
+    this.drainEnd_.unref()
+    return true
+  }
+
+  /**
+   * Closes the worker once the drain's window ends, waiting for the jobs it's
+   * running. Jobs still queued stay in Redis.
+   */
+  protected async stopDraining() {
+    clearTimeout(this.drainReport_)
+    try {
+      await this.bullWorker_.close()
+    } catch (error) {
+      this.logger_.warn(
+        `Couldn't stop the Redis event bus worker: ${(error as Error).message}`
+      )
+    }
+    const left = await this.countQueued()
+    const minutes = Math.max(1, Math.round(this.drainDurationMs_ / 60_000))
+    const after = `after ${minutes} minute${minutes === 1 ? "" : "s"}`
+    if (left?.total) {
+      this.logger_.warn(
+        `The Redis event bus stopped draining its queue ${after}, with ${left.total} events left (${left.waiting} waiting, ${left.delayed} delayed). They stay in Redis.`
+      )
+    } else {
+      this.logger_.info(
+        `The Redis event bus stopped draining its queue ${after}${
+          left ? ", with every event delivered" : ""
+        }.`
+      )
+    }
+  }
+
+  protected async countQueued() {
+    try {
+      const counts = await this.queue_.getJobCounts(
+        "wait",
+        "prioritized",
+        "delayed",
+        "active"
+      )
+      return {
+        waiting: counts.wait + counts.prioritized,
+        delayed: counts.delayed,
+        active: counts.active,
+        total: Object.values(counts).reduce((sum, n) => sum + n, 0),
+      }
+    } catch (error) {
+      this.logger_.warn(
+        `Couldn't count the events left in the Redis event bus queue: ${
+          (error as Error).message
+        }`
+      )
+      return undefined
+    }
+  }
+
+  /**
+   * Logs what's left in the queue every minute while jobs are left, and once
+   * when it's empty.
+   */
+  protected async reportDrain(wasEmpty = false) {
+    const left = await this.countQueued()
+    if (left?.total) {
+      this.logger_.info(
+        `The Redis event bus has ${left.total} events left to deliver (${left.waiting} waiting, ${left.delayed} delayed, ${left.active} active).`
+      )
+    } else if (left && !wasEmpty) {
+      this.logger_.info(
+        `The Redis event bus delivered every event in its queue.`
+      )
+    }
+    this.drainReport_ = setTimeout(
+      () => void this.reportDrain(left ? !left.total : wasEmpty),
+      DRAIN_REPORT_INTERVAL_MS
+    )
+    this.drainReport_.unref()
   }
 
   /**
@@ -139,7 +278,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
    * Priority levels (lower number = higher priority):
    * - 10: Critical business events (e.g., order placed)
    * - 100: Default priority for normal events (default)
-   * - 2,097,152: Lowest priority for internal events
+   * - 2,097,151: Lowest priority for internal events
    *
    * Priority override hierarchy (highest to lowest precedence):
    * 1. Message-level options (eventData.options.priority)
@@ -246,6 +385,15 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
         this.callInterceptors(eventData, { isGrouped: false })
       )
 
+      this.runInProcessSubscribers(
+        eventsToEmit.map(({ options, ...eventData }) => ({
+          ...eventData,
+          metadata: this.withPublishedAtMetadata(eventData.metadata),
+        }))
+      )
+
+      // In-process subscribers are not in this map, so an event only they
+      // subscribe to is not queued.
       const eventsWithSubscribers = eventsToEmit
         .filter((eventData) => {
           const eventSubscribers =
@@ -260,7 +408,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
 
       if (eventsWithSubscribers.length) {
         const emitData = this.buildEvents(eventsWithSubscribers, options)
-        promises.push(this.queue_.addBulk(emitData))
+        promises.push(this.addJobs(emitData))
       }
     }
 
@@ -275,6 +423,24 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
     }
 
     await promiseAll(promises)
+  }
+
+  private async addJobs<T>(events: IORedisEventType<T>[]) {
+    const jobs = events.map(({ opts, ...event }) => {
+      const { debounce, ...jobOpts } = opts
+
+      return {
+        ...event,
+        opts: {
+          ...jobOpts,
+          // BullMQ v6 rejects custom job ids that contain ":" and removed `debounce`
+          jobId: jobOpts.jobId?.replaceAll(":", "|"),
+          deduplication: jobOpts.deduplication ?? debounce,
+        },
+      }
+    })
+
+    return await this.queue_.addBulk(jobs)
   }
 
   private async groupEvents<T = unknown>(
@@ -326,6 +492,16 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       )
     })
 
+    this.runInProcessSubscribers(
+      groupedEvents.map((jobData) => ({
+        name: jobData.name,
+        data: jobData.data.data,
+        metadata: this.withPublishedAtMetadata(
+          this.parseEventMetadataDates(jobData.data.metadata)
+        ),
+      }))
+    )
+
     const eventsWithSubscribers = groupedEvents
       .filter((jobData) => {
         const eventSubscribers =
@@ -342,7 +518,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
       }))
 
     if (eventsWithSubscribers.length) {
-      await this.queue_.addBulk(eventsWithSubscribers)
+      await this.addJobs(eventsWithSubscribers)
     }
 
     await this.clearGroupedEvents(eventGroupId)
@@ -377,8 +553,8 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
         this.eventBusRedisConnection_.pttl(`staging:${eventGroupId}`),
       ])
 
-      // Create a pipeline
-      const pipeline = this.eventBusRedisConnection_.pipeline()
+      // Run the rewrite in a transaction so it can't interleave with other writers
+      const pipeline = this.eventBusRedisConnection_.multi()
 
       // Empty the current list
       pipeline.del(`staging:${eventGroupId}`)
@@ -401,7 +577,12 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
         pipeline.pexpire(`staging:${eventGroupId}`, ttl)
       }
 
-      await pipeline.exec()
+      // exec resolves with [err, result] tuples instead of rejecting on a failed command
+      const results = await pipeline.exec()
+      const failed = results?.find(([err]) => err)
+      if (failed) {
+        throw failed[0]
+      }
 
       return
     }

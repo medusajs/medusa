@@ -47,6 +47,8 @@ Alternatively, add the `sslmode=disable` query parameter to your database URL:
 DATABASE_URL=postgres://user:password@host:5432/medusa?sslmode=disable
 ```
 
+Only add `sslmode=disable` when your database doesn't support SSL. The query parameter overrides the `ssl` option, so don't add it when your database requires SSL.
+
 If your database requires SSL, such as a managed database that uses a self-signed certificate, enable SSL by setting the `ssl` property to an object instead:
 
 ```ts title="medusa-config.ts"

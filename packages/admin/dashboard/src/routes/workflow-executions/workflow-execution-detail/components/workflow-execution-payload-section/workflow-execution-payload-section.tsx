@@ -1,24 +1,38 @@
 import { HttpTypes } from "@medusajs/types"
-import { JsonViewSection } from "../../../../../components/common/json-view-section"
-
-type WorkflowExecutionPayloadSectionProps = {
-  execution: HttpTypes.AdminWorkflowExecution
-}
+import { Container, Heading } from "@medusajs/ui"
+import { useTranslation } from "react-i18next"
+import { JsonBlock } from "../../../common/json-block"
 
 export const WorkflowExecutionPayloadSection = ({
   execution,
-}: WorkflowExecutionPayloadSectionProps) => {
-  let payload = execution.context?.data?.payload
+}: {
+  execution: HttpTypes.AdminWorkflowExecution
+}) => {
+  const { t } = useTranslation()
 
-  if (!payload) {
+  const sections = [
+    {
+      title: t("workflowExecutions.inputTitle"),
+      value: execution.context?.data?.payload,
+    },
+    { title: t("workflowExecutions.resultTitle"), value: execution.result },
+  ].filter(({ value }) => value !== undefined && value !== null)
+
+  if (!sections.length) {
     return null
   }
 
-  // payloads may be a primitive, so we need to wrap them in an object
-  // to ensure the JsonViewSection component can render them.
-  if (typeof payload !== "object") {
-    payload = { input: payload }
-  }
-
-  return <JsonViewSection data={payload as object} />
+  return (
+    <div className="flex flex-col gap-3 xl:flex-row">
+      {sections.map(({ title, value }) => (
+        <Container
+          key={title}
+          className="flex min-w-0 flex-1 flex-col gap-y-3 px-6 py-4"
+        >
+          <Heading level="h2">{title}</Heading>
+          <JsonBlock value={value} />
+        </Container>
+      ))}
+    </div>
+  )
 }

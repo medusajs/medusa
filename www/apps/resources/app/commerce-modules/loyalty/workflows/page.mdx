@@ -82,6 +82,14 @@ await addGiftCardToCartWorkflow(container)
   })
 ```
 
+The workflow acquires a lock on the cart while it runs, using the same lock key as the cart completion flow, so it can't run at the same time as the cart's completion. It also throws an error if the cart doesn't exist or is already completed.
+
+<Note title="Tip">
+
+If you create a custom workflow that adds or removes a cart's credit lines, acquire the cart lock with [acquireLockStep](/references/medusa-workflows/steps/acquireLockStep) using the cart's ID as the key, and reject completed carts. Otherwise, your workflow can conflict with the cart's completion.
+
+</Note>
+
 #### validate Hook
 
 <Note>
@@ -109,7 +117,7 @@ The hook receives the workflow `input`, the resolved `cart`, and the resolved `g
 
 ### Remove Gift Card from Cart
 
-Remove a gift card from a cart:
+Remove a gift card from a cart. Like `addGiftCardToCartWorkflow`, this workflow locks the cart while it runs and throws an error if the cart is already completed:
 
 ```ts
 import { removeGiftCardFromCartWorkflow } from "@medusajs/loyalty-plugin/workflows"
@@ -145,13 +153,18 @@ Confirm and debit gift card balances during checkout. This workflow also validat
 ```ts
 import { confirmCartCreditLinesWorkflow } from "@medusajs/loyalty-plugin/workflows"
 
-await confirmCartCreditLinesWorkflow(container)
-  .run({
-    input: {
-      cart_id: "cart_123",
-    },
-  })
+const { result: debits } = await confirmCartCreditLinesWorkflow(
+  container
+).run({
+  input: {
+    cart_id: "cart_123",
+  },
+})
 ```
+
+The workflow returns the debit transactions it created in the store credit accounts.
+
+The Loyalty Plugin runs this workflow in the `beforePaymentAuthorization` hook of Medusa's `completeCartWorkflow`. If the payment authorization fails, the cart completion rolls back and the plugin deletes the created debit transactions, so the gift card and store credit balances are restored.
 
 ## Order Integration Workflows
 

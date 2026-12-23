@@ -1,5 +1,6 @@
 import {
   Alert,
+  Badge,
   Checkbox,
   clx,
   Heading,
@@ -7,7 +8,9 @@ import {
   InlineTip,
   Label,
   Text,
+  Tooltip,
 } from "@medusajs/ui"
+import { InformationCircle } from "@medusajs/icons"
 import {
   FieldArrayWithId,
   useFieldArray,
@@ -15,7 +18,7 @@ import {
   useWatch,
 } from "react-hook-form"
 import { useTranslation } from "react-i18next"
-import { useEffect, useMemo, useState } from "react"
+import { ReactNode, useEffect, useMemo, useState } from "react"
 
 import { Form } from "../../../../../../../components/common/form"
 import { SortableList } from "../../../../../../../components/common/sortable-list"
@@ -42,6 +45,11 @@ type ProductOptionFormValue = {
 
 // An option being assigned during create: either an existing option (full
 // detail) or a brand-new option captured as a title + value names.
+type SortableOption = {
+  id: string
+  option: ProductOptionFormValue
+}
+
 type SelectedOptionInput =
   | Pick<AdminProductOption, "id" | "title" | "values">
   | { title: string; values: string[] }
@@ -69,6 +77,12 @@ const getPermutations = (
     })
   })
 }
+
+type RankedValue = { rank?: number | null }
+
+// The values of a global option are ordered by their rank on the option
+const byRank = (a: RankedValue, b: RankedValue) =>
+  (a.rank ?? Number.MAX_VALUE) - (b.rank ?? Number.MAX_VALUE)
 
 const getVariantName = (options: Record<string, string>) => {
   return Object.values(options).join(" / ")
@@ -181,6 +195,21 @@ export const ProductCreateVariantsSection = ({
     return watchedOptions.map((opt) => opt.id || opt.title)
   }, [watchedOptions])
 
+  // New options have no ID yet, and their titles are unique among the
+  // product's options, so they're keyed by title
+  const sortableOptions = useMemo<SortableOption[]>(
+    () =>
+      // The untitled option added when variants are enabled is a
+      // placeholder until an option is picked, so it isn't listed
+      watchedOptions
+        .filter((option) => option.title)
+        .map((option) => ({
+          id: option.id ?? `new:${option.title}`,
+          option,
+        })),
+    [watchedOptions]
+  )
+
   const handleProductOptionSelect = (optionValues: string[]) => {
     const existingOptionIds = optionValues.filter((val) =>
       knownOptionIds.has(val)
@@ -193,18 +222,24 @@ export const ProductCreateVariantsSection = ({
 
     const watchedOptions = form.getValues("options")
 
-    existingOptionIds.forEach((id) => {
-      const details = optionDetailsById.get(id)
-      if (details) {
-        allSelectedOptions.push(details)
+    // Keep the options in the order they're selected, so that adding or
+    // removing an option doesn't undo the order set by dragging them
+    optionValues.forEach((value) => {
+      if (existingOptionIds.includes(value)) {
+        const details = optionDetailsById.get(value)
+        if (details) {
+          allSelectedOptions.push(details)
+        }
+        return
       }
-    })
 
-    watchedOptions.forEach((opt) => {
-      if (!opt.id && opt.title && newOptionTitles.includes(opt.title)) {
+      const newOption = watchedOptions.find(
+        (opt) => !opt.id && opt.title && opt.title === value
+      )
+      if (newOption && newOptionTitles.includes(value)) {
         allSelectedOptions.push({
-          title: opt.title,
-          values: opt.values || [],
+          title: newOption.title,
+          values: newOption.values || [],
         })
       }
     })
@@ -272,6 +307,7 @@ export const ProductCreateVariantsSection = ({
         const selectedExistingValues =
           productOption?.values
             ?.filter((v) => validValueIds.includes(v.id))
+            .sort(byRank)
             .map((v) => v.value) || []
 
         return {
@@ -305,6 +341,16 @@ export const ProductCreateVariantsSection = ({
     generateAndSetVariants(updatedOptions)
   }
 
+  // The order of the options is their order on the product, and the order of
+  // the variants' option columns. Reordering regenerates the variants, like
+  // changing the options' values does.
+  const handleOptionOrderChange = (items: SortableOption[]) => {
+    const updatedOptions = items.map((item) => item.option)
+
+    form.setValue("options", updatedOptions)
+    generateAndSetVariants(updatedOptions)
+  }
+
   const updateFormWithSelectedValues = (
     selectedProductOptions: SelectedOptionInput[],
     valueSelections: Record<string, string[]>
@@ -318,11 +364,7 @@ export const ProductCreateVariantsSection = ({
 
           const selectedValues = allValues
             .filter((v) => selectedValueIds.includes(v.id))
-            .sort((a, b) => {
-              const rankA = a.rank ?? Number.MAX_VALUE
-              const rankB = b.rank ?? Number.MAX_VALUE
-              return rankA - rankB
-            })
+            .sort(byRank)
             .map((v) => v.value)
 
           return {
@@ -522,93 +564,179 @@ export const ProductCreateVariantsSection = ({
               displayMode="chips"
             />
           </div>
-          {watchedOptions.length > 0 && (
+          {sortableOptions.length > 1 && (
+            <div className="flex flex-col">
+              <Label weight="plus">{t("general.rank")}</Label>
+              <SortableList
+                items={sortableOptions}
+                onChange={handleOptionOrderChange}
+                renderItem={({ id, option: opt }) => (
+                  <SortableList.Item
+                    id={id}
+                    className="border-ui-border-base border-b last:border-b-0"
+                  >
+                    <div className="flex min-w-0 flex-1 items-center gap-x-3 py-3">
+                      <SortableList.DragHandle />
+                      <Text size="small" className="min-w-0 wrap-break-word">
+                        {opt.title}
+                      </Text>
+                      {/* Only global options can be picked here, and options
+                      created here are exclusive */}
+                      {opt.id && (
+                        <Badge size="2xsmall" color="blue">
+                          {t("general.global")}
+                        </Badge>
+                      )}
+                    </div>
+                  </SortableList.Item>
+                )}
+              />
+            </div>
+          )}
+          {sortableOptions.length > 0 && (
             <div className="flex flex-col gap-y-4">
               <div className="flex flex-col">
                 <Label weight="plus">{t("fields.values")}</Label>
                 <Hint>{t("products.create.variants.selectValuesHint")}</Hint>
               </div>
-              <div className="flex flex-col gap-y-3">
-                {watchedOptions.map((opt, index) => {
-                  if (opt.id) {
-                    const productOption = optionDetailsById.get(opt.id)
+              {sortableOptions.map(({ id, option: opt }) => {
+                let field: ReactNode
 
-                    const existingValues = productOption?.values || []
-                    const customValueNames =
-                      opt.values?.filter(
-                        (v) => !existingValues.some((ev) => ev.value === v)
-                      ) || []
+                if (opt.id) {
+                  const productOption = optionDetailsById.get(opt.id)
 
-                    const existingValueOptions = [...existingValues]
-                      .sort((a, b) => {
-                        const rankA = a.rank ?? Number.MAX_VALUE
-                        const rankB = b.rank ?? Number.MAX_VALUE
-                        return rankA - rankB
-                      })
-                      .map((v) => ({
-                        value: v.id,
-                        label: v.value,
-                      }))
+                  const existingValues = productOption?.values || []
+                  const customValueNames =
+                    opt.values?.filter(
+                      (v) => !existingValues.some((ev) => ev.value === v)
+                    ) || []
 
-                    const customValueOptions = customValueNames.map((v) => ({
-                      value: v,
-                      label: v,
+                  const existingValueOptions = [...existingValues]
+                    .sort(byRank)
+                    .map((v) => ({
+                      value: v.id,
+                      label: v.value,
                     }))
 
-                    const valueOptions = [
-                      ...existingValueOptions,
-                      ...customValueOptions,
-                    ]
+                  const customValueOptions = customValueNames.map((v) => ({
+                    value: v,
+                    label: v,
+                  }))
 
-                    return (
-                      <div key={opt.id} className="flex flex-col gap-y-2">
-                        <Label size="small" weight="plus">
-                          {opt.title}
-                        </Label>
-                        <Combobox
-                          value={opt.value_ids ?? []}
-                          onChange={(value) =>
-                            handleValueChange(opt.id!, value as string[])
+                  const valueOptions = [
+                    ...existingValueOptions,
+                    ...customValueOptions,
+                  ]
+
+                  // Show the selected values in the option's order, rather
+                  // than in the order they were picked
+                  const selectedValueIds = new Set(opt.value_ids ?? [])
+                  const knownValueIds = valueOptions.map(
+                    (option) => option.value
+                  )
+                  const orderedValueIds = [
+                    ...knownValueIds.filter((value) =>
+                      selectedValueIds.has(value)
+                    ),
+                    ...[...selectedValueIds].filter(
+                      (value) => !knownValueIds.includes(value)
+                    ),
+                  ]
+
+                  field = (
+                    <Combobox
+                      value={orderedValueIds}
+                      onChange={(value) =>
+                        handleValueChange(opt.id!, value as string[])
+                      }
+                      // onCreateOption={async (values) => {
+                      //   const newValueName =
+                      //     values[values.length - 1]?.trim()
+                      //   if (newValueName && opt.id) {
+                      //     const currentValueIds = opt.value_ids || []
+                      //     handleValueChange(opt.id, [
+                      //       ...currentValueIds,
+                      //       newValueName,
+                      //     ])
+                      //   }
+                      // }}
+                      options={valueOptions}
+                      placeholder={t(
+                        "products.fields.options.variantionsPlaceholder"
+                      )}
+                      displayMode="chips"
+                    />
+                  )
+                } else {
+                  // New options are exclusive to the product, so their
+                  // values are ordered here. The values of existing (global)
+                  // options are ordered from the option itself.
+                  field = (
+                    <>
+                      <ChipInput
+                        value={opt.values ?? []}
+                        onChange={(value) =>
+                          handleNewOptionValueChange(opt.title, value)
+                        }
+                        placeholder={t(
+                          "products.fields.options.variantionsPlaceholder"
+                        )}
+                      />
+                      {(opt.values?.length ?? 0) > 1 && (
+                        <SortableList
+                          items={opt.values.map((value) => ({
+                            id: value,
+                          }))}
+                          onChange={(values) =>
+                            handleNewOptionValueChange(
+                              opt.title,
+                              values.map((value) => value.id)
+                            )
                           }
-                          // onCreateOption={async (values) => {
-                          //   const newValueName =
-                          //     values[values.length - 1]?.trim()
-                          //   if (newValueName && opt.id) {
-                          //     const currentValueIds = opt.value_ids || []
-                          //     handleValueChange(opt.id, [
-                          //       ...currentValueIds,
-                          //       newValueName,
-                          //     ])
-                          //   }
-                          // }}
-                          options={valueOptions}
-                          placeholder={t(
-                            "products.fields.options.variantionsPlaceholder"
-                          )}
-                          displayMode="chips"
-                        />
-                      </div>
-                    )
-                  } else {
-                    return (
-                      <div key={index} className="flex flex-col gap-y-2">
-                        <Label size="small" weight="plus">
-                          {opt.title}
-                        </Label>
-                        <ChipInput
-                          value={opt.values ?? []}
-                          onChange={(value) =>
-                            handleNewOptionValueChange(opt.title, value)
-                          }
-                          placeholder={t(
-                            "products.fields.options.variantionsPlaceholder"
+                          renderItem={(value) => (
+                            <SortableList.Item
+                              id={value.id}
+                              className="border-ui-border-base border-b last:border-b-0"
+                            >
+                              <div className="flex min-w-0 flex-1 items-center gap-x-2 py-1">
+                                <SortableList.DragHandle />
+                                <Text
+                                  size="small"
+                                  className="min-w-0 wrap-break-word"
+                                >
+                                  {value.id}
+                                </Text>
+                              </div>
+                            </SortableList.Item>
                           )}
                         />
-                      </div>
-                    )
-                  }
-                })}
-              </div>
+                      )}
+                    </>
+                  )
+                }
+
+                return (
+                  <div key={id} className="flex min-w-0 flex-col gap-y-2">
+                    <Label
+                      className="flex h-7 items-center gap-x-1"
+                      size="small"
+                      weight="plus"
+                    >
+                      {opt.title}
+                      {/* Only global options can be picked here, and
+                            options created here are exclusive */}
+                      {opt.id && (
+                        <Tooltip
+                          content={t("productOptions.manage.globalOption")}
+                        >
+                          <InformationCircle className="text-ui-fg-subtle pt-px" />
+                        </Tooltip>
+                      )}
+                    </Label>
+                    {field}
+                  </div>
+                )
+              })}
             </div>
           )}
           <div className="grid grid-cols-1 gap-x-4 gap-y-8">

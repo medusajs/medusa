@@ -1,5 +1,6 @@
 import { defineRouteConfig } from "@medusajs/admin-sdk"
 import { LayoutComposer } from "@medusajs/dashboard/components"
+import { usePermissions } from "@medusajs/dashboard/hooks"
 import type { HttpTypes } from "@medusajs/types"
 import {
   Container,
@@ -17,13 +18,23 @@ import { useRegions } from "../../hooks/api/regions"
 import { useSalesChannels } from "../../hooks/api/sales-channels"
 import { useDataTableDateFilters } from "../../hooks/common/use-data-table-date-filters"
 import { useQueryParams } from "../../hooks/common/use-query-params"
+import {
+  CREATE_DRAFT_ORDER_PERMISSIONS,
+  VIEW_DRAFT_ORDER_PERMISSIONS,
+} from "../../lib/permissions"
 import { getFullDate } from "../../lib/utils/date-utils"
 import { useTranslation } from "react-i18next"
 
 const PAGE_SIZE = 20
 
+const Breadcrumb = () => {
+  const { t } = useTranslation()
+
+  return <>{t("draftOrders.domain")}</>
+}
+
 export const handle = {
-  breadcrumb: () => "Draft Orders",
+  breadcrumb: () => <Breadcrumb />,
 }
 
 const List = () => {
@@ -46,6 +57,8 @@ const List = () => {
 
   const columns = useColumns()
   const filters = useFilters()
+  const { hasAllPermissions } = usePermissions()
+  const canCreate = hasAllPermissions(CREATE_DRAFT_ORDER_PERMISSIONS)
 
   if (isError) {
     throw error
@@ -68,10 +81,14 @@ const List = () => {
                 pageSize={PAGE_SIZE}
                 rowCount={count}
                 heading={t("draftOrders.domain")}
-                action={{
-                  label: t("actions.create"),
-                  to: "create",
-                }}
+                action={
+                  canCreate
+                    ? {
+                        label: t("actions.create"),
+                        to: "create",
+                      }
+                    : undefined
+                }
                 rowHref={(row) => `${row.id}`}
                 emptyState={{
                   empty: {
@@ -93,24 +110,28 @@ const List = () => {
 }
 
 export const config = defineRouteConfig({
-  label: "Drafts",
+  label: "draftOrders.domain",
+  translationNs: "translation",
   nested: "/orders",
+  permissions: VIEW_DRAFT_ORDER_PERMISSIONS,
 })
 
 const columnHelper = createDataTableColumnHelper<HttpTypes.AdminOrder>()
 
 const useColumns = () => {
+  const { t } = useTranslation()
+
   return useMemo(
     () => [
       columnHelper.accessor("display_id", {
-        header: "Display ID",
+        header: t("orders.fields.displayId"),
         cell: ({ getValue }) => {
           return `#${getValue()}`
         },
         enableSorting: true,
       }),
       columnHelper.accessor("created_at", {
-        header: "Date",
+        header: t("fields.date"),
         cell: ({ getValue }) => {
           return (
             <Tooltip
@@ -123,33 +144,38 @@ const useColumns = () => {
         enableSorting: true,
       }),
       columnHelper.accessor("customer_id", {
-        header: "Customer",
+        header: t("fields.customer"),
         cell: ({ row }) => {
           return row.original.customer?.email || "-"
         },
         enableSorting: true,
       }),
       columnHelper.accessor("sales_channel_id", {
-        header: "Sales Channel",
+        header: t("fields.salesChannel"),
         cell: ({ row }) => {
           return row.original.sales_channel?.name || "-"
         },
         enableSorting: true,
       }),
       columnHelper.accessor("region_id", {
-        header: "Region",
+        header: t("fields.region"),
         cell: ({ row }) => {
           return row.original.region?.name || "-"
         },
         enableSorting: true,
       }),
     ],
-    []
+    [t]
   )
 }
 
 const useFilters = (): DataTableFilter[] => {
+  const { t } = useTranslation()
   const dateFilterOptions = useDataTableDateFilters()
+  const { hasPermission } = usePermissions()
+  const canReadCustomers = hasPermission("customer:read")
+  const canReadSalesChannels = hasPermission("sales_channel:read")
+  const canReadRegions = hasPermission("region:read")
 
   const { customers } = useCustomers(
     {
@@ -158,6 +184,7 @@ const useFilters = (): DataTableFilter[] => {
     },
     {
       throwOnError: true,
+      enabled: canReadCustomers,
     }
   )
 
@@ -168,6 +195,7 @@ const useFilters = (): DataTableFilter[] => {
     },
     {
       throwOnError: true,
+      enabled: canReadSalesChannels,
     }
   )
 
@@ -176,14 +204,16 @@ const useFilters = (): DataTableFilter[] => {
       limit: 1000,
       fields: "id,name",
     },
-    { throwOnError: true }
+    { throwOnError: true, enabled: canReadRegions }
   )
 
   return useMemo(() => {
-    return [
-      {
+    const filters: DataTableFilter[] = []
+
+    if (canReadCustomers) {
+      filters.push({
         id: "customer_id",
-        label: "Customer",
+        label: t("fields.customer"),
         options:
           customers
             ?.filter(
@@ -195,30 +225,46 @@ const useFilters = (): DataTableFilter[] => {
               value: customer.id,
             })) ?? [],
         type: "select",
-      },
-      {
+      })
+    }
+
+    if (canReadSalesChannels) {
+      filters.push({
         id: "sales_channel_id",
-        label: "Sales Channel",
+        label: t("fields.salesChannel"),
         options:
           sales_channels?.map((sales_channel) => ({
             label: sales_channel.name,
             value: sales_channel.id,
           })) ?? [],
         type: "select",
-      },
-      {
+      })
+    }
+
+    if (canReadRegions) {
+      filters.push({
         id: "region_id",
-        label: "Region",
+        label: t("fields.region"),
         options:
           regions?.map((region) => ({
             label: region.name,
             value: region.id,
           })) ?? [],
         type: "select",
-      },
-      ...dateFilterOptions,
-    ] satisfies DataTableFilter[]
-  }, [customers, sales_channels, regions, dateFilterOptions])
+      })
+    }
+
+    return [...filters, ...dateFilterOptions]
+  }, [
+    t,
+    canReadCustomers,
+    canReadSalesChannels,
+    canReadRegions,
+    customers,
+    sales_channels,
+    regions,
+    dateFilterOptions,
+  ])
 }
 
 type UseDraftOrderTableQueryProps = {

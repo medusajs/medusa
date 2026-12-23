@@ -6,6 +6,8 @@ import jwt from "jsonwebtoken"
 import {
   adminHeaders,
   createAdminUser,
+  generatePublishableKey,
+  generateStoreHeaders,
 } from "../../../../helpers/create-admin-user"
 
 jest.setTimeout(100000)
@@ -219,6 +221,46 @@ medusaIntegrationTestRunner({
         expect(signup.response.status).toEqual(401)
         expect(signup.response.data.message).toEqual(
           "Invalid email or password"
+        )
+      })
+
+      it("should allow an admin identity to sign in as a customer to create a customer account by default", async () => {
+        const publishableKey = await generatePublishableKey(container)
+        const storeHeaders = generateStoreHeaders({ publishableKey })
+
+        const register = await api
+          .post("/auth/customer/emailpass/register", {
+            email: "admin@medusa.js",
+            password: "somepassword",
+          })
+          .catch((e) => e)
+
+        expect(register.response.status).toEqual(401)
+
+        const login = await api.post("/auth/customer/emailpass", {
+          email: "admin@medusa.js",
+          password: "somepassword",
+        })
+
+        expect(login.status).toEqual(200)
+        expect(jwt.decode(login.data.token)).toEqual(
+          expect.objectContaining({ actor_type: "customer", actor_id: "" })
+        )
+
+        const customer = await api.post(
+          "/store/customers",
+          { email: "admin@medusa.js", first_name: "Admin" },
+          {
+            headers: {
+              authorization: `Bearer ${login.data.token}`,
+              ...storeHeaders.headers,
+            },
+          }
+        )
+
+        expect(customer.status).toEqual(200)
+        expect(customer.data.customer).toEqual(
+          expect.objectContaining({ email: "admin@medusa.js" })
         )
       })
     })
@@ -687,6 +729,137 @@ medusaIntegrationTestRunner({
 
       expect(decodedOriginalToken.iat).toBeLessThan(decodedRefreshedToken.iat)
       expect(decodedOriginalToken.exp).toBeLessThan(decodedRefreshedToken.exp)
+    })
+
+    it("should refuse to refresh a token issued before the password was reset", async () => {
+      const email = "stale-token@medusa-commerce.com"
+
+      const signup = await api.post("/auth/user/emailpass/register", {
+        email,
+        password: "secret_password",
+      })
+      const staleHeaders = {
+        headers: { authorization: `Bearer ${signup.data.token}` },
+      }
+
+      const beforeReset = await api.post(
+        "/auth/token/refresh",
+        {},
+        staleHeaders
+      )
+      expect(beforeReset.status).toEqual(200)
+
+      // JWT issue dates have a one second resolution
+      await new Promise((resolve) => setTimeout(resolve, 1100))
+
+      const { result: resetToken } = await generateResetPasswordTokenWorkflow(
+        container
+      ).run({
+        input: {
+          entityId: email,
+          actorType: "user",
+          provider: "emailpass",
+          secret: "test",
+        },
+      })
+
+      await api.post(
+        `/auth/user/emailpass/update`,
+        { password: "new_password" },
+        { headers: { authorization: `Bearer ${resetToken}` } }
+      )
+
+      for (const token of [signup.data.token, beforeReset.data.token]) {
+        const staleRefresh = await api
+          .post(
+            "/auth/token/refresh",
+            {},
+            { headers: { authorization: `Bearer ${token}` } }
+          )
+          .catch((e) => e.response)
+
+        expect(staleRefresh.status).toEqual(401)
+        expect(staleRefresh.data.token).toBeUndefined()
+      }
+
+      const login = await api.post("/auth/user/emailpass", {
+        email,
+        password: "new_password",
+      })
+
+      const freshRefresh = await api.post(
+        "/auth/token/refresh",
+        {},
+        { headers: { authorization: `Bearer ${login.data.token}` } }
+      )
+
+      expect(freshRefresh.status).toEqual(200)
+      expect(freshRefresh.data).toEqual({ token: expect.any(String) })
+    })
+
+    it("should reject a session created before the password was reset", async () => {
+      const email = "admin@medusa.js"
+
+      const login = await api.post("/auth/user/emailpass", {
+        email,
+        password: "somepassword",
+      })
+      const createSession = await api.post(
+        "/auth/session",
+        {},
+        { headers: { authorization: `Bearer ${login.data.token}` } }
+      )
+      const [cookie] = createSession.headers["set-cookie"][0].split(";")
+      const cookieHeaders = { headers: { Cookie: cookie } }
+
+      const beforeReset = await api.get("/admin/users/me", cookieHeaders)
+      expect(beforeReset.status).toEqual(200)
+
+      // JWT issue dates have a one second resolution
+      await new Promise((resolve) => setTimeout(resolve, 1100))
+
+      const { result: resetToken } = await generateResetPasswordTokenWorkflow(
+        container
+      ).run({
+        input: {
+          entityId: email,
+          actorType: "user",
+          provider: "emailpass",
+          secret: "test",
+        },
+      })
+
+      await api.post(
+        `/auth/user/emailpass/update`,
+        { password: "new_password" },
+        { headers: { authorization: `Bearer ${resetToken}` } }
+      )
+
+      const afterReset = await api
+        .get("/admin/users/me", cookieHeaders)
+        .catch((e) => e.response)
+      expect(afterReset.status).toEqual(401)
+
+      const staleRefresh = await api
+        .post("/auth/token/refresh", {}, cookieHeaders)
+        .catch((e) => e.response)
+      expect(staleRefresh.status).toEqual(401)
+
+      const newLogin = await api.post("/auth/user/emailpass", {
+        email,
+        password: "new_password",
+      })
+      const newSession = await api.post(
+        "/auth/session",
+        {},
+        { headers: { authorization: `Bearer ${newLogin.data.token}` } }
+      )
+      const [newCookie] = newSession.headers["set-cookie"][0].split(";")
+
+      const withNewSession = await api.get("/admin/users/me", {
+        headers: { Cookie: newCookie },
+      })
+      expect(withNewSession.status).toEqual(200)
     })
 
     it("should preserve custom app_metadata fields on token refresh", async () => {

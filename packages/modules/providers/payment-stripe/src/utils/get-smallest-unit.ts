@@ -1,6 +1,10 @@
 import { BigNumberInput } from "@medusajs/framework/types"
 import { BigNumber, MathBN } from "@medusajs/framework/utils"
 
+// Stripe takes these as two-decimal amounts but only accepts whole units (amount ending in 00)
+// https://docs.stripe.com/currencies#special-cases
+const WHOLE_UNIT_TWO_DECIMAL_CURRENCIES = ["ISK", "UGX"]
+
 function getCurrencyMultiplier(currency) {
   const currencyMultipliers = {
     0: [
@@ -14,7 +18,6 @@ function getCurrencyMultiplier(currency) {
       "MGA",
       "PYG",
       "RWF",
-      "UGX",
       "VND",
       "VUV",
       "XAF",
@@ -47,6 +50,10 @@ export function getSmallestUnit(
   currency: string
 ): number {
   const multiplier = getCurrencyMultiplier(currency)
+
+  if (WHOLE_UNIT_TWO_DECIMAL_CURRENCIES.includes(currency.toUpperCase())) {
+    amount = Math.round(new BigNumber(amount).numeric)
+  }
 
   let amount_ =
     Math.round(new BigNumber(MathBN.mult(amount, multiplier)).numeric) /

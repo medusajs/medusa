@@ -1,7 +1,7 @@
 export const generatedSidebars = [
   {
     "sidebar_id": "user-guide",
-    "title": "User Guide",
+    "title": "Merchant Guide",
     "items": [
       {
         "loaded": true,
@@ -64,6 +64,14 @@ export const generatedSidebars = [
             "type": "link",
             "path": "/tips/table-views",
             "title": "Configure Table Views",
+            "description": "",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "path": "/tips/login-options",
+            "title": "Login Options",
             "description": "",
             "children": []
           }
@@ -468,6 +476,35 @@ export const generatedSidebars = [
           {
             "loaded": true,
             "type": "link",
+            "title": "Roles",
+            "path": "/settings/roles",
+            "children": [
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Common Roles",
+                "path": "/settings/roles/common-roles",
+                "children": []
+              }
+            ]
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "Policies",
+            "path": "/settings/policies",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "Audit Logs",
+            "path": "/settings/audit-logs",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
             "title": "Regions",
             "path": "/settings/regions",
             "children": []
@@ -598,6 +635,13 @@ export const generatedSidebars = [
             "type": "link",
             "title": "Search Indexes",
             "path": "/settings/search",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "Announcements",
+            "path": "/settings/announcements",
             "children": []
           }
         ]

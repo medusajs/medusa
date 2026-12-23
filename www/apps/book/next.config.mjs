@@ -4,6 +4,7 @@ import rehypeSlug from "rehype-slug"
 import {
   brokenLinkCheckerPlugin,
   localLinksRehypePlugin,
+  mdContentOverrideRehypePlugin,
   cloudinaryImgRehypePlugin,
   pageNumberRehypePlugin,
   crossProjectLinksPlugin,
@@ -14,7 +15,7 @@ import {
 import path from "path"
 import redirects from "./utils/redirects.mjs"
 import { generatedSidebars } from "./generated/sidebar.mjs"
-import { catchBadRedirects } from "build-scripts"
+import { catchBadRedirects, withMdxWebpackLayers } from "build-scripts"
 import remarkFrontmatter from "remark-frontmatter"
 import withExtractedTableOfContents from "@stefanprobst/rehype-extract-toc"
 
@@ -103,6 +104,7 @@ const withMDX = mdx({
         },
       ],
       [withExtractedTableOfContents],
+      [mdContentOverrideRehypePlugin],
     ],
     remarkPlugins: [[remarkFrontmatter], [remarkAttachFrontmatterDataPlugin]],
     recmaPlugins: [[recmaInjectMdxDataPlugin]],
@@ -114,13 +116,14 @@ const withMDX = mdx({
 const nextConfig = {
   // Configure `pageExtensions` to include MDX files
   pageExtensions: ["js", "jsx", "mdx", "ts", "tsx"],
+  agentRules: false,
 
   transpilePackages: ["docs-ui"],
   async rewrites() {
     return {
       beforeFiles: [
         {
-          source: "/:file(llms\\.txt|llms-full\\.txt)",
+          source: "/:file(llms\\.txt|llms-full\\.txt|SKILL\\.md)",
           destination: "/llms-content/:file",
         },
         {
@@ -133,22 +136,22 @@ const nextConfig = {
         },
         {
           source:
-            "/:first((?!resources|api|ui|user-guide|cloud|md-content)[^/]+)/:rest*/index.html.md",
+            "/:first((?!resources|api|ui|user-guide|cloud|md-content|llms-content)[^/]+)/:rest*/index.html.md",
           destination: "/md-content/:first/:rest*",
         },
         {
           source:
-            "/:first((?!resources|api|ui|user-guide|cloud|md-content)[^/]+)/:rest*/index.md",
+            "/:first((?!resources|api|ui|user-guide|cloud|md-content|llms-content)[^/]+)/:rest*/index.md",
           destination: "/md-content/:first/:rest*",
         },
         {
           source:
-            "/:first((?!resources|api|ui|user-guide|cloud|md-content)[^/]+)/:rest*.md",
+            "/:first((?!resources|api|ui|user-guide|cloud|md-content|llms-content)[^/]+)/:rest*.md",
           destination: "/md-content/:first/:rest*",
         },
         {
           source:
-            "/:first((?!resources|api|ui|user-guide|cloud|md-content)[^/]+)/:rest*/",
+            "/:first((?!resources|api|ui|user-guide|cloud|md-content|llms-content)[^/]+)/:rest*/",
           has: [
             {
               type: "header",
@@ -171,7 +174,7 @@ const nextConfig = {
         },
         {
           source:
-            "/:first((?!resources|api|ui|user-guide|cloud|md-content)[^/]+)/:rest*",
+            "/:first((?!resources|api|ui|user-guide|cloud|md-content|agents|llms-content|robots\\.txt|\\.well-known)[^/]+)/:rest*",
           has: [
             {
               type: "header",
@@ -273,82 +276,40 @@ const nextConfig = {
           destination: `${process.env.NEXT_PUBLIC_CLOUD_URL || "https://localhost:3001"}/cloud/:path*`,
           basePath: false,
         },
-        // MCP OAuth discovery — RFC 9728 path-component variants (strip /mcp suffix)
-        {
-          source: "/.well-known/oauth-protected-resource/mcp",
-          destination: `${
-            process.env.NEXT_MCP_BASE_URL || "http://localhost:3001"
-          }/.well-known/oauth-protected-resource`,
-          basePath: false,
-        },
-        {
-          source: "/.well-known/oauth-authorization-server/mcp",
-          destination: `${
-            process.env.NEXT_MCP_BASE_URL || "http://localhost:3001"
-          }/.well-known/oauth-authorization-server`,
-          basePath: false,
-        },
-        {
-          source: "/.well-known/openid-configuration/mcp",
-          destination: `${
-            process.env.NEXT_MCP_BASE_URL || "http://localhost:3001"
-          }/.well-known/openid-configuration`,
-          basePath: false,
-        },
-        // MCP OAuth discovery — standard paths
-        {
-          source: "/.well-known/oauth-protected-resource",
-          destination: `${
-            process.env.NEXT_MCP_BASE_URL || "http://localhost:3001"
-          }/.well-known/oauth-protected-resource`,
-          basePath: false,
-        },
-        {
-          source: "/.well-known/oauth-authorization-server",
-          destination: `${
-            process.env.NEXT_MCP_BASE_URL || "http://localhost:3001"
-          }/.well-known/oauth-authorization-server`,
-          basePath: false,
-        },
-        {
-          source: "/.well-known/openid-configuration",
-          destination: `${
-            process.env.NEXT_MCP_BASE_URL || "http://localhost:3001"
-          }/.well-known/openid-configuration`,
-          basePath: false,
-        },
-        // MCP Dynamic Client Registration
-        {
-          source: "/register",
-          destination: `${
-            process.env.NEXT_MCP_BASE_URL || "http://localhost:3001"
-          }/oauth/register`,
-          basePath: false,
-        },
-        {
-          source: "/oauth/register",
-          destination: `${
-            process.env.NEXT_MCP_BASE_URL || "http://localhost:3001"
-          }/oauth/register`,
-          basePath: false,
-        },
-        {
-          source: "/mcp",
-          destination:
-            process.env.NEXT_MCP_SERVER_URL || "http://localhost:3001/mcp",
-          basePath: false,
-        },
       ],
     }
   },
   async headers() {
     return [
       {
+        source: "/:path((?!_next/).*)",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=3600, must-revalidate",
+          },
+        ],
+      },
+      {
         source: "/",
         headers: [
           {
             key: "Cache-Control",
             value: "public, max-age=3600, must-revalidate",
+          },
+          {
+            key: "Link",
+            value: [
+              `</.well-known/api-catalog>; rel="api-catalog"`,
+              `</api/store>; rel="service-doc"`,
+              `</api/admin>; rel="service-doc"`,
+              `</api/download/store>; rel="service-desc"; type="application/yaml"`,
+              `</api/download/admin>; rel="service-desc"; type="application/yaml"`,
+              `</index.html.md>; rel="alternate"; type="text/markdown"`,
+              `</llms.txt>; rel="describedby"; type="text/plain"`,
+              `</SKILL.md>; rel="describedby"; type="text/markdown"`,
+              `</.well-known/ai-catalog.json>; rel="describedby"; type="application/json"`,
+            ].join(", "),
           },
         ],
       },
@@ -375,4 +336,4 @@ const nextConfig = {
   },
 }
 
-export default withMDX(nextConfig)
+export default withMdxWebpackLayers(withMDX(nextConfig))

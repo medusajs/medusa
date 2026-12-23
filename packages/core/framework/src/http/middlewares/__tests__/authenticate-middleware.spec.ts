@@ -1,12 +1,22 @@
 import { ContainerRegistrationKeys, Modules } from "@medusajs/utils"
+import { generateKeyPairSync } from "crypto"
 import { NextFunction } from "express"
 import { sign } from "jsonwebtoken"
-import { authenticate, AuthType } from "../authenticate-middleware"
+import {
+  authenticate,
+  AuthType,
+  getAuthContextFromJwtToken,
+} from "../authenticate-middleware"
 import { MedusaRequest, MedusaResponse } from "../../types"
 
 type ResolveOverrides = {
   jwtSecret?: string
   apiKeyModule?: { authenticate: jest.Mock }
+  authModule?: {
+    listAuthMfa: jest.Mock
+    listProviderIdentities?: jest.Mock
+    getCredentialsUpdatedAt?: jest.Mock
+  }
 }
 
 const createRequest = (
@@ -32,6 +42,14 @@ const createRequest = (
       return (
         overrides.apiKeyModule ?? {
           authenticate: jest.fn().mockResolvedValue(null),
+        }
+      )
+    }
+
+    if (key === Modules.AUTH) {
+      return (
+        overrides.authModule ?? {
+          listAuthMfa: jest.fn().mockResolvedValue([]),
         }
       )
     }
@@ -132,6 +150,81 @@ describe("authenticate middleware", () => {
         next
       )
 
+      expect(next).toHaveBeenCalled()
+    })
+
+    it("rejects a token issued before MFA was enabled", async () => {
+      const authModule = {
+        listAuthMfa: jest.fn().mockResolvedValue([{ id: "authmfa_1" }]),
+      }
+      const req = createRequest(
+        {
+          authorization: createBearer({
+            mfa_enabled: false,
+            mfa_challenge_completed_at: null,
+          }),
+        },
+        { authModule }
+      )
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["bearer"])(req, res, next)
+
+      expect(authModule.listAuthMfa).toHaveBeenCalledWith(
+        { auth_identity_id: "authid_1", status: "enabled" },
+        { select: ["id"], take: 1 }
+      )
+      expect(next).not.toHaveBeenCalled()
+      expect(res.status).toHaveBeenCalledWith(401)
+    })
+
+    it("rejects a session issued before MFA was enabled", async () => {
+      const authModule = {
+        listAuthMfa: jest.fn().mockResolvedValue([{ id: "authmfa_1" }]),
+      }
+      const req = createRequest(
+        {
+          session: {
+            auth_context: {
+              actor_id: "user_1",
+              actor_type: "user",
+              auth_identity_id: "authid_1",
+              app_metadata: {},
+              user_metadata: {},
+              mfa_enabled: false,
+            },
+          } as unknown as MedusaRequest["session"],
+        },
+        { authModule }
+      )
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["session"])(req, res, next)
+
+      expect(next).not.toHaveBeenCalled()
+      expect(res.status).toHaveBeenCalledWith(401)
+    })
+
+    it("does not look up MFA when the route doesn't require it", async () => {
+      const authModule = {
+        listAuthMfa: jest.fn().mockResolvedValue([{ id: "authmfa_1" }]),
+      }
+      const req = createRequest(
+        { authorization: createBearer({ mfa_enabled: false }) },
+        { authModule }
+      )
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["bearer"], { requireMfa: false })(
+        req,
+        res,
+        next
+      )
+
+      expect(authModule.listAuthMfa).not.toHaveBeenCalled()
       expect(next).toHaveBeenCalled()
     })
 
@@ -332,5 +425,155 @@ describe("authenticate middleware", () => {
     expect((req as any).auth_context).toEqual(
       expect.objectContaining({ actor_id: "apk_1", actor_type: "api-key" })
     )
+  })
+
+  describe("session issued before the credentials were updated", () => {
+    const issuedAt = Math.floor(Date.now() / 1000)
+
+    const createSession = () =>
+      ({
+        auth_context: {
+          actor_id: "user_1",
+          actor_type: "user",
+          auth_identity_id: "authid_1",
+          auth_provider: "emailpass",
+          app_metadata: {},
+          user_metadata: {},
+          iat: issuedAt,
+        },
+      }) as unknown as MedusaRequest["session"]
+
+    const createAuthModule = (credentialsUpdatedAt: Date | null) => ({
+      listAuthMfa: jest.fn().mockResolvedValue([]),
+      listProviderIdentities: jest
+        .fn()
+        .mockResolvedValue([{ id: "provid_1", provider: "emailpass" }]),
+      getCredentialsUpdatedAt: jest
+        .fn()
+        .mockResolvedValue(credentialsUpdatedAt),
+    })
+
+    it("rejects the session and removes its auth context", async () => {
+      const session = createSession()
+      const authModule = createAuthModule(new Date((issuedAt + 10) * 1000))
+      const req = createRequest({ session }, { authModule })
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["session", "bearer"])(req, res, next)
+
+      expect(authModule.listProviderIdentities).toHaveBeenCalledWith(
+        { auth_identity_id: "authid_1", provider: "emailpass" },
+        { take: 1 }
+      )
+      expect(next).not.toHaveBeenCalled()
+      expect(res.status).toHaveBeenCalledWith(401)
+      expect(session.auth_context).toBeUndefined()
+    })
+
+    it("allows the session when the credentials were updated before it was issued", async () => {
+      const session = createSession()
+      const authModule = createAuthModule(new Date((issuedAt - 10) * 1000))
+      const req = createRequest({ session }, { authModule })
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["session"])(req, res, next)
+
+      expect(next).toHaveBeenCalled()
+      expect(session.auth_context).toBeDefined()
+    })
+
+    it("allows the session when the credentials were never updated", async () => {
+      const session = createSession()
+      const authModule = createAuthModule(null)
+      const req = createRequest({ session }, { authModule })
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["session"])(req, res, next)
+
+      expect(next).toHaveBeenCalled()
+    })
+  })
+
+  describe("getAuthContextFromJwtToken with a public key", () => {
+    const { publicKey, privateKey } = generateKeyPairSync("rsa", {
+      modulusLength: 2048,
+      publicKeyEncoding: { type: "spki", format: "pem" },
+      privateKeyEncoding: { type: "pkcs8", format: "pem" },
+    })
+    const escapedPublicKey = publicKey.replace(/\n/g, "\\n")
+    const payload = {
+      actor_id: "user_forged",
+      actor_type: "user",
+      auth_identity_id: "authid_1",
+    }
+
+    it("rejects an HS256 token signed with a public key that can't be parsed", () => {
+      const forged = sign(payload, escapedPublicKey, { algorithm: "HS256" })
+
+      const authContext = getAuthContextFromJwtToken(
+        `Bearer ${forged}`,
+        "test-secret",
+        ["bearer"],
+        ["user"],
+        escapedPublicKey,
+        {}
+      )
+
+      expect(authContext).toBeNull()
+    })
+
+    it("rejects an HS256 token signed with the public key", () => {
+      const forged = sign(payload, publicKey, { algorithm: "HS256" })
+
+      const authContext = getAuthContextFromJwtToken(
+        `Bearer ${forged}`,
+        "test-secret",
+        ["bearer"],
+        ["user"],
+        publicKey,
+        {}
+      )
+
+      expect(authContext).toBeNull()
+    })
+
+    it("accepts an RS256 token signed with the private key", () => {
+      const token = sign(payload, privateKey, { algorithm: "RS256" })
+
+      const authContext = getAuthContextFromJwtToken(
+        `Bearer ${token}`,
+        "test-secret",
+        ["bearer"],
+        ["user"],
+        publicKey,
+        {}
+      )
+
+      expect(authContext).toEqual(
+        expect.objectContaining({ actor_id: "user_forged" })
+      )
+    })
+  })
+
+  describe("prototype pollution", () => {
+    afterEach(() => {
+      delete (Object.prototype as any).allowUnauthenticated
+    })
+
+    it("does not treat a polluted prototype flag as an allow-unauthenticated option", async () => {
+      ;(Object.prototype as any).allowUnauthenticated = true
+
+      const req = createRequest({})
+      const res = createResponse()
+      const next = jest.fn() as NextFunction
+
+      await authenticate("user", ["bearer"])(req, res, next)
+
+      expect(next).not.toHaveBeenCalled()
+      expect(res.status).toHaveBeenCalledWith(401)
+    })
   })
 })

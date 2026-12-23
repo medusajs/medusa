@@ -4,10 +4,12 @@ import {
   buildIndexPlan,
   buildQueryPlan,
   fromSearchDocument,
+  packAggregations,
   parseFacetResults,
   parseHighlights,
   toSearchDocument,
   toSearchFilter,
+  unpackResults,
 } from ".."
 
 const definition: SearchTypes.ResolvedSearchIndexDefinition = {
@@ -186,7 +188,7 @@ describe("Medusa search utilities", () => {
     ])
   })
 
-  it("builds weighted BM25 and offset over-fetching", () => {
+  it("builds weighted BM25 and pages with offset", () => {
     const query = buildQueryPlan(
       {
         index: definition,
@@ -207,7 +209,27 @@ describe("Medusa search utilities", () => {
       "ContainsAllTokens",
       "red shoe",
     ])
-    expect(query.query.limit).toBe(15)
+    expect(query.query.limit).toBe(5)
+    expect(query.query.offset).toBe(10)
+  })
+
+  it("over-fetches instead of using offset when deduplicating", () => {
+    const query = buildQueryPlan(
+      {
+        index: definition,
+        q: "red shoe",
+        attributes_to_retrieve: ["title"],
+        pagination: { skip: 10, take: 5 },
+        search_options: { distinct: "status" },
+      },
+      plan
+    )
+
+    expect(query.query.limit).toEqual({
+      total: 15,
+      per: { attributes: ["status"], limit: 1 },
+    })
+    expect(query.query.offset).toBeUndefined()
   })
 
   it("ANDs the text match filter with attribute filters", () => {
@@ -450,7 +472,7 @@ describe("Medusa search utilities", () => {
     ])
   })
 
-  it("builds stats facets as min/max rank queries plus separate Count and Sum aggregations", () => {
+  it("builds a stats facet as one Min/Max/Count/Sum/Avg aggregation", () => {
     const queries = buildFacetQueries(
       {
         index: definition,
@@ -463,40 +485,15 @@ describe("Medusa search utilities", () => {
       plan
     )
 
-    expect(queries).toHaveLength(4)
-    expect(queries.map((query) => query.stats)).toEqual([
-      "min",
-      "max",
-      "count",
-      "sum",
-    ])
-
-    const present: unknown = [
-      "And",
-      [
-        ["title", "ContainsAllTokens", "chair"],
-        ["price", "NotEq", null],
-      ],
-    ]
-
+    expect(queries).toHaveLength(1)
     expect(queries[0].query).toEqual({
-      rank_by: ["price", "asc"],
-      limit: 1,
-      include_attributes: ["price"],
-      filters: present,
-    })
-    expect(queries[1].query).toEqual({
-      rank_by: ["price", "desc"],
-      limit: 1,
-      include_attributes: ["price"],
-      filters: present,
-    })
-    expect(queries[2].query).toEqual({
-      aggregate_by: { count: ["Count"] },
-      filters: ["title", "ContainsAllTokens", "chair"],
-    })
-    expect(queries[3].query).toEqual({
-      aggregate_by: { sum: ["Sum", "price"] },
+      aggregate_by: {
+        min: ["Min", "price"],
+        max: ["Max", "price"],
+        count: ["Count"],
+        sum: ["Sum", "price"],
+        avg: ["Avg", "price"],
+      },
       filters: ["title", "ContainsAllTokens", "chair"],
     })
   })
@@ -519,23 +516,27 @@ describe("Medusa search utilities", () => {
       plan
     )
 
-    expect(dated.map((query) => query.stats)).toEqual(["min", "max", "count"])
-    expect(dated[2].query.aggregate_by).toEqual({ count: ["Count"] })
+    expect(dated[0].query.aggregate_by).toEqual({
+      min: ["Min", "created_at"],
+      max: ["Max", "created_at"],
+      count: ["Count"],
+    })
     expect(
       parseFacetResults(numeric, [
-        { rows: [{ id: "prod_1", price: 10 }] },
-        { rows: [{ id: "prod_2", price: 80 }] },
-        { aggregations: { count: 3 } },
-        { aggregations: { sum: 90 } },
+        { aggregations: { min: 10, max: 80, count: 3, sum: 90, avg: 30 } },
       ])
     ).toEqual({
-      price: { type: "stats", min: 10, max: 80, count: 3, sum: 90 },
+      price: { type: "stats", min: 10, max: 80, count: 3, sum: 90, avg: 30 },
     })
     expect(
       parseFacetResults(dated, [
-        { rows: [{ id: "prod_1", created_at: "2024-01-15T00:00:00.000Z" }] },
-        { rows: [{ id: "prod_2", created_at: "2024-06-01T00:00:00.000Z" }] },
-        { aggregations: { count: 2 } },
+        {
+          aggregations: {
+            min: "2024-01-15T00:00:00.000Z",
+            max: "2024-06-01T00:00:00.000Z",
+            count: 2,
+          },
+        },
       ])
     ).toEqual({
       created_at: {
@@ -547,7 +548,7 @@ describe("Medusa search utilities", () => {
     })
   })
 
-  it("treats missing min/max rows as zero", () => {
+  it("treats aggregates omitted over all-null values as zero", () => {
     const queries = buildFacetQueries(
       {
         index: definition,
@@ -558,13 +559,9 @@ describe("Medusa search utilities", () => {
     )
 
     expect(
-      parseFacetResults(queries, [
-        { rows: [] },
-        { rows: [] },
-        { aggregations: { count: 0 } },
-      ])
+      parseFacetResults(queries, [{ aggregations: { count: 0, sum: 0 } }])
     ).toEqual({
-      price: { type: "stats", min: 0, max: 0, count: 0 },
+      price: { type: "stats", min: 0, max: 0, count: 0, sum: 0 },
     })
   })
 
@@ -655,7 +652,7 @@ describe("Medusa search utilities", () => {
       const query = buildQueryPlan(
         {
           index: definition,
-          q: "shoo",
+          q: "sneakr",
           attributes_to_retrieve: ["title"],
           search_options: { typo_tolerance: true },
         },
@@ -665,14 +662,14 @@ describe("Medusa search utilities", () => {
       expect(query.query.rank_by).toEqual([
         "Sum",
         [
-          ["Product", 3, ["title", "BM25", "shoo"]],
+          ["Product", 3, ["title", "BM25", "sneakr"]],
           [
             "Product",
             0.01,
             [
               "title",
               "Fuzzy",
-              "shoo",
+              "sneakr",
               {
                 max_edit_distance: [
                   { min_query_chars: 6, distance: 1 },
@@ -687,11 +684,11 @@ describe("Medusa search utilities", () => {
       expect(query.query.filters).toEqual([
         "Or",
         [
-          ["title", "ContainsAllTokens", "shoo"],
+          ["title", "ContainsAllTokens", "sneakr"],
           [
             "title",
             "Fuzzy",
-            "shoo",
+            "sneakr",
             {
               max_edit_distance: [
                 { min_query_chars: 6, distance: 1 },
@@ -704,7 +701,7 @@ describe("Medusa search utilities", () => {
       ])
     })
 
-    it("honors custom index-level edit-distance thresholds and requires every word to match", () => {
+    it("honors custom index-level edit-distance thresholds and matches words under them exactly", () => {
       const custom = buildIndexPlan({
         ...definition,
         settings: {
@@ -718,7 +715,7 @@ describe("Medusa search utilities", () => {
       const query = buildQueryPlan(
         {
           index: definition,
-          q: "red shoo",
+          q: "red sneakerz",
           attributes_to_retrieve: ["title"],
           search_options: { typo_tolerance: true },
         },
@@ -728,29 +725,18 @@ describe("Medusa search utilities", () => {
       expect(query.query.rank_by).toEqual([
         "Sum",
         [
-          ["Product", 3, ["title", "BM25", "red shoo"]],
+          ["Product", 3, ["title", "BM25", "red sneakerz"]],
           [
             "Product",
             0.01,
             [
               "And",
               [
+                ["title", "ContainsAllTokens", "red"],
                 [
                   "title",
                   "Fuzzy",
-                  "red",
-                  {
-                    max_edit_distance: [
-                      { min_query_chars: 8, distance: 1 },
-                      { min_query_chars: 12, distance: 2 },
-                    ],
-                    case_sensitive: false,
-                  },
-                ],
-                [
-                  "title",
-                  "Fuzzy",
-                  "shoo",
+                  "sneakerz",
                   {
                     max_edit_distance: [
                       { min_query_chars: 8, distance: 1 },
@@ -780,7 +766,7 @@ describe("Medusa search utilities", () => {
       const query = buildQueryPlan(
         {
           index: definition,
-          q: "shoo",
+          q: "sneakerz",
           attributes_to_retrieve: ["title"],
           search_options: { typo_tolerance: true },
         },
@@ -798,7 +784,7 @@ describe("Medusa search utilities", () => {
       const query = buildQueryPlan(
         {
           index: definition,
-          q: "red shoo",
+          q: "running sneakr",
           attributes_to_retrieve: ["title"],
           search_options: { typo_tolerance: true, match_strategy: "any" },
         },
@@ -807,6 +793,70 @@ describe("Medusa search utilities", () => {
 
       const fuzzyClause = (query.query.rank_by as any)[1][1][2]
       expect(fuzzyClause[0]).toBe("Or")
+    })
+
+    it("leaves out words under the threshold when match_strategy is any", () => {
+      const query = buildQueryPlan(
+        {
+          index: definition,
+          q: "red sneakr",
+          attributes_to_retrieve: ["title"],
+          search_options: { typo_tolerance: true, match_strategy: "any" },
+        },
+        plan
+      )
+
+      const fuzzyClause = (query.query.rank_by as any)[1][1][2]
+      expect(fuzzyClause.slice(0, 3)).toEqual(["title", "Fuzzy", "sneakr"])
+    })
+
+    it("matches a short last word as a prefix when match_strategy is last", () => {
+      const query = buildQueryPlan(
+        {
+          index: definition,
+          q: "running sne",
+          attributes_to_retrieve: ["title"],
+          search_options: { typo_tolerance: true, match_strategy: "last" },
+        },
+        plan
+      )
+
+      const fuzzyClause = (query.query.rank_by as any)[1][1][2]
+      expect(fuzzyClause[0]).toBe("And")
+      expect(fuzzyClause[1][0].slice(0, 3)).toEqual([
+        "title",
+        "Fuzzy",
+        "running",
+      ])
+      expect(fuzzyClause[1][1]).toEqual([
+        "title",
+        "ContainsAllTokens",
+        "sne",
+        { last_as_prefix: true },
+      ])
+    })
+
+    it("skips typo tolerance when every word is under the threshold", () => {
+      const query = buildQueryPlan(
+        {
+          index: definition,
+          q: "red oak table",
+          attributes_to_retrieve: ["title"],
+          search_options: { typo_tolerance: true },
+        },
+        plan
+      )
+
+      expect(query.query.rank_by).toEqual([
+        "Product",
+        3,
+        ["title", "BM25", "red oak table"],
+      ])
+      expect(query.query.filters).toEqual([
+        "title",
+        "ContainsAllTokens",
+        "red oak table",
+      ])
     })
 
     it("ignores typo tolerance when no searched field has a fuzzy index", () => {
@@ -915,6 +965,67 @@ describe("Medusa search utilities", () => {
           },
         ],
       })
+    })
+
+    it("ranks fragments by typo-tolerant matches when typo tolerance is on", () => {
+      const query = buildQueryPlan(
+        {
+          index: definition,
+          q: "red runing",
+          attributes_to_retrieve: ["title"],
+          search_options: {
+            typo_tolerance: true,
+            highlight: { fields: ["title"] },
+          },
+        },
+        plan
+      )
+
+      expect(
+        query.query.compute_attributes?.__medusa_highlight_0__[2]
+          .rank_fragments_by
+      ).toEqual([
+        "Sum",
+        [
+          ["$fragment", "BM25", "red runing"],
+          [
+            "Product",
+            0.01,
+            [
+              "$fragment",
+              "Fuzzy",
+              "runing",
+              {
+                max_edit_distance: [
+                  { min_query_chars: 6, distance: 1 },
+                  { min_query_chars: 9, distance: 2 },
+                ],
+                case_sensitive: false,
+              },
+            ],
+          ],
+        ],
+      ])
+    })
+
+    it("ranks fragments by BM25 only when no word is long enough for a typo", () => {
+      const query = buildQueryPlan(
+        {
+          index: definition,
+          q: "red",
+          attributes_to_retrieve: ["title"],
+          search_options: {
+            typo_tolerance: true,
+            highlight: { fields: ["title"] },
+          },
+        },
+        plan
+      )
+
+      expect(
+        query.query.compute_attributes?.__medusa_highlight_0__[2]
+          .rank_fragments_by
+      ).toEqual(["$fragment", "BM25", "red"])
     })
 
     it("crops fragments and honors custom tags when snippet is requested", () => {
@@ -1253,6 +1364,76 @@ describe("Medusa search utilities", () => {
           plan
         )
       ).toThrow(/expected 3 dimensions/)
+    })
+  })
+
+  describe("aggregation packing", () => {
+    const count = {
+      aggregate_by: { count: ["Count"] },
+      filters: ["a", "Eq", 1],
+    }
+    const sum = (field: string) => ({
+      aggregate_by: { sum: ["Sum", field] },
+      filters: ["a", "Eq", 1],
+    })
+
+    it("merges aggregations over the same filters and dedupes identical ones", () => {
+      const hits = { rank_by: ["id", "asc"], limit: 5 }
+      const packed = packAggregations([
+        hits,
+        count,
+        count,
+        sum("price"),
+        sum("weight"),
+      ] as any)
+
+      expect(packed.queries).toEqual([
+        hits,
+        {
+          aggregate_by: {
+            count: ["Count"],
+            sum: ["Sum", "price"],
+            sum_2: ["Sum", "weight"],
+          },
+          filters: ["a", "Eq", 1],
+        },
+      ])
+
+      expect(
+        unpackResults(
+          [
+            { rows: [{ id: "p" }] },
+            { aggregations: { count: 3, sum: 30, sum_2: 9 } },
+          ],
+          packed.slots
+        )
+      ).toEqual([
+        { rows: [{ id: "p" }] },
+        { aggregations: { count: 3 } },
+        { aggregations: { count: 3 } },
+        { aggregations: { sum: 30 } },
+        { aggregations: { sum: 9 } },
+      ])
+    })
+
+    it("keeps different filters and grouped aggregations apart", () => {
+      const other = {
+        aggregate_by: { count: ["Count"] },
+        filters: ["b", "Eq", 2],
+      }
+      const grouped = { ...count, group_by: ["status"], top_k: 10 }
+      const packed = packAggregations([count, other, grouped] as any)
+
+      expect(packed.queries).toEqual([count, other, grouped])
+    })
+
+    it("starts a new query past eight aggregations", () => {
+      const sums = Array.from({ length: 9 }, (_, i) => sum(`f${i}`))
+      const packed = packAggregations(sums as any)
+
+      expect(packed.queries).toHaveLength(2)
+      expect(Object.keys(packed.queries[0].aggregate_by!)).toHaveLength(8)
+      expect(packed.queries[1].aggregate_by).toEqual({ sum: ["Sum", "f8"] })
     })
   })
 })

@@ -8,6 +8,7 @@ import * as z from "zod"
 
 import { Form } from "../../../components/common/form"
 import { useSignInWithEmailPass } from "../../../hooks/api"
+import { isBlockedPasswordRequest } from "../../../lib/is-blocked-password-request"
 import { isFetchError } from "../../../lib/is-fetch-error"
 
 const EmailPassSchema = z.object({
@@ -27,7 +28,7 @@ export const EmailPassLogin = ({ onMfaChallenge }: EmailPassLoginProps) => {
   const location = useLocation()
   const navigate = useNavigate()
 
-  const from = location.state?.from?.pathname || "/orders"
+  const from = location.state?.from?.pathname || "/"
 
   const form = useForm<z.infer<typeof EmailPassSchema>>({
     resolver: zodResolver(EmailPassSchema),
@@ -60,7 +61,9 @@ export const EmailPassLogin = ({ onMfaChallenge }: EmailPassLoginProps) => {
 
           form.setError("root.serverError", {
             type: "manual",
-            message: error.message,
+            message: isBlockedPasswordRequest(error)
+              ? t("errors.passwordLoginBlocked")
+              : error.message || t("errors.serverError"),
           })
         },
         onSuccess: (result) => {
@@ -114,6 +117,10 @@ export const EmailPassLogin = ({ onMfaChallenge }: EmailPassLoginProps) => {
                   <Form.Control>
                     <Input
                       type="password"
+                      translations={{
+                        showPassword: t("general.showPassword"),
+                        hidePassword: t("general.hidePassword"),
+                      }}
                       autoComplete="current-password"
                       {...field}
                       className="bg-ui-bg-field-component"
