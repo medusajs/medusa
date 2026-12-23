@@ -55,6 +55,7 @@ medusaIntegrationTestRunner({
         throw new Error("broken")
       })
       const wait = createStep({ name: "manage-wait", async: true }, () => {})
+      const job = createStep("manage-job", async () => new StepResponse("ok"))
 
       await engine.registerWorkflows([
         createWorkflow({ name: "manage-failing", retentionTime: 60 }, () => {
@@ -66,6 +67,13 @@ medusaIntegrationTestRunner({
           wait()
           return new WorkflowResponse(void 0)
         }),
+        createWorkflow(
+          { name: "manage-scheduled", schedule: "0 0 1 1 *" },
+          () => {
+            job()
+            return new WorkflowResponse(void 0)
+          }
+        ),
       ])
     })
 
@@ -117,6 +125,28 @@ medusaIntegrationTestRunner({
     it("rejects a status that does not exist", async () => {
       const { response } = await list("status=nope").catch((e) => e)
       expect(response.status).toEqual(400)
+    })
+
+    it("lists jobs", async () => {
+      let jobs: any[] = []
+      for (let i = 0; i < 50 && !jobs.length; i++) {
+        const { data } = await api.get("/admin/workflow-jobs", adminHeaders)
+        jobs = data.workflow_jobs.filter(
+          (job) => job.workflow_id === "manage-scheduled"
+        )
+        await new Promise((resolve) => setTimeout(resolve, 100))
+      }
+
+      expect(jobs).toEqual([
+        expect.objectContaining({
+          cron: "0 0 1 1 *",
+          interval: null,
+          concurrency: "forbid",
+          next_run_at: expect.any(String),
+          last_run_at: null,
+          last_execution: null,
+        }),
+      ])
     })
   },
 })

@@ -722,6 +722,10 @@ export interface Store extends OutboxStore {
 
   upsertSchedule(spec: ScheduleSpec, nextFireAt: Date | null): Promise<void>
   removeSchedule(workflowId: string): Promise<void>
+  /**
+   * Every stored schedule, ordered by workflow id.
+   */
+  listSchedules(): Promise<ScheduleRecord[]>
   claimDueSchedules(
     owner: string,
     limit: number,

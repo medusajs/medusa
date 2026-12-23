@@ -13757,6 +13757,19 @@
         "stepsCompletedLabel_other": {
           "type": "string"
         },
+        "tabs": {
+          "type": "object",
+          "properties": {
+            "executions": {
+              "type": "string"
+            },
+            "jobs": {
+              "type": "string"
+            }
+          },
+          "required": ["executions", "jobs"],
+          "additionalProperties": false
+        },
         "views": {
           "type": "object",
           "properties": {
@@ -14220,6 +14233,114 @@
         "resultTitle": {
           "type": "string"
         },
+        "jobs": {
+          "type": "object",
+          "properties": {
+            "subtitle": {
+              "type": "string"
+            },
+            "fields": {
+              "type": "object",
+              "properties": {
+                "job": {
+                  "type": "string"
+                },
+                "schedule": {
+                  "type": "string"
+                },
+                "nextRun": {
+                  "type": "string"
+                },
+                "lastRun": {
+                  "type": "string"
+                },
+                "overlap": {
+                  "type": "string"
+                },
+                "runsLeft": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "job",
+                "schedule",
+                "nextRun",
+                "lastRun",
+                "overlap",
+                "runsLeft"
+              ],
+              "additionalProperties": false
+            },
+            "overlap": {
+              "type": "object",
+              "properties": {
+                "allow": {
+                  "type": "string"
+                },
+                "forbid": {
+                  "type": "string"
+                }
+              },
+              "required": ["allow", "forbid"],
+              "additionalProperties": false
+            },
+            "every": {
+              "type": "string"
+            },
+            "everyMinute": {
+              "type": "string"
+            },
+            "hourly": {
+              "type": "string"
+            },
+            "daily": {
+              "type": "string"
+            },
+            "unlimited": {
+              "type": "string"
+            },
+            "runsLeft": {
+              "type": "string"
+            },
+            "runNow": {
+              "type": "string"
+            },
+            "runNowDescription": {
+              "type": "string"
+            },
+            "empty": {
+              "type": "object",
+              "properties": {
+                "heading": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "filtered": {
+                  "type": "string"
+                }
+              },
+              "required": ["heading", "description", "filtered"],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "subtitle",
+            "fields",
+            "overlap",
+            "every",
+            "everyMinute",
+            "hourly",
+            "daily",
+            "unlimited",
+            "runsLeft",
+            "runNow",
+            "runNowDescription",
+            "empty"
+          ],
+          "additionalProperties": false
+        },
         "list": {
           "type": "object",
           "properties": {
@@ -14391,6 +14512,7 @@
         "workflowIdLabel",
         "stateLabel",
         "progressLabel",
+        "tabs",
         "views",
         "fields",
         "scheduledFor",
@@ -14407,6 +14529,7 @@
         "steps",
         "inputTitle",
         "resultTitle",
+        "jobs",
         "list",
         "history",
         "state",

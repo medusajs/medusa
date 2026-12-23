@@ -49,6 +49,8 @@ export type WorkflowExecutionStepStatus =
   | "compensated"
   | "compensation_failed"
 
+export type WorkflowJobConcurrency = "allow" | "forbid"
+
 export interface AdminWorkflowExecutionExecution {
   /**
    * The details of the workflow execution's steps.
@@ -354,4 +356,47 @@ export interface AdminWorkflowExecution {
    * The date the workflow execution was deleted.
    */
   deleted_at?: Date | null
+}
+
+/**
+ * A workflow that runs on a schedule.
+ */
+export interface AdminWorkflowJob {
+  /**
+   * The ID of the workflow the job runs.
+   */
+  workflow_id: string
+  /**
+   * The job's cron expression, if it doesn't run on an interval.
+   */
+  cron: string | null
+  /**
+   * The time between runs in milliseconds, if the job doesn't run on a cron
+   * expression.
+   */
+  interval: number | null
+  /**
+   * Whether a run may start while the previous one is still running.
+   */
+  concurrency: WorkflowJobConcurrency
+  /**
+   * How many times the job runs in total. Null when it's not limited.
+   */
+  number_of_executions: number | null
+  /**
+   * How many runs are left. Null when they're not limited.
+   */
+  remaining_executions: number | null
+  /**
+   * The date the job runs next.
+   */
+  next_run_at: Date | string | null
+  /**
+   * The date the job last ran on schedule.
+   */
+  last_run_at: Date | string | null
+  /**
+   * The job's last scheduled execution, or null once it's no longer kept.
+   */
+  last_execution: Pick<AdminWorkflowExecution, "id" | "status"> | null
 }

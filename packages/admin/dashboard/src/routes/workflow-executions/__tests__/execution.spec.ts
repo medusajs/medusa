@@ -9,6 +9,7 @@ import {
   getStepDeadline,
   getStepTimings,
 } from "../common/execution"
+import { formatSchedule } from "../workflow-job-list/format-schedule"
 
 type Step = HttpTypes.AdminWorkflowExecutionStep
 type Execution = HttpTypes.AdminWorkflowExecution
@@ -73,6 +74,25 @@ describe("jobs", () => {
   it("drops the prefix jobs are registered with", () => {
     expect(getJobName("job-sync")).toBe("sync")
     expect(getJobName("sync-job-list")).toBe("sync-job-list")
+  })
+
+  it("describes common schedules and leaves out the rest", () => {
+    const t = ((key: string, values?: object) =>
+      [key.split(".").at(-1), ...Object.values(values ?? {})].join(" ")) as any
+    const cron = (value: string) =>
+      formatSchedule(t, { cron: value, interval: null })
+
+    expect(formatSchedule(t, { cron: null, interval: 30_000 })).toBe(
+      "every 30 s"
+    )
+    expect(cron("* * * * *")).toBe("everyMinute")
+    expect(cron("*/15 * * * *")).toBe("every 15 min")
+    expect(cron("5 * * * *")).toBe("hourly 05")
+    expect(cron("0 6 * * *")).toBe("daily 06:00")
+    // Not evenly spaced across the hour.
+    expect(cron("*/7 * * * *")).toBeNull()
+    expect(cron("0 6 * * 1")).toBeNull()
+    expect(cron("0 0 6 * * *")).toBeNull()
   })
 })
 

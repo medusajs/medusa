@@ -244,4 +244,24 @@ export class WorkflowExecution {
       }
     )
   }
+
+  /**
+   * This method lists the workflows that run on a schedule, such as scheduled jobs.
+   * It requires the `workflow_engine_v2` feature flag.
+   *
+   * @param headers - Headers to pass in the request.
+   * @returns The list of jobs.
+   *
+   * @example
+   * sdk.admin.workflowExecution.listJobs()
+   * .then(({ workflow_jobs }) => {
+   *   console.log(workflow_jobs)
+   * })
+   */
+  async listJobs(headers?: ClientHeaders) {
+    return await this.client.fetch<HttpTypes.AdminWorkflowJobListResponse>(
+      `/admin/workflow-jobs`,
+      { headers }
+    )
+  }
 }

@@ -4,6 +4,7 @@ import { Context } from "../shared-context"
 import {
   FilterableWorkflowExecutionProps,
   WorkflowExecutionDTO,
+  WorkflowJobDTO,
 } from "./common"
 import {
   WorkflowTransaction,
@@ -236,6 +237,12 @@ export interface IWorkflowEngineService extends IModuleService {
     },
     sharedContext?: Context
   ): Promise<WorkflowRunResult>
+
+  /**
+   * Lists the workflows that run on a schedule. Only implemented by the
+   * Workflow Engine Module of the `workflow_engine_v2` feature flag.
+   */
+  listWorkflowJobs?(sharedContext?: Context): Promise<WorkflowJobDTO[]>
 
   /**
    * Makes workflows runnable on this instance. Registering a workflow again

@@ -59,6 +59,29 @@ export const useWorkflowExecution = (
   return { ...data, ...rest }
 }
 
+const WORKFLOW_JOBS_QUERY_KEY = "workflow_jobs" as const
+export const workflowJobsQueryKeys = queryKeysFactory(WORKFLOW_JOBS_QUERY_KEY)
+
+export const useWorkflowJobs = (
+  options?: Omit<
+    UseQueryOptions<
+      HttpTypes.AdminWorkflowJobListResponse,
+      FetchError,
+      HttpTypes.AdminWorkflowJobListResponse,
+      QueryKey
+    >,
+    "queryKey" | "queryFn"
+  >
+) => {
+  const { data, ...rest } = useQuery({
+    queryFn: () => sdk.admin.workflowExecution.listJobs(),
+    queryKey: workflowJobsQueryKeys.list(),
+    ...options,
+  })
+
+  return { ...data, ...rest }
+}
+
 /**
  * Whether it worked or not, the call may have changed the execution.
  */
@@ -73,6 +96,7 @@ const useExecutionMutation = <TData, TVariables>(
       queryClient.invalidateQueries({
         queryKey: workflowExecutionsQueryKeys.all,
       })
+      queryClient.invalidateQueries({ queryKey: workflowJobsQueryKeys.all })
 
       options?.onSettled?.(...args)
     },

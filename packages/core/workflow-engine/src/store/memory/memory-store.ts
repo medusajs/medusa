@@ -745,6 +745,12 @@ export class MemoryStore implements Store {
     this.#schedules.delete(workflowId)
   }
 
+  async listSchedules(): Promise<ScheduleRecord[]> {
+    return [...this.#schedules.values()]
+      .sort((a, b) => (a.workflowId < b.workflowId ? -1 : 1))
+      .map((schedule) => this.#exportSchedule(schedule))
+  }
+
   async claimDueSchedules(
     owner: string,
     limit: number,

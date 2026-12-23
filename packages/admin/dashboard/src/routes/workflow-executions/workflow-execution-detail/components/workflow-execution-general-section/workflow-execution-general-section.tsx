@@ -16,6 +16,7 @@ import { useWorkflowExecutionPermissions } from "../../../../../hooks/use-resour
 import { usePermissions } from "../../../../../providers/permissions-provider"
 import {
   EXECUTIONS_PATH,
+  JOBS_PATH,
   formatDuration,
   getDuration,
   getExecutionName,
@@ -159,11 +160,12 @@ const StartedBy = ({
   execution: HttpTypes.AdminWorkflowExecution
 }) => {
   const { t } = useTranslation()
+  const link = "text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
 
   if (execution.parent_run_id) {
     return (
       <Link
-        className="text-ui-fg-interactive hover:text-ui-fg-interactive-hover"
+        className={link}
         to={`${EXECUTIONS_PATH}/${execution.parent_run_id}`}
       >
         {t("workflowExecutions.startedBy.workflow")}
@@ -171,7 +173,11 @@ const StartedBy = ({
     )
   }
   if (getScheduledFor(execution)) {
-    return t("workflowExecutions.startedBy.job")
+    return (
+      <Link className={link} to={JOBS_PATH}>
+        {t("workflowExecutions.startedBy.job")}
+      </Link>
+    )
   }
   return t("workflowExecutions.startedBy.code")
 }

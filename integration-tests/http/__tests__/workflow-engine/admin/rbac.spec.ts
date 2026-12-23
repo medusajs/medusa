@@ -12,6 +12,7 @@ process.env.ENABLE_RBAC_MODULE = "true"
 medusaIntegrationTestRunner({
   testSuite: ({ dbConnection, api, getContainer, dbUtils }) => {
     const readerHeaders = { headers: { ...adminHeaders.headers } }
+    const noAccessHeaders = { headers: { ...adminHeaders.headers } }
     const allOperationsHeaders = { headers: { ...adminHeaders.headers } }
 
     const statusOf = (request: Promise<{ status: number }>) =>
@@ -63,6 +64,7 @@ medusaIntegrationTestRunner({
       await createUserWith("Workflow Reader", readerHeaders, [
         "workflow_execution:read",
       ])
+      await createUserWith("No Access", noAccessHeaders, ["product:read"])
       await createUserWith("All Operations", allOperationsHeaders, [
         "*:read",
         "*:create",
@@ -89,6 +91,14 @@ medusaIntegrationTestRunner({
         expect(
           await statusOf(api.post(path, body, allOperationsHeaders))
         ).not.toEqual(403)
+      })
+
+      it("requires workflow_execution:read to list jobs", async () => {
+        const list = (headers: typeof adminHeaders) =>
+          statusOf(api.get("/admin/workflow-jobs", headers))
+
+        expect(await list(noAccessHeaders)).toEqual(403)
+        expect(await list(readerHeaders)).not.toEqual(403)
       })
     })
 

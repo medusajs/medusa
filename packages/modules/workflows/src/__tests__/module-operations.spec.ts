@@ -571,3 +571,45 @@ describe("retryCompensation", () => {
     ).rejects.toEqual(ofType(MedusaError.Types.NOT_ALLOWED))
   })
 })
+
+describe("listWorkflowJobs", () => {
+  it("lists scheduled workflows with their last kept run", async () => {
+    const id = nextId("job")
+    const step = createStep(`${id}-step`, async () => new StepResponse("done"))
+    const job = sdkCreateWorkflow(
+      {
+        name: id,
+        retentionTime: 60,
+        schedule: { interval: 20, numberOfExecutions: 1 },
+      },
+      () => {
+        step()
+        return new WorkflowResponse(undefined)
+      }
+    )
+    await engine.service.registerWorkflows([job])
+    await engine.service.__hooks.onApplicationStart()
+
+    let jobs = await engine.service.listWorkflowJobs()
+    for (let i = 0; i < 100 && !jobs[0]?.last_execution?.status; i++) {
+      await new Promise((resolve) => setTimeout(resolve, 20))
+      jobs = await engine.service.listWorkflowJobs()
+    }
+
+    expect(jobs).toEqual([
+      expect.objectContaining({
+        workflow_id: id,
+        cron: null,
+        interval: 20,
+        number_of_executions: 1,
+        remaining_executions: 0,
+        next_run_at: null,
+        last_run_at: expect.any(Date),
+        last_execution: {
+          id: expect.any(String),
+          status: expect.stringMatching(/running|succeeded/),
+        },
+      }),
+    ])
+  })
+})
