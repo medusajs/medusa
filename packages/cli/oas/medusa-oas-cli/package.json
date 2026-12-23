@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/medusa-oas-cli",
-  "version": "2.25.2",
+  "version": "2.25.3",
   "description": "OAS CLI",
   "main": "dist/index.js",
   "bin": {
@@ -28,7 +28,7 @@
   "author": "Medusa",
   "license": "MIT",
   "devDependencies": {
-    "@medusajs/types": "2.25.2",
+    "@medusajs/types": "2.25.3",
     "@scalar/openapi-types": "^0.9.10"
   },
   "scripts": {
@@ -36,8 +36,8 @@
     "medusa-oas": "ts-node src/index.ts"
   },
   "dependencies": {
-    "@medusajs/medusa": "2.25.2",
-    "@medusajs/utils": "2.25.2",
+    "@medusajs/medusa": "2.25.3",
+    "@medusajs/utils": "2.25.3",
     "@readme/openapi-parser": "^12.0.0",
     "@redocly/cli": "2.71.0",
     "commander": "^15.0.0",

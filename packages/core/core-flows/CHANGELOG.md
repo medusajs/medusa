@@ -1,5 +1,16 @@
 # @medusajs/core-flows
 
+## 2.25.3
+
+### Patch Changes
+
+- [#18509](https://github.com/medusajs/medusa/pull/18509) [`67141f7`](https://github.com/medusajs/medusa/commit/67141f70e9f93537039fa1ef7cf878cad3a28eff) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): only use edit changes in order edit and draft order edit workflows, so they can't expose or confirm a pending order transfer
+
+- [#18506](https://github.com/medusajs/medusa/pull/18506) [`d8ffb71`](https://github.com/medusajs/medusa/commit/d8ffb71ee45c03bf5e1f8516ded6604f14891b2c) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): reject order transfer requests on draft orders
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.3
+
 ## 2.25.2
 
 ### Patch Changes
