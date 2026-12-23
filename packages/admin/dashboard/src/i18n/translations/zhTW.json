@@ -4,6 +4,8 @@
     "fullList": "全部",
     "ascending": "升序",
     "descending": "降序",
+    "showPassword": "顯示密碼",
+    "hidePassword": "隱藏密碼",
     "add": "新增",
     "start": "開始",
     "end": "結束",
@@ -44,6 +46,7 @@
     "details": "詳細資訊",
     "items_one": "{{count}} 項",
     "items_other": "{{count}} 項",
+    "values_one": "{{count}} 個值",
     "values_other": "{{count}} 個值",
     "countSelected": "已選擇 {{count}} 項",
     "countOfTotalSelected": "已選擇 {{count}} / {{total}} 項",
@@ -1590,6 +1593,7 @@
       "methodDescription": "選擇與顧客原先不同的運送方式",
       "error": {
         "wrongQuantity": "僅有一個項目可供出貨",
+        "wrongQuantity_one": "僅有一個項目可供出貨",
         "wrongQuantity_other": "數量應為 1 到 {{number}} 之間的數字",
         "noItems": "沒有項目可供出貨。",
         "noShippingOption": "運送選項為必填",
@@ -2865,6 +2869,7 @@
     "delete": {
       "title": "刪除角色",
       "description": "您即將刪除角色 {{name}}。此操作無法復原。",
+      "descriptionWithUsers_one": "您即將刪除角色 {{name}}。{{count}} 位使用者擁有此角色，將失去此角色授予的存取權限。此操作無法復原。",
       "descriptionWithUsers_other": "您即將刪除角色 {{name}}。{{count}} 位使用者擁有此角色，將失去此角色授予的存取權限。此操作無法復原。",
       "successToast": "角色 {{name}} 已刪除"
     },
@@ -2877,13 +2882,16 @@
     "users": {
       "alreadyAddedTooltip": "使用者已擁有此角色。",
       "add": {
+        "successToast_one": "使用者已成功新增至角色。",
         "successToast_other": "使用者已成功新增至角色。",
         "list": {
           "noRecordsMessage": "請先建立使用者。"
         }
       },
       "remove": {
+        "title_one": "移除使用者",
         "title_other": "移除使用者",
+        "description_one": "您即將從角色中移除 {{count}} 位使用者。此操作無法復原。",
         "description_other": "您即將從角色中移除 {{count}} 位使用者。此操作無法復原。"
       },
       "list": {
@@ -2973,7 +2981,9 @@
         },
         "showKeys": "顯示權限金鑰",
         "clearAll": "全部清除",
+        "lockedBadge_one": "{{count}} 個已鎖定",
         "lockedBadge_other": "{{count}} 個已鎖定",
+        "lockedNote_one": "此群組中有 {{count}} 個權限無法從您的帳號變更，因為您自己沒有這些權限。無存取權限、僅檢視和完整存取權限適用於其餘權限。",
         "lockedNote_other": "此群組中有 {{count}} 個權限無法從您的帳號變更，因為您自己沒有這些權限。無存取權限、僅檢視和完整存取權限適用於其餘權限。",
         "tooltips": {
           "cannotGrant": "您無法授予此權限，因為您的帳號沒有此權限。",
@@ -3026,6 +3036,7 @@
         "detail": {
           "heading": "權限",
           "count": "{{total}} 個權限中的 {{selected}} 個",
+          "countOnly_one": "{{count}} 個權限",
           "countOnly_other": "{{count}} 個權限",
           "granted": "已授予",
           "notGranted": "未授予",
@@ -3604,8 +3615,133 @@
     "progressLabel": "進度",
     "stepsCompletedLabel_one": "{{completed}} / {{count}} 個步驟",
     "stepsCompletedLabel_other": "{{completed}} / {{count}} 個步驟",
+    "views": {
+      "label": "依進度篩選",
+      "all": "全部",
+      "in_progress": "進行中",
+      "needs_attention": "需要注意",
+      "finished": "已完成"
+    },
+    "fields": {
+      "workflow": "工作流程",
+      "notableStep": "目前或失敗的步驟",
+      "duration": "持續時間",
+      "started": "開始時間",
+      "startedBy": "啟動者",
+      "runId": "執行 ID",
+      "keptUntil": "保留至"
+    },
+    "scheduledFor": "排程工作，{{date}}",
+    "notFinished": "尚未完成",
+    "noExpiry": "無到期日",
+    "startedBy": {
+      "workflow": "其他工作流程",
+      "job": "排程工作",
+      "code": "API 或程式碼"
+    },
+    "status": {
+      "pending": "未開始",
+      "running": "執行中",
+      "waiting": "等待中",
+      "compensating": "回復中",
+      "succeeded": "已成功",
+      "compensated": "已回復",
+      "cancelled": "已取消",
+      "failed": "回復失敗"
+    },
+    "stepStatus": {
+      "pending": "未開始",
+      "running": "執行中",
+      "waiting": "等待中",
+      "retry_scheduled": "重試中",
+      "succeeded": "已成功",
+      "skipped": "已略過",
+      "failed": "失敗",
+      "timed_out": "已逾時",
+      "compensating": "回復中",
+      "compensated": "已回復",
+      "compensation_failed": "回復失敗",
+      "not_reached": "尚未執行到"
+    },
+    "run": {
+      "again": "再次執行",
+      "title": "執行 {{name}}？",
+      "confirm": "執行",
+      "againDescription": "這將以相同的輸入啟動一次新的執行。工作流程所做的任何事，例如建立記錄或傳送電子郵件，都會再次發生。",
+      "success": "{{name}} 已啟動",
+      "failed": "{{name}} 失敗"
+    },
+    "cancel": {
+      "action": "取消執行",
+      "keep": "繼續執行",
+      "title": "取消此執行？",
+      "description": "已完成的步驟將會回復（若該步驟支援回復）。之後您將無法繼續此執行。",
+      "success": "執行已取消",
+      "revertFailed": "執行已取消，但有些步驟無法回復"
+    },
+    "notice": {
+      "failedTitle": "{{step}} 失敗",
+      "timedOutTitle": "{{step}} 已逾時",
+      "revertFailedTitle_one": "{{count}} 個步驟無法回復，因此資料可能不一致",
+      "revertFailedTitle_other": "{{count}} 個步驟無法回復，因此資料可能不一致",
+      "revertFailedBody": "回復 {{step}} 失敗：{{message}}。請修正原因後，再重試回復。",
+      "failedBody": "執行已停止，且無法回復。",
+      "retryRevert": "重試回復",
+      "retryRevertSuccess": "其餘步驟已回復",
+      "retryRevertFailed": "有些步驟仍無法回復",
+      "waitingTitle": "正在等待 {{step}} 的回應",
+      "waitingBody": "當您的應用程式或使用者回應時，此步驟即會完成。",
+      "waitingDeadline": "若在 {{date}} 前沒有任何回應，此步驟將會逾時。",
+      "retryingTitle": "正在重試 {{step}}",
+      "retryingBody": "第 {{attempt}} 次嘗試失敗：{{message}}"
+    },
+    "completeStep": {
+      "action": "完成步驟",
+      "description": "執行將繼續進行此步驟之後的步驟。此操作無法復原。",
+      "outputLabel": "輸出",
+      "outputHint": "後續步驟將作為此步驟結果接收的 JSON。",
+      "invalidJson": "請輸入有效的 JSON",
+      "success": "步驟已完成"
+    },
+    "failStep": {
+      "action": "使步驟失敗",
+      "title": "使 {{step}} 失敗？",
+      "description": "若此步驟已沒有剩餘的重試次數，執行將會失敗，且已完成的步驟將會回復。",
+      "reason": "由管理後台手動標記為失敗",
+      "success": "步驟已失敗"
+    },
+    "steps": {
+      "title": "步驟",
+      "step": "步驟",
+      "nested": "巢狀",
+      "async": "非同步",
+      "selected": "所選步驟",
+      "attempts": "嘗試次數",
+      "timesOut": "逾時時間",
+      "maxRetries": "重試次數",
+      "revertible": "可回復",
+      "yes": "是",
+      "no": "否",
+      "none": "無",
+      "nestedExecution": "巢狀執行",
+      "viewExecution": "檢視 {{name}}",
+      "error": "錯誤",
+      "revertError": "回復錯誤",
+      "output": "輸出",
+      "revertInput": "回復輸入"
+    },
+    "inputTitle": "輸入",
+    "resultTitle": "結果",
     "list": {
-      "noRecordsMessage": "尚未執行任何工作流程。"
+      "noRecordsMessage": "尚未執行任何工作流程。",
+      "empty": {
+        "heading": "沒有執行記錄",
+        "description": "完成後仍保留的工作流程執行記錄會顯示在這裡。"
+      },
+      "filtered": {
+        "heading": "沒有結果",
+        "description": "沒有執行記錄符合目前的篩選條件。"
+      }
     },
     "history": {
       "sectionTitle": "歷史記錄",
@@ -3979,6 +4115,16 @@
     "saveAsNew": "儲存為新視圖",
     "updateDefaultForEveryone": "為所有人更新預設值",
     "updateViewName": "更新視圖",
+    "saveDialog": {
+      "editTitle": "編輯視圖名稱",
+      "createDescription": "將您目前的設定儲存為新視圖",
+      "editDescription": "變更您已儲存視圖的名稱",
+      "nameLabel": "視圖名稱",
+      "namePlaceholder": "輸入視圖名稱",
+      "nameRequired": "名稱為必填",
+      "nameEmpty": "名稱不能為空",
+      "update": "更新"
+    },
     "prompts": {
       "updateDefault": {
         "title": "更新預設視圖",
