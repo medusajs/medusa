@@ -30,5 +30,6 @@ export const POST = async (
     },
   })
 
-  res.status(200).json({ files: result })
+  // The dates of the assets are serialized in the response.
+  res.status(200).json({ files: result as HttpTypes.AdminFile[] })
 }

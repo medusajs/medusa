@@ -15,7 +15,8 @@ export class Upload {
   }
 
   /**
-   * This method creates a new upload. It sends a request to the
+   * This method uploads files and records each of them as an asset, which is returned in the file's
+   * `asset` property. It sends a request to the
    * [Upload Files](https://docs.medusajs.com/api/admin/uploads/upload-files)
    * API route.
    *
@@ -86,7 +87,7 @@ export class Upload {
   }
 
   /**
-   * This method retrieves a file's details by its ID. It sends a request to the
+   * This method retrieves a file's details by its ID, including the asset that records it. It sends a request to the
    * [Get File](https://docs.medusajs.com/api/admin/uploads/get-a-file)
    * API route.
    *
@@ -112,7 +113,9 @@ export class Upload {
   }
 
   /**
-   * This method deletes a file by its ID from the configured File Module Provider. It sends a request to the
+   * This method deletes a file by its ID from the configured File Module Provider, along with the asset that
+   * records it. The request fails if the file is used by other records, such as product images, or if it was
+   * stored by another File Module Provider. It sends a request to the
    * [Delete File](https://docs.medusajs.com/api/admin/uploads/delete-a-file)
    * API route.
    *
