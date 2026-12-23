@@ -767,6 +767,38 @@ medusaIntegrationTestRunner({
           ])
         })
       })
+
+      describe("when the order is a draft order", () => {
+        beforeEach(async () => {
+          await getContainer()
+            .resolve(Modules.ORDER)
+            .updateOrders(order.id, { is_draft_order: true })
+        })
+
+        it("should not allow a customer to request the draft order's transfer or read it", async () => {
+          const error = await api
+            .post(
+              `/store/orders/${order.id}/transfer/request`,
+              {},
+              {
+                headers: {
+                  authorization: `Bearer ${signInToken}`,
+                  ...storeHeaders.headers,
+                },
+              }
+            )
+            .catch((e: any) => e)
+
+          expect(error.response?.status).toBe(404)
+          expect(error.response?.data?.order).toBeUndefined()
+
+          const orderChanges = (
+            await api.get(`/admin/orders/${order.id}/changes`, adminHeaders)
+          ).data.order_changes
+
+          expect(orderChanges).toHaveLength(0)
+        })
+      })
     })
 
     describe("Transfer Order to Guest flow (Admin)", () => {
