@@ -529,6 +529,5 @@ export const generatedEditDates = {
   "app/commerce-modules/store-credit/workflows/page.mdx": "2026-11-27T14:25:19.686Z",
   "app/enterprise/rbac/admin-customizations/page.mdx": "2026-12-17T09:28:40.399Z",
   "app/enterprise/sso/provider-options/page.mdx": "2026-12-14T12:37:45.046Z",
-  "app/medusa-cli/commands/bundle-analyze/page.mdx": "2026-12-18T10:03:10.252Z",
-  "app/infrastructure-modules/event/postgres/page.mdx": "2026-12-22T09:48:32.814Z"
+  "app/medusa-cli/commands/bundle-analyze/page.mdx": "2026-12-18T10:03:10.252Z"
 }

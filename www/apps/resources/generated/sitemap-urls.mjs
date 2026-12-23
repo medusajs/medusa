@@ -332,7 +332,6 @@ export const sitemapUrls = [
   "/infrastructure-modules/event/create",
   "/infrastructure-modules/event/local",
   "/infrastructure-modules/event",
-  "/infrastructure-modules/event/postgres",
   "/infrastructure-modules/event/redis",
   "/infrastructure-modules/file/local",
   "/infrastructure-modules/file",
