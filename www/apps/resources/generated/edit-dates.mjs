@@ -309,7 +309,7 @@ export const generatedEditDates = {
   "app/integrations/guides/magento/page.mdx": "2026-08-21T06:05:37.071Z",
   "app/js-sdk/auth/overview/page.mdx": "2026-08-11T19:51:39.734Z",
   "app/how-to-tutorials/tutorials/loyalty-points/page.mdx": "2026-12-05T10:06:35.450Z",
-  "app/infrastructure-modules/workflow-engine/how-to-use/page.mdx": "2025-09-15T08:06:10.452Z",
+  "app/infrastructure-modules/workflow-engine/how-to-use/page.mdx": "2026-12-23T09:29:57.598Z",
   "app/troubleshooting/api-routes/additional-data-error/page.mdx": "2025-03-27T17:39:10.858Z",
   "app/troubleshooting/api-routes/middleware-registration/page.mdx": "2025-04-17T10:35:42.095Z",
   "app/troubleshooting/query/expression-type-error/page.mdx": "2025-04-17T10:30:39.317Z",

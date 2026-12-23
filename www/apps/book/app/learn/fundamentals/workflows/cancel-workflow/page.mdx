@@ -80,3 +80,11 @@ Medusa enables the `store` option by default for long-running workflows, workflo
 If you don't want to store the workflow's executions, keep a reference to the `transaction` that the `run` method returns and pass it to the `cancel` method instead.
 
 </Note>
+
+---
+
+## Cancel from the Medusa Admin
+
+Since Medusa v2.25.3, if you enable the `workflow_engine_v2` feature flag, you can also cancel a stored workflow execution that's not started, running, or waiting from the Medusa Admin. Go to Settings → Workflows, open the execution, and click **Cancel execution**. Learn more in the [Workflow Executions Merchant Guide](!user-guide!/settings/developer/workflows#cancel-a-workflow-execution).
+
+If some steps fail to revert their changes, the execution's status becomes `failed`. After you fix the cause, click **Retry revert** on the execution's page in the Medusa Admin, or call the Workflow Engine Module's [retryCompensation method](!resources!/infrastructure-modules/workflow-engine/how-to-use#retrycompensation), to run the failed compensation functions again.

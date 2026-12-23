@@ -27077,6 +27077,14 @@ Medusa enables the `store` option by default for long-running workflows, workflo
 
 If you don't want to store the workflow's executions, keep a reference to the `transaction` that the `run` method returns and pass it to the `cancel` method instead.
 
+***
+
+## Cancel from the Medusa Admin
+
+Since Medusa v2.25.3, if you enable the `workflow_engine_v2` feature flag, you can also cancel a stored workflow execution that's not started, running, or waiting from the Medusa Admin. Go to Settings → Workflows, open the execution, and click **Cancel execution**. Learn more in the [Workflow Executions Merchant Guide](undefined/user-guide/settings/developer/workflows#cancel-a-workflow-execution).
+
+If some steps fail to revert their changes, the execution's status becomes `failed`. After you fix the cause, click **Retry revert** on the execution's page in the Medusa Admin, or call the Workflow Engine Module's [retryCompensation method](undefined/resources/infrastructure-modules/workflow-engine/how-to-use#retrycompensation), to run the failed compensation functions again.
+
 
 # Compensation Function
 
@@ -32673,7 +32681,7 @@ If you're a human, copy this prompt and run it in your AI agent:
 Fetch https://docs.medusajs.com/start and create an ecommerce store with Medusa Cloud
 ```
 
-The AI agent will guide you through creating a store on [Cloud](https://docs.medusajs.com/cloud/index.html.md) from a starter or your existing Medusa application, and watch its deployment until it's live. Then, if you want to build custom commerce features, it builds them in [agent environments](https://docs.medusajs.com/cloud/ai-toolkit/agent-environments/index.html.md), isolated copies of your store on Cloud, or sets up the project on your machine if you prefer.
+The AI agent will guide you through creating a store on [Cloud](undefined/cloud) from a starter or your existing Medusa application, and watch its deployment until it's live. Then, if you want to build custom commerce features, it builds them in [agent environments](undefined/cloud/ai-toolkit/agent-environments), isolated copies of your store on Cloud, or sets up the project on your machine if you prefer.
 
 ## FAQ
 
@@ -32681,7 +32689,7 @@ The AI agent will guide you through creating a store on [Cloud](https://docs.med
 
 The prompt instructs the AI agent to fetch this page. When the agent fetches it, it receives step-by-step instructions to set up Medusa.
 
-The AI agent will then execute the instructions, which include signing you in to [Cloud](https://docs.medusajs.com/cloud/index.html.md), guiding you through creating and deploying your project, setting up agent environments or a local project to build customizations, and providing next steps to build custom commerce features.
+The AI agent will then execute the instructions, which include signing you in to [Cloud](undefined/cloud), guiding you through creating and deploying your project, setting up agent environments or a local project to build customizations, and providing next steps to build custom commerce features.
 
 ### Do I need a Cloud account?
 
@@ -65202,6 +65210,45 @@ workflowEngine.retryStep({
 - options: (\`object\`) Options to pass to the step.
 
   - container: (\`Container\`) An instance of the Medusa container.
+
+***
+
+## retryCompensation
+
+This method runs again the failed compensation functions of a workflow execution. Use it after you fix the cause of the failure for an execution whose steps couldn't revert their changes, such as an execution that failed or that you cancelled.
+
+The method throws an error if the execution has no failed compensations.
+
+This method is available since Medusa v2.25.3, and only the Workflow Engine Module of the `workflow_engine_v2` feature flag implements it. Since other Workflow Engine Modules don't implement it, check that the method exists before calling it.
+
+### Example
+
+```ts
+if (workflowEngineModuleService.retryCompensation) {
+  const { acknowledgement } = 
+    await workflowEngineModuleService.retryCompensation(
+      "hello-world",
+      {
+        transactionId,
+        throwOnError: false,
+      }
+    )
+
+  // acknowledgement.hasFailed is true if
+  // some steps still couldn't be reverted
+}
+```
+
+### Parameters
+
+- workflowIdOrWorkflow: (\`string\` \\| \`object\`) The ID of the workflow, which is the first parameter passed to \`createWorkflow\` when creating the workflow, or the workflow itself.
+- options: (\`object\`) The details of the execution to retry its compensations.
+
+  - transactionId: (\`string\`) The ID of the workflow execution's transaction.
+
+  - throwOnError: (\`boolean\`) Whether to throw an error if a compensation function fails again.
+
+  - logOnError: (\`boolean\`) Whether to log the errors of the failed compensation functions.
 
 ***
 

@@ -530,3 +530,82 @@ The Input section shows the input that the workflow received, and the Result sec
 #### JSON Section
 
 The JSON section allows you to view the execution's details as a raw JSON object by clicking the <InlineIcon Icon={ArrowUpRightOnBox} alt="expand" /> icon. This is useful for advanced debugging to see all the details of the workflow execution.
+
+### Cancel a Workflow Execution
+
+<PermissionsBadge permissions={["workflow_execution:update"]} />
+
+You can cancel a workflow execution that's not started, running, or waiting. When you cancel an execution, Medusa reverts the changes of the steps that already completed, where the steps support it. You can't resume a cancelled execution.
+
+To cancel a workflow execution:
+
+1. Go to Settings → Workflows.
+2. Click on the workflow execution to view it.
+3. Click the **Cancel execution** button in the first section.
+4. Confirm cancelling the execution by clicking **Cancel execution** in the pop-up.
+
+The execution's status changes to **Cancelled**. If some steps couldn't be reverted, you'll see an error message, and the execution's status changes to **Revert failed**. You can then [retry the revert](#retry-a-failed-revert).
+
+### Run a Workflow Execution Again
+
+You can start a new execution of a workflow with the same input as an existing execution that has finished. This is useful to retry an execution that failed after you or your developers fixed its cause.
+
+<Note>
+
+Only super admin users can run a workflow execution again.
+
+</Note>
+
+<Note type="warning">
+
+Anything the workflow does, such as creating records or sending emails, happens again.
+
+</Note>
+
+To run a workflow execution again:
+
+1. Go to Settings → Workflows.
+2. Click on the workflow execution to view it.
+3. Click the **Run again** button in the first section.
+4. Confirm running the workflow by clicking **Run** in the pop-up.
+
+Medusa starts a new execution of the workflow and opens its details page.
+
+### Complete or Fail a Waiting Step
+
+<PermissionsBadge permissions={["workflow_execution:update"]} />
+
+When a step is waiting for a response from your application or a user, the notice below the execution's summary shows the step that's waiting. You can complete or fail the step yourself, such as when the response never arrives.
+
+To complete a waiting step:
+
+1. Go to Settings → Workflows.
+2. Click on the workflow execution to view it.
+3. In the notice below the summary, click the **Complete step** button.
+4. In the side window that opens, optionally enter in the **Output** field the JSON data that the steps running after this one receive as the step's result.
+5. Click the **Complete step** button.
+
+The execution continues with the steps that run after the completed step. You can't undo this.
+
+To fail a waiting step:
+
+1. Go to Settings → Workflows.
+2. Click on the workflow execution to view it.
+3. In the notice below the summary, click the **Fail step** button.
+4. Confirm failing the step by clicking **Fail step** in the pop-up.
+
+If the step has no retries left, the execution fails and Medusa reverts the changes of its completed steps.
+
+### Retry a Failed Revert
+
+<PermissionsBadge permissions={["workflow_execution:update"]} />
+
+When an execution's status is **Revert failed**, some of its steps couldn't revert their changes, so data may be inconsistent. The notice below the execution's summary shows the step that failed to revert and its error message.
+
+After you or your developers fix the cause of the error, retry reverting the remaining steps:
+
+1. Go to Settings → Workflows.
+2. Click on the workflow execution to view it.
+3. In the notice below the summary, click the **Retry revert** button.
+
+If Medusa reverts the remaining steps, you'll see a success message. Otherwise, you'll see an error message, and the notice shows the step that still couldn't be reverted.
