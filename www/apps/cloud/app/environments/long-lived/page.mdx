@@ -23,7 +23,7 @@ Production and long-lived environments are stable and scalable, making them idea
 
 - **Always available with zero-downtime deployments**: Your application will always be available for users, even during deployments. Medusa automatically handles rolling updates without interrupting your users.
 - **Automatically scaled to meet peak traffic**: Medusa automatically scales your servers to handle traffic spikes, such as during flash sales or marketing campaigns. Your application can handle sudden increases in traffic without manual intervention.
-- **Equipped with server and worker instances**: Your application runs on multiple server instances that handle incoming HTTP requests, while worker instances handle background tasks like scheduled jobs and subscribers. This separation allows your application to handle both web traffic and background processing efficiently.
+- **Equipped with server and worker instances**: Your application runs on multiple server instances that handle incoming HTTP requests. With the Scale or Enterprise [infrastructure specs](#change-infrastructure-specifications-for-long-lived-environment), separate worker instances handle background tasks like scheduled jobs and subscribers, so background processing doesn't slow down web traffic. With the Develop or Launch specs, the server instances also run background tasks.
 
 ---
 
@@ -64,6 +64,7 @@ You can also navigate to the environment creation form from the [command palette
     - **Branch**: Click the branch field to open the list of your repository's branches, then select the branch you want to associate with this environment. For example, `staging`. You can use the search field at the top of the list to find a branch by its name.
         - If a branch is already linked to another environment, the list shows a badge with that environment's name next to the branch, and you can't select it.
         - If you don't see the branch you want to use, refresh the page to load the latest branches from your repository.
+        - If the branches fail to load, the list shows an error message instead. If your GitHub account is connected but doesn't have access to the repository, the message tells you that the repository is inaccessible. If you haven't connected a GitHub account, the message links to your account's **Authentication** settings, where you can [connect your GitHub account](../../user/page.mdx#manage-sign-in-methods).
     - **Custom subdomain**: Set the custom subdomain for the Medusa application (and, subsequently, storefront). Medusa applications are a subdomain of `medusajs.app`, and their storefront is a subdomain of `medusajs.site`.
         - Refer to the [Subdomain Restrictions](../../projects/page.mdx#subdomain-restrictions-for-projects) guide for reserved subdomains and restrictions.
     - **Infrastructure Specs** (optional): By default, your long-lived environment will use the infrastructure specs of your organization's plan. You can also choose to upgrade or downgrade these specs for a specific environment. For example, you can downgrade your long-lived environment to **Develop** if you want to reduce costs. When you enable the Infrastructure Specs toggle, you can choose a different spec. Refer to the [Plans and Pricing](../../pricing/page.mdx) to learn more about the specs of each plan.
@@ -252,7 +253,7 @@ To change the branch associated with a long-lived environment:
 3. In the project's dashboard, click on the name of the environment. For example, "Production".
 4. Click **Deployment Rules** in the sidebar under the environment's section.
 5. In the "Linked branch" section, click the <InlineIcon Icon={PencilSquare} alt="pencil" /> icon to change the branch.
-6. In the side window that opens, click the branch field and select the branch you want to link to the environment. You can use the search field at the top of the list to find a branch by its name. Branches already linked to another environment show a badge with that environment's name, and you can't select them.
+6. In the side window that opens, click the branch field and select the branch you want to link to the environment. You can use the search field at the top of the list to find a branch by its name. Branches already linked to another environment show a badge with that environment's name, and you can't select them. If the branches fail to load, the list shows an error message explaining whether the repository is inaccessible to your GitHub account or you need to [connect your GitHub account](../../user/page.mdx#manage-sign-in-methods).
 7. Click **Save** to apply the changes.
 
 The next time you push a commit to the new branch, Medusa will create a new deployment for the environment. Pushes to the previous branch will no longer trigger new deployments for the environment.
@@ -276,6 +277,8 @@ Learn more in the [Database](../../database/page.mdx) guide.
 <RolesBadge roles={["developer"]} />
 
 By default, long-lived environments that aren't the Production environment use the specs of the **Develop** plan. This is useful to reduce costs on those environments, but that means it may not be fitting for high-traffic or complex operations.
+
+Environments that use the Develop or Launch specs don't have separate worker instances, so their server instances also run scheduled jobs and subscribers. To run background tasks on dedicated worker instances, use the Scale specs or higher.
 
 To change the infrastructure specs for a long-lived environment:
 

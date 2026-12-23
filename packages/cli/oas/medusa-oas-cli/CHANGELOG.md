@@ -1,5 +1,73 @@
 # @medusajs/oas-cli
 
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies [[`71ecb40`](https://github.com/medusajs/medusa/commit/71ecb409c7b0964e9f72f27fd85773eb086ffcfc), [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/utils@2.25.3
+  - @medusajs/medusa@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- Updated dependencies [[`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174), [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc), [`351590b`](https://github.com/medusajs/medusa/commit/351590bd735c35abdb756cbd0cebb2623de5d074), [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9), [`89d2c04`](https://github.com/medusajs/medusa/commit/89d2c04cf40f1aee478f0a1e22a75f46d811a845), [`b159f75`](https://github.com/medusajs/medusa/commit/b159f755c3fae1757bfa6a47a42edf8225c7e0fc)]:
+  - @medusajs/medusa@2.25.2
+  - @medusajs/utils@2.25.2
+
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies [[`f084845`](https://github.com/medusajs/medusa/commit/f0848450dbc424722fc5abc7386fb7056902c713), [`20a52f4`](https://github.com/medusajs/medusa/commit/20a52f457e8b0ef5b0ca3c8d5e673973a5eda44b), [`8ee8206`](https://github.com/medusajs/medusa/commit/8ee82063d51a0f8b2ec0fd613c5c66efee9ba699), [`9177492`](https://github.com/medusajs/medusa/commit/9177492b43d77c8775daade0f85f89b7b8003d0c), [`658f50e`](https://github.com/medusajs/medusa/commit/658f50e8ee447d1ea04cc61caeded96671e32756), [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19), [`c4351cd`](https://github.com/medusajs/medusa/commit/c4351cda48eb6c76e445ab7ca25e72b5ff56c353), [`258c174`](https://github.com/medusajs/medusa/commit/258c1741850c2f575fd9ea393ef5569f9a5fa2cb), [`297af7a`](https://github.com/medusajs/medusa/commit/297af7a0427c34f94929d573f1ecd1af629797a1), [`98b526d`](https://github.com/medusajs/medusa/commit/98b526d561bd495b12a4be9f982b768076081561), [`2f8579b`](https://github.com/medusajs/medusa/commit/2f8579b67864da49ca9d0e5fbaf3510b5ce01315), [`b4d5476`](https://github.com/medusajs/medusa/commit/b4d5476c9c33a53bf14559c0d555205eef9dbf29)]:
+  - @medusajs/medusa@2.25.1
+  - @medusajs/utils@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies [[`60880e8`](https://github.com/medusajs/medusa/commit/60880e82269f07efe41fa38fc759e7ba0d48b3b3), [`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54), [`93f1c81`](https://github.com/medusajs/medusa/commit/93f1c8126220e8dec166187bc5e7b88bd7b39fbc), [`381cc11`](https://github.com/medusajs/medusa/commit/381cc11fcfc3801827559bbf257f02761b05b2df)]:
+  - @medusajs/medusa@2.25.0
+  - @medusajs/utils@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies [[`3a66a87`](https://github.com/medusajs/medusa/commit/3a66a87cd39be5afa3552035d2cf3e1d8556b474), [`d771bce`](https://github.com/medusajs/medusa/commit/d771bcec9b66acb6501295ba8a1e7c23e46e18e6)]:
+  - @medusajs/medusa@2.24.3
+  - @medusajs/utils@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- Updated dependencies [[`aaf8407`](https://github.com/medusajs/medusa/commit/aaf8407e1b16a805239d0420692ec86cacc0e971), [`7993770`](https://github.com/medusajs/medusa/commit/79937704b7132da71d1bb969f913fbfd22539109), [`60590be`](https://github.com/medusajs/medusa/commit/60590be91e1be75aea36fd071ac8e68d83e68906), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/medusa@2.24.2
+  - @medusajs/utils@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- Updated dependencies [[`2755bec`](https://github.com/medusajs/medusa/commit/2755bec7376912cbeb184f166dd89b718579e34a), [`7197465`](https://github.com/medusajs/medusa/commit/71974653020707a87afb8954adac4eaaa19f7e86), [`fb5aa8e`](https://github.com/medusajs/medusa/commit/fb5aa8e7f5c74a186fc060cc7b02648b76bc9c26)]:
+  - @medusajs/medusa@2.24.1
+  - @medusajs/utils@2.24.1
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18271](https://github.com/medusajs/medusa/pull/18271) [`30c1991`](https://github.com/medusajs/medusa/commit/30c19916b9b0f9b03b8f8a31ef0a2b80371b6158) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(medusa-oas-cli): update @readme/openapi-parser to 12.0.0
+
+- [#18087](https://github.com/medusajs/medusa/pull/18087) [`efc5b20`](https://github.com/medusajs/medusa/commit/efc5b203c3d742c2f25aeb8f7a24ef66e79bbf98) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa-oas-cli): label fallback OAS with its own version and fall back only on 404
+
+- Updated dependencies [[`a42495c`](https://github.com/medusajs/medusa/commit/a42495cbfac9a9032a96c067afc18aad322c70c8), [`31262d7`](https://github.com/medusajs/medusa/commit/31262d7e096225d0e90730b49733921869685db0), [`93dc694`](https://github.com/medusajs/medusa/commit/93dc6941c0392b27e731c6a86eb031f6b505a435), [`b193885`](https://github.com/medusajs/medusa/commit/b193885e63f140e74d76017287d9630e4360879a), [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416), [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`64ac900`](https://github.com/medusajs/medusa/commit/64ac900d28160755f4647e31efb44d9dce5aaa1a), [`cdddf6e`](https://github.com/medusajs/medusa/commit/cdddf6eb215225ddaa5ba5b297ea3194135054db), [`eb6874e`](https://github.com/medusajs/medusa/commit/eb6874ecd4f034a8cf08caf2e1fd295501a19120), [`faa67a3`](https://github.com/medusajs/medusa/commit/faa67a3f254bba0f50b3dba5e1758c5b8306d4d4), [`6ba21d2`](https://github.com/medusajs/medusa/commit/6ba21d2d59acb90d0e94cb0de6327867ecd5ec87), [`23c2cab`](https://github.com/medusajs/medusa/commit/23c2cab96cd375d5e0589b5ec8df187b077e0e32), [`e91ea0d`](https://github.com/medusajs/medusa/commit/e91ea0db413ef63fc6f695bbfac3f7cd06be35f2), [`f3a7d7c`](https://github.com/medusajs/medusa/commit/f3a7d7cc915a3816cf5f36f361793bd5aff9e042), [`a36c64a`](https://github.com/medusajs/medusa/commit/a36c64aea5bcdf9ff3844fcc7ab8f0d9610a3098), [`7d9ec17`](https://github.com/medusajs/medusa/commit/7d9ec176b507d0d8fa9085d37782a9e0d79d89c9), [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b), [`4378284`](https://github.com/medusajs/medusa/commit/43782849d52d7bc15618de273fbe3a7cfbd5589b), [`73fdf6e`](https://github.com/medusajs/medusa/commit/73fdf6ed20b0b7163ba6d5c841f02115ba4e3b65), [`4cfe96a`](https://github.com/medusajs/medusa/commit/4cfe96ac37245a5ccdae9258ef7688e6343d694e), [`4777a4b`](https://github.com/medusajs/medusa/commit/4777a4b286380d1a1e6c63cdfe7d17a3340114cf), [`86a8608`](https://github.com/medusajs/medusa/commit/86a86085341d79cdc6c99d1c13c5a46f313dd8ca), [`249ae92`](https://github.com/medusajs/medusa/commit/249ae929984b457787ab9b7f9b6a0ec6d92c170d)]:
+  - @medusajs/medusa@2.24.0
+  - @medusajs/utils@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

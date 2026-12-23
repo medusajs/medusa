@@ -53,7 +53,7 @@ yarn migration:create          # after any change in src/models
 
 - `reserved_quantity` cannot be set through `createInventoryLevels` / `updateInventoryLevels`; it is stripped from input. It only moves when reservations are created, updated (quantity or location change), deleted, soft-deleted or restored.
 - `location_levels` is stripped from `createInventoryItems` / `updateInventoryItems` input; create levels separately.
-- `createReservationItems` throws `NOT_FOUND` if the item is not stocked at the location and `NOT_ALLOWED` ("Not enough stock available") when `available_quantity < quantity`, unless `allow_backorder` is true.
+- `createReservationItems` throws `NOT_FOUND` if the item is not stocked at the location and `NOT_ALLOWED` ("Not enough stock available") when `available_quantity` is less than the combined `quantity` of the non-backorder reservations for the same item and location in the call. `updateReservationItems` applies the same check to the combined quantity increase.
 - `updateInventoryLevels` addresses levels by `inventory_item_id` + `location_id`, not by `id`.
 - `adjustInventory` with an array runs each adjustment sequentially in its own transaction.
 - Quantities are `bigNumber` columns; use `MathBN` / `BigNumber` from `@medusajs/framework/utils`, not JS arithmetic.

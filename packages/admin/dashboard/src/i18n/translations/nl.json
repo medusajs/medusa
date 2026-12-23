@@ -386,8 +386,8 @@
     "sorting": {
       "alphabeticallyAsc": "A tot Z",
       "alphabeticallyDesc": "Z tot A",
-      "dateAsc": "Nieuwste eerst",
-      "dateDesc": "Oudste eerst"
+      "dateAsc": "Oudste eerst",
+      "dateDesc": "Nieuwste eerst"
     },
     "radio": {
       "yes": "Ja",
@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Productexclusieve optie"
+      "exclusiveOption": "Productexclusieve optie",
+      "globalOption": "Globale optie: de waarden worden gedeeld met andere producten, dus ze worden aangemaakt en gesorteerd vanaf de pagina van de optie"
     },
     "edit": {
       "header": "Productoptie bewerken",
@@ -1285,6 +1286,7 @@
       "shippingSubtotal": "Subtotaal verzending",
       "discountSubtotal": "Subtotaal korting",
       "taxTotal": "Totaal belasting",
+      "originalTotal": "Origineel totaal",
       "totalAfterDiscount": "Totaal na korting"
     },
     "transfer": {
@@ -2403,6 +2405,10 @@
       "max_quantity": {
         "title": "Maximale hoeveelheid",
         "description": "Maximale hoeveelheid items waarop deze promotie van toepassing is."
+      },
+      "line_item_min_quantity": {
+        "title": "Minimale hoeveelheid",
+        "description": "Minimale hoeveelheid die een enkel orderregel moet hebben om deze promotie hierop toe te passen."
       },
       "type": {
         "standard": {
@@ -3655,6 +3661,7 @@
     "subtitle": "Bekijk geregistreerde zoekindexen en herbouw ze vanuit brongegevens.",
     "fieldsLabel": "Geïndexeerde velden",
     "providerLabel": "Provider",
+    "lastSyncedAtLabel": "Laatst gesynchroniseerd",
     "reindex": "Herindexeren",
     "reindexConfirmationTitle": "{{name}} herindexeren?",
     "reindexConfirmation": "Dit herbouwt de index \"{{name}}\" vanuit zijn brongegevens. Zoekresultaten voor deze index kunnen onvolledig zijn totdat het herbouwen is voltooid.",
@@ -3766,6 +3773,8 @@
   },
   "errors": {
     "serverError": "Serverfout - Probeer het later opnieuw.",
+    "passwordLoginBlocked": "Inloggen is geblokkeerd. Als dit wachtwoord is gelekt bij een datalek, reset het dan of gebruik een andere inlogmethode.",
+    "passwordChangeBlocked": "Dit verzoek is geblokkeerd. Probeer een uniek wachtwoord dat u nog niet eerder heeft gebruikt.",
     "invalidCredentials": "Onjuiste e-mail of wachtwoord"
   },
   "statuses": {

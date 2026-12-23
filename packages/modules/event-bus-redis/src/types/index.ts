@@ -41,6 +41,16 @@ export type BullJob<T> = {
 
 export type EmitOptions = JobsOptions & LegacyJobOptions
 
+export type DrainOptions = {
+  /**
+   * How long the worker delivers the queue's jobs after the application
+   * starts, in milliseconds.
+   *
+   * @defaultValue 600000
+   */
+  durationMs?: number
+}
+
 export type EventBusRedisModuleOptions = {
   /**
    * Queue name for the event bus
@@ -84,6 +94,31 @@ export type EventBusRedisModuleOptions = {
    * @see https://api.docs.bullmq.io/interfaces/BaseJobOptions.html
    */
   jobOptions?: EmitOptions
+
+  /**
+   * Only delivers the events left in the queue, with the subscribers of the
+   * application's event bus, for a switch to another event bus such as
+   * `@medusajs/medusa/event-bus-postgres`. Register this module under its own
+   * key next to the new event bus, with the `queueName` and `queueOptions` it
+   * had:
+   *
+   * ```js
+   * modules: [
+   *   { resolve: "@medusajs/medusa/event-bus-postgres" },
+   *   {
+   *     key: "event_bus_redis_drain",
+   *     resolve: "@medusajs/medusa/event-bus-redis",
+   *     options: { redisUrl: process.env.REDIS_URL, drainOnly: true },
+   *   },
+   * ]
+   * ```
+   *
+   * Its worker and shared instances deliver the queue's jobs as usual, and
+   * log what's left every minute. After `durationMs` (default 10 minutes)
+   * the worker stops, and jobs still queued, such as events delayed past
+   * then, stay in Redis. Grouped events not released yet are not delivered.
+   */
+  drainOnly?: boolean | DrainOptions
 
   // eventOptions?: EventBusEventsOptions
 }

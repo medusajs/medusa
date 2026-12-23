@@ -45,9 +45,22 @@ You can customize the Medusa Admin dashboard by:
 
 The next chapters will cover these two topics in detail.
 
+### Hide and Reorder Content in Existing Pages
+
+You can't change the code of the Medusa Admin's existing pages, but you can still control what they show without writing code:
+
+- **Layout configurations**: Admin users can hide and reorder the sections of existing pages, the sidebar, and the top navigation bar, either for themselves or as the default layout for their team. Learn more in the [Merchant Guide](!user-guide!/tips/layout-configurations).
+- **Role-based access control (RBAC)**: With the [RBAC Module](!resources!/enterprise/rbac), the Medusa Admin hides existing pages, sections, and actions that the admin user's roles don't allow. For example, an admin user without the permission to create refunds doesn't see the refund button on an order's details page. You don't need a middleware or a custom dashboard to restrict access to existing pages.
+
 ### What You Can't Customize in the Medusa Admin
 
-You can't customize the admin dashboard's layout, design, or the content of the existing pages (aside from injecting widgets). You also can't change the Medusa logo used in the admin dashboard.
+You can't customize the admin dashboard's design or the code of the existing pages (aside from injecting widgets). This includes the dashboard's branding:
+
+- **Logo**: You can't replace the Medusa logo used in the admin dashboard.
+- **Fonts**: You can't change the fonts used across the admin dashboard.
+- **Themes and colors**: You can't create a custom theme or change the dashboard's global colors and styles. The Medusa Admin only provides light and dark themes, which admin users switch between from their profile menu. Learn more in the [Merchant Guide](!user-guide!#change-admin-theme).
+
+Medusa doesn't provide a configuration option or supported override, such as global CSS or a Vite plugin, to change these. Your styling only applies within your own [widgets](./widgets/page.mdx) and [UI routes](./ui-routes/page.mdx), where you can use Tailwind CSS classes and [Medusa UI](!ui!) components. Use Medusa UI components to keep your customizations consistent with the dashboard's design in both light and dark themes.
 
 If your use case requires heavy customization of the admin dashboard, you can build a custom admin dashboard using Medusa's [Admin API routes](!api!/admin).
 

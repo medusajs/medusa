@@ -171,6 +171,8 @@ export default class InventoryModuleService
     }
 
     if (validateQuantityAtLocation) {
+      const requestedQuantities = new Map<string, BigNumberInput>()
+
       for (const item of data) {
         if (!!item.allow_backorder) {
           continue
@@ -182,7 +184,14 @@ export default class InventoryModuleService
 
         const level = locations?.get(item.location_id)!
 
-        if (MathBN.lt(level.available_quantity, item.quantity!)) {
+        const key = `${item.inventory_item_id}:${item.location_id}`
+        const requestedQuantity = MathBN.add(
+          requestedQuantities.get(key) ?? 0,
+          item.quantity ?? 0
+        )
+        requestedQuantities.set(key, requestedQuantity)
+
+        if (MathBN.lt(level.available_quantity, requestedQuantity)) {
           throw new MedusaError(
             MedusaError.Types.NOT_ALLOWED,
             `Not enough stock available for item ${item.inventory_item_id} at location ${item.location_id}`

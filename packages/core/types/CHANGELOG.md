@@ -1,5 +1,84 @@
 # @medusajs/types
 
+## 2.25.3
+
+### Patch Changes
+
+- [#18502](https://github.com/medusajs/medusa/pull/18502) [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,workflow-engine,types): cancel and rerun workflow executions, complete or fail waiting steps, and retry failed reverts from the admin
+
+- [#18478](https://github.com/medusajs/medusa/pull/18478) [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,types): redesign the workflow pages for the v2 workflow engine, with step timings, errors and results
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18417](https://github.com/medusajs/medusa/pull/18417) [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,utils,types,workflows,test-utils): add idle mode, Redis wake-ups, a separate-database mode and metrics to the Postgres event bus, sharing the dispatcher pool and Redis notifier with the workflow engine, and mark generated subscriber ids on their descriptors
+
+## 2.25.1
+
+### Patch Changes
+
+- [#18373](https://github.com/medusajs/medusa/pull/18373) [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19) Thanks [@sradevski](https://github.com/sradevski)! - feat(utils,event-bus-local,event-bus-redis,caching): run subscribers in-process on emit with the inProcess subscribe option, and use one for cache invalidation
+
+- [#18411](https://github.com/medusajs/medusa/pull/18411) [`b4d5476`](https://github.com/medusajs/medusa/commit/b4d5476c9c33a53bf14559c0d555205eef9dbf29) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(medusa,types,rbac): require `*:*` to run a workflow from the admin API, return `*:*` from `GET /rbac/me/permissions` to its holders, and remove the unused `workflow_execution:create` policy
+
+## 2.25.0
+
+### Patch Changes
+
+- [#18323](https://github.com/medusajs/medusa/pull/18323) [`efe42c0`](https://github.com/medusajs/medusa/commit/efe42c0ddcf003cb1096b6c95e9ab229528d3f54) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(bundler,medusa,types): add bundle.external to keep packages out of the bundle
+
+- [#18366](https://github.com/medusajs/medusa/pull/18366) [`381cc11`](https://github.com/medusajs/medusa/commit/381cc11fcfc3801827559bbf257f02761b05b2df) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,types): stop returning an order transfer's acceptance token from admin order change and preview routes
+
+- [#18385](https://github.com/medusajs/medusa/pull/18385) [`31063de`](https://github.com/medusajs/medusa/commit/31063de59613f374becf96b647fda88be625b611) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(promotion): share the max_quantity of an each allocation between line items of the same variant
+
+## 2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- [#18125](https://github.com/medusajs/medusa/pull/18125) [`53189e7`](https://github.com/medusajs/medusa/commit/53189e7a4f5383bf4dc45408dedb9539b3bdcfbc) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(product,core-flows,types): order a product's options with an ordered list of option IDs, and return options and option values sorted
+
+- [#18142](https://github.com/medusajs/medusa/pull/18142) [`7993770`](https://github.com/medusajs/medusa/commit/79937704b7132da71d1bb969f913fbfd22539109) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows,medusa,types): rank a product's options and the values of its exclusive options from the product options batch route
+
+- [#18241](https://github.com/medusajs/medusa/pull/18241) [`6ee15bf`](https://github.com/medusajs/medusa/commit/6ee15bfec4f47b61f674263391a25ca03eee2b76) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(types,payment,payment-stripe): pass the payment session id in the provider context on authorize, and let Stripe find a payment intent by it when the session is missing the intent id
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: add a new workflow engine and the Postgres-backed workflows module that runs it, replacing the in-memory and Redis workflow engine modules
+
+  - `@medusajs/workflow-engine`: the runtime, with Postgres and in-memory stores, timers, schedules, crash recovery, an outbox for grouped events, and a Redis notifier. The engine has its own small database pool for checkpoints and heartbeats, and one elected instance runs retention and recovery.
+  - `@medusajs/workflows`: the Workflow Engine Module on that runtime. The dashboard shows executions from the engine's step graph.
+  - `@medusajs/workflows-sdk`: workflows are compiled for the new engine, the module's run method is typed from the workflow, and running workflows directly is deprecated. `MedusaWorkflow` and the `@medusajs/framework/orchestration` entry point are removed.
+  - `@medusajs/utils`, `@medusajs/modules-sdk`: `defineConfig` replaces the in-memory and Redis workflow engine modules with the workflows module, and loading a removed workflow engine module fails.
+  - `@medusajs/test-utils`: module service methods are bound in the module test runner proxy, so services with private class members work in tests.
+  - `@medusajs/eslint-plugin`: `import-from-framework-not-internal` no longer rewrites `@medusajs/orchestration` imports.
+
+## 2.24.1
+
+### Patch Changes
+
+- [#18254](https://github.com/medusajs/medusa/pull/18254) [`3408788`](https://github.com/medusajs/medusa/commit/3408788c4e86f59b30dbd342075aed84d71edd95) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(types): declare the refund status on RefundDTO
+
+## 2.24.0
+
+### Minor Changes
+
+- [#18030](https://github.com/medusajs/medusa/pull/18030) [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b) Thanks [@peterlgh7](https://github.com/peterlgh7)! - fix(medusa,auth,types,js-sdk,dashboard): harden MFA against old tokens, attempt-limit resets and code reuse. Token refresh and session creation read the MFA state from the database, an MFA challenge only accepts the token of the login that created it and rejects one issued before a password update before checking its code, failed code checks are counted per auth identity, a TOTP code is accepted only once, and replacing recovery codes requires a current MFA code (the first set is returned when a factor is enabled)
+
+### Patch Changes
+
+- [#18140](https://github.com/medusajs/medusa/pull/18140) [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416) Thanks [@josipmatichr](https://github.com/josipmatichr)! - fix(draft-order,core-flows,medusa,types,dashboard): filter order shipping options by stock location, shipping profile, and `is_return` in the API.
+
+- [#18209](https://github.com/medusajs/medusa/pull/18209) [`51387c4`](https://github.com/medusajs/medusa/commit/51387c47ddcb31799e686d6d59baebcec01a7e62) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(types): reduce type-check cost of query.graph filters
+
+- [#18138](https://github.com/medusajs/medusa/pull/18138) [`4591f6a`](https://github.com/medusajs/medusa/commit/4591f6ad78be9655257a7840a4a719232af93780) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(auth-oidc,types): add a token_endpoint_auth_method option to support client_secret_basic
+
+- [#18224](https://github.com/medusajs/medusa/pull/18224) [`49cff88`](https://github.com/medusajs/medusa/commit/49cff8877ed52b9e830157f958e08ec060c869e1) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore(core-flows,types): reduce redundant queries in addShippingMethodToCartWorkflow and cart refresh pipeline
+
+- [#18185](https://github.com/medusajs/medusa/pull/18185) [`73fdf6e`](https://github.com/medusajs/medusa/commit/73fdf6ed20b0b7163ba6d5c841f02115ba4e3b65) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(promotion,types,medusa,dashboard): add `line_item_min_quantity` to promotion application methods, so a standard promotion targeting items applies to a line item only once that line item's own quantity reaches the threshold
+
+- [#18206](https://github.com/medusajs/medusa/pull/18206) [`b574d77`](https://github.com/medusajs/medusa/commit/b574d7764ecb390eb2e9f686ffeaea09b522281d) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(search,types,dashboard): show when each search index was last synced
+
 ## 2.23.2
 
 ### Patch Changes

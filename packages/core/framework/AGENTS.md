@@ -1,6 +1,6 @@
 # @medusajs/framework
 
-The umbrella package every Medusa application, plugin, and module imports from. It re-exports the core packages (`types`, `utils`, `workflows-sdk`, `orchestration`, `modules-sdk`) under subpaths and owns the runtime loaders (config, HTTP, subscribers, jobs, links, workflows, database) that `@medusajs/medusa` runs at boot.
+The umbrella package every Medusa application, plugin, and module imports from. It re-exports the core packages (`types`, `utils`, `workflows-sdk`, `modules-sdk`) under subpaths and owns the runtime loaders (config, HTTP, subscribers, jobs, links, workflows, database) that `@medusajs/medusa` runs at boot.
 
 ## Using this package
 
@@ -9,6 +9,7 @@ Import from the subpaths below, not from the underlying packages (`@medusajs/uti
 | Subpath | What you get |
 | --- | --- |
 | `@medusajs/framework/utils` | `defineConfig`, `Modules`, `ContainerRegistrationKeys`, `model`, `MedusaService`, `Module`, `ModuleProvider`, `defineLink`, `MedusaError`, `QueryContext` (re-export of `@medusajs/utils`) |
+| `@medusajs/framework/utils/distributed-dispatcher` | Internal: the lease-based worker building blocks the workflow engine and the Postgres event bus share (re-export of `@medusajs/utils/distributed-dispatcher`) |
 | `@medusajs/framework/types` | All TS types: `MedusaContainer`, `I<Name>ModuleService`, `HttpTypes`, `ConfigModule` (re-export of `@medusajs/types`) |
 | `@medusajs/framework/workflows-sdk` | `createWorkflow`, `createStep`, `StepResponse`, `WorkflowResponse`, `transform`, `when` |
 | `@medusajs/framework/http` | `MedusaRequest`, `AuthenticatedMedusaRequest`, `MedusaResponse`, `defineMiddlewares`, `authenticate`, `validateAndTransformBody`, `validateAndTransformQuery`, `AuditRouteConfig` |
@@ -71,7 +72,7 @@ export default defineMiddlewares({
 
 ## Architecture
 
-- `src/<subpath>/index.ts` maps 1:1 to the `exports` map in `package.json`; subpaths like `utils`, `types`, `workflows-sdk`, `orchestration`, `modules-sdk` are thin `export *` wrappers.
+- `src/<subpath>/index.ts` maps 1:1 to the `exports` map in `package.json`; subpaths like `utils`, `types`, `workflows-sdk`, `modules-sdk` are thin `export *` wrappers.
 - `src/types/container.ts` augments `ModuleImplementations` so `container.resolve(Modules.PRODUCT)` / `ContainerRegistrationKeys.QUERY` are typed. The `utils`, `http`, `config`, `workflows-sdk`, `database` index files `import "../types/container"` to pull that augmentation in.
 - `src/container.ts` exports the singleton `container`; `config/loader.ts` registers `configModule` on it at import time.
 - `medusa-app-loader.ts` (`MedusaAppLoader`) bootstraps modules and links via `@medusajs/modules-sdk`.
@@ -94,7 +95,7 @@ yarn test src/http/__tests__/validate-query.spec.ts
 
 - `defineConfig` (in `@medusajs/utils`) always injects the default core modules; user `modules` are appended and keyed by module name, so an entry with the same key (e.g. `resolve: "@medusajs/medusa/cache-redis"`) replaces the default rather than duplicating it. Defaults cannot be removed, only swapped or `disable`d.
 - Module keys must match `/^[a-zA-Z_][0-9a-zA-Z_]*$/` (`validateModuleName`); `my-module` fails at boot.
-- In production, a missing `http.jwtSecret` / `http.cookieSecret` throws (`ConfigManager.rejectErrors`); in development it only warns and falls back to `"supersecret"`. Setting `jwtPublicKey` without an `algorithm` in `jwtOptions`/`jwtVerifyOptions` is also rejected.
+- In production, a missing `http.jwtSecret` / `http.cookieSecret` throws (`ConfigManager.rejectErrors`); in development it only warns and falls back to `"supersecret"`. Setting `jwtPublicKey` without an `algorithm` in `jwtOptions`/`jwtVerifyOptions` is also rejected. A `jwtPublicKey` that `crypto.createPublicKey()` can't parse (e.g. a PEM with literal `\n`) throws in every environment, and bearer tokens are always verified against it as a public `KeyObject`, so it is never used as an HMAC secret.
 - Build validators with `z` from `@medusajs/framework/zod`: the HTTP validators are typed against and run with the Zod v4 copy in `@medusajs/deps/zod`, not whatever zod version a project installs.
 - `@medusajs/framework/caching` is listed in `exports` but has no `src/caching` source and no build output; do not import it.
 - The HTTP layer runs on Express 5. Write wildcard matchers as `/admin/products/{*splat}`. For backwards compatibility, `ApiLoader` still converts a bare `*` (`/admin/products/*`) with `toExpressPath`. Other Express 4 string syntax (`(a|b)`, `?`, `+`) throws at boot; use a `RegExp` matcher instead.
@@ -105,6 +106,7 @@ yarn test src/http/__tests__/validate-query.spec.ts
 - Nothing in the audit middleware may throw into, delay, or alter a request: errors from `audit` functions or `createAuditLogs()` are logged as warnings and ignored. A reference to the JSON response body is kept (by wrapping `res.json`) for the created resource's ID and the setting's functions; it is never stored.
 - `ApiLoader` registers every route and middleware on its own `Router`, which `load()` mounts on the app once, after the route files are scanned. `clearAllResources()` (used by backend HMR) empties only that router, so middlewares other loaders add to the app (e.g. `session()` from `expressLoader`, the admin at `/app`) survive a reload. In HMR mode (`backend_hmr`), `ApiLoader` caches per-directory routes/middlewares and compiled Express layers and exposes `reloadFiles()` to hot-swap handler-only route edits in place without rebuilding the router. The error handler stays on the app, after the router, and calls the one from the latest `load()`, because Express doesn't pass errors from earlier app middlewares into a mounted router. Code that walks `app._router.stack` must descend into nested routers to find API routes.
 - `authenticate` with `session` looks up the session's provider identity on every request and drops a session issued (`iat`) before its credentials were last updated (`IAuthModuleService.getCredentialsUpdatedAt`), so a password reset signs out earlier sessions. Bearer tokens aren't checked; they stay valid until they expire.
+- On routes that require MFA (`requireMfa`, on by default for authenticated routes), `authenticate` doesn't trust an `mfa_enabled: false` claim: it looks up the identity's enabled factors (`IAuthModuleService.listAuthMfa`), so a token or session issued before MFA was enabled must complete a challenge. That's one extra query per request for identities without MFA.
 - `validateAndTransformQuery` consumes and resets `req.allowed`, so custom allowed fields must be set by a middleware that runs before it on the same route.
 - `expressLoader` sets `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, and `Content-Security-Policy: frame-ancestors 'self'` on every response (including the admin) and disables `X-Powered-By`. Configure with `http.securityHeaders`: `frameAncestors` allows cross-origin iframes (and drops `X-Frame-Options`), `enabled: false` skips the headers. `X-Powered-By` stays disabled either way. `admin.htmlHeaders` replaces any of these on the admin's HTML (applied by `@medusajs/admin-bundler`'s `serve`).
 - Files under `/static` (local file provider uploads) also get `Content-Security-Policy: default-src 'none'; style-src 'unsafe-inline'; sandbox`, even with `securityHeaders.enabled: false`.

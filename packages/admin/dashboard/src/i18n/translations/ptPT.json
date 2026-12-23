@@ -386,8 +386,8 @@
     "sorting": {
       "alphabeticallyAsc": "A a Z",
       "alphabeticallyDesc": "Z a A",
-      "dateAsc": "Mais recentes primeiro",
-      "dateDesc": "Mais antigos primeiro"
+      "dateAsc": "Mais antigos primeiro",
+      "dateDesc": "Mais recentes primeiro"
     },
     "radio": {
       "yes": "Sim",
@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opção exclusiva do produto"
+      "exclusiveOption": "Opção exclusiva do produto",
+      "globalOption": "Opção global: os seus valores são partilhados com outros produtos, por isso são criados e ordenados na página da opção"
     },
     "edit": {
       "header": "Editar Opção de Produto",
@@ -1285,6 +1286,7 @@
       "shippingSubtotal": "Subtotal de envio",
       "discountSubtotal": "Subtotal de desconto",
       "taxTotal": "Total de impostos",
+      "originalTotal": "Total original",
       "totalAfterDiscount": "Total após desconto"
     },
     "transfer": {
@@ -2399,6 +2401,10 @@
       "max_quantity": {
         "title": "Quantidade máxima",
         "description": "Quantidade máxima de itens a que esta promoção se aplica."
+      },
+      "line_item_min_quantity": {
+        "title": "Quantidade mínima",
+        "description": "Quantidade mínima que um único item de linha deve ter para esta promoção se aplicar ao mesmo."
       },
       "type": {
         "standard": {
@@ -3650,6 +3656,7 @@
     "subtitle": "Ver os índices de pesquisa registados e reconstrui-los a partir dos dados de origem.",
     "fieldsLabel": "Campos indexados",
     "providerLabel": "Fornecedor",
+    "lastSyncedAtLabel": "Última sincronização",
     "reindex": "Reindexar",
     "reindexConfirmationTitle": "Reindexar {{name}}?",
     "reindexConfirmation": "Isto reconstrói o índice \"{{name}}\" a partir dos seus dados de origem. Os resultados de pesquisa para este índice podem estar incompletos até a reconstrução terminar.",
@@ -3761,6 +3768,8 @@
   },
   "errors": {
     "serverError": "Erro do servidor - Tenta novamente mais tarde.",
+    "passwordLoginBlocked": "O início de sessão foi bloqueado. Se esta palavra-passe tiver sido exposta numa violação de dados, repõe-na ou usa outro método de início de sessão.",
+    "passwordChangeBlocked": "Este pedido foi bloqueado. Tenta uma palavra-passe única que ainda não tenhas usado antes.",
     "invalidCredentials": "Email ou palavra-passe incorretos"
   },
   "statuses": {

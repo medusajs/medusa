@@ -385,8 +385,8 @@
     "sorting": {
       "alphabeticallyAsc": "A 到 Z",
       "alphabeticallyDesc": "Z 到 A",
-      "dateAsc": "最新在前",
-      "dateDesc": "最舊在前"
+      "dateAsc": "最舊在前",
+      "dateDesc": "最新在前"
     },
     "radio": {
       "yes": "是",
@@ -946,7 +946,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "商品專屬選項"
+      "exclusiveOption": "商品專屬選項",
+      "globalOption": "全域選項：其值會與其他商品共用，因此需在該選項的頁面建立及排序"
     },
     "edit": {
       "header": "編輯商品選項",
@@ -1284,6 +1285,7 @@
       "shippingSubtotal": "運送小計",
       "discountSubtotal": "折扣小計",
       "taxTotal": "稅金總計",
+      "originalTotal": "原始總計",
       "totalAfterDiscount": "折扣後總計"
     },
     "transfer": {
@@ -2397,6 +2399,10 @@
       "max_quantity": {
         "title": "最大數量",
         "description": "此促銷適用的最大項目數量。"
+      },
+      "line_item_min_quantity": {
+        "title": "最低數量",
+        "description": "此促銷適用於單一行項目所需的最低數量。"
       },
       "type": {
         "standard": {
@@ -3641,6 +3647,7 @@
     "subtitle": "查看已登錄的搜尋索引並從來源資料重新建立。",
     "fieldsLabel": "已索引欄位",
     "providerLabel": "提供者",
+    "lastSyncedAtLabel": "最後同步時間",
     "reindex": "重新索引",
     "reindexConfirmationTitle": "重新索引 {{name}}？",
     "reindexConfirmation": "這將從來源資料重新建立「{{name}}」索引。在重建完成之前，此索引的搜尋結果可能不完整。",
@@ -3752,6 +3759,8 @@
   },
   "errors": {
     "serverError": "伺服器錯誤 - 請稍後再試。",
+    "passwordLoginBlocked": "登入已被封鎖。如果此密碼曾在資料外洩事件中曝光，請重設密碼或改用其他登入方式。",
+    "passwordChangeBlocked": "此要求已被封鎖。請嘗試使用您先前未曾使用過的獨特密碼。",
     "invalidCredentials": "電子郵件或密碼錯誤"
   },
   "statuses": {

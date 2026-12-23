@@ -48,6 +48,21 @@ moduleIntegrationTestRunner<TestService>({
         expect(configModule).toBeDefined()
         expect(configModule.modules["test"]?.options?.option1).toBe("value1")
       })
+
+      it("should return the same method of the service on each access", () => {
+        expect(service.getOptions).toBe(service.getOptions)
+      })
+
+      it("should return a spy on the service's methods as it is", async () => {
+        const spy = jest.spyOn(TestService.prototype, "getOptions")
+        try {
+          await service.getOptions()
+          expect(service.getOptions).toBe(spy)
+          expect(service.getOptions).toHaveBeenCalledTimes(1)
+        } finally {
+          spy.mockRestore()
+        }
+      })
     })
   },
 })

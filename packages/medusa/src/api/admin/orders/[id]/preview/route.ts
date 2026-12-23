@@ -4,6 +4,7 @@ import {
   AuthenticatedMedusaRequest,
   MedusaResponse,
 } from "@medusajs/framework/http"
+import { stripOrderTransferTokens } from "../../../utils/strip-order-transfer-tokens"
 
 export const GET = async (
   req: AuthenticatedMedusaRequest,
@@ -18,5 +19,7 @@ export const GET = async (
     id
   )) as unknown as HttpTypes.AdminOrderPreview
 
-  res.status(200).json({ order })
+  res.status(200).json({
+    order: { ...order, actions: stripOrderTransferTokens(order.actions) },
+  })
 }

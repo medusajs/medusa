@@ -140,6 +140,13 @@ export const generatedSidebars = [
           {
             "loaded": true,
             "type": "link",
+            "title": "Agent Environments",
+            "path": "/ai-toolkit/agent-environments",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
             "path": "/ai-toolkit/docs-mcp",
             "title": "Docs MCP",
             "children": [
@@ -442,6 +449,20 @@ export const generatedSidebars = [
                 "title": "Settings",
                 "path": "/storefront/settings",
                 "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Image Transformation",
+                "path": "/storefront/image-transformation",
+                "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Troubleshooting",
+                "path": "/storefront/troubleshooting",
+                "children": []
               }
             ]
           },
@@ -533,6 +554,13 @@ export const generatedSidebars = [
                 "type": "link",
                 "title": "Adyen",
                 "path": "/payments/accounts/adyen",
+                "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Kustom",
+                "path": "/payments/accounts/kustom",
                 "children": []
               }
             ]
@@ -817,6 +845,13 @@ export const generatedSidebars = [
                 "title": "HTTP",
                 "path": "/monitoring/http",
                 "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
+                "title": "Images",
+                "path": "/monitoring/images",
+                "children": []
               }
             ]
           }
@@ -997,6 +1032,48 @@ export const generatedSidebars = [
             "type": "link",
             "title": "local",
             "path": "/cli/commands/local",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "domains",
+            "path": "/cli/commands/domains",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "security",
+            "path": "/cli/commands/security",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "payments",
+            "path": "/cli/commands/payments",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "audit-logs",
+            "path": "/cli/commands/audit-logs",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "usage",
+            "path": "/cli/commands/usage",
+            "children": []
+          },
+          {
+            "loaded": true,
+            "type": "link",
+            "title": "billing",
+            "path": "/cli/commands/billing",
             "children": []
           },
           {

@@ -495,7 +495,10 @@ export default class PromotionModuleService
           continue
         }
 
-        const newUsedValue = MathBN.add(campaignBudget.used ?? 0, 1)
+        const newUsedValue = MathBN.add(
+          campaignBudgetMap.get(campaignBudget.id)?.used ?? 0,
+          1
+        )
 
         if (
           campaignBudget.limit &&
@@ -538,7 +541,10 @@ export default class PromotionModuleService
           sharedContext
         )
 
-        const newUsedValue = MathBN.add(campaignBudget.used ?? 0, 1)
+        const newUsedValue = MathBN.add(
+          campaignBudgetMap.get(campaignBudget.id)?.used ?? 0,
+          1
+        )
 
         // update the global budget usage to keep track but it is not used anywhere atm
         campaignBudgetMap.set(campaignBudget.id, {
@@ -702,7 +708,10 @@ export default class PromotionModuleService
         }
 
         // Calculate new used value and ensure it doesn't go below 0
-        const newUsedValue = MathBN.sub(campaignBudget.used ?? 0, 1)
+        const newUsedValue = MathBN.sub(
+          campaignBudgetMap.get(campaignBudget.id)?.used ?? 0,
+          1
+        )
         const usedValue = MathBN.lt(newUsedValue, 0) ? 0 : newUsedValue
 
         campaignBudgetMap.set(campaignBudget.id, {
@@ -734,7 +743,10 @@ export default class PromotionModuleService
           1,
           sharedContext
         )
-        const newUsedValue = MathBN.sub(campaignBudget.used ?? 0, 1)
+        const newUsedValue = MathBN.sub(
+          campaignBudgetMap.get(campaignBudget.id)?.used ?? 0,
+          1
+        )
         const usedValue = MathBN.lt(newUsedValue, 0) ? 0 : newUsedValue
 
         // update the global budget usage to keep track but it is not used anywhere atm
@@ -1036,7 +1048,8 @@ export default class PromotionModuleService
           const action = ComputeActionUtils.computeActionForBudgetExceeded(
             promotion,
             1,
-            campaignBudgetUsagePerAttribute
+            campaignBudgetUsagePerAttribute,
+            budgetAllottedAmounts
           )
 
           if (action) {
@@ -1133,6 +1146,19 @@ export default class PromotionModuleService
       )
 
       if (!isBudgetExceeded) {
+        const budgetId = promotion.campaign?.budget?.id
+        if (
+          budgetId &&
+          promotionActions.length &&
+          (budgetType === CampaignBudgetType.USAGE ||
+            budgetType === CampaignBudgetType.USE_BY_ATTRIBUTE)
+        ) {
+          budgetAllottedAmounts.set(
+            budgetId,
+            MathBN.add(budgetAllottedAmounts.get(budgetId) ?? 0, 1)
+          )
+        }
+
         computedActions.push(...promotionActions)
         continue
       }
@@ -1574,6 +1600,16 @@ export default class PromotionModuleService
       ) {
         applicationMethodData.max_quantity = null
         existingApplicationMethod.max_quantity = null
+      }
+
+      // line_item_min_quantity only applies to `items`, so drop it when the target
+      // type changes away, the same way max_quantity is dropped above
+      if (
+        applicationMethodData.target_type &&
+        applicationMethodData.target_type !== ApplicationMethodTargetType.ITEMS
+      ) {
+        applicationMethodData.line_item_min_quantity = null
+        existingApplicationMethod.line_item_min_quantity = null
       }
 
       validateApplicationMethodAttributes(

@@ -5259,6 +5259,16 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
+          "path": "/admin/workflows-executions/cancel-a-workflow-execution",
+          "title": "Cancel a Workflow Execution",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
           "path": "/admin/workflows-executions/execute-a-workflow",
           "title": "Execute a Workflow",
           "loaded": true,
@@ -5271,6 +5281,16 @@ const generatedgeneratedAdminSidebarSidebar = {
           "type": "link",
           "path": "/admin/workflows-executions/fail-a-step",
           "title": "Fail a Step",
+          "loaded": true,
+          "badge": {
+            "variant": "blue",
+            "text": "Post"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/workflows-executions/retry-a-workflow-executions-compensation",
+          "title": "Retry a Workflow Execution's Compensation",
           "loaded": true,
           "badge": {
             "variant": "blue",

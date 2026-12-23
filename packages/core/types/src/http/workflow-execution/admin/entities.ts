@@ -22,12 +22,56 @@ export type TransactionStepState =
   | "skipped_failure"
   | "timeout"
 
+/**
+ * The status of a workflow execution. `compensated` executions failed and were
+ * reverted, and a `failed` one couldn't be reverted completely.
+ */
+export type WorkflowExecutionStatus =
+  | "pending"
+  | "running"
+  | "waiting"
+  | "compensating"
+  | "succeeded"
+  | "compensated"
+  | "cancelled"
+  | "failed"
+
+export type WorkflowExecutionStepStatus =
+  | "pending"
+  | "running"
+  | "waiting"
+  | "retry_scheduled"
+  | "succeeded"
+  | "skipped"
+  | "failed"
+  | "timed_out"
+  | "compensating"
+  | "compensated"
+  | "compensation_failed"
+
 export interface AdminWorkflowExecutionExecution {
   /**
    * The details of the workflow execution's steps.
    * The key is the step's ID, and the value is the step's details.
    */
   steps: Record<string, AdminWorkflowExecutionStep>
+  /**
+   * The ID of the run.
+   */
+  runId?: string
+  /**
+   * The date the workflow execution started, in milliseconds.
+   */
+  startedAt?: number
+  /**
+   * The date the workflow execution timed out, in milliseconds. Only set
+   * when the workflow execution timed out.
+   */
+  timedOutAt?: number | null
+  /**
+   * The date cancelling the workflow execution was requested, in milliseconds.
+   */
+  cancelledAt?: number | null
 }
 
 export type StepInvokeResult = {
@@ -94,6 +138,10 @@ export interface WorkflowExecutionContext {
 }
 
 export interface WorkflowExecutionDefinition {
+  /**
+   * The ID of the step.
+   */
+  action?: string
   /**
    * If true, the step is executed asynchronously. This means that the workflow will not wait for the response of this step.
    * Async steps require to have their responses set using `setStepSuccess` or `setStepFailure`, unless it is combined with `backgroundExecution: true`.
@@ -193,9 +241,49 @@ export interface AdminWorkflowExecutionStep {
    */
   depth: number
   /**
-   * The date the step was started.
+   * The date the step's latest attempt was started, in milliseconds.
    */
   startedAt: number
+  /**
+   * The ID of the step, as defined in the workflow.
+   */
+  step_id?: string
+  /**
+   * The IDs of the steps this step runs after. Empty for the first steps.
+   */
+  depends_on?: string[]
+  /**
+   * The number of times the step was attempted.
+   */
+  attempts?: number
+  /**
+   * The number of failed attempts of the step.
+   */
+  failures?: number
+  /**
+   * The date the step's latest attempt was started, in milliseconds.
+   */
+  lastAttempt?: number | null
+  /**
+   * The date the step timed out, in milliseconds. Only set when the step
+   * timed out.
+   */
+  timedOutAt?: number | null
+  /**
+   * The status of the step. Only set when the `workflow_engine_v2` feature
+   * flag is enabled.
+   */
+  status?: WorkflowExecutionStepStatus
+  /**
+   * The date the step's latest attempt finished, in milliseconds. Only set
+   * when the `workflow_engine_v2` feature flag is enabled.
+   */
+  finishedAt?: number | null
+  /**
+   * The message of the error the step's latest attempt failed with. Only set
+   * when the `workflow_engine_v2` feature flag is enabled.
+   */
+  error_message?: string | null
 }
 
 export interface AdminWorkflowExecution {
@@ -212,6 +300,10 @@ export interface AdminWorkflowExecution {
    */
   transaction_id: string
   /**
+   * The ID of the run.
+   */
+  run_id?: string
+  /**
    * The execution details of the workflow.
    */
   execution: AdminWorkflowExecutionExecution
@@ -224,6 +316,32 @@ export interface AdminWorkflowExecution {
    * The state of the workflow execution.
    */
   state: TransactionState
+  /**
+   * The status of the workflow execution. Unlike `state`, it tells running from
+   * waiting and reverted from cancelled. Only available when the
+   * `workflow_engine_v2` feature flag is enabled, like the fields below.
+   */
+  status?: WorkflowExecutionStatus
+  /**
+   * What the workflow returned.
+   */
+  result?: unknown
+  /**
+   * The date the workflow execution finished.
+   */
+  finished_at?: Date | string | null
+  /**
+   * The date the finished workflow execution is deleted.
+   */
+  retain_until?: Date | string | null
+  /**
+   * The ID of the workflow execution that started this one.
+   */
+  parent_run_id?: string | null
+  /**
+   * The ID of the step that started this workflow execution.
+   */
+  parent_step_id?: string | null
   /**
    * The date the workflow execution was created.
    */

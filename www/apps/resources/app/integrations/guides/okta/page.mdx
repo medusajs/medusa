@@ -598,8 +598,9 @@ module.exports = defineConfig({
     {
       resolve: "@medusajs/medusa/auth",
       dependencies: [
-        Modules.CACHE,
         ContainerRegistrationKeys.LOGGER,
+        Modules.CACHING,
+        Modules.LOCKING,
       ],
       options: {
         providers: [

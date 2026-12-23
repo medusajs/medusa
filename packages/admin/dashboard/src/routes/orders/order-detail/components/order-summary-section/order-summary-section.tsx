@@ -57,6 +57,7 @@ import { useReturns } from "../../../../../hooks/api/returns"
 import { useDate } from "../../../../../hooks/use-date"
 import {
   useOrderChangePermissions,
+  useCapturePermissions,
   useOrderClaimPermissions,
   useOrderExchangePermissions,
   useOrderPermissions,
@@ -99,10 +100,12 @@ export const OrderSummarySection = ({
   const { canUpdate: canUpdatePaymentCollection } =
     usePaymentCollectionPermissions()
   const { canCreate: canCreateRefund } = useRefundPermissions()
+  const { canCreate: canCreateCapture } = useCapturePermissions()
 
   const canReceiveReturn = canUpdateReturn
   const canAllocate = canCreateReservation
-  const canMarkAsPaid = canUpdatePaymentCollection && canUpdateOrder
+  const canMarkAsPaid =
+    canUpdatePaymentCollection && canUpdateOrder && canCreateCapture
   const canRefund = canCreateRefund && canUpdateOrder
 
   const { reservations } = useReservationItems(
@@ -793,7 +796,7 @@ const CostBreakdown = ({
       </>
       <div className="flex items-center justify-between text-ui-fg-base">
         <Text className="text-ui-fg-subtle" size="small" leading="compact">
-          {t("fields.total")}
+          {t("orders.summary.originalTotal")}
         </Text>
         <Text
           className="text-bold text-ui-fg-subtle"

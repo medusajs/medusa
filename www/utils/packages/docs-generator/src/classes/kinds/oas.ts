@@ -1887,16 +1887,35 @@ class OasKindGenerator extends FunctionKindGenerator {
           }
         }
 
-        const oneOfItems = cleanedUpTypes.map((unionType) =>
-          this.typeToSchema({
-            itemType: unionType,
-            level: maybeIncrementLevel(level, "oneOf"),
-            title,
-            descriptionOptions,
-            saveSchema,
-            ...rest,
-          })
+        const stringLiteralTypes = cleanedUpTypes.filter((unionType) =>
+          unionType.isStringLiteral()
         )
+        const groupStringLiterals = stringLiteralTypes.length > 1
+
+        const oneOfItems: OpenApiSchema[] = cleanedUpTypes
+          .filter(
+            (unionType) => !groupStringLiterals || !unionType.isStringLiteral()
+          )
+          .map((unionType) =>
+            this.typeToSchema({
+              itemType: unionType,
+              level: maybeIncrementLevel(level, "oneOf"),
+              title,
+              descriptionOptions,
+              saveSchema,
+              ...rest,
+            })
+          )
+
+        if (groupStringLiterals) {
+          oneOfItems.unshift({
+            type: "string",
+            description,
+            enum: stringLiteralTypes.map(
+              (unionType) => (unionType as ts.StringLiteralType).value
+            ),
+          })
+        }
 
         if (oneOfItems.length === 1) {
           return {
@@ -2414,7 +2433,11 @@ class OasKindGenerator extends FunctionKindGenerator {
           updateResult?.schema ||
           (updatedParameter.schema as OpenAPIV3.ArraySchemaObject).items
         wasUpdated = updateResult?.wasUpdated || wasUpdated
-      } else if ((updatedParameter.schema as OpenApiSchema).type === "object") {
+      } else if (
+        ["object", "oneOf", "anyOf", "allOf"].includes(
+          this.inferOasSchemaType(updatedParameter.schema as OpenApiSchema)!
+        )
+      ) {
         const updateResult = this.updateSchema({
           oldSchema: parameter.schema,
           newSchema: updatedParameter.schema,

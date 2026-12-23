@@ -4,7 +4,15 @@
 
 /** @type {{ date: string, load: () => Promise<{ default: import("../../utils/changelog").ChangelogEntry }> }[]} */
 export const changelogEntries = [
+  { date: "2026-12-22", load: () => import("./2026-12-22.mjs") },
+  { date: "2026-12-21", load: () => import("./2026-12-21.mjs") },
+  { date: "2026-12-16", load: () => import("./2026-12-16.mjs") },
+  { date: "2026-12-15", load: () => import("./2026-12-15.mjs") },
+  { date: "2026-12-10", load: () => import("./2026-12-10.mjs") },
   { date: "2026-12-08", load: () => import("./2026-12-08.mjs") },
+  { date: "2026-12-03", load: () => import("./2026-12-03.mjs") },
+  { date: "2026-12-02", load: () => import("./2026-12-02.mjs") },
+  { date: "2026-12-01", load: () => import("./2026-12-01.mjs") },
   { date: "2026-11-30", load: () => import("./2026-11-30.mjs") },
   { date: "2026-11-27", load: () => import("./2026-11-27.mjs") },
   { date: "2026-11-26", load: () => import("./2026-11-26.mjs") },

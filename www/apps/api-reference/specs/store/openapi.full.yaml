@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.23.1
+  version: 2.25.3
   title: Medusa Storefront API
   license:
     name: MIT
@@ -6846,6 +6846,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -7046,6 +7047,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -13132,6 +13134,7 @@ paths:
         - metadata
         - values.id
         - values.value
+        - values.rank
   /store/product-options/{id}:
     get:
       operationId: GetProductOptionsId
@@ -13242,6 +13245,7 @@ paths:
         - metadata
         - values.id
         - values.value
+        - values.rank
   /store/product-tags:
     get:
       operationId: GetProductTags
@@ -13967,6 +13971,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -14144,6 +14149,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -14887,6 +14893,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -15064,6 +15071,7 @@ paths:
         - products.options.is_exclusive
         - products.options.values.id
         - products.options.values.value
+        - products.options.values.rank
         - products.images.id
         - products.images.url
         - products.images.rank
@@ -17074,6 +17082,7 @@ paths:
         - options.is_exclusive
         - options.values.id
         - options.values.value
+        - options.values.rank
         - images.id
         - images.url
         - images.rank
@@ -17309,6 +17318,7 @@ paths:
         - options.is_exclusive
         - options.values.id
         - options.values.value
+        - options.values.rank
         - images.id
         - images.url
         - images.rank
@@ -19903,6 +19913,10 @@ components:
           enum:
             - most_expensive_first
             - cheapest_first
+        line_item_min_quantity:
+          type: number
+          title: line_item_min_quantity
+          description: The minimum quantity required for a line item to be eligible for the promotion.
     AdminAssignUserRoles:
       type: object
       description: The RBAC roles to assign to a user.
@@ -20003,27 +20017,6 @@ components:
         metadata:
           type: object
           description: Any other data attached to the audit log.
-    AdminAuditLogDateRange:
-      type: object
-      description: A date range filter, with dates as ISO 8601 strings.
-      x-schemaName: AdminAuditLogDateRange
-      properties:
-        $gt:
-          type: string
-          title: $gt
-          description: Filter by values greater than this parameter. Useful for numbers and dates only.
-        $gte:
-          type: string
-          title: $gte
-          description: Filter by values greater than or equal to this parameter. Useful for numbers and dates only.
-        $lt:
-          type: string
-          title: $lt
-          description: Filter by values less than this parameter. Useful for numbers and dates only.
-        $lte:
-          type: string
-          title: $lte
-          description: Filter by values less than or equal to this parameter. Useful for numbers and dates only.
     AdminAuditLogRequest:
       type: object
       description: The HTTP details of an audit log written for an API request.
@@ -21116,6 +21109,17 @@ components:
       properties:
         campaign:
           $ref: '#/components/schemas/AdminCampaign'
+    AdminCancelWorkflowExecution:
+      type: object
+      description: The details of the workflow execution to cancel.
+      x-schemaName: AdminCancelWorkflowExecution
+      required:
+        - transaction_id
+      properties:
+        transaction_id:
+          type: string
+          title: transaction_id
+          description: The ID of the transaction to cancel.
     AdminCapturePayment:
       type: object
       description: The payment's details.
@@ -25293,6 +25297,11 @@ components:
           description: The custom display ID of the draft order.
           externalDocs:
             url: https://docs.medusajs.com/resources/commerce-modules/order/custom-display-id
+        actions:
+          type: array
+          description: The draft order preview's actions.
+          items:
+            $ref: '#/components/schemas/AdminOrderChangeAction'
     AdminDraftOrderPreviewResponse:
       type: object
       description: The details of the preview on the draft order.
@@ -26984,6 +26993,12 @@ components:
           description: The product's update.
           items:
             $ref: '#/components/schemas/AdminUpdateProductOptionValues'
+        ranks:
+          type: object
+          description: The rank of each of the product's options, applied after the options are added and removed. The keys are the options' titles, and the values are their respective ranks. Options left out keep their current position as their rank.
+          example:
+            Size: 0
+            Color: 1
     AdminLocale:
       type: object
       description: The locale's details.
@@ -28754,6 +28769,11 @@ components:
           description: The custom display ID of the order.
           externalDocs:
             url: https://docs.medusajs.com/resources/commerce-modules/order/custom-display-id
+        actions:
+          type: array
+          description: The order preview's actions.
+          items:
+            $ref: '#/components/schemas/AdminOrderChangeAction'
     AdminOrderPreviewResponse:
       type: object
       description: The preview of an order.
@@ -31878,6 +31898,17 @@ components:
       properties:
         reservation:
           $ref: '#/components/schemas/AdminReservation'
+    AdminRetryWorkflowCompensation:
+      type: object
+      description: The details of the workflow execution to retry the compensation of.
+      x-schemaName: AdminRetryWorkflowCompensation
+      required:
+        - transaction_id
+      properties:
+        transaction_id:
+          type: string
+          title: transaction_id
+          description: The ID of the transaction to retry the failed compensations of.
     AdminReturn:
       type: object
       description: The return's details.
@@ -32292,6 +32323,7 @@ components:
         - provider
         - status
         - fields
+        - last_synced_at
       properties:
         name:
           type: string
@@ -32324,6 +32356,11 @@ components:
             description: Learn about search index field types and modifiers
           items:
             $ref: '#/components/schemas/AdminSearchIndexField'
+        last_synced_at:
+          type: string
+          title: last_synced_at
+          description: The timestamp of the last successful synchronization of the search index.
+          format: date-time
     AdminSearchIndexDeleteResponse:
       type: object
       description: The details of deleting a search index. Every physical index built for it is dropped, so the next time search index migrations run, the index is built again from scratch at version 1.
@@ -35081,6 +35118,12 @@ components:
             type: string
             title: remove
             description: The ID of the value to remove from the product option.
+        ranks:
+          type: object
+          description: 'The rank of each of the option''s values. The keys are the option values, and the values are their respective ranks. Only allowed for exclusive options: the values of global options are ranked by updating the option itself.'
+          example:
+            S: 0
+            M: 1
     AdminUpdateProductTag:
       type: object
       description: The properties to update in the product tag.
@@ -36433,6 +36476,45 @@ components:
           format: date-time
           title: deleted_at
           description: The date the workflow execution was deleted.
+        run_id:
+          type: string
+          title: run_id
+          description: The workflow execution's run ID.
+        status:
+          type: string
+          description: |-
+            The status of the workflow execution. Unlike `state`, it tells running from
+            waiting and reverted from cancelled. Only available when the
+            `workflow_engine_v2` feature flag is enabled, like the fields below.
+          enum:
+            - succeeded
+            - failed
+            - pending
+            - running
+            - waiting
+            - compensating
+            - compensated
+            - cancelled
+        result:
+          description: What the workflow returned.
+        finished_at:
+          type: string
+          title: finished_at
+          description: The date the workflow execution finished.
+          format: date-time
+        retain_until:
+          type: string
+          title: retain_until
+          description: The date the finished workflow execution is deleted.
+          format: date-time
+        parent_run_id:
+          type: string
+          title: parent_run_id
+          description: The ID of the workflow execution that started this one.
+        parent_step_id:
+          type: string
+          title: parent_step_id
+          description: The ID of the step that started this workflow execution.
     AdminWorkflowExecutionExecution:
       type: object
       description: The workflow execution's steps details.
@@ -36471,6 +36553,74 @@ components:
                 type: number
                 title: startedAt
                 description: The timestamp the step started executing.
+              step_id:
+                type: string
+                title: step_id
+                description: The ID of the step, as defined in the workflow.
+              depends_on:
+                type: array
+                description: The IDs of the steps this step runs after. Empty for the first steps.
+                items:
+                  type: string
+                  title: depends_on
+                  description: The ID of a step this step runs after.
+              attempts:
+                type: number
+                title: attempts
+                description: The number of times the step was attempted.
+              failures:
+                type: number
+                title: failures
+                description: The number of failed attempts of the step.
+              lastAttempt:
+                type: number
+                title: lastAttempt
+                description: The date the step's latest attempt was started, in milliseconds.
+              timedOutAt:
+                type: number
+                title: timedOutAt
+                description: The date the step timed out, in milliseconds. Only set when the step timed out.
+              status:
+                type: string
+                description: |-
+                  The status of the step. Only set when the `workflow_engine_v2` feature
+                  flag is enabled.
+                enum:
+                  - succeeded
+                  - failed
+                  - pending
+                  - running
+                  - waiting
+                  - compensating
+                  - compensated
+                  - skipped
+                  - retry_scheduled
+                  - timed_out
+                  - compensation_failed
+              finishedAt:
+                type: number
+                title: finishedAt
+                description: The date the step's latest attempt finished, in milliseconds. Only set when the `workflow_engine_v2` feature flag is enabled.
+              error_message:
+                type: string
+                title: error_message
+                description: The message of the error the step's latest attempt failed with. Only set when the `workflow_engine_v2` feature flag is enabled.
+        runId:
+          type: string
+          title: runId
+          description: The ID of the workflow execution's run.
+        startedAt:
+          type: number
+          title: startedAt
+          description: The date the workflow execution started, in milliseconds.
+        timedOutAt:
+          type: number
+          title: timedOutAt
+          description: The date the workflow execution timed out, in milliseconds. Only set when the workflow execution timed out.
+        cancelledAt:
+          type: number
+          title: cancelledAt
+          description: The date cancelling the workflow execution was requested, in milliseconds.
     AdminWorkflowExecutionResponse:
       type: object
       description: The workflow execution's details.
@@ -47394,6 +47544,10 @@ components:
           type: number
           title: maxAwaitingRetries
           description: The maximum number of times to retry the step while it's in the `waiting_response` state.
+        action:
+          type: string
+          title: action
+          description: The ID of the step, as defined in the workflow.
     WorkflowExecutionFn:
       type: object
       description: The state of the step's invokation function.

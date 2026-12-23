@@ -646,6 +646,12 @@ function buildLocalCommands(cli, isLocalProject) {
             default: false,
             describe:
               "With --bundle: after bundling, load everything the bundle defers to first use and fail the build if something can't be loaded.",
+          })
+          .option("analyze", {
+            type: "boolean",
+            default: false,
+            describe:
+              "With --bundle: also write what the bundle is made of (medusa-bundle.analysis.json), for medusa bundle:analyze to read.",
           }),
       handler: handlerP(
         getCommandHandler(`build`, async (args, cmd) => {
@@ -654,6 +660,30 @@ function buildLocalCommands(cli, isLocalProject) {
 
           return new Promise((resolve) => {})
         })
+      ),
+    })
+    .command({
+      command: "bundle:analyze [name]",
+      desc: "Show what a bundled build (medusa build --bundle --analyze) contains and what it still loads from disk. With a name, show how that package or file gets into the bundle, or why it is missing.",
+      builder: (_) =>
+        _.positional("name", {
+          type: "string",
+          describe:
+            "A package name, or part of a file's path, to explain instead of the summary.",
+        })
+          .option("json", {
+            type: "boolean",
+            default: false,
+            describe: "Print the result as JSON.",
+          })
+          .option("limit", {
+            type: "number",
+            default: 20,
+            describe:
+              "How many packages and requests the summary lists. 0 lists all of them.",
+          }),
+      handler: handlerP(
+        getCommandHandler(`bundle-analyze`, async (args, cmd) => cmd(args))
       ),
     })
     .command({

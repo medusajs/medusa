@@ -57,11 +57,6 @@ export function compileQuery(
   const { crossModuleJoins, residualCrossModuleFilters, residualOrderBy } =
     extractCrossModuleJoins({ query, serviceConfig }, catalog)
 
-  if (crossModuleJoins.length) {
-    query.args ??= []
-    query.args.push({ name: "__internal", value: { crossModuleJoins } })
-  }
-
   // Stage 2: residual filters/orderings are consumed here (stripped from the
   // query, their data loaded via injected expands) and completed in memory by
   // executePlan after the fetch.
@@ -90,6 +85,7 @@ export function compileQuery(
     entity: serviceConfig.entity,
     fields: query.fields,
     args: otherArgs,
+    crossModuleJoins: crossModuleJoins.length ? crossModuleJoins : undefined,
   }
 
   const shortcuts: ShortcutSpec[] = []

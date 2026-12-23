@@ -1,5 +1,91 @@
 # @medusajs/admin-bundler
 
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies [[`33ca9c4`](https://github.com/medusajs/medusa/commit/33ca9c417b793915d431f29bde82982892437473), [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/dashboard@2.25.3
+  - @medusajs/admin-shared@2.25.3
+  - @medusajs/admin-vite-plugin@2.25.3
+  - @medusajs/ui-preset@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18467](https://github.com/medusajs/medusa/pull/18467) [`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(framework,admin-bundler,http-types-generator,cli): update glob to 15.0.9
+
+- Updated dependencies [[`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee), [`5bde1e5`](https://github.com/medusajs/medusa/commit/5bde1e5a531f9928140d423f965378fd3ab3d6b1), [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9)]:
+  - @medusajs/dashboard@2.25.2
+  - @medusajs/admin-shared@2.25.2
+  - @medusajs/admin-vite-plugin@2.25.2
+  - @medusajs/ui-preset@2.25.2
+
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies [[`69399f0`](https://github.com/medusajs/medusa/commit/69399f04a968fd7af922efba33852354a1a746c1), [`b57cacb`](https://github.com/medusajs/medusa/commit/b57cacbc41058497a0dfc57405436cd2885f7adc), [`3437745`](https://github.com/medusajs/medusa/commit/3437745fdb71225424b527a28fbbd26c446727a0), [`9167d7f`](https://github.com/medusajs/medusa/commit/9167d7fceaf8357d79469d88428cf86712316f93), [`258c174`](https://github.com/medusajs/medusa/commit/258c1741850c2f575fd9ea393ef5569f9a5fa2cb), [`5d55b16`](https://github.com/medusajs/medusa/commit/5d55b1628292412af05a29a5bebfdc03b08d0606), [`399e36e`](https://github.com/medusajs/medusa/commit/399e36eefa175ebcd3402858eb9c8db7f57027d1), [`f631728`](https://github.com/medusajs/medusa/commit/f63172847dd66226c181886caaa7681f9fa71817)]:
+  - @medusajs/dashboard@2.25.1
+  - @medusajs/admin-shared@2.25.1
+  - @medusajs/admin-vite-plugin@2.25.1
+  - @medusajs/ui-preset@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- [#18380](https://github.com/medusajs/medusa/pull/18380) [`50e676f`](https://github.com/medusajs/medusa/commit/50e676fdda5fd9425de56c3662a41d9a63deeccc) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(admin-bundler): build the admin with the production React runtime
+
+- Updated dependencies [[`3a47f58`](https://github.com/medusajs/medusa/commit/3a47f580703e8d11204325a4c525f9aad8884e92)]:
+  - @medusajs/dashboard@2.25.0
+  - @medusajs/admin-shared@2.25.0
+  - @medusajs/admin-vite-plugin@2.25.0
+  - @medusajs/ui-preset@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies [[`5bd43c0`](https://github.com/medusajs/medusa/commit/5bd43c010933533d0c49783281b0d27c6e48767a)]:
+  - @medusajs/dashboard@2.24.3
+  - @medusajs/admin-shared@2.24.3
+  - @medusajs/admin-vite-plugin@2.24.3
+  - @medusajs/ui-preset@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- Updated dependencies [[`4e36253`](https://github.com/medusajs/medusa/commit/4e362538d6c01a905484fe031295bcbac6c682ed), [`573a910`](https://github.com/medusajs/medusa/commit/573a910a43146e0991a9cbbb666cd97c41db3377), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/dashboard@2.24.2
+  - @medusajs/admin-shared@2.24.2
+  - @medusajs/admin-vite-plugin@2.24.2
+  - @medusajs/ui-preset@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- Updated dependencies [[`b2e8f71`](https://github.com/medusajs/medusa/commit/b2e8f71b3ca8d180151a89de31608a46bed60d94), [`4d102a5`](https://github.com/medusajs/medusa/commit/4d102a59889a0dfd7f4655084556abd17b809318), [`5596b91`](https://github.com/medusajs/medusa/commit/5596b91cfcc03067527254b74cf329f21df03bb6), [`f6afc07`](https://github.com/medusajs/medusa/commit/f6afc07ffdd649c21872885d79e6aaab0426f962), [`8938d13`](https://github.com/medusajs/medusa/commit/8938d1360d824c3f8046ed963008c4d02c65e0d8), [`35e9398`](https://github.com/medusajs/medusa/commit/35e9398ea988ae62ef975ecda702ff4bbf6fae92), [`4119e17`](https://github.com/medusajs/medusa/commit/4119e17acabf007a406903eb63fafa74e3cc107e), [`f51cf6b`](https://github.com/medusajs/medusa/commit/f51cf6b445cfdeedd5a790c75a07598e014e0b5d)]:
+  - @medusajs/dashboard@2.24.1
+  - @medusajs/admin-shared@2.24.1
+  - @medusajs/admin-vite-plugin@2.24.1
+  - @medusajs/ui-preset@2.24.1
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18100](https://github.com/medusajs/medusa/pull/18100) [`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68) Thanks [@dependabot](https://github.com/apps/dependabot)! - chore(framework,cli,http-types-generator,admin-bundler): bump glob to 14.0.6 to pick up the fix for GHSA-qxr8-q827-836c
+
+- Updated dependencies [[`d7e9fa7`](https://github.com/medusajs/medusa/commit/d7e9fa77c47a605d64ea405d15d26e21f8bfc0ab), [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416), [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b), [`6201e53`](https://github.com/medusajs/medusa/commit/6201e53cc40357448b8fa01607db95a3866834d5), [`73fdf6e`](https://github.com/medusajs/medusa/commit/73fdf6ed20b0b7163ba6d5c841f02115ba4e3b65), [`b574d77`](https://github.com/medusajs/medusa/commit/b574d7764ecb390eb2e9f686ffeaea09b522281d)]:
+  - @medusajs/dashboard@2.24.0
+  - @medusajs/admin-shared@2.24.0
+  - @medusajs/admin-vite-plugin@2.24.0
+  - @medusajs/ui-preset@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

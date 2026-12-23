@@ -2587,6 +2587,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@isaacs/nonrecursive-glob-match@npm:^1.1.8":
+  version: 1.1.9
+  resolution: "@isaacs/nonrecursive-glob-match@npm:1.1.9"
+  checksum: 10c0/4a1db545c06f23d07cfaf329c267cea1818f039096b869e5f85de978df7ebbc9eb59a268773586693f0b3c67330a3467e167277ccd7a178dabdcb3d4de5a54ba
+  languageName: node
+  linkType: hard
+
 "@jercle/yargonaut@npm:1.1.5":
   version: 1.1.5
   resolution: "@jercle/yargonaut@npm:1.1.5"
@@ -8347,7 +8354,7 @@ __metadata:
     dotenv: "npm:^16.3.1"
     eslint: "npm:8.56.0"
     fdir: "npm:^6.5.0"
-    glob: "npm:14.0.2"
+    glob: "npm:15.0.9"
     minimatch: "npm:^11.0.1"
     openapi-types: "npm:^12.1.3"
     pluralize: "npm:^8.0.0"
@@ -9973,14 +9980,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"glob@npm:14.0.2":
-  version: 14.0.2
-  resolution: "glob@npm:14.0.2"
+"glob@npm:15.0.9":
+  version: 15.0.9
+  resolution: "glob@npm:15.0.9"
   dependencies:
-    minimatch: "npm:^11.0.0"
-    minipass: "npm:^7.1.3"
-    path-scurry: "npm:^3.0.0"
-  checksum: 10c0/30e6d02930d281d1879048ac4631648491aa5e60d84fe4195b048f88545f341766a3e2ab05d0a9d59457bd8905720925d20a0491654feeb7fc68568177e8d8e4
+    minimatch: "npm:^11.0.19"
+    path-scurry: "npm:^4.1.4"
+  checksum: 10c0/7b00f74a2428daf5b2c15f2166e2534f17772357e98c4fdf50ec35901e79e77823405d70a5d88312f7a6816f516a175f95b02dbeba1ed1a50b4a0806aad43d3d
   languageName: node
   linkType: hard
 
@@ -11919,13 +11925,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimatch@npm:^11.0.0, minimatch@npm:^11.0.1":
+"minimatch@npm:^11.0.1":
   version: 11.0.4
   resolution: "minimatch@npm:11.0.4"
   dependencies:
     "@isaacs/nonrecursive-glob-match": "npm:^1.0.3"
     brace-expansion: "npm:^5.0.12"
   checksum: 10c0/e342a036ce841615715727957c644df8fb167137035e7ec380c5dbd637a47dd10ba33b2e25ff3a8dd01c6483624cdd1942de5bafb5f4a342b450343bb63e29dc
+  languageName: node
+  linkType: hard
+
+"minimatch@npm:^11.0.19":
+  version: 11.0.20
+  resolution: "minimatch@npm:11.0.20"
+  dependencies:
+    "@isaacs/nonrecursive-glob-match": "npm:^1.1.8"
+    brace-expansion: "npm:^5.0.12"
+  checksum: 10c0/5dd7207895d94ba36e14f704d8e4429cdaebaccb6f924172d1eb0c0d4e6593cae7215a012070b1feb716b2983bdc7de93fcb016918cac1b420e532146ab9ba2f
   languageName: node
   linkType: hard
 
@@ -12744,6 +12760,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"path-scurry@npm:^4.1.4":
+  version: 4.1.4
+  resolution: "path-scurry@npm:4.1.4"
+  checksum: 10c0/1b2d384af74caf9ea0d4c0ab97a5c81333648b87b86f94cf6ab9b0d01392218ea6a35854ef4f734a0745d6ed7ae61ca86270dcf62bf491cd8c79b42ee23d37b9
+  languageName: node
+  linkType: hard
+
 "path-to-regexp@npm:^8.0.0":
   version: 8.4.2
   resolution: "path-to-regexp@npm:8.4.2"
@@ -13557,7 +13580,7 @@ __metadata:
     "@types/node": "npm:^20.12.10"
     chalk: "npm:^5.3.0"
     commander: "npm:^11.1.0"
-    glob: "npm:14.0.2"
+    glob: "npm:15.0.9"
     react-docgen: "npm:^7.0.1"
     resolve: "npm:^1.22.8"
     ts-node: "npm:^10.9.1"
@@ -14051,7 +14074,7 @@ __metadata:
     "@types/node": "npm:^20.12.10"
     "@types/randomcolor": "npm:^0.5.8"
     chalk: "npm:^5.3.0"
-    glob: "npm:14.0.2"
+    glob: "npm:15.0.9"
     randomcolor: "npm:^0.6.2"
     ts-node: "npm:^10.9.1"
     typescript: "npm:^6.0.3"
@@ -15111,7 +15134,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "typedoc-config@workspace:packages/typedoc-config"
   dependencies:
-    glob: "npm:14.0.2"
+    glob: "npm:15.0.9"
     types: "npm:*"
   peerDependencies:
     typedoc: 0.28.x
@@ -15155,7 +15178,7 @@ __metadata:
     "@types/eslint": "npm:^9.6.1"
     "@types/node": "npm:^20.12.10"
     eslint: "npm:^9.13.0"
-    glob: "npm:14.0.2"
+    glob: "npm:15.0.9"
     minimatch: "npm:^11.0.1"
     types: "npm:*"
     typescript: "npm:^6.0.3"
@@ -15207,7 +15230,7 @@ __metadata:
     "@types/eslint": "npm:^8.56.6"
     "@types/node": "npm:^20.12.10"
     eslint: "npm:^8.53.0"
-    glob: "npm:14.0.2"
+    glob: "npm:15.0.9"
     types: "npm:*"
     typescript: "npm:^6.0.3"
     utils: "npm:*"

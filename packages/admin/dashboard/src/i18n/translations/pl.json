@@ -383,8 +383,8 @@
     "sorting": {
       "alphabeticallyAsc": "od A do Z",
       "alphabeticallyDesc": "od Z do A",
-      "dateAsc": "Od najnowszych",
-      "dateDesc": "Od najstarszych"
+      "dateAsc": "Od najstarszych",
+      "dateDesc": "Od najnowszych"
     },
     "radio": {
       "yes": "Tak",
@@ -964,7 +964,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opcja przypisana tylko do produktu"
+      "exclusiveOption": "Opcja przypisana tylko do produktu",
+      "globalOption": "Opcja globalna: jej wartości są współdzielone z innymi produktami, dlatego tworzy się je i ustala ich kolejność na stronie opcji"
     },
     "edit": {
       "header": "Edytuj opcję produktu",
@@ -1705,6 +1706,7 @@
       "shippingSubtotal": "Koszt wysyłki",
       "discountSubtotal": "Wartość rabatów",
       "taxTotal": "Kwota podatku",
+      "originalTotal": "Łączna kwota pierwotna",
       "totalAfterDiscount": "Razem po rabacie"
     },
     "transfer": {
@@ -2840,6 +2842,10 @@
         "title": "Maksymalna ilość",
         "description": "Maksymalna ilość artykułów, której dotyczy ta promocja."
       },
+      "line_item_min_quantity": {
+        "title": "Minimalna ilość",
+        "description": "Minimalna ilość, jaką musi mieć pojedynczy element zamówienia, aby ta promocja do niego się stosowała."
+      },
       "type": {
         "standard": {
           "title": "Standard",
@@ -3731,6 +3737,7 @@
     "subtitle": "Przeglądaj zarejestrowane indeksy wyszukiwania i przebudowuj je na podstawie danych źródłowych.",
     "fieldsLabel": "Indeksowane pola",
     "providerLabel": "Dostawca",
+    "lastSyncedAtLabel": "Ostatnio zsynchronizowano",
     "reindex": "Przebuduj indeks",
     "reindexConfirmationTitle": "Przebudować indeks {{name}}?",
     "reindexConfirmation": "Spowoduje to przebudowanie indeksu „{{name}}” na podstawie jego danych źródłowych. Do czasu zakończenia przebudowy wyniki wyszukiwania dla tego indeksu mogą być niepełne.",
@@ -3842,6 +3849,8 @@
   },
   "errors": {
     "serverError": "Błąd serwera — spróbuj ponownie później.",
+    "passwordLoginBlocked": "Logowanie zostało zablokowane. Jeśli to hasło wyciekło w wyniku naruszenia danych, zresetuj je lub użyj innej metody logowania.",
+    "passwordChangeBlocked": "To żądanie zostało zablokowane. Spróbuj użyć unikalnego hasła, którego nie użyto wcześniej.",
     "invalidCredentials": "Zły adres e-mail lub hasło"
   },
   "statuses": {

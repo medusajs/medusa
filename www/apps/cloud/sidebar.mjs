@@ -107,6 +107,11 @@ export const sidebar = [
           },
           {
             type: "link",
+            title: "Agent Environments",
+            path: "/ai-toolkit/agent-environments",
+          },
+          {
+            type: "link",
             path: "/ai-toolkit/docs-mcp",
             title: "Docs MCP",
             children: [
@@ -343,6 +348,16 @@ export const sidebar = [
                 title: "Settings",
                 path: "/storefront/settings",
               },
+              {
+                type: "link",
+                title: "Image Transformation",
+                path: "/storefront/image-transformation",
+              },
+              {
+                type: "link",
+                title: "Troubleshooting",
+                path: "/storefront/troubleshooting",
+              },
             ],
           },
           {
@@ -411,6 +426,11 @@ export const sidebar = [
                 type: "link",
                 title: "Adyen",
                 path: "/payments/accounts/adyen",
+              },
+              {
+                type: "link",
+                title: "Kustom",
+                path: "/payments/accounts/kustom",
               },
             ],
           },
@@ -625,6 +645,11 @@ export const sidebar = [
                 title: "HTTP",
                 path: "/monitoring/http",
               },
+              {
+                type: "link",
+                title: "Images",
+                path: "/monitoring/images",
+              },
             ],
           },
         ],
@@ -761,6 +786,36 @@ export const sidebar = [
             type: "link",
             title: "local",
             path: "/cli/commands/local",
+          },
+          {
+            type: "link",
+            title: "domains",
+            path: "/cli/commands/domains",
+          },
+          {
+            type: "link",
+            title: "security",
+            path: "/cli/commands/security",
+          },
+          {
+            type: "link",
+            title: "payments",
+            path: "/cli/commands/payments",
+          },
+          {
+            type: "link",
+            title: "audit-logs",
+            path: "/cli/commands/audit-logs",
+          },
+          {
+            type: "link",
+            title: "usage",
+            path: "/cli/commands/usage",
+          },
+          {
+            type: "link",
+            title: "billing",
+            path: "/cli/commands/billing",
           },
           {
             type: "link",

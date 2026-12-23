@@ -386,8 +386,8 @@
     "sorting": {
       "alphabeticallyAsc": "A - Z",
       "alphabeticallyDesc": "Z - A",
-      "dateAsc": "Più recente",
-      "dateDesc": "Meno recente"
+      "dateAsc": "Meno recente",
+      "dateDesc": "Più recente"
     },
     "radio": {
       "yes": "Sì",
@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opzione esclusiva del prodotto"
+      "exclusiveOption": "Opzione esclusiva del prodotto",
+      "globalOption": "Opzione globale: i suoi valori sono condivisi con altri prodotti, quindi vengono creati e ordinati dalla pagina dell'opzione"
     },
     "edit": {
       "header": "Modifica opzione prodotto",
@@ -1285,6 +1286,7 @@
       "shippingSubtotal": "Subtotale spedizione",
       "discountSubtotal": "Subtotale sconto",
       "taxTotal": "Totale tasse",
+      "originalTotal": "Totale originale",
       "totalAfterDiscount": "Totale dopo lo sconto"
     },
     "transfer": {
@@ -2405,6 +2407,10 @@
       "max_quantity": {
         "title": "Quantità Massima",
         "description": "Quantità massima di articoli a cui si applica questa promozione."
+      },
+      "line_item_min_quantity": {
+        "title": "Quantità Minima",
+        "description": "Quantità minima che un singolo articolo deve avere affinché questa promozione si applichi ad esso."
       },
       "type": {
         "standard": {
@@ -3657,6 +3663,7 @@
     "subtitle": "Visualizza gli indici di ricerca registrati e ricostruiscili dai dati sorgente.",
     "fieldsLabel": "Campi indicizzati",
     "providerLabel": "Fornitore",
+    "lastSyncedAtLabel": "Ultima sincronizzazione",
     "reindex": "Reindicizza",
     "reindexConfirmationTitle": "Reindicizza {{name}}?",
     "reindexConfirmation": "Questo ricostruisce l'indice \"{{name}}\" dai suoi dati sorgente. I risultati di ricerca per questo indice potrebbero essere incompleti fino al termine della ricostruzione.",
@@ -3768,6 +3775,8 @@
   },
   "errors": {
     "serverError": "Errore del server - Riprova più tardi.",
+    "passwordLoginBlocked": "Accesso bloccato. Se questa password è stata esposta in una violazione di dati, reimpostala oppure usa un altro metodo di accesso.",
+    "passwordChangeBlocked": "Questa richiesta è stata bloccata. Prova una password univoca che non hai mai usato prima.",
     "invalidCredentials": "Email o password errati"
   },
   "statuses": {

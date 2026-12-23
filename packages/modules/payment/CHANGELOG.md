@@ -1,5 +1,81 @@
 # @medusajs/payment
 
+## 2.25.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.3
+  - @medusajs/oidc@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- Updated dependencies [[`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/framework@2.25.2
+  - @medusajs/oidc@2.25.2
+
+## 2.25.1
+
+### Patch Changes
+
+- Updated dependencies [[`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63)]:
+  - @medusajs/framework@2.25.1
+  - @medusajs/oidc@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- [#18396](https://github.com/medusajs/medusa/pull/18396) [`ab7408e`](https://github.com/medusajs/medusa/commit/ab7408ee5e785d0d77b32408bdd2cb30edb6cdf8) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(payment): return the existing account holder when a concurrent create inserts it first
+
+- [#18395](https://github.com/medusajs/medusa/pull/18395) [`274d9cb`](https://github.com/medusajs/medusa/commit/274d9cb11beaec9051da528d1d8572722f93ee1c) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(payment): scope the account holder idempotency key to the payment provider
+
+- Updated dependencies [[`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/framework@2.25.0
+  - @medusajs/oidc@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.3
+  - @medusajs/oidc@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- [#18241](https://github.com/medusajs/medusa/pull/18241) [`6ee15bf`](https://github.com/medusajs/medusa/commit/6ee15bfec4f47b61f674263391a25ca03eee2b76) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(types,payment,payment-stripe): pass the payment session id in the provider context on authorize, and let Stripe find a payment intent by it when the session is missing the intent id
+
+- Updated dependencies [[`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/framework@2.24.2
+  - @medusajs/oidc@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- [#18246](https://github.com/medusajs/medusa/pull/18246) [`8b1ab78`](https://github.com/medusajs/medusa/commit/8b1ab785ff1147c86216b50bf379d165a32c858f) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows,payment): refuse a refund one minor unit over the captured amount
+
+- [#18261](https://github.com/medusajs/medusa/pull/18261) [`3e0780a`](https://github.com/medusajs/medusa/commit/3e0780afc6dbae70de7f6c5d294aa6f73a4159a5) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(payment): update collection totals when replaying a succeeded refund
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.1
+  - @medusajs/oidc@2.24.1
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18180](https://github.com/medusajs/medusa/pull/18180) [`31262d7`](https://github.com/medusajs/medusa/commit/31262d7e096225d0e90730b49733921869685db0) Thanks [@srindom](https://github.com/srindom)! - feat(search,payment,notification,audit,auth,utils): Medusa Cloud providers send a Medusa OIDC token from `@medusajs/oidc` when they have an endpoint but no API key, the Cloud login sends it as a client assertion when it has no secret, and with a token configured, search and payments default to Medusa Cloud's hostnames
+
+- Updated dependencies [[`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68), [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`cdddf6e`](https://github.com/medusajs/medusa/commit/cdddf6eb215225ddaa5ba5b297ea3194135054db), [`faa67a3`](https://github.com/medusajs/medusa/commit/faa67a3f254bba0f50b3dba5e1758c5b8306d4d4), [`42141ae`](https://github.com/medusajs/medusa/commit/42141aec20db42bd1b963c4d995f4d013c54bf09), [`f3d5606`](https://github.com/medusajs/medusa/commit/f3d5606e1913720219ac1c0d8cbf151763ffe78b), [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40), [`8de7bbd`](https://github.com/medusajs/medusa/commit/8de7bbd8e36f9e79663e9304873be9843caf89f0), [`249ae92`](https://github.com/medusajs/medusa/commit/249ae929984b457787ab9b7f9b6a0ec6d92c170d)]:
+  - @medusajs/framework@2.24.0
+  - @medusajs/oidc@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

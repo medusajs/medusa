@@ -1,5 +1,109 @@
 # @medusajs/core-flows
 
+## 2.25.3
+
+### Patch Changes
+
+- [#18509](https://github.com/medusajs/medusa/pull/18509) [`67141f7`](https://github.com/medusajs/medusa/commit/67141f70e9f93537039fa1ef7cf878cad3a28eff) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): only use edit changes in order edit and draft order edit workflows, so they can't expose or confirm a pending order transfer
+
+- [#18506](https://github.com/medusajs/medusa/pull/18506) [`d8ffb71`](https://github.com/medusajs/medusa/commit/d8ffb71ee45c03bf5e1f8516ded6604f14891b2c) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): reject order transfer requests on draft orders
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18477](https://github.com/medusajs/medusa/pull/18477) [`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,medusa,dashboard): only authorize payment sessions of the order in the URL
+
+- Updated dependencies [[`dfd9920`](https://github.com/medusajs/medusa/commit/dfd9920a91392a1d6df42d0920f9d56def6c579f), [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43), [`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/framework@2.25.2
+
+## 2.25.1
+
+### Patch Changes
+
+- [#18413](https://github.com/medusajs/medusa/pull/18413) [`081a35c`](https://github.com/medusajs/medusa/commit/081a35cdf9986b654e18506be887f204dff89e81) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(inventory,core-flows): check combined quantity when reserving or confirming the same inventory item
+
+- [#18438](https://github.com/medusajs/medusa/pull/18438) [`6523cc4`](https://github.com/medusajs/medusa/commit/6523cc491712582fed970b47116c0472a5a1d1fc) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): record each recovered refund's order transaction at its own amount
+
+- [#18421](https://github.com/medusajs/medusa/pull/18421) [`3e14d00`](https://github.com/medusajs/medusa/commit/3e14d005efeab13a59e520024c48cfca82436bbf) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): don't read whole cart and order link tables when processing a payment
+
+- Updated dependencies [[`b13a740`](https://github.com/medusajs/medusa/commit/b13a74056df23ba6b145ebd3feae3c1202137d63)]:
+  - @medusajs/framework@2.25.1
+
+## 2.25.0
+
+### Minor Changes
+
+- [#18374](https://github.com/medusajs/medusa/pull/18374) [`93f1c81`](https://github.com/medusajs/medusa/commit/93f1c8126220e8dec166187bc5e7b88bd7b39fbc) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,medusa): stop customer, order and inventory export steps from re-adding relations removed by RBAC field filtering
+
+### Patch Changes
+
+- [#18382](https://github.com/medusajs/medusa/pull/18382) [`6eab5a6`](https://github.com/medusajs/medusa/commit/6eab5a6b014d87256945e50ecc08cedc0b19b4b2) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): reject a shipping address outside the cart's region on cart creation and at cart completion, and compare countries ignoring case and skip regions with no countries on cart update
+
+- [#17398](https://github.com/medusajs/medusa/pull/17398) [`c48790a`](https://github.com/medusajs/medusa/commit/c48790a70c0d216188972e44c79c21eec05aea3b) Thanks [@smit153](https://github.com/smit153)! - fix(core-flows): serialize concurrent order fulfillment operations with a shared per-order lock
+
+- Updated dependencies [[`63e0721`](https://github.com/medusajs/medusa/commit/63e07212b09f07b09518ce0b35914c426714f165), [`6533f17`](https://github.com/medusajs/medusa/commit/6533f172fd8bac53bde439bf97c996fb16230b61)]:
+  - @medusajs/framework@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- [#18125](https://github.com/medusajs/medusa/pull/18125) [`53189e7`](https://github.com/medusajs/medusa/commit/53189e7a4f5383bf4dc45408dedb9539b3bdcfbc) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(product,core-flows,types): order a product's options with an ordered list of option IDs, and return options and option values sorted
+
+- [#18142](https://github.com/medusajs/medusa/pull/18142) [`7993770`](https://github.com/medusajs/medusa/commit/79937704b7132da71d1bb969f913fbfd22539109) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows,medusa,types): rank a product's options and the values of its exclusive options from the product options batch route
+
+- [#18310](https://github.com/medusajs/medusa/pull/18310) [`2a67fe1`](https://github.com/medusajs/medusa/commit/2a67fe158dd707b6d070d29aa8577fe006e55565) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): reject customer transfer requests for registered customers' orders
+
+- Updated dependencies [[`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2), [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2)]:
+  - @medusajs/framework@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- [#18195](https://github.com/medusajs/medusa/pull/18195) [`7ba36bb`](https://github.com/medusajs/medusa/commit/7ba36bbebf41796518a6c047d287bc2416e7ec7e) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): hold the cart's lock while creating payment sessions, so a session isn't created with a stale amount
+
+- [#18178](https://github.com/medusajs/medusa/pull/18178) [`e2b6add`](https://github.com/medusajs/medusa/commit/e2b6addbf91234ea1c2a40ede62c938f4542355d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): only add the fields needed for order statuses in getOrderDetailWorkflow
+
+- [#18246](https://github.com/medusajs/medusa/pull/18246) [`8b1ab78`](https://github.com/medusajs/medusa/commit/8b1ab785ff1147c86216b50bf379d165a32c858f) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows,payment): refuse a refund one minor unit over the captured amount
+
+- Updated dependencies []:
+  - @medusajs/framework@2.24.1
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18093](https://github.com/medusajs/medusa/pull/18093) [`8f182e9`](https://github.com/medusajs/medusa/commit/8f182e9af10a78ab1ed2ec9b3694ab51c981da9d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): don't count a canceled 0-amount payment collection as captured
+
+- [#18183](https://github.com/medusajs/medusa/pull/18183) [`6f10096`](https://github.com/medusajs/medusa/commit/6f1009668857e595a5d476d2137e07dabe26d4ec) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(core-flows): add afterPromotionsApplied hook to refreshCartItemsWorkflow
+
+- [#18140](https://github.com/medusajs/medusa/pull/18140) [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416) Thanks [@josipmatichr](https://github.com/josipmatichr)! - fix(draft-order,core-flows,medusa,types,dashboard): filter order shipping options by stock location, shipping profile, and `is_return` in the API.
+
+- [#18197](https://github.com/medusajs/medusa/pull/18197) [`8324aab`](https://github.com/medusajs/medusa/commit/8324aabec6ed9befe10203d327111e259c263533) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): add quantities received in earlier batches when confirming a return receive
+
+- [#18224](https://github.com/medusajs/medusa/pull/18224) [`49cff88`](https://github.com/medusajs/medusa/commit/49cff8877ed52b9e830157f958e08ec060c869e1) Thanks [@olivermrbl](https://github.com/olivermrbl)! - chore(core-flows,types): reduce redundant queries in addShippingMethodToCartWorkflow and cart refresh pipeline
+
+- [#18008](https://github.com/medusajs/medusa/pull/18008) [`b4e3671`](https://github.com/medusajs/medusa/commit/b4e3671f473c3bd22fc5104ab7e46abacbe830ec) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(core-flows): create the order credit line before refunding at the payment provider in `refundPaymentWorkflow`, so a refund that can't get its credit line (canceled order or active order change) is rejected before funds move, and a failed provider refund rolls the credit line back. The workflow now holds the order's lock while it runs
+
+- [#17255](https://github.com/medusajs/medusa/pull/17255) [`ccb098b`](https://github.com/medusajs/medusa/commit/ccb098bb6606fb46cf9f0c5ac46797f52ffca1ed) Thanks [@kenny-ish](https://github.com/kenny-ish)! - fix(core-flows): restore the previous prices when updatePriceSetsStep is compensated
+
+- [#18151](https://github.com/medusajs/medusa/pull/18151) [`86a8608`](https://github.com/medusajs/medusa/commit/86a86085341d79cdc6c99d1c13c5a46f313dd8ca) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(payment-stripe,core-flows): don't delete a payment session whose PaymentIntent succeeded but wasn't refunded, so replacing a session while the succeeded webhook is in flight no longer loses the payment
+
+- Updated dependencies [[`7cd97df`](https://github.com/medusajs/medusa/commit/7cd97df2acc32c3cb416ac2a2aab1ef8b0242f68), [`868f5ff`](https://github.com/medusajs/medusa/commit/868f5ff1c94f7d122334eca03684650dc46f96aa), [`cdddf6e`](https://github.com/medusajs/medusa/commit/cdddf6eb215225ddaa5ba5b297ea3194135054db), [`faa67a3`](https://github.com/medusajs/medusa/commit/faa67a3f254bba0f50b3dba5e1758c5b8306d4d4), [`f3d5606`](https://github.com/medusajs/medusa/commit/f3d5606e1913720219ac1c0d8cbf151763ffe78b), [`4459b7d`](https://github.com/medusajs/medusa/commit/4459b7dfc838ecc7a56304286ad3057a0dd7fc40), [`8de7bbd`](https://github.com/medusajs/medusa/commit/8de7bbd8e36f9e79663e9304873be9843caf89f0), [`249ae92`](https://github.com/medusajs/medusa/commit/249ae929984b457787ab9b7f9b6a0ec6d92c170d)]:
+  - @medusajs/framework@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

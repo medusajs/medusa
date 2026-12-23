@@ -718,6 +718,11 @@ export const sidebars = [
             title: "Third-Party Syncing",
           },
           {
+            type: "link",
+            path: "/learn/best-practices/hard-deletes",
+            title: "Hard Deletes on Large Databases",
+          },
+          {
             type: "ref",
             path: "/learn/fundamentals/scheduled-jobs/interval",
             title: "Scheduled Job Intervals",

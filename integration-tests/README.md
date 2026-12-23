@@ -15,6 +15,8 @@ Shared code:
 - [`environment-helpers`](./environment-helpers): helpers to bootstrap and run a test server.
 - [`setup-env.js`](./setup-env.js): Jest setup file used by both suites. Loads `.env.test` and sets a test license for license-gated packages.
 
+[`benchmarks`](./benchmarks) holds load scripts that aren't run by CI, such as the [Postgres event bus benchmark](./benchmarks/event-bus-postgres).
+
 Integration tests of individual packages live in each package's own `integration-tests` directory and run with `yarn test:integration:packages`, not from here.
 
 ## Prerequisites

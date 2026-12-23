@@ -32,6 +32,7 @@ import { useCreateRegion } from "../../../../../hooks/api/regions"
 import { useDataTable } from "../../../../../hooks/use-data-table"
 import {
   countries as staticCountries,
+  getCountryDisplayName,
   StaticCountry,
 } from "../../../../../lib/data/countries"
 import { CurrencyInfo } from "../../../../../lib/data/currencies"
@@ -157,7 +158,7 @@ export const CreateRegionForm = ({ currencies }: CreateRegionFormProps) => {
       "countries",
       selected.map((key) => ({
         code: key,
-        name: staticCountries.find((c) => c.iso_2 === key)!.display_name,
+        name: getCountryDisplayName(key),
       })),
       { shouldDirty: true, shouldTouch: true }
     )

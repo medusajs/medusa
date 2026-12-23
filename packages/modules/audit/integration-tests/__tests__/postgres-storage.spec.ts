@@ -11,6 +11,9 @@ jest.setTimeout(60000)
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
+const seedDay = new Date(Date.now() - DAY_MS).toISOString().slice(0, 10)
+const at = (time: string) => `${seedDay}T${time}Z`
+
 const provider = (service: IAuditModuleService): PostgresAuditService =>
   (service as any).provider_.provider_
 
@@ -34,8 +37,8 @@ moduleIntegrationTestRunner<IAuditModuleService>({
           resource_type: "order",
           resource_id: "order_1",
           outcome: "succeeded",
-          started_at: "2026-11-10T10:00:00.000Z",
-          ended_at: "2026-11-10T10:00:00.250Z",
+          started_at: at("10:00:00.000"),
+          ended_at: at("10:00:00.250"),
           request: {
             method: "POST",
             route: "/admin/orders/:id/cancel",
@@ -55,20 +58,20 @@ moduleIntegrationTestRunner<IAuditModuleService>({
           resource_type: "product",
           resource_id: "prod_1",
           outcome: "failed",
-          started_at: "2026-11-10T11:00:00.000Z",
+          started_at: at("11:00:00.000"),
         },
         {
           action: "POST /auth/user/emailpass",
           actor_type: "anonymous",
           outcome: "denied",
-          started_at: "2026-11-10T12:00:00.000Z",
+          started_at: at("12:00:00.000"),
           metadata: { reason: "invalid credentials" },
         },
         {
           action: "order.export",
           actor_type: "system",
           resource_type: "order",
-          started_at: "2026-11-10T13:00:00.000Z",
+          started_at: at("13:00:00.000"),
         },
       ])
       await service.flush()
@@ -90,8 +93,8 @@ moduleIntegrationTestRunner<IAuditModuleService>({
         const cancel = records[3]
         expect(cancel).toEqual({
           id: expect.stringMatching(/^audlog_/),
-          started_at: new Date("2026-11-10T10:00:00.000Z"),
-          ended_at: new Date("2026-11-10T10:00:00.250Z"),
+          started_at: new Date(at("10:00:00.000")),
+          ended_at: new Date(at("10:00:00.250")),
           actor_type: "user",
           actor_id: "user_1",
           impersonator_id: null,
@@ -158,8 +161,8 @@ moduleIntegrationTestRunner<IAuditModuleService>({
         expect(
           await actions({
             started_at: {
-              $gte: "2026-11-10T11:00:00.000Z",
-              $lt: new Date("2026-11-10T13:00:00.000Z"),
+              $gte: at("11:00:00.000"),
+              $lt: new Date(at("13:00:00.000")),
             },
           })
         ).toEqual(["POST /auth/user/emailpass", "POST /admin/products/:id"])

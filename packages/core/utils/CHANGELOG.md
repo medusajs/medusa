@@ -1,5 +1,116 @@
 # @medusajs/utils
 
+## 2.25.3
+
+### Patch Changes
+
+- [#18419](https://github.com/medusajs/medusa/pull/18419) [`71ecb40`](https://github.com/medusajs/medusa/commit/71ecb409c7b0964e9f72f27fd85773eb086ffcfc) Thanks [@sradevski](https://github.com/sradevski)! - feat(utils,event-bus-redis): drain the Redis event bus's queue after switching to the Postgres one, and pick the event bus on Medusa Cloud
+
+  The Redis event bus gets a `drainOnly` option: registered under its own key next to another event bus, its worker delivers the events left in its queue with that event bus's subscribers, for 10 minutes after each start by default (`durationMs`), logging how many are left every minute. On Medusa Cloud, `MEDUSA_CLOUD_EVENT_BUS` (`postgres` or `redis`) picks the event bus, and with `MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE=redis`, `defineConfig` registers the Redis event bus in drain mode while `REDIS_URL` is set. The Postgres event bus can now be registered without a `key`.
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.3
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18375](https://github.com/medusajs/medusa/pull/18375) [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43) Thanks [@sradevski](https://github.com/sradevski)! - fix(utils,workflow-engine): claim at most the limit of due rows, picking them once in a materialized CTE
+
+- [#18375](https://github.com/medusajs/medusa/pull/18375) [`4b13a9a`](https://github.com/medusajs/medusa/commit/4b13a9a84234a5995aa40be01ff5a32838d98f43) Thanks [@sradevski](https://github.com/sradevski)! - chore(utils,framework,workflow-engine,workflows): move the workflow engine's generic dispatch code (SQL client, notifiers, periodic tasks, claiming and polling) into `@medusajs/utils/distributed-dispatcher`, and its dedicated Postgres pool into `ModulesSdkUtils`, shared per database and Redis URL in a process
+
+- [#18417](https://github.com/medusajs/medusa/pull/18417) [`1ff3d55`](https://github.com/medusajs/medusa/commit/1ff3d554a848397de2a4bba898e3e7c3bdf027fc) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,utils,types,workflows,test-utils): add idle mode, Redis wake-ups, a separate-database mode and metrics to the Postgres event bus, sharing the dispatcher pool and Redis notifier with the workflow engine, and mark generated subscriber ids on their descriptors
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.2
+
+## 2.25.1
+
+### Patch Changes
+
+- [#18448](https://github.com/medusajs/medusa/pull/18448) [`20a52f4`](https://github.com/medusajs/medusa/commit/20a52f457e8b0ef5b0ca3c8d5e673973a5eda44b) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils): prevent prototype pollution from product ids and handles in CSV imports
+
+- [#18442](https://github.com/medusajs/medusa/pull/18442) [`8ee8206`](https://github.com/medusajs/medusa/commit/8ee82063d51a0f8b2ec0fd613c5c66efee9ba699) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils): emit restored events when restoring soft deleted records
+
+- [#18373](https://github.com/medusajs/medusa/pull/18373) [`6c84457`](https://github.com/medusajs/medusa/commit/6c8445769a8598eab468ea608e5a8e4eb1e74c19) Thanks [@sradevski](https://github.com/sradevski)! - feat(utils,event-bus-local,event-bus-redis,caching): run subscribers in-process on emit with the inProcess subscribe option, and use one for cache invalidation
+
+- [#18426](https://github.com/medusajs/medusa/pull/18426) [`c4351cd`](https://github.com/medusajs/medusa/commit/c4351cda48eb6c76e445ab7ca25e72b5ff56c353) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils): keep existing variant prices when a product import has no price columns
+
+- [#18415](https://github.com/medusajs/medusa/pull/18415) [`297af7a`](https://github.com/medusajs/medusa/commit/297af7a0427c34f94929d573f1ecd1af629797a1) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(query,utils): carry cross-module join specs on the plan root instead of the `__internal` query arg, and stop accepting `__internal` from query args and ORM options
+
+- [#17177](https://github.com/medusajs/medusa/pull/17177) [`2f8579b`](https://github.com/medusajs/medusa/commit/2f8579b67864da49ca9d0e5fbaf3510b5ce01315) Thanks [@AyeshaWaseemAhmad](https://github.com/AyeshaWaseemAhmad)! - fix(utils,test-utils): create module tables in the configured database schema
+
+  Module migrations run unqualified SQL, but the connection `mikroOrmCreateConnection` builds for them did not set a `search_path`. With a custom `databaseSchema`, only the `mikro_orm_migrations` table landed in that schema and the module tables were created in `public`. The connection now resolves tables in the requested schema.
+
+  `medusaIntegrationTestRunner` exposed a `schema` option but never applied it to the Medusa config. It now sets `projectConfig.databaseSchema` and creates the schema before the migrations run.
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.1
+
+## 2.25.0
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.0
+
+## 2.24.3
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/deps@2.24.3
+
+## 2.24.2
+
+### Patch Changes
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: keep the in-memory and Redis workflow engine modules as the default, and run workflows on the workflows module behind the `workflow_engine_v2` feature flag
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: add a new workflow engine and the Postgres-backed workflows module that runs it, replacing the in-memory and Redis workflow engine modules
+
+  - `@medusajs/workflow-engine`: the runtime, with Postgres and in-memory stores, timers, schedules, crash recovery, an outbox for grouped events, and a Redis notifier. The engine has its own small database pool for checkpoints and heartbeats, and one elected instance runs retention and recovery.
+  - `@medusajs/workflows`: the Workflow Engine Module on that runtime. The dashboard shows executions from the engine's step graph.
+  - `@medusajs/workflows-sdk`: workflows are compiled for the new engine, the module's run method is typed from the workflow, and running workflows directly is deprecated. `MedusaWorkflow` and the `@medusajs/framework/orchestration` entry point are removed.
+  - `@medusajs/utils`, `@medusajs/modules-sdk`: `defineConfig` replaces the in-memory and Redis workflow engine modules with the workflows module, and loading a removed workflow engine module fails.
+  - `@medusajs/test-utils`: module service methods are bound in the module test runner proxy, so services with private class members work in tests.
+  - `@medusajs/eslint-plugin`: `import-from-framework-not-internal` no longer rewrites `@medusajs/orchestration` imports.
+
+- Updated dependencies []:
+  - @medusajs/deps@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- [#18279](https://github.com/medusajs/medusa/pull/18279) [`fb5aa8e`](https://github.com/medusajs/medusa/commit/fb5aa8e7f5c74a186fc060cc7b02648b76bc9c26) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils): skip unsafe keys in unflattenObjectKeys and link config builders
+
+- Updated dependencies []:
+  - @medusajs/deps@2.24.1
+
+## 2.24.0
+
+### Minor Changes
+
+- [#18270](https://github.com/medusajs/medusa/pull/18270) [`4777a4b`](https://github.com/medusajs/medusa/commit/4777a4b286380d1a1e6c63cdfe7d17a3340114cf) Thanks [@olivermrbl](https://github.com/olivermrbl)! - feat(utils,modules-sdk,auth,auth-oidc,caching): replace deprecated Cache Module with Caching Module as default and in Auth Module
+
+### Patch Changes
+
+- [#18180](https://github.com/medusajs/medusa/pull/18180) [`31262d7`](https://github.com/medusajs/medusa/commit/31262d7e096225d0e90730b49733921869685db0) Thanks [@srindom](https://github.com/srindom)! - feat(search,payment,notification,audit,auth,utils): Medusa Cloud providers send a Medusa OIDC token from `@medusajs/oidc` when they have an endpoint but no API key, the Cloud login sends it as a client assertion when it has no secret, and with a token configured, search and payments default to Medusa Cloud's hostnames
+
+- [#18207](https://github.com/medusajs/medusa/pull/18207) [`93dc694`](https://github.com/medusajs/medusa/commit/93dc6941c0392b27e731c6a86eb031f6b505a435) Thanks [@sradevski](https://github.com/sradevski)! - fix(utils): use only the credentials of a Medusa Cloud search endpoint that carries them, so local search works next to local payments
+
+- [#18096](https://github.com/medusajs/medusa/pull/18096) [`b193885`](https://github.com/medusajs/medusa/commit/b193885e63f140e74d76017287d9630e4360879a) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils): set the migration search_path inside the migration's transaction
+
+- [#18203](https://github.com/medusajs/medusa/pull/18203) [`a36c64a`](https://github.com/medusajs/medusa/commit/a36c64aea5bcdf9ff3844fcc7ab8f0d9610a3098) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(utils): keep credit lines of one currency unit or less in totals
+
+- [#18249](https://github.com/medusajs/medusa/pull/18249) [`4378284`](https://github.com/medusajs/medusa/commit/43782849d52d7bc15618de273fbe3a7cfbd5589b) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(medusa,utils): emit `payment.webhook_failed` when processing a payment webhook fails
+
+- [#18151](https://github.com/medusajs/medusa/pull/18151) [`86a8608`](https://github.com/medusajs/medusa/commit/86a86085341d79cdc6c99d1c13c5a46f313dd8ca) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(payment-stripe,core-flows): don't delete a payment session whose PaymentIntent succeeded but wasn't refunded, so replacing a session while the succeeded webhook is in flight no longer loses the payment
+
+- Updated dependencies [[`2d22b87`](https://github.com/medusajs/medusa/commit/2d22b879195c771b347f585b17b02d712f96a680)]:
+  - @medusajs/deps@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

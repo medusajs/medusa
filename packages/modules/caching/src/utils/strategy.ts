@@ -5,6 +5,7 @@ import type {
   ModuleJoinerConfig,
 } from "@medusajs/framework/types"
 import {
+  FeatureFlag,
   type GraphQLSchema,
   Modules,
   toCamelCase,
@@ -19,11 +20,18 @@ import {
   InvalidationOperation,
 } from "./parser"
 
+// Keeps each clear's Lua script on the Redis provider short.
+const MAX_TAGS_PER_CLEAR = 1000
+
 export class DefaultCacheStrategy implements ICachingStrategy {
   #cacheInvalidationParser: CacheInvalidationParser
   #cacheModule: ICachingModuleService
   #container: InjectedDependencies
   #hasher: (data: string) => string
+  #pendingTags = new Set<string>()
+  #pendingFlush?: Promise<void>
+  #lastFlush: Promise<void> = Promise.resolve()
+  #runningInvalidations = new Set<Promise<void>>()
 
   constructor(
     container: InjectedDependencies,
@@ -48,50 +56,100 @@ export class DefaultCacheStrategy implements ICachingStrategy {
       joinerConfigs
     )
 
+    if (!FeatureFlag.isFeatureEnabled("caching")) {
+      return
+    }
+
     const eventBus = this.#container[Modules.EVENT_BUS]
 
     const handleEvent = async (data: Event) => {
+      const invalidation = this.#invalidate(data)
+      this.#runningInvalidations.add(invalidation)
       try {
-        // We dont have to await anything here and the rest can be done in the background
-        return
+        await invalidation
       } finally {
-        const eventName = data.name
-        const operation = eventName.split(".").pop() as InvalidationOperation
-        const entityType = eventName.split(".").slice(-2).shift()!
-
-        const eventData = data.data as
-          { id: string | string[] } | { id: string | string[] }[]
-
-        const normalizedEventData = Array.isArray(eventData)
-          ? eventData
-          : [eventData]
-
-        const tags: string[] = []
-        for (const item of normalizedEventData) {
-          const ids = Array.isArray(item.id) ? item.id : [item.id]
-
-          for (const id of ids) {
-            const entityReference: EntityReference = {
-              type: upperCaseFirst(toCamelCase(entityType)),
-              id,
-            }
-
-            const tags_ = await this.computeTags(item, {
-              entities: [entityReference],
-              operation,
-            })
-            tags.push(...tags_)
-          }
-        }
-
-        await this.#cacheModule.clear({
-          tags,
-          options: { autoInvalidate: true },
-        })
+        this.#runningInvalidations.delete(invalidation)
       }
     }
 
-    eventBus.subscribe("*", handleEvent)
+    // Invalidation runs on the emitting instance, so events nothing else
+    // subscribes to never reach the event bus's queue.
+    eventBus.subscribe("*", handleEvent, { inProcess: true })
+  }
+
+  async onApplicationShutdown() {
+    while (this.#runningInvalidations.size) {
+      await Promise.allSettled(this.#runningInvalidations)
+    }
+  }
+
+  async #invalidate(data: Event) {
+    const eventName = data.name
+    const operation = eventName.split(".").pop() as InvalidationOperation
+    const entityType = eventName.split(".").slice(-2).shift()!
+
+    const eventData = data.data as
+      { id: string | string[] } | { id: string | string[] }[]
+
+    const normalizedEventData = Array.isArray(eventData)
+      ? eventData
+      : [eventData]
+
+    const tags: string[] = []
+    for (const item of normalizedEventData) {
+      const ids = Array.isArray(item.id) ? item.id : [item.id]
+
+      for (const id of ids) {
+        const entityReference: EntityReference = {
+          type: upperCaseFirst(toCamelCase(entityType)),
+          id,
+        }
+
+        const tags_ = await this.computeTags(item, {
+          entities: [entityReference],
+          operation,
+        })
+        tags.push(...tags_)
+      }
+    }
+
+    await this.#queueInvalidation(tags)
+  }
+
+  /**
+   * Adds the tags to the next clear and resolves once it has run. The clear
+   * starts as soon as the previous one is done, so a read that follows a write
+   * on this instance doesn't see the stale entry, while the events handled
+   * meanwhile (e.g. the rest of a group release) share a single clear.
+   */
+  #queueInvalidation(tags: string[]): Promise<void> {
+    tags.forEach((tag) => this.#pendingTags.add(tag))
+
+    if (!this.#pendingFlush) {
+      this.#pendingFlush = this.#lastFlush.then(() => this.#flush())
+      this.#lastFlush = this.#pendingFlush
+    }
+
+    return this.#pendingFlush
+  }
+
+  async #flush() {
+    const tags = [...this.#pendingTags]
+    this.#pendingTags.clear()
+    this.#pendingFlush = undefined
+
+    for (let i = 0; i < tags.length; i += MAX_TAGS_PER_CLEAR) {
+      try {
+        await this.#cacheModule.clear({
+          tags: tags.slice(i, i + MAX_TAGS_PER_CLEAR),
+          options: { autoInvalidate: true },
+        })
+      } catch (error) {
+        // Logged once for the batch instead of once per event.
+        const logger = this.#container.logger ?? console
+        logger.error(`Failed to invalidate cache tags: ${error?.message}`)
+      }
+    }
   }
 
   async computeKey(input: object) {

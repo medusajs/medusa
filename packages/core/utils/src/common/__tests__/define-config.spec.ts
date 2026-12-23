@@ -77,8 +77,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -443,8 +443,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -663,8 +663,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -884,8 +884,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -1095,8 +1095,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -1309,8 +1309,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "disable": true,
@@ -1525,12 +1525,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -1793,8 +1787,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -2019,12 +2013,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -2303,12 +2291,6 @@ describe("defineConfig", function () {
               ],
             },
             "resolve": "@medusajs/medusa/auth",
-          },
-          "cache": {
-            "options": {
-              "redisUrl": "redis://localhost:6379",
-            },
-            "resolve": "@medusajs/medusa/cache-redis",
           },
           "caching": {
             "options": {
@@ -2761,8 +2743,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -3000,8 +2982,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -3325,8 +3307,8 @@ describe("defineConfig", function () {
             },
             "resolve": "@medusajs/medusa/auth",
           },
-          "cache": {
-            "resolve": "@medusajs/medusa/cache-inmemory",
+          "caching": {
+            "resolve": "@medusajs/medusa/caching",
           },
           "cart": {
             "resolve": "@medusajs/medusa/cart",
@@ -3977,6 +3959,39 @@ describe("defineConfig", function () {
     })
   })
 
+  describe("cloud caching defaults", function () {
+    const originalEnv = { ...process.env }
+
+    afterEach(() => {
+      process.env = { ...originalEnv }
+    })
+
+    it("should fall back to REDIS_URL for caching-redis when CACHE_REDIS_URL is not set in cloud", function () {
+      process.env.EXECUTION_CONTEXT = "medusa-cloud"
+      process.env.REDIS_URL = "redis://localhost:6379"
+      delete process.env.CACHE_REDIS_URL
+
+      const config = defineConfig()
+
+      expect(config.modules![Modules.CACHE]).toBeUndefined()
+      expect(config.modules![Modules.CACHING]).toEqual({
+        resolve: "@medusajs/medusa/caching",
+        options: {
+          providers: [
+            {
+              id: "caching-redis",
+              resolve: "@medusajs/medusa/caching-redis",
+              is_default: true,
+              options: {
+                redisUrl: "redis://localhost:6379",
+              },
+            },
+          ],
+        },
+      })
+    })
+  })
+
   describe("secret defaults", function () {
     const originalNodeEnv = process.env.NODE_ENV
     const originalJwtSecret = process.env.JWT_SECRET
@@ -4073,6 +4088,381 @@ describe("defineConfig", function () {
       expect((config.modules!["user"] as any).options.jwt_secret).toBe(
         "configured-jwt-secret"
       )
+    })
+  })
+
+  describe("legacy workflow engine modules with the workflow_engine_v2 flag", () => {
+    let warn: jest.SpyInstance
+
+    beforeEach(() => {
+      warn = jest.spyOn(console, "warn").mockImplementation(() => {})
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "true"
+    })
+
+    afterEach(() => {
+      warn.mockRestore()
+      delete process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2
+    })
+
+    it.each([
+      "@medusajs/medusa/workflow-engine-inmemory",
+      "@medusajs/medusa/workflow-engine-redis",
+      "@medusajs/workflow-engine-inmemory",
+      "@medusajs/workflow-engine-redis",
+    ])("replaces %s with the workflows module", (resolve) => {
+      const config = defineConfig({ modules: [{ resolve }] })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: {},
+      })
+      expect(warn).toHaveBeenCalledTimes(1)
+      expect(warn.mock.calls[0][0]).toContain(resolve)
+      expect(warn.mock.calls[0][0]).toContain("@medusajs/medusa/workflows")
+    })
+
+    it("keeps the Redis URL of the old engine as the notifier", () => {
+      const config = defineConfig({
+        modules: [
+          {
+            resolve: "@medusajs/medusa/workflow-engine-redis",
+            options: {
+              redis: { url: "redis://old:6379" },
+              queueName: "medusa-workflows",
+            },
+          },
+        ],
+      })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: {
+          notifier: { type: "redis", url: "redis://old:6379" },
+        },
+      })
+      expect(warn.mock.calls[0][0]).toContain("queue and worker options")
+    })
+
+    it.each([
+      [{ redis: { url: "redis://a", options: { tls: {}, username: "u" } } }],
+      [{ redis: { redisUrl: "redis://a", redisOptions: { tls: {} } } }],
+    ])("warns that the Redis client options in %j are not kept", (options) => {
+      defineConfig({
+        modules: [{ resolve: "@medusajs/workflow-engine-redis", options }],
+      })
+
+      const lost = warn.mock.calls
+        .map((call) => String(call[0]))
+        .find((message) => message.includes("client options"))
+      expect(lost).toContain("tls")
+      expect(lost).not.toContain("redis://a")
+    })
+
+    it.each([
+      [{ redis: { redisUrl: "redis://a" } }, "redis://a"],
+      [{ url: "redis://b" }, "redis://b"],
+    ])("reads the Redis URL from %j", (options, redisUrl) => {
+      const config = defineConfig({
+        modules: [{ resolve: "@medusajs/workflow-engine-redis", options }],
+      })
+
+      expect((config.modules![Modules.WORKFLOW_ENGINE] as any).options).toEqual(
+        { notifier: { type: "redis", url: redisUrl } }
+      )
+    })
+
+    it("replaces an old engine in the object form", () => {
+      const config = defineConfig({
+        modules: {
+          [Modules.WORKFLOW_ENGINE]: {
+            resolve: "@medusajs/medusa/workflow-engine-inmemory",
+          },
+        },
+      })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: {},
+      })
+    })
+
+    it("leaves the workflows module alone", () => {
+      const config = defineConfig({
+        modules: [
+          {
+            resolve: "@medusajs/medusa/workflows",
+            options: { notifier: { type: "redis", url: "redis://new" } },
+          },
+        ],
+      })
+
+      expect(config.modules![Modules.WORKFLOW_ENGINE]).toEqual({
+        resolve: "@medusajs/medusa/workflows",
+        options: { notifier: { type: "redis", url: "redis://new" } },
+      })
+      expect(warn).not.toHaveBeenCalled()
+    })
+  })
+
+  describe("the workflow_engine_v2 flag", () => {
+    afterEach(() => {
+      delete process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2
+      delete process.env.REDIS_URL
+      delete process.env.EXECUTION_CONTEXT
+    })
+
+    const workflowEngineOf = (config: ReturnType<typeof defineConfig>) =>
+      (config.modules as Record<string, any>)[Modules.WORKFLOW_ENGINE]
+
+    it("keeps a legacy workflow engine module when the flag is off", () => {
+      const config = defineConfig({
+        modules: [{ resolve: "@medusajs/medusa/workflow-engine-redis" }],
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflow-engine-redis"
+      )
+    })
+
+    it("uses the workflows module when the flag is on in the config", () => {
+      const config = defineConfig({
+        featureFlags: { workflow_engine_v2: true },
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflows"
+      )
+    })
+
+    it("takes the environment variable over the config", () => {
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "false"
+      const config = defineConfig({
+        featureFlags: { workflow_engine_v2: true },
+      })
+
+      expect(workflowEngineOf(config).resolve).toEqual(
+        "@medusajs/medusa/workflow-engine-inmemory"
+      )
+    })
+
+    it("uses the workflows module with a Redis notifier on cloud", () => {
+      process.env.MEDUSA_FF_WORKFLOW_ENGINE_V2 = "true"
+      process.env.REDIS_URL = "redis://localhost:6379"
+      process.env.EXECUTION_CONTEXT = "medusa-cloud"
+      const config = defineConfig({})
+
+      expect(workflowEngineOf(config)).toEqual(
+        expect.objectContaining({
+          resolve: "@medusajs/medusa/workflows",
+          options: {
+            notifier: { type: "redis", url: "redis://localhost:6379" },
+            preparedStatements: true,
+          },
+        })
+      )
+    })
+  })
+
+  describe("Cloud event bus", function () {
+    const ENV_VARS = [
+      "EXECUTION_CONTEXT",
+      "REDIS_URL",
+      "MEDUSA_CLOUD_EVENT_BUS",
+      "MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE",
+    ]
+    const savedEnv: Record<string, string | undefined> = {}
+    const postgres = { resolve: "@medusajs/medusa/event-bus-postgres" }
+    const drain = {
+      resolve: "@medusajs/medusa/event-bus-redis",
+      options: {
+        redisUrl: "redis://localhost:6379",
+        workerOptions: { concurrency: 1 },
+        drainOnly: true,
+      },
+    }
+
+    beforeEach(() => {
+      ENV_VARS.forEach((key) => {
+        savedEnv[key] = process.env[key]
+      })
+      process.env.EXECUTION_CONTEXT = "medusa-cloud"
+      process.env.REDIS_URL = "redis://localhost:6379"
+      delete process.env.MEDUSA_CLOUD_EVENT_BUS
+      process.env.MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE = "redis"
+    })
+
+    afterEach(() => {
+      ENV_VARS.forEach((key) => {
+        if (savedEnv[key] === undefined) {
+          delete process.env[key]
+        } else {
+          process.env[key] = savedEnv[key]
+        }
+      })
+    })
+
+    it("should register the Postgres event bus without a key", function () {
+      delete process.env.EXECUTION_CONTEXT
+
+      const config = defineConfig({ modules: [postgres] })
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual(postgres)
+      expect(config.modules!.event_bus_redis_drain).toBeUndefined()
+    })
+
+    it("should drain the Redis event bus in cloud when the event bus is the Postgres one", function () {
+      const config = defineConfig({ modules: [postgres] })
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual(postgres)
+      expect(config.modules!.event_bus_redis_drain).toEqual(drain)
+    })
+
+    it("should drain the Redis event bus for the Postgres event bus registered with a key", function () {
+      const config = defineConfig({
+        modules: {
+          [Modules.EVENT_BUS]: { resolve: "@medusajs/event-bus-postgres" },
+        },
+      })
+
+      expect(config.modules!.event_bus_redis_drain).toEqual(drain)
+    })
+
+    it("should not drain the Redis event bus in cloud when the event bus is the Redis one", function () {
+      const config = defineConfig({})
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual(
+        expect.objectContaining({
+          resolve: "@medusajs/medusa/event-bus-redis",
+        })
+      )
+      expect(config.modules!.event_bus_redis_drain).toBeUndefined()
+    })
+
+    it("should not drain the Redis event bus in cloud without REDIS_URL", function () {
+      delete process.env.REDIS_URL
+
+      const config = defineConfig({ modules: [postgres] })
+
+      expect(config.modules!.event_bus_redis_drain).toBeUndefined()
+    })
+
+    it("should not drain the Redis event bus outside cloud", function () {
+      delete process.env.EXECUTION_CONTEXT
+
+      const config = defineConfig({ modules: [postgres] })
+
+      expect(config.modules!.event_bus_redis_drain).toBeUndefined()
+    })
+
+    it("should use the Postgres event bus in cloud when MEDUSA_CLOUD_EVENT_BUS is postgres, and drain the Redis event bus", function () {
+      process.env.MEDUSA_CLOUD_EVENT_BUS = "postgres"
+
+      const config = defineConfig({})
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual(postgres)
+      expect(config.modules!.event_bus_redis_drain).toEqual(drain)
+    })
+
+    it("should use the Postgres event bus in cloud when MEDUSA_CLOUD_EVENT_BUS is postgres, without REDIS_URL", function () {
+      process.env.MEDUSA_CLOUD_EVENT_BUS = "postgres"
+      delete process.env.REDIS_URL
+
+      const config = defineConfig({})
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual(postgres)
+      expect(config.modules!.event_bus_redis_drain).toBeUndefined()
+    })
+
+    it("should use the Redis event bus in cloud when MEDUSA_CLOUD_EVENT_BUS is redis", function () {
+      process.env.MEDUSA_CLOUD_EVENT_BUS = "redis"
+
+      const config = defineConfig({})
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual({
+        resolve: "@medusajs/medusa/event-bus-redis",
+        options: {
+          redisUrl: "redis://localhost:6379",
+          workerOptions: { concurrency: 1 },
+        },
+      })
+      expect(config.modules!.event_bus_redis_drain).toBeUndefined()
+    })
+
+    it.each([
+      ["redis without REDIS_URL", "redis", false],
+      ["an unknown event bus", "kafka", false],
+      ["an unknown event bus with REDIS_URL", "kafka", true],
+    ])(
+      "should warn and use the default event bus in cloud when MEDUSA_CLOUD_EVENT_BUS is %s",
+      function (_, choice, withRedis) {
+        const warn = jest.spyOn(console, "warn").mockImplementation(() => {})
+        process.env.MEDUSA_CLOUD_EVENT_BUS = choice
+        if (!withRedis) {
+          delete process.env.REDIS_URL
+        }
+
+        const config = defineConfig({})
+
+        expect(config.modules![Modules.EVENT_BUS]).toEqual(
+          expect.objectContaining({
+            resolve: withRedis
+              ? "@medusajs/medusa/event-bus-redis"
+              : "@medusajs/medusa/event-bus-local",
+          })
+        )
+        expect(warn).toHaveBeenCalledWith(
+          expect.stringContaining("MEDUSA_CLOUD_EVENT_BUS")
+        )
+        warn.mockRestore()
+      }
+    )
+
+    it("should let the user's event bus override MEDUSA_CLOUD_EVENT_BUS", function () {
+      process.env.MEDUSA_CLOUD_EVENT_BUS = "redis"
+
+      const config = defineConfig({ modules: [postgres] })
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual(postgres)
+      expect(config.modules!.event_bus_redis_drain).toEqual(drain)
+    })
+
+    it("should not drain the Redis event bus when MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE is unset", function () {
+      process.env.MEDUSA_CLOUD_EVENT_BUS = "postgres"
+      delete process.env.MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE
+
+      const config = defineConfig({})
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual(postgres)
+      expect(config.modules!.event_bus_redis_drain).toBeUndefined()
+    })
+
+    it("should warn and drain nothing when MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE is unknown", function () {
+      process.env.MEDUSA_CLOUD_EVENT_BUS = "postgres"
+      process.env.MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE = "true"
+      const warn = jest.spyOn(console, "warn").mockImplementation(() => {})
+
+      try {
+        const config = defineConfig({})
+
+        expect(config.modules!.event_bus_redis_drain).toBeUndefined()
+        expect(warn).toHaveBeenCalledWith(
+          expect.stringContaining(
+            'Unknown MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE "true"'
+          )
+        )
+      } finally {
+        warn.mockRestore()
+      }
+    })
+
+    it("should let the user configure the Redis event bus drain", function () {
+      const config = defineConfig({
+        modules: [postgres, { key: "event_bus_redis_drain", disable: true }],
+      })
+
+      expect(config.modules!.event_bus_redis_drain).toEqual({
+        disable: true,
+      })
     })
   })
 })

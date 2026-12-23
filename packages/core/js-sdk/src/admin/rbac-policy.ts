@@ -103,7 +103,7 @@ export class RbacPolicy {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacPolicyResponse>(
-      `/rbac/policies/${id}`,
+      `/rbac/policies/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -178,7 +178,7 @@ export class RbacPolicy {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacPolicyResponse>(
-      `/rbac/policies/${id}`,
+      `/rbac/policies/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -207,7 +207,7 @@ export class RbacPolicy {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminRbacPolicyDeleteResponse>(
-      `/rbac/policies/${id}`,
+      `/rbac/policies/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -224,7 +224,7 @@ export class RbacPolicy {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacPolicyRolesListResponse>(
-      `/rbac/policies/${id}/roles`,
+      `/rbac/policies/${encodeURIComponent(id)}/roles`,
       {
         query: queryParams,
         headers,

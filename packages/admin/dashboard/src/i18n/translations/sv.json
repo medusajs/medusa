@@ -371,8 +371,8 @@
     "sorting": {
       "alphabeticallyAsc": "A till Ö",
       "alphabeticallyDesc": "Ö till A",
-      "dateAsc": "Nyaste först",
-      "dateDesc": "Äldsta först"
+      "dateAsc": "Äldsta först",
+      "dateDesc": "Nyaste först"
     },
     "radio": {
       "yes": "Ja",
@@ -932,7 +932,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Produktspecifikt alternativ"
+      "exclusiveOption": "Produktspecifikt alternativ",
+      "globalOption": "Globalt alternativ: dess värden delas med andra produkter, så de skapas och sorteras på alternativets sida"
     },
     "edit": {
       "header": "Redigera Produkt alternativ",
@@ -1270,6 +1271,7 @@
       "shippingSubtotal": "Fraktdelsumma",
       "discountSubtotal": "Rabatt, delsumma",
       "taxTotal": "Total moms",
+      "originalTotal": "Original total",
       "totalAfterDiscount": "Totalt efter rabatt"
     },
     "transfer": {
@@ -2384,6 +2386,10 @@
       "max_quantity": {
         "title": "Högsta antal",
         "description": "Högsta antal artiklar som kampanjen gäller för."
+      },
+      "line_item_min_quantity": {
+        "title": "Minsta antal",
+        "description": "Minsta antal en enskild orderrad måste ha för att kampanjen ska gälla för den."
       },
       "type": {
         "standard": {
@@ -3635,6 +3641,7 @@
     "subtitle": "Visa registrerade sökindex och bygg om dem från källdata.",
     "fieldsLabel": "Indexerade fält",
     "providerLabel": "Leverantör",
+    "lastSyncedAtLabel": "Senast synkroniserad",
     "reindex": "Indexera om",
     "reindexConfirmationTitle": "Indexera om {{name}}?",
     "reindexConfirmation": "Detta bygger om indexet \"{{name}}\" från dess källdata. Sökresultaten för indexet kan vara ofullständiga tills ombyggnaden är klar.",
@@ -3746,6 +3753,8 @@
   },
   "errors": {
     "serverError": "Serverfel – försök igen senare.",
+    "passwordLoginBlocked": "Inloggningen blockerades. Om det här lösenordet har exponerats i ett dataintrång kan du återställa det eller använda en annan inloggningsmetod.",
+    "passwordChangeBlocked": "Begäran blockerades. Prova ett unikt lösenord som du inte har använt tidigare.",
     "invalidCredentials": "Fel e-postadress eller lösenord"
   },
   "statuses": {

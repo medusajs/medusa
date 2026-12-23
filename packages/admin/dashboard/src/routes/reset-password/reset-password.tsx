@@ -14,6 +14,7 @@ import {
   useResetPasswordForEmailPass,
   useUpdateProviderForEmailPass,
 } from "../../hooks/api/auth"
+import { isBlockedPasswordRequest } from "../../lib/is-blocked-password-request"
 
 const ResetPasswordInstructionsSchema = z.object({
   email: z.string().email(),
@@ -59,12 +60,12 @@ const InvalidResetToken = () => {
   const navigate = useNavigate()
 
   return (
-    <div className="flex min-h-dvh w-dvw items-center justify-center bg-ui-bg-base">
+    <div className="bg-ui-bg-base flex min-h-dvh w-dvw items-center justify-center">
       <div className="m-4 flex w-full max-w-[300px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.invalidLinkTitle")}</Heading>
-          <Text size="small" className="text-center text-ui-fg-subtle">
+          <Text size="small" className="text-ui-fg-subtle text-center">
             {t("resetPassword.invalidLinkHint")}
           </Text>
         </div>
@@ -84,7 +85,7 @@ const InvalidResetToken = () => {
               <Link
                 key="login-link"
                 to="/login"
-                className="text-ui-fg-interactive outline-hidden transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover"
+                className="text-ui-fg-interactive transition-fg hover:text-ui-fg-interactive-hover focus-visible:text-ui-fg-interactive-hover outline-hidden"
               />,
             ]}
           />
@@ -132,7 +133,11 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
           setShowAlert(true)
         },
         onError: (error) => {
-          toast.error(error.message)
+          toast.error(
+            isBlockedPasswordRequest(error)
+              ? t("errors.passwordChangeBlocked")
+              : error.message || t("errors.serverError")
+          )
         },
       }
     )
@@ -143,12 +148,12 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
   }
 
   return (
-    <div className="flex min-h-dvh w-dvw items-center justify-center bg-ui-bg-subtle">
+    <div className="bg-ui-bg-subtle flex min-h-dvh w-dvw items-center justify-center">
       <div className="m-4 flex w-full max-w-[280px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-6 flex flex-col items-center">
           <Heading>{t("resetPassword.resetPassword")}</Heading>
-          <Text size="small" className="text-center text-ui-fg-subtle">
+          <Text size="small" className="text-ui-fg-subtle text-center">
             {t("resetPassword.newPasswordHint")}
           </Text>
         </div>
@@ -170,6 +175,10 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
                           <Input
                             autoComplete="new-password"
                             type="password"
+                            translations={{
+                              showPassword: t("general.showPassword"),
+                              hidePassword: t("general.hidePassword"),
+                            }}
                             {...field}
                             placeholder={t("resetPassword.newPassword")}
                           />
@@ -189,6 +198,10 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
                           <Input
                             autoComplete="off"
                             type="password"
+                            translations={{
+                              showPassword: t("general.showPassword"),
+                              hidePassword: t("general.hidePassword"),
+                            }}
                             {...field}
                             placeholder={t("resetPassword.repeatNewPassword")}
                           />
@@ -202,7 +215,7 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
               {showAlert && (
                 <Alert dismissible variant="success">
                   <div className="flex flex-col">
-                    <span className="mb-1 text-ui-fg-base">
+                    <span className="text-ui-fg-base mb-1">
                       {t("resetPassword.successfulResetTitle")}
                     </span>
                     <span>{t("resetPassword.successfulReset")}</span>
@@ -224,7 +237,7 @@ const ChooseNewPassword = ({ token }: { token: string }) => {
               <Link
                 key="login-link"
                 to="/login"
-                className="hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover text-ui-fg-base outline-hidden transition-fg"
+                className="hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover text-ui-fg-base transition-fg outline-hidden"
               />,
             ]}
           />
@@ -272,12 +285,12 @@ export const ResetPassword = () => {
   }
 
   return (
-    <div className="flex min-h-dvh w-dvw items-center justify-center bg-ui-bg-base">
+    <div className="bg-ui-bg-base flex min-h-dvh w-dvw items-center justify-center">
       <div className="m-4 flex w-full max-w-[300px] flex-col items-center">
         <LogoBox className="mb-4" />
         <div className="mb-4 flex flex-col items-center">
           <Heading>{t("resetPassword.resetPassword")}</Heading>
-          <Text size="small" className="text-center text-ui-fg-subtle">
+          <Text size="small" className="text-ui-fg-subtle text-center">
             {t("resetPassword.hint")}
           </Text>
         </div>
@@ -310,7 +323,7 @@ export const ResetPassword = () => {
               {showAlert && (
                 <Alert dismissible variant="success">
                   <div className="flex flex-col">
-                    <span className="mb-1 text-ui-fg-base">
+                    <span className="text-ui-fg-base mb-1">
                       {t("resetPassword.successfulRequestTitle")}
                     </span>
                     <span>{t("resetPassword.successfulRequest")}</span>
@@ -330,7 +343,7 @@ export const ResetPassword = () => {
               <Link
                 key="login-link"
                 to="/login"
-                className="hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover text-ui-fg-base outline-hidden transition-fg"
+                className="hover:text-ui-fg-base-hover focus-visible:text-ui-fg-base-hover text-ui-fg-base transition-fg outline-hidden"
               />,
             ]}
           />

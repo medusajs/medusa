@@ -16,6 +16,8 @@ Each environment that has a [storefront](../page.mdx) has a **Storefront** page 
 - [Smart Placement](#smart-placement): Run your storefront close to your Medusa backend instead of close to your visitors.
 - [Tag cache regional replication](#tag-cache-regional-replication): Keep copies of your Next.js storefront's cache tags in every region.
 
+The **Storefront** page also has an **Image transformation** section to resize and convert your storefront's images. Learn more in the [Image Transformation](../image-transformation/page.mdx) guide.
+
 CDN caching and tag cache regional replication are on by default for new storefront environments, and Smart Placement is off. Storefront environments that existed before these settings keep them off until you turn them on.
 
 You set these settings separately for each environment. So, you can try a setting in a staging environment before turning it on in Production.
@@ -76,14 +78,14 @@ await ctx.cache.purge({ tags: ["product-123"] })
 await ctx.cache.purge({ pathPrefixes: ["/products/"] })
 
 // purge every cached response of the storefront
-await ctx.cache.purge({ purgeEverything: true })
+await ctx.cache.purge({ all: true })
 ```
 
 The `purge` method accepts an object with the following properties:
 
 - `tags`: Purge responses whose `Cache-Tag` response header has any of these tags. To tag a page, set the `Cache-Tag` header in its response, such as `Cache-Tag: product-123`.
 - `pathPrefixes`: Purge responses for request paths that start with any of these prefixes.
-- `purgeEverything`: Purge every cached response of the storefront.
+- `all`: Purge every cached response of the storefront.
 
 You can pass `tags` and `pathPrefixes` in the same call. The CDN then purges responses that match any of them.
 

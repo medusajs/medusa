@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/framework",
-  "version": "2.23.2",
+  "version": "2.25.3",
   "description": "Framework",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -32,6 +32,7 @@
     "./telemetry": "./dist/telemetry/index.js",
     "./feature-flags": "./dist/feature-flags/index.js",
     "./utils": "./dist/utils/index.js",
+    "./utils/distributed-dispatcher": "./dist/utils/distributed-dispatcher.js",
     "./types": {
       "types": "./dist/types/index.d.ts",
       "default": "./dist/types/index.js"
@@ -79,18 +80,19 @@
     "test": "../../../node_modules/.bin/jest --bail --forceExit --testPathPatterns=src"
   },
   "devDependencies": {
-    "@medusajs/cli": "2.23.2"
+    "@medusajs/cli": "2.25.3",
+    "@medusajs/workflow-engine": "2.25.3"
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1156.0",
     "@jercle/yargonaut": "^1.1.5",
-    "@medusajs/deps": "2.23.2",
-    "@medusajs/modules-sdk": "2.23.2",
-    "@medusajs/orchestration": "2.23.2",
-    "@medusajs/telemetry": "2.23.2",
-    "@medusajs/types": "2.23.2",
-    "@medusajs/utils": "2.23.2",
-    "@medusajs/workflows-sdk": "2.23.2",
+    "@medusajs/deps": "2.25.3",
+    "@medusajs/modules-sdk": "2.25.3",
+    "@medusajs/orchestration": "2.25.3",
+    "@medusajs/telemetry": "2.25.3",
+    "@medusajs/types": "2.25.3",
+    "@medusajs/utils": "2.25.3",
+    "@medusajs/workflows-sdk": "2.25.3",
     "@types/express": "^5.0.6",
     "chokidar": "^6.0.0",
     "compression": "^1.8.2",
@@ -100,7 +102,7 @@
     "cors": "^2.8.5",
     "express": "^5.3.0",
     "express-session": "^1.19.0",
-    "glob": "14.0.2",
+    "glob": "15.0.9",
     "http-errors": "2.0.1",
     "jsonwebtoken": "^9.0.2",
     "lodash.memoize": "^4.1.2",
@@ -111,6 +113,6 @@
     "zod-validation-error": "5.0.0"
   },
   "peerDependencies": {
-    "@medusajs/cli": "2.23.2"
+    "@medusajs/cli": "2.25.3"
   }
 }

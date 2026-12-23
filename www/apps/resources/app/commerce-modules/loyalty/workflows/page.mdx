@@ -153,13 +153,18 @@ Confirm and debit gift card balances during checkout. This workflow also validat
 ```ts
 import { confirmCartCreditLinesWorkflow } from "@medusajs/loyalty-plugin/workflows"
 
-await confirmCartCreditLinesWorkflow(container)
-  .run({
-    input: {
-      cart_id: "cart_123",
-    },
-  })
+const { result: debits } = await confirmCartCreditLinesWorkflow(
+  container
+).run({
+  input: {
+    cart_id: "cart_123",
+  },
+})
 ```
+
+The workflow returns the debit transactions it created in the store credit accounts.
+
+The Loyalty Plugin runs this workflow in the `beforePaymentAuthorization` hook of Medusa's `completeCartWorkflow`. If the payment authorization fails, the cart completion rolls back and the plugin deletes the created debit transactions, so the gift card and store credit balances are restored.
 
 ## Order Integration Workflows
 

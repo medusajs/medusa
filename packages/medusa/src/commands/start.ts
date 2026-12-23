@@ -24,6 +24,7 @@ import {
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import { Logger, MedusaContainer } from "@medusajs/framework/types"
 import { parse } from "url"
+import { shutdownOtel } from "../instrumentation"
 import loaders, { initializeContainer } from "../loaders"
 import { hmrStatusTracker, reloadChangedFiles } from "./utils/dev-server"
 import { startLicenseRemoteCheck } from "./utils/license-check"
@@ -166,6 +167,17 @@ function findExpressRoutePath({
   return undefined
 }
 
+export function tryFindExpressRoutePath(
+  options: Parameters<typeof findExpressRoutePath>[0]
+): string | void {
+  try {
+    return findExpressRoutePath(options)
+  } catch {
+    // Let Express handle malformed URLs even if route tracing fails.
+    return undefined
+  }
+}
+
 function handleHMRReload(logger: Logger) {
   // Set up HMR reload handler if running in HMR mode
   if (process.env.MEDUSA_HMR_ENABLED === "true" && process.send) {
@@ -261,7 +273,7 @@ async function start(args: {
       await new Promise((resolve) => {
         res.on("finish", resolve)
         if (traceRequestHandler) {
-          const expressHandlerPath = findExpressRoutePath({
+          const expressHandlerPath = tryFindExpressRoutePath({
             stack,
             url: parse(req.url!, false).pathname!,
           })
@@ -342,12 +354,24 @@ async function start(args: {
       )
 
       // Handle graceful shutdown
+      let isShuttingDown = false
       const gracefulShutDown = () => {
+        if (isShuttingDown) {
+          return
+        }
+        isShuttingDown = true
+
         logger.info("Gracefully shutting down server")
         server
           .shutdown()
           .then(async () => {
             await shutdown()
+            await shutdownOtel().catch((e) => {
+              logger.error(
+                "Error received when shutting down OpenTelemetry.",
+                e
+              )
+            })
             process.exit(0)
           })
           .catch((e) => {

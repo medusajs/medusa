@@ -17,6 +17,12 @@
         "descending": {
           "type": "string"
         },
+        "showPassword": {
+          "type": "string"
+        },
+        "hidePassword": {
+          "type": "string"
+        },
         "add": {
           "type": "string"
         },
@@ -241,6 +247,8 @@
         "fullList",
         "ascending",
         "descending",
+        "showPassword",
+        "hidePassword",
         "add",
         "start",
         "end",
@@ -3666,9 +3674,12 @@
           "properties": {
             "exclusiveOption": {
               "type": "string"
+            },
+            "globalOption": {
+              "type": "string"
             }
           },
-          "required": ["exclusiveOption"],
+          "required": ["exclusiveOption", "globalOption"],
           "additionalProperties": false
         },
         "edit": {
@@ -4938,6 +4949,9 @@
             "taxTotal": {
               "type": "string"
             },
+            "originalTotal": {
+              "type": "string"
+            },
             "totalAfterDiscount": {
               "type": "string"
             }
@@ -4956,6 +4970,7 @@
             "shippingSubtotal",
             "discountSubtotal",
             "taxTotal",
+            "originalTotal",
             "totalAfterDiscount"
           ],
           "additionalProperties": false
@@ -9165,6 +9180,19 @@
               "required": ["title", "description"],
               "additionalProperties": false
             },
+            "line_item_min_quantity": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": ["title", "description"],
+              "additionalProperties": false
+            },
             "type": {
               "type": "object",
               "properties": {
@@ -9359,6 +9387,7 @@
             "status",
             "method",
             "max_quantity",
+            "line_item_min_quantity",
             "type",
             "allocation",
             "target_selection_strategy",
@@ -13736,14 +13765,503 @@
         "stepsCompletedLabel_other": {
           "type": "string"
         },
+        "views": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "type": "string"
+            },
+            "all": {
+              "type": "string"
+            },
+            "in_progress": {
+              "type": "string"
+            },
+            "needs_attention": {
+              "type": "string"
+            },
+            "finished": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "label",
+            "all",
+            "in_progress",
+            "needs_attention",
+            "finished"
+          ],
+          "additionalProperties": false
+        },
+        "fields": {
+          "type": "object",
+          "properties": {
+            "workflow": {
+              "type": "string"
+            },
+            "notableStep": {
+              "type": "string"
+            },
+            "duration": {
+              "type": "string"
+            },
+            "started": {
+              "type": "string"
+            },
+            "startedBy": {
+              "type": "string"
+            },
+            "runId": {
+              "type": "string"
+            },
+            "keptUntil": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "workflow",
+            "notableStep",
+            "duration",
+            "started",
+            "startedBy",
+            "runId",
+            "keptUntil"
+          ],
+          "additionalProperties": false
+        },
+        "scheduledFor": {
+          "type": "string"
+        },
+        "notFinished": {
+          "type": "string"
+        },
+        "noExpiry": {
+          "type": "string"
+        },
+        "startedBy": {
+          "type": "object",
+          "properties": {
+            "workflow": {
+              "type": "string"
+            },
+            "job": {
+              "type": "string"
+            },
+            "code": {
+              "type": "string"
+            }
+          },
+          "required": ["workflow", "job", "code"],
+          "additionalProperties": false
+        },
+        "status": {
+          "type": "object",
+          "properties": {
+            "pending": {
+              "type": "string"
+            },
+            "running": {
+              "type": "string"
+            },
+            "waiting": {
+              "type": "string"
+            },
+            "compensating": {
+              "type": "string"
+            },
+            "succeeded": {
+              "type": "string"
+            },
+            "compensated": {
+              "type": "string"
+            },
+            "cancelled": {
+              "type": "string"
+            },
+            "failed": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pending",
+            "running",
+            "waiting",
+            "compensating",
+            "succeeded",
+            "compensated",
+            "cancelled",
+            "failed"
+          ],
+          "additionalProperties": false
+        },
+        "stepStatus": {
+          "type": "object",
+          "properties": {
+            "pending": {
+              "type": "string"
+            },
+            "running": {
+              "type": "string"
+            },
+            "waiting": {
+              "type": "string"
+            },
+            "retry_scheduled": {
+              "type": "string"
+            },
+            "succeeded": {
+              "type": "string"
+            },
+            "skipped": {
+              "type": "string"
+            },
+            "failed": {
+              "type": "string"
+            },
+            "timed_out": {
+              "type": "string"
+            },
+            "compensating": {
+              "type": "string"
+            },
+            "compensated": {
+              "type": "string"
+            },
+            "compensation_failed": {
+              "type": "string"
+            },
+            "not_reached": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "pending",
+            "running",
+            "waiting",
+            "retry_scheduled",
+            "succeeded",
+            "skipped",
+            "failed",
+            "timed_out",
+            "compensating",
+            "compensated",
+            "compensation_failed",
+            "not_reached"
+          ],
+          "additionalProperties": false
+        },
+        "run": {
+          "type": "object",
+          "properties": {
+            "again": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "confirm": {
+              "type": "string"
+            },
+            "againDescription": {
+              "type": "string"
+            },
+            "success": {
+              "type": "string"
+            },
+            "failed": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "again",
+            "title",
+            "confirm",
+            "againDescription",
+            "success",
+            "failed"
+          ],
+          "additionalProperties": false
+        },
+        "cancel": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string"
+            },
+            "keep": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "success": {
+              "type": "string"
+            },
+            "revertFailed": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "keep",
+            "title",
+            "description",
+            "success",
+            "revertFailed"
+          ],
+          "additionalProperties": false
+        },
+        "notice": {
+          "type": "object",
+          "properties": {
+            "failedTitle": {
+              "type": "string"
+            },
+            "timedOutTitle": {
+              "type": "string"
+            },
+            "revertFailedTitle_zero": {
+              "type": "string"
+            },
+            "revertFailedTitle_one": {
+              "type": "string"
+            },
+            "revertFailedTitle_two": {
+              "type": "string"
+            },
+            "revertFailedTitle_few": {
+              "type": "string"
+            },
+            "revertFailedTitle_many": {
+              "type": "string"
+            },
+            "revertFailedTitle_other": {
+              "type": "string"
+            },
+            "revertFailedBody": {
+              "type": "string"
+            },
+            "failedBody": {
+              "type": "string"
+            },
+            "retryRevert": {
+              "type": "string"
+            },
+            "retryRevertSuccess": {
+              "type": "string"
+            },
+            "retryRevertFailed": {
+              "type": "string"
+            },
+            "waitingTitle": {
+              "type": "string"
+            },
+            "waitingBody": {
+              "type": "string"
+            },
+            "waitingDeadline": {
+              "type": "string"
+            },
+            "retryingTitle": {
+              "type": "string"
+            },
+            "retryingBody": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "failedTitle",
+            "timedOutTitle",
+            "revertFailedBody",
+            "failedBody",
+            "retryRevert",
+            "retryRevertSuccess",
+            "retryRevertFailed",
+            "waitingTitle",
+            "waitingBody",
+            "waitingDeadline",
+            "retryingTitle",
+            "retryingBody"
+          ],
+          "additionalProperties": false
+        },
+        "completeStep": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "outputLabel": {
+              "type": "string"
+            },
+            "outputHint": {
+              "type": "string"
+            },
+            "invalidJson": {
+              "type": "string"
+            },
+            "success": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "description",
+            "outputLabel",
+            "outputHint",
+            "invalidJson",
+            "success"
+          ],
+          "additionalProperties": false
+        },
+        "failStep": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "description": {
+              "type": "string"
+            },
+            "reason": {
+              "type": "string"
+            },
+            "success": {
+              "type": "string"
+            }
+          },
+          "required": ["action", "title", "description", "reason", "success"],
+          "additionalProperties": false
+        },
+        "steps": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string"
+            },
+            "step": {
+              "type": "string"
+            },
+            "nested": {
+              "type": "string"
+            },
+            "async": {
+              "type": "string"
+            },
+            "selected": {
+              "type": "string"
+            },
+            "attempts": {
+              "type": "string"
+            },
+            "timesOut": {
+              "type": "string"
+            },
+            "maxRetries": {
+              "type": "string"
+            },
+            "revertible": {
+              "type": "string"
+            },
+            "yes": {
+              "type": "string"
+            },
+            "no": {
+              "type": "string"
+            },
+            "none": {
+              "type": "string"
+            },
+            "nestedExecution": {
+              "type": "string"
+            },
+            "viewExecution": {
+              "type": "string"
+            },
+            "error": {
+              "type": "string"
+            },
+            "revertError": {
+              "type": "string"
+            },
+            "output": {
+              "type": "string"
+            },
+            "revertInput": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title",
+            "step",
+            "nested",
+            "async",
+            "selected",
+            "attempts",
+            "timesOut",
+            "maxRetries",
+            "revertible",
+            "yes",
+            "no",
+            "none",
+            "nestedExecution",
+            "viewExecution",
+            "error",
+            "revertError",
+            "output",
+            "revertInput"
+          ],
+          "additionalProperties": false
+        },
+        "inputTitle": {
+          "type": "string"
+        },
+        "resultTitle": {
+          "type": "string"
+        },
         "list": {
           "type": "object",
           "properties": {
             "noRecordsMessage": {
               "type": "string"
+            },
+            "empty": {
+              "type": "object",
+              "properties": {
+                "heading": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": ["heading", "description"],
+              "additionalProperties": false
+            },
+            "filtered": {
+              "type": "object",
+              "properties": {
+                "heading": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              },
+              "required": ["heading", "description"],
+              "additionalProperties": false
             }
           },
-          "required": ["noRecordsMessage"],
+          "required": ["noRecordsMessage", "empty", "filtered"],
           "additionalProperties": false
         },
         "history": {
@@ -13881,6 +14399,22 @@
         "workflowIdLabel",
         "stateLabel",
         "progressLabel",
+        "views",
+        "fields",
+        "scheduledFor",
+        "notFinished",
+        "noExpiry",
+        "startedBy",
+        "status",
+        "stepStatus",
+        "run",
+        "cancel",
+        "notice",
+        "completeStep",
+        "failStep",
+        "steps",
+        "inputTitle",
+        "resultTitle",
         "list",
         "history",
         "state",
@@ -14292,11 +14826,22 @@
         "serverError": {
           "type": "string"
         },
+        "passwordLoginBlocked": {
+          "type": "string"
+        },
+        "passwordChangeBlocked": {
+          "type": "string"
+        },
         "invalidCredentials": {
           "type": "string"
         }
       },
-      "required": ["serverError", "invalidCredentials"],
+      "required": [
+        "serverError",
+        "passwordLoginBlocked",
+        "passwordChangeBlocked",
+        "invalidCredentials"
+      ],
       "additionalProperties": false
     },
     "statuses": {
@@ -15227,6 +15772,46 @@
         "updateViewName": {
           "type": "string"
         },
+        "saveDialog": {
+          "type": "object",
+          "properties": {
+            "editTitle": {
+              "type": "string"
+            },
+            "createDescription": {
+              "type": "string"
+            },
+            "editDescription": {
+              "type": "string"
+            },
+            "nameLabel": {
+              "type": "string"
+            },
+            "namePlaceholder": {
+              "type": "string"
+            },
+            "nameRequired": {
+              "type": "string"
+            },
+            "nameEmpty": {
+              "type": "string"
+            },
+            "update": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "editTitle",
+            "createDescription",
+            "editDescription",
+            "nameLabel",
+            "namePlaceholder",
+            "nameRequired",
+            "nameEmpty",
+            "update"
+          ],
+          "additionalProperties": false
+        },
         "prompts": {
           "type": "object",
           "properties": {
@@ -15278,6 +15863,7 @@
         "saveAsNew",
         "updateDefaultForEveryone",
         "updateViewName",
+        "saveDialog",
         "prompts"
       ],
       "additionalProperties": false

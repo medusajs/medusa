@@ -575,7 +575,11 @@ export default class PaymentModuleService
       session.provider_id,
       {
         data: session.data,
-        context: { idempotency_key: session.id, ...context },
+        context: {
+          idempotency_key: session.id,
+          ...context,
+          session_id: session.id,
+        },
       }
     )
 
@@ -979,12 +983,14 @@ export default class PaymentModuleService
         { id: refund.id, status: RefundStatus.SUCCEEDED },
         sharedContext
       )
-
-      await this.maybeUpdatePaymentCollection_(
-        payment.payment_collection_id,
-        sharedContext
-      )
     }
+
+    // Also runs on a replay: the original attempt may have failed after the
+    // refund succeeded but before the collection totals were updated.
+    await this.maybeUpdatePaymentCollection_(
+      payment.payment_collection_id,
+      sharedContext
+    )
 
     return await this.retrievePayment(
       payment.id,
@@ -1143,7 +1149,7 @@ export default class PaymentModuleService
     )
 
     if (
-      MathBN.lt(
+      MathBN.lte(
         MathBN.sub(capturedAmount, totalRefundedAmount),
         -currencyEpsilon
       )
@@ -1400,7 +1406,9 @@ export default class PaymentModuleService
         input.provider_id,
         {
           context: {
-            idempotency_key: input.context?.customer?.id,
+            idempotency_key: input.context?.customer?.id
+              ? `${input.provider_id}:${input.context.customer.id}`
+              : undefined,
             ...input.context,
           },
         }
@@ -1408,15 +1416,35 @@ export default class PaymentModuleService
 
     // This can be empty when either the method is not supported or an account holder wasn't created
     if (isPresent(providerAccountHolder)) {
-      accountHolder = await this.accountHolderService_.create(
-        {
-          external_id: providerAccountHolder.id,
-          email: input.context.customer?.email,
-          data: providerAccountHolder.data,
-          provider_id: input.provider_id,
-        },
-        sharedContext
-      )
+      try {
+        accountHolder = await this.accountHolderService_.create(
+          {
+            external_id: providerAccountHolder.id,
+            email: input.context.customer?.email,
+            data: providerAccountHolder.data,
+            provider_id: input.provider_id,
+          },
+          sharedContext
+        )
+      } catch (error) {
+        // A concurrent call can insert the same (provider_id, external_id) first.
+        const [existing] = await this.accountHolderService_
+          .list(
+            {
+              provider_id: input.provider_id,
+              external_id: providerAccountHolder.id,
+            },
+            {},
+            sharedContext
+          )
+          .catch(() => [])
+
+        if (!existing) {
+          throw error
+        }
+
+        accountHolder = existing
+      }
     }
 
     return await this.baseRepository_.serialize(accountHolder)

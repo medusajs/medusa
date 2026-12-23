@@ -1,6 +1,11 @@
 import { processPaymentWorkflow } from "@medusajs/core-flows"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
-import { Modules, PaymentActions, ProductStatus } from "@medusajs/utils"
+import {
+  Modules,
+  PaymentActions,
+  PaymentEvents,
+  ProductStatus,
+} from "@medusajs/utils"
 import { setTimeout } from "timers/promises"
 import {
   createAdminUser,
@@ -35,6 +40,7 @@ medusaIntegrationTestRunner({
     let salesChannel
     let product
     let shippingProfile
+    let shippingOption
     let cart
 
     beforeAll(async () => {
@@ -154,7 +160,7 @@ medusaIntegrationTestRunner({
         adminHeaders
       )
 
-      const shippingOption = (
+      shippingOption = (
         await api.post(
           "/admin/shipping-options",
           {
@@ -413,6 +419,93 @@ medusaIntegrationTestRunner({
 
         expect(orderAfter.payment_status).toBe("awaiting")
       })
+
+      it("should not authorize a payment session that belongs to another order", async () => {
+        const completeCartWithPendingSession = async (cartId: string) => {
+          const paymentCollection = (
+            await api.post(
+              "/store/payment-collections",
+              { cart_id: cartId },
+              storeHeaders
+            )
+          ).data.payment_collection
+
+          await api.post(
+            `/store/payment-collections/${paymentCollection.id}/payment-sessions`,
+            { provider_id: pendingAuthProviderId },
+            storeHeaders
+          )
+
+          return (
+            await api.post(`/store/carts/${cartId}/complete`, {}, storeHeaders)
+          ).data.order
+        }
+
+        const sessionOrder = await completeCartWithPendingSession(cart.id)
+
+        const otherCart = (
+          await api.post(
+            "/store/carts",
+            {
+              currency_code: "usd",
+              sales_channel_id: salesChannel.id,
+              region_id: region.id,
+              shipping_address: shippingAddressData,
+              items: [{ variant_id: product.variants[0].id, quantity: 1 }],
+            },
+            storeHeadersWithCustomer
+          )
+        ).data.cart
+
+        await api.post(
+          `/store/carts/${otherCart.id}/shipping-methods`,
+          { option_id: shippingOption.id },
+          storeHeaders
+        )
+
+        const urlOrder = await completeCartWithPendingSession(otherCart.id)
+
+        const orderBefore = (
+          await api.get(
+            `/admin/orders/${sessionOrder.id}?fields=*payment_collections,*payment_collections.payment_sessions`,
+            adminHeaders
+          )
+        ).data.order
+
+        const sessionId =
+          orderBefore.payment_collections[0].payment_sessions[0].id
+
+        const paymentModule = appContainer.resolve(Modules.PAYMENT)
+        await paymentModule.updatePaymentSession({
+          id: sessionId,
+          currency_code: "usd",
+          amount: orderBefore.payment_collections[0].amount,
+          data: { payment_received: true },
+        })
+
+        const response = await api
+          .post(
+            `/admin/orders/${urlOrder.id}/payment-sessions/authorize`,
+            { payment_session_id: sessionId },
+            adminHeaders
+          )
+          .catch((e) => e.response)
+
+        expect(response.status).toBe(400)
+        expect(response.data.message).toBe(
+          `Payment session ${sessionId} does not belong to order ${urlOrder.id}`
+        )
+
+        const orderAfter = (
+          await api.get(
+            `/admin/orders/${sessionOrder.id}?fields=+payment_status,*payment_collections.payments`,
+            adminHeaders
+          )
+        ).data.order
+
+        expect(orderAfter.payment_status).toBe("awaiting")
+        expect(orderAfter.payment_collections[0].payments).toHaveLength(0)
+      })
     })
 
     describe("POST /hooks/payment/:provider — webhook authorize for existing order", () => {
@@ -424,6 +517,49 @@ medusaIntegrationTestRunner({
           .catch((error) => error.response)
 
         expect(response.status).toBe(400)
+      })
+
+      it("should emit payment.webhook_failed with the webhook and the error when processing fails", async () => {
+        const paymentModule = appContainer.resolve(Modules.PAYMENT)
+        const eventBus = appContainer.resolve(Modules.EVENT_BUS)
+
+        const failedSubscriber = jest.fn()
+        eventBus.subscribe(PaymentEvents.WEBHOOK_FAILED, failedSubscriber)
+
+        const spy = jest
+          .spyOn(paymentModule, "getWebhookActionAndData")
+          .mockRejectedValue(new Error("Invalid webhook signature"))
+
+        try {
+          const body = { action: PaymentActions.AUTHORIZED, session_id: "x" }
+          const webhookRes = await api.post(
+            `/hooks/payment/${webhookProviderPath}`,
+            body
+          )
+          expect(webhookRes.status).toBe(200)
+
+          // The webhook is processed after a delay (5s by default)
+          const deadline = Date.now() + 15000
+          while (!failedSubscriber.mock.calls.length && Date.now() < deadline) {
+            await setTimeout(500)
+          }
+
+          expect(failedSubscriber).toHaveBeenCalled()
+          expect(failedSubscriber.mock.calls[0][0].data).toEqual({
+            provider: webhookProviderPath,
+            payload: expect.objectContaining({
+              data: body,
+              headers: expect.any(Object),
+            }),
+            error: {
+              name: "Error",
+              message: "Invalid webhook signature",
+            },
+          })
+        } finally {
+          spy.mockRestore()
+          eventBus.unsubscribe(PaymentEvents.WEBHOOK_FAILED, failedSubscriber)
+        }
       })
 
       async function waitForPaymentStatus(

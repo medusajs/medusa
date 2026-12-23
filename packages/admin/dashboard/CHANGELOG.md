@@ -1,5 +1,169 @@
 # @medusajs/dashboard
 
+## 2.25.3
+
+### Patch Changes
+
+- [#16831](https://github.com/medusajs/medusa/pull/16831) [`33ca9c4`](https://github.com/medusajs/medusa/commit/33ca9c417b793915d431f29bde82982892437473) Thanks [@KevinLaucn](https://github.com/KevinLaucn)! - fix(dashboard): refine Simplified Chinese translations
+
+- [#18502](https://github.com/medusajs/medusa/pull/18502) [`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,workflow-engine,types): cancel and rerun workflow executions, complete or fail waiting steps, and retry failed reverts from the admin
+
+- [#18478](https://github.com/medusajs/medusa/pull/18478) [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28) Thanks [@sradevski](https://github.com/sradevski)! - feat(dashboard,medusa,js-sdk,workflows,types): redesign the workflow pages for the v2 workflow engine, with step timings, errors and results
+
+- Updated dependencies [[`d35923a`](https://github.com/medusajs/medusa/commit/d35923a6a192db0824861d9986c98db07ec473ab), [`33ec534`](https://github.com/medusajs/medusa/commit/33ec5343e880713253d9b919df6e493445f9af28)]:
+  - @medusajs/js-sdk@2.25.3
+  - @medusajs/admin-shared@2.25.3
+  - @medusajs/icons@2.25.3
+  - @medusajs/ui@4.3.10
+
+## 2.25.2
+
+### Patch Changes
+
+- [#18477](https://github.com/medusajs/medusa/pull/18477) [`4906b3e`](https://github.com/medusajs/medusa/commit/4906b3ecbc0a7ae7a6d652b3de557ace4597f4ee) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,medusa,dashboard): only authorize payment sessions of the order in the URL
+
+- [#17229](https://github.com/medusajs/medusa/pull/17229) [`5bde1e5`](https://github.com/medusajs/medusa/commit/5bde1e5a531f9928140d423f965378fd3ab3d6b1) Thanks [@RAmPAtel007](https://github.com/RAmPAtel007)! - fix(dashboard): correct reversed date sorting labels in the admin
+
+- [#18474](https://github.com/medusajs/medusa/pull/18474) [`892d53f`](https://github.com/medusajs/medusa/commit/892d53fab481154a34900d2c289a8654e6ce07b9) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(medusa,dashboard): require fulfillment_set:update to add a service zone to a fulfillment set
+
+- Updated dependencies [[`22faccd`](https://github.com/medusajs/medusa/commit/22faccdf2feafb8b7d7a84fdc41019dc51fec174)]:
+  - @medusajs/js-sdk@2.25.2
+  - @medusajs/admin-shared@2.25.2
+  - @medusajs/icons@2.25.2
+  - @medusajs/ui@4.3.9
+
+## 2.25.1
+
+### Patch Changes
+
+- [#18432](https://github.com/medusajs/medusa/pull/18432) [`69399f0`](https://github.com/medusajs/medusa/commit/69399f04a968fd7af922efba33852354a1a746c1) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't open a new empty return when cancelling the return form
+
+- [#18429](https://github.com/medusajs/medusa/pull/18429) [`b57cacb`](https://github.com/medusajs/medusa/commit/b57cacbc41058497a0dfc57405436cd2885f7adc) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't warn of missing inventory levels for claim and exchange items
+
+- [#18427](https://github.com/medusajs/medusa/pull/18427) [`3437745`](https://github.com/medusajs/medusa/commit/3437745fdb71225424b527a28fbbd26c446727a0) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show an error toast when saving prices or promotions fails
+
+- [#18431](https://github.com/medusajs/medusa/pull/18431) [`9167d7f`](https://github.com/medusajs/medusa/commit/9167d7fceaf8357d79469d88428cf86712316f93) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): swap the channel counts in the Turkish sales channels availability text
+
+- [#18445](https://github.com/medusajs/medusa/pull/18445) [`258c174`](https://github.com/medusajs/medusa/commit/258c1741850c2f575fd9ea393ef5569f9a5fa2cb) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(medusa,dashboard): require capture:create to mark a payment collection as paid
+
+- [#18428](https://github.com/medusajs/medusa/pull/18428) [`5d55b16`](https://github.com/medusajs/medusa/commit/5d55b1628292412af05a29a5bebfdc03b08d0606) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): read promotion amounts with the admin language's decimal sign
+
+- [#18430](https://github.com/medusajs/medusa/pull/18430) [`399e36e`](https://github.com/medusajs/medusa/commit/399e36eefa175ebcd3402858eb9c8db7f57027d1) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): count only returned units in the estimated difference of RMA forms
+
+- [#18433](https://github.com/medusajs/medusa/pull/18433) [`f631728`](https://github.com/medusajs/medusa/commit/f63172847dd66226c181886caaa7681f9fa71817) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): render list page child routes like create forms only once
+
+- Updated dependencies []:
+  - @medusajs/js-sdk@2.25.1
+  - @medusajs/admin-shared@2.25.1
+  - @medusajs/icons@2.25.1
+  - @medusajs/ui@4.3.8
+
+## 2.25.0
+
+### Patch Changes
+
+- [#18333](https://github.com/medusajs/medusa/pull/18333) [`3a47f58`](https://github.com/medusajs/medusa/commit/3a47f580703e8d11204325a4c525f9aad8884e92) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(dashboard): show country names in the admin's selected language
+
+- Updated dependencies [[`810fbe7`](https://github.com/medusajs/medusa/commit/810fbe789425bfd2f78d80b7d0f23a890768a79c)]:
+  - @medusajs/js-sdk@2.25.0
+  - @medusajs/admin-shared@2.25.0
+  - @medusajs/icons@2.25.0
+  - @medusajs/ui@4.3.7
+
+## 2.24.3
+
+### Patch Changes
+
+- [#18341](https://github.com/medusajs/medusa/pull/18341) [`5bd43c0`](https://github.com/medusajs/medusa/commit/5bd43c010933533d0c49783281b0d27c6e48767a) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show region prices in the variant Prices card
+
+- Updated dependencies [[`9a7947c`](https://github.com/medusajs/medusa/commit/9a7947c8800315cf7fa6ca253fa36bd74da189a9)]:
+  - @medusajs/js-sdk@2.24.3
+  - @medusajs/admin-shared@2.24.3
+  - @medusajs/icons@2.24.3
+  - @medusajs/ui@4.3.6
+
+## 2.24.2
+
+### Patch Changes
+
+- [#17196](https://github.com/medusajs/medusa/pull/17196) [`4e36253`](https://github.com/medusajs/medusa/commit/4e362538d6c01a905484fe031295bcbac6c682ed) Thanks [@soroush2025](https://github.com/soroush2025)! - chore(dashboard): point the currency generator at src/lib/data/currencies.ts
+
+  `yarn generate:static` wrote to `src/lib/currencies.ts`, a path that no
+  longer exists, so running it produced an orphan file instead of refreshing
+  the generated `src/lib/data/currencies.ts`. The script and the prettier
+  target now use the live path. The script's import also pointed at a removed
+  module (`@medusajs/medusa/dist/utils/currencies.js`) and now reads
+  `defaultCurrencies` from `@medusajs/utils`. Regenerating also picks up the
+  core Turkish Lira native symbol (`TRY` `symbol_native` "TL" -> "₺") that
+  the dashboard copy had missed.
+
+- [#18126](https://github.com/medusajs/medusa/pull/18126) [`573a910`](https://github.com/medusajs/medusa/commit/573a910a43146e0991a9cbbb666cd97c41db3377) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(dashboard): reorder a product's options and the values of its exclusive options when creating a product and when managing its options
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: keep the in-memory and Redis workflow engine modules as the default, and run workflows on the workflows module behind the `workflow_engine_v2` feature flag
+
+- [#17367](https://github.com/medusajs/medusa/pull/17367) [`ab63d94`](https://github.com/medusajs/medusa/commit/ab63d94fd10ce2307eb26f1ef17dd465e93bcfe2) Thanks [@sradevski](https://github.com/sradevski)! - feat: add a new workflow engine and the Postgres-backed workflows module that runs it, replacing the in-memory and Redis workflow engine modules
+
+  - `@medusajs/workflow-engine`: the runtime, with Postgres and in-memory stores, timers, schedules, crash recovery, an outbox for grouped events, and a Redis notifier. The engine has its own small database pool for checkpoints and heartbeats, and one elected instance runs retention and recovery.
+  - `@medusajs/workflows`: the Workflow Engine Module on that runtime. The dashboard shows executions from the engine's step graph.
+  - `@medusajs/workflows-sdk`: workflows are compiled for the new engine, the module's run method is typed from the workflow, and running workflows directly is deprecated. `MedusaWorkflow` and the `@medusajs/framework/orchestration` entry point are removed.
+  - `@medusajs/utils`, `@medusajs/modules-sdk`: `defineConfig` replaces the in-memory and Redis workflow engine modules with the workflows module, and loading a removed workflow engine module fails.
+  - `@medusajs/test-utils`: module service methods are bound in the module test runner proxy, so services with private class members work in tests.
+  - `@medusajs/eslint-plugin`: `import-from-framework-not-internal` no longer rewrites `@medusajs/orchestration` imports.
+
+- Updated dependencies [[`9b0b933`](https://github.com/medusajs/medusa/commit/9b0b933d7b0d62c7e36da6b2ba32f557549e3db3)]:
+  - @medusajs/ui@4.3.5
+  - @medusajs/js-sdk@2.24.2
+  - @medusajs/admin-shared@2.24.2
+  - @medusajs/icons@2.24.2
+
+## 2.24.1
+
+### Patch Changes
+
+- [#18256](https://github.com/medusajs/medusa/pull/18256) [`b2e8f71`](https://github.com/medusajs/medusa/commit/b2e8f71b3ca8d180151a89de31608a46bed60d94) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard,draft-order,loyalty-plugin): translate the optional field marker in admin forms
+
+- [#18288](https://github.com/medusajs/medusa/pull/18288) [`4d102a5`](https://github.com/medusajs/medusa/commit/4d102a59889a0dfd7f4655084556abd17b809318) Thanks [@srindom](https://github.com/srindom)! - fix(dashboard): Show recovery guidance when a blocked password request returns no error message during login, invite acceptance or password reset.
+
+- [#18291](https://github.com/medusajs/medusa/pull/18291) [`5596b91`](https://github.com/medusajs/medusa/commit/5596b91cfcc03067527254b74cf329f21df03bb6) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't redirect back to login after signing in once the session expired
+
+- [#18251](https://github.com/medusajs/medusa/pull/18251) [`f6afc07`](https://github.com/medusajs/medusa/commit/f6afc07ffdd649c21872885d79e6aaab0426f962) Thanks [@lazerg](https://github.com/lazerg)! - fix(dashboard): refresh the inventory item locations table after stock level changes
+
+- [#18255](https://github.com/medusajs/medusa/pull/18255) [`8938d13`](https://github.com/medusajs/medusa/commit/8938d1360d824c3f8046ed963008c4d02c65e0d8) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): label the order summary's original total with its own key
+
+- [#18108](https://github.com/medusajs/medusa/pull/18108) [`35e9398`](https://github.com/medusajs/medusa/commit/35e9398ea988ae62ef975ecda702ff4bbf6fae92) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): save price list quantity tiers as min_quantity and max_quantity
+
+- [#18265](https://github.com/medusajs/medusa/pull/18265) [`4119e17`](https://github.com/medusajs/medusa/commit/4119e17acabf007a406903eb63fafa74e3cc107e) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): don't create a product when its media upload fails
+
+- [#18257](https://github.com/medusajs/medusa/pull/18257) [`f51cf6b`](https://github.com/medusajs/medusa/commit/f51cf6b445cfdeedd5a790c75a07598e014e0b5d) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show claim and exchange item counts under the right label in the order timeline
+
+- Updated dependencies []:
+  - @medusajs/js-sdk@2.24.1
+  - @medusajs/admin-shared@2.24.1
+  - @medusajs/icons@2.24.1
+  - @medusajs/ui@4.3.4
+
+## 2.24.0
+
+### Patch Changes
+
+- [#18154](https://github.com/medusajs/medusa/pull/18154) [`d7e9fa7`](https://github.com/medusajs/medusa/commit/d7e9fa77c47a605d64ea405d15d26e21f8bfc0ab) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(dashboard): drop the previous rows of a configurable table when its fields change
+
+- [#18140](https://github.com/medusajs/medusa/pull/18140) [`9b066f5`](https://github.com/medusajs/medusa/commit/9b066f59838215250a4c586bce97b8f193cc8416) Thanks [@josipmatichr](https://github.com/josipmatichr)! - fix(draft-order,core-flows,medusa,types,dashboard): filter order shipping options by stock location, shipping profile, and `is_return` in the API.
+
+- [#18030](https://github.com/medusajs/medusa/pull/18030) [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b) Thanks [@peterlgh7](https://github.com/peterlgh7)! - fix(medusa,auth,types,js-sdk,dashboard): harden MFA against old tokens, attempt-limit resets and code reuse. Token refresh and session creation read the MFA state from the database, an MFA challenge only accepts the token of the login that created it and rejects one issued before a password update before checking its code, failed code checks are counted per auth identity, a TOTP code is accepted only once, and replacing recovery codes requires a current MFA code (the first set is returned when a factor is enabled)
+
+- [#18213](https://github.com/medusajs/medusa/pull/18213) [`6201e53`](https://github.com/medusajs/medusa/commit/6201e53cc40357448b8fa01607db95a3866834d5) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): apply the order list filters to order exports with view configurations
+
+- [#18185](https://github.com/medusajs/medusa/pull/18185) [`73fdf6e`](https://github.com/medusajs/medusa/commit/73fdf6ed20b0b7163ba6d5c841f02115ba4e3b65) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(promotion,types,medusa,dashboard): add `line_item_min_quantity` to promotion application methods, so a standard promotion targeting items applies to a line item only once that line item's own quantity reaches the threshold
+
+- [#18206](https://github.com/medusajs/medusa/pull/18206) [`b574d77`](https://github.com/medusajs/medusa/commit/b574d7764ecb390eb2e9f686ffeaea09b522281d) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - feat(search,types,dashboard): show when each search index was last synced
+
+- Updated dependencies [[`992c07b`](https://github.com/medusajs/medusa/commit/992c07b48d53d5292c92caa51db739c7e7b5238d), [`578f13b`](https://github.com/medusajs/medusa/commit/578f13b44aeea7cbe9bd3df07d5f292ffb38192c), [`b71c0ca`](https://github.com/medusajs/medusa/commit/b71c0ca5d53a1c8a1568f24843571dd0b413d9a5), [`db8de99`](https://github.com/medusajs/medusa/commit/db8de990b6870aa0b3b1dec081cfe44fe9b6002b)]:
+  - @medusajs/ui@4.3.3
+  - @medusajs/js-sdk@2.24.0
+  - @medusajs/admin-shared@2.24.0
+  - @medusajs/icons@2.24.0
+
 ## 2.23.2
 
 ### Patch Changes

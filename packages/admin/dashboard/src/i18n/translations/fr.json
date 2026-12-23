@@ -386,8 +386,8 @@
     "sorting": {
       "alphabeticallyAsc": "A à Z",
       "alphabeticallyDesc": "Z à A",
-      "dateAsc": "Les plus récents d'abord",
-      "dateDesc": "Les plus anciens d'abord"
+      "dateAsc": "Les plus anciens d'abord",
+      "dateDesc": "Les plus récents d'abord"
     },
     "radio": {
       "yes": "Oui",
@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Option exclusive au produit"
+      "exclusiveOption": "Option exclusive au produit",
+      "globalOption": "Option globale : ses valeurs sont partagées avec d'autres produits, elles sont donc créées et ordonnées depuis la page de l'option"
     },
     "edit": {
       "header": "Modifier l'option de produit",
@@ -1285,6 +1286,7 @@
       "shippingSubtotal": "Sous-total des frais de livraison",
       "discountSubtotal": "Sous-total des remises",
       "taxTotal": "Total des taxes",
+      "originalTotal": "Total d'origine",
       "totalAfterDiscount": "Total après remise"
     },
     "transfer": {
@@ -2405,6 +2407,10 @@
       "max_quantity": {
         "title": "Quantité maximum",
         "description": "Quantité maximum d'articles à laquelle cette promotion s'applique."
+      },
+      "line_item_min_quantity": {
+        "title": "Quantité minimum",
+        "description": "Quantité minimale qu'un article unique doit avoir pour que cette promotion s'applique à celui-ci."
       },
       "type": {
         "standard": {
@@ -3657,6 +3663,7 @@
     "subtitle": "Afficher les index de recherche enregistrés et les reconstruire depuis les données source.",
     "fieldsLabel": "Champs indexés",
     "providerLabel": "Fournisseur",
+    "lastSyncedAtLabel": "Dernière synchronisation",
     "reindex": "Réindexer",
     "reindexConfirmationTitle": "Réindexer {{name}} ?",
     "reindexConfirmation": "Ceci reconstruit l'index \"{{name}}\" depuis ses données source. Les résultats de recherche pour cet index peuvent être incomplets jusqu'à la fin de la reconstruction.",
@@ -3768,6 +3775,8 @@
   },
   "errors": {
     "serverError": "Erreur serveur - Réessayez plus tard.",
+    "passwordLoginBlocked": "La connexion a été bloquée. Si ce mot de passe a été exposé lors d'une fuite de données, réinitialisez-le ou utilisez une autre méthode de connexion.",
+    "passwordChangeBlocked": "Cette demande a été bloquée. Essayez un mot de passe unique que vous n'avez jamais utilisé auparavant.",
     "invalidCredentials": "Mauvais email ou mot de passe"
   },
   "statuses": {

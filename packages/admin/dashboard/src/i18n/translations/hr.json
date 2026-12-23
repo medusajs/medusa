@@ -358,8 +358,8 @@
     "sorting": {
       "alphabeticallyAsc": "A do Z",
       "alphabeticallyDesc": "Z do A",
-      "dateAsc": "Najnovije prvo",
-      "dateDesc": "Najstarije prvo"
+      "dateAsc": "Najstarije prvo",
+      "dateDesc": "Najnovije prvo"
     },
     "radio": {
       "yes": "Da",
@@ -1222,6 +1222,7 @@
       "shippingSubtotal": "Međuzbroj dostave",
       "discountSubtotal": "Međuzbroj popusta",
       "taxTotal": "Ukupno porez",
+      "originalTotal": "Izvorni ukupni iznos",
       "totalAfterDiscount": "Ukupno nakon popusta"
     },
     "transfer": {
@@ -2337,6 +2338,10 @@
         "title": "Maksimalna količina",
         "description": "Maksimalna količina proizvoda na koju se ova promocija primjenjuje."
       },
+      "line_item_min_quantity": {
+        "title": "Minimalna količina",
+        "description": "Minimalna količina koju jedna stavka narudžbe mora imati da bi se ova promocija primijenila na nju."
+      },
       "type": {
         "standard": {
           "title": "Standardno",
@@ -3370,6 +3375,8 @@
   },
   "errors": {
     "serverError": "Pogreška na poslužitelju - pokušajte ponovno kasnije.",
+    "passwordLoginBlocked": "Prijava je blokirana. Ako je ova lozinka bila izložena u curenju podataka, resetirajte je ili upotrijebite drugi način prijave.",
+    "passwordChangeBlocked": "Ovaj zahtjev je blokiran. Pokušajte s jedinstvenom lozinkom koju prije niste koristili.",
     "invalidCredentials": "Pogrešan email ili lozinka"
   },
   "statuses": {
@@ -3666,7 +3673,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opcija specifična za proizvod"
+      "exclusiveOption": "Opcija specifična za proizvod",
+      "globalOption": "Globalna opcija: njezine se vrijednosti dijele s drugim proizvodima, pa se kreiraju i rangiraju sa stranice opcije"
     },
     "edit": {
       "header": "Uredi opciju proizvoda",
@@ -4007,6 +4015,7 @@
     "subtitle": "Pregledajte registrirane indekse pretraživanja i ponovno ih izgradite iz izvornih podataka.",
     "fieldsLabel": "Indeksirana polja",
     "providerLabel": "Pružatelj",
+    "lastSyncedAtLabel": "Posljednje sinkronizirano",
     "reindex": "Ponovno indeksiraj",
     "reindexConfirmationTitle": "Ponovno indeksirati {{name}}?",
     "reindexConfirmation": "Ovo ponovno izgrađuje indeks \"{{name}}\" iz njegovih izvornih podataka. Rezultati pretraživanja za ovaj indeks mogu biti nepotpuni dok ponovna izgradnja ne završi.",

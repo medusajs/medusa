@@ -915,6 +915,11 @@ export const slugChanges = [
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartPaymentsStep/page.json"
   },
   {
+    "origSlug": "/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartShippingCountryStep",
+    "newSlug": "/references/medusa-workflows/steps/validateCartShippingCountryStep",
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartShippingCountryStep/page.json"
+  },
+  {
     "origSlug": "/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartShippingOptionsPriceStep",
     "newSlug": "/references/medusa-workflows/steps/validateCartShippingOptionsPriceStep",
     "filePath": "/www/apps/resources/references/core_flows/Cart/Steps_Cart/functions/core_flows.Cart.Steps_Cart.validateCartShippingOptionsPriceStep/page.json"
@@ -1123,6 +1128,11 @@ export const slugChanges = [
     "origSlug": "/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCartStep",
     "newSlug": "/references/medusa-workflows/validateCartStep",
     "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCartStep/page.json"
+  },
+  {
+    "origSlug": "/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCreditAccountsCurrencyStep",
+    "newSlug": "/references/medusa-workflows/validateCreditAccountsCurrencyStep",
+    "filePath": "/www/apps/resources/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCreditAccountsCurrencyStep/page.json"
   },
   {
     "origSlug": "/references/core_flows/Cart/Workflows_Cart/functions/core_flows.Cart.Workflows_Cart.validateCustomerStoreCreditAccountStep",
@@ -3065,6 +3075,11 @@ export const slugChanges = [
     "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/functions/core_flows.Order.Workflows_Order.validateOrderCreditLinesStep/page.json"
   },
   {
+    "origSlug": "/references/core_flows/Order/Workflows_Order/functions/core_flows.Order.Workflows_Order.validateReturnShippingOptionStep",
+    "newSlug": "/references/medusa-workflows/validateReturnShippingOptionStep",
+    "filePath": "/www/apps/resources/references/core_flows/Order/Workflows_Order/functions/core_flows.Order.Workflows_Order.validateReturnShippingOptionStep/page.json"
+  },
+  {
     "origSlug": "/references/core_flows/Payment/Steps_Payment/functions/core_flows.Payment.Steps_Payment.authorizePaymentSessionStep",
     "newSlug": "/references/medusa-workflows/steps/authorizePaymentSessionStep",
     "filePath": "/www/apps/resources/references/core_flows/Payment/Steps_Payment/functions/core_flows.Payment.Steps_Payment.authorizePaymentSessionStep/page.json"
@@ -3513,6 +3528,11 @@ export const slugChanges = [
     "origSlug": "/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.removeProductOptionsFromProductStep",
     "newSlug": "/references/medusa-workflows/steps/removeProductOptionsFromProductStep",
     "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.removeProductOptionsFromProductStep/page.json"
+  },
+  {
+    "origSlug": "/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.setProductOptionRanksStep",
+    "newSlug": "/references/medusa-workflows/steps/setProductOptionRanksStep",
+    "filePath": "/www/apps/resources/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.setProductOptionRanksStep/page.json"
   },
   {
     "origSlug": "/references/core_flows/Product/Steps_Product/functions/core_flows.Product.Steps_Product.updateCollectionsStep",
@@ -9513,11 +9533,6 @@ export const slugChanges = [
     "origSlug": "/references/user_models/variables/user_models.User",
     "newSlug": "/references/user/models/User",
     "filePath": "/www/apps/resources/references/user_models/variables/user_models.User/page.json"
-  },
-  {
-    "origSlug": "/references/workflows/functions/workflows.applyStep",
-    "newSlug": "/references/workflows/applyStep",
-    "filePath": "/www/apps/resources/references/workflows/functions/workflows.applyStep/page.json"
   },
   {
     "origSlug": "/references/workflows/functions/workflows.createHook",

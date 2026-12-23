@@ -392,8 +392,8 @@
     "sorting": {
       "alphabeticallyAsc": "A to Z",
       "alphabeticallyDesc": "Z to A",
-      "dateAsc": "Cel mai nou primul",
-      "dateDesc": "Cel mai vechi primul"
+      "dateAsc": "Cel mai vechi primul",
+      "dateDesc": "Cel mai nou primul"
     },
     "radio": {
       "yes": "Da",
@@ -963,7 +963,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Opțiune exclusivă produsului"
+      "exclusiveOption": "Opțiune exclusivă produsului",
+      "globalOption": "Opțiune globală: valorile sale sunt partajate cu alte produse, deci sunt create și ordonate din pagina opțiunii"
     },
     "edit": {
       "header": "Editați opțiunea de produs",
@@ -1305,6 +1306,7 @@
       "shippingSubtotal": "Subtotal de livrare",
       "discountSubtotal": "Subtotal reducere",
       "taxTotal": "Total impozit",
+      "originalTotal": "Total original",
       "totalAfterDiscount": "Total după reducere"
     },
     "transfer": {
@@ -2434,6 +2436,10 @@
       "max_quantity": {
         "title": "Cantitate maxima",
         "description": "Cantitatea maximă de articole pentru care se aplică această promoție."
+      },
+      "line_item_min_quantity": {
+        "title": "Cantitate minimă",
+        "description": "Cantitatea minimă pe care un singur articol din coș trebuie să o aibă pentru ca această promoție să i se aplice."
       },
       "type": {
         "standard": {
@@ -3704,6 +3710,7 @@
     "subtitle": "Vizualizați indexurile de căutare înregistrate și reconstruiți-le din datele sursă.",
     "fieldsLabel": "Câmpuri indexate",
     "providerLabel": "Furnizor",
+    "lastSyncedAtLabel": "Ultima sincronizare",
     "reindex": "Reindexați",
     "reindexConfirmationTitle": "Reindexați {{name}}?",
     "reindexConfirmation": "Aceasta reconstruiește indexul \"{{name}}\" din datele sale sursă. Rezultatele de căutare pentru acest index pot fi incomplete până la finalizarea reconstrucției.",
@@ -3815,6 +3822,8 @@
   },
   "errors": {
     "serverError": "Eroare de server - Încercați din nou mai târziu.",
+    "passwordLoginBlocked": "Autentificarea a fost blocată. Dacă această parolă a fost expusă într-o breșă de date, resetați-o sau utilizați o altă metodă de autentificare.",
+    "passwordChangeBlocked": "Această cerere a fost blocată. Încercați o parolă unică, pe care nu ați mai folosit-o până acum.",
     "invalidCredentials": "E-mail sau parolă greșită"
   },
   "statuses": {

@@ -386,8 +386,8 @@
     "sorting": {
       "alphabeticallyAsc": "A bis Z",
       "alphabeticallyDesc": "Z bis A",
-      "dateAsc": "Neueste zuerst",
-      "dateDesc": "Älteste zuerst"
+      "dateAsc": "Älteste zuerst",
+      "dateDesc": "Neueste zuerst"
     },
     "radio": {
       "yes": "Ja",
@@ -947,7 +947,8 @@
       }
     },
     "manage": {
-      "exclusiveOption": "Produktexklusive Option"
+      "exclusiveOption": "Produktexklusive Option",
+      "globalOption": "Globale Option: Ihre Werte werden mit anderen Produkten geteilt, daher werden sie auf der Seite der Option erstellt und sortiert"
     },
     "edit": {
       "header": "Produktoption bearbeiten",
@@ -1285,6 +1286,7 @@
       "shippingSubtotal": "Versand-Zwischensumme",
       "discountSubtotal": "Rabatt-Zwischensumme",
       "taxTotal": "Steuersumme",
+      "originalTotal": "Ursprüngliche Gesamtsumme",
       "totalAfterDiscount": "Gesamtbetrag nach Rabatt"
     },
     "transfer": {
@@ -2405,6 +2407,10 @@
       "max_quantity": {
         "title": "Maximale Menge",
         "description": "Maximale Anzahl an Artikeln, für die diese Aktion gilt."
+      },
+      "line_item_min_quantity": {
+        "title": "Mindestmenge",
+        "description": "Mindestmenge, die ein einzelner Artikel haben muss, damit diese Aktion darauf angewendet wird."
       },
       "type": {
         "standard": {
@@ -3657,6 +3663,7 @@
     "subtitle": "Registrierte Suchindizes anzeigen und aus Quelldaten neu aufbauen.",
     "fieldsLabel": "Indizierte Felder",
     "providerLabel": "Anbieter",
+    "lastSyncedAtLabel": "Zuletzt synchronisiert",
     "reindex": "Neu indizieren",
     "reindexConfirmationTitle": "{{name}} neu indizieren?",
     "reindexConfirmation": "Dies baut den Index \"{{name}}\" aus seinen Quelldaten neu auf. Suchergebnisse für diesen Index können unvollständig sein, bis der Neuaufbau abgeschlossen ist.",
@@ -3768,6 +3775,8 @@
   },
   "errors": {
     "serverError": "Serverfehler – Versuchen Sie es später noch einmal.",
+    "passwordLoginBlocked": "Die Anmeldung wurde blockiert. Wenn dieses Passwort in einem Datenleck offengelegt wurde, setzen Sie es zurück oder verwenden Sie eine andere Anmeldemethode.",
+    "passwordChangeBlocked": "Diese Anfrage wurde blockiert. Versuchen Sie es mit einem eindeutigen Passwort, das Sie noch nicht verwendet haben.",
     "invalidCredentials": "Falsche E-Mail oder Passwort"
   },
   "statuses": {
