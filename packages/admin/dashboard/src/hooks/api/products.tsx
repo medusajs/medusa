@@ -12,6 +12,7 @@ import { InfiniteData } from "@tanstack/query-core"
 import { sdk } from "../../lib/client"
 import { queryClient } from "../../lib/query-client"
 import { queryKeysFactory } from "../../lib/query-key-factory"
+import { assetsQueryKeys } from "./assets.tsx"
 import { inventoryItemsQueryKeys } from "./inventory.tsx"
 import { productOptionsQueryKeys } from "./product-options.tsx"
 import { useInfiniteList } from "../use-infinite-list.tsx"
@@ -326,6 +327,10 @@ export const useCreateProduct = (
         queryKey: productOptionsQueryKeys.lists(),
       })
 
+      if (variables.images?.length) {
+        queryClient.invalidateQueries({ queryKey: assetsQueryKeys.all })
+      }
+
       options?.onSuccess?.(data, variables, onMutateResult, context)
     },
     ...options,
@@ -353,6 +358,10 @@ export const useUpdateProduct = (
       await queryClient.invalidateQueries({
         queryKey: productsQueryKeys.detail(id),
       })
+
+      if (variables.images) {
+        queryClient.invalidateQueries({ queryKey: assetsQueryKeys.all })
+      }
 
       options?.onSuccess?.(data, variables, onMutateResult, context)
     },
@@ -382,6 +391,9 @@ export const useDeleteProduct = (
       queryClient.invalidateQueries({
         queryKey: productOptionsQueryKeys.lists(),
       })
+
+      // The product's images no longer use their assets.
+      queryClient.invalidateQueries({ queryKey: assetsQueryKeys.all })
 
       options?.onSuccess?.(data, variables, onMutateResult, context)
     },

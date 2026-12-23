@@ -14778,6 +14778,263 @@
       "required": ["domain", "create", "edit", "delete", "fields"],
       "additionalProperties": false
     },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "domain": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "object",
+          "properties": {
+            "filename": {
+              "type": "string"
+            },
+            "altText": {
+              "type": "string"
+            },
+            "size": {
+              "type": "string"
+            },
+            "access": {
+              "type": "string"
+            },
+            "url": {
+              "type": "string"
+            }
+          },
+          "required": ["filename", "altText", "size", "access", "url"],
+          "additionalProperties": false
+        },
+        "access": {
+          "type": "object",
+          "properties": {
+            "public": {
+              "type": "string"
+            },
+            "private": {
+              "type": "string"
+            }
+          },
+          "required": ["public", "private"],
+          "additionalProperties": false
+        },
+        "create": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string"
+            },
+            "header": {
+              "type": "string"
+            },
+            "subtitle": {
+              "type": "string"
+            },
+            "uploadLabel": {
+              "type": "string"
+            },
+            "uploadHint": {
+              "type": "string"
+            },
+            "successToast_zero": {
+              "type": "string"
+            },
+            "successToast_one": {
+              "type": "string"
+            },
+            "successToast_two": {
+              "type": "string"
+            },
+            "successToast_few": {
+              "type": "string"
+            },
+            "successToast_many": {
+              "type": "string"
+            },
+            "successToast_other": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "action",
+            "header",
+            "subtitle",
+            "uploadLabel",
+            "uploadHint"
+          ],
+          "additionalProperties": false
+        },
+        "edit": {
+          "type": "object",
+          "properties": {
+            "header": {
+              "type": "string"
+            },
+            "subtitle": {
+              "type": "string"
+            },
+            "successToast": {
+              "type": "string"
+            }
+          },
+          "required": ["header", "subtitle", "successToast"],
+          "additionalProperties": false
+        },
+        "delete": {
+          "type": "object",
+          "properties": {
+            "confirmation": {
+              "type": "string"
+            },
+            "successToast": {
+              "type": "string"
+            }
+          },
+          "required": ["confirmation", "successToast"],
+          "additionalProperties": false
+        },
+        "copyUrl": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string"
+            },
+            "successToast": {
+              "type": "string"
+            }
+          },
+          "required": ["action", "successToast"],
+          "additionalProperties": false
+        },
+        "usedBy": {
+          "type": "object",
+          "properties": {
+            "header": {
+              "type": "string"
+            },
+            "empty": {
+              "type": "string"
+            },
+            "more": {
+              "type": "string"
+            },
+            "unlink": {
+              "type": "object",
+              "properties": {
+                "action": {
+                  "type": "string"
+                },
+                "productWarning": {
+                  "type": "string"
+                },
+                "productImageWarning": {
+                  "type": "string"
+                },
+                "referenceWarning": {
+                  "type": "string"
+                },
+                "successToast": {
+                  "type": "string"
+                },
+                "referenceSuccessToast": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "action",
+                "productWarning",
+                "productImageWarning",
+                "referenceWarning",
+                "successToast",
+                "referenceSuccessToast"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": ["header", "empty", "more", "unlink"],
+          "additionalProperties": false
+        },
+        "references": {
+          "type": "object",
+          "properties": {
+            "models": {
+              "type": "object",
+              "properties": {
+                "product_image_zero": {
+                  "type": "string"
+                },
+                "product_image_one": {
+                  "type": "string"
+                },
+                "product_image_two": {
+                  "type": "string"
+                },
+                "product_image_few": {
+                  "type": "string"
+                },
+                "product_image_many": {
+                  "type": "string"
+                },
+                "product_image_other": {
+                  "type": "string"
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            },
+            "otherModel": {
+              "type": "string"
+            }
+          },
+          "required": ["models", "otherModel"],
+          "additionalProperties": false
+        },
+        "otherProvider": {
+          "type": "object",
+          "properties": {
+            "badge": {
+              "type": "string"
+            },
+            "tooltip": {
+              "type": "string"
+            }
+          },
+          "required": ["badge", "tooltip"],
+          "additionalProperties": false
+        },
+        "picker": {
+          "type": "object",
+          "properties": {
+            "action": {
+              "type": "string"
+            },
+            "header": {
+              "type": "string"
+            },
+            "subtitle": {
+              "type": "string"
+            }
+          },
+          "required": ["action", "header", "subtitle"],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "domain",
+        "fields",
+        "access",
+        "create",
+        "edit",
+        "delete",
+        "copyUrl",
+        "usedBy",
+        "references",
+        "otherProvider",
+        "picker"
+      ],
+      "additionalProperties": false
+    },
     "propertyLabels": {
       "type": "object",
       "properties": {
@@ -16408,6 +16665,7 @@
     "shippingOptionTypes",
     "productTypes",
     "productTags",
+    "assets",
     "propertyLabels",
     "notifications",
     "errors",

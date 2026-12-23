@@ -57,6 +57,7 @@ const useSettingRoutes = (): INavItem[] => {
   const { canRead: canReadRbacPolicies } = useRbacPolicyPermissions()
   const { canRead: canReadAuditLogPolicy } = useAuditLogPermissions()
   const { canRead: canReadProductTags } = useProductTagPermissions()
+  const { canRead: canReadFiles } = useResourcePermissions("file")
   const { canRead: canReadProductTypes } = useProductTypePermissions()
   const { canRead: canReadRegions } = useRegionPermissions()
   const { canRead: canReadReturnReasons } = useReturnReasonPermissions()
@@ -197,6 +198,14 @@ const useSettingRoutes = (): INavItem[] => {
             },
           ]
         : []),
+      ...(canReadFiles
+        ? [
+            {
+              label: t("assets.domain"),
+              to: "/settings/files",
+            },
+          ]
+        : []),
     ],
     [
       t,
@@ -205,6 +214,7 @@ const useSettingRoutes = (): INavItem[] => {
       canReadPolicies,
       canReadAuditLogs,
       canReadProductTags,
+      canReadFiles,
       canReadProductTypes,
       canReadRegions,
       canReadReturnReasons,

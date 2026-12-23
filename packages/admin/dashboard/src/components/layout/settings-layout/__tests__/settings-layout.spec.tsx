@@ -126,3 +126,32 @@ describe("SettingsLayout audit logs item", () => {
     expect(renderSettingsNav()).not.toContain("/settings/audit-logs")
   })
 })
+
+describe("SettingsLayout files item", () => {
+  afterEach(() => {
+    mocks.installedModules = []
+    mocks.permissions = []
+  })
+
+  it("is shown after translations when the user can read files", () => {
+    const nav = renderSettingsNav()
+
+    expect(nav.indexOf("/settings/files")).toBe(
+      nav.indexOf("/settings/translations") + 1
+    )
+  })
+
+  it("is shown with file:read", () => {
+    mocks.installedModules = ["rbac"]
+    mocks.permissions = ["file:read"]
+
+    expect(renderSettingsNav()).toEqual(["/settings/files"])
+  })
+
+  it("is hidden when the user can't read files", () => {
+    mocks.installedModules = ["rbac"]
+    mocks.permissions = ["product_tag:read"]
+
+    expect(renderSettingsNav()).toEqual(["/settings/product-tags"])
+  })
+})

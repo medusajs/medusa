@@ -35,6 +35,7 @@ import {
 } from "../../../../../components/modals"
 import { KeyboundForm } from "../../../../../components/utilities/keybound-form"
 import { useUpdateProduct } from "../../../../../hooks/api/products"
+import { AssetPicker } from "../../../common/components/asset-picker"
 import { UploadMediaFormItem } from "../../../common/components/upload-media-form-item"
 import {
   UploadedProductMedia,
@@ -137,14 +138,15 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
       return entry
     })
 
+    const existingImageIds = new Set(product.images?.map((image) => image.id))
     const thumbnail = withUpdatedUrls.find((m) => m.isThumbnail)?.url
 
     await mutateAsync(
       {
         images: withUpdatedUrls.map((entry) => {
-          return entry.file
-            ? { url: entry.url }
-            : { id: entry.id, url: entry.url }
+          return entry.id && existingImageIds.has(entry.id)
+            ? { id: entry.id, url: entry.url }
+            : { url: entry.url }
         }),
         thumbnail: thumbnail || null,
       },
@@ -217,6 +219,15 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
 
   const selectionCount = Object.keys(selection).length
 
+  const assetPicker = (
+    <AssetPicker
+      media={fields}
+      append={append}
+      // The selection's keyboard shortcuts would still work while the picker is open.
+      onOpenChange={() => setSelection({})}
+    />
+  )
+
   return (
     <RouteFocusModal.Form blockSearchParams form={form}>
       <KeyboundForm
@@ -272,9 +283,15 @@ export const EditProductMediaForm = ({ product }: ProductMediaViewProps) => {
                 </div>
               </div>
             </DndContext>
-            <PermissionGuard permission="file:create">
-              <div className="overflow-auto border-b bg-ui-bg-base px-6 py-4 lg:border-b-0 lg:border-l">
-                <UploadMediaFormItem form={form} append={append} />
+            <PermissionGuard permissions={["file:create", "file:read"]}>
+              <div className="flex flex-col gap-y-2 overflow-auto border-b bg-ui-bg-base px-6 py-4 lg:border-b-0 lg:border-l">
+                <PermissionGuard permission="file:create" fallback={assetPicker}>
+                  <UploadMediaFormItem
+                    form={form}
+                    append={append}
+                    action={assetPicker}
+                  />
+                </PermissionGuard>
               </div>
             </PermissionGuard>
           </div>
