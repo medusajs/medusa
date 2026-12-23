@@ -136,6 +136,6 @@ export const generatedEditDates = {
   "app/learn/resources/contribution-guidelines/code/page.mdx": "2026-11-16T08:09:02.031Z",
   "app/learn/fundamentals/framework/page.mdx": "2026-11-16T14:59:04.132Z",
   "app/learn/customization/publish/page.mdx": "2026-11-17T09:34:39.416Z",
-  "app/start/page.mdx": "2026-11-18T14:54:40.905Z",
+  "app/start/page.mdx": "2026-12-23T08:19:13.540Z",
   "app/learn/best-practices/hard-deletes/page.mdx": "2026-12-14T12:35:40.961Z"
 }

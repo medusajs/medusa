@@ -20,7 +20,8 @@ The Docs MCP server is a remote Model Context Protocol (MCP) server that brings 
 Run the following command in your terminal:
 
 ```bash
-claude mcp add --transport http medusa https://docs.medusajs.com/mcp
+claude mcp add --transport http medusa-docs \
+  https://docs.medusajs.com/mcp
 ```
 
 ### Codex
@@ -28,7 +29,7 @@ claude mcp add --transport http medusa https://docs.medusajs.com/mcp
 Run the following command in your terminal:
 
 ```bash
-codex mcp add medusa --url https://docs.medusajs.com/mcp
+codex mcp add medusa-docs --url https://docs.medusajs.com/mcp
 ```
 
 ### Cursor
@@ -38,7 +39,7 @@ Add the following to your `.cursor/mcp.json` file or Cursor settings, as explain
 ```json title=".cursor/mcp.json"
 {
   "mcpServers": {
-    "medusa": {
+    "medusa-docs": {
       "url": "https://docs.medusajs.com/mcp"
     }
   }
@@ -47,14 +48,14 @@ Add the following to your `.cursor/mcp.json` file or Cursor settings, as explain
 
 ### VS Code
 
-<Link href="https://vscode.dev/redirect/mcp/install?name=medusa&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fdocs.medusajs.com%2Fmcp%22%7D" target="_blank" rel="noopener noreferrer" variant="content">Click here</Link> to add the Docs MCP server to VSCode.
+<Link href="https://vscode.dev/redirect/mcp/install?name=medusa-docs&config=%7B%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A%2F%2Fdocs.medusajs.com%2Fmcp%22%7D" target="_blank" rel="noopener noreferrer" variant="content">Click here</Link> to add the Docs MCP server to VSCode.
 
 To connect manually, add the following to your workspace's `.vscode/mcp.json` file:
 
 ```json title=".vscode/mcp.json"
 {
   "servers": {
-    "medusa": {
+    "medusa-docs": {
       "type": "http",
       "url": "https://docs.medusajs.com/mcp"
     }
@@ -70,7 +71,7 @@ Add the following to your [OpenCode config file](https://opencode.ai/docs/config
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "medusa": {
+    "medusa-docs": {
       "type": "remote",
       "url": "https://docs.medusajs.com/mcp"
     }

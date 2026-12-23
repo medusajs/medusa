@@ -1,6 +1,7 @@
 export const sitemapUrls = [
   "/access-keys",
   "/admin",
+  "/ai-toolkit/agent-environments",
   "/ai-toolkit/agent-skills",
   "/ai-toolkit/ai-friendly-docs",
   "/ai-toolkit/assistant",
