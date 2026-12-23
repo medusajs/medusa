@@ -471,6 +471,58 @@ function providerSuite(mode: Mode) {
           const measured = "measured"
           const deep = "deep"
 
+          it("logs deliveries per event and subscriber when logActivity is on, and what is left on shutdown", async () => {
+            const stdout = jest
+              .spyOn(process.stdout, "write")
+              .mockReturnValue(true)
+            try {
+              const bus = createInstance("worker", {
+                ...moduleOptions,
+                logActivity: true,
+              })
+              bus.subscribe("logged", async () => undefined, {
+                subscriberId: "logged-ok",
+              })
+              bus.subscribe(
+                "logged",
+                async () => {
+                  throw new Error("boom")
+                },
+                { subscriberId: "logged-failing" }
+              )
+              await start(bus)
+
+              await bus.emit(message("logged"))
+              await waitFor(async () => (await rows())[0]?.status === "dead")
+              await (bus as any).__hooks.onApplicationPrepareShutdown()
+
+              const lines = stdout.mock.calls
+                .map(([line]) => String(line))
+                .filter((line) => line.startsWith('{"type":"event_bus.'))
+                .map((line) => JSON.parse(line))
+              expect(lines).toEqual(
+                expect.arrayContaining([
+                  expect.objectContaining({
+                    type: "event_bus.deliveries",
+                    event_name: "logged",
+                    subscriber_id: "logged-ok",
+                    succeeded: 1,
+                    failed: 0,
+                    dead: 0,
+                  }),
+                  expect.objectContaining({
+                    subscriber_id: "logged-failing",
+                    succeeded: 0,
+                    failed: 1,
+                    dead: 1,
+                  }),
+                ])
+              )
+            } finally {
+              stdout.mockRestore()
+            }
+          })
+
           it("counts deliveries and failures per event and subscriber", async () => {
             eventBus.subscribe(measured, async () => undefined, {
               subscriberId: "measured-ok",

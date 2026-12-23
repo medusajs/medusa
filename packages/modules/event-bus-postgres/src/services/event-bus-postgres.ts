@@ -35,6 +35,7 @@ import {
   resolveDeliveryOptions,
   unsupportedOptions,
 } from "../utils/delivery-options"
+import { writeToStdout } from "./activity-log"
 import { Dispatcher } from "./dispatcher"
 import {
   CLEAR_GROUP,
@@ -262,6 +263,7 @@ export default class PostgresEventBusService
       deadLetterRetentionDays: retentionDays(
         this.#options.deadLetterRetentionDays
       ),
+      writeActivity: this.#options.logActivity ? writeToStdout : undefined,
       subscribersOf: (eventName) => [
         ...(this.eventToSubscribersMap.get(eventName) ?? []),
         ...(this.eventToSubscribersMap.get("*") ?? []),

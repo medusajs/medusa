@@ -28,6 +28,7 @@ import {
   SAMPLE_LOCK,
   SAMPLE_TIMEOUT,
 } from "./sql"
+import { ActivityLog, WriteLine } from "./activity-log"
 import { EventBusMetrics } from "./metrics"
 
 /**
@@ -87,6 +88,10 @@ export type DispatcherOptions = {
    */
   acquireTimeoutMs?: number
   deadLetterRetentionDays: number
+  /**
+   * Receives the activity log's lines. Without it, there is no activity log.
+   */
+  writeActivity?: WriteLine
   subscribersOf(eventName: string): EventBusTypes.SubscriberDescriptor[]
   toEvent(row: MessageRow): EventBusTypes.Event<unknown>
 }
@@ -103,7 +108,7 @@ export class Dispatcher {
   readonly #clock: Clock
   readonly #client: SqlClient
   readonly #idle: boolean
-  readonly metrics = new EventBusMetrics()
+  readonly metrics: EventBusMetrics
   // When each kind of sample was last taken.
   readonly #sampledAt = { pending: -Infinity, dead: -Infinity }
   #sampling = false
@@ -127,6 +132,11 @@ export class Dispatcher {
       (options.acquireTimeoutMs ?? 0)
     this.#clock = options.clock ?? systemClock
     this.#idle = options.idlePollIntervalMs !== undefined
+    this.metrics = new EventBusMetrics(
+      options.writeActivity
+        ? new ActivityLog(options.writeActivity, this.#clock)
+        : undefined
+    )
     const onError = (message: string, error: unknown) =>
       options.logger.error(`Event bus: ${message}: ${errorMessage(error)}`)
 
@@ -464,15 +474,17 @@ export class Dispatcher {
       .filter(({ id }) => !completed.has(id))
     const event = this.options.toEvent(row)
     const errors: string[] = []
+    const failedLabels: string[] = []
     const stillRunning: Promise<unknown>[] = []
 
     await Promise.all(
       subscribers.map(async ({ id, subscriber, generatedId }) => {
         const startedAt = this.#clock.now()
+        const label = generatedId ? ANONYMOUS_SUBSCRIBER : id
         const ran = (outcome: "success" | "failure") =>
           this.metrics.delivered(
             row.event_name,
-            generatedId ? ANONYMOUS_SUBSCRIBER : id,
+            label,
             outcome,
             this.#clock.now() - startedAt
           )
@@ -482,6 +494,7 @@ export class Dispatcher {
           ran("success")
         } catch (error) {
           ran("failure")
+          failedLabels.push(label)
           logger.warn(
             `An error occurred while processing ${row.event_name} in subscriber ${id}: ${errorMessage(error)}`
           )
@@ -505,7 +518,7 @@ export class Dispatcher {
       ? 0
       : backoffDelayMs(row.backoff as EventBusBackoff | null, row.attempts)
     if (dead) {
-      this.metrics.dead(row.event_name)
+      this.metrics.dead(row.event_name, failedLabels)
       logger.error(
         `Event bus: ${row.event_name} (${row.id}) failed ${attempts} of ${row.max_attempts} attempts and is kept as a dead letter`
       )
