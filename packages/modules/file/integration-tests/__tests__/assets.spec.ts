@@ -4,6 +4,7 @@ import {
   CreateFileDTO,
   FilterableAssetReferenceProps,
   IFileModuleService,
+  RelocateAssetDTO,
 } from "@medusajs/framework/types"
 import { MedusaError, Modules } from "@medusajs/framework/utils"
 import {
@@ -353,6 +354,80 @@ moduleIntegrationTestRunner<IFileModuleService>({
             updated_at: expect.anything(),
           })
           expect(await service.retrieveAsset(asset.id)).toEqual(updated)
+        })
+      })
+
+      describe("relocateAssets", () => {
+        it("updates only the URL if the provider key isn't passed", async () => {
+          const asset = await createAsset()
+
+          const relocated = await service.relocateAssets({
+            id: asset.id,
+            url: "https://cdn.test/shirt.png",
+            filename: "ignored.png",
+          } as RelocateAssetDTO)
+
+          expect(relocated).toEqual({
+            ...asset,
+            url: "https://cdn.test/shirt.png",
+            updated_at: expect.anything(),
+          })
+          expect(await service.retrieveAsset(asset.id)).toEqual(relocated)
+        })
+
+        it("moves assets to and from a provider that isn't configured", async () => {
+          const asset = await createAsset()
+          const location = {
+            id: asset.id,
+            url: "https://s3.test/key",
+            file_id: "key",
+            provider_id: OTHER_PROVIDER_ID,
+          }
+
+          const [relocated] = await service.relocateAssets([location])
+          expect(relocated).toEqual(expect.objectContaining(location))
+
+          const restored = await service.relocateAssets({
+            id: asset.id,
+            url: asset.url,
+            file_id: asset.file_id,
+            provider_id: asset.provider_id,
+          })
+          expect(restored).toEqual({
+            ...asset,
+            updated_at: expect.anything(),
+          })
+          expect(await storedContent("shirt.png")).toEqual(toBase64("héllo"))
+        })
+
+        it.each([{ file_id: "key" }, { provider_id: OTHER_PROVIDER_ID }])(
+          "fails if only %p is passed",
+          async (partial) => {
+            const asset = await createAsset()
+
+            const err = await service
+              .relocateAssets({ id: asset.id, url: "other", ...partial })
+              .catch((e) => e)
+
+            expect(err.type).toEqual(MedusaError.Types.INVALID_DATA)
+            expect(err.message).toContain(asset.id)
+            expect(await service.retrieveAsset(asset.id)).toEqual(asset)
+          }
+        )
+
+        it("fails if another asset has the same provider and key", async () => {
+          const a = await createAsset({ filename: "a.png" })
+          const b = await createAsset({ filename: "b.png" })
+
+          await expect(
+            service.relocateAssets({
+              id: b.id,
+              url: a.url,
+              file_id: a.file_id,
+              provider_id: a.provider_id,
+            })
+          ).rejects.toThrow("already exists")
+          expect((await service.retrieveAsset(b.id)).url).toEqual(b.url)
         })
       })
 
