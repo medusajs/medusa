@@ -120,7 +120,9 @@ Switching doesn't move the events the old event bus still holds, such as delayed
 
 The local provider keeps nothing between restarts, so there is nothing to drain.
 
-On Medusa Cloud, the switch is handled for you: `defineConfig` keeps the Redis provider registered in its `moveQueuedEvents` mode, which moves its queued events here, including those that instances still on the Redis provider add while the deploy rolls out.
+Coming from the Redis provider, you can instead keep it registered in its `moveQueuedEvents` mode, which moves its queued events here, including those that instances still on the Redis provider add while the deploy rolls out. The `@medusajs/event-bus-redis` README describes what it moves and what it doesn't, such as grouped events not released yet.
+
+On Medusa Cloud, the platform handles the switch: `MEDUSA_CLOUD_EVENT_BUS` (`postgres` or `redis`) picks the event bus, and with `MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE=true`, `defineConfig` registers that mode as `event_bus_redis_queue` when `REDIS_URL` is set and the event bus is this provider. The move is off by default: turn it on for the switch, and off once the queue is empty.
 
 ### What behaves differently
 

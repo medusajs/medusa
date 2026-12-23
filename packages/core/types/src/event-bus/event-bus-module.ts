@@ -162,26 +162,22 @@ export interface IEventBusModuleService {
    * })
    */
   removeInterceptor?(interceptor: InterceptorSubscriber): this
+}
 
+/**
+ * An event bus that can take over the events another event bus left queued,
+ * such as the Postgres event bus for the Redis one's queue when a project
+ * switches event buses. Check for it with `isEventBusImportTarget` from
+ * `@medusajs/framework/utils`.
+ */
+export interface IEventBusImportTarget {
   /**
-   * This method stores events queued by another event bus, such as the jobs
-   * left in the Redis event bus's queue when a project switches event buses.
-   * Importing an event already imported, by `sourceId`, inserts nothing while
-   * the first import is still stored. Only event buses that can take over
-   * another one's queue implement it.
+   * Stores events queued by another event bus, with the progress they had
+   * made. Importing an event already imported, by `sourceId`, inserts nothing
+   * while the first import is still stored.
    *
    * @param messages - The events to store.
    * @returns How many events were inserted.
    */
-  importMessages?(messages: ImportedEventBusMessage[]): Promise<number>
-
-  /**
-   * This method deletes imported events, by `sourceId`, that weren't
-   * delivered yet: for events that stayed in their source queue after the
-   * import.
-   *
-   * @param sourceIds - The `sourceId` of each event to delete.
-   * @returns How many events were deleted.
-   */
-  deleteImportedMessages?(sourceIds: string[]): Promise<number>
+  importMessages(messages: ImportedEventBusMessage[]): Promise<number>
 }

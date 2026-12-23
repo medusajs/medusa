@@ -55,9 +55,9 @@ export type MoveQueuedEventsOptions = {
   intervalMs?: number
   /**
    * How long moving goes on after the start, and after the last move that
-   * found events.
+   * found events or failed.
    *
-   * @defaultValue 1800000 (30 minutes)
+   * @defaultValue 300000 (5 minutes)
    */
   windowMs?: number
   /**
@@ -130,8 +130,10 @@ export type EventBusRedisModuleOptions = {
    * ```
    *
    * Instances in worker or shared mode then move the queued events at start
-   * and every `intervalMs`, until none were found for `windowMs`. The module
-   * starts no worker.
+   * and every `intervalMs`, until `windowMs` passes without a move that found
+   * events or failed. The module starts no worker. Grouped events not
+   * released yet are not moved. If the module had a custom `queueName` or
+   * `queueOptions.prefix`, give it the same ones.
    */
   moveQueuedEvents?: boolean | MoveQueuedEventsOptions
 

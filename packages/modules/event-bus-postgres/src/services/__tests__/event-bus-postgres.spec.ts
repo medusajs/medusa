@@ -122,21 +122,6 @@ describe("PostgresEventBusService", () => {
     expect(JSON.parse(json).map((row: any) => row.position)).toEqual([500, 1])
   })
 
-  it("deletes imported events by their source ids, under the ids they were imported with", async () => {
-    const { bus, knex } = createBus()
-    await bus.importMessages([{ sourceId: "q:1", name: "a", data: {} }])
-    const [, [json]] = knex.raw.mock.calls[0]
-    knex.raw.mockResolvedValueOnce({ rows: [{ id: "x" }], rowCount: 1 })
-
-    expect(await bus.deleteImportedMessages(["q:1"])).toBe(1)
-    expect(await bus.deleteImportedMessages([])).toBe(0)
-
-    expect(knex.raw).toHaveBeenCalledTimes(2)
-    const [statement, [ids]] = knex.raw.mock.calls[1]
-    expect(statement).toContain("owner IS NULL")
-    expect(ids).toEqual([JSON.parse(json)[0].id])
-  })
-
   it("doesn't touch the database when no event has a queued subscriber", async () => {
     const { bus, knex } = createBus()
 

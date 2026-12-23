@@ -1,3 +1,4 @@
+import type { EventBusTypes } from "@medusajs/framework/types"
 import { Job, JobType, Queue } from "bullmq"
 import Redis, { RedisOptions } from "ioredis"
 import { JobData } from "../types"
@@ -5,37 +6,24 @@ import { JobData } from "../types"
 /**
  * A job left in this provider's queue: an event not delivered yet, with the
  * progress it had made.
+ *
+ * - `sourceId` is the queue, the job id and when the job was added: unique
+ *   across queues, and across jobs that reused a custom `jobId`.
+ * - `options` are the job's, such as `attempts`, `backoff`, `priority` and
+ *   `jobId`. `jobId` is the one the event was emitted with: this provider
+ *   stores it with `:` replaced by `|`, which is reversed here.
+ * - `availableAt` is when the job is due: when it was added for a waiting or
+ *   prioritized job, so the jobs keep their order, or the end of its delay or
+ *   backoff for a delayed one.
+ * - `position` is the job's place among all the jobs of the drain, in the
+ *   order they were added.
  */
-export type QueuedEventJob = {
-  /**
-   * The queue, the job id and when the job was added: unique across queues,
-   * and across jobs that reused a custom `jobId`.
-   */
-  sourceId: string
-  name: string
-  data: unknown
+export type QueuedEventJob = EventBusTypes.ImportedEventBusMessage & {
   metadata?: Record<string, unknown>
-  /**
-   * The job's options, such as `attempts`, `backoff`, `priority` and `jobId`.
-   * `jobId` is the one the event was emitted with: this provider stores it
-   * with `:` replaced by `|`, which is reversed here.
-   */
   options: Record<string, unknown>
-  /**
-   * Failed attempts so far.
-   */
   attemptsMade: number
   completedSubscriberIds: string[]
-  /**
-   * When the job is due: when it was added for a waiting or prioritized job,
-   * so the jobs keep their order, or the end of its delay or backoff for a
-   * delayed one.
-   */
   availableAt: Date
-  /**
-   * The job's place among all the jobs of the drain, in the order they were
-   * added.
-   */
   position: number
 }
 
@@ -63,13 +51,6 @@ export type DrainQueuedEventsOptions = {
    */
   batchSize?: number
   /**
-   * Called with the jobs of a batch that `move` stored but that couldn't be
-   * removed from the queue: a worker took them meanwhile, or the removal
-   * failed. They stay in the queue, so their copies should be deleted. A
-   * failed removal then fails the drain.
-   */
-  onNotRemoved?: (jobs: QueuedEventJob[]) => Promise<void>
-  /**
    * Also moves active jobs whose worker lock expired: their worker stopped
    * before finishing them, and no worker of this provider is left to retry
    * them. Jobs a running worker holds stay.
@@ -91,11 +72,12 @@ export type DrainQueuedEventsResult = {
   /**
    * Jobs handed to `move`.
    */
-  read: number
-  /**
-   * Jobs handed to `move` and removed from the queue.
-   */
   moved: number
+  /**
+   * Jobs left in the queue because a worker took them meanwhile, or held
+   * them when the drain read them.
+   */
+  skipped: number
   /**
    * Another exclusive drain held the lock, so nothing was read.
    */
@@ -115,10 +97,16 @@ const RELEASE_LOCK = `if redis.call("get", KEYS[1]) == ARGV[1] then return redis
 /**
  * Hands the jobs still queued (waiting, prioritized and delayed, not
  * active, completed or failed) to `move`, a batch at a time and in the order
- * they were added, and removes each batch from the queue once `move` resolves.
- * If `move` throws, the batch stays queued. Used to move events to another
- * event bus when a project switches providers; workers processing the queue
- * meanwhile can take jobs that were already moved (see `onNotRemoved`).
+ * they were added. Used to move events to another event bus when a project
+ * switches providers.
+ *
+ * Each batch is removed from the queue before `move` gets it, so a job a
+ * worker takes meanwhile stays with the worker and is not moved. Until `move`
+ * resolves, the removed jobs are kept in the queue's Redis, under
+ * `<prefix>:<queue>:drain-in-flight`, and the next drain hands them to
+ * `move` first: a drain that stops or fails after removing a batch loses
+ * nothing, and `move` gets the batch again. Grouped events not released yet
+ * are not in the queue, so they are not moved.
  */
 export async function drainQueuedEvents(
   options: DrainQueuedEventsOptions,
@@ -126,6 +114,7 @@ export async function drainQueuedEvents(
 ): Promise<DrainQueuedEventsResult> {
   const queueName = options.queueName ?? "events-queue"
   const prefix = options.prefix ?? "RedisEventBusService"
+  const batchSize = Math.max(1, options.batchSize ?? 500)
   const states: JobType[] = options.includeOrphanedActive
     ? [...QUEUED_STATES, "active"]
     : QUEUED_STATES
@@ -138,18 +127,33 @@ export async function drainQueuedEvents(
     retryStrategy: (times) => (times > CONNECT_ATTEMPTS ? null : 500),
   })
   let queue: Queue | undefined
-  const perState = Math.max(
-    1,
-    Math.floor((options.batchSize ?? 500) / states.length)
-  )
-  const result: DrainQueuedEventsResult = { read: 0, moved: 0, busy: false }
+  const perState = Math.max(1, Math.floor(batchSize / states.length))
+  const result: DrainQueuedEventsResult = { moved: 0, skipped: 0, busy: false }
   let position = 0
   // Jobs not read again: those a worker took or that failed to be removed,
   // which can come back to the queued states, and active jobs a worker holds.
   const skipped = new Set<string>()
   const lockKey = `${prefix}:${queueName}:drain-lock`
+  const inFlightKey = `${prefix}:${queueName}:drain-in-flight`
   const lockToken = `${process.pid}:${Date.now()}:${Math.random()}`
   let locked = false
+
+  const refreshLock = async () => {
+    if (
+      locked &&
+      !(await connection.eval(REFRESH_LOCK, 1, lockKey, lockToken, LOCK_TTL_MS))
+    ) {
+      throw new Error(
+        `Lost the lock on the queue "${prefix}:${queueName}" while draining it`
+      )
+    }
+  }
+
+  const moveAndForget = async (jobs: QueuedEventJob[]) => {
+    await move(jobs)
+    await connection.hdel(inFlightKey, ...jobs.map((job) => job.sourceId))
+    result.moved += jobs.length
+  }
 
   try {
     await connection.connect()
@@ -162,22 +166,27 @@ export async function drainQueuedEvents(
         return result
       }
     }
+
+    const inFlight = Object.values(await connection.hgetall(inFlightKey))
+      .map((value): QueuedEventJob => {
+        const job = JSON.parse(value)
+        return { ...job, availableAt: new Date(job.availableAt) }
+      })
+      .sort((a, b) => a.position - b.position)
+    for (let i = 0; i < inFlight.length; i += batchSize) {
+      if (options.signal?.aborted) {
+        return result
+      }
+      await refreshLock()
+      const jobs = inFlight
+        .slice(i, i + batchSize)
+        .map((job) => ({ ...job, position: position++ }))
+      await moveAndForget(jobs)
+    }
+
     queue = new Queue(queueName, { prefix, connection })
     while (!options.signal?.aborted) {
-      if (
-        locked &&
-        !(await connection.eval(
-          REFRESH_LOCK,
-          1,
-          lockKey,
-          lockToken,
-          LOCK_TTL_MS
-        ))
-      ) {
-        throw new Error(
-          `Lost the lock on the queue "${prefix}:${queueName}" while draining it`
-        )
-      }
+      await refreshLock()
       const read = await queue.getJobs(
         states,
         0,
@@ -187,81 +196,93 @@ export async function drainQueuedEvents(
       const candidates = read.filter(
         (job): job is Job => !!job?.id && !skipped.has(job.id)
       )
-      const held = await Promise.all(
-        candidates.map(
-          async (job) =>
-            !!options.includeOrphanedActive &&
-            (await connection.exists(
-              `${prefix}:${queueName}:${job.id}:lock`
-            )) === 1
-        )
-      )
+      const held = options.includeOrphanedActive
+        ? await pipelined(connection, candidates, (pipeline, job) =>
+            pipeline.exists(`${prefix}:${queueName}:${job.id}:lock`)
+          )
+        : []
       const batch = sortByAddedOrder(
         candidates.filter((job, index) => {
-          if (held[index]) {
+          if (held[index] === 1) {
             skipped.add(job.id!)
+            result.skipped++
+            return false
           }
-          return !held[index]
+          return true
         })
       )
       if (!batch.length) {
-        if (held.some(Boolean)) {
+        if (held.some((value) => value === 1)) {
           continue
         }
         break
       }
 
       const now = Date.now()
-      const delayedKey = queue.keys.delayed
-      const queued = await Promise.all(
-        batch.map(async (job, index): Promise<QueuedEventJob> => {
-          const score = await connection.zscore(delayedKey, job.id!)
-          const dueAt =
-            score === null
-              ? job.timestamp
-              : Math.max(now, Math.floor(Number(score) / DELAYED_SCORE_SHIFT))
-          const data = (job.data ?? {}) as JobData<unknown>
-          const jobOptions: Record<string, unknown> = { ...job.opts }
-          if (typeof jobOptions.jobId === "string") {
-            jobOptions.jobId = jobOptions.jobId.replaceAll("|", ":")
-          }
-          return {
-            sourceId: `${queueName}:${job.id}:${job.timestamp}`,
-            name: job.name,
-            data: data.data,
-            metadata: data.metadata,
-            options: jobOptions,
-            attemptsMade: job.attemptsMade ?? 0,
-            completedSubscriberIds: data.completedSubscriberIds ?? [],
-            availableAt: new Date(dueAt),
-            position: position + index,
-          }
-        })
+      const scores = await pipelined(connection, batch, (pipeline, job) =>
+        pipeline.zscore(queue!.keys.delayed, job.id!)
       )
+      const queued = batch.map((job, index): QueuedEventJob => {
+        const score = scores[index] as string | null
+        const dueAt =
+          score === null
+            ? job.timestamp
+            : Math.max(now, Math.floor(Number(score) / DELAYED_SCORE_SHIFT))
+        const data = (job.data ?? {}) as JobData<unknown>
+        const jobOptions: Record<string, unknown> = { ...job.opts }
+        if (typeof jobOptions.jobId === "string") {
+          jobOptions.jobId = jobOptions.jobId.replaceAll("|", ":")
+        }
+        return {
+          sourceId: `${queueName}:${job.id}:${job.timestamp}`,
+          name: job.name,
+          data: data.data,
+          metadata: data.metadata,
+          options: jobOptions,
+          attemptsMade: job.attemptsMade ?? 0,
+          completedSubscriberIds: data.completedSubscriberIds ?? [],
+          availableAt: new Date(dueAt),
+          position: position + index,
+        }
+      })
       position += batch.length
 
-      await move(queued)
-      result.read += batch.length
+      await connection.hset(
+        inFlightKey,
+        Object.fromEntries(
+          queued.map((job) => [job.sourceId, JSON.stringify(job)])
+        )
+      )
       const removals = await Promise.allSettled(
         batch.map((job) => queue!.remove(job.id!))
       )
-      const left: QueuedEventJob[] = []
+      const removed: QueuedEventJob[] = []
+      const taken: QueuedEventJob[] = []
+      let failure: unknown
       removals.forEach((removal, index) => {
-        if (removal.status !== "fulfilled" || removal.value !== 1) {
-          skipped.add(batch[index].id!)
-          left.push(queued[index])
+        if (removal.status === "fulfilled" && removal.value === 1) {
+          removed.push(queued[index])
+          return
+        }
+        skipped.add(batch[index].id!)
+        if (removal.status === "fulfilled") {
+          // A worker holds the job: it stays with the worker.
+          taken.push(queued[index])
+        } else {
+          // Whether it was removed is unknown, so the next drain moves it:
+          // delivering it twice is better than losing it.
+          failure ??= removal.reason
         }
       })
-      result.moved += batch.length - left.length
-      if (left.length) {
-        await options.onNotRemoved?.(left)
-        const failed = removals.find(
-          (removal): removal is PromiseRejectedResult =>
-            removal.status === "rejected"
-        )
-        if (failed) {
-          throw failed.reason
-        }
+      if (taken.length) {
+        await connection.hdel(inFlightKey, ...taken.map((job) => job.sourceId))
+        result.skipped += taken.length
+      }
+      if (removed.length) {
+        await moveAndForget(removed)
+      }
+      if (failure) {
+        throw failure
       }
     }
   } finally {
@@ -272,6 +293,25 @@ export async function drainQueuedEvents(
     connection.disconnect()
   }
   return result
+}
+
+async function pipelined<T>(
+  connection: Redis,
+  items: T[],
+  command: (pipeline: ReturnType<Redis["pipeline"]>, item: T) => unknown
+): Promise<unknown[]> {
+  if (!items.length) {
+    return []
+  }
+  const pipeline = connection.pipeline()
+  items.forEach((item) => command(pipeline, item))
+  const replies = (await pipeline.exec()) ?? []
+  return replies.map(([error, value]) => {
+    if (error) {
+      throw error
+    }
+    return value
+  })
 }
 
 /**

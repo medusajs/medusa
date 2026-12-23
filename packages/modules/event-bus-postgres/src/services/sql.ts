@@ -346,11 +346,3 @@ export const IMPORT_MESSAGES = `INSERT INTO ${TABLE}
        )
        ON CONFLICT DO NOTHING
        RETURNING id`
-
-/**
- * $1: ids of imported rows. Deletes those still pending and not claimed,
- * whose events stayed in the source queue. Returns the ids deleted.
- */
-export const DELETE_IMPORTED = `DELETE FROM ${TABLE}
-       WHERE id = ANY($1::text[]) AND ${PENDING} AND owner IS NULL
-       RETURNING id`

@@ -484,13 +484,7 @@ function resolveModules(
                 redis: { redisUrl: process.env.REDIS_URL },
               },
             },
-        {
-          resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
-          options: {
-            redisUrl: process.env.REDIS_URL,
-            workerOptions: { concurrency: 1 },
-          },
-        },
+        cloudEventBus(),
         {
           resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING],
           options: {
@@ -511,7 +505,7 @@ function resolveModules(
   } else {
     cloudModules.push(
       ...[
-        { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] },
+        cloudEventBus(),
         { resolve: workflowEngine },
         { resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING] },
       ]
@@ -601,9 +595,43 @@ function resolveModules(
 const REDIS_EVENT_BUS_QUEUE_MOVER_KEY = "event_bus_redis_queue"
 
 /**
+ * The event bus on Cloud. `MEDUSA_CLOUD_EVENT_BUS` picks it, so the platform
+ * can roll the Postgres event bus out: `postgres` or `redis`. Unset, it is
+ * the Redis event bus when `REDIS_URL` is set, and the local one otherwise.
+ */
+function cloudEventBus(): InputConfigModules[number] {
+  const choice = process.env.MEDUSA_CLOUD_EVENT_BUS
+  if (choice === "postgres") {
+    return { resolve: POSTGRES_EVENT_BUS_MODULE_PACKAGE_NAME }
+  }
+  if (choice && choice !== "redis") {
+    console.warn(
+      `MEDUSA_CLOUD_EVENT_BUS is "${choice}", which isn't an event bus: use "postgres" or "redis". Using the default event bus.`
+    )
+  }
+  if (!process.env.REDIS_URL) {
+    if (choice === "redis") {
+      console.warn(
+        `MEDUSA_CLOUD_EVENT_BUS is "redis", but REDIS_URL isn't set. Using the local event bus.`
+      )
+    }
+    return { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] }
+  }
+  return {
+    resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
+    options: {
+      redisUrl: process.env.REDIS_URL,
+      workerOptions: { concurrency: 1 },
+    },
+  }
+}
+
+/**
  * On Cloud, a project that switches from the Redis event bus to the Postgres
  * one keeps the Redis event bus registered, in a mode that moves the events
  * left in its queue to the Postgres one during and after the deploy.
+ * Only with `MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE=true`, so the platform
+ * turns it on for the switch and off once the queue is empty.
  */
 function addRedisEventBusQueueMover(
   modules: Exclude<ConfigModule["modules"], undefined>
@@ -613,6 +641,7 @@ function addRedisEventBusQueueMover(
     isObject(eventBus) && "resolve" in eventBus ? eventBus.resolve : undefined
   if (
     !process.env.REDIS_URL ||
+    process.env.MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE !== "true" ||
     !isString(resolve) ||
     (resolve !== POSTGRES_EVENT_BUS_MODULE_PACKAGE_NAME &&
       resolve !== "@medusajs/event-bus-postgres") ||

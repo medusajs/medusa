@@ -40,7 +40,6 @@ import { Dispatcher } from "./dispatcher"
 import {
   CLEAR_GROUP,
   DeadLetterRow,
-  DELETE_IMPORTED,
   IMPORT_MESSAGES,
   INSERT_MESSAGES,
   LIST_DEAD,
@@ -703,21 +702,6 @@ export default class PostgresEventBusService
       this.#wake()
     }
     return inserted.length
-  }
-
-  /**
-   * Deletes imported events, by `sourceId`, that are still pending and not
-   * claimed: for events that stayed in their source queue after the import.
-   * Returns how many were deleted.
-   */
-  async deleteImportedMessages(sourceIds: string[]): Promise<number> {
-    if (!sourceIds.length) {
-      return 0
-    }
-    const { rows } = await this.#client.query<{ id: string }>(DELETE_IMPORTED, [
-      sourceIds.map(importedId),
-    ])
-    return rows.length
   }
 
   private hasQueuedSubscriber(eventName: string) {

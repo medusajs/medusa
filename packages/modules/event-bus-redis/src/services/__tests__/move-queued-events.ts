@@ -19,7 +19,6 @@ const logger = {
 
 const target = {
   importMessages: jest.fn().mockResolvedValue(1),
-  deleteImportedMessages: jest.fn().mockResolvedValue(1),
 }
 
 const dependencies = (eventBus?: unknown) => ({
@@ -74,13 +73,8 @@ describe("RedisEventBusService moving its queued events", () => {
         prefix: "RedisEventBusService",
         logger,
       },
-      expect.any(Object)
+      target
     )
-    const moveTo = sweepMock.mock.calls[0][1]
-    await moveTo.importMessages([{ sourceId: "a" } as any])
-    await moveTo.deleteImportedMessages(["a"])
-    expect(target.importMessages).toHaveBeenCalledWith([{ sourceId: "a" }])
-    expect(target.deleteImportedMessages).toHaveBeenCalledWith(["a"])
 
     await eventBus.__hooks.onApplicationPrepareShutdown()
     expect(sweeper.stop).toHaveBeenCalled()

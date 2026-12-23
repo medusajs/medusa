@@ -194,7 +194,8 @@ export type ListDeadLettersOptions = {
  * The Postgres event bus, with the dead-letter methods only this provider has.
  * Resolve it as `container.resolve<IPostgresEventBusService>(Modules.EVENT_BUS)`.
  */
-export interface IPostgresEventBusService extends IEventBusModuleService {
+export interface IPostgresEventBusService
+  extends IEventBusModuleService, EventBusTypes.IEventBusImportTarget {
   /**
    * Lists events whose delivery failed for good, newest first. They are kept
    * for `deadLetterRetentionDays`.
@@ -214,12 +215,6 @@ export interface IPostgresEventBusService extends IEventBusModuleService {
    * given. Returns how many were inserted.
    */
   importMessages(messages: ImportedEventBusMessage[]): Promise<number>
-  /**
-   * Deletes imported events, by `sourceId`, that are still pending and not
-   * claimed, such as those whose source job stayed queued. Returns how many
-   * were deleted.
-   */
-  deleteImportedMessages(sourceIds: string[]): Promise<number>
 }
 
 declare module "@medusajs/types" {

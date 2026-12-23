@@ -4263,8 +4263,13 @@ describe("defineConfig", function () {
     })
   })
 
-  describe("Redis event bus queue mover", function () {
-    const ENV_VARS = ["EXECUTION_CONTEXT", "REDIS_URL"]
+  describe("Cloud event bus", function () {
+    const ENV_VARS = [
+      "EXECUTION_CONTEXT",
+      "REDIS_URL",
+      "MEDUSA_CLOUD_EVENT_BUS",
+      "MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE",
+    ]
     const savedEnv: Record<string, string | undefined> = {}
     const postgres = { resolve: "@medusajs/medusa/event-bus-postgres" }
     const mover = {
@@ -4278,6 +4283,8 @@ describe("defineConfig", function () {
       })
       process.env.EXECUTION_CONTEXT = "medusa-cloud"
       process.env.REDIS_URL = "redis://localhost:6379"
+      delete process.env.MEDUSA_CLOUD_EVENT_BUS
+      process.env.MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE = "true"
     })
 
     afterEach(() => {
@@ -4342,6 +4349,98 @@ describe("defineConfig", function () {
 
       expect(config.modules!.event_bus_redis_queue).toBeUndefined()
     })
+
+    it("should use the Postgres event bus in cloud when MEDUSA_CLOUD_EVENT_BUS is postgres, and move the Redis event bus queue", function () {
+      process.env.MEDUSA_CLOUD_EVENT_BUS = "postgres"
+
+      const config = defineConfig({})
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual(postgres)
+      expect(config.modules!.event_bus_redis_queue).toEqual(mover)
+    })
+
+    it("should use the Postgres event bus in cloud when MEDUSA_CLOUD_EVENT_BUS is postgres, without REDIS_URL", function () {
+      process.env.MEDUSA_CLOUD_EVENT_BUS = "postgres"
+      delete process.env.REDIS_URL
+
+      const config = defineConfig({})
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual(postgres)
+      expect(config.modules!.event_bus_redis_queue).toBeUndefined()
+    })
+
+    it("should use the Redis event bus in cloud when MEDUSA_CLOUD_EVENT_BUS is redis", function () {
+      process.env.MEDUSA_CLOUD_EVENT_BUS = "redis"
+
+      const config = defineConfig({})
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual({
+        resolve: "@medusajs/medusa/event-bus-redis",
+        options: {
+          redisUrl: "redis://localhost:6379",
+          workerOptions: { concurrency: 1 },
+        },
+      })
+      expect(config.modules!.event_bus_redis_queue).toBeUndefined()
+    })
+
+    it.each([
+      ["redis without REDIS_URL", "redis", false],
+      ["an unknown event bus", "kafka", false],
+      ["an unknown event bus with REDIS_URL", "kafka", true],
+    ])(
+      "should warn and use the default event bus in cloud when MEDUSA_CLOUD_EVENT_BUS is %s",
+      function (_, choice, withRedis) {
+        const warn = jest.spyOn(console, "warn").mockImplementation(() => {})
+        process.env.MEDUSA_CLOUD_EVENT_BUS = choice
+        if (!withRedis) {
+          delete process.env.REDIS_URL
+        }
+
+        const config = defineConfig({})
+
+        expect(config.modules![Modules.EVENT_BUS]).toEqual(
+          expect.objectContaining({
+            resolve: withRedis
+              ? "@medusajs/medusa/event-bus-redis"
+              : "@medusajs/medusa/event-bus-local",
+          })
+        )
+        expect(warn).toHaveBeenCalledWith(
+          expect.stringContaining("MEDUSA_CLOUD_EVENT_BUS")
+        )
+        warn.mockRestore()
+      }
+    )
+
+    it("should let the user's event bus override MEDUSA_CLOUD_EVENT_BUS", function () {
+      process.env.MEDUSA_CLOUD_EVENT_BUS = "redis"
+
+      const config = defineConfig({ modules: [postgres] })
+
+      expect(config.modules![Modules.EVENT_BUS]).toEqual(postgres)
+      expect(config.modules!.event_bus_redis_queue).toEqual(mover)
+    })
+
+    it.each([
+      ["unset", undefined],
+      ["false", "false"],
+    ])(
+      "should not move the Redis event bus queue when MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE is %s",
+      function (_, value) {
+        process.env.MEDUSA_CLOUD_EVENT_BUS = "postgres"
+        if (value === undefined) {
+          delete process.env.MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE
+        } else {
+          process.env.MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE = value
+        }
+
+        const config = defineConfig({})
+
+        expect(config.modules![Modules.EVENT_BUS]).toEqual(postgres)
+        expect(config.modules!.event_bus_redis_queue).toBeUndefined()
+      }
+    )
 
     it("should let the user configure the Redis event bus queue mover", function () {
       const config = defineConfig({

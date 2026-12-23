@@ -10,6 +10,7 @@ import {
 import {
   AbstractEventBusModuleService,
   EventPriority,
+  isEventBusImportTarget,
   isPresent,
   Modules,
   promiseAll,
@@ -162,12 +163,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
     }
 
     const target = this.dependencies_[Modules.EVENT_BUS]
-    if (
-      !target ||
-      target === this ||
-      !target.importMessages ||
-      !target.deleteImportedMessages
-    ) {
+    if (target === this || !isEventBusImportTarget(target)) {
       this.logger_.warn(
         `The Redis event bus can't move its queued events: the application's event bus doesn't import events from another event bus. Use an event bus that does, such as @medusajs/medusa/event-bus-postgres.`
       )
@@ -184,11 +180,7 @@ export default class RedisEventBusService extends AbstractEventBusModuleService 
         prefix: this.queueOptions_.prefix ?? this.constructor.name,
         logger: this.logger_,
       },
-      {
-        importMessages: (events) => target.importMessages!(events),
-        deleteImportedMessages: (sourceIds) =>
-          target.deleteImportedMessages!(sourceIds),
-      }
+      target
     )
   }
 

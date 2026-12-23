@@ -6,7 +6,7 @@ import {
   ModulesSdkUtils,
 } from "@medusajs/framework/utils"
 import { TestDatabaseUtils } from "@medusajs/test-utils"
-import { Worker } from "bullmq"
+import { Queue, Worker } from "bullmq"
 import path from "path"
 import { setTimeout as sleep } from "timers/promises"
 
@@ -301,6 +301,28 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     expect(await rows()).toHaveLength(0)
   })
 
+  it("keeps sweeping past its window while sweeps fail", async () => {
+    const server = await redisServerBus()
+    await server.emit({ name: "cutover.event", data: { n: 1 } })
+    const bus = postgresBus()
+    const failUntil = Date.now() + 600
+    const failing = {
+      importMessages: async (jobs: unknown[]) => {
+        if (Date.now() < failUntil) {
+          throw new Error("Postgres is down")
+        }
+        return bus.importMessages(jobs)
+      },
+    }
+
+    sweep(failing, { intervalMs: 50, windowMs: 300 })
+
+    await waitFor(async () => (await rows()).length === 1)
+    expect(await queuedJobs()).toBe(0)
+    expect(await redis.hlen(`${QUEUE}:drain-in-flight`)).toBe(0)
+    expect(logged("warn")).toContain("Postgres is down")
+  })
+
   it("keeps the order of waiting jobs added in the same millisecond", async () => {
     const server = await redisServerBus()
     const count = 50
@@ -349,7 +371,7 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     )
   })
 
-  it("leaves to a running Redis event bus worker the jobs it takes during the move, and deletes their moved copies", async () => {
+  it("leaves to a running Redis event bus worker the jobs it takes during the move", async () => {
     const server = await redisServerBus()
     await server.emit(
       [0, 1, 2].map((n) => ({ name: "cutover.event", data: { n } }))
@@ -375,25 +397,22 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
       await released
     })
 
-    const bus = postgresBus()
-    let started = false
     // The worker takes a job between the read and the removal.
-    const racing = {
-      importMessages: async (jobs: unknown[]) => {
-        const inserted = await bus.importMessages(jobs)
+    const remove = Queue.prototype.remove
+    let started = false
+    const removing = jest
+      .spyOn(Queue.prototype, "remove")
+      .mockImplementation(async function (this: Queue, ...args) {
         if (!started) {
           started = true
           await hooks(worker).onApplicationStart()
           await taken
         }
-        return inserted
-      },
-      deleteImportedMessages: (ids: string[]) =>
-        bus.deleteImportedMessages(ids),
-    }
+        return remove.apply(this, args)
+      })
 
     try {
-      sweep(racing)
+      sweep(postgresBus())
       await waitFor(async () => logged("info").includes("Moved"))
 
       expect(takenByRedis).toHaveLength(1)
@@ -401,13 +420,15 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
       expect(moved).toHaveLength(2)
       expect(moved).not.toContain(takenByRedis[0])
       expect(await queuedJobs()).toBe(0)
+      expect(await redis.hlen(`${QUEUE}:drain-in-flight`)).toBe(0)
       expect(logged("info")).toContain(
-        "1 were taken by a Redis event bus worker meanwhile, and left to it (1 moved copies deleted)"
+        "1 were held by a Redis event bus worker, and left to it."
       )
       // A sweep while the worker still holds the job leaves it.
       await sleep(250)
       expect(await rows()).toHaveLength(2)
     } finally {
+      removing.mockRestore()
       release()
     }
     await waitFor(async () => (await redis.llen(`${QUEUE}:active`)) === 0)
@@ -438,7 +459,7 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
         }
       )
 
-      expect(result).toEqual({ read: 2, moved: 2, busy: false })
+      expect(result).toEqual({ moved: 2, skipped: 1, busy: false })
       expect((await rows()).map((row: any) => row.data.n).sort()).toEqual(
         [orphan.data.data.n, 3].sort()
       )
@@ -459,7 +480,7 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
       }
     )
 
-    expect(result).toEqual({ read: 0, moved: 0, busy: true })
+    expect(result).toEqual({ moved: 0, skipped: 0, busy: true })
     expect(await queuedJobs()).toBe(5)
     expect(await redis.get(`${QUEUE}:drain-lock`)).toBe("another sweep")
   })
@@ -492,23 +513,43 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     ])
   })
 
-  it("duplicates nothing when it moves jobs again, even after a sweep stopped before removing them", async () => {
+  it("loses nothing when a sweep stops after removing jobs, and moves them at the next one", async () => {
     await fillQueue()
     const bus = postgresBus()
 
-    // A sweep that stores the jobs, then dies before removing them.
+    // A sweep that removes the jobs, then fails to store them.
+    await expect(
+      drainQueuedEvents({ redisUrl }, async () => {
+        throw new Error("crashed")
+      })
+    ).rejects.toThrow("crashed")
+    expect(await queuedJobs()).toBe(0)
+    expect(await redis.hlen(`${QUEUE}:drain-in-flight`)).toBe(5)
+    expect(await rows()).toHaveLength(0)
+
+    await sweepAll(bus)
+    expect(await rows()).toHaveLength(5)
+    expect(await redis.hlen(`${QUEUE}:drain-in-flight`)).toBe(0)
+  })
+
+  it("duplicates nothing when a sweep stops after storing jobs, while they are still stored", async () => {
+    await fillQueue()
+    const bus = postgresBus()
+
+    // A sweep that stores the jobs, then dies before forgetting them.
     await expect(
       drainQueuedEvents({ redisUrl }, async (jobs: unknown[]) => {
         await bus.importMessages(jobs)
         throw new Error("crashed")
       })
     ).rejects.toThrow("crashed")
-    expect(await queuedJobs()).toBe(5)
     expect(await rows()).toHaveLength(5)
 
-    await sweepAll(bus)
-    expect(await queuedJobs()).toBe(0)
+    await drainQueuedEvents({ redisUrl }, async (jobs: unknown[]) => {
+      await bus.importMessages(jobs)
+    })
     expect(await rows()).toHaveLength(5)
+    expect(await redis.hlen(`${QUEUE}:drain-in-flight`)).toBe(0)
   })
 
   it("delivers each moved event once, running only the subscribers that had not succeeded", async () => {
@@ -556,6 +597,7 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
     await fillQueue()
     process.env.EXECUTION_CONTEXT = "medusa-cloud"
     process.env.REDIS_URL = redisUrl
+    process.env.MEDUSA_CLOUD_MOVE_REDIS_EVENT_BUS_QUEUE = "true"
     const { modules } = defineConfig({
       modules: [
         {
@@ -590,7 +632,7 @@ describe("Moving the Redis event bus's queue to the Postgres event bus", () => {
 
       expect(await queuedJobs()).toBe(0)
       expect(logged("info")).toContain(
-        'Moved 5 events from the Redis event bus queue "RedisEventBusService:events-queue" to the Postgres event bus.'
+        `Moved 5 events from the Redis event bus queue "RedisEventBusService:events-queue" to the application's event bus.`
       )
     } finally {
       await app.onApplicationPrepareShutdown()
