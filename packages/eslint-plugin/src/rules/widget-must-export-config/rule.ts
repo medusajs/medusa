@@ -1,6 +1,7 @@
 import { AST_NODE_TYPES, TSESTree } from "@typescript-eslint/utils"
 import { ADMIN_SDK_SOURCE } from "../../constants"
 import { createRule } from "../../create-rule"
+import { getFileReportLoc } from "../../util/report"
 
 type MessageIds = "missingConfigExport" | "configNotDefineWidgetConfig"
 
@@ -86,9 +87,12 @@ export const rule = createRule<[], MessageIds>({
           }
         }
       },
-      "Program:exit"(node: TSESTree.Program) {
+      "Program:exit"() {
         if (!hasConfigExport) {
-          context.report({ node, messageId: "missingConfigExport" })
+          context.report({
+            loc: getFileReportLoc(context.sourceCode),
+            messageId: "missingConfigExport",
+          })
           return
         }
         if (badInitializerNode) {
