@@ -19,7 +19,7 @@ export default async ({ app, container, plugins }: Options) => {
     parsedUrl.shift()
     const queryParamsStr = parsedUrl.join("?")
     Object.defineProperty(req, "query", {
-      value: qs.parse(queryParamsStr, { arrayLimit: Infinity }),
+      value: qs.parse(queryParamsStr, { arrayLimit: 1000 }),
       writable: true,
       enumerable: true,
       configurable: true,
