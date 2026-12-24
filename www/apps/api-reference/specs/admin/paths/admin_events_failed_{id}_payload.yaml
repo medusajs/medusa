@@ -1,0 +1,51 @@
+get:
+  operationId: GetEventsFailedIdPayload
+  summary: Get a Failed Event's Payload
+  description: >-
+    Retrieve the full data and metadata of a failed event, without hiding
+    sensitive values. If Role-Based Access Control (RBAC) is enabled, the user
+    must have the `event_payload:read` policy. This API route only works with
+    the Postgres Event Module.
+  x-authenticated: true
+  parameters:
+    - name: id
+      in: path
+      description: The failed event's ID.
+      required: true
+      schema:
+        type: string
+  security:
+    - api_token: []
+    - cookie_auth: []
+    - jwt_token: []
+  x-codeSamples:
+    - lang: JavaScript
+      label: JS SDK
+      source:
+        $ref: ../code_samples/JavaScript/admin_events_failed_{id}_payload/get.js
+    - lang: Shell
+      label: cURL
+      source:
+        $ref: ../code_samples/Shell/admin_events_failed_{id}_payload/get.sh
+  tags:
+    - Events
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/AdminFailedEventPayloadResponse.yaml
+    '400':
+      $ref: ../components/responses/400_error.yaml
+    '401':
+      $ref: ../components/responses/unauthorized.yaml
+    '404':
+      $ref: ../components/responses/not_found_error.yaml
+    '409':
+      $ref: ../components/responses/invalid_state_error.yaml
+    '422':
+      $ref: ../components/responses/invalid_request_error.yaml
+    '500':
+      $ref: ../components/responses/500_error.yaml
+  x-since: 2.26.0

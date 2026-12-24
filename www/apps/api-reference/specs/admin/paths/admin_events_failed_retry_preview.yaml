@@ -1,0 +1,69 @@
+post:
+  operationId: PostEventsFailedRetryPreview
+  summary: Preview Failed Events Retry
+  description: >-
+    Retrieve how many failed events would be delivered again if you retry them,
+    either by filters or all of them. This doesn't retry the events. This API
+    route only works with the Postgres Event Module.
+  x-authenticated: true
+  parameters: []
+  security:
+    - api_token: []
+    - cookie_auth: []
+    - jwt_token: []
+  requestBody:
+    content:
+      application/json:
+        schema:
+          oneOf:
+            - type: object
+              description: >-
+                The filters of the failed events to preview retrying. At least
+                one filter is required.
+              required:
+                - filters
+              properties:
+                filters:
+                  $ref: ../components/schemas/AdminFailedEventFilters.yaml
+            - type: object
+              description: The option to preview retrying all failed events.
+              required:
+                - all
+              properties:
+                all:
+                  type: boolean
+                  title: all
+                  description: >-
+                    Whether to preview retrying all failed events. Its value can
+                    only be `true`.
+  x-codeSamples:
+    - lang: JavaScript
+      label: JS SDK
+      source:
+        $ref: ../code_samples/JavaScript/admin_events_failed_retry_preview/post.js
+    - lang: Shell
+      label: cURL
+      source:
+        $ref: ../code_samples/Shell/admin_events_failed_retry_preview/post.sh
+  tags:
+    - Events
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/AdminRetryFailedEventsPreviewResponse.yaml
+    '400':
+      $ref: ../components/responses/400_error.yaml
+    '401':
+      $ref: ../components/responses/unauthorized.yaml
+    '404':
+      $ref: ../components/responses/not_found_error.yaml
+    '409':
+      $ref: ../components/responses/invalid_state_error.yaml
+    '422':
+      $ref: ../components/responses/invalid_request_error.yaml
+    '500':
+      $ref: ../components/responses/500_error.yaml
+  x-since: 2.26.0

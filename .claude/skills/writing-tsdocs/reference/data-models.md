@@ -6,6 +6,7 @@ Data model files live under `packages/modules/*/src/models/`. They define DML (D
 
 - Document the model-level `const` with a 1-sentence description of the entity
 - Document each property with a brief description
+- These TSDocs are the only source of property descriptions in the data model references. Properties without one get a generic generated description (e.g. "The title of the product")
 - Use `@since <version>` (from the prompt) on properties or models that are **new in the commit diff**
 - Use `@example` for non-obvious string formats (e.g. locale codes, currency codes)
 - Do NOT document `id` if it is the primary key — this is implied by convention

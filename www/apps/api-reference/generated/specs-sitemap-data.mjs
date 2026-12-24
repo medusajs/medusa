@@ -144,6 +144,20 @@ export const specsSitemapData = {
       ]
     },
     {
+      "tagSectionId": "events",
+      "operationSectionIds": [
+        "events_geteventsfailed",
+        "events_posteventsfaileddiscard",
+        "events_posteventsfailedretry",
+        "events_posteventsfailedretrypreview",
+        "events_geteventsfailedid",
+        "events_geteventsfailedidpayload",
+        "events_geteventsqueue",
+        "events_geteventssubscribers",
+        "events_geteventssummary"
+      ]
+    },
+    {
       "tagSectionId": "exchanges",
       "operationSectionIds": [
         "exchanges_getexchanges",
