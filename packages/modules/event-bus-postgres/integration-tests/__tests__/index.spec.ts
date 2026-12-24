@@ -1550,8 +1550,8 @@ function providerSuite(mode: Mode) {
               ])
             ).toEqual([
               ["pending", 1, 1],
-              ["waiting", 2, 2],
-              ["waiting", 3, 3],
+              ["queued", 2, 2],
+              ["queued", 3, 3],
             ])
             expect((await queueOf("k2")).map((row) => row.status)).toEqual([
               "pending",
@@ -1683,7 +1683,7 @@ function providerSuite(mode: Mode) {
               (await queueOf("k")).map((row) => [row.status, row.data.n])
             ).toEqual([
               ["pending", "first"],
-              ["waiting", "second"],
+              ["queued", "second"],
             ])
             expect(delivered).toEqual(["unkeyed"])
 
@@ -1713,7 +1713,7 @@ function providerSuite(mode: Mode) {
             const queue = await queueOf("k")
             expect(queue.map((row) => [row.status, row.data.n])).toEqual([
               ["pending", "delayed"],
-              ["waiting", "next"],
+              ["queued", "next"],
             ])
             expect(new Date(queue[0].available_at).getTime()).toBeGreaterThan(
               Date.now()
@@ -1766,7 +1766,7 @@ function providerSuite(mode: Mode) {
               (await queueOf("k")).map((row) => [row.status, row.data.n])
             ).toEqual([
               ["pending", "later"],
-              ["waiting", "poison"],
+              ["queued", "poison"],
             ])
 
             await start(eventBus)
@@ -1804,7 +1804,7 @@ function providerSuite(mode: Mode) {
             ).toEqual(100)
           })
 
-          it("drops an event whose dedup id a waiting event holds", async () => {
+          it("drops an event whose dedup id a queued event holds", async () => {
             eventBus.subscribe("*", jest.fn())
 
             await eventBus.emit(keyed("dedup", "k", { n: 1 }))
@@ -1816,7 +1816,7 @@ function providerSuite(mode: Mode) {
               (await queueOf("k")).map((row) => [row.status, row.data.n])
             ).toEqual([
               ["pending", 1],
-              ["waiting", 2],
+              ["queued", 2],
             ])
             expect(await rows()).toHaveLength(2)
           })
@@ -1846,8 +1846,8 @@ function providerSuite(mode: Mode) {
               (await queueOf("k")).map((row) => [row.status, row.data.n])
             ).toEqual([
               ["pending", "pending"],
-              ["waiting", "grouped 1"],
-              ["waiting", "grouped 2"],
+              ["queued", "grouped 1"],
+              ["queued", "grouped 2"],
             ])
 
             await start(eventBus)
@@ -1899,8 +1899,8 @@ function providerSuite(mode: Mode) {
                 ])
               ).toEqual([
                 ["pending", 1, 1],
-                ["waiting", 2, 2],
-                ["waiting", 3, 3],
+                ["queued", 2, 2],
+                ["queued", 3, 3],
               ])
             }
             expect(
@@ -1927,7 +1927,7 @@ function providerSuite(mode: Mode) {
             const queue = await queueOf("k")
             expect(queue.map((row) => [row.status, row.data.n])).toEqual([
               ["pending", "head"],
-              ["waiting", "grouped"],
+              ["queued", "grouped"],
             ])
             const dueIn = new Date(queue[1].available_at).getTime() - releasedAt
             expect(dueIn).toBeGreaterThan(55_000)

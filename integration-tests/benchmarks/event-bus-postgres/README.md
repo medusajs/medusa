@@ -5,9 +5,9 @@ Drives `@medusajs/event-bus-postgres` at a fixed rate and reports, every few sec
 - emit latency (p50, p95, p99), timed around `emit()` on a `server` instance
 - delivery lag (p50, p95, p99), from the emit call to the first subscriber starting
 - for the whole run, emit latency and delivery lag also from when each event was due, and how far behind its schedule the emitter fell, so an overloaded emitter doesn't hide its delays
-- the backlog (pending and waiting rows), table size (`pg_total_relation_size`), live and dead tuples, and autovacuum runs of `event_bus_message`
+- the backlog (pending and queued rows), table size (`pg_total_relation_size`), live and dead tuples, and autovacuum runs of `event_bus_message`
 - the latency of a probe query on the application's database, as a stand-in for storefront traffic
-- after the run: events lost, delivered twice, still queued when the drain timed out, or kept as dead letters
+- after the run: events lost, delivered twice, still undelivered when the drain timed out, or kept as dead letters
 
 Dispatching instances (`worker` mode) run one per child process, as separate app instances would. It's not a package and isn't published: it runs the built provider from the monorepo.
 

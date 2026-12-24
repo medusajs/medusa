@@ -54,7 +54,7 @@ export class OrderingLockTimeoutError extends MedusaError {
 
 /**
  * Runs `run` in a transaction that holds the locks of `keys`, at most
- * `MAX_KEYS_PER_TRANSACTION`, then makes the first waiting row of each key
+ * `MAX_KEYS_PER_TRANSACTION`, then makes the first queued row of each key
  * without a head pending. Every change to a key's queue goes through here, so
  * a key never loses its head nor gets two. Returns how many rows became
  * pending, and what `run` returned. Fails with an `OrderingLockTimeoutError`
@@ -124,7 +124,7 @@ export async function retryLockTimeouts<T>(
 }
 
 /**
- * Gives a head to each of `keys` that has waiting rows and none, a batch of
+ * Gives a head to each of `keys` that has queued rows and none, a batch of
  * keys per transaction. Skips a key whose lock is taken: whoever holds it
  * promotes its head. Returns how many rows became pending.
  */

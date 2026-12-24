@@ -134,14 +134,14 @@ const TABLE_STATS = `SELECT pg_total_relation_size(c.oid)::bigint AS total_bytes
        s.n_dead_tup::bigint AS dead_tuples,
        s.autovacuum_count::bigint AS autovacuums,
        (SELECT count(*) FROM event_bus_message
-         WHERE status IN ('pending', 'waiting')
+         WHERE status IN ('pending', 'queued')
            AND deleted_at IS NULL)::bigint AS backlog
   FROM pg_class c
   JOIN pg_stat_user_tables s ON s.relid = c.oid
  WHERE c.oid = 'event_bus_message'::regclass`
 
 // What the run left in the table, per event, to tell lost events from ones
-// still queued or kept as dead letters.
+// still undelivered or kept as dead letters.
 const REMAINING = `SELECT (data->>'seq')::int AS seq, status
   FROM event_bus_message
  WHERE event_name = ?`
@@ -494,7 +494,7 @@ async function main() {
     delivered,
     // Emitted, never delivered, and no longer in the table.
     lost,
-    // Still queued when the drain timed out, deleted by the cleanup.
+    // Still undelivered when the drain timed out, deleted by the cleanup.
     undelivered_at_end: leftRows,
     // Kept as dead letters, deleted by the cleanup.
     dead_letters: deadRows,

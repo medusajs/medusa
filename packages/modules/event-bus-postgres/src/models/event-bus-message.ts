@@ -2,7 +2,7 @@ import { EventPriority, model } from "@medusajs/framework/utils"
 
 /**
  * One emitted event, whatever its number of subscribers. Delivered rows are
- * deleted, so the table holds only pending, waiting and grouped rows and dead
+ * deleted, so the table holds only pending, queued and grouped rows and dead
  * letters.
  */
 export const EventBusMessage = model
@@ -13,14 +13,14 @@ export const EventBusMessage = model
     metadata: model.json().nullable(),
     // A dead row's delivery failed for good. It is kept for the
     // `deadLetterRetentionDays` option. A grouped row waits for its group to
-    // be released or cleared. A waiting row waits behind its ordering key's
+    // be released or cleared. A queued row waits behind its ordering key's
     // head, the key's only pending row.
     status: model
-      .enum(["pending", "waiting", "dead", "grouped"])
+      .enum(["pending", "queued", "dead", "grouped"])
       .default("pending"),
     // Lower is claimed first.
     priority: model.number().default(EventPriority.DEFAULT),
-    // `job:<jobId>` or `dedup:<id>`. Unique among pending and waiting rows, so
+    // `job:<jobId>` or `dedup:<id>`. Unique among pending and queued rows, so
     // an emit with the id of one is dropped.
     dedup_id: model.text().nullable(),
     event_group_id: model.text().nullable(),
@@ -73,10 +73,10 @@ export const EventBusMessage = model
     {
       // Renamed with its predicate: the migration generator doesn't diff
       // index predicates.
-      name: "IDX_event_bus_message_dedup_queued",
+      name: "IDX_event_bus_message_dedup_live",
       on: ["dedup_id"],
       unique: true,
-      where: "status IN ('pending', 'waiting') AND dedup_id IS NOT NULL",
+      where: "status IN ('pending', 'queued') AND dedup_id IS NOT NULL",
     },
     {
       // One head per ordering key: a key never has two messages in flight.
@@ -86,9 +86,9 @@ export const EventBusMessage = model
       where: "status = 'pending' AND ordering_key IS NOT NULL",
     },
     {
-      name: "IDX_event_bus_message_ordering_waiting",
+      name: "IDX_event_bus_message_ordering_queued",
       on: ["ordering_key", "ordering_seq"],
-      where: "status = 'waiting'",
+      where: "status = 'queued'",
     },
     {
       // Dead letters per event, for the depth metric and for listing them by

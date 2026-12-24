@@ -100,7 +100,7 @@ The provider reads the same emit options as `@medusajs/event-bus-redis`, with th
 | `attempts`, `backoff`            | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again.                                                                                                                         |
 | `delay`                          | Milliseconds to wait before the event can be delivered, at most one year (a longer delay is lowered with a warning). For a grouped event, the wait starts when its group is released, and is at most about 24 days.                                  |
 | `priority`                       | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events.                                       |
-| `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending, or waiting behind its ordering key. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported. |
+| `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending, or queued behind its ordering key. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported. |
 | `orderingKey`                    | Delivers the events that share this key one at a time, in order. Only this provider reads it. See [Ordering](#ordering).                                                                                                                             |
 
 Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
@@ -166,14 +166,14 @@ A keyed emit runs in a `read committed` transaction that locks its keys, about f
 
 ### Deploying and rolling back
 
-Versions up to 2.25.2 don't know ordering keys. During a rolling deploy, an instance on one of them ignores the `orderingKey` of the events it emits, and a worker on one doesn't start a key's next event after delivering its current one. A worker on the new version picks such keys up within about a minute, or, in idle mode, once the database is in use again. To avoid both, start setting `orderingKey` after every instance runs the new version.
+Versions up to 2.25.3 don't know ordering keys. During a rolling deploy, an instance on one of them ignores the `orderingKey` of the events it emits, and a worker on one doesn't start a key's next event after delivering its current one. A worker on the new version picks such keys up within about a minute, or, in idle mode, once the database is in use again. To avoid both, start setting `orderingKey` after every instance runs the new version.
 
-Before rolling back, stop emitting with ordering keys and let the waiting events drain. Older workers never deliver waiting events, and the migration can't be reverted while there are any. If you can't wait, give up their order:
+Before rolling back, stop emitting with ordering keys and let the queued events drain. Older workers never deliver queued events, and the migration can't be reverted while there are any. If you can't wait, give up their order:
 
 ```sql
 UPDATE event_bus_message
 SET status = 'pending', ordering_key = NULL, ordering_seq = NULL
-WHERE status = 'waiting';
+WHERE status = 'queued';
 ```
 
 ## Idle mode
@@ -240,10 +240,10 @@ The provider records these metrics through OpenTelemetry. They're exported when 
 | `event_bus.deliveries`        | Counter                                                | `event_name`, `subscriber_id`, `outcome` (`success` or `failure`) |
 | `event_bus.delivery.duration` | Histogram, in ms, buckets at 100ms, 1s and 10s         | `event_name`                                                      |
 | `event_bus.dead_letters`      | Counter                                                | `event_name`                                                      |
-| `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending`, `waiting` or `dead`)           |
+| `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending`, `queued` or `dead`)            |
 | `event_bus.queue.lag`         | Gauge, in ms: how long the oldest due event has waited | `event_name`                                                      |
 
-Queue depth and lag are sampled while delivering, pending events at most every 15 seconds, and events waiting behind their ordering key and dead letters every 5 minutes, so reading them never queries the database. In idle mode, one more sample follows about 15 seconds after a burst, unless the queue is empty. One instance samples at a time: the others skip their turn and keep their last sample, and a sample that takes longer than a second is cut off. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
+Queue depth and lag are sampled while delivering, pending events at most every 15 seconds, and events queued behind their ordering key and dead letters every 5 minutes, so reading them never queries the database. In idle mode, one more sample follows about 15 seconds after a burst, unless the queue is empty. One instance samples at a time: the others skip their turn and keep their last sample, and a sample that takes longer than a second is cut off. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
 
 `subscriber_id` is the subscriber's `subscriberId`. Subscribers in `src/subscribers` get a stable one. A subscriber registered with `subscribe()` without one is reported as `anonymous`.
 

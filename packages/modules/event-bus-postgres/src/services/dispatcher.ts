@@ -31,7 +31,7 @@ import {
   SAMPLE_LOCK,
   SAMPLE_TIMEOUT,
   STRANDED_KEYS,
-  WAITING_STATS,
+  QUEUED_STATS,
 } from "./sql"
 import {
   OrderingLockTimeoutError,
@@ -66,13 +66,13 @@ const END_HOLDS_MS = 3_000
 // In idle mode, how long maintenance may wait for the database to be in use.
 const IDLE_MAINTENANCE_MS = 12 * 60 * 60 * 1000
 // How often a pass also samples the queue for the depth and lag metrics:
-// pending rows often, waiting rows and dead letters, which can be many, less
+// pending rows often, queued rows and dead letters, which can be many, less
 // often.
 const PENDING_SAMPLE_EVERY_MS = 15_000
 const BACKLOG_SAMPLE_EVERY_MS = 5 * 60 * 1000
 const SAMPLES: Record<QueueStatus, { sql: string; everyMs: number }> = {
   pending: { sql: PENDING_STATS, everyMs: PENDING_SAMPLE_EVERY_MS },
-  waiting: { sql: WAITING_STATS, everyMs: BACKLOG_SAMPLE_EVERY_MS },
+  queued: { sql: QUEUED_STATS, everyMs: BACKLOG_SAMPLE_EVERY_MS },
   dead: { sql: DEAD_STATS, everyMs: BACKLOG_SAMPLE_EVERY_MS },
 }
 // Under the dispatcher pool's 2s acquire wait, so a slow sample doesn't fail
@@ -144,7 +144,7 @@ export class Dispatcher {
   // When each kind of sample was last taken.
   readonly #sampledAt: Record<QueueStatus, number> = {
     pending: -Infinity,
-    waiting: -Infinity,
+    queued: -Infinity,
     dead: -Infinity,
   }
   #sampling = false
@@ -338,7 +338,7 @@ export class Dispatcher {
   }
 
   /**
-   * Gives a head to every ordering key that has waiting rows but none
+   * Gives a head to every ordering key that has queued rows but none
    * pending: one whose head an instance without ordering keys delivered during
    * a rolling deploy, or that was deleted by hand. Its statements don't count
    * as activity, or running every minute would keep an idle database awake.
@@ -402,7 +402,7 @@ export class Dispatcher {
 
   /**
    * Samples the queue for the depth and lag metrics, pending rows at most
-   * every `PENDING_SAMPLE_EVERY_MS`, waiting rows and dead letters every
+   * every `PENDING_SAMPLE_EVERY_MS`, queued rows and dead letters every
    * `BACKLOG_SAMPLE_EVERY_MS`. A claim samples, a pass's or a delivery's, and
    * has just queried the database, so an idle database is never woken for it.
    * While another instance samples, this one skips its turn, and a sample is

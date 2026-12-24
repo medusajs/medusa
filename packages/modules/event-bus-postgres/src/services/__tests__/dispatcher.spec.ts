@@ -20,7 +20,7 @@ import {
   SAMPLE_TIMEOUT,
   STRANDED_KEYS,
   TRY_LOCK_ORDERING_KEYS,
-  WAITING_STATS,
+  QUEUED_STATS,
 } from "../sql"
 
 /**
@@ -1134,7 +1134,7 @@ describe("Dispatcher", () => {
           SAMPLE_LOCK,
           SAMPLE_TIMEOUT,
           PENDING_STATS,
-          WAITING_STATS,
+          QUEUED_STATS,
           DEAD_STATS,
         ].includes(sql)
       )
@@ -1144,7 +1144,7 @@ describe("Dispatcher", () => {
         PENDING_STATS,
         SAMPLE_LOCK,
         SAMPLE_TIMEOUT,
-        WAITING_STATS,
+        QUEUED_STATS,
         SAMPLE_LOCK,
         SAMPLE_TIMEOUT,
         DEAD_STATS,
@@ -1164,7 +1164,7 @@ describe("Dispatcher", () => {
 
       expect(queries.some(({ sql }) => sql === SAMPLE_LOCK)).toBe(true)
       expect(queries.some(({ sql }) => sql === PENDING_STATS)).toBe(false)
-      // Only the look-ahead's drain, which leaves waiting rows to their sample.
+      // Only the look-ahead's drain, which leaves queued rows to their sample.
       expect(sampled.mock.calls).toEqual([["pending", []]])
       await dispatcher.stop(0)
     })

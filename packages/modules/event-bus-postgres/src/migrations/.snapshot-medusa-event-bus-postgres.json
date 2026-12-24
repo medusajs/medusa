@@ -85,7 +85,7 @@
           "comment": null,
           "enumItems": [
             "pending",
-            "waiting",
+            "queued",
             "dead",
             "grouped"
           ],
@@ -395,13 +395,13 @@
           "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_claim\" ON \"event_bus_message\" (\"priority\", \"available_at\", \"id\") WHERE status = 'pending' AND deleted_at IS NULL"
         },
         {
-          "keyName": "IDX_event_bus_message_dedup_queued",
+          "keyName": "IDX_event_bus_message_dedup_live",
           "columnNames": [],
           "composite": false,
           "constraint": false,
           "primary": false,
           "unique": false,
-          "expression": "CREATE UNIQUE INDEX IF NOT EXISTS \"IDX_event_bus_message_dedup_queued\" ON \"event_bus_message\" (\"dedup_id\") WHERE status IN ('pending', 'waiting') AND dedup_id IS NOT NULL AND deleted_at IS NULL"
+          "expression": "CREATE UNIQUE INDEX IF NOT EXISTS \"IDX_event_bus_message_dedup_live\" ON \"event_bus_message\" (\"dedup_id\") WHERE status IN ('pending', 'queued') AND dedup_id IS NOT NULL AND deleted_at IS NULL"
         },
         {
           "keyName": "IDX_event_bus_message_ordering_head",
@@ -413,13 +413,13 @@
           "expression": "CREATE UNIQUE INDEX IF NOT EXISTS \"IDX_event_bus_message_ordering_head\" ON \"event_bus_message\" (\"ordering_key\") WHERE status = 'pending' AND ordering_key IS NOT NULL AND deleted_at IS NULL"
         },
         {
-          "keyName": "IDX_event_bus_message_ordering_waiting",
+          "keyName": "IDX_event_bus_message_ordering_queued",
           "columnNames": [],
           "composite": false,
           "constraint": false,
           "primary": false,
           "unique": false,
-          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_ordering_waiting\" ON \"event_bus_message\" (\"ordering_key\", \"ordering_seq\") WHERE status = 'waiting' AND deleted_at IS NULL"
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_ordering_queued\" ON \"event_bus_message\" (\"ordering_key\", \"ordering_seq\") WHERE status = 'queued' AND deleted_at IS NULL"
         },
         {
           "keyName": "IDX_event_bus_message_dead",
