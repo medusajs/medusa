@@ -1,5 +1,23 @@
 # @medusajs/dashboard
 
+## 2.25.4
+
+### Patch Changes
+
+- [#18513](https://github.com/medusajs/medusa/pull/18513) [`9a243f0`](https://github.com/medusajs/medusa/commit/9a243f00b722849d30b852628e74b20a52db9506) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(dashboard): read amount decimal separators from the admin language
+
+- [#18510](https://github.com/medusajs/medusa/pull/18510) [`fe3f6c0`](https://github.com/medusajs/medusa/commit/fe3f6c02851df71a5ce14d83ba7d5dea755582d0) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(dashboard): show an error toast when deleting a variant or inventory item fails
+
+- [#18476](https://github.com/medusajs/medusa/pull/18476) [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,utils,framework,rbac,dashboard,admin-shared): add an Events page to the admin to view, retry and discard failed events, and to see the queue and subscribers
+
+- [#18511](https://github.com/medusajs/medusa/pull/18511) [`d75885d`](https://github.com/medusajs/medusa/commit/d75885d65c2893703a874af8c8ca71c33244042c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(ui,dashboard): add translations for hardcoded admin strings and UI accessible labels
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3), [`d75885d`](https://github.com/medusajs/medusa/commit/d75885d65c2893703a874af8c8ca71c33244042c)]:
+  - @medusajs/js-sdk@2.25.4
+  - @medusajs/admin-shared@2.25.4
+  - @medusajs/ui@4.3.11
+  - @medusajs/icons@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

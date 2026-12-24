@@ -1,5 +1,16 @@
 # @medusajs/workflows-sdk
 
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/utils@2.25.4
+  - @medusajs/modules-sdk@2.25.4
+  - @medusajs/orchestration@2.25.4
+  - @medusajs/workflow-engine@2.25.4
+  - @medusajs/deps@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

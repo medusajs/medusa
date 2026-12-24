@@ -1,5 +1,19 @@
 # @medusajs/draft-order
 
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`9a243f0`](https://github.com/medusajs/medusa/commit/9a243f00b722849d30b852628e74b20a52db9506), [`fe3f6c0`](https://github.com/medusajs/medusa/commit/fe3f6c02851df71a5ce14d83ba7d5dea755582d0), [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3), [`d75885d`](https://github.com/medusajs/medusa/commit/d75885d65c2893703a874af8c8ca71c33244042c)]:
+  - @medusajs/dashboard@2.25.4
+  - @medusajs/js-sdk@2.25.4
+  - @medusajs/framework@2.25.4
+  - @medusajs/ui@4.3.11
+  - @medusajs/test-utils@2.25.4
+  - @medusajs/cli@2.25.4
+  - @medusajs/admin-sdk@2.25.4
+  - @medusajs/icons@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes
