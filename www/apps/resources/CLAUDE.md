@@ -46,6 +46,9 @@ Two phases, both TypeDoc:
    converter plugins `typedoc-plugin-custom` (DML, internal-resolve, namespaces,
    events) and `typedoc-plugin-workflows` (workflow/step/hook parsing). These
    are unchanged by the JSON migration.
+   Data model property descriptions come from the TSDocs in the model files.
+   Properties without a TSDoc summary fall back to `docs-generator`'s knowledge
+   base (`typedoc-plugin-custom/src/dml-descriptions.ts`).
 2. **Merge** — read all reflection JSON back in (`entryPointStrategy: "merge"`)
    and render the doc-model into `www/apps/resources/references/` (`page.json`).
 

@@ -4,7 +4,6 @@ A CLI tool that generates different types of docblocks from source code:
 
 - Adds TSDocs to any TypeScript file.
 - Generates files with OpenApi Spec comments in `generated/oas-output`.
-- Generates JSON documentation files for models built with Medusa's DML in `generated/dml-output`.
 
 ## Prerequisites
 
@@ -59,14 +58,6 @@ yarn dev clean:oas
 
 This command will also remove tags and schemas not used.
 
-### Clean DML JSON files
-
-Run the following command to clean up the DML JSON output files and remove any data models that no longer exist:
-
-```bash
-yarn dev clean:dml
-```
-
 ---
 
 ## How it Works
@@ -74,12 +65,6 @@ yarn dev clean:dml
 ### Generating OAS
 
 If a node is an API route, it generates OAS comments rather than TSDoc comments. The OAS comments are generated and placed in new/existing files under the `www/utils/generated/oas-output/operations` directory.
-
-## Models Built with DML
-
-If a node is a `CallExpression` and it's created using `model.define`, then a JSON documentation file with key-value pairs is generated to add description to its properties.
-
-Only files under `packages/modules/**/src/models` are considered here.
 
 ### Generating TSDoc Docblocks
 
@@ -106,4 +91,3 @@ You can use this option to specify the type of docs to generate. Possible values
 - `all`: (default) Generate all doc types.
 - `docs`: Generate only TSDoc docblocks.
 - `oas`: Generate only OAS files.
-- `dml`: Generate only JSON files for models built with DML.
