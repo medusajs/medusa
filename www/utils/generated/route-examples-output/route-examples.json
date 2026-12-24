@@ -26,6 +26,33 @@
   "GET /admin/audit-logs/{id}": {
     "js-sdk": "sdk.admin.auditLog.retrieve(\"audlog_123\")\n.then(({ audit_log }) => {\n  console.log(audit_log)\n})"
   },
+  "GET /admin/events/summary": {
+    "js-sdk": "sdk.admin.event.retrieveSummary()\n.then(({ summary }) => {\n  console.log(summary)\n})"
+  },
+  "GET /admin/events/failed": {
+    "js-sdk": "sdk.admin.event.listFailed({\n  name: \"order.placed\",\n  limit: 10,\n  offset: 0,\n})\n.then(({ events, count, limit, offset }) => {\n  console.log(events)\n})"
+  },
+  "GET /admin/events/failed/{id}": {
+    "js-sdk": "sdk.admin.event.retrieveFailed(\"evbus_123\")\n.then(({ event }) => {\n  console.log(event)\n})"
+  },
+  "GET /admin/events/failed/{id}/payload": {
+    "js-sdk": "sdk.admin.event.retrieveFailedPayload(\"evbus_123\")\n.then(({ payload }) => {\n  console.log(payload)\n})"
+  },
+  "POST /admin/events/failed/retry/preview": {
+    "js-sdk": "sdk.admin.event.previewRetry({ all: true })\n.then(({ count, retryable_count, missing_subscriber_ids }) => {\n  console.log(count, retryable_count, missing_subscriber_ids)\n})"
+  },
+  "POST /admin/events/failed/retry": {
+    "js-sdk": "sdk.admin.event.retry({ filters: { id: [\"evbus_123\"] } })\n.then(({ retried_count, skipped_count }) => {\n  console.log(retried_count, skipped_count)\n})"
+  },
+  "POST /admin/events/failed/discard": {
+    "js-sdk": "sdk.admin.event.discard({ ids: [\"evbus_123\"] })\n.then(({ ids }) => {\n  console.log(ids)\n})"
+  },
+  "GET /admin/events/queue": {
+    "js-sdk": "sdk.admin.event.listQueued({ state: [\"retrying\", \"scheduled\"] })\n.then(({ events, count, limit, offset }) => {\n  console.log(events)\n})"
+  },
+  "GET /admin/events/subscribers": {
+    "js-sdk": "sdk.admin.event.listSubscribers()\n.then(({ subscribers, count }) => {\n  console.log(subscribers)\n})"
+  },
   "GET /admin/campaigns/{id}": {
     "js-sdk": "sdk.admin.campaign.retrieve(\"procamp_123\")\n.then(({ campaign }) => {\n  console.log(campaign)\n})"
   },
