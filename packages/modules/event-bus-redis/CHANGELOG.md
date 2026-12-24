@@ -1,5 +1,14 @@
 # @medusajs/event-bus-redis
 
+## 2.25.4
+
+### Patch Changes
+
+- [#18393](https://github.com/medusajs/medusa/pull/18393) [`992afec`](https://github.com/medusajs/medusa/commit/992afec0180cb15b5135a6ff84c0fbb2512736e9) Thanks [@sradevski](https://github.com/sradevski)! - feat(types,core-flows,event-bus-postgres,event-bus-redis): deliver the events of an ordering key one at a time, in order, on the Postgres event bus
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/framework@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

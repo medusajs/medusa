@@ -1,5 +1,79 @@
 # Change Log
 
+## 2.25.4
+
+### Patch Changes
+
+- [#18476](https://github.com/medusajs/medusa/pull/18476) [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,utils,framework,rbac,dashboard,admin-shared): add an Events page to the admin to view, retry and discard failed events, and to see the queue and subscribers
+
+- [#18531](https://github.com/medusajs/medusa/pull/18531) [`d6d6aa5`](https://github.com/medusajs/medusa/commit/d6d6aa577108bc7ed92dd70b89a83469cb7e5f4c) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(medusa): adjust query parser options
+
+- [#18532](https://github.com/medusajs/medusa/pull/18532) [`5445b27`](https://github.com/medusajs/medusa/commit/5445b271247d2fe16be8ca747cc4365833ac523e) Thanks [@shahednasser](https://github.com/shahednasser)! - chore(medusa): remove node-schedule to drop the vulnerable cron-parser v4
+
+- Updated dependencies [[`0401f1a`](https://github.com/medusajs/medusa/commit/0401f1af9d6cd7c0965c51dc4092c2ac5bb0a57b), [`db9f905`](https://github.com/medusajs/medusa/commit/db9f90550d738a416c9eb18828b09fce186506d5), [`992afec`](https://github.com/medusajs/medusa/commit/992afec0180cb15b5135a6ff84c0fbb2512736e9), [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3), [`de31b10`](https://github.com/medusajs/medusa/commit/de31b10a45baa3cab3f800af4fc9f3ff4736840c)]:
+  - @medusajs/core-flows@2.25.4
+  - @medusajs/event-bus-postgres@2.25.4
+  - @medusajs/event-bus-redis@2.25.4
+  - @medusajs/framework@2.25.4
+  - @medusajs/rbac@2.25.4
+  - @medusajs/admin-bundler@2.25.4
+  - @medusajs/cloud@2.25.4
+  - @medusajs/draft-order@2.25.4
+  - @medusajs/bundler@2.25.4
+  - @medusajs/analytics@2.25.4
+  - @medusajs/api-key@2.25.4
+  - @medusajs/audit@2.25.4
+  - @medusajs/auth@2.25.4
+  - @medusajs/cache-inmemory@2.25.4
+  - @medusajs/cache-redis@2.25.4
+  - @medusajs/caching@2.25.4
+  - @medusajs/cart@2.25.4
+  - @medusajs/currency@2.25.4
+  - @medusajs/customer@2.25.4
+  - @medusajs/event-bus-local@2.25.4
+  - @medusajs/file@2.25.4
+  - @medusajs/fulfillment@2.25.4
+  - @medusajs/index@2.25.4
+  - @medusajs/inventory@2.25.4
+  - @medusajs/link-modules@2.25.4
+  - @medusajs/locking@2.25.4
+  - @medusajs/notification@2.25.4
+  - @medusajs/order@2.25.4
+  - @medusajs/payment@2.25.4
+  - @medusajs/pricing@2.25.4
+  - @medusajs/product@2.25.4
+  - @medusajs/promotion@2.25.4
+  - @medusajs/analytics-local@2.25.4
+  - @medusajs/analytics-posthog@2.25.4
+  - @medusajs/auth-emailpass@2.25.4
+  - @medusajs/auth-github@2.25.4
+  - @medusajs/auth-google@2.25.4
+  - @medusajs/auth-oidc@2.25.4
+  - @medusajs/caching-redis@2.25.4
+  - @medusajs/file-local@2.25.4
+  - @medusajs/file-s3@2.25.4
+  - @medusajs/fulfillment-manual@2.25.4
+  - @medusajs/locking-postgres@2.25.4
+  - @medusajs/locking-redis@2.25.4
+  - @medusajs/notification-local@2.25.4
+  - @medusajs/notification-sendgrid@2.25.4
+  - @medusajs/payment-adyen@2.25.4
+  - @medusajs/payment-stripe@2.25.4
+  - @medusajs/search-postgres@2.25.4
+  - @medusajs/region@2.25.4
+  - @medusajs/sales-channel@2.25.4
+  - @medusajs/search@2.25.4
+  - @medusajs/settings@2.25.4
+  - @medusajs/stock-location@2.25.4
+  - @medusajs/store@2.25.4
+  - @medusajs/tax@2.25.4
+  - @medusajs/translation@2.25.4
+  - @medusajs/user@2.25.4
+  - @medusajs/workflow-engine-inmemory@2.25.4
+  - @medusajs/workflow-engine-redis@2.25.4
+  - @medusajs/workflows@2.25.4
+  - @medusajs/telemetry@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

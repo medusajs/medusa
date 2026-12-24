@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/event-bus-redis",
-  "version": "2.25.3",
+  "version": "2.25.4",
   "description": "Redis Event Bus Module for Medusa",
   "main": "dist/index.js",
   "files": [
@@ -30,9 +30,9 @@
   "author": "Medusa",
   "license": "MIT",
   "devDependencies": {
-    "@medusajs/framework": "2.25.3",
-    "@medusajs/types": "2.25.3",
-    "@medusajs/utils": "2.25.3"
+    "@medusajs/framework": "2.25.4",
+    "@medusajs/types": "2.25.4",
+    "@medusajs/utils": "2.25.4"
   },
   "scripts": {
     "watch": "yarn run -T tsc --build --watch",
@@ -45,6 +45,6 @@
     "ioredis": "^6.0.0"
   },
   "peerDependencies": {
-    "@medusajs/framework": "2.25.3"
+    "@medusajs/framework": "2.25.4"
   }
 }
