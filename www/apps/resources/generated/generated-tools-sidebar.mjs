@@ -1068,6 +1068,14 @@ const generatedgeneratedToolsSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/js-sdk/admin/event",
+                  "title": "event",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/js-sdk/admin/exchange",
                   "title": "exchange",
                   "description": "",
