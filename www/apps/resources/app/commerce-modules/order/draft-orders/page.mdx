@@ -145,12 +145,6 @@ The following workflows recompute the adjustments:
 
 Medusa recomputes the adjustments even if the draft order has no promotion codes. So, an automatic promotion applies to the draft order as soon as its rules match the draft order, for example, after you add an item that the promotion targets. If no promotion applies anymore, Medusa removes the existing adjustments.
 
-<Note title="Tip">
-
-Before v2.25.4, Medusa only recomputed adjustments when the draft order had at least one promotion code, so automatic promotions didn't apply to draft orders without a promotion code.
-
-</Note>
-
 ### Draft Order Locale
 
 A draft order's `locale` can be set and updated before converting it to a regular order. All item details in the draft order, such as product titles and descriptions, will be presented in the correct language if translations are available.

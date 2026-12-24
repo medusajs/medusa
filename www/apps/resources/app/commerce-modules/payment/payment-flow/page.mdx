@@ -495,11 +495,14 @@ For example, create the file `src/workflows/hooks/payment-captured.ts` with the 
 ```ts title="src/workflows/hooks/payment-captured.ts"
 import { 
   capturePaymentWorkflow,
+  ContainerRegistrationKeys
 } from "@medusajs/medusa/core-flows"
 
 capturePaymentWorkflow.hooks.paymentCaptured(
   async ({ payment, order_id, amount }, { container }) => {
-    const logger = container.resolve("logger")
+    const logger = container.resolve(
+      ContainerRegistrationKeys.LOGGER
+    )
 
     logger.info(
       `Captured payment ${payment.id} of order ${order_id}`
@@ -524,6 +527,7 @@ For example, create the file `src/workflows/hooks/payment-refunded.ts` with the 
 ```ts title="src/workflows/hooks/payment-refunded.ts"
 import { 
   refundPaymentWorkflow,
+  ContainerRegistrationKeys
 } from "@medusajs/medusa/core-flows"
 
 refundPaymentWorkflow.hooks.paymentRefunded(
@@ -532,7 +536,9 @@ refundPaymentWorkflow.hooks.paymentRefunded(
       return
     }
 
-    const logger = container.resolve("logger")
+    const logger = container.resolve(
+      ContainerRegistrationKeys.LOGGER
+    )
 
     logger.info(`Refunded payment ${payment.id}`)
   }
