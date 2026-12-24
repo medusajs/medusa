@@ -1,0 +1,8 @@
+type: object
+description: SUMMARY
+x-schemaName: AdminEventSummaryResponse
+required:
+  - summary
+properties:
+  summary:
+    $ref: ./AdminEventQueueSummary.yaml

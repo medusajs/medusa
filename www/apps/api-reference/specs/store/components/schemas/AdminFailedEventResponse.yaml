@@ -1,0 +1,8 @@
+type: object
+description: SUMMARY
+x-schemaName: AdminFailedEventResponse
+required:
+  - event
+properties:
+  event:
+    $ref: ./AdminFailedEventDetail.yaml

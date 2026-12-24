@@ -1,0 +1,62 @@
+post:
+  operationId: PostEventsFailedRetryPreview
+  summary: Create Event
+  description: Create a event.
+  x-authenticated: true
+  parameters: []
+  security:
+    - api_token: []
+    - cookie_auth: []
+    - jwt_token: []
+  requestBody:
+    content:
+      application/json:
+        schema:
+          oneOf:
+            - type: object
+              description: SUMMARY
+              required:
+                - filters
+              properties:
+                filters:
+                  $ref: ../components/schemas/AdminFailedEventFilters.yaml
+            - type: object
+              description: SUMMARY
+              required:
+                - all
+              properties:
+                all:
+                  type: boolean
+                  title: all
+                  description: The event's all.
+  x-codeSamples:
+    - lang: JavaScript
+      label: JS SDK
+      source:
+        $ref: ../code_samples/JavaScript/admin_events_failed_retry_preview/post.js
+    - lang: Shell
+      label: cURL
+      source:
+        $ref: ../code_samples/Shell/admin_events_failed_retry_preview/post.sh
+  tags:
+    - Events
+  responses:
+    '200':
+      description: OK
+      content:
+        application/json:
+          schema:
+            $ref: ../components/schemas/AdminRetryFailedEventsPreviewResponse.yaml
+    '400':
+      $ref: ../components/responses/400_error.yaml
+    '401':
+      $ref: ../components/responses/unauthorized.yaml
+    '404':
+      $ref: ../components/responses/not_found_error.yaml
+    '409':
+      $ref: ../components/responses/invalid_state_error.yaml
+    '422':
+      $ref: ../components/responses/invalid_request_error.yaml
+    '500':
+      $ref: ../components/responses/500_error.yaml
+  x-since: 2.26.0

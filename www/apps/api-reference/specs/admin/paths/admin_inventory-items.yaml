@@ -162,229 +162,517 @@ get:
       description: Filter the inventory item's weight.
       required: false
       schema:
+        oneOf:
+          - type: number
+            title: weight
+            description: The inventory item's weight.
+          - type: object
+            properties:
+              $and:
+                type: array
+                description: >-
+                  Join query parameters with an AND condition. Each object's
+                  content is the same type as the expected query parameters.
+                items:
+                  type: object
+              $or:
+                type: array
+                description: >-
+                  Join query parameters with an OR condition. Each object's
+                  content is the same type as the expected query parameters.
+                items:
+                  type: object
+              $eq:
+                oneOf:
+                  - type: number
+                    title: $eq
+                    description: Filter by exact value.
+                  - type: array
+                    title: $eq
+                    description: Filter by exact value.
+                    items:
+                      type: number
+              $ne:
+                type: number
+                title: $ne
+                description: Filter by not equal to the given value.
+              $in:
+                type: array
+                title: $in
+                description: Filter by values included in the given array.
+                items:
+                  type: number
+              $nin:
+                type: array
+                title: $nin
+                description: Filter by values not included in the given array.
+                items:
+                  type: number
+              $not:
+                oneOf:
+                  - type: number
+                    title: $not
+                    description: Filter by not equal to the given value.
+                  - type: object
+                    title: $not
+                    description: >-
+                      Filter by values not matching the conditions in this
+                      parameter.
+                  - type: array
+                    title: $not
+                    description: >-
+                      Filter by values not matching the conditions in this
+                      parameter.
+                    items:
+                      type: number
+              $gt:
+                type: number
+                title: $gt
+                description: Filter by values greater than the given value.
+              $gte:
+                type: number
+                title: $gte
+                description: Filter by values greater than or equal to the given value.
+              $lt:
+                type: number
+                title: $lt
+                description: Filter by values less than the given value.
+              $lte:
+                type: number
+                title: $lte
+                description: Filter by values less than or equal to the given value.
+              $like:
+                type: number
+                title: $like
+                description: Apply a `like` filter. Useful for strings only.
+              $re:
+                type: number
+                title: $re
+                description: Apply a regex filter. Useful for strings only.
+              $ilike:
+                type: number
+                title: $ilike
+                description: >-
+                  Apply a case-insensitive `like` filter. Useful for strings
+                  only.
+              $fulltext:
+                type: number
+                title: $fulltext
+                description: Filter to apply on full-text properties.
+              $overlap:
+                type: array
+                title: $overlap
+                description: >-
+                  Filter to apply on array properties to find overlapping
+                  values.
+                items:
+                  type: number
+              $contains:
+                type: array
+                title: $contains
+                description: Filter to apply on array properties to find contained values.
+                items:
+                  type: number
+              $contained:
+                type: array
+                title: $contained
+                description: Filter to apply on array properties to find contained values.
+                items:
+                  type: number
+              $exists:
+                type: boolean
+                title: $exists
+                description: Filter by whether a value exists or not.
+            title: weight
+            description: The inventory item's weight.
         description: Filter the inventory item's weight.
-        properties:
-          $eq:
-            type: string
-            description: Filter by an exact match.
-          $ne:
-            type: string
-            description: Filter by values not matching this parameter.
-          $in:
-            type: array
-            description: Filter by values in this array's items.
-            items:
-              type: string
-          $nin:
-            type: array
-            description: Filter by values not in this array's items.
-            items:
-              type: string
-          $like:
-            type: string
-            description: Apply a `like` filter. Useful for strings only.
-          $ilike:
-            type: string
-            description: Apply a case-insensitive `like` filter. Useful for strings only.
-          $re:
-            type: string
-            description: Apply a regex filter. Useful for strings only.
-          $contains:
-            type: array
-            description: Filter arrays that contain some of the values of this parameter.
-            items:
-              type: string
-          $gt:
-            type: string
-            description: >-
-              Filter by values greater than this parameter. Useful for numbers
-              and dates only.
-          $gte:
-            type: string
-            description: >-
-              Filter by values greater than or equal to this parameter. Useful
-              for numbers and dates only.
-          $lt:
-            type: string
-            description: >-
-              Filter by values less than this parameter. Useful for numbers and
-              dates only.
-          $lte:
-            type: string
-            description: >-
-              Filter by values less than or equal to this parameter. Useful for
-              numbers and dates only.
     - name: length
       in: query
       description: Filter the inventory item's length.
       required: false
       schema:
+        oneOf:
+          - type: number
+            title: length
+            description: The inventory item's length.
+          - type: object
+            properties:
+              $and:
+                type: array
+                description: >-
+                  Join query parameters with an AND condition. Each object's
+                  content is the same type as the expected query parameters.
+                items:
+                  type: object
+              $or:
+                type: array
+                description: >-
+                  Join query parameters with an OR condition. Each object's
+                  content is the same type as the expected query parameters.
+                items:
+                  type: object
+              $eq:
+                oneOf:
+                  - type: number
+                    title: $eq
+                    description: Filter by exact value.
+                  - type: array
+                    title: $eq
+                    description: Filter by exact value.
+                    items:
+                      type: number
+              $ne:
+                type: number
+                title: $ne
+                description: Filter by not equal to the given value.
+              $in:
+                type: array
+                title: $in
+                description: Filter by values included in the given array.
+                items:
+                  type: number
+              $nin:
+                type: array
+                title: $nin
+                description: Filter by values not included in the given array.
+                items:
+                  type: number
+              $not:
+                oneOf:
+                  - type: number
+                    title: $not
+                    description: Filter by not equal to the given value.
+                  - type: object
+                    title: $not
+                    description: >-
+                      Filter by values not matching the conditions in this
+                      parameter.
+                  - type: array
+                    title: $not
+                    description: >-
+                      Filter by values not matching the conditions in this
+                      parameter.
+                    items:
+                      type: number
+              $gt:
+                type: number
+                title: $gt
+                description: Filter by values greater than the given value.
+              $gte:
+                type: number
+                title: $gte
+                description: Filter by values greater than or equal to the given value.
+              $lt:
+                type: number
+                title: $lt
+                description: Filter by values less than the given value.
+              $lte:
+                type: number
+                title: $lte
+                description: Filter by values less than or equal to the given value.
+              $like:
+                type: number
+                title: $like
+                description: Apply a `like` filter. Useful for strings only.
+              $re:
+                type: number
+                title: $re
+                description: Apply a regex filter. Useful for strings only.
+              $ilike:
+                type: number
+                title: $ilike
+                description: >-
+                  Apply a case-insensitive `like` filter. Useful for strings
+                  only.
+              $fulltext:
+                type: number
+                title: $fulltext
+                description: Filter to apply on full-text properties.
+              $overlap:
+                type: array
+                title: $overlap
+                description: >-
+                  Filter to apply on array properties to find overlapping
+                  values.
+                items:
+                  type: number
+              $contains:
+                type: array
+                title: $contains
+                description: Filter to apply on array properties to find contained values.
+                items:
+                  type: number
+              $contained:
+                type: array
+                title: $contained
+                description: Filter to apply on array properties to find contained values.
+                items:
+                  type: number
+              $exists:
+                type: boolean
+                title: $exists
+                description: Filter by whether a value exists or not.
+            title: length
+            description: The inventory item's length.
         description: Filter the inventory item's length.
-        properties:
-          $eq:
-            type: string
-            description: Filter by an exact match.
-          $ne:
-            type: string
-            description: Filter by values not matching this parameter.
-          $in:
-            type: array
-            description: Filter by values in this array's items.
-            items:
-              type: string
-          $nin:
-            type: array
-            description: Filter by values not in this array's items.
-            items:
-              type: string
-          $like:
-            type: string
-            description: Apply a `like` filter. Useful for strings only.
-          $ilike:
-            type: string
-            description: Apply a case-insensitive `like` filter. Useful for strings only.
-          $re:
-            type: string
-            description: Apply a regex filter. Useful for strings only.
-          $contains:
-            type: array
-            description: Filter arrays that contain some of the values of this parameter.
-            items:
-              type: string
-          $gt:
-            type: string
-            description: >-
-              Filter by values greater than this parameter. Useful for numbers
-              and dates only.
-          $gte:
-            type: string
-            description: >-
-              Filter by values greater than or equal to this parameter. Useful
-              for numbers and dates only.
-          $lt:
-            type: string
-            description: >-
-              Filter by values less than this parameter. Useful for numbers and
-              dates only.
-          $lte:
-            type: string
-            description: >-
-              Filter by values less than or equal to this parameter. Useful for
-              numbers and dates only.
     - name: height
       in: query
       description: Filter by the inventory item's height.
       required: false
       schema:
+        oneOf:
+          - type: number
+            title: height
+            description: The inventory item's height.
+          - type: object
+            properties:
+              $and:
+                type: array
+                description: >-
+                  Join query parameters with an AND condition. Each object's
+                  content is the same type as the expected query parameters.
+                items:
+                  type: object
+              $or:
+                type: array
+                description: >-
+                  Join query parameters with an OR condition. Each object's
+                  content is the same type as the expected query parameters.
+                items:
+                  type: object
+              $eq:
+                oneOf:
+                  - type: number
+                    title: $eq
+                    description: Filter by exact value.
+                  - type: array
+                    title: $eq
+                    description: Filter by exact value.
+                    items:
+                      type: number
+              $ne:
+                type: number
+                title: $ne
+                description: Filter by not equal to the given value.
+              $in:
+                type: array
+                title: $in
+                description: Filter by values included in the given array.
+                items:
+                  type: number
+              $nin:
+                type: array
+                title: $nin
+                description: Filter by values not included in the given array.
+                items:
+                  type: number
+              $not:
+                oneOf:
+                  - type: number
+                    title: $not
+                    description: Filter by not equal to the given value.
+                  - type: object
+                    title: $not
+                    description: >-
+                      Filter by values not matching the conditions in this
+                      parameter.
+                  - type: array
+                    title: $not
+                    description: >-
+                      Filter by values not matching the conditions in this
+                      parameter.
+                    items:
+                      type: number
+              $gt:
+                type: number
+                title: $gt
+                description: Filter by values greater than the given value.
+              $gte:
+                type: number
+                title: $gte
+                description: Filter by values greater than or equal to the given value.
+              $lt:
+                type: number
+                title: $lt
+                description: Filter by values less than the given value.
+              $lte:
+                type: number
+                title: $lte
+                description: Filter by values less than or equal to the given value.
+              $like:
+                type: number
+                title: $like
+                description: Apply a `like` filter. Useful for strings only.
+              $re:
+                type: number
+                title: $re
+                description: Apply a regex filter. Useful for strings only.
+              $ilike:
+                type: number
+                title: $ilike
+                description: >-
+                  Apply a case-insensitive `like` filter. Useful for strings
+                  only.
+              $fulltext:
+                type: number
+                title: $fulltext
+                description: Filter to apply on full-text properties.
+              $overlap:
+                type: array
+                title: $overlap
+                description: >-
+                  Filter to apply on array properties to find overlapping
+                  values.
+                items:
+                  type: number
+              $contains:
+                type: array
+                title: $contains
+                description: Filter to apply on array properties to find contained values.
+                items:
+                  type: number
+              $contained:
+                type: array
+                title: $contained
+                description: Filter to apply on array properties to find contained values.
+                items:
+                  type: number
+              $exists:
+                type: boolean
+                title: $exists
+                description: Filter by whether a value exists or not.
+            title: height
+            description: The inventory item's height.
         description: Filter by the inventory item's height.
-        properties:
-          $eq:
-            type: string
-            description: Filter by an exact match.
-          $ne:
-            type: string
-            description: Filter by values not matching this parameter.
-          $in:
-            type: array
-            description: Filter by values in this array's items.
-            items:
-              type: string
-          $nin:
-            type: array
-            description: Filter by values not in this array's items.
-            items:
-              type: string
-          $like:
-            type: string
-            description: Apply a `like` filter. Useful for strings only.
-          $ilike:
-            type: string
-            description: Apply a case-insensitive `like` filter. Useful for strings only.
-          $re:
-            type: string
-            description: Apply a regex filter. Useful for strings only.
-          $contains:
-            type: array
-            description: Filter arrays that contain some of the values of this parameter.
-            items:
-              type: string
-          $gt:
-            type: string
-            description: >-
-              Filter by values greater than this parameter. Useful for numbers
-              and dates only.
-          $gte:
-            type: string
-            description: >-
-              Filter by values greater than or equal to this parameter. Useful
-              for numbers and dates only.
-          $lt:
-            type: string
-            description: >-
-              Filter by values less than this parameter. Useful for numbers and
-              dates only.
-          $lte:
-            type: string
-            description: >-
-              Filter by values less than or equal to this parameter. Useful for
-              numbers and dates only.
     - name: width
       in: query
       description: Filter by the inventory item's width.
       required: false
       schema:
+        oneOf:
+          - type: number
+            title: width
+            description: The inventory item's width.
+          - type: object
+            properties:
+              $and:
+                type: array
+                description: >-
+                  Join query parameters with an AND condition. Each object's
+                  content is the same type as the expected query parameters.
+                items:
+                  type: object
+              $or:
+                type: array
+                description: >-
+                  Join query parameters with an OR condition. Each object's
+                  content is the same type as the expected query parameters.
+                items:
+                  type: object
+              $eq:
+                oneOf:
+                  - type: number
+                    title: $eq
+                    description: Filter by exact value.
+                  - type: array
+                    title: $eq
+                    description: Filter by exact value.
+                    items:
+                      type: number
+              $ne:
+                type: number
+                title: $ne
+                description: Filter by not equal to the given value.
+              $in:
+                type: array
+                title: $in
+                description: Filter by values included in the given array.
+                items:
+                  type: number
+              $nin:
+                type: array
+                title: $nin
+                description: Filter by values not included in the given array.
+                items:
+                  type: number
+              $not:
+                oneOf:
+                  - type: number
+                    title: $not
+                    description: Filter by not equal to the given value.
+                  - type: object
+                    title: $not
+                    description: >-
+                      Filter by values not matching the conditions in this
+                      parameter.
+                  - type: array
+                    title: $not
+                    description: >-
+                      Filter by values not matching the conditions in this
+                      parameter.
+                    items:
+                      type: number
+              $gt:
+                type: number
+                title: $gt
+                description: Filter by values greater than the given value.
+              $gte:
+                type: number
+                title: $gte
+                description: Filter by values greater than or equal to the given value.
+              $lt:
+                type: number
+                title: $lt
+                description: Filter by values less than the given value.
+              $lte:
+                type: number
+                title: $lte
+                description: Filter by values less than or equal to the given value.
+              $like:
+                type: number
+                title: $like
+                description: Apply a `like` filter. Useful for strings only.
+              $re:
+                type: number
+                title: $re
+                description: Apply a regex filter. Useful for strings only.
+              $ilike:
+                type: number
+                title: $ilike
+                description: >-
+                  Apply a case-insensitive `like` filter. Useful for strings
+                  only.
+              $fulltext:
+                type: number
+                title: $fulltext
+                description: Filter to apply on full-text properties.
+              $overlap:
+                type: array
+                title: $overlap
+                description: >-
+                  Filter to apply on array properties to find overlapping
+                  values.
+                items:
+                  type: number
+              $contains:
+                type: array
+                title: $contains
+                description: Filter to apply on array properties to find contained values.
+                items:
+                  type: number
+              $contained:
+                type: array
+                title: $contained
+                description: Filter to apply on array properties to find contained values.
+                items:
+                  type: number
+              $exists:
+                type: boolean
+                title: $exists
+                description: Filter by whether a value exists or not.
+            title: width
+            description: The inventory item's width.
         description: Filter by the inventory item's width.
-        properties:
-          $eq:
-            type: string
-            description: Filter by an exact match.
-          $ne:
-            type: string
-            description: Filter by values not matching this parameter.
-          $in:
-            type: array
-            description: Filter by values in this array's items.
-            items:
-              type: string
-          $nin:
-            type: array
-            description: Filter by values not in this array's items.
-            items:
-              type: string
-          $like:
-            type: string
-            description: Apply a `like` filter. Useful for strings only.
-          $ilike:
-            type: string
-            description: Apply a case-insensitive `like` filter. Useful for strings only.
-          $re:
-            type: string
-            description: Apply a regex filter. Useful for strings only.
-          $contains:
-            type: array
-            description: Filter arrays that contain some of the values of this parameter.
-            items:
-              type: string
-          $gt:
-            type: string
-            description: >-
-              Filter by values greater than this parameter. Useful for numbers
-              and dates only.
-          $gte:
-            type: string
-            description: >-
-              Filter by values greater than or equal to this parameter. Useful
-              for numbers and dates only.
-          $lt:
-            type: string
-            description: >-
-              Filter by values less than this parameter. Useful for numbers and
-              dates only.
-          $lte:
-            type: string
-            description: >-
-              Filter by values less than or equal to this parameter. Useful for
-              numbers and dates only.
     - name: location_levels
       in: query
       description: Filter by the inventory item's associated location IDs.

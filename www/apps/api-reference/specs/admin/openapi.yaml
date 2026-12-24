@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.3
+  version: 2.25.4
   title: Medusa Admin API
   license:
     name: MIT
@@ -133,6 +133,7 @@ tags:
       url: https://docs.medusajs.com/resources/commerce-modules/order
     x-associatedSchema:
       $ref: ./components/schemas/AdminDraftOrder.yaml
+  - name: Events
   - name: Exchanges
     description: >
       An exchange is the replacement of an item that the customer ordered with
@@ -929,6 +930,24 @@ paths:
     $ref: paths/admin_draft-orders_{id}_edit_shipping-methods_method_{method_id}.yaml
   /admin/draft-orders/{id}/edit/shipping-methods/{action_id}:
     $ref: paths/admin_draft-orders_{id}_edit_shipping-methods_{action_id}.yaml
+  /admin/events/failed:
+    $ref: paths/admin_events_failed.yaml
+  /admin/events/failed/discard:
+    $ref: paths/admin_events_failed_discard.yaml
+  /admin/events/failed/retry:
+    $ref: paths/admin_events_failed_retry.yaml
+  /admin/events/failed/retry/preview:
+    $ref: paths/admin_events_failed_retry_preview.yaml
+  /admin/events/failed/{id}:
+    $ref: paths/admin_events_failed_{id}.yaml
+  /admin/events/failed/{id}/payload:
+    $ref: paths/admin_events_failed_{id}_payload.yaml
+  /admin/events/queue:
+    $ref: paths/admin_events_queue.yaml
+  /admin/events/subscribers:
+    $ref: paths/admin_events_subscribers.yaml
+  /admin/events/summary:
+    $ref: paths/admin_events_summary.yaml
   /admin/exchanges:
     $ref: paths/admin_exchanges.yaml
   /admin/exchanges/{id}:
