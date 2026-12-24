@@ -1,6 +1,7 @@
 import { createRule } from "../../create-rule"
 import { toPosix } from "../../util/filename"
 import { getApiRouteSegments } from "../../util/api-route"
+import { getFileReportLoc } from "../../util/report"
 
 type MessageIds = "invalidDynamicFolder" | "leadingDynamicFolder"
 
@@ -66,7 +67,7 @@ export const rule = createRule<[], MessageIds>({
     }
 
     return {
-      Program(node) {
+      Program() {
         for (let i = 0; i < segments.length; i++) {
           const segment = segments[i]
           if (!BRACKETED_FOLDER.test(segment)) {
@@ -75,7 +76,7 @@ export const rule = createRule<[], MessageIds>({
 
           if (!VALID_PARAM_FOLDER.test(segment)) {
             context.report({
-              node,
+              loc: getFileReportLoc(context.sourceCode),
               messageId: "invalidDynamicFolder",
               data: { segment },
             })
@@ -84,7 +85,7 @@ export const rule = createRule<[], MessageIds>({
 
           if (i === 0) {
             context.report({
-              node,
+              loc: getFileReportLoc(context.sourceCode),
               messageId: "leadingDynamicFolder",
               data: { segment },
             })
