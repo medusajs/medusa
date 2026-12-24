@@ -2912,25 +2912,32 @@ The workflow will have the following steps:
         depth: 2
       },
       {
+        type: "step",
+        name: "acquireLockStep",
+        description: "Acquire a lock on the rental variants to prevent double booking.",
+        link: "/references/medusa-workflows/steps/acquireLockStep",
+        depth: 3
+      },
+      {
         type: "workflow",
         name: "completeCartWorkflow",
         description: "Complete the cart and create the order.",
         link: "/references/medusa-workflows/completeCartWorkflow",
-        depth: 3
+        depth: 4
       },
       {
         type: "step",
         name: "useQueryGraphStep",
         description: "Retrieve order details.",
         link: "/references/helper-steps/useQueryGraphStep",
-        depth: 4
+        depth: 5
       },
       {
         type: "step",
         name: "useQueryGraphStep",
         description: "Retrieve existing rentals for the order to ensure idempotency.",
         link: "/references/helper-steps/useQueryGraphStep",
-        depth: 5
+        depth: 6
       },
       {
         type: "when",
@@ -2940,23 +2947,30 @@ The workflow will have the following steps:
             type: "step",
             name: "validateRentalStep",
             description: "Validate rental items in the cart.",
-            depth: 3
+            depth: 1
           },
           {
             type: "step",
             name: "createRentalsForOrderStep",
             description: "Create rental records for rental items in the order.",
-            depth: 6
+            depth: 2
           },
         ],
-        depth: 6,
+        depth: 7,
+      },
+      {
+        type: "step",
+        name: "releaseLockStep",
+        description: "Release the lock on the rental variants.",
+        link: "/references/medusa-workflows/steps/releaseLockStep",
+        depth: 8
       },
       {
         type: "step",
         name: "releaseLockStep",
         description: "Release the lock on the cart.",
         link: "/references/medusa-workflows/steps/releaseLockStep",
-        depth: 7
+        depth: 9
       }
     ]
   }}
@@ -3263,11 +3277,26 @@ export const createRentalsWorkflow = createWorkflow(
       return rentalItemsList
     })
 
+    const rentalLockKeys = transform({ rentalItems }, (data) => {
+      const keys = data.rentalItems.map(
+        (item) => `rental:${item.variant_id}`
+      )
+
+      return [...new Set<string>(keys)].sort()
+    })
+
     acquireLockStep({
       key: cart_id,
-      timeout: 2,
-      ttl: 10,
+      timeout: 30,
+      ttl: 120,
     })
+
+    acquireLockStep({
+      key: rentalLockKeys,
+      ownerId: cart_id,
+      timeout: 30,
+      ttl: 120,
+    }).config({ name: "acquire-rentals-lock" })
 
     const order = completeCartWorkflow.runAsStep({
       input: { id: cart_id },
@@ -3310,6 +3339,11 @@ export const createRentalsWorkflow = createWorkflow(
     })
 
     releaseLockStep({
+      key: rentalLockKeys,
+      ownerId: cart_id,
+    }).config({ name: "release-rentals-lock" })
+
+    releaseLockStep({
       key: cart_id,
     })
 
@@ -3328,15 +3362,17 @@ In the workflow, you:
 1. Retrieve the cart details using the `useQueryGraphStep`.
 2. Extract the rental items from the cart.
 3. Acquire a lock on the cart to prevent race conditions.
-4. Complete the cart and create the order using the existing `completeCartWorkflow`.
-5. Retrieve the created order details using the `useQueryGraphStep`.
-6. Retrieve existing rentals for the order to ensure idempotency.
+4. Acquire a lock on each rental variant in the cart. This ensures that two carts with the same variant can't be completed at the same time, so the second cart is validated after the first cart's rentals are created. This prevents double booking.
+    - You sort the keys so that carts with the same variants acquire the locks in the same order.
+5. Complete the cart and create the order using the existing `completeCartWorkflow`.
+6. Retrieve the created order details using the `useQueryGraphStep`.
+7. Retrieve existing rentals for the order to ensure idempotency.
     - This is essential to avoid creating duplicate rentals if the workflow is retried.
-7. Perform a condition with `when` to check that there are no existing rentals for the order and there are rental items in the cart. If the condition is met, you:
+8. Perform a condition with `when` to check that there are no existing rentals for the order and there are rental items in the cart. If the condition is met, you:
     1. Validate the rental items in the cart using the `validateRentalStep`.
     2. Create rental records for the rental items in the order using the `createRentalsForOrderStep`.
-8. Release the lock on the cart.
-9. Return the created order in the workflow response.
+9. Release the locks on the rental variants and the cart.
+10. Return the created order in the workflow response.
 
 ### b. Create Rental Orders API Route
 
