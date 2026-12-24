@@ -1,0 +1,1 @@
+{"slug":"/references/core_flows/Event/core_flows.Event.Workflows_Event","title":"Workflows_Event","frontmatter":{},"toc":[],"blocks":[{"kind":"linkList","items":[{"title":"discardFailedEventsWorkflow","href":"/references/medusa-workflows/discardFailedEventsWorkflow"},{"title":"retryFailedEventsWorkflow","href":"/references/medusa-workflows/retryFailedEventsWorkflow"}]}]}
