@@ -586,6 +586,77 @@ medusaIntegrationTestRunner({
         expect(result.total).toBe(62) // +1 is from taxes of the new item
       })
 
+      it("should fail to add inbound shipping when the option has no price in the order's currency", async () => {
+        const unpricedOption = (
+          await api.post(
+            "/admin/shipping-options",
+            {
+              name: "Unpriced return shipping",
+              service_zone_id: fulfillmentSet.service_zones[0].id,
+              shipping_profile_id: shippingProfile.id,
+              provider_id: shippingProviderId,
+              price_type: "flat",
+              type: {
+                label: "Test type",
+                description: "Test description",
+                code: "test-code",
+              },
+              prices: [],
+              rules: [
+                {
+                  operator: RuleOperator.EQ,
+                  attribute: "is_return",
+                  value: "true",
+                },
+              ],
+            },
+            adminHeaders
+          )
+        ).data.shipping_option
+
+        const exchangeId = (
+          await api.post(
+            "/admin/exchanges",
+            { order_id: order.id },
+            adminHeaders
+          )
+        ).data.exchange.id
+
+        await api.post(
+          `/admin/exchanges/${exchangeId}/inbound/items`,
+          { items: [{ id: order.items[0].id, quantity: 1 }] },
+          adminHeaders
+        )
+
+        const { response } = await api
+          .post(
+            `/admin/exchanges/${exchangeId}/inbound/shipping-method`,
+            { shipping_option_id: unpricedOption.id },
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(response.status).toBe(400)
+        expect(response.data.message).toBe(
+          `Shipping option ${unpricedOption.name} does not have a price for this order`
+        )
+
+        const { data } = await api.post(
+          `/admin/exchanges/${exchangeId}/inbound/shipping-method`,
+          { shipping_option_id: unpricedOption.id, custom_amount: 5 },
+          adminHeaders
+        )
+
+        expect(data.order_preview.shipping_methods).toEqual(
+          expect.arrayContaining([
+            expect.objectContaining({
+              shipping_option_id: unpricedOption.id,
+              amount: 5,
+            }),
+          ])
+        )
+      })
+
       it("Full flow with 2 orders", async () => {
         let result = await api.post(
           "/admin/exchanges",
