@@ -3930,7 +3930,7 @@ export const validateTicketOrderStep = createStep(
   async (order_id, { container, context }) => {
     if (!order_id) {return}
 
-    cancelOrderWorkflow(container).run({
+    await cancelOrderWorkflow(container).run({
       input: {
         order_id,
       },
@@ -4260,9 +4260,9 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
         if (!variant) {
           return {
             row_type: group.row_type,
-            total_seats: group.totalSeats,
+            total_seats: group.total_seats,
             available_seats: 0,
-            soldOut: true,
+            sold_out: true,
           }
         }
 
