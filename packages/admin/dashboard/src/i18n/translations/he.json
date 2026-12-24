@@ -4,6 +4,8 @@
     "fullList": "הכל",
     "ascending": "סדר עולה",
     "descending": "סדר יורד",
+    "showPassword": "הצג סיסמה",
+    "hidePassword": "הסתר סיסמה",
     "add": "הוסף",
     "start": "התחל",
     "end": "סיום",
@@ -3225,6 +3227,204 @@
       }
     }
   },
+  "events": {
+    "domain": "אירועים",
+    "subtitle": "אירועים שהאפליקציה שלך הפיקה, והמאזינים שמטפלים בהם.",
+    "tabs": {
+      "failed": "נכשלו",
+      "queue": "תור",
+      "subscribers": "מאזינים"
+    },
+    "status": {
+      "failed": "נכשל"
+    },
+    "unnamedSubscriber": "מאזין ללא שם",
+    "notRegistered": "לא רשום",
+    "attemptsOf": "{{attempts}} מתוך {{max}}",
+    "fields": {
+      "event": "אירוע",
+      "eventId": "מזהה אירוע",
+      "subscriber": "מאזין",
+      "failedSubscriber": "מאזין שנכשל",
+      "error": "שגיאה",
+      "createdAt": "נוצר",
+      "failedAt": "זמן הכשלה",
+      "attempts": "ניסיונות",
+      "orderingKey": "מפתח סדר",
+      "keptUntil": "נשמר עד",
+      "state": "מצב",
+      "delivery": "מסירה",
+      "listensTo": "מאזין ל",
+      "source": "מקור",
+      "failedEvents": "אירועים שנכשלו"
+    },
+    "actions": {
+      "retry": "נסה שוב",
+      "retryAll": "נסה שוב את כל הנכשלים",
+      "retryMatching": "נסה שוב את כל התואמים",
+      "discard": "מחק",
+      "refresh": "רענן"
+    },
+    "failed": {
+      "empty": {
+        "heading": "אין אירועים שנכשלו",
+        "description": "אירועים שנכשלו סופית נשמרים כאן לזמן מה, כדי שתוכל לתקן את הסיבה ולנסות אותם שוב."
+      },
+      "filtered": {
+        "heading": "אין תוצאות",
+        "description": "אין אירועים שנכשלו התואמים את קריטריוני הסינון הנוכחיים."
+      }
+    },
+    "retry": {
+      "title_one": "לנסות שוב {{count}} אירוע?",
+      "title_two": "לנסות שוב {{count}} אירועים?",
+      "title_many": "לנסות שוב {{count}} אירועים?",
+      "title_other": "לנסות שוב {{count}} אירועים?",
+      "titleSome_one": "לנסות שוב {{retryable}} מתוך {{count}} אירוע?",
+      "titleSome_two": "לנסות שוב {{retryable}} מתוך {{count}} אירועים?",
+      "titleSome_many": "לנסות שוב {{retryable}} מתוך {{count}} אירועים?",
+      "titleSome_other": "לנסות שוב {{retryable}} מתוך {{count}} אירועים?",
+      "titleNone_one": "לא ניתן לנסות שוב את האירוע הזה",
+      "titleNone_two": "לא ניתן לנסות שוב את האירועים האלה",
+      "titleNone_many": "לא ניתן לנסות שוב את האירועים האלה",
+      "titleNone_other": "לא ניתן לנסות שוב את האירועים האלה",
+      "titleLoading": "לנסות שוב אירועים?",
+      "checking": "בודק אילו אירועים ניתנים לניסיון חוזר.",
+      "description": "מאזינים שכבר הצליחו לא ירוצו שוב.",
+      "nothing": "לא נותרו אירועים שנכשלו לניסיון חוזר.",
+      "staysLabel_one": "אירוע {{count}} יישאר נכשל",
+      "staysLabel_two": "{{count}} אירועים יישארו נכשלים",
+      "staysLabel_many": "{{count}} אירועים יישארו נכשלים",
+      "staysLabel_other": "{{count}} אירועים יישארו נכשלים",
+      "staysMissing_one": "המאזין שנכשל אינו רשום עוד. רשום אותו מחדש כדי לנסות שוב.",
+      "staysMissing_two": "המאזינים שנכשלו אינם רשומים עוד. רשום אותם מחדש כדי לנסות שוב.",
+      "staysMissing_many": "המאזינים שנכשלו אינם רשומים עוד. רשום אותם מחדש כדי לנסות שוב.",
+      "staysMissing_other": "המאזינים שנכשלו אינם רשומים עוד. רשום אותם מחדש כדי לנסות שוב.",
+      "staysNoSubscriber": "לא נותר מאזין להרצה.",
+      "confirm_one": "לנסות שוב {{count}} אירוע",
+      "confirm_two": "לנסות שוב {{count}} אירועים",
+      "confirm_many": "לנסות שוב {{count}} אירועים",
+      "confirm_other": "לנסות שוב {{count}} אירועים",
+      "success_one": "אירוע {{count}} הועבר שוב לתור",
+      "success_two": "{{count}} אירועים הועברו שוב לתור",
+      "success_many": "{{count}} אירועים הועברו שוב לתור",
+      "success_other": "{{count}} אירועים הועברו שוב לתור",
+      "skipped_one": "אירוע {{count}} נותר נכשל",
+      "skipped_two": "{{count}} אירועים נותרו נכשלים",
+      "skipped_many": "{{count}} אירועים נותרו נכשלים",
+      "skipped_other": "{{count}} אירועים נותרו נכשלים",
+      "droppedLabel": "מאזינים שהוסרו יפספסו",
+      "dropped_one": "גם המאזין הזה נכשל, אך אינו רשום עוד. הוא לעולם לא יטפל באירועים האלה אחרי שהאחרים יצליחו.",
+      "dropped_two": "גם המאזינים האלה נכשלו, אך אינם רשומים עוד. הם לעולם לא יטפלו באירועים האלה אחרי שהאחרים יצליחו.",
+      "dropped_many": "גם המאזינים האלה נכשלו, אך אינם רשומים עוד. הם לעולם לא יטפלו באירועים האלה אחרי שהאחרים יצליחו.",
+      "dropped_other": "גם המאזינים האלה נכשלו, אך אינם רשומים עוד. הם לעולם לא יטפלו באירועים האלה אחרי שהאחרים יצליחו.",
+      "unverifiedLabel": "בדוק שהמאזין עדיין קיים",
+      "unverified_one": "מאזין ללא מזהה נכשל באירוע הזה, והשרת הזה אינו רושם אותו. אם גם העובדים שלך אינם רושמים אותו, הוא לעולם לא יטפל באירוע, שיימחק אם לא נותר מאזין אחר.",
+      "unverified_two": "מאזינים ללא מזהה נכשלו ב-{{count}} מהאירועים האלה, והשרת הזה אינו רושם אותם. אם גם העובדים שלך אינם רושמים אותם, הם לעולם לא יטפלו באירועים, שימחקו אם לא נותר מאזין אחר.",
+      "unverified_many": "מאזינים ללא מזהה נכשלו ב-{{count}} מהאירועים האלה, והשרת הזה אינו רושם אותם. אם גם העובדים שלך אינם רושמים אותם, הם לעולם לא יטפלו באירועים, שימחקו אם לא נותר מאזין אחר.",
+      "unverified_other": "מאזינים ללא מזהה נכשלו ב-{{count}} מהאירועים האלה, והשרת הזה אינו רושם אותם. אם גם העובדים שלך אינם רושמים אותם, הם לעולם לא יטפלו באירועים, שימחקו אם לא נותר מאזין אחר."
+    },
+    "discard": {
+      "title_one": "למחוק {{count}} אירוע?",
+      "title_two": "למחוק {{count}} אירועים?",
+      "title_many": "למחוק {{count}} אירועים?",
+      "title_other": "למחוק {{count}} אירועים?",
+      "description_one": "האירוע יימחק, והמאזינים שנכשלו בו לעולם לא יטפלו בו. לא ניתן לבטל פעולה זו.",
+      "description_two": "האירועים ימחקו, והמאזינים שנכשלו בהם לעולם לא יטפלו בהם. לא ניתן לבטל פעולה זו.",
+      "description_many": "האירועים ימחקו, והמאזינים שנכשלו בהם לעולם לא יטפלו בהם. לא ניתן לבטל פעולה זו.",
+      "description_other": "האירועים ימחקו, והמאזינים שנכשלו בהם לעולם לא יטפלו בהם. לא ניתן לבטל פעולה זו.",
+      "success_one": "אירוע {{count}} נמחק",
+      "success_two": "{{count}} אירועים נמחקו",
+      "success_many": "{{count}} אירועים נמחקו",
+      "success_other": "{{count}} אירועים נמחקו"
+    },
+    "queue": {
+      "updatedAt": "עודכן {{time}}",
+      "summary": {
+        "ready": "מוכן למסירה",
+        "readyDetail": "{{delivering}} במסירה, {{ready}} מוכנים",
+        "scheduled": "מתוזמן",
+        "scheduledDetail": "{{retrying}} בניסיון חוזר, {{scheduled}} בזמן מוגדר",
+        "blocked": "חסום או מוחזק",
+        "blockedDetail": "{{blocked}} מאחורי המפתח שלהם, {{held}} בתהליך עבודה",
+        "oldest": "האירוע המוכן הוותיק ביותר",
+        "oldestDetail": "הזמן שעבר מאז שהגיע מועדו"
+      },
+      "state": {
+        "delivering": "במסירה",
+        "ready": "מוכן",
+        "retrying": "בניסיון חוזר",
+        "scheduled": "מתוזמן",
+        "blocked": "חסום",
+        "held": "מוחזק"
+      },
+      "delivery": {
+        "delivering": "עכשיו",
+        "ready": "העובד הפנוי הבא",
+        "retrying": "אחרי השהיה",
+        "scheduled": "בזמן מוגדר",
+        "blocked": "אחרי אירוע קודם למפתח הזה",
+        "held": "כשתהליך העבודה שלו יסתיים"
+      },
+      "empty": {
+        "heading": "התור ריק",
+        "description": "אירועים מופיעים כאן עד שכל המאזינים שלהם טיפלו בהם."
+      },
+      "filtered": {
+        "heading": "אין תוצאות",
+        "description": "אין אירועים בתור התואמים את קריטריוני הסינון הנוכחיים."
+      }
+    },
+    "subscribers": {
+      "subtitle": "המאזינים הרשומים באפליקציה שלך, בתוספים ובמודולים.",
+      "everyEvent": "כל האירועים",
+      "inProcess": "בתוך התהליך",
+      "inProcessHint": "פועל על המופע שמפיק את האירוע. הוא אינו נכנס לתור ואינו נשלח לניסיון חוזר.",
+      "notRegisteredHint": "אירועים שנכשלו מציינים מאזין זה, אך האפליקציה שלך כבר אינה רושמת אותו.",
+      "empty": {
+        "heading": "אין מאזינים",
+        "description": "מאזינים שתוסיף לאפליקציה שלך יופיעו כאן."
+      },
+      "filtered": {
+        "heading": "אין תוצאות",
+        "description": "אין מאזינים התואמים לחיפוש שלך."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "לא ניתן לנסות שוב את האירוע הזה",
+        "missing_one": "{{ids}} נכשל, ואינו רשום עוד. רשום אותו מחדש כדי לנסות שוב.",
+        "missing_two": "{{ids}} נכשלו, ואינם רשומים עוד. רשום אותם מחדש כדי לנסות שוב.",
+        "missing_many": "{{ids}} נכשלו, ואינם רשומים עוד. רשום אותם מחדש כדי לנסות שוב.",
+        "missing_other": "{{ids}} נכשלו, ואינם רשומים עוד. רשום אותם מחדש כדי לנסות שוב.",
+        "noSubscriber": "לא נותר מאזין להרצה."
+      },
+      "subscriberStatus": {
+        "succeeded": "הצליח",
+        "failed": "נכשל",
+        "unfinished": "לא הסתיים",
+        "not_run": "טרם רץ"
+      },
+      "wontRunAgain": "לא ירוץ שוב",
+      "notRegisteredHint": "האפליקציה שלך כבר אינה רושמת את המאזין הזה.",
+      "noSubscribers": "אין מאזין רשום לאירוע הזה.",
+      "stacksHidden": "מוצגות רק הודעות השגיאה. אין לך הרשאה לראות את עקבות המחסנית."
+    },
+    "payload": {
+      "header": "מטען",
+      "hidden": "ערכים רגישים מוסתרים.",
+      "hiddenAudited": "ערכים רגישים מוסתרים. חשיפתם נרשמת ביומני הביקורת.",
+      "revealed": "מוצג המטען המלא.",
+      "forbidden": "ערכים רגישים מוסתרים. אין לך הרשאה לחשוף אותם.",
+      "revealAction": "חשוף",
+      "hideAction": "הסתר"
+    },
+    "unsupported": {
+      "heading": "מנגנון האירועים הזה אינו שומר אירועים",
+      "description": "השתמש במודול האירועים של Postgres כדי לראות אירועים בתור ולנסות שוב אירועים שנכשלו.",
+      "action": "קרא את מדריך ההתקנה"
+    }
+  },
   "translations": {
     "domain": "תרגומים",
     "settings": {
@@ -3711,8 +3911,135 @@
     "stepsCompletedLabel_two": "{{completed}} מתוך {{count}} שלבים",
     "stepsCompletedLabel_many": "{{completed}} מתוך {{count}} שלבים",
     "stepsCompletedLabel_other": "{{completed}} מתוך {{count}} שלבים",
+    "views": {
+      "label": "סינון לפי התקדמות",
+      "all": "הכול",
+      "in_progress": "בתהליך",
+      "needs_attention": "דורש טיפול",
+      "finished": "הסתיים"
+    },
+    "fields": {
+      "workflow": "תהליך עבודה",
+      "notableStep": "שלב נוכחי או שנכשל",
+      "duration": "משך",
+      "started": "התחיל",
+      "startedBy": "התחיל על ידי",
+      "runId": "מזהה הרצה",
+      "keptUntil": "נשמר עד"
+    },
+    "scheduledFor": "משימה, {{date}}",
+    "notFinished": "לא הסתיים",
+    "noExpiry": "ללא תאריך תפוגה",
+    "startedBy": {
+      "workflow": "תהליך עבודה אחר",
+      "job": "תזמון משימה",
+      "code": "API או קוד"
+    },
+    "status": {
+      "pending": "טרם התחיל",
+      "running": "רץ",
+      "waiting": "ממתין",
+      "compensating": "משחזר",
+      "succeeded": "הצליח",
+      "compensated": "שוחזר",
+      "cancelled": "בוטל",
+      "failed": "שחזור נכשל"
+    },
+    "stepStatus": {
+      "pending": "טרם התחיל",
+      "running": "רץ",
+      "waiting": "ממתין",
+      "retry_scheduled": "מנסה שוב",
+      "succeeded": "הצליח",
+      "skipped": "דולג",
+      "failed": "נכשל",
+      "timed_out": "פג הזמן",
+      "compensating": "משחזר",
+      "compensated": "שוחזר",
+      "compensation_failed": "שחזור נכשל",
+      "not_reached": "לא הגיע לשלב זה"
+    },
+    "run": {
+      "again": "הרץ שוב",
+      "title": "להריץ את {{name}}?",
+      "confirm": "הרץ",
+      "againDescription": "הפעולה מתחילה הרצה חדשה עם אותו קלט. כל מה שתהליך העבודה עושה, כגון יצירת רשומות או שליחת מיילים, יתבצע שוב.",
+      "success": "{{name}} התחיל",
+      "failed": "{{name}} נכשל"
+    },
+    "cancel": {
+      "action": "בטל הרצה",
+      "keep": "המשך להריץ",
+      "title": "לבטל את ההרצה הזו?",
+      "description": "השלבים שכבר הושלמו ישוחזרו, היכן שהם תומכים בכך. לא ניתן להמשיך את ההרצה לאחר מכן.",
+      "success": "ההרצה בוטלה",
+      "revertFailed": "ההרצה בוטלה, אך לא ניתן היה לשחזר חלק מהשלבים"
+    },
+    "notice": {
+      "failedTitle": "{{step}} נכשל",
+      "timedOutTitle": "{{step}} פג הזמן",
+      "revertFailedTitle_one": "שלב {{count}} לא ניתן היה לשחזר, ולכן ייתכן שהנתונים אינם עקביים",
+      "revertFailedTitle_two": "{{count}} שלבים לא ניתן היה לשחזר, ולכן ייתכן שהנתונים אינם עקביים",
+      "revertFailedTitle_many": "{{count}} שלבים לא ניתן היה לשחזר, ולכן ייתכן שהנתונים אינם עקביים",
+      "revertFailedTitle_other": "{{count}} שלבים לא ניתן היה לשחזר, ולכן ייתכן שהנתונים אינם עקביים",
+      "revertFailedBody": "שחזור {{step}} נכשל: {{message}}. טפל בסיבה, ואז נסה לשחזר שוב.",
+      "failedBody": "ההרצה נעצרה ולא ניתן היה לשחזר אותה.",
+      "retryRevert": "נסה לשחזר שוב",
+      "retryRevertSuccess": "שאר השלבים שוחזרו",
+      "retryRevertFailed": "חלק מהשלבים עדיין לא ניתנים לשחזור",
+      "waitingTitle": "ממתין לתגובה ל-{{step}}",
+      "waitingBody": "השלב הזה יושלם כאשר האפליקציה שלך או משתמש יגיבו.",
+      "waitingDeadline": "אם אף אחד לא יגיב עד {{date}}, פג הזמן של השלב.",
+      "retryingTitle": "מנסה שוב את {{step}}",
+      "retryingBody": "ניסיון {{attempt}} נכשל: {{message}}"
+    },
+    "completeStep": {
+      "action": "השלם שלב",
+      "description": "ההרצה תמשיך עם השלבים שרצים לאחר השלב הזה. לא ניתן לבטל פעולה זו.",
+      "outputLabel": "פלט",
+      "outputHint": "JSON שהשלבים הבאים מקבלים כתוצאה של שלב זה.",
+      "invalidJson": "הזן JSON תקין",
+      "success": "השלב הושלם"
+    },
+    "failStep": {
+      "action": "סמן שלב כנכשל",
+      "title": "לסמן את {{step}} ככשל?",
+      "description": "אם לשלב לא נותרו ניסיונות חוזרים, ההרצה תיכשל ושלביה שהושלמו ישוחזרו.",
+      "reason": "נכשל ידנית מהניהול",
+      "success": "השלב נכשל"
+    },
+    "steps": {
+      "title": "שלבים",
+      "step": "שלב",
+      "nested": "מקונן",
+      "async": "אסינכרוני",
+      "selected": "שלב נבחר",
+      "attempts": "ניסיונות",
+      "timesOut": "זמן קצוב",
+      "maxRetries": "ניסיונות חוזרים",
+      "revertible": "ניתן לשחזור",
+      "yes": "כן",
+      "no": "לא",
+      "none": "אין",
+      "nestedExecution": "הרצה מקוננת",
+      "viewExecution": "הצג את {{name}}",
+      "error": "שגיאה",
+      "revertError": "שגיאת שחזור",
+      "output": "פלט",
+      "revertInput": "קלט לשחזור"
+    },
+    "inputTitle": "קלט",
+    "resultTitle": "תוצאה",
     "list": {
-      "noRecordsMessage": "טרם בוצעו תהליכי עבודה."
+      "noRecordsMessage": "טרם בוצעו תהליכי עבודה.",
+      "empty": {
+        "heading": "אין הרצות",
+        "description": "הרצות של תהליכי עבודה שנשמרות לאחר סיומן מופיעות כאן."
+      },
+      "filtered": {
+        "heading": "אין תוצאות",
+        "description": "אין הרצות התואמות לסינונים הנוכחיים."
+      }
     },
     "history": {
       "sectionTitle": "היסטוריה",
@@ -4100,6 +4427,16 @@
     "saveAsNew": "שמור כתצוגה חדשה",
     "updateDefaultForEveryone": "עדכן ברירת מחדל לכולם",
     "updateViewName": "עדכן תצוגה",
+    "saveDialog": {
+      "editTitle": "ערוך שם תצוגה",
+      "createDescription": "שמור את התצורה הנוכחית כתצוגה חדשה",
+      "editDescription": "שנה את שם התצוגה השמורה",
+      "nameLabel": "שם התצוגה",
+      "namePlaceholder": "הזן שם תצוגה",
+      "nameRequired": "שם הוא שדה חובה",
+      "nameEmpty": "השם אינו יכול להיות ריק",
+      "update": "עדכן"
+    },
     "prompts": {
       "updateDefault": {
         "title": "עדכן תצוגת ברירת מחדל",
@@ -4205,6 +4542,8 @@
       "service_zone": "אזורי שירות",
       "file": "קבצים",
       "audit_log": "יומני ביקורת",
+      "event": "אירועים",
+      "event_payload": "מטענים של אירועים",
       "notification": "התראות",
       "workflow_execution": "ביצועי תהליכי עבודה",
       "search_index": "אינדקסי חיפוש",

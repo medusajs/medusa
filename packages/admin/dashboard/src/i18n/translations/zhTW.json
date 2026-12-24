@@ -4,6 +4,8 @@
     "fullList": "全部",
     "ascending": "升序",
     "descending": "降序",
+    "showPassword": "顯示密碼",
+    "hidePassword": "隱藏密碼",
     "add": "新增",
     "start": "開始",
     "end": "結束",
@@ -3136,6 +3138,162 @@
       }
     }
   },
+  "events": {
+    "domain": "事件",
+    "subtitle": "應用程式發出的事件，以及處理這些事件的訂閱者。",
+    "tabs": {
+      "failed": "失敗",
+      "queue": "佇列",
+      "subscribers": "訂閱者"
+    },
+    "status": {
+      "failed": "失敗"
+    },
+    "unnamedSubscriber": "未命名的訂閱者",
+    "notRegistered": "未註冊",
+    "attemptsOf": "{{attempts}} / {{max}}",
+    "fields": {
+      "event": "事件",
+      "eventId": "事件 ID",
+      "subscriber": "訂閱者",
+      "failedSubscriber": "失敗的訂閱者",
+      "error": "錯誤",
+      "createdAt": "建立時間",
+      "failedAt": "失敗時間",
+      "attempts": "嘗試次數",
+      "orderingKey": "排序鍵",
+      "keptUntil": "保留至",
+      "state": "狀態",
+      "delivery": "投遞",
+      "listensTo": "監聽",
+      "source": "來源",
+      "failedEvents": "失敗的事件"
+    },
+    "actions": {
+      "retry": "重試",
+      "retryAll": "重試所有失敗事件",
+      "retryMatching": "重試所有符合條件的事件",
+      "discard": "捨棄",
+      "refresh": "重新整理"
+    },
+    "failed": {
+      "empty": {
+        "heading": "沒有失敗的事件",
+        "description": "永久失敗的事件會在此保留一段時間，方便您修正原因後重試。"
+      },
+      "filtered": {
+        "heading": "沒有結果",
+        "description": "沒有符合目前篩選條件的失敗事件。"
+      }
+    },
+    "retry": {
+      "title_other": "要重試 {{count}} 個事件嗎？",
+      "titleSome_other": "要重試 {{count}} 個事件中的 {{retryable}} 個嗎？",
+      "titleNone_other": "這些事件無法重試",
+      "titleLoading": "要重試事件嗎？",
+      "checking": "正在檢查哪些事件可以重試。",
+      "description": "已成功的訂閱者不會再次執行。",
+      "nothing": "沒有可重試的失敗事件。",
+      "staysLabel_other": "{{count}} 個事件將保持失敗",
+      "staysMissing_other": "失敗的訂閱者已不再註冊。請重新註冊後再重試。",
+      "staysNoSubscriber": "沒有剩餘的訂閱者可以執行。",
+      "confirm_other": "重試 {{count}} 個事件",
+      "success_other": "已將 {{count}} 個事件重新加入佇列",
+      "skipped_other": "{{count}} 個事件仍然失敗",
+      "droppedLabel": "已移除的訂閱者將被略過",
+      "dropped_other": "這些訂閱者也曾失敗，但已不再註冊。其他訂閱者成功後，它們將永遠不會處理這些事件。",
+      "unverifiedLabel": "請確認訂閱者仍然存在",
+      "unverified_other": "沒有 ID 的訂閱者在其中 {{count}} 個事件上失敗，且此伺服器未註冊它們。如果您的工作程序也未註冊它們，這些事件將永遠無法被處理；若再無其他訂閱者，這些事件將被刪除。"
+    },
+    "discard": {
+      "title_other": "要捨棄 {{count}} 個事件嗎？",
+      "description_other": "這些事件將被刪除，其失敗的訂閱者將永遠不會處理它們。此操作無法復原。",
+      "success_other": "已捨棄 {{count}} 個事件"
+    },
+    "queue": {
+      "updatedAt": "更新於 {{time}}",
+      "summary": {
+        "ready": "可投遞",
+        "readyDetail": "{{delivering}} 個投遞中，{{ready}} 個待投遞",
+        "scheduled": "已排程",
+        "scheduledDetail": "{{retrying}} 個重試中，{{scheduled}} 個定時投遞",
+        "blocked": "受阻或暫停",
+        "blockedDetail": "{{blocked}} 個在同一排序鍵後等待，{{held}} 個在工作流程中暫停",
+        "oldest": "最舊的待投遞事件",
+        "oldestDetail": "自應投遞時間起經過的時間"
+      },
+      "state": {
+        "delivering": "投遞中",
+        "ready": "待投遞",
+        "retrying": "重試中",
+        "scheduled": "已排程",
+        "blocked": "受阻",
+        "held": "暫停"
+      },
+      "delivery": {
+        "delivering": "立即",
+        "ready": "下一個空閒的工作程序",
+        "retrying": "延遲後",
+        "scheduled": "指定時間",
+        "blocked": "在此排序鍵的較早事件之後",
+        "held": "工作流程完成時"
+      },
+      "empty": {
+        "heading": "佇列是空的",
+        "description": "事件會保留在此處，直到所有訂閱者都處理完成。"
+      },
+      "filtered": {
+        "heading": "沒有結果",
+        "description": "沒有符合目前篩選條件的佇列事件。"
+      }
+    },
+    "subscribers": {
+      "subtitle": "應用程式、外掛與模組中註冊的訂閱者。",
+      "everyEvent": "所有事件",
+      "inProcess": "行程內",
+      "inProcessHint": "在發出事件的執行個體上執行。不會排入佇列，也不會重試。",
+      "notRegisteredHint": "失敗的事件指向此訂閱者，但您的應用程式已不再註冊它。",
+      "empty": {
+        "heading": "沒有訂閱者",
+        "description": "您在應用程式中新增的訂閱者將顯示在此處。"
+      },
+      "filtered": {
+        "heading": "沒有結果",
+        "description": "沒有符合搜尋條件的訂閱者。"
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "此事件無法重試",
+        "missing_other": "{{ids}} 已失敗，且已不再註冊。請重新註冊後再重試。",
+        "noSubscriber": "沒有剩餘的訂閱者可以執行。"
+      },
+      "subscriberStatus": {
+        "succeeded": "已成功",
+        "failed": "失敗",
+        "unfinished": "未完成",
+        "not_run": "尚未執行"
+      },
+      "wontRunAgain": "不會再執行",
+      "notRegisteredHint": "您的應用程式已不再註冊此訂閱者。",
+      "noSubscribers": "此事件沒有註冊任何訂閱者。",
+      "stacksHidden": "僅顯示錯誤訊息。您沒有權限查看堆疊追蹤。"
+    },
+    "payload": {
+      "header": "酬載",
+      "hidden": "敏感值已隱藏。",
+      "hiddenAudited": "敏感值已隱藏。顯示這些值的操作會記錄在稽核日誌中。",
+      "revealed": "正在顯示完整酬載。",
+      "forbidden": "敏感值已隱藏。您沒有權限顯示這些值。",
+      "revealAction": "顯示",
+      "hideAction": "隱藏"
+    },
+    "unsupported": {
+      "heading": "此事件匯流排不保留事件",
+      "description": "使用 Postgres 事件模組來查看佇列中的事件，並重試失敗的事件。",
+      "action": "閱讀設定指南"
+    }
+  },
   "translations": {
     "domain": "翻譯",
     "settings": {
@@ -3604,8 +3762,132 @@
     "progressLabel": "進度",
     "stepsCompletedLabel_one": "{{completed}} / {{count}} 個步驟",
     "stepsCompletedLabel_other": "{{completed}} / {{count}} 個步驟",
+    "views": {
+      "label": "依進度篩選",
+      "all": "全部",
+      "in_progress": "進行中",
+      "needs_attention": "需要處理",
+      "finished": "已完成"
+    },
+    "fields": {
+      "workflow": "工作流程",
+      "notableStep": "目前或失敗的步驟",
+      "duration": "持續時間",
+      "started": "開始時間",
+      "startedBy": "啟動者",
+      "runId": "執行 ID",
+      "keptUntil": "保留至"
+    },
+    "scheduledFor": "排程任務，{{date}}",
+    "notFinished": "尚未完成",
+    "noExpiry": "無到期日",
+    "startedBy": {
+      "workflow": "其他工作流程",
+      "job": "排程任務",
+      "code": "API 或程式碼"
+    },
+    "status": {
+      "pending": "尚未開始",
+      "running": "執行中",
+      "waiting": "等待中",
+      "compensating": "回復中",
+      "succeeded": "已成功",
+      "compensated": "已回復",
+      "cancelled": "已取消",
+      "failed": "回復失敗"
+    },
+    "stepStatus": {
+      "pending": "尚未開始",
+      "running": "執行中",
+      "waiting": "等待中",
+      "retry_scheduled": "重試中",
+      "succeeded": "已成功",
+      "skipped": "已略過",
+      "failed": "失敗",
+      "timed_out": "逾時",
+      "compensating": "回復中",
+      "compensated": "已回復",
+      "compensation_failed": "回復失敗",
+      "not_reached": "未到達"
+    },
+    "run": {
+      "again": "再次執行",
+      "title": "要執行 {{name}} 嗎？",
+      "confirm": "執行",
+      "againDescription": "這將以相同的輸入開始新的執行。工作流程所做的任何操作，例如建立記錄或寄送電子郵件，都會再次發生。",
+      "success": "{{name}} 已開始",
+      "failed": "{{name}} 失敗"
+    },
+    "cancel": {
+      "action": "取消執行",
+      "keep": "繼續執行",
+      "title": "要取消此次執行嗎？",
+      "description": "已完成的步驟（若支援）將會回復。之後無法恢復此次執行。",
+      "success": "執行已取消",
+      "revertFailed": "執行已取消，但部分步驟無法回復"
+    },
+    "notice": {
+      "failedTitle": "{{step}} 失敗",
+      "timedOutTitle": "{{step}} 逾時",
+      "revertFailedTitle_other": "{{count}} 個步驟無法回復，因此資料可能不一致",
+      "revertFailedBody": "回復 {{step}} 失敗：{{message}}。請先修正原因，然後重試回復。",
+      "failedBody": "執行已停止，且無法回復。",
+      "retryRevert": "重試回復",
+      "retryRevertSuccess": "其餘步驟已回復",
+      "retryRevertFailed": "仍有部分步驟無法回復",
+      "waitingTitle": "等待 {{step}} 的回應",
+      "waitingBody": "此步驟會在您的應用程式或使用者回應後完成。",
+      "waitingDeadline": "若在 {{date}} 前沒有任何回應，此步驟將逾時。",
+      "retryingTitle": "正在重試 {{step}}",
+      "retryingBody": "第 {{attempt}} 次嘗試失敗：{{message}}"
+    },
+    "completeStep": {
+      "action": "完成步驟",
+      "description": "執行將接續此步驟之後的步驟。此操作無法復原。",
+      "outputLabel": "輸出",
+      "outputHint": "後續步驟將接收此 JSON 作為此步驟的結果。",
+      "invalidJson": "請輸入有效的 JSON",
+      "success": "步驟已完成"
+    },
+    "failStep": {
+      "action": "使步驟失敗",
+      "title": "要使 {{step}} 失敗嗎？",
+      "description": "若此步驟已無剩餘重試次數，執行將失敗，且其已完成的步驟將被回復。",
+      "reason": "由管理後台手動設為失敗",
+      "success": "步驟已設為失敗"
+    },
+    "steps": {
+      "title": "步驟",
+      "step": "步驟",
+      "nested": "巢狀",
+      "async": "非同步",
+      "selected": "選取的步驟",
+      "attempts": "嘗試次數",
+      "timesOut": "逾時時間",
+      "maxRetries": "重試次數",
+      "revertible": "可回復",
+      "yes": "是",
+      "no": "否",
+      "none": "無",
+      "nestedExecution": "巢狀執行",
+      "viewExecution": "檢視 {{name}}",
+      "error": "錯誤",
+      "revertError": "回復錯誤",
+      "output": "輸出",
+      "revertInput": "回復輸入"
+    },
+    "inputTitle": "輸入",
+    "resultTitle": "結果",
     "list": {
-      "noRecordsMessage": "尚未執行任何工作流程。"
+      "noRecordsMessage": "尚未執行任何工作流程。",
+      "empty": {
+        "heading": "沒有執行紀錄",
+        "description": "工作流程執行完成後若仍被保留，將顯示在此處。"
+      },
+      "filtered": {
+        "heading": "沒有結果",
+        "description": "沒有符合目前篩選條件的執行。"
+      }
     },
     "history": {
       "sectionTitle": "歷史記錄",
@@ -3979,6 +4261,16 @@
     "saveAsNew": "儲存為新視圖",
     "updateDefaultForEveryone": "為所有人更新預設值",
     "updateViewName": "更新視圖",
+    "saveDialog": {
+      "editTitle": "編輯視圖名稱",
+      "createDescription": "將目前的設定儲存為新視圖",
+      "editDescription": "變更已儲存視圖的名稱",
+      "nameLabel": "視圖名稱",
+      "namePlaceholder": "輸入視圖名稱",
+      "nameRequired": "名稱為必填",
+      "nameEmpty": "名稱不可為空",
+      "update": "更新"
+    },
     "prompts": {
       "updateDefault": {
         "title": "更新預設視圖",
@@ -4084,6 +4376,8 @@
       "service_zone": "服務區域",
       "file": "檔案",
       "audit_log": "稽核日誌",
+      "event": "事件",
+      "event_payload": "事件酬載",
       "notification": "通知",
       "workflow_execution": "工作流程執行",
       "search_index": "搜尋索引",

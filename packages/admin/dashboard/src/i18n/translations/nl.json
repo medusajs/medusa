@@ -4,6 +4,8 @@
     "fullList": "Alles",
     "ascending": "Oplopend",
     "descending": "Aflopend",
+    "showPassword": "Wachtwoord tonen",
+    "hidePassword": "Wachtwoord verbergen",
     "add": "Toevoegen",
     "start": "Start",
     "end": "Einde",
@@ -3149,6 +3151,176 @@
       }
     }
   },
+  "events": {
+    "domain": "Events",
+    "subtitle": "Events die uw applicatie heeft uitgezonden, en de subscribers die ze verwerken.",
+    "tabs": {
+      "failed": "Mislukt",
+      "queue": "Wachtrij",
+      "subscribers": "Subscribers"
+    },
+    "status": {
+      "failed": "Mislukt"
+    },
+    "unnamedSubscriber": "Naamloze subscriber",
+    "notRegistered": "Niet geregistreerd",
+    "attemptsOf": "{{attempts}} van {{max}}",
+    "fields": {
+      "event": "Event",
+      "eventId": "Event-ID",
+      "subscriber": "Subscriber",
+      "failedSubscriber": "Mislukte subscriber",
+      "error": "Fout",
+      "createdAt": "Aangemaakt",
+      "failedAt": "Mislukt op",
+      "attempts": "Pogingen",
+      "orderingKey": "Ordeningssleutel",
+      "keptUntil": "Bewaard tot",
+      "state": "Status",
+      "delivery": "Levering",
+      "listensTo": "Luistert naar",
+      "source": "Bron",
+      "failedEvents": "Mislukte events"
+    },
+    "actions": {
+      "retry": "Opnieuw proberen",
+      "retryAll": "Alle mislukte opnieuw proberen",
+      "retryMatching": "Alle overeenkomende opnieuw proberen",
+      "discard": "Verwijderen",
+      "refresh": "Vernieuwen"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Geen mislukte events",
+        "description": "Events die definitief zijn mislukt, worden hier een tijdje bewaard, zodat u de oorzaak kunt oplossen en ze opnieuw kunt proberen."
+      },
+      "filtered": {
+        "heading": "Geen resultaten",
+        "description": "Geen mislukte events voldoen aan de huidige filtercriteria."
+      }
+    },
+    "retry": {
+      "title_one": "{{count}} event opnieuw proberen?",
+      "title_other": "{{count}} events opnieuw proberen?",
+      "titleSome_one": "{{retryable}} van {{count}} event opnieuw proberen?",
+      "titleSome_other": "{{retryable}} van {{count}} events opnieuw proberen?",
+      "titleNone_one": "Dit event kan niet opnieuw worden geprobeerd",
+      "titleNone_other": "Deze events kunnen niet opnieuw worden geprobeerd",
+      "titleLoading": "Events opnieuw proberen?",
+      "checking": "Controleren welke events opnieuw kunnen worden geprobeerd.",
+      "description": "Subscribers die al geslaagd zijn, worden niet opnieuw uitgevoerd.",
+      "nothing": "Er zijn geen mislukte events meer om opnieuw te proberen.",
+      "staysLabel_one": "{{count}} event blijft mislukt",
+      "staysLabel_other": "{{count}} events blijven mislukt",
+      "staysMissing_one": "De subscriber die is mislukt, is niet langer geregistreerd. Registreer deze subscriber opnieuw om opnieuw te proberen.",
+      "staysMissing_other": "De subscribers die zijn mislukt, zijn niet langer geregistreerd. Registreer deze subscribers opnieuw om opnieuw te proberen.",
+      "staysNoSubscriber": "Er is geen subscriber meer over om uit te voeren.",
+      "confirm_one": "{{count}} event opnieuw proberen",
+      "confirm_other": "{{count}} events opnieuw proberen",
+      "success_one": "{{count}} event is opnieuw in de wachtrij geplaatst",
+      "success_other": "{{count}} events zijn opnieuw in de wachtrij geplaatst",
+      "skipped_one": "{{count}} event bleef mislukt",
+      "skipped_other": "{{count}} events bleven mislukt",
+      "droppedLabel": "Verwijderde subscribers komen niet meer aan bod",
+      "dropped_one": "Deze subscriber is ook mislukt, maar is niet langer geregistreerd. Zodra de andere subscribers zijn geslaagd, verwerkt deze subscriber deze events nooit meer.",
+      "dropped_other": "Deze subscribers zijn ook mislukt, maar zijn niet langer geregistreerd. Zodra de andere subscribers zijn geslaagd, verwerken deze subscribers deze events nooit meer.",
+      "unverifiedLabel": "Controleer of de subscriber nog bestaat",
+      "unverified_one": "Een subscriber zonder ID is bij {{count}} van deze events mislukt, maar deze server registreert die subscriber niet. Als uw workers dat ook niet doen, wordt het event nooit verwerkt en wordt het verwijderd als er geen andere subscriber meer over is.",
+      "unverified_other": "Subscribers zonder ID zijn bij {{count}} van deze events mislukt, maar deze server registreert die subscribers niet. Als uw workers dat ook niet doen, worden de events nooit verwerkt en verwijderd als er geen andere subscriber meer over is."
+    },
+    "discard": {
+      "title_one": "{{count}} event verwijderen?",
+      "title_other": "{{count}} events verwijderen?",
+      "description_one": "Het event wordt verwijderd en de mislukte subscribers ervan verwerken het nooit meer. Dit kan niet ongedaan worden gemaakt.",
+      "description_other": "De events worden verwijderd en de mislukte subscribers ervan verwerken ze nooit meer. Dit kan niet ongedaan worden gemaakt.",
+      "success_one": "{{count}} event is verwijderd",
+      "success_other": "{{count}} events zijn verwijderd"
+    },
+    "queue": {
+      "updatedAt": "Bijgewerkt {{time}}",
+      "summary": {
+        "ready": "Klaar om te leveren",
+        "readyDetail": "{{delivering}} in levering, {{ready}} klaar",
+        "scheduled": "Gepland",
+        "scheduledDetail": "{{retrying}} opnieuw proberen, {{scheduled}} op een vast moment",
+        "blocked": "Geblokkeerd of vastgehouden",
+        "blockedDetail": "{{blocked}} achter hun sleutel, {{held}} in een workflow",
+        "oldest": "Oudste klaarstaande event",
+        "oldestDetail": "Tijd sinds het geplande moment"
+      },
+      "state": {
+        "delivering": "Wordt geleverd",
+        "ready": "Klaar",
+        "retrying": "Opnieuw proberen",
+        "scheduled": "Gepland",
+        "blocked": "Geblokkeerd",
+        "held": "Vastgehouden"
+      },
+      "delivery": {
+        "delivering": "Nu",
+        "ready": "Eerstvolgende vrije worker",
+        "retrying": "Na een vertraging",
+        "scheduled": "Op een vast moment",
+        "blocked": "Na een eerder event voor deze sleutel",
+        "held": "Wanneer de workflow is afgerond"
+      },
+      "empty": {
+        "heading": "De wachtrij is leeg",
+        "description": "Events verschijnen hier totdat al hun subscribers ze hebben verwerkt."
+      },
+      "filtered": {
+        "heading": "Geen resultaten",
+        "description": "Geen events in de wachtrij voldoen aan de huidige filtercriteria."
+      }
+    },
+    "subscribers": {
+      "subtitle": "De subscribers die zijn geregistreerd in uw applicatie, plugins en modules.",
+      "everyEvent": "Elk event",
+      "inProcess": "In proces",
+      "inProcessHint": "Wordt uitgevoerd op de instantie die het event uitzendt. Het wordt niet in de wachtrij geplaatst en niet opnieuw geprobeerd.",
+      "notRegisteredHint": "Mislukte events noemen deze subscriber, maar uw applicatie registreert deze subscriber niet langer.",
+      "empty": {
+        "heading": "Geen subscribers",
+        "description": "Subscribers die u aan uw applicatie toevoegt, verschijnen hier."
+      },
+      "filtered": {
+        "heading": "Geen resultaten",
+        "description": "Geen subscribers voldoen aan uw zoekopdracht."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Dit event kan niet opnieuw worden geprobeerd",
+        "missing_one": "{{ids}} is mislukt en niet langer geregistreerd. Registreer deze subscriber opnieuw om het event opnieuw te proberen.",
+        "missing_other": "{{ids}} zijn mislukt en niet langer geregistreerd. Registreer deze subscribers opnieuw om de events opnieuw te proberen.",
+        "noSubscriber": "Er is geen subscriber meer over om uit te voeren."
+      },
+      "subscriberStatus": {
+        "succeeded": "Geslaagd",
+        "failed": "Mislukt",
+        "unfinished": "Niet afgerond",
+        "not_run": "Niet uitgevoerd"
+      },
+      "wontRunAgain": "Wordt niet opnieuw uitgevoerd",
+      "notRegisteredHint": "Uw applicatie registreert deze subscriber niet langer.",
+      "noSubscribers": "Er is geen subscriber geregistreerd voor dit event.",
+      "stacksHidden": "Alleen foutmeldingen worden getoond. U heeft geen toestemming om stacktraces te bekijken."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "Gevoelige waarden zijn verborgen.",
+      "hiddenAudited": "Gevoelige waarden zijn verborgen. Het tonen ervan wordt vastgelegd in de auditlogs.",
+      "revealed": "De volledige payload wordt getoond.",
+      "forbidden": "Gevoelige waarden zijn verborgen. U heeft geen toestemming om ze te tonen.",
+      "revealAction": "Tonen",
+      "hideAction": "Verbergen"
+    },
+    "unsupported": {
+      "heading": "Deze event bus bewaart geen events",
+      "description": "Gebruik de Postgres Event Module om events in de wachtrij te bekijken en mislukte events opnieuw te proberen.",
+      "action": "Lees de installatiehandleiding"
+    }
+  },
   "translations": {
     "domain": "Vertalingen",
     "settings": {
@@ -3618,8 +3790,133 @@
     "progressLabel": "Voortgang",
     "stepsCompletedLabel_one": "{{completed}} van {{count}} stap",
     "stepsCompletedLabel_other": "{{completed}} van {{count}} stappen",
+    "views": {
+      "label": "Filteren op voortgang",
+      "all": "Alle",
+      "in_progress": "Lopend",
+      "needs_attention": "Vereist aandacht",
+      "finished": "Afgerond"
+    },
+    "fields": {
+      "workflow": "Workflow",
+      "notableStep": "Huidige of mislukte stap",
+      "duration": "Duur",
+      "started": "Gestart",
+      "startedBy": "Gestart door",
+      "runId": "Run-ID",
+      "keptUntil": "Bewaard tot"
+    },
+    "scheduledFor": "Job, {{date}}",
+    "notFinished": "Niet afgerond",
+    "noExpiry": "Geen vervaldatum",
+    "startedBy": {
+      "workflow": "Een andere workflow",
+      "job": "Jobschema",
+      "code": "API of code"
+    },
+    "status": {
+      "pending": "Niet gestart",
+      "running": "Lopend",
+      "waiting": "In afwachting",
+      "compensating": "Terugdraaien",
+      "succeeded": "Voltooid",
+      "compensated": "Teruggedraaid",
+      "cancelled": "Geannuleerd",
+      "failed": "Terugdraaien mislukt"
+    },
+    "stepStatus": {
+      "pending": "Niet gestart",
+      "running": "Lopend",
+      "waiting": "In afwachting",
+      "retry_scheduled": "Opnieuw proberen",
+      "succeeded": "Voltooid",
+      "skipped": "Overgeslagen",
+      "failed": "Mislukt",
+      "timed_out": "Time-out",
+      "compensating": "Terugdraaien",
+      "compensated": "Teruggedraaid",
+      "compensation_failed": "Terugdraaien mislukt",
+      "not_reached": "Niet bereikt"
+    },
+    "run": {
+      "again": "Opnieuw uitvoeren",
+      "title": "{{name}} uitvoeren?",
+      "confirm": "Uitvoeren",
+      "againDescription": "Dit start een nieuwe uitvoering met dezelfde invoer. Alles wat de workflow doet, zoals records aanmaken of e-mails versturen, gebeurt opnieuw.",
+      "success": "{{name}} gestart",
+      "failed": "{{name}} mislukt"
+    },
+    "cancel": {
+      "action": "Uitvoering annuleren",
+      "keep": "Doorgaan",
+      "title": "Deze uitvoering annuleren?",
+      "description": "De stappen die al zijn voltooid, worden teruggedraaid, voor zover ze dat ondersteunen. Daarna kunt u de uitvoering niet hervatten.",
+      "success": "Uitvoering geannuleerd",
+      "revertFailed": "De uitvoering is geannuleerd, maar sommige stappen konden niet worden teruggedraaid"
+    },
+    "notice": {
+      "failedTitle": "{{step}} is mislukt",
+      "timedOutTitle": "{{step}} is verlopen",
+      "revertFailedTitle_one": "{{count}} stap kon niet worden teruggedraaid, dus gegevens kunnen inconsistent zijn",
+      "revertFailedTitle_other": "{{count}} stappen konden niet worden teruggedraaid, dus gegevens kunnen inconsistent zijn",
+      "revertFailedBody": "Het terugdraaien van {{step}} is mislukt: {{message}}. Los de oorzaak op en probeer het terugdraaien opnieuw.",
+      "failedBody": "De uitvoering is gestopt en kon niet worden teruggedraaid.",
+      "retryRevert": "Terugdraaien opnieuw proberen",
+      "retryRevertSuccess": "De overige stappen zijn teruggedraaid",
+      "retryRevertFailed": "Sommige stappen konden nog steeds niet worden teruggedraaid",
+      "waitingTitle": "Wachten op een reactie op {{step}}",
+      "waitingBody": "Deze stap wordt voltooid zodra uw applicatie of een gebruiker reageert.",
+      "waitingDeadline": "Als er vóór {{date}} niet is gereageerd, verloopt de stap.",
+      "retryingTitle": "{{step}} wordt opnieuw geprobeerd",
+      "retryingBody": "Poging {{attempt}} is mislukt: {{message}}"
+    },
+    "completeStep": {
+      "action": "Stap voltooien",
+      "description": "De uitvoering gaat verder met de stappen die na deze stap komen. U kunt dit niet ongedaan maken.",
+      "outputLabel": "Uitvoer",
+      "outputHint": "JSON die latere stappen als resultaat van deze stap ontvangen.",
+      "invalidJson": "Voer geldige JSON in",
+      "success": "Stap voltooid"
+    },
+    "failStep": {
+      "action": "Stap laten mislukken",
+      "title": "{{step}} laten mislukken?",
+      "description": "Als de stap geen pogingen meer over heeft, mislukt de uitvoering en worden de voltooide stappen teruggedraaid.",
+      "reason": "Handmatig mislukt vanuit de admin",
+      "success": "Stap mislukt"
+    },
+    "steps": {
+      "title": "Stappen",
+      "step": "Stap",
+      "nested": "Genest",
+      "async": "Async",
+      "selected": "Geselecteerde stap",
+      "attempts": "Pogingen",
+      "timesOut": "Time-out",
+      "maxRetries": "Nieuwe pogingen",
+      "revertible": "Kan worden teruggedraaid",
+      "yes": "Ja",
+      "no": "Nee",
+      "none": "Geen",
+      "nestedExecution": "Geneste uitvoering",
+      "viewExecution": "{{name}} bekijken",
+      "error": "Fout",
+      "revertError": "Fout bij terugdraaien",
+      "output": "Uitvoer",
+      "revertInput": "Invoer voor terugdraaien"
+    },
+    "inputTitle": "Invoer",
+    "resultTitle": "Resultaat",
     "list": {
-      "noRecordsMessage": "Er zijn nog geen workflows uitgevoerd."
+      "noRecordsMessage": "Er zijn nog geen workflows uitgevoerd.",
+      "empty": {
+        "heading": "Geen uitvoeringen",
+        "description": "Uitvoeringen van workflows die na afloop worden bewaard, verschijnen hier."
+      },
+      "filtered": {
+        "heading": "Geen resultaten",
+        "description": "Geen uitvoeringen voldoen aan de huidige filters."
+      }
     },
     "history": {
       "sectionTitle": "Geschiedenis",
@@ -3993,6 +4290,16 @@
     "saveAsNew": "Opslaan als nieuwe weergave",
     "updateDefaultForEveryone": "Standaard bijwerken voor iedereen",
     "updateViewName": "Weergave bijwerken",
+    "saveDialog": {
+      "editTitle": "Weergavenaam bewerken",
+      "createDescription": "Sla uw huidige configuratie op als nieuwe weergave",
+      "editDescription": "Wijzig de naam van uw opgeslagen weergave",
+      "nameLabel": "Weergavenaam",
+      "namePlaceholder": "Voer een weergavenaam in",
+      "nameRequired": "Naam is verplicht",
+      "nameEmpty": "Naam mag niet leeg zijn",
+      "update": "Bijwerken"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Standaardweergave bijwerken",
@@ -4098,6 +4405,8 @@
       "service_zone": "Servicezones",
       "file": "Bestanden",
       "audit_log": "Auditlogboeken",
+      "event": "Events",
+      "event_payload": "Event-payloads",
       "notification": "Meldingen",
       "workflow_execution": "Workflow-uitvoeringen",
       "search_index": "Zoekindexen",

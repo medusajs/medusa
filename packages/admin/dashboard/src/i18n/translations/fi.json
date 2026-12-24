@@ -4,6 +4,8 @@
     "fullList": "Kaikki",
     "ascending": "Nouseva",
     "descending": "Laskeva",
+    "showPassword": "Näytä salasana",
+    "hidePassword": "Piilota salasana",
     "add": "Lisää",
     "start": "Alku",
     "end": "Loppu",
@@ -3130,6 +3132,176 @@
       }
     }
   },
+  "events": {
+    "domain": "Tapahtumat",
+    "subtitle": "Sovelluksesi lähettämät tapahtumat sekä niitä käsittelevät tilaajat.",
+    "tabs": {
+      "failed": "Epäonnistuneet",
+      "queue": "Jono",
+      "subscribers": "Tilaajat"
+    },
+    "status": {
+      "failed": "Epäonnistunut"
+    },
+    "unnamedSubscriber": "Nimetön tilaaja",
+    "notRegistered": "Ei rekisteröity",
+    "attemptsOf": "{{attempts}} / {{max}}",
+    "fields": {
+      "event": "Tapahtuma",
+      "eventId": "Tapahtuman tunnus",
+      "subscriber": "Tilaaja",
+      "failedSubscriber": "Epäonnistunut tilaaja",
+      "error": "Virhe",
+      "createdAt": "Luotu",
+      "failedAt": "Epäonnistui",
+      "attempts": "Yritykset",
+      "orderingKey": "Järjestysavain",
+      "keptUntil": "Säilytys päättyy",
+      "state": "Tila",
+      "delivery": "Toimitus",
+      "listensTo": "Kuuntelee",
+      "source": "Lähde",
+      "failedEvents": "Epäonnistuneet tapahtumat"
+    },
+    "actions": {
+      "retry": "Yritä uudelleen",
+      "retryAll": "Yritä kaikki epäonnistuneet uudelleen",
+      "retryMatching": "Yritä kaikki vastaavat uudelleen",
+      "discard": "Hylkää",
+      "refresh": "Päivitä"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Ei epäonnistuneita tapahtumia",
+        "description": "Pysyvästi epäonnistuneet tapahtumat säilytetään täällä jonkin aikaa, jotta voit korjata syyn ja yrittää ne uudelleen."
+      },
+      "filtered": {
+        "heading": "Ei tuloksia",
+        "description": "Mikään epäonnistunut tapahtuma ei vastaa nykyisiä suodatinehtoja."
+      }
+    },
+    "retry": {
+      "title_one": "Yritä uudelleen {{count}} tapahtuma?",
+      "title_other": "Yritä uudelleen {{count}} tapahtumaa?",
+      "titleSome_one": "Yritä uudelleen {{retryable}} / {{count}} tapahtumasta?",
+      "titleSome_other": "Yritä uudelleen {{retryable}} / {{count}} tapahtumasta?",
+      "titleNone_one": "Tätä tapahtumaa ei voi yrittää uudelleen",
+      "titleNone_other": "Näitä tapahtumia ei voi yrittää uudelleen",
+      "titleLoading": "Yritä tapahtumia uudelleen?",
+      "checking": "Tarkistetaan, mitkä tapahtumat voidaan yrittää uudelleen.",
+      "description": "Tilaajat, jotka ovat jo onnistuneet, eivät suorita käsittelyä uudelleen.",
+      "nothing": "Uudelleen yritettäviä epäonnistuneita tapahtumia ei ole jäljellä.",
+      "staysLabel_one": "{{count}} tapahtuma jää epäonnistuneeksi",
+      "staysLabel_other": "{{count}} tapahtumaa jää epäonnistuneeksi",
+      "staysMissing_one": "Epäonnistunut tilaaja ei ole enää rekisteröity. Rekisteröi se uudelleen, jotta voit yrittää uudelleen.",
+      "staysMissing_other": "Epäonnistuneet tilaajat eivät ole enää rekisteröityjä. Rekisteröi ne uudelleen, jotta voit yrittää uudelleen.",
+      "staysNoSubscriber": "Yhtään tilaajaa ei ole jäljellä suoritettavaksi.",
+      "confirm_one": "Yritä uudelleen {{count}} tapahtuma",
+      "confirm_other": "Yritä uudelleen {{count}} tapahtumaa",
+      "success_one": "{{count}} tapahtuma lisättiin uudelleen jonoon",
+      "success_other": "{{count}} tapahtumaa lisättiin uudelleen jonoon",
+      "skipped_one": "{{count}} tapahtuma jäi epäonnistuneeksi",
+      "skipped_other": "{{count}} tapahtumaa jäi epäonnistuneeksi",
+      "droppedLabel": "Poistetut tilaajat jäävät paitsi",
+      "dropped_one": "Tämä tilaaja epäonnistui myös, mutta sitä ei ole enää rekisteröity. Kun muut onnistuvat, se ei käsittele näitä tapahtumia enää koskaan.",
+      "dropped_other": "Nämä tilaajat epäonnistuivat myös, mutta niitä ei ole enää rekisteröity. Kun muut onnistuvat, ne eivät käsittele näitä tapahtumia enää koskaan.",
+      "unverifiedLabel": "Tarkista, että tilaaja on yhä olemassa",
+      "unverified_one": "Tunnisteeton tilaaja epäonnistui {{count}} näistä tapahtumista, eikä tämä palvelin rekisteröi sitä. Jos työntekijäsi eivät rekisteröi sitä, se ei käsittele tapahtumaa koskaan, ja tapahtuma poistetaan, jos muita tilaajia ei ole jäljellä.",
+      "unverified_other": "Tunnisteettomat tilaajat epäonnistuivat {{count}} näistä tapahtumista, eikä tämä palvelin rekisteröi niitä. Jos työntekijäsi eivät rekisteröi niitä, ne eivät käsittele tapahtumia koskaan, ja tapahtumat poistetaan, jos muita tilaajia ei ole jäljellä."
+    },
+    "discard": {
+      "title_one": "Hylkää {{count}} tapahtuma?",
+      "title_other": "Hylkää {{count}} tapahtumaa?",
+      "description_one": "Tapahtuma poistetaan, eikä sen epäonnistuneet tilaajat käsittele sitä koskaan. Tätä ei voi peruuttaa.",
+      "description_other": "Tapahtumat poistetaan, eivätkä niiden epäonnistuneet tilaajat käsittele niitä koskaan. Tätä ei voi peruuttaa.",
+      "success_one": "{{count}} tapahtuma hylättiin",
+      "success_other": "{{count}} tapahtumaa hylättiin"
+    },
+    "queue": {
+      "updatedAt": "Päivitetty {{time}}",
+      "summary": {
+        "ready": "Valmiina toimitettavaksi",
+        "readyDetail": "{{delivering}} toimitetaan, {{ready}} valmiina",
+        "scheduled": "Ajastettu",
+        "scheduledDetail": "{{retrying}} yritetään uudelleen, {{scheduled}} tiettyyn aikaan",
+        "blocked": "Estetty tai pidossa",
+        "blockedDetail": "{{blocked}} odottaa avaimensa takana, {{held}} työnkulussa",
+        "oldest": "Vanhin valmis tapahtuma",
+        "oldestDetail": "Aika siitä, kun tapahtuma erääntyi"
+      },
+      "state": {
+        "delivering": "Toimitetaan",
+        "ready": "Valmis",
+        "retrying": "Yritetään uudelleen",
+        "scheduled": "Ajastettu",
+        "blocked": "Estetty",
+        "held": "Pidossa"
+      },
+      "delivery": {
+        "delivering": "Nyt",
+        "ready": "Seuraava vapaa työntekijä",
+        "retrying": "Viiveen jälkeen",
+        "scheduled": "Tiettyyn aikaan",
+        "blocked": "Saman avaimen aiemman tapahtuman jälkeen",
+        "held": "Kun sen työnkulku päättyy"
+      },
+      "empty": {
+        "heading": "Jono on tyhjä",
+        "description": "Tapahtumat näkyvät täällä, kunnes kaikki niiden tilaajat ovat käsitelleet ne."
+      },
+      "filtered": {
+        "heading": "Ei tuloksia",
+        "description": "Mikään jonossa oleva tapahtuma ei vastaa nykyisiä suodatinehtoja."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Sovelluksessasi, liitännäisissä ja moduuleissa rekisteröidyt tilaajat.",
+      "everyEvent": "Kaikki tapahtumat",
+      "inProcess": "Prosessissa",
+      "inProcessHint": "Suoritetaan instanssilla, joka lähettää tapahtuman. Sitä ei aseteta jonoon eikä yritetä uudelleen.",
+      "notRegisteredHint": "Epäonnistuneet tapahtumat nimeävät tämän tilaajan, mutta sovelluksesi ei enää rekisteröi sitä.",
+      "empty": {
+        "heading": "Ei tilaajia",
+        "description": "Sovellukseesi lisäämäsi tilaajat näkyvät täällä."
+      },
+      "filtered": {
+        "heading": "Ei tuloksia",
+        "description": "Mikään tilaaja ei vastaa hakuasi."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Tätä tapahtumaa ei voi yrittää uudelleen",
+        "missing_one": "{{ids}} epäonnistui, eikä sitä ole enää rekisteröity. Rekisteröi se uudelleen, jotta voit yrittää uudelleen.",
+        "missing_other": "{{ids}} epäonnistuivat, eikä niitä ole enää rekisteröity. Rekisteröi ne uudelleen, jotta voit yrittää uudelleen.",
+        "noSubscriber": "Yhtään tilaajaa ei ole jäljellä suoritettavaksi."
+      },
+      "subscriberStatus": {
+        "succeeded": "Onnistui",
+        "failed": "Epäonnistui",
+        "unfinished": "Ei valmistunut",
+        "not_run": "Ei suoritettu"
+      },
+      "wontRunAgain": "Ei suoriteta uudelleen",
+      "notRegisteredHint": "Sovelluksesi ei enää rekisteröi tätä tilaajaa.",
+      "noSubscribers": "Tälle tapahtumalle ei ole rekisteröity tilaajaa.",
+      "stacksHidden": "Näkyvissä ovat vain virheviestit. Sinulla ei ole oikeutta nähdä pinojälkiä."
+    },
+    "payload": {
+      "header": "Hyötykuorma",
+      "hidden": "Arkaluonteiset arvot on piilotettu.",
+      "hiddenAudited": "Arkaluonteiset arvot on piilotettu. Niiden paljastaminen kirjataan tarkastuslokeihin.",
+      "revealed": "Koko hyötykuorma näytetään.",
+      "forbidden": "Arkaluonteiset arvot on piilotettu. Sinulla ei ole oikeutta paljastaa niitä.",
+      "revealAction": "Paljasta",
+      "hideAction": "Piilota"
+    },
+    "unsupported": {
+      "heading": "Tämä tapahtumaväylä ei säilytä tapahtumia",
+      "description": "Käytä Postgres Event Module -moduulia nähdäksesi jonossa olevat tapahtumat ja yrittääksesi epäonnistuneita uudelleen.",
+      "action": "Lue asennusohje"
+    }
+  },
   "translations": {
     "domain": "Käännökset",
     "settings": {
@@ -3598,8 +3770,133 @@
     "progressLabel": "Edistyminen",
     "stepsCompletedLabel_one": "{{completed}}/{{count}} vaihe",
     "stepsCompletedLabel_other": "{{completed}}/{{count}} vaihetta",
+    "views": {
+      "label": "Suodata edistymisen mukaan",
+      "all": "Kaikki",
+      "in_progress": "Käynnissä",
+      "needs_attention": "Vaatii huomiota",
+      "finished": "Päättyneet"
+    },
+    "fields": {
+      "workflow": "Työnkulku",
+      "notableStep": "Nykyinen tai epäonnistunut vaihe",
+      "duration": "Kesto",
+      "started": "Aloitettu",
+      "startedBy": "Aloittaja",
+      "runId": "Suorituksen tunnus",
+      "keptUntil": "Säilytys päättyy"
+    },
+    "scheduledFor": "Ajastettu tehtävä, {{date}}",
+    "notFinished": "Ei valmis",
+    "noExpiry": "Ei vanhenemispäivää",
+    "startedBy": {
+      "workflow": "Toinen työnkulku",
+      "job": "Tehtävän aikataulu",
+      "code": "API tai koodi"
+    },
+    "status": {
+      "pending": "Ei aloitettu",
+      "running": "Käynnissä",
+      "waiting": "Odottaa",
+      "compensating": "Perutaan",
+      "succeeded": "Onnistui",
+      "compensated": "Peruttu",
+      "cancelled": "Keskeytetty",
+      "failed": "Peruminen epäonnistui"
+    },
+    "stepStatus": {
+      "pending": "Ei aloitettu",
+      "running": "Käynnissä",
+      "waiting": "Odottaa",
+      "retry_scheduled": "Yritetään uudelleen",
+      "succeeded": "Onnistui",
+      "skipped": "Ohitettu",
+      "failed": "Epäonnistui",
+      "timed_out": "Aikakatkaistu",
+      "compensating": "Perutaan",
+      "compensated": "Peruttu",
+      "compensation_failed": "Peruminen epäonnistui",
+      "not_reached": "Ei saavutettu"
+    },
+    "run": {
+      "again": "Suorita uudelleen",
+      "title": "Suorita {{name}}?",
+      "confirm": "Suorita",
+      "againDescription": "Tämä käynnistää uuden suorituksen samalla syötteellä. Kaikki, mitä työnkulku tekee, kuten tietueiden luominen tai sähköpostien lähettäminen, tapahtuu uudelleen.",
+      "success": "{{name}} käynnistettiin",
+      "failed": "{{name}} epäonnistui"
+    },
+    "cancel": {
+      "action": "Peruuta suoritus",
+      "keep": "Jatka suoritusta",
+      "title": "Peruuta tämä suoritus?",
+      "description": "Jo valmistuneet vaiheet perutaan, missä se on mahdollista. Suoritusta ei voi jatkaa myöhemmin.",
+      "success": "Suoritus peruttiin",
+      "revertFailed": "Suoritus peruttiin, mutta joitakin vaiheita ei voitu perua"
+    },
+    "notice": {
+      "failedTitle": "{{step}} epäonnistui",
+      "timedOutTitle": "{{step}} aikakatkaistiin",
+      "revertFailedTitle_one": "{{count}} vaihe ei voitu perua, joten tiedot voivat olla epäjohdonmukaisia",
+      "revertFailedTitle_other": "{{count}} vaihetta ei voitu perua, joten tiedot voivat olla epäjohdonmukaisia",
+      "revertFailedBody": "Vaiheen {{step}} peruminen epäonnistui: {{message}}. Korjaa syy ja yritä perumista uudelleen.",
+      "failedBody": "Suoritus pysähtyi, eikä sitä voitu perua.",
+      "retryRevert": "Yritä perumista uudelleen",
+      "retryRevertSuccess": "Jäljellä olevat vaiheet peruttiin",
+      "retryRevertFailed": "Osaa vaiheista ei vieläkään voitu perua",
+      "waitingTitle": "Odotetaan vastausta vaiheeseen {{step}}",
+      "waitingBody": "Tämä vaihe valmistuu, kun sovelluksesi tai käyttäjä vastaa.",
+      "waitingDeadline": "Jos mikään ei vastaa {{date}} mennessä, vaihe aikakatkaistaan.",
+      "retryingTitle": "Yritetään uudelleen {{step}}",
+      "retryingBody": "Yritys {{attempt}} epäonnistui: {{message}}"
+    },
+    "completeStep": {
+      "action": "Merkitse vaihe valmiiksi",
+      "description": "Suoritus jatkuu tämän jälkeen ajettavien vaiheiden kanssa. Tätä ei voi kumota.",
+      "outputLabel": "Tulos",
+      "outputHint": "JSON, jonka myöhemmät vaiheet saavat tämän vaiheen tuloksena.",
+      "invalidJson": "Anna kelvollinen JSON",
+      "success": "Vaihe merkittiin valmiiksi"
+    },
+    "failStep": {
+      "action": "Epäonnista vaihe",
+      "title": "Epäonnista {{step}}?",
+      "description": "Jos vaiheella ei ole jäljellä yrityksiä, suoritus epäonnistuu ja sen valmiit vaiheet perutaan.",
+      "reason": "Epäonnistettu manuaalisesti ylläpidosta",
+      "success": "Vaihe epäonnistui"
+    },
+    "steps": {
+      "title": "Vaiheet",
+      "step": "Vaihe",
+      "nested": "Sisäkkäinen",
+      "async": "Asynkroninen",
+      "selected": "Valittu vaihe",
+      "attempts": "Yritykset",
+      "timesOut": "Aikakatkaisu",
+      "maxRetries": "Uudelleenyritykset",
+      "revertible": "Voidaan perua",
+      "yes": "Kyllä",
+      "no": "Ei",
+      "none": "Ei mitään",
+      "nestedExecution": "Sisäkkäinen suoritus",
+      "viewExecution": "Näytä {{name}}",
+      "error": "Virhe",
+      "revertError": "Perumisvirhe",
+      "output": "Tulos",
+      "revertInput": "Perumisen syöte"
+    },
+    "inputTitle": "Syöte",
+    "resultTitle": "Tulos",
     "list": {
-      "noRecordsMessage": "Yhtään työnkulkua ei ole vielä suoritettu."
+      "noRecordsMessage": "Yhtään työnkulkua ei ole vielä suoritettu.",
+      "empty": {
+        "heading": "Ei suorituksia",
+        "description": "Valmistumisen jälkeen säilytettävät työnkulkujen suoritukset näkyvät täällä."
+      },
+      "filtered": {
+        "heading": "Ei tuloksia",
+        "description": "Mikään suoritus ei vastaa nykyisiä suodattimia."
+      }
     },
     "history": {
       "sectionTitle": "Historia",
@@ -3973,6 +4270,16 @@
     "saveAsNew": "Tallenna uutena näkymänä",
     "updateDefaultForEveryone": "Päivitä oletus kaikille",
     "updateViewName": "Päivitä näkymä",
+    "saveDialog": {
+      "editTitle": "Muokkaa näkymän nimeä",
+      "createDescription": "Tallenna nykyiset asetukset uutena näkymänä",
+      "editDescription": "Muuta tallennetun näkymän nimeä",
+      "nameLabel": "Näkymän nimi",
+      "namePlaceholder": "Anna näkymän nimi",
+      "nameRequired": "Nimi on pakollinen",
+      "nameEmpty": "Nimi ei voi olla tyhjä",
+      "update": "Päivitä"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Päivitä oletusnäkymä",
@@ -4078,6 +4385,8 @@
       "service_zone": "Palveluvyöhykkeet",
       "file": "Tiedostot",
       "audit_log": "Auditointilokit",
+      "event": "Tapahtumat",
+      "event_payload": "Tapahtumien hyötykuormat",
       "notification": "Ilmoitukset",
       "workflow_execution": "Työnkulun suoritukset",
       "search_index": "Hakuindeksit",

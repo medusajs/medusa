@@ -4,6 +4,8 @@
     "fullList": "Alla",
     "ascending": "Stigande",
     "descending": "Fallande",
+    "showPassword": "Visa lösenord",
+    "hidePassword": "Dölj lösenord",
     "add": "Lägg till",
     "start": "Start",
     "end": "Slut",
@@ -3130,6 +3132,176 @@
       }
     }
   },
+  "events": {
+    "domain": "Händelser",
+    "subtitle": "Händelser som din applikation har skickat, och prenumeranterna som hanterar dem.",
+    "tabs": {
+      "failed": "Misslyckade",
+      "queue": "Kö",
+      "subscribers": "Prenumeranter"
+    },
+    "status": {
+      "failed": "Misslyckad"
+    },
+    "unnamedSubscriber": "Namnlös prenumerant",
+    "notRegistered": "Inte registrerad",
+    "attemptsOf": "{{attempts}} av {{max}}",
+    "fields": {
+      "event": "Händelse",
+      "eventId": "Händelse-ID",
+      "subscriber": "Prenumerant",
+      "failedSubscriber": "Misslyckad prenumerant",
+      "error": "Fel",
+      "createdAt": "Skapad",
+      "failedAt": "Misslyckades vid",
+      "attempts": "Försök",
+      "orderingKey": "Ordningsnyckel",
+      "keptUntil": "Sparas till",
+      "state": "Delstat",
+      "delivery": "Leverans",
+      "listensTo": "Lyssnar på",
+      "source": "Källa",
+      "failedEvents": "Misslyckade händelser"
+    },
+    "actions": {
+      "retry": "Försök igen",
+      "retryAll": "Försök igen med alla misslyckade",
+      "retryMatching": "Försök igen med alla som matchar",
+      "discard": "Kassera",
+      "refresh": "Uppdatera"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Inga misslyckade händelser",
+        "description": "Händelser som misslyckas permanent sparas här en stund, så att du kan åtgärda orsaken och försöka igen."
+      },
+      "filtered": {
+        "heading": "Inga resultat",
+        "description": "Inga misslyckade händelser matchar det aktuella filtret."
+      }
+    },
+    "retry": {
+      "title_one": "Försök igen med {{count}} händelse?",
+      "title_other": "Försök igen med {{count}} händelser?",
+      "titleSome_one": "Försök igen med {{retryable}} av {{count}} händelse?",
+      "titleSome_other": "Försök igen med {{retryable}} av {{count}} händelser?",
+      "titleNone_one": "Den här händelsen kan inte försökas igen",
+      "titleNone_other": "Dessa händelser kan inte försökas igen",
+      "titleLoading": "Försök igen med händelser?",
+      "checking": "Kontrollerar vilka händelser som kan försökas igen.",
+      "description": "Prenumeranter som redan har lyckats körs inte igen.",
+      "nothing": "Det finns inga misslyckade händelser kvar att försöka igen.",
+      "staysLabel_one": "{{count}} händelse förblir misslyckad",
+      "staysLabel_other": "{{count}} händelser förblir misslyckade",
+      "staysMissing_one": "Prenumeranten som misslyckades är inte längre registrerad. Registrera den igen för att försöka igen.",
+      "staysMissing_other": "Prenumeranterna som misslyckades är inte längre registrerade. Registrera dem igen för att försöka igen.",
+      "staysNoSubscriber": "Det finns ingen prenumerant kvar att köra.",
+      "confirm_one": "Försök igen med {{count}} händelse",
+      "confirm_other": "Försök igen med {{count}} händelser",
+      "success_one": "{{count}} händelse lades i kön igen",
+      "success_other": "{{count}} händelser lades i kön igen",
+      "skipped_one": "{{count}} händelse förblev misslyckad",
+      "skipped_other": "{{count}} händelser förblev misslyckade",
+      "droppedLabel": "Borttagna prenumeranter missar",
+      "dropped_one": "Den här prenumeranten misslyckades också, men är inte längre registrerad. Den kommer aldrig att hantera dessa händelser när de andra har lyckats.",
+      "dropped_other": "Dessa prenumeranter misslyckades också, men är inte längre registrerade. De kommer aldrig att hantera dessa händelser när de andra har lyckats.",
+      "unverifiedLabel": "Kontrollera att prenumeranten fortfarande finns",
+      "unverified_one": "En prenumerant utan ID misslyckades med {{count}} av dessa händelser, och den här servern registrerar den inte. Om dina workers inte heller gör det kommer den aldrig att hantera händelsen, som tas bort om ingen annan prenumerant finns kvar.",
+      "unverified_other": "Prenumeranter utan ID misslyckades med {{count}} av dessa händelser, och den här servern registrerar dem inte. Om dina workers inte heller gör det kommer de aldrig att hantera händelserna, som tas bort om ingen annan prenumerant finns kvar."
+    },
+    "discard": {
+      "title_one": "Kassera {{count}} händelse?",
+      "title_other": "Kassera {{count}} händelser?",
+      "description_one": "Händelsen tas bort, och dess misslyckade prenumeranter kommer aldrig att hantera den. Det här kan inte ångras.",
+      "description_other": "Händelserna tas bort, och deras misslyckade prenumeranter kommer aldrig att hantera dem. Det här kan inte ångras.",
+      "success_one": "{{count}} händelse kasserades",
+      "success_other": "{{count}} händelser kasserades"
+    },
+    "queue": {
+      "updatedAt": "Uppdaterad {{time}}",
+      "summary": {
+        "ready": "Redo att levereras",
+        "readyDetail": "{{delivering}} levereras, {{ready}} redo",
+        "scheduled": "Schemalagd",
+        "scheduledDetail": "{{retrying}} försöker igen, {{scheduled}} vid en angiven tid",
+        "blocked": "Blockerad eller hållen",
+        "blockedDetail": "{{blocked}} bakom sin nyckel, {{held}} i ett arbetsflöde",
+        "oldest": "Äldsta händelse som är redo",
+        "oldestDetail": "Tid sedan den skulle ha levererats"
+      },
+      "state": {
+        "delivering": "Levereras",
+        "ready": "Redo",
+        "retrying": "Försöker igen",
+        "scheduled": "Schemalagd",
+        "blocked": "Blockerad",
+        "held": "Hållen"
+      },
+      "delivery": {
+        "delivering": "Nu",
+        "ready": "Nästa lediga worker",
+        "retrying": "Efter en fördröjning",
+        "scheduled": "Vid en angiven tid",
+        "blocked": "Efter en tidigare händelse för den här nyckeln",
+        "held": "När dess arbetsflöde är klart"
+      },
+      "empty": {
+        "heading": "Kön är tom",
+        "description": "Händelser visas här tills alla deras prenumeranter har hanterat dem."
+      },
+      "filtered": {
+        "heading": "Inga resultat",
+        "description": "Inga köade händelser matchar det aktuella filtret."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Prenumeranterna som är registrerade i din applikation, plugins och moduler.",
+      "everyEvent": "Alla händelser",
+      "inProcess": "I process",
+      "inProcessHint": "Körs på instansen som skickar händelsen. Den köas inte och försöks inte igen.",
+      "notRegisteredHint": "Misslyckade händelser anger den här prenumeranten, men din applikation registrerar den inte längre.",
+      "empty": {
+        "heading": "Inga prenumeranter",
+        "description": "Prenumeranter som du lägger till i din applikation visas här."
+      },
+      "filtered": {
+        "heading": "Inga resultat",
+        "description": "Inga prenumeranter matchar din sökning."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Den här händelsen kan inte försökas igen",
+        "missing_one": "{{ids}} misslyckades och är inte längre registrerad. Registrera den igen för att försöka igen.",
+        "missing_other": "{{ids}} misslyckades och är inte längre registrerade. Registrera dem igen för att försöka igen.",
+        "noSubscriber": "Det finns ingen prenumerant kvar att köra."
+      },
+      "subscriberStatus": {
+        "succeeded": "Lyckades",
+        "failed": "Misslyckades",
+        "unfinished": "Avslutades inte",
+        "not_run": "Har inte körts"
+      },
+      "wontRunAgain": "Körs inte igen",
+      "notRegisteredHint": "Din applikation registrerar inte längre den här prenumeranten.",
+      "noSubscribers": "Ingen prenumerant är registrerad för den här händelsen.",
+      "stacksHidden": "Endast felmeddelanden visas. Du har inte behörighet att se stackspårningar."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "Känsliga värden döljs.",
+      "hiddenAudited": "Känsliga värden döljs. Att visa dem registreras i revisionsloggarna.",
+      "revealed": "Visar hela payloaden.",
+      "forbidden": "Känsliga värden döljs. Du har inte behörighet att visa dem.",
+      "revealAction": "Visa",
+      "hideAction": "Dölj"
+    },
+    "unsupported": {
+      "heading": "Den här händelsebussen lagrar inte händelser",
+      "description": "Använd Postgres Event Module för att se köade händelser och försöka igen med misslyckade.",
+      "action": "Läs installationsguiden"
+    }
+  },
   "translations": {
     "domain": "Översättningar",
     "settings": {
@@ -3598,8 +3770,133 @@
     "progressLabel": "Förlopp",
     "stepsCompletedLabel_one": "{{completed}} av {{count}} steg",
     "stepsCompletedLabel_other": "{{completed}} av {{count}} steg",
+    "views": {
+      "label": "Filtrera efter förlopp",
+      "all": "Alla",
+      "in_progress": "Pågår",
+      "needs_attention": "Kräver åtgärd",
+      "finished": "Avslutade"
+    },
+    "fields": {
+      "workflow": "Arbetsflöde",
+      "notableStep": "Aktuellt eller misslyckat steg",
+      "duration": "Varaktighet",
+      "started": "Startad",
+      "startedBy": "Startad av",
+      "runId": "Körnings-ID",
+      "keptUntil": "Sparas till"
+    },
+    "scheduledFor": "Jobb, {{date}}",
+    "notFinished": "Inte avslutad",
+    "noExpiry": "Inget utgångsdatum",
+    "startedBy": {
+      "workflow": "Ett annat arbetsflöde",
+      "job": "Jobbschema",
+      "code": "API eller kod"
+    },
+    "status": {
+      "pending": "Inte startad",
+      "running": "Körs",
+      "waiting": "Väntar",
+      "compensating": "Återställs",
+      "succeeded": "Lyckad",
+      "compensated": "Återställd",
+      "cancelled": "Avbruten",
+      "failed": "Återställningen misslyckades"
+    },
+    "stepStatus": {
+      "pending": "Inte startad",
+      "running": "Körs",
+      "waiting": "Väntar",
+      "retry_scheduled": "Försöker igen",
+      "succeeded": "Lyckad",
+      "skipped": "Överhoppad",
+      "failed": "Misslyckad",
+      "timed_out": "Tidsgräns överskriden",
+      "compensating": "Återställs",
+      "compensated": "Återställd",
+      "compensation_failed": "Återställningen misslyckades",
+      "not_reached": "Inte nått"
+    },
+    "run": {
+      "again": "Kör igen",
+      "title": "Kör {{name}}?",
+      "confirm": "Kör",
+      "againDescription": "Det här startar en ny körning med samma indata. Allt som arbetsflödet gör, till exempel att skapa poster eller skicka e-post, sker igen.",
+      "success": "{{name}} startades",
+      "failed": "{{name}} misslyckades"
+    },
+    "cancel": {
+      "action": "Avbryt körning",
+      "keep": "Fortsätt köra",
+      "title": "Avbryta den här körningen?",
+      "description": "Stegen som redan har slutförts återställs, där de stöder det. Du kan inte återuppta körningen efteråt.",
+      "success": "Körningen avbröts",
+      "revertFailed": "Körningen avbröts, men vissa steg kunde inte återställas"
+    },
+    "notice": {
+      "failedTitle": "{{step}} misslyckades",
+      "timedOutTitle": "{{step}} överskred tidsgränsen",
+      "revertFailedTitle_one": "{{count}} steg kunde inte återställas, så data kan vara inkonsekvent",
+      "revertFailedTitle_other": "{{count}} steg kunde inte återställas, så data kan vara inkonsekvent",
+      "revertFailedBody": "Återställningen av {{step}} misslyckades: {{message}}. Åtgärda orsaken och försök återställa igen.",
+      "failedBody": "Körningen stoppades och kunde inte återställas.",
+      "retryRevert": "Försök återställa igen",
+      "retryRevertSuccess": "De återstående stegen återställdes",
+      "retryRevertFailed": "Vissa steg kunde fortfarande inte återställas",
+      "waitingTitle": "Väntar på svar på {{step}}",
+      "waitingBody": "Det här steget slutförs när din applikation eller en användare svarar.",
+      "waitingDeadline": "Om inget svarar före {{date}} överskrids tidsgränsen för steget.",
+      "retryingTitle": "Försöker {{step}} igen",
+      "retryingBody": "Försök {{attempt}} misslyckades: {{message}}"
+    },
+    "completeStep": {
+      "action": "Slutför steg",
+      "description": "Körningen fortsätter med de steg som körs efter det här steget. Du kan inte ångra detta.",
+      "outputLabel": "Utdata",
+      "outputHint": "JSON som senare steg tar emot som stegets resultat.",
+      "invalidJson": "Ange giltig JSON",
+      "success": "Steget slutfördes"
+    },
+    "failStep": {
+      "action": "Låt steget misslyckas",
+      "title": "Låt {{step}} misslyckas?",
+      "description": "Om steget inte har några återstående försök avslutas körningen, och dess slutförda steg återställs.",
+      "reason": "Misslyckades manuellt från administratören",
+      "success": "Steget misslyckades"
+    },
+    "steps": {
+      "title": "Steg",
+      "step": "Steg",
+      "nested": "Kapslad",
+      "async": "Asynkron",
+      "selected": "Valt steg",
+      "attempts": "Försök",
+      "timesOut": "Tidsgräns",
+      "maxRetries": "Återförsök",
+      "revertible": "Kan återställas",
+      "yes": "Ja",
+      "no": "Nej",
+      "none": "Ingen",
+      "nestedExecution": "Kapslad körning",
+      "viewExecution": "Visa {{name}}",
+      "error": "Fel",
+      "revertError": "Återställningsfel",
+      "output": "Utdata",
+      "revertInput": "Indata för återställning"
+    },
+    "inputTitle": "Indata",
+    "resultTitle": "Resultat",
     "list": {
-      "noRecordsMessage": "Inga arbetsflöden har körts ännu."
+      "noRecordsMessage": "Inga arbetsflöden har körts ännu.",
+      "empty": {
+        "heading": "Inga körningar",
+        "description": "Körningar av arbetsflöden som sparas efter att de avslutats visas här."
+      },
+      "filtered": {
+        "heading": "Inga resultat",
+        "description": "Inga körningar matchar de aktuella filtren."
+      }
     },
     "history": {
       "sectionTitle": "Historik",
@@ -3973,6 +4270,16 @@
     "saveAsNew": "Spara som ny vy",
     "updateDefaultForEveryone": "Uppdatera standard för alla",
     "updateViewName": "Uppdatera vy",
+    "saveDialog": {
+      "editTitle": "Redigera vynamn",
+      "createDescription": "Spara din nuvarande konfiguration som en ny vy",
+      "editDescription": "Ändra namnet på din sparade vy",
+      "nameLabel": "Vynamn",
+      "namePlaceholder": "Ange vynamn",
+      "nameRequired": "Namn krävs",
+      "nameEmpty": "Namnet får inte vara tomt",
+      "update": "Uppdatera"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Uppdatera standardvy",
@@ -4078,6 +4385,8 @@
       "service_zone": "Servicezoner",
       "file": "Filer",
       "audit_log": "Granskningsloggar",
+      "event": "Händelser",
+      "event_payload": "Händelse-payloads",
       "notification": "Aviseringar",
       "workflow_execution": "Arbetsflödeskörningar",
       "search_index": "Sökindex",

@@ -4,6 +4,8 @@
     "fullList": "Wszystko",
     "ascending": "Rosnąco",
     "descending": "Malejąco",
+    "showPassword": "Pokaż hasło",
+    "hidePassword": "Ukryj hasło",
     "add": "Dodaj",
     "start": "Początek",
     "end": "Koniec",
@@ -1557,6 +1559,204 @@
       "searchError": {
         "heading": "Wyszukiwanie nie powiodło się"
       }
+    }
+  },
+  "events": {
+    "domain": "Zdarzenia",
+    "subtitle": "Zdarzenia wysłane przez Twoją aplikację oraz subskrybenci, którzy je obsługują.",
+    "tabs": {
+      "failed": "Nieudane",
+      "queue": "Kolejka",
+      "subscribers": "Subskrybenci"
+    },
+    "status": {
+      "failed": "Nieudane"
+    },
+    "unnamedSubscriber": "Subskrybent bez nazwy",
+    "notRegistered": "Niezarejestrowany",
+    "attemptsOf": "{{attempts}} z {{max}}",
+    "fields": {
+      "event": "Zdarzenie",
+      "eventId": "Identyfikator zdarzenia",
+      "subscriber": "Subskrybent",
+      "failedSubscriber": "Nieudany subskrybent",
+      "error": "Błąd",
+      "createdAt": "Utworzono",
+      "failedAt": "Nieudane o",
+      "attempts": "Próby",
+      "orderingKey": "Klucz kolejności",
+      "keptUntil": "Przechowywane do",
+      "state": "Stan",
+      "delivery": "Dostarczenie",
+      "listensTo": "Nasłuchuje",
+      "source": "Źródło",
+      "failedEvents": "Nieudane zdarzenia"
+    },
+    "actions": {
+      "retry": "Ponów",
+      "retryAll": "Ponów wszystkie nieudane",
+      "retryMatching": "Ponów wszystkie pasujące",
+      "discard": "Odrzuć",
+      "refresh": "Odśwież"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Brak nieudanych zdarzeń",
+        "description": "Zdarzenia, które ostatecznie się nie powiodły, są tu przechowywane przez jakiś czas, abyś mógł usunąć przyczynę i ponowić je."
+      },
+      "filtered": {
+        "heading": "Brak wyników",
+        "description": "Żadne nieudane zdarzenia nie pasują do bieżących kryteriów filtrowania."
+      }
+    },
+    "retry": {
+      "title_one": "Ponowić {{count}} zdarzenie?",
+      "title_few": "Ponowić {{count}} zdarzenia?",
+      "title_many": "Ponowić {{count}} zdarzeń?",
+      "title_other": "Ponowić {{count}} zdarzenia?",
+      "titleSome_one": "Ponowić {{retryable}} z {{count}} zdarzenia?",
+      "titleSome_few": "Ponowić {{retryable}} z {{count}} zdarzeń?",
+      "titleSome_many": "Ponowić {{retryable}} z {{count}} zdarzeń?",
+      "titleSome_other": "Ponowić {{retryable}} z {{count}} zdarzeń?",
+      "titleNone_one": "Tego zdarzenia nie można ponowić",
+      "titleNone_few": "Tych zdarzeń nie można ponowić",
+      "titleNone_many": "Tych zdarzeń nie można ponowić",
+      "titleNone_other": "Tych zdarzeń nie można ponowić",
+      "titleLoading": "Ponowić zdarzenia?",
+      "checking": "Sprawdzanie, które zdarzenia można ponowić.",
+      "description": "Subskrybenci, którzy już zakończyli się powodzeniem, nie uruchomią się ponownie.",
+      "nothing": "Nie ma nieudanych zdarzeń do ponowienia.",
+      "staysLabel_one": "{{count}} zdarzenie pozostaje nieudane",
+      "staysLabel_few": "{{count}} zdarzenia pozostają nieudane",
+      "staysLabel_many": "{{count}} zdarzeń pozostaje nieudanych",
+      "staysLabel_other": "{{count}} zdarzenia pozostają nieudane",
+      "staysMissing_one": "Subskrybent, który zawiódł, nie jest już zarejestrowany. Zarejestruj go ponownie, aby ponowić zdarzenie.",
+      "staysMissing_few": "Subskrybenci, którzy zawiedli, nie są już zarejestrowani. Zarejestruj ich ponownie, aby ponowić zdarzenia.",
+      "staysMissing_many": "Subskrybenci, którzy zawiedli, nie są już zarejestrowani. Zarejestruj ich ponownie, aby ponowić zdarzenia.",
+      "staysMissing_other": "Subskrybenci, którzy zawiedli, nie są już zarejestrowani. Zarejestruj ich ponownie, aby ponowić zdarzenia.",
+      "staysNoSubscriber": "Nie ma już subskrybenta do uruchomienia.",
+      "confirm_one": "Ponów {{count}} zdarzenie",
+      "confirm_few": "Ponów {{count}} zdarzenia",
+      "confirm_many": "Ponów {{count}} zdarzeń",
+      "confirm_other": "Ponów {{count}} zdarzenia",
+      "success_one": "{{count}} zdarzenie zostało ponownie dodane do kolejki",
+      "success_few": "{{count}} zdarzenia zostały ponownie dodane do kolejki",
+      "success_many": "{{count}} zdarzeń zostało ponownie dodanych do kolejki",
+      "success_other": "{{count}} zdarzenia zostały ponownie dodane do kolejki",
+      "skipped_one": "{{count}} zdarzenie pozostało nieudane",
+      "skipped_few": "{{count}} zdarzenia pozostały nieudane",
+      "skipped_many": "{{count}} zdarzeń pozostało nieudanych",
+      "skipped_other": "{{count}} zdarzenia pozostały nieudane",
+      "droppedLabel": "Usunięci subskrybenci tracą okazję",
+      "dropped_one": "Ten subskrybent również zawiódł, ale nie jest już zarejestrowany. Po tym, jak pozostali zakończą się powodzeniem, nigdy nie obsłuży tych zdarzeń.",
+      "dropped_few": "Ci subskrybenci również zawiedli, ale nie są już zarejestrowani. Po tym, jak pozostali zakończą się powodzeniem, nigdy nie obsłużą tych zdarzeń.",
+      "dropped_many": "Ci subskrybenci również zawiedli, ale nie są już zarejestrowani. Po tym, jak pozostali zakończą się powodzeniem, nigdy nie obsłużą tych zdarzeń.",
+      "dropped_other": "Ci subskrybenci również zawiedli, ale nie są już zarejestrowani. Po tym, jak pozostali zakończą się powodzeniem, nigdy nie obsłużą tych zdarzeń.",
+      "unverifiedLabel": "Sprawdź, czy subskrybent nadal istnieje",
+      "unverified_one": "Subskrybent bez identyfikatora zawiódł przy {{count}} z tych zdarzeń, a ten serwer go nie rejestruje. Jeśli Twoje workery też tego nie robią, nigdy nie obsłuży zdarzenia, które zostanie usunięte, jeśli nie będzie innego subskrybenta.",
+      "unverified_few": "Subskrybenci bez identyfikatora zawiedli przy {{count}} z tych zdarzeń, a ten serwer ich nie rejestruje. Jeśli Twoje workery też tego nie robią, nigdy nie obsłużą zdarzeń, które zostaną usunięte, jeśli nie będzie innego subskrybenta.",
+      "unverified_many": "Subskrybenci bez identyfikatora zawiedli przy {{count}} z tych zdarzeń, a ten serwer ich nie rejestruje. Jeśli Twoje workery też tego nie robią, nigdy nie obsłużą zdarzeń, które zostaną usunięte, jeśli nie będzie innego subskrybenta.",
+      "unverified_other": "Subskrybenci bez identyfikatora zawiedli przy {{count}} z tych zdarzeń, a ten serwer ich nie rejestruje. Jeśli Twoje workery też tego nie robią, nigdy nie obsłużą zdarzeń, które zostaną usunięte, jeśli nie będzie innego subskrybenta."
+    },
+    "discard": {
+      "title_one": "Odrzucić {{count}} zdarzenie?",
+      "title_few": "Odrzucić {{count}} zdarzenia?",
+      "title_many": "Odrzucić {{count}} zdarzeń?",
+      "title_other": "Odrzucić {{count}} zdarzenia?",
+      "description_one": "Zdarzenie zostanie usunięte, a jego nieudani subskrybenci nigdy go nie obsłużą. Tej operacji nie można cofnąć.",
+      "description_few": "Zdarzenia zostaną usunięte, a ich nieudani subskrybenci nigdy ich nie obsłużą. Tej operacji nie można cofnąć.",
+      "description_many": "Zdarzenia zostaną usunięte, a ich nieudani subskrybenci nigdy ich nie obsłużą. Tej operacji nie można cofnąć.",
+      "description_other": "Zdarzenia zostaną usunięte, a ich nieudani subskrybenci nigdy ich nie obsłużą. Tej operacji nie można cofnąć.",
+      "success_one": "{{count}} zdarzenie zostało odrzucone",
+      "success_few": "{{count}} zdarzenia zostały odrzucone",
+      "success_many": "{{count}} zdarzeń zostało odrzuconych",
+      "success_other": "{{count}} zdarzenia zostały odrzucone"
+    },
+    "queue": {
+      "updatedAt": "Zaktualizowano {{time}}",
+      "summary": {
+        "ready": "Gotowe do dostarczenia",
+        "readyDetail": "{{delivering}} w dostarczaniu, {{ready}} gotowych",
+        "scheduled": "Zaplanowane",
+        "scheduledDetail": "{{retrying}} w ponowieniu, {{scheduled}} o ustalonej porze",
+        "blocked": "Zablokowane lub wstrzymane",
+        "blockedDetail": "{{blocked}} za kluczem, {{held}} w przepływie pracy",
+        "oldest": "Najstarsze gotowe zdarzenie",
+        "oldestDetail": "Czas od terminu"
+      },
+      "state": {
+        "delivering": "Dostarczane",
+        "ready": "Gotowe",
+        "retrying": "Ponawiane",
+        "scheduled": "Zaplanowane",
+        "blocked": "Zablokowane",
+        "held": "Wstrzymane"
+      },
+      "delivery": {
+        "delivering": "Teraz",
+        "ready": "Następny wolny worker",
+        "retrying": "Po opóźnieniu",
+        "scheduled": "O ustalonej porze",
+        "blocked": "Po wcześniejszym zdarzeniu dla tego klucza",
+        "held": "Po zakończeniu jego przepływu pracy"
+      },
+      "empty": {
+        "heading": "Kolejka jest pusta",
+        "description": "Zdarzenia pojawiają się tutaj, dopóki wszyscy ich subskrybenci ich nie obsłużą."
+      },
+      "filtered": {
+        "heading": "Brak wyników",
+        "description": "Żadne zdarzenia w kolejce nie pasują do bieżących kryteriów filtrowania."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Subskrybenci zarejestrowani w Twojej aplikacji, wtyczkach i modułach.",
+      "everyEvent": "Każde zdarzenie",
+      "inProcess": "W procesie",
+      "inProcessHint": "Działa na instancji, która wysyła zdarzenie. Nie jest kolejkowany ani ponawiany.",
+      "notRegisteredHint": "Nieudane zdarzenia wskazują tego subskrybenta, ale Twoja aplikacja już go nie rejestruje.",
+      "empty": {
+        "heading": "Brak subskrybentów",
+        "description": "Subskrybenci dodani do Twojej aplikacji pojawią się tutaj."
+      },
+      "filtered": {
+        "heading": "Brak wyników",
+        "description": "Żaden subskrybent nie pasuje do wyszukiwania."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Tego zdarzenia nie można ponowić",
+        "missing_one": "{{ids}} zawiódł i nie jest już zarejestrowany. Zarejestruj go ponownie, aby ponowić.",
+        "missing_few": "{{ids}} zawiedli i nie są już zarejestrowani. Zarejestruj ich ponownie, aby ponowić.",
+        "missing_many": "{{ids}} zawiedli i nie są już zarejestrowani. Zarejestruj ich ponownie, aby ponowić.",
+        "missing_other": "{{ids}} zawiedli i nie są już zarejestrowani. Zarejestruj ich ponownie, aby ponowić.",
+        "noSubscriber": "Nie ma już subskrybenta do uruchomienia."
+      },
+      "subscriberStatus": {
+        "succeeded": "Zakończony powodzeniem",
+        "failed": "Nieudany",
+        "unfinished": "Nie zakończył się",
+        "not_run": "Nie uruchomiono"
+      },
+      "wontRunAgain": "Nie uruchomi się ponownie",
+      "notRegisteredHint": "Twoja aplikacja już nie rejestruje tego subskrybenta.",
+      "noSubscribers": "Dla tego zdarzenia nie jest zarejestrowany żaden subskrybent.",
+      "stacksHidden": "Wyświetlane są tylko komunikaty o błędach. Nie masz uprawnień do wyświetlania stosów wywołań."
+    },
+    "payload": {
+      "header": "Ładunek",
+      "hidden": "Wrażliwe wartości są ukryte.",
+      "hiddenAudited": "Wrażliwe wartości są ukryte. Ich ujawnienie jest zapisywane w dziennikach audytu.",
+      "revealed": "Wyświetlanie pełnego ładunku.",
+      "forbidden": "Wrażliwe wartości są ukryte. Nie masz uprawnień, aby je ujawnić.",
+      "revealAction": "Ujawnij",
+      "hideAction": "Ukryj"
+    },
+    "unsupported": {
+      "heading": "Ta magistrala zdarzeń nie przechowuje zdarzeń",
+      "description": "Użyj modułu zdarzeń Postgres, aby zobaczyć zdarzenia w kolejce i ponowić nieudane.",
+      "action": "Przeczytaj przewodnik konfiguracji"
     }
   },
   "translations": {
@@ -3694,8 +3894,135 @@
     "stepsCompletedLabel_few": "{{completed}} z {{count}} kroków",
     "stepsCompletedLabel_many": "{{completed}} z {{count}} kroków",
     "stepsCompletedLabel_other": "{{completed}} z {{count}} kroków",
+    "views": {
+      "label": "Filtruj według postępu",
+      "all": "Wszystkie",
+      "in_progress": "W toku",
+      "needs_attention": "Wymaga uwagi",
+      "finished": "Zakończone"
+    },
+    "fields": {
+      "workflow": "Przepływ pracy",
+      "notableStep": "Bieżący lub nieudany krok",
+      "duration": "Czas trwania",
+      "started": "Rozpoczęto",
+      "startedBy": "Rozpoczęte przez",
+      "runId": "Identyfikator uruchomienia",
+      "keptUntil": "Przechowywane do"
+    },
+    "scheduledFor": "Zadanie, {{date}}",
+    "notFinished": "Nie zakończono",
+    "noExpiry": "Brak daty wygaśnięcia",
+    "startedBy": {
+      "workflow": "Inny przepływ pracy",
+      "job": "Harmonogram zadań",
+      "code": "API lub kod"
+    },
+    "status": {
+      "pending": "Nie rozpoczęto",
+      "running": "W trakcie",
+      "waiting": "Oczekuje",
+      "compensating": "Przywracanie",
+      "succeeded": "Zakończono",
+      "compensated": "Przywrócono",
+      "cancelled": "Anulowano",
+      "failed": "Przywrócenie nieudane"
+    },
+    "stepStatus": {
+      "pending": "Nie rozpoczęto",
+      "running": "W trakcie",
+      "waiting": "Oczekuje",
+      "retry_scheduled": "Ponawiany",
+      "succeeded": "Zakończono",
+      "skipped": "Pominięto",
+      "failed": "Nieudany",
+      "timed_out": "Przekroczono limit czasu",
+      "compensating": "Przywracanie",
+      "compensated": "Przywrócono",
+      "compensation_failed": "Przywrócenie nieudane",
+      "not_reached": "Nieosiągnięty"
+    },
+    "run": {
+      "again": "Uruchom ponownie",
+      "title": "Uruchomić {{name}}?",
+      "confirm": "Uruchom",
+      "againDescription": "Rozpoczyna się nowe wykonanie z tym samym wejściem. Wszystko, co robi przepływ pracy, na przykład tworzenie rekordów lub wysyłanie e-maili, zostanie wykonane ponownie.",
+      "success": "Rozpoczęto {{name}}",
+      "failed": "{{name}} nie powiodło się"
+    },
+    "cancel": {
+      "action": "Anuluj wykonanie",
+      "keep": "Kontynuuj działanie",
+      "title": "Anulować to wykonanie?",
+      "description": "Kroki, które już się zakończyły, są przywracane, o ile to obsługują. Po anulowaniu nie można wznowić wykonania.",
+      "success": "Wykonanie anulowano",
+      "revertFailed": "Wykonanie zostało anulowane, ale niektórych kroków nie udało się przywrócić"
+    },
+    "notice": {
+      "failedTitle": "{{step}} nie powiodło się",
+      "timedOutTitle": "Przekroczono limit czasu: {{step}}",
+      "revertFailedTitle_one": "{{count}} krok nie mógł zostać przywrócony, więc dane mogą być niespójne",
+      "revertFailedTitle_few": "{{count}} kroki nie mogły zostać przywrócone, więc dane mogą być niespójne",
+      "revertFailedTitle_many": "{{count}} kroków nie mogło zostać przywróconych, więc dane mogą być niespójne",
+      "revertFailedTitle_other": "{{count}} kroki nie mogły zostać przywrócone, więc dane mogą być niespójne",
+      "revertFailedBody": "Przywracanie kroku {{step}} nie powiodło się: {{message}}. Usuń przyczynę, a następnie ponów przywracanie.",
+      "failedBody": "Wykonanie zostało zatrzymane i nie udało się go przywrócić.",
+      "retryRevert": "Ponów przywracanie",
+      "retryRevertSuccess": "Pozostałe kroki zostały przywrócone",
+      "retryRevertFailed": "Niektórych kroków nadal nie udało się przywrócić",
+      "waitingTitle": "Oczekiwanie na odpowiedź: {{step}}",
+      "waitingBody": "Ten krok zakończy się, gdy Twoja aplikacja lub użytkownik udzieli odpowiedzi.",
+      "waitingDeadline": "Jeśli do {{date}} nikt nie odpowie, krok przekroczy limit czasu.",
+      "retryingTitle": "Ponawianie: {{step}}",
+      "retryingBody": "Próba {{attempt}} nie powiodła się: {{message}}"
+    },
+    "completeStep": {
+      "action": "Zakończ krok",
+      "description": "Wykonanie będzie kontynuowane krokami, które następują po tym. Tej operacji nie można cofnąć.",
+      "outputLabel": "Wyjście",
+      "outputHint": "JSON, który kolejne kroki otrzymają jako wynik tego kroku.",
+      "invalidJson": "Wprowadź poprawny JSON",
+      "success": "Krok zakończony"
+    },
+    "failStep": {
+      "action": "Zakończ krok niepowodzeniem",
+      "title": "Oznaczyć {{step}} jako nieudany?",
+      "description": "Jeśli krok nie ma już ponowień, wykonanie zakończy się niepowodzeniem, a jego zakończone kroki zostaną przywrócone.",
+      "reason": "Oznaczono ręcznie z panelu administracyjnego",
+      "success": "Krok oznaczono jako nieudany"
+    },
+    "steps": {
+      "title": "Kroki",
+      "step": "Krok",
+      "nested": "Zagnieżdżony",
+      "async": "Asynchroniczny",
+      "selected": "Wybrany krok",
+      "attempts": "Próby",
+      "timesOut": "Limit czasu",
+      "maxRetries": "Ponowienia",
+      "revertible": "Można przywrócić",
+      "yes": "Tak",
+      "no": "Nie",
+      "none": "Brak",
+      "nestedExecution": "Zagnieżdżone wykonanie",
+      "viewExecution": "Zobacz {{name}}",
+      "error": "Błąd",
+      "revertError": "Błąd przywracania",
+      "output": "Wyjście",
+      "revertInput": "Wejście przywracania"
+    },
+    "inputTitle": "Wejście",
+    "resultTitle": "Wynik",
     "list": {
-      "noRecordsMessage": "Nie wykonano jeszcze żadnych przepływów pracy."
+      "noRecordsMessage": "Nie wykonano jeszcze żadnych przepływów pracy.",
+      "empty": {
+        "heading": "Brak wykonań",
+        "description": "Wykonania przepływów pracy, które są przechowywane po zakończeniu, pojawiają się tutaj."
+      },
+      "filtered": {
+        "heading": "Brak wyników",
+        "description": "Żadne wykonanie nie pasuje do bieżących filtrów."
+      }
     },
     "history": {
       "sectionTitle": "Historia",
@@ -4083,6 +4410,16 @@
     "saveAsNew": "Zapisz jako nowy widok",
     "updateDefaultForEveryone": "Zaktualizuj domyślny dla wszystkich",
     "updateViewName": "Zaktualizuj widok",
+    "saveDialog": {
+      "editTitle": "Edytuj nazwę widoku",
+      "createDescription": "Zapisz bieżącą konfigurację jako nowy widok",
+      "editDescription": "Zmień nazwę zapisanego widoku",
+      "nameLabel": "Nazwa widoku",
+      "namePlaceholder": "Wpisz nazwę widoku",
+      "nameRequired": "Nazwa jest wymagana",
+      "nameEmpty": "Nazwa nie może być pusta",
+      "update": "Zaktualizuj"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Zaktualizuj domyślny widok",
@@ -4188,6 +4525,8 @@
       "service_zone": "Strefy serwisowe",
       "file": "Pliki",
       "audit_log": "Dzienniki audytu",
+      "event": "Zdarzenia",
+      "event_payload": "Ładunki zdarzeń",
       "notification": "Powiadomienia",
       "workflow_execution": "Wykonania przepływów pracy",
       "search_index": "Indeksy wyszukiwania",

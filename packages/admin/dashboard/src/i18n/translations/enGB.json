@@ -4,6 +4,8 @@
     "fullList": "All",
     "ascending": "Ascending",
     "descending": "Descending",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
     "add": "Add",
     "start": "Start",
     "end": "End",
@@ -3145,6 +3147,176 @@
       }
     }
   },
+  "events": {
+    "domain": "Events",
+    "subtitle": "Events your application has emitted, and the subscribers that handle them.",
+    "tabs": {
+      "failed": "Failed",
+      "queue": "Queue",
+      "subscribers": "Subscribers"
+    },
+    "status": {
+      "failed": "Failed"
+    },
+    "unnamedSubscriber": "Unnamed subscriber",
+    "notRegistered": "Not registered",
+    "attemptsOf": "{{attempts}} of {{max}}",
+    "fields": {
+      "event": "Event",
+      "eventId": "Event ID",
+      "subscriber": "Subscriber",
+      "failedSubscriber": "Failed subscriber",
+      "error": "Error",
+      "createdAt": "Created",
+      "failedAt": "Failed at",
+      "attempts": "Attempts",
+      "orderingKey": "Ordering key",
+      "keptUntil": "Kept until",
+      "state": "State",
+      "delivery": "Delivery",
+      "listensTo": "Listens to",
+      "source": "Source",
+      "failedEvents": "Failed events"
+    },
+    "actions": {
+      "retry": "Retry",
+      "retryAll": "Retry all failed",
+      "retryMatching": "Retry all matching",
+      "discard": "Discard",
+      "refresh": "Refresh"
+    },
+    "failed": {
+      "empty": {
+        "heading": "No failed events",
+        "description": "Events that fail for good are kept here for a while, so you can fix the cause and retry them."
+      },
+      "filtered": {
+        "heading": "No results",
+        "description": "No failed events match the current filter criteria."
+      }
+    },
+    "retry": {
+      "title_one": "Retry {{count}} event?",
+      "title_other": "Retry {{count}} events?",
+      "titleSome_one": "Retry {{retryable}} of {{count}} event?",
+      "titleSome_other": "Retry {{retryable}} of {{count}} events?",
+      "titleNone_one": "This event can't be retried",
+      "titleNone_other": "These events can't be retried",
+      "titleLoading": "Retry events?",
+      "checking": "Checking which events can be retried.",
+      "description": "Subscribers that already succeeded won't run again.",
+      "nothing": "No failed events are left to retry.",
+      "staysLabel_one": "{{count}} event stays failed",
+      "staysLabel_other": "{{count}} events stay failed",
+      "staysMissing_one": "The subscriber that failed is no longer registered. Register it again to retry.",
+      "staysMissing_other": "The subscribers that failed are no longer registered. Register them again to retry.",
+      "staysNoSubscriber": "No subscriber is left to run.",
+      "confirm_one": "Retry {{count}} event",
+      "confirm_other": "Retry {{count}} events",
+      "success_one": "{{count}} event was queued again",
+      "success_other": "{{count}} events were queued again",
+      "skipped_one": "{{count}} event stayed failed",
+      "skipped_other": "{{count}} events stayed failed",
+      "droppedLabel": "Removed subscribers miss out",
+      "dropped_one": "This subscriber failed too, but is no longer registered. It will never handle these events once the others succeed.",
+      "dropped_other": "These subscribers failed too, but are no longer registered. They will never handle these events once the others succeed.",
+      "unverifiedLabel": "Check that the subscriber still exists",
+      "unverified_one": "A subscriber without an ID failed {{count}} of these events, and this server doesn't register it. If your workers don't either, it will never handle the event, which is deleted if no other subscriber is left.",
+      "unverified_other": "Subscribers without an ID failed {{count}} of these events, and this server doesn't register them. If your workers don't either, they will never handle the events, which are deleted if no other subscriber is left."
+    },
+    "discard": {
+      "title_one": "Discard {{count}} event?",
+      "title_other": "Discard {{count}} events?",
+      "description_one": "The event is deleted, and its failed subscribers will never handle it. This can't be undone.",
+      "description_other": "The events are deleted, and their failed subscribers will never handle them. This can't be undone.",
+      "success_one": "{{count}} event was discarded",
+      "success_other": "{{count}} events were discarded"
+    },
+    "queue": {
+      "updatedAt": "Updated {{time}}",
+      "summary": {
+        "ready": "Ready to deliver",
+        "readyDetail": "{{delivering}} delivering, {{ready}} ready",
+        "scheduled": "Scheduled",
+        "scheduledDetail": "{{retrying}} retrying, {{scheduled}} at a set time",
+        "blocked": "Blocked or held",
+        "blockedDetail": "{{blocked}} behind their key, {{held}} in a workflow",
+        "oldest": "Oldest ready event",
+        "oldestDetail": "Time since it was due"
+      },
+      "state": {
+        "delivering": "Delivering",
+        "ready": "Ready",
+        "retrying": "Retrying",
+        "scheduled": "Scheduled",
+        "blocked": "Blocked",
+        "held": "Held"
+      },
+      "delivery": {
+        "delivering": "Now",
+        "ready": "Next free worker",
+        "retrying": "After a delay",
+        "scheduled": "At a set time",
+        "blocked": "After an earlier event for this key",
+        "held": "When its workflow finishes"
+      },
+      "empty": {
+        "heading": "The queue is empty",
+        "description": "Events appear here until all their subscribers have handled them."
+      },
+      "filtered": {
+        "heading": "No results",
+        "description": "No queued events match the current filter criteria."
+      }
+    },
+    "subscribers": {
+      "subtitle": "The subscribers registered in your application, plugins and modules.",
+      "everyEvent": "Every event",
+      "inProcess": "In process",
+      "inProcessHint": "Runs on the instance that emits the event. It isn't queued or retried.",
+      "notRegisteredHint": "Failed events name this subscriber, but your application no longer registers it.",
+      "empty": {
+        "heading": "No subscribers",
+        "description": "Subscribers you add to your application will appear here."
+      },
+      "filtered": {
+        "heading": "No results",
+        "description": "No subscribers match your search."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "This event can't be retried",
+        "missing_one": "{{ids}} failed, and is no longer registered. Register it again to retry.",
+        "missing_other": "{{ids}} failed, and are no longer registered. Register them again to retry.",
+        "noSubscriber": "No subscriber is left to run."
+      },
+      "subscriberStatus": {
+        "succeeded": "Succeeded",
+        "failed": "Failed",
+        "unfinished": "Didn't finish",
+        "not_run": "Hasn't run"
+      },
+      "wontRunAgain": "Won't run again",
+      "notRegisteredHint": "Your application no longer registers this subscriber.",
+      "noSubscribers": "No subscriber is registered for this event.",
+      "stacksHidden": "Only error messages are shown. You don't have permission to see stack traces."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "Sensitive values are hidden.",
+      "hiddenAudited": "Sensitive values are hidden. Revealing them is recorded in the audit logs.",
+      "revealed": "Showing the full payload.",
+      "forbidden": "Sensitive values are hidden. You don't have permission to reveal them.",
+      "revealAction": "Reveal",
+      "hideAction": "Hide"
+    },
+    "unsupported": {
+      "heading": "This event bus doesn't keep events",
+      "description": "Use the Postgres Event Module to see queued events, and to retry failed ones.",
+      "action": "Read the setup guide"
+    }
+  },
   "translations": {
     "domain": "Translations",
     "settings": {
@@ -3613,8 +3785,133 @@
     "progressLabel": "Progress",
     "stepsCompletedLabel_one": "{{completed}} of {{count}} step",
     "stepsCompletedLabel_other": "{{completed}} of {{count}} steps",
+    "views": {
+      "label": "Filter by progress",
+      "all": "All",
+      "in_progress": "In progress",
+      "needs_attention": "Needs attention",
+      "finished": "Finished"
+    },
+    "fields": {
+      "workflow": "Workflow",
+      "notableStep": "Current or failed step",
+      "duration": "Duration",
+      "started": "Started",
+      "startedBy": "Started by",
+      "runId": "Run ID",
+      "keptUntil": "Kept until"
+    },
+    "scheduledFor": "Job, {{date}}",
+    "notFinished": "Not finished",
+    "noExpiry": "No expiry date",
+    "startedBy": {
+      "workflow": "Another workflow",
+      "job": "Job schedule",
+      "code": "API or code"
+    },
+    "status": {
+      "pending": "Not started",
+      "running": "Running",
+      "waiting": "Waiting",
+      "compensating": "Reverting",
+      "succeeded": "Succeeded",
+      "compensated": "Reverted",
+      "cancelled": "Cancelled",
+      "failed": "Revert failed"
+    },
+    "stepStatus": {
+      "pending": "Not started",
+      "running": "Running",
+      "waiting": "Waiting",
+      "retry_scheduled": "Retrying",
+      "succeeded": "Succeeded",
+      "skipped": "Skipped",
+      "failed": "Failed",
+      "timed_out": "Timed out",
+      "compensating": "Reverting",
+      "compensated": "Reverted",
+      "compensation_failed": "Revert failed",
+      "not_reached": "Not reached"
+    },
+    "run": {
+      "again": "Run again",
+      "title": "Run {{name}}?",
+      "confirm": "Run",
+      "againDescription": "This starts a new execution with the same input. Anything the workflow does, such as creating records or sending emails, happens again.",
+      "success": "{{name}} started",
+      "failed": "{{name}} failed"
+    },
+    "cancel": {
+      "action": "Cancel execution",
+      "keep": "Keep running",
+      "title": "Cancel this execution?",
+      "description": "The steps that already completed are reverted, where they support it. You can't resume the execution afterwards.",
+      "success": "Execution cancelled",
+      "revertFailed": "The execution was cancelled, but some steps couldn't be reverted"
+    },
+    "notice": {
+      "failedTitle": "{{step}} failed",
+      "timedOutTitle": "{{step}} timed out",
+      "revertFailedTitle_one": "{{count}} step couldn't be reverted, so data may be inconsistent",
+      "revertFailedTitle_other": "{{count}} steps couldn't be reverted, so data may be inconsistent",
+      "revertFailedBody": "Reverting {{step}} failed: {{message}}. Fix the cause, then retry the revert.",
+      "failedBody": "The execution stopped and couldn't be reverted.",
+      "retryRevert": "Retry revert",
+      "retryRevertSuccess": "The remaining steps were reverted",
+      "retryRevertFailed": "Some steps still couldn't be reverted",
+      "waitingTitle": "Waiting for a response to {{step}}",
+      "waitingBody": "This step completes when your application or a user responds.",
+      "waitingDeadline": "If nothing responds by {{date}}, the step times out.",
+      "retryingTitle": "Retrying {{step}}",
+      "retryingBody": "Attempt {{attempt}} failed: {{message}}"
+    },
+    "completeStep": {
+      "action": "Complete step",
+      "description": "The execution continues with the steps that run after this one. You can't undo this.",
+      "outputLabel": "Output",
+      "outputHint": "JSON that later steps receive as this step's result.",
+      "invalidJson": "Enter valid JSON",
+      "success": "Step completed"
+    },
+    "failStep": {
+      "action": "Fail step",
+      "title": "Fail {{step}}?",
+      "description": "If the step has no retries left, the execution fails and its completed steps are reverted.",
+      "reason": "Failed manually from the admin",
+      "success": "Step failed"
+    },
+    "steps": {
+      "title": "Steps",
+      "step": "Step",
+      "nested": "Nested",
+      "async": "Async",
+      "selected": "Selected step",
+      "attempts": "Attempts",
+      "timesOut": "Times out",
+      "maxRetries": "Retries",
+      "revertible": "Can be reverted",
+      "yes": "Yes",
+      "no": "No",
+      "none": "None",
+      "nestedExecution": "Nested execution",
+      "viewExecution": "View {{name}}",
+      "error": "Error",
+      "revertError": "Revert error",
+      "output": "Output",
+      "revertInput": "Revert input"
+    },
+    "inputTitle": "Input",
+    "resultTitle": "Result",
     "list": {
-      "noRecordsMessage": "No workflows have been executed, yet."
+      "noRecordsMessage": "No workflows have been executed, yet.",
+      "empty": {
+        "heading": "No executions",
+        "description": "Executions of workflows that are kept after they finish appear here."
+      },
+      "filtered": {
+        "heading": "No results",
+        "description": "No executions match the current filters."
+      }
     },
     "history": {
       "sectionTitle": "History",
@@ -3988,6 +4285,16 @@
     "saveAsNew": "Save as new view",
     "updateDefaultForEveryone": "Update default for everyone",
     "updateViewName": "Update view",
+    "saveDialog": {
+      "editTitle": "Edit view name",
+      "createDescription": "Save your current configuration as a new view",
+      "editDescription": "Change the name of your saved view",
+      "nameLabel": "View name",
+      "namePlaceholder": "Enter view name",
+      "nameRequired": "Name is required",
+      "nameEmpty": "Name cannot be empty",
+      "update": "Update"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Update default view",
@@ -4093,6 +4400,8 @@
       "service_zone": "Service zones",
       "file": "Files",
       "audit_log": "Audit logs",
+      "event": "Events",
+      "event_payload": "Event payloads",
       "notification": "Notifications",
       "workflow_execution": "Workflow executions",
       "search_index": "Search Indexes",
