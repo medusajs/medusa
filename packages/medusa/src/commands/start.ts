@@ -2,7 +2,6 @@ import { track } from "@medusajs/telemetry"
 import cluster from "cluster"
 import express from "express"
 import http from "http"
-import { scheduleJob } from "node-schedule"
 import os from "os"
 import path from "path"
 
@@ -30,8 +29,7 @@ import { hmrStatusTracker, reloadChangedFiles } from "./utils/dev-server"
 import { startLicenseRemoteCheck } from "./utils/license-check"
 import { HMRReloadError } from "./utils/dev-server/errors"
 
-const EVERY_SIXTH_HOUR = "0 */6 * * *"
-const CRON_SCHEDULE = EVERY_SIXTH_HOUR
+const PING_INTERVAL_MS = 6 * 60 * 60 * 1000
 const INSTRUMENTATION_FILE = "instrumentation"
 
 function parseValueOrPercentage(value: string, base: number): number {
@@ -383,9 +381,9 @@ async function start(args: {
       process.on("SIGTERM", gracefulShutDown)
       process.on("SIGINT", gracefulShutDown)
 
-      scheduleJob(CRON_SCHEDULE, () => {
+      setInterval(() => {
         track("PING")
-      })
+      }, PING_INTERVAL_MS).unref()
 
       handleHMRReload(logger)
 
