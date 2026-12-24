@@ -4,6 +4,8 @@
     "fullList": "すべて",
     "ascending": "昇順",
     "descending": "降順",
+    "showPassword": "パスワードを表示",
+    "hidePassword": "パスワードを非表示",
     "add": "追加",
     "start": "開始",
     "end": "終了",
@@ -3147,6 +3149,162 @@
       }
     }
   },
+  "events": {
+    "domain": "イベント",
+    "subtitle": "アプリケーションが発行したイベントと、それを処理するサブスクライバーを表示します。",
+    "tabs": {
+      "failed": "失敗",
+      "queue": "キュー",
+      "subscribers": "サブスクライバー"
+    },
+    "status": {
+      "failed": "失敗"
+    },
+    "unnamedSubscriber": "名前のないサブスクライバー",
+    "notRegistered": "未登録",
+    "attemptsOf": "{{attempts}} / {{max}}回",
+    "fields": {
+      "event": "イベント",
+      "eventId": "イベントID",
+      "subscriber": "サブスクライバー",
+      "failedSubscriber": "失敗したサブスクライバー",
+      "error": "エラー",
+      "createdAt": "作成日時",
+      "failedAt": "失敗日時",
+      "attempts": "試行回数",
+      "orderingKey": "順序キー",
+      "keptUntil": "保持期限",
+      "state": "状態",
+      "delivery": "配信",
+      "listensTo": "購読先",
+      "source": "ソース",
+      "failedEvents": "失敗したイベント"
+    },
+    "actions": {
+      "retry": "再試行",
+      "retryAll": "失敗したものをすべて再試行",
+      "retryMatching": "一致するものをすべて再試行",
+      "discard": "破棄",
+      "refresh": "更新"
+    },
+    "failed": {
+      "empty": {
+        "heading": "失敗したイベントはありません",
+        "description": "完全に失敗したイベントは一定期間ここに保持されるので、原因を修正してから再試行できます。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致する失敗したイベントはありません。"
+      }
+    },
+    "retry": {
+      "title_other": "{{count}}件のイベントを再試行しますか？",
+      "titleSome_other": "{{count}}件中{{retryable}}件のイベントを再試行しますか？",
+      "titleNone_other": "これらのイベントは再試行できません",
+      "titleLoading": "イベントを再試行しますか？",
+      "checking": "再試行できるイベントを確認しています。",
+      "description": "すでに成功したサブスクライバーは、再度実行されません。",
+      "nothing": "再試行できる失敗したイベントはありません。",
+      "staysLabel_other": "{{count}}件のイベントは失敗のままです",
+      "staysMissing_other": "失敗したサブスクライバーは登録されなくなりました。再試行するには、再度登録してください。",
+      "staysNoSubscriber": "実行できるサブスクライバーが残っていません。",
+      "confirm_other": "{{count}}件のイベントを再試行",
+      "success_other": "{{count}}件のイベントを再度キューに追加しました",
+      "skipped_other": "{{count}}件のイベントは失敗のままです",
+      "droppedLabel": "削除されたサブスクライバーは実行されません",
+      "dropped_other": "これらのサブスクライバーも失敗しましたが、現在は登録されていません。他のサブスクライバーが成功しても、これらのイベントを処理することはありません。",
+      "unverifiedLabel": "サブスクライバーがまだ存在するか確認してください",
+      "unverified_other": "IDのないサブスクライバーは、これらのイベントのうち{{count}}件で失敗しており、このサーバーでは登録されていません。ワーカーにも登録されていない場合、サブスクライバーがイベントを処理することはなく、他に残っているサブスクライバーがなければイベントは削除されます。"
+    },
+    "discard": {
+      "title_other": "{{count}}件のイベントを破棄しますか？",
+      "description_other": "イベントは削除され、失敗したサブスクライバーがそれらを処理することはなくなります。この操作は元に戻せません。",
+      "success_other": "{{count}}件のイベントを破棄しました"
+    },
+    "queue": {
+      "updatedAt": "{{time}}に更新",
+      "summary": {
+        "ready": "配信準備完了",
+        "readyDetail": "{{delivering}}件を配信中、{{ready}}件が準備完了",
+        "scheduled": "スケジュール済み",
+        "scheduledDetail": "{{retrying}}件を再試行中、{{scheduled}}件が指定時刻待ち",
+        "blocked": "ブロック中または保留中",
+        "blockedDetail": "{{blocked}}件は同じキーの先行イベントの後ろで待機中、{{held}}件はワークフロー内で保留中",
+        "oldest": "最も古い配信準備完了イベント",
+        "oldestDetail": "実行予定時刻からの経過時間"
+      },
+      "state": {
+        "delivering": "配信中",
+        "ready": "準備完了",
+        "retrying": "再試行中",
+        "scheduled": "スケジュール済み",
+        "blocked": "ブロック中",
+        "held": "保留中"
+      },
+      "delivery": {
+        "delivering": "今すぐ",
+        "ready": "次の空きワーカー",
+        "retrying": "一定時間後",
+        "scheduled": "指定時刻",
+        "blocked": "同じキーの先行イベントの後",
+        "held": "ワークフローの完了時"
+      },
+      "empty": {
+        "heading": "キューは空です",
+        "description": "イベントは、すべてのサブスクライバーが処理するまでここに表示されます。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致するキュー内のイベントはありません。"
+      }
+    },
+    "subscribers": {
+      "subtitle": "アプリケーション、プラグイン、モジュールに登録されているサブスクライバーです。",
+      "everyEvent": "すべてのイベント",
+      "inProcess": "プロセス内",
+      "inProcessHint": "イベントを発行したインスタンス上で実行されます。キューに入れられることも、再試行されることもありません。",
+      "notRegisteredHint": "失敗したイベントにはこのサブスクライバーの名前がありますが、アプリケーションではもう登録されていません。",
+      "empty": {
+        "heading": "サブスクライバーはありません",
+        "description": "アプリケーションに追加したサブスクライバーがここに表示されます。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "検索に一致するサブスクライバーはありません。"
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "このイベントは再試行できません",
+        "missing_other": "{{ids}}は失敗しており、登録されなくなりました。再試行するには、再度登録してください。",
+        "noSubscriber": "実行できるサブスクライバーが残っていません。"
+      },
+      "subscriberStatus": {
+        "succeeded": "成功",
+        "failed": "失敗",
+        "unfinished": "完了しませんでした",
+        "not_run": "未実行"
+      },
+      "wontRunAgain": "再度実行されません",
+      "notRegisteredHint": "アプリケーションではこのサブスクライバーがもう登録されていません。",
+      "noSubscribers": "このイベントに登録されているサブスクライバーはありません。",
+      "stacksHidden": "エラーメッセージのみ表示されています。スタックトレースを表示する権限がありません。"
+    },
+    "payload": {
+      "header": "ペイロード",
+      "hidden": "機密性の高い値は非表示になっています。",
+      "hiddenAudited": "機密性の高い値は非表示になっています。表示すると、その操作は監査ログに記録されます。",
+      "revealed": "ペイロード全体を表示しています。",
+      "forbidden": "機密性の高い値は非表示になっています。表示する権限がありません。",
+      "revealAction": "表示",
+      "hideAction": "非表示"
+    },
+    "unsupported": {
+      "heading": "このイベントバスではイベントを保持しません",
+      "description": "キュー内のイベントを表示し、失敗したイベントを再試行するには、Postgres Event Moduleを使用してください。",
+      "action": "セットアップガイドを読む"
+    }
+  },
   "translations": {
     "domain": "翻訳",
     "settings": {
@@ -3616,8 +3774,132 @@
     "progressLabel": "進捗",
     "stepsCompletedLabel_one": "{{count}}ステップ中{{completed}}ステップ完了",
     "stepsCompletedLabel_other": "{{count}}ステップ中{{completed}}ステップ完了",
+    "views": {
+      "label": "進捗で絞り込み",
+      "all": "すべて",
+      "in_progress": "進行中",
+      "needs_attention": "対応が必要",
+      "finished": "完了"
+    },
+    "fields": {
+      "workflow": "ワークフロー",
+      "notableStep": "現在または失敗したステップ",
+      "duration": "所要時間",
+      "started": "開始日時",
+      "startedBy": "開始者",
+      "runId": "実行ID",
+      "keptUntil": "保持期限"
+    },
+    "scheduledFor": "ジョブ、{{date}}",
+    "notFinished": "未完了",
+    "noExpiry": "有効期限なし",
+    "startedBy": {
+      "workflow": "別のワークフロー",
+      "job": "ジョブスケジュール",
+      "code": "APIまたはコード"
+    },
+    "status": {
+      "pending": "未開始",
+      "running": "実行中",
+      "waiting": "待機中",
+      "compensating": "元に戻し中",
+      "succeeded": "成功",
+      "compensated": "元に戻し済み",
+      "cancelled": "キャンセル済み",
+      "failed": "元に戻し失敗"
+    },
+    "stepStatus": {
+      "pending": "未開始",
+      "running": "実行中",
+      "waiting": "待機中",
+      "retry_scheduled": "再試行中",
+      "succeeded": "成功",
+      "skipped": "スキップ",
+      "failed": "失敗",
+      "timed_out": "タイムアウト",
+      "compensating": "元に戻し中",
+      "compensated": "元に戻し済み",
+      "compensation_failed": "元に戻し失敗",
+      "not_reached": "到達せず"
+    },
+    "run": {
+      "again": "もう一度実行",
+      "title": "{{name}}を実行しますか？",
+      "confirm": "実行",
+      "againDescription": "同じ入力で新しい実行を開始します。レコードの作成やメール送信など、ワークフローが行う処理は再度実行されます。",
+      "success": "{{name}}を開始しました",
+      "failed": "{{name}}が失敗しました"
+    },
+    "cancel": {
+      "action": "実行をキャンセル",
+      "keep": "実行を継続",
+      "title": "この実行をキャンセルしますか？",
+      "description": "完了済みのステップは、対応している場合は元に戻されます。その後、実行を再開することはできません。",
+      "success": "実行をキャンセルしました",
+      "revertFailed": "実行はキャンセルされましたが、一部のステップは元に戻せませんでした"
+    },
+    "notice": {
+      "failedTitle": "{{step}}が失敗しました",
+      "timedOutTitle": "{{step}}がタイムアウトしました",
+      "revertFailedTitle_other": "{{count}}件のステップを元に戻せなかったため、データに不整合が生じている可能性があります",
+      "revertFailedBody": "{{step}}の元に戻しに失敗しました: {{message}}。原因を解決してから、元に戻しを再試行してください。",
+      "failedBody": "実行は停止し、元に戻すことはできませんでした。",
+      "retryRevert": "元に戻しを再試行",
+      "retryRevertSuccess": "残りのステップを元に戻しました",
+      "retryRevertFailed": "一部のステップはまだ元に戻せません",
+      "waitingTitle": "{{step}}への応答を待っています",
+      "waitingBody": "このステップは、アプリケーションまたはユーザーが応答すると完了します。",
+      "waitingDeadline": "{{date}}までに応答がない場合、このステップはタイムアウトします。",
+      "retryingTitle": "{{step}}を再試行しています",
+      "retryingBody": "{{attempt}}回目の試行が失敗しました: {{message}}"
+    },
+    "completeStep": {
+      "action": "ステップを完了",
+      "description": "実行は、このステップの後に続くステップで継続します。この操作は元に戻せません。",
+      "outputLabel": "出力",
+      "outputHint": "後続のステップが、このステップの結果として受け取るJSONです。",
+      "invalidJson": "有効なJSONを入力してください",
+      "success": "ステップを完了しました"
+    },
+    "failStep": {
+      "action": "ステップを失敗にする",
+      "title": "{{step}}を失敗にしますか？",
+      "description": "ステップに再試行回数が残っていない場合、実行は失敗し、完了済みのステップは元に戻されます。",
+      "reason": "管理画面から手動で失敗にしました",
+      "success": "ステップを失敗にしました"
+    },
+    "steps": {
+      "title": "ステップ",
+      "step": "ステップ",
+      "nested": "ネスト",
+      "async": "非同期",
+      "selected": "選択中のステップ",
+      "attempts": "試行回数",
+      "timesOut": "タイムアウト",
+      "maxRetries": "再試行回数",
+      "revertible": "元に戻せる",
+      "yes": "はい",
+      "no": "いいえ",
+      "none": "なし",
+      "nestedExecution": "ネストされた実行",
+      "viewExecution": "{{name}}を表示",
+      "error": "エラー",
+      "revertError": "元に戻しエラー",
+      "output": "出力",
+      "revertInput": "元に戻しの入力"
+    },
+    "inputTitle": "入力",
+    "resultTitle": "結果",
     "list": {
-      "noRecordsMessage": "まだワークフローが実行されていません。"
+      "noRecordsMessage": "まだワークフローが実行されていません。",
+      "empty": {
+        "heading": "実行はありません",
+        "description": "完了後も保持されるワークフローの実行が、ここに表示されます。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルターに一致する実行はありません。"
+      }
     },
     "history": {
       "sectionTitle": "履歴",
@@ -3991,6 +4273,16 @@
     "saveAsNew": "新しいビューとして保存",
     "updateDefaultForEveryone": "全員のデフォルトを更新",
     "updateViewName": "ビューを更新",
+    "saveDialog": {
+      "editTitle": "ビュー名を編集",
+      "createDescription": "現在の設定を新しいビューとして保存します",
+      "editDescription": "保存したビューの名前を変更します",
+      "nameLabel": "ビュー名",
+      "namePlaceholder": "ビュー名を入力",
+      "nameRequired": "名前は必須です",
+      "nameEmpty": "名前を空にすることはできません",
+      "update": "更新"
+    },
     "prompts": {
       "updateDefault": {
         "title": "デフォルトビューを更新",
@@ -4096,6 +4388,8 @@
       "service_zone": "サービスゾーン",
       "file": "ファイル",
       "audit_log": "監査ログ",
+      "event": "イベント",
+      "event_payload": "イベントペイロード",
       "notification": "通知",
       "workflow_execution": "ワークフロー実行",
       "search_index": "検索インデックス",

@@ -4,6 +4,8 @@
     "fullList": "전체",
     "ascending": "오름차순",
     "descending": "내림차순",
+    "showPassword": "비밀번호 표시",
+    "hidePassword": "비밀번호 숨기기",
     "add": "추가",
     "start": "시작",
     "end": "종료",
@@ -3138,6 +3140,162 @@
       }
     }
   },
+  "events": {
+    "domain": "이벤트",
+    "subtitle": "애플리케이션에서 발생한 이벤트와 이를 처리하는 구독자를 확인합니다.",
+    "tabs": {
+      "failed": "실패",
+      "queue": "대기열",
+      "subscribers": "구독자"
+    },
+    "status": {
+      "failed": "실패"
+    },
+    "unnamedSubscriber": "이름 없는 구독자",
+    "notRegistered": "등록되지 않음",
+    "attemptsOf": "{{max}}회 중 {{attempts}}회",
+    "fields": {
+      "event": "이벤트",
+      "eventId": "이벤트 ID",
+      "subscriber": "구독자",
+      "failedSubscriber": "실패한 구독자",
+      "error": "오류",
+      "createdAt": "생성일",
+      "failedAt": "실패 시간",
+      "attempts": "시도 횟수",
+      "orderingKey": "순서 키",
+      "keptUntil": "보관 기한",
+      "state": "상태",
+      "delivery": "전달",
+      "listensTo": "구독 중인 이벤트",
+      "source": "출처",
+      "failedEvents": "실패한 이벤트"
+    },
+    "actions": {
+      "retry": "재시도",
+      "retryAll": "실패한 항목 모두 재시도",
+      "retryMatching": "일치하는 항목 모두 재시도",
+      "discard": "폐기",
+      "refresh": "새로 고침"
+    },
+    "failed": {
+      "empty": {
+        "heading": "실패한 이벤트가 없습니다",
+        "description": "최종적으로 실패한 이벤트는 잠시 여기에 보관되므로, 원인을 해결한 뒤 다시 시도할 수 있습니다."
+      },
+      "filtered": {
+        "heading": "결과 없음",
+        "description": "현재 필터 조건과 일치하는 실패한 이벤트가 없습니다."
+      }
+    },
+    "retry": {
+      "title_other": "이벤트 {{count}}개를 다시 시도하시겠습니까?",
+      "titleSome_other": "이벤트 {{count}}개 중 {{retryable}}개를 다시 시도하시겠습니까?",
+      "titleNone_other": "이 이벤트들은 다시 시도할 수 없습니다",
+      "titleLoading": "이벤트를 다시 시도하시겠습니까?",
+      "checking": "다시 시도할 수 있는 이벤트를 확인하는 중입니다.",
+      "description": "이미 성공한 구독자는 다시 실행되지 않습니다.",
+      "nothing": "다시 시도할 실패한 이벤트가 없습니다.",
+      "staysLabel_other": "이벤트 {{count}}개는 계속 실패 상태로 남습니다",
+      "staysMissing_other": "실패한 구독자가 더 이상 등록되어 있지 않습니다. 다시 시도하려면 구독자를 다시 등록하세요.",
+      "staysNoSubscriber": "실행할 구독자가 남아 있지 않습니다.",
+      "confirm_other": "이벤트 {{count}}개 다시 시도",
+      "success_other": "이벤트 {{count}}개가 다시 대기열에 추가되었습니다",
+      "skipped_other": "이벤트 {{count}}개는 실패 상태로 남았습니다",
+      "droppedLabel": "제거된 구독자는 처리되지 않습니다",
+      "dropped_other": "이 구독자들도 실패했지만 더 이상 등록되어 있지 않습니다. 나머지 구독자가 성공하더라도 이 이벤트들은 처리되지 않습니다.",
+      "unverifiedLabel": "구독자가 아직 존재하는지 확인하세요",
+      "unverified_other": "ID가 없는 구독자가 이 이벤트 중 {{count}}개에서 실패했으며, 이 서버는 해당 구독자를 등록하지 않습니다. 작업자에도 등록되어 있지 않다면 이벤트는 처리되지 않으며, 처리할 다른 구독자가 없으면 삭제됩니다."
+    },
+    "discard": {
+      "title_other": "이벤트 {{count}}개를 폐기하시겠습니까?",
+      "description_other": "이벤트가 삭제되며, 실패한 구독자는 이 이벤트를 더 이상 처리하지 않습니다. 이 작업은 되돌릴 수 없습니다.",
+      "success_other": "이벤트 {{count}}개가 폐기되었습니다"
+    },
+    "queue": {
+      "updatedAt": "{{time}}에 업데이트됨",
+      "summary": {
+        "ready": "전달 준비됨",
+        "readyDetail": "{{delivering}}개 전달 중, {{ready}}개 준비됨",
+        "scheduled": "예약됨",
+        "scheduledDetail": "{{retrying}}개 재시도 중, {{scheduled}}개 지정된 시간 대기 중",
+        "blocked": "차단되거나 보류됨",
+        "blockedDetail": "{{blocked}}개는 같은 키의 이전 이벤트 뒤에서 대기 중, {{held}}개는 워크플로우에서 보류 중",
+        "oldest": "가장 오래된 준비된 이벤트",
+        "oldestDetail": "처리 예정 시각 이후 경과한 시간"
+      },
+      "state": {
+        "delivering": "전달 중",
+        "ready": "준비됨",
+        "retrying": "재시도 중",
+        "scheduled": "예약됨",
+        "blocked": "차단됨",
+        "held": "보류됨"
+      },
+      "delivery": {
+        "delivering": "지금",
+        "ready": "다음 여유 작업자",
+        "retrying": "지연 후",
+        "scheduled": "지정된 시간에",
+        "blocked": "이 키의 이전 이벤트 이후",
+        "held": "워크플로우가 완료되면"
+      },
+      "empty": {
+        "heading": "대기열이 비어 있습니다",
+        "description": "모든 구독자가 처리할 때까지 이벤트가 여기에 표시됩니다."
+      },
+      "filtered": {
+        "heading": "결과 없음",
+        "description": "현재 필터 조건과 일치하는 대기 중인 이벤트가 없습니다."
+      }
+    },
+    "subscribers": {
+      "subtitle": "애플리케이션, 플러그인 및 모듈에 등록된 구독자입니다.",
+      "everyEvent": "모든 이벤트",
+      "inProcess": "프로세스 내",
+      "inProcessHint": "이벤트를 발생시킨 인스턴스에서 실행됩니다. 대기열에 들어가지 않으며 재시도되지도 않습니다.",
+      "notRegisteredHint": "실패한 이벤트에 이 구독자가 지정되어 있지만, 애플리케이션에는 더 이상 등록되어 있지 않습니다.",
+      "empty": {
+        "heading": "구독자가 없습니다",
+        "description": "애플리케이션에 추가한 구독자가 여기에 표시됩니다."
+      },
+      "filtered": {
+        "heading": "결과 없음",
+        "description": "검색어와 일치하는 구독자가 없습니다."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "이 이벤트는 다시 시도할 수 없습니다",
+        "missing_other": "다음 구독자가 실패했으며 더 이상 등록되어 있지 않습니다: {{ids}}. 다시 시도하려면 구독자를 다시 등록하세요.",
+        "noSubscriber": "실행할 구독자가 남아 있지 않습니다."
+      },
+      "subscriberStatus": {
+        "succeeded": "성공",
+        "failed": "실패",
+        "unfinished": "완료되지 않음",
+        "not_run": "실행되지 않음"
+      },
+      "wontRunAgain": "다시 실행되지 않음",
+      "notRegisteredHint": "애플리케이션에 이 구독자가 더 이상 등록되어 있지 않습니다.",
+      "noSubscribers": "이 이벤트에 등록된 구독자가 없습니다.",
+      "stacksHidden": "오류 메시지만 표시됩니다. 스택 트레이스를 볼 권한이 없습니다."
+    },
+    "payload": {
+      "header": "페이로드",
+      "hidden": "민감한 값은 숨겨져 있습니다.",
+      "hiddenAudited": "민감한 값은 숨겨져 있습니다. 값을 표시하면 감사 로그에 기록됩니다.",
+      "revealed": "전체 페이로드를 표시하고 있습니다.",
+      "forbidden": "민감한 값은 숨겨져 있습니다. 값을 표시할 권한이 없습니다.",
+      "revealAction": "표시",
+      "hideAction": "숨기기"
+    },
+    "unsupported": {
+      "heading": "이 이벤트 버스는 이벤트를 저장하지 않습니다",
+      "description": "대기 중인 이벤트를 보고 실패한 이벤트를 다시 시도하려면 Postgres 이벤트 모듈을 사용하세요.",
+      "action": "설정 가이드 읽기"
+    }
+  },
   "translations": {
     "domain": "번역",
     "settings": {
@@ -3605,8 +3763,132 @@
     "progressLabel": "진행 상황",
     "stepsCompletedLabel_one": "{{count}}개 중 {{completed}}개 단계",
     "stepsCompletedLabel_other": "{{count}}개 중 {{completed}}개 단계",
+    "views": {
+      "label": "진행 상황으로 필터링",
+      "all": "전체",
+      "in_progress": "진행 중",
+      "needs_attention": "확인 필요",
+      "finished": "완료됨"
+    },
+    "fields": {
+      "workflow": "워크플로우",
+      "notableStep": "현재 또는 실패한 단계",
+      "duration": "소요 시간",
+      "started": "시작 시간",
+      "startedBy": "시작한 주체",
+      "runId": "실행 ID",
+      "keptUntil": "보관 기한"
+    },
+    "scheduledFor": "작업, {{date}}",
+    "notFinished": "완료되지 않음",
+    "noExpiry": "만료일 없음",
+    "startedBy": {
+      "workflow": "다른 워크플로우",
+      "job": "작업 스케줄",
+      "code": "API 또는 코드"
+    },
+    "status": {
+      "pending": "시작되지 않음",
+      "running": "실행 중",
+      "waiting": "대기 중",
+      "compensating": "되돌리는 중",
+      "succeeded": "성공",
+      "compensated": "되돌림",
+      "cancelled": "취소됨",
+      "failed": "되돌리기 실패"
+    },
+    "stepStatus": {
+      "pending": "시작되지 않음",
+      "running": "실행 중",
+      "waiting": "대기 중",
+      "retry_scheduled": "재시도 중",
+      "succeeded": "성공",
+      "skipped": "건너뜀",
+      "failed": "실패",
+      "timed_out": "시간 초과",
+      "compensating": "되돌리는 중",
+      "compensated": "되돌림",
+      "compensation_failed": "되돌리기 실패",
+      "not_reached": "도달하지 않음"
+    },
+    "run": {
+      "again": "다시 실행",
+      "title": "{{name}}을(를) 실행하시겠습니까?",
+      "confirm": "실행",
+      "againDescription": "같은 입력으로 새 실행을 시작합니다. 레코드 생성이나 이메일 발송 등 워크플로우가 수행하는 작업이 다시 일어납니다.",
+      "success": "{{name}}이(가) 시작되었습니다",
+      "failed": "{{name}}이(가) 실패했습니다"
+    },
+    "cancel": {
+      "action": "실행 취소",
+      "keep": "계속 실행",
+      "title": "이 실행을 취소하시겠습니까?",
+      "description": "이미 완료된 단계는 지원되는 경우 되돌려집니다. 이후에는 실행을 재개할 수 없습니다.",
+      "success": "실행이 취소되었습니다",
+      "revertFailed": "실행은 취소되었지만 일부 단계는 되돌릴 수 없었습니다"
+    },
+    "notice": {
+      "failedTitle": "{{step}} 실패",
+      "timedOutTitle": "{{step}} 시간 초과",
+      "revertFailedTitle_other": "단계 {{count}}개를 되돌릴 수 없어 데이터가 일관되지 않을 수 있습니다",
+      "revertFailedBody": "{{step}} 되돌리기 실패: {{message}}. 원인을 해결한 뒤 되돌리기를 다시 시도하세요.",
+      "failedBody": "실행이 중단되었으며 되돌릴 수 없었습니다.",
+      "retryRevert": "되돌리기 다시 시도",
+      "retryRevertSuccess": "남은 단계가 되돌려졌습니다",
+      "retryRevertFailed": "일부 단계는 여전히 되돌릴 수 없습니다",
+      "waitingTitle": "{{step}}에 대한 응답 대기 중",
+      "waitingBody": "애플리케이션이나 사용자가 응답하면 이 단계가 완료됩니다.",
+      "waitingDeadline": "{{date}}까지 응답이 없으면 이 단계는 시간 초과됩니다.",
+      "retryingTitle": "{{step}} 재시도 중",
+      "retryingBody": "{{attempt}}번째 시도가 실패했습니다: {{message}}"
+    },
+    "completeStep": {
+      "action": "단계 완료",
+      "description": "이 단계 다음에 실행되는 단계로 실행이 계속됩니다. 이 작업은 되돌릴 수 없습니다.",
+      "outputLabel": "출력",
+      "outputHint": "이후 단계가 이 단계의 결과로 받는 JSON입니다.",
+      "invalidJson": "올바른 JSON을 입력하세요",
+      "success": "단계가 완료되었습니다"
+    },
+    "failStep": {
+      "action": "단계 실패 처리",
+      "title": "{{step}}을(를) 실패 처리하시겠습니까?",
+      "description": "단계에 남은 재시도가 없으면 실행이 실패하고 완료된 단계는 되돌려집니다.",
+      "reason": "관리자에서 수동으로 실패 처리됨",
+      "success": "단계가 실패 처리되었습니다"
+    },
+    "steps": {
+      "title": "단계",
+      "step": "단계",
+      "nested": "중첩",
+      "async": "비동기",
+      "selected": "선택한 단계",
+      "attempts": "시도 횟수",
+      "timesOut": "시간 제한",
+      "maxRetries": "재시도",
+      "revertible": "되돌릴 수 있음",
+      "yes": "예",
+      "no": "아니요",
+      "none": "없음",
+      "nestedExecution": "중첩 실행",
+      "viewExecution": "{{name}} 보기",
+      "error": "오류",
+      "revertError": "되돌리기 오류",
+      "output": "출력",
+      "revertInput": "되돌리기 입력"
+    },
+    "inputTitle": "입력",
+    "resultTitle": "결과",
     "list": {
-      "noRecordsMessage": "아직 실행된 워크플로우가 없습니다."
+      "noRecordsMessage": "아직 실행된 워크플로우가 없습니다.",
+      "empty": {
+        "heading": "실행 내역이 없습니다",
+        "description": "완료 후 보관되는 워크플로우 실행이 여기에 표시됩니다."
+      },
+      "filtered": {
+        "heading": "결과 없음",
+        "description": "현재 필터와 일치하는 실행이 없습니다."
+      }
     },
     "history": {
       "sectionTitle": "기록",
@@ -3980,6 +4262,16 @@
     "saveAsNew": "새 뷰로 저장",
     "updateDefaultForEveryone": "모두에게 기본값 업데이트",
     "updateViewName": "뷰 업데이트",
+    "saveDialog": {
+      "editTitle": "보기 이름 수정",
+      "createDescription": "현재 구성을 새 보기로 저장합니다",
+      "editDescription": "저장된 보기의 이름을 변경합니다",
+      "nameLabel": "보기 이름",
+      "namePlaceholder": "보기 이름을 입력하세요",
+      "nameRequired": "이름은 필수입니다",
+      "nameEmpty": "이름은 비워 둘 수 없습니다",
+      "update": "업데이트"
+    },
     "prompts": {
       "updateDefault": {
         "title": "기본 뷰 업데이트",
@@ -4085,6 +4377,8 @@
       "service_zone": "서비스 영역",
       "file": "파일",
       "audit_log": "감사 로그",
+      "event": "이벤트",
+      "event_payload": "이벤트 페이로드",
       "notification": "알림",
       "workflow_execution": "워크플로우 실행",
       "search_index": "검색 인덱스",

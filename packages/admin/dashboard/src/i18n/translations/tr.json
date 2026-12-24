@@ -4,6 +4,8 @@
     "fullList": "Tümü",
     "ascending": "Artan",
     "descending": "Azalan",
+    "showPassword": "Şifreyi göster",
+    "hidePassword": "Şifreyi gizle",
     "add": "Ekle",
     "start": "Başla",
     "end": "Bitiş",
@@ -3241,8 +3243,133 @@
     "progressLabel": "İlerleme",
     "stepsCompletedLabel_one": "{{count}} adımın {{completed}}'i tamamlandı",
     "stepsCompletedLabel_other": "{{count}} adımın {{completed}}'i tamamlandı",
+    "views": {
+      "label": "İlerlemeye göre filtrele",
+      "all": "Tümü",
+      "in_progress": "Devam ediyor",
+      "needs_attention": "Dikkat gerektiriyor",
+      "finished": "Tamamlandı"
+    },
+    "fields": {
+      "workflow": "İş akışı",
+      "notableStep": "Mevcut veya başarısız adım",
+      "duration": "Süre",
+      "started": "Başlangıç",
+      "startedBy": "Başlatan",
+      "runId": "Çalıştırma ID",
+      "keptUntil": "Şu tarihe kadar saklanır"
+    },
+    "scheduledFor": "Görev, {{date}}",
+    "notFinished": "Tamamlanmadı",
+    "noExpiry": "Sona erme tarihi yok",
+    "startedBy": {
+      "workflow": "Başka bir iş akışı",
+      "job": "Görev zamanlayıcısı",
+      "code": "API veya kod"
+    },
+    "status": {
+      "pending": "Başlamadı",
+      "running": "Çalışıyor",
+      "waiting": "Bekliyor",
+      "compensating": "Geri alınıyor",
+      "succeeded": "Başarılı",
+      "compensated": "Geri alındı",
+      "cancelled": "İptal edildi",
+      "failed": "Geri alma başarısız"
+    },
+    "stepStatus": {
+      "pending": "Başlamadı",
+      "running": "Çalışıyor",
+      "waiting": "Bekliyor",
+      "retry_scheduled": "Yeniden deneniyor",
+      "succeeded": "Başarılı",
+      "skipped": "Atlandı",
+      "failed": "Başarısız",
+      "timed_out": "Zaman aşımına uğradı",
+      "compensating": "Geri alınıyor",
+      "compensated": "Geri alındı",
+      "compensation_failed": "Geri alma başarısız",
+      "not_reached": "Ulaşılmadı"
+    },
+    "run": {
+      "again": "Yeniden çalıştır",
+      "title": "{{name}} çalıştırılsın mı?",
+      "confirm": "Çalıştır",
+      "againDescription": "Bu, aynı girdiyle yeni bir yürütme başlatır. İş akışının yaptığı her şey, örneğin kayıt oluşturma veya e-posta gönderme, yeniden gerçekleşir.",
+      "success": "{{name}} başlatıldı",
+      "failed": "{{name}} başarısız oldu"
+    },
+    "cancel": {
+      "action": "Yürütmeyi iptal et",
+      "keep": "Çalışmaya devam et",
+      "title": "Bu yürütme iptal edilsin mi?",
+      "description": "Tamamlanmış adımlar, destekleyenlerde geri alınır. Yürütme daha sonra devam ettirilemez.",
+      "success": "Yürütme iptal edildi",
+      "revertFailed": "Yürütme iptal edildi, ancak bazı adımlar geri alınamadı"
+    },
+    "notice": {
+      "failedTitle": "{{step}} başarısız oldu",
+      "timedOutTitle": "{{step}} zaman aşımına uğradı",
+      "revertFailedTitle_one": "{{count}} adım geri alınamadı, bu yüzden veriler tutarsız olabilir",
+      "revertFailedTitle_other": "{{count}} adım geri alınamadı, bu yüzden veriler tutarsız olabilir",
+      "revertFailedBody": "{{step}} geri alınamadı: {{message}}. Nedeni düzeltin, ardından geri almayı yeniden deneyin.",
+      "failedBody": "Yürütme durdu ve geri alınamadı.",
+      "retryRevert": "Geri almayı yeniden dene",
+      "retryRevertSuccess": "Kalan adımlar geri alındı",
+      "retryRevertFailed": "Bazı adımlar hâlâ geri alınamadı",
+      "waitingTitle": "{{step}} için yanıt bekleniyor",
+      "waitingBody": "Bu adım, uygulamanız veya bir kullanıcı yanıt verdiğinde tamamlanır.",
+      "waitingDeadline": "{{date}} tarihine kadar hiçbir yanıt gelmezse adım zaman aşımına uğrar.",
+      "retryingTitle": "{{step}} yeniden deneniyor",
+      "retryingBody": "Deneme {{attempt}} başarısız oldu: {{message}}"
+    },
+    "completeStep": {
+      "action": "Adımı tamamla",
+      "description": "Yürütme, bu adımdan sonra çalışan adımlarla devam eder. Bu işlemi geri alamazsınız.",
+      "outputLabel": "Çıktı",
+      "outputHint": "Sonraki adımların bu adımın sonucu olarak aldığı JSON.",
+      "invalidJson": "Geçerli bir JSON girin",
+      "success": "Adım tamamlandı"
+    },
+    "failStep": {
+      "action": "Adımı başarısız say",
+      "title": "{{step}} başarısız sayılsın mı?",
+      "description": "Adımın yeniden deneme hakkı kalmadıysa yürütme başarısız olur ve tamamlanmış adımları geri alınır.",
+      "reason": "Yönetici panelinden elle başarısız yapıldı",
+      "success": "Adım başarısız olarak işaretlendi"
+    },
+    "steps": {
+      "title": "Adımlar",
+      "step": "Adım",
+      "nested": "İç içe",
+      "async": "Asenkron",
+      "selected": "Seçili adım",
+      "attempts": "Denemeler",
+      "timesOut": "Zaman aşımı",
+      "maxRetries": "Yeniden denemeler",
+      "revertible": "Geri alınabilir",
+      "yes": "Evet",
+      "no": "Hayır",
+      "none": "Yok",
+      "nestedExecution": "İç içe yürütme",
+      "viewExecution": "{{name}} görüntüle",
+      "error": "Hata",
+      "revertError": "Geri alma hatası",
+      "output": "Çıktı",
+      "revertInput": "Geri alma girdisi"
+    },
+    "inputTitle": "Girdi",
+    "resultTitle": "Sonuç",
     "list": {
-      "noRecordsMessage": "Henüz herhangi bir iş akışı yürütülmedi."
+      "noRecordsMessage": "Henüz herhangi bir iş akışı yürütülmedi.",
+      "empty": {
+        "heading": "Yürütme yok",
+        "description": "Tamamlandıktan sonra saklanan iş akışı yürütmeleri burada görünür."
+      },
+      "filtered": {
+        "heading": "Sonuç yok",
+        "description": "Geçerli filtrelerle eşleşen yürütme yok."
+      }
     },
     "history": {
       "sectionTitle": "Geçmiş",
@@ -3574,6 +3701,16 @@
     "saveAsNew": "Yeni görünüm olarak kaydet",
     "updateDefaultForEveryone": "Herkese varsayılan olarak güncelle",
     "updateViewName": "Görünümü güncelle",
+    "saveDialog": {
+      "editTitle": "Görünüm adını düzenle",
+      "createDescription": "Mevcut yapılandırmanızı yeni bir görünüm olarak kaydedin",
+      "editDescription": "Kayıtlı görünümünüzün adını değiştirin",
+      "nameLabel": "Görünüm adı",
+      "namePlaceholder": "Görünüm adını girin",
+      "nameRequired": "Ad gerekli",
+      "nameEmpty": "Ad boş bırakılamaz",
+      "update": "Güncelle"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Varsayılan görünümü güncelle",
@@ -3975,6 +4112,176 @@
       }
     }
   },
+  "events": {
+    "domain": "Olaylar",
+    "subtitle": "Uygulamanızın yaydığı olaylar ve bunları işleyen aboneler.",
+    "tabs": {
+      "failed": "Başarısız",
+      "queue": "Kuyruk",
+      "subscribers": "Aboneler"
+    },
+    "status": {
+      "failed": "Başarısız"
+    },
+    "unnamedSubscriber": "Adsız abone",
+    "notRegistered": "Kayıtlı değil",
+    "attemptsOf": "{{attempts}} / {{max}}",
+    "fields": {
+      "event": "Olay",
+      "eventId": "Olay ID",
+      "subscriber": "Abone",
+      "failedSubscriber": "Başarısız olan abone",
+      "error": "Hata",
+      "createdAt": "Oluşturulma",
+      "failedAt": "Başarısız olma zamanı",
+      "attempts": "Denemeler",
+      "orderingKey": "Sıralama anahtarı",
+      "keptUntil": "Şu tarihe kadar saklanır",
+      "state": "Durum",
+      "delivery": "Teslimat",
+      "listensTo": "Dinlediği olaylar",
+      "source": "Kaynak",
+      "failedEvents": "Başarısız olaylar"
+    },
+    "actions": {
+      "retry": "Yeniden dene",
+      "retryAll": "Başarısız olanların hepsini yeniden dene",
+      "retryMatching": "Eşleşenlerin hepsini yeniden dene",
+      "discard": "Sil",
+      "refresh": "Yenile"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Başarısız olay yok",
+        "description": "Kalıcı olarak başarısız olan olaylar bir süre burada saklanır, böylece nedeni düzeltip yeniden deneyebilirsiniz."
+      },
+      "filtered": {
+        "heading": "Sonuç yok",
+        "description": "Geçerli filtre ölçütlerine uyan başarısız olay yok."
+      }
+    },
+    "retry": {
+      "title_one": "{{count}} olay yeniden denensin mi?",
+      "title_other": "{{count}} olay yeniden denensin mi?",
+      "titleSome_one": "{{count}} olaydan {{retryable}} tanesi yeniden denensin mi?",
+      "titleSome_other": "{{count}} olaydan {{retryable}} tanesi yeniden denensin mi?",
+      "titleNone_one": "Bu olay yeniden denenemez",
+      "titleNone_other": "Bu olaylar yeniden denenemez",
+      "titleLoading": "Olaylar yeniden denensin mi?",
+      "checking": "Hangi olayların yeniden denenebileceği kontrol ediliyor.",
+      "description": "Başarıyla tamamlanmış aboneler yeniden çalışmaz.",
+      "nothing": "Yeniden denenecek başarısız olay kalmadı.",
+      "staysLabel_one": "{{count}} olay başarısız kalır",
+      "staysLabel_other": "{{count}} olay başarısız kalır",
+      "staysMissing_one": "Başarısız olan abone artık kayıtlı değil. Yeniden denemek için tekrar kaydedin.",
+      "staysMissing_other": "Başarısız olan aboneler artık kayıtlı değil. Yeniden denemek için tekrar kaydedin.",
+      "staysNoSubscriber": "Çalıştırılacak abone kalmadı.",
+      "confirm_one": "{{count}} olayı yeniden dene",
+      "confirm_other": "{{count}} olayı yeniden dene",
+      "success_one": "{{count}} olay yeniden kuyruğa alındı",
+      "success_other": "{{count}} olay yeniden kuyruğa alındı",
+      "skipped_one": "{{count}} olay başarısız kaldı",
+      "skipped_other": "{{count}} olay başarısız kaldı",
+      "droppedLabel": "Kaldırılan aboneler kaçırır",
+      "dropped_one": "Bu abone da başarısız oldu, ancak artık kayıtlı değil. Diğerleri başarılı olduktan sonra bu olayları asla işlemeyecek.",
+      "dropped_other": "Bu aboneler de başarısız oldu, ancak artık kayıtlı değil. Diğerleri başarılı olduktan sonra bu olayları asla işlemeyecekler.",
+      "unverifiedLabel": "Abonenin hâlâ var olduğunu kontrol edin",
+      "unverified_one": "ID'si olmayan bir abone bu olaylardan {{count}} tanesinde başarısız oldu ve bu sunucu onu kayıtlı göstermiyor. Worker'larınız da kayıtlı değilse olay asla işlenmeyecek. Başka abone kalmazsa olay silinir.",
+      "unverified_other": "ID'si olmayan aboneler bu olaylardan {{count}} tanesinde başarısız oldu ve bu sunucu onları kayıtlı göstermiyor. Worker'larınız da kayıtlı değilse olaylar asla işlenmeyecek. Başka abone kalmazsa olaylar silinir."
+    },
+    "discard": {
+      "title_one": "{{count}} olay silinsin mi?",
+      "title_other": "{{count}} olay silinsin mi?",
+      "description_one": "Olay silinir ve başarısız olan aboneler onu asla işlemez. Bu işlem geri alınamaz.",
+      "description_other": "Olaylar silinir ve başarısız olan aboneler bunları asla işlemez. Bu işlem geri alınamaz.",
+      "success_one": "{{count}} olay silindi",
+      "success_other": "{{count}} olay silindi"
+    },
+    "queue": {
+      "updatedAt": "{{time}} güncellendi",
+      "summary": {
+        "ready": "Teslime hazır",
+        "readyDetail": "{{delivering}} teslim ediliyor, {{ready}} hazır",
+        "scheduled": "Zamanlanmış",
+        "scheduledDetail": "{{retrying}} yeniden deneniyor, {{scheduled}} belirli bir zamanda",
+        "blocked": "Engelli veya beklemede",
+        "blockedDetail": "{{blocked}} anahtarı nedeniyle engelli, {{held}} iş akışında bekletiliyor",
+        "oldest": "En eski hazır olay",
+        "oldestDetail": "Teslim zamanından bu yana geçen süre"
+      },
+      "state": {
+        "delivering": "Teslim ediliyor",
+        "ready": "Hazır",
+        "retrying": "Yeniden deneniyor",
+        "scheduled": "Zamanlanmış",
+        "blocked": "Engelli",
+        "held": "Bekletiliyor"
+      },
+      "delivery": {
+        "delivering": "Şimdi",
+        "ready": "Bir sonraki boş worker",
+        "retrying": "Bir gecikmeden sonra",
+        "scheduled": "Belirli bir zamanda",
+        "blocked": "Bu anahtar için önceki bir olaydan sonra",
+        "held": "İş akışı bittiğinde"
+      },
+      "empty": {
+        "heading": "Kuyruk boş",
+        "description": "Olaylar, tüm aboneleri tarafından işlenene kadar burada görünür."
+      },
+      "filtered": {
+        "heading": "Sonuç yok",
+        "description": "Geçerli filtre ölçütlerine uyan kuyruktaki olay yok."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Uygulamanızda, eklentilerinizde ve modüllerinizde kayıtlı aboneler.",
+      "everyEvent": "Her olay",
+      "inProcess": "Süreç içi",
+      "inProcessHint": "Olayı yayan örnekte çalışır. Kuyruğa alınmaz ve yeniden denenmez.",
+      "notRegisteredHint": "Başarısız olaylar bu aboneyi adıyla anar, ancak uygulamanız artık onu kaydetmiyor.",
+      "empty": {
+        "heading": "Abone yok",
+        "description": "Uygulamanıza eklediğiniz aboneler burada görünür."
+      },
+      "filtered": {
+        "heading": "Sonuç yok",
+        "description": "Aramanızla eşleşen abone yok."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Bu olay yeniden denenemez",
+        "missing_one": "{{ids}} başarısız oldu ve artık kayıtlı değil. Yeniden denemek için tekrar kaydedin.",
+        "missing_other": "{{ids}} başarısız oldu ve artık kayıtlı değiller. Yeniden denemek için tekrar kaydedin.",
+        "noSubscriber": "Çalıştırılacak abone kalmadı."
+      },
+      "subscriberStatus": {
+        "succeeded": "Başarılı",
+        "failed": "Başarısız",
+        "unfinished": "Tamamlanmadı",
+        "not_run": "Çalışmadı"
+      },
+      "wontRunAgain": "Bir daha çalışmayacak",
+      "notRegisteredHint": "Uygulamanız bu aboneyi artık kaydetmiyor.",
+      "noSubscribers": "Bu olay için kayıtlı abone yok.",
+      "stacksHidden": "Yalnızca hata mesajları gösteriliyor. Yığın izlerini görme yetkiniz yok."
+    },
+    "payload": {
+      "header": "Yük",
+      "hidden": "Hassas değerler gizlendi.",
+      "hiddenAudited": "Hassas değerler gizlendi. Bunları göstermek denetim günlüklerinde kaydedilir.",
+      "revealed": "Tüm yük gösteriliyor.",
+      "forbidden": "Hassas değerler gizlendi. Bunları gösterme yetkiniz yok.",
+      "revealAction": "Göster",
+      "hideAction": "Gizle"
+    },
+    "unsupported": {
+      "heading": "Bu olay veriyolu olayları tutmuyor",
+      "description": "Kuyruktaki olayları görmek ve başarısız olanları yeniden denemek için Postgres Event Module kullanın.",
+      "action": "Kurulum kılavuzunu okuyun"
+    }
+  },
   "searchIndexes": {
     "domain": "Arama",
     "subtitle": "Kayıtlı arama dizinlerini görüntüleyin ve kaynak verilerden yeniden oluşturun.",
@@ -4098,6 +4405,8 @@
       "service_zone": "Hizmet bölgeleri",
       "file": "Dosyalar",
       "audit_log": "Denetim Günlükleri",
+      "event": "Olaylar",
+      "event_payload": "Olay yükleri",
       "notification": "Bildirimler",
       "workflow_execution": "İş akışı yürütmeleri",
       "search_index": "Arama dizinleri",

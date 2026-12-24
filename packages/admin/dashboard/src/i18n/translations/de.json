@@ -4,6 +4,8 @@
     "fullList": "Alle",
     "ascending": "Aufsteigend",
     "descending": "Absteigend",
+    "showPassword": "Passwort anzeigen",
+    "hidePassword": "Passwort ausblenden",
     "add": "Hinzufügen",
     "start": "Start",
     "end": "Ende",
@@ -3151,6 +3153,176 @@
       }
     }
   },
+  "events": {
+    "domain": "Ereignisse",
+    "subtitle": "Ereignisse, die Ihre Anwendung ausgelöst hat, und die Abonnenten, die sie verarbeiten.",
+    "tabs": {
+      "failed": "Fehlgeschlagen",
+      "queue": "Warteschlange",
+      "subscribers": "Abonnenten"
+    },
+    "status": {
+      "failed": "Fehlgeschlagen"
+    },
+    "unnamedSubscriber": "Abonnent ohne Namen",
+    "notRegistered": "Nicht registriert",
+    "attemptsOf": "{{attempts}} von {{max}}",
+    "fields": {
+      "event": "Ereignis",
+      "eventId": "Ereignis-ID",
+      "subscriber": "Abonnent",
+      "failedSubscriber": "Fehlgeschlagener Abonnent",
+      "error": "Fehler",
+      "createdAt": "Erstellt",
+      "failedAt": "Fehlgeschlagen am",
+      "attempts": "Versuche",
+      "orderingKey": "Reihenfolgeschlüssel",
+      "keptUntil": "Aufbewahrt bis",
+      "state": "Status",
+      "delivery": "Zustellung",
+      "listensTo": "Abonniert",
+      "source": "Quelle",
+      "failedEvents": "Fehlgeschlagene Ereignisse"
+    },
+    "actions": {
+      "retry": "Erneut versuchen",
+      "retryAll": "Alle fehlgeschlagenen erneut versuchen",
+      "retryMatching": "Alle passenden erneut versuchen",
+      "discard": "Verwerfen",
+      "refresh": "Aktualisieren"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Keine fehlgeschlagenen Ereignisse",
+        "description": "Ereignisse, die endgültig fehlschlagen, werden hier eine Zeit lang aufbewahrt, damit Sie die Ursache beheben und sie erneut versuchen können."
+      },
+      "filtered": {
+        "heading": "Keine Ergebnisse",
+        "description": "Keine fehlgeschlagenen Ereignisse entsprechen den aktuellen Filterkriterien."
+      }
+    },
+    "retry": {
+      "title_one": "{{count}} Ereignis erneut versuchen?",
+      "title_other": "{{count}} Ereignisse erneut versuchen?",
+      "titleSome_one": "{{retryable}} von {{count}} Ereignis erneut versuchen?",
+      "titleSome_other": "{{retryable}} von {{count}} Ereignissen erneut versuchen?",
+      "titleNone_one": "Dieses Ereignis kann nicht erneut versucht werden",
+      "titleNone_other": "Diese Ereignisse können nicht erneut versucht werden",
+      "titleLoading": "Ereignisse erneut versuchen?",
+      "checking": "Es wird geprüft, welche Ereignisse erneut versucht werden können.",
+      "description": "Abonnenten, die bereits erfolgreich waren, werden nicht erneut ausgeführt.",
+      "nothing": "Es sind keine fehlgeschlagenen Ereignisse mehr übrig, die erneut versucht werden können.",
+      "staysLabel_one": "{{count}} Ereignis bleibt fehlgeschlagen",
+      "staysLabel_other": "{{count}} Ereignisse bleiben fehlgeschlagen",
+      "staysMissing_one": "Der fehlgeschlagene Abonnent ist nicht mehr registriert. Registrieren Sie ihn erneut, um einen erneuten Versuch zu ermöglichen.",
+      "staysMissing_other": "Die fehlgeschlagenen Abonnenten sind nicht mehr registriert. Registrieren Sie sie erneut, um einen erneuten Versuch zu ermöglichen.",
+      "staysNoSubscriber": "Kein Abonnent ist mehr übrig, der ausgeführt werden kann.",
+      "confirm_one": "{{count}} Ereignis erneut versuchen",
+      "confirm_other": "{{count}} Ereignisse erneut versuchen",
+      "success_one": "{{count}} Ereignis wurde erneut in die Warteschlange gestellt",
+      "success_other": "{{count}} Ereignisse wurden erneut in die Warteschlange gestellt",
+      "skipped_one": "{{count}} Ereignis blieb fehlgeschlagen",
+      "skipped_other": "{{count}} Ereignisse blieben fehlgeschlagen",
+      "droppedLabel": "Entfernte Abonnenten gehen leer aus",
+      "dropped_one": "Dieser Abonnent ist ebenfalls fehlgeschlagen, ist aber nicht mehr registriert. Sobald die anderen erfolgreich sind, wird er diese Ereignisse nie verarbeiten.",
+      "dropped_other": "Diese Abonnenten sind ebenfalls fehlgeschlagen, sind aber nicht mehr registriert. Sobald die anderen erfolgreich sind, werden sie diese Ereignisse nie verarbeiten.",
+      "unverifiedLabel": "Prüfen Sie, ob der Abonnent noch existiert",
+      "unverified_one": "Ein Abonnent ohne ID ist bei diesem Ereignis fehlgeschlagen, und dieser Server registriert ihn nicht. Falls Ihre Worker ihn ebenfalls nicht registrieren, wird er das Ereignis nie verarbeiten. Das Ereignis wird gelöscht, wenn kein anderer Abonnent mehr übrig ist.",
+      "unverified_other": "Abonnenten ohne ID sind bei {{count}} dieser Ereignisse fehlgeschlagen, und dieser Server registriert sie nicht. Falls Ihre Worker sie ebenfalls nicht registrieren, werden sie die Ereignisse nie verarbeiten. Die Ereignisse werden gelöscht, wenn kein anderer Abonnent mehr übrig ist."
+    },
+    "discard": {
+      "title_one": "{{count}} Ereignis verwerfen?",
+      "title_other": "{{count}} Ereignisse verwerfen?",
+      "description_one": "Das Ereignis wird gelöscht, und seine fehlgeschlagenen Abonnenten werden es nie verarbeiten. Dies kann nicht rückgängig gemacht werden.",
+      "description_other": "Die Ereignisse werden gelöscht, und ihre fehlgeschlagenen Abonnenten werden sie nie verarbeiten. Dies kann nicht rückgängig gemacht werden.",
+      "success_one": "{{count}} Ereignis wurde verworfen",
+      "success_other": "{{count}} Ereignisse wurden verworfen"
+    },
+    "queue": {
+      "updatedAt": "Aktualisiert {{time}}",
+      "summary": {
+        "ready": "Bereit zur Zustellung",
+        "readyDetail": "{{delivering}} werden zugestellt, {{ready}} bereit",
+        "scheduled": "Geplant",
+        "scheduledDetail": "{{retrying}} werden erneut versucht, {{scheduled}} zu einer festgelegten Zeit",
+        "blocked": "Blockiert oder angehalten",
+        "blockedDetail": "{{blocked}} hinter ihrem Schlüssel, {{held}} in einem Workflow",
+        "oldest": "Ältestes bereites Ereignis",
+        "oldestDetail": "Zeit seit dem Fälligkeitszeitpunkt"
+      },
+      "state": {
+        "delivering": "Wird zugestellt",
+        "ready": "Bereit",
+        "retrying": "Wird erneut versucht",
+        "scheduled": "Geplant",
+        "blocked": "Blockiert",
+        "held": "Angehalten"
+      },
+      "delivery": {
+        "delivering": "Jetzt",
+        "ready": "Nächster freier Worker",
+        "retrying": "Nach einer Verzögerung",
+        "scheduled": "Zu einer festgelegten Zeit",
+        "blocked": "Nach einem früheren Ereignis für diesen Schlüssel",
+        "held": "Wenn sein Workflow abgeschlossen ist"
+      },
+      "empty": {
+        "heading": "Die Warteschlange ist leer",
+        "description": "Ereignisse erscheinen hier, bis alle ihre Abonnenten sie verarbeitet haben."
+      },
+      "filtered": {
+        "heading": "Keine Ergebnisse",
+        "description": "Keine Ereignisse in der Warteschlange entsprechen den aktuellen Filterkriterien."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Die Abonnenten, die in Ihrer Anwendung, in Plugins und in Modulen registriert sind.",
+      "everyEvent": "Jedes Ereignis",
+      "inProcess": "Im Prozess",
+      "inProcessHint": "Wird auf der Instanz ausgeführt, die das Ereignis auslöst. Es wird nicht in die Warteschlange gestellt und nicht erneut versucht.",
+      "notRegisteredHint": "Fehlgeschlagene Ereignisse nennen diesen Abonnenten, aber Ihre Anwendung registriert ihn nicht mehr.",
+      "empty": {
+        "heading": "Keine Abonnenten",
+        "description": "Abonnenten, die Sie Ihrer Anwendung hinzufügen, werden hier angezeigt."
+      },
+      "filtered": {
+        "heading": "Keine Ergebnisse",
+        "description": "Keine Abonnenten entsprechen Ihrer Suche."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Dieses Ereignis kann nicht erneut versucht werden",
+        "missing_one": "{{ids}} ist fehlgeschlagen und nicht mehr registriert. Registrieren Sie ihn erneut, um einen erneuten Versuch zu ermöglichen.",
+        "missing_other": "{{ids}} sind fehlgeschlagen und nicht mehr registriert. Registrieren Sie sie erneut, um einen erneuten Versuch zu ermöglichen.",
+        "noSubscriber": "Kein Abonnent ist mehr übrig, der ausgeführt werden kann."
+      },
+      "subscriberStatus": {
+        "succeeded": "Erfolgreich",
+        "failed": "Fehlgeschlagen",
+        "unfinished": "Nicht abgeschlossen",
+        "not_run": "Nicht ausgeführt"
+      },
+      "wontRunAgain": "Wird nicht erneut ausgeführt",
+      "notRegisteredHint": "Ihre Anwendung registriert diesen Abonnenten nicht mehr.",
+      "noSubscribers": "Für dieses Ereignis ist kein Abonnent registriert.",
+      "stacksHidden": "Nur Fehlermeldungen werden angezeigt. Sie haben keine Berechtigung, Stack-Traces einzusehen."
+    },
+    "payload": {
+      "header": "Nutzlast",
+      "hidden": "Vertrauliche Werte sind ausgeblendet.",
+      "hiddenAudited": "Vertrauliche Werte sind ausgeblendet. Das Anzeigen wird in den Audit-Protokollen erfasst.",
+      "revealed": "Die vollständige Nutzlast wird angezeigt.",
+      "forbidden": "Vertrauliche Werte sind ausgeblendet. Sie haben keine Berechtigung, sie anzuzeigen.",
+      "revealAction": "Anzeigen",
+      "hideAction": "Ausblenden"
+    },
+    "unsupported": {
+      "heading": "Dieser Event-Bus speichert keine Ereignisse",
+      "description": "Verwenden Sie das Postgres Event Module, um Ereignisse in der Warteschlange einzusehen und fehlgeschlagene Ereignisse erneut zu versuchen.",
+      "action": "Einrichtungsanleitung lesen"
+    }
+  },
   "translations": {
     "domain": "Übersetzungen",
     "settings": {
@@ -3620,8 +3792,133 @@
     "progressLabel": "Fortschritt",
     "stepsCompletedLabel_one": "Schritt {{completed}} von {{count}}",
     "stepsCompletedLabel_other": " Schritt {{completed}} von {{count}}",
+    "views": {
+      "label": "Nach Fortschritt filtern",
+      "all": "Alle",
+      "in_progress": "In Bearbeitung",
+      "needs_attention": "Benötigt Aufmerksamkeit",
+      "finished": "Abgeschlossen"
+    },
+    "fields": {
+      "workflow": "Workflow",
+      "notableStep": "Aktueller oder fehlgeschlagener Schritt",
+      "duration": "Dauer",
+      "started": "Gestartet",
+      "startedBy": "Gestartet von",
+      "runId": "Ausführungs-ID",
+      "keptUntil": "Aufbewahrt bis"
+    },
+    "scheduledFor": "Job, {{date}}",
+    "notFinished": "Nicht abgeschlossen",
+    "noExpiry": "Kein Ablaufdatum",
+    "startedBy": {
+      "workflow": "Ein anderer Workflow",
+      "job": "Job-Zeitplan",
+      "code": "API oder Code"
+    },
+    "status": {
+      "pending": "Nicht gestartet",
+      "running": "Läuft",
+      "waiting": "Wartet",
+      "compensating": "Wird rückgängig gemacht",
+      "succeeded": "Erfolgreich",
+      "compensated": "Rückgängig gemacht",
+      "cancelled": "Abgebrochen",
+      "failed": "Rückgängigmachen fehlgeschlagen"
+    },
+    "stepStatus": {
+      "pending": "Nicht gestartet",
+      "running": "Läuft",
+      "waiting": "Wartet",
+      "retry_scheduled": "Wird erneut versucht",
+      "succeeded": "Erfolgreich",
+      "skipped": "Übersprungen",
+      "failed": "Fehlgeschlagen",
+      "timed_out": "Zeitüberschreitung",
+      "compensating": "Wird rückgängig gemacht",
+      "compensated": "Rückgängig gemacht",
+      "compensation_failed": "Rückgängigmachen fehlgeschlagen",
+      "not_reached": "Nicht erreicht"
+    },
+    "run": {
+      "again": "Erneut ausführen",
+      "title": "{{name}} ausführen?",
+      "confirm": "Ausführen",
+      "againDescription": "Dies startet eine neue Ausführung mit derselben Eingabe. Alles, was der Workflow tut, etwa das Erstellen von Datensätzen oder das Versenden von E-Mails, geschieht erneut.",
+      "success": "{{name}} gestartet",
+      "failed": "{{name}} fehlgeschlagen"
+    },
+    "cancel": {
+      "action": "Ausführung abbrechen",
+      "keep": "Weiterlaufen lassen",
+      "title": "Diese Ausführung abbrechen?",
+      "description": "Die bereits abgeschlossenen Schritte werden rückgängig gemacht, sofern sie das unterstützen. Sie können die Ausführung danach nicht fortsetzen.",
+      "success": "Ausführung abgebrochen",
+      "revertFailed": "Die Ausführung wurde abgebrochen, aber einige Schritte konnten nicht rückgängig gemacht werden"
+    },
+    "notice": {
+      "failedTitle": "{{step}} fehlgeschlagen",
+      "timedOutTitle": "{{step}}: Zeitüberschreitung",
+      "revertFailedTitle_one": "{{count}} Schritt konnte nicht rückgängig gemacht werden, daher sind die Daten möglicherweise inkonsistent",
+      "revertFailedTitle_other": "{{count}} Schritte konnten nicht rückgängig gemacht werden, daher sind die Daten möglicherweise inkonsistent",
+      "revertFailedBody": "Das Rückgängigmachen von {{step}} ist fehlgeschlagen: {{message}}. Beheben Sie die Ursache und wiederholen Sie das Rückgängigmachen.",
+      "failedBody": "Die Ausführung wurde beendet und konnte nicht rückgängig gemacht werden.",
+      "retryRevert": "Rückgängigmachen wiederholen",
+      "retryRevertSuccess": "Die übrigen Schritte wurden rückgängig gemacht",
+      "retryRevertFailed": "Einige Schritte konnten immer noch nicht rückgängig gemacht werden",
+      "waitingTitle": "Warten auf eine Antwort für {{step}}",
+      "waitingBody": "Dieser Schritt wird abgeschlossen, sobald Ihre Anwendung oder ein Benutzer antwortet.",
+      "waitingDeadline": "Wenn bis {{date}} nichts antwortet, tritt bei dem Schritt eine Zeitüberschreitung ein.",
+      "retryingTitle": "{{step}} wird erneut versucht",
+      "retryingBody": "Versuch {{attempt}} ist fehlgeschlagen: {{message}}"
+    },
+    "completeStep": {
+      "action": "Schritt abschließen",
+      "description": "Die Ausführung wird mit den Schritten fortgesetzt, die nach diesem Schritt laufen. Sie können dies nicht rückgängig machen.",
+      "outputLabel": "Ausgabe",
+      "outputHint": "JSON, das spätere Schritte als Ergebnis dieses Schritts erhalten.",
+      "invalidJson": "Geben Sie gültiges JSON ein",
+      "success": "Schritt abgeschlossen"
+    },
+    "failStep": {
+      "action": "Schritt als fehlgeschlagen markieren",
+      "title": "{{step}} als fehlgeschlagen markieren?",
+      "description": "Wenn der Schritt keine Wiederholungen mehr übrig hat, schlägt die Ausführung fehl, und ihre abgeschlossenen Schritte werden rückgängig gemacht.",
+      "reason": "Manuell im Admin fehlgeschlagen",
+      "success": "Schritt fehlgeschlagen"
+    },
+    "steps": {
+      "title": "Schritte",
+      "step": "Schritt",
+      "nested": "Verschachtelt",
+      "async": "Asynchron",
+      "selected": "Ausgewählter Schritt",
+      "attempts": "Versuche",
+      "timesOut": "Zeitüberschreitung",
+      "maxRetries": "Wiederholungen",
+      "revertible": "Kann rückgängig gemacht werden",
+      "yes": "Ja",
+      "no": "Nein",
+      "none": "Keine",
+      "nestedExecution": "Verschachtelte Ausführung",
+      "viewExecution": "{{name}} anzeigen",
+      "error": "Fehler",
+      "revertError": "Fehler beim Rückgängigmachen",
+      "output": "Ausgabe",
+      "revertInput": "Eingabe zum Rückgängigmachen"
+    },
+    "inputTitle": "Eingabe",
+    "resultTitle": "Ergebnis",
     "list": {
-      "noRecordsMessage": "Es wurden noch keine Workflows ausgeführt."
+      "noRecordsMessage": "Es wurden noch keine Workflows ausgeführt.",
+      "empty": {
+        "heading": "Keine Ausführungen",
+        "description": "Ausführungen von Workflows, die nach Abschluss aufbewahrt werden, erscheinen hier."
+      },
+      "filtered": {
+        "heading": "Keine Ergebnisse",
+        "description": "Keine Ausführungen entsprechen den aktuellen Filtern."
+      }
     },
     "history": {
       "sectionTitle": "Geschichte",
@@ -3995,6 +4292,16 @@
     "saveAsNew": "Als neue Ansicht speichern",
     "updateDefaultForEveryone": "Standard für alle aktualisieren",
     "updateViewName": "Ansicht aktualisieren",
+    "saveDialog": {
+      "editTitle": "Name der Ansicht bearbeiten",
+      "createDescription": "Speichern Sie Ihre aktuelle Konfiguration als neue Ansicht",
+      "editDescription": "Ändern Sie den Namen Ihrer gespeicherten Ansicht",
+      "nameLabel": "Name der Ansicht",
+      "namePlaceholder": "Namen der Ansicht eingeben",
+      "nameRequired": "Name ist erforderlich",
+      "nameEmpty": "Name darf nicht leer sein",
+      "update": "Aktualisieren"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Standardansicht aktualisieren",
@@ -4100,6 +4407,8 @@
       "service_zone": "Servicezonen",
       "file": "Dateien",
       "audit_log": "Audit-Protokolle",
+      "event": "Ereignisse",
+      "event_payload": "Ereignis-Nutzlasten",
       "notification": "Benachrichtigungen",
       "workflow_execution": "Workflow-Ausführungen",
       "search_index": "Suchindizes",

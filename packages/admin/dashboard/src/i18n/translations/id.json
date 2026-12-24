@@ -4,6 +4,8 @@
     "fullList": "Semua",
     "ascending": "Menaik",
     "descending": "Menurun",
+    "showPassword": "Tampilkan kata sandi",
+    "hidePassword": "Sembunyikan kata sandi",
     "add": "Tambah",
     "start": "Mulai",
     "end": "Akhir",
@@ -3138,6 +3140,162 @@
       }
     }
   },
+  "events": {
+    "domain": "Event",
+    "subtitle": "Event yang dipancarkan aplikasi Anda, dan subscriber yang menanganinya.",
+    "tabs": {
+      "failed": "Gagal",
+      "queue": "Antrean",
+      "subscribers": "Subscriber"
+    },
+    "status": {
+      "failed": "Gagal"
+    },
+    "unnamedSubscriber": "Subscriber tanpa nama",
+    "notRegistered": "Belum terdaftar",
+    "attemptsOf": "{{attempts}} dari {{max}}",
+    "fields": {
+      "event": "Event",
+      "eventId": "ID Event",
+      "subscriber": "Subscriber",
+      "failedSubscriber": "Subscriber yang gagal",
+      "error": "Error",
+      "createdAt": "Dibuat",
+      "failedAt": "Gagal pada",
+      "attempts": "Percobaan",
+      "orderingKey": "Kunci urutan",
+      "keptUntil": "Disimpan hingga",
+      "state": "Status",
+      "delivery": "Pengantaran",
+      "listensTo": "Mendengarkan",
+      "source": "Sumber",
+      "failedEvents": "Event yang gagal"
+    },
+    "actions": {
+      "retry": "Coba Lagi",
+      "retryAll": "Coba Lagi Semua yang Gagal",
+      "retryMatching": "Coba Lagi Semua yang Cocok",
+      "discard": "Hapus",
+      "refresh": "Segarkan"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Tidak ada event yang gagal",
+        "description": "Event yang gagal secara permanen disimpan di sini untuk sementara waktu, sehingga Anda dapat memperbaiki penyebabnya dan mencobanya lagi."
+      },
+      "filtered": {
+        "heading": "Tidak ada hasil",
+        "description": "Tidak ada event yang gagal yang cocok dengan kriteria filter saat ini."
+      }
+    },
+    "retry": {
+      "title_other": "Coba lagi {{count}} event?",
+      "titleSome_other": "Coba lagi {{retryable}} dari {{count}} event?",
+      "titleNone_other": "Event ini tidak dapat dicoba lagi",
+      "titleLoading": "Coba lagi event?",
+      "checking": "Memeriksa event mana yang dapat dicoba lagi.",
+      "description": "Subscriber yang sudah berhasil tidak akan dijalankan lagi.",
+      "nothing": "Tidak ada event yang gagal untuk dicoba lagi.",
+      "staysLabel_other": "{{count}} event tetap gagal",
+      "staysMissing_other": "Subscriber yang gagal tidak lagi terdaftar. Daftarkan kembali untuk mencoba lagi.",
+      "staysNoSubscriber": "Tidak ada subscriber yang tersisa untuk dijalankan.",
+      "confirm_other": "Coba lagi {{count}} event",
+      "success_other": "{{count}} event dimasukkan kembali ke antrean",
+      "skipped_other": "{{count}} event tetap gagal",
+      "droppedLabel": "Subscriber yang dihapus terlewat",
+      "dropped_other": "Subscriber ini juga gagal, tetapi tidak lagi terdaftar. Setelah subscriber lain berhasil, subscriber ini tidak akan pernah menangani event tersebut.",
+      "unverifiedLabel": "Pastikan subscriber masih ada",
+      "unverified_other": "Subscriber tanpa ID gagal menangani {{count}} dari event ini, dan server ini tidak mendaftarkannya. Jika worker Anda juga tidak mendaftarkannya, event tidak akan pernah ditangani dan akan dihapus jika tidak ada subscriber lain yang tersisa."
+    },
+    "discard": {
+      "title_other": "Hapus {{count}} event?",
+      "description_other": "Event akan dihapus, dan subscriber yang gagal tidak akan pernah menanganinya. Tindakan ini tidak dapat dibatalkan.",
+      "success_other": "{{count}} event dihapus"
+    },
+    "queue": {
+      "updatedAt": "Diperbarui {{time}}",
+      "summary": {
+        "ready": "Siap dikirim",
+        "readyDetail": "{{delivering}} sedang dikirim, {{ready}} siap",
+        "scheduled": "Dijadwalkan",
+        "scheduledDetail": "{{retrying}} sedang dicoba lagi, {{scheduled}} pada waktu yang ditetapkan",
+        "blocked": "Diblokir atau ditahan",
+        "blockedDetail": "{{blocked}} menunggu kuncinya, {{held}} dalam alur kerja",
+        "oldest": "Event siap tertua",
+        "oldestDetail": "Waktu sejak jatuh tempo"
+      },
+      "state": {
+        "delivering": "Sedang dikirim",
+        "ready": "Siap",
+        "retrying": "Sedang dicoba lagi",
+        "scheduled": "Dijadwalkan",
+        "blocked": "Diblokir",
+        "held": "Ditahan"
+      },
+      "delivery": {
+        "delivering": "Sekarang",
+        "ready": "Worker bebas berikutnya",
+        "retrying": "Setelah jeda",
+        "scheduled": "Pada waktu yang ditetapkan",
+        "blocked": "Setelah event sebelumnya untuk kunci ini",
+        "held": "Saat alur kerjanya selesai"
+      },
+      "empty": {
+        "heading": "Antrean kosong",
+        "description": "Event muncul di sini sampai semua subscriber-nya telah menanganinya."
+      },
+      "filtered": {
+        "heading": "Tidak ada hasil",
+        "description": "Tidak ada event dalam antrean yang cocok dengan kriteria filter saat ini."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Subscriber yang terdaftar di aplikasi, plugin, dan modul Anda.",
+      "everyEvent": "Setiap event",
+      "inProcess": "Dalam proses",
+      "inProcessHint": "Berjalan di instance yang memancarkan event. Tidak dimasukkan ke antrean dan tidak dicoba lagi.",
+      "notRegisteredHint": "Event yang gagal menyebut subscriber ini, tetapi aplikasi Anda tidak lagi mendaftarkannya.",
+      "empty": {
+        "heading": "Tidak ada subscriber",
+        "description": "Subscriber yang Anda tambahkan ke aplikasi akan muncul di sini."
+      },
+      "filtered": {
+        "heading": "Tidak ada hasil",
+        "description": "Tidak ada subscriber yang cocok dengan pencarian Anda."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Event ini tidak dapat dicoba lagi",
+        "missing_other": "{{ids}} gagal dan tidak lagi terdaftar. Daftarkan kembali untuk mencoba lagi.",
+        "noSubscriber": "Tidak ada subscriber yang tersisa untuk dijalankan."
+      },
+      "subscriberStatus": {
+        "succeeded": "Berhasil",
+        "failed": "Gagal",
+        "unfinished": "Belum selesai",
+        "not_run": "Belum dijalankan"
+      },
+      "wontRunAgain": "Tidak akan dijalankan lagi",
+      "notRegisteredHint": "Aplikasi Anda tidak lagi mendaftarkan subscriber ini.",
+      "noSubscribers": "Tidak ada subscriber yang terdaftar untuk event ini.",
+      "stacksHidden": "Hanya pesan error yang ditampilkan. Anda tidak memiliki izin untuk melihat stack trace."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "Nilai sensitif disembunyikan.",
+      "hiddenAudited": "Nilai sensitif disembunyikan. Tindakan menampilkannya dicatat di log audit.",
+      "revealed": "Menampilkan payload lengkap.",
+      "forbidden": "Nilai sensitif disembunyikan. Anda tidak memiliki izin untuk menampilkannya.",
+      "revealAction": "Tampilkan",
+      "hideAction": "Sembunyikan"
+    },
+    "unsupported": {
+      "heading": "Event bus ini tidak menyimpan event",
+      "description": "Gunakan Postgres Event Module untuk melihat event dalam antrean dan mencoba lagi event yang gagal.",
+      "action": "Baca panduan penyiapan"
+    }
+  },
   "translations": {
     "domain": "Terjemahan",
     "settings": {
@@ -3605,8 +3763,132 @@
     "progressLabel": "Kemajuan",
     "stepsCompletedLabel_one": "{{completed}} dari {{count}} langkah",
     "stepsCompletedLabel_other": "{{completed}} dari {{count}} langkah",
+    "views": {
+      "label": "Filter berdasarkan progres",
+      "all": "Semua",
+      "in_progress": "Sedang berjalan",
+      "needs_attention": "Perlu tindakan",
+      "finished": "Selesai"
+    },
+    "fields": {
+      "workflow": "Alur kerja",
+      "notableStep": "Langkah saat ini atau yang gagal",
+      "duration": "Durasi",
+      "started": "Dimulai",
+      "startedBy": "Dimulai oleh",
+      "runId": "ID eksekusi",
+      "keptUntil": "Disimpan hingga"
+    },
+    "scheduledFor": "Job, {{date}}",
+    "notFinished": "Belum selesai",
+    "noExpiry": "Tidak ada tanggal kedaluwarsa",
+    "startedBy": {
+      "workflow": "Alur kerja lain",
+      "job": "Jadwal job",
+      "code": "API atau kode"
+    },
+    "status": {
+      "pending": "Belum dimulai",
+      "running": "Berjalan",
+      "waiting": "Menunggu",
+      "compensating": "Sedang dikembalikan",
+      "succeeded": "Berhasil",
+      "compensated": "Dikembalikan",
+      "cancelled": "Dibatalkan",
+      "failed": "Gagal dikembalikan"
+    },
+    "stepStatus": {
+      "pending": "Belum dimulai",
+      "running": "Berjalan",
+      "waiting": "Menunggu",
+      "retry_scheduled": "Sedang dicoba lagi",
+      "succeeded": "Berhasil",
+      "skipped": "Dilewati",
+      "failed": "Gagal",
+      "timed_out": "Waktu habis",
+      "compensating": "Sedang dikembalikan",
+      "compensated": "Dikembalikan",
+      "compensation_failed": "Gagal dikembalikan",
+      "not_reached": "Belum tercapai"
+    },
+    "run": {
+      "again": "Jalankan Lagi",
+      "title": "Jalankan {{name}}?",
+      "confirm": "Jalankan",
+      "againDescription": "Ini memulai eksekusi baru dengan input yang sama. Apa pun yang dilakukan alur kerja, seperti membuat data atau mengirim email, akan terjadi lagi.",
+      "success": "{{name}} dimulai",
+      "failed": "{{name}} gagal"
+    },
+    "cancel": {
+      "action": "Batalkan Eksekusi",
+      "keep": "Biarkan berjalan",
+      "title": "Batalkan eksekusi ini?",
+      "description": "Langkah yang sudah selesai akan dikembalikan, jika didukung. Anda tidak dapat melanjutkan eksekusi setelahnya.",
+      "success": "Eksekusi dibatalkan",
+      "revertFailed": "Eksekusi dibatalkan, tetapi beberapa langkah tidak dapat dikembalikan"
+    },
+    "notice": {
+      "failedTitle": "{{step}} gagal",
+      "timedOutTitle": "{{step}} waktu habis",
+      "revertFailedTitle_other": "{{count}} langkah tidak dapat dikembalikan, sehingga data mungkin tidak konsisten",
+      "revertFailedBody": "Pengembalian {{step}} gagal: {{message}}. Perbaiki penyebabnya, lalu coba kembalikan lagi.",
+      "failedBody": "Eksekusi berhenti dan tidak dapat dikembalikan.",
+      "retryRevert": "Coba Kembalikan Lagi",
+      "retryRevertSuccess": "Langkah yang tersisa telah dikembalikan",
+      "retryRevertFailed": "Beberapa langkah masih tidak dapat dikembalikan",
+      "waitingTitle": "Menunggu respons untuk {{step}}",
+      "waitingBody": "Langkah ini selesai saat aplikasi Anda atau pengguna memberikan respons.",
+      "waitingDeadline": "Jika tidak ada respons sebelum {{date}}, langkah akan habis waktu.",
+      "retryingTitle": "Mencoba lagi {{step}}",
+      "retryingBody": "Percobaan {{attempt}} gagal: {{message}}"
+    },
+    "completeStep": {
+      "action": "Selesaikan Langkah",
+      "description": "Eksekusi dilanjutkan dengan langkah-langkah yang berjalan setelah langkah ini. Tindakan ini tidak dapat dibatalkan.",
+      "outputLabel": "Output",
+      "outputHint": "JSON yang diterima langkah berikutnya sebagai hasil dari langkah ini.",
+      "invalidJson": "Masukkan JSON yang valid",
+      "success": "Langkah selesai"
+    },
+    "failStep": {
+      "action": "Gagalkan Langkah",
+      "title": "Gagalkan {{step}}?",
+      "description": "Jika langkah tidak memiliki percobaan ulang lagi, eksekusi gagal dan langkah-langkah yang sudah selesai akan dikembalikan.",
+      "reason": "Ditandai gagal secara manual dari admin",
+      "success": "Langkah gagal"
+    },
+    "steps": {
+      "title": "Langkah",
+      "step": "Langkah",
+      "nested": "Bersarang",
+      "async": "Async",
+      "selected": "Langkah yang dipilih",
+      "attempts": "Percobaan",
+      "timesOut": "Batas waktu",
+      "maxRetries": "Percobaan ulang",
+      "revertible": "Dapat dikembalikan",
+      "yes": "Ya",
+      "no": "Tidak",
+      "none": "Tidak ada",
+      "nestedExecution": "Eksekusi bersarang",
+      "viewExecution": "Lihat {{name}}",
+      "error": "Error",
+      "revertError": "Error pengembalian",
+      "output": "Output",
+      "revertInput": "Input pengembalian"
+    },
+    "inputTitle": "Input",
+    "resultTitle": "Hasil",
     "list": {
-      "noRecordsMessage": "Belum ada alur kerja yang dieksekusi."
+      "noRecordsMessage": "Belum ada alur kerja yang dieksekusi.",
+      "empty": {
+        "heading": "Tidak ada eksekusi",
+        "description": "Eksekusi alur kerja yang disimpan setelah selesai akan muncul di sini."
+      },
+      "filtered": {
+        "heading": "Tidak ada hasil",
+        "description": "Tidak ada eksekusi yang cocok dengan filter saat ini."
+      }
     },
     "history": {
       "sectionTitle": "Riwayat",
@@ -3980,6 +4262,16 @@
     "saveAsNew": "Simpan sebagai tampilan baru",
     "updateDefaultForEveryone": "Perbarui default untuk semua orang",
     "updateViewName": "Perbarui tampilan",
+    "saveDialog": {
+      "editTitle": "Edit nama tampilan",
+      "createDescription": "Simpan konfigurasi Anda saat ini sebagai tampilan baru",
+      "editDescription": "Ubah nama tampilan tersimpan Anda",
+      "nameLabel": "Nama tampilan",
+      "namePlaceholder": "Masukkan nama tampilan",
+      "nameRequired": "Nama wajib diisi",
+      "nameEmpty": "Nama tidak boleh kosong",
+      "update": "Perbarui"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Perbarui tampilan default",
@@ -4085,6 +4377,8 @@
       "service_zone": "Zona layanan",
       "file": "File",
       "audit_log": "Log Audit",
+      "event": "Event",
+      "event_payload": "Payload event",
       "notification": "Notifikasi",
       "workflow_execution": "Eksekusi alur kerja",
       "search_index": "Indeks Pencarian",

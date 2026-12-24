@@ -4,6 +4,8 @@
     "fullList": "Tout",
     "ascending": "Ascendant",
     "descending": "Descendant",
+    "showPassword": "Afficher le mot de passe",
+    "hidePassword": "Masquer le mot de passe",
     "add": "Ajouter",
     "start": "Début",
     "end": "Fin",
@@ -3151,6 +3153,176 @@
       }
     }
   },
+  "events": {
+    "domain": "Événements",
+    "subtitle": "Les événements émis par votre application, et les abonnés qui les traitent.",
+    "tabs": {
+      "failed": "Échecs",
+      "queue": "File d'attente",
+      "subscribers": "Abonnés"
+    },
+    "status": {
+      "failed": "Échec"
+    },
+    "unnamedSubscriber": "Abonné sans nom",
+    "notRegistered": "Non enregistré",
+    "attemptsOf": "{{attempts}} sur {{max}}",
+    "fields": {
+      "event": "Événement",
+      "eventId": "ID de l'événement",
+      "subscriber": "Abonné",
+      "failedSubscriber": "Abonné en échec",
+      "error": "Erreur",
+      "createdAt": "Créé le",
+      "failedAt": "Échoué le",
+      "attempts": "Tentatives",
+      "orderingKey": "Clé d'ordre",
+      "keptUntil": "Conservé jusqu'au",
+      "state": "État",
+      "delivery": "Livraison",
+      "listensTo": "Écoute",
+      "source": "Source",
+      "failedEvents": "Événements en échec"
+    },
+    "actions": {
+      "retry": "Réessayer",
+      "retryAll": "Réessayer tous les échecs",
+      "retryMatching": "Réessayer tous les événements correspondants",
+      "discard": "Supprimer",
+      "refresh": "Actualiser"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Aucun événement en échec",
+        "description": "Les événements qui échouent définitivement sont conservés ici pendant un certain temps, pour que vous puissiez corriger la cause et les réessayer."
+      },
+      "filtered": {
+        "heading": "Aucun résultat",
+        "description": "Aucun événement en échec ne correspond aux critères de filtre actuels."
+      }
+    },
+    "retry": {
+      "title_one": "Réessayer {{count}} événement ?",
+      "title_other": "Réessayer {{count}} événements ?",
+      "titleSome_one": "Réessayer {{retryable}} sur {{count}} événement ?",
+      "titleSome_other": "Réessayer {{retryable}} sur {{count}} événements ?",
+      "titleNone_one": "Cet événement ne peut pas être réessayé",
+      "titleNone_other": "Ces événements ne peuvent pas être réessayés",
+      "titleLoading": "Réessayer les événements ?",
+      "checking": "Vérification des événements qui peuvent être réessayés.",
+      "description": "Les abonnés qui ont déjà réussi ne seront pas exécutés à nouveau.",
+      "nothing": "Il ne reste aucun événement en échec à réessayer.",
+      "staysLabel_one": "{{count}} événement reste en échec",
+      "staysLabel_other": "{{count}} événements restent en échec",
+      "staysMissing_one": "L'abonné en échec n'est plus enregistré. Enregistrez-le à nouveau pour réessayer.",
+      "staysMissing_other": "Les abonnés en échec ne sont plus enregistrés. Enregistrez-les à nouveau pour réessayer.",
+      "staysNoSubscriber": "Aucun abonné n'est disponible pour être exécuté.",
+      "confirm_one": "Réessayer {{count}} événement",
+      "confirm_other": "Réessayer {{count}} événements",
+      "success_one": "{{count}} événement a été remis en file d'attente",
+      "success_other": "{{count}} événements ont été remis en file d'attente",
+      "skipped_one": "{{count}} événement est resté en échec",
+      "skipped_other": "{{count}} événements sont restés en échec",
+      "droppedLabel": "Les abonnés retirés n'interviendront pas",
+      "dropped_one": "Cet abonné a aussi échoué, mais il n'est plus enregistré. Il ne traitera jamais ces événements une fois que les autres auront réussi.",
+      "dropped_other": "Ces abonnés ont aussi échoué, mais ils ne sont plus enregistrés. Ils ne traiteront jamais ces événements une fois que les autres auront réussi.",
+      "unverifiedLabel": "Vérifiez que l'abonné existe toujours",
+      "unverified_one": "Un abonné sans ID a échoué pour {{count}} de ces événements, et ce serveur ne l'enregistre pas. Si vos workers ne l'enregistrent pas non plus, il ne traitera jamais l'événement, qui sera supprimé si aucun autre abonné n'est disponible.",
+      "unverified_other": "Des abonnés sans ID ont échoué pour {{count}} de ces événements, et ce serveur ne les enregistre pas. Si vos workers ne les enregistrent pas non plus, ils ne traiteront jamais les événements, qui seront supprimés si aucun autre abonné n'est disponible."
+    },
+    "discard": {
+      "title_one": "Supprimer {{count}} événement ?",
+      "title_other": "Supprimer {{count}} événements ?",
+      "description_one": "L'événement est supprimé, et ses abonnés en échec ne le traiteront jamais. Cette action est irréversible.",
+      "description_other": "Les événements sont supprimés, et leurs abonnés en échec ne les traiteront jamais. Cette action est irréversible.",
+      "success_one": "{{count}} événement a été supprimé",
+      "success_other": "{{count}} événements ont été supprimés"
+    },
+    "queue": {
+      "updatedAt": "Mis à jour {{time}}",
+      "summary": {
+        "ready": "Prêt à être livré",
+        "readyDetail": "{{delivering}} en livraison, {{ready}} dans la file",
+        "scheduled": "Planifié",
+        "scheduledDetail": "{{retrying}} en nouvelle tentative, {{scheduled}} à heure fixe",
+        "blocked": "Bloqués ou en suspens",
+        "blockedDetail": "{{blocked}} derrière leur clé, {{held}} dans un workflow",
+        "oldest": "Plus ancien événement prêt",
+        "oldestDetail": "Temps écoulé depuis son échéance"
+      },
+      "state": {
+        "delivering": "En livraison",
+        "ready": "Prêt",
+        "retrying": "Nouvelle tentative",
+        "scheduled": "Planifié",
+        "blocked": "Bloqué",
+        "held": "En suspens"
+      },
+      "delivery": {
+        "delivering": "Maintenant",
+        "ready": "Prochain worker libre",
+        "retrying": "Après un délai",
+        "scheduled": "À heure fixe",
+        "blocked": "Après un événement précédent pour cette clé",
+        "held": "Quand son workflow se termine"
+      },
+      "empty": {
+        "heading": "La file d'attente est vide",
+        "description": "Les événements apparaissent ici jusqu'à ce que tous leurs abonnés les aient traités."
+      },
+      "filtered": {
+        "heading": "Aucun résultat",
+        "description": "Aucun événement en file d'attente ne correspond aux critères de filtre actuels."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Les abonnés enregistrés dans votre application, vos plugins et vos modules.",
+      "everyEvent": "Tous les événements",
+      "inProcess": "Dans le processus",
+      "inProcessHint": "S'exécute sur l'instance qui émet l'événement. Il n'est ni mis en file d'attente ni réessayé.",
+      "notRegisteredHint": "Des événements en échec mentionnent cet abonné, mais votre application ne l'enregistre plus.",
+      "empty": {
+        "heading": "Aucun abonné",
+        "description": "Les abonnés que vous ajoutez à votre application apparaîtront ici."
+      },
+      "filtered": {
+        "heading": "Aucun résultat",
+        "description": "Aucun abonné ne correspond à votre recherche."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Cet événement ne peut pas être réessayé",
+        "missing_one": "{{ids}} a échoué et n'est plus enregistré. Enregistrez-le à nouveau pour réessayer.",
+        "missing_other": "{{ids}} ont échoué et ne sont plus enregistrés. Enregistrez-les à nouveau pour réessayer.",
+        "noSubscriber": "Aucun abonné n'est disponible pour être exécuté."
+      },
+      "subscriberStatus": {
+        "succeeded": "Réussi",
+        "failed": "Échec",
+        "unfinished": "Non terminé",
+        "not_run": "Non exécuté"
+      },
+      "wontRunAgain": "Ne sera pas réexécuté",
+      "notRegisteredHint": "Votre application n'enregistre plus cet abonné.",
+      "noSubscribers": "Aucun abonné n'est enregistré pour cet événement.",
+      "stacksHidden": "Seuls les messages d'erreur sont affichés. Vous n'avez pas la permission de voir les traces de pile."
+    },
+    "payload": {
+      "header": "Charge utile",
+      "hidden": "Les valeurs sensibles sont masquées.",
+      "hiddenAudited": "Les valeurs sensibles sont masquées. Leur affichage est enregistré dans les journaux d'audit.",
+      "revealed": "Affichage de la charge utile complète.",
+      "forbidden": "Les valeurs sensibles sont masquées. Vous n'avez pas la permission de les afficher.",
+      "revealAction": "Afficher",
+      "hideAction": "Masquer"
+    },
+    "unsupported": {
+      "heading": "Ce bus d'événements ne conserve pas les événements",
+      "description": "Utilisez le module Postgres Event pour voir les événements en file d'attente et réessayer ceux en échec.",
+      "action": "Lire le guide de configuration"
+    }
+  },
   "translations": {
     "domain": "Traductions",
     "settings": {
@@ -3620,8 +3792,133 @@
     "progressLabel": "Progression",
     "stepsCompletedLabel_one": "{{completed}} de {{count}} étape",
     "stepsCompletedLabel_other": "{{completed}} de {{count}} étapes",
+    "views": {
+      "label": "Filtrer par progression",
+      "all": "Toutes",
+      "in_progress": "En cours",
+      "needs_attention": "Nécessite une action",
+      "finished": "Terminées"
+    },
+    "fields": {
+      "workflow": "Workflow",
+      "notableStep": "Étape en cours ou en échec",
+      "duration": "Durée",
+      "started": "Démarré",
+      "startedBy": "Démarré par",
+      "runId": "ID d'exécution",
+      "keptUntil": "Conservé jusqu'au"
+    },
+    "scheduledFor": "Job, {{date}}",
+    "notFinished": "Non terminée",
+    "noExpiry": "Pas de date d'expiration",
+    "startedBy": {
+      "workflow": "Un autre workflow",
+      "job": "Planification de job",
+      "code": "API ou code"
+    },
+    "status": {
+      "pending": "Non démarré",
+      "running": "En cours",
+      "waiting": "En attente",
+      "compensating": "Inversion en cours",
+      "succeeded": "Réussi",
+      "compensated": "Inversé",
+      "cancelled": "Annulé",
+      "failed": "Échec de l'inversion"
+    },
+    "stepStatus": {
+      "pending": "Non démarrée",
+      "running": "En cours",
+      "waiting": "En attente",
+      "retry_scheduled": "Nouvelle tentative",
+      "succeeded": "Réussie",
+      "skipped": "Ignorée",
+      "failed": "Échouée",
+      "timed_out": "Délai dépassé",
+      "compensating": "Inversion en cours",
+      "compensated": "Inversée",
+      "compensation_failed": "Échec de l'inversion",
+      "not_reached": "Non atteinte"
+    },
+    "run": {
+      "again": "Relancer",
+      "title": "Exécuter {{name}} ?",
+      "confirm": "Exécuter",
+      "againDescription": "Cela démarre une nouvelle exécution avec la même entrée. Tout ce que fait le workflow, comme créer des enregistrements ou envoyer des emails, se produit à nouveau.",
+      "success": "{{name}} démarré",
+      "failed": "{{name}} a échoué"
+    },
+    "cancel": {
+      "action": "Annuler l'exécution",
+      "keep": "Continuer l'exécution",
+      "title": "Annuler cette exécution ?",
+      "description": "Les étapes déjà terminées sont inversées, lorsque leur type le permet. Vous ne pourrez pas reprendre l'exécution ensuite.",
+      "success": "Exécution annulée",
+      "revertFailed": "L'exécution a été annulée, mais certaines étapes n'ont pas pu être inversées"
+    },
+    "notice": {
+      "failedTitle": "{{step}} a échoué",
+      "timedOutTitle": "{{step}} a dépassé le délai",
+      "revertFailedTitle_one": "{{count}} étape n'a pas pu être inversée, les données peuvent donc être incohérentes",
+      "revertFailedTitle_other": "{{count}} étapes n'ont pas pu être inversées, les données peuvent donc être incohérentes",
+      "revertFailedBody": "L'inversion de {{step}} a échoué : {{message}}. Corrigez la cause, puis relancez l'inversion.",
+      "failedBody": "L'exécution s'est arrêtée et n'a pas pu être inversée.",
+      "retryRevert": "Relancer l'inversion",
+      "retryRevertSuccess": "Les étapes restantes ont été inversées",
+      "retryRevertFailed": "Certaines étapes n'ont toujours pas pu être inversées",
+      "waitingTitle": "En attente d'une réponse pour {{step}}",
+      "waitingBody": "Cette étape se termine lorsque votre application ou un utilisateur répond.",
+      "waitingDeadline": "Si rien ne répond avant le {{date}}, l'étape expire.",
+      "retryingTitle": "Nouvelle tentative de {{step}}",
+      "retryingBody": "La tentative {{attempt}} a échoué : {{message}}"
+    },
+    "completeStep": {
+      "action": "Terminer l'étape",
+      "description": "L'exécution se poursuit avec les étapes qui suivent celle-ci. Vous ne pourrez pas annuler cette action.",
+      "outputLabel": "Sortie",
+      "outputHint": "JSON que les étapes suivantes reçoivent comme résultat de cette étape.",
+      "invalidJson": "Saisissez un JSON valide",
+      "success": "Étape terminée"
+    },
+    "failStep": {
+      "action": "Faire échouer l'étape",
+      "title": "Faire échouer {{step}} ?",
+      "description": "Si l'étape n'a plus de tentatives, l'exécution échoue et ses étapes terminées sont inversées.",
+      "reason": "Échec manuel depuis l'administration",
+      "success": "Étape échouée"
+    },
+    "steps": {
+      "title": "Étapes",
+      "step": "Étape",
+      "nested": "Imbriquée",
+      "async": "Asynchrone",
+      "selected": "Étape sélectionnée",
+      "attempts": "Tentatives",
+      "timesOut": "Délai d'expiration",
+      "maxRetries": "Relances",
+      "revertible": "Peut être inversée",
+      "yes": "Oui",
+      "no": "Non",
+      "none": "Aucun",
+      "nestedExecution": "Exécution imbriquée",
+      "viewExecution": "Voir {{name}}",
+      "error": "Erreur",
+      "revertError": "Erreur d'inversion",
+      "output": "Sortie",
+      "revertInput": "Entrée d'inversion"
+    },
+    "inputTitle": "Entrée",
+    "resultTitle": "Résultat",
     "list": {
-      "noRecordsMessage": "Aucun workflow n'a été exécuté, pour le moment."
+      "noRecordsMessage": "Aucun workflow n'a été exécuté, pour le moment.",
+      "empty": {
+        "heading": "Aucune exécution",
+        "description": "Les exécutions des workflows conservées après leur fin apparaissent ici."
+      },
+      "filtered": {
+        "heading": "Aucun résultat",
+        "description": "Aucune exécution ne correspond aux filtres actuels."
+      }
     },
     "history": {
       "sectionTitle": "Historique",
@@ -3995,6 +4292,16 @@
     "saveAsNew": "Enregistrer comme nouvelle vue",
     "updateDefaultForEveryone": "Mettre à jour le défaut pour tous",
     "updateViewName": "Mettre à jour la vue",
+    "saveDialog": {
+      "editTitle": "Modifier le nom de la vue",
+      "createDescription": "Enregistrez votre configuration actuelle comme nouvelle vue",
+      "editDescription": "Modifiez le nom de votre vue enregistrée",
+      "nameLabel": "Nom de la vue",
+      "namePlaceholder": "Saisissez le nom de la vue",
+      "nameRequired": "Le nom est obligatoire",
+      "nameEmpty": "Le nom ne peut pas être vide",
+      "update": "Mettre à jour"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Mettre à jour la vue par défaut",
@@ -4100,6 +4407,8 @@
       "service_zone": "Zones de service",
       "file": "Fichiers",
       "audit_log": "Journaux d'audit",
+      "event": "Événements",
+      "event_payload": "Charges utiles d'événements",
       "notification": "Notifications",
       "workflow_execution": "Exécutions de workflow",
       "search_index": "Index de recherche",
