@@ -1,0 +1,30 @@
+{
+	"EventBusMessage": {
+		"filePath": "packages/modules/event-bus-postgres/src/models/event-bus-message.ts",
+		"properties": {
+			"id": "The ID of the event bus message.",
+			"event_name": "The event name of the event bus message",
+			"data": "The data of the event bus message",
+			"metadata": "Holds custom data in key-value pairs.",
+			"status": "The status of the event bus message",
+			"priority": "The priority of the event bus message",
+			"dedup_id": "The dedup id of the event bus message",
+			"event_group_id": "The event group id of the event bus message",
+			"ordering_key": "The ordering key of the event bus message",
+			"ordering_seq": "The ordering seq of the event bus message",
+			"delay_ms": "The delay ms of the event bus message",
+			"max_attempts": "The max attempts of the event bus message",
+			"backoff": "The backoff of the event bus message",
+			"attempts": "The attempts of the event bus message",
+			"deliveries": "The deliveries of the event bus message",
+			"completed_subscriber_ids": "The completed subscriber ids of the event bus message",
+			"owner": "The owner of the event bus message",
+			"available_at": "The available at of the event bus message",
+			"last_error": "The last error of the event bus message",
+			"subscriber_errors": "The subscriber errors of the event bus message"
+		},
+		"deprecated": {
+			"is_deprecated": false
+		}
+	}
+}
