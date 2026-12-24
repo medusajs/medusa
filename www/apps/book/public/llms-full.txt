@@ -45418,7 +45418,7 @@ For example, create the file `src/workflows/hooks/payment-captured.ts` with the 
 ```ts title="src/workflows/hooks/payment-captured.ts"
 import { 
   capturePaymentWorkflow,
-  ContainerRegistrationKeys
+  ContainerRegistrationKeys,
 } from "@medusajs/medusa/core-flows"
 
 capturePaymentWorkflow.hooks.paymentCaptured(
@@ -45450,7 +45450,7 @@ For example, create the file `src/workflows/hooks/payment-refunded.ts` with the 
 ```ts title="src/workflows/hooks/payment-refunded.ts"
 import { 
   refundPaymentWorkflow,
-  ContainerRegistrationKeys
+  ContainerRegistrationKeys,
 } from "@medusajs/medusa/core-flows"
 
 refundPaymentWorkflow.hooks.paymentRefunded(
