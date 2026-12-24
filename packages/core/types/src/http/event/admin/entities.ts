@@ -32,9 +32,10 @@ export interface AdminFailedEvent extends Omit<
  * - `succeeded`: a retry doesn't run it again.
  * - `failed`: it failed in the last attempt.
  * - `unfinished`: it hasn't completed, such as when its worker stopped.
+ * - `not_run`: it was registered after the last attempt. A retry runs it.
  */
 export type AdminFailedEventSubscriberStatus =
-  "succeeded" | "failed" | "unfinished"
+  "succeeded" | "failed" | "unfinished" | "not_run"
 
 export interface AdminFailedEventSubscriber {
   /**
@@ -70,7 +71,7 @@ export interface AdminQueuedEvent extends Omit<
 > {
   created_at: string
   /**
-   * When a `queued` event became due, or a `retrying` or `scheduled` one will
+   * When a `ready` event became due, or a `retrying` or `scheduled` one will
    * be. It's `null` in other states.
    */
   due_at: string | null

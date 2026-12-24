@@ -12296,6 +12296,27 @@
             },
             "dropped_other": {
               "type": "string"
+            },
+            "unverifiedLabel": {
+              "type": "string"
+            },
+            "unverified_zero": {
+              "type": "string"
+            },
+            "unverified_one": {
+              "type": "string"
+            },
+            "unverified_two": {
+              "type": "string"
+            },
+            "unverified_few": {
+              "type": "string"
+            },
+            "unverified_many": {
+              "type": "string"
+            },
+            "unverified_other": {
+              "type": "string"
             }
           },
           "required": [
@@ -12304,7 +12325,8 @@
             "description",
             "nothing",
             "staysNoSubscriber",
-            "droppedLabel"
+            "droppedLabel",
+            "unverifiedLabel"
           ],
           "additionalProperties": false
         },
@@ -12421,7 +12443,7 @@
                 "delivering": {
                   "type": "string"
                 },
-                "queued": {
+                "ready": {
                   "type": "string"
                 },
                 "retrying": {
@@ -12439,7 +12461,7 @@
               },
               "required": [
                 "delivering",
-                "queued",
+                "ready",
                 "retrying",
                 "scheduled",
                 "blocked",
@@ -12453,7 +12475,7 @@
                 "delivering": {
                   "type": "string"
                 },
-                "queued": {
+                "ready": {
                   "type": "string"
                 },
                 "retrying": {
@@ -12471,7 +12493,7 @@
               },
               "required": [
                 "delivering",
-                "queued",
+                "ready",
                 "retrying",
                 "scheduled",
                 "blocked",
@@ -12617,9 +12639,12 @@
                 },
                 "unfinished": {
                   "type": "string"
+                },
+                "not_run": {
+                  "type": "string"
                 }
               },
-              "required": ["succeeded", "failed", "unfinished"],
+              "required": ["succeeded", "failed", "unfinished", "not_run"],
               "additionalProperties": false
             },
             "wontRunAgain": {

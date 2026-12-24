@@ -63,7 +63,8 @@ export const toRetryFilters = (
 
 /**
  * What became of each subscriber of a failed event: those that succeeded, those
- * that failed, and those registered that did neither.
+ * that failed, and those registered that did neither. An attempt that recorded
+ * errors ran every subscriber registered then, so any other was added since.
  */
 export function getFailedEventSubscribers(
   event: EventBusTypes.FailedEventDTO,
@@ -105,7 +106,9 @@ export function getFailedEventSubscribers(
       })
       .map(({ id }) => ({
         ...describe(id),
-        status: "unfinished" as const,
+        status: event.errors.length
+          ? ("not_run" as const)
+          : ("unfinished" as const),
         error: null,
       })),
     ...succeeded.map((id) => ({

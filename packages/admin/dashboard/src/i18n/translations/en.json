@@ -3183,7 +3183,10 @@
       "skipped_other": "{{count}} events stayed failed",
       "droppedLabel": "Removed subscribers miss out",
       "dropped_one": "This subscriber failed too, but is no longer registered. It will never handle these events once the others succeed.",
-      "dropped_other": "These subscribers failed too, but are no longer registered. They will never handle these events once the others succeed."
+      "dropped_other": "These subscribers failed too, but are no longer registered. They will never handle these events once the others succeed.",
+      "unverifiedLabel": "Check that the subscriber still exists",
+      "unverified_one": "A subscriber without an ID failed {{count}} of these events, and this server doesn't register it. If your workers don't either, it will never handle the event, which is deleted if no other subscriber is left.",
+      "unverified_other": "Subscribers without an ID failed {{count}} of these events, and this server doesn't register them. If your workers don't either, they will never handle the events, which are deleted if no other subscriber is left."
     },
     "discard": {
       "title_one": "Discard {{count}} event?",
@@ -3197,17 +3200,17 @@
       "updatedAt": "Updated {{time}}",
       "summary": {
         "ready": "Ready to deliver",
-        "readyDetail": "{{delivering}} delivering, {{queued}} queued",
+        "readyDetail": "{{delivering}} delivering, {{ready}} ready",
         "scheduled": "Scheduled",
         "scheduledDetail": "{{retrying}} retrying, {{scheduled}} at a set time",
         "blocked": "Blocked or held",
         "blockedDetail": "{{blocked}} behind their key, {{held}} in a workflow",
-        "oldest": "Oldest queued event",
+        "oldest": "Oldest ready event",
         "oldestDetail": "Time since it was due"
       },
       "state": {
         "delivering": "Delivering",
-        "queued": "Queued",
+        "ready": "Ready",
         "retrying": "Retrying",
         "scheduled": "Scheduled",
         "blocked": "Blocked",
@@ -3215,7 +3218,7 @@
       },
       "delivery": {
         "delivering": "Now",
-        "queued": "Next free worker",
+        "ready": "Next free worker",
         "retrying": "After a delay",
         "scheduled": "At a set time",
         "blocked": "After an earlier event for this key",
@@ -3255,7 +3258,8 @@
       "subscriberStatus": {
         "succeeded": "Succeeded",
         "failed": "Failed",
-        "unfinished": "Didn't finish"
+        "unfinished": "Didn't finish",
+        "not_run": "Hasn't run"
       },
       "wontRunAgain": "Won't run again",
       "notRegisteredHint": "Your application no longer registers this subscriber.",

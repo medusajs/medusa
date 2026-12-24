@@ -95,7 +95,7 @@ describe("getFailedEventSubscribers", () => {
         id: "audit-all",
         registered: true,
         source: "src/b.ts",
-        status: "unfinished",
+        status: "not_run",
         error: null,
       },
       {
@@ -106,6 +106,20 @@ describe("getFailedEventSubscribers", () => {
         error: null,
       },
     ])
+  })
+})
+
+describe("getFailedEventSubscribers of an event whose worker stopped", () => {
+  it("tells that a subscriber didn't finish", () => {
+    const event = {
+      name: "order.placed",
+      completed_subscriber_ids: [],
+      errors: [],
+    } as unknown as EventBusTypes.FailedEventDTO
+
+    expect(getFailedEventSubscribers(event, [subscriber({})])[0].status).toBe(
+      "unfinished"
+    )
   })
 })
 
@@ -125,7 +139,7 @@ describe("getFailedEventSubscribers without subscriber ids", () => {
       ]).map(({ id, status }) => [id, status])
     ).toEqual([
       [null, "failed"],
-      [null, "unfinished"],
+      [null, "not_run"],
       [null, "succeeded"],
     ])
   })

@@ -9,7 +9,7 @@ export const EVENTS_GUIDE_URL =
 
 export const QUEUED_EVENT_STATES: HttpTypes.AdminQueuedEventState[] = [
   "delivering",
-  "queued",
+  "ready",
   "retrying",
   "scheduled",
   "blocked",

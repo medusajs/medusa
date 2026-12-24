@@ -31,6 +31,7 @@ export const RetryEventsPrompt = ({
     retryable_count: retryable = 0,
     missing_subscriber_ids: missing = [],
     dropped_subscriber_ids: dropped = [],
+    unverified_count: unverified = 0,
     isFetching,
     error,
   } = useRetryFailedEventsPreview(selection)
@@ -40,12 +41,14 @@ export const RetryEventsPrompt = ({
 
   const handleRetry = async () => {
     await mutateAsync(selection, {
-      onSuccess: ({ retried_count, skipped_count }) => {
+      onSuccess: ({ retried_count, skipped_count, error: reason }) => {
         if (retried_count) {
           toast.success(t("events.retry.success", { count: retried_count }))
         }
         if (skipped_count) {
-          toast.warning(t("events.retry.skipped", { count: skipped_count }))
+          toast.warning(t("events.retry.skipped", { count: skipped_count }), {
+            description: reason ?? undefined,
+          })
         }
         onClose()
         onRetried?.()
@@ -104,6 +107,15 @@ export const RetryEventsPrompt = ({
             >
               {t("events.retry.dropped", { count: dropped.length })}
               <SubscriberIds ids={dropped} />
+            </InlineTip>
+          )}
+          {!isFetching && !error && unverified > 0 && (
+            <InlineTip
+              variant="warning"
+              label={t("events.retry.unverifiedLabel")}
+              className="mt-2"
+            >
+              {t("events.retry.unverified", { count: unverified })}
             </InlineTip>
           )}
         </Prompt.Header>

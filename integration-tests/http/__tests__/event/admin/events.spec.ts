@@ -188,6 +188,7 @@ medusaIntegrationTestRunner({
           retryable_count: 2,
           missing_subscriber_ids: [],
           dropped_subscriber_ids: [],
+          unverified_count: 0,
         })
         expect((await listFailed()).count).toBe(2)
 
@@ -196,7 +197,11 @@ medusaIntegrationTestRunner({
           { filters: { id: [first.id] } },
           adminHeaders
         )
-        expect(one.data).toEqual({ retried_count: 1, skipped_count: 0 })
+        expect(one.data).toEqual({
+          retried_count: 1,
+          skipped_count: 0,
+          error: null,
+        })
         await waitFor(async () => sent.mock.calls.length === 1)
         expect(sent).toHaveBeenCalledWith(
           expect.objectContaining({ data: { n: 1 } })

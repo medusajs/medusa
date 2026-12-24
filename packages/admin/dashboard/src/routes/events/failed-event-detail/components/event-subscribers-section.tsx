@@ -9,6 +9,7 @@ const STATUS_COLORS: Record<
   succeeded: "green",
   failed: "red",
   unfinished: "grey",
+  not_run: "grey",
 }
 
 export const EventSubscribersSection = ({

@@ -216,6 +216,7 @@ export default class PostgresEventBusService
       client: this.#client,
       logger: this.logger_,
       retentionDays: retentionDays(this.#options.deadLetterRetentionDays),
+      delivers: moduleDeclaration.worker_mode !== "server",
       subscribersOf: (eventName) => this.#queuedSubscribersOf(eventName),
       retry: (ids) => this.retryDeadLetters(ids),
     })

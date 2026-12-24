@@ -24,7 +24,7 @@ const RETRY_BATCH_SIZE = 500
 const DAY_MS = 24 * 60 * 60 * 1000
 
 const DUE_STATES: EventBusTypes.QueuedEventState[] = [
-  "queued",
+  "ready",
   "retrying",
   "scheduled",
 ]
@@ -33,6 +33,11 @@ type StoredEventsOptions = {
   client: SqlClient
   logger: Logger
   retentionDays: number
+  /**
+   * Whether this instance delivers events, so that it registers every
+   * subscriber. A server may lack those registered on workers only.
+   */
+  delivers: boolean
   subscribersOf(eventName: string): EventBusTypes.SubscriberDescriptor[]
   /**
    * Returns the ids retried.
@@ -94,16 +99,18 @@ export class StoredEvents {
   ): Promise<EventBusTypes.RetryFailedEventsPreviewDTO> {
     let count = 0
     let retryableCount = 0
+    let unverifiedCount = 0
     const missing = new Set<string>()
     const dropped = new Set<string>()
     for await (const batch of this.#retryCandidates(filters)) {
       for (const row of batch) {
         count++
-        const canRetry = this.#canRetry(row)
+        const { canRetry, missing: ids, unnamedMissing } = this.#assess(row)
         if (canRetry) {
           retryableCount++
+          unverifiedCount += Number(unnamedMissing)
         }
-        for (const id of this.#missingSubscribers(row)) {
+        for (const id of ids) {
           ;(canRetry ? dropped : missing).add(id)
         }
       }
@@ -113,6 +120,7 @@ export class StoredEvents {
       retryable_count: retryableCount,
       missing_subscriber_ids: [...missing].sort(),
       dropped_subscriber_ids: [...dropped].sort(),
+      unverified_count: unverifiedCount,
     }
   }
 
@@ -124,7 +132,9 @@ export class StoredEvents {
     let failure: unknown
     for await (const batch of this.#retryCandidates(filters)) {
       count += batch.length
-      const ids = batch.filter((row) => this.#canRetry(row)).map(({ id }) => id)
+      const ids = batch
+        .filter((row) => this.#assess(row).canRetry)
+        .map(({ id }) => id)
       try {
         retriedCount += (await this.options.retry(ids)).length
       } catch (error) {
@@ -144,7 +154,11 @@ export class StoredEvents {
     if (failure && !retriedCount) {
       throw failure
     }
-    return { retried_count: retriedCount, skipped_count: count - retriedCount }
+    return {
+      retried_count: retriedCount,
+      skipped_count: count - retriedCount,
+      error: failure ? describeFailure(failure) : null,
+    }
   }
 
   async discardFailed(ids: string[]): Promise<string[]> {
@@ -197,25 +211,28 @@ export class StoredEvents {
     const summary: EventBusTypes.EventQueueSummaryDTO = {
       states: {
         delivering: 0,
-        queued: 0,
+        ready: 0,
         retrying: 0,
         scheduled: 0,
         blocked: 0,
         held: 0,
       },
-      oldest_queued_ms: null,
+      oldest_ready_ms: null,
       failed: 0,
+      failed_event_names: [],
     }
-    for (const { state, count, oldest_ms } of rows) {
+    for (const { state, count, oldest_ms, event_name } of rows) {
       if (state === "failed") {
-        summary.failed = count
+        summary.failed += count
+        summary.failed_event_names.push(event_name!)
         continue
       }
       summary.states[state] = count
-      if (state === "queued" && oldest_ms !== null) {
-        summary.oldest_queued_ms = Math.max(0, Math.round(oldest_ms))
+      if (state === "ready" && oldest_ms !== null) {
+        summary.oldest_ready_ms = Math.max(0, Math.round(oldest_ms))
       }
     }
+    summary.failed_event_names.sort()
     return summary
   }
 
@@ -254,12 +271,14 @@ export class StoredEvents {
 
   #toFailedEvent(row: FailedRow): EventBusTypes.FailedEventDTO {
     const failedAt = new Date(row.available_at)
-    const candidate = {
+    const errors = row.subscriber_errors.length
+      ? row.subscriber_errors
+      : this.#legacyErrors(row.event_name, row.last_error)
+    const { canRetry, missing } = this.#assess({
       ...row,
-      failed_subscriber_ids: row.subscriber_errors.map(
-        ({ subscriber_id }) => subscriber_id
-      ),
-    }
+      failed_subscriber_ids: errors.map(({ subscriber_id }) => subscriber_id),
+      legacy_error: null,
+    })
     return {
       id: row.id,
       name: row.event_name,
@@ -267,10 +286,10 @@ export class StoredEvents {
       max_attempts: row.max_attempts,
       ordering_key: row.ordering_key,
       completed_subscriber_ids: row.completed_subscriber_ids,
-      errors: row.subscriber_errors,
+      errors,
       last_error: row.last_error,
-      missing_subscriber_ids: this.#missingSubscribers(candidate),
-      can_retry: this.#canRetry(candidate),
+      missing_subscriber_ids: missing,
+      can_retry: canRetry,
       created_at: new Date(row.created_at),
       failed_at: failedAt,
       expires_at: new Date(
@@ -279,38 +298,90 @@ export class StoredEvents {
     }
   }
 
-  #missingSubscribers({
-    event_name,
-    failed_subscriber_ids,
-  }: Omit<RetryCandidateRow, "id">) {
+  /**
+   * The errors that `last_error` joins, for an event that failed on a version
+   * that didn't store them apart. A message can span lines, so after the first
+   * subscriber only those still registered are told from it.
+   */
+  #legacyErrors(
+    eventName: string,
+    lastError: string | null
+  ): EventBusTypes.EventSubscriberErrorDTO[] {
     const registered = new Set(
-      this.options.subscribersOf(event_name).map(({ id }) => id)
+      this.options.subscribersOf(eventName).map(({ id }) => id)
     )
-    return failed_subscriber_ids.filter(
-      (id): id is string => id !== null && !registered.has(id)
-    )
+    const errors: EventBusTypes.EventSubscriberErrorDTO[] = []
+    for (const line of (lastError ?? "").split("\n")) {
+      const id = /^(\S+): /.exec(line)?.[1]
+      const generated = !!id && GENERATED_ID.test(id)
+      if (id && (!errors.length || generated || registered.has(id))) {
+        errors.push({
+          subscriber_id: generated ? null : id,
+          message: line.slice(id.length + 2),
+          stack: null,
+        })
+      } else if (errors.length) {
+        errors[errors.length - 1].message += `\n${line}`
+      } else {
+        // Not a subscriber's error, such as an expired lease.
+        return []
+      }
+    }
+    return errors
   }
 
   /**
-   * A retry deletes the event once the subscribers left have run, so there
-   * must be one, and not all of those that failed may be gone. One that failed
-   * without an id may be registered on worker instances only, as the Index
-   * Module's are, so this instance can't tell that it's gone.
+   * Whether a failed event can be retried. A retry deletes the event once the
+   * subscribers left have run, so there must be one, and not all of those that
+   * failed may be gone. A server can't tell whether one that failed without an
+   * id is gone: it may be registered on workers only, as the Index Module's
+   * are.
    */
-  #canRetry(row: Omit<RetryCandidateRow, "id">) {
-    if (row.failed_subscriber_ids.includes(null)) {
-      return true
-    }
-    const completed = new Set(row.completed_subscriber_ids)
-    const hasSubscriberLeft = this.options
-      .subscribersOf(row.event_name)
-      .some(({ id }) => !completed.has(id))
-    const failed = row.failed_subscriber_ids.length
-    return (
-      hasSubscriberLeft &&
-      (!failed || this.#missingSubscribers(row).length < failed)
+  #assess({
+    event_name,
+    completed_subscriber_ids,
+    failed_subscriber_ids,
+    legacy_error,
+  }: Omit<RetryCandidateRow, "id">) {
+    const failed = legacy_error
+      ? this.#legacyErrors(event_name, legacy_error).map(
+          ({ subscriber_id }) => subscriber_id
+        )
+      : failed_subscriber_ids
+    const registered = this.options.subscribersOf(event_name)
+    const ids = new Set(registered.map(({ id }) => id))
+    const completed = new Set(completed_subscriber_ids)
+
+    const missing = failed.filter(
+      (id): id is string => id !== null && !ids.has(id)
     )
+    const unnamed = failed.filter((id) => id === null).length
+    const unnamedMissing =
+      unnamed > 0 && !registered.some(({ generatedId }) => generatedId)
+    const gone = missing.length + (unnamedMissing ? unnamed : 0)
+
+    return {
+      missing,
+      unnamedMissing,
+      canRetry:
+        (unnamedMissing && !this.options.delivers) ||
+        (registered.some(({ id }) => !completed.has(id)) &&
+          (!failed.length || gone < failed.length)),
+    }
   }
+}
+
+// The ULID that ends the id of a subscriber registered without one.
+const GENERATED_ID = /-[0-9A-HJKMNP-TV-Z]{26}$/
+
+/**
+ * Why events weren't retried, for people. Other errors, such as the
+ * database's, are only logged.
+ */
+function describeFailure(error: unknown) {
+  return MedusaError.isMedusaError(error)
+    ? error.message
+    : "An unexpected error occurred. The server's logs have the details."
 }
 
 const FAILED_UP_TO = 6

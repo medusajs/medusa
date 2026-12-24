@@ -10,15 +10,15 @@ export const QueueSummary = ({
   summary: HttpTypes.AdminEventQueueSummary
 }) => {
   const { t } = useTranslation()
-  const { states, oldest_queued_ms: oldest } = summary
+  const { states, oldest_ready_ms: oldest } = summary
 
   const cards = [
     {
       label: t("events.queue.summary.ready"),
-      value: states.delivering + states.queued,
+      value: states.delivering + states.ready,
       detail: t("events.queue.summary.readyDetail", {
         delivering: states.delivering,
-        queued: states.queued,
+        ready: states.ready,
       }),
     },
     {

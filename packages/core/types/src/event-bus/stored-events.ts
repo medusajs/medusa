@@ -102,14 +102,14 @@ export type FilterableFailedEventProps = {
  * What a stored event that didn't fail is waiting for:
  *
  * - `delivering`: its subscribers are running.
- * - `queued`: the next free worker.
+ * - `ready`: the next free worker.
  * - `retrying`: the time of its next attempt.
  * - `scheduled`: the time it was delayed to.
  * - `blocked`: an earlier event with the same ordering key.
  * - `held`: the release of its group, such as when its workflow finishes.
  */
 export type QueuedEventState =
-  "delivering" | "queued" | "retrying" | "scheduled" | "blocked" | "held"
+  "delivering" | "ready" | "retrying" | "scheduled" | "blocked" | "held"
 
 export type QueuedEventDTO = {
   id: string
@@ -123,7 +123,7 @@ export type QueuedEventDTO = {
   ordering_key: string | null
   created_at: Date
   /**
-   * When a `queued` event became due, or a `retrying` or `scheduled` one will
+   * When a `ready` event became due, or a `retrying` or `scheduled` one will
    * be. It's `null` in other states.
    */
   due_at: Date | null
@@ -141,14 +141,18 @@ export type EventQueueSummaryDTO = {
    */
   states: Record<QueuedEventState, number>
   /**
-   * How long the oldest `queued` event has waited, in milliseconds. It's
-   * `null` when none is queued.
+   * How long the oldest `ready` event has waited, in milliseconds. It's `null`
+   * when none is ready.
    */
-  oldest_queued_ms: number | null
+  oldest_ready_ms: number | null
   /**
    * The number of failed events.
    */
   failed: number
+  /**
+   * The names of the failed events, each once.
+   */
+  failed_event_names: string[]
 }
 
 export type RetryFailedEventsPreviewDTO = {
@@ -170,15 +174,26 @@ export type RetryFailedEventsPreviewDTO = {
    * longer registered. They never handle these events once the retry succeeds.
    */
   dropped_subscriber_ids: string[]
+  /**
+   * How many of the events to retry had a subscriber fail that has no ID and
+   * isn't registered on this instance. If no worker registers it either, it
+   * never handles them, and an event with no other subscriber left is deleted.
+   */
+  unverified_count: number
 }
 
 export type RetryFailedEventsResultDTO = {
   retried_count: number
   /**
    * Events left failed: they have no subscriber to run, an event with the same
-   * deduplication ID is already queued, or queueing them failed.
+   * deduplication ID is already queued, or queueing them failed (see `error`).
    */
   skipped_count: number
+  /**
+   * Why some events couldn't be retried, such as a busy ordering key. It's
+   * `null` when nothing went wrong.
+   */
+  error: string | null
 }
 
 /**
@@ -188,7 +203,7 @@ export type RetryFailedEventsResultDTO = {
 export interface IEventBusStoredEvents {
   /**
    * Lists the events whose delivery failed for good, newest first, without
-   * their payload.
+   * their payload. `take` is at most 500.
    */
   listAndCountFailedEvents(
     filters?: FilterableFailedEventProps,
@@ -222,6 +237,7 @@ export interface IEventBusStoredEvents {
   discardFailedEvents(ids: string[]): Promise<string[]>
   /**
    * Lists the stored events that didn't fail, those closest to delivery first.
+   * `take` is at most 500.
    */
   listAndCountQueuedEvents(
     filters?: FilterableQueuedEventProps,

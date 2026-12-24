@@ -30,6 +30,9 @@ export interface AdminFailedEventFilters {
 }
 
 export interface AdminFailedEventListParams extends AdminFailedEventFilters {
+  /**
+   * At most 500.
+   */
   limit?: number
   offset?: number
   /**
@@ -39,6 +42,9 @@ export interface AdminFailedEventListParams extends AdminFailedEventFilters {
 }
 
 export interface AdminQueuedEventListParams {
+  /**
+   * At most 500.
+   */
   limit?: number
   offset?: number
   /**

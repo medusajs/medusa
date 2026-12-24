@@ -20,10 +20,16 @@ const failedEventFilters = z.object({
     .optional(),
 })
 
-const paginationParams = createFindParams({ offset: 0, limit: 20 }).pick({
-  limit: true,
-  offset: true,
-})
+// The most the event bus returns at once.
+const MAX_LIMIT = 500
+
+const paginationParams = createFindParams({ offset: 0, limit: 20 })
+  .pick({ offset: true })
+  .merge(
+    z.object({
+      limit: z.coerce.number().int().min(0).max(MAX_LIMIT).default(20),
+    })
+  )
 
 export type AdminGetFailedEventsParamsType = z.infer<
   typeof AdminGetFailedEventsParams
@@ -41,7 +47,7 @@ export const AdminGetFailedEventsParams = paginationParams
 
 const state = z.enum([
   "delivering",
-  "queued",
+  "ready",
   "retrying",
   "scheduled",
   "blocked",

@@ -7,7 +7,7 @@ const STATE_COLORS: Record<
   "green" | "blue" | "orange" | "grey" | "purple"
 > = {
   delivering: "green",
-  queued: "blue",
+  ready: "blue",
   retrying: "orange",
   scheduled: "purple",
   blocked: "grey",

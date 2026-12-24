@@ -59,6 +59,13 @@ describe("RetryEventsPrompt", () => {
     screen.getByText(/events\.retry\.dropped /)
   })
 
+  it("warns about unnamed subscribers that may be gone", () => {
+    mocks.preview = { count: 2, retryable_count: 2, unverified_count: 1 }
+    render(<RetryEventsPrompt selection={selection} onClose={vi.fn()} />)
+
+    screen.getByText(/events\.retry\.unverified /)
+  })
+
   it("can't be confirmed when no event can be retried", () => {
     mocks.preview = {
       count: 1,

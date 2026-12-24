@@ -65,6 +65,11 @@ describe("getEventNames", () => {
       "order.canceled",
       "order.placed",
     ])
+    expect(getEventNames(subscribers, ["order.placed", "a.removed"])).toEqual([
+      "a.removed",
+      "order.canceled",
+      "order.placed",
+    ])
   })
 })
 
