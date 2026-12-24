@@ -33,7 +33,7 @@ export const generatedEditDates = {
   "app/learn/fundamentals/workflows/compensation-function/page.mdx": "2025-04-24T13:16:00.941Z",
   "app/learn/fundamentals/modules/service-factory/page.mdx": "2025-07-31T13:27:53.791Z",
   "app/learn/fundamentals/scheduled-jobs/execution-number/page.mdx": "2025-07-25T15:54:56.135Z",
-  "app/learn/fundamentals/api-routes/parameters/page.mdx": "2025-09-15T15:47:08.409Z",
+  "app/learn/fundamentals/api-routes/parameters/page.mdx": "2026-12-24T09:48:09.058Z",
   "app/learn/fundamentals/api-routes/http-methods/page.mdx": "2025-07-25T15:12:29.347Z",
   "app/learn/fundamentals/admin/tips/page.mdx": "2026-07-28T05:43:12.223Z",
   "app/learn/fundamentals/api-routes/cors/page.mdx": "2025-03-11T08:54:26.281Z",
