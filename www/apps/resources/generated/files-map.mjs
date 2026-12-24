@@ -2584,6 +2584,10 @@ export const filesMap = [
     "pathname": "/references/api_key/types/api_key.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/api_key/types/api_key.EventBusEmitOptions/page.json",
+    "pathname": "/references/api_key/types/api_key.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/api_key/types/api_key.EventMetadata/page.json",
     "pathname": "/references/api_key/types/api_key.EventMetadata"
   },
@@ -3090,6 +3094,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/auth/types/auth.Event/page.json",
     "pathname": "/references/auth/types/auth.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/auth/types/auth.EventBusEmitOptions/page.json",
+    "pathname": "/references/auth/types/auth.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/auth/types/auth.EventMetadata/page.json",
@@ -3746,6 +3754,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/cart/types/cart.Event/page.json",
     "pathname": "/references/cart/types/cart.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/cart/types/cart.EventBusEmitOptions/page.json",
+    "pathname": "/references/cart/types/cart.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/cart/types/cart.EventMetadata/page.json",
@@ -5230,6 +5242,46 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/Draft_Order/core_flows.Draft_Order.Workflows_Draft_Order/page.json",
     "pathname": "/references/core_flows/Draft_Order/core_flows.Draft_Order.Workflows_Draft_Order"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.discardFailedEventsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/discardFailedEventsStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/functions/core_flows.Event.Steps_Event.retryFailedEventsStep/page.json",
+    "pathname": "/references/medusa-workflows/steps/retryFailedEventsStep"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/variables/core_flows.Event.Steps_Event.discardFailedEventsStepId/page.json",
+    "pathname": "/references/core_flows/Event/Steps_Event/variables/core_flows.Event.Steps_Event.discardFailedEventsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Steps_Event/variables/core_flows.Event.Steps_Event.retryFailedEventsStepId/page.json",
+    "pathname": "/references/core_flows/Event/Steps_Event/variables/core_flows.Event.Steps_Event.retryFailedEventsStepId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.discardFailedEventsWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/discardFailedEventsWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/functions/core_flows.Event.Workflows_Event.retryFailedEventsWorkflow/page.json",
+    "pathname": "/references/medusa-workflows/retryFailedEventsWorkflow"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/variables/core_flows.Event.Workflows_Event.discardFailedEventsWorkflowId/page.json",
+    "pathname": "/references/core_flows/Event/Workflows_Event/variables/core_flows.Event.Workflows_Event.discardFailedEventsWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/Workflows_Event/variables/core_flows.Event.Workflows_Event.retryFailedEventsWorkflowId/page.json",
+    "pathname": "/references/core_flows/Event/Workflows_Event/variables/core_flows.Event.Workflows_Event.retryFailedEventsWorkflowId"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/core_flows.Event.Steps_Event/page.json",
+    "pathname": "/references/core_flows/Event/core_flows.Event.Steps_Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/Event/core_flows.Event.Workflows_Event/page.json",
+    "pathname": "/references/core_flows/Event/core_flows.Event.Workflows_Event"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/File/Steps_File/functions/core_flows.File.Steps_File.deleteFilesStep/page.json",
@@ -11692,6 +11744,14 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DeleteUsersStepInput"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DiscardFailedEventsStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DiscardFailedEventsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DiscardFailedEventsWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DiscardFailedEventsWorkflowInput"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DismissItemReturnRequestValidationStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.DismissItemReturnRequestValidationStepInput"
   },
@@ -12106,6 +12166,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RequestOrderTransferValidationStepInput/page.json",
     "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RequestOrderTransferValidationStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RetryFailedEventsStepInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RetryFailedEventsStepInput"
+  },
+  {
+    "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RetryFailedEventsWorkflowInput/page.json",
+    "pathname": "/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RetryFailedEventsWorkflowInput"
   },
   {
     "filePath": "/www/apps/resources/references/core_flows/core_core_flows_src/types/core_flows.core_core_flows_src.RevokeApiKeysStepInput/page.json",
@@ -12720,6 +12788,10 @@ export const filesMap = [
     "pathname": "/references/core_flows/core_flows.Draft_Order"
   },
   {
+    "filePath": "/www/apps/resources/references/core_flows/core_flows.Event/page.json",
+    "pathname": "/references/core_flows/core_flows.Event"
+  },
+  {
     "filePath": "/www/apps/resources/references/core_flows/core_flows.File/page.json",
     "pathname": "/references/core_flows/core_flows.File"
   },
@@ -13092,6 +13164,10 @@ export const filesMap = [
     "pathname": "/references/currency/types/currency.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/currency/types/currency.EventBusEmitOptions/page.json",
+    "pathname": "/references/currency/types/currency.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/currency/types/currency.EventMetadata/page.json",
     "pathname": "/references/currency/types/currency.EventMetadata"
   },
@@ -13414,6 +13490,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/customer/types/customer.Event/page.json",
     "pathname": "/references/customer/types/customer.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/customer/types/customer.EventBusEmitOptions/page.json",
+    "pathname": "/references/customer/types/customer.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/customer/types/customer.EventMetadata/page.json",
@@ -14648,6 +14728,10 @@ export const filesMap = [
     "pathname": "/references/fulfillment/types/fulfillment.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/fulfillment/types/fulfillment.EventBusEmitOptions/page.json",
+    "pathname": "/references/fulfillment/types/fulfillment.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/fulfillment/types/fulfillment.EventMetadata/page.json",
     "pathname": "/references/fulfillment/types/fulfillment.EventMetadata"
   },
@@ -15264,6 +15348,10 @@ export const filesMap = [
     "pathname": "/references/inventory_next/types/inventory_next.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/inventory_next/types/inventory_next.EventBusEmitOptions/page.json",
+    "pathname": "/references/inventory_next/types/inventory_next.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/inventory_next/types/inventory_next.EventMetadata/page.json",
     "pathname": "/references/inventory_next/types/inventory_next.EventMetadata"
   },
@@ -15386,6 +15474,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.draftOrder/page.json",
     "pathname": "/references/js-sdk/admin/draftOrder"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.event/page.json",
+    "pathname": "/references/js-sdk/admin/event"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Admin/properties/js_sdk.admin.Admin.exchange/page.json",
@@ -16014,6 +16106,46 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/DraftOrder/properties/js_sdk.admin.DraftOrder.client/page.json",
     "pathname": "/references/js_sdk/admin/DraftOrder/properties/js_sdk.admin.DraftOrder.client"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.discard/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.discard"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listFailed/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listFailed"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listQueued/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listQueued"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listSubscribers/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listSubscribers"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.previewRetry/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.previewRetry"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveFailed/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveFailed"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveFailedPayload/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveFailedPayload"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveSummary/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveSummary"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retry/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retry"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/properties/js_sdk.admin.Event.client/page.json",
+    "pathname": "/references/js_sdk/admin/Event/properties/js_sdk.admin.Event.client"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Exchange/methods/js_sdk.admin.Exchange.addInboundItems/page.json",
@@ -17596,6 +17728,10 @@ export const filesMap = [
     "pathname": "/references/js_sdk/admin/classes/js_sdk.admin.DraftOrder"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/classes/js_sdk.admin.Event/page.json",
+    "pathname": "/references/js_sdk/admin/classes/js_sdk.admin.Event"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/admin/classes/js_sdk.admin.Exchange/page.json",
     "pathname": "/references/js_sdk/admin/classes/js_sdk.admin.Exchange"
   },
@@ -18146,6 +18282,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/loyalty/types/loyalty.Event/page.json",
     "pathname": "/references/loyalty/types/loyalty.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/loyalty/types/loyalty.EventBusEmitOptions/page.json",
+    "pathname": "/references/loyalty/types/loyalty.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/loyalty/types/loyalty.EventMetadata/page.json",
@@ -19952,6 +20092,10 @@ export const filesMap = [
     "pathname": "/references/order/types/order.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/order/types/order.EventBusEmitOptions/page.json",
+    "pathname": "/references/order/types/order.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/order/types/order.EventMetadata/page.json",
     "pathname": "/references/order/types/order.EventMetadata"
   },
@@ -20576,6 +20720,10 @@ export const filesMap = [
     "pathname": "/references/payment/types/payment.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/payment/types/payment.EventBusEmitOptions/page.json",
+    "pathname": "/references/payment/types/payment.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/payment/types/payment.EventMetadata/page.json",
     "pathname": "/references/payment/types/payment.EventMetadata"
   },
@@ -21162,6 +21310,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/pricing/types/pricing.Event/page.json",
     "pathname": "/references/pricing/types/pricing.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/pricing/types/pricing.EventBusEmitOptions/page.json",
+    "pathname": "/references/pricing/types/pricing.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/pricing/types/pricing.EventMetadata/page.json",
@@ -21848,6 +22000,10 @@ export const filesMap = [
     "pathname": "/references/product/types/product.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/product/types/product.EventBusEmitOptions/page.json",
+    "pathname": "/references/product/types/product.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/product/types/product.EventMetadata/page.json",
     "pathname": "/references/product/types/product.EventMetadata"
   },
@@ -22360,6 +22516,10 @@ export const filesMap = [
     "pathname": "/references/promotion/types/promotion.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/promotion/types/promotion.EventBusEmitOptions/page.json",
+    "pathname": "/references/promotion/types/promotion.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/promotion/types/promotion.EventMetadata/page.json",
     "pathname": "/references/promotion/types/promotion.EventMetadata"
   },
@@ -22752,6 +22912,10 @@ export const filesMap = [
     "pathname": "/references/rbac/types/rbac.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/rbac/types/rbac.EventBusEmitOptions/page.json",
+    "pathname": "/references/rbac/types/rbac.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/rbac/types/rbac.EventMetadata/page.json",
     "pathname": "/references/rbac/types/rbac.EventMetadata"
   },
@@ -23068,6 +23232,10 @@ export const filesMap = [
     "pathname": "/references/region/types/region.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/region/types/region.EventBusEmitOptions/page.json",
+    "pathname": "/references/region/types/region.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/region/types/region.EventMetadata/page.json",
     "pathname": "/references/region/types/region.EventMetadata"
   },
@@ -23302,6 +23470,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/sales_channel/types/sales_channel.Event/page.json",
     "pathname": "/references/sales_channel/types/sales_channel.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/sales_channel/types/sales_channel.EventBusEmitOptions/page.json",
+    "pathname": "/references/sales_channel/types/sales_channel.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/sales_channel/types/sales_channel.EventMetadata/page.json",
@@ -23736,6 +23908,10 @@ export const filesMap = [
     "pathname": "/references/settings/types/settings.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/settings/types/settings.EventBusEmitOptions/page.json",
+    "pathname": "/references/settings/types/settings.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/settings/types/settings.EventMetadata/page.json",
     "pathname": "/references/settings/types/settings.EventMetadata"
   },
@@ -24028,6 +24204,10 @@ export const filesMap = [
     "pathname": "/references/stock_location_next/types/stock_location_next.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/stock_location_next/types/stock_location_next.EventBusEmitOptions/page.json",
+    "pathname": "/references/stock_location_next/types/stock_location_next.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/stock_location_next/types/stock_location_next.EventMetadata/page.json",
     "pathname": "/references/stock_location_next/types/stock_location_next.EventMetadata"
   },
@@ -24304,6 +24484,10 @@ export const filesMap = [
     "pathname": "/references/store/types/store.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/store/types/store.EventBusEmitOptions/page.json",
+    "pathname": "/references/store/types/store.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/store/types/store.EventMetadata/page.json",
     "pathname": "/references/store/types/store.EventMetadata"
   },
@@ -24538,6 +24722,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.Event/page.json",
     "pathname": "/references/store_credit/types/store_credit.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/store_credit/types/store_credit.EventBusEmitOptions/page.json",
+    "pathname": "/references/store_credit/types/store_credit.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/store_credit/types/store_credit.EventMetadata/page.json",
@@ -24964,6 +25152,10 @@ export const filesMap = [
     "pathname": "/references/tax/types/tax.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/tax/types/tax.EventBusEmitOptions/page.json",
+    "pathname": "/references/tax/types/tax.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/tax/types/tax.EventMetadata/page.json",
     "pathname": "/references/tax/types/tax.EventMetadata"
   },
@@ -25334,6 +25526,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/translation/types/translation.Event/page.json",
     "pathname": "/references/translation/types/translation.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/translation/types/translation.EventBusEmitOptions/page.json",
+    "pathname": "/references/translation/types/translation.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/translation/types/translation.EventMetadata/page.json",
@@ -25836,12 +26032,48 @@ export const filesMap = [
     "pathname": "/references/types/EventBusTypes/interfaces/types.EventBusTypes.IEventBusService"
   },
   {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/interfaces/types.EventBusTypes.IEventBusStoredEvents/page.json",
+    "pathname": "/references/types/EventBusTypes/interfaces/types.EventBusTypes.IEventBusStoredEvents"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.Event/page.json",
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.EventBusEmitOptions/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.EventMetadata/page.json",
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.EventMetadata"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.EventQueueSummaryDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.EventQueueSummaryDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.EventSubscriberDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.EventSubscriberDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.EventSubscriberErrorDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.EventSubscriberErrorDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FailedEventDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FailedEventDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FailedEventWithPayloadDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FailedEventWithPayloadDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FilterableFailedEventProps/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FilterableFailedEventProps"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FilterableQueuedEventProps/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FilterableQueuedEventProps"
   },
   {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.InterceptorSubscriber/page.json",
@@ -25852,8 +26084,24 @@ export const filesMap = [
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.Message"
   },
   {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.QueuedEventDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.QueuedEventDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.QueuedEventState/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.QueuedEventState"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.RawMessageFormat/page.json",
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.RawMessageFormat"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.RetryFailedEventsPreviewDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.RetryFailedEventsPreviewDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.RetryFailedEventsResultDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.RetryFailedEventsResultDTO"
   },
   {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.Subscriber/page.json",
@@ -26608,6 +26856,14 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeletePaymentCollectionResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDiscardFailedEvents/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDiscardFailedEvents"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDiscardFailedEventsResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDiscardFailedEventsResponse"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDismissItems/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDismissItems"
   },
@@ -26646,6 +26902,22 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEntityListResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEntityListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventQueueSummary/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventQueueSummary"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSubscriber/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSubscriber"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSubscriberListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSubscriberListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSummaryResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminEventSummaryResponse"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExchange/page.json",
@@ -26722,6 +26994,46 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExportProductResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminExportProductResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEvent/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEvent"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventDateRange/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventDateRange"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventDetail/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventDetail"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventError/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventError"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventFilters/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventFilters"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventListParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventListParams"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventPayload/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventPayload"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventPayloadResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventPayloadResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventSubscriber/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFailedEventSubscriber"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminFile/page.json",
@@ -27540,6 +27852,14 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminPropertyLabelResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminQueuedEvent/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminQueuedEvent"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminQueuedEventListParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminQueuedEventListParams"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacAssignablePoliciesListResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRbacAssignablePoliciesListResponse"
   },
@@ -27774,6 +28094,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminReservationResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminReservationResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryFailedEventsPreviewResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryFailedEventsPreviewResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryFailedEventsResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryFailedEventsResponse"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminRetryWorkflowCompensation/page.json",
@@ -29164,6 +29492,14 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminExchangeListResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminFailedEventListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminFailedEventListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminFailedEventSubscriberStatus/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminFailedEventSubscriberStatus"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminFileDeleteResponse/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminFileDeleteResponse"
   },
@@ -29260,6 +29596,14 @@ export const filesMap = [
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminPromotionRuleListResponse"
   },
   {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminQueuedEventListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminQueuedEventListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminQueuedEventState/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminQueuedEventState"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminRefundsResponse/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminRefundsResponse"
   },
@@ -29278,6 +29622,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminReservationListResponse/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminReservationListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminRetryFailedEvents/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminRetryFailedEvents"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminReturnDeleteResponse/page.json",
@@ -32628,6 +32976,10 @@ export const filesMap = [
     "pathname": "/references/user/types/user.Event"
   },
   {
+    "filePath": "/www/apps/resources/references/user/types/user.EventBusEmitOptions/page.json",
+    "pathname": "/references/user/types/user.EventBusEmitOptions"
+  },
+  {
     "filePath": "/www/apps/resources/references/user/types/user.EventMetadata/page.json",
     "pathname": "/references/user/types/user.EventMetadata"
   },
@@ -33562,6 +33914,10 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.Event/page.json",
     "pathname": "/references/workflows/types/workflows.Event"
+  },
+  {
+    "filePath": "/www/apps/resources/references/workflows/types/workflows.EventBusEmitOptions/page.json",
+    "pathname": "/references/workflows/types/workflows.EventBusEmitOptions"
   },
   {
     "filePath": "/www/apps/resources/references/workflows/types/workflows.EventMetadata/page.json",

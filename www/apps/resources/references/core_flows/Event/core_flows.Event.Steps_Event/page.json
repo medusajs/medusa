@@ -1,0 +1,1 @@
+{"slug":"/references/core_flows/Event/core_flows.Event.Steps_Event","title":"Steps_Event","frontmatter":{},"toc":[],"blocks":[{"kind":"linkList","items":[{"title":"discardFailedEventsStep","href":"/references/medusa-workflows/steps/discardFailedEventsStep"},{"title":"retryFailedEventsStep","href":"/references/medusa-workflows/steps/retryFailedEventsStep"}]}]}

@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 71081,
+	"id": 71729,
 	"name": "loyalty",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 71155,
+			"id": 71803,
 			"name": "LoyaltyPluginOptions",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -22,7 +22,7 @@
 			},
 			"children": [
 				{
-					"id": 71157,
+					"id": 71805,
 					"name": "prefix",
 					"variant": "declaration",
 					"kind": 1024,
@@ -61,7 +61,7 @@
 					}
 				},
 				{
-					"id": 71158,
+					"id": 71806,
 					"name": "sections",
 					"variant": "declaration",
 					"kind": 1024,
@@ -104,8 +104,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						71157,
-						71158
+						71805,
+						71806
 					]
 				}
 			],
@@ -118,7 +118,7 @@
 			]
 		},
 		{
-			"id": 71265,
+			"id": 71913,
 			"name": "GiftCardStatus",
 			"variant": "declaration",
 			"kind": 8,
@@ -133,7 +133,7 @@
 			},
 			"children": [
 				{
-					"id": 71266,
+					"id": 71914,
 					"name": "PENDING",
 					"variant": "declaration",
 					"kind": 16,
@@ -151,7 +151,7 @@
 					}
 				},
 				{
-					"id": 71267,
+					"id": 71915,
 					"name": "REDEEMED",
 					"variant": "declaration",
 					"kind": 16,
@@ -173,8 +173,8 @@
 				{
 					"title": "Enumeration Members",
 					"children": [
-						71266,
-						71267
+						71914,
+						71915
 					]
 				}
 			],
@@ -187,7 +187,7 @@
 			]
 		},
 		{
-			"id": 71187,
+			"id": 71835,
 			"name": "ModuleGiftCard",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -202,7 +202,7 @@
 			},
 			"children": [
 				{
-					"id": 71189,
+					"id": 71837,
 					"name": "id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -228,7 +228,7 @@
 					}
 				},
 				{
-					"id": 71190,
+					"id": 71838,
 					"name": "code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -254,7 +254,7 @@
 					}
 				},
 				{
-					"id": 71191,
+					"id": 71839,
 					"name": "status",
 					"variant": "declaration",
 					"kind": 1024,
@@ -276,13 +276,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71265,
+						"target": 71913,
 						"name": "GiftCardStatus",
 						"package": "@medusajs/loyalty-plugin"
 					}
 				},
 				{
-					"id": 71192,
+					"id": 71840,
 					"name": "value",
 					"variant": "declaration",
 					"kind": 1024,
@@ -308,7 +308,7 @@
 					}
 				},
 				{
-					"id": 71193,
+					"id": 71841,
 					"name": "currency_code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -334,7 +334,7 @@
 					}
 				},
 				{
-					"id": 71194,
+					"id": 71842,
 					"name": "customer_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -360,7 +360,7 @@
 					}
 				},
 				{
-					"id": 71195,
+					"id": 71843,
 					"name": "customer",
 					"variant": "declaration",
 					"kind": 1024,
@@ -382,13 +382,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71268,
+						"target": 71916,
 						"name": "CustomerDTO",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 71196,
+					"id": 71844,
 					"name": "reference_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -423,7 +423,7 @@
 					}
 				},
 				{
-					"id": 71197,
+					"id": 71845,
 					"name": "note",
 					"variant": "declaration",
 					"kind": 1024,
@@ -458,7 +458,7 @@
 					}
 				},
 				{
-					"id": 71198,
+					"id": 71846,
 					"name": "reference",
 					"variant": "declaration",
 					"kind": 1024,
@@ -493,7 +493,7 @@
 					}
 				},
 				{
-					"id": 71199,
+					"id": 71847,
 					"name": "expires_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -528,7 +528,7 @@
 					}
 				},
 				{
-					"id": 71200,
+					"id": 71848,
 					"name": "created_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -554,7 +554,7 @@
 					}
 				},
 				{
-					"id": 71201,
+					"id": 71849,
 					"name": "updated_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -584,19 +584,19 @@
 				{
 					"title": "Properties",
 					"children": [
-						71189,
-						71190,
-						71191,
-						71192,
-						71193,
-						71194,
-						71195,
-						71196,
-						71197,
-						71198,
-						71199,
-						71200,
-						71201
+						71837,
+						71838,
+						71839,
+						71840,
+						71841,
+						71842,
+						71843,
+						71844,
+						71845,
+						71846,
+						71847,
+						71848,
+						71849
 					]
 				}
 			],
@@ -609,7 +609,7 @@
 			]
 		},
 		{
-			"id": 71159,
+			"id": 71807,
 			"name": "ModuleCreateGiftCard",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -624,7 +624,7 @@
 			},
 			"children": [
 				{
-					"id": 71161,
+					"id": 71809,
 					"name": "code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -650,7 +650,7 @@
 					}
 				},
 				{
-					"id": 71162,
+					"id": 71810,
 					"name": "value",
 					"variant": "declaration",
 					"kind": 1024,
@@ -676,7 +676,7 @@
 					}
 				},
 				{
-					"id": 71163,
+					"id": 71811,
 					"name": "currency_code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -713,7 +713,7 @@
 					}
 				},
 				{
-					"id": 71164,
+					"id": 71812,
 					"name": "expires_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -748,7 +748,7 @@
 					}
 				},
 				{
-					"id": 71165,
+					"id": 71813,
 					"name": "reference_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -783,7 +783,7 @@
 					}
 				},
 				{
-					"id": 71166,
+					"id": 71814,
 					"name": "reference",
 					"variant": "declaration",
 					"kind": 1024,
@@ -818,7 +818,7 @@
 					}
 				},
 				{
-					"id": 71167,
+					"id": 71815,
 					"name": "line_item_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -844,7 +844,7 @@
 					}
 				},
 				{
-					"id": 71168,
+					"id": 71816,
 					"name": "customer_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -879,7 +879,7 @@
 					}
 				},
 				{
-					"id": 71169,
+					"id": 71817,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -925,15 +925,15 @@
 				{
 					"title": "Properties",
 					"children": [
-						71161,
-						71162,
-						71163,
-						71164,
-						71165,
-						71166,
-						71167,
-						71168,
-						71169
+						71809,
+						71810,
+						71811,
+						71812,
+						71813,
+						71814,
+						71815,
+						71816,
+						71817
 					]
 				}
 			],
@@ -946,7 +946,7 @@
 			]
 		},
 		{
-			"id": 71202,
+			"id": 71850,
 			"name": "ModuleUpdateGiftCard",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -961,7 +961,7 @@
 			},
 			"children": [
 				{
-					"id": 71204,
+					"id": 71852,
 					"name": "id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -987,7 +987,7 @@
 					}
 				},
 				{
-					"id": 71205,
+					"id": 71853,
 					"name": "value",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1015,7 +1015,7 @@
 					}
 				},
 				{
-					"id": 71206,
+					"id": 71854,
 					"name": "status",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1039,13 +1039,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71265,
+						"target": 71913,
 						"name": "GiftCardStatus",
 						"package": "@medusajs/loyalty-plugin"
 					}
 				},
 				{
-					"id": 71207,
+					"id": 71855,
 					"name": "note",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1082,7 +1082,7 @@
 					}
 				},
 				{
-					"id": 71208,
+					"id": 71856,
 					"name": "currency_code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1121,7 +1121,7 @@
 					}
 				},
 				{
-					"id": 71209,
+					"id": 71857,
 					"name": "expires_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1158,7 +1158,7 @@
 					}
 				},
 				{
-					"id": 71210,
+					"id": 71858,
 					"name": "customer_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1186,7 +1186,7 @@
 					}
 				},
 				{
-					"id": 71211,
+					"id": 71859,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1234,14 +1234,14 @@
 				{
 					"title": "Properties",
 					"children": [
-						71204,
-						71205,
-						71206,
-						71207,
-						71208,
-						71209,
-						71210,
-						71211
+						71852,
+						71853,
+						71854,
+						71855,
+						71856,
+						71857,
+						71858,
+						71859
 					]
 				}
 			],
@@ -1254,7 +1254,7 @@
 			]
 		},
 		{
-			"id": 71082,
+			"id": 71730,
 			"name": "ModuleGiftCardFilters",
 			"variant": "declaration",
 			"kind": 256,
@@ -1269,7 +1269,7 @@
 			},
 			"children": [
 				{
-					"id": 71083,
+					"id": 71731,
 					"name": "q",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1289,7 +1289,7 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 21,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L21"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L21"
 						}
 					],
 					"type": {
@@ -1298,7 +1298,7 @@
 					}
 				},
 				{
-					"id": 71084,
+					"id": 71732,
 					"name": "id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1318,7 +1318,7 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 25,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L25"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L25"
 						}
 					],
 					"type": {
@@ -1339,7 +1339,7 @@
 					}
 				},
 				{
-					"id": 71085,
+					"id": 71733,
 					"name": "code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1359,7 +1359,7 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 29,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L29"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L29"
 						}
 					],
 					"type": {
@@ -1380,7 +1380,7 @@
 					}
 				},
 				{
-					"id": 71086,
+					"id": 71734,
 					"name": "reference_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1400,7 +1400,7 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 33,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L33"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L33"
 						}
 					],
 					"type": {
@@ -1421,7 +1421,7 @@
 					}
 				},
 				{
-					"id": 71087,
+					"id": 71735,
 					"name": "reference",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1441,7 +1441,7 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 37,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L37"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L37"
 						}
 					],
 					"type": {
@@ -1462,7 +1462,7 @@
 					}
 				},
 				{
-					"id": 71088,
+					"id": 71736,
 					"name": "status",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1482,7 +1482,7 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 41,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L41"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L41"
 						}
 					],
 					"type": {
@@ -1503,7 +1503,7 @@
 					}
 				},
 				{
-					"id": 71089,
+					"id": 71737,
 					"name": "currency_code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1523,7 +1523,7 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 45,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L45"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L45"
 						}
 					],
 					"type": {
@@ -1544,7 +1544,7 @@
 					}
 				},
 				{
-					"id": 71090,
+					"id": 71738,
 					"name": "order",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1564,7 +1564,7 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 49,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L49"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L49"
 						}
 					],
 					"type": {
@@ -1573,7 +1573,7 @@
 					}
 				},
 				{
-					"id": 71091,
+					"id": 71739,
 					"name": "$and",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1603,17 +1603,17 @@
 							"types": [
 								{
 									"type": "reference",
-									"target": 71082,
+									"target": 71730,
 									"name": "ModuleGiftCardFilters",
 									"package": "@medusajs/loyalty-plugin"
 								},
 								{
 									"type": "reference",
-									"target": 71137,
+									"target": 71785,
 									"typeArguments": [
 										{
 											"type": "reference",
-											"target": 71082,
+											"target": 71730,
 											"name": "ModuleGiftCardFilters",
 											"package": "@medusajs/loyalty-plugin"
 										}
@@ -1626,12 +1626,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 71139,
+						"target": 71787,
 						"name": "BaseFilterable.$and"
 					}
 				},
 				{
-					"id": 71092,
+					"id": 71740,
 					"name": "$or",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1661,17 +1661,17 @@
 							"types": [
 								{
 									"type": "reference",
-									"target": 71082,
+									"target": 71730,
 									"name": "ModuleGiftCardFilters",
 									"package": "@medusajs/loyalty-plugin"
 								},
 								{
 									"type": "reference",
-									"target": 71137,
+									"target": 71785,
 									"typeArguments": [
 										{
 											"type": "reference",
-											"target": 71082,
+											"target": 71730,
 											"name": "ModuleGiftCardFilters",
 											"package": "@medusajs/loyalty-plugin"
 										}
@@ -1684,7 +1684,7 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 71140,
+						"target": 71788,
 						"name": "BaseFilterable.$or"
 					}
 				}
@@ -1693,16 +1693,16 @@
 				{
 					"title": "Properties",
 					"children": [
-						71083,
-						71084,
-						71085,
-						71086,
-						71087,
-						71088,
-						71089,
-						71090,
-						71091,
-						71092
+						71731,
+						71732,
+						71733,
+						71734,
+						71735,
+						71736,
+						71737,
+						71738,
+						71739,
+						71740
 					]
 				}
 			],
@@ -1711,17 +1711,17 @@
 					"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 					"line": 17,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L17"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L17"
 				}
 			],
 			"extendedTypes": [
 				{
 					"type": "reference",
-					"target": 71137,
+					"target": 71785,
 					"typeArguments": [
 						{
 							"type": "reference",
-							"target": 71082,
+							"target": 71730,
 							"name": "ModuleGiftCardFilters",
 							"package": "@medusajs/loyalty-plugin"
 						}
@@ -1732,7 +1732,7 @@
 			]
 		},
 		{
-			"id": 71093,
+			"id": 71741,
 			"name": "ILoyaltyModuleService",
 			"variant": "declaration",
 			"kind": 256,
@@ -1747,7 +1747,7 @@
 			},
 			"children": [
 				{
-					"id": 71094,
+					"id": 71742,
 					"name": "getOptions",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1757,12 +1757,12 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 56,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L56"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L56"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71095,
+							"id": 71743,
 							"name": "getOptions",
 							"variant": "signature",
 							"kind": 4096,
@@ -1772,7 +1772,7 @@
 									"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 									"line": 56,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L56"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L56"
 								}
 							],
 							"type": {
@@ -1785,7 +1785,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 71155,
+										"target": 71803,
 										"name": "LoyaltyPluginOptions",
 										"package": "@medusajs/loyalty-plugin"
 									}
@@ -1797,7 +1797,7 @@
 					]
 				},
 				{
-					"id": 71096,
+					"id": 71744,
 					"name": "createGiftCards",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1807,18 +1807,18 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 80,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L80"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L80"
 						},
 						{
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 107,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L107"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L107"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71097,
+							"id": 71745,
 							"name": "createGiftCards",
 							"variant": "signature",
 							"kind": 4096,
@@ -1856,12 +1856,12 @@
 									"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 									"line": 80,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L80"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L80"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71098,
+									"id": 71746,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -1876,13 +1876,13 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71159,
+										"target": 71807,
 										"name": "ModuleCreateGiftCard",
 										"package": "@medusajs/loyalty-plugin"
 									}
 								},
 								{
-									"id": 71099,
+									"id": 71747,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -1899,7 +1899,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71170,
+										"target": 71818,
 										"name": "Context",
 										"package": "@medusajs/types"
 									}
@@ -1915,7 +1915,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 71187,
+										"target": 71835,
 										"name": "ModuleGiftCard",
 										"package": "@medusajs/loyalty-plugin"
 									}
@@ -1925,7 +1925,7 @@
 							}
 						},
 						{
-							"id": 71100,
+							"id": 71748,
 							"name": "createGiftCards",
 							"variant": "signature",
 							"kind": 4096,
@@ -1963,12 +1963,12 @@
 									"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 									"line": 107,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L107"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L107"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71101,
+									"id": 71749,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -1985,14 +1985,14 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 71159,
+											"target": 71807,
 											"name": "ModuleCreateGiftCard",
 											"package": "@medusajs/loyalty-plugin"
 										}
 									}
 								},
 								{
-									"id": 71102,
+									"id": 71750,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -2009,7 +2009,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71170,
+										"target": 71818,
 										"name": "Context",
 										"package": "@medusajs/types"
 									}
@@ -2027,7 +2027,7 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 71187,
+											"target": 71835,
 											"name": "ModuleGiftCard",
 											"package": "@medusajs/loyalty-plugin"
 										}
@@ -2040,7 +2040,7 @@
 					]
 				},
 				{
-					"id": 71103,
+					"id": 71751,
 					"name": "updateGiftCards",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2050,18 +2050,18 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 125,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L125"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L125"
 						},
 						{
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 145,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L145"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L145"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71104,
+							"id": 71752,
 							"name": "updateGiftCards",
 							"variant": "signature",
 							"kind": 4096,
@@ -2099,12 +2099,12 @@
 									"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 									"line": 125,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L125"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L125"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71105,
+									"id": 71753,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -2119,13 +2119,13 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71202,
+										"target": 71850,
 										"name": "ModuleUpdateGiftCard",
 										"package": "@medusajs/loyalty-plugin"
 									}
 								},
 								{
-									"id": 71106,
+									"id": 71754,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -2142,7 +2142,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71170,
+										"target": 71818,
 										"name": "Context",
 										"package": "@medusajs/types"
 									}
@@ -2158,7 +2158,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 71187,
+										"target": 71835,
 										"name": "ModuleGiftCard",
 										"package": "@medusajs/loyalty-plugin"
 									}
@@ -2168,7 +2168,7 @@
 							}
 						},
 						{
-							"id": 71107,
+							"id": 71755,
 							"name": "updateGiftCards",
 							"variant": "signature",
 							"kind": 4096,
@@ -2206,12 +2206,12 @@
 									"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 									"line": 145,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L145"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L145"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71108,
+									"id": 71756,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -2228,14 +2228,14 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 71202,
+											"target": 71850,
 											"name": "ModuleUpdateGiftCard",
 											"package": "@medusajs/loyalty-plugin"
 										}
 									}
 								},
 								{
-									"id": 71109,
+									"id": 71757,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -2252,7 +2252,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71170,
+										"target": 71818,
 										"name": "Context",
 										"package": "@medusajs/types"
 									}
@@ -2270,7 +2270,7 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 71187,
+											"target": 71835,
 											"name": "ModuleGiftCard",
 											"package": "@medusajs/loyalty-plugin"
 										}
@@ -2283,7 +2283,7 @@
 					]
 				},
 				{
-					"id": 71110,
+					"id": 71758,
 					"name": "listGiftCards",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2293,12 +2293,12 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 176,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L176"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L176"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71111,
+							"id": 71759,
 							"name": "listGiftCards",
 							"variant": "signature",
 							"kind": 4096,
@@ -2380,12 +2380,12 @@
 									"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 									"line": 176,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L176"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L176"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71112,
+									"id": 71760,
 									"name": "filters",
 									"variant": "param",
 									"kind": 32768,
@@ -2402,13 +2402,13 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71082,
+										"target": 71730,
 										"name": "ModuleGiftCardFilters",
 										"package": "@medusajs/loyalty-plugin"
 									}
 								},
 								{
-									"id": 71113,
+									"id": 71761,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -2441,11 +2441,11 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71212,
+										"target": 71860,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 71187,
+												"target": 71835,
 												"name": "ModuleGiftCard",
 												"package": "@medusajs/loyalty-plugin"
 											}
@@ -2455,7 +2455,7 @@
 									}
 								},
 								{
-									"id": 71114,
+									"id": 71762,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -2472,7 +2472,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71170,
+										"target": 71818,
 										"name": "Context",
 										"package": "@medusajs/types"
 									}
@@ -2490,7 +2490,7 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 71187,
+											"target": 71835,
 											"name": "ModuleGiftCard",
 											"package": "@medusajs/loyalty-plugin"
 										}
@@ -2503,7 +2503,7 @@
 					]
 				},
 				{
-					"id": 71115,
+					"id": 71763,
 					"name": "retrieveGiftCard",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2513,12 +2513,12 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 193,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L193"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L193"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71116,
+							"id": 71764,
 							"name": "retrieveGiftCard",
 							"variant": "signature",
 							"kind": 4096,
@@ -2556,12 +2556,12 @@
 									"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 									"line": 193,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L193"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L193"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71117,
+									"id": 71765,
 									"name": "id",
 									"variant": "param",
 									"kind": 32768,
@@ -2580,7 +2580,7 @@
 									}
 								},
 								{
-									"id": 71118,
+									"id": 71766,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -2613,11 +2613,11 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71212,
+										"target": 71860,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 71187,
+												"target": 71835,
 												"name": "ModuleGiftCard",
 												"package": "@medusajs/loyalty-plugin"
 											}
@@ -2627,7 +2627,7 @@
 									}
 								},
 								{
-									"id": 71119,
+									"id": 71767,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -2644,7 +2644,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71170,
+										"target": 71818,
 										"name": "Context",
 										"package": "@medusajs/types"
 									}
@@ -2660,7 +2660,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 71187,
+										"target": 71835,
 										"name": "ModuleGiftCard",
 										"package": "@medusajs/loyalty-plugin"
 									}
@@ -2672,7 +2672,7 @@
 					]
 				},
 				{
-					"id": 71120,
+					"id": 71768,
 					"name": "deleteGiftCards",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2682,12 +2682,12 @@
 							"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 							"line": 209,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L209"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L209"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71121,
+							"id": 71769,
 							"name": "deleteGiftCards",
 							"variant": "signature",
 							"kind": 4096,
@@ -2725,12 +2725,12 @@
 									"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 									"line": 209,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L209"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L209"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71122,
+									"id": 71770,
 									"name": "ids",
 									"variant": "param",
 									"kind": 32768,
@@ -2752,7 +2752,7 @@
 									}
 								},
 								{
-									"id": 71123,
+									"id": 71771,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -2769,7 +2769,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71170,
+										"target": 71818,
 										"name": "Context",
 										"package": "@medusajs/types"
 									}
@@ -2799,12 +2799,12 @@
 				{
 					"title": "Methods",
 					"children": [
-						71094,
-						71096,
-						71103,
-						71110,
-						71115,
-						71120
+						71742,
+						71744,
+						71751,
+						71758,
+						71763,
+						71768
 					]
 				}
 			],
@@ -2813,20 +2813,20 @@
 					"fileName": "plugins/loyalty/src/types/loyalty/service.ts",
 					"line": 55,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/plugins/loyalty/src/types/loyalty/service.ts#L55"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/plugins/loyalty/src/types/loyalty/service.ts#L55"
 				}
 			],
 			"extendedTypes": [
 				{
 					"type": "reference",
-					"target": 71141,
+					"target": 71789,
 					"name": "IModuleService",
 					"package": "@medusajs/types"
 				}
 			]
 		},
 		{
-			"id": 71288,
+			"id": 71936,
 			"name": "FindConfigOrder",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -2849,21 +2849,21 @@
 			"type": {
 				"type": "reflection",
 				"declaration": {
-					"id": 71289,
+					"id": 71937,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 65536,
 					"flags": {},
 					"indexSignatures": [
 						{
-							"id": 71290,
+							"id": 71938,
 							"name": "__index",
 							"variant": "signature",
 							"kind": 8192,
 							"flags": {},
 							"parameters": [
 								{
-									"id": 71291,
+									"id": 71939,
 									"name": "Key",
 									"variant": "param",
 									"kind": 32768,
@@ -2887,7 +2887,7 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 71292,
+													"id": 71940,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
@@ -2898,7 +2898,7 @@
 									},
 									{
 										"type": "reference",
-										"target": 71288,
+										"target": 71936,
 										"name": "FindConfigOrder",
 										"package": "@medusajs/types"
 									},
@@ -2918,7 +2918,7 @@
 			}
 		},
 		{
-			"id": 71212,
+			"id": 71860,
 			"name": "FindConfig",
 			"variant": "declaration",
 			"kind": 256,
@@ -2941,7 +2941,7 @@
 			},
 			"children": [
 				{
-					"id": 71214,
+					"id": 71862,
 					"name": "select",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2973,7 +2973,7 @@
 									"operator": "keyof",
 									"target": {
 										"type": "reference",
-										"target": 71213,
+										"target": 71861,
 										"name": "Entity",
 										"package": "@medusajs/types",
 										"qualifiedName": "FindConfig.Entity",
@@ -2990,7 +2990,7 @@
 										{
 											"type": "reflection",
 											"declaration": {
-												"id": 71215,
+												"id": 71863,
 												"name": "__type",
 												"variant": "declaration",
 												"kind": 65536,
@@ -3004,7 +3004,7 @@
 					}
 				},
 				{
-					"id": 71216,
+					"id": 71864,
 					"name": "skip",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3041,7 +3041,7 @@
 					}
 				},
 				{
-					"id": 71217,
+					"id": 71865,
 					"name": "take",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3078,7 +3078,7 @@
 					}
 				},
 				{
-					"id": 71218,
+					"id": 71866,
 					"name": "relations",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3109,7 +3109,7 @@
 					}
 				},
 				{
-					"id": 71219,
+					"id": 71867,
 					"name": "order",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3149,13 +3149,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71288,
+						"target": 71936,
 						"name": "FindConfigOrder",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 71220,
+					"id": 71868,
 					"name": "withDeleted",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3191,7 +3191,7 @@
 					}
 				},
 				{
-					"id": 71221,
+					"id": 71869,
 					"name": "filters",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3235,7 +3235,7 @@
 					}
 				},
 				{
-					"id": 71222,
+					"id": 71870,
 					"name": "options",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3279,7 +3279,7 @@
 					}
 				},
 				{
-					"id": 71223,
+					"id": 71871,
 					"name": "__internal",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3301,7 +3301,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71293,
+						"target": 71941,
 						"name": "InternalQueryOptions",
 						"package": "@medusajs/types"
 					}
@@ -3311,15 +3311,15 @@
 				{
 					"title": "Properties",
 					"children": [
-						71214,
-						71216,
-						71217,
-						71218,
-						71219,
-						71220,
-						71221,
-						71222,
-						71223
+						71862,
+						71864,
+						71865,
+						71866,
+						71867,
+						71868,
+						71869,
+						71870,
+						71871
 					]
 				}
 			],
@@ -3332,7 +3332,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71213,
+					"id": 71861,
 					"name": "Entity",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -3341,7 +3341,7 @@
 			]
 		},
 		{
-			"id": 71343,
+			"id": 71991,
 			"name": "CustomerAddressDTO",
 			"variant": "declaration",
 			"kind": 256,
@@ -3356,7 +3356,7 @@
 			},
 			"children": [
 				{
-					"id": 71344,
+					"id": 71992,
 					"name": "id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3382,7 +3382,7 @@
 					}
 				},
 				{
-					"id": 71345,
+					"id": 71993,
 					"name": "address_name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3410,7 +3410,7 @@
 					}
 				},
 				{
-					"id": 71346,
+					"id": 71994,
 					"name": "is_default_shipping",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3436,7 +3436,7 @@
 					}
 				},
 				{
-					"id": 71347,
+					"id": 71995,
 					"name": "is_default_billing",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3462,7 +3462,7 @@
 					}
 				},
 				{
-					"id": 71348,
+					"id": 71996,
 					"name": "customer_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3488,7 +3488,7 @@
 					}
 				},
 				{
-					"id": 71349,
+					"id": 71997,
 					"name": "company",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3516,7 +3516,7 @@
 					}
 				},
 				{
-					"id": 71350,
+					"id": 71998,
 					"name": "first_name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3544,7 +3544,7 @@
 					}
 				},
 				{
-					"id": 71351,
+					"id": 71999,
 					"name": "last_name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3572,7 +3572,7 @@
 					}
 				},
 				{
-					"id": 71352,
+					"id": 72000,
 					"name": "address_1",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3600,7 +3600,7 @@
 					}
 				},
 				{
-					"id": 71353,
+					"id": 72001,
 					"name": "address_2",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3628,7 +3628,7 @@
 					}
 				},
 				{
-					"id": 71354,
+					"id": 72002,
 					"name": "city",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3656,7 +3656,7 @@
 					}
 				},
 				{
-					"id": 71355,
+					"id": 72003,
 					"name": "country_code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3684,7 +3684,7 @@
 					}
 				},
 				{
-					"id": 71356,
+					"id": 72004,
 					"name": "province",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3712,7 +3712,7 @@
 					}
 				},
 				{
-					"id": 71357,
+					"id": 72005,
 					"name": "postal_code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3740,7 +3740,7 @@
 					}
 				},
 				{
-					"id": 71358,
+					"id": 72006,
 					"name": "phone",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3768,7 +3768,7 @@
 					}
 				},
 				{
-					"id": 71359,
+					"id": 72007,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3812,7 +3812,7 @@
 					}
 				},
 				{
-					"id": 71360,
+					"id": 72008,
 					"name": "created_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3838,7 +3838,7 @@
 					}
 				},
 				{
-					"id": 71361,
+					"id": 72009,
 					"name": "updated_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3868,24 +3868,24 @@
 				{
 					"title": "Properties",
 					"children": [
-						71344,
-						71345,
-						71346,
-						71347,
-						71348,
-						71349,
-						71350,
-						71351,
-						71352,
-						71353,
-						71354,
-						71355,
-						71356,
-						71357,
-						71358,
-						71359,
-						71360,
-						71361
+						71992,
+						71993,
+						71994,
+						71995,
+						71996,
+						71997,
+						71998,
+						71999,
+						72000,
+						72001,
+						72002,
+						72003,
+						72004,
+						72005,
+						72006,
+						72007,
+						72008,
+						72009
 					]
 				}
 			],
@@ -3898,7 +3898,7 @@
 			]
 		},
 		{
-			"id": 71268,
+			"id": 71916,
 			"name": "CustomerDTO",
 			"variant": "declaration",
 			"kind": 256,
@@ -3913,7 +3913,7 @@
 			},
 			"children": [
 				{
-					"id": 71269,
+					"id": 71917,
 					"name": "id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3939,7 +3939,7 @@
 					}
 				},
 				{
-					"id": 71270,
+					"id": 71918,
 					"name": "email",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3965,7 +3965,7 @@
 					}
 				},
 				{
-					"id": 71271,
+					"id": 71919,
 					"name": "has_account",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3991,7 +3991,7 @@
 					}
 				},
 				{
-					"id": 71272,
+					"id": 71920,
 					"name": "default_billing_address_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4026,7 +4026,7 @@
 					}
 				},
 				{
-					"id": 71273,
+					"id": 71921,
 					"name": "default_shipping_address_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4061,7 +4061,7 @@
 					}
 				},
 				{
-					"id": 71274,
+					"id": 71922,
 					"name": "company_name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4096,7 +4096,7 @@
 					}
 				},
 				{
-					"id": 71275,
+					"id": 71923,
 					"name": "first_name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4131,7 +4131,7 @@
 					}
 				},
 				{
-					"id": 71276,
+					"id": 71924,
 					"name": "last_name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4166,7 +4166,7 @@
 					}
 				},
 				{
-					"id": 71277,
+					"id": 71925,
 					"name": "addresses",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4190,14 +4190,14 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 71343,
+							"target": 71991,
 							"name": "CustomerAddressDTO",
 							"package": "@medusajs/types"
 						}
 					}
 				},
 				{
-					"id": 71278,
+					"id": 71926,
 					"name": "phone",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4232,7 +4232,7 @@
 					}
 				},
 				{
-					"id": 71279,
+					"id": 71927,
 					"name": "groups",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4257,14 +4257,14 @@
 						"elementType": {
 							"type": "reflection",
 							"declaration": {
-								"id": 71280,
+								"id": 71928,
 								"name": "__type",
 								"variant": "declaration",
 								"kind": 65536,
 								"flags": {},
 								"children": [
 									{
-										"id": 71281,
+										"id": 71929,
 										"name": "id",
 										"variant": "declaration",
 										"kind": 1024,
@@ -4290,7 +4290,7 @@
 										}
 									},
 									{
-										"id": 71282,
+										"id": 71930,
 										"name": "name",
 										"variant": "declaration",
 										"kind": 1024,
@@ -4320,8 +4320,8 @@
 									{
 										"title": "Properties",
 										"children": [
-											71281,
-											71282
+											71929,
+											71930
 										]
 									}
 								]
@@ -4330,7 +4330,7 @@
 					}
 				},
 				{
-					"id": 71283,
+					"id": 71931,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4372,7 +4372,7 @@
 					}
 				},
 				{
-					"id": 71284,
+					"id": 71932,
 					"name": "created_by",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4407,7 +4407,7 @@
 					}
 				},
 				{
-					"id": 71285,
+					"id": 71933,
 					"name": "deleted_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4452,7 +4452,7 @@
 					}
 				},
 				{
-					"id": 71286,
+					"id": 71934,
 					"name": "created_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4493,7 +4493,7 @@
 					}
 				},
 				{
-					"id": 71287,
+					"id": 71935,
 					"name": "updated_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4538,22 +4538,22 @@
 				{
 					"title": "Properties",
 					"children": [
-						71269,
-						71270,
-						71271,
-						71272,
-						71273,
-						71274,
-						71275,
-						71276,
-						71277,
-						71278,
-						71279,
-						71283,
-						71284,
-						71285,
-						71286,
-						71287
+						71917,
+						71918,
+						71919,
+						71920,
+						71921,
+						71922,
+						71923,
+						71924,
+						71925,
+						71926,
+						71927,
+						71931,
+						71932,
+						71933,
+						71934,
+						71935
 					]
 				}
 			],
@@ -4566,7 +4566,7 @@
 			]
 		},
 		{
-			"id": 71399,
+			"id": 72052,
 			"name": "CrossModuleJoinLink",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -4584,7 +4584,7 @@
 			},
 			"children": [
 				{
-					"id": 71401,
+					"id": 72054,
 					"name": "schema",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4620,7 +4620,7 @@
 					}
 				},
 				{
-					"id": 71402,
+					"id": 72055,
 					"name": "table",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4646,7 +4646,7 @@
 					}
 				},
 				{
-					"id": 71403,
+					"id": 72056,
 					"name": "sourceKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4680,7 +4680,7 @@
 					}
 				},
 				{
-					"id": 71404,
+					"id": 72057,
 					"name": "targetKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4710,10 +4710,10 @@
 				{
 					"title": "Properties",
 					"children": [
-						71401,
-						71402,
-						71403,
-						71404
+						72054,
+						72055,
+						72056,
+						72057
 					]
 				}
 			],
@@ -4726,7 +4726,7 @@
 			]
 		},
 		{
-			"id": 71405,
+			"id": 72058,
 			"name": "CrossModuleJoinTarget",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -4744,7 +4744,7 @@
 			},
 			"children": [
 				{
-					"id": 71407,
+					"id": 72060,
 					"name": "schema",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4780,7 +4780,7 @@
 					}
 				},
 				{
-					"id": 71408,
+					"id": 72061,
 					"name": "table",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4806,7 +4806,7 @@
 					}
 				},
 				{
-					"id": 71409,
+					"id": 72062,
 					"name": "primaryKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4842,7 +4842,7 @@
 					}
 				},
 				{
-					"id": 71410,
+					"id": 72063,
 					"name": "filters",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4866,7 +4866,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71416,
+						"target": 72069,
 						"typeArguments": [
 							{
 								"type": "intrinsic",
@@ -4882,10 +4882,10 @@
 				{
 					"title": "Properties",
 					"children": [
-						71407,
-						71408,
-						71409,
-						71410
+						72060,
+						72061,
+						72062,
+						72063
 					]
 				}
 			],
@@ -4898,7 +4898,7 @@
 			]
 		},
 		{
-			"id": 71362,
+			"id": 72010,
 			"name": "CrossModuleJoinSpec",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -5007,7 +5007,7 @@
 			},
 			"children": [
 				{
-					"id": 71364,
+					"id": 72012,
 					"name": "parent",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5043,7 +5043,7 @@
 					}
 				},
 				{
-					"id": 71365,
+					"id": 72013,
 					"name": "link",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5057,13 +5057,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71399,
+						"target": 72052,
 						"name": "CrossModuleJoinLink",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 71366,
+					"id": 72014,
 					"name": "target",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5077,7 +5077,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71405,
+						"target": 72058,
 						"name": "CrossModuleJoinTarget",
 						"package": "@medusajs/types"
 					}
@@ -5087,9 +5087,9 @@
 				{
 					"title": "Properties",
 					"children": [
-						71364,
-						71365,
-						71366
+						72012,
+						72013,
+						72014
 					]
 				}
 			],
@@ -5102,7 +5102,7 @@
 			]
 		},
 		{
-			"id": 71293,
+			"id": 71941,
 			"name": "InternalQueryOptions",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -5120,7 +5120,7 @@
 			},
 			"children": [
 				{
-					"id": 71295,
+					"id": 71943,
 					"name": "crossModuleJoins",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5146,7 +5146,7 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 71362,
+							"target": 72010,
 							"name": "CrossModuleJoinSpec",
 							"package": "@medusajs/types"
 						}
@@ -5157,7 +5157,7 @@
 				{
 					"title": "Properties",
 					"children": [
-						71295
+						71943
 					]
 				}
 			],
@@ -5170,7 +5170,7 @@
 			]
 		},
 		{
-			"id": 71137,
+			"id": 71785,
 			"name": "BaseFilterable",
 			"variant": "declaration",
 			"kind": 256,
@@ -5185,7 +5185,7 @@
 			},
 			"children": [
 				{
-					"id": 71139,
+					"id": 71787,
 					"name": "$and",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5214,11 +5214,11 @@
 							"types": [
 								{
 									"type": "reference",
-									"target": 71137,
+									"target": 71785,
 									"typeArguments": [
 										{
 											"type": "reference",
-											"target": 71138,
+											"target": 71786,
 											"name": "T",
 											"package": "@medusajs/types",
 											"qualifiedName": "BaseFilterable.T",
@@ -5230,7 +5230,7 @@
 								},
 								{
 									"type": "reference",
-									"target": 71138,
+									"target": 71786,
 									"name": "T",
 									"package": "@medusajs/types",
 									"qualifiedName": "BaseFilterable.T",
@@ -5241,7 +5241,7 @@
 					}
 				},
 				{
-					"id": 71140,
+					"id": 71788,
 					"name": "$or",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5270,11 +5270,11 @@
 							"types": [
 								{
 									"type": "reference",
-									"target": 71137,
+									"target": 71785,
 									"typeArguments": [
 										{
 											"type": "reference",
-											"target": 71138,
+											"target": 71786,
 											"name": "T",
 											"package": "@medusajs/types",
 											"qualifiedName": "BaseFilterable.T",
@@ -5286,7 +5286,7 @@
 								},
 								{
 									"type": "reference",
-									"target": 71138,
+									"target": 71786,
 									"name": "T",
 									"package": "@medusajs/types",
 									"qualifiedName": "BaseFilterable.T",
@@ -5301,8 +5301,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						71139,
-						71140
+						71787,
+						71788
 					]
 				}
 			],
@@ -5315,7 +5315,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71138,
+					"id": 71786,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -5325,13 +5325,13 @@
 			"extendedBy": [
 				{
 					"type": "reference",
-					"target": 71082,
+					"target": 71730,
 					"name": "ModuleGiftCardFilters"
 				}
 			]
 		},
 		{
-			"id": 71455,
+			"id": 72108,
 			"name": "Query",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -5345,7 +5345,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71456,
+					"id": 72109,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -5356,7 +5356,7 @@
 				"type": "conditional",
 				"checkType": {
 					"type": "reference",
-					"target": 71456,
+					"target": 72109,
 					"name": "T",
 					"package": "@medusajs/types",
 					"refersToTypeParameter": true
@@ -5369,14 +5369,14 @@
 					"type": "conditional",
 					"checkType": {
 						"type": "reference",
-						"target": 71456,
+						"target": 72109,
 						"name": "T",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					},
 					"extendsType": {
 						"type": "reference",
-						"target": 71459,
+						"target": 72112,
 						"name": "Scalar",
 						"package": "@medusajs/types"
 					},
@@ -5386,11 +5386,11 @@
 					},
 					"falseType": {
 						"type": "reference",
-						"target": 71416,
+						"target": 72069,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71456,
+								"target": 72109,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -5402,11 +5402,11 @@
 				},
 				"falseType": {
 					"type": "reference",
-					"target": 71463,
+					"target": 72116,
 					"typeArguments": [
 						{
 							"type": "reference",
-							"target": 71456,
+							"target": 72109,
 							"name": "T",
 							"package": "@medusajs/types",
 							"refersToTypeParameter": true
@@ -5418,7 +5418,7 @@
 			}
 		},
 		{
-			"id": 71457,
+			"id": 72110,
 			"name": "ExpandScalar",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -5432,7 +5432,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71458,
+					"id": 72111,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -5450,7 +5450,7 @@
 						"type": "conditional",
 						"checkType": {
 							"type": "reference",
-							"target": 71458,
+							"target": 72111,
 							"name": "T",
 							"package": "@medusajs/types",
 							"refersToTypeParameter": true
@@ -5482,7 +5482,7 @@
 							"type": "conditional",
 							"checkType": {
 								"type": "reference",
-								"target": 71458,
+								"target": 72111,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -5518,7 +5518,7 @@
 							},
 							"falseType": {
 								"type": "reference",
-								"target": 71458,
+								"target": 72111,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -5529,7 +5529,7 @@
 			}
 		},
 		{
-			"id": 71459,
+			"id": 72112,
 			"name": "Scalar",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -5598,14 +5598,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 71460,
+							"id": 72113,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71461,
+									"id": 72114,
 									"name": "toHexString",
 									"variant": "declaration",
 									"kind": 2048,
@@ -5619,7 +5619,7 @@
 									],
 									"signatures": [
 										{
-											"id": 71462,
+											"id": 72115,
 											"name": "toHexString",
 											"variant": "signature",
 											"kind": 4096,
@@ -5643,7 +5643,7 @@
 								{
 									"title": "Methods",
 									"children": [
-										71461
+										72114
 									]
 								}
 							]
@@ -5653,7 +5653,7 @@
 			}
 		},
 		{
-			"id": 71477,
+			"id": 72130,
 			"name": "ReadonlyPrimary",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -5667,7 +5667,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71478,
+					"id": 72131,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -5678,7 +5678,7 @@
 				"type": "conditional",
 				"checkType": {
 					"type": "reference",
-					"target": 71478,
+					"target": 72131,
 					"name": "T",
 					"package": "@medusajs/types",
 					"refersToTypeParameter": true
@@ -5700,7 +5700,7 @@
 					"typeArguments": [
 						{
 							"type": "reference",
-							"target": 71478,
+							"target": 72131,
 							"name": "T",
 							"package": "@medusajs/types",
 							"refersToTypeParameter": true
@@ -5711,7 +5711,7 @@
 				},
 				"falseType": {
 					"type": "reference",
-					"target": 71478,
+					"target": 72131,
 					"name": "T",
 					"package": "@medusajs/types",
 					"refersToTypeParameter": true
@@ -5719,7 +5719,7 @@
 			}
 		},
 		{
-			"id": 71467,
+			"id": 72120,
 			"name": "Primary",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -5733,7 +5733,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71476,
+					"id": 72129,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -5744,7 +5744,7 @@
 				"type": "conditional",
 				"checkType": {
 					"type": "reference",
-					"target": 71476,
+					"target": 72129,
 					"name": "T",
 					"package": "@medusajs/types",
 					"refersToTypeParameter": true
@@ -5752,14 +5752,14 @@
 				"extendsType": {
 					"type": "reflection",
 					"declaration": {
-						"id": 71468,
+						"id": 72121,
 						"name": "__type",
 						"variant": "declaration",
 						"kind": 65536,
 						"flags": {},
 						"children": [
 							{
-								"id": 71469,
+								"id": 72122,
 								"name": "[PrimaryKeyType]",
 								"variant": "declaration",
 								"kind": 1024,
@@ -5783,7 +5783,7 @@
 							{
 								"title": "Properties",
 								"children": [
-									71469
+									72122
 								]
 							}
 						]
@@ -5791,7 +5791,7 @@
 				},
 				"trueType": {
 					"type": "reference",
-					"target": 71477,
+					"target": 72130,
 					"typeArguments": [
 						{
 							"type": "reference",
@@ -5812,7 +5812,7 @@
 					"type": "conditional",
 					"checkType": {
 						"type": "reference",
-						"target": 71476,
+						"target": 72129,
 						"name": "T",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
@@ -5820,14 +5820,14 @@
 					"extendsType": {
 						"type": "reflection",
 						"declaration": {
-							"id": 71470,
+							"id": 72123,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71471,
+									"id": 72124,
 									"name": "_id",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5851,7 +5851,7 @@
 								{
 									"title": "Properties",
 									"children": [
-										71471
+										72124
 									]
 								}
 							]
@@ -5862,7 +5862,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 71477,
+								"target": 72130,
 								"typeArguments": [
 									{
 										"type": "reference",
@@ -5889,7 +5889,7 @@
 						"type": "conditional",
 						"checkType": {
 							"type": "reference",
-							"target": 71476,
+							"target": 72129,
 							"name": "T",
 							"package": "@medusajs/types",
 							"refersToTypeParameter": true
@@ -5897,14 +5897,14 @@
 						"extendsType": {
 							"type": "reflection",
 							"declaration": {
-								"id": 71472,
+								"id": 72125,
 								"name": "__type",
 								"variant": "declaration",
 								"kind": 65536,
 								"flags": {},
 								"children": [
 									{
-										"id": 71473,
+										"id": 72126,
 										"name": "uuid",
 										"variant": "declaration",
 										"kind": 1024,
@@ -5928,7 +5928,7 @@
 									{
 										"title": "Properties",
 										"children": [
-											71473
+											72126
 										]
 									}
 								]
@@ -5936,7 +5936,7 @@
 						},
 						"trueType": {
 							"type": "reference",
-							"target": 71477,
+							"target": 72130,
 							"typeArguments": [
 								{
 									"type": "reference",
@@ -5957,7 +5957,7 @@
 							"type": "conditional",
 							"checkType": {
 								"type": "reference",
-								"target": 71476,
+								"target": 72129,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -5965,14 +5965,14 @@
 							"extendsType": {
 								"type": "reflection",
 								"declaration": {
-									"id": 71474,
+									"id": 72127,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 71475,
+											"id": 72128,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -5996,7 +5996,7 @@
 										{
 											"title": "Properties",
 											"children": [
-												71475
+												72128
 											]
 										}
 									]
@@ -6004,7 +6004,7 @@
 							},
 							"trueType": {
 								"type": "reference",
-								"target": 71477,
+								"target": 72130,
 								"typeArguments": [
 									{
 										"type": "reference",
@@ -6031,14 +6031,14 @@
 			}
 		},
 		{
-			"id": 71432,
+			"id": 72085,
 			"name": "OperatorMap",
 			"variant": "declaration",
 			"kind": 2097152,
 			"flags": {},
 			"children": [
 				{
-					"id": 71434,
+					"id": 72087,
 					"name": "$and",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6056,11 +6056,11 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 71455,
+							"target": 72108,
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 71453,
+									"target": 72106,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -6072,7 +6072,7 @@
 					}
 				},
 				{
-					"id": 71435,
+					"id": 72088,
 					"name": "$or",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6090,11 +6090,11 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 71455,
+							"target": 72108,
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 71453,
+									"target": 72106,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -6106,7 +6106,7 @@
 					}
 				},
 				{
-					"id": 71436,
+					"id": 72089,
 					"name": "$eq",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6125,11 +6125,11 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 71457,
+								"target": 72110,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 71453,
+										"target": 72106,
 										"name": "T",
 										"package": "@medusajs/types",
 										"refersToTypeParameter": true
@@ -6142,11 +6142,11 @@
 								"type": "array",
 								"elementType": {
 									"type": "reference",
-									"target": 71457,
+									"target": 72110,
 									"typeArguments": [
 										{
 											"type": "reference",
-											"target": 71453,
+											"target": 72106,
 											"name": "T",
 											"package": "@medusajs/types",
 											"refersToTypeParameter": true
@@ -6160,7 +6160,7 @@
 					}
 				},
 				{
-					"id": 71437,
+					"id": 72090,
 					"name": "$ne",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6176,11 +6176,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71457,
+						"target": 72110,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71453,
+								"target": 72106,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -6191,7 +6191,7 @@
 					}
 				},
 				{
-					"id": 71438,
+					"id": 72091,
 					"name": "$in",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6209,11 +6209,11 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 71457,
+							"target": 72110,
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 71453,
+									"target": 72106,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -6225,7 +6225,7 @@
 					}
 				},
 				{
-					"id": 71439,
+					"id": 72092,
 					"name": "$nin",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6243,11 +6243,11 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 71457,
+							"target": 72110,
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 71453,
+									"target": 72106,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -6259,7 +6259,7 @@
 					}
 				},
 				{
-					"id": 71440,
+					"id": 72093,
 					"name": "$not",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6275,11 +6275,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71455,
+						"target": 72108,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71453,
+								"target": 72106,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -6290,7 +6290,7 @@
 					}
 				},
 				{
-					"id": 71441,
+					"id": 72094,
 					"name": "$gt",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6306,11 +6306,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71457,
+						"target": 72110,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71453,
+								"target": 72106,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -6321,7 +6321,7 @@
 					}
 				},
 				{
-					"id": 71442,
+					"id": 72095,
 					"name": "$gte",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6337,11 +6337,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71457,
+						"target": 72110,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71453,
+								"target": 72106,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -6352,7 +6352,7 @@
 					}
 				},
 				{
-					"id": 71443,
+					"id": 72096,
 					"name": "$lt",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6368,11 +6368,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71457,
+						"target": 72110,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71453,
+								"target": 72106,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -6383,7 +6383,7 @@
 					}
 				},
 				{
-					"id": 71444,
+					"id": 72097,
 					"name": "$lte",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6399,11 +6399,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71457,
+						"target": 72110,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71453,
+								"target": 72106,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -6414,7 +6414,7 @@
 					}
 				},
 				{
-					"id": 71445,
+					"id": 72098,
 					"name": "$like",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6434,7 +6434,7 @@
 					}
 				},
 				{
-					"id": 71446,
+					"id": 72099,
 					"name": "$re",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6454,7 +6454,7 @@
 					}
 				},
 				{
-					"id": 71447,
+					"id": 72100,
 					"name": "$ilike",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6474,7 +6474,7 @@
 					}
 				},
 				{
-					"id": 71448,
+					"id": 72101,
 					"name": "$fulltext",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6494,7 +6494,7 @@
 					}
 				},
 				{
-					"id": 71449,
+					"id": 72102,
 					"name": "$overlap",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6517,7 +6517,7 @@
 					}
 				},
 				{
-					"id": 71450,
+					"id": 72103,
 					"name": "$contains",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6540,7 +6540,7 @@
 					}
 				},
 				{
-					"id": 71451,
+					"id": 72104,
 					"name": "$contained",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6563,7 +6563,7 @@
 					}
 				},
 				{
-					"id": 71452,
+					"id": 72105,
 					"name": "$exists",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6587,25 +6587,25 @@
 				{
 					"title": "Properties",
 					"children": [
-						71434,
-						71435,
-						71436,
-						71437,
-						71438,
-						71439,
-						71440,
-						71441,
-						71442,
-						71443,
-						71444,
-						71445,
-						71446,
-						71447,
-						71448,
-						71449,
-						71450,
-						71451,
-						71452
+						72087,
+						72088,
+						72089,
+						72090,
+						72091,
+						72092,
+						72093,
+						72094,
+						72095,
+						72096,
+						72097,
+						72098,
+						72099,
+						72100,
+						72101,
+						72102,
+						72103,
+						72104,
+						72105
 					]
 				}
 			],
@@ -6618,7 +6618,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71453,
+					"id": 72106,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -6627,7 +6627,7 @@
 			]
 		},
 		{
-			"id": 71465,
+			"id": 72118,
 			"name": "FilterValue2",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -6641,7 +6641,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71466,
+					"id": 72119,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -6653,18 +6653,18 @@
 				"types": [
 					{
 						"type": "reference",
-						"target": 71466,
+						"target": 72119,
 						"name": "T",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					},
 					{
 						"type": "reference",
-						"target": 71457,
+						"target": 72110,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71466,
+								"target": 72119,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -6675,11 +6675,11 @@
 					},
 					{
 						"type": "reference",
-						"target": 71467,
+						"target": 72120,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71466,
+								"target": 72119,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -6692,7 +6692,7 @@
 			}
 		},
 		{
-			"id": 71463,
+			"id": 72116,
 			"name": "FilterValue",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -6706,7 +6706,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71464,
+					"id": 72117,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -6718,15 +6718,15 @@
 				"types": [
 					{
 						"type": "reference",
-						"target": 71432,
+						"target": 72085,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71465,
+								"target": 72118,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 71464,
+										"target": 72117,
 										"name": "T",
 										"package": "@medusajs/types",
 										"refersToTypeParameter": true
@@ -6741,11 +6741,11 @@
 					},
 					{
 						"type": "reference",
-						"target": 71465,
+						"target": 72118,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71464,
+								"target": 72117,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -6758,11 +6758,11 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 71465,
+							"target": 72118,
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 71464,
+									"target": 72117,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -6780,7 +6780,7 @@
 			}
 		},
 		{
-			"id": 71454,
+			"id": 72107,
 			"name": "PrevLimit",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -6815,7 +6815,7 @@
 			}
 		},
 		{
-			"id": 71426,
+			"id": 72079,
 			"name": "FilterQueryProperties",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -6829,14 +6829,14 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71430,
+					"id": 72083,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
 					"flags": {}
 				},
 				{
-					"id": 71431,
+					"id": 72084,
 					"name": "Prev",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -6859,7 +6859,7 @@
 					"operator": "keyof",
 					"target": {
 						"type": "reference",
-						"target": 71430,
+						"target": 72083,
 						"name": "T",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
@@ -6882,7 +6882,7 @@
 						},
 						"objectType": {
 							"type": "reference",
-							"target": 71430,
+							"target": 72083,
 							"name": "T",
 							"package": "@medusajs/types",
 							"refersToTypeParameter": true
@@ -6941,7 +6941,7 @@
 								},
 								"objectType": {
 									"type": "reference",
-									"target": 71430,
+									"target": 72083,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -6949,7 +6949,7 @@
 							},
 							{
 								"type": "reference",
-								"target": 71432,
+								"target": 72085,
 								"typeArguments": [
 									{
 										"type": "indexedAccess",
@@ -6966,7 +6966,7 @@
 										},
 										"objectType": {
 											"type": "reference",
-											"target": 71430,
+											"target": 72083,
 											"name": "T",
 											"package": "@medusajs/types",
 											"refersToTypeParameter": true
@@ -6995,7 +6995,7 @@
 							},
 							"objectType": {
 								"type": "reference",
-								"target": 71430,
+								"target": 72083,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -7021,21 +7021,21 @@
 							"extendsType": {
 								"type": "reflection",
 								"declaration": {
-									"id": 71427,
+									"id": 72080,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"indexSignatures": [
 										{
-											"id": 71428,
+											"id": 72081,
 											"name": "__index",
 											"variant": "signature",
 											"kind": 8192,
 											"flags": {},
 											"parameters": [
 												{
-													"id": 71429,
+													"id": 72082,
 													"name": "x",
 													"variant": "param",
 													"kind": 32768,
@@ -7080,7 +7080,7 @@
 								},
 								"trueType": {
 									"type": "reference",
-									"target": 71416,
+									"target": 72069,
 									"typeArguments": [
 										{
 											"type": "reference",
@@ -7109,14 +7109,14 @@
 											"type": "indexedAccess",
 											"indexType": {
 												"type": "reference",
-												"target": 71431,
+												"target": 72084,
 												"name": "Prev",
 												"package": "@medusajs/types",
 												"refersToTypeParameter": true
 											},
 											"objectType": {
 												"type": "reference",
-												"target": 71454,
+												"target": 72107,
 												"name": "PrevLimit",
 												"package": "@medusajs/types"
 											}
@@ -7145,7 +7145,7 @@
 			}
 		},
 		{
-			"id": 71416,
+			"id": 72069,
 			"name": "FilterQuery",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -7159,7 +7159,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71417,
+					"id": 72070,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -7170,7 +7170,7 @@
 					}
 				},
 				{
-					"id": 71418,
+					"id": 72071,
 					"name": "Prev",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -7189,7 +7189,7 @@
 				"type": "conditional",
 				"checkType": {
 					"type": "reference",
-					"target": 71418,
+					"target": 72071,
 					"name": "Prev",
 					"package": "@medusajs/types",
 					"refersToTypeParameter": true
@@ -7206,14 +7206,14 @@
 					"type": "conditional",
 					"checkType": {
 						"type": "reference",
-						"target": 71417,
+						"target": 72070,
 						"name": "T",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					},
 					"extendsType": {
 						"type": "reference",
-						"target": 71419,
+						"target": 72072,
 						"typeArguments": [
 							{
 								"type": "inferred",
@@ -7225,7 +7225,7 @@
 					},
 					"trueType": {
 						"type": "reference",
-						"target": 71426,
+						"target": 72079,
 						"typeArguments": [
 							{
 								"type": "reference",
@@ -7240,7 +7240,7 @@
 							},
 							{
 								"type": "reference",
-								"target": 71418,
+								"target": 72071,
 								"name": "Prev",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -7251,18 +7251,18 @@
 					},
 					"falseType": {
 						"type": "reference",
-						"target": 71426,
+						"target": 72079,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71417,
+								"target": 72070,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
 							},
 							{
 								"type": "reference",
-								"target": 71418,
+								"target": 72071,
 								"name": "Prev",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -7275,7 +7275,7 @@
 			}
 		},
 		{
-			"id": 71411,
+			"id": 72064,
 			"name": "EventMetadata",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -7283,7 +7283,7 @@
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-					"line": 34,
+					"line": 40,
 					"character": 12
 				}
 			],
@@ -7313,14 +7313,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 71412,
+							"id": 72065,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71413,
+									"id": 72066,
 									"name": "eventGroupId",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7346,7 +7346,7 @@
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-											"line": 41,
+											"line": 47,
 											"character": 4
 										}
 									],
@@ -7356,7 +7356,7 @@
 									}
 								},
 								{
-									"id": 71414,
+									"id": 72067,
 									"name": "created_at",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7374,7 +7374,7 @@
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-											"line": 45,
+											"line": 51,
 											"character": 4
 										}
 									],
@@ -7390,7 +7390,7 @@
 									}
 								},
 								{
-									"id": 71415,
+									"id": 72068,
 									"name": "published_at",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7408,7 +7408,7 @@
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-											"line": 49,
+											"line": 55,
 											"character": 4
 										}
 									],
@@ -7428,9 +7428,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										71413,
-										71414,
-										71415
+										72066,
+										72067,
+										72068
 									]
 								}
 							]
@@ -7440,14 +7440,14 @@
 			}
 		},
 		{
-			"id": 71393,
+			"id": 72041,
 			"name": "Event",
 			"variant": "declaration",
 			"kind": 2097152,
 			"flags": {},
 			"children": [
 				{
-					"id": 71395,
+					"id": 72043,
 					"name": "name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7474,7 +7474,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-							"line": 58,
+							"line": 64,
 							"character": 4
 						}
 					],
@@ -7484,7 +7484,7 @@
 					}
 				},
 				{
-					"id": 71396,
+					"id": 72044,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7502,19 +7502,19 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-							"line": 62,
+							"line": 68,
 							"character": 4
 						}
 					],
 					"type": {
 						"type": "reference",
-						"target": 71411,
+						"target": 72064,
 						"name": "EventMetadata",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 71397,
+					"id": 72045,
 					"name": "data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7530,13 +7530,13 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-							"line": 66,
+							"line": 72,
 							"character": 4
 						}
 					],
 					"type": {
 						"type": "reference",
-						"target": 71398,
+						"target": 72046,
 						"name": "TData",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
@@ -7547,22 +7547,22 @@
 				{
 					"title": "Properties",
 					"children": [
-						71395,
-						71396,
-						71397
+						72043,
+						72044,
+						72045
 					]
 				}
 			],
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-					"line": 51,
+					"line": 57,
 					"character": 12
 				}
 			],
 			"typeParameters": [
 				{
-					"id": 71398,
+					"id": 72046,
 					"name": "TData",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -7575,7 +7575,118 @@
 			]
 		},
 		{
-			"id": 71322,
+			"id": 72047,
+			"name": "EventBusEmitOptions",
+			"variant": "declaration",
+			"kind": 2097152,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "Options for emitted events. Providers read the options they support and\nignore the rest, so an option of one provider can be passed to any."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 72049,
+					"name": "orderingKey",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Delivers the events that share this key one at a time, in the order the\nevent bus received them, such as a product's ID to deliver its events in\norder. Events without a key are delivered in parallel, in no set order.\n\nA retrying or delayed event holds back the later events of its key, and\nan event whose delivery fails for good lets them continue. Events emitted\nconcurrently with the same key can be received in either order. A\nsubscriber that runs past its timeout holds back its key until it\nreturns. A key is a string of 1 to 512 characters. "
+							},
+							{
+								"kind": "code",
+								"text": "`null`"
+							},
+							{
+								"kind": "text",
+								"text": " sets no key,\nalso over one passed to "
+							},
+							{
+								"kind": "code",
+								"text": "`emit`"
+							},
+							{
+								"kind": "text",
+								"text": ".\n\nOnly the Postgres event bus supports it. The local and Redis event buses\nignore it."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
+							"line": 94,
+							"character": 4
+						}
+					],
+					"type": {
+						"type": "union",
+						"types": [
+							{
+								"type": "intrinsic",
+								"name": "string"
+							},
+							{
+								"type": "literal",
+								"value": null
+							}
+						]
+					}
+				}
+			],
+			"groups": [
+				{
+					"title": "Properties",
+					"children": [
+						72049
+					]
+				}
+			],
+			"sources": [
+				{
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
+					"line": 78,
+					"character": 12
+				}
+			],
+			"indexSignatures": [
+				{
+					"id": 72050,
+					"name": "__index",
+					"variant": "signature",
+					"kind": 8192,
+					"flags": {},
+					"parameters": [
+						{
+							"id": 72051,
+							"name": "key",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": 71970,
 			"name": "Message",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -7591,13 +7702,13 @@
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-					"line": 71,
+					"line": 100,
 					"character": 12
 				}
 			],
 			"typeParameters": [
 				{
-					"id": 71325,
+					"id": 71973,
 					"name": "TData",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -7613,11 +7724,11 @@
 				"types": [
 					{
 						"type": "reference",
-						"target": 71393,
+						"target": 72041,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71325,
+								"target": 71973,
 								"name": "TData",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -7629,46 +7740,48 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 71323,
+							"id": 71971,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71324,
+									"id": 71972,
 									"name": "options",
 									"variant": "declaration",
 									"kind": 1024,
 									"flags": {
 										"isOptional": true
 									},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Options for this event, which take precedence over the options passed to\n"
+											},
+											{
+												"kind": "code",
+												"text": "`emit`"
+											},
+											{
+												"kind": "text",
+												"text": "."
+											}
+										]
+									},
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-											"line": 72,
+											"line": 105,
 											"character": 4
 										}
 									],
 									"type": {
 										"type": "reference",
-										"target": {
-											"packageName": "typescript",
-											"packagePath": "lib/lib.es5.d.ts",
-											"qualifiedName": "Record"
-										},
-										"typeArguments": [
-											{
-												"type": "intrinsic",
-												"name": "string"
-											},
-											{
-												"type": "intrinsic",
-												"name": "unknown"
-											}
-										],
-										"name": "Record",
-										"package": "typescript"
+										"target": 72047,
+										"name": "EventBusEmitOptions",
+										"package": "@medusajs/types"
 									}
 								}
 							],
@@ -7676,7 +7789,7 @@
 								{
 									"title": "Properties",
 									"children": [
-										71324
+										71972
 									]
 								}
 							]
@@ -7686,14 +7799,14 @@
 			}
 		},
 		{
-			"id": 71333,
+			"id": 71981,
 			"name": "RawMessageFormat",
 			"variant": "declaration",
 			"kind": 2097152,
 			"flags": {},
 			"children": [
 				{
-					"id": 71335,
+					"id": 71983,
 					"name": "eventName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7701,7 +7814,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-							"line": 75,
+							"line": 108,
 							"character": 4
 						}
 					],
@@ -7711,7 +7824,7 @@
 					}
 				},
 				{
-					"id": 71336,
+					"id": 71984,
 					"name": "data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7719,20 +7832,20 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-							"line": 76,
+							"line": 109,
 							"character": 4
 						}
 					],
 					"type": {
 						"type": "reference",
-						"target": 71342,
+						"target": 71990,
 						"name": "TData",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					}
 				},
 				{
-					"id": 71337,
+					"id": 71985,
 					"name": "source",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7740,7 +7853,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-							"line": 77,
+							"line": 110,
 							"character": 4
 						}
 					],
@@ -7750,7 +7863,7 @@
 					}
 				},
 				{
-					"id": 71338,
+					"id": 71986,
 					"name": "object",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7758,7 +7871,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-							"line": 78,
+							"line": 111,
 							"character": 4
 						}
 					],
@@ -7768,7 +7881,7 @@
 					}
 				},
 				{
-					"id": 71339,
+					"id": 71987,
 					"name": "action",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7778,7 +7891,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-							"line": 79,
+							"line": 112,
 							"character": 4
 						}
 					],
@@ -7788,7 +7901,7 @@
 					}
 				},
 				{
-					"id": 71340,
+					"id": 71988,
 					"name": "context",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7798,7 +7911,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-							"line": 80,
+							"line": 113,
 							"character": 4
 						}
 					],
@@ -7812,7 +7925,7 @@
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71170,
+								"target": 71818,
 								"name": "Context",
 								"package": "@medusajs/types"
 							},
@@ -7826,7 +7939,7 @@
 					}
 				},
 				{
-					"id": 71341,
+					"id": 71989,
 					"name": "options",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7836,7 +7949,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-							"line": 81,
+							"line": 114,
 							"character": 4
 						}
 					],
@@ -7866,26 +7979,26 @@
 				{
 					"title": "Properties",
 					"children": [
-						71335,
-						71336,
-						71337,
-						71338,
-						71339,
-						71340,
-						71341
+						71983,
+						71984,
+						71985,
+						71986,
+						71987,
+						71988,
+						71989
 					]
 				}
 			],
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/event-bus/common.d.ts",
-					"line": 74,
+					"line": 107,
 					"character": 12
 				}
 			],
 			"typeParameters": [
 				{
-					"id": 71342,
+					"id": 71990,
 					"name": "TData",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -7898,7 +8011,7 @@
 			]
 		},
 		{
-			"id": 71383,
+			"id": 72031,
 			"name": "JoinerRelationship",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -7913,7 +8026,7 @@
 			},
 			"children": [
 				{
-					"id": 71385,
+					"id": 72033,
 					"name": "alias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7939,7 +8052,7 @@
 					}
 				},
 				{
-					"id": 71386,
+					"id": 72034,
 					"name": "foreignKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7965,7 +8078,7 @@
 					}
 				},
 				{
-					"id": 71387,
+					"id": 72035,
 					"name": "primaryKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7991,7 +8104,7 @@
 					}
 				},
 				{
-					"id": 71388,
+					"id": 72036,
 					"name": "serviceName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8017,7 +8130,7 @@
 					}
 				},
 				{
-					"id": 71389,
+					"id": 72037,
 					"name": "entity",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8045,7 +8158,7 @@
 					}
 				},
 				{
-					"id": 71390,
+					"id": 72038,
 					"name": "inverse",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8073,7 +8186,7 @@
 					}
 				},
 				{
-					"id": 71391,
+					"id": 72039,
 					"name": "isList",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8101,7 +8214,7 @@
 					}
 				},
 				{
-					"id": 71392,
+					"id": 72040,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8149,14 +8262,14 @@
 				{
 					"title": "Properties",
 					"children": [
-						71385,
-						71386,
-						71387,
-						71388,
-						71389,
-						71390,
-						71391,
-						71392
+						72033,
+						72034,
+						72035,
+						72036,
+						72037,
+						72038,
+						72039,
+						72040
 					]
 				}
 			],
@@ -8169,7 +8282,7 @@
 			]
 		},
 		{
-			"id": 71367,
+			"id": 72015,
 			"name": "JoinerServiceConfigAlias",
 			"variant": "declaration",
 			"kind": 256,
@@ -8184,7 +8297,7 @@
 			},
 			"children": [
 				{
-					"id": 71368,
+					"id": 72016,
 					"name": "name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8222,7 +8335,7 @@
 					}
 				},
 				{
-					"id": 71369,
+					"id": 72017,
 					"name": "entity",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8250,7 +8363,7 @@
 					}
 				},
 				{
-					"id": 71370,
+					"id": 72018,
 					"name": "filterable",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8281,7 +8394,7 @@
 					}
 				},
 				{
-					"id": 71371,
+					"id": 72019,
 					"name": "__internal",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8309,14 +8422,14 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 71372,
+							"id": 72020,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71373,
+									"id": 72021,
 									"name": "crossjoinable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -8347,7 +8460,7 @@
 									}
 								},
 								{
-									"id": 71374,
+									"id": 72022,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -8375,7 +8488,7 @@
 									}
 								},
 								{
-									"id": 71375,
+									"id": 72023,
 									"name": "schema",
 									"variant": "declaration",
 									"kind": 1024,
@@ -8403,7 +8516,7 @@
 									}
 								},
 								{
-									"id": 71376,
+									"id": 72024,
 									"name": "relations",
 									"variant": "declaration",
 									"kind": 1024,
@@ -8440,14 +8553,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 71377,
+													"id": 72025,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 71378,
+															"id": 72026,
 															"name": "entity",
 															"variant": "declaration",
 															"kind": 1024,
@@ -8473,7 +8586,7 @@
 															}
 														},
 														{
-															"id": 71379,
+															"id": 72027,
 															"name": "foreignKey",
 															"variant": "declaration",
 															"kind": 1024,
@@ -8499,7 +8612,7 @@
 															}
 														},
 														{
-															"id": 71380,
+															"id": 72028,
 															"name": "foreignKeyOwner",
 															"variant": "declaration",
 															"kind": 1024,
@@ -8550,7 +8663,7 @@
 															}
 														},
 														{
-															"id": 71381,
+															"id": 72029,
 															"name": "isList",
 															"variant": "declaration",
 															"kind": 1024,
@@ -8574,10 +8687,10 @@
 														{
 															"title": "Properties",
 															"children": [
-																71378,
-																71379,
-																71380,
-																71381
+																72026,
+																72027,
+																72028,
+																72029
 															]
 														}
 													]
@@ -8593,10 +8706,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										71373,
-										71374,
-										71375,
-										71376
+										72021,
+										72022,
+										72023,
+										72024
 									]
 								}
 							]
@@ -8604,7 +8717,7 @@
 					}
 				},
 				{
-					"id": 71382,
+					"id": 72030,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8652,11 +8765,11 @@
 				{
 					"title": "Properties",
 					"children": [
-						71368,
-						71369,
-						71370,
-						71371,
-						71382
+						72016,
+						72017,
+						72018,
+						72019,
+						72030
 					]
 				}
 			],
@@ -8669,7 +8782,7 @@
 			]
 		},
 		{
-			"id": 71296,
+			"id": 71944,
 			"name": "JoinerServiceConfig",
 			"variant": "declaration",
 			"kind": 256,
@@ -8684,7 +8797,7 @@
 			},
 			"children": [
 				{
-					"id": 71297,
+					"id": 71945,
 					"name": "serviceName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8710,7 +8823,7 @@
 					}
 				},
 				{
-					"id": 71298,
+					"id": 71946,
 					"name": "alias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8737,7 +8850,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 71367,
+								"target": 72015,
 								"name": "JoinerServiceConfigAlias",
 								"package": "@medusajs/types"
 							},
@@ -8745,7 +8858,7 @@
 								"type": "array",
 								"elementType": {
 									"type": "reference",
-									"target": 71367,
+									"target": 72015,
 									"name": "JoinerServiceConfigAlias",
 									"package": "@medusajs/types"
 								}
@@ -8754,7 +8867,7 @@
 					}
 				},
 				{
-					"id": 71299,
+					"id": 71947,
 					"name": "fieldAlias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8798,14 +8911,14 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 71300,
+											"id": 71948,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71301,
+													"id": 71949,
 													"name": "path",
 													"variant": "declaration",
 													"kind": 1024,
@@ -8823,7 +8936,7 @@
 													}
 												},
 												{
-													"id": 71302,
+													"id": 71950,
 													"name": "forwardArgumentsOnPath",
 													"variant": "declaration",
 													"kind": 1024,
@@ -8848,8 +8961,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														71301,
-														71302
+														71949,
+														71950
 													]
 												}
 											]
@@ -8863,7 +8976,7 @@
 					}
 				},
 				{
-					"id": 71303,
+					"id": 71951,
 					"name": "primaryKeys",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8892,7 +9005,7 @@
 					}
 				},
 				{
-					"id": 71304,
+					"id": 71952,
 					"name": "relationships",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8918,14 +9031,14 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 71383,
+							"target": 72031,
 							"name": "JoinerRelationship",
 							"package": "@medusajs/types"
 						}
 					}
 				},
 				{
-					"id": 71305,
+					"id": 71953,
 					"name": "extends",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8952,14 +9065,14 @@
 						"elementType": {
 							"type": "reflection",
 							"declaration": {
-								"id": 71306,
+								"id": 71954,
 								"name": "__type",
 								"variant": "declaration",
 								"kind": 65536,
 								"flags": {},
 								"children": [
 									{
-										"id": 71307,
+										"id": 71955,
 										"name": "serviceName",
 										"variant": "declaration",
 										"kind": 1024,
@@ -8977,7 +9090,7 @@
 										}
 									},
 									{
-										"id": 71308,
+										"id": 71956,
 										"name": "entity",
 										"variant": "declaration",
 										"kind": 1024,
@@ -8997,7 +9110,7 @@
 										}
 									},
 									{
-										"id": 71309,
+										"id": 71957,
 										"name": "relationship",
 										"variant": "declaration",
 										"kind": 1024,
@@ -9011,7 +9124,7 @@
 										],
 										"type": {
 											"type": "reference",
-											"target": 71383,
+											"target": 72031,
 											"name": "JoinerRelationship",
 											"package": "@medusajs/types"
 										}
@@ -9021,9 +9134,9 @@
 									{
 										"title": "Properties",
 										"children": [
-											71307,
-											71308,
-											71309
+											71955,
+											71956,
+											71957
 										]
 									}
 								]
@@ -9032,7 +9145,7 @@
 					}
 				},
 				{
-					"id": 71310,
+					"id": 71958,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -9080,13 +9193,13 @@
 				{
 					"title": "Properties",
 					"children": [
-						71297,
-						71298,
-						71299,
-						71303,
-						71304,
-						71305,
-						71310
+						71945,
+						71946,
+						71947,
+						71951,
+						71952,
+						71953,
+						71958
 					]
 				}
 			],
@@ -9099,7 +9212,7 @@
 			]
 		},
 		{
-			"id": 71419,
+			"id": 72072,
 			"name": "Constructor",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -9113,7 +9226,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71425,
+					"id": 72078,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -9123,7 +9236,7 @@
 			"type": {
 				"type": "reflection",
 				"declaration": {
-					"id": 71420,
+					"id": 72073,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 512,
@@ -9137,14 +9250,14 @@
 					],
 					"signatures": [
 						{
-							"id": 71421,
+							"id": 72074,
 							"name": "__type",
 							"variant": "signature",
 							"kind": 16384,
 							"flags": {},
 							"parameters": [
 								{
-									"id": 71424,
+									"id": 72077,
 									"name": "args",
 									"variant": "param",
 									"kind": 32768,
@@ -9165,7 +9278,7 @@
 								"types": [
 									{
 										"type": "reference",
-										"target": 71425,
+										"target": 72078,
 										"name": "T",
 										"package": "@medusajs/types",
 										"refersToTypeParameter": true
@@ -9173,7 +9286,7 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 71422,
+											"id": 72075,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 512,
@@ -9187,14 +9300,14 @@
 											],
 											"signatures": [
 												{
-													"id": 71423,
+													"id": 72076,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 16384,
 													"flags": {},
 													"type": {
 														"type": "reference",
-														"target": 71425,
+														"target": 72078,
 														"name": "T",
 														"package": "@medusajs/types",
 														"refersToTypeParameter": true
@@ -9211,7 +9324,7 @@
 			}
 		},
 		{
-			"id": 71316,
+			"id": 71964,
 			"name": "LinkModulesExtraFields",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -9238,14 +9351,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 71317,
+							"id": 71965,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71318,
+									"id": 71966,
 									"name": "type",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9348,7 +9461,7 @@
 									}
 								},
 								{
-									"id": 71319,
+									"id": 71967,
 									"name": "defaultValue",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9368,7 +9481,7 @@
 									}
 								},
 								{
-									"id": 71320,
+									"id": 71968,
 									"name": "nullable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9388,7 +9501,7 @@
 									}
 								},
 								{
-									"id": 71321,
+									"id": 71969,
 									"name": "options",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9436,10 +9549,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										71318,
-										71319,
-										71320,
-										71321
+										71966,
+										71967,
+										71968,
+										71969
 									]
 								}
 							]
@@ -9451,7 +9564,7 @@
 			}
 		},
 		{
-			"id": 71224,
+			"id": 71872,
 			"name": "ModuleJoinerConfig",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -9476,7 +9589,7 @@
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 71296,
+								"target": 71944,
 								"name": "JoinerServiceConfig",
 								"package": "@medusajs/types"
 							},
@@ -9508,14 +9621,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 71225,
+							"id": 71873,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71226,
+									"id": 71874,
 									"name": "schema",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9543,7 +9656,7 @@
 									}
 								},
 								{
-									"id": 71227,
+									"id": 71875,
 									"name": "idPrefixToEntityName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9579,7 +9692,7 @@
 									}
 								},
 								{
-									"id": 71228,
+									"id": 71876,
 									"name": "relationships",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9597,14 +9710,14 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 71311,
+											"target": 71959,
 											"name": "ModuleJoinerRelationship",
 											"package": "@medusajs/types"
 										}
 									}
 								},
 								{
-									"id": 71229,
+									"id": 71877,
 									"name": "extends",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9623,14 +9736,14 @@
 										"elementType": {
 											"type": "reflection",
 											"declaration": {
-												"id": 71230,
+												"id": 71878,
 												"name": "__type",
 												"variant": "declaration",
 												"kind": 65536,
 												"flags": {},
 												"children": [
 													{
-														"id": 71231,
+														"id": 71879,
 														"name": "serviceName",
 														"variant": "declaration",
 														"kind": 1024,
@@ -9648,7 +9761,7 @@
 														}
 													},
 													{
-														"id": 71232,
+														"id": 71880,
 														"name": "entity",
 														"variant": "declaration",
 														"kind": 1024,
@@ -9668,7 +9781,7 @@
 														}
 													},
 													{
-														"id": 71233,
+														"id": 71881,
 														"name": "fieldAlias",
 														"variant": "declaration",
 														"kind": 1024,
@@ -9704,14 +9817,14 @@
 																		{
 																			"type": "reflection",
 																			"declaration": {
-																				"id": 71234,
+																				"id": 71882,
 																				"name": "__type",
 																				"variant": "declaration",
 																				"kind": 65536,
 																				"flags": {},
 																				"children": [
 																					{
-																						"id": 71235,
+																						"id": 71883,
 																						"name": "path",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -9729,7 +9842,7 @@
 																						}
 																					},
 																					{
-																						"id": 71236,
+																						"id": 71884,
 																						"name": "forwardArgumentsOnPath",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -9752,7 +9865,7 @@
 																						}
 																					},
 																					{
-																						"id": 71237,
+																						"id": 71885,
 																						"name": "isList",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -9776,9 +9889,9 @@
 																					{
 																						"title": "Properties",
 																						"children": [
-																							71235,
-																							71236,
-																							71237
+																							71883,
+																							71884,
+																							71885
 																						]
 																					}
 																				]
@@ -9792,7 +9905,7 @@
 														}
 													},
 													{
-														"id": 71238,
+														"id": 71886,
 														"name": "relationship",
 														"variant": "declaration",
 														"kind": 1024,
@@ -9814,7 +9927,7 @@
 															"typeArguments": [
 																{
 																	"type": "reference",
-																	"target": 71311,
+																	"target": 71959,
 																	"name": "ModuleJoinerRelationship",
 																	"package": "@medusajs/types"
 																},
@@ -9832,10 +9945,10 @@
 													{
 														"title": "Properties",
 														"children": [
-															71231,
-															71232,
-															71233,
-															71238
+															71879,
+															71880,
+															71881,
+															71886
 														]
 													}
 												]
@@ -9844,7 +9957,7 @@
 									}
 								},
 								{
-									"id": 71239,
+									"id": 71887,
 									"name": "serviceName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9864,7 +9977,7 @@
 									}
 								},
 								{
-									"id": 71240,
+									"id": 71888,
 									"name": "primaryKeys",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9887,7 +10000,7 @@
 									}
 								},
 								{
-									"id": 71241,
+									"id": 71889,
 									"name": "isLink",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9915,7 +10028,7 @@
 									}
 								},
 								{
-									"id": 71242,
+									"id": 71890,
 									"name": "linkableKeys",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9959,7 +10072,7 @@
 									}
 								},
 								{
-									"id": 71243,
+									"id": 71891,
 									"name": "isReadOnlyLink",
 									"variant": "declaration",
 									"kind": 1024,
@@ -9987,7 +10100,7 @@
 									}
 								},
 								{
-									"id": 71244,
+									"id": 71892,
 									"name": "extraDataFields",
 									"variant": "declaration",
 									"kind": 1024,
@@ -10018,7 +10131,7 @@
 									}
 								},
 								{
-									"id": 71245,
+									"id": 71893,
 									"name": "databaseClientUrl",
 									"variant": "declaration",
 									"kind": 1024,
@@ -10049,7 +10162,7 @@
 									}
 								},
 								{
-									"id": 71246,
+									"id": 71894,
 									"name": "databaseConfig",
 									"variant": "declaration",
 									"kind": 1024,
@@ -10066,14 +10179,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71247,
+											"id": 71895,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71248,
+													"id": 71896,
 													"name": "tableName",
 													"variant": "declaration",
 													"kind": 1024,
@@ -10101,7 +10214,7 @@
 													}
 												},
 												{
-													"id": 71249,
+													"id": 71897,
 													"name": "idPrefix",
 													"variant": "declaration",
 													"kind": 1024,
@@ -10129,7 +10242,7 @@
 													}
 												},
 												{
-													"id": 71250,
+													"id": 71898,
 													"name": "extraFields",
 													"variant": "declaration",
 													"kind": 1024,
@@ -10145,7 +10258,7 @@
 													],
 													"type": {
 														"type": "reference",
-														"target": 71316,
+														"target": 71964,
 														"name": "LinkModulesExtraFields",
 														"package": "@medusajs/types"
 													}
@@ -10155,9 +10268,9 @@
 												{
 													"title": "Properties",
 													"children": [
-														71248,
-														71249,
-														71250
+														71896,
+														71897,
+														71898
 													]
 												}
 											]
@@ -10169,18 +10282,18 @@
 								{
 									"title": "Properties",
 									"children": [
-										71226,
-										71227,
-										71228,
-										71229,
-										71239,
-										71240,
-										71241,
-										71242,
-										71243,
-										71244,
-										71245,
-										71246
+										71874,
+										71875,
+										71876,
+										71877,
+										71887,
+										71888,
+										71889,
+										71890,
+										71891,
+										71892,
+										71893,
+										71894
 									]
 								}
 							]
@@ -10190,7 +10303,7 @@
 			}
 		},
 		{
-			"id": 71311,
+			"id": 71959,
 			"name": "ModuleJoinerRelationship",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -10207,21 +10320,21 @@
 				"types": [
 					{
 						"type": "reference",
-						"target": 71383,
+						"target": 72031,
 						"name": "JoinerRelationship",
 						"package": "@medusajs/types"
 					},
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 71312,
+							"id": 71960,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71313,
+									"id": 71961,
 									"name": "deleteCascade",
 									"variant": "declaration",
 									"kind": 1024,
@@ -10249,7 +10362,7 @@
 									}
 								},
 								{
-									"id": 71314,
+									"id": 71962,
 									"name": "filterable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -10280,7 +10393,7 @@
 									}
 								},
 								{
-									"id": 71315,
+									"id": 71963,
 									"name": "hasMany",
 									"variant": "declaration",
 									"kind": 1024,
@@ -10312,9 +10425,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										71313,
-										71314,
-										71315
+										71961,
+										71962,
+										71963
 									]
 								}
 							]
@@ -10324,14 +10437,14 @@
 			}
 		},
 		{
-			"id": 71141,
+			"id": 71789,
 			"name": "IModuleService",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 71142,
+					"id": 71790,
 					"name": "__joinerConfig",
 					"variant": "declaration",
 					"kind": 2048,
@@ -10347,7 +10460,7 @@
 					],
 					"signatures": [
 						{
-							"id": 71143,
+							"id": 71791,
 							"name": "__joinerConfig",
 							"variant": "signature",
 							"kind": 4096,
@@ -10367,7 +10480,7 @@
 							],
 							"type": {
 								"type": "reference",
-								"target": 71224,
+								"target": 71872,
 								"name": "ModuleJoinerConfig",
 								"package": "@medusajs/types"
 							}
@@ -10375,7 +10488,7 @@
 					]
 				},
 				{
-					"id": 71144,
+					"id": 71792,
 					"name": "__hooks",
 					"variant": "declaration",
 					"kind": 1024,
@@ -10398,14 +10511,14 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 71145,
+							"id": 71793,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 71146,
+									"id": 71794,
 									"name": "onApplicationStart",
 									"variant": "declaration",
 									"kind": 1024,
@@ -10422,14 +10535,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71147,
+											"id": 71795,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 71148,
+													"id": 71796,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -10456,7 +10569,7 @@
 									}
 								},
 								{
-									"id": 71149,
+									"id": 71797,
 									"name": "onApplicationShutdown",
 									"variant": "declaration",
 									"kind": 1024,
@@ -10473,14 +10586,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71150,
+											"id": 71798,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 71151,
+													"id": 71799,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -10507,7 +10620,7 @@
 									}
 								},
 								{
-									"id": 71152,
+									"id": 71800,
 									"name": "onApplicationPrepareShutdown",
 									"variant": "declaration",
 									"kind": 1024,
@@ -10524,14 +10637,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71153,
+											"id": 71801,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 71154,
+													"id": 71802,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -10562,9 +10675,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										71146,
-										71149,
-										71152
+										71794,
+										71797,
+										71800
 									]
 								}
 							]
@@ -10576,13 +10689,13 @@
 				{
 					"title": "Properties",
 					"children": [
-						71144
+						71792
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						71142
+						71790
 					]
 				}
 			],
@@ -10596,20 +10709,20 @@
 			"extendedBy": [
 				{
 					"type": "reference",
-					"target": 71093,
+					"target": 71741,
 					"name": "ILoyaltyModuleService"
 				}
 			]
 		},
 		{
-			"id": 71326,
+			"id": 71974,
 			"name": "MessageAggregatorFormat",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 71327,
+					"id": 71975,
 					"name": "groupBy",
 					"variant": "declaration",
 					"kind": 1024,
@@ -10632,7 +10745,7 @@
 					}
 				},
 				{
-					"id": 71328,
+					"id": 71976,
 					"name": "sortBy",
 					"variant": "declaration",
 					"kind": 1024,
@@ -10649,21 +10762,21 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 71329,
+							"id": 71977,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"indexSignatures": [
 								{
-									"id": 71330,
+									"id": 71978,
 									"name": "__index",
 									"variant": "signature",
 									"kind": 8192,
 									"flags": {},
 									"parameters": [
 										{
-											"id": 71331,
+											"id": 71979,
 											"name": "key",
 											"variant": "param",
 											"kind": 32768,
@@ -10700,7 +10813,7 @@
 					}
 				},
 				{
-					"id": 71332,
+					"id": 71980,
 					"name": "internal",
 					"variant": "declaration",
 					"kind": 1024,
@@ -10735,9 +10848,9 @@
 				{
 					"title": "Properties",
 					"children": [
-						71327,
-						71328,
-						71332
+						71975,
+						71976,
+						71980
 					]
 				}
 			],
@@ -10750,14 +10863,14 @@
 			]
 		},
 		{
-			"id": 71251,
+			"id": 71899,
 			"name": "IMessageAggregator",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 71252,
+					"id": 71900,
 					"name": "save",
 					"variant": "declaration",
 					"kind": 2048,
@@ -10771,7 +10884,7 @@
 					],
 					"signatures": [
 						{
-							"id": 71253,
+							"id": 71901,
 							"name": "save",
 							"variant": "signature",
 							"kind": 4096,
@@ -10785,7 +10898,7 @@
 							],
 							"parameters": [
 								{
-									"id": 71254,
+									"id": 71902,
 									"name": "msg",
 									"variant": "param",
 									"kind": 32768,
@@ -10795,7 +10908,7 @@
 										"types": [
 											{
 												"type": "reference",
-												"target": 71322,
+												"target": 71970,
 												"name": "Message",
 												"package": "@medusajs/types"
 											},
@@ -10803,7 +10916,7 @@
 												"type": "array",
 												"elementType": {
 													"type": "reference",
-													"target": 71322,
+													"target": 71970,
 													"name": "Message",
 													"package": "@medusajs/types"
 												}
@@ -10820,7 +10933,7 @@
 					]
 				},
 				{
-					"id": 71255,
+					"id": 71903,
 					"name": "getMessages",
 					"variant": "declaration",
 					"kind": 2048,
@@ -10834,7 +10947,7 @@
 					],
 					"signatures": [
 						{
-							"id": 71256,
+							"id": 71904,
 							"name": "getMessages",
 							"variant": "signature",
 							"kind": 4096,
@@ -10848,7 +10961,7 @@
 							],
 							"parameters": [
 								{
-									"id": 71257,
+									"id": 71905,
 									"name": "format",
 									"variant": "param",
 									"kind": 32768,
@@ -10857,7 +10970,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71326,
+										"target": 71974,
 										"name": "MessageAggregatorFormat",
 										"package": "@medusajs/types"
 									}
@@ -10879,7 +10992,7 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 71322,
+											"target": 71970,
 											"name": "Message",
 											"package": "@medusajs/types"
 										}
@@ -10892,7 +11005,7 @@
 					]
 				},
 				{
-					"id": 71258,
+					"id": 71906,
 					"name": "clearMessages",
 					"variant": "declaration",
 					"kind": 2048,
@@ -10906,7 +11019,7 @@
 					],
 					"signatures": [
 						{
-							"id": 71259,
+							"id": 71907,
 							"name": "clearMessages",
 							"variant": "signature",
 							"kind": 4096,
@@ -10926,7 +11039,7 @@
 					]
 				},
 				{
-					"id": 71260,
+					"id": 71908,
 					"name": "saveRawMessageData",
 					"variant": "declaration",
 					"kind": 2048,
@@ -10940,7 +11053,7 @@
 					],
 					"signatures": [
 						{
-							"id": 71261,
+							"id": 71909,
 							"name": "saveRawMessageData",
 							"variant": "signature",
 							"kind": 4096,
@@ -10954,7 +11067,7 @@
 							],
 							"typeParameters": [
 								{
-									"id": 71262,
+									"id": 71910,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -10963,7 +11076,7 @@
 							],
 							"parameters": [
 								{
-									"id": 71263,
+									"id": 71911,
 									"name": "messageData",
 									"variant": "param",
 									"kind": 32768,
@@ -10973,11 +11086,11 @@
 										"types": [
 											{
 												"type": "reference",
-												"target": 71333,
+												"target": 71981,
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 71262,
+														"target": 71910,
 														"name": "T",
 														"package": "@medusajs/types",
 														"refersToTypeParameter": true
@@ -10990,11 +11103,11 @@
 												"type": "array",
 												"elementType": {
 													"type": "reference",
-													"target": 71333,
+													"target": 71981,
 													"typeArguments": [
 														{
 															"type": "reference",
-															"target": 71262,
+															"target": 71910,
 															"name": "T",
 															"package": "@medusajs/types",
 															"refersToTypeParameter": true
@@ -11008,7 +11121,7 @@
 									}
 								},
 								{
-									"id": 71264,
+									"id": 71912,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -11049,10 +11162,10 @@
 				{
 					"title": "Methods",
 					"children": [
-						71252,
-						71255,
-						71258,
-						71260
+						71900,
+						71903,
+						71906,
+						71908
 					]
 				}
 			],
@@ -11065,7 +11178,7 @@
 			]
 		},
 		{
-			"id": 71170,
+			"id": 71818,
 			"name": "Context",
 			"variant": "declaration",
 			"kind": 256,
@@ -11080,7 +11193,7 @@
 			},
 			"children": [
 				{
-					"id": 71171,
+					"id": 71819,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11100,7 +11213,7 @@
 					}
 				},
 				{
-					"id": 71172,
+					"id": 71820,
 					"name": "transactionManager",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11140,14 +11253,14 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71186,
+						"target": 71834,
 						"name": "TManager",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					}
 				},
 				{
-					"id": 71173,
+					"id": 71821,
 					"name": "manager",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11187,14 +11300,14 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71186,
+						"target": 71834,
 						"name": "TManager",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					}
 				},
 				{
-					"id": 71174,
+					"id": 71822,
 					"name": "isolationLevel",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11254,7 +11367,7 @@
 					}
 				},
 				{
-					"id": 71175,
+					"id": 71823,
 					"name": "enableNestedTransactions",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11282,7 +11395,7 @@
 					}
 				},
 				{
-					"id": 71176,
+					"id": 71824,
 					"name": "eventGroupId",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11310,7 +11423,7 @@
 					}
 				},
 				{
-					"id": 71177,
+					"id": 71825,
 					"name": "transactionId",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11338,7 +11451,7 @@
 					}
 				},
 				{
-					"id": 71178,
+					"id": 71826,
 					"name": "runId",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11366,7 +11479,7 @@
 					}
 				},
 				{
-					"id": 71179,
+					"id": 71827,
 					"name": "messageAggregator",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11390,13 +11503,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 71251,
+						"target": 71899,
 						"name": "IMessageAggregator",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 71180,
+					"id": 71828,
 					"name": "requestId",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11424,7 +11537,7 @@
 					}
 				},
 				{
-					"id": 71181,
+					"id": 71829,
 					"name": "idempotencyKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11452,7 +11565,7 @@
 					}
 				},
 				{
-					"id": 71182,
+					"id": 71830,
 					"name": "parentStepIdempotencyKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11480,7 +11593,7 @@
 					}
 				},
 				{
-					"id": 71183,
+					"id": 71831,
 					"name": "preventReleaseEvents",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11508,7 +11621,7 @@
 					}
 				},
 				{
-					"id": 71184,
+					"id": 71832,
 					"name": "isCancelling",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11536,7 +11649,7 @@
 					}
 				},
 				{
-					"id": 71185,
+					"id": 71833,
 					"name": "cancelingFromParentStep",
 					"variant": "declaration",
 					"kind": 1024,
@@ -11568,21 +11681,21 @@
 				{
 					"title": "Properties",
 					"children": [
-						71171,
-						71172,
-						71173,
-						71174,
-						71175,
-						71176,
-						71177,
-						71178,
-						71179,
-						71180,
-						71181,
-						71182,
-						71183,
-						71184,
-						71185
+						71819,
+						71820,
+						71821,
+						71822,
+						71823,
+						71824,
+						71825,
+						71826,
+						71827,
+						71828,
+						71829,
+						71830,
+						71831,
+						71832,
+						71833
 					]
 				}
 			],
@@ -11595,7 +11708,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 71186,
+					"id": 71834,
 					"name": "TManager",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -11612,1909 +11725,1925 @@
 		{
 			"title": "Enumerations",
 			"children": [
-				71265
+				71913
 			]
 		},
 		{
 			"title": "Interfaces",
 			"children": [
-				71082,
-				71093,
-				71212,
-				71343,
-				71268,
-				71137,
-				71367,
-				71296,
-				71141,
-				71326,
-				71251,
-				71170
+				71730,
+				71741,
+				71860,
+				71991,
+				71916,
+				71785,
+				72015,
+				71944,
+				71789,
+				71974,
+				71899,
+				71818
 			]
 		},
 		{
 			"title": "Type Aliases",
 			"children": [
-				71155,
-				71187,
-				71159,
-				71202,
-				71288,
-				71399,
-				71405,
-				71362,
-				71293,
-				71455,
-				71457,
-				71459,
-				71477,
-				71467,
-				71432,
-				71465,
-				71463,
-				71454,
-				71426,
-				71416,
-				71411,
-				71393,
-				71322,
-				71333,
-				71383,
-				71419,
-				71316,
-				71224,
-				71311
+				71803,
+				71835,
+				71807,
+				71850,
+				71936,
+				72052,
+				72058,
+				72010,
+				71941,
+				72108,
+				72110,
+				72112,
+				72130,
+				72120,
+				72085,
+				72118,
+				72116,
+				72107,
+				72079,
+				72069,
+				72064,
+				72041,
+				72047,
+				71970,
+				71981,
+				72031,
+				72072,
+				71964,
+				71872,
+				71959
 			]
 		}
 	],
 	"packageName": "@medusajs/loyalty-plugin",
 	"symbolIdMap": {
-		"71081": {
+		"71729": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": ""
 		},
-		"71082": {
+		"71730": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ModuleGiftCardFilters"
 		},
-		"71083": {
+		"71731": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ModuleGiftCardFilters.q"
 		},
-		"71084": {
+		"71732": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ModuleGiftCardFilters.id"
 		},
-		"71085": {
+		"71733": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ModuleGiftCardFilters.code"
 		},
-		"71086": {
+		"71734": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ModuleGiftCardFilters.reference_id"
 		},
-		"71087": {
+		"71735": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ModuleGiftCardFilters.reference"
 		},
-		"71088": {
+		"71736": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ModuleGiftCardFilters.status"
 		},
-		"71089": {
+		"71737": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ModuleGiftCardFilters.currency_code"
 		},
-		"71090": {
+		"71738": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ModuleGiftCardFilters.order"
 		},
-		"71091": {
+		"71739": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable.$and"
 		},
-		"71092": {
+		"71740": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable.$or"
 		},
-		"71093": {
+		"71741": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService"
 		},
-		"71094": {
+		"71742": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.getOptions"
 		},
-		"71095": {
+		"71743": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.getOptions"
 		},
-		"71096": {
+		"71744": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.createGiftCards"
 		},
-		"71097": {
+		"71745": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.createGiftCards"
 		},
-		"71098": {
+		"71746": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "data"
 		},
-		"71099": {
+		"71747": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"71100": {
+		"71748": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.createGiftCards"
 		},
-		"71101": {
+		"71749": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "data"
 		},
-		"71102": {
+		"71750": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"71103": {
+		"71751": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.updateGiftCards"
 		},
-		"71104": {
+		"71752": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.updateGiftCards"
 		},
-		"71105": {
+		"71753": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "data"
 		},
-		"71106": {
+		"71754": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"71107": {
+		"71755": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.updateGiftCards"
 		},
-		"71108": {
+		"71756": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "data"
 		},
-		"71109": {
+		"71757": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"71110": {
+		"71758": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.listGiftCards"
 		},
-		"71111": {
+		"71759": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.listGiftCards"
 		},
-		"71112": {
+		"71760": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "filters"
 		},
-		"71113": {
+		"71761": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "config"
 		},
-		"71114": {
+		"71762": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"71115": {
+		"71763": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.retrieveGiftCard"
 		},
-		"71116": {
+		"71764": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.retrieveGiftCard"
 		},
-		"71117": {
+		"71765": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "id"
 		},
-		"71118": {
+		"71766": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "config"
 		},
-		"71119": {
+		"71767": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"71120": {
+		"71768": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.deleteGiftCards"
 		},
-		"71121": {
+		"71769": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ILoyaltyModuleService.deleteGiftCards"
 		},
-		"71122": {
+		"71770": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "ids"
 		},
-		"71123": {
+		"71771": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/service.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"71137": {
+		"71785": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable"
 		},
-		"71138": {
+		"71786": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable.T"
 		},
-		"71139": {
+		"71787": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable.$and"
 		},
-		"71140": {
+		"71788": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable.$or"
 		},
-		"71141": {
+		"71789": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService"
 		},
-		"71142": {
+		"71790": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService.__joinerConfig"
 		},
-		"71143": {
+		"71791": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService.__joinerConfig"
 		},
-		"71144": {
+		"71792": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService.__hooks"
 		},
-		"71145": {
+		"71793": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71146": {
+		"71794": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.onApplicationStart"
 		},
-		"71147": {
+		"71795": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71148": {
+		"71796": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71149": {
+		"71797": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.onApplicationShutdown"
 		},
-		"71150": {
+		"71798": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71151": {
+		"71799": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71152": {
+		"71800": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.onApplicationPrepareShutdown"
 		},
-		"71153": {
+		"71801": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71154": {
+		"71802": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71155": {
+		"71803": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "LoyaltyPluginOptions"
 		},
-		"71157": {
+		"71805": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.prefix"
 		},
-		"71158": {
+		"71806": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.sections"
 		},
-		"71159": {
+		"71807": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "ModuleCreateGiftCard"
 		},
-		"71161": {
+		"71809": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.code"
 		},
-		"71162": {
+		"71810": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.value"
 		},
-		"71163": {
+		"71811": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.currency_code"
 		},
-		"71164": {
+		"71812": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.expires_at"
 		},
-		"71165": {
+		"71813": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.reference_id"
 		},
-		"71166": {
+		"71814": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.reference"
 		},
-		"71167": {
+		"71815": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.line_item_id"
 		},
-		"71168": {
+		"71816": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.customer_id"
 		},
-		"71169": {
+		"71817": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.metadata"
 		},
-		"71170": {
+		"71818": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "Context"
 		},
-		"71171": {
+		"71819": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"71172": {
+		"71820": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.transactionManager"
 		},
-		"71173": {
+		"71821": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.manager"
 		},
-		"71174": {
+		"71822": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.isolationLevel"
 		},
-		"71175": {
+		"71823": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.enableNestedTransactions"
 		},
-		"71176": {
+		"71824": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.eventGroupId"
 		},
-		"71177": {
+		"71825": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.transactionId"
 		},
-		"71178": {
+		"71826": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.runId"
 		},
-		"71179": {
+		"71827": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.messageAggregator"
 		},
-		"71180": {
+		"71828": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.requestId"
 		},
-		"71181": {
+		"71829": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.idempotencyKey"
 		},
-		"71182": {
+		"71830": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.parentStepIdempotencyKey"
 		},
-		"71183": {
+		"71831": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.preventReleaseEvents"
 		},
-		"71184": {
+		"71832": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.isCancelling"
 		},
-		"71185": {
+		"71833": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.cancelingFromParentStep"
 		},
-		"71186": {
+		"71834": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "TManager"
 		},
-		"71187": {
+		"71835": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "ModuleGiftCard"
 		},
-		"71189": {
+		"71837": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.id"
 		},
-		"71190": {
+		"71838": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.code"
 		},
-		"71191": {
+		"71839": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.status"
 		},
-		"71192": {
+		"71840": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.value"
 		},
-		"71193": {
+		"71841": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.currency_code"
 		},
-		"71194": {
+		"71842": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.customer_id"
 		},
-		"71195": {
+		"71843": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.customer"
 		},
-		"71196": {
+		"71844": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.reference_id"
 		},
-		"71197": {
+		"71845": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.note"
 		},
-		"71198": {
+		"71846": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.reference"
 		},
-		"71199": {
+		"71847": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.expires_at"
 		},
-		"71200": {
+		"71848": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.created_at"
 		},
-		"71201": {
+		"71849": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.updated_at"
 		},
-		"71202": {
+		"71850": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "ModuleUpdateGiftCard"
 		},
-		"71204": {
+		"71852": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.id"
 		},
-		"71205": {
+		"71853": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.value"
 		},
-		"71206": {
+		"71854": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.status"
 		},
-		"71207": {
+		"71855": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.note"
 		},
-		"71208": {
+		"71856": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.currency_code"
 		},
-		"71209": {
+		"71857": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.expires_at"
 		},
-		"71210": {
+		"71858": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.customer_id"
 		},
-		"71211": {
+		"71859": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "__type.metadata"
 		},
-		"71212": {
+		"71860": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig"
 		},
-		"71213": {
+		"71861": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.Entity"
 		},
-		"71214": {
+		"71862": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.select"
 		},
-		"71215": {
+		"71863": {
 			"packageName": "typedoc-generate-references",
 			"packagePath": "",
 			"qualifiedName": "__type"
 		},
-		"71216": {
+		"71864": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.skip"
 		},
-		"71217": {
+		"71865": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.take"
 		},
-		"71218": {
+		"71866": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.relations"
 		},
-		"71219": {
+		"71867": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.order"
 		},
-		"71220": {
+		"71868": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.withDeleted"
 		},
-		"71221": {
+		"71869": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.filters"
 		},
-		"71222": {
+		"71870": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.options"
 		},
-		"71223": {
+		"71871": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.__internal"
 		},
-		"71224": {
+		"71872": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "ModuleJoinerConfig"
 		},
-		"71225": {
+		"71873": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71226": {
+		"71874": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.schema"
 		},
-		"71227": {
+		"71875": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.idPrefixToEntityName"
 		},
-		"71228": {
+		"71876": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.relationships"
 		},
-		"71229": {
+		"71877": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.extends"
 		},
-		"71230": {
+		"71878": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71231": {
+		"71879": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.serviceName"
 		},
-		"71232": {
+		"71880": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"71233": {
+		"71881": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.fieldAlias"
 		},
-		"71234": {
+		"71882": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71235": {
+		"71883": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.path"
 		},
-		"71236": {
+		"71884": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.forwardArgumentsOnPath"
 		},
-		"71237": {
+		"71885": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.isList"
 		},
-		"71238": {
+		"71886": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.relationship"
 		},
-		"71239": {
+		"71887": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.serviceName"
 		},
-		"71240": {
+		"71888": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.primaryKeys"
 		},
-		"71241": {
+		"71889": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.isLink"
 		},
-		"71242": {
+		"71890": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.linkableKeys"
 		},
-		"71243": {
+		"71891": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.isReadOnlyLink"
 		},
-		"71244": {
+		"71892": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.extraDataFields"
 		},
-		"71245": {
+		"71893": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.databaseClientUrl"
 		},
-		"71246": {
+		"71894": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.databaseConfig"
 		},
-		"71247": {
+		"71895": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71248": {
+		"71896": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.tableName"
 		},
-		"71249": {
+		"71897": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.idPrefix"
 		},
-		"71250": {
+		"71898": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.extraFields"
 		},
-		"71251": {
+		"71899": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator"
 		},
-		"71252": {
+		"71900": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.save"
 		},
-		"71253": {
+		"71901": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.save"
 		},
-		"71254": {
+		"71902": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "msg"
 		},
-		"71255": {
+		"71903": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.getMessages"
 		},
-		"71256": {
+		"71904": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.getMessages"
 		},
-		"71257": {
+		"71905": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "format"
 		},
-		"71258": {
+		"71906": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.clearMessages"
 		},
-		"71259": {
+		"71907": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.clearMessages"
 		},
-		"71260": {
+		"71908": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.saveRawMessageData"
 		},
-		"71261": {
+		"71909": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.saveRawMessageData"
 		},
-		"71262": {
+		"71910": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "T"
 		},
-		"71263": {
+		"71911": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "messageData"
 		},
-		"71264": {
+		"71912": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "options"
 		},
-		"71265": {
+		"71913": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "GiftCardStatus"
 		},
-		"71266": {
+		"71914": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "GiftCardStatus.PENDING"
 		},
-		"71267": {
+		"71915": {
 			"packageName": "@medusajs/loyalty-plugin",
 			"packagePath": "src/types/loyalty/module.ts",
 			"qualifiedName": "GiftCardStatus.REDEEMED"
 		},
-		"71268": {
+		"71916": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO"
 		},
-		"71269": {
+		"71917": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.id"
 		},
-		"71270": {
+		"71918": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.email"
 		},
-		"71271": {
+		"71919": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.has_account"
 		},
-		"71272": {
+		"71920": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.default_billing_address_id"
 		},
-		"71273": {
+		"71921": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.default_shipping_address_id"
 		},
-		"71274": {
+		"71922": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.company_name"
 		},
-		"71275": {
+		"71923": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.first_name"
 		},
-		"71276": {
+		"71924": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.last_name"
 		},
-		"71277": {
+		"71925": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.addresses"
 		},
-		"71278": {
+		"71926": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.phone"
 		},
-		"71279": {
+		"71927": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.groups"
 		},
-		"71280": {
+		"71928": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "__type"
 		},
-		"71281": {
+		"71929": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "__type.id"
 		},
-		"71282": {
+		"71930": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "__type.name"
 		},
-		"71283": {
+		"71931": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.metadata"
 		},
-		"71284": {
+		"71932": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.created_by"
 		},
-		"71285": {
+		"71933": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.deleted_at"
 		},
-		"71286": {
+		"71934": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.created_at"
 		},
-		"71287": {
+		"71935": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerDTO.updated_at"
 		},
-		"71288": {
+		"71936": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfigOrder"
 		},
-		"71289": {
+		"71937": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "__type"
 		},
-		"71290": {
+		"71938": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "__type.__index"
 		},
-		"71292": {
+		"71940": {
 			"packageName": "typedoc-generate-references",
 			"packagePath": "",
 			"qualifiedName": "__type"
 		},
-		"71293": {
+		"71941": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "InternalQueryOptions"
 		},
-		"71295": {
+		"71943": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.crossModuleJoins"
 		},
-		"71296": {
+		"71944": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig"
 		},
-		"71297": {
+		"71945": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.serviceName"
 		},
-		"71298": {
+		"71946": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.alias"
 		},
-		"71299": {
+		"71947": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.fieldAlias"
 		},
-		"71300": {
+		"71948": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71301": {
+		"71949": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.path"
 		},
-		"71302": {
+		"71950": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.forwardArgumentsOnPath"
 		},
-		"71303": {
+		"71951": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.primaryKeys"
 		},
-		"71304": {
+		"71952": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.relationships"
 		},
-		"71305": {
+		"71953": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.extends"
 		},
-		"71306": {
+		"71954": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71307": {
+		"71955": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.serviceName"
 		},
-		"71308": {
+		"71956": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"71309": {
+		"71957": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.relationship"
 		},
-		"71310": {
+		"71958": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.args"
 		},
-		"71311": {
+		"71959": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "ModuleJoinerRelationship"
 		},
-		"71312": {
+		"71960": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71313": {
+		"71961": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.deleteCascade"
 		},
-		"71314": {
+		"71962": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.filterable"
 		},
-		"71315": {
+		"71963": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.hasMany"
 		},
-		"71316": {
+		"71964": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "LinkModulesExtraFields"
 		},
-		"71317": {
+		"71965": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71318": {
+		"71966": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.type"
 		},
-		"71319": {
+		"71967": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.defaultValue"
 		},
-		"71320": {
+		"71968": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.nullable"
 		},
-		"71321": {
+		"71969": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.options"
 		},
-		"71322": {
+		"71970": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "Message"
 		},
-		"71323": {
+		"71971": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type"
 		},
-		"71324": {
+		"71972": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.options"
 		},
-		"71325": {
+		"71973": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "TData"
 		},
-		"71326": {
+		"71974": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "MessageAggregatorFormat"
 		},
-		"71327": {
+		"71975": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "MessageAggregatorFormat.groupBy"
 		},
-		"71328": {
+		"71976": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "MessageAggregatorFormat.sortBy"
 		},
-		"71329": {
+		"71977": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type"
 		},
-		"71330": {
+		"71978": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.__index"
 		},
-		"71332": {
+		"71980": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "MessageAggregatorFormat.internal"
 		},
-		"71333": {
+		"71981": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "RawMessageFormat"
 		},
-		"71335": {
+		"71983": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.eventName"
 		},
-		"71336": {
+		"71984": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.data"
 		},
-		"71337": {
+		"71985": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.source"
 		},
-		"71338": {
+		"71986": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.object"
 		},
-		"71339": {
+		"71987": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.action"
 		},
-		"71340": {
+		"71988": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.context"
 		},
-		"71341": {
+		"71989": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.options"
 		},
-		"71342": {
+		"71990": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "TData"
 		},
-		"71343": {
+		"71991": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO"
 		},
-		"71344": {
+		"71992": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.id"
 		},
-		"71345": {
+		"71993": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.address_name"
 		},
-		"71346": {
+		"71994": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.is_default_shipping"
 		},
-		"71347": {
+		"71995": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.is_default_billing"
 		},
-		"71348": {
+		"71996": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.customer_id"
 		},
-		"71349": {
+		"71997": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.company"
 		},
-		"71350": {
+		"71998": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.first_name"
 		},
-		"71351": {
+		"71999": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.last_name"
 		},
-		"71352": {
+		"72000": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.address_1"
 		},
-		"71353": {
+		"72001": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.address_2"
 		},
-		"71354": {
+		"72002": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.city"
 		},
-		"71355": {
+		"72003": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.country_code"
 		},
-		"71356": {
+		"72004": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.province"
 		},
-		"71357": {
+		"72005": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.postal_code"
 		},
-		"71358": {
+		"72006": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.phone"
 		},
-		"71359": {
+		"72007": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.metadata"
 		},
-		"71360": {
+		"72008": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.created_at"
 		},
-		"71361": {
+		"72009": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/customer/common.ts",
 			"qualifiedName": "CustomerAddressDTO.updated_at"
 		},
-		"71362": {
+		"72010": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "CrossModuleJoinSpec"
 		},
-		"71364": {
+		"72012": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.parent"
 		},
-		"71365": {
+		"72013": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.link"
 		},
-		"71366": {
+		"72014": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.target"
 		},
-		"71367": {
+		"72015": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias"
 		},
-		"71368": {
+		"72016": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias.name"
 		},
-		"71369": {
+		"72017": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias.entity"
 		},
-		"71370": {
+		"72018": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias.filterable"
 		},
-		"71371": {
+		"72019": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias.__internal"
 		},
-		"71372": {
+		"72020": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71373": {
+		"72021": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.crossjoinable"
 		},
-		"71374": {
+		"72022": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.tableName"
 		},
-		"71375": {
+		"72023": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.schema"
 		},
-		"71376": {
+		"72024": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.relations"
 		},
-		"71377": {
+		"72025": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71378": {
+		"72026": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"71379": {
+		"72027": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.foreignKey"
 		},
-		"71380": {
+		"72028": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.foreignKeyOwner"
 		},
-		"71381": {
+		"72029": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.isList"
 		},
-		"71382": {
+		"72030": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfigAlias.args"
 		},
-		"71383": {
+		"72031": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerRelationship"
 		},
-		"71385": {
+		"72033": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.alias"
 		},
-		"71386": {
+		"72034": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.foreignKey"
 		},
-		"71387": {
+		"72035": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.primaryKey"
 		},
-		"71388": {
+		"72036": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.serviceName"
 		},
-		"71389": {
+		"72037": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"71390": {
+		"72038": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.inverse"
 		},
-		"71391": {
+		"72039": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.isList"
 		},
-		"71392": {
+		"72040": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.args"
 		},
-		"71393": {
+		"72041": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "Event"
 		},
-		"71395": {
+		"72043": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.name"
 		},
-		"71396": {
+		"72044": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.metadata"
 		},
-		"71397": {
+		"72045": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.data"
 		},
-		"71398": {
+		"72046": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "TData"
 		},
-		"71399": {
+		"72047": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "EventBusEmitOptions"
+		},
+		"72049": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.orderingKey"
+		},
+		"72050": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.__index"
+		},
+		"72052": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "CrossModuleJoinLink"
 		},
-		"71401": {
+		"72054": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.schema"
 		},
-		"71402": {
+		"72055": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.table"
 		},
-		"71403": {
+		"72056": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.sourceKey"
 		},
-		"71404": {
+		"72057": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.targetKey"
 		},
-		"71405": {
+		"72058": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "CrossModuleJoinTarget"
 		},
-		"71407": {
+		"72060": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.schema"
 		},
-		"71408": {
+		"72061": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.table"
 		},
-		"71409": {
+		"72062": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.primaryKey"
 		},
-		"71410": {
+		"72063": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.filters"
 		},
-		"71411": {
+		"72064": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "EventMetadata"
 		},
-		"71412": {
+		"72065": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type"
 		},
-		"71413": {
+		"72066": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.eventGroupId"
 		},
-		"71414": {
+		"72067": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.created_at"
 		},
-		"71415": {
+		"72068": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.published_at"
 		},
-		"71416": {
+		"72069": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "FilterQuery"
 		},
-		"71417": {
+		"72070": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "T"
 		},
-		"71418": {
+		"72071": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "Prev"
 		},
-		"71419": {
+		"72072": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "Constructor"
 		},
-		"71420": {
+		"72073": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71421": {
+		"72074": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71422": {
+		"72075": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71423": {
+		"72076": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"71424": {
+		"72077": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "args"
 		},
-		"71425": {
+		"72078": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "T"
 		},
-		"71426": {
+		"72079": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "FilterQueryProperties"
 		},
-		"71427": {
+		"72080": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type"
 		},
-		"71428": {
+		"72081": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.__index"
 		},
-		"71430": {
+		"72083": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "T"
 		},
-		"71431": {
+		"72084": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "Prev"
 		},
-		"71432": {
+		"72085": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "OperatorMap"
 		},
-		"71434": {
+		"72087": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$and"
 		},
-		"71435": {
+		"72088": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$or"
 		},
-		"71436": {
+		"72089": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$eq"
 		},
-		"71437": {
+		"72090": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$ne"
 		},
-		"71438": {
+		"72091": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$in"
 		},
-		"71439": {
+		"72092": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$nin"
 		},
-		"71440": {
+		"72093": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$not"
 		},
-		"71441": {
+		"72094": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$gt"
 		},
-		"71442": {
+		"72095": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$gte"
 		},
-		"71443": {
+		"72096": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$lt"
 		},
-		"71444": {
+		"72097": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$lte"
 		},
-		"71445": {
+		"72098": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$like"
 		},
-		"71446": {
+		"72099": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$re"
 		},
-		"71447": {
+		"72100": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$ilike"
 		},
-		"71448": {
+		"72101": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$fulltext"
 		},
-		"71449": {
+		"72102": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$overlap"
 		},
-		"71450": {
+		"72103": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$contains"
 		},
-		"71451": {
+		"72104": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$contained"
 		},
-		"71452": {
+		"72105": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.$exists"
 		},
-		"71453": {
+		"72106": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "T"
 		},
-		"71454": {
+		"72107": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "PrevLimit"
 		},
-		"71455": {
+		"72108": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "Query"
 		},
-		"71456": {
+		"72109": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "T"
 		},
-		"71457": {
+		"72110": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "ExpandScalar"
 		},
-		"71458": {
+		"72111": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "T"
 		},
-		"71459": {
+		"72112": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "Scalar"
 		},
-		"71460": {
+		"72113": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type"
 		},
-		"71461": {
+		"72114": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.toHexString"
 		},
-		"71462": {
+		"72115": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.toHexString"
 		},
-		"71463": {
+		"72116": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "FilterValue"
 		},
-		"71464": {
+		"72117": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "T"
 		},
-		"71465": {
+		"72118": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "FilterValue2"
 		},
-		"71466": {
+		"72119": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "T"
 		},
-		"71467": {
+		"72120": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "Primary"
 		},
-		"71468": {
+		"72121": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type"
 		},
-		"71469": {
+		"72122": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.[PrimaryKeyType]"
 		},
-		"71470": {
+		"72123": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type"
 		},
-		"71471": {
+		"72124": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type._id"
 		},
-		"71472": {
+		"72125": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type"
 		},
-		"71473": {
+		"72126": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.uuid"
 		},
-		"71474": {
+		"72127": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type"
 		},
-		"71475": {
+		"72128": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "__type.id"
 		},
-		"71476": {
+		"72129": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "T"
 		},
-		"71477": {
+		"72130": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "ReadonlyPrimary"
 		},
-		"71478": {
+		"72131": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "T"
@@ -13525,7 +13654,7 @@
 			"1": "../../../../packages/plugins/loyalty/src/types/loyalty/service.ts"
 		},
 		"reflections": {
-			"1": 71081
+			"1": 71729
 		}
 	}
 }

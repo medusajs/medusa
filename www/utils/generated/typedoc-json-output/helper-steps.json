@@ -1,20 +1,20 @@
 {
 	"schemaVersion": "2.0",
-	"id": 49062,
+	"id": 49348,
 	"name": "helper-steps",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 49063,
+			"id": 49349,
 			"name": "CreateEntitiesStepType",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 49064,
+					"id": 49350,
 					"name": "moduleRegistrationName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -32,7 +32,7 @@
 							"fileName": "core-flows/src/common/steps/create-entities.ts",
 							"line": 7,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-entities.ts#L7"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-entities.ts#L7"
 						}
 					],
 					"type": {
@@ -41,7 +41,7 @@
 					}
 				},
 				{
-					"id": 49065,
+					"id": 49351,
 					"name": "invokeMethod",
 					"variant": "declaration",
 					"kind": 1024,
@@ -59,7 +59,7 @@
 							"fileName": "core-flows/src/common/steps/create-entities.ts",
 							"line": 11,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-entities.ts#L11"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-entities.ts#L11"
 						}
 					],
 					"type": {
@@ -68,7 +68,7 @@
 					}
 				},
 				{
-					"id": 49066,
+					"id": 49352,
 					"name": "compensateMethod",
 					"variant": "declaration",
 					"kind": 1024,
@@ -86,7 +86,7 @@
 							"fileName": "core-flows/src/common/steps/create-entities.ts",
 							"line": 15,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-entities.ts#L15"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-entities.ts#L15"
 						}
 					],
 					"type": {
@@ -95,7 +95,7 @@
 					}
 				},
 				{
-					"id": 49067,
+					"id": 49353,
 					"name": "entityIdentifier",
 					"variant": "declaration",
 					"kind": 1024,
@@ -115,7 +115,7 @@
 							"fileName": "core-flows/src/common/steps/create-entities.ts",
 							"line": 19,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-entities.ts#L19"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-entities.ts#L19"
 						}
 					],
 					"type": {
@@ -124,7 +124,7 @@
 					}
 				},
 				{
-					"id": 49068,
+					"id": 49354,
 					"name": "data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -142,7 +142,7 @@
 							"fileName": "core-flows/src/common/steps/create-entities.ts",
 							"line": 24,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-entities.ts#L24"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-entities.ts#L24"
 						}
 					],
 					"type": {
@@ -158,11 +158,11 @@
 				{
 					"title": "Properties",
 					"children": [
-						49064,
-						49065,
-						49066,
-						49067,
-						49068
+						49350,
+						49351,
+						49352,
+						49353,
+						49354
 					]
 				}
 			],
@@ -171,12 +171,12 @@
 					"fileName": "core-flows/src/common/steps/create-entities.ts",
 					"line": 3,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-entities.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-entities.ts#L3"
 				}
 			]
 		},
 		{
-			"id": 49069,
+			"id": 49355,
 			"name": "createEntitiesStepId",
 			"variant": "declaration",
 			"kind": 32,
@@ -188,7 +188,7 @@
 					"fileName": "core-flows/src/common/steps/create-entities.ts",
 					"line": 27,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-entities.ts#L27"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-entities.ts#L27"
 				}
 			],
 			"type": {
@@ -198,7 +198,7 @@
 			"defaultValue": "\"create-entities-step\""
 		},
 		{
-			"id": 49070,
+			"id": 49356,
 			"name": "createEntitiesStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -224,7 +224,7 @@
 			},
 			"children": [
 				{
-					"id": 49079,
+					"id": 49365,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -242,7 +242,7 @@
 					}
 				},
 				{
-					"id": 49080,
+					"id": 49366,
 					"name": "__step__",
 					"variant": "declaration",
 					"kind": 1024,
@@ -264,8 +264,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						49079,
-						49080
+						49365,
+						49366
 					]
 				}
 			],
@@ -274,12 +274,12 @@
 					"fileName": "core-flows/src/common/steps/create-entities.ts",
 					"line": 47,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-entities.ts#L47"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-entities.ts#L47"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49071,
+					"id": 49357,
 					"name": "createEntitiesStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -308,12 +308,12 @@
 							"fileName": "core-flows/src/common/steps/create-entities.ts",
 							"line": 47,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-entities.ts#L47"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-entities.ts#L47"
 						}
 					],
 					"parameters": [
 						{
-							"id": 49072,
+							"id": 49358,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
@@ -323,7 +323,7 @@
 								"types": [
 									{
 										"type": "reference",
-										"target": 49063,
+										"target": 49349,
 										"name": "CreateEntitiesStepType",
 										"package": "@medusajs/core-flows"
 									},
@@ -337,7 +337,7 @@
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 49063,
+												"target": 49349,
 												"name": "CreateEntitiesStepType",
 												"package": "@medusajs/core-flows"
 											}
@@ -381,14 +381,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 49073,
+									"id": 49359,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 49074,
+											"id": 49360,
 											"name": "config",
 											"variant": "declaration",
 											"kind": 2048,
@@ -402,7 +402,7 @@
 											],
 											"signatures": [
 												{
-													"id": 49075,
+													"id": 49361,
 													"name": "config",
 													"variant": "signature",
 													"kind": 4096,
@@ -416,7 +416,7 @@
 													],
 													"parameters": [
 														{
-															"id": 49076,
+															"id": 49362,
 															"name": "config",
 															"variant": "param",
 															"kind": 32768,
@@ -427,14 +427,14 @@
 																	{
 																		"type": "reflection",
 																		"declaration": {
-																			"id": 49077,
+																			"id": 49363,
 																			"name": "__type",
 																			"variant": "declaration",
 																			"kind": 65536,
 																			"flags": {},
 																			"children": [
 																				{
-																					"id": 49078,
+																					"id": 49364,
 																					"name": "name",
 																					"variant": "declaration",
 																					"kind": 1024,
@@ -458,7 +458,7 @@
 																				{
 																					"title": "Properties",
 																					"children": [
-																						49078
+																						49364
 																					]
 																				}
 																			]
@@ -505,7 +505,7 @@
 										{
 											"title": "Methods",
 											"children": [
-												49074
+												49360
 											]
 										}
 									]
@@ -536,7 +536,7 @@
 			]
 		},
 		{
-			"id": 49081,
+			"id": 49367,
 			"name": "createLinksStepId",
 			"variant": "declaration",
 			"kind": 32,
@@ -548,7 +548,7 @@
 					"fileName": "core-flows/src/common/steps/create-remote-links.ts",
 					"line": 6,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-remote-links.ts#L6"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-remote-links.ts#L6"
 				}
 			],
 			"type": {
@@ -558,7 +558,7 @@
 			"defaultValue": "\"create-remote-links\""
 		},
 		{
-			"id": 49082,
+			"id": 49368,
 			"name": "createRemoteLinkStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -584,7 +584,7 @@
 			},
 			"children": [
 				{
-					"id": 49091,
+					"id": 49377,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -602,7 +602,7 @@
 					}
 				},
 				{
-					"id": 49092,
+					"id": 49378,
 					"name": "__step__",
 					"variant": "declaration",
 					"kind": 1024,
@@ -624,8 +624,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						49091,
-						49092
+						49377,
+						49378
 					]
 				}
 			],
@@ -634,12 +634,12 @@
 					"fileName": "core-flows/src/common/steps/create-remote-links.ts",
 					"line": 22,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-remote-links.ts#L22"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-remote-links.ts#L22"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49083,
+					"id": 49369,
 					"name": "createRemoteLinkStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -668,12 +668,12 @@
 							"fileName": "core-flows/src/common/steps/create-remote-links.ts",
 							"line": 22,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/create-remote-links.ts#L22"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/create-remote-links.ts#L22"
 						}
 					],
 					"parameters": [
 						{
-							"id": 49084,
+							"id": 49370,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
@@ -767,14 +767,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 49085,
+									"id": 49371,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 49086,
+											"id": 49372,
 											"name": "config",
 											"variant": "declaration",
 											"kind": 2048,
@@ -788,7 +788,7 @@
 											],
 											"signatures": [
 												{
-													"id": 49087,
+													"id": 49373,
 													"name": "config",
 													"variant": "signature",
 													"kind": 4096,
@@ -802,7 +802,7 @@
 													],
 													"parameters": [
 														{
-															"id": 49088,
+															"id": 49374,
 															"name": "config",
 															"variant": "param",
 															"kind": 32768,
@@ -813,14 +813,14 @@
 																	{
 																		"type": "reflection",
 																		"declaration": {
-																			"id": 49089,
+																			"id": 49375,
 																			"name": "__type",
 																			"variant": "declaration",
 																			"kind": 65536,
 																			"flags": {},
 																			"children": [
 																				{
-																					"id": 49090,
+																					"id": 49376,
 																					"name": "name",
 																					"variant": "declaration",
 																					"kind": 1024,
@@ -844,7 +844,7 @@
 																				{
 																					"title": "Properties",
 																					"children": [
-																						49090
+																						49376
 																					]
 																				}
 																			]
@@ -897,7 +897,7 @@
 										{
 											"title": "Methods",
 											"children": [
-												49086
+												49372
 											]
 										}
 									]
@@ -934,14 +934,14 @@
 			]
 		},
 		{
-			"id": 49106,
+			"id": 49392,
 			"name": "DeleteEntitiesStepType",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 49107,
+					"id": 49393,
 					"name": "moduleRegistrationName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -959,7 +959,7 @@
 							"fileName": "core-flows/src/common/steps/delete-entities.ts",
 							"line": 7,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/delete-entities.ts#L7"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/delete-entities.ts#L7"
 						}
 					],
 					"type": {
@@ -968,7 +968,7 @@
 					}
 				},
 				{
-					"id": 49108,
+					"id": 49394,
 					"name": "invokeMethod",
 					"variant": "declaration",
 					"kind": 1024,
@@ -986,7 +986,7 @@
 							"fileName": "core-flows/src/common/steps/delete-entities.ts",
 							"line": 11,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/delete-entities.ts#L11"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/delete-entities.ts#L11"
 						}
 					],
 					"type": {
@@ -995,7 +995,7 @@
 					}
 				},
 				{
-					"id": 49109,
+					"id": 49395,
 					"name": "compensateMethod",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1013,7 +1013,7 @@
 							"fileName": "core-flows/src/common/steps/delete-entities.ts",
 							"line": 15,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/delete-entities.ts#L15"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/delete-entities.ts#L15"
 						}
 					],
 					"type": {
@@ -1022,7 +1022,7 @@
 					}
 				},
 				{
-					"id": 49110,
+					"id": 49396,
 					"name": "entityIdentifier",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1042,7 +1042,7 @@
 							"fileName": "core-flows/src/common/steps/delete-entities.ts",
 							"line": 20,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/delete-entities.ts#L20"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/delete-entities.ts#L20"
 						}
 					],
 					"type": {
@@ -1051,7 +1051,7 @@
 					}
 				},
 				{
-					"id": 49111,
+					"id": 49397,
 					"name": "data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1069,7 +1069,7 @@
 							"fileName": "core-flows/src/common/steps/delete-entities.ts",
 							"line": 25,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/delete-entities.ts#L25"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/delete-entities.ts#L25"
 						}
 					],
 					"type": {
@@ -1085,11 +1085,11 @@
 				{
 					"title": "Properties",
 					"children": [
-						49107,
-						49108,
-						49109,
-						49110,
-						49111
+						49393,
+						49394,
+						49395,
+						49396,
+						49397
 					]
 				}
 			],
@@ -1098,12 +1098,12 @@
 					"fileName": "core-flows/src/common/steps/delete-entities.ts",
 					"line": 3,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/delete-entities.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/delete-entities.ts#L3"
 				}
 			]
 		},
 		{
-			"id": 49112,
+			"id": 49398,
 			"name": "deleteEntitiesStepId",
 			"variant": "declaration",
 			"kind": 32,
@@ -1115,7 +1115,7 @@
 					"fileName": "core-flows/src/common/steps/delete-entities.ts",
 					"line": 28,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/delete-entities.ts#L28"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/delete-entities.ts#L28"
 				}
 			],
 			"type": {
@@ -1125,7 +1125,7 @@
 			"defaultValue": "\"delete-entities-step\""
 		},
 		{
-			"id": 49113,
+			"id": 49399,
 			"name": "deleteEntitiesStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -1151,7 +1151,7 @@
 			},
 			"children": [
 				{
-					"id": 49116,
+					"id": 49402,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1169,7 +1169,7 @@
 					}
 				},
 				{
-					"id": 49117,
+					"id": 49403,
 					"name": "__step__",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1191,8 +1191,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						49116,
-						49117
+						49402,
+						49403
 					]
 				}
 			],
@@ -1201,12 +1201,12 @@
 					"fileName": "core-flows/src/common/steps/delete-entities.ts",
 					"line": 40,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/delete-entities.ts#L40"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/delete-entities.ts#L40"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49114,
+					"id": 49400,
 					"name": "deleteEntitiesStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -1235,12 +1235,12 @@
 							"fileName": "core-flows/src/common/steps/delete-entities.ts",
 							"line": 40,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/delete-entities.ts#L40"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/delete-entities.ts#L40"
 						}
 					],
 					"parameters": [
 						{
-							"id": 49115,
+							"id": 49401,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
@@ -1250,7 +1250,7 @@
 								"types": [
 									{
 										"type": "reference",
-										"target": 49106,
+										"target": 49392,
 										"name": "DeleteEntitiesStepType",
 										"package": "@medusajs/core-flows"
 									},
@@ -1264,7 +1264,7 @@
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 49106,
+												"target": 49392,
 												"name": "DeleteEntitiesStepType",
 												"package": "@medusajs/core-flows"
 											}
@@ -1284,7 +1284,7 @@
 			]
 		},
 		{
-			"id": 49093,
+			"id": 49379,
 			"name": "DismissRemoteLinksStepInput",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -1294,7 +1294,7 @@
 					"fileName": "core-flows/src/common/steps/dismiss-remote-links.ts",
 					"line": 7,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/dismiss-remote-links.ts#L7"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/dismiss-remote-links.ts#L7"
 				}
 			],
 			"type": {
@@ -1327,7 +1327,7 @@
 			}
 		},
 		{
-			"id": 49094,
+			"id": 49380,
 			"name": "dismissRemoteLinkStepId",
 			"variant": "declaration",
 			"kind": 32,
@@ -1339,7 +1339,7 @@
 					"fileName": "core-flows/src/common/steps/dismiss-remote-links.ts",
 					"line": 10,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/dismiss-remote-links.ts#L10"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/dismiss-remote-links.ts#L10"
 				}
 			],
 			"type": {
@@ -1349,7 +1349,7 @@
 			"defaultValue": "\"dismiss-remote-links\""
 		},
 		{
-			"id": 49095,
+			"id": 49381,
 			"name": "dismissRemoteLinkStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -1375,7 +1375,7 @@
 			},
 			"children": [
 				{
-					"id": 49104,
+					"id": 49390,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1393,7 +1393,7 @@
 					}
 				},
 				{
-					"id": 49105,
+					"id": 49391,
 					"name": "__step__",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1415,8 +1415,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						49104,
-						49105
+						49390,
+						49391
 					]
 				}
 			],
@@ -1425,12 +1425,12 @@
 					"fileName": "core-flows/src/common/steps/dismiss-remote-links.ts",
 					"line": 26,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/dismiss-remote-links.ts#L26"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/dismiss-remote-links.ts#L26"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49096,
+					"id": 49382,
 					"name": "dismissRemoteLinkStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -1459,12 +1459,12 @@
 							"fileName": "core-flows/src/common/steps/dismiss-remote-links.ts",
 							"line": 26,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/dismiss-remote-links.ts#L26"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/dismiss-remote-links.ts#L26"
 						}
 					],
 					"parameters": [
 						{
-							"id": 49097,
+							"id": 49383,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
@@ -1474,7 +1474,7 @@
 								"types": [
 									{
 										"type": "reference",
-										"target": 49093,
+										"target": 49379,
 										"name": "DismissRemoteLinksStepInput",
 										"package": "@medusajs/core-flows"
 									},
@@ -1488,7 +1488,7 @@
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 49093,
+												"target": 49379,
 												"name": "DismissRemoteLinksStepInput",
 												"package": "@medusajs/core-flows"
 											}
@@ -1544,14 +1544,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 49098,
+									"id": 49384,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 49099,
+											"id": 49385,
 											"name": "config",
 											"variant": "declaration",
 											"kind": 2048,
@@ -1565,7 +1565,7 @@
 											],
 											"signatures": [
 												{
-													"id": 49100,
+													"id": 49386,
 													"name": "config",
 													"variant": "signature",
 													"kind": 4096,
@@ -1579,7 +1579,7 @@
 													],
 													"parameters": [
 														{
-															"id": 49101,
+															"id": 49387,
 															"name": "config",
 															"variant": "param",
 															"kind": 32768,
@@ -1590,14 +1590,14 @@
 																	{
 																		"type": "reflection",
 																		"declaration": {
-																			"id": 49102,
+																			"id": 49388,
 																			"name": "__type",
 																			"variant": "declaration",
 																			"kind": 65536,
 																			"flags": {},
 																			"children": [
 																				{
-																					"id": 49103,
+																					"id": 49389,
 																					"name": "name",
 																					"variant": "declaration",
 																					"kind": 1024,
@@ -1621,7 +1621,7 @@
 																				{
 																					"title": "Properties",
 																					"children": [
-																						49103
+																						49389
 																					]
 																				}
 																			]
@@ -1674,7 +1674,7 @@
 										{
 											"title": "Methods",
 											"children": [
-												49099
+												49385
 											]
 										}
 									]
@@ -1711,7 +1711,7 @@
 			]
 		},
 		{
-			"id": 49118,
+			"id": 49404,
 			"name": "emitEventStepId",
 			"variant": "declaration",
 			"kind": 32,
@@ -1721,9 +1721,9 @@
 			"sources": [
 				{
 					"fileName": "core-flows/src/common/steps/emit-event.ts",
-					"line": 41,
+					"line": 42,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/emit-event.ts#L41"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/emit-event.ts#L42"
 				}
 			],
 			"type": {
@@ -1733,7 +1733,7 @@
 			"defaultValue": "\"emit-event-step\""
 		},
 		{
-			"id": 49119,
+			"id": 49405,
 			"name": "emitEventStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -1787,7 +1787,7 @@
 			},
 			"children": [
 				{
-					"id": 49140,
+					"id": 49426,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1805,7 +1805,7 @@
 					}
 				},
 				{
-					"id": 49141,
+					"id": 49427,
 					"name": "__step__",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1827,22 +1827,22 @@
 				{
 					"title": "Properties",
 					"children": [
-						49140,
-						49141
+						49426,
+						49427
 					]
 				}
 			],
 			"sources": [
 				{
 					"fileName": "core-flows/src/common/steps/emit-event.ts",
-					"line": 76,
+					"line": 77,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/emit-event.ts#L76"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/emit-event.ts#L77"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49120,
+					"id": 49406,
 					"name": "emitEventStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -1897,14 +1897,14 @@
 					"sources": [
 						{
 							"fileName": "core-flows/src/common/steps/emit-event.ts",
-							"line": 76,
+							"line": 77,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/emit-event.ts#L76"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/emit-event.ts#L77"
 						}
 					],
 					"parameters": [
 						{
-							"id": 49121,
+							"id": 49407,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
@@ -1954,14 +1954,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 49122,
+									"id": 49408,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 49123,
+											"id": 49409,
 											"name": "eventGroupId",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1969,9 +1969,9 @@
 											"sources": [
 												{
 													"fileName": "core-flows/src/common/steps/emit-event.ts",
-													"line": 115,
+													"line": 116,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/emit-event.ts#L115"
+													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/emit-event.ts#L116"
 												}
 											],
 											"type": {
@@ -1990,7 +1990,7 @@
 											"defaultValue": "context.eventGroupId"
 										},
 										{
-											"id": 49124,
+											"id": 49410,
 											"name": "eventName",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1998,9 +1998,9 @@
 											"sources": [
 												{
 													"fileName": "core-flows/src/common/steps/emit-event.ts",
-													"line": 116,
+													"line": 117,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/emit-event.ts#L116"
+													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/emit-event.ts#L117"
 												}
 											],
 											"type": {
@@ -2014,8 +2014,8 @@
 										{
 											"title": "Properties",
 											"children": [
-												49123,
-												49124
+												49409,
+												49410
 											]
 										}
 									]
@@ -2032,14 +2032,14 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 49125,
+											"id": 49411,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 49126,
+													"id": 49412,
 													"name": "eventGroupId",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2047,9 +2047,9 @@
 													"sources": [
 														{
 															"fileName": "core-flows/src/common/steps/emit-event.ts",
-															"line": 115,
+															"line": 116,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/emit-event.ts#L115"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/emit-event.ts#L116"
 														}
 													],
 													"type": {
@@ -2068,7 +2068,7 @@
 													"defaultValue": "context.eventGroupId"
 												},
 												{
-													"id": 49127,
+													"id": 49413,
 													"name": "eventName",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2076,9 +2076,9 @@
 													"sources": [
 														{
 															"fileName": "core-flows/src/common/steps/emit-event.ts",
-															"line": 116,
+															"line": 117,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/emit-event.ts#L116"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/emit-event.ts#L117"
 														}
 													],
 													"type": {
@@ -2092,8 +2092,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														49126,
-														49127
+														49412,
+														49413
 													]
 												}
 											]
@@ -2106,14 +2106,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 49128,
+									"id": 49414,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 49129,
+											"id": 49415,
 											"name": "config",
 											"variant": "declaration",
 											"kind": 2048,
@@ -2127,7 +2127,7 @@
 											],
 											"signatures": [
 												{
-													"id": 49130,
+													"id": 49416,
 													"name": "config",
 													"variant": "signature",
 													"kind": 4096,
@@ -2141,7 +2141,7 @@
 													],
 													"parameters": [
 														{
-															"id": 49131,
+															"id": 49417,
 															"name": "config",
 															"variant": "param",
 															"kind": 32768,
@@ -2152,14 +2152,14 @@
 																	{
 																		"type": "reflection",
 																		"declaration": {
-																			"id": 49132,
+																			"id": 49418,
 																			"name": "__type",
 																			"variant": "declaration",
 																			"kind": 65536,
 																			"flags": {},
 																			"children": [
 																				{
-																					"id": 49133,
+																					"id": 49419,
 																					"name": "name",
 																					"variant": "declaration",
 																					"kind": 1024,
@@ -2183,7 +2183,7 @@
 																				{
 																					"title": "Properties",
 																					"children": [
-																						49133
+																						49419
 																					]
 																				}
 																			]
@@ -2214,14 +2214,14 @@
 															{
 																"type": "reflection",
 																"declaration": {
-																	"id": 49134,
+																	"id": 49420,
 																	"name": "__type",
 																	"variant": "declaration",
 																	"kind": 65536,
 																	"flags": {},
 																	"children": [
 																		{
-																			"id": 49135,
+																			"id": 49421,
 																			"name": "eventGroupId",
 																			"variant": "declaration",
 																			"kind": 1024,
@@ -2229,9 +2229,9 @@
 																			"sources": [
 																				{
 																					"fileName": "core-flows/src/common/steps/emit-event.ts",
-																					"line": 115,
+																					"line": 116,
 																					"character": 6,
-																					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/emit-event.ts#L115"
+																					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/emit-event.ts#L116"
 																				}
 																			],
 																			"type": {
@@ -2250,7 +2250,7 @@
 																			"defaultValue": "context.eventGroupId"
 																		},
 																		{
-																			"id": 49136,
+																			"id": 49422,
 																			"name": "eventName",
 																			"variant": "declaration",
 																			"kind": 1024,
@@ -2258,9 +2258,9 @@
 																			"sources": [
 																				{
 																					"fileName": "core-flows/src/common/steps/emit-event.ts",
-																					"line": 116,
+																					"line": 117,
 																					"character": 6,
-																					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/emit-event.ts#L116"
+																					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/emit-event.ts#L117"
 																				}
 																			],
 																			"type": {
@@ -2274,8 +2274,8 @@
 																		{
 																			"title": "Properties",
 																			"children": [
-																				49135,
-																				49136
+																				49421,
+																				49422
 																			]
 																		}
 																	]
@@ -2293,7 +2293,7 @@
 										{
 											"title": "Methods",
 											"children": [
-												49129
+												49415
 											]
 										}
 									]
@@ -2310,14 +2310,14 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 49137,
+											"id": 49423,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 49138,
+													"id": 49424,
 													"name": "eventGroupId",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2325,9 +2325,9 @@
 													"sources": [
 														{
 															"fileName": "core-flows/src/common/steps/emit-event.ts",
-															"line": 115,
+															"line": 116,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/emit-event.ts#L115"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/emit-event.ts#L116"
 														}
 													],
 													"type": {
@@ -2346,7 +2346,7 @@
 													"defaultValue": "context.eventGroupId"
 												},
 												{
-													"id": 49139,
+													"id": 49425,
 													"name": "eventName",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2354,9 +2354,9 @@
 													"sources": [
 														{
 															"fileName": "core-flows/src/common/steps/emit-event.ts",
-															"line": 116,
+															"line": 117,
 															"character": 6,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/emit-event.ts#L116"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/emit-event.ts#L117"
 														}
 													],
 													"type": {
@@ -2370,8 +2370,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														49138,
-														49139
+														49424,
+														49425
 													]
 												}
 											]
@@ -2387,14 +2387,14 @@
 			]
 		},
 		{
-			"id": 49242,
+			"id": 49528,
 			"name": "GetTranslatedLineItemsStepInput",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 49244,
+					"id": 49530,
 					"name": "items",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2404,7 +2404,7 @@
 							"fileName": "core-flows/src/common/steps/get-translated-line-items.ts",
 							"line": 11,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L11"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L11"
 						}
 					],
 					"type": {
@@ -2414,7 +2414,7 @@
 								"type": "array",
 								"elementType": {
 									"type": "reference",
-									"target": 49243,
+									"target": 49529,
 									"name": "T",
 									"package": "@medusajs/core-flows",
 									"qualifiedName": "GetTranslatedLineItemsStepInput.T",
@@ -2429,7 +2429,7 @@
 					}
 				},
 				{
-					"id": 49245,
+					"id": 49531,
 					"name": "variants",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2439,7 +2439,7 @@
 							"fileName": "core-flows/src/common/steps/get-translated-line-items.ts",
 							"line": 12,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L12"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L12"
 						}
 					],
 					"type": {
@@ -2469,7 +2469,7 @@
 					}
 				},
 				{
-					"id": 49246,
+					"id": 49532,
 					"name": "locale",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2479,7 +2479,7 @@
 							"fileName": "core-flows/src/common/steps/get-translated-line-items.ts",
 							"line": 13,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L13"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L13"
 						}
 					],
 					"type": {
@@ -2505,9 +2505,9 @@
 				{
 					"title": "Properties",
 					"children": [
-						49244,
-						49245,
-						49246
+						49530,
+						49531,
+						49532
 					]
 				}
 			],
@@ -2516,12 +2516,12 @@
 					"fileName": "core-flows/src/common/steps/get-translated-line-items.ts",
 					"line": 10,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L10"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L10"
 				}
 			],
 			"typeParameters": [
 				{
-					"id": 49243,
+					"id": 49529,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -2530,7 +2530,7 @@
 			]
 		},
 		{
-			"id": 49247,
+			"id": 49533,
 			"name": "getTranslatedLineItemsStepId",
 			"variant": "declaration",
 			"kind": 32,
@@ -2542,7 +2542,7 @@
 					"fileName": "core-flows/src/common/steps/get-translated-line-items.ts",
 					"line": 16,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L16"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L16"
 				}
 			],
 			"type": {
@@ -2552,7 +2552,7 @@
 			"defaultValue": "\"get-translated-line-items\""
 		},
 		{
-			"id": 49248,
+			"id": 49534,
 			"name": "getTranslatedLineItemsStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -2570,12 +2570,12 @@
 					"fileName": "core-flows/src/common/steps/get-translated-line-items.ts",
 					"line": 42,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L42"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L42"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49249,
+					"id": 49535,
 					"name": "getTranslatedLineItemsStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -2593,12 +2593,12 @@
 							"fileName": "core-flows/src/common/steps/get-translated-line-items.ts",
 							"line": 42,
 							"character": 42,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L42"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-line-items.ts#L42"
 						}
 					],
 					"typeParameters": [
 						{
-							"id": 49250,
+							"id": 49536,
 							"name": "T",
 							"variant": "typeParam",
 							"kind": 131072,
@@ -2607,18 +2607,18 @@
 					],
 					"parameters": [
 						{
-							"id": 49251,
+							"id": 49537,
 							"name": "data",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 49242,
+								"target": 49528,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 49250,
+										"target": 49536,
 										"name": "T",
 										"package": "@medusajs/core-flows",
 										"refersToTypeParameter": true
@@ -2636,7 +2636,7 @@
 								"type": "array",
 								"elementType": {
 									"type": "reference",
-									"target": 49250,
+									"target": 49536,
 									"name": "T",
 									"package": "@medusajs/core-flows",
 									"refersToTypeParameter": true
@@ -2654,7 +2654,7 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 49250,
+											"target": 49536,
 											"name": "T",
 											"package": "@medusajs/core-flows",
 											"refersToTypeParameter": true
@@ -2667,14 +2667,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 49252,
+									"id": 49538,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 49253,
+											"id": 49539,
 											"name": "config",
 											"variant": "declaration",
 											"kind": 2048,
@@ -2688,7 +2688,7 @@
 											],
 											"signatures": [
 												{
-													"id": 49254,
+													"id": 49540,
 													"name": "config",
 													"variant": "signature",
 													"kind": 4096,
@@ -2702,7 +2702,7 @@
 													],
 													"parameters": [
 														{
-															"id": 49255,
+															"id": 49541,
 															"name": "config",
 															"variant": "param",
 															"kind": 32768,
@@ -2713,14 +2713,14 @@
 																	{
 																		"type": "reflection",
 																		"declaration": {
-																			"id": 49256,
+																			"id": 49542,
 																			"name": "__type",
 																			"variant": "declaration",
 																			"kind": 65536,
 																			"flags": {},
 																			"children": [
 																				{
-																					"id": 49257,
+																					"id": 49543,
 																					"name": "name",
 																					"variant": "declaration",
 																					"kind": 1024,
@@ -2744,7 +2744,7 @@
 																				{
 																					"title": "Properties",
 																					"children": [
-																						49257
+																						49543
 																					]
 																				}
 																			]
@@ -2776,7 +2776,7 @@
 																"type": "array",
 																"elementType": {
 																	"type": "reference",
-																	"target": 49250,
+																	"target": 49536,
 																	"name": "T",
 																	"package": "@medusajs/core-flows",
 																	"refersToTypeParameter": true
@@ -2794,7 +2794,7 @@
 										{
 											"title": "Methods",
 											"children": [
-												49253
+												49539
 											]
 										}
 									]
@@ -2812,7 +2812,7 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 49250,
+											"target": 49536,
 											"name": "T",
 											"package": "@medusajs/core-flows",
 											"refersToTypeParameter": true
@@ -2828,7 +2828,7 @@
 			]
 		},
 		{
-			"id": 49258,
+			"id": 49544,
 			"name": "getTranslatedShippingOptionsStepId",
 			"variant": "declaration",
 			"kind": 32,
@@ -2840,7 +2840,7 @@
 					"fileName": "core-flows/src/common/steps/get-translated-shipping-option.ts",
 					"line": 5,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L5"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L5"
 				}
 			],
 			"type": {
@@ -2850,14 +2850,14 @@
 			"defaultValue": "\"get-translated-shipping-options\""
 		},
 		{
-			"id": 49259,
+			"id": 49545,
 			"name": "GetTranslatedShippingOptionsStepInput",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 49260,
+					"id": 49546,
 					"name": "shippingOptions",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2875,7 +2875,7 @@
 							"fileName": "core-flows/src/common/steps/get-translated-shipping-option.ts",
 							"line": 12,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L12"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L12"
 						}
 					],
 					"type": {
@@ -2893,7 +2893,7 @@
 					}
 				},
 				{
-					"id": 49261,
+					"id": 49547,
 					"name": "locale",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2911,7 +2911,7 @@
 							"fileName": "core-flows/src/common/steps/get-translated-shipping-option.ts",
 							"line": 16,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L16"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L16"
 						}
 					],
 					"type": {
@@ -2924,8 +2924,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						49260,
-						49261
+						49546,
+						49547
 					]
 				}
 			],
@@ -2934,12 +2934,12 @@
 					"fileName": "core-flows/src/common/steps/get-translated-shipping-option.ts",
 					"line": 8,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L8"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L8"
 				}
 			]
 		},
 		{
-			"id": 49262,
+			"id": 49548,
 			"name": "getTranslatedShippingOptionsStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -2974,7 +2974,7 @@
 			},
 			"children": [
 				{
-					"id": 49271,
+					"id": 49557,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2992,7 +2992,7 @@
 					}
 				},
 				{
-					"id": 49272,
+					"id": 49558,
 					"name": "__step__",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3014,8 +3014,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						49271,
-						49272
+						49557,
+						49558
 					]
 				}
 			],
@@ -3024,12 +3024,12 @@
 					"fileName": "core-flows/src/common/steps/get-translated-shipping-option.ts",
 					"line": 37,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L37"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L37"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49263,
+					"id": 49549,
 					"name": "getTranslatedShippingOptionsStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -3067,12 +3067,12 @@
 							"fileName": "core-flows/src/common/steps/get-translated-shipping-option.ts",
 							"line": 37,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L37"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/get-translated-shipping-option.ts#L37"
 						}
 					],
 					"parameters": [
 						{
-							"id": 49264,
+							"id": 49550,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
@@ -3082,7 +3082,7 @@
 								"types": [
 									{
 										"type": "reference",
-										"target": 49259,
+										"target": 49545,
 										"name": "GetTranslatedShippingOptionsStepInput",
 										"package": "@medusajs/core-flows"
 									},
@@ -3096,7 +3096,7 @@
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 49259,
+												"target": 49545,
 												"name": "GetTranslatedShippingOptionsStepInput",
 												"package": "@medusajs/core-flows"
 											}
@@ -3152,14 +3152,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 49265,
+									"id": 49551,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 49266,
+											"id": 49552,
 											"name": "config",
 											"variant": "declaration",
 											"kind": 2048,
@@ -3173,7 +3173,7 @@
 											],
 											"signatures": [
 												{
-													"id": 49267,
+													"id": 49553,
 													"name": "config",
 													"variant": "signature",
 													"kind": 4096,
@@ -3187,7 +3187,7 @@
 													],
 													"parameters": [
 														{
-															"id": 49268,
+															"id": 49554,
 															"name": "config",
 															"variant": "param",
 															"kind": 32768,
@@ -3198,14 +3198,14 @@
 																	{
 																		"type": "reflection",
 																		"declaration": {
-																			"id": 49269,
+																			"id": 49555,
 																			"name": "__type",
 																			"variant": "declaration",
 																			"kind": 65536,
 																			"flags": {},
 																			"children": [
 																				{
-																					"id": 49270,
+																					"id": 49556,
 																					"name": "name",
 																					"variant": "declaration",
 																					"kind": 1024,
@@ -3229,7 +3229,7 @@
 																				{
 																					"title": "Properties",
 																					"children": [
-																						49270
+																						49556
 																					]
 																				}
 																			]
@@ -3282,7 +3282,7 @@
 										{
 											"title": "Methods",
 											"children": [
-												49266
+												49552
 											]
 										}
 									]
@@ -3319,7 +3319,7 @@
 			]
 		},
 		{
-			"id": 49142,
+			"id": 49428,
 			"name": "removeRemoteLinkStepId",
 			"variant": "declaration",
 			"kind": 32,
@@ -3331,7 +3331,7 @@
 					"fileName": "core-flows/src/common/steps/remove-remote-links.ts",
 					"line": 8,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/remove-remote-links.ts#L8"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/remove-remote-links.ts#L8"
 				}
 			],
 			"type": {
@@ -3341,7 +3341,7 @@
 			"defaultValue": "\"remove-remote-links\""
 		},
 		{
-			"id": 49143,
+			"id": 49429,
 			"name": "removeRemoteLinkStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -3367,7 +3367,7 @@
 			},
 			"children": [
 				{
-					"id": 49152,
+					"id": 49438,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3385,7 +3385,7 @@
 					}
 				},
 				{
-					"id": 49153,
+					"id": 49439,
 					"name": "__step__",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3407,8 +3407,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						49152,
-						49153
+						49438,
+						49439
 					]
 				}
 			],
@@ -3417,12 +3417,12 @@
 					"fileName": "core-flows/src/common/steps/remove-remote-links.ts",
 					"line": 21,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/remove-remote-links.ts#L21"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/remove-remote-links.ts#L21"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49144,
+					"id": 49430,
 					"name": "removeRemoteLinkStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -3451,12 +3451,12 @@
 							"fileName": "core-flows/src/common/steps/remove-remote-links.ts",
 							"line": 21,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/remove-remote-links.ts#L21"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/remove-remote-links.ts#L21"
 						}
 					],
 					"parameters": [
 						{
-							"id": 49145,
+							"id": 49431,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
@@ -3547,14 +3547,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 49146,
+									"id": 49432,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 49147,
+											"id": 49433,
 											"name": "config",
 											"variant": "declaration",
 											"kind": 2048,
@@ -3568,7 +3568,7 @@
 											],
 											"signatures": [
 												{
-													"id": 49148,
+													"id": 49434,
 													"name": "config",
 													"variant": "signature",
 													"kind": 4096,
@@ -3582,7 +3582,7 @@
 													],
 													"parameters": [
 														{
-															"id": 49149,
+															"id": 49435,
 															"name": "config",
 															"variant": "param",
 															"kind": 32768,
@@ -3593,14 +3593,14 @@
 																	{
 																		"type": "reflection",
 																		"declaration": {
-																			"id": 49150,
+																			"id": 49436,
 																			"name": "__type",
 																			"variant": "declaration",
 																			"kind": 65536,
 																			"flags": {},
 																			"children": [
 																				{
-																					"id": 49151,
+																					"id": 49437,
 																					"name": "name",
 																					"variant": "declaration",
 																					"kind": 1024,
@@ -3624,7 +3624,7 @@
 																				{
 																					"title": "Properties",
 																					"children": [
-																						49151
+																						49437
 																					]
 																				}
 																			]
@@ -3702,7 +3702,7 @@
 										{
 											"title": "Methods",
 											"children": [
-												49147
+												49433
 											]
 										}
 									]
@@ -3745,7 +3745,7 @@
 			]
 		},
 		{
-			"id": 49154,
+			"id": 49440,
 			"name": "updateRemoteLinksStepId",
 			"variant": "declaration",
 			"kind": 32,
@@ -3757,7 +3757,7 @@
 					"fileName": "core-flows/src/common/steps/update-remote-links.ts",
 					"line": 9,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/update-remote-links.ts#L9"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/update-remote-links.ts#L9"
 				}
 			],
 			"type": {
@@ -3767,7 +3767,7 @@
 			"defaultValue": "\"update-remote-links-step\""
 		},
 		{
-			"id": 49155,
+			"id": 49441,
 			"name": "updateRemoteLinksStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -3793,7 +3793,7 @@
 			},
 			"children": [
 				{
-					"id": 49164,
+					"id": 49450,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3811,7 +3811,7 @@
 					}
 				},
 				{
-					"id": 49165,
+					"id": 49451,
 					"name": "__step__",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3833,8 +3833,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						49164,
-						49165
+						49450,
+						49451
 					]
 				}
 			],
@@ -3843,12 +3843,12 @@
 					"fileName": "core-flows/src/common/steps/update-remote-links.ts",
 					"line": 33,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/update-remote-links.ts#L33"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/update-remote-links.ts#L33"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49156,
+					"id": 49442,
 					"name": "updateRemoteLinksStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -3877,12 +3877,12 @@
 							"fileName": "core-flows/src/common/steps/update-remote-links.ts",
 							"line": 33,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/update-remote-links.ts#L33"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/update-remote-links.ts#L33"
 						}
 					],
 					"parameters": [
 						{
-							"id": 49157,
+							"id": 49443,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
@@ -3976,14 +3976,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 49158,
+									"id": 49444,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 49159,
+											"id": 49445,
 											"name": "config",
 											"variant": "declaration",
 											"kind": 2048,
@@ -3997,7 +3997,7 @@
 											],
 											"signatures": [
 												{
-													"id": 49160,
+													"id": 49446,
 													"name": "config",
 													"variant": "signature",
 													"kind": 4096,
@@ -4011,7 +4011,7 @@
 													],
 													"parameters": [
 														{
-															"id": 49161,
+															"id": 49447,
 															"name": "config",
 															"variant": "param",
 															"kind": 32768,
@@ -4022,14 +4022,14 @@
 																	{
 																		"type": "reflection",
 																		"declaration": {
-																			"id": 49162,
+																			"id": 49448,
 																			"name": "__type",
 																			"variant": "declaration",
 																			"kind": 65536,
 																			"flags": {},
 																			"children": [
 																				{
-																					"id": 49163,
+																					"id": 49449,
 																					"name": "name",
 																					"variant": "declaration",
 																					"kind": 1024,
@@ -4053,7 +4053,7 @@
 																				{
 																					"title": "Properties",
 																					"children": [
-																						49163
+																						49449
 																					]
 																				}
 																			]
@@ -4106,7 +4106,7 @@
 										{
 											"title": "Methods",
 											"children": [
-												49159
+												49445
 											]
 										}
 									]
@@ -4143,7 +4143,7 @@
 			]
 		},
 		{
-			"id": 49166,
+			"id": 49452,
 			"name": "UseQueryGraphStepInput",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -4153,12 +4153,12 @@
 					"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 					"line": 14,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L14"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L14"
 				}
 			],
 			"typeParameters": [
 				{
-					"id": 49171,
+					"id": 49457,
 					"name": "TEntry",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -4169,7 +4169,7 @@
 					}
 				},
 				{
-					"id": 49172,
+					"id": 49458,
 					"name": "TIsList",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -4197,7 +4197,7 @@
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 49171,
+								"target": 49457,
 								"name": "TEntry",
 								"package": "@medusajs/core-flows",
 								"refersToTypeParameter": true
@@ -4209,14 +4209,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 49167,
+							"id": 49453,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 49168,
+									"id": 49454,
 									"name": "options",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4228,7 +4228,7 @@
 											"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 											"line": 18,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L18"
+											"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L18"
 										}
 									],
 									"type": {
@@ -4247,14 +4247,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 49169,
+													"id": 49455,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 49170,
+															"id": 49456,
 															"name": "isList",
 															"variant": "declaration",
 															"kind": 1024,
@@ -4266,12 +4266,12 @@
 																	"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 																	"line": 19,
 																	"character": 4,
-																	"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L19"
+																	"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L19"
 																}
 															],
 															"type": {
 																"type": "reference",
-																"target": 49172,
+																"target": 49458,
 																"name": "TIsList",
 																"package": "@medusajs/core-flows",
 																"refersToTypeParameter": true
@@ -4282,7 +4282,7 @@
 														{
 															"title": "Properties",
 															"children": [
-																49170
+																49456
 															]
 														}
 													]
@@ -4296,7 +4296,7 @@
 								{
 									"title": "Properties",
 									"children": [
-										49168
+										49454
 									]
 								}
 							]
@@ -4306,7 +4306,7 @@
 			}
 		},
 		{
-			"id": 49173,
+			"id": 49459,
 			"name": "UseQueryGraphStepOutput",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -4316,12 +4316,12 @@
 					"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 					"line": 23,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L23"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L23"
 				}
 			],
 			"typeParameters": [
 				{
-					"id": 49176,
+					"id": 49462,
 					"name": "TEntry",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -4332,7 +4332,7 @@
 					}
 				},
 				{
-					"id": 49177,
+					"id": 49463,
 					"name": "TIsList",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -4375,7 +4375,7 @@
 								},
 								"extendsType": {
 									"type": "reference",
-									"target": 49177,
+									"target": 49463,
 									"name": "TIsList",
 									"package": "@medusajs/core-flows",
 									"refersToTypeParameter": true
@@ -4390,7 +4390,7 @@
 									"typeArguments": [
 										{
 											"type": "reference",
-											"target": 49176,
+											"target": 49462,
 											"name": "TEntry",
 											"package": "@medusajs/core-flows",
 											"refersToTypeParameter": true
@@ -4420,7 +4420,7 @@
 													"typeArguments": [
 														{
 															"type": "reference",
-															"target": 49176,
+															"target": 49462,
 															"name": "TEntry",
 															"package": "@medusajs/core-flows",
 															"refersToTypeParameter": true
@@ -4440,14 +4440,14 @@
 										{
 											"type": "reflection",
 											"declaration": {
-												"id": 49174,
+												"id": 49460,
 												"name": "__type",
 												"variant": "declaration",
 												"kind": 65536,
 												"flags": {},
 												"children": [
 													{
-														"id": 49175,
+														"id": 49461,
 														"name": "data",
 														"variant": "declaration",
 														"kind": 1024,
@@ -4457,7 +4457,7 @@
 																"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 																"line": 32,
 																"character": 10,
-																"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
+																"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
 															}
 														],
 														"type": {
@@ -4482,7 +4482,7 @@
 																	"typeArguments": [
 																		{
 																			"type": "reference",
-																			"target": 49176,
+																			"target": 49462,
 																			"name": "TEntry",
 																			"package": "@medusajs/core-flows",
 																			"refersToTypeParameter": true
@@ -4499,7 +4499,7 @@
 													{
 														"title": "Properties",
 														"children": [
-															49175
+															49461
 														]
 													}
 												]
@@ -4518,7 +4518,7 @@
 			}
 		},
 		{
-			"id": 49178,
+			"id": 49464,
 			"name": "useQueryGraphStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -4575,12 +4575,12 @@
 					"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 					"line": 136,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L136"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L136"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49179,
+					"id": 49465,
 					"name": "useQueryGraphStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -4637,12 +4637,12 @@
 							"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 							"line": 136,
 							"character": 33,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L136"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L136"
 						}
 					],
 					"typeParameters": [
 						{
-							"id": 49180,
+							"id": 49466,
 							"name": "TEntry",
 							"variant": "typeParam",
 							"kind": 131072,
@@ -4655,7 +4655,7 @@
 							}
 						},
 						{
-							"id": 49181,
+							"id": 49467,
 							"name": "TIsList",
 							"variant": "typeParam",
 							"kind": 131072,
@@ -4674,25 +4674,25 @@
 					],
 					"parameters": [
 						{
-							"id": 49182,
+							"id": 49468,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
 							"flags": {},
 							"type": {
 								"type": "reference",
-								"target": 49166,
+								"target": 49452,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 49180,
+										"target": 49466,
 										"name": "TEntry",
 										"package": "@medusajs/core-flows",
 										"refersToTypeParameter": true
 									},
 									{
 										"type": "reference",
-										"target": 49181,
+										"target": 49467,
 										"name": "TIsList",
 										"package": "@medusajs/core-flows",
 										"refersToTypeParameter": true
@@ -4716,7 +4716,7 @@
 									},
 									"extendsType": {
 										"type": "reference",
-										"target": 49181,
+										"target": 49467,
 										"name": "TIsList",
 										"package": "@medusajs/core-flows",
 										"refersToTypeParameter": true
@@ -4731,7 +4731,7 @@
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 49180,
+												"target": 49466,
 												"name": "TEntry",
 												"package": "@medusajs/core-flows",
 												"refersToTypeParameter": true
@@ -4761,7 +4761,7 @@
 														"typeArguments": [
 															{
 																"type": "reference",
-																"target": 49180,
+																"target": 49466,
 																"name": "TEntry",
 																"package": "@medusajs/core-flows",
 																"refersToTypeParameter": true
@@ -4781,14 +4781,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 49183,
+													"id": 49469,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 49184,
+															"id": 49470,
 															"name": "data",
 															"variant": "declaration",
 															"kind": 1024,
@@ -4798,7 +4798,7 @@
 																	"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 																	"line": 32,
 																	"character": 10,
-																	"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
+																	"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
 																}
 															],
 															"type": {
@@ -4811,7 +4811,7 @@
 																	"type": "conditional",
 																	"checkType": {
 																		"type": "reference",
-																		"target": 49180,
+																		"target": 49466,
 																		"name": "TEntry",
 																		"package": "@medusajs/core-flows",
 																		"refersToTypeParameter": true
@@ -4836,7 +4836,7 @@
 																			"type": "indexedAccess",
 																			"indexType": {
 																				"type": "reference",
-																				"target": 49180,
+																				"target": 49466,
 																				"name": "TEntry",
 																				"package": "@medusajs/core-flows",
 																				"refersToTypeParameter": true
@@ -4868,7 +4868,7 @@
 														{
 															"title": "Properties",
 															"children": [
-																49184
+																49470
 															]
 														}
 													]
@@ -4913,7 +4913,7 @@
 									},
 									"extendsType": {
 										"type": "reference",
-										"target": 49181,
+										"target": 49467,
 										"name": "TIsList",
 										"package": "@medusajs/core-flows",
 										"refersToTypeParameter": true
@@ -4928,7 +4928,7 @@
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 49180,
+												"target": 49466,
 												"name": "TEntry",
 												"package": "@medusajs/core-flows",
 												"refersToTypeParameter": true
@@ -4958,7 +4958,7 @@
 														"typeArguments": [
 															{
 																"type": "reference",
-																"target": 49180,
+																"target": 49466,
 																"name": "TEntry",
 																"package": "@medusajs/core-flows",
 																"refersToTypeParameter": true
@@ -4978,14 +4978,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 49185,
+													"id": 49471,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 49186,
+															"id": 49472,
 															"name": "data",
 															"variant": "declaration",
 															"kind": 1024,
@@ -4995,7 +4995,7 @@
 																	"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 																	"line": 32,
 																	"character": 10,
-																	"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
+																	"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
 																}
 															],
 															"type": {
@@ -5008,7 +5008,7 @@
 																	"type": "conditional",
 																	"checkType": {
 																		"type": "reference",
-																		"target": 49180,
+																		"target": 49466,
 																		"name": "TEntry",
 																		"package": "@medusajs/core-flows",
 																		"refersToTypeParameter": true
@@ -5033,7 +5033,7 @@
 																			"type": "indexedAccess",
 																			"indexType": {
 																				"type": "reference",
-																				"target": 49180,
+																				"target": 49466,
 																				"name": "TEntry",
 																				"package": "@medusajs/core-flows",
 																				"refersToTypeParameter": true
@@ -5065,7 +5065,7 @@
 														{
 															"title": "Properties",
 															"children": [
-																49186
+																49472
 															]
 														}
 													]
@@ -5091,7 +5091,7 @@
 										},
 										"extendsType": {
 											"type": "reference",
-											"target": 49181,
+											"target": 49467,
 											"name": "TIsList",
 											"package": "@medusajs/core-flows",
 											"refersToTypeParameter": true
@@ -5106,7 +5106,7 @@
 											"typeArguments": [
 												{
 													"type": "reference",
-													"target": 49180,
+													"target": 49466,
 													"name": "TEntry",
 													"package": "@medusajs/core-flows",
 													"refersToTypeParameter": true
@@ -5136,7 +5136,7 @@
 															"typeArguments": [
 																{
 																	"type": "reference",
-																	"target": 49180,
+																	"target": 49466,
 																	"name": "TEntry",
 																	"package": "@medusajs/core-flows",
 																	"refersToTypeParameter": true
@@ -5156,14 +5156,14 @@
 												{
 													"type": "reflection",
 													"declaration": {
-														"id": 49187,
+														"id": 49473,
 														"name": "__type",
 														"variant": "declaration",
 														"kind": 65536,
 														"flags": {},
 														"children": [
 															{
-																"id": 49188,
+																"id": 49474,
 																"name": "data",
 																"variant": "declaration",
 																"kind": 1024,
@@ -5173,7 +5173,7 @@
 																		"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 																		"line": 32,
 																		"character": 10,
-																		"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
+																		"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
 																	}
 																],
 																"type": {
@@ -5186,7 +5186,7 @@
 																		"type": "conditional",
 																		"checkType": {
 																			"type": "reference",
-																			"target": 49180,
+																			"target": 49466,
 																			"name": "TEntry",
 																			"package": "@medusajs/core-flows",
 																			"refersToTypeParameter": true
@@ -5211,7 +5211,7 @@
 																				"type": "indexedAccess",
 																				"indexType": {
 																					"type": "reference",
-																					"target": 49180,
+																					"target": 49466,
 																					"name": "TEntry",
 																					"package": "@medusajs/core-flows",
 																					"refersToTypeParameter": true
@@ -5243,7 +5243,7 @@
 															{
 																"title": "Properties",
 																"children": [
-																	49188
+																	49474
 																]
 															}
 														]
@@ -5259,14 +5259,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 49189,
+									"id": 49475,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 49190,
+											"id": 49476,
 											"name": "config",
 											"variant": "declaration",
 											"kind": 2048,
@@ -5280,7 +5280,7 @@
 											],
 											"signatures": [
 												{
-													"id": 49191,
+													"id": 49477,
 													"name": "config",
 													"variant": "signature",
 													"kind": 4096,
@@ -5294,7 +5294,7 @@
 													],
 													"parameters": [
 														{
-															"id": 49192,
+															"id": 49478,
 															"name": "config",
 															"variant": "param",
 															"kind": 32768,
@@ -5305,14 +5305,14 @@
 																	{
 																		"type": "reflection",
 																		"declaration": {
-																			"id": 49193,
+																			"id": 49479,
 																			"name": "__type",
 																			"variant": "declaration",
 																			"kind": 65536,
 																			"flags": {},
 																			"children": [
 																				{
-																					"id": 49194,
+																					"id": 49480,
 																					"name": "name",
 																					"variant": "declaration",
 																					"kind": 1024,
@@ -5336,7 +5336,7 @@
 																				{
 																					"title": "Properties",
 																					"children": [
-																						49194
+																						49480
 																					]
 																				}
 																			]
@@ -5372,7 +5372,7 @@
 																},
 																"extendsType": {
 																	"type": "reference",
-																	"target": 49181,
+																	"target": 49467,
 																	"name": "TIsList",
 																	"package": "@medusajs/core-flows",
 																	"refersToTypeParameter": true
@@ -5387,7 +5387,7 @@
 																	"typeArguments": [
 																		{
 																			"type": "reference",
-																			"target": 49180,
+																			"target": 49466,
 																			"name": "TEntry",
 																			"package": "@medusajs/core-flows",
 																			"refersToTypeParameter": true
@@ -5417,7 +5417,7 @@
 																					"typeArguments": [
 																						{
 																							"type": "reference",
-																							"target": 49180,
+																							"target": 49466,
 																							"name": "TEntry",
 																							"package": "@medusajs/core-flows",
 																							"refersToTypeParameter": true
@@ -5437,14 +5437,14 @@
 																		{
 																			"type": "reflection",
 																			"declaration": {
-																				"id": 49195,
+																				"id": 49481,
 																				"name": "__type",
 																				"variant": "declaration",
 																				"kind": 65536,
 																				"flags": {},
 																				"children": [
 																					{
-																						"id": 49196,
+																						"id": 49482,
 																						"name": "data",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -5454,7 +5454,7 @@
 																								"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 																								"line": 32,
 																								"character": 10,
-																								"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
+																								"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
 																							}
 																						],
 																						"type": {
@@ -5467,7 +5467,7 @@
 																								"type": "conditional",
 																								"checkType": {
 																									"type": "reference",
-																									"target": 49180,
+																									"target": 49466,
 																									"name": "TEntry",
 																									"package": "@medusajs/core-flows",
 																									"refersToTypeParameter": true
@@ -5492,7 +5492,7 @@
 																										"type": "indexedAccess",
 																										"indexType": {
 																											"type": "reference",
-																											"target": 49180,
+																											"target": 49466,
 																											"name": "TEntry",
 																											"package": "@medusajs/core-flows",
 																											"refersToTypeParameter": true
@@ -5524,7 +5524,7 @@
 																					{
 																						"title": "Properties",
 																						"children": [
-																							49196
+																							49482
 																						]
 																					}
 																				]
@@ -5545,7 +5545,7 @@
 										{
 											"title": "Methods",
 											"children": [
-												49190
+												49476
 											]
 										}
 									]
@@ -5567,7 +5567,7 @@
 										},
 										"extendsType": {
 											"type": "reference",
-											"target": 49181,
+											"target": 49467,
 											"name": "TIsList",
 											"package": "@medusajs/core-flows",
 											"refersToTypeParameter": true
@@ -5582,7 +5582,7 @@
 											"typeArguments": [
 												{
 													"type": "reference",
-													"target": 49180,
+													"target": 49466,
 													"name": "TEntry",
 													"package": "@medusajs/core-flows",
 													"refersToTypeParameter": true
@@ -5612,7 +5612,7 @@
 															"typeArguments": [
 																{
 																	"type": "reference",
-																	"target": 49180,
+																	"target": 49466,
 																	"name": "TEntry",
 																	"package": "@medusajs/core-flows",
 																	"refersToTypeParameter": true
@@ -5632,14 +5632,14 @@
 												{
 													"type": "reflection",
 													"declaration": {
-														"id": 49197,
+														"id": 49483,
 														"name": "__type",
 														"variant": "declaration",
 														"kind": 65536,
 														"flags": {},
 														"children": [
 															{
-																"id": 49198,
+																"id": 49484,
 																"name": "data",
 																"variant": "declaration",
 																"kind": 1024,
@@ -5649,7 +5649,7 @@
 																		"fileName": "core-flows/src/common/steps/use-query-graph.ts",
 																		"line": 32,
 																		"character": 10,
-																		"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
+																		"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-query-graph.ts#L32"
 																	}
 																],
 																"type": {
@@ -5662,7 +5662,7 @@
 																		"type": "conditional",
 																		"checkType": {
 																			"type": "reference",
-																			"target": 49180,
+																			"target": 49466,
 																			"name": "TEntry",
 																			"package": "@medusajs/core-flows",
 																			"refersToTypeParameter": true
@@ -5687,7 +5687,7 @@
 																				"type": "indexedAccess",
 																				"indexType": {
 																					"type": "reference",
-																					"target": 49180,
+																					"target": 49466,
 																					"name": "TEntry",
 																					"package": "@medusajs/core-flows",
 																					"refersToTypeParameter": true
@@ -5719,7 +5719,7 @@
 															{
 																"title": "Properties",
 																"children": [
-																	49198
+																	49484
 																]
 															}
 														]
@@ -5738,7 +5738,7 @@
 			]
 		},
 		{
-			"id": 49199,
+			"id": 49485,
 			"name": "RemoteStepInput",
 			"variant": "declaration",
 			"kind": 256,
@@ -5753,7 +5753,7 @@
 			},
 			"children": [
 				{
-					"id": 49200,
+					"id": 49486,
 					"name": "fields",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5771,7 +5771,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 14,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L14"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L14"
 						}
 					],
 					"type": {
@@ -5783,7 +5783,7 @@
 					}
 				},
 				{
-					"id": 49201,
+					"id": 49487,
 					"name": "variables",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5803,7 +5803,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 18,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L18"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L18"
 						}
 					],
 					"type": {
@@ -5828,7 +5828,7 @@
 					}
 				},
 				{
-					"id": 49202,
+					"id": 49488,
 					"name": "throw_if_key_not_found",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5848,7 +5848,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 22,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L22"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L22"
 						}
 					],
 					"type": {
@@ -5857,7 +5857,7 @@
 					}
 				},
 				{
-					"id": 49203,
+					"id": 49489,
 					"name": "throw_if_relation_not_found",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5877,7 +5877,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 26,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L26"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L26"
 						}
 					],
 					"type": {
@@ -5898,7 +5898,7 @@
 					}
 				},
 				{
-					"id": 49204,
+					"id": 49490,
 					"name": "list",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5929,7 +5929,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 32,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L32"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L32"
 						}
 					],
 					"type": {
@@ -5942,11 +5942,11 @@
 				{
 					"title": "Properties",
 					"children": [
-						49200,
-						49201,
-						49202,
-						49203,
-						49204
+						49486,
+						49487,
+						49488,
+						49489,
+						49490
 					]
 				}
 			],
@@ -5955,24 +5955,24 @@
 					"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 					"line": 10,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L10"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L10"
 				}
 			],
 			"extendedBy": [
 				{
 					"type": "reference",
-					"target": 49205,
+					"target": 49491,
 					"name": "EntryStepInput"
 				},
 				{
 					"type": "reference",
-					"target": 49212,
+					"target": 49498,
 					"name": "ServiceStepInput"
 				}
 			]
 		},
 		{
-			"id": 49205,
+			"id": 49491,
 			"name": "EntryStepInput",
 			"variant": "declaration",
 			"kind": 256,
@@ -5987,7 +5987,7 @@
 			},
 			"children": [
 				{
-					"id": 49207,
+					"id": 49493,
 					"name": "fields",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6007,7 +6007,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 14,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L14"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L14"
 						}
 					],
 					"type": {
@@ -6019,12 +6019,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 49200,
+						"target": 49486,
 						"name": "RemoteStepInput.fields"
 					}
 				},
 				{
-					"id": 49208,
+					"id": 49494,
 					"name": "variables",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6045,7 +6045,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 18,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L18"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L18"
 						}
 					],
 					"type": {
@@ -6070,12 +6070,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 49201,
+						"target": 49487,
 						"name": "RemoteStepInput.variables"
 					}
 				},
 				{
-					"id": 49209,
+					"id": 49495,
 					"name": "throw_if_key_not_found",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6096,7 +6096,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 22,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L22"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L22"
 						}
 					],
 					"type": {
@@ -6105,12 +6105,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 49202,
+						"target": 49488,
 						"name": "RemoteStepInput.throw_if_key_not_found"
 					}
 				},
 				{
-					"id": 49210,
+					"id": 49496,
 					"name": "throw_if_relation_not_found",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6131,7 +6131,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 26,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L26"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L26"
 						}
 					],
 					"type": {
@@ -6152,12 +6152,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 49203,
+						"target": 49489,
 						"name": "RemoteStepInput.throw_if_relation_not_found"
 					}
 				},
 				{
-					"id": 49211,
+					"id": 49497,
 					"name": "list",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6189,7 +6189,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 32,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L32"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L32"
 						}
 					],
 					"type": {
@@ -6198,12 +6198,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 49204,
+						"target": 49490,
 						"name": "RemoteStepInput.list"
 					}
 				},
 				{
-					"id": 49206,
+					"id": 49492,
 					"name": "entry_point",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6221,7 +6221,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 39,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L39"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L39"
 						}
 					],
 					"type": {
@@ -6234,12 +6234,12 @@
 				{
 					"title": "Properties",
 					"children": [
-						49207,
-						49208,
-						49209,
-						49210,
-						49211,
-						49206
+						49493,
+						49494,
+						49495,
+						49496,
+						49497,
+						49492
 					]
 				}
 			],
@@ -6248,20 +6248,20 @@
 					"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 					"line": 35,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L35"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L35"
 				}
 			],
 			"extendedTypes": [
 				{
 					"type": "reference",
-					"target": 49199,
+					"target": 49485,
 					"name": "RemoteStepInput",
 					"package": "@medusajs/core-flows"
 				}
 			]
 		},
 		{
-			"id": 49212,
+			"id": 49498,
 			"name": "ServiceStepInput",
 			"variant": "declaration",
 			"kind": 256,
@@ -6276,7 +6276,7 @@
 			},
 			"children": [
 				{
-					"id": 49214,
+					"id": 49500,
 					"name": "fields",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6296,7 +6296,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 14,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L14"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L14"
 						}
 					],
 					"type": {
@@ -6308,12 +6308,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 49200,
+						"target": 49486,
 						"name": "RemoteStepInput.fields"
 					}
 				},
 				{
-					"id": 49215,
+					"id": 49501,
 					"name": "variables",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6334,7 +6334,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 18,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L18"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L18"
 						}
 					],
 					"type": {
@@ -6359,12 +6359,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 49201,
+						"target": 49487,
 						"name": "RemoteStepInput.variables"
 					}
 				},
 				{
-					"id": 49216,
+					"id": 49502,
 					"name": "throw_if_key_not_found",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6385,7 +6385,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 22,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L22"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L22"
 						}
 					],
 					"type": {
@@ -6394,12 +6394,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 49202,
+						"target": 49488,
 						"name": "RemoteStepInput.throw_if_key_not_found"
 					}
 				},
 				{
-					"id": 49217,
+					"id": 49503,
 					"name": "throw_if_relation_not_found",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6420,7 +6420,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 26,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L26"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L26"
 						}
 					],
 					"type": {
@@ -6441,12 +6441,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 49203,
+						"target": 49489,
 						"name": "RemoteStepInput.throw_if_relation_not_found"
 					}
 				},
 				{
-					"id": 49218,
+					"id": 49504,
 					"name": "list",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6478,7 +6478,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 32,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L32"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L32"
 						}
 					],
 					"type": {
@@ -6487,12 +6487,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 49204,
+						"target": 49490,
 						"name": "RemoteStepInput.list"
 					}
 				},
 				{
-					"id": 49213,
+					"id": 49499,
 					"name": "service",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6510,7 +6510,7 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 46,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L46"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L46"
 						}
 					],
 					"type": {
@@ -6523,12 +6523,12 @@
 				{
 					"title": "Properties",
 					"children": [
-						49214,
-						49215,
-						49216,
-						49217,
-						49218,
-						49213
+						49500,
+						49501,
+						49502,
+						49503,
+						49504,
+						49499
 					]
 				}
 			],
@@ -6537,20 +6537,20 @@
 					"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 					"line": 42,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L42"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L42"
 				}
 			],
 			"extendedTypes": [
 				{
 					"type": "reference",
-					"target": 49199,
+					"target": 49485,
 					"name": "RemoteStepInput",
 					"package": "@medusajs/core-flows"
 				}
 			]
 		},
 		{
-			"id": 49219,
+			"id": 49505,
 			"name": "useRemoteQueryStepId",
 			"variant": "declaration",
 			"kind": 32,
@@ -6562,7 +6562,7 @@
 					"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 					"line": 49,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L49"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L49"
 				}
 			],
 			"type": {
@@ -6572,7 +6572,7 @@
 			"defaultValue": "\"use-remote-query\""
 		},
 		{
-			"id": 49220,
+			"id": 49506,
 			"name": "useRemoteQueryStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -6587,7 +6587,7 @@
 						"kind": "inline-tag",
 						"tag": "@link",
 						"text": "useQueryGraphStep",
-						"target": 49178
+						"target": 49464
 					},
 					{
 						"kind": "text",
@@ -6628,7 +6628,7 @@
 			},
 			"children": [
 				{
-					"id": 49223,
+					"id": 49509,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6646,7 +6646,7 @@
 					}
 				},
 				{
-					"id": 49224,
+					"id": 49510,
 					"name": "__step__",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6668,8 +6668,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						49223,
-						49224
+						49509,
+						49510
 					]
 				}
 			],
@@ -6678,12 +6678,12 @@
 					"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 					"line": 112,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L112"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L112"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49221,
+					"id": 49507,
 					"name": "useRemoteQueryStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -6698,7 +6698,7 @@
 								"kind": "inline-tag",
 								"tag": "@link",
 								"text": "useQueryGraphStep",
-								"target": 49178
+								"target": 49464
 							},
 							{
 								"kind": "text",
@@ -6742,12 +6742,12 @@
 							"fileName": "core-flows/src/common/steps/use-remote-query.ts",
 							"line": 112,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/use-remote-query.ts#L112"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/use-remote-query.ts#L112"
 						}
 					],
 					"parameters": [
 						{
-							"id": 49222,
+							"id": 49508,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
@@ -6757,13 +6757,13 @@
 								"types": [
 									{
 										"type": "reference",
-										"target": 49205,
+										"target": 49491,
 										"name": "EntryStepInput",
 										"package": "@medusajs/core-flows"
 									},
 									{
 										"type": "reference",
-										"target": 49212,
+										"target": 49498,
 										"name": "ServiceStepInput",
 										"package": "@medusajs/core-flows"
 									},
@@ -6780,13 +6780,13 @@
 												"types": [
 													{
 														"type": "reference",
-														"target": 49205,
+														"target": 49491,
 														"name": "EntryStepInput",
 														"package": "@medusajs/core-flows"
 													},
 													{
 														"type": "reference",
-														"target": 49212,
+														"target": 49498,
 														"name": "ServiceStepInput",
 														"package": "@medusajs/core-flows"
 													}
@@ -6808,7 +6808,7 @@
 			]
 		},
 		{
-			"id": 49225,
+			"id": 49511,
 			"name": "validatePresenceOfStep",
 			"variant": "declaration",
 			"kind": 64,
@@ -6823,7 +6823,7 @@
 			},
 			"children": [
 				{
-					"id": 49240,
+					"id": 49526,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6841,7 +6841,7 @@
 					}
 				},
 				{
-					"id": 49241,
+					"id": 49527,
 					"name": "__step__",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6863,8 +6863,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						49240,
-						49241
+						49526,
+						49527
 					]
 				}
 			],
@@ -6873,12 +6873,12 @@
 					"fileName": "core-flows/src/common/steps/validate-presence-of.ts",
 					"line": 7,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L7"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L7"
 				}
 			],
 			"signatures": [
 				{
-					"id": 49226,
+					"id": 49512,
 					"name": "validatePresenceOfStep",
 					"variant": "signature",
 					"kind": 4096,
@@ -6896,12 +6896,12 @@
 							"fileName": "core-flows/src/common/steps/validate-presence-of.ts",
 							"line": 7,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L7"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L7"
 						}
 					],
 					"parameters": [
 						{
-							"id": 49227,
+							"id": 49513,
 							"name": "input",
 							"variant": "param",
 							"kind": 32768,
@@ -6912,14 +6912,14 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 49228,
+											"id": 49514,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 49229,
+													"id": 49515,
 													"name": "entity",
 													"variant": "declaration",
 													"kind": 1024,
@@ -6929,7 +6929,7 @@
 															"fileName": "core-flows/src/common/steps/validate-presence-of.ts",
 															"line": 13,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L13"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L13"
 														}
 													],
 													"type": {
@@ -6954,7 +6954,7 @@
 													}
 												},
 												{
-													"id": 49230,
+													"id": 49516,
 													"name": "fields",
 													"variant": "declaration",
 													"kind": 1024,
@@ -6964,7 +6964,7 @@
 															"fileName": "core-flows/src/common/steps/validate-presence-of.ts",
 															"line": 14,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L14"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L14"
 														}
 													],
 													"type": {
@@ -6980,8 +6980,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														49229,
-														49230
+														49515,
+														49516
 													]
 												}
 											]
@@ -6998,14 +6998,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 49231,
+													"id": 49517,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 49232,
+															"id": 49518,
 															"name": "entity",
 															"variant": "declaration",
 															"kind": 1024,
@@ -7015,7 +7015,7 @@
 																	"fileName": "core-flows/src/common/steps/validate-presence-of.ts",
 																	"line": 13,
 																	"character": 4,
-																	"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L13"
+																	"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L13"
 																}
 															],
 															"type": {
@@ -7040,7 +7040,7 @@
 															}
 														},
 														{
-															"id": 49233,
+															"id": 49519,
 															"name": "fields",
 															"variant": "declaration",
 															"kind": 1024,
@@ -7050,7 +7050,7 @@
 																	"fileName": "core-flows/src/common/steps/validate-presence-of.ts",
 																	"line": 14,
 																	"character": 4,
-																	"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L14"
+																	"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/core-flows/src/common/steps/validate-presence-of.ts#L14"
 																}
 															],
 															"type": {
@@ -7066,8 +7066,8 @@
 														{
 															"title": "Properties",
 															"children": [
-																49232,
-																49233
+																49518,
+																49519
 															]
 														}
 													]
@@ -7103,14 +7103,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 49234,
+									"id": 49520,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 49235,
+											"id": 49521,
 											"name": "config",
 											"variant": "declaration",
 											"kind": 2048,
@@ -7124,7 +7124,7 @@
 											],
 											"signatures": [
 												{
-													"id": 49236,
+													"id": 49522,
 													"name": "config",
 													"variant": "signature",
 													"kind": 4096,
@@ -7138,7 +7138,7 @@
 													],
 													"parameters": [
 														{
-															"id": 49237,
+															"id": 49523,
 															"name": "config",
 															"variant": "param",
 															"kind": 32768,
@@ -7149,14 +7149,14 @@
 																	{
 																		"type": "reflection",
 																		"declaration": {
-																			"id": 49238,
+																			"id": 49524,
 																			"name": "__type",
 																			"variant": "declaration",
 																			"kind": 65536,
 																			"flags": {},
 																			"children": [
 																				{
-																					"id": 49239,
+																					"id": 49525,
 																					"name": "name",
 																					"variant": "declaration",
 																					"kind": 1024,
@@ -7180,7 +7180,7 @@
 																				{
 																					"title": "Properties",
 																					"children": [
-																						49239
+																						49525
 																					]
 																				}
 																			]
@@ -7224,7 +7224,7 @@
 										{
 											"title": "Methods",
 											"children": [
-												49235
+												49521
 											]
 										}
 									]
@@ -7256,1109 +7256,1109 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				49063,
-				49106,
-				49242,
-				49259,
-				49199,
-				49205,
-				49212
+				49349,
+				49392,
+				49528,
+				49545,
+				49485,
+				49491,
+				49498
 			]
 		},
 		{
 			"title": "Type Aliases",
 			"children": [
-				49093,
-				49166,
-				49173
+				49379,
+				49452,
+				49459
 			]
 		},
 		{
 			"title": "Variables",
 			"children": [
-				49069,
-				49081,
-				49112,
-				49094,
-				49118,
-				49247,
-				49258,
-				49142,
-				49154,
-				49219
+				49355,
+				49367,
+				49398,
+				49380,
+				49404,
+				49533,
+				49544,
+				49428,
+				49440,
+				49505
 			]
 		},
 		{
 			"title": "Functions",
 			"children": [
-				49070,
-				49082,
-				49113,
-				49095,
-				49119,
-				49248,
-				49262,
-				49143,
-				49155,
-				49178,
-				49220,
-				49225
+				49356,
+				49368,
+				49399,
+				49381,
+				49405,
+				49534,
+				49548,
+				49429,
+				49441,
+				49464,
+				49506,
+				49511
 			]
 		}
 	],
 	"packageName": "@medusajs/core-flows",
 	"symbolIdMap": {
-		"49062": {
+		"49348": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/index.ts",
 			"qualifiedName": ""
 		},
-		"49063": {
+		"49349": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/create-entities.ts",
 			"qualifiedName": "CreateEntitiesStepType"
 		},
-		"49064": {
+		"49350": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/create-entities.ts",
 			"qualifiedName": "CreateEntitiesStepType.moduleRegistrationName"
 		},
-		"49065": {
+		"49351": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/create-entities.ts",
 			"qualifiedName": "CreateEntitiesStepType.invokeMethod"
 		},
-		"49066": {
+		"49352": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/create-entities.ts",
 			"qualifiedName": "CreateEntitiesStepType.compensateMethod"
 		},
-		"49067": {
+		"49353": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/create-entities.ts",
 			"qualifiedName": "CreateEntitiesStepType.entityIdentifier"
 		},
-		"49068": {
+		"49354": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/create-entities.ts",
 			"qualifiedName": "CreateEntitiesStepType.data"
 		},
-		"49069": {
+		"49355": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/create-entities.ts",
 			"qualifiedName": "createEntitiesStepId"
 		},
-		"49070": {
+		"49356": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/create-entities.ts",
 			"qualifiedName": "createEntitiesStep"
 		},
-		"49071": {
+		"49357": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "createEntitiesStep"
 		},
-		"49072": {
+		"49358": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "input"
 		},
-		"49073": {
+		"49359": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49074": {
+		"49360": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49075": {
+		"49361": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49076": {
+		"49362": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "config"
 		},
-		"49077": {
+		"49363": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49078": {
+		"49364": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.name"
 		},
-		"49079": {
+		"49365": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"49080": {
+		"49366": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__step__"
 		},
-		"49081": {
+		"49367": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/create-remote-links.ts",
 			"qualifiedName": "createLinksStepId"
 		},
-		"49082": {
+		"49368": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/create-remote-links.ts",
 			"qualifiedName": "createRemoteLinkStep"
 		},
-		"49083": {
+		"49369": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "createRemoteLinkStep"
 		},
-		"49084": {
+		"49370": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "input"
 		},
-		"49085": {
+		"49371": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49086": {
+		"49372": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49087": {
+		"49373": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49088": {
+		"49374": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "config"
 		},
-		"49089": {
+		"49375": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49090": {
+		"49376": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.name"
 		},
-		"49091": {
+		"49377": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"49092": {
+		"49378": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__step__"
 		},
-		"49093": {
+		"49379": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/dismiss-remote-links.ts",
 			"qualifiedName": "DismissRemoteLinksStepInput"
 		},
-		"49094": {
+		"49380": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/dismiss-remote-links.ts",
 			"qualifiedName": "dismissRemoteLinkStepId"
 		},
-		"49095": {
+		"49381": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/dismiss-remote-links.ts",
 			"qualifiedName": "dismissRemoteLinkStep"
 		},
-		"49096": {
+		"49382": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "dismissRemoteLinkStep"
 		},
-		"49097": {
+		"49383": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "input"
 		},
-		"49098": {
+		"49384": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49099": {
+		"49385": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49100": {
+		"49386": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49101": {
+		"49387": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "config"
 		},
-		"49102": {
+		"49388": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49103": {
+		"49389": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.name"
 		},
-		"49104": {
+		"49390": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"49105": {
+		"49391": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__step__"
 		},
-		"49106": {
+		"49392": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/delete-entities.ts",
 			"qualifiedName": "DeleteEntitiesStepType"
 		},
-		"49107": {
+		"49393": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/delete-entities.ts",
 			"qualifiedName": "DeleteEntitiesStepType.moduleRegistrationName"
 		},
-		"49108": {
+		"49394": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/delete-entities.ts",
 			"qualifiedName": "DeleteEntitiesStepType.invokeMethod"
 		},
-		"49109": {
+		"49395": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/delete-entities.ts",
 			"qualifiedName": "DeleteEntitiesStepType.compensateMethod"
 		},
-		"49110": {
+		"49396": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/delete-entities.ts",
 			"qualifiedName": "DeleteEntitiesStepType.entityIdentifier"
 		},
-		"49111": {
+		"49397": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/delete-entities.ts",
 			"qualifiedName": "DeleteEntitiesStepType.data"
 		},
-		"49112": {
+		"49398": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/delete-entities.ts",
 			"qualifiedName": "deleteEntitiesStepId"
 		},
-		"49113": {
+		"49399": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/delete-entities.ts",
 			"qualifiedName": "deleteEntitiesStep"
 		},
-		"49114": {
+		"49400": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "deleteEntitiesStep"
 		},
-		"49115": {
+		"49401": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "input"
 		},
-		"49116": {
+		"49402": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"49117": {
+		"49403": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__step__"
 		},
-		"49118": {
+		"49404": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "emitEventStepId"
 		},
-		"49119": {
+		"49405": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "emitEventStep"
 		},
-		"49120": {
+		"49406": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "emitEventStep"
 		},
-		"49121": {
+		"49407": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "input"
 		},
-		"49122": {
+		"49408": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object"
 		},
-		"49123": {
+		"49409": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object.eventGroupId"
 		},
-		"49124": {
+		"49410": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object.eventName"
 		},
-		"49125": {
+		"49411": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object"
 		},
-		"49126": {
+		"49412": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object.eventGroupId"
 		},
-		"49127": {
+		"49413": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object.eventName"
 		},
-		"49128": {
+		"49414": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49129": {
+		"49415": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49130": {
+		"49416": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49131": {
+		"49417": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "config"
 		},
-		"49132": {
+		"49418": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49133": {
+		"49419": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.name"
 		},
-		"49134": {
+		"49420": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object"
 		},
-		"49135": {
+		"49421": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object.eventGroupId"
 		},
-		"49136": {
+		"49422": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object.eventName"
 		},
-		"49137": {
+		"49423": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object"
 		},
-		"49138": {
+		"49424": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object.eventGroupId"
 		},
-		"49139": {
+		"49425": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/emit-event.ts",
 			"qualifiedName": "__object.eventName"
 		},
-		"49140": {
+		"49426": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"49141": {
+		"49427": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__step__"
 		},
-		"49142": {
+		"49428": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/remove-remote-links.ts",
 			"qualifiedName": "removeRemoteLinkStepId"
 		},
-		"49143": {
+		"49429": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/remove-remote-links.ts",
 			"qualifiedName": "removeRemoteLinkStep"
 		},
-		"49144": {
+		"49430": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "removeRemoteLinkStep"
 		},
-		"49145": {
+		"49431": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "input"
 		},
-		"49146": {
+		"49432": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49147": {
+		"49433": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49148": {
+		"49434": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49149": {
+		"49435": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "config"
 		},
-		"49150": {
+		"49436": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49151": {
+		"49437": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.name"
 		},
-		"49152": {
+		"49438": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"49153": {
+		"49439": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__step__"
 		},
-		"49154": {
+		"49440": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/update-remote-links.ts",
 			"qualifiedName": "updateRemoteLinksStepId"
 		},
-		"49155": {
+		"49441": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/update-remote-links.ts",
 			"qualifiedName": "updateRemoteLinksStep"
 		},
-		"49156": {
+		"49442": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "updateRemoteLinksStep"
 		},
-		"49157": {
+		"49443": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "input"
 		},
-		"49158": {
+		"49444": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49159": {
+		"49445": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49160": {
+		"49446": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49161": {
+		"49447": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "config"
 		},
-		"49162": {
+		"49448": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49163": {
+		"49449": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.name"
 		},
-		"49164": {
+		"49450": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"49165": {
+		"49451": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__step__"
 		},
-		"49166": {
+		"49452": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "UseQueryGraphStepInput"
 		},
-		"49167": {
+		"49453": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type"
 		},
-		"49168": {
+		"49454": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type.options"
 		},
-		"49169": {
+		"49455": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type"
 		},
-		"49170": {
+		"49456": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type.isList"
 		},
-		"49171": {
+		"49457": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "TEntry"
 		},
-		"49172": {
+		"49458": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "TIsList"
 		},
-		"49173": {
+		"49459": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "UseQueryGraphStepOutput"
 		},
-		"49174": {
+		"49460": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type"
 		},
-		"49175": {
+		"49461": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type.data"
 		},
-		"49176": {
+		"49462": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "TEntry"
 		},
-		"49177": {
+		"49463": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "TIsList"
 		},
-		"49178": {
+		"49464": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "useQueryGraphStep"
 		},
-		"49179": {
+		"49465": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "useQueryGraphStep"
 		},
-		"49180": {
+		"49466": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "TEntry"
 		},
-		"49181": {
+		"49467": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "TIsList"
 		},
-		"49182": {
+		"49468": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "input"
 		},
-		"49183": {
+		"49469": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type"
 		},
-		"49184": {
+		"49470": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type.data"
 		},
-		"49185": {
+		"49471": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type"
 		},
-		"49186": {
+		"49472": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type.data"
 		},
-		"49187": {
+		"49473": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type"
 		},
-		"49188": {
+		"49474": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type.data"
 		},
-		"49189": {
+		"49475": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49190": {
-			"packageName": "@medusajs/workflows-sdk",
-			"packagePath": "src/utils/composer/type.ts",
-			"qualifiedName": "__type.config"
-		},
-		"49191": {
+		"49476": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49192": {
+		"49477": {
+			"packageName": "@medusajs/workflows-sdk",
+			"packagePath": "src/utils/composer/type.ts",
+			"qualifiedName": "__type.config"
+		},
+		"49478": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "config"
 		},
-		"49193": {
+		"49479": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49194": {
+		"49480": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.name"
 		},
-		"49195": {
+		"49481": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type"
 		},
-		"49196": {
+		"49482": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type.data"
 		},
-		"49197": {
+		"49483": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type"
 		},
-		"49198": {
+		"49484": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-query-graph.ts",
 			"qualifiedName": "__type.data"
 		},
-		"49199": {
+		"49485": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput"
 		},
-		"49200": {
+		"49486": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.fields"
 		},
-		"49201": {
+		"49487": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.variables"
 		},
-		"49202": {
+		"49488": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.throw_if_key_not_found"
 		},
-		"49203": {
+		"49489": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.throw_if_relation_not_found"
 		},
-		"49204": {
+		"49490": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.list"
 		},
-		"49205": {
+		"49491": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "EntryStepInput"
 		},
-		"49206": {
+		"49492": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "EntryStepInput.entry_point"
 		},
-		"49207": {
+		"49493": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.fields"
 		},
-		"49208": {
+		"49494": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.variables"
 		},
-		"49209": {
+		"49495": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.throw_if_key_not_found"
 		},
-		"49210": {
+		"49496": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.throw_if_relation_not_found"
 		},
-		"49211": {
+		"49497": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.list"
 		},
-		"49212": {
+		"49498": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "ServiceStepInput"
 		},
-		"49213": {
+		"49499": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "ServiceStepInput.service"
 		},
-		"49214": {
+		"49500": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.fields"
 		},
-		"49215": {
+		"49501": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.variables"
 		},
-		"49216": {
+		"49502": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.throw_if_key_not_found"
 		},
-		"49217": {
+		"49503": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.throw_if_relation_not_found"
 		},
-		"49218": {
+		"49504": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "RemoteStepInput.list"
 		},
-		"49219": {
+		"49505": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "useRemoteQueryStepId"
 		},
-		"49220": {
+		"49506": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/use-remote-query.ts",
 			"qualifiedName": "useRemoteQueryStep"
 		},
-		"49221": {
+		"49507": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "useRemoteQueryStep"
 		},
-		"49222": {
+		"49508": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "input"
 		},
-		"49223": {
+		"49509": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"49224": {
+		"49510": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__step__"
 		},
-		"49225": {
+		"49511": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/validate-presence-of.ts",
 			"qualifiedName": "validatePresenceOfStep"
 		},
-		"49226": {
+		"49512": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "validatePresenceOfStep"
 		},
-		"49227": {
+		"49513": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "input"
 		},
-		"49228": {
+		"49514": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/validate-presence-of.ts",
 			"qualifiedName": "__type"
 		},
-		"49229": {
+		"49515": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/validate-presence-of.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"49230": {
+		"49516": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/validate-presence-of.ts",
 			"qualifiedName": "__type.fields"
 		},
-		"49231": {
+		"49517": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/validate-presence-of.ts",
 			"qualifiedName": "__type"
 		},
-		"49232": {
+		"49518": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/validate-presence-of.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"49233": {
+		"49519": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/validate-presence-of.ts",
 			"qualifiedName": "__type.fields"
 		},
-		"49234": {
+		"49520": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49235": {
+		"49521": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49236": {
+		"49522": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49237": {
+		"49523": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "config"
 		},
-		"49238": {
+		"49524": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49239": {
+		"49525": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.name"
 		},
-		"49240": {
+		"49526": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"49241": {
+		"49527": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__step__"
 		},
-		"49242": {
+		"49528": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-line-items.ts",
 			"qualifiedName": "GetTranslatedLineItemsStepInput"
 		},
-		"49243": {
+		"49529": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-line-items.ts",
 			"qualifiedName": "GetTranslatedLineItemsStepInput.T"
 		},
-		"49244": {
+		"49530": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-line-items.ts",
 			"qualifiedName": "GetTranslatedLineItemsStepInput.items"
 		},
-		"49245": {
+		"49531": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-line-items.ts",
 			"qualifiedName": "GetTranslatedLineItemsStepInput.variants"
 		},
-		"49246": {
+		"49532": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-line-items.ts",
 			"qualifiedName": "GetTranslatedLineItemsStepInput.locale"
 		},
-		"49247": {
+		"49533": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-line-items.ts",
 			"qualifiedName": "getTranslatedLineItemsStepId"
 		},
-		"49248": {
+		"49534": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-line-items.ts",
 			"qualifiedName": "getTranslatedLineItemsStep"
 		},
-		"49249": {
+		"49535": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-line-items.ts",
 			"qualifiedName": "getTranslatedLineItemsStep"
 		},
-		"49250": {
+		"49536": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-line-items.ts",
 			"qualifiedName": "T"
 		},
-		"49251": {
+		"49537": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-line-items.ts",
 			"qualifiedName": "data"
 		},
-		"49252": {
+		"49538": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49253": {
+		"49539": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49254": {
+		"49540": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49255": {
+		"49541": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "config"
 		},
-		"49256": {
+		"49542": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49257": {
+		"49543": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.name"
 		},
-		"49258": {
+		"49544": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-shipping-option.ts",
 			"qualifiedName": "getTranslatedShippingOptionsStepId"
 		},
-		"49259": {
+		"49545": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-shipping-option.ts",
 			"qualifiedName": "GetTranslatedShippingOptionsStepInput"
 		},
-		"49260": {
+		"49546": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-shipping-option.ts",
 			"qualifiedName": "GetTranslatedShippingOptionsStepInput.shippingOptions"
 		},
-		"49261": {
+		"49547": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-shipping-option.ts",
 			"qualifiedName": "GetTranslatedShippingOptionsStepInput.locale"
 		},
-		"49262": {
+		"49548": {
 			"packageName": "@medusajs/core-flows",
 			"packagePath": "src/common/steps/get-translated-shipping-option.ts",
 			"qualifiedName": "getTranslatedShippingOptionsStep"
 		},
-		"49263": {
+		"49549": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "getTranslatedShippingOptionsStep"
 		},
-		"49264": {
+		"49550": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "input"
 		},
-		"49265": {
+		"49551": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49266": {
+		"49552": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49267": {
+		"49553": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.config"
 		},
-		"49268": {
+		"49554": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "config"
 		},
-		"49269": {
+		"49555": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type"
 		},
-		"49270": {
+		"49556": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.name"
 		},
-		"49271": {
+		"49557": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"49272": {
+		"49558": {
 			"packageName": "@medusajs/workflows-sdk",
 			"packagePath": "src/utils/composer/type.ts",
 			"qualifiedName": "__type.__step__"
@@ -8369,7 +8369,7 @@
 			"1": "../../../../packages/core/core-flows/src/common/index.ts"
 		},
 		"reflections": {
-			"1": 49062
+			"1": 49348
 		}
 	}
 }

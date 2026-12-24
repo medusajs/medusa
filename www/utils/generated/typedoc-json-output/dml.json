@@ -1,20 +1,20 @@
 {
 	"schemaVersion": "2.0",
-	"id": 48778,
+	"id": 49064,
 	"name": "dml",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 48779,
+			"id": 49065,
 			"name": "entity-builder",
 			"variant": "declaration",
 			"kind": 2,
 			"flags": {},
 			"children": [
 				{
-					"id": 48780,
+					"id": 49066,
 					"name": "DefineOptions",
 					"variant": "declaration",
 					"kind": 2097152,
@@ -24,7 +24,7 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 31,
 							"character": 12,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L31"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L31"
 						}
 					],
 					"type": {
@@ -37,14 +37,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 48781,
+									"id": 49067,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 48782,
+											"id": 49068,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -64,7 +64,7 @@
 													"fileName": "utils/src/dml/entity-builder.ts",
 													"line": 37,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L37"
+													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L37"
 												}
 											],
 											"type": {
@@ -73,7 +73,7 @@
 											}
 										},
 										{
-											"id": 48783,
+											"id": 49069,
 											"name": "tableName",
 											"variant": "declaration",
 											"kind": 1024,
@@ -91,7 +91,7 @@
 													"fileName": "utils/src/dml/entity-builder.ts",
 													"line": 41,
 													"character": 6,
-													"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L41"
+													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L41"
 												}
 											],
 											"type": {
@@ -104,8 +104,8 @@
 										{
 											"title": "Properties",
 											"children": [
-												48782,
-												48783
+												49068,
+												49069
 											]
 										}
 									]
@@ -115,7 +115,7 @@
 					}
 				},
 				{
-					"id": 48784,
+					"id": 49070,
 					"name": "ManyToManyOptions",
 					"variant": "declaration",
 					"kind": 2097152,
@@ -125,7 +125,7 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 44,
 							"character": 12,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L44"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L44"
 						}
 					],
 					"type": {
@@ -147,14 +147,14 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 48785,
+											"id": 49071,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 48786,
+													"id": 49072,
 													"name": "pivotTable",
 													"variant": "declaration",
 													"kind": 1024,
@@ -174,7 +174,7 @@
 															"fileName": "utils/src/dml/entity-builder.ts",
 															"line": 51,
 															"character": 8,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L51"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L51"
 														}
 													],
 													"type": {
@@ -183,7 +183,7 @@
 													}
 												},
 												{
-													"id": 48788,
+													"id": 49074,
 													"name": "joinColumn",
 													"variant": "declaration",
 													"kind": 1024,
@@ -203,7 +203,7 @@
 															"fileName": "utils/src/dml/entity-builder.ts",
 															"line": 59,
 															"character": 8,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L59"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L59"
 														}
 													],
 													"type": {
@@ -224,7 +224,7 @@
 													}
 												},
 												{
-													"id": 48789,
+													"id": 49075,
 													"name": "inverseJoinColumn",
 													"variant": "declaration",
 													"kind": 1024,
@@ -244,7 +244,7 @@
 															"fileName": "utils/src/dml/entity-builder.ts",
 															"line": 63,
 															"character": 8,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L63"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L63"
 														}
 													],
 													"type": {
@@ -269,9 +269,9 @@
 												{
 													"title": "Properties",
 													"children": [
-														48786,
-														48788,
-														48789
+														49072,
+														49074,
+														49075
 													]
 												}
 											]
@@ -280,14 +280,14 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 48790,
+											"id": 49076,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 48792,
+													"id": 49078,
 													"name": "pivotEntity",
 													"variant": "declaration",
 													"kind": 1024,
@@ -307,27 +307,27 @@
 															"fileName": "utils/src/dml/entity-builder.ts",
 															"line": 75,
 															"character": 8,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L75"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L75"
 														}
 													],
 													"type": {
 														"type": "reflection",
 														"declaration": {
-															"id": 48793,
+															"id": 49079,
 															"name": "__type",
 															"variant": "declaration",
 															"kind": 65536,
 															"flags": {},
 															"signatures": [
 																{
-																	"id": 48794,
+																	"id": 49080,
 																	"name": "__type",
 																	"variant": "signature",
 																	"kind": 4096,
 																	"flags": {},
 																	"type": {
 																		"type": "reference",
-																		"target": 48884,
+																		"target": 49170,
 																		"typeArguments": [
 																			{
 																				"type": "intrinsic",
@@ -347,7 +347,7 @@
 													}
 												},
 												{
-													"id": 48795,
+													"id": 49081,
 													"name": "joinColumn",
 													"variant": "declaration",
 													"kind": 1024,
@@ -367,7 +367,7 @@
 															"fileName": "utils/src/dml/entity-builder.ts",
 															"line": 79,
 															"character": 8,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L79"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L79"
 														}
 													],
 													"type": {
@@ -388,7 +388,7 @@
 													}
 												},
 												{
-													"id": 48796,
+													"id": 49082,
 													"name": "inverseJoinColumn",
 													"variant": "declaration",
 													"kind": 1024,
@@ -408,7 +408,7 @@
 															"fileName": "utils/src/dml/entity-builder.ts",
 															"line": 83,
 															"character": 8,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L83"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L83"
 														}
 													],
 													"type": {
@@ -433,9 +433,9 @@
 												{
 													"title": "Properties",
 													"children": [
-														48792,
-														48795,
-														48796
+														49078,
+														49081,
+														49082
 													]
 												}
 											]
@@ -447,7 +447,7 @@
 					}
 				},
 				{
-					"id": 48797,
+					"id": 49083,
 					"name": "EntityBuilder",
 					"variant": "declaration",
 					"kind": 128,
@@ -462,21 +462,21 @@
 					},
 					"children": [
 						{
-							"id": 48798,
+							"id": 49084,
 							"name": "constructor",
 							"variant": "declaration",
 							"kind": 512,
 							"flags": {},
 							"signatures": [
 								{
-									"id": 48799,
+									"id": 49085,
 									"name": "EntityBuilder",
 									"variant": "signature",
 									"kind": 16384,
 									"flags": {},
 									"type": {
 										"type": "reference",
-										"target": 48797,
+										"target": 49083,
 										"name": "EntityBuilder",
 										"package": "@medusajs/utils"
 									}
@@ -484,7 +484,7 @@
 							]
 						},
 						{
-							"id": 48803,
+							"id": 49089,
 							"name": "define",
 							"variant": "declaration",
 							"kind": 2048,
@@ -494,12 +494,12 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 125,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L125"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L125"
 								}
 							],
 							"signatures": [
 								{
-									"id": 48804,
+									"id": 49090,
 									"name": "define",
 									"variant": "signature",
 									"kind": 4096,
@@ -528,12 +528,12 @@
 											"fileName": "utils/src/dml/entity-builder.ts",
 											"line": 125,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L125"
+											"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L125"
 										}
 									],
 									"typeParameters": [
 										{
-											"id": 48805,
+											"id": 49091,
 											"name": "Schema",
 											"variant": "typeParam",
 											"kind": 131072,
@@ -558,7 +558,7 @@
 											}
 										},
 										{
-											"id": 48806,
+											"id": 49092,
 											"name": "TConfig",
 											"variant": "typeParam",
 											"kind": 131072,
@@ -579,7 +579,7 @@
 									],
 									"parameters": [
 										{
-											"id": 48807,
+											"id": 49093,
 											"name": "nameOrConfig",
 											"variant": "param",
 											"kind": 32768,
@@ -594,14 +594,14 @@
 											},
 											"type": {
 												"type": "reference",
-												"target": 48806,
+												"target": 49092,
 												"name": "TConfig",
 												"package": "@medusajs/utils",
 												"refersToTypeParameter": true
 											}
 										},
 										{
-											"id": 48808,
+											"id": 49094,
 											"name": "schema",
 											"variant": "param",
 											"kind": 32768,
@@ -616,7 +616,7 @@
 											},
 											"type": {
 												"type": "reference",
-												"target": 48805,
+												"target": 49091,
 												"name": "Schema",
 												"package": "@medusajs/utils",
 												"refersToTypeParameter": true
@@ -625,15 +625,15 @@
 									],
 									"type": {
 										"type": "reference",
-										"target": 48884,
+										"target": 49170,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 48882,
+												"target": 49168,
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 48805,
+														"target": 49091,
 														"name": "Schema",
 														"package": "@medusajs/utils",
 														"refersToTypeParameter": true
@@ -644,7 +644,7 @@
 											},
 											{
 												"type": "reference",
-												"target": 48806,
+												"target": 49092,
 												"name": "TConfig",
 												"package": "@medusajs/utils",
 												"refersToTypeParameter": true
@@ -661,28 +661,28 @@
 						{
 							"title": "Constructors",
 							"children": [
-								48798
+								49084
 							]
 						},
 						{
 							"title": "Methods",
 							"children": [
-								48803,
-								48809,
-								48814,
-								48816,
-								48818,
-								48820,
-								48822,
-								48824,
-								48826,
-								48828,
-								48830,
-								48833,
-								48837,
-								48856,
-								48866,
-								48871
+								49089,
+								49095,
+								49100,
+								49102,
+								49104,
+								49106,
+								49108,
+								49110,
+								49112,
+								49114,
+								49116,
+								49119,
+								49123,
+								49142,
+								49152,
+								49157
 							]
 						}
 					],
@@ -691,12 +691,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 91,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L91"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L91"
 						}
 					]
 				},
 				{
-					"id": 48876,
+					"id": 49162,
 					"name": "model",
 					"variant": "declaration",
 					"kind": 32,
@@ -708,12 +708,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 533,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L533"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L533"
 						}
 					],
 					"type": {
 						"type": "reference",
-						"target": 48797,
+						"target": 49083,
 						"name": "EntityBuilder",
 						"package": "@medusajs/utils"
 					},
@@ -724,20 +724,20 @@
 				{
 					"title": "Classes",
 					"children": [
-						48797
+						49083
 					]
 				},
 				{
 					"title": "Type Aliases",
 					"children": [
-						48780,
-						48784
+						49066,
+						49070
 					]
 				},
 				{
 					"title": "Variables",
 					"children": [
-						48876
+						49162
 					]
 				}
 			],
@@ -746,19 +746,19 @@
 					"fileName": "utils/src/dml/entity-builder.ts",
 					"line": 1,
 					"character": 0,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L1"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L1"
 				}
 			]
 		},
 		{
-			"id": 48877,
+			"id": 49163,
 			"name": "entity",
 			"variant": "declaration",
 			"kind": 2,
 			"flags": {},
 			"children": [
 				{
-					"id": 48878,
+					"id": 49164,
 					"name": "TranslatableEntityEntry",
 					"variant": "declaration",
 					"kind": 2097152,
@@ -773,7 +773,7 @@
 					},
 					"children": [
 						{
-							"id": 48880,
+							"id": 49166,
 							"name": "entity",
 							"variant": "declaration",
 							"kind": 1024,
@@ -791,7 +791,7 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 28,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L28"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L28"
 								}
 							],
 							"type": {
@@ -800,7 +800,7 @@
 							}
 						},
 						{
-							"id": 48881,
+							"id": 49167,
 							"name": "fields",
 							"variant": "declaration",
 							"kind": 1024,
@@ -818,7 +818,7 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 32,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L32"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L32"
 								}
 							],
 							"type": {
@@ -834,8 +834,8 @@
 						{
 							"title": "Properties",
 							"children": [
-								48880,
-								48881
+								49166,
+								49167
 							]
 						}
 					],
@@ -844,12 +844,12 @@
 							"fileName": "utils/src/dml/entity.ts",
 							"line": 24,
 							"character": 12,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L24"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L24"
 						}
 					]
 				},
 				{
-					"id": 48882,
+					"id": 49168,
 					"name": "DMLEntitySchemaBuilder",
 					"variant": "declaration",
 					"kind": 2097152,
@@ -859,12 +859,12 @@
 							"fileName": "utils/src/dml/entity.ts",
 							"line": 47,
 							"character": 12,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L47"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L47"
 						}
 					],
 					"typeParameters": [
 						{
-							"id": 48883,
+							"id": 49169,
 							"name": "Schema",
 							"variant": "typeParam",
 							"kind": 131072,
@@ -894,7 +894,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48883,
+										"target": 49169,
 										"name": "Schema",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
@@ -915,7 +915,7 @@
 							},
 							{
 								"type": "reference",
-								"target": 48883,
+								"target": 49169,
 								"name": "Schema",
 								"package": "@medusajs/utils",
 								"refersToTypeParameter": true
@@ -924,7 +924,7 @@
 					}
 				},
 				{
-					"id": 48884,
+					"id": 49170,
 					"name": "DmlEntity",
 					"variant": "declaration",
 					"kind": 128,
@@ -939,7 +939,7 @@
 					},
 					"children": [
 						{
-							"id": 48932,
+							"id": 49218,
 							"name": "[IsDmlEntity]",
 							"variant": "declaration",
 							"kind": 1024,
@@ -949,7 +949,7 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 99,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L99"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L99"
 								}
 							],
 							"type": {
@@ -959,7 +959,7 @@
 							"defaultValue": "true"
 						},
 						{
-							"id": 48900,
+							"id": 49186,
 							"name": "name",
 							"variant": "declaration",
 							"kind": 1024,
@@ -969,7 +969,7 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 101,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L101"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L101"
 								}
 							],
 							"type": {
@@ -982,7 +982,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48886,
+										"target": 49172,
 										"name": "TConfig",
 										"package": "@medusajs/utils",
 										"qualifiedName": "DmlEntity.TConfig",
@@ -1000,7 +1000,7 @@
 							}
 						},
 						{
-							"id": 48901,
+							"id": 49187,
 							"name": "schema",
 							"variant": "declaration",
 							"kind": 1024,
@@ -1010,12 +1010,12 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 102,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L102"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L102"
 								}
 							],
 							"type": {
 								"type": "reference",
-								"target": 48885,
+								"target": 49171,
 								"name": "Schema",
 								"package": "@medusajs/utils",
 								"qualifiedName": "DmlEntity.Schema",
@@ -1029,7 +1029,7 @@
 							}
 						},
 						{
-							"id": 48894,
+							"id": 49180,
 							"name": "constructor",
 							"variant": "declaration",
 							"kind": 512,
@@ -1039,12 +1039,12 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 111,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L111"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L111"
 								}
 							],
 							"signatures": [
 								{
-									"id": 48895,
+									"id": 49181,
 									"name": "DmlEntity",
 									"variant": "signature",
 									"kind": 16384,
@@ -1054,12 +1054,12 @@
 											"fileName": "utils/src/dml/entity.ts",
 											"line": 111,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L111"
+											"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L111"
 										}
 									],
 									"typeParameters": [
 										{
-											"id": 48896,
+											"id": 49182,
 											"name": "Schema",
 											"variant": "typeParam",
 											"kind": 131072,
@@ -1078,7 +1078,7 @@
 											}
 										},
 										{
-											"id": 48897,
+											"id": 49183,
 											"name": "TConfig",
 											"variant": "typeParam",
 											"kind": 131072,
@@ -1099,14 +1099,14 @@
 									],
 									"parameters": [
 										{
-											"id": 48898,
+											"id": 49184,
 											"name": "nameOrConfig",
 											"variant": "param",
 											"kind": 32768,
 											"flags": {},
 											"type": {
 												"type": "reference",
-												"target": 48886,
+												"target": 49172,
 												"name": "TConfig",
 												"package": "@medusajs/utils",
 												"qualifiedName": "DmlEntity.TConfig",
@@ -1114,14 +1114,14 @@
 											}
 										},
 										{
-											"id": 48899,
+											"id": 49185,
 											"name": "schema",
 											"variant": "param",
 											"kind": 32768,
 											"flags": {},
 											"type": {
 												"type": "reference",
-												"target": 48885,
+												"target": 49171,
 												"name": "Schema",
 												"package": "@medusajs/utils",
 												"qualifiedName": "DmlEntity.Schema",
@@ -1131,11 +1131,11 @@
 									],
 									"type": {
 										"type": "reference",
-										"target": 48884,
+										"target": 49170,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 48885,
+												"target": 49171,
 												"name": "Schema",
 												"package": "@medusajs/utils",
 												"qualifiedName": "DmlEntity.Schema",
@@ -1143,7 +1143,7 @@
 											},
 											{
 												"type": "reference",
-												"target": 48886,
+												"target": 49172,
 												"name": "TConfig",
 												"package": "@medusajs/utils",
 												"qualifiedName": "DmlEntity.TConfig",
@@ -1157,7 +1157,7 @@
 							]
 						},
 						{
-							"id": 48887,
+							"id": 49173,
 							"name": "isDmlEntity",
 							"variant": "declaration",
 							"kind": 2048,
@@ -1169,12 +1169,12 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 151,
 									"character": 9,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L151"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L151"
 								}
 							],
 							"signatures": [
 								{
-									"id": 48888,
+									"id": 49174,
 									"name": "isDmlEntity",
 									"variant": "signature",
 									"kind": 4096,
@@ -1192,12 +1192,12 @@
 											"fileName": "utils/src/dml/entity.ts",
 											"line": 151,
 											"character": 9,
-											"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L151"
+											"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L151"
 										}
 									],
 									"parameters": [
 										{
-											"id": 48889,
+											"id": 49175,
 											"name": "entity",
 											"variant": "param",
 											"kind": 32768,
@@ -1214,7 +1214,7 @@
 										"asserts": false,
 										"targetType": {
 											"type": "reference",
-											"target": 48884,
+											"target": 49170,
 											"typeArguments": [
 												{
 													"type": "intrinsic",
@@ -1233,7 +1233,7 @@
 							]
 						},
 						{
-							"id": 48892,
+							"id": 49178,
 							"name": "clearTranslatableEntities",
 							"variant": "declaration",
 							"kind": 2048,
@@ -1245,12 +1245,12 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 181,
 									"character": 9,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L181"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L181"
 								}
 							],
 							"signatures": [
 								{
-									"id": 48893,
+									"id": 49179,
 									"name": "clearTranslatableEntities",
 									"variant": "signature",
 									"kind": 4096,
@@ -1268,7 +1268,7 @@
 											"fileName": "utils/src/dml/entity.ts",
 											"line": 181,
 											"character": 9,
-											"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L181"
+											"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L181"
 										}
 									],
 									"type": {
@@ -1279,7 +1279,7 @@
 							]
 						},
 						{
-							"id": 48911,
+							"id": 49197,
 							"name": "parse",
 							"variant": "declaration",
 							"kind": 2048,
@@ -1289,12 +1289,12 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 188,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L188"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L188"
 								}
 							],
 							"signatures": [
 								{
-									"id": 48912,
+									"id": 49198,
 									"name": "parse",
 									"variant": "signature",
 									"kind": 4096,
@@ -1312,20 +1312,20 @@
 											"fileName": "utils/src/dml/entity.ts",
 											"line": 188,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L188"
+											"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L188"
 										}
 									],
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 48913,
+											"id": 49199,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 48914,
+													"id": 49200,
 													"name": "name",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1335,7 +1335,7 @@
 															"fileName": "utils/src/dml/entity.ts",
 															"line": 189,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L189"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L189"
 														}
 													],
 													"type": {
@@ -1348,7 +1348,7 @@
 														"typeArguments": [
 															{
 																"type": "reference",
-																"target": 48886,
+																"target": 49172,
 																"name": "TConfig",
 																"package": "@medusajs/utils",
 																"qualifiedName": "DmlEntity.TConfig",
@@ -1360,7 +1360,7 @@
 													}
 												},
 												{
-													"id": 48915,
+													"id": 49201,
 													"name": "tableName",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1370,7 +1370,7 @@
 															"fileName": "utils/src/dml/entity.ts",
 															"line": 190,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L190"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L190"
 														}
 													],
 													"type": {
@@ -1379,7 +1379,7 @@
 													}
 												},
 												{
-													"id": 48916,
+													"id": 49202,
 													"name": "schema",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1389,7 +1389,7 @@
 															"fileName": "utils/src/dml/entity.ts",
 															"line": 191,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L191"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L191"
 														}
 													],
 													"type": {
@@ -1404,7 +1404,7 @@
 													}
 												},
 												{
-													"id": 48917,
+													"id": 49203,
 													"name": "cascades",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1414,7 +1414,7 @@
 															"fileName": "utils/src/dml/entity.ts",
 															"line": 192,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L192"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L192"
 														}
 													],
 													"type": {
@@ -1445,7 +1445,7 @@
 													}
 												},
 												{
-													"id": 48918,
+													"id": 49204,
 													"name": "indexes",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1455,7 +1455,7 @@
 															"fileName": "utils/src/dml/entity.ts",
 															"line": 193,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L193"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L193"
 														}
 													],
 													"type": {
@@ -1470,7 +1470,7 @@
 															"typeArguments": [
 																{
 																	"type": "reference",
-																	"target": 48885,
+																	"target": 49171,
 																	"name": "Schema",
 																	"package": "@medusajs/utils",
 																	"qualifiedName": "DmlEntity.Schema",
@@ -1483,7 +1483,7 @@
 													}
 												},
 												{
-													"id": 48919,
+													"id": 49205,
 													"name": "checks",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1493,7 +1493,7 @@
 															"fileName": "utils/src/dml/entity.ts",
 															"line": 194,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L194"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L194"
 														}
 													],
 													"type": {
@@ -1508,7 +1508,7 @@
 															"typeArguments": [
 																{
 																	"type": "reference",
-																	"target": 48885,
+																	"target": 49171,
 																	"name": "Schema",
 																	"package": "@medusajs/utils",
 																	"qualifiedName": "DmlEntity.Schema",
@@ -1521,7 +1521,7 @@
 													}
 												},
 												{
-													"id": 48920,
+													"id": 49206,
 													"name": "skipDeletedAtIndex",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1531,7 +1531,7 @@
 															"fileName": "utils/src/dml/entity.ts",
 															"line": 195,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L195"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L195"
 														}
 													],
 													"type": {
@@ -1544,13 +1544,13 @@
 												{
 													"title": "Properties",
 													"children": [
-														48914,
-														48915,
-														48916,
-														48917,
-														48918,
-														48919,
-														48920
+														49200,
+														49201,
+														49202,
+														49203,
+														49204,
+														49205,
+														49206
 													]
 												}
 											]
@@ -1560,7 +1560,7 @@
 							]
 						},
 						{
-							"id": 48921,
+							"id": 49207,
 							"name": "skipDeletedAtIndex",
 							"variant": "declaration",
 							"kind": 2048,
@@ -1570,12 +1570,12 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 213,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L213"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L213"
 								}
 							],
 							"signatures": [
 								{
-									"id": 48922,
+									"id": 49208,
 									"name": "skipDeletedAtIndex",
 									"variant": "signature",
 									"kind": 4096,
@@ -1601,16 +1601,16 @@
 											"fileName": "utils/src/dml/entity.ts",
 											"line": 213,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L213"
+											"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L213"
 										}
 									],
 									"type": {
 										"type": "reference",
-										"target": 48884,
+										"target": 49170,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 48885,
+												"target": 49171,
 												"name": "Schema",
 												"package": "@medusajs/utils",
 												"qualifiedName": "DmlEntity.Schema",
@@ -1618,7 +1618,7 @@
 											},
 											{
 												"type": "reference",
-												"target": 48886,
+												"target": 49172,
 												"name": "TConfig",
 												"package": "@medusajs/utils",
 												"qualifiedName": "DmlEntity.TConfig",
@@ -1632,7 +1632,7 @@
 							]
 						},
 						{
-							"id": 48929,
+							"id": 49215,
 							"name": "checks",
 							"variant": "declaration",
 							"kind": 2048,
@@ -1642,12 +1642,12 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 350,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L350"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L350"
 								}
 							],
 							"signatures": [
 								{
-									"id": 48930,
+									"id": 49216,
 									"name": "checks",
 									"variant": "signature",
 									"kind": 4096,
@@ -1657,12 +1657,12 @@
 											"fileName": "utils/src/dml/entity.ts",
 											"line": 350,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L350"
+											"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L350"
 										}
 									],
 									"parameters": [
 										{
-											"id": 48931,
+											"id": 49217,
 											"name": "checks",
 											"variant": "param",
 											"kind": 32768,
@@ -1679,7 +1679,7 @@
 													"typeArguments": [
 														{
 															"type": "reference",
-															"target": 48885,
+															"target": 49171,
 															"name": "Schema",
 															"package": "@medusajs/utils",
 															"qualifiedName": "DmlEntity.Schema",
@@ -1694,11 +1694,11 @@
 									],
 									"type": {
 										"type": "reference",
-										"target": 48884,
+										"target": 49170,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 48885,
+												"target": 49171,
 												"name": "Schema",
 												"package": "@medusajs/utils",
 												"qualifiedName": "DmlEntity.Schema",
@@ -1706,7 +1706,7 @@
 											},
 											{
 												"type": "reference",
-												"target": 48886,
+												"target": 49172,
 												"name": "TConfig",
 												"package": "@medusajs/utils",
 												"qualifiedName": "DmlEntity.TConfig",
@@ -1724,28 +1724,28 @@
 						{
 							"title": "Constructors",
 							"children": [
-								48894
+								49180
 							]
 						},
 						{
 							"title": "Properties",
 							"children": [
-								48932,
-								48900,
-								48901
+								49218,
+								49186,
+								49187
 							]
 						},
 						{
 							"title": "Methods",
 							"children": [
-								48887,
-								48890,
-								48892,
-								48911,
-								48921,
-								48923,
-								48926,
-								48929
+								49173,
+								49176,
+								49178,
+								49197,
+								49207,
+								49209,
+								49212,
+								49215
 							]
 						}
 					],
@@ -1754,12 +1754,12 @@
 							"fileName": "utils/src/dml/entity.ts",
 							"line": 95,
 							"character": 13,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L95"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L95"
 						}
 					],
 					"typeParameters": [
 						{
-							"id": 48885,
+							"id": 49171,
 							"name": "Schema",
 							"variant": "typeParam",
 							"kind": 131072,
@@ -1778,7 +1778,7 @@
 							}
 						},
 						{
-							"id": 48886,
+							"id": 49172,
 							"name": "TConfig",
 							"variant": "typeParam",
 							"kind": 131072,
@@ -1808,7 +1808,7 @@
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 48885,
+									"target": 49171,
 									"name": "Schema",
 									"package": "@medusajs/utils",
 									"qualifiedName": "DmlEntity.Schema",
@@ -1816,7 +1816,7 @@
 								},
 								{
 									"type": "reference",
-									"target": 48886,
+									"target": 49172,
 									"name": "TConfig",
 									"package": "@medusajs/utils",
 									"qualifiedName": "DmlEntity.TConfig",
@@ -1833,14 +1833,14 @@
 				{
 					"title": "Classes",
 					"children": [
-						48884
+						49170
 					]
 				},
 				{
 					"title": "Type Aliases",
 					"children": [
-						48878,
-						48882
+						49164,
+						49168
 					]
 				}
 			],
@@ -1849,19 +1849,19 @@
 					"fileName": "utils/src/dml/entity.ts",
 					"line": 1,
 					"character": 0,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L1"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L1"
 				}
 			]
 		},
 		{
-			"id": 48933,
+			"id": 49219,
 			"name": "properties/base",
 			"variant": "declaration",
 			"kind": 2,
 			"flags": {},
 			"children": [
 				{
-					"id": 48934,
+					"id": 49220,
 					"name": "BaseProperty",
 					"variant": "declaration",
 					"kind": 128,
@@ -1878,21 +1878,21 @@
 					},
 					"children": [
 						{
-							"id": 48936,
+							"id": 49222,
 							"name": "constructor",
 							"variant": "declaration",
 							"kind": 512,
 							"flags": {},
 							"signatures": [
 								{
-									"id": 48937,
+									"id": 49223,
 									"name": "BaseProperty",
 									"variant": "signature",
 									"kind": 16384,
 									"flags": {},
 									"typeParameters": [
 										{
-											"id": 48938,
+											"id": 49224,
 											"name": "T",
 											"variant": "typeParam",
 											"kind": 131072,
@@ -1901,11 +1901,11 @@
 									],
 									"type": {
 										"type": "reference",
-										"target": 48934,
+										"target": 49220,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 48935,
+												"target": 49221,
 												"name": "T",
 												"package": "@medusajs/utils",
 												"qualifiedName": "BaseProperty.T",
@@ -1931,7 +1931,7 @@
 							}
 						},
 						{
-							"id": 48945,
+							"id": 49231,
 							"name": "dataType",
 							"variant": "declaration",
 							"kind": 1024,
@@ -1952,7 +1952,7 @@
 									"fileName": "utils/src/dml/properties/base.ts",
 									"line": 30,
 									"character": 21,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L30"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L30"
 								}
 							],
 							"type": {
@@ -1961,14 +1961,14 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 48946,
+											"id": 49232,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 48947,
+													"id": 49233,
 													"name": "name",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1986,7 +1986,7 @@
 													}
 												},
 												{
-													"id": 48948,
+													"id": 49234,
 													"name": "options",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2026,8 +2026,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														48947,
-														48948
+														49233,
+														49234
 													]
 												}
 											]
@@ -2036,14 +2036,14 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 48949,
+											"id": 49235,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 48950,
+													"id": 49236,
 													"name": "name",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2067,7 +2067,7 @@
 													}
 												},
 												{
-													"id": 48951,
+													"id": 49237,
 													"name": "options",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2107,8 +2107,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														48950,
-														48951
+														49236,
+														49237
 													]
 												}
 											]
@@ -2124,7 +2124,7 @@
 							}
 						},
 						{
-							"id": 48965,
+							"id": 49251,
 							"name": "parse",
 							"variant": "declaration",
 							"kind": 2048,
@@ -2134,12 +2134,12 @@
 									"fileName": "utils/src/dml/properties/base.ts",
 									"line": 159,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L159"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L159"
 								}
 							],
 							"signatures": [
 								{
-									"id": 48966,
+									"id": 49252,
 									"name": "parse",
 									"variant": "signature",
 									"kind": 4096,
@@ -2157,12 +2157,12 @@
 											"fileName": "utils/src/dml/properties/base.ts",
 											"line": 159,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L159"
+											"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L159"
 										}
 									],
 									"parameters": [
 										{
-											"id": 48967,
+											"id": 49253,
 											"name": "fieldName",
 											"variant": "param",
 											"kind": 32768,
@@ -2183,7 +2183,7 @@
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 48935,
+												"target": 49221,
 												"name": "T",
 												"package": "@medusajs/utils",
 												"qualifiedName": "BaseProperty.T",
@@ -2221,7 +2221,7 @@
 							}
 						},
 						{
-							"id": 48968,
+							"id": 49254,
 							"name": "$dataType",
 							"variant": "declaration",
 							"kind": 1024,
@@ -2241,12 +2241,12 @@
 									"fileName": "utils/src/schema/base-property.ts",
 									"line": 21,
 									"character": 10,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/schema/base-property.ts#L21"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/schema/base-property.ts#L21"
 								}
 							],
 							"type": {
 								"type": "reference",
-								"target": 48935,
+								"target": 49221,
 								"name": "T",
 								"package": "@medusajs/utils",
 								"qualifiedName": "BaseProperty.T",
@@ -2270,25 +2270,25 @@
 						{
 							"title": "Constructors",
 							"children": [
-								48936
+								49222
 							]
 						},
 						{
 							"title": "Properties",
 							"children": [
-								48945,
-								48968
+								49231,
+								49254
 							]
 						},
 						{
 							"title": "Methods",
 							"children": [
-								48952,
-								48954,
-								48956,
-								48959,
-								48962,
-								48965
+								49238,
+								49240,
+								49242,
+								49245,
+								49248,
+								49251
 							]
 						}
 					],
@@ -2297,12 +2297,12 @@
 							"fileName": "utils/src/dml/properties/base.ts",
 							"line": 11,
 							"character": 22,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L11"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L11"
 						}
 					],
 					"typeParameters": [
 						{
-							"id": 48935,
+							"id": 49221,
 							"name": "T",
 							"variant": "typeParam",
 							"kind": 131072,
@@ -2320,7 +2320,7 @@
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 48935,
+									"target": 49221,
 									"name": "T",
 									"package": "@medusajs/utils",
 									"qualifiedName": "BaseProperty.T",
@@ -2342,7 +2342,7 @@
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 48935,
+									"target": 49221,
 									"name": "T",
 									"package": "@medusajs/utils",
 									"qualifiedName": "BaseProperty.T",
@@ -2359,7 +2359,7 @@
 				{
 					"title": "Classes",
 					"children": [
-						48934
+						49220
 					]
 				}
 			],
@@ -2368,19 +2368,19 @@
 					"fileName": "utils/src/dml/properties/base.ts",
 					"line": 1,
 					"character": 0,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L1"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L1"
 				}
 			]
 		},
 		{
-			"id": 48969,
+			"id": 49255,
 			"name": "Property Types",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 48809,
+					"id": 49095,
 					"name": "id",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2390,12 +2390,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 157,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L157"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L157"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48810,
+							"id": 49096,
 							"name": "id",
 							"variant": "signature",
 							"kind": 4096,
@@ -2424,12 +2424,12 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 157,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L157"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L157"
 								}
 							],
 							"parameters": [
 								{
-									"id": 48811,
+									"id": 49097,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -2439,14 +2439,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 48812,
+											"id": 49098,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 48813,
+													"id": 49099,
 													"name": "prefix",
 													"variant": "declaration",
 													"kind": 1024,
@@ -2458,7 +2458,7 @@
 															"fileName": "utils/src/dml/entity-builder.ts",
 															"line": 157,
 															"character": 17,
-															"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L157"
+															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L157"
 														}
 													],
 													"type": {
@@ -2471,7 +2471,7 @@
 												{
 													"title": "Properties",
 													"children": [
-														48813
+														49099
 													]
 												}
 											]
@@ -2493,7 +2493,7 @@
 					]
 				},
 				{
-					"id": 48814,
+					"id": 49100,
 					"name": "text",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2503,12 +2503,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 177,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L177"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L177"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48815,
+							"id": 49101,
 							"name": "text",
 							"variant": "signature",
 							"kind": 4096,
@@ -2537,7 +2537,7 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 177,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L177"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L177"
 								}
 							],
 							"type": {
@@ -2554,7 +2554,7 @@
 					]
 				},
 				{
-					"id": 48816,
+					"id": 49102,
 					"name": "boolean",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2564,12 +2564,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 197,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L197"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L197"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48817,
+							"id": 49103,
 							"name": "boolean",
 							"variant": "signature",
 							"kind": 4096,
@@ -2598,7 +2598,7 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 197,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L197"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L197"
 								}
 							],
 							"type": {
@@ -2615,7 +2615,7 @@
 					]
 				},
 				{
-					"id": 48818,
+					"id": 49104,
 					"name": "number",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2625,12 +2625,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 217,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L217"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L217"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48819,
+							"id": 49105,
 							"name": "number",
 							"variant": "signature",
 							"kind": 4096,
@@ -2659,7 +2659,7 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 217,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L217"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L217"
 								}
 							],
 							"type": {
@@ -2676,7 +2676,7 @@
 					]
 				},
 				{
-					"id": 48820,
+					"id": 49106,
 					"name": "bigNumber",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2686,12 +2686,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 242,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L242"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L242"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48821,
+							"id": 49107,
 							"name": "bigNumber",
 							"variant": "signature",
 							"kind": 4096,
@@ -2720,7 +2720,7 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 242,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L242"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L242"
 								}
 							],
 							"type": {
@@ -2737,7 +2737,7 @@
 					]
 				},
 				{
-					"id": 48822,
+					"id": 49108,
 					"name": "float",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2747,12 +2747,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 265,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L265"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L265"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48823,
+							"id": 49109,
 							"name": "float",
 							"variant": "signature",
 							"kind": 4096,
@@ -2790,7 +2790,7 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 265,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L265"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L265"
 								}
 							],
 							"type": {
@@ -2807,7 +2807,7 @@
 					]
 				},
 				{
-					"id": 48826,
+					"id": 49112,
 					"name": "array",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2817,12 +2817,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 305,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L305"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L305"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48827,
+							"id": 49113,
 							"name": "array",
 							"variant": "signature",
 							"kind": 4096,
@@ -2851,7 +2851,7 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 305,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L305"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L305"
 								}
 							],
 							"type": {
@@ -2868,7 +2868,7 @@
 					]
 				},
 				{
-					"id": 48828,
+					"id": 49114,
 					"name": "dateTime",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2878,12 +2878,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 325,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L325"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L325"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48829,
+							"id": 49115,
 							"name": "dateTime",
 							"variant": "signature",
 							"kind": 4096,
@@ -2912,7 +2912,7 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 325,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L325"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L325"
 								}
 							],
 							"type": {
@@ -2929,7 +2929,7 @@
 					]
 				},
 				{
-					"id": 48830,
+					"id": 49116,
 					"name": "json",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2939,12 +2939,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 354,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L354"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L354"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48831,
+							"id": 49117,
 							"name": "json",
 							"variant": "signature",
 							"kind": 4096,
@@ -2981,12 +2981,12 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 354,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L354"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L354"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 48832,
+									"id": 49118,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -3009,7 +3009,7 @@
 												"kind": "inline-tag",
 												"tag": "@link",
 												"text": "array",
-												"target": 48826
+												"target": 49112
 											},
 											{
 												"kind": "text",
@@ -3065,7 +3065,7 @@
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 48832,
+												"target": 49118,
 												"name": "T",
 												"package": "@medusajs/utils",
 												"refersToTypeParameter": true
@@ -3082,7 +3082,7 @@
 					]
 				},
 				{
-					"id": 48833,
+					"id": 49119,
 					"name": "enum",
 					"variant": "declaration",
 					"kind": 2048,
@@ -3092,12 +3092,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 378,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L378"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L378"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48834,
+							"id": 49120,
 							"name": "enum",
 							"variant": "signature",
 							"kind": 4096,
@@ -3126,12 +3126,12 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 378,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L378"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L378"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 48835,
+									"id": 49121,
 									"name": "Values",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -3180,7 +3180,7 @@
 							],
 							"parameters": [
 								{
-									"id": 48836,
+									"id": 49122,
 									"name": "values",
 									"variant": "param",
 									"kind": 32768,
@@ -3195,7 +3195,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 48835,
+										"target": 49121,
 										"name": "Values",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
@@ -3212,7 +3212,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48835,
+										"target": 49121,
 										"name": "Values",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
@@ -3229,29 +3229,29 @@
 				{
 					"title": "Methods",
 					"children": [
-						48809,
-						48814,
-						48816,
-						48818,
-						48820,
-						48822,
-						48826,
-						48828,
-						48830,
-						48833
+						49095,
+						49100,
+						49102,
+						49104,
+						49106,
+						49108,
+						49112,
+						49114,
+						49116,
+						49119
 					]
 				}
 			]
 		},
 		{
-			"id": 48970,
+			"id": 49256,
 			"name": "Property",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 48824,
+					"id": 49110,
 					"name": "autoincrement",
 					"variant": "declaration",
 					"kind": 2048,
@@ -3261,12 +3261,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 285,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L285"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L285"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48825,
+							"id": 49111,
 							"name": "autoincrement",
 							"variant": "signature",
 							"kind": 4096,
@@ -3295,7 +3295,7 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 285,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L285"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L285"
 								}
 							],
 							"type": {
@@ -3316,20 +3316,20 @@
 				{
 					"title": "Methods",
 					"children": [
-						48824
+						49110
 					]
 				}
 			]
 		},
 		{
-			"id": 48971,
+			"id": 49257,
 			"name": "Relationship Methods",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 48837,
+					"id": 49123,
 					"name": "hasOne",
 					"variant": "declaration",
 					"kind": 2048,
@@ -3339,24 +3339,24 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 409,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L409"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L409"
 						},
 						{
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 416,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L416"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L416"
 						},
 						{
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 422,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L422"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L422"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48838,
+							"id": 49124,
 							"name": "hasOne",
 							"variant": "signature",
 							"kind": 4096,
@@ -3371,7 +3371,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "belongsTo",
-										"target": 48856
+										"target": 49142
 									},
 									{
 										"kind": "text",
@@ -3395,12 +3395,12 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 409,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L409"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L409"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 48839,
+									"id": 49125,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -3415,7 +3415,7 @@
 									}
 								},
 								{
-									"id": 48840,
+									"id": 49126,
 									"name": "ForeignKeyName",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -3443,7 +3443,7 @@
 							],
 							"parameters": [
 								{
-									"id": 48841,
+									"id": 49127,
 									"name": "entityBuilder",
 									"variant": "param",
 									"kind": 32768,
@@ -3458,14 +3458,14 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 48839,
+										"target": 49125,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
 									}
 								},
 								{
-									"id": 48842,
+									"id": 49128,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -3484,14 +3484,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 48843,
+													"id": 49129,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 48844,
+															"id": 49130,
 															"name": "mappedBy",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3539,7 +3539,7 @@
 														{
 															"title": "Properties",
 															"children": [
-																48844
+																49130
 															]
 														}
 													]
@@ -3568,14 +3568,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 48845,
+													"id": 49131,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 48846,
+															"id": 49132,
 															"name": "foreignKey",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3585,7 +3585,7 @@
 																	"fileName": "utils/src/dml/entity-builder.ts",
 																	"line": 412,
 																	"character": 6,
-																	"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L412"
+																	"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L412"
 																}
 															],
 															"type": {
@@ -3594,7 +3594,7 @@
 															}
 														},
 														{
-															"id": 48847,
+															"id": 49133,
 															"name": "foreignKeyName",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3606,12 +3606,12 @@
 																	"fileName": "utils/src/dml/entity-builder.ts",
 																	"line": 413,
 																	"character": 6,
-																	"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L413"
+																	"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L413"
 																}
 															],
 															"type": {
 																"type": "reference",
-																"target": 48840,
+																"target": 49126,
 																"name": "ForeignKeyName",
 																"package": "@medusajs/utils",
 																"refersToTypeParameter": true
@@ -3622,8 +3622,8 @@
 														{
 															"title": "Properties",
 															"children": [
-																48846,
-																48847
+																49132,
+																49133
 															]
 														}
 													]
@@ -3643,14 +3643,14 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48839,
+										"target": 49125,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
 									},
 									{
 										"type": "reference",
-										"target": 48840,
+										"target": 49126,
 										"name": "ForeignKeyName",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
@@ -3661,7 +3661,7 @@
 							}
 						},
 						{
-							"id": 48848,
+							"id": 49134,
 							"name": "hasOne",
 							"variant": "signature",
 							"kind": 4096,
@@ -3676,7 +3676,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "belongsTo",
-										"target": 48856
+										"target": 49142
 									},
 									{
 										"kind": "text",
@@ -3709,12 +3709,12 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 416,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L416"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L416"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 48849,
+									"id": 49135,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -3731,7 +3731,7 @@
 							],
 							"parameters": [
 								{
-									"id": 48850,
+									"id": 49136,
 									"name": "entityBuilder",
 									"variant": "param",
 									"kind": 32768,
@@ -3746,14 +3746,14 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 48849,
+										"target": 49135,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
 									}
 								},
 								{
-									"id": 48851,
+									"id": 49137,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -3774,14 +3774,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 48852,
+													"id": 49138,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 48853,
+															"id": 49139,
 															"name": "mappedBy",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3829,7 +3829,7 @@
 														{
 															"title": "Properties",
 															"children": [
-																48853
+																49139
 															]
 														}
 													]
@@ -3858,14 +3858,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 48854,
+													"id": 49140,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 48855,
+															"id": 49141,
 															"name": "foreignKey",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3877,7 +3877,7 @@
 																	"fileName": "utils/src/dml/entity-builder.ts",
 																	"line": 419,
 																	"character": 6,
-																	"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L419"
+																	"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L419"
 																}
 															],
 															"type": {
@@ -3890,7 +3890,7 @@
 														{
 															"title": "Properties",
 															"children": [
-																48855
+																49141
 															]
 														}
 													]
@@ -3910,7 +3910,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48849,
+										"target": 49135,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
@@ -3923,7 +3923,7 @@
 					]
 				},
 				{
-					"id": 48856,
+					"id": 49142,
 					"name": "belongsTo",
 					"variant": "declaration",
 					"kind": 2048,
@@ -3933,12 +3933,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 462,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L462"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L462"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48857,
+							"id": 49143,
 							"name": "belongsTo",
 							"variant": "signature",
 							"kind": 4096,
@@ -3953,7 +3953,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "hasOne",
-										"target": 48837
+										"target": 49123
 									},
 									{
 										"kind": "text",
@@ -3963,7 +3963,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "hasMany",
-										"target": 48866
+										"target": 49152
 									},
 									{
 										"kind": "text",
@@ -3987,12 +3987,12 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 462,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L462"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L462"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 48858,
+									"id": 49144,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -4007,7 +4007,7 @@
 									}
 								},
 								{
-									"id": 48859,
+									"id": 49145,
 									"name": "ForeignKeyName",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -4035,7 +4035,7 @@
 							],
 							"parameters": [
 								{
-									"id": 48860,
+									"id": 49146,
 									"name": "entityBuilder",
 									"variant": "param",
 									"kind": 32768,
@@ -4050,14 +4050,14 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 48858,
+										"target": 49144,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
 									}
 								},
 								{
-									"id": 48861,
+									"id": 49147,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -4078,14 +4078,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 48862,
+													"id": 49148,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 48863,
+															"id": 49149,
 															"name": "mappedBy",
 															"variant": "declaration",
 															"kind": 1024,
@@ -4133,7 +4133,7 @@
 														{
 															"title": "Properties",
 															"children": [
-																48863
+																49149
 															]
 														}
 													]
@@ -4162,14 +4162,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 48864,
+													"id": 49150,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 48865,
+															"id": 49151,
 															"name": "foreignKeyName",
 															"variant": "declaration",
 															"kind": 1024,
@@ -4181,12 +4181,12 @@
 																	"fileName": "utils/src/dml/entity-builder.ts",
 																	"line": 465,
 																	"character": 6,
-																	"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L465"
+																	"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L465"
 																}
 															],
 															"type": {
 																"type": "reference",
-																"target": 48859,
+																"target": 49145,
 																"name": "ForeignKeyName",
 																"package": "@medusajs/utils",
 																"refersToTypeParameter": true
@@ -4197,7 +4197,7 @@
 														{
 															"title": "Properties",
 															"children": [
-																48865
+																49151
 															]
 														}
 													]
@@ -4217,14 +4217,14 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48858,
+										"target": 49144,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
 									},
 									{
 										"type": "reference",
-										"target": 48859,
+										"target": 49145,
 										"name": "ForeignKeyName",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
@@ -4237,7 +4237,7 @@
 					]
 				},
 				{
-					"id": 48866,
+					"id": 49152,
 					"name": "hasMany",
 					"variant": "declaration",
 					"kind": 2048,
@@ -4247,12 +4247,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 495,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L495"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L495"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48867,
+							"id": 49153,
 							"name": "hasMany",
 							"variant": "signature",
 							"kind": 4096,
@@ -4281,12 +4281,12 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 495,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L495"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L495"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 48868,
+									"id": 49154,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -4303,7 +4303,7 @@
 							],
 							"parameters": [
 								{
-									"id": 48869,
+									"id": 49155,
 									"name": "entityBuilder",
 									"variant": "param",
 									"kind": 32768,
@@ -4318,14 +4318,14 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 48868,
+										"target": 49154,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
 									}
 								},
 								{
-									"id": 48870,
+									"id": 49156,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -4362,7 +4362,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48868,
+										"target": 49154,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
@@ -4375,7 +4375,7 @@
 					]
 				},
 				{
-					"id": 48871,
+					"id": 49157,
 					"name": "manyToMany",
 					"variant": "declaration",
 					"kind": 2048,
@@ -4385,12 +4385,12 @@
 							"fileName": "utils/src/dml/entity-builder.ts",
 							"line": 528,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L528"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L528"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48872,
+							"id": 49158,
 							"name": "manyToMany",
 							"variant": "signature",
 							"kind": 4096,
@@ -4419,12 +4419,12 @@
 									"fileName": "utils/src/dml/entity-builder.ts",
 									"line": 528,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity-builder.ts#L528"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity-builder.ts#L528"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 48873,
+									"id": 49159,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -4441,7 +4441,7 @@
 							],
 							"parameters": [
 								{
-									"id": 48874,
+									"id": 49160,
 									"name": "entityBuilder",
 									"variant": "param",
 									"kind": 32768,
@@ -4456,14 +4456,14 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 48873,
+										"target": 49159,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
 									}
 								},
 								{
-									"id": 48875,
+									"id": 49161,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -4480,7 +4480,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 48784,
+										"target": 49070,
 										"name": "ManyToManyOptions",
 										"package": "@medusajs/utils"
 									}
@@ -4496,7 +4496,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48873,
+										"target": 49159,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"refersToTypeParameter": true
@@ -4513,23 +4513,23 @@
 				{
 					"title": "Methods",
 					"children": [
-						48837,
-						48856,
-						48866,
-						48871
+						49123,
+						49142,
+						49152,
+						49157
 					]
 				}
 			]
 		},
 		{
-			"id": 48972,
+			"id": 49258,
 			"name": "Model Methods",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 48890,
+					"id": 49176,
 					"name": "getTranslatableEntities",
 					"variant": "declaration",
 					"kind": 2048,
@@ -4541,12 +4541,12 @@
 							"fileName": "utils/src/dml/entity.ts",
 							"line": 168,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L168"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L168"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48891,
+							"id": 49177,
 							"name": "getTranslatableEntities",
 							"variant": "signature",
 							"kind": 4096,
@@ -4575,14 +4575,14 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 168,
 									"character": 9,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L168"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L168"
 								}
 							],
 							"type": {
 								"type": "array",
 								"elementType": {
 									"type": "reference",
-									"target": 48878,
+									"target": 49164,
 									"name": "TranslatableEntityEntry",
 									"package": "@medusajs/utils"
 								}
@@ -4591,7 +4591,7 @@
 					]
 				},
 				{
-					"id": 48923,
+					"id": 49209,
 					"name": "cascades",
 					"variant": "declaration",
 					"kind": 2048,
@@ -4601,12 +4601,12 @@
 							"fileName": "utils/src/dml/entity.ts",
 							"line": 242,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L242"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L242"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48924,
+							"id": 49210,
 							"name": "cascades",
 							"variant": "signature",
 							"kind": 4096,
@@ -4635,12 +4635,12 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 242,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L242"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L242"
 								}
 							],
 							"parameters": [
 								{
-									"id": 48925,
+									"id": 49211,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -4679,7 +4679,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 48885,
+														"target": 49171,
 														"name": "Schema",
 														"package": "@medusajs/utils",
 														"qualifiedName": "DmlEntity.Schema",
@@ -4716,7 +4716,7 @@
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 48885,
+														"target": 49171,
 														"name": "Schema",
 														"package": "@medusajs/utils",
 														"qualifiedName": "DmlEntity.Schema",
@@ -4738,11 +4738,11 @@
 							],
 							"type": {
 								"type": "reference",
-								"target": 48884,
+								"target": 49170,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48885,
+										"target": 49171,
 										"name": "Schema",
 										"package": "@medusajs/utils",
 										"qualifiedName": "DmlEntity.Schema",
@@ -4750,7 +4750,7 @@
 									},
 									{
 										"type": "reference",
-										"target": 48886,
+										"target": 49172,
 										"name": "TConfig",
 										"package": "@medusajs/utils",
 										"qualifiedName": "DmlEntity.TConfig",
@@ -4764,7 +4764,7 @@
 					]
 				},
 				{
-					"id": 48926,
+					"id": 49212,
 					"name": "indexes",
 					"variant": "declaration",
 					"kind": 2048,
@@ -4774,12 +4774,12 @@
 							"fileName": "utils/src/dml/entity.ts",
 							"line": 340,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L340"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L340"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48927,
+							"id": 49213,
 							"name": "indexes",
 							"variant": "signature",
 							"kind": 4096,
@@ -4856,12 +4856,12 @@
 									"fileName": "utils/src/dml/entity.ts",
 									"line": 340,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/entity.ts#L340"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/entity.ts#L340"
 								}
 							],
 							"parameters": [
 								{
-									"id": 48928,
+									"id": 49214,
 									"name": "indexes",
 									"variant": "param",
 									"kind": 32768,
@@ -4886,7 +4886,7 @@
 											"typeArguments": [
 												{
 													"type": "reference",
-													"target": 48885,
+													"target": 49171,
 													"name": "Schema",
 													"package": "@medusajs/utils",
 													"qualifiedName": "DmlEntity.Schema",
@@ -4909,7 +4909,7 @@
 															"typeArguments": [
 																{
 																	"type": "reference",
-																	"target": 48885,
+																	"target": 49171,
 																	"name": "Schema",
 																	"package": "@medusajs/utils",
 																	"qualifiedName": "DmlEntity.Schema",
@@ -4930,11 +4930,11 @@
 							],
 							"type": {
 								"type": "reference",
-								"target": 48884,
+								"target": 49170,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48885,
+										"target": 49171,
 										"name": "Schema",
 										"package": "@medusajs/utils",
 										"qualifiedName": "DmlEntity.Schema",
@@ -4942,7 +4942,7 @@
 									},
 									{
 										"type": "reference",
-										"target": 48886,
+										"target": 49172,
 										"name": "TConfig",
 										"package": "@medusajs/utils",
 										"qualifiedName": "DmlEntity.TConfig",
@@ -4960,22 +4960,22 @@
 				{
 					"title": "Methods",
 					"children": [
-						48890,
-						48923,
-						48926
+						49176,
+						49209,
+						49212
 					]
 				}
 			]
 		},
 		{
-			"id": 48973,
+			"id": 49259,
 			"name": "Property Configuration Methods",
 			"variant": "declaration",
 			"kind": 4,
 			"flags": {},
 			"children": [
 				{
-					"id": 48952,
+					"id": 49238,
 					"name": "nullable",
 					"variant": "declaration",
 					"kind": 2048,
@@ -4985,12 +4985,12 @@
 							"fileName": "utils/src/dml/properties/base.ts",
 							"line": 48,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L48"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L48"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48953,
+							"id": 49239,
 							"name": "nullable",
 							"variant": "signature",
 							"kind": 4096,
@@ -5027,7 +5027,7 @@
 									"fileName": "utils/src/dml/properties/base.ts",
 									"line": 48,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L48"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L48"
 								}
 							],
 							"type": {
@@ -5040,7 +5040,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48935,
+										"target": 49221,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"qualifiedName": "BaseProperty.T",
@@ -5048,11 +5048,11 @@
 									},
 									{
 										"type": "reference",
-										"target": 48934,
+										"target": 49220,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 48935,
+												"target": 49221,
 												"name": "T",
 												"package": "@medusajs/utils",
 												"qualifiedName": "BaseProperty.T",
@@ -5070,7 +5070,7 @@
 					]
 				},
 				{
-					"id": 48954,
+					"id": 49240,
 					"name": "computed",
 					"variant": "declaration",
 					"kind": 2048,
@@ -5080,12 +5080,12 @@
 							"fileName": "utils/src/dml/properties/base.ts",
 							"line": 73,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L73"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L73"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48955,
+							"id": 49241,
 							"name": "computed",
 							"variant": "signature",
 							"kind": 4096,
@@ -5114,7 +5114,7 @@
 									"fileName": "utils/src/dml/properties/base.ts",
 									"line": 73,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L73"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L73"
 								}
 							],
 							"type": {
@@ -5130,7 +5130,7 @@
 										"types": [
 											{
 												"type": "reference",
-												"target": 48935,
+												"target": 49221,
 												"name": "T",
 												"package": "@medusajs/utils",
 												"qualifiedName": "BaseProperty.T",
@@ -5144,11 +5144,11 @@
 									},
 									{
 										"type": "reference",
-										"target": 48934,
+										"target": 49220,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 48935,
+												"target": 49221,
 												"name": "T",
 												"package": "@medusajs/utils",
 												"qualifiedName": "BaseProperty.T",
@@ -5166,7 +5166,7 @@
 					]
 				},
 				{
-					"id": 48956,
+					"id": 49242,
 					"name": "index",
 					"variant": "declaration",
 					"kind": 2048,
@@ -5176,12 +5176,12 @@
 							"fileName": "utils/src/dml/properties/base.ts",
 							"line": 98,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L98"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L98"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48957,
+							"id": 49243,
 							"name": "index",
 							"variant": "signature",
 							"kind": 4096,
@@ -5210,12 +5210,12 @@
 									"fileName": "utils/src/dml/properties/base.ts",
 									"line": 98,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L98"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L98"
 								}
 							],
 							"parameters": [
 								{
-									"id": 48958,
+									"id": 49244,
 									"name": "name",
 									"variant": "param",
 									"kind": 32768,
@@ -5238,11 +5238,11 @@
 							],
 							"type": {
 								"type": "reference",
-								"target": 48934,
+								"target": 49220,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48935,
+										"target": 49221,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"qualifiedName": "BaseProperty.T",
@@ -5256,7 +5256,7 @@
 					]
 				},
 				{
-					"id": 48959,
+					"id": 49245,
 					"name": "unique",
 					"variant": "declaration",
 					"kind": 2048,
@@ -5266,12 +5266,12 @@
 							"fileName": "utils/src/dml/properties/base.ts",
 							"line": 123,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L123"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L123"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48960,
+							"id": 49246,
 							"name": "unique",
 							"variant": "signature",
 							"kind": 4096,
@@ -5300,12 +5300,12 @@
 									"fileName": "utils/src/dml/properties/base.ts",
 									"line": 123,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L123"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L123"
 								}
 							],
 							"parameters": [
 								{
-									"id": 48961,
+									"id": 49247,
 									"name": "name",
 									"variant": "param",
 									"kind": 32768,
@@ -5328,11 +5328,11 @@
 							],
 							"type": {
 								"type": "reference",
-								"target": 48934,
+								"target": 49220,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48935,
+										"target": 49221,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"qualifiedName": "BaseProperty.T",
@@ -5346,7 +5346,7 @@
 					]
 				},
 				{
-					"id": 48962,
+					"id": 49248,
 					"name": "default",
 					"variant": "declaration",
 					"kind": 2048,
@@ -5356,12 +5356,12 @@
 							"fileName": "utils/src/dml/properties/base.ts",
 							"line": 151,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L151"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L151"
 						}
 					],
 					"signatures": [
 						{
-							"id": 48963,
+							"id": 49249,
 							"name": "default",
 							"variant": "signature",
 							"kind": 4096,
@@ -5390,12 +5390,12 @@
 									"fileName": "utils/src/dml/properties/base.ts",
 									"line": 151,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/utils/src/dml/properties/base.ts#L151"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/utils/src/dml/properties/base.ts#L151"
 								}
 							],
 							"parameters": [
 								{
-									"id": 48964,
+									"id": 49250,
 									"name": "value",
 									"variant": "param",
 									"kind": 32768,
@@ -5410,7 +5410,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 48935,
+										"target": 49221,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"qualifiedName": "BaseProperty.T",
@@ -5420,11 +5420,11 @@
 							],
 							"type": {
 								"type": "reference",
-								"target": 48934,
+								"target": 49220,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 48935,
+										"target": 49221,
 										"name": "T",
 										"package": "@medusajs/utils",
 										"qualifiedName": "BaseProperty.T",
@@ -5442,11 +5442,11 @@
 				{
 					"title": "Methods",
 					"children": [
-						48952,
-						48954,
-						48956,
-						48959,
-						48962
+						49238,
+						49240,
+						49242,
+						49245,
+						49248
 					]
 				}
 			]
@@ -5456,845 +5456,845 @@
 		{
 			"title": "Modules",
 			"children": [
-				48779,
-				48877,
-				48933
+				49065,
+				49163,
+				49219
 			]
 		},
 		{
 			"title": "Namespaces",
 			"children": [
-				48969,
-				48970,
-				48971,
-				48972,
-				48973
+				49255,
+				49256,
+				49257,
+				49258,
+				49259
 			]
 		}
 	],
 	"packageName": "@medusajs/utils",
 	"symbolIdMap": {
-		"48779": {
+		"49065": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": ""
 		},
-		"48780": {
+		"49066": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "DefineOptions"
 		},
-		"48781": {
+		"49067": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type"
 		},
-		"48782": {
+		"49068": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.name"
 		},
-		"48783": {
+		"49069": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.tableName"
 		},
-		"48784": {
+		"49070": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "ManyToManyOptions"
 		},
-		"48785": {
+		"49071": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type"
 		},
-		"48786": {
+		"49072": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.pivotTable"
 		},
-		"48788": {
+		"49074": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.joinColumn"
 		},
-		"48789": {
+		"49075": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.inverseJoinColumn"
 		},
-		"48790": {
+		"49076": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type"
 		},
-		"48792": {
+		"49078": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.pivotEntity"
 		},
-		"48793": {
+		"49079": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type"
 		},
-		"48794": {
+		"49080": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type"
 		},
-		"48795": {
+		"49081": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.joinColumn"
 		},
-		"48796": {
+		"49082": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.inverseJoinColumn"
 		},
-		"48797": {
+		"49083": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder"
 		},
-		"48803": {
+		"49089": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.define"
 		},
-		"48804": {
+		"49090": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.define"
 		},
-		"48805": {
+		"49091": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "Schema"
 		},
-		"48806": {
+		"49092": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "TConfig"
 		},
-		"48807": {
+		"49093": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "nameOrConfig"
 		},
-		"48808": {
+		"49094": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "schema"
 		},
-		"48809": {
+		"49095": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.id"
 		},
-		"48810": {
+		"49096": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.id"
 		},
-		"48811": {
+		"49097": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "options"
 		},
-		"48812": {
+		"49098": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type"
 		},
-		"48813": {
+		"49099": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.prefix"
 		},
-		"48814": {
+		"49100": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.text"
 		},
-		"48815": {
+		"49101": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.text"
 		},
-		"48816": {
+		"49102": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.boolean"
 		},
-		"48817": {
+		"49103": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.boolean"
 		},
-		"48818": {
+		"49104": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.number"
 		},
-		"48819": {
+		"49105": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.number"
 		},
-		"48820": {
+		"49106": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.bigNumber"
 		},
-		"48821": {
+		"49107": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.bigNumber"
 		},
-		"48822": {
+		"49108": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.float"
 		},
-		"48823": {
+		"49109": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.float"
 		},
-		"48824": {
+		"49110": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.autoincrement"
 		},
-		"48825": {
+		"49111": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.autoincrement"
 		},
-		"48826": {
+		"49112": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.array"
 		},
-		"48827": {
+		"49113": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.array"
 		},
-		"48828": {
+		"49114": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.dateTime"
 		},
-		"48829": {
+		"49115": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.dateTime"
 		},
-		"48830": {
+		"49116": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.json"
 		},
-		"48831": {
+		"49117": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.json"
 		},
-		"48832": {
+		"49118": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "T"
 		},
-		"48833": {
+		"49119": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.enum"
 		},
-		"48834": {
+		"49120": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.enum"
 		},
-		"48835": {
+		"49121": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "Values"
 		},
-		"48836": {
+		"49122": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "values"
 		},
-		"48837": {
+		"49123": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.hasOne"
 		},
-		"48838": {
+		"49124": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.hasOne"
 		},
-		"48839": {
+		"49125": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "T"
 		},
-		"48840": {
+		"49126": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "ForeignKeyName"
 		},
-		"48841": {
+		"49127": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "entityBuilder"
 		},
-		"48842": {
+		"49128": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "options"
 		},
-		"48843": {
+		"49129": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dml/index.ts",
 			"qualifiedName": "__type"
 		},
-		"48844": {
+		"49130": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dml/index.ts",
 			"qualifiedName": "__type.mappedBy"
 		},
-		"48845": {
+		"49131": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type"
 		},
-		"48846": {
+		"49132": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.foreignKey"
 		},
-		"48847": {
+		"49133": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.foreignKeyName"
 		},
-		"48848": {
+		"49134": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.hasOne"
 		},
-		"48849": {
+		"49135": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "T"
 		},
-		"48850": {
+		"49136": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "entityBuilder"
 		},
-		"48851": {
+		"49137": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "options"
 		},
-		"48852": {
+		"49138": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dml/index.ts",
 			"qualifiedName": "__type"
 		},
-		"48853": {
+		"49139": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dml/index.ts",
 			"qualifiedName": "__type.mappedBy"
 		},
-		"48854": {
+		"49140": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type"
 		},
-		"48855": {
+		"49141": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.foreignKey"
 		},
-		"48856": {
+		"49142": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.belongsTo"
 		},
-		"48857": {
+		"49143": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.belongsTo"
 		},
-		"48858": {
+		"49144": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "T"
 		},
-		"48859": {
+		"49145": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "ForeignKeyName"
 		},
-		"48860": {
+		"49146": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "entityBuilder"
 		},
-		"48861": {
+		"49147": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "options"
 		},
-		"48862": {
+		"49148": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dml/index.ts",
 			"qualifiedName": "__type"
 		},
-		"48863": {
+		"49149": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dml/index.ts",
 			"qualifiedName": "__type.mappedBy"
 		},
-		"48864": {
+		"49150": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type"
 		},
-		"48865": {
+		"49151": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "__type.foreignKeyName"
 		},
-		"48866": {
+		"49152": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.hasMany"
 		},
-		"48867": {
+		"49153": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.hasMany"
 		},
-		"48868": {
+		"49154": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "T"
 		},
-		"48869": {
+		"49155": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "entityBuilder"
 		},
-		"48870": {
+		"49156": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "options"
 		},
-		"48871": {
+		"49157": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.manyToMany"
 		},
-		"48872": {
+		"49158": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "EntityBuilder.manyToMany"
 		},
-		"48873": {
+		"49159": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "T"
 		},
-		"48874": {
+		"49160": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "entityBuilder"
 		},
-		"48875": {
+		"49161": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "options"
 		},
-		"48876": {
+		"49162": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity-builder.ts",
 			"qualifiedName": "model"
 		},
-		"48877": {
+		"49163": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": ""
 		},
-		"48878": {
+		"49164": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "TranslatableEntityEntry"
 		},
-		"48880": {
+		"49166": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"48881": {
+		"49167": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "__type.fields"
 		},
-		"48882": {
+		"49168": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DMLEntitySchemaBuilder"
 		},
-		"48883": {
+		"49169": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "Schema"
 		},
-		"48884": {
+		"49170": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity"
 		},
-		"48885": {
+		"49171": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.Schema"
 		},
-		"48886": {
+		"49172": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.TConfig"
 		},
-		"48887": {
+		"49173": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.isDmlEntity"
 		},
-		"48888": {
+		"49174": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.isDmlEntity"
 		},
-		"48889": {
+		"49175": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "entity"
 		},
-		"48890": {
+		"49176": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.getTranslatableEntities"
 		},
-		"48891": {
+		"49177": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.getTranslatableEntities"
 		},
-		"48892": {
+		"49178": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.clearTranslatableEntities"
 		},
-		"48893": {
+		"49179": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.clearTranslatableEntities"
 		},
-		"48894": {
+		"49180": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.__constructor"
 		},
-		"48895": {
+		"49181": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity"
 		},
-		"48896": {
+		"49182": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.Schema"
 		},
-		"48897": {
+		"49183": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.TConfig"
 		},
-		"48898": {
+		"49184": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "nameOrConfig"
 		},
-		"48899": {
+		"49185": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "schema"
 		},
-		"48900": {
+		"49186": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.name"
 		},
-		"48901": {
+		"49187": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.schema"
 		},
-		"48911": {
+		"49197": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.parse"
 		},
-		"48912": {
+		"49198": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.parse"
 		},
-		"48913": {
+		"49199": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "__type"
 		},
-		"48914": {
+		"49200": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "__type.name"
 		},
-		"48915": {
+		"49201": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "__type.tableName"
 		},
-		"48916": {
+		"49202": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "__type.schema"
 		},
-		"48917": {
+		"49203": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "__type.cascades"
 		},
-		"48918": {
+		"49204": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "__type.indexes"
 		},
-		"48919": {
+		"49205": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "__type.checks"
 		},
-		"48920": {
+		"49206": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "__type.skipDeletedAtIndex"
 		},
-		"48921": {
+		"49207": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.skipDeletedAtIndex"
 		},
-		"48922": {
+		"49208": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.skipDeletedAtIndex"
 		},
-		"48923": {
+		"49209": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.cascades"
 		},
-		"48924": {
+		"49210": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.cascades"
 		},
-		"48925": {
+		"49211": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "options"
 		},
-		"48926": {
+		"49212": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.indexes"
 		},
-		"48927": {
+		"49213": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.indexes"
 		},
-		"48928": {
+		"49214": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "indexes"
 		},
-		"48929": {
+		"49215": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.checks"
 		},
-		"48930": {
+		"49216": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.checks"
 		},
-		"48931": {
+		"49217": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "checks"
 		},
-		"48932": {
+		"49218": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/entity.ts",
 			"qualifiedName": "DmlEntity.[IsDmlEntity]"
 		},
-		"48933": {
+		"49219": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": ""
 		},
-		"48934": {
+		"49220": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty"
 		},
-		"48935": {
+		"49221": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.T"
 		},
-		"48938": {
+		"49224": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.T"
 		},
-		"48945": {
+		"49231": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.dataType"
 		},
-		"48946": {
+		"49232": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/schema/index.ts",
 			"qualifiedName": "__type"
 		},
-		"48947": {
+		"49233": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/schema/index.ts",
 			"qualifiedName": "__type.name"
 		},
-		"48948": {
+		"49234": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/schema/index.ts",
 			"qualifiedName": "__type.options"
 		},
-		"48949": {
+		"49235": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dml/index.ts",
 			"qualifiedName": "__type"
 		},
-		"48950": {
+		"49236": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dml/index.ts",
 			"qualifiedName": "__type.name"
 		},
-		"48951": {
+		"49237": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dml/index.ts",
 			"qualifiedName": "__type.options"
 		},
-		"48952": {
+		"49238": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.nullable"
 		},
-		"48953": {
+		"49239": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.nullable"
 		},
-		"48954": {
+		"49240": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.computed"
 		},
-		"48955": {
+		"49241": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.computed"
 		},
-		"48956": {
+		"49242": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.index"
 		},
-		"48957": {
+		"49243": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.index"
 		},
-		"48958": {
+		"49244": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "name"
 		},
-		"48959": {
+		"49245": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.unique"
 		},
-		"48960": {
+		"49246": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.unique"
 		},
-		"48961": {
+		"49247": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "name"
 		},
-		"48962": {
+		"49248": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.default"
 		},
-		"48963": {
+		"49249": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.default"
 		},
-		"48964": {
+		"49250": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "value"
 		},
-		"48965": {
+		"49251": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.parse"
 		},
-		"48966": {
+		"49252": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "BaseProperty.parse"
 		},
-		"48967": {
+		"49253": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/dml/properties/base.ts",
 			"qualifiedName": "fieldName"
 		},
-		"48968": {
+		"49254": {
 			"packageName": "@medusajs/utils",
 			"packagePath": "src/schema/base-property.ts",
 			"qualifiedName": "BaseSchemaProperty.$dataType"
@@ -6307,9 +6307,9 @@
 			"3": "../../../../packages/core/utils/src/dml/properties/base.ts"
 		},
 		"reflections": {
-			"1": 48779,
-			"2": 48877,
-			"3": 48933
+			"1": 49065,
+			"2": 49163,
+			"3": 49219
 		}
 	}
 }

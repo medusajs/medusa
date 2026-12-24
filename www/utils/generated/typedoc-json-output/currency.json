@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 3528,
+	"id": 3543,
 	"name": "currency",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 3638,
+			"id": 3653,
 			"name": "FindConfigOrder",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -30,21 +30,21 @@
 			"type": {
 				"type": "reflection",
 				"declaration": {
-					"id": 3639,
+					"id": 3654,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 65536,
 					"flags": {},
 					"indexSignatures": [
 						{
-							"id": 3640,
+							"id": 3655,
 							"name": "__index",
 							"variant": "signature",
 							"kind": 8192,
 							"flags": {},
 							"parameters": [
 								{
-									"id": 3641,
+									"id": 3656,
 									"name": "Key",
 									"variant": "param",
 									"kind": 32768,
@@ -68,7 +68,7 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 3642,
+													"id": 3657,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
@@ -79,7 +79,7 @@
 									},
 									{
 										"type": "reference",
-										"target": 3638,
+										"target": 3653,
 										"name": "FindConfigOrder",
 										"package": "@medusajs/types"
 									},
@@ -99,7 +99,7 @@
 			}
 		},
 		{
-			"id": 3572,
+			"id": 3587,
 			"name": "FindConfig",
 			"variant": "declaration",
 			"kind": 256,
@@ -122,7 +122,7 @@
 			},
 			"children": [
 				{
-					"id": 3574,
+					"id": 3589,
 					"name": "select",
 					"variant": "declaration",
 					"kind": 1024,
@@ -154,7 +154,7 @@
 									"operator": "keyof",
 									"target": {
 										"type": "reference",
-										"target": 3573,
+										"target": 3588,
 										"name": "Entity",
 										"package": "@medusajs/types",
 										"qualifiedName": "FindConfig.Entity",
@@ -171,7 +171,7 @@
 										{
 											"type": "reflection",
 											"declaration": {
-												"id": 3575,
+												"id": 3590,
 												"name": "__type",
 												"variant": "declaration",
 												"kind": 65536,
@@ -185,7 +185,7 @@
 					}
 				},
 				{
-					"id": 3576,
+					"id": 3591,
 					"name": "skip",
 					"variant": "declaration",
 					"kind": 1024,
@@ -222,7 +222,7 @@
 					}
 				},
 				{
-					"id": 3577,
+					"id": 3592,
 					"name": "take",
 					"variant": "declaration",
 					"kind": 1024,
@@ -259,7 +259,7 @@
 					}
 				},
 				{
-					"id": 3578,
+					"id": 3593,
 					"name": "relations",
 					"variant": "declaration",
 					"kind": 1024,
@@ -290,7 +290,7 @@
 					}
 				},
 				{
-					"id": 3579,
+					"id": 3594,
 					"name": "order",
 					"variant": "declaration",
 					"kind": 1024,
@@ -330,13 +330,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3638,
+						"target": 3653,
 						"name": "FindConfigOrder",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 3580,
+					"id": 3595,
 					"name": "withDeleted",
 					"variant": "declaration",
 					"kind": 1024,
@@ -372,7 +372,7 @@
 					}
 				},
 				{
-					"id": 3581,
+					"id": 3596,
 					"name": "filters",
 					"variant": "declaration",
 					"kind": 1024,
@@ -416,7 +416,7 @@
 					}
 				},
 				{
-					"id": 3582,
+					"id": 3597,
 					"name": "options",
 					"variant": "declaration",
 					"kind": 1024,
@@ -460,7 +460,7 @@
 					}
 				},
 				{
-					"id": 3583,
+					"id": 3598,
 					"name": "__internal",
 					"variant": "declaration",
 					"kind": 1024,
@@ -482,7 +482,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3643,
+						"target": 3658,
 						"name": "InternalQueryOptions",
 						"package": "@medusajs/types"
 					}
@@ -492,15 +492,15 @@
 				{
 					"title": "Properties",
 					"children": [
-						3574,
-						3576,
-						3577,
-						3578,
-						3579,
-						3580,
-						3581,
-						3582,
-						3583
+						3589,
+						3591,
+						3592,
+						3593,
+						3594,
+						3595,
+						3596,
+						3597,
+						3598
 					]
 				}
 			],
@@ -513,7 +513,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3573,
+					"id": 3588,
 					"name": "Entity",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -522,7 +522,7 @@
 			]
 		},
 		{
-			"id": 3584,
+			"id": 3599,
 			"name": "CurrencyDTO",
 			"variant": "declaration",
 			"kind": 256,
@@ -537,7 +537,7 @@
 			},
 			"children": [
 				{
-					"id": 3585,
+					"id": 3600,
 					"name": "code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -574,7 +574,7 @@
 					}
 				},
 				{
-					"id": 3586,
+					"id": 3601,
 					"name": "symbol",
 					"variant": "declaration",
 					"kind": 1024,
@@ -611,7 +611,7 @@
 					}
 				},
 				{
-					"id": 3587,
+					"id": 3602,
 					"name": "symbol_native",
 					"variant": "declaration",
 					"kind": 1024,
@@ -648,7 +648,7 @@
 					}
 				},
 				{
-					"id": 3588,
+					"id": 3603,
 					"name": "name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -689,10 +689,10 @@
 				{
 					"title": "Properties",
 					"children": [
-						3585,
-						3586,
-						3587,
-						3588
+						3600,
+						3601,
+						3602,
+						3603
 					]
 				}
 			],
@@ -705,7 +705,7 @@
 			]
 		},
 		{
-			"id": 3606,
+			"id": 3621,
 			"name": "FilterableCurrencyProps",
 			"variant": "declaration",
 			"kind": 256,
@@ -720,7 +720,7 @@
 			},
 			"children": [
 				{
-					"id": 3607,
+					"id": 3622,
 					"name": "q",
 					"variant": "declaration",
 					"kind": 1024,
@@ -748,7 +748,7 @@
 					}
 				},
 				{
-					"id": 3608,
+					"id": 3623,
 					"name": "code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -779,7 +779,7 @@
 					}
 				},
 				{
-					"id": 3609,
+					"id": 3624,
 					"name": "$and",
 					"variant": "declaration",
 					"kind": 1024,
@@ -809,17 +809,17 @@
 							"types": [
 								{
 									"type": "reference",
-									"target": 3606,
+									"target": 3621,
 									"name": "FilterableCurrencyProps",
 									"package": "@medusajs/types"
 								},
 								{
 									"type": "reference",
-									"target": 3660,
+									"target": 3675,
 									"typeArguments": [
 										{
 											"type": "reference",
-											"target": 3606,
+											"target": 3621,
 											"name": "FilterableCurrencyProps",
 											"package": "@medusajs/types"
 										}
@@ -832,12 +832,12 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 3662,
+						"target": 3677,
 						"name": "BaseFilterable.$and"
 					}
 				},
 				{
-					"id": 3610,
+					"id": 3625,
 					"name": "$or",
 					"variant": "declaration",
 					"kind": 1024,
@@ -867,17 +867,17 @@
 							"types": [
 								{
 									"type": "reference",
-									"target": 3606,
+									"target": 3621,
 									"name": "FilterableCurrencyProps",
 									"package": "@medusajs/types"
 								},
 								{
 									"type": "reference",
-									"target": 3660,
+									"target": 3675,
 									"typeArguments": [
 										{
 											"type": "reference",
-											"target": 3606,
+											"target": 3621,
 											"name": "FilterableCurrencyProps",
 											"package": "@medusajs/types"
 										}
@@ -890,7 +890,7 @@
 					},
 					"inheritedFrom": {
 						"type": "reference",
-						"target": 3663,
+						"target": 3678,
 						"name": "BaseFilterable.$or"
 					}
 				}
@@ -899,10 +899,10 @@
 				{
 					"title": "Properties",
 					"children": [
-						3607,
-						3608,
-						3609,
-						3610
+						3622,
+						3623,
+						3624,
+						3625
 					]
 				}
 			],
@@ -916,11 +916,11 @@
 			"extendedTypes": [
 				{
 					"type": "reference",
-					"target": 3660,
+					"target": 3675,
 					"typeArguments": [
 						{
 							"type": "reference",
-							"target": 3606,
+							"target": 3621,
 							"name": "FilterableCurrencyProps",
 							"package": "@medusajs/types"
 						}
@@ -931,7 +931,7 @@
 			]
 		},
 		{
-			"id": 3529,
+			"id": 3544,
 			"name": "ICurrencyModuleService",
 			"variant": "declaration",
 			"kind": 256,
@@ -946,7 +946,7 @@
 			},
 			"children": [
 				{
-					"id": 3530,
+					"id": 3545,
 					"name": "retrieveCurrency",
 					"variant": "declaration",
 					"kind": 2048,
@@ -956,12 +956,12 @@
 							"fileName": "currency/service.ts",
 							"line": 23,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/currency/service.ts#L23"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/currency/service.ts#L23"
 						}
 					],
 					"signatures": [
 						{
-							"id": 3531,
+							"id": 3546,
 							"name": "retrieveCurrency",
 							"variant": "signature",
 							"kind": 4096,
@@ -999,12 +999,12 @@
 									"fileName": "currency/service.ts",
 									"line": 23,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/currency/service.ts#L23"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/currency/service.ts#L23"
 								}
 							],
 							"parameters": [
 								{
-									"id": 3532,
+									"id": 3547,
 									"name": "code",
 									"variant": "param",
 									"kind": 32768,
@@ -1023,7 +1023,7 @@
 									}
 								},
 								{
-									"id": 3533,
+									"id": 3548,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -1056,11 +1056,11 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 3572,
+										"target": 3587,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 3584,
+												"target": 3599,
 												"name": "CurrencyDTO",
 												"package": "@medusajs/types"
 											}
@@ -1070,7 +1070,7 @@
 									}
 								},
 								{
-									"id": 3534,
+									"id": 3549,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -1087,7 +1087,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 3589,
+										"target": 3604,
 										"name": "Context",
 										"package": "@medusajs/types"
 									}
@@ -1103,7 +1103,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 3584,
+										"target": 3599,
 										"name": "CurrencyDTO",
 										"package": "@medusajs/types"
 									}
@@ -1115,7 +1115,7 @@
 					]
 				},
 				{
-					"id": 3535,
+					"id": 3550,
 					"name": "listCurrencies",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1125,12 +1125,12 @@
 							"fileName": "currency/service.ts",
 							"line": 63,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/currency/service.ts#L63"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/currency/service.ts#L63"
 						}
 					],
 					"signatures": [
 						{
-							"id": 3536,
+							"id": 3551,
 							"name": "listCurrencies",
 							"variant": "signature",
 							"kind": 4096,
@@ -1212,12 +1212,12 @@
 									"fileName": "currency/service.ts",
 									"line": 63,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/currency/service.ts#L63"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/currency/service.ts#L63"
 								}
 							],
 							"parameters": [
 								{
-									"id": 3537,
+									"id": 3552,
 									"name": "filters",
 									"variant": "param",
 									"kind": 32768,
@@ -1234,13 +1234,13 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 3606,
+										"target": 3621,
 										"name": "FilterableCurrencyProps",
 										"package": "@medusajs/types"
 									}
 								},
 								{
-									"id": 3538,
+									"id": 3553,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -1273,11 +1273,11 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 3572,
+										"target": 3587,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 3584,
+												"target": 3599,
 												"name": "CurrencyDTO",
 												"package": "@medusajs/types"
 											}
@@ -1287,7 +1287,7 @@
 									}
 								},
 								{
-									"id": 3539,
+									"id": 3554,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -1304,7 +1304,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 3589,
+										"target": 3604,
 										"name": "Context",
 										"package": "@medusajs/types"
 									}
@@ -1322,7 +1322,7 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 3584,
+											"target": 3599,
 											"name": "CurrencyDTO",
 											"package": "@medusajs/types"
 										}
@@ -1335,7 +1335,7 @@
 					]
 				},
 				{
-					"id": 3540,
+					"id": 3555,
 					"name": "listAndCountCurrencies",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1345,12 +1345,12 @@
 							"fileName": "currency/service.ts",
 							"line": 105,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/currency/service.ts#L105"
+							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/currency/service.ts#L105"
 						}
 					],
 					"signatures": [
 						{
-							"id": 3541,
+							"id": 3556,
 							"name": "listAndCountCurrencies",
 							"variant": "signature",
 							"kind": 4096,
@@ -1432,12 +1432,12 @@
 									"fileName": "currency/service.ts",
 									"line": 105,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/currency/service.ts#L105"
+									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/currency/service.ts#L105"
 								}
 							],
 							"parameters": [
 								{
-									"id": 3542,
+									"id": 3557,
 									"name": "filters",
 									"variant": "param",
 									"kind": 32768,
@@ -1454,13 +1454,13 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 3606,
+										"target": 3621,
 										"name": "FilterableCurrencyProps",
 										"package": "@medusajs/types"
 									}
 								},
 								{
-									"id": 3543,
+									"id": 3558,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -1493,11 +1493,11 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 3572,
+										"target": 3587,
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 3584,
+												"target": 3599,
 												"name": "CurrencyDTO",
 												"package": "@medusajs/types"
 											}
@@ -1507,7 +1507,7 @@
 									}
 								},
 								{
-									"id": 3544,
+									"id": 3559,
 									"name": "sharedContext",
 									"variant": "param",
 									"kind": 32768,
@@ -1524,7 +1524,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 3589,
+										"target": 3604,
 										"name": "Context",
 										"package": "@medusajs/types"
 									}
@@ -1545,7 +1545,7 @@
 												"type": "array",
 												"elementType": {
 													"type": "reference",
-													"target": 3584,
+													"target": 3599,
 													"name": "CurrencyDTO",
 													"package": "@medusajs/types"
 												}
@@ -1568,9 +1568,9 @@
 				{
 					"title": "Methods",
 					"children": [
-						3530,
-						3535,
-						3540
+						3545,
+						3550,
+						3555
 					]
 				}
 			],
@@ -1579,20 +1579,20 @@
 					"fileName": "currency/service.ts",
 					"line": 9,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/466dae15ec5c9f90dfc59fbb0a40045cc1aec7e6/packages/core/types/src/currency/service.ts#L9"
+					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/currency/service.ts#L9"
 				}
 			],
 			"extendedTypes": [
 				{
 					"type": "reference",
-					"target": 3558,
+					"target": 3573,
 					"name": "IModuleService",
 					"package": "@medusajs/types"
 				}
 			]
 		},
 		{
-			"id": 3742,
+			"id": 3757,
 			"name": "CrossModuleJoinLink",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -1610,7 +1610,7 @@
 			},
 			"children": [
 				{
-					"id": 3744,
+					"id": 3759,
 					"name": "schema",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1646,7 +1646,7 @@
 					}
 				},
 				{
-					"id": 3745,
+					"id": 3760,
 					"name": "table",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1672,7 +1672,7 @@
 					}
 				},
 				{
-					"id": 3746,
+					"id": 3761,
 					"name": "sourceKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1706,7 +1706,7 @@
 					}
 				},
 				{
-					"id": 3747,
+					"id": 3762,
 					"name": "targetKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1736,10 +1736,10 @@
 				{
 					"title": "Properties",
 					"children": [
-						3744,
-						3745,
-						3746,
-						3747
+						3759,
+						3760,
+						3761,
+						3762
 					]
 				}
 			],
@@ -1752,7 +1752,7 @@
 			]
 		},
 		{
-			"id": 3748,
+			"id": 3763,
 			"name": "CrossModuleJoinTarget",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -1770,7 +1770,7 @@
 			},
 			"children": [
 				{
-					"id": 3750,
+					"id": 3765,
 					"name": "schema",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1806,7 +1806,7 @@
 					}
 				},
 				{
-					"id": 3751,
+					"id": 3766,
 					"name": "table",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1832,7 +1832,7 @@
 					}
 				},
 				{
-					"id": 3752,
+					"id": 3767,
 					"name": "primaryKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1868,7 +1868,7 @@
 					}
 				},
 				{
-					"id": 3753,
+					"id": 3768,
 					"name": "filters",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1892,7 +1892,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3760,
+						"target": 3780,
 						"typeArguments": [
 							{
 								"type": "intrinsic",
@@ -1908,10 +1908,10 @@
 				{
 					"title": "Properties",
 					"children": [
-						3750,
-						3751,
-						3752,
-						3753
+						3765,
+						3766,
+						3767,
+						3768
 					]
 				}
 			],
@@ -1924,7 +1924,7 @@
 			]
 		},
 		{
-			"id": 3690,
+			"id": 3705,
 			"name": "CrossModuleJoinSpec",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -2033,7 +2033,7 @@
 			},
 			"children": [
 				{
-					"id": 3692,
+					"id": 3707,
 					"name": "parent",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2069,7 +2069,7 @@
 					}
 				},
 				{
-					"id": 3693,
+					"id": 3708,
 					"name": "link",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2083,13 +2083,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3742,
+						"target": 3757,
 						"name": "CrossModuleJoinLink",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 3694,
+					"id": 3709,
 					"name": "target",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2103,7 +2103,7 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3748,
+						"target": 3763,
 						"name": "CrossModuleJoinTarget",
 						"package": "@medusajs/types"
 					}
@@ -2113,9 +2113,9 @@
 				{
 					"title": "Properties",
 					"children": [
-						3692,
-						3693,
-						3694
+						3707,
+						3708,
+						3709
 					]
 				}
 			],
@@ -2128,7 +2128,7 @@
 			]
 		},
 		{
-			"id": 3643,
+			"id": 3658,
 			"name": "InternalQueryOptions",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -2146,7 +2146,7 @@
 			},
 			"children": [
 				{
-					"id": 3645,
+					"id": 3660,
 					"name": "crossModuleJoins",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2172,7 +2172,7 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 3690,
+							"target": 3705,
 							"name": "CrossModuleJoinSpec",
 							"package": "@medusajs/types"
 						}
@@ -2183,7 +2183,7 @@
 				{
 					"title": "Properties",
 					"children": [
-						3645
+						3660
 					]
 				}
 			],
@@ -2196,7 +2196,7 @@
 			]
 		},
 		{
-			"id": 3660,
+			"id": 3675,
 			"name": "BaseFilterable",
 			"variant": "declaration",
 			"kind": 256,
@@ -2211,7 +2211,7 @@
 			},
 			"children": [
 				{
-					"id": 3662,
+					"id": 3677,
 					"name": "$and",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2240,11 +2240,11 @@
 							"types": [
 								{
 									"type": "reference",
-									"target": 3660,
+									"target": 3675,
 									"typeArguments": [
 										{
 											"type": "reference",
-											"target": 3661,
+											"target": 3676,
 											"name": "T",
 											"package": "@medusajs/types",
 											"qualifiedName": "BaseFilterable.T",
@@ -2256,7 +2256,7 @@
 								},
 								{
 									"type": "reference",
-									"target": 3661,
+									"target": 3676,
 									"name": "T",
 									"package": "@medusajs/types",
 									"qualifiedName": "BaseFilterable.T",
@@ -2267,7 +2267,7 @@
 					}
 				},
 				{
-					"id": 3663,
+					"id": 3678,
 					"name": "$or",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2296,11 +2296,11 @@
 							"types": [
 								{
 									"type": "reference",
-									"target": 3660,
+									"target": 3675,
 									"typeArguments": [
 										{
 											"type": "reference",
-											"target": 3661,
+											"target": 3676,
 											"name": "T",
 											"package": "@medusajs/types",
 											"qualifiedName": "BaseFilterable.T",
@@ -2312,7 +2312,7 @@
 								},
 								{
 									"type": "reference",
-									"target": 3661,
+									"target": 3676,
 									"name": "T",
 									"package": "@medusajs/types",
 									"qualifiedName": "BaseFilterable.T",
@@ -2327,8 +2327,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						3662,
-						3663
+						3677,
+						3678
 					]
 				}
 			],
@@ -2341,7 +2341,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3661,
+					"id": 3676,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -2351,13 +2351,13 @@
 			"extendedBy": [
 				{
 					"type": "reference",
-					"target": 3606,
+					"target": 3621,
 					"name": "FilterableCurrencyProps"
 				}
 			]
 		},
 		{
-			"id": 3804,
+			"id": 3824,
 			"name": "Query",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -2371,7 +2371,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3805,
+					"id": 3825,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -2382,7 +2382,7 @@
 				"type": "conditional",
 				"checkType": {
 					"type": "reference",
-					"target": 3805,
+					"target": 3825,
 					"name": "T",
 					"package": "@medusajs/types",
 					"refersToTypeParameter": true
@@ -2395,14 +2395,14 @@
 					"type": "conditional",
 					"checkType": {
 						"type": "reference",
-						"target": 3805,
+						"target": 3825,
 						"name": "T",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					},
 					"extendsType": {
 						"type": "reference",
-						"target": 3808,
+						"target": 3828,
 						"name": "Scalar",
 						"package": "@medusajs/types"
 					},
@@ -2412,11 +2412,11 @@
 					},
 					"falseType": {
 						"type": "reference",
-						"target": 3760,
+						"target": 3780,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3805,
+								"target": 3825,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -2428,11 +2428,11 @@
 				},
 				"falseType": {
 					"type": "reference",
-					"target": 3812,
+					"target": 3832,
 					"typeArguments": [
 						{
 							"type": "reference",
-							"target": 3805,
+							"target": 3825,
 							"name": "T",
 							"package": "@medusajs/types",
 							"refersToTypeParameter": true
@@ -2444,7 +2444,7 @@
 			}
 		},
 		{
-			"id": 3806,
+			"id": 3826,
 			"name": "ExpandScalar",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -2458,7 +2458,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3807,
+					"id": 3827,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -2476,7 +2476,7 @@
 						"type": "conditional",
 						"checkType": {
 							"type": "reference",
-							"target": 3807,
+							"target": 3827,
 							"name": "T",
 							"package": "@medusajs/types",
 							"refersToTypeParameter": true
@@ -2508,7 +2508,7 @@
 							"type": "conditional",
 							"checkType": {
 								"type": "reference",
-								"target": 3807,
+								"target": 3827,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -2544,7 +2544,7 @@
 							},
 							"falseType": {
 								"type": "reference",
-								"target": 3807,
+								"target": 3827,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -2555,7 +2555,7 @@
 			}
 		},
 		{
-			"id": 3808,
+			"id": 3828,
 			"name": "Scalar",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -2624,14 +2624,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 3809,
+							"id": 3829,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 3810,
+									"id": 3830,
 									"name": "toHexString",
 									"variant": "declaration",
 									"kind": 2048,
@@ -2645,7 +2645,7 @@
 									],
 									"signatures": [
 										{
-											"id": 3811,
+											"id": 3831,
 											"name": "toHexString",
 											"variant": "signature",
 											"kind": 4096,
@@ -2669,7 +2669,7 @@
 								{
 									"title": "Methods",
 									"children": [
-										3810
+										3830
 									]
 								}
 							]
@@ -2679,7 +2679,7 @@
 			}
 		},
 		{
-			"id": 3826,
+			"id": 3846,
 			"name": "ReadonlyPrimary",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -2693,7 +2693,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3827,
+					"id": 3847,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -2704,7 +2704,7 @@
 				"type": "conditional",
 				"checkType": {
 					"type": "reference",
-					"target": 3827,
+					"target": 3847,
 					"name": "T",
 					"package": "@medusajs/types",
 					"refersToTypeParameter": true
@@ -2726,7 +2726,7 @@
 					"typeArguments": [
 						{
 							"type": "reference",
-							"target": 3827,
+							"target": 3847,
 							"name": "T",
 							"package": "@medusajs/types",
 							"refersToTypeParameter": true
@@ -2737,7 +2737,7 @@
 				},
 				"falseType": {
 					"type": "reference",
-					"target": 3827,
+					"target": 3847,
 					"name": "T",
 					"package": "@medusajs/types",
 					"refersToTypeParameter": true
@@ -2745,7 +2745,7 @@
 			}
 		},
 		{
-			"id": 3816,
+			"id": 3836,
 			"name": "Primary",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -2759,7 +2759,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3825,
+					"id": 3845,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -2770,7 +2770,7 @@
 				"type": "conditional",
 				"checkType": {
 					"type": "reference",
-					"target": 3825,
+					"target": 3845,
 					"name": "T",
 					"package": "@medusajs/types",
 					"refersToTypeParameter": true
@@ -2778,14 +2778,14 @@
 				"extendsType": {
 					"type": "reflection",
 					"declaration": {
-						"id": 3817,
+						"id": 3837,
 						"name": "__type",
 						"variant": "declaration",
 						"kind": 65536,
 						"flags": {},
 						"children": [
 							{
-								"id": 3818,
+								"id": 3838,
 								"name": "[PrimaryKeyType]",
 								"variant": "declaration",
 								"kind": 1024,
@@ -2809,7 +2809,7 @@
 							{
 								"title": "Properties",
 								"children": [
-									3818
+									3838
 								]
 							}
 						]
@@ -2817,7 +2817,7 @@
 				},
 				"trueType": {
 					"type": "reference",
-					"target": 3826,
+					"target": 3846,
 					"typeArguments": [
 						{
 							"type": "reference",
@@ -2838,7 +2838,7 @@
 					"type": "conditional",
 					"checkType": {
 						"type": "reference",
-						"target": 3825,
+						"target": 3845,
 						"name": "T",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
@@ -2846,14 +2846,14 @@
 					"extendsType": {
 						"type": "reflection",
 						"declaration": {
-							"id": 3819,
+							"id": 3839,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 3820,
+									"id": 3840,
 									"name": "_id",
 									"variant": "declaration",
 									"kind": 1024,
@@ -2877,7 +2877,7 @@
 								{
 									"title": "Properties",
 									"children": [
-										3820
+										3840
 									]
 								}
 							]
@@ -2888,7 +2888,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 3826,
+								"target": 3846,
 								"typeArguments": [
 									{
 										"type": "reference",
@@ -2915,7 +2915,7 @@
 						"type": "conditional",
 						"checkType": {
 							"type": "reference",
-							"target": 3825,
+							"target": 3845,
 							"name": "T",
 							"package": "@medusajs/types",
 							"refersToTypeParameter": true
@@ -2923,14 +2923,14 @@
 						"extendsType": {
 							"type": "reflection",
 							"declaration": {
-								"id": 3821,
+								"id": 3841,
 								"name": "__type",
 								"variant": "declaration",
 								"kind": 65536,
 								"flags": {},
 								"children": [
 									{
-										"id": 3822,
+										"id": 3842,
 										"name": "uuid",
 										"variant": "declaration",
 										"kind": 1024,
@@ -2954,7 +2954,7 @@
 									{
 										"title": "Properties",
 										"children": [
-											3822
+											3842
 										]
 									}
 								]
@@ -2962,7 +2962,7 @@
 						},
 						"trueType": {
 							"type": "reference",
-							"target": 3826,
+							"target": 3846,
 							"typeArguments": [
 								{
 									"type": "reference",
@@ -2983,7 +2983,7 @@
 							"type": "conditional",
 							"checkType": {
 								"type": "reference",
-								"target": 3825,
+								"target": 3845,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -2991,14 +2991,14 @@
 							"extendsType": {
 								"type": "reflection",
 								"declaration": {
-									"id": 3823,
+									"id": 3843,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 3824,
+											"id": 3844,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -3022,7 +3022,7 @@
 										{
 											"title": "Properties",
 											"children": [
-												3824
+												3844
 											]
 										}
 									]
@@ -3030,7 +3030,7 @@
 							},
 							"trueType": {
 								"type": "reference",
-								"target": 3826,
+								"target": 3846,
 								"typeArguments": [
 									{
 										"type": "reference",
@@ -3057,14 +3057,14 @@
 			}
 		},
 		{
-			"id": 3781,
+			"id": 3801,
 			"name": "OperatorMap",
 			"variant": "declaration",
 			"kind": 2097152,
 			"flags": {},
 			"children": [
 				{
-					"id": 3783,
+					"id": 3803,
 					"name": "$and",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3082,11 +3082,11 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 3804,
+							"target": 3824,
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 3802,
+									"target": 3822,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -3098,7 +3098,7 @@
 					}
 				},
 				{
-					"id": 3784,
+					"id": 3804,
 					"name": "$or",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3116,11 +3116,11 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 3804,
+							"target": 3824,
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 3802,
+									"target": 3822,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -3132,7 +3132,7 @@
 					}
 				},
 				{
-					"id": 3785,
+					"id": 3805,
 					"name": "$eq",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3151,11 +3151,11 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 3806,
+								"target": 3826,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 3802,
+										"target": 3822,
 										"name": "T",
 										"package": "@medusajs/types",
 										"refersToTypeParameter": true
@@ -3168,11 +3168,11 @@
 								"type": "array",
 								"elementType": {
 									"type": "reference",
-									"target": 3806,
+									"target": 3826,
 									"typeArguments": [
 										{
 											"type": "reference",
-											"target": 3802,
+											"target": 3822,
 											"name": "T",
 											"package": "@medusajs/types",
 											"refersToTypeParameter": true
@@ -3186,7 +3186,7 @@
 					}
 				},
 				{
-					"id": 3786,
+					"id": 3806,
 					"name": "$ne",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3202,11 +3202,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3806,
+						"target": 3826,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3802,
+								"target": 3822,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -3217,7 +3217,7 @@
 					}
 				},
 				{
-					"id": 3787,
+					"id": 3807,
 					"name": "$in",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3235,11 +3235,11 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 3806,
+							"target": 3826,
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 3802,
+									"target": 3822,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -3251,7 +3251,7 @@
 					}
 				},
 				{
-					"id": 3788,
+					"id": 3808,
 					"name": "$nin",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3269,11 +3269,11 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 3806,
+							"target": 3826,
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 3802,
+									"target": 3822,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -3285,7 +3285,7 @@
 					}
 				},
 				{
-					"id": 3789,
+					"id": 3809,
 					"name": "$not",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3301,11 +3301,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3804,
+						"target": 3824,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3802,
+								"target": 3822,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -3316,7 +3316,7 @@
 					}
 				},
 				{
-					"id": 3790,
+					"id": 3810,
 					"name": "$gt",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3332,11 +3332,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3806,
+						"target": 3826,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3802,
+								"target": 3822,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -3347,7 +3347,7 @@
 					}
 				},
 				{
-					"id": 3791,
+					"id": 3811,
 					"name": "$gte",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3363,11 +3363,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3806,
+						"target": 3826,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3802,
+								"target": 3822,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -3378,7 +3378,7 @@
 					}
 				},
 				{
-					"id": 3792,
+					"id": 3812,
 					"name": "$lt",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3394,11 +3394,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3806,
+						"target": 3826,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3802,
+								"target": 3822,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -3409,7 +3409,7 @@
 					}
 				},
 				{
-					"id": 3793,
+					"id": 3813,
 					"name": "$lte",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3425,11 +3425,11 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3806,
+						"target": 3826,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3802,
+								"target": 3822,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -3440,7 +3440,7 @@
 					}
 				},
 				{
-					"id": 3794,
+					"id": 3814,
 					"name": "$like",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3460,7 +3460,7 @@
 					}
 				},
 				{
-					"id": 3795,
+					"id": 3815,
 					"name": "$re",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3480,7 +3480,7 @@
 					}
 				},
 				{
-					"id": 3796,
+					"id": 3816,
 					"name": "$ilike",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3500,7 +3500,7 @@
 					}
 				},
 				{
-					"id": 3797,
+					"id": 3817,
 					"name": "$fulltext",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3520,7 +3520,7 @@
 					}
 				},
 				{
-					"id": 3798,
+					"id": 3818,
 					"name": "$overlap",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3543,7 +3543,7 @@
 					}
 				},
 				{
-					"id": 3799,
+					"id": 3819,
 					"name": "$contains",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3566,7 +3566,7 @@
 					}
 				},
 				{
-					"id": 3800,
+					"id": 3820,
 					"name": "$contained",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3589,7 +3589,7 @@
 					}
 				},
 				{
-					"id": 3801,
+					"id": 3821,
 					"name": "$exists",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3613,25 +3613,25 @@
 				{
 					"title": "Properties",
 					"children": [
-						3783,
-						3784,
-						3785,
-						3786,
-						3787,
-						3788,
-						3789,
-						3790,
-						3791,
-						3792,
-						3793,
-						3794,
-						3795,
-						3796,
-						3797,
-						3798,
-						3799,
-						3800,
-						3801
+						3803,
+						3804,
+						3805,
+						3806,
+						3807,
+						3808,
+						3809,
+						3810,
+						3811,
+						3812,
+						3813,
+						3814,
+						3815,
+						3816,
+						3817,
+						3818,
+						3819,
+						3820,
+						3821
 					]
 				}
 			],
@@ -3644,7 +3644,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3802,
+					"id": 3822,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -3653,7 +3653,7 @@
 			]
 		},
 		{
-			"id": 3814,
+			"id": 3834,
 			"name": "FilterValue2",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -3667,7 +3667,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3815,
+					"id": 3835,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -3679,18 +3679,18 @@
 				"types": [
 					{
 						"type": "reference",
-						"target": 3815,
+						"target": 3835,
 						"name": "T",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					},
 					{
 						"type": "reference",
-						"target": 3806,
+						"target": 3826,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3815,
+								"target": 3835,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -3701,11 +3701,11 @@
 					},
 					{
 						"type": "reference",
-						"target": 3816,
+						"target": 3836,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3815,
+								"target": 3835,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -3718,7 +3718,7 @@
 			}
 		},
 		{
-			"id": 3812,
+			"id": 3832,
 			"name": "FilterValue",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -3732,7 +3732,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3813,
+					"id": 3833,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -3744,15 +3744,15 @@
 				"types": [
 					{
 						"type": "reference",
-						"target": 3781,
+						"target": 3801,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3814,
+								"target": 3834,
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 3813,
+										"target": 3833,
 										"name": "T",
 										"package": "@medusajs/types",
 										"refersToTypeParameter": true
@@ -3767,11 +3767,11 @@
 					},
 					{
 						"type": "reference",
-						"target": 3814,
+						"target": 3834,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3813,
+								"target": 3833,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -3784,11 +3784,11 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 3814,
+							"target": 3834,
 							"typeArguments": [
 								{
 									"type": "reference",
-									"target": 3813,
+									"target": 3833,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -3806,7 +3806,7 @@
 			}
 		},
 		{
-			"id": 3803,
+			"id": 3823,
 			"name": "PrevLimit",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -3841,7 +3841,7 @@
 			}
 		},
 		{
-			"id": 3775,
+			"id": 3795,
 			"name": "FilterQueryProperties",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -3855,14 +3855,14 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3779,
+					"id": 3799,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
 					"flags": {}
 				},
 				{
-					"id": 3780,
+					"id": 3800,
 					"name": "Prev",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -3885,7 +3885,7 @@
 					"operator": "keyof",
 					"target": {
 						"type": "reference",
-						"target": 3779,
+						"target": 3799,
 						"name": "T",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
@@ -3908,7 +3908,7 @@
 						},
 						"objectType": {
 							"type": "reference",
-							"target": 3779,
+							"target": 3799,
 							"name": "T",
 							"package": "@medusajs/types",
 							"refersToTypeParameter": true
@@ -3967,7 +3967,7 @@
 								},
 								"objectType": {
 									"type": "reference",
-									"target": 3779,
+									"target": 3799,
 									"name": "T",
 									"package": "@medusajs/types",
 									"refersToTypeParameter": true
@@ -3975,7 +3975,7 @@
 							},
 							{
 								"type": "reference",
-								"target": 3781,
+								"target": 3801,
 								"typeArguments": [
 									{
 										"type": "indexedAccess",
@@ -3992,7 +3992,7 @@
 										},
 										"objectType": {
 											"type": "reference",
-											"target": 3779,
+											"target": 3799,
 											"name": "T",
 											"package": "@medusajs/types",
 											"refersToTypeParameter": true
@@ -4021,7 +4021,7 @@
 							},
 							"objectType": {
 								"type": "reference",
-								"target": 3779,
+								"target": 3799,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -4047,21 +4047,21 @@
 							"extendsType": {
 								"type": "reflection",
 								"declaration": {
-									"id": 3776,
+									"id": 3796,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"indexSignatures": [
 										{
-											"id": 3777,
+											"id": 3797,
 											"name": "__index",
 											"variant": "signature",
 											"kind": 8192,
 											"flags": {},
 											"parameters": [
 												{
-													"id": 3778,
+													"id": 3798,
 													"name": "x",
 													"variant": "param",
 													"kind": 32768,
@@ -4106,7 +4106,7 @@
 								},
 								"trueType": {
 									"type": "reference",
-									"target": 3760,
+									"target": 3780,
 									"typeArguments": [
 										{
 											"type": "reference",
@@ -4135,14 +4135,14 @@
 											"type": "indexedAccess",
 											"indexType": {
 												"type": "reference",
-												"target": 3780,
+												"target": 3800,
 												"name": "Prev",
 												"package": "@medusajs/types",
 												"refersToTypeParameter": true
 											},
 											"objectType": {
 												"type": "reference",
-												"target": 3803,
+												"target": 3823,
 												"name": "PrevLimit",
 												"package": "@medusajs/types"
 											}
@@ -4171,7 +4171,7 @@
 			}
 		},
 		{
-			"id": 3760,
+			"id": 3780,
 			"name": "FilterQuery",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -4185,7 +4185,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3761,
+					"id": 3781,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -4196,7 +4196,7 @@
 					}
 				},
 				{
-					"id": 3762,
+					"id": 3782,
 					"name": "Prev",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -4215,7 +4215,7 @@
 				"type": "conditional",
 				"checkType": {
 					"type": "reference",
-					"target": 3762,
+					"target": 3782,
 					"name": "Prev",
 					"package": "@medusajs/types",
 					"refersToTypeParameter": true
@@ -4232,14 +4232,14 @@
 					"type": "conditional",
 					"checkType": {
 						"type": "reference",
-						"target": 3761,
+						"target": 3781,
 						"name": "T",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					},
 					"extendsType": {
 						"type": "reference",
-						"target": 3768,
+						"target": 3788,
 						"typeArguments": [
 							{
 								"type": "inferred",
@@ -4251,7 +4251,7 @@
 					},
 					"trueType": {
 						"type": "reference",
-						"target": 3775,
+						"target": 3795,
 						"typeArguments": [
 							{
 								"type": "reference",
@@ -4266,7 +4266,7 @@
 							},
 							{
 								"type": "reference",
-								"target": 3762,
+								"target": 3782,
 								"name": "Prev",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -4277,18 +4277,18 @@
 					},
 					"falseType": {
 						"type": "reference",
-						"target": 3775,
+						"target": 3795,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3761,
+								"target": 3781,
 								"name": "T",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
 							},
 							{
 								"type": "reference",
-								"target": 3762,
+								"target": 3782,
 								"name": "Prev",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -4301,7 +4301,7 @@
 			}
 		},
 		{
-			"id": 3763,
+			"id": 3783,
 			"name": "EventMetadata",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -4309,7 +4309,7 @@
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-					"line": 60,
+					"line": 66,
 					"character": 12
 				}
 			],
@@ -4339,14 +4339,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 3764,
+							"id": 3784,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 3765,
+									"id": 3785,
 									"name": "eventGroupId",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4372,7 +4372,7 @@
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-											"line": 67,
+											"line": 73,
 											"character": 2
 										}
 									],
@@ -4382,7 +4382,7 @@
 									}
 								},
 								{
-									"id": 3766,
+									"id": 3786,
 									"name": "created_at",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4400,7 +4400,7 @@
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-											"line": 71,
+											"line": 77,
 											"character": 2
 										}
 									],
@@ -4416,7 +4416,7 @@
 									}
 								},
 								{
-									"id": 3767,
+									"id": 3787,
 									"name": "published_at",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4434,7 +4434,7 @@
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-											"line": 75,
+											"line": 81,
 											"character": 2
 										}
 									],
@@ -4454,9 +4454,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										3765,
-										3766,
-										3767
+										3785,
+										3786,
+										3787
 									]
 								}
 							]
@@ -4466,14 +4466,14 @@
 			}
 		},
 		{
-			"id": 3754,
+			"id": 3769,
 			"name": "Event",
 			"variant": "declaration",
 			"kind": 2097152,
 			"flags": {},
 			"children": [
 				{
-					"id": 3756,
+					"id": 3771,
 					"name": "name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4500,7 +4500,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-							"line": 85,
+							"line": 91,
 							"character": 2
 						}
 					],
@@ -4510,7 +4510,7 @@
 					}
 				},
 				{
-					"id": 3757,
+					"id": 3772,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4528,19 +4528,19 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-							"line": 89,
+							"line": 95,
 							"character": 2
 						}
 					],
 					"type": {
 						"type": "reference",
-						"target": 3763,
+						"target": 3783,
 						"name": "EventMetadata",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 3758,
+					"id": 3773,
 					"name": "data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4556,13 +4556,13 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-							"line": 93,
+							"line": 99,
 							"character": 2
 						}
 					],
 					"type": {
 						"type": "reference",
-						"target": 3759,
+						"target": 3774,
 						"name": "TData",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
@@ -4573,22 +4573,22 @@
 				{
 					"title": "Properties",
 					"children": [
-						3756,
-						3757,
-						3758
+						3771,
+						3772,
+						3773
 					]
 				}
 			],
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-					"line": 78,
+					"line": 84,
 					"character": 12
 				}
 			],
 			"typeParameters": [
 				{
-					"id": 3759,
+					"id": 3774,
 					"name": "TData",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -4601,7 +4601,118 @@
 			]
 		},
 		{
-			"id": 3695,
+			"id": 3775,
+			"name": "EventBusEmitOptions",
+			"variant": "declaration",
+			"kind": 2097152,
+			"flags": {},
+			"comment": {
+				"summary": [
+					{
+						"kind": "text",
+						"text": "Options for emitted events. Providers read the options they support and\nignore the rest, so an option of one provider can be passed to any."
+					}
+				]
+			},
+			"children": [
+				{
+					"id": 3777,
+					"name": "orderingKey",
+					"variant": "declaration",
+					"kind": 1024,
+					"flags": {
+						"isOptional": true
+					},
+					"comment": {
+						"summary": [
+							{
+								"kind": "text",
+								"text": "Delivers the events that share this key one at a time, in the order the\nevent bus received them, such as a product's ID to deliver its events in\norder. Events without a key are delivered in parallel, in no set order.\n\nA retrying or delayed event holds back the later events of its key, and\nan event whose delivery fails for good lets them continue. Events emitted\nconcurrently with the same key can be received in either order. A\nsubscriber that runs past its timeout holds back its key until it\nreturns. A key is a string of 1 to 512 characters. "
+							},
+							{
+								"kind": "code",
+								"text": "`null`"
+							},
+							{
+								"kind": "text",
+								"text": " sets no key,\nalso over one passed to "
+							},
+							{
+								"kind": "code",
+								"text": "`emit`"
+							},
+							{
+								"kind": "text",
+								"text": ".\n\nOnly the Postgres event bus supports it. The local and Redis event buses\nignore it."
+							}
+						]
+					},
+					"sources": [
+						{
+							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
+							"line": 122,
+							"character": 2
+						}
+					],
+					"type": {
+						"type": "union",
+						"types": [
+							{
+								"type": "intrinsic",
+								"name": "string"
+							},
+							{
+								"type": "literal",
+								"value": null
+							}
+						]
+					}
+				}
+			],
+			"groups": [
+				{
+					"title": "Properties",
+					"children": [
+						3777
+					]
+				}
+			],
+			"sources": [
+				{
+					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
+					"line": 106,
+					"character": 12
+				}
+			],
+			"indexSignatures": [
+				{
+					"id": 3778,
+					"name": "__index",
+					"variant": "signature",
+					"kind": 8192,
+					"flags": {},
+					"parameters": [
+						{
+							"id": 3779,
+							"name": "key",
+							"variant": "param",
+							"kind": 32768,
+							"flags": {},
+							"type": {
+								"type": "intrinsic",
+								"name": "string"
+							}
+						}
+					],
+					"type": {
+						"type": "intrinsic",
+						"name": "unknown"
+					}
+				}
+			]
+		},
+		{
+			"id": 3710,
 			"name": "Message",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -4617,13 +4728,13 @@
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-					"line": 99,
+					"line": 129,
 					"character": 12
 				}
 			],
 			"typeParameters": [
 				{
-					"id": 3698,
+					"id": 3713,
 					"name": "TData",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -4639,11 +4750,11 @@
 				"types": [
 					{
 						"type": "reference",
-						"target": 3754,
+						"target": 3769,
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3698,
+								"target": 3713,
 								"name": "TData",
 								"package": "@medusajs/types",
 								"refersToTypeParameter": true
@@ -4655,46 +4766,48 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 3696,
+							"id": 3711,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 3697,
+									"id": 3712,
 									"name": "options",
 									"variant": "declaration",
 									"kind": 1024,
 									"flags": {
 										"isOptional": true
 									},
+									"comment": {
+										"summary": [
+											{
+												"kind": "text",
+												"text": "Options for this event, which take precedence over the options passed to\n"
+											},
+											{
+												"kind": "code",
+												"text": "`emit`"
+											},
+											{
+												"kind": "text",
+												"text": "."
+											}
+										]
+									},
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-											"line": 100,
+											"line": 134,
 											"character": 2
 										}
 									],
 									"type": {
 										"type": "reference",
-										"target": {
-											"packageName": "typescript",
-											"packagePath": "lib/lib.es5.d.ts",
-											"qualifiedName": "Record"
-										},
-										"typeArguments": [
-											{
-												"type": "intrinsic",
-												"name": "string"
-											},
-											{
-												"type": "intrinsic",
-												"name": "unknown"
-											}
-										],
-										"name": "Record",
-										"package": "typescript"
+										"target": 3775,
+										"name": "EventBusEmitOptions",
+										"package": "@medusajs/types"
 									}
 								}
 							],
@@ -4702,7 +4815,7 @@
 								{
 									"title": "Properties",
 									"children": [
-										3697
+										3712
 									]
 								}
 							]
@@ -4712,14 +4825,14 @@
 			}
 		},
 		{
-			"id": 3706,
+			"id": 3721,
 			"name": "RawMessageFormat",
 			"variant": "declaration",
 			"kind": 2097152,
 			"flags": {},
 			"children": [
 				{
-					"id": 3708,
+					"id": 3723,
 					"name": "eventName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4727,7 +4840,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-							"line": 104,
+							"line": 138,
 							"character": 2
 						}
 					],
@@ -4737,7 +4850,7 @@
 					}
 				},
 				{
-					"id": 3709,
+					"id": 3724,
 					"name": "data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4745,20 +4858,20 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-							"line": 105,
+							"line": 139,
 							"character": 2
 						}
 					],
 					"type": {
 						"type": "reference",
-						"target": 3715,
+						"target": 3730,
 						"name": "TData",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					}
 				},
 				{
-					"id": 3710,
+					"id": 3725,
 					"name": "source",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4766,7 +4879,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-							"line": 106,
+							"line": 140,
 							"character": 2
 						}
 					],
@@ -4776,7 +4889,7 @@
 					}
 				},
 				{
-					"id": 3711,
+					"id": 3726,
 					"name": "object",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4784,7 +4897,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-							"line": 107,
+							"line": 141,
 							"character": 2
 						}
 					],
@@ -4794,7 +4907,7 @@
 					}
 				},
 				{
-					"id": 3712,
+					"id": 3727,
 					"name": "action",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4804,7 +4917,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-							"line": 108,
+							"line": 142,
 							"character": 2
 						}
 					],
@@ -4814,7 +4927,7 @@
 					}
 				},
 				{
-					"id": 3713,
+					"id": 3728,
 					"name": "context",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4824,7 +4937,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-							"line": 109,
+							"line": 143,
 							"character": 2
 						}
 					],
@@ -4838,7 +4951,7 @@
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3589,
+								"target": 3604,
 								"name": "Context",
 								"package": "@medusajs/types"
 							},
@@ -4852,7 +4965,7 @@
 					}
 				},
 				{
-					"id": 3714,
+					"id": 3729,
 					"name": "options",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4862,7 +4975,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-							"line": 110,
+							"line": 144,
 							"character": 2
 						}
 					],
@@ -4892,26 +5005,26 @@
 				{
 					"title": "Properties",
 					"children": [
-						3708,
-						3709,
-						3710,
-						3711,
-						3712,
-						3713,
-						3714
+						3723,
+						3724,
+						3725,
+						3726,
+						3727,
+						3728,
+						3729
 					]
 				}
 			],
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/src/event-bus/common.ts",
-					"line": 103,
+					"line": 137,
 					"character": 12
 				}
 			],
 			"typeParameters": [
 				{
-					"id": 3715,
+					"id": 3730,
 					"name": "TData",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -4924,7 +5037,7 @@
 			]
 		},
 		{
-			"id": 3732,
+			"id": 3747,
 			"name": "JoinerRelationship",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -4939,7 +5052,7 @@
 			},
 			"children": [
 				{
-					"id": 3734,
+					"id": 3749,
 					"name": "alias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4965,7 +5078,7 @@
 					}
 				},
 				{
-					"id": 3735,
+					"id": 3750,
 					"name": "foreignKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4991,7 +5104,7 @@
 					}
 				},
 				{
-					"id": 3736,
+					"id": 3751,
 					"name": "primaryKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5017,7 +5130,7 @@
 					}
 				},
 				{
-					"id": 3737,
+					"id": 3752,
 					"name": "serviceName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5043,7 +5156,7 @@
 					}
 				},
 				{
-					"id": 3738,
+					"id": 3753,
 					"name": "entity",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5071,7 +5184,7 @@
 					}
 				},
 				{
-					"id": 3739,
+					"id": 3754,
 					"name": "inverse",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5099,7 +5212,7 @@
 					}
 				},
 				{
-					"id": 3740,
+					"id": 3755,
 					"name": "isList",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5127,7 +5240,7 @@
 					}
 				},
 				{
-					"id": 3741,
+					"id": 3756,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5175,14 +5288,14 @@
 				{
 					"title": "Properties",
 					"children": [
-						3734,
-						3735,
-						3736,
-						3737,
-						3738,
-						3739,
-						3740,
-						3741
+						3749,
+						3750,
+						3751,
+						3752,
+						3753,
+						3754,
+						3755,
+						3756
 					]
 				}
 			],
@@ -5195,7 +5308,7 @@
 			]
 		},
 		{
-			"id": 3716,
+			"id": 3731,
 			"name": "JoinerServiceConfigAlias",
 			"variant": "declaration",
 			"kind": 256,
@@ -5210,7 +5323,7 @@
 			},
 			"children": [
 				{
-					"id": 3717,
+					"id": 3732,
 					"name": "name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5248,7 +5361,7 @@
 					}
 				},
 				{
-					"id": 3718,
+					"id": 3733,
 					"name": "entity",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5276,7 +5389,7 @@
 					}
 				},
 				{
-					"id": 3719,
+					"id": 3734,
 					"name": "filterable",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5307,7 +5420,7 @@
 					}
 				},
 				{
-					"id": 3720,
+					"id": 3735,
 					"name": "__internal",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5335,14 +5448,14 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 3721,
+							"id": 3736,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 3722,
+									"id": 3737,
 									"name": "crossjoinable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5373,7 +5486,7 @@
 									}
 								},
 								{
-									"id": 3723,
+									"id": 3738,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5401,7 +5514,7 @@
 									}
 								},
 								{
-									"id": 3724,
+									"id": 3739,
 									"name": "schema",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5429,7 +5542,7 @@
 									}
 								},
 								{
-									"id": 3725,
+									"id": 3740,
 									"name": "relations",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5466,14 +5579,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 3726,
+													"id": 3741,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 3727,
+															"id": 3742,
 															"name": "entity",
 															"variant": "declaration",
 															"kind": 1024,
@@ -5499,7 +5612,7 @@
 															}
 														},
 														{
-															"id": 3728,
+															"id": 3743,
 															"name": "foreignKey",
 															"variant": "declaration",
 															"kind": 1024,
@@ -5525,7 +5638,7 @@
 															}
 														},
 														{
-															"id": 3729,
+															"id": 3744,
 															"name": "foreignKeyOwner",
 															"variant": "declaration",
 															"kind": 1024,
@@ -5576,7 +5689,7 @@
 															}
 														},
 														{
-															"id": 3730,
+															"id": 3745,
 															"name": "isList",
 															"variant": "declaration",
 															"kind": 1024,
@@ -5600,10 +5713,10 @@
 														{
 															"title": "Properties",
 															"children": [
-																3727,
-																3728,
-																3729,
-																3730
+																3742,
+																3743,
+																3744,
+																3745
 															]
 														}
 													]
@@ -5619,10 +5732,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										3722,
-										3723,
-										3724,
-										3725
+										3737,
+										3738,
+										3739,
+										3740
 									]
 								}
 							]
@@ -5630,7 +5743,7 @@
 					}
 				},
 				{
-					"id": 3731,
+					"id": 3746,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5678,11 +5791,11 @@
 				{
 					"title": "Properties",
 					"children": [
-						3717,
-						3718,
-						3719,
-						3720,
-						3731
+						3732,
+						3733,
+						3734,
+						3735,
+						3746
 					]
 				}
 			],
@@ -5695,7 +5808,7 @@
 			]
 		},
 		{
-			"id": 3664,
+			"id": 3679,
 			"name": "JoinerServiceConfig",
 			"variant": "declaration",
 			"kind": 256,
@@ -5710,7 +5823,7 @@
 			},
 			"children": [
 				{
-					"id": 3665,
+					"id": 3680,
 					"name": "serviceName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5736,7 +5849,7 @@
 					}
 				},
 				{
-					"id": 3666,
+					"id": 3681,
 					"name": "alias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5763,7 +5876,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 3716,
+								"target": 3731,
 								"name": "JoinerServiceConfigAlias",
 								"package": "@medusajs/types"
 							},
@@ -5771,7 +5884,7 @@
 								"type": "array",
 								"elementType": {
 									"type": "reference",
-									"target": 3716,
+									"target": 3731,
 									"name": "JoinerServiceConfigAlias",
 									"package": "@medusajs/types"
 								}
@@ -5780,7 +5893,7 @@
 					}
 				},
 				{
-					"id": 3667,
+					"id": 3682,
 					"name": "fieldAlias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5824,14 +5937,14 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 3668,
+											"id": 3683,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 3669,
+													"id": 3684,
 													"name": "path",
 													"variant": "declaration",
 													"kind": 1024,
@@ -5849,7 +5962,7 @@
 													}
 												},
 												{
-													"id": 3670,
+													"id": 3685,
 													"name": "forwardArgumentsOnPath",
 													"variant": "declaration",
 													"kind": 1024,
@@ -5874,8 +5987,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														3669,
-														3670
+														3684,
+														3685
 													]
 												}
 											]
@@ -5889,7 +6002,7 @@
 					}
 				},
 				{
-					"id": 3671,
+					"id": 3686,
 					"name": "primaryKeys",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5918,7 +6031,7 @@
 					}
 				},
 				{
-					"id": 3672,
+					"id": 3687,
 					"name": "relationships",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5944,14 +6057,14 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 3732,
+							"target": 3747,
 							"name": "JoinerRelationship",
 							"package": "@medusajs/types"
 						}
 					}
 				},
 				{
-					"id": 3673,
+					"id": 3688,
 					"name": "extends",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5978,14 +6091,14 @@
 						"elementType": {
 							"type": "reflection",
 							"declaration": {
-								"id": 3674,
+								"id": 3689,
 								"name": "__type",
 								"variant": "declaration",
 								"kind": 65536,
 								"flags": {},
 								"children": [
 									{
-										"id": 3675,
+										"id": 3690,
 										"name": "serviceName",
 										"variant": "declaration",
 										"kind": 1024,
@@ -6003,7 +6116,7 @@
 										}
 									},
 									{
-										"id": 3676,
+										"id": 3691,
 										"name": "entity",
 										"variant": "declaration",
 										"kind": 1024,
@@ -6023,7 +6136,7 @@
 										}
 									},
 									{
-										"id": 3677,
+										"id": 3692,
 										"name": "relationship",
 										"variant": "declaration",
 										"kind": 1024,
@@ -6037,7 +6150,7 @@
 										],
 										"type": {
 											"type": "reference",
-											"target": 3732,
+											"target": 3747,
 											"name": "JoinerRelationship",
 											"package": "@medusajs/types"
 										}
@@ -6047,9 +6160,9 @@
 									{
 										"title": "Properties",
 										"children": [
-											3675,
-											3676,
-											3677
+											3690,
+											3691,
+											3692
 										]
 									}
 								]
@@ -6058,7 +6171,7 @@
 					}
 				},
 				{
-					"id": 3678,
+					"id": 3693,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -6106,13 +6219,13 @@
 				{
 					"title": "Properties",
 					"children": [
-						3665,
-						3666,
-						3667,
-						3671,
-						3672,
-						3673,
-						3678
+						3680,
+						3681,
+						3682,
+						3686,
+						3687,
+						3688,
+						3693
 					]
 				}
 			],
@@ -6125,7 +6238,7 @@
 			]
 		},
 		{
-			"id": 3768,
+			"id": 3788,
 			"name": "Constructor",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -6139,7 +6252,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3774,
+					"id": 3794,
 					"name": "T",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -6149,7 +6262,7 @@
 			"type": {
 				"type": "reflection",
 				"declaration": {
-					"id": 3769,
+					"id": 3789,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 512,
@@ -6163,14 +6276,14 @@
 					],
 					"signatures": [
 						{
-							"id": 3770,
+							"id": 3790,
 							"name": "__type",
 							"variant": "signature",
 							"kind": 16384,
 							"flags": {},
 							"parameters": [
 								{
-									"id": 3773,
+									"id": 3793,
 									"name": "args",
 									"variant": "param",
 									"kind": 32768,
@@ -6191,7 +6304,7 @@
 								"types": [
 									{
 										"type": "reference",
-										"target": 3774,
+										"target": 3794,
 										"name": "T",
 										"package": "@medusajs/types",
 										"refersToTypeParameter": true
@@ -6199,7 +6312,7 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 3771,
+											"id": 3791,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 512,
@@ -6213,14 +6326,14 @@
 											],
 											"signatures": [
 												{
-													"id": 3772,
+													"id": 3792,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 16384,
 													"flags": {},
 													"type": {
 														"type": "reference",
-														"target": 3774,
+														"target": 3794,
 														"name": "T",
 														"package": "@medusajs/types",
 														"refersToTypeParameter": true
@@ -6237,7 +6350,7 @@
 			}
 		},
 		{
-			"id": 3684,
+			"id": 3699,
 			"name": "LinkModulesExtraFields",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -6264,14 +6377,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 3685,
+							"id": 3700,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 3686,
+									"id": 3701,
 									"name": "type",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6374,7 +6487,7 @@
 									}
 								},
 								{
-									"id": 3687,
+									"id": 3702,
 									"name": "defaultValue",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6394,7 +6507,7 @@
 									}
 								},
 								{
-									"id": 3688,
+									"id": 3703,
 									"name": "nullable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6414,7 +6527,7 @@
 									}
 								},
 								{
-									"id": 3689,
+									"id": 3704,
 									"name": "options",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6462,10 +6575,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										3686,
-										3687,
-										3688,
-										3689
+										3701,
+										3702,
+										3703,
+										3704
 									]
 								}
 							]
@@ -6477,7 +6590,7 @@
 			}
 		},
 		{
-			"id": 3611,
+			"id": 3626,
 			"name": "ModuleJoinerConfig",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -6502,7 +6615,7 @@
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 3664,
+								"target": 3679,
 								"name": "JoinerServiceConfig",
 								"package": "@medusajs/types"
 							},
@@ -6534,14 +6647,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 3612,
+							"id": 3627,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 3613,
+									"id": 3628,
 									"name": "schema",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6569,7 +6682,7 @@
 									}
 								},
 								{
-									"id": 3614,
+									"id": 3629,
 									"name": "idPrefixToEntityName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6605,7 +6718,7 @@
 									}
 								},
 								{
-									"id": 3615,
+									"id": 3630,
 									"name": "relationships",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6623,14 +6736,14 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 3679,
+											"target": 3694,
 											"name": "ModuleJoinerRelationship",
 											"package": "@medusajs/types"
 										}
 									}
 								},
 								{
-									"id": 3616,
+									"id": 3631,
 									"name": "extends",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6649,14 +6762,14 @@
 										"elementType": {
 											"type": "reflection",
 											"declaration": {
-												"id": 3617,
+												"id": 3632,
 												"name": "__type",
 												"variant": "declaration",
 												"kind": 65536,
 												"flags": {},
 												"children": [
 													{
-														"id": 3618,
+														"id": 3633,
 														"name": "serviceName",
 														"variant": "declaration",
 														"kind": 1024,
@@ -6674,7 +6787,7 @@
 														}
 													},
 													{
-														"id": 3619,
+														"id": 3634,
 														"name": "entity",
 														"variant": "declaration",
 														"kind": 1024,
@@ -6694,7 +6807,7 @@
 														}
 													},
 													{
-														"id": 3620,
+														"id": 3635,
 														"name": "fieldAlias",
 														"variant": "declaration",
 														"kind": 1024,
@@ -6730,14 +6843,14 @@
 																		{
 																			"type": "reflection",
 																			"declaration": {
-																				"id": 3621,
+																				"id": 3636,
 																				"name": "__type",
 																				"variant": "declaration",
 																				"kind": 65536,
 																				"flags": {},
 																				"children": [
 																					{
-																						"id": 3622,
+																						"id": 3637,
 																						"name": "path",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -6755,7 +6868,7 @@
 																						}
 																					},
 																					{
-																						"id": 3623,
+																						"id": 3638,
 																						"name": "forwardArgumentsOnPath",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -6778,7 +6891,7 @@
 																						}
 																					},
 																					{
-																						"id": 3624,
+																						"id": 3639,
 																						"name": "isList",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -6802,9 +6915,9 @@
 																					{
 																						"title": "Properties",
 																						"children": [
-																							3622,
-																							3623,
-																							3624
+																							3637,
+																							3638,
+																							3639
 																						]
 																					}
 																				]
@@ -6818,7 +6931,7 @@
 														}
 													},
 													{
-														"id": 3625,
+														"id": 3640,
 														"name": "relationship",
 														"variant": "declaration",
 														"kind": 1024,
@@ -6840,7 +6953,7 @@
 															"typeArguments": [
 																{
 																	"type": "reference",
-																	"target": 3679,
+																	"target": 3694,
 																	"name": "ModuleJoinerRelationship",
 																	"package": "@medusajs/types"
 																},
@@ -6858,10 +6971,10 @@
 													{
 														"title": "Properties",
 														"children": [
-															3618,
-															3619,
-															3620,
-															3625
+															3633,
+															3634,
+															3635,
+															3640
 														]
 													}
 												]
@@ -6870,7 +6983,7 @@
 									}
 								},
 								{
-									"id": 3626,
+									"id": 3641,
 									"name": "serviceName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6890,7 +7003,7 @@
 									}
 								},
 								{
-									"id": 3627,
+									"id": 3642,
 									"name": "primaryKeys",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6913,7 +7026,7 @@
 									}
 								},
 								{
-									"id": 3628,
+									"id": 3643,
 									"name": "isLink",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6941,7 +7054,7 @@
 									}
 								},
 								{
-									"id": 3629,
+									"id": 3644,
 									"name": "linkableKeys",
 									"variant": "declaration",
 									"kind": 1024,
@@ -6985,7 +7098,7 @@
 									}
 								},
 								{
-									"id": 3630,
+									"id": 3645,
 									"name": "isReadOnlyLink",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7013,7 +7126,7 @@
 									}
 								},
 								{
-									"id": 3631,
+									"id": 3646,
 									"name": "extraDataFields",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7044,7 +7157,7 @@
 									}
 								},
 								{
-									"id": 3632,
+									"id": 3647,
 									"name": "databaseClientUrl",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7075,7 +7188,7 @@
 									}
 								},
 								{
-									"id": 3633,
+									"id": 3648,
 									"name": "databaseConfig",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7092,14 +7205,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 3634,
+											"id": 3649,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 3635,
+													"id": 3650,
 													"name": "tableName",
 													"variant": "declaration",
 													"kind": 1024,
@@ -7127,7 +7240,7 @@
 													}
 												},
 												{
-													"id": 3636,
+													"id": 3651,
 													"name": "idPrefix",
 													"variant": "declaration",
 													"kind": 1024,
@@ -7155,7 +7268,7 @@
 													}
 												},
 												{
-													"id": 3637,
+													"id": 3652,
 													"name": "extraFields",
 													"variant": "declaration",
 													"kind": 1024,
@@ -7171,7 +7284,7 @@
 													],
 													"type": {
 														"type": "reference",
-														"target": 3684,
+														"target": 3699,
 														"name": "LinkModulesExtraFields",
 														"package": "@medusajs/types"
 													}
@@ -7181,9 +7294,9 @@
 												{
 													"title": "Properties",
 													"children": [
-														3635,
-														3636,
-														3637
+														3650,
+														3651,
+														3652
 													]
 												}
 											]
@@ -7195,18 +7308,18 @@
 								{
 									"title": "Properties",
 									"children": [
-										3613,
-										3614,
-										3615,
-										3616,
-										3626,
-										3627,
 										3628,
 										3629,
 										3630,
 										3631,
-										3632,
-										3633
+										3641,
+										3642,
+										3643,
+										3644,
+										3645,
+										3646,
+										3647,
+										3648
 									]
 								}
 							]
@@ -7216,7 +7329,7 @@
 			}
 		},
 		{
-			"id": 3679,
+			"id": 3694,
 			"name": "ModuleJoinerRelationship",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -7233,21 +7346,21 @@
 				"types": [
 					{
 						"type": "reference",
-						"target": 3732,
+						"target": 3747,
 						"name": "JoinerRelationship",
 						"package": "@medusajs/types"
 					},
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 3680,
+							"id": 3695,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 3681,
+									"id": 3696,
 									"name": "deleteCascade",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7275,7 +7388,7 @@
 									}
 								},
 								{
-									"id": 3682,
+									"id": 3697,
 									"name": "filterable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7306,7 +7419,7 @@
 									}
 								},
 								{
-									"id": 3683,
+									"id": 3698,
 									"name": "hasMany",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7338,9 +7451,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										3681,
-										3682,
-										3683
+										3696,
+										3697,
+										3698
 									]
 								}
 							]
@@ -7350,14 +7463,14 @@
 			}
 		},
 		{
-			"id": 3558,
+			"id": 3573,
 			"name": "IModuleService",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 3559,
+					"id": 3574,
 					"name": "__joinerConfig",
 					"variant": "declaration",
 					"kind": 2048,
@@ -7373,7 +7486,7 @@
 					],
 					"signatures": [
 						{
-							"id": 3560,
+							"id": 3575,
 							"name": "__joinerConfig",
 							"variant": "signature",
 							"kind": 4096,
@@ -7393,7 +7506,7 @@
 							],
 							"type": {
 								"type": "reference",
-								"target": 3611,
+								"target": 3626,
 								"name": "ModuleJoinerConfig",
 								"package": "@medusajs/types"
 							}
@@ -7401,7 +7514,7 @@
 					]
 				},
 				{
-					"id": 3561,
+					"id": 3576,
 					"name": "__hooks",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7424,14 +7537,14 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 3562,
+							"id": 3577,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 3563,
+									"id": 3578,
 									"name": "onApplicationStart",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7448,14 +7561,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 3564,
+											"id": 3579,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 3565,
+													"id": 3580,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -7482,7 +7595,7 @@
 									}
 								},
 								{
-									"id": 3566,
+									"id": 3581,
 									"name": "onApplicationShutdown",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7499,14 +7612,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 3567,
+											"id": 3582,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 3568,
+													"id": 3583,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -7533,7 +7646,7 @@
 									}
 								},
 								{
-									"id": 3569,
+									"id": 3584,
 									"name": "onApplicationPrepareShutdown",
 									"variant": "declaration",
 									"kind": 1024,
@@ -7550,14 +7663,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 3570,
+											"id": 3585,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 3571,
+													"id": 3586,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -7588,9 +7701,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										3563,
-										3566,
-										3569
+										3578,
+										3581,
+										3584
 									]
 								}
 							]
@@ -7602,13 +7715,13 @@
 				{
 					"title": "Properties",
 					"children": [
-						3561
+						3576
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						3559
+						3574
 					]
 				}
 			],
@@ -7622,20 +7735,20 @@
 			"extendedBy": [
 				{
 					"type": "reference",
-					"target": 3529,
+					"target": 3544,
 					"name": "ICurrencyModuleService"
 				}
 			]
 		},
 		{
-			"id": 3699,
+			"id": 3714,
 			"name": "MessageAggregatorFormat",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 3700,
+					"id": 3715,
 					"name": "groupBy",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7658,7 +7771,7 @@
 					}
 				},
 				{
-					"id": 3701,
+					"id": 3716,
 					"name": "sortBy",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7675,21 +7788,21 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 3702,
+							"id": 3717,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"indexSignatures": [
 								{
-									"id": 3703,
+									"id": 3718,
 									"name": "__index",
 									"variant": "signature",
 									"kind": 8192,
 									"flags": {},
 									"parameters": [
 										{
-											"id": 3704,
+											"id": 3719,
 											"name": "key",
 											"variant": "param",
 											"kind": 32768,
@@ -7726,7 +7839,7 @@
 					}
 				},
 				{
-					"id": 3705,
+					"id": 3720,
 					"name": "internal",
 					"variant": "declaration",
 					"kind": 1024,
@@ -7761,9 +7874,9 @@
 				{
 					"title": "Properties",
 					"children": [
-						3700,
-						3701,
-						3705
+						3715,
+						3716,
+						3720
 					]
 				}
 			],
@@ -7776,14 +7889,14 @@
 			]
 		},
 		{
-			"id": 3646,
+			"id": 3661,
 			"name": "IMessageAggregator",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 3647,
+					"id": 3662,
 					"name": "save",
 					"variant": "declaration",
 					"kind": 2048,
@@ -7797,7 +7910,7 @@
 					],
 					"signatures": [
 						{
-							"id": 3648,
+							"id": 3663,
 							"name": "save",
 							"variant": "signature",
 							"kind": 4096,
@@ -7811,7 +7924,7 @@
 							],
 							"parameters": [
 								{
-									"id": 3649,
+									"id": 3664,
 									"name": "msg",
 									"variant": "param",
 									"kind": 32768,
@@ -7821,7 +7934,7 @@
 										"types": [
 											{
 												"type": "reference",
-												"target": 3695,
+												"target": 3710,
 												"name": "Message",
 												"package": "@medusajs/types"
 											},
@@ -7829,7 +7942,7 @@
 												"type": "array",
 												"elementType": {
 													"type": "reference",
-													"target": 3695,
+													"target": 3710,
 													"name": "Message",
 													"package": "@medusajs/types"
 												}
@@ -7846,7 +7959,7 @@
 					]
 				},
 				{
-					"id": 3650,
+					"id": 3665,
 					"name": "getMessages",
 					"variant": "declaration",
 					"kind": 2048,
@@ -7860,7 +7973,7 @@
 					],
 					"signatures": [
 						{
-							"id": 3651,
+							"id": 3666,
 							"name": "getMessages",
 							"variant": "signature",
 							"kind": 4096,
@@ -7874,7 +7987,7 @@
 							],
 							"parameters": [
 								{
-									"id": 3652,
+									"id": 3667,
 									"name": "format",
 									"variant": "param",
 									"kind": 32768,
@@ -7883,7 +7996,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 3699,
+										"target": 3714,
 										"name": "MessageAggregatorFormat",
 										"package": "@medusajs/types"
 									}
@@ -7905,7 +8018,7 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 3695,
+											"target": 3710,
 											"name": "Message",
 											"package": "@medusajs/types"
 										}
@@ -7918,7 +8031,7 @@
 					]
 				},
 				{
-					"id": 3653,
+					"id": 3668,
 					"name": "clearMessages",
 					"variant": "declaration",
 					"kind": 2048,
@@ -7932,7 +8045,7 @@
 					],
 					"signatures": [
 						{
-							"id": 3654,
+							"id": 3669,
 							"name": "clearMessages",
 							"variant": "signature",
 							"kind": 4096,
@@ -7952,7 +8065,7 @@
 					]
 				},
 				{
-					"id": 3655,
+					"id": 3670,
 					"name": "saveRawMessageData",
 					"variant": "declaration",
 					"kind": 2048,
@@ -7966,7 +8079,7 @@
 					],
 					"signatures": [
 						{
-							"id": 3656,
+							"id": 3671,
 							"name": "saveRawMessageData",
 							"variant": "signature",
 							"kind": 4096,
@@ -7980,7 +8093,7 @@
 							],
 							"typeParameters": [
 								{
-									"id": 3657,
+									"id": 3672,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -7989,7 +8102,7 @@
 							],
 							"parameters": [
 								{
-									"id": 3658,
+									"id": 3673,
 									"name": "messageData",
 									"variant": "param",
 									"kind": 32768,
@@ -7999,11 +8112,11 @@
 										"types": [
 											{
 												"type": "reference",
-												"target": 3706,
+												"target": 3721,
 												"typeArguments": [
 													{
 														"type": "reference",
-														"target": 3657,
+														"target": 3672,
 														"name": "T",
 														"package": "@medusajs/types",
 														"refersToTypeParameter": true
@@ -8016,11 +8129,11 @@
 												"type": "array",
 												"elementType": {
 													"type": "reference",
-													"target": 3706,
+													"target": 3721,
 													"typeArguments": [
 														{
 															"type": "reference",
-															"target": 3657,
+															"target": 3672,
 															"name": "T",
 															"package": "@medusajs/types",
 															"refersToTypeParameter": true
@@ -8034,7 +8147,7 @@
 									}
 								},
 								{
-									"id": 3659,
+									"id": 3674,
 									"name": "options",
 									"variant": "param",
 									"kind": 32768,
@@ -8075,10 +8188,10 @@
 				{
 					"title": "Methods",
 					"children": [
-						3647,
-						3650,
-						3653,
-						3655
+						3662,
+						3665,
+						3668,
+						3670
 					]
 				}
 			],
@@ -8091,7 +8204,7 @@
 			]
 		},
 		{
-			"id": 3589,
+			"id": 3604,
 			"name": "Context",
 			"variant": "declaration",
 			"kind": 256,
@@ -8106,7 +8219,7 @@
 			},
 			"children": [
 				{
-					"id": 3590,
+					"id": 3605,
 					"name": "__type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8126,7 +8239,7 @@
 					}
 				},
 				{
-					"id": 3591,
+					"id": 3606,
 					"name": "transactionManager",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8166,14 +8279,14 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3605,
+						"target": 3620,
 						"name": "TManager",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					}
 				},
 				{
-					"id": 3592,
+					"id": 3607,
 					"name": "manager",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8213,14 +8326,14 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3605,
+						"target": 3620,
 						"name": "TManager",
 						"package": "@medusajs/types",
 						"refersToTypeParameter": true
 					}
 				},
 				{
-					"id": 3593,
+					"id": 3608,
 					"name": "isolationLevel",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8280,7 +8393,7 @@
 					}
 				},
 				{
-					"id": 3594,
+					"id": 3609,
 					"name": "enableNestedTransactions",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8308,7 +8421,7 @@
 					}
 				},
 				{
-					"id": 3595,
+					"id": 3610,
 					"name": "eventGroupId",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8336,7 +8449,7 @@
 					}
 				},
 				{
-					"id": 3596,
+					"id": 3611,
 					"name": "transactionId",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8364,7 +8477,7 @@
 					}
 				},
 				{
-					"id": 3597,
+					"id": 3612,
 					"name": "runId",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8392,7 +8505,7 @@
 					}
 				},
 				{
-					"id": 3598,
+					"id": 3613,
 					"name": "messageAggregator",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8416,13 +8529,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 3646,
+						"target": 3661,
 						"name": "IMessageAggregator",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 3599,
+					"id": 3614,
 					"name": "requestId",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8450,7 +8563,7 @@
 					}
 				},
 				{
-					"id": 3600,
+					"id": 3615,
 					"name": "idempotencyKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8478,7 +8591,7 @@
 					}
 				},
 				{
-					"id": 3601,
+					"id": 3616,
 					"name": "parentStepIdempotencyKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8506,7 +8619,7 @@
 					}
 				},
 				{
-					"id": 3602,
+					"id": 3617,
 					"name": "preventReleaseEvents",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8534,7 +8647,7 @@
 					}
 				},
 				{
-					"id": 3603,
+					"id": 3618,
 					"name": "isCancelling",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8562,7 +8675,7 @@
 					}
 				},
 				{
-					"id": 3604,
+					"id": 3619,
 					"name": "cancelingFromParentStep",
 					"variant": "declaration",
 					"kind": 1024,
@@ -8594,21 +8707,21 @@
 				{
 					"title": "Properties",
 					"children": [
-						3590,
-						3591,
-						3592,
-						3593,
-						3594,
-						3595,
-						3596,
-						3597,
-						3598,
-						3599,
-						3600,
-						3601,
-						3602,
-						3603,
-						3604
+						3605,
+						3606,
+						3607,
+						3608,
+						3609,
+						3610,
+						3611,
+						3612,
+						3613,
+						3614,
+						3615,
+						3616,
+						3617,
+						3618,
+						3619
 					]
 				}
 			],
@@ -8621,7 +8734,7 @@
 			],
 			"typeParameters": [
 				{
-					"id": 3605,
+					"id": 3620,
 					"name": "TManager",
 					"variant": "typeParam",
 					"kind": 131072,
@@ -8638,1416 +8751,1332 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				3572,
-				3584,
-				3606,
-				3529,
-				3660,
-				3716,
-				3664,
-				3558,
-				3699,
-				3646,
-				3589
+				3587,
+				3599,
+				3621,
+				3544,
+				3675,
+				3731,
+				3679,
+				3573,
+				3714,
+				3661,
+				3604
 			]
 		},
 		{
 			"title": "Type Aliases",
 			"children": [
-				3638,
-				3742,
-				3748,
-				3690,
-				3643,
-				3804,
-				3806,
-				3808,
-				3826,
-				3816,
-				3781,
-				3814,
-				3812,
-				3803,
-				3775,
-				3760,
+				3653,
+				3757,
 				3763,
-				3754,
-				3695,
-				3706,
-				3732,
-				3768,
-				3684,
-				3611,
-				3679
+				3705,
+				3658,
+				3824,
+				3826,
+				3828,
+				3846,
+				3836,
+				3801,
+				3834,
+				3832,
+				3823,
+				3795,
+				3780,
+				3783,
+				3769,
+				3775,
+				3710,
+				3721,
+				3747,
+				3788,
+				3699,
+				3626,
+				3694
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"3528": {
+		"3543": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": ""
 		},
-		"3529": {
+		"3544": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "ICurrencyModuleService"
 		},
-		"3530": {
+		"3545": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "ICurrencyModuleService.retrieveCurrency"
 		},
-		"3531": {
+		"3546": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "ICurrencyModuleService.retrieveCurrency"
 		},
-		"3532": {
+		"3547": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "code"
 		},
-		"3533": {
+		"3548": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "config"
 		},
-		"3534": {
+		"3549": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"3535": {
+		"3550": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "ICurrencyModuleService.listCurrencies"
 		},
-		"3536": {
+		"3551": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "ICurrencyModuleService.listCurrencies"
 		},
-		"3537": {
+		"3552": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "filters"
 		},
-		"3538": {
+		"3553": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "config"
 		},
-		"3539": {
+		"3554": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "sharedContext"
 		},
-		"3540": {
+		"3555": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "ICurrencyModuleService.listAndCountCurrencies"
 		},
-		"3541": {
+		"3556": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "ICurrencyModuleService.listAndCountCurrencies"
 		},
-		"3542": {
+		"3557": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/service.ts",
 			"qualifiedName": "filters"
-		},
-		"3543": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/currency/service.ts",
-			"qualifiedName": "config"
-		},
-		"3544": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/currency/service.ts",
-			"qualifiedName": "sharedContext"
 		},
 		"3558": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/currency/service.ts",
+			"qualifiedName": "config"
+		},
+		"3559": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/currency/service.ts",
+			"qualifiedName": "sharedContext"
+		},
+		"3573": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService"
 		},
-		"3559": {
+		"3574": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService.__joinerConfig"
 		},
-		"3560": {
+		"3575": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService.__joinerConfig"
 		},
-		"3561": {
+		"3576": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "IModuleService.__hooks"
 		},
-		"3562": {
+		"3577": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"3563": {
+		"3578": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.onApplicationStart"
 		},
-		"3564": {
+		"3579": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"3565": {
+		"3580": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"3566": {
+		"3581": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.onApplicationShutdown"
 		},
-		"3567": {
+		"3582": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"3568": {
+		"3583": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"3569": {
+		"3584": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.onApplicationPrepareShutdown"
 		},
-		"3570": {
+		"3585": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"3571": {
+		"3586": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"3572": {
+		"3587": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig"
 		},
-		"3573": {
+		"3588": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.Entity"
 		},
-		"3574": {
+		"3589": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.select"
 		},
-		"3575": {
+		"3590": {
 			"packageName": "typedoc-generate-references",
 			"packagePath": "",
 			"qualifiedName": "__type"
 		},
-		"3576": {
+		"3591": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.skip"
 		},
-		"3577": {
+		"3592": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.take"
 		},
-		"3578": {
+		"3593": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.relations"
 		},
-		"3579": {
+		"3594": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.order"
 		},
-		"3580": {
+		"3595": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.withDeleted"
 		},
-		"3581": {
+		"3596": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.filters"
 		},
-		"3582": {
+		"3597": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.options"
 		},
-		"3583": {
+		"3598": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfig.__internal"
 		},
-		"3584": {
+		"3599": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/common/currency.ts",
 			"qualifiedName": "CurrencyDTO"
 		},
-		"3585": {
+		"3600": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/common/currency.ts",
 			"qualifiedName": "CurrencyDTO.code"
 		},
-		"3586": {
+		"3601": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/common/currency.ts",
 			"qualifiedName": "CurrencyDTO.symbol"
 		},
-		"3587": {
+		"3602": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/common/currency.ts",
 			"qualifiedName": "CurrencyDTO.symbol_native"
 		},
-		"3588": {
+		"3603": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/common/currency.ts",
 			"qualifiedName": "CurrencyDTO.name"
 		},
-		"3589": {
+		"3604": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "Context"
 		},
-		"3590": {
+		"3605": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.__type"
 		},
-		"3591": {
+		"3606": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.transactionManager"
 		},
-		"3592": {
+		"3607": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.manager"
 		},
-		"3593": {
+		"3608": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.isolationLevel"
 		},
-		"3594": {
+		"3609": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.enableNestedTransactions"
 		},
-		"3595": {
+		"3610": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.eventGroupId"
 		},
-		"3596": {
+		"3611": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.transactionId"
 		},
-		"3597": {
+		"3612": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.runId"
 		},
-		"3598": {
+		"3613": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.messageAggregator"
 		},
-		"3599": {
+		"3614": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.requestId"
 		},
-		"3600": {
+		"3615": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.idempotencyKey"
 		},
-		"3601": {
+		"3616": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.parentStepIdempotencyKey"
 		},
-		"3602": {
+		"3617": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.preventReleaseEvents"
 		},
-		"3603": {
+		"3618": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.isCancelling"
 		},
-		"3604": {
+		"3619": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "__type.cancelingFromParentStep"
 		},
-		"3605": {
+		"3620": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "TManager"
 		},
-		"3606": {
+		"3621": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/common/currency.ts",
 			"qualifiedName": "FilterableCurrencyProps"
 		},
-		"3607": {
+		"3622": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/common/currency.ts",
 			"qualifiedName": "FilterableCurrencyProps.q"
 		},
-		"3608": {
+		"3623": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/currency/common/currency.ts",
 			"qualifiedName": "FilterableCurrencyProps.code"
 		},
-		"3609": {
+		"3624": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable.$and"
 		},
-		"3610": {
+		"3625": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable.$or"
-		},
-		"3611": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "ModuleJoinerConfig"
-		},
-		"3612": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
-		},
-		"3613": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.schema"
-		},
-		"3614": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.idPrefixToEntityName"
-		},
-		"3615": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.relationships"
-		},
-		"3616": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.extends"
-		},
-		"3617": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
-		},
-		"3618": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.serviceName"
-		},
-		"3619": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.entity"
-		},
-		"3620": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.fieldAlias"
-		},
-		"3621": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
-		},
-		"3622": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.path"
-		},
-		"3623": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.forwardArgumentsOnPath"
-		},
-		"3624": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.isList"
-		},
-		"3625": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.relationship"
 		},
 		"3626": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.serviceName"
+			"qualifiedName": "ModuleJoinerConfig"
 		},
 		"3627": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.primaryKeys"
+			"qualifiedName": "__type"
 		},
 		"3628": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.isLink"
+			"qualifiedName": "__type.schema"
 		},
 		"3629": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.linkableKeys"
+			"qualifiedName": "__type.idPrefixToEntityName"
 		},
 		"3630": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.isReadOnlyLink"
+			"qualifiedName": "__type.relationships"
 		},
 		"3631": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.extraDataFields"
+			"qualifiedName": "__type.extends"
 		},
 		"3632": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.databaseClientUrl"
+			"qualifiedName": "__type"
 		},
 		"3633": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.databaseConfig"
+			"qualifiedName": "__type.serviceName"
 		},
 		"3634": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.entity"
 		},
 		"3635": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.tableName"
+			"qualifiedName": "__type.fieldAlias"
 		},
 		"3636": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.idPrefix"
+			"qualifiedName": "__type"
 		},
 		"3637": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.extraFields"
+			"qualifiedName": "__type.path"
 		},
 		"3638": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.forwardArgumentsOnPath"
+		},
+		"3639": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.isList"
+		},
+		"3640": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.relationship"
+		},
+		"3641": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.serviceName"
+		},
+		"3642": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.primaryKeys"
+		},
+		"3643": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.isLink"
+		},
+		"3644": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.linkableKeys"
+		},
+		"3645": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.isReadOnlyLink"
+		},
+		"3646": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.extraDataFields"
+		},
+		"3647": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.databaseClientUrl"
+		},
+		"3648": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.databaseConfig"
+		},
+		"3649": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type"
+		},
+		"3650": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.tableName"
+		},
+		"3651": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.idPrefix"
+		},
+		"3652": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.extraFields"
+		},
+		"3653": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "FindConfigOrder"
 		},
-		"3639": {
+		"3654": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "__type"
 		},
-		"3640": {
+		"3655": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/common/common.ts",
 			"qualifiedName": "__type.__index"
 		},
-		"3642": {
+		"3657": {
 			"packageName": "typedoc-generate-references",
 			"packagePath": "",
 			"qualifiedName": "__type"
 		},
-		"3643": {
+		"3658": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "InternalQueryOptions"
 		},
-		"3645": {
+		"3660": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.crossModuleJoins"
 		},
-		"3646": {
+		"3661": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator"
 		},
-		"3647": {
+		"3662": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.save"
 		},
-		"3648": {
+		"3663": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.save"
 		},
-		"3649": {
+		"3664": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "msg"
 		},
-		"3650": {
+		"3665": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.getMessages"
 		},
-		"3651": {
+		"3666": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.getMessages"
 		},
-		"3652": {
+		"3667": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "format"
 		},
-		"3653": {
+		"3668": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.clearMessages"
 		},
-		"3654": {
+		"3669": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.clearMessages"
 		},
-		"3655": {
+		"3670": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.saveRawMessageData"
 		},
-		"3656": {
+		"3671": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "IMessageAggregator.saveRawMessageData"
 		},
-		"3657": {
+		"3672": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "T"
 		},
-		"3658": {
+		"3673": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "messageData"
 		},
-		"3659": {
+		"3674": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/shared-context.ts",
 			"qualifiedName": "options"
 		},
-		"3660": {
+		"3675": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable"
 		},
-		"3661": {
+		"3676": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable.T"
 		},
-		"3662": {
+		"3677": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable.$and"
 		},
-		"3663": {
+		"3678": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/index.ts",
 			"qualifiedName": "BaseFilterable.$or"
 		},
-		"3664": {
+		"3679": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig"
 		},
-		"3665": {
+		"3680": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.serviceName"
 		},
-		"3666": {
+		"3681": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.alias"
 		},
-		"3667": {
+		"3682": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.fieldAlias"
 		},
-		"3668": {
+		"3683": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type"
 		},
-		"3669": {
+		"3684": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.path"
 		},
-		"3670": {
+		"3685": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.forwardArgumentsOnPath"
 		},
-		"3671": {
+		"3686": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.primaryKeys"
 		},
-		"3672": {
+		"3687": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.relationships"
 		},
-		"3673": {
+		"3688": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.extends"
 		},
-		"3674": {
+		"3689": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type"
 		},
-		"3675": {
+		"3690": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.serviceName"
 		},
-		"3676": {
+		"3691": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.entity"
 		},
-		"3677": {
+		"3692": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.relationship"
 		},
-		"3678": {
+		"3693": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "JoinerServiceConfig.args"
 		},
-		"3679": {
+		"3694": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "ModuleJoinerRelationship"
 		},
-		"3680": {
+		"3695": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"3681": {
+		"3696": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.deleteCascade"
 		},
-		"3682": {
+		"3697": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.filterable"
 		},
-		"3683": {
+		"3698": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.hasMany"
 		},
-		"3684": {
+		"3699": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "LinkModulesExtraFields"
 		},
-		"3685": {
+		"3700": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type"
 		},
-		"3686": {
+		"3701": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.type"
 		},
-		"3687": {
+		"3702": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.defaultValue"
 		},
-		"3688": {
+		"3703": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.nullable"
 		},
-		"3689": {
+		"3704": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
 			"qualifiedName": "__type.options"
 		},
-		"3690": {
+		"3705": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "CrossModuleJoinSpec"
 		},
-		"3692": {
+		"3707": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.parent"
 		},
-		"3693": {
+		"3708": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.link"
 		},
-		"3694": {
+		"3709": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/cross-module-query.ts",
 			"qualifiedName": "__type.target"
 		},
-		"3695": {
+		"3710": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "Message"
 		},
-		"3696": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type"
-		},
-		"3697": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.options"
-		},
-		"3698": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "TData"
-		},
-		"3699": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/shared-context.ts",
-			"qualifiedName": "MessageAggregatorFormat"
-		},
-		"3700": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/shared-context.ts",
-			"qualifiedName": "MessageAggregatorFormat.groupBy"
-		},
-		"3701": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/shared-context.ts",
-			"qualifiedName": "MessageAggregatorFormat.sortBy"
-		},
-		"3702": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/shared-context.ts",
-			"qualifiedName": "__type"
-		},
-		"3703": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/shared-context.ts",
-			"qualifiedName": "__type.__index"
-		},
-		"3705": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/shared-context.ts",
-			"qualifiedName": "MessageAggregatorFormat.internal"
-		},
-		"3706": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "RawMessageFormat"
-		},
-		"3708": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.eventName"
-		},
-		"3709": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.data"
-		},
-		"3710": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.source"
-		},
 		"3711": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.object"
+			"qualifiedName": "__type"
 		},
 		"3712": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.action"
+			"qualifiedName": "__type.options"
 		},
 		"3713": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.context"
+			"qualifiedName": "TData"
 		},
 		"3714": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.options"
+			"packagePath": "src/shared-context.ts",
+			"qualifiedName": "MessageAggregatorFormat"
 		},
 		"3715": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "TData"
+			"packagePath": "src/shared-context.ts",
+			"qualifiedName": "MessageAggregatorFormat.groupBy"
 		},
 		"3716": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias"
+			"packagePath": "src/shared-context.ts",
+			"qualifiedName": "MessageAggregatorFormat.sortBy"
 		},
 		"3717": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias.name"
+			"packagePath": "src/shared-context.ts",
+			"qualifiedName": "__type"
 		},
 		"3718": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias.entity"
-		},
-		"3719": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias.filterable"
+			"packagePath": "src/shared-context.ts",
+			"qualifiedName": "__type.__index"
 		},
 		"3720": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias.__internal"
+			"packagePath": "src/shared-context.ts",
+			"qualifiedName": "MessageAggregatorFormat.internal"
 		},
 		"3721": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type"
-		},
-		"3722": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.crossjoinable"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "RawMessageFormat"
 		},
 		"3723": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.tableName"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.eventName"
 		},
 		"3724": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.schema"
-		},
-		"3725": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.relations"
-		},
-		"3726": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type"
-		},
-		"3727": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.entity"
-		},
-		"3728": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.foreignKey"
-		},
-		"3729": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.foreignKeyOwner"
-		},
-		"3730": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.isList"
-		},
-		"3731": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias.args"
-		},
-		"3732": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerRelationship"
-		},
-		"3734": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.alias"
-		},
-		"3735": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.foreignKey"
-		},
-		"3736": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.primaryKey"
-		},
-		"3737": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.serviceName"
-		},
-		"3738": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.entity"
-		},
-		"3739": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.inverse"
-		},
-		"3740": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.isList"
-		},
-		"3741": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.args"
-		},
-		"3742": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/cross-module-query.ts",
-			"qualifiedName": "CrossModuleJoinLink"
-		},
-		"3744": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/cross-module-query.ts",
-			"qualifiedName": "__type.schema"
-		},
-		"3745": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/cross-module-query.ts",
-			"qualifiedName": "__type.table"
-		},
-		"3746": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/cross-module-query.ts",
-			"qualifiedName": "__type.sourceKey"
-		},
-		"3747": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/cross-module-query.ts",
-			"qualifiedName": "__type.targetKey"
-		},
-		"3748": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/cross-module-query.ts",
-			"qualifiedName": "CrossModuleJoinTarget"
-		},
-		"3750": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/cross-module-query.ts",
-			"qualifiedName": "__type.schema"
-		},
-		"3751": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/cross-module-query.ts",
-			"qualifiedName": "__type.table"
-		},
-		"3752": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/cross-module-query.ts",
-			"qualifiedName": "__type.primaryKey"
-		},
-		"3753": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/cross-module-query.ts",
-			"qualifiedName": "__type.filters"
-		},
-		"3754": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "Event"
-		},
-		"3756": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.name"
-		},
-		"3757": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.metadata"
-		},
-		"3758": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "__type.data"
 		},
-		"3759": {
+		"3725": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.source"
+		},
+		"3726": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.object"
+		},
+		"3727": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.action"
+		},
+		"3728": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.context"
+		},
+		"3729": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.options"
+		},
+		"3730": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/event-bus/common.ts",
 			"qualifiedName": "TData"
 		},
+		"3731": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "JoinerServiceConfigAlias"
+		},
+		"3732": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "JoinerServiceConfigAlias.name"
+		},
+		"3733": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "JoinerServiceConfigAlias.entity"
+		},
+		"3734": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "JoinerServiceConfigAlias.filterable"
+		},
+		"3735": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "JoinerServiceConfigAlias.__internal"
+		},
+		"3736": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type"
+		},
+		"3737": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.crossjoinable"
+		},
+		"3738": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.tableName"
+		},
+		"3739": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.schema"
+		},
+		"3740": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.relations"
+		},
+		"3741": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type"
+		},
+		"3742": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.entity"
+		},
+		"3743": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.foreignKey"
+		},
+		"3744": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.foreignKeyOwner"
+		},
+		"3745": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.isList"
+		},
+		"3746": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "JoinerServiceConfigAlias.args"
+		},
+		"3747": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "JoinerRelationship"
+		},
+		"3749": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.alias"
+		},
+		"3750": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.foreignKey"
+		},
+		"3751": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.primaryKey"
+		},
+		"3752": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.serviceName"
+		},
+		"3753": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.entity"
+		},
+		"3754": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.inverse"
+		},
+		"3755": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.isList"
+		},
+		"3756": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.args"
+		},
+		"3757": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/cross-module-query.ts",
+			"qualifiedName": "CrossModuleJoinLink"
+		},
+		"3759": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/cross-module-query.ts",
+			"qualifiedName": "__type.schema"
+		},
 		"3760": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "FilterQuery"
+			"packagePath": "src/dal/cross-module-query.ts",
+			"qualifiedName": "__type.table"
 		},
 		"3761": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "T"
+			"packagePath": "src/dal/cross-module-query.ts",
+			"qualifiedName": "__type.sourceKey"
 		},
 		"3762": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "Prev"
+			"packagePath": "src/dal/cross-module-query.ts",
+			"qualifiedName": "__type.targetKey"
 		},
 		"3763": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "EventMetadata"
-		},
-		"3764": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/dal/cross-module-query.ts",
+			"qualifiedName": "CrossModuleJoinTarget"
 		},
 		"3765": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.eventGroupId"
+			"packagePath": "src/dal/cross-module-query.ts",
+			"qualifiedName": "__type.schema"
 		},
 		"3766": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.created_at"
+			"packagePath": "src/dal/cross-module-query.ts",
+			"qualifiedName": "__type.table"
 		},
 		"3767": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/event-bus/common.ts",
-			"qualifiedName": "__type.published_at"
+			"packagePath": "src/dal/cross-module-query.ts",
+			"qualifiedName": "__type.primaryKey"
 		},
 		"3768": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "Constructor"
+			"packagePath": "src/dal/cross-module-query.ts",
+			"qualifiedName": "__type.filters"
 		},
 		"3769": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
-		},
-		"3770": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "Event"
 		},
 		"3771": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.name"
 		},
 		"3772": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.metadata"
 		},
 		"3773": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "args"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.data"
 		},
 		"3774": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "T"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "TData"
 		},
 		"3775": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "FilterQueryProperties"
-		},
-		"3776": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "EventBusEmitOptions"
 		},
 		"3777": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.__index"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.orderingKey"
 		},
-		"3779": {
+		"3778": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "T"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.__index"
 		},
 		"3780": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "Prev"
+			"qualifiedName": "FilterQuery"
 		},
 		"3781": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "OperatorMap"
+			"qualifiedName": "T"
+		},
+		"3782": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "Prev"
 		},
 		"3783": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$and"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "EventMetadata"
 		},
 		"3784": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$or"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type"
 		},
 		"3785": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$eq"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.eventGroupId"
 		},
 		"3786": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$ne"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.created_at"
 		},
 		"3787": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$in"
+			"packagePath": "src/event-bus/common.ts",
+			"qualifiedName": "__type.published_at"
 		},
 		"3788": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$nin"
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "Constructor"
 		},
 		"3789": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$not"
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type"
 		},
 		"3790": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$gt"
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type"
 		},
 		"3791": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$gte"
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type"
 		},
 		"3792": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$lt"
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type"
 		},
 		"3793": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$lte"
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "args"
 		},
 		"3794": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$like"
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "T"
 		},
 		"3795": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$re"
+			"qualifiedName": "FilterQueryProperties"
 		},
 		"3796": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$ilike"
+			"qualifiedName": "__type"
 		},
 		"3797": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$fulltext"
-		},
-		"3798": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$overlap"
+			"qualifiedName": "__type.__index"
 		},
 		"3799": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$contains"
+			"qualifiedName": "T"
 		},
 		"3800": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$contained"
+			"qualifiedName": "Prev"
 		},
 		"3801": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.$exists"
-		},
-		"3802": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "T"
+			"qualifiedName": "OperatorMap"
 		},
 		"3803": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "PrevLimit"
+			"qualifiedName": "__type.$and"
 		},
 		"3804": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "Query"
+			"qualifiedName": "__type.$or"
 		},
 		"3805": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "T"
+			"qualifiedName": "__type.$eq"
 		},
 		"3806": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "ExpandScalar"
+			"qualifiedName": "__type.$ne"
 		},
 		"3807": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "T"
+			"qualifiedName": "__type.$in"
 		},
 		"3808": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "Scalar"
+			"qualifiedName": "__type.$nin"
 		},
 		"3809": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.$not"
 		},
 		"3810": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.toHexString"
+			"qualifiedName": "__type.$gt"
 		},
 		"3811": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.toHexString"
+			"qualifiedName": "__type.$gte"
 		},
 		"3812": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "FilterValue"
+			"qualifiedName": "__type.$lt"
 		},
 		"3813": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "T"
+			"qualifiedName": "__type.$lte"
 		},
 		"3814": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "FilterValue2"
+			"qualifiedName": "__type.$like"
 		},
 		"3815": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "T"
+			"qualifiedName": "__type.$re"
 		},
 		"3816": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "Primary"
+			"qualifiedName": "__type.$ilike"
 		},
 		"3817": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.$fulltext"
 		},
 		"3818": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.[PrimaryKeyType]"
+			"qualifiedName": "__type.$overlap"
 		},
 		"3819": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.$contains"
 		},
 		"3820": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type._id"
+			"qualifiedName": "__type.$contained"
 		},
 		"3821": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.$exists"
 		},
 		"3822": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.uuid"
+			"qualifiedName": "T"
 		},
 		"3823": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "PrevLimit"
 		},
 		"3824": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "__type.id"
+			"qualifiedName": "Query"
 		},
 		"3825": {
 			"packageName": "@medusajs/types",
@@ -10057,9 +10086,109 @@
 		"3826": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
-			"qualifiedName": "ReadonlyPrimary"
+			"qualifiedName": "ExpandScalar"
 		},
 		"3827": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "T"
+		},
+		"3828": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "Scalar"
+		},
+		"3829": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "__type"
+		},
+		"3830": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "__type.toHexString"
+		},
+		"3831": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "__type.toHexString"
+		},
+		"3832": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "FilterValue"
+		},
+		"3833": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "T"
+		},
+		"3834": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "FilterValue2"
+		},
+		"3835": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "T"
+		},
+		"3836": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "Primary"
+		},
+		"3837": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "__type"
+		},
+		"3838": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "__type.[PrimaryKeyType]"
+		},
+		"3839": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "__type"
+		},
+		"3840": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "__type._id"
+		},
+		"3841": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "__type"
+		},
+		"3842": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "__type.uuid"
+		},
+		"3843": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "__type"
+		},
+		"3844": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "__type.id"
+		},
+		"3845": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "T"
+		},
+		"3846": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/dal/utils.ts",
+			"qualifiedName": "ReadonlyPrimary"
+		},
+		"3847": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/dal/utils.ts",
 			"qualifiedName": "T"
@@ -10070,7 +10199,7 @@
 			"1": "../../../../packages/core/types/src/currency/service.ts"
 		},
 		"reflections": {
-			"1": 3528
+			"1": 3543
 		}
 	}
 }
