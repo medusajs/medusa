@@ -17,11 +17,14 @@ import {
   DELETE_AND_CLAIM_NEXT,
   DELETE_DELIVERED,
   EXTEND_LEASE,
+  KEEP_AND_CLAIM_NEXT,
+  KEEP_DELIVERED,
   MARK_DEAD,
   MessageRow,
   NEXT_DUE_AT,
   PURGE_BATCH_SIZE,
   PURGE_DEAD,
+  PURGE_DELIVERED,
   PURGE_EXPIRED_GROUPS,
   DEAD_STATS,
   PENDING_STATS,
@@ -53,6 +56,8 @@ export const MAX_CRASH_REDELIVERIES = 3
  */
 export const LEASE_MARGIN_MS = 10_000
 const PURGE_EVERY_MS = 60 * 60 * 1000
+// Retention is set in minutes, so delivered rows can't wait for the hourly purge.
+const PURGE_DELIVERED_EVERY_MS = 5 * 60 * 1000
 // Often, since a stranded key delivers nothing until it is repaired.
 const REPAIR_EVERY_MS = 60 * 1000
 // How long the end of a keyed head waits for its key's lock on a connection.
@@ -127,13 +132,17 @@ export type DispatcherOptions = {
    */
   acquireTimeoutMs?: number
   deadLetterRetentionDays: number
+  /**
+   * How long delivered events are kept. 0 deletes them once delivered.
+   */
+  retentionMs: number
   subscribersOf(eventName: string): EventBusTypes.SubscriberDescriptor[]
   toEvent(row: MessageRow): EventBusTypes.Event<unknown>
 }
 
 /**
  * Claims due messages, runs the subscribers that have not succeeded yet, and
- * deletes each message or schedules its retry. Polling alone delivers
+ * deletes each message, keeps it for its retention or schedules its retry. Polling alone delivers
  * everything; `wake` only shortens the wait.
  */
 export class Dispatcher {
@@ -250,6 +259,13 @@ export class Dispatcher {
         run: () => this.purgeDeadLetters(),
       },
       {
+        // Also without retention: rows are left from when it was on.
+        name: "purge-delivered",
+        everyMs: PURGE_DELIVERED_EVERY_MS,
+        whenActive: true,
+        run: () => this.purgeDelivered(),
+      },
+      {
         name: "purge-expired-groups",
         everyMs: PURGE_EVERY_MS,
         whenActive: true,
@@ -334,6 +350,19 @@ export class Dispatcher {
   }
 
   /**
+   * Deletes delivered events past their retention, in batches. Its statements
+   * don't count as activity, or running often would keep an idle database
+   * awake.
+   */
+  async purgeDelivered() {
+    await this.#purge(
+      PURGE_DELIVERED,
+      [this.options.retentionMs],
+      this.options.client
+    )
+  }
+
+  /**
    * Deletes grouped events whose group was never released or cleared, in
    * batches.
    */
@@ -363,10 +392,14 @@ export class Dispatcher {
     }
   }
 
-  async #purge(statement: string, params: unknown[] = []) {
+  async #purge(
+    statement: string,
+    params: unknown[] = [],
+    client = this.#client
+  ) {
     let deleted = PURGE_BATCH_SIZE
     while (deleted === PURGE_BATCH_SIZE) {
-      deleted = (await this.#client.query(statement, params)).rowCount
+      deleted = (await client.query(statement, params)).rowCount
     }
   }
 
@@ -632,11 +665,24 @@ export class Dispatcher {
   ): Promise<MessageRow | undefined> {
     const { owner, logger } = this.options
     if (!errors.size) {
-      // A keyed row's delete runs under its key's lock, so it can't claim.
+      const kept =
+        this.options.retentionMs > 0 && !row.no_retention
+          ? [JSON.stringify([...completed])]
+          : null
+      // A keyed row is finished under its key's lock, so it can't claim.
       if (!row.ordering_key && this.#canTakeNext()) {
-        return await this.#deleteAndClaimNext(row)
+        return await this.#finishAndClaimNext(
+          row,
+          kept ? KEEP_AND_CLAIM_NEXT : DELETE_AND_CLAIM_NEXT,
+          [row.id, owner, this.#leaseMs, ...(kept ?? [])]
+        )
       }
-      await this.#write(row, DELETE_DELIVERED, [row.id, owner], true)
+      await this.#write(
+        row,
+        kept ? KEEP_DELIVERED : DELETE_DELIVERED,
+        [row.id, owner, ...(kept ?? [])],
+        true
+      )
       return
     }
 
@@ -686,12 +732,12 @@ export class Dispatcher {
     return !this.#stopping && this.#capacity() - this.#loop.inflight >= 0
   }
 
-  async #deleteAndClaimNext(row: MessageRow) {
+  async #finishAndClaimNext(row: MessageRow, sql: string, params: unknown[]) {
     const { rows } = await this.#client.query<{
-      deleted: number
+      finished: number
       next: MessageRow | null
-    }>(DELETE_AND_CLAIM_NEXT, [row.id, this.options.owner, this.#leaseMs])
-    if (!rows[0]?.deleted) {
+    }>(sql, params)
+    if (!rows[0]?.finished) {
       this.#leaseLost(row)
     }
     const next = rows[0]?.next ?? undefined
@@ -710,8 +756,8 @@ export class Dispatcher {
   /**
    * Runs a write that only the row's owner may make. None matching means the
    * lease expired, or was handed back at shutdown, and another dispatcher may
-   * deliver the row again. A write that deletes the row or makes it dead
-   * (`endsHead`) ends a keyed row's turn as its key's head, so the key's next
+   * deliver the row again. A write that deletes the row, keeps it as delivered
+   * or makes it dead (`endsHead`) ends a keyed row's turn as its key's head, so the key's next
    * row is promoted with it, in one transaction.
    */
   async #write(

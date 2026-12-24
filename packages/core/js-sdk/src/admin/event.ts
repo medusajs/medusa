@@ -207,7 +207,87 @@ export class Event {
   }
 
   /**
-   * This method retrieves a paginated list of stored events that didn't fail,
+   * This method retrieves a paginated list of delivered events that are still
+   * kept, newest first. It sends a request to the List Delivered Events API
+   * route. The list is empty unless the Postgres Event Module's
+   * `retentionPeriod` option is set.
+   *
+   * @param query - Filters and pagination configurations.
+   * @param headers - Headers to pass in the request.
+   * @returns The paginated list of delivered events.
+   *
+   * @example
+   * sdk.admin.event.listDelivered({
+   *   name: "order.placed",
+   *   limit: 10,
+   *   offset: 0,
+   * })
+   * .then(({ events, count, limit, offset }) => {
+   *   console.log(events)
+   * })
+   *
+   * @since 2.26.0
+   */
+  async listDelivered(
+    query?: HttpTypes.AdminDeliveredEventListParams,
+    headers?: ClientHeaders
+  ) {
+    return await this.client.fetch<HttpTypes.AdminDeliveredEventListResponse>(
+      `/admin/events/delivered`,
+      { query, headers }
+    )
+  }
+
+  /**
+   * This method retrieves a delivered event with what became of each of its
+   * subscribers. Values of its data that could be sensitive are hidden. It sends
+   * a request to the Get Delivered Event API route.
+   *
+   * @param id - The event's ID.
+   * @param headers - Headers to pass in the request.
+   * @returns The delivered event's details.
+   *
+   * @example
+   * sdk.admin.event.retrieveDelivered("evbus_123")
+   * .then(({ event }) => {
+   *   console.log(event)
+   * })
+   *
+   * @since 2.26.0
+   */
+  async retrieveDelivered(id: string, headers?: ClientHeaders) {
+    return await this.client.fetch<HttpTypes.AdminDeliveredEventResponse>(
+      `/admin/events/delivered/${encodeURIComponent(id)}`,
+      { headers }
+    )
+  }
+
+  /**
+   * This method retrieves the data and metadata of a delivered event, with
+   * nothing hidden. It sends a request to the Get Delivered Event Payload API
+   * route, which is recorded in the audit logs.
+   *
+   * @param id - The event's ID.
+   * @param headers - Headers to pass in the request.
+   * @returns The delivered event's payload.
+   *
+   * @example
+   * sdk.admin.event.retrieveDeliveredPayload("evbus_123")
+   * .then(({ payload }) => {
+   *   console.log(payload)
+   * })
+   *
+   * @since 2.26.0
+   */
+  async retrieveDeliveredPayload(id: string, headers?: ClientHeaders) {
+    return await this.client.fetch<HttpTypes.AdminDeliveredEventPayloadResponse>(
+      `/admin/events/delivered/${encodeURIComponent(id)}/payload`,
+      { headers }
+    )
+  }
+
+  /**
+   * This method retrieves a paginated list of stored events left to deliver,
    * those closest to delivery first. It sends a request to the List Queued
    * Events API route.
    *

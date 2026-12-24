@@ -87,7 +87,8 @@
             "pending",
             "queued",
             "dead",
-            "grouped"
+            "grouped",
+            "delivered"
           ],
           "mappedType": "enum"
         },
@@ -331,6 +332,22 @@
           "enumItems": [],
           "mappedType": "json"
         },
+        "no_retention": {
+          "name": "no_retention",
+          "type": "boolean",
+          "unsigned": false,
+          "autoincrement": false,
+          "primary": false,
+          "nullable": false,
+          "unique": false,
+          "length": null,
+          "precision": null,
+          "scale": null,
+          "default": "false",
+          "comment": null,
+          "enumItems": [],
+          "mappedType": "boolean"
+        },
         "created_at": {
           "name": "created_at",
           "type": "timestamptz",
@@ -463,6 +480,24 @@
           "primary": false,
           "unique": false,
           "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_group_expiry\" ON \"event_bus_message\" (\"available_at\") WHERE status = 'grouped' AND deleted_at IS NULL"
+        },
+        {
+          "keyName": "IDX_event_bus_message_delivered_available_at",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_delivered_available_at\" ON \"event_bus_message\" (\"available_at\") WHERE status = 'delivered' AND deleted_at IS NULL"
+        },
+        {
+          "keyName": "IDX_event_bus_message_delivered",
+          "columnNames": [],
+          "composite": false,
+          "constraint": false,
+          "primary": false,
+          "unique": false,
+          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_delivered\" ON \"event_bus_message\" (\"event_name\", \"available_at\") WHERE status = 'delivered' AND deleted_at IS NULL"
         },
         {
           "keyName": "event_bus_message_pkey",

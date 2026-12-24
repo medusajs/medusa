@@ -120,6 +120,14 @@ export type EventBusEmitOptions = {
    * ignore it.
    */
   orderingKey?: string | null
+  /**
+   * Whether to delete the event once it's delivered, even when the event bus is
+   * set to keep delivered events. Set it for events whose data shouldn't be
+   * stored longer than needed, such as a password reset token.
+   *
+   * Only the Postgres event bus keeps delivered events, so others ignore it.
+   */
+  noRetention?: boolean
   [key: string]: unknown
 }
 

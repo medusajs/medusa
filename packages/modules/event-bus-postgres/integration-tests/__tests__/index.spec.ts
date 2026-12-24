@@ -944,6 +944,7 @@ function providerSuite(mode: Mode) {
               oldest_ready_ms: expect.any(Number),
               failed: 1,
               failed_event_names: ["order.placed"],
+              retention_period: null,
             })
             expect(summary.oldest_ready_ms).toBeGreaterThanOrEqual(20_000)
 
@@ -965,6 +966,193 @@ function providerSuite(mode: Mode) {
             expect(await ids({ name: "cart.reminder" })).toEqual(["scheduled"])
           })
 
+          it("keeps delivered events with the subscribers that ran, and what failed before", async () => {
+            const bus = createInstance("worker", {
+              ...moduleOptions,
+              retentionPeriod: 10,
+            })
+            bus.subscribe("kept", async () => undefined, { subscriberId: "ok" })
+            bus.subscribe(
+              "kept",
+              jest
+                .fn()
+                .mockRejectedValueOnce(new Error("down"))
+                .mockResolvedValue(undefined),
+              { subscriberId: "flaky" }
+            )
+            await start(bus)
+
+            await bus.emit(message("kept", { n: 1 }), { attempts: 2 })
+            await waitFor(async () => (await rows())[0]?.status === "delivered")
+
+            const [[event], count] = await bus.listAndCountDeliveredEvents()
+            expect(count).toBe(1)
+            expect(event).toEqual({
+              id: expect.stringMatching(/^evbus_/),
+              name: "kept",
+              failed_attempts: 1,
+              max_attempts: 2,
+              ordering_key: null,
+              completed_subscriber_ids: ["ok", "flaky"],
+              errors: [
+                {
+                  subscriber_id: "flaky",
+                  message: "down",
+                  stack: expect.stringContaining("Error: down"),
+                },
+              ],
+              created_at: expect.any(Date),
+              delivered_at: expect.any(Date),
+              expires_at: new Date(event.delivered_at.getTime() + 600_000),
+            })
+            expect(await bus.retrieveDeliveredEvent(event.id)).toEqual(
+              expect.objectContaining({ data: { n: 1 } })
+            )
+            await expect(bus.retrieveFailedEvent(event.id)).rejects.toThrow(
+              "was not found"
+            )
+
+            // It is neither left to deliver nor failed.
+            expect((await bus.listAndCountQueuedEvents())[1]).toBe(0)
+            expect(await bus.retrieveQueueSummary()).toEqual(
+              expect.objectContaining({ failed: 0, retention_period: 10 })
+            )
+            expect(await bus.retryDeadLetters([event.id])).toEqual([])
+            expect(await bus.discardFailedEvents([event.id])).toEqual([])
+          })
+
+          it("filters delivered events by name, subscriber and time, and pages them", async () => {
+            const bus = createInstance("worker", {
+              ...moduleOptions,
+              concurrency: 1,
+              retentionPeriod: 10,
+            })
+            bus.subscribe("a", async () => undefined, { subscriberId: "first" })
+            bus.subscribe("b", async () => undefined, {
+              subscriberId: "second",
+            })
+            await start(bus)
+            await bus.emit([message("a"), message("a"), message("b")])
+            await waitFor(async () =>
+              (await rows()).every(({ status }) => status === "delivered")
+            )
+            const names = async (
+              ...args: Parameters<typeof bus.listAndCountDeliveredEvents>
+            ) => {
+              const [events, count] = await bus.listAndCountDeliveredEvents(
+                ...args
+              )
+              return [events.map(({ name }) => name), count]
+            }
+
+            expect(await names({ name: "a" })).toEqual([["a", "a"], 2])
+            expect(await names({ subscriber_id: ["second"] })).toEqual([
+              ["b"],
+              1,
+            ])
+            expect(await names({}, { take: 1, order: "DESC" })).toEqual([
+              ["b"],
+              3,
+            ])
+            expect(
+              await names({
+                delivered_at: {
+                  $gt: new Date(Date.now() + 1000).toISOString(),
+                },
+              })
+            ).toEqual([[], 0])
+          })
+
+          it("deletes a delivered event emitted with noRetention, also in a group, and keeps it if it fails", async () => {
+            const bus = createInstance("worker", {
+              ...moduleOptions,
+              retentionPeriod: 10,
+            })
+            const ran = jest.fn().mockResolvedValue(undefined)
+            bus.subscribe("secret", ran, { subscriberId: "secret" })
+            bus.subscribe("secret-fails", fails("down"), {
+              subscriberId: "secret-fails",
+            })
+            await start(bus)
+
+            const grouped = message("secret")
+            grouped.metadata = { ...grouped.metadata, eventGroupId: "group" }
+            await bus.emit([message("secret"), grouped], { noRetention: true })
+            await bus.releaseGroupedEvents("group")
+            await bus.emit(message("secret-fails"), { noRetention: true })
+
+            await waitFor(() => ran.mock.calls.length === 2)
+            await waitFor(async () => {
+              const left = await rows()
+              return left.length === 1 && left[0].status === "dead"
+            })
+          })
+
+          it("keeps the delivered events of an ordering key without holding back the key or its dedup id", async () => {
+            const bus = createInstance("worker", {
+              ...moduleOptions,
+              retentionPeriod: 10,
+            })
+            const order: number[] = []
+            bus.subscribe(
+              "keyed",
+              async ({ data }) => void order.push((data as { n: number }).n),
+              { subscriberId: "keyed" }
+            )
+            await start(bus)
+
+            const allDelivered = async (count: number) => {
+              const all = await rows()
+              return (
+                all.length === count &&
+                all.every(({ status }) => status === "delivered")
+              )
+            }
+            await bus.emit(
+              [1, 2, 3].map((n) => message("keyed", { n })),
+              { orderingKey: "key" }
+            )
+            await waitFor(() => allDelivered(3))
+            await bus.emit(message("keyed", { n: 4 }), { jobId: "job" })
+            await waitFor(() => allDelivered(4))
+            await bus.emit(message("keyed", { n: 5 }), { jobId: "job" })
+            await waitFor(() => allDelivered(5))
+
+            expect(order).toEqual([1, 2, 3, 4, 5])
+          })
+
+          it.each([
+            [10, 1],
+            [undefined, 0],
+          ])(
+            "purges delivered events past a retentionPeriod of %s minutes, and leaves dead letters",
+            async (retentionPeriod, left) => {
+              const bus = createInstance("worker", {
+                ...moduleOptions,
+                retentionPeriod,
+              })
+              bus.subscribe("old", jest.fn())
+              await bus.emit([message("old"), message("old"), message("old")])
+              const [old, , failed] = await rows()
+              await knex.raw(
+                `UPDATE event_bus_message
+                 SET status = CASE WHEN id = :failed THEN 'dead' ELSE 'delivered' END,
+                     available_at = now() - CASE WHEN id = :old
+                       THEN interval '11 minutes' ELSE interval '9 minutes' END`,
+                { old: old.id, failed: failed.id }
+              )
+
+              await start(bus)
+
+              await waitFor(async () => (await rows()).length === left + 1)
+              const statuses = (await rows()).map(({ status }) => status)
+              expect(
+                statuses.filter((status) => status === "dead")
+              ).toHaveLength(1)
+              expect((await rows()).map(({ id }) => id)).not.toContain(old.id)
+            }
+          )
+
           it("reports an empty queue", async () => {
             expect(await eventBus.retrieveQueueSummary()).toEqual({
               states: {
@@ -978,6 +1166,7 @@ function providerSuite(mode: Mode) {
               oldest_ready_ms: null,
               failed: 0,
               failed_event_names: [],
+              retention_period: null,
             })
           })
         })

@@ -4,6 +4,9 @@ import {
 } from "../../../event-bus"
 import { PaginatedResponse } from "../../common"
 import {
+  AdminDeliveredEvent,
+  AdminDeliveredEventDetail,
+  AdminDeliveredEventPayload,
   AdminEventQueueSummary,
   AdminEventSubscriber,
   AdminFailedEvent,
@@ -30,6 +33,18 @@ export interface AdminFailedEventResponse {
 
 export interface AdminFailedEventPayloadResponse {
   payload: AdminFailedEventPayload
+}
+
+export type AdminDeliveredEventListResponse = PaginatedResponse<{
+  events: AdminDeliveredEvent[]
+}>
+
+export interface AdminDeliveredEventResponse {
+  event: AdminDeliveredEventDetail
+}
+
+export interface AdminDeliveredEventPayloadResponse {
+  payload: AdminDeliveredEventPayload
 }
 
 export interface AdminRetryFailedEventsPreviewResponse extends RetryFailedEventsPreviewDTO {}

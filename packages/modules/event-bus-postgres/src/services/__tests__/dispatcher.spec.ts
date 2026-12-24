@@ -6,6 +6,8 @@ import {
   DELETE_AND_CLAIM_NEXT,
   DELETE_DELIVERED,
   EXTEND_LEASE,
+  KEEP_AND_CLAIM_NEXT,
+  KEEP_DELIVERED,
   LOCK_ORDERING_KEYS,
   MARK_DEAD,
   MessageRow,
@@ -14,6 +16,7 @@ import {
   PROMOTE_HEADS,
   PURGE_BATCH_SIZE,
   PURGE_DEAD,
+  PURGE_DELIVERED,
   RECORD_FAILURE,
   RELEASE_HELD,
   SAMPLE_LOCK,
@@ -87,6 +90,7 @@ const row = (overrides: Partial<MessageRow> = {}): MessageRow => ({
   deliveries: 1,
   ordering_key: null,
   completed_subscriber_ids: [],
+  no_retention: false,
   ...overrides,
 })
 
@@ -98,6 +102,7 @@ function setup({
   concurrency = 10,
   writeRowCount = 1,
   purgeRowCounts = [] as number[],
+  retentionMs = 0,
   claimError = undefined as Error | undefined,
   idlePollIntervalMs = undefined as number | undefined,
   onBacklog = undefined as (() => void) | undefined,
@@ -128,10 +133,10 @@ function setup({
         const claimed = pending.splice(0, params[2] as number)
         return { rows: claimed, rowCount: claimed.length }
       }
-      if (sql === DELETE_AND_CLAIM_NEXT) {
+      if (sql === DELETE_AND_CLAIM_NEXT || sql === KEEP_AND_CLAIM_NEXT) {
         const [next] = pending.splice(0, 1)
         return {
-          rows: [{ deleted: writeRowCount, next: next ?? null }],
+          rows: [{ finished: writeRowCount, next: next ?? null }],
           rowCount: 1,
         }
       }
@@ -208,6 +213,7 @@ function setup({
     subscriberTimeoutMs: 500,
     orderingHoldTimeoutMs,
     deadLetterRetentionDays: 30,
+    retentionMs,
     subscribersOf: () =>
       Object.entries(subscribers).map(([id, subscriber]) => ({
         id,
@@ -832,6 +838,46 @@ describe("Dispatcher", () => {
     expect(written(PURGE_DEAD)).toEqual([[30], [30]])
   })
 
+  it("keeps a delivered event with the subscribers that ran, unless it opted out", async () => {
+    const { dispatcher, queries, written } = setup({
+      rows: [
+        row({ id: "kept", completed_subscriber_ids: ["earlier"] }),
+        row({ id: "opted-out", no_retention: true }),
+        row({ id: "keyed", ordering_key: "key" }),
+      ],
+      concurrency: 1,
+      retentionMs: 60_000,
+      subscribers: { a: async () => undefined },
+    })
+
+    dispatcher.start()
+    await until(() => written(KEEP_DELIVERED).length === 1)
+
+    const params = (sql: string) =>
+      queries.filter((query) => query.sql === sql).map((query) => query.params)
+    expect(params(KEEP_AND_CLAIM_NEXT)).toEqual([
+      ["kept", "evbus_owner", expect.any(Number), '["earlier","a"]'],
+    ])
+    expect(params(DELETE_AND_CLAIM_NEXT)).toEqual([
+      ["opted-out", "evbus_owner", expect.any(Number)],
+    ])
+    expect(params(KEEP_DELIVERED)).toEqual([["keyed", "evbus_owner", '["a"]']])
+    await dispatcher.stop(0)
+  })
+
+  it("purges delivered events every few minutes", async () => {
+    const { dispatcher, clock, written } = setup({ retentionMs: 60_000 })
+    dispatcher.start()
+    clock.advance(0)
+    await settle()
+    expect(written(PURGE_DELIVERED)).toEqual([[60_000]])
+
+    clock.advance(5 * 60 * 1000)
+    await settle()
+    expect(written(PURGE_DELIVERED)).toHaveLength(2)
+    await dispatcher.stop(0)
+  })
+
   it("hands back the events still being delivered when it stops", async () => {
     const { dispatcher, clock, written, logger } = setup({
       rows: [row()],
@@ -986,6 +1032,23 @@ describe("Dispatcher", () => {
       expect(written(PURGE_DEAD)).toHaveLength(2)
       await dispatcher.stop(0)
     })
+  })
+
+  it("doesn't keep an idle database awake by purging delivered events", async () => {
+    const { dispatcher, clock, written } = setup({
+      idlePollIntervalMs: 24 * 60 * 60 * 1000,
+      retentionMs: 60_000,
+    })
+    dispatcher.start()
+    clock.advance(0)
+    await settle()
+
+    for (let elapsed = 0; elapsed < 60; elapsed += 5) {
+      clock.advance(5 * 60 * 1000)
+      await settle()
+    }
+    expect(written(PURGE_DELIVERED)).toHaveLength(1)
+    await dispatcher.stop(0)
   })
 
   describe("backlog", () => {

@@ -1,4 +1,5 @@
 import {
+  DeliveredEventDTO,
   EventQueueSummaryDTO,
   EventSubscriberDTO,
   EventSubscriberErrorDTO,
@@ -65,6 +66,57 @@ export interface AdminFailedEventDetail extends AdminFailedEvent {
    */
   data: unknown
 }
+
+export interface AdminDeliveredEvent extends Omit<
+  DeliveredEventDTO,
+  "errors" | "created_at" | "delivered_at" | "expires_at"
+> {
+  /**
+   * The failure of each subscriber in the last failed attempt, if there was
+   * one.
+   */
+  errors: AdminFailedEventError[]
+  created_at: string
+  delivered_at: string
+  /**
+   * When the event can be deleted. It's deleted within a few minutes after.
+   */
+  expires_at: string
+}
+
+/**
+ * What became of one subscriber of a delivered event:
+ *
+ * - `succeeded`: it handled the event.
+ * - `failed`: it failed and never handled the event, as it was no longer
+ *   registered at the next attempt.
+ * - `not_run`: it's registered for the event, but wasn't when the event was
+ *   delivered.
+ */
+export type AdminDeliveredEventSubscriberStatus =
+  "succeeded" | "failed" | "not_run"
+
+export interface AdminDeliveredEventSubscriber extends Omit<
+  AdminFailedEventSubscriber,
+  "status" | "error"
+> {
+  status: AdminDeliveredEventSubscriberStatus
+  /**
+   * Its last failure, also when it succeeded in a later attempt.
+   */
+  error: AdminFailedEventSubscriber["error"]
+}
+
+export interface AdminDeliveredEventDetail extends AdminDeliveredEvent {
+  subscribers: AdminDeliveredEventSubscriber[]
+  /**
+   * The event's data. Every value that could be sensitive is replaced with
+   * `[hidden]`.
+   */
+  data: unknown
+}
+
+export interface AdminDeliveredEventPayload extends AdminFailedEventPayload {}
 
 export interface AdminFailedEventPayload {
   data: unknown

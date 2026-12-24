@@ -4,24 +4,27 @@ import { Button, Container, Heading, Text, toast } from "@medusajs/ui"
 import { useState } from "react"
 import { useTranslation } from "react-i18next"
 
-import { useRevealFailedEventPayload } from "../../../../hooks/api/events"
+import { useRevealEventPayload } from "../../../hooks/api/events"
 import {
   AUDIT_MODULE_KEY,
   useIsModuleInstalled,
-} from "../../../../hooks/api/modules"
-import { useEventPayloadPermissions } from "../../../../hooks/use-resource-permissions"
+} from "../../../hooks/api/modules"
+import { useEventPayloadPermissions } from "../../../hooks/use-resource-permissions"
 
 export const EventPayloadSection = ({
   event,
 }: {
-  event: HttpTypes.AdminFailedEventDetail
+  event: HttpTypes.AdminFailedEventDetail | HttpTypes.AdminDeliveredEventDetail
 }) => {
   const { t } = useTranslation()
   const { canRead: canReveal } = useEventPayloadPermissions()
   const { isInstalled: isAudited } = useIsModuleInstalled(AUDIT_MODULE_KEY)
   const [payload, setPayload] =
     useState<HttpTypes.AdminFailedEventPayload | null>(null)
-  const { mutateAsync, isPending } = useRevealFailedEventPayload(event.id)
+  const { mutateAsync, isPending } = useRevealEventPayload(
+    event.id,
+    "delivered_at" in event ? "delivered" : "failed"
+  )
 
   const handleReveal = async () => {
     await mutateAsync(undefined, {

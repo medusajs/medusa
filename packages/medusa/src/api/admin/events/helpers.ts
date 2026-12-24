@@ -61,10 +61,13 @@ export function resolveStoredEvents(scope: MedusaContainer) {
 }
 
 /**
- * Failed events for the user of the request. A stack trace can hold values of
- * the payload, such as a query's parameters, so it needs the same permission.
+ * Failed or delivered events for the user of the request. A stack trace can
+ * hold values of the payload, such as a query's parameters, so it needs the
+ * same permission.
  */
-export async function hideStacks<T extends EventBusTypes.FailedEventDTO>(
+export async function hideStacks<
+  T extends { errors: EventBusTypes.EventSubscriberErrorDTO[] },
+>(
   req: Pick<AuthenticatedMedusaRequest, "rbac_context" | "scope">,
   events: T[]
 ): Promise<T[]> {
@@ -97,23 +100,7 @@ export function getFailedEventSubscribers(
   event: EventBusTypes.FailedEventDTO,
   registered: EventBusTypes.EventSubscriberDTO[]
 ): HttpTypes.AdminFailedEventSubscriber[] {
-  const queued = registered.filter(
-    ({ events, in_process }) =>
-      !in_process && (events.includes(event.name) || events.includes("*"))
-  )
-  const describe = (id: string | null) => {
-    const subscriber = queued.find((candidate) => candidate.id === id)
-    return {
-      id,
-      registered: !!subscriber,
-      source: subscriber?.source ?? null,
-    }
-  }
-
-  // A generated ID differs on every instance, so it says nothing to people.
-  const succeeded = event.completed_subscriber_ids.map((id) => {
-    return isGeneratedId(id, event.name) ? null : id
-  })
+  const { queued, describe, succeeded } = subscribersOf(event, registered)
   const failed = event.errors.map(({ subscriber_id }) => subscriber_id)
   const finished = [...failed, ...succeeded]
 
@@ -124,13 +111,7 @@ export function getFailedEventSubscribers(
       error: { message, stack },
     })),
     ...queued
-      .filter(({ id }) => {
-        const index = finished.indexOf(id)
-        if (index !== -1) {
-          finished.splice(index, 1)
-        }
-        return index === -1
-      })
+      .filter(({ id }) => !takeId(finished, id))
       .map(({ id }) => ({
         ...describe(id),
         status: event.errors.length
@@ -144,6 +125,88 @@ export function getFailedEventSubscribers(
       error: null,
     })),
   ]
+}
+
+/**
+ * What became of each subscriber of a delivered event. One that failed isn't
+ * among those that succeeded when it was no longer registered at the next
+ * attempt.
+ */
+export function getDeliveredEventSubscribers(
+  event: EventBusTypes.DeliveredEventDTO,
+  registered: EventBusTypes.EventSubscriberDTO[]
+): HttpTypes.AdminDeliveredEventSubscriber[] {
+  const { queued, describe, succeeded } = subscribersOf(event, registered)
+  const errors = [...event.errors]
+  const recovered = succeeded.map((id) => {
+    const index = errors.findIndex(({ subscriber_id }) => subscriber_id === id)
+    const [error] = index === -1 ? [] : errors.splice(index, 1)
+    return {
+      ...describe(id),
+      status: "succeeded" as const,
+      error: error ? { message: error.message, stack: error.stack } : null,
+    }
+  })
+  const finished = [
+    ...succeeded,
+    ...errors.map(({ subscriber_id }) => subscriber_id),
+  ]
+
+  return [
+    ...errors.map(({ subscriber_id, message, stack }) => ({
+      ...describe(subscriber_id),
+      status: "failed" as const,
+      error: { message, stack },
+    })),
+    ...recovered,
+    ...queued
+      .filter(({ id }) => !takeId(finished, id))
+      .map(({ id }) => ({
+        ...describe(id),
+        status: "not_run" as const,
+        error: null,
+      })),
+  ]
+}
+
+function subscribersOf(
+  event: Pick<
+    EventBusTypes.FailedEventDTO,
+    "name" | "completed_subscriber_ids"
+  >,
+  registered: EventBusTypes.EventSubscriberDTO[]
+) {
+  const queued = registered.filter(
+    ({ events, in_process }) =>
+      !in_process && (events.includes(event.name) || events.includes("*"))
+  )
+  return {
+    queued,
+    describe: (id: string | null) => {
+      const subscriber = queued.find((candidate) => candidate.id === id)
+      return {
+        id,
+        registered: !!subscriber,
+        source: subscriber?.source ?? null,
+      }
+    },
+    // A generated ID differs on every instance, so it says nothing to people.
+    succeeded: event.completed_subscriber_ids.map((id) => {
+      return isGeneratedId(id, event.name) ? null : id
+    }),
+  }
+}
+
+/**
+ * Removes the ID once, since several subscribers can have none (`null`).
+ * Returns whether it was there.
+ */
+function takeId(ids: (string | null)[], id: string | null) {
+  const index = ids.indexOf(id)
+  if (index !== -1) {
+    ids.splice(index, 1)
+  }
+  return index !== -1
 }
 
 /**

@@ -17,6 +17,7 @@ const KNOWN_OPTIONS = new Set([
   "deduplication",
   "debounce",
   "orderingKey",
+  "noRetention",
 ])
 
 /**
@@ -38,6 +39,7 @@ export type DeliveryOptions = {
    */
   dedupId: string | null
   orderingKey: string | null
+  noRetention: boolean
   /**
    * Options whose value was invalid and was replaced by the default.
    */
@@ -114,6 +116,8 @@ export function resolveDeliveryOptions(
     dedupId: dedupIdOf(merged),
     // `emit` rejects an invalid one.
     orderingKey: merged.orderingKey ?? null,
+    // Any truthy value: it keeps sensitive payloads from being stored.
+    noRetention: !!merged.noRetention,
     invalid,
     clamped,
   }

@@ -1,5 +1,6 @@
 import { EventBusTypes } from "@medusajs/framework/types"
 import {
+  getDeliveredEventSubscribers,
   getEventSubscribers,
   getFailedEventSubscribers,
   HIDDEN_VALUE,
@@ -54,6 +55,43 @@ describe("maskEventData", () => {
   it("hides data that isn't an object", () => {
     expect(maskEventData("secret")).toBe(HIDDEN_VALUE)
     expect(maskEventData(undefined)).toBeNull()
+  })
+})
+
+describe("getDeliveredEventSubscribers", () => {
+  it("tells which subscribers ran, failed for good or were added since", () => {
+    const generated = "order.placed-01KD2M8P4T7ZQ0000000000000"
+    const event = {
+      name: "order.placed",
+      completed_subscriber_ids: ["send-email", generated, generated],
+      errors: [
+        { subscriber_id: "send-email", message: "429", stack: null },
+        { subscriber_id: null, message: "down", stack: null },
+        { subscriber_id: "removed", message: "gone", stack: null },
+      ],
+    } as unknown as EventBusTypes.DeliveredEventDTO
+
+    const subscribers = getDeliveredEventSubscribers(event, [
+      subscriber({}),
+      subscriber({ id: null }),
+      subscriber({ id: "added" }),
+      subscriber({ id: "clear-cache", in_process: true }),
+    ])
+
+    expect(
+      subscribers.map(({ id, status, registered, error }) => [
+        id,
+        status,
+        registered,
+        error?.message ?? null,
+      ])
+    ).toEqual([
+      ["removed", "failed", false, "gone"],
+      ["send-email", "succeeded", true, "429"],
+      [null, "succeeded", true, "down"],
+      [null, "succeeded", true, null],
+      ["added", "not_run", true, null],
+    ])
   })
 })
 

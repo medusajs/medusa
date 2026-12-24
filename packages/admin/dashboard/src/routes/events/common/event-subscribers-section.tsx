@@ -2,10 +2,13 @@ import { HttpTypes } from "@medusajs/types"
 import { Badge, Container, Heading, StatusBadge, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 
-import { useEventPayloadPermissions } from "../../../../hooks/use-resource-permissions"
+import { useEventPayloadPermissions } from "../../../hooks/use-resource-permissions"
+
+type EventSubscriberRun =
+  HttpTypes.AdminFailedEventSubscriber | HttpTypes.AdminDeliveredEventSubscriber
 
 const STATUS_COLORS: Record<
-  HttpTypes.AdminFailedEventSubscriberStatus,
+  EventSubscriberRun["status"],
   "green" | "red" | "grey"
 > = {
   succeeded: "green",
@@ -17,10 +20,11 @@ const STATUS_COLORS: Record<
 export const EventSubscribersSection = ({
   event,
 }: {
-  event: HttpTypes.AdminFailedEventDetail
+  event: HttpTypes.AdminFailedEventDetail | HttpTypes.AdminDeliveredEventDetail
 }) => {
   const { t } = useTranslation()
   const { canRead: canReadStacks } = useEventPayloadPermissions()
+  const isDelivered = "delivered_at" in event
 
   return (
     <Container className="divide-y p-0">
@@ -33,7 +37,7 @@ export const EventSubscribersSection = ({
         )}
       </div>
       {/* No subscriber's own error is known, such as when none was registered. */}
-      {!event.errors.length && event.last_error && (
+      {!isDelivered && !event.errors.length && event.last_error && (
         <div className="px-6 py-4">
           <ErrorBlock text={event.last_error} />
         </div>
@@ -42,6 +46,7 @@ export const EventSubscribersSection = ({
         <EventSubscriber
           key={`${subscriber.id}-${index}`}
           subscriber={subscriber}
+          isDelivered={isDelivered}
         />
       ))}
       {!event.subscribers.length && (
@@ -57,8 +62,10 @@ export const EventSubscribersSection = ({
 
 const EventSubscriber = ({
   subscriber: { id, status, registered, source, error },
+  isDelivered,
 }: {
-  subscriber: HttpTypes.AdminFailedEventSubscriber
+  subscriber: EventSubscriberRun
+  isDelivered: boolean
 }) => {
   const { t } = useTranslation()
 
@@ -94,13 +101,18 @@ const EventSubscriber = ({
             {t(`events.detail.subscriberStatus.${status}`)}
           </StatusBadge>
           {/* An unnamed one runs again after a restart, under a new ID. */}
-          {status === "succeeded" && id !== null && (
+          {!isDelivered && status === "succeeded" && id !== null && (
             <Text size="xsmall" className="text-ui-fg-muted">
               {t("events.detail.wontRunAgain")}
             </Text>
           )}
         </div>
       </div>
+      {error && status === "succeeded" && (
+        <Text size="xsmall" className="text-ui-fg-muted">
+          {t("events.detail.failedBefore")}
+        </Text>
+      )}
       {error && <ErrorBlock text={error.stack ?? error.message} />}
     </div>
   )

@@ -88,6 +88,60 @@ export type FailedEventWithPayloadDTO = FailedEventDTO & {
   metadata: Record<string, unknown> | null
 }
 
+/**
+ * An event that was delivered, kept for the event bus's retention period.
+ */
+export type DeliveredEventDTO = {
+  id: string
+  name: string
+  /**
+   * Attempts that failed before the one that delivered it.
+   */
+  failed_attempts: number
+  max_attempts: number
+  ordering_key: string | null
+  /**
+   * Subscribers that succeeded. It's empty when the worker that delivered it
+   * registered none for the event.
+   */
+  completed_subscriber_ids: string[]
+  /**
+   * The failure of each subscriber in the last failed attempt, if there was
+   * one.
+   */
+  errors: EventSubscriberErrorDTO[]
+  created_at: Date
+  delivered_at: Date
+  /**
+   * When the event can be deleted. It's deleted within a few minutes after.
+   */
+  expires_at: Date
+}
+
+/**
+ * A delivered event with what its subscribers received. The data can hold
+ * secrets, such as a password reset token.
+ */
+export type DeliveredEventWithPayloadDTO = DeliveredEventDTO & {
+  data: unknown
+  metadata: Record<string, unknown> | null
+}
+
+export type FinishedEventDateRange = Pick<
+  OperatorMap<string>,
+  "$gt" | "$gte" | "$lt" | "$lte"
+>
+
+export type FilterableDeliveredEventProps = {
+  id?: string | string[]
+  name?: string | string[]
+  /**
+   * The IDs of subscribers that succeeded.
+   */
+  subscriber_id?: string | string[]
+  delivered_at?: FinishedEventDateRange
+}
+
 export type FilterableFailedEventProps = {
   id?: string | string[]
   name?: string | string[]
@@ -95,7 +149,7 @@ export type FilterableFailedEventProps = {
    * The IDs of subscribers that failed.
    */
   subscriber_id?: string | string[]
-  failed_at?: Pick<OperatorMap<string>, "$gt" | "$gte" | "$lt" | "$lte">
+  failed_at?: FinishedEventDateRange
 }
 
 /**
@@ -153,6 +207,11 @@ export type EventQueueSummaryDTO = {
    * The names of the failed events, each once.
    */
   failed_event_names: string[]
+  /**
+   * How many minutes delivered events are kept. It's `null` when they are
+   * deleted once delivered.
+   */
+  retention_period: number | null
 }
 
 export type RetryFailedEventsPreviewDTO = {
@@ -236,7 +295,19 @@ export interface IEventBusStoredEvents {
    */
   discardFailedEvents(ids: string[]): Promise<string[]>
   /**
-   * Lists the stored events that didn't fail, those closest to delivery first.
+   * Lists the delivered events that are still kept, newest first, without their
+   * payload. `take` is at most 500.
+   */
+  listAndCountDeliveredEvents(
+    filters?: FilterableDeliveredEventProps,
+    config?: { skip?: number; take?: number; order?: "ASC" | "DESC" }
+  ): Promise<[DeliveredEventDTO[], number]>
+  /**
+   * Retrieves a delivered event with its payload.
+   */
+  retrieveDeliveredEvent(id: string): Promise<DeliveredEventWithPayloadDTO>
+  /**
+   * Lists the stored events left to deliver, those closest to delivery first.
    * `take` is at most 500.
    */
   listAndCountQueuedEvents(

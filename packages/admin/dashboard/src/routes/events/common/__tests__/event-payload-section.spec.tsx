@@ -15,18 +15,18 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }))
 
-vi.mock("../../../../../hooks/use-resource-permissions", () => ({
+vi.mock("../../../../hooks/use-resource-permissions", () => ({
   useEventPayloadPermissions: () => ({ canRead: mocks.canReveal }),
 }))
 
-vi.mock("../../../../../hooks/api/modules", () => ({
+vi.mock("../../../../hooks/api/modules", () => ({
   AUDIT_MODULE_KEY: "audit",
   useIsModuleInstalled: () => ({ isInstalled: mocks.isAudited }),
 }))
 
-vi.mock("../../../../../hooks/api/events", () => ({
-  useRevealFailedEventPayload: () => ({
-    mutateAsync: mocks.reveal,
+vi.mock("../../../../hooks/api/events", () => ({
+  useRevealEventPayload: (_id: string, status: string) => ({
+    mutateAsync: (...args: unknown[]) => mocks.reveal(status, ...args),
     isPending: false,
   }),
 }))
@@ -45,7 +45,7 @@ describe("EventPayloadSection", () => {
   })
 
   it("shows the full payload once revealed, until it's hidden again", async () => {
-    mocks.reveal.mockImplementation(async (_, { onSuccess }) =>
+    mocks.reveal.mockImplementation(async (_status, _, { onSuccess }) =>
       onSuccess({ payload: { data: { token: "secret" }, metadata: null } })
     )
     render(<EventPayloadSection event={event} />)
@@ -55,6 +55,16 @@ describe("EventPayloadSection", () => {
     await screen.findByText(/secret/)
     fireEvent.click(screen.getByText("events.payload.hideAction"))
     expect(screen.queryByText(/secret/)).toBeNull()
+  })
+
+  it.each([
+    ["failed", event],
+    ["delivered", { ...event, delivered_at: "2026-12-24T00:00:00.000Z" }],
+  ])("reveals the payload of a %s event", (status, shown) => {
+    render(<EventPayloadSection event={shown} />)
+
+    fireEvent.click(screen.getByText("events.payload.revealAction"))
+    expect(mocks.reveal.mock.calls[0][0]).toBe(status)
   })
 
   it("can't be revealed without the permission", () => {
