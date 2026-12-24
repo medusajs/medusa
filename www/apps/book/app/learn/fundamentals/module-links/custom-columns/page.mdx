@@ -123,12 +123,12 @@ await link.create({
 ```
 
   </CodeTab>
-  <CodeTab label="createRemoteLinksStep" value="createRemoteLinksStep">
+  <CodeTab label="createRemoteLinkStep" value="createRemoteLinkStep">
 
 ```ts
 import { Modules } from "@medusajs/framework/utils"
 import { BLOG_MODULE } from "../modules/blog"
-import { createRemoteLinksStep } from "@medusajs/medusa/core-flows"
+import { createRemoteLinkStep } from "@medusajs/medusa/core-flows"
 import { 
   createWorkflow,
   transform,
@@ -157,7 +157,7 @@ export const myWorkflow = createWorkflow(
         },
       ]
     })
-    createRemoteLinksStep(linkData)
+    createRemoteLinkStep(linkData)
     // ...
   }
 )

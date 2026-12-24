@@ -149,8 +149,8 @@ import { sdk } from "../lib/sdk"
 
 export const useProduct = (id: string) => {
   return useQuery(["product", id], async () => {
-    const response = await sdk.store.products.retrieve(id)
-    return response.data
+    const response = await sdk.store.product.retrieve(id)
+    return response.product
   })
 }
 
@@ -158,10 +158,10 @@ export const useProductPrice = (id: string) => {
   return useQuery(
     ["product-price", id],
     async () => {
-      const response = await sdk.store.products.retrieve(id, {
+      const response = await sdk.store.product.retrieve(id, {
         fields: "*variants.calculated_price",
       })
-      return response.data.variants[0].price
+      return response.product.variants[0].calculated_price
     },
     {
       staleTime: 0, // Always fetch fresh data
@@ -207,7 +207,7 @@ Medusa's API routes accept a `fields` parameter that allows you to specify which
 For example, if you only need the product's `id`, `title`, and `variants.calculated_price`, you can specify this in the `fields` parameter:
 
 ```ts
-const response = await sdk.store.products.retrieve("product_id", {
+const response = await sdk.store.product.retrieve("product_id", {
   fields: "*variants.calculated_price, id, title",
 })
 ```
@@ -221,8 +221,8 @@ const useProduct = (id: string, fields?: string) => {
   return useQuery({
     queryKey: ["product", id, fields],
     queryFn: async () => {
-      const response = await sdk.store.products.retrieve(id, { fields })
-      return response.data
+      const response = await sdk.store.product.retrieve(id, { fields })
+      return response.product
     },
   })
 }
