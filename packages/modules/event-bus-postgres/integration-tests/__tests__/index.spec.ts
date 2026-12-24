@@ -21,10 +21,12 @@ import PostgresEventBusService from "../../src/services/event-bus-postgres"
 import {
   CLAIM_MESSAGES,
   DELETE_DELIVERED,
+  LOCK_ORDERING_KEYS,
   MARK_DEAD,
   RECORD_FAILURE,
   RELEASE_HELD,
 } from "../../src/services/sql"
+import { withOrderingKeys } from "../../src/services/ordering"
 import { EventBusPostgresModuleOptions } from "../../src/types"
 
 jest.setTimeout(60_000)
@@ -1473,6 +1475,773 @@ function providerSuite(mode: Mode) {
                   "The lease expired 3 times without the delivery finishing",
               })
             )
+          })
+        })
+
+        describe("ordering keys", () => {
+          const keyed = (
+            name: string,
+            orderingKey: string,
+            data: Record<string, unknown> = {}
+          ) => ({ ...message(name, data), options: { orderingKey } })
+
+          const queueOf = async (key: string) =>
+            (
+              await knex.raw(
+                `SELECT status, ordering_seq, data, attempts, available_at,
+                      delay_ms
+               FROM event_bus_message
+               WHERE ordering_key = ? ORDER BY ordering_seq`,
+                [key]
+              )
+            ).rows
+
+          const heldLocks = new Set<() => Promise<void>>()
+
+          // A test that failed while holding locks would hang the shutdown.
+          afterEach(async () => {
+            for (const release of heldLocks) {
+              await release()
+            }
+          })
+
+          /**
+           * Takes the keys' locks, as another transaction would. Returns what
+           * releases them.
+           */
+          const holdLocks = async (keys: string[]) => {
+            let release!: () => void
+            const released = new Promise<void>((resolve) => (release = resolve))
+            let holding!: Promise<unknown>
+            await new Promise<void>((locked, failed) => {
+              holding = knex
+                .transaction(async (trx) => {
+                  await fromKnex(trx).query(LOCK_ORDERING_KEYS, [keys, "0"])
+                  locked()
+                  await released
+                })
+                .catch(failed)
+            })
+            const releaseLocks = async () => {
+              heldLocks.delete(releaseLocks)
+              release()
+              await holding
+            }
+            heldLocks.add(releaseLocks)
+            return releaseLocks
+          }
+
+          it("makes the first event of a key pending and queues the rest behind it, in emit order", async () => {
+            eventBus.subscribe("*", jest.fn())
+
+            await eventBus.emit([
+              keyed("a", "k1", { n: 1 }),
+              keyed("a", "k2", { n: 1 }),
+              keyed("a", "k1", { n: 2 }),
+              message("unkeyed"),
+            ])
+            await eventBus.emit(keyed("a", "k1", { n: 3 }))
+
+            expect(
+              (await queueOf("k1")).map((row) => [
+                row.status,
+                row.ordering_seq,
+                row.data.n,
+              ])
+            ).toEqual([
+              ["pending", 1, 1],
+              ["queued", 2, 2],
+              ["queued", 3, 3],
+            ])
+            expect((await queueOf("k2")).map((row) => row.status)).toEqual([
+              "pending",
+            ])
+            expect(
+              (await rows()).find((row) => row.event_name === "unkeyed")
+            ).toEqual(
+              expect.objectContaining({ status: "pending", ordering_key: null })
+            )
+          })
+
+          it("never has two events of a key in flight across dispatchers, and keeps each key's order through retries", async () => {
+            const KEYS = 50
+            const PER_KEY = 20
+            const inFlight = new Set<string>()
+            const overlaps: string[] = []
+            const delivered = new Map<string, number[]>()
+            const failedOnce = new Set<string>()
+            let unkeyed = 0
+            let maxUnkeyedInFlight = 0
+            let unkeyedInFlight = 0
+
+            const subscriber = async (event) => {
+              const { key, n } = event.data as { key?: string; n: number }
+              if (!key) {
+                unkeyedInFlight++
+                maxUnkeyedInFlight = Math.max(
+                  maxUnkeyedInFlight,
+                  unkeyedInFlight
+                )
+                await sleep(20)
+                unkeyedInFlight--
+                unkeyed++
+                return
+              }
+              if (inFlight.has(key)) {
+                overlaps.push(`${key}:${n}`)
+              }
+              inFlight.add(key)
+              try {
+                await sleep(Math.random() * 3)
+                // A quarter of the events fail their first attempt.
+                const id = `${key}:${n}`
+                if (!failedOnce.has(id) && Math.random() < 0.25) {
+                  failedOnce.add(id)
+                  throw new Error(`fails ${id} once`)
+                }
+                delivered.set(key, [...(delivered.get(key) ?? []), n])
+              } finally {
+                inFlight.delete(key)
+              }
+            }
+
+            const dispatchers = Array.from({ length: 4 }, () =>
+              createInstance("worker", { ...moduleOptions, concurrency: 5 })
+            )
+            const emitters = Array.from({ length: 3 }, () =>
+              createInstance("server")
+            )
+            for (const bus of [...dispatchers, ...emitters]) {
+              bus.subscribe("ordered", subscriber, { subscriberId: "ordered" })
+            }
+            await Promise.all(dispatchers.map(start))
+
+            // Each key's events are emitted one after another, from one emitter,
+            // while the keys are emitted concurrently and already delivered.
+            await Promise.all([
+              ...Array.from({ length: KEYS }, async (_, k) => {
+                const emitter = emitters[k % emitters.length]
+                for (let n = 0; n < PER_KEY; n++) {
+                  await emitter.emit(
+                    keyed("ordered", `key_${k}`, { key: `key_${k}`, n }),
+                    {
+                      attempts: 3,
+                    }
+                  )
+                }
+              }),
+              emitters[0].emit(
+                Array.from({ length: 20 }, (_, n) => message("ordered", { n }))
+              ),
+            ])
+
+            await waitFor(
+              () =>
+                [...delivered.values()].reduce(
+                  (sum, ns) => sum + ns.length,
+                  0
+                ) ===
+                  KEYS * PER_KEY && unkeyed === 20,
+              30_000
+            )
+            await waitFor(async () => (await rows()).length === 0)
+
+            expect(overlaps).toEqual([])
+            expect(failedOnce.size).toBeGreaterThan(0)
+            const expected = Array.from({ length: PER_KEY }, (_, n) => n)
+            for (let k = 0; k < KEYS; k++) {
+              expect(delivered.get(`key_${k}`)).toEqual(expected)
+            }
+            expect(maxUnkeyedInFlight).toBeGreaterThan(1)
+          })
+
+          it("holds back a key behind a retrying event, but not other events", async () => {
+            const delivered: string[] = []
+            let failed = false
+            eventBus.subscribe("*", async (event) => {
+              const { n } = event.data as { n: string }
+              if (n === "first" && !failed) {
+                failed = true
+                throw new Error("fails once")
+              }
+              delivered.push(n)
+            })
+            await start(eventBus)
+
+            await eventBus.emit(keyed("retrying", "k", { n: "first" }), {
+              attempts: 2,
+              backoff: 60_000,
+            })
+            await eventBus.emit(keyed("retrying", "k", { n: "second" }))
+            await eventBus.emit(message("unkeyed", { n: "unkeyed" }))
+
+            await waitFor(() => delivered.includes("unkeyed"))
+            // Once the first event's failure is recorded, it stays its key's
+            // head and holds back the next one.
+            await waitFor(async () => (await queueOf("k"))[0]?.attempts === 1)
+            expect(
+              (await queueOf("k")).map((row) => [row.status, row.data.n])
+            ).toEqual([
+              ["pending", "first"],
+              ["queued", "second"],
+            ])
+            expect(delivered).toEqual(["unkeyed"])
+
+            await knex.raw(
+              `UPDATE event_bus_message SET available_at = now()
+               WHERE ordering_key = 'k' AND status = 'pending'`
+            )
+            await waitFor(() => delivered.length === 3)
+            expect(delivered).toEqual(["unkeyed", "first", "second"])
+          })
+
+          it("holds back a key behind a delayed event", async () => {
+            const delivered: string[] = []
+            eventBus.subscribe("*", async (event) => {
+              delivered.push((event.data as { n: string }).n)
+            })
+            await start(eventBus)
+
+            await eventBus.emit(keyed("delayed", "k", { n: "delayed" }), {
+              delay: 60_000,
+            })
+            await eventBus.emit(keyed("delayed", "k", { n: "next" }))
+            await eventBus.emit(keyed("delayed", "other", { n: "other key" }))
+
+            await waitFor(() => delivered.includes("other key"))
+            // The delayed head isn't due yet, so its key's next event waits.
+            const queue = await queueOf("k")
+            expect(queue.map((row) => [row.status, row.data.n])).toEqual([
+              ["pending", "delayed"],
+              ["queued", "next"],
+            ])
+            expect(new Date(queue[0].available_at).getTime()).toBeGreaterThan(
+              Date.now()
+            )
+            expect(delivered).toEqual(["other key"])
+
+            await knex.raw(
+              `UPDATE event_bus_message SET available_at = now()
+               WHERE ordering_key = 'k' AND status = 'pending'`
+            )
+            await waitFor(() => delivered.length === 3)
+            expect(delivered).toEqual(["other key", "delayed", "next"])
+          })
+
+          it("lets a key continue once an event of it is dead, and queues the retried dead letter at the end of the key", async () => {
+            const delivered: string[] = []
+            let failing = true
+            eventBus.subscribe(
+              "*",
+              async (event) => {
+                const { n } = event.data as { n: string }
+                if (n === "poison" && failing) {
+                  throw new Error("always fails")
+                }
+                delivered.push(n)
+              },
+              { subscriberId: "sub" }
+            )
+            await start(eventBus)
+
+            await eventBus.emit([
+              keyed("dead", "k", { n: "poison" }),
+              keyed("dead", "k", { n: "after" }),
+            ])
+
+            await waitFor(() => delivered.length === 1)
+            expect(delivered).toEqual(["after"])
+            const [deadLetter] = await eventBus.listDeadLetters()
+            expect(deadLetter.data).toEqual({ n: "poison" })
+
+            // A later event is pending when the dead letter is retried, so the
+            // dead letter goes after it.
+            await (eventBus as any).__hooks.onApplicationPrepareShutdown()
+            await eventBus.emit(keyed("dead", "k", { n: "later" }))
+            failing = false
+            expect(await eventBus.retryDeadLetters([deadLetter.id])).toEqual([
+              deadLetter.id,
+            ])
+            expect(
+              (await queueOf("k")).map((row) => [row.status, row.data.n])
+            ).toEqual([
+              ["pending", "later"],
+              ["queued", "poison"],
+            ])
+
+            await start(eventBus)
+            await waitFor(() => delivered.length === 3)
+            expect(delivered).toEqual(["after", "later", "poison"])
+          })
+
+          it("orders events by when the bus received them, also when emitted concurrently, with one head per key", async () => {
+            const emitters = Array.from({ length: 5 }, () =>
+              createInstance("server")
+            )
+            emitters.forEach((bus) => bus.subscribe("*", jest.fn()))
+
+            await Promise.all(
+              emitters.flatMap((bus, e) =>
+                Array.from({ length: 20 }, (_, n) =>
+                  bus.emit(keyed("concurrent", "hot", { e, n }))
+                )
+              )
+            )
+
+            const queue = await queueOf("hot")
+            expect(queue).toHaveLength(100)
+            expect(
+              queue.filter((row) => row.status === "pending")
+            ).toHaveLength(1)
+            expect(queue[0].status).toEqual("pending")
+            expect(queue.map((row) => row.ordering_seq)).toEqual(
+              Array.from({ length: 100 }, (_, i) => i + 1)
+            )
+            // The emits are concurrent, so they can be received in any order,
+            // but each is queued once.
+            expect(
+              new Set(queue.map((row) => `${row.data.e}:${row.data.n}`)).size
+            ).toEqual(100)
+          })
+
+          it("drops an event whose dedup id a queued event holds", async () => {
+            eventBus.subscribe("*", jest.fn())
+
+            await eventBus.emit(keyed("dedup", "k", { n: 1 }))
+            await eventBus.emit(keyed("dedup", "k", { n: 2 }), { jobId: "x" })
+            await eventBus.emit(keyed("dedup", "k", { n: 3 }), { jobId: "x" })
+            await eventBus.emit(message("dedup", { n: 4 }), { jobId: "x" })
+
+            expect(
+              (await queueOf("k")).map((row) => [row.status, row.data.n])
+            ).toEqual([
+              ["pending", 1],
+              ["queued", 2],
+            ])
+            expect(await rows()).toHaveLength(2)
+          })
+
+          it("doesn't let an unreleased group hold a key, and queues a released group at the end of its key", async () => {
+            const delivered: string[] = []
+            eventBus.subscribe("*", async (event) => {
+              delivered.push((event.data as { n: string }).n)
+            })
+
+            await eventBus.emit({
+              ...keyed("grouped", "k", { n: "grouped 1" }),
+              metadata: { eventGroupId: "group" },
+            })
+            await eventBus.emit({
+              ...keyed("grouped", "k", { n: "grouped 2" }),
+              metadata: { eventGroupId: "group" },
+            })
+            await eventBus.emit(keyed("grouped", "k", { n: "emitted after" }))
+            await start(eventBus)
+            await waitFor(() => delivered.length === 1)
+
+            await (eventBus as any).__hooks.onApplicationPrepareShutdown()
+            await eventBus.emit(keyed("grouped", "k", { n: "pending" }))
+            await eventBus.releaseGroupedEvents("group")
+            expect(
+              (await queueOf("k")).map((row) => [row.status, row.data.n])
+            ).toEqual([
+              ["pending", "pending"],
+              ["queued", "grouped 1"],
+              ["queued", "grouped 2"],
+            ])
+
+            await start(eventBus)
+            await waitFor(() => delivered.length === 4)
+            expect(delivered).toEqual([
+              "emitted after",
+              "pending",
+              "grouped 1",
+              "grouped 2",
+            ])
+          })
+
+          it("releases a keyed group once when two releases race, with one head per key", async () => {
+            const releasers = Array.from({ length: 2 }, () =>
+              createInstance("server")
+            )
+            const interceptor = jest.fn()
+            releasers.forEach((bus) => {
+              bus.subscribe("*", jest.fn())
+              bus.addInterceptor(interceptor)
+            })
+            await releasers[0].emit(
+              [1, 2, 3].flatMap((n) => [
+                {
+                  ...keyed("raced", "k1", { n }),
+                  metadata: { eventGroupId: "raced" },
+                },
+                {
+                  ...keyed("raced", "k2", { n }),
+                  metadata: { eventGroupId: "raced" },
+                },
+                {
+                  ...message("raced", { n }),
+                  metadata: { eventGroupId: "raced" },
+                },
+              ])
+            )
+
+            await Promise.all(
+              releasers.map((bus) => bus.releaseGroupedEvents("raced"))
+            )
+
+            for (const key of ["k1", "k2"]) {
+              expect(
+                (await queueOf(key)).map((row) => [
+                  row.status,
+                  row.ordering_seq,
+                  row.data.n,
+                ])
+              ).toEqual([
+                ["pending", 1, 1],
+                ["queued", 2, 2],
+                ["queued", 3, 3],
+              ])
+            }
+            expect(
+              (await rows()).filter((row) => row.ordering_key === null)
+            ).toHaveLength(3)
+            // Each row was taken by one release only.
+            expect(interceptor).toHaveBeenCalledTimes(9)
+          })
+
+          it("keeps a keyed grouped event's delay, counted from its release, in its place in the key", async () => {
+            eventBus.subscribe("*", jest.fn())
+            await eventBus.emit(keyed("delayed group", "k", { n: "head" }))
+            await eventBus.emit(
+              {
+                ...keyed("delayed group", "k", { n: "grouped" }),
+                metadata: { eventGroupId: "delayed" },
+              },
+              { delay: 60_000 }
+            )
+
+            const releasedAt = Date.now()
+            await eventBus.releaseGroupedEvents("delayed")
+
+            const queue = await queueOf("k")
+            expect(queue.map((row) => [row.status, row.data.n])).toEqual([
+              ["pending", "head"],
+              ["queued", "grouped"],
+            ])
+            const dueIn = new Date(queue[1].available_at).getTime() - releasedAt
+            expect(dueIn).toBeGreaterThan(55_000)
+            expect(dueIn).toBeLessThanOrEqual(61_000)
+          })
+
+          it("emits, releases and retries more keys than one transaction locks, with one head per key", async () => {
+            eventBus.subscribe("*", jest.fn())
+            const KEYS = 1200
+            const keys = Array.from({ length: KEYS }, (_, k) => `key_${k}`)
+            const perKey = async () =>
+              (
+                await knex.raw(
+                  `SELECT ordering_key,
+                          count(*) FILTER (WHERE status = 'pending')::int AS heads,
+                          array_agg(data->>'n' ORDER BY ordering_seq) AS order
+                   FROM event_bus_message GROUP BY ordering_key`
+                )
+              ).rows
+
+            await eventBus.emit(
+              [0, 1].flatMap((n) =>
+                keys.map((key) => keyed("many", key, { n: String(n) }))
+              )
+            )
+            await eventBus.emit(
+              keys.map((key) => ({
+                ...keyed("many", key, { n: "2" }),
+                metadata: { eventGroupId: "big" },
+              }))
+            )
+            await eventBus.releaseGroupedEvents("big")
+
+            let rowsPerKey = await perKey()
+            expect(rowsPerKey).toHaveLength(KEYS)
+            for (const key of rowsPerKey) {
+              expect(key).toEqual(
+                expect.objectContaining({ heads: 1, order: ["0", "1", "2"] })
+              )
+            }
+
+            const { rows: all } = await knex.raw(
+              `UPDATE event_bus_message SET status = 'dead' RETURNING id`
+            )
+            const retried = await eventBus.retryDeadLetters(
+              all.map(({ id }) => id)
+            )
+            expect(retried).toHaveLength(KEYS * 3)
+            rowsPerKey = await perKey()
+            expect(rowsPerKey).toHaveLength(KEYS)
+            for (const key of rowsPerKey) {
+              expect(key.heads).toBe(1)
+            }
+          })
+
+          it("fails an emit that waits longer than orderingLockTimeoutMs for its key's lock", async () => {
+            const bus = createInstance("server", {
+              ...moduleOptions,
+              orderingLockTimeoutMs: 200,
+            })
+            bus.subscribe("*", jest.fn())
+            const release = await holdLocks(["hot"])
+
+            await expect(
+              bus.emit(keyed("locked", "hot", { n: 1 }))
+            ).rejects.toThrow(
+              "timed out waiting for the lock of 1 ordering key(s) (hot)"
+            )
+            expect(await queueOf("hot")).toEqual([])
+
+            await release()
+            await bus.emit(keyed("locked", "hot", { n: 2 }))
+            expect((await queueOf("hot")).map((row) => row.data.n)).toEqual([2])
+          })
+
+          it("doesn't start a key's next event before a timed-out subscriber of its head returns", async () => {
+            const events: string[] = []
+            let finish!: () => void
+            eventBus.subscribe(
+              "*",
+              async (event) => {
+                const { n } = event.data as { n: string }
+                events.push(`start ${n}`)
+                if (n === "first") {
+                  await new Promise<void>((resolve) => (finish = resolve))
+                }
+                events.push(`end ${n}`)
+              },
+              { subscriberId: "sub" }
+            )
+            await start(eventBus)
+
+            await eventBus.emit([
+              keyed("timeout", "k", { n: "first" }),
+              keyed("timeout", "k", { n: "second" }),
+            ])
+            await waitFor(() => events.includes("start first"))
+            // Well past the 500ms timeout: the head is still held.
+            await sleep(1500)
+            expect(events).toEqual(["start first"])
+            const [head] = await queueOf("k")
+            expect(head).toEqual(
+              expect.objectContaining({ status: "pending", attempts: 0 })
+            )
+
+            finish()
+            await waitFor(() => events.includes("end second"))
+            expect(events).toEqual([
+              "start first",
+              "end first",
+              "start second",
+              "end second",
+            ])
+            // It succeeded, only late.
+            await waitFor(async () => (await rows()).length === 0)
+          })
+
+          // Sits through the shutdown grace, so it runs once.
+          sameDatabaseOnly("with a subscriber that never returns", () => {
+            it("records the attempt of a subscriber that never returns at shutdown, so its key continues", async () => {
+              const delivered: string[] = []
+              const subscribe = (bus: PostgresEventBusService) =>
+                bus.subscribe(
+                  "*",
+                  async (event) => {
+                    const { n } = event.data as { n: string }
+                    if (n === "hangs") {
+                      await new Promise(() => {})
+                    }
+                    delivered.push(n)
+                  },
+                  { subscriberId: "sub" }
+                )
+              const first = createInstance("worker")
+              subscribe(first)
+              await first.emit([
+                keyed("hung", "k", { n: "hangs" }),
+                keyed("hung", "k", { n: "next" }),
+              ])
+              await start(first)
+              await sleep(1000)
+              expect(delivered).toEqual([])
+              await (first as any).__hooks.onApplicationPrepareShutdown()
+
+              const second = createInstance("worker")
+              subscribe(second)
+              await start(second)
+              await waitFor(() => delivered.includes("next"))
+              const [deadLetter] = await second.listDeadLetters()
+              expect(deadLetter).toEqual(
+                expect.objectContaining({
+                  data: { n: "hangs" },
+                  attempts: 1,
+                  last_error: "sub: Subscriber timed out after 500ms",
+                })
+              )
+            })
+          })
+
+          it("keeps delivering other events while the locks of finished heads are taken", async () => {
+            const delivered: string[] = []
+            eventBus.subscribe("*", async (event) => {
+              delivered.push((event.data as { n: string }).n)
+            })
+            const keys = ["k1", "k2", "k3", "k4"]
+            await eventBus.emit(
+              keys.map((key) => keyed("held", key, { n: key }))
+            )
+            const release = await holdLocks(keys)
+            await start(eventBus)
+            await waitFor(() => delivered.length === keys.length)
+
+            await knex.raw(
+              `INSERT INTO event_bus_message (id, event_name, data, available_at)
+               SELECT 'evbus_plain_' || i, 'plain', '{"n":"plain"}', now()
+               FROM generate_series(1, 10) i`
+            )
+            await waitFor(
+              () => delivered.filter((n) => n === "plain").length === 10
+            )
+            await waitFor(async () => (await rows()).length === keys.length)
+
+            await release()
+            await waitFor(async () => (await rows()).length === 0)
+            // The heads were finished late, not delivered again.
+            expect(delivered).toHaveLength(keys.length + 10)
+          })
+
+          it("limits the wait for all the locks of an emit, not for each, and leaves the statement timeout as it was", async () => {
+            const bus = createInstance("server", {
+              ...moduleOptions,
+              orderingLockTimeoutMs: 600,
+            })
+            bus.subscribe("*", jest.fn())
+            const keys = ["k1", "k2", "k3", "k4"]
+            const { rows: inLockOrder } = await knex.raw(
+              `SELECT k FROM unnest(?::text[]) k ORDER BY hashtext(k)`,
+              [keys]
+            )
+            const releases: (() => Promise<void>)[] = []
+            for (const { k } of inLockOrder) {
+              releases.push(await holdLocks([k]))
+            }
+
+            const emitted = expect(
+              bus.emit(keys.map((key) => keyed("limit", key)))
+            ).rejects.toThrow("timed out waiting for the lock")
+            // No single lock is waited for longer than the limit.
+            for (const release of releases) {
+              await sleep(400)
+              await release()
+            }
+            await emitted
+            expect(await rows()).toEqual([])
+
+            const timeouts: string[] = []
+            await knex.transaction(async (trx) => {
+              await trx.raw(`SET LOCAL statement_timeout = '7s'`)
+              await withOrderingKeys(
+                (run) => run(fromKnex(trx)),
+                keys,
+                600,
+                async (client) => {
+                  const result = await client.query<{ timeout: string }>(
+                    `SELECT current_setting('statement_timeout') AS timeout`
+                  )
+                  timeouts.push(result.rows[0].timeout)
+                }
+              )
+            })
+            expect(timeouts).toEqual(["7s"])
+          })
+
+          it("lets a key continue once its head's lease expired 3 times", async () => {
+            const delivered: string[] = []
+            eventBus.subscribe("*", async (event) => {
+              delivered.push((event.data as { n: string }).n)
+            })
+            await eventBus.emit([
+              keyed("crashed", "k", { n: "poison" }),
+              keyed("crashed", "k", { n: "after" }),
+            ])
+            await knex.raw(
+              `UPDATE event_bus_message
+               SET owner = 'evbus_crashed', deliveries = 3, available_at = now()
+               WHERE status = 'pending'`
+            )
+
+            await start(eventBus)
+
+            await waitFor(() => delivered.length === 1)
+            expect(delivered).toEqual(["after"])
+            const [deadLetter] = await eventBus.listDeadLetters()
+            expect(deadLetter).toEqual(
+              expect.objectContaining({ data: { n: "poison" }, attempts: 0 })
+            )
+          })
+
+          it("leaves dead a keyed row that became dead after the retry read its keys", async () => {
+            let onKeysRead = async () => {}
+            const hooked = {
+              client: knex.client,
+              transaction: (run, config) => knex.transaction(run, config),
+              raw: async (sql: string, bindings: unknown[]) => {
+                const result = await knex.raw(sql, bindings as any)
+                if (sql.includes("SELECT DISTINCT ordering_key AS key")) {
+                  await onKeysRead()
+                }
+                return result
+              },
+            }
+            const bus = new PostgresEventBusService(
+              { logger, eventBusPostgresConnection: hooked as any },
+              moduleOptions,
+              { worker_mode: "server" } as any
+            )
+            instances.push(bus)
+            bus.subscribe("*", jest.fn())
+            await bus.emit(keyed("race", "k", { n: "head" }))
+            const [{ id }] = (
+              await knex.raw(`SELECT id FROM event_bus_message`)
+            ).rows
+            // Its last attempt fails while the retry runs.
+            onKeysRead = async () => {
+              await knex.raw(
+                `UPDATE event_bus_message SET status = 'dead' WHERE id = ?`,
+                [id]
+              )
+            }
+
+            expect(await bus.retryDeadLetters([id])).toEqual([])
+            expect(
+              (await queueOf("k")).map((row) => [row.status, row.data.n])
+            ).toEqual([["dead", "head"]])
+          })
+
+          it("gives a head to a key left without one when the dispatcher starts", async () => {
+            const delivered: number[] = []
+            eventBus.subscribe("*", async (event) => {
+              delivered.push((event.data as { n: number }).n)
+            })
+            await eventBus.emit([
+              keyed("stranded", "k", { n: 1 }),
+              keyed("stranded", "k", { n: 2 }),
+              keyed("stranded", "k", { n: 3 }),
+            ])
+            await knex.raw(
+              `DELETE FROM event_bus_message WHERE status = 'pending'`
+            )
+
+            await start(eventBus)
+
+            await waitFor(() => delivered.length === 2)
+            expect(delivered).toEqual([2, 3])
           })
         })
       })

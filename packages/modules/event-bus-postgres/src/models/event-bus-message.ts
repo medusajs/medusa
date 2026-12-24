@@ -2,7 +2,8 @@ import { EventPriority, model } from "@medusajs/framework/utils"
 
 /**
  * One emitted event, whatever its number of subscribers. Delivered rows are
- * deleted, so the table holds only pending rows, grouped rows and dead letters.
+ * deleted, so the table holds only pending, queued and grouped rows and dead
+ * letters.
  */
 export const EventBusMessage = model
   .define("event_bus_message", {
@@ -12,14 +13,22 @@ export const EventBusMessage = model
     metadata: model.json().nullable(),
     // A dead row's delivery failed for good. It is kept for the
     // `deadLetterRetentionDays` option. A grouped row waits for its group to
-    // be released or cleared.
-    status: model.enum(["pending", "dead", "grouped"]).default("pending"),
+    // be released or cleared. A queued row waits behind its ordering key's
+    // head, the key's only pending row.
+    status: model
+      .enum(["pending", "queued", "dead", "grouped"])
+      .default("pending"),
     // Lower is claimed first.
     priority: model.number().default(EventPriority.DEFAULT),
-    // `job:<jobId>` or `dedup:<id>`. Unique among pending rows, so an emit
-    // with the id of a pending row is dropped.
+    // `job:<jobId>` or `dedup:<id>`. Unique among pending and queued rows, so
+    // an emit with the id of one is dropped.
     dedup_id: model.text().nullable(),
     event_group_id: model.text().nullable(),
+    // Rows that share a key are delivered one at a time, in `ordering_seq`
+    // order: the position in the key's queue, which starts over once the key
+    // drains.
+    ordering_key: model.text().nullable(),
+    ordering_seq: model.number().nullable(),
     // A grouped row's `delay`, which starts when its group is released.
     delay_ms: model.number().nullable(),
     // Resolved from the emit options when the event is stored.
@@ -62,10 +71,24 @@ export const EventBusMessage = model
       where: "status = 'pending'",
     },
     {
-      name: "IDX_event_bus_message_dedup",
+      // Renamed with its predicate: the migration generator doesn't diff
+      // index predicates.
+      name: "IDX_event_bus_message_dedup_live",
       on: ["dedup_id"],
       unique: true,
-      where: "status = 'pending' AND dedup_id IS NOT NULL",
+      where: "status IN ('pending', 'queued') AND dedup_id IS NOT NULL",
+    },
+    {
+      // One head per ordering key: a key never has two messages in flight.
+      name: "IDX_event_bus_message_ordering_head",
+      on: ["ordering_key"],
+      unique: true,
+      where: "status = 'pending' AND ordering_key IS NOT NULL",
+    },
+    {
+      name: "IDX_event_bus_message_ordering_queued",
+      on: ["ordering_key", "ordering_seq"],
+      where: "status = 'queued'",
     },
     {
       // Dead letters per event, for the depth metric and for listing them by
