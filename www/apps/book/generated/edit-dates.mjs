@@ -106,7 +106,7 @@ export const generatedEditDates = {
   "app/learn/fundamentals/workflows/errors/page.mdx": "2025-04-25T14:26:25.000Z",
   "app/learn/fundamentals/api-routes/override/page.mdx": "2025-12-22T12:56:06.558Z",
   "app/learn/fundamentals/generated-types/page.mdx": "2026-08-21T06:05:37.193Z",
-  "app/learn/introduction/from-v1-to-v2/page.mdx": "2026-11-18T14:57:33.304Z",
+  "app/learn/introduction/from-v1-to-v2/page.mdx": "2026-12-24T11:01:02.979Z",
   "app/learn/debugging-and-testing/debug-workflows/page.mdx": "2025-07-30T13:45:14.117Z",
   "app/learn/fundamentals/data-models/json-properties/page.mdx": "2026-08-13T06:12:38.303Z",
   "app/learn/debugging-and-testing/logging/custom-logger/page.mdx": "2025-08-28T15:37:07.328Z",
