@@ -287,7 +287,7 @@ The Medusa Admin lists them under Settings → Events → Delivered, with the su
 
 - Expired events are deleted every 5 minutes. In idle mode, they can stay until the database is in use again, and at most about 12 hours.
 - An event that no subscriber is registered for, that is dropped as a duplicate, or whose group is cleared isn't delivered, so it isn't kept.
-- Kept events hold their data and metadata in plain text. Emit an event with `noRetention: true` to delete it once it's delivered, such as one that holds a token. If its delivery fails for good, it's still kept as a [dead letter](#dead-letters).
+- Kept events hold their data and metadata in plain text. Emit an event with `noRetention: true` to delete it once it's delivered, such as one that holds a token. Medusa does so for `auth.password_reset`. If its delivery fails for good, it's still kept as a [dead letter](#dead-letters).
 - Each kept event takes about 0.7 KB with a small payload, and about 70% more write traffic than one that is deleted. On a busy store, keep the period short and apply the settings in [Database maintenance](#database-maintenance).
 
 Before reverting the migration that added this, turn `retentionPeriod` off and delete the kept events, since the older table doesn't accept them:

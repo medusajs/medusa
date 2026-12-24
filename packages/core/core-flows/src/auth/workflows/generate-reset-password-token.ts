@@ -190,6 +190,8 @@ export const generateResetPasswordTokenWorkflow = createWorkflow(
     emitEventStep({
       eventName: AuthWorkflowEvents.PASSWORD_RESET,
       data: payload,
+      // The payload holds the token.
+      options: { noRetention: true },
     })
 
     return new WorkflowResponse(token)

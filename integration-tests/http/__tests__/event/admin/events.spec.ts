@@ -326,6 +326,30 @@ medusaIntegrationTestRunner({
         ).toBe(403)
       })
 
+      it("doesn't keep a delivered password reset, which holds a token", async () => {
+        const received = jest.fn()
+        eventBus.subscribe(
+          "auth.password_reset",
+          async ({ data }) => received(data),
+          { subscriberId: "send-reset-email" }
+        )
+
+        await api.post("/auth/user/emailpass/reset-password", {
+          identifier: "admin@medusa.js",
+        })
+        await waitFor(async () => received.mock.calls.length === 1)
+        // It is in the queue until its delivery is recorded.
+        await waitFor(async () => {
+          const { data } = await api.get("/admin/events/queue", adminHeaders)
+          return data.count === 0
+        })
+
+        expect(received).toHaveBeenCalledWith(
+          expect.objectContaining({ token: expect.any(String) })
+        )
+        expect((await listDelivered()).count).toBe(0)
+      })
+
       it("doesn't find a failed event", async () => {
         const { id } = await failEvent()
         expect(
