@@ -66,21 +66,15 @@ In this guide, all file paths of backend customizations are relative to the `app
 
 ---
 
-## Step 2: Install JSONRPC Package
+## Step 2: Create Odoo Module
 
-[Odoo's APIs](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html) are based on the XML-RPC and JSON-RPC protocols. So, to connect to Odoo's APIs, you need a JSON-RPC client library.
+<Note title="Odoo Requirements">
 
-Run the following command in the Medusa application to install the `json-rpc-2.0` package:
+This guide uses Odoo's [External JSON-2 API](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html), which is available starting from Odoo 19. It replaces the XML-RPC and JSON-RPC APIs, which Odoo deprecated in v19.
 
-```bash npm2yarn
-npm install json-rpc-2.0
-```
+On Odoo's hosted plans, the external API is only available on Custom pricing plans.
 
-You will use this package in the next steps to connect to Odoo's APIs.
-
----
-
-## Step 3: Create Odoo Module
+</Note>
 
 To integrate third-party systems into Medusa, you create a custom [module](!docs!/learn/fundamentals/modules). A module is a re-usable package with functionalities related to a single feature or domain. Medusa integrates the module into your application without implications or side effects on your setup.
 
@@ -117,89 +111,79 @@ To create the service, create the file `src/modules/odoo/service.ts` with the fo
 ![Diagram showcasing directory structure after creating the service file](https://res.cloudinary.com/dza7lstvk/image/upload/v1740474976/Medusa%20Resources/odoo-2_y76dfs.jpg)
 
 ```ts title="src/modules/odoo/service.ts"
-import { JSONRPCClient } from "json-rpc-2.0"
+import { MedusaError } from "@medusajs/framework/utils"
 
 type Options = {
   url: string
-  dbName: string
-  username: string
   apiKey: string
+  dbName?: string
 }
 
 export default class OdooModuleService {
   private options: Options
-  private client: JSONRPCClient
 
   constructor({}, options: Options) {
     this.options = options
+  }
+}
+```
 
-    this.client = new JSONRPCClient((jsonRPCRequest) => {
-      fetch(`${options.url}/jsonrpc`, {
+You create an `OdooModuleService` class that has an `options` class property. It holds the Odoo Module's options, which include the URL, API key, and database name. You'll learn how to pass those to the module later.
+
+The service's constructor accepts as a second parameter the module's options. So, you use those to initialize the `options` property.
+
+Next, you will add the methods to send requests to Odoo and fetch data from it.
+
+### Request Method
+
+Odoo's JSON-2 API exposes the methods of Odoo's models at the `/json/2/<model>/<method>` path. You authenticate requests by passing an API key as a bearer token, and you pass the method's parameters by their names in the request body.
+
+So, add the following `request` method to the `OdooModuleService` class:
+
+```ts title="src/modules/odoo/service.ts"
+export default class OdooModuleService {
+  // ...
+  private async request<T>(
+    model: string,
+    method: string,
+    params: Record<string, unknown>
+  ): Promise<T> {
+    const { url, apiKey, dbName } = this.options
+
+    const response = await fetch(
+      `${url}/json/2/${model}/${method}`, 
+      {
         method: "POST",
         headers: {
-          "content-type": "application/json",
+          "Content-Type": "application/json; charset=utf-8",
+          Authorization: `bearer ${apiKey}`,
+          ...(dbName ? { "X-Odoo-Database": dbName } : {}),
         },
-        body: JSON.stringify(jsonRPCRequest),
-      }).then((response) => {
-        if (response.status === 200) {
-          // Use client.receive when you received a JSON-RPC response.
-          return response
-            .json()
-            .then((jsonRPCResponse) => this.client.receive(jsonRPCResponse))
-        } else if (jsonRPCRequest.id !== undefined) {
-          return Promise.reject(new Error(response.statusText))
-        }
-      })
-    })
+        body: JSON.stringify(params),
+      }
+    )
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => null)
+
+      throw new MedusaError(
+        MedusaError.Types.UNEXPECTED_STATE,
+        `Odoo request failed: ${
+          error?.message || response.statusText
+        }`
+      )
+    }
+
+    return await response.json() as T
   }
 }
 ```
 
-You create an `OdooModuleService` class that has two class properties:
+The `request` method accepts the name of the Odoo model, the method to execute on it, and the method's parameters. It sends the request to Odoo and returns the response's data.
 
-1. `options`: An object that holds the Odoo Module's options. Those include the API key, URL, database name, and username. You'll learn how to pass those to the module later.
-2. `client`: An instance of the `JSONRPCClient` class from the `json-rpc-2.0` package. You'll use this client to connect to Odoo's APIs.
+If you set the `dbName` option, you pass it in the `X-Odoo-Database` header. Odoo only requires this header if multiple databases are available on the same domain.
 
-The service's constructor accepts as a second parameter the module's options. So, you use those to initialize the `options` property and create the `client` property. The `client` property is initialized with a function that sends a JSON-RPC request to Odoo's API and receives the response.
-
-Next, you will add the methods to log in and fetch data from Odoo.
-
-### Login Method
-
-Before sending any request to Odoo's APIs, you need to have an authenticated UID of the user. So, you'll implement a method to retrieve that UID when it's not set.
-
-Start by adding a `uid` property to the `OdooModuleService` class:
-
-```ts title="src/modules/odoo/service.ts"
-export default class OdooModuleService {
-  private uid?: number
-  // ...
-}
-```
-
-Then, add the following `login` method:
-
-```ts title="src/modules/odoo/service.ts"
-export default class OdooModuleService {
-  // ...
-  async login() {
-    this.uid = await this.client.request("call", {
-      service: "common",
-      method: "authenticate",
-      args: [
-        this.options.dbName, 
-        this.options.username, 
-        this.options.apiKey, 
-        {},
-      ],
-    })
-  }
-}
-```
-
-The `login` method sends a JSON-RPC request to [Odoo's API to authenticate the user](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html#logging-in). It uses the `client` property to send a request with the `service`, `method`, and `args` properties.
-
-If the authentication was successful, Odoo returns a UID, which you store in the `uid` property.
+If the request fails, you throw an error with the message that Odoo returns.
 
 ### Fetch Products Method
 
@@ -275,36 +259,26 @@ Then, add the following `listProducts` method to the `OdooModuleService` class:
 export default class OdooModuleService {
   // ...
   async listProducts(filters?: any, pagination?: Pagination) {
-    if (!this.uid) {
-      await this.login()
-    }
-
     const { offset, limit } = pagination || { offset: 0, limit: 10 }
 
-    const ids = await this.client.request("call", {
-      service: "object",
-      method: "execute_kw",
-      args: [
-        this.options.dbName, 
-        this.uid, 
-        this.options.apiKey, 
-        "product.template", 
-        "search", 
-        filters || [[
+    const ids = await this.request<number[]>(
+      "product.template", 
+      "search", 
+      {
+        domain: filters || [
           ["is_product_variant", "=", false],
-        ]], {
-          offset,
-          limit,
-        },
-      ],
-    })
+        ],
+        offset,
+        limit,
+      }
+    )
     
     // TODO retrieve product details based on ids
   }
 }
 ```
 
-In the `listProducts` method, you first check if the user is authenticated, and call the `login` method otherwise. Then, you send a JSON-RPC request to retrieve product IDs from Odoo with pagination and filter options. Odoo's APIs require you to first retrieve the IDs of the products and then fetch the details of each product.
+In the `listProducts` method, you send a request to the `search` method of Odoo's `product.template` model to retrieve product IDs with pagination and filter options. You'll then use these IDs to fetch the details of each product.
 
 To retrieve the products, replace the `TODO` with the following:
 
@@ -337,69 +311,62 @@ const productSpecifications = {
 }
 
 // retrieve products
-const products: OdooProduct[] = await this.client.request("call", {
-  service: "object",
-  method: "execute_kw",
-  args: [
-    this.options.dbName, 
-    this.uid, 
-    this.options.apiKey, 
-    type, 
-    "web_read", 
-    [ids], 
-    {
-      specification: {
-        ...productSpecifications,
-        product_variant_ids: {
-          fields: {
-            ...productSpecifications,
-            product_template_variant_value_ids: {
-              fields: {
-                name: {},
-                attribute_id: {
-                  fields: {
-                    display_name: {},
-                  },
+const products = await this.request<OdooProduct[]>(
+  "product.template", 
+  "web_read", 
+  {
+    ids,
+    specification: {
+      ...productSpecifications,
+      product_variant_ids: {
+        fields: {
+          ...productSpecifications,
+          product_template_variant_value_ids: {
+            fields: {
+              name: {},
+              attribute_id: {
+                fields: {
+                  display_name: {},
                 },
               },
-              context: {
-                show_attribute: false,
-              },
             },
-            code: {},
+            context: {
+              show_attribute: false,
+            },
           },
-          context: {
-            show_code: false,
-          },
+          code: {},
         },
-        attribute_line_ids: {
-          fields: {
-            attribute_id: {
-              fields: {
-                display_name: {},
-              },
+        context: {
+          show_code: false,
+        },
+      },
+      attribute_line_ids: {
+        fields: {
+          attribute_id: {
+            fields: {
+              display_name: {},
             },
-            value_ids: {
-              fields: {
-                display_name: {},
-              },
-              context: {
-                show_attribute: false,
-              },
+          },
+          value_ids: {
+            fields: {
+              display_name: {},
+            },
+            context: {
+              show_attribute: false,
             },
           },
         },
       },
     },
-  ],
-})
+  }
+)
 
 return products
 ```
 
 You first define the `productSpecifications` object that holds the fields you want to fetch for each product and its variants. So, if you want to add more fields, you can add them in this object.
 
-Then, you send a request to Odoo to fetch the products' details based on the IDs you retrieved earlier. You use the `productSpecifications` object to define the fields you want to fetch for each product and its variants. Finally, you return the fetched products.
+Then, you send a request to the `web_read` method of the `product.template` model to fetch the products' details based on the IDs you retrieved earlier. You use the `productSpecifications` object to define the fields you want to fetch for each product and its variants. Finally, you return the fetched products.
 
 You will use the `listProducts` method to sync products from Odoo to Medusa in the next steps.
 
@@ -441,9 +408,8 @@ module.exports = defineConfig({
       resolve: "./src/modules/odoo",
       options: {
         url: process.env.ODOO_URL,
-        dbName: process.env.ODOO_DB_NAME,
-        username: process.env.ODOO_USERNAME,
         apiKey: process.env.ODOO_API_KEY,
+        dbName: process.env.ODOO_DB_NAME,
       },
     },
   ],
@@ -456,17 +422,15 @@ Then, set the environment variables in the `.env` file or system environment var
 
 ```plain
 ODOO_URL=https://medusa8.odoo.com
-ODOO_DB_NAME=medusa8
-ODOO_USERNAME=test@gmail.com # username or email
 ODOO_API_KEY=12345...
+ODOO_DB_NAME=medusa8 # optional
 ```
 
 Where:
 
 - `ODOO_URL`: The URL of your Odoo instance, which is of the format `https://<domain>.odoo.com`.
-- `ODOO_DB_NAME`: The name of the database in your Odoo instance, which is the same as the domain in the URL.
-- `ODOO_USERNAME`: The username or email of an Odoo user.
-- `ODOO_API_KEY`: The API key of an Odoo user, or the user's password. To retrieve an API Key:
+- `ODOO_DB_NAME`: (Optional) The name of the database in your Odoo instance. You only need it if multiple databases are available on the same domain.
+- `ODOO_API_KEY`: The API key of an Odoo user. Requests have the same access rights as this user, so use a dedicated user for the integration. To retrieve an API Key:
     - On your Odoo dashboard, click on the user's avatar at the top right and choose "My Profile" from the dropdown.
 
 ![My profile dropdown in Odoo](https://res.cloudinary.com/dza7lstvk/image/upload/v1740476295/Medusa%20Resources/Screenshot_2025-02-25_at_11.36.23_AM_h9iind.png)
@@ -476,19 +440,25 @@ Where:
 ![Profile page in Odoo](https://res.cloudinary.com/dza7lstvk/image/upload/v1740476296/Medusa%20Resources/Screenshot_2025-02-25_at_11.36.55_AM_gl4wfu.png)
 
     - In the pop-up that opens, enter your password.
-    - Enter the API Key's name, and set the expiration to "Persistent Key", then click the "Generate Key" button.
+    - Enter the API Key's name, and set its duration, then click the "Generate Key" button.
 
 ![Generate key pop-up](https://res.cloudinary.com/dza7lstvk/image/upload/v1740476443/Medusa%20Resources/Screenshot_2025-02-25_at_11.40.19_AM_ntbx1c.png)
 
     - Copy the generated API Key and use it as the `ODOO_API_KEY` environment variable's value.
 
-You'll add these variables to your Cloud environment when you [publish to Cloud](#step-5-publish-to-cloud).
+<Note>
+
+Odoo API keys are valid for three months at most. Make sure to generate a new key and update the environment variable before the current key expires.
+
+</Note>
+
+You'll add these variables to your Cloud environment when you [publish to Cloud](#step-4-publish-to-cloud).
 
 You will test that the Odoo Module works as expected in the next steps.
 
 ---
 
-## Step 4: Sync Products from Odoo to Medusa
+## Step 3: Sync Products from Odoo to Medusa
 
 There are different use cases you can implement when integrating an ERP like Odoo. One of them is syncing products from the ERP to Medusa. This way, you can manage products in Odoo and have them reflected in your commerce platform.
 
@@ -901,7 +871,7 @@ If you encounter any issues, make sure the module options are set correctly as e
 
 ---
 
-## Step 5: Publish to Cloud
+## Step 4: Publish to Cloud
 
 After you test the Odoo integration locally, publish it to your Cloud project.
 
@@ -919,9 +889,8 @@ export const config = {
 Create the environment variables that you added in `.env` in your Cloud project:
 
 - `ODOO_URL`: Add it in the environment's **Backend** variables.
-- `ODOO_DB_NAME`: Add it in the environment's **Backend** variables.
-- `ODOO_USERNAME`: Add it in the environment's **Backend** variables.
 - `ODOO_API_KEY`: Add it in the environment's **Backend** variables.
+- `ODOO_DB_NAME`: Add it in the environment's **Backend** variables, if you set it in `.env`.
 
 Add the variables in two places:
 

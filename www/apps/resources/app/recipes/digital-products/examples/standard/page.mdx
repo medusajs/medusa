@@ -2116,7 +2116,7 @@ const createDigitalProductOrderWorkflow = createWorkflow(
       const { 
         digital_product_order,
       } = createDigitalProductOrderStep({
-        items: orders[0].items,
+        items: itemsWithDigitalProducts,
       } as unknown as CreateDigitalProductOrderStepInput)
   
       createRemoteLinkStep([{
@@ -2266,6 +2266,14 @@ Then, go through the checkout process. Make sure to choose the shipping option y
 
 Once you place the order, the cart completion route you added above will run, creating the order and digital product order, if the order has digital products.
 
+<Note title="Carts with digital and physical products">
+
+If your digital and physical products have different shipping profiles, a cart with both must have a shipping method for each profile. Otherwise, completing the cart fails.
+
+The `createOrderFulfillmentWorkflow` uses the order's first shipping method by default. So, for these carts, also pass the ID of the digital products' shipping option in the workflow's `shipping_option_id` input.
+
+</Note>
+
 In a later step, you’ll add an API route to allow customers to view and download their purchased digital products.
 
 ### Further Read
@@ -2393,6 +2401,14 @@ const notificationData = await promiseAll(
 ```
 
 In this snippet, you put together the data to send in the notification. You loop over the digital products in the order and retrieve the URL of their main files using the File Module.
+
+<Note>
+
+If you use the [S3 File Module Provider](../../../../infrastructure-modules/file/s3/page.mdx), these are presigned URLs that expire after an hour by default, so the links in the email stop working afterward. You can change the expiry time with the provider's `download_file_duration` option.
+
+Registered customers can always download their files from the storefront page that you'll [create later](#add-digital-purchases-page). So, consider linking to that page in your email template.
+
+</Note>
 
 Finally, replace the new `TODO` with the following:
 
@@ -2705,10 +2721,10 @@ Create the file `src/api/store/customers/me/digital-products/[mediaId]/download/
 
 export const downloadUrlHighlights = [
   ["20", "query.graph", "Get the customer's orders and linked digital orders."],
-  ["34", "query.graph", "Get the digital product orders of the customer and associated products and media."],
-  ["55", "foundMedia", "Set `foundMedia` if the media's ID is equal to the ID passed as a route parameter."],
-  ["61", "!foundMedia", "If `foundMedia` isn't set, throw an error."],
-  ["68", "retrieveFile", "Retrieve the details of the media's file."]
+  ["41", "query.graph", "Get the digital product orders of the customer and associated products and media."],
+  ["51", "foundMedia", "Find the media whose ID is equal to the ID passed as a route parameter."],
+  ["56", "!foundMedia", "If `foundMedia` isn't set, throw an error."],
+  ["63", "retrieveFile", "Retrieve the details of the media's file."]
 ]
 
 ```ts title="src/api/store/customers/me/digital-products/[mediaId]/download/route.ts" highlights={downloadUrlHighlights} collapsibleLines="1-10" expandMoreLabel="Show Imports"
@@ -2745,6 +2761,13 @@ export const POST = async (
     (order) => order?.digital_product_order !== undefined
   ).map((order) => order!.digital_product_order!.id)
 
+  if (!customerDigitalOrderIds?.length) {
+    throw new MedusaError(
+      MedusaError.Types.NOT_ALLOWED,
+      "Customer didn't purchase digital product."
+    )
+  }
+
   const { data: dpoResult } = await query.graph({
     entity: "digital_product_order",
     fields: [
@@ -2755,22 +2778,10 @@ export const POST = async (
     },
   })
 
-  if (!dpoResult.length) {
-    throw new MedusaError(
-      MedusaError.Types.NOT_ALLOWED,
-      "Customer didn't purchase digital product."
-    )
-  }
-
-  let foundMedia: any | undefined = undefined
-
-  dpoResult[0].products.some((product) => {
-    return product?.medias.some((media) => {
-      foundMedia = media?.id === req.params.mediaId ? media : undefined
-
-      return foundMedia !== undefined
-    })
-  })
+  const foundMedia = dpoResult
+    .flatMap((digitalOrder) => digitalOrder.products)
+    .flatMap((product) => product?.medias ?? [])
+    .find((media) => media?.id === req.params.mediaId)
 
   if (!foundMedia) {
     throw new MedusaError(
@@ -2789,7 +2800,7 @@ export const POST = async (
 
 This adds a `POST` API route at `/store/customers/me/digital-products/[mediaId]`, where `[mediaId]` is the ID of the digital product media to download.
 
-In the route handler, you retrieve the customer’s orders and linked digital orders, then check if the digital orders have the required media file. If not, an error is thrown.
+In the route handler, you retrieve the customer’s orders and linked digital orders, then check if any of the digital orders have the required media file. If not, an error is thrown.
 
 If the media is found in th customer's previous purchases, you use the File Module’s service to retrieve the download URL of the media and return it in the response.
 
