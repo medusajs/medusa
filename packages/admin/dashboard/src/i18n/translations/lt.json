@@ -4,6 +4,8 @@
     "fullList": "Visi",
     "ascending": "Didėjančia tvarka",
     "descending": "Mažėjančia tvarka",
+    "showPassword": "Rodyti slaptažodį",
+    "hidePassword": "Slėpti slaptažodį",
     "add": "Pridėti",
     "start": "Pradžia",
     "end": "Pabaiga",
@@ -3228,6 +3230,204 @@
       }
     }
   },
+  "events": {
+    "domain": "Įvykiai",
+    "subtitle": "Jūsų programos išsiųsti įvykiai ir juos apdorojantys prenumeratoriai.",
+    "tabs": {
+      "failed": "Nepavykę",
+      "queue": "Eilė",
+      "subscribers": "Prenumeratoriai"
+    },
+    "status": {
+      "failed": "Nepavyko"
+    },
+    "unnamedSubscriber": "Prenumeratorius be pavadinimo",
+    "notRegistered": "Neregistruotas",
+    "attemptsOf": "{{attempts}} iš {{max}}",
+    "fields": {
+      "event": "Įvykis",
+      "eventId": "Įvykio ID",
+      "subscriber": "Prenumeratorius",
+      "failedSubscriber": "Nepavykęs prenumeratorius",
+      "error": "Klaida",
+      "createdAt": "Sukurta",
+      "failedAt": "Nepavykimo laikas",
+      "attempts": "Bandymai",
+      "orderingKey": "Eiliškumo raktas",
+      "keptUntil": "Saugoma iki",
+      "state": "Būsena",
+      "delivery": "Pristatymas",
+      "listensTo": "Klausosi",
+      "source": "Šaltinis",
+      "failedEvents": "Nepavykę įvykiai"
+    },
+    "actions": {
+      "retry": "Bandyti iš naujo",
+      "retryAll": "Bandyti iš naujo visus nepavykusius",
+      "retryMatching": "Bandyti iš naujo visus atitinkančius",
+      "discard": "Atmesti",
+      "refresh": "Atnaujinti"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Nepavykusių įvykių nėra",
+        "description": "Įvykiai, kurių apdorojimas galutinai nepavyko, čia saugomi kurį laiką, kad galėtumėte pašalinti priežastį ir bandyti iš naujo."
+      },
+      "filtered": {
+        "heading": "Rezultatų nėra",
+        "description": "Nė vienas nepavykęs įvykis neatitinka dabartinių filtrų."
+      }
+    },
+    "retry": {
+      "title_one": "Bandyti iš naujo {{count}} įvykį?",
+      "title_few": "Bandyti iš naujo {{count}} įvykius?",
+      "title_many": "Bandyti iš naujo {{count}} įvykių?",
+      "title_other": "Bandyti iš naujo {{count}} įvykių?",
+      "titleSome_one": "Bandyti iš naujo {{retryable}} iš {{count}} įvykio?",
+      "titleSome_few": "Bandyti iš naujo {{retryable}} iš {{count}} įvykių?",
+      "titleSome_many": "Bandyti iš naujo {{retryable}} iš {{count}} įvykių?",
+      "titleSome_other": "Bandyti iš naujo {{retryable}} iš {{count}} įvykių?",
+      "titleNone_one": "Šio įvykio negalima bandyti iš naujo",
+      "titleNone_few": "Šių įvykių negalima bandyti iš naujo",
+      "titleNone_many": "Šių įvykių negalima bandyti iš naujo",
+      "titleNone_other": "Šių įvykių negalima bandyti iš naujo",
+      "titleLoading": "Bandyti įvykius iš naujo?",
+      "checking": "Tikrinama, kuriuos įvykius galima bandyti iš naujo.",
+      "description": "Prenumeratoriai, kurie jau sėkmingai apdorojo įvykį, nebus paleisti dar kartą.",
+      "nothing": "Nebeliko nepavykusių įvykių, kuriuos galėtumėte bandyti iš naujo.",
+      "staysLabel_one": "{{count}} įvykis lieka nepavykęs",
+      "staysLabel_few": "{{count}} įvykiai lieka nepavykę",
+      "staysLabel_many": "{{count}} įvykių lieka nepavykę",
+      "staysLabel_other": "{{count}} įvykių lieka nepavykę",
+      "staysMissing_one": "Prenumeratorius, kuris nepavyko, nebėra užregistruotas. Užregistruokite jį dar kartą, kad galėtumėte bandyti iš naujo.",
+      "staysMissing_few": "Prenumeratoriai, kurie nepavyko, nebėra užregistruoti. Užregistruokite juos dar kartą, kad galėtumėte bandyti iš naujo.",
+      "staysMissing_many": "Prenumeratoriai, kurie nepavyko, nebėra užregistruoti. Užregistruokite juos dar kartą, kad galėtumėte bandyti iš naujo.",
+      "staysMissing_other": "Prenumeratoriai, kurie nepavyko, nebėra užregistruoti. Užregistruokite juos dar kartą, kad galėtumėte bandyti iš naujo.",
+      "staysNoSubscriber": "Nebeliko prenumeratorių, kurie galėtų būti paleisti.",
+      "confirm_one": "Bandyti iš naujo {{count}} įvykį",
+      "confirm_few": "Bandyti iš naujo {{count}} įvykius",
+      "confirm_many": "Bandyti iš naujo {{count}} įvykių",
+      "confirm_other": "Bandyti iš naujo {{count}} įvykių",
+      "success_one": "{{count}} įvykis vėl įtrauktas į eilę",
+      "success_few": "{{count}} įvykiai vėl įtraukti į eilę",
+      "success_many": "{{count}} įvykių vėl įtraukta į eilę",
+      "success_other": "{{count}} įvykių vėl įtraukta į eilę",
+      "skipped_one": "{{count}} įvykis liko nepavykęs",
+      "skipped_few": "{{count}} įvykiai liko nepavykę",
+      "skipped_many": "{{count}} įvykių liko nepavykę",
+      "skipped_other": "{{count}} įvykių liko nepavykę",
+      "droppedLabel": "Pašalinti prenumeratoriai praleidžia",
+      "dropped_one": "Šis prenumeratorius taip pat nepavyko, bet nebėra užregistruotas. Kai kiti bus sėkmingi, jis niekada neapdoros šių įvykių.",
+      "dropped_few": "Šie prenumeratoriai taip pat nepavyko, bet nebėra užregistruoti. Kai kiti bus sėkmingi, jie niekada neapdoros šių įvykių.",
+      "dropped_many": "Šie prenumeratoriai taip pat nepavyko, bet nebėra užregistruoti. Kai kiti bus sėkmingi, jie niekada neapdoros šių įvykių.",
+      "dropped_other": "Šie prenumeratoriai taip pat nepavyko, bet nebėra užregistruoti. Kai kiti bus sėkmingi, jie niekada neapdoros šių įvykių.",
+      "unverifiedLabel": "Patikrinkite, ar prenumeratorius vis dar egzistuoja",
+      "unverified_one": "Prenumeratorius be ID nepavyko {{count}} iš šių įvykių, o šis serveris jo neregistruoja. Jei jūsų darbuotojai jo taip pat neregistruoja, jis niekada neapdoros įvykio, kuris bus ištrintas, jei nebeliks kitų prenumeratorių.",
+      "unverified_few": "Prenumeratoriai be ID nepavyko {{count}} iš šių įvykių, o šis serveris jų neregistruoja. Jei jūsų darbuotojai jų taip pat neregistruoja, jie niekada neapdoros įvykių, kurie bus ištrinti, jei nebeliks kitų prenumeratorių.",
+      "unverified_many": "Prenumeratoriai be ID nepavyko {{count}} iš šių įvykių, o šis serveris jų neregistruoja. Jei jūsų darbuotojai jų taip pat neregistruoja, jie niekada neapdoros įvykių, kurie bus ištrinti, jei nebeliks kitų prenumeratorių.",
+      "unverified_other": "Prenumeratoriai be ID nepavyko {{count}} iš šių įvykių, o šis serveris jų neregistruoja. Jei jūsų darbuotojai jų taip pat neregistruoja, jie niekada neapdoros įvykių, kurie bus ištrinti, jei nebeliks kitų prenumeratorių."
+    },
+    "discard": {
+      "title_one": "Atmesti {{count}} įvykį?",
+      "title_few": "Atmesti {{count}} įvykius?",
+      "title_many": "Atmesti {{count}} įvykių?",
+      "title_other": "Atmesti {{count}} įvykių?",
+      "description_one": "Įvykis bus ištrintas, o jo nepavykę prenumeratoriai jo niekada neapdoros. Šis veiksmas neatstatomas.",
+      "description_few": "Įvykiai bus ištrinti, o jų nepavykę prenumeratoriai jų niekada neapdoros. Šis veiksmas neatstatomas.",
+      "description_many": "Įvykiai bus ištrinti, o jų nepavykę prenumeratoriai jų niekada neapdoros. Šis veiksmas neatstatomas.",
+      "description_other": "Įvykiai bus ištrinti, o jų nepavykę prenumeratoriai jų niekada neapdoros. Šis veiksmas neatstatomas.",
+      "success_one": "{{count}} įvykis atmestas",
+      "success_few": "{{count}} įvykiai atmesti",
+      "success_many": "{{count}} įvykių atmesta",
+      "success_other": "{{count}} įvykių atmesta"
+    },
+    "queue": {
+      "updatedAt": "Atnaujinta {{time}}",
+      "summary": {
+        "ready": "Paruošta pristatyti",
+        "readyDetail": "{{delivering}} pristatoma, {{ready}} paruošta",
+        "scheduled": "Suplanuota",
+        "scheduledDetail": "{{retrying}} bandoma dar kartą, {{scheduled}} nustatytu laiku",
+        "blocked": "Užblokuota arba sulaikyta",
+        "blockedDetail": "{{blocked}} laukia savo rakto eilėje, {{held}} sulaikyta darbo eigoje",
+        "oldest": "Seniausias paruoštas įvykis",
+        "oldestDetail": "Laikas nuo termino praėjimo"
+      },
+      "state": {
+        "delivering": "Pristatoma",
+        "ready": "Paruošta",
+        "retrying": "Bandoma dar kartą",
+        "scheduled": "Suplanuota",
+        "blocked": "Užblokuota",
+        "held": "Sulaikyta"
+      },
+      "delivery": {
+        "delivering": "Dabar",
+        "ready": "Kitas laisvas darbuotojas",
+        "retrying": "Po delsos",
+        "scheduled": "Nustatytu laiku",
+        "blocked": "Po ankstesnio šio rakto įvykio",
+        "held": "Kai baigsis jo darbo eiga"
+      },
+      "empty": {
+        "heading": "Eilė tuščia",
+        "description": "Įvykiai čia rodomi, kol visi jų prenumeratoriai juos apdoros."
+      },
+      "filtered": {
+        "heading": "Rezultatų nėra",
+        "description": "Nė vienas eilėje esantis įvykis neatitinka dabartinių filtrų."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Jūsų programoje, papildiniuose ir moduliuose užregistruoti prenumeratoriai.",
+      "everyEvent": "Visi įvykiai",
+      "inProcess": "Procese",
+      "inProcessHint": "Vykdoma tame egzemplioriuje, kuris išsiunčia įvykį. Įvykis nededamas į eilę ir nekartojamas.",
+      "notRegisteredHint": "Nepavykę įvykiai nurodo šį prenumeratorių, tačiau jūsų programa jo nebeužregistruoja.",
+      "empty": {
+        "heading": "Prenumeratorių nėra",
+        "description": "Prenumeratoriai, kuriuos pridėsite prie savo programos, bus rodomi čia."
+      },
+      "filtered": {
+        "heading": "Rezultatų nėra",
+        "description": "Pagal jūsų paiešką prenumeratorių nerasta."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Šio įvykio negalima bandyti iš naujo",
+        "missing_one": "{{ids}} nepavyko ir nebėra užregistruotas. Užregistruokite jį dar kartą, kad galėtumėte bandyti iš naujo.",
+        "missing_few": "{{ids}} nepavyko ir nebėra užregistruoti. Užregistruokite juos dar kartą, kad galėtumėte bandyti iš naujo.",
+        "missing_many": "{{ids}} nepavyko ir nebėra užregistruoti. Užregistruokite juos dar kartą, kad galėtumėte bandyti iš naujo.",
+        "missing_other": "{{ids}} nepavyko ir nebėra užregistruoti. Užregistruokite juos dar kartą, kad galėtumėte bandyti iš naujo.",
+        "noSubscriber": "Nebeliko prenumeratorių, kurie galėtų būti paleisti."
+      },
+      "subscriberStatus": {
+        "succeeded": "Sėkmingai",
+        "failed": "Nepavyko",
+        "unfinished": "Nebaigta",
+        "not_run": "Dar nepaleista"
+      },
+      "wontRunAgain": "Daugiau nebus paleista",
+      "notRegisteredHint": "Jūsų programa šio prenumeratoriaus nebeužregistruoja.",
+      "noSubscribers": "Šiam įvykiui neužregistruotas nė vienas prenumeratorius.",
+      "stacksHidden": "Rodomi tik klaidų pranešimai. Neturite leidimo matyti steko pėdsakų."
+    },
+    "payload": {
+      "header": "Duomenys",
+      "hidden": "Jautrios reikšmės paslėptos.",
+      "hiddenAudited": "Jautrios reikšmės paslėptos. Jų atskleidimas įrašomas į audito žurnalus.",
+      "revealed": "Rodomi visi duomenys.",
+      "forbidden": "Jautrios reikšmės paslėptos. Neturite leidimo jų atskleisti.",
+      "revealAction": "Atskleisti",
+      "hideAction": "Slėpti"
+    },
+    "unsupported": {
+      "heading": "Ši įvykių magistralė įvykių nesaugo",
+      "description": "Norėdami matyti eilėje esančius įvykius ir bandyti iš naujo nepavykusius, naudokite Postgres įvykių modulį.",
+      "action": "Perskaitykite diegimo vadovą"
+    }
+  },
   "translations": {
     "domain": "Vertimai",
     "settings": {
@@ -3715,8 +3915,135 @@
     "stepsCompletedLabel_few": "{{completed}} iš {{count}} žingsnių",
     "stepsCompletedLabel_many": "{{completed}} iš {{count}} žingsnių",
     "stepsCompletedLabel_other": "{{completed}} iš {{count}} žingsnių",
+    "views": {
+      "label": "Filtruoti pagal eigą",
+      "all": "Visi",
+      "in_progress": "Vykdoma",
+      "needs_attention": "Reikia dėmesio",
+      "finished": "Baigta"
+    },
+    "fields": {
+      "workflow": "Darbo eiga",
+      "notableStep": "Dabartinis arba nepavykęs žingsnis",
+      "duration": "Trukmė",
+      "started": "Pradėta",
+      "startedBy": "Paleido",
+      "runId": "Vykdymo ID",
+      "keptUntil": "Saugoma iki"
+    },
+    "scheduledFor": "Užduotis, {{date}}",
+    "notFinished": "Nebaigta",
+    "noExpiry": "Galiojimo data nenustatyta",
+    "startedBy": {
+      "workflow": "Kita darbo eiga",
+      "job": "Užduoties grafikas",
+      "code": "API arba kodas"
+    },
+    "status": {
+      "pending": "Nepradėtas",
+      "running": "Vykdomas",
+      "waiting": "Laukiama",
+      "compensating": "Atstatoma",
+      "succeeded": "Pavyko",
+      "compensated": "Atstatytas",
+      "cancelled": "Atšauktas",
+      "failed": "Atstatymas nepavyko"
+    },
+    "stepStatus": {
+      "pending": "Nepradėtas",
+      "running": "Vykdomas",
+      "waiting": "Laukiama",
+      "retry_scheduled": "Bandoma dar kartą",
+      "succeeded": "Pavyko",
+      "skipped": "Praleistas",
+      "failed": "Nepavyko",
+      "timed_out": "Viršijo laiko limitą",
+      "compensating": "Atstatomas",
+      "compensated": "Atstatytas",
+      "compensation_failed": "Atstatymas nepavyko",
+      "not_reached": "Nepasiektas"
+    },
+    "run": {
+      "again": "Paleisti iš naujo",
+      "title": "Paleisti {{name}}?",
+      "confirm": "Paleisti",
+      "againDescription": "Tai pradeda naują vykdymą su ta pačia įvestimi. Viskas, ką atlieka darbo eiga, pavyzdžiui, kuriami įrašai ar siunčiami el. laiškai, įvyksta dar kartą.",
+      "success": "{{name}} paleista",
+      "failed": "{{name}} nepavyko"
+    },
+    "cancel": {
+      "action": "Atšaukti vykdymą",
+      "keep": "Palikti vykdymą",
+      "title": "Atšaukti šį vykdymą?",
+      "description": "Jau baigti žingsniai, kur tai palaikoma, bus atstatyti. Vėliau vykdymo tęsti negalėsite.",
+      "success": "Vykdymas atšauktas",
+      "revertFailed": "Vykdymas atšauktas, tačiau kai kurių žingsnių atstatyti nepavyko"
+    },
+    "notice": {
+      "failedTitle": "{{step}} nepavyko",
+      "timedOutTitle": "{{step}} viršijo laiko limitą",
+      "revertFailedTitle_one": "{{count}} žingsnį nepavyko atstatyti, todėl duomenys gali būti nenuoseklūs",
+      "revertFailedTitle_few": "{{count}} žingsnius nepavyko atstatyti, todėl duomenys gali būti nenuoseklūs",
+      "revertFailedTitle_many": "{{count}} žingsnių nepavyko atstatyti, todėl duomenys gali būti nenuoseklūs",
+      "revertFailedTitle_other": "{{count}} žingsnių nepavyko atstatyti, todėl duomenys gali būti nenuoseklūs",
+      "revertFailedBody": "Atstatyti {{step}} nepavyko: {{message}}. Ištaisykite priežastį, tada bandykite atstatymą iš naujo.",
+      "failedBody": "Vykdymas sustojo ir negalėjo būti atstatytas.",
+      "retryRevert": "Bandyti atstatyti iš naujo",
+      "retryRevertSuccess": "Likę žingsniai atstatyti",
+      "retryRevertFailed": "Kai kurių žingsnių vis dar nepavyko atstatyti",
+      "waitingTitle": "Laukiama atsakymo į {{step}}",
+      "waitingBody": "Šis žingsnis baigsis, kai į jį atsakys jūsų programa arba naudotojas.",
+      "waitingDeadline": "Jei iki {{date}} niekas neatsakys, žingsnis viršys laiko limitą.",
+      "retryingTitle": "Bandoma dar kartą: {{step}}",
+      "retryingBody": "{{attempt}} bandymas nepavyko: {{message}}"
+    },
+    "completeStep": {
+      "action": "Užbaigti žingsnį",
+      "description": "Vykdymas tęsiamas su žingsniais, kurie vykdomi po šio. Šio veiksmo atšaukti negalėsite.",
+      "outputLabel": "Išvestis",
+      "outputHint": "JSON, kurį vėlesni žingsniai gauna kaip šio žingsnio rezultatą.",
+      "invalidJson": "Įveskite tinkamą JSON",
+      "success": "Žingsnis užbaigtas"
+    },
+    "failStep": {
+      "action": "Pažymėti žingsnį kaip nepavykusį",
+      "title": "Pažymėti {{step}} kaip nepavykusį?",
+      "description": "Jei žingsniui nebeliko bandymų, vykdymas nepavyks, o jo užbaigti žingsniai bus atstatyti.",
+      "reason": "Rankiniu būdu pažymėta iš administratoriaus",
+      "success": "Žingsnis pažymėtas kaip nepavykęs"
+    },
+    "steps": {
+      "title": "Žingsniai",
+      "step": "Žingsnis",
+      "nested": "Įdėtas",
+      "async": "Asinchroninis",
+      "selected": "Pasirinktas žingsnis",
+      "attempts": "Bandymai",
+      "timesOut": "Laiko limitas",
+      "maxRetries": "Pakartojimai",
+      "revertible": "Galima atstatyti",
+      "yes": "Taip",
+      "no": "Ne",
+      "none": "Nėra",
+      "nestedExecution": "Įdėtas vykdymas",
+      "viewExecution": "Peržiūrėti {{name}}",
+      "error": "Klaida",
+      "revertError": "Atstatymo klaida",
+      "output": "Išvestis",
+      "revertInput": "Atstatymo įvestis"
+    },
+    "inputTitle": "Įvestis",
+    "resultTitle": "Rezultatas",
     "list": {
-      "noRecordsMessage": "Jokia darbo eiga dar nebuvo atlikta."
+      "noRecordsMessage": "Jokia darbo eiga dar nebuvo atlikta.",
+      "empty": {
+        "heading": "Vykdymų nėra",
+        "description": "Čia rodomi baigtų darbo eigų vykdymai, kurie išsaugomi."
+      },
+      "filtered": {
+        "heading": "Rezultatų nėra",
+        "description": "Nė vienas vykdymas neatitinka dabartinių filtrų."
+      }
     },
     "history": {
       "sectionTitle": "Istorija",
@@ -4104,6 +4431,16 @@
     "saveAsNew": "Išsaugoti kaip naują rodinį",
     "updateDefaultForEveryone": "Atnaujinti numatytąjį visiems",
     "updateViewName": "Atnaujinti rodinį",
+    "saveDialog": {
+      "editTitle": "Redaguoti rodinio pavadinimą",
+      "createDescription": "Išsaugokite dabartinę konfigūraciją kaip naują rodinį",
+      "editDescription": "Pakeiskite išsaugoto rodinio pavadinimą",
+      "nameLabel": "Rodinio pavadinimas",
+      "namePlaceholder": "Įveskite rodinio pavadinimą",
+      "nameRequired": "Pavadinimas privalomas",
+      "nameEmpty": "Pavadinimas negali būti tuščias",
+      "update": "Atnaujinti"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Atnaujinti numatytąjį rodinį",
@@ -4209,6 +4546,8 @@
       "service_zone": "Aptarnavimo zonos",
       "file": "Failai",
       "audit_log": "Audito žurnalai",
+      "event": "Įvykiai",
+      "event_payload": "Įvykių duomenys",
       "notification": "Pranešimai",
       "workflow_execution": "Darbo eigos vykdymai",
       "search_index": "Paieškos indeksai",

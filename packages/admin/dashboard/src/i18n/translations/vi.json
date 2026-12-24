@@ -3,6 +3,8 @@
   "general": {
     "ascending": "Tăng dần",
     "descending": "Giảm dần",
+    "showPassword": "Hiển thị mật khẩu",
+    "hidePassword": "Ẩn mật khẩu",
     "add": "Thêm",
     "start": "Bắt đầu",
     "end": "Kết thúc",
@@ -3164,8 +3166,132 @@
     "progressLabel": "Tiến độ",
     "stepsCompletedLabel_one": "{{completed}} trong {{count}} bước",
     "stepsCompletedLabel_other": "{{completed}} trong {{count}} bước",
+    "views": {
+      "label": "Lọc theo tiến độ",
+      "all": "Tất cả",
+      "in_progress": "Đang tiến hành",
+      "needs_attention": "Cần chú ý",
+      "finished": "Đã hoàn tất"
+    },
+    "fields": {
+      "workflow": "Luồng công việc",
+      "notableStep": "Bước hiện tại hoặc bước thất bại",
+      "duration": "Thời lượng",
+      "started": "Bắt đầu",
+      "startedBy": "Bắt đầu bởi",
+      "runId": "ID lần chạy",
+      "keptUntil": "Giữ đến"
+    },
+    "scheduledFor": "Job, {{date}}",
+    "notFinished": "Chưa hoàn tất",
+    "noExpiry": "Không có ngày hết hạn",
+    "startedBy": {
+      "workflow": "Luồng công việc khác",
+      "job": "Lịch job",
+      "code": "API hoặc code"
+    },
+    "status": {
+      "pending": "Chưa bắt đầu",
+      "running": "Đang chạy",
+      "waiting": "Đang chờ",
+      "compensating": "Đang hoàn tác",
+      "succeeded": "Thành công",
+      "compensated": "Đã hoàn tác",
+      "cancelled": "Đã hủy",
+      "failed": "Hoàn tác thất bại"
+    },
+    "stepStatus": {
+      "pending": "Chưa bắt đầu",
+      "running": "Đang chạy",
+      "waiting": "Đang chờ",
+      "retry_scheduled": "Đang thử lại",
+      "succeeded": "Thành công",
+      "skipped": "Đã bỏ qua",
+      "failed": "Thất bại",
+      "timed_out": "Hết thời gian chờ",
+      "compensating": "Đang hoàn tác",
+      "compensated": "Đã hoàn tác",
+      "compensation_failed": "Hoàn tác thất bại",
+      "not_reached": "Chưa đến"
+    },
+    "run": {
+      "again": "Chạy lại",
+      "title": "Chạy {{name}}?",
+      "confirm": "Chạy",
+      "againDescription": "Thao tác này bắt đầu một lần thực thi mới với cùng đầu vào. Mọi thứ luồng công việc làm, như tạo bản ghi hoặc gửi email, sẽ xảy ra lại.",
+      "success": "{{name}} đã bắt đầu",
+      "failed": "{{name}} thất bại"
+    },
+    "cancel": {
+      "action": "Hủy lần thực thi",
+      "keep": "Tiếp tục chạy",
+      "title": "Hủy lần thực thi này?",
+      "description": "Các bước đã hoàn tất sẽ được hoàn tác, nếu bước đó hỗ trợ. Sau đó bạn không thể tiếp tục lần thực thi.",
+      "success": "Đã hủy lần thực thi",
+      "revertFailed": "Lần thực thi đã bị hủy, nhưng một số bước không thể hoàn tác"
+    },
+    "notice": {
+      "failedTitle": "{{step}} thất bại",
+      "timedOutTitle": "{{step}} hết thời gian chờ",
+      "revertFailedTitle_other": "{{count}} bước không thể hoàn tác, nên dữ liệu có thể không nhất quán",
+      "revertFailedBody": "Hoàn tác {{step}} thất bại: {{message}}. Hãy khắc phục nguyên nhân, rồi thử hoàn tác lại.",
+      "failedBody": "Lần thực thi đã dừng và không thể hoàn tác.",
+      "retryRevert": "Thử hoàn tác lại",
+      "retryRevertSuccess": "Các bước còn lại đã được hoàn tác",
+      "retryRevertFailed": "Một số bước vẫn không thể hoàn tác",
+      "waitingTitle": "Đang chờ phản hồi cho {{step}}",
+      "waitingBody": "Bước này sẽ hoàn tất khi ứng dụng hoặc người dùng của bạn phản hồi.",
+      "waitingDeadline": "Nếu không có phản hồi trước {{date}}, bước này sẽ hết thời gian chờ.",
+      "retryingTitle": "Đang thử lại {{step}}",
+      "retryingBody": "Lần thử {{attempt}} thất bại: {{message}}"
+    },
+    "completeStep": {
+      "action": "Hoàn tất bước",
+      "description": "Lần thực thi sẽ tiếp tục với các bước chạy sau bước này. Bạn không thể hoàn tác thao tác này.",
+      "outputLabel": "Kết quả",
+      "outputHint": "JSON mà các bước sau nhận làm kết quả của bước này.",
+      "invalidJson": "Nhập JSON hợp lệ",
+      "success": "Đã hoàn tất bước"
+    },
+    "failStep": {
+      "action": "Đánh dấu bước thất bại",
+      "title": "Đánh dấu {{step}} là thất bại?",
+      "description": "Nếu bước không còn lượt thử lại nào, lần thực thi sẽ thất bại và các bước đã hoàn tất sẽ được hoàn tác.",
+      "reason": "Đánh dấu thất bại thủ công từ trang quản trị",
+      "success": "Đã đánh dấu bước là thất bại"
+    },
+    "steps": {
+      "title": "Các bước",
+      "step": "Bước",
+      "nested": "Lồng nhau",
+      "async": "Bất đồng bộ",
+      "selected": "Bước đã chọn",
+      "attempts": "Số lần thử",
+      "timesOut": "Hết thời gian chờ",
+      "maxRetries": "Lần thử lại",
+      "revertible": "Có thể hoàn tác",
+      "yes": "Có",
+      "no": "Không",
+      "none": "Không có",
+      "nestedExecution": "Lần thực thi lồng nhau",
+      "viewExecution": "Xem {{name}}",
+      "error": "Lỗi",
+      "revertError": "Lỗi hoàn tác",
+      "output": "Kết quả",
+      "revertInput": "Đầu vào hoàn tác"
+    },
+    "inputTitle": "Đầu vào",
+    "resultTitle": "Kết quả",
     "list": {
-      "noRecordsMessage": "Chưa có luồng công việc nào được thực thi."
+      "noRecordsMessage": "Chưa có luồng công việc nào được thực thi.",
+      "empty": {
+        "heading": "Không có lần thực thi nào",
+        "description": "Các lần thực thi luồng công việc được giữ lại sau khi kết thúc sẽ hiển thị ở đây."
+      },
+      "filtered": {
+        "heading": "Không có kết quả",
+        "description": "Không có lần thực thi nào khớp với bộ lọc hiện tại."
+      }
     },
     "history": {
       "sectionTitle": "Lịch sử",
@@ -3582,6 +3708,8 @@
       "service_zone": "Khu vực dịch vụ",
       "file": "Tệp",
       "audit_log": "Nhật ký kiểm tra",
+      "event": "Sự kiện",
+      "event_payload": "Payload sự kiện",
       "notification": "Thông báo",
       "workflow_execution": "Lần thực thi luồng công việc",
       "search_index": "Chỉ mục tìm kiếm",
@@ -3691,6 +3819,162 @@
       "searchError": {
         "heading": "Tìm kiếm thất bại"
       }
+    }
+  },
+  "events": {
+    "domain": "Sự kiện",
+    "subtitle": "Các sự kiện mà ứng dụng của bạn đã phát ra, và các trình đăng ký xử lý chúng.",
+    "tabs": {
+      "failed": "Thất bại",
+      "queue": "Hàng đợi",
+      "subscribers": "Trình đăng ký"
+    },
+    "status": {
+      "failed": "Thất bại"
+    },
+    "unnamedSubscriber": "Trình đăng ký chưa đặt tên",
+    "notRegistered": "Chưa đăng ký",
+    "attemptsOf": "{{attempts}} trên {{max}}",
+    "fields": {
+      "event": "Sự kiện",
+      "eventId": "ID sự kiện",
+      "subscriber": "Trình đăng ký",
+      "failedSubscriber": "Trình đăng ký thất bại",
+      "error": "Lỗi",
+      "createdAt": "Ngày tạo",
+      "failedAt": "Thất bại lúc",
+      "attempts": "Số lần thử",
+      "orderingKey": "Khóa thứ tự",
+      "keptUntil": "Giữ đến",
+      "state": "Trạng thái",
+      "delivery": "Thời điểm gửi",
+      "listensTo": "Lắng nghe",
+      "source": "Nguồn",
+      "failedEvents": "Sự kiện thất bại"
+    },
+    "actions": {
+      "retry": "Thử lại",
+      "retryAll": "Thử lại tất cả sự kiện thất bại",
+      "retryMatching": "Thử lại tất cả sự kiện khớp",
+      "discard": "Loại bỏ",
+      "refresh": "Làm mới"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Không có sự kiện thất bại",
+        "description": "Các sự kiện thất bại vĩnh viễn sẽ được giữ lại đây một thời gian, để bạn có thể khắc phục nguyên nhân và thử lại."
+      },
+      "filtered": {
+        "heading": "Không có kết quả",
+        "description": "Không có sự kiện thất bại nào khớp với tiêu chí lọc hiện tại."
+      }
+    },
+    "retry": {
+      "title_other": "Thử lại {{count}} sự kiện?",
+      "titleSome_other": "Thử lại {{retryable}} trên {{count}} sự kiện?",
+      "titleNone_other": "Các sự kiện này không thể thử lại",
+      "titleLoading": "Thử lại sự kiện?",
+      "checking": "Đang kiểm tra những sự kiện nào có thể thử lại.",
+      "description": "Các trình đăng ký đã thành công trước đó sẽ không chạy lại.",
+      "nothing": "Không còn sự kiện thất bại nào để thử lại.",
+      "staysLabel_other": "{{count}} sự kiện vẫn thất bại",
+      "staysMissing_other": "Các trình đăng ký thất bại không còn được đăng ký. Hãy đăng ký lại để thử lại.",
+      "staysNoSubscriber": "Không còn trình đăng ký nào để chạy.",
+      "confirm_other": "Thử lại {{count}} sự kiện",
+      "success_other": "{{count}} sự kiện đã được xếp lại vào hàng đợi",
+      "skipped_other": "{{count}} sự kiện vẫn thất bại",
+      "droppedLabel": "Các trình đăng ký đã gỡ sẽ bị bỏ sót",
+      "dropped_other": "Các trình đăng ký này cũng thất bại, nhưng không còn được đăng ký. Khi các trình đăng ký khác thành công, chúng sẽ không bao giờ xử lý những sự kiện này.",
+      "unverifiedLabel": "Kiểm tra trình đăng ký còn tồn tại",
+      "unverified_other": "Các trình đăng ký không có ID đã thất bại ở {{count}} sự kiện trong số này, và máy chủ này không đăng ký chúng. Nếu worker của bạn cũng không đăng ký chúng, chúng sẽ không bao giờ xử lý các sự kiện này, và các sự kiện sẽ bị xóa nếu không còn trình đăng ký nào khác."
+    },
+    "discard": {
+      "title_other": "Loại bỏ {{count}} sự kiện?",
+      "description_other": "Các sự kiện sẽ bị xóa, và những trình đăng ký thất bại sẽ không bao giờ xử lý chúng. Hành động này không thể hoàn tác.",
+      "success_other": "{{count}} sự kiện đã được loại bỏ"
+    },
+    "queue": {
+      "updatedAt": "Cập nhật {{time}}",
+      "summary": {
+        "ready": "Sẵn sàng gửi",
+        "readyDetail": "{{delivering}} đang gửi, {{ready}} sẵn sàng",
+        "scheduled": "Đã lên lịch",
+        "scheduledDetail": "{{retrying}} đang thử lại, {{scheduled}} vào thời điểm đã đặt",
+        "blocked": "Bị chặn hoặc tạm giữ",
+        "blockedDetail": "{{blocked}} đang chờ theo khóa, {{held}} trong luồng công việc",
+        "oldest": "Sự kiện sẵn sàng cũ nhất",
+        "oldestDetail": "Thời gian kể từ khi đến hạn"
+      },
+      "state": {
+        "delivering": "Đang gửi",
+        "ready": "Sẵn sàng",
+        "retrying": "Đang thử lại",
+        "scheduled": "Đã lên lịch",
+        "blocked": "Bị chặn",
+        "held": "Tạm giữ"
+      },
+      "delivery": {
+        "delivering": "Ngay bây giờ",
+        "ready": "Worker rảnh tiếp theo",
+        "retrying": "Sau một khoảng trễ",
+        "scheduled": "Vào thời điểm đã đặt",
+        "blocked": "Sau một sự kiện trước đó cùng khóa",
+        "held": "Khi luồng công việc của nó hoàn tất"
+      },
+      "empty": {
+        "heading": "Hàng đợi trống",
+        "description": "Sự kiện sẽ hiển thị ở đây cho đến khi tất cả trình đăng ký của nó đã xử lý xong."
+      },
+      "filtered": {
+        "heading": "Không có kết quả",
+        "description": "Không có sự kiện trong hàng đợi nào khớp với tiêu chí lọc hiện tại."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Các trình đăng ký được đăng ký trong ứng dụng, plugin và module của bạn.",
+      "everyEvent": "Mọi sự kiện",
+      "inProcess": "Cùng tiến trình",
+      "inProcessHint": "Chạy trên instance phát ra sự kiện. Không được xếp vào hàng đợi và không được thử lại.",
+      "notRegisteredHint": "Các sự kiện thất bại có nêu tên trình đăng ký này, nhưng ứng dụng của bạn không còn đăng ký nó.",
+      "empty": {
+        "heading": "Không có trình đăng ký",
+        "description": "Các trình đăng ký bạn thêm vào ứng dụng sẽ hiển thị ở đây."
+      },
+      "filtered": {
+        "heading": "Không có kết quả",
+        "description": "Không có trình đăng ký nào khớp với tìm kiếm của bạn."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Sự kiện này không thể thử lại",
+        "missing_other": "{{ids}} đã thất bại và không còn được đăng ký. Hãy đăng ký lại để thử lại.",
+        "noSubscriber": "Không còn trình đăng ký nào để chạy."
+      },
+      "subscriberStatus": {
+        "succeeded": "Thành công",
+        "failed": "Thất bại",
+        "unfinished": "Chưa hoàn tất",
+        "not_run": "Chưa chạy"
+      },
+      "wontRunAgain": "Sẽ không chạy lại",
+      "notRegisteredHint": "Ứng dụng của bạn không còn đăng ký trình đăng ký này.",
+      "noSubscribers": "Không có trình đăng ký nào được đăng ký cho sự kiện này.",
+      "stacksHidden": "Chỉ hiển thị thông báo lỗi. Bạn không có quyền xem stack trace."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "Các giá trị nhạy cảm đã được ẩn.",
+      "hiddenAudited": "Các giá trị nhạy cảm đã được ẩn. Việc hiển thị chúng sẽ được ghi lại trong nhật ký kiểm tra.",
+      "revealed": "Đang hiển thị toàn bộ payload.",
+      "forbidden": "Các giá trị nhạy cảm đã được ẩn. Bạn không có quyền hiển thị chúng.",
+      "revealAction": "Hiển thị",
+      "hideAction": "Ẩn"
+    },
+    "unsupported": {
+      "heading": "Event bus này không lưu sự kiện",
+      "description": "Dùng Postgres Event Module để xem các sự kiện trong hàng đợi và thử lại các sự kiện thất bại.",
+      "action": "Đọc hướng dẫn cài đặt"
     }
   },
   "productOptions": {
@@ -4112,6 +4396,16 @@
     "save": "Lưu",
     "saveAsNew": "Lưu dưới dạng chế độ xem mới",
     "updateDefaultForEveryone": "Cập nhật mặc định cho mọi người",
-    "updateViewName": "Cập nhật chế độ xem"
+    "updateViewName": "Cập nhật chế độ xem",
+    "saveDialog": {
+      "editTitle": "Sửa tên chế độ xem",
+      "createDescription": "Lưu cấu hình hiện tại của bạn thành một chế độ xem mới",
+      "editDescription": "Đổi tên chế độ xem đã lưu của bạn",
+      "nameLabel": "Tên chế độ xem",
+      "namePlaceholder": "Nhập tên chế độ xem",
+      "nameRequired": "Tên là bắt buộc",
+      "nameEmpty": "Tên không được để trống",
+      "update": "Cập nhật"
+    }
   }
 }

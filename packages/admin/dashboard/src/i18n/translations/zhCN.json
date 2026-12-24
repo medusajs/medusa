@@ -4,6 +4,8 @@
     "fullList": "全部",
     "ascending": "升序",
     "descending": "降序",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
     "add": "添加",
     "start": "开始",
     "end": "结束",
@@ -3138,6 +3140,162 @@
       }
     }
   },
+  "events": {
+    "domain": "事件",
+    "subtitle": "您的应用程序发出的事件，以及处理这些事件的订阅者。",
+    "tabs": {
+      "failed": "失败",
+      "queue": "队列",
+      "subscribers": "订阅者"
+    },
+    "status": {
+      "failed": "失败"
+    },
+    "unnamedSubscriber": "未命名订阅者",
+    "notRegistered": "未注册",
+    "attemptsOf": "{{attempts}}/{{max}} 次",
+    "fields": {
+      "event": "事件",
+      "eventId": "事件 ID",
+      "subscriber": "订阅者",
+      "failedSubscriber": "失败的订阅者",
+      "error": "错误",
+      "createdAt": "创建时间",
+      "failedAt": "失败时间",
+      "attempts": "尝试次数",
+      "orderingKey": "排序键",
+      "keptUntil": "保留至",
+      "state": "状态",
+      "delivery": "投递",
+      "listensTo": "监听的事件",
+      "source": "来源",
+      "failedEvents": "失败的事件"
+    },
+    "actions": {
+      "retry": "重试",
+      "retryAll": "重试全部失败事件",
+      "retryMatching": "重试所有匹配项",
+      "discard": "丢弃",
+      "refresh": "刷新"
+    },
+    "failed": {
+      "empty": {
+        "heading": "没有失败的事件",
+        "description": "彻底失败的事件会在此处保留一段时间，以便您修复原因后重试。"
+      },
+      "filtered": {
+        "heading": "没有结果",
+        "description": "没有失败的事件符合当前筛选条件。"
+      }
+    },
+    "retry": {
+      "title_other": "重试 {{count}} 个事件？",
+      "titleSome_other": "重试 {{count}} 个事件中的 {{retryable}} 个？",
+      "titleNone_other": "这些事件无法重试",
+      "titleLoading": "重试事件？",
+      "checking": "正在检查哪些事件可以重试。",
+      "description": "已成功执行的订阅者不会再次运行。",
+      "nothing": "没有剩余的失败事件可供重试。",
+      "staysLabel_other": "{{count}} 个事件将保持失败状态",
+      "staysMissing_other": "失败的订阅者已不再注册。请重新注册后再重试。",
+      "staysNoSubscriber": "没有剩余可运行的订阅者。",
+      "confirm_other": "重试 {{count}} 个事件",
+      "success_other": "已重新排队 {{count}} 个事件",
+      "skipped_other": "{{count}} 个事件仍保持失败状态",
+      "droppedLabel": "已移除的订阅者将无法处理",
+      "dropped_other": "这些订阅者也已失败，但已不再注册。当其他订阅者成功后，它们将永远不会处理这些事件。",
+      "unverifiedLabel": "请确认订阅者仍然存在",
+      "unverified_other": "没有 ID 的订阅者导致其中 {{count}} 个事件失败，而此服务器不会注册它们。如果您的工作进程也不注册它们，它们将永远无法处理这些事件；若再没有其他订阅者，这些事件将被删除。"
+    },
+    "discard": {
+      "title_other": "丢弃 {{count}} 个事件？",
+      "description_other": "这些事件将被删除，其失败的订阅者将永远无法处理它们。此操作无法撤消。",
+      "success_other": "已丢弃 {{count}} 个事件"
+    },
+    "queue": {
+      "updatedAt": "更新于 {{time}}",
+      "summary": {
+        "ready": "准备投递",
+        "readyDetail": "{{delivering}} 个投递中，{{ready}} 个待投递",
+        "scheduled": "已计划",
+        "scheduledDetail": "{{retrying}} 个重试中，{{scheduled}} 个定时投递",
+        "blocked": "已阻塞或暂停",
+        "blockedDetail": "{{blocked}} 个因其键而被阻塞，{{held}} 个因工作流而暂停",
+        "oldest": "最早的待投递事件",
+        "oldestDetail": "自到期以来的时长"
+      },
+      "state": {
+        "delivering": "投递中",
+        "ready": "待投递",
+        "retrying": "重试中",
+        "scheduled": "已计划",
+        "blocked": "已阻塞",
+        "held": "已暂停"
+      },
+      "delivery": {
+        "delivering": "立即",
+        "ready": "下一个空闲工作进程",
+        "retrying": "延迟之后",
+        "scheduled": "在设定时间",
+        "blocked": "该键的前一个事件之后",
+        "held": "工作流完成时"
+      },
+      "empty": {
+        "heading": "队列为空",
+        "description": "事件会一直显示在此处，直到所有订阅者都处理完毕。"
+      },
+      "filtered": {
+        "heading": "没有结果",
+        "description": "没有排队中的事件符合当前筛选条件。"
+      }
+    },
+    "subscribers": {
+      "subtitle": "在您的应用程序、插件和模块中注册的订阅者。",
+      "everyEvent": "所有事件",
+      "inProcess": "进程内",
+      "inProcessHint": "在发出事件的实例上运行，不会排队或重试。",
+      "notRegisteredHint": "失败的事件引用了此订阅者，但您的应用程序已不再注册它。",
+      "empty": {
+        "heading": "没有订阅者",
+        "description": "您添加到应用程序中的订阅者将显示在此处。"
+      },
+      "filtered": {
+        "heading": "没有结果",
+        "description": "没有订阅者符合您的搜索条件。"
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "此事件无法重试",
+        "missing_other": "{{ids}} 失败，且已不再注册。请重新注册后再重试。",
+        "noSubscriber": "没有剩余可运行的订阅者。"
+      },
+      "subscriberStatus": {
+        "succeeded": "成功",
+        "failed": "失败",
+        "unfinished": "未完成",
+        "not_run": "未运行"
+      },
+      "wontRunAgain": "不会再次运行",
+      "notRegisteredHint": "您的应用程序已不再注册此订阅者。",
+      "noSubscribers": "没有为此事件注册任何订阅者。",
+      "stacksHidden": "仅显示错误信息。您没有查看堆栈跟踪的权限。"
+    },
+    "payload": {
+      "header": "载荷",
+      "hidden": "敏感值已隐藏。",
+      "hiddenAudited": "敏感值已隐藏。显示这些值的操作将记录在审计日志中。",
+      "revealed": "正在显示完整载荷。",
+      "forbidden": "敏感值已隐藏。您没有显示这些值的权限。",
+      "revealAction": "显示",
+      "hideAction": "隐藏"
+    },
+    "unsupported": {
+      "heading": "此事件总线不保留事件",
+      "description": "使用 Postgres 事件模块可查看排队中的事件，并重试失败的事件。",
+      "action": "阅读设置指南"
+    }
+  },
   "translations": {
     "domain": "翻译",
     "settings": {
@@ -3605,8 +3763,132 @@
     "progressLabel": "进度",
     "stepsCompletedLabel_one": "已完成 {{completed}}/{{count}} 步",
     "stepsCompletedLabel_other": "已完成 {{completed}}/{{count}} 步",
+    "views": {
+      "label": "按进度筛选",
+      "all": "全部",
+      "in_progress": "进行中",
+      "needs_attention": "需要处理",
+      "finished": "已完成"
+    },
+    "fields": {
+      "workflow": "工作流",
+      "notableStep": "当前或失败的步骤",
+      "duration": "耗时",
+      "started": "开始时间",
+      "startedBy": "发起方",
+      "runId": "运行 ID",
+      "keptUntil": "保留至"
+    },
+    "scheduledFor": "任务，{{date}}",
+    "notFinished": "未完成",
+    "noExpiry": "无过期日期",
+    "startedBy": {
+      "workflow": "其他工作流",
+      "job": "任务计划",
+      "code": "API 或代码"
+    },
+    "status": {
+      "pending": "未开始",
+      "running": "运行中",
+      "waiting": "等待中",
+      "compensating": "回滚中",
+      "succeeded": "成功",
+      "compensated": "已回滚",
+      "cancelled": "已取消",
+      "failed": "回滚失败"
+    },
+    "stepStatus": {
+      "pending": "未开始",
+      "running": "运行中",
+      "waiting": "等待中",
+      "retry_scheduled": "重试中",
+      "succeeded": "成功",
+      "skipped": "已跳过",
+      "failed": "失败",
+      "timed_out": "已超时",
+      "compensating": "回滚中",
+      "compensated": "已回滚",
+      "compensation_failed": "回滚失败",
+      "not_reached": "未到达"
+    },
+    "run": {
+      "again": "再次运行",
+      "title": "运行 {{name}}？",
+      "confirm": "运行",
+      "againDescription": "这将使用相同的输入启动一次新的执行。工作流执行的任何操作（例如创建记录或发送邮件）都会再次发生。",
+      "success": "{{name}} 已启动",
+      "failed": "{{name}} 失败"
+    },
+    "cancel": {
+      "action": "取消执行",
+      "keep": "继续运行",
+      "title": "取消此执行？",
+      "description": "已完成的步骤将在支持的情况下回滚。之后无法恢复该执行。",
+      "success": "执行已取消",
+      "revertFailed": "执行已取消，但部分步骤无法回滚"
+    },
+    "notice": {
+      "failedTitle": "{{step}} 失败",
+      "timedOutTitle": "{{step}} 已超时",
+      "revertFailedTitle_other": "{{count}} 个步骤无法回滚，数据可能不一致",
+      "revertFailedBody": "回滚 {{step}} 失败：{{message}}。请修复原因后重试回滚。",
+      "failedBody": "执行已停止，且无法回滚。",
+      "retryRevert": "重试回滚",
+      "retryRevertSuccess": "剩余步骤已回滚",
+      "retryRevertFailed": "仍有部分步骤无法回滚",
+      "waitingTitle": "正在等待对 {{step}} 的响应",
+      "waitingBody": "此步骤将在您的应用程序或用户做出响应后完成。",
+      "waitingDeadline": "如果到 {{date}} 仍无响应，此步骤将超时。",
+      "retryingTitle": "正在重试 {{step}}",
+      "retryingBody": "第 {{attempt}} 次尝试失败：{{message}}"
+    },
+    "completeStep": {
+      "action": "完成步骤",
+      "description": "执行将继续运行此步骤之后的步骤。此操作无法撤消。",
+      "outputLabel": "输出",
+      "outputHint": "后续步骤接收此步骤结果的 JSON。",
+      "invalidJson": "请输入有效的 JSON",
+      "success": "步骤已完成"
+    },
+    "failStep": {
+      "action": "使步骤失败",
+      "title": "使 {{step}} 失败？",
+      "description": "如果该步骤已没有剩余重试次数，执行将失败，且其已完成的步骤将被回滚。",
+      "reason": "已在管理后台手动设为失败",
+      "success": "步骤已设为失败"
+    },
+    "steps": {
+      "title": "步骤",
+      "step": "步骤",
+      "nested": "嵌套",
+      "async": "异步",
+      "selected": "所选步骤",
+      "attempts": "尝试次数",
+      "timesOut": "超时时间",
+      "maxRetries": "重试次数",
+      "revertible": "可回滚",
+      "yes": "是",
+      "no": "否",
+      "none": "无",
+      "nestedExecution": "嵌套执行",
+      "viewExecution": "查看 {{name}}",
+      "error": "错误",
+      "revertError": "回滚错误",
+      "output": "输出",
+      "revertInput": "回滚输入"
+    },
+    "inputTitle": "输入",
+    "resultTitle": "结果",
     "list": {
-      "noRecordsMessage": "尚未执行任何工作流。"
+      "noRecordsMessage": "尚未执行任何工作流。",
+      "empty": {
+        "heading": "没有执行记录",
+        "description": "执行完成后仍被保留的工作流执行记录将显示在此处。"
+      },
+      "filtered": {
+        "heading": "没有结果",
+        "description": "没有执行记录符合当前筛选条件。"
+      }
     },
     "history": {
       "sectionTitle": "历史",
@@ -3980,6 +4262,16 @@
     "saveAsNew": "另存为新视图",
     "updateDefaultForEveryone": "为所有人更新默认视图",
     "updateViewName": "更新视图",
+    "saveDialog": {
+      "editTitle": "编辑视图名称",
+      "createDescription": "将当前配置保存为新视图",
+      "editDescription": "更改已保存视图的名称",
+      "nameLabel": "视图名称",
+      "namePlaceholder": "输入视图名称",
+      "nameRequired": "名称为必填项",
+      "nameEmpty": "名称不能为空",
+      "update": "更新"
+    },
     "prompts": {
       "updateDefault": {
         "title": "更新默认视图",
@@ -4085,6 +4377,8 @@
       "service_zone": "服务区域",
       "file": "文件",
       "audit_log": "审计日志",
+      "event": "事件",
+      "event_payload": "事件载荷",
       "notification": "通知",
       "workflow_execution": "工作流执行",
       "search_index": "搜索索引",
