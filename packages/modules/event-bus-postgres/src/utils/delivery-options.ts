@@ -16,6 +16,7 @@ const KNOWN_OPTIONS = new Set([
   "jobId",
   "deduplication",
   "debounce",
+  "orderingKey",
 ])
 
 /**
@@ -36,6 +37,7 @@ export type DeliveryOptions = {
    * `job:<jobId>` or `dedup:<deduplication id>`, kept apart as in BullMQ.
    */
   dedupId: string | null
+  orderingKey: string | null
   /**
    * Options whose value was invalid and was replaced by the default.
    */
@@ -51,6 +53,8 @@ export type DeliveryOptions = {
  * within what Postgres stores.
  */
 export const MAX_DELAY_MS = 365 * 24 * 60 * 60 * 1000
+// Keeps a key within the btree entry size of the ordering indexes.
+export const MAX_ORDERING_KEY_LENGTH = 512
 
 /**
  * The options a message is delivered with. Message options win over emit
@@ -108,6 +112,8 @@ export function resolveDeliveryOptions(
     priority,
     delayMs,
     dedupId: dedupIdOf(merged),
+    // `emit` rejects an invalid one.
+    orderingKey: merged.orderingKey ?? null,
     invalid,
     clamped,
   }

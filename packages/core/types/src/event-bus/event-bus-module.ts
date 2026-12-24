@@ -1,11 +1,23 @@
 import {
+  EventBusEmitOptions,
   InterceptorSubscriber,
   Message,
   Subscriber,
   SubscriberContext,
 } from "./common"
+import { EventSubscriberDTO, IEventBusStoredEvents } from "./stored-events"
 
-export interface IEventBusModuleService {
+export interface IEventBusModuleService extends Partial<IEventBusStoredEvents> {
+  /**
+   * This method lists the subscribers registered on this instance.
+   *
+   * @returns The subscribers, each with the events it listens to.
+   *
+   * @example
+   * const subscribers = eventModuleService.listSubscribers?.()
+   */
+  listSubscribers?(): EventSubscriberDTO[]
+
   /**
    * This method emits one or more events. Subscribers listening to the event(s) are executed asynchronously.
    *
@@ -22,7 +34,7 @@ export interface IEventBusModuleService {
    */
   emit<T>(
     data: Message<T> | Message<T>[],
-    options?: Record<string, unknown>
+    options?: EventBusEmitOptions
   ): Promise<void>
 
   /**

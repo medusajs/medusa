@@ -1,5 +1,6 @@
 import type {
   ConfigModule,
+  EventBusTypes,
   InternalModuleDeclaration,
   Logger,
   Message,
@@ -32,12 +33,22 @@ import {
 import {
   DeliveryOptions,
   MAX_DELAY_MS,
+  MAX_ORDERING_KEY_LENGTH,
   resolveDeliveryOptions,
   unsupportedOptions,
 } from "../utils/delivery-options"
 import { Dispatcher } from "./dispatcher"
 import {
+  keyBatches,
+  MAX_KEYS_PER_TRANSACTION,
+  retryLockTimeouts,
+  Transaction,
+  withOrderingKeys,
+} from "./ordering"
+import { StoredEvents } from "./stored-events"
+import {
   CLEAR_GROUP,
+  DEAD_ORDERING_KEYS,
   DeadLetterRow,
   INSERT_MESSAGES,
   LIST_DEAD,
@@ -47,10 +58,26 @@ import {
   RETRY_DEAD,
 } from "./sql"
 
-type ApplicationKnex = Parameters<typeof fromKnex>[0]
-type Transactional = {
-  transaction<T>(run: (trx: unknown) => Promise<T>): Promise<T>
+type KnexLike = Parameters<typeof fromKnex>[0]
+/**
+ * A knex instance. Changes to an ordering key's queue run in a transaction.
+ */
+type ApplicationKnex = KnexLike & {
+  transaction<T>(
+    run: (trx: KnexLike) => Promise<T>,
+    config?: { isolationLevel?: "read committed" }
+  ): Promise<T>
 }
+
+const transactionOn =
+  (knex: ApplicationKnex): Transaction =>
+  (run) =>
+    knex.transaction(
+      (trx) => run(fromKnex(trx)),
+      // Ordering relies on each statement seeing what committed before it,
+      // whatever the server's default isolation level.
+      { isolationLevel: "read committed" }
+    )
 
 type InjectedDependencies = {
   logger: Logger
@@ -80,7 +107,18 @@ const DEFAULT_CONCURRENCY = 10
 const DEFAULT_POLL_INTERVAL_MS = 1000
 // Below this, polls keep a database that suspends when unused (Neon) awake.
 const MIN_IDLE_POLL_INTERVAL_MS = 5 * 60 * 1000
-const INTERVAL_OPTIONS = ["pollIntervalMs", "idlePollIntervalMs"] as const
+const MS_OPTIONS = [
+  "pollIntervalMs",
+  "idlePollIntervalMs",
+  "orderingLockTimeoutMs",
+  "orderingHoldTimeoutMs",
+] as const
+// How long an emit, release or retry waits for its ordering keys' lock while
+// holding an application connection.
+const DEFAULT_ORDERING_LOCK_TIMEOUT_MS = 5_000
+// How often a call that already changed some rows tries to lock the keys of
+// the rest, since failing leaves it half done.
+const PARTIAL_LOCK_ATTEMPTS = 3
 // The workflow engine's channel prefix: the event bus wakes a target of its
 // own on the engine's channel, so the two share one Redis notifier.
 const NOTIFIER_CHANNEL_PREFIX = "workflow_engine"
@@ -107,6 +145,10 @@ const MIN_GROUP_RETENTION_MS = 24 * 60 * 60 * 1000
 // 24 days.
 const MAX_GROUPED_DELAY_MS = 2_147_483_647
 const UNIQUE_VIOLATION = "23505"
+// A group's release takes its unkeyed rows, then its keyed ones under their
+// keys' lock. Rows added with new keys meanwhile need another pass; past the
+// last, they stay grouped.
+const MAX_RELEASE_PASSES = 3
 // Monotonic, so the ids of one process sort in emit order, which grouped
 // events are released in and equal priorities are claimed in.
 const nextId = monotonicFactory()
@@ -123,11 +165,13 @@ export default class PostgresEventBusService
   protected readonly supportsInProcessSubscribers = true
 
   readonly #client: SqlClient
+  readonly #transaction: Transaction
   readonly #knex: ApplicationKnex
   readonly #config: ConfigModule | undefined
   readonly #database: ModulesSdkUtils.DispatcherDatabase | undefined
   readonly #ownDatabase: boolean
   readonly #options: EventBusPostgresModuleOptions
+  readonly #storedEvents: StoredEvents
   readonly #warnedOptions = new Set<string>()
   readonly #owner = `evbus_${randomUUID()}`
   #dispatcher: Dispatcher | undefined
@@ -154,7 +198,7 @@ export default class PostgresEventBusService
 
     this.logger_ = logger
     this.#knex = eventBusPostgresConnection
-    this.#options = moduleOptions ?? {}
+    this.#options = withoutDefaultOrderingKey(moduleOptions ?? {}, logger)
     this.#config = eventBusPostgresConfig
     this.#database = eventBusPostgresDatabase
     this.#ownDatabase =
@@ -168,6 +212,19 @@ export default class PostgresEventBusService
         return client.query(sql, params)
       },
     }
+    this.#storedEvents = new StoredEvents({
+      client: this.#client,
+      logger: this.logger_,
+      retentionDays: retentionDays(this.#options.deadLetterRetentionDays),
+      delivers: moduleDeclaration.worker_mode !== "server",
+      subscribersOf: (eventName) => this.#queuedSubscribersOf(eventName),
+      retry: (ids) => this.retryDeadLetters(ids),
+    })
+    const transaction = transactionOn(eventBusPostgresConnection)
+    this.#transaction = (run) => {
+      this.#dispatcher?.activity()
+      return transaction(run)
+    }
 
     const notifier = this.#options.notifier
     if (notifier && (notifier.type !== "redis" || !notifier.url)) {
@@ -176,7 +233,7 @@ export default class PostgresEventBusService
         'The notifier of the Postgres event bus must be { type: "redis", url: "..." }.'
       )
     }
-    for (const key of INTERVAL_OPTIONS) {
+    for (const key of MS_OPTIONS) {
       const value = this.#options[key]
       if (value !== undefined && !(Number.isFinite(value) && value > 0)) {
         throw new MedusaError(
@@ -244,6 +301,7 @@ export default class PostgresEventBusService
 
     this.#dispatcher = new Dispatcher({
       client: fromKnex(knex),
+      transaction: transactionOn(knex),
       owner: this.#owner,
       logger: this.logger_,
       concurrency: this.#options.concurrency ?? DEFAULT_CONCURRENCY,
@@ -252,20 +310,15 @@ export default class PostgresEventBusService
       // A pass that filled this instance's slots left events behind: another
       // instance may take them.
       onBacklog: () => void this.#forwardWake(),
-      sampleIn: (run) =>
-        (knex as unknown as Transactional).transaction((trx) =>
-          run(fromKnex(trx as ApplicationKnex))
-        ),
+      sampleIn: transactionOn(knex),
       subscriberTimeoutMs:
         this.#options.subscriberTimeoutMs ?? DEFAULT_SUBSCRIBER_TIMEOUT_MS,
+      orderingHoldTimeoutMs: this.#options.orderingHoldTimeoutMs,
       acquireTimeoutMs: acquireTimeoutMs(knex),
       deadLetterRetentionDays: retentionDays(
         this.#options.deadLetterRetentionDays
       ),
-      subscribersOf: (eventName) => [
-        ...(this.eventToSubscribersMap.get(eventName) ?? []),
-        ...(this.eventToSubscribersMap.get("*") ?? []),
-      ],
+      subscribersOf: (eventName) => this.#queuedSubscribersOf(eventName),
       toEvent: (row: MessageRow) => ({
         name: row.event_name,
         data: row.data,
@@ -488,6 +541,28 @@ export default class PostgresEventBusService
 
     this.warnUnsupportedOptions(options)
     messages.forEach((message) => this.warnUnsupportedOptions(message.options))
+    // Checked before interceptors and in-process subscribers run.
+    for (const message of messages) {
+      const orderingKey =
+        message.options?.orderingKey === undefined
+          ? options.orderingKey
+          : message.options.orderingKey
+      if (orderingKey === undefined || orderingKey === null) {
+        continue
+      }
+      if (typeof orderingKey !== "string" || orderingKey === "") {
+        throw new MedusaError(
+          MedusaError.Types.INVALID_DATA,
+          `The ordering key of ${message.name} must be a non-empty string, or null for none.`
+        )
+      }
+      if (orderingKey.length > MAX_ORDERING_KEY_LENGTH) {
+        throw new MedusaError(
+          MedusaError.Types.INVALID_DATA,
+          `The ordering key of ${message.name} is ${orderingKey.length} characters long; the Postgres event bus accepts at most ${MAX_ORDERING_KEY_LENGTH}.`
+        )
+      }
+    }
 
     const toEmit = messages.filter(
       (message) => !isPresent(message.metadata?.eventGroupId)
@@ -548,17 +623,66 @@ export default class PostgresEventBusService
       return
     }
 
-    await this.#client.query(INSERT_MESSAGES, [JSON.stringify(rows)])
-    if (published.length) {
-      this.#wake()
+    const ordered = rows.map((row, ord) => ({ ...row, ord }))
+    // A grouped event joins its key only when its group is released.
+    const isKeyed = (row: (typeof ordered)[number]) =>
+      row.status === "pending" && !!row.ordering_key
+    const batches = keyBatches(orderingKeysOf(ordered.filter(isKeyed)))
+    if (!batches.length) {
+      await this.#client.query(INSERT_MESSAGES, [JSON.stringify(ordered)])
     }
+    // A key's rows stay in one batch, in emit order; unkeyed rows go with the
+    // first.
+    let stored = !batches.length
+    try {
+      for (const [index, batch] of batches.entries()) {
+        const inBatch = new Set(batch)
+        const part = ordered.filter((row) =>
+          isKeyed(row) ? inBatch.has(row.ordering_key!) : index === 0
+        )
+        await this.#withKeys(batch, stored, (client) =>
+          client.query(INSERT_MESSAGES, [JSON.stringify(part)])
+        )
+        stored = true
+      }
+    } finally {
+      // Also when a later batch failed: the earlier ones are stored.
+      if (stored && published.length) {
+        this.#wake()
+      }
+    }
+  }
+
+  /**
+   * Runs a change to the queues of `keys` under their locks. With `partial`,
+   * the call already changed other rows, so a lock timeout is tried again.
+   */
+  async #withKeys<T>(
+    keys: string[],
+    partial: boolean,
+    run: (client: SqlClient) => Promise<T>
+  ): Promise<T> {
+    const { result } = await retryLockTimeouts(
+      partial ? PARTIAL_LOCK_ATTEMPTS : 1,
+      () =>
+        withOrderingKeys(
+          this.#transaction,
+          keys,
+          this.#options.orderingLockTimeoutMs ??
+            DEFAULT_ORDERING_LOCK_TIMEOUT_MS,
+          run
+        )
+    )
+    return result
   }
 
   /**
    * Makes the group's events deliverable. The rows are taken first, so when a
    * group is released twice only one release runs interceptors and in-process
    * subscribers. Events without a queued subscriber, or whose dedup id is
-   * already pending, are dropped.
+   * already pending, are dropped. If taking some of the rows fails, those
+   * taken are still seen through before the call rejects, and releasing the
+   * group again takes the rest.
    */
   async releaseGroupedEvents(eventGroupId: string): Promise<void> {
     if (!eventGroupId) {
@@ -566,14 +690,14 @@ export default class PostgresEventBusService
     }
 
     const publishedAt = new Date()
-    const { rows } = await this.#client.query<ReleasedRow>(RELEASE_GROUP, [
-      eventGroupId,
-      this.queuedEventNames(),
-      publishedAt.toISOString(),
-    ])
-    if (!rows.length) {
-      return
+    const rows: ReleasedRow[] = []
+    let failure: { error: unknown } | undefined
+    try {
+      await this.#takeGroup(eventGroupId, publishedAt, rows)
+    } catch (error) {
+      failure = { error }
     }
+    rows.sort((a, b) => (a.id! < b.id! ? -1 : 1))
 
     const events = rows.map((row) => ({
       name: row.event_name,
@@ -591,6 +715,54 @@ export default class PostgresEventBusService
     )
     if (rows.some((row) => row.released)) {
       this.#wake()
+    }
+    if (failure) {
+      throw failure.error
+    }
+  }
+
+  /**
+   * Takes the group's rows into `taken`, releasing those with a queued subscriber. The
+   * first pass takes the rows without an ordering key, and reports the keys of
+   * the rest, which passes under those keys' lock take, a batch of keys each:
+   * a group without keyed rows is released in one statement. A keyed row
+   * added to the group with a new key during a pass needs another pass, which
+   * `MAX_RELEASE_PASSES` allows beyond the batches.
+   */
+  async #takeGroup(
+    eventGroupId: string,
+    publishedAt: Date,
+    taken: ReleasedRow[]
+  ) {
+    let keys: string[] = []
+    let left: string[] = []
+    let passes = MAX_RELEASE_PASSES
+    for (let pass = 0; pass < passes; pass++) {
+      const release = (client: SqlClient) =>
+        client.query<ReleasedRow>(RELEASE_GROUP, [
+          eventGroupId,
+          this.queuedEventNames(),
+          publishedAt.toISOString(),
+          keys,
+        ])
+      const { rows } = keys.length
+        ? // The callers of a release only log its failure, so it tries hard.
+          await this.#withKeys(keys, true, release)
+        : await release(this.#client)
+      taken.push(...rows.filter((row) => row.id !== null))
+      left = rows[0]?.keys_left ?? []
+      if (pass === 0) {
+        passes += Math.max(0, keyBatches(left).length - 1)
+      }
+      keys = left.slice(0, MAX_KEYS_PER_TRANSACTION)
+      if (!keys.length) {
+        break
+      }
+    }
+    if (left.length) {
+      this.logger_.warn(
+        `Event bus: ${left.length} ordering key(s) of group ${eventGroupId} got rows while the group was released, and they stay grouped; release the group again to deliver them.`
+      )
     }
   }
 
@@ -640,21 +812,88 @@ export default class PostgresEventBusService
     if (!ids.length) {
       return []
     }
-    let rows: { id: string }[]
+    const keys = (
+      await this.#client.query<{ key: string }>(DEAD_ORDERING_KEYS, [ids])
+    ).rows.map(({ key }) => key)
+    const retried: string[] = []
+    // Unkeyed dead letters first, then a batch of keys per transaction. Only
+    // dead letters of the locked keys are retried, so one that became dead
+    // after the keys were read stays dead.
     try {
-      ;({ rows } = await this.#client.query<{ id: string }>(RETRY_DEAD, [ids]))
-    } catch (error) {
-      if ((error as { code?: string }).code !== UNIQUE_VIOLATION) {
-        throw error
+      for (const batch of [null, ...keyBatches(keys)]) {
+        const retry = (client: SqlClient) =>
+          client.query<{ id: string }>(RETRY_DEAD, [ids, batch])
+        const retryOnce = async () =>
+          batch
+            ? (await this.#withKeys(batch, retried.length > 0, retry)).rows
+            : (await retry(this.#client)).rows
+        let rows: { id: string }[]
+        try {
+          rows = await retryOnce()
+        } catch (error) {
+          if ((error as { code?: string }).code !== UNIQUE_VIOLATION) {
+            throw error
+          }
+          // A row with the same dedup id became pending after the check: the
+          // second run sees it and leaves that dead letter dead.
+          rows = await retryOnce()
+        }
+        retried.push(...rows.map((row) => row.id))
       }
-      // A row with the same dedup id became pending after the check: the
-      // second run sees it and leaves that dead letter dead.
-      ;({ rows } = await this.#client.query<{ id: string }>(RETRY_DEAD, [ids]))
+    } finally {
+      // Also when a later batch failed: the earlier ones are pending.
+      if (retried.length) {
+        this.#wake()
+      }
     }
-    if (rows.length) {
-      this.#wake()
-    }
-    return rows.map((row) => row.id)
+    return retried
+  }
+
+  async listAndCountFailedEvents(
+    filters: EventBusTypes.FilterableFailedEventProps = {},
+    config: { skip?: number; take?: number; order?: "ASC" | "DESC" } = {}
+  ) {
+    return await this.#storedEvents.listAndCountFailed(filters, config)
+  }
+
+  async retrieveFailedEvent(id: string) {
+    return await this.#storedEvents.retrieveFailed(id)
+  }
+
+  async countFailedEventsBySubscriber() {
+    return await this.#storedEvents.countFailedBySubscriber()
+  }
+
+  async previewFailedEventsRetry(
+    filters: EventBusTypes.FilterableFailedEventProps
+  ) {
+    return await this.#storedEvents.previewRetry(filters)
+  }
+
+  async retryFailedEvents(filters: EventBusTypes.FilterableFailedEventProps) {
+    return await this.#storedEvents.retryFailed(filters)
+  }
+
+  async discardFailedEvents(ids: string[]) {
+    return await this.#storedEvents.discardFailed(ids)
+  }
+
+  async listAndCountQueuedEvents(
+    filters: EventBusTypes.FilterableQueuedEventProps = {},
+    config: { skip?: number; take?: number } = {}
+  ) {
+    return await this.#storedEvents.listAndCountQueued(filters, config)
+  }
+
+  async retrieveQueueSummary() {
+    return await this.#storedEvents.summarizeQueue()
+  }
+
+  #queuedSubscribersOf(eventName: string) {
+    return [
+      ...(this.eventToSubscribersMap.get(eventName) ?? []),
+      ...(this.eventToSubscribersMap.get("*") ?? []),
+    ]
   }
 
   private hasQueuedSubscriber(eventName: string) {
@@ -748,6 +987,7 @@ export default class PostgresEventBusService
       priority: delivery.priority,
       dedup_id: delivery.dedupId,
       event_group_id: eventGroupId ?? null,
+      ordering_key: delivery.orderingKey,
       delay_ms: delayMs || null,
       status,
       wait_ms: waitMs,
@@ -818,4 +1058,34 @@ function retentionDays(days: number | undefined) {
   return Number.isInteger(days) && days! >= 1
     ? days!
     : DEFAULT_DEAD_LETTER_RETENTION_DAYS
+}
+
+function orderingKeysOf(rows: { ordering_key: string | null }[]): string[] {
+  return [
+    ...new Set(
+      rows.flatMap((row) => (row.ordering_key ? [row.ordering_key] : []))
+    ),
+  ]
+}
+
+/**
+ * A default ordering key would put every event on one key, delivering the
+ * whole bus one event at a time. The type leaves it out; a config written in
+ * JavaScript can still set it.
+ */
+function withoutDefaultOrderingKey(
+  options: EventBusPostgresModuleOptions,
+  logger: Logger
+): EventBusPostgresModuleOptions {
+  const jobOptions = options.jobOptions as
+    | (EventBusPostgresModuleOptions["jobOptions"] & { orderingKey?: unknown })
+    | undefined
+  if (jobOptions?.orderingKey === undefined) {
+    return options
+  }
+  logger.warn(
+    'The Postgres event bus ignores "orderingKey" in jobOptions: set it per emit or message.'
+  )
+  const { orderingKey: _orderingKey, ...rest } = jobOptions
+  return { ...options, jobOptions: rest }
 }

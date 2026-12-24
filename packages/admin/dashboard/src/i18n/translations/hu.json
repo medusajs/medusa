@@ -4,6 +4,8 @@
     "fullList": "Összes",
     "ascending": "Növekvő",
     "descending": "Csökkenő",
+    "showPassword": "Jelszó megjelenítése",
+    "hidePassword": "Jelszó elrejtése",
     "add": "Hozzáadás",
     "start": "Kezdés",
     "end": "Vége",
@@ -3149,6 +3151,176 @@
       }
     }
   },
+  "events": {
+    "domain": "Események",
+    "subtitle": "Az alkalmazás által kibocsátott események és az azokat kezelő feliratkozók.",
+    "tabs": {
+      "failed": "Sikertelen",
+      "queue": "Várólista",
+      "subscribers": "Feliratkozók"
+    },
+    "status": {
+      "failed": "Sikertelen"
+    },
+    "unnamedSubscriber": "Névtelen feliratkozó",
+    "notRegistered": "Nincs regisztrálva",
+    "attemptsOf": "{{attempts}} / {{max}}",
+    "fields": {
+      "event": "Esemény",
+      "eventId": "Esemény azonosító",
+      "subscriber": "Feliratkozó",
+      "failedSubscriber": "Sikertelen feliratkozó",
+      "error": "Hiba",
+      "createdAt": "Létrehozva",
+      "failedAt": "Sikertelen ekkor",
+      "attempts": "Próbálkozások",
+      "orderingKey": "Sorrendi kulcs",
+      "keptUntil": "Megőrizve eddig",
+      "state": "Állapot",
+      "delivery": "Kézbesítés",
+      "listensTo": "Erre figyel",
+      "source": "Forrás",
+      "failedEvents": "Sikertelen események"
+    },
+    "actions": {
+      "retry": "Újrapróbálás",
+      "retryAll": "Összes sikertelen újrapróbálása",
+      "retryMatching": "Összes egyező újrapróbálása",
+      "discard": "Elvetés",
+      "refresh": "Frissítés"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Nincsenek sikertelen események",
+        "description": "A véglegesen sikertelen események egy ideig itt maradnak meg, hogy kijavíthassa az okot, és újrapróbálhassa őket."
+      },
+      "filtered": {
+        "heading": "Nincs találat",
+        "description": "Egyetlen sikertelen esemény sem felel meg a jelenlegi szűrési feltételeknek."
+      }
+    },
+    "retry": {
+      "title_one": "Újrapróbálja a(z) {{count}} eseményt?",
+      "title_other": "Újrapróbálja a(z) {{count}} eseményt?",
+      "titleSome_one": "Újrapróbálja? {{retryable}} a(z) {{count}} eseményből újrapróbálható.",
+      "titleSome_other": "Újrapróbálja? {{retryable}} a(z) {{count}} eseményből újrapróbálható.",
+      "titleNone_one": "Ezt az eseményt nem lehet újrapróbálni",
+      "titleNone_other": "Ezeket az eseményeket nem lehet újrapróbálni",
+      "titleLoading": "Újrapróbálja az eseményeket?",
+      "checking": "Annak ellenőrzése, hogy mely események próbálhatók újra.",
+      "description": "A már sikeres feliratkozók nem futnak le újra.",
+      "nothing": "Nincs több újrapróbálható sikertelen esemény.",
+      "staysLabel_one": "{{count}} esemény sikertelen marad",
+      "staysLabel_other": "{{count}} esemény sikertelen marad",
+      "staysMissing_one": "A sikertelen feliratkozót már nem regisztrálják. Regisztrálja újra az újrapróbálkozáshoz.",
+      "staysMissing_other": "A sikertelen feliratkozókat már nem regisztrálják. Regisztrálja őket újra az újrapróbálkozáshoz.",
+      "staysNoSubscriber": "Nincs több futtatható feliratkozó.",
+      "confirm_one": "{{count}} esemény újrapróbálása",
+      "confirm_other": "{{count}} esemény újrapróbálása",
+      "success_one": "{{count}} esemény újra sorba került",
+      "success_other": "{{count}} esemény újra sorba került",
+      "skipped_one": "{{count}} esemény sikertelen maradt",
+      "skipped_other": "{{count}} esemény sikertelen maradt",
+      "droppedLabel": "Az eltávolított feliratkozók kimaradnak",
+      "dropped_one": "Ez a feliratkozó is sikertelen volt, de már nincs regisztrálva. A többiek sikeres futása után soha nem fogja kezelni ezeket az eseményeket.",
+      "dropped_other": "Ezek a feliratkozók is sikertelenek voltak, de már nincsenek regisztrálva. A többiek sikeres futása után soha nem fogják kezelni ezeket az eseményeket.",
+      "unverifiedLabel": "Ellenőrizze, hogy a feliratkozó még létezik",
+      "unverified_one": "Egy azonosító nélküli feliratkozó {{count}} ezen eseménynél hibázott, de ez a kiszolgáló nem regisztrálja. Ha a munkafolyamatai sem regisztrálják, soha nem fogja kezelni az eseményt, amely törlődik, ha nem marad más feliratkozó.",
+      "unverified_other": "Azonosító nélküli feliratkozók {{count}} ezen eseménynél hibáztak, de ez a kiszolgáló nem regisztrálja őket. Ha a munkafolyamataik sem regisztrálják, soha nem fogják kezelni az eseményeket, amelyek törlődnek, ha nem marad más feliratkozó."
+    },
+    "discard": {
+      "title_one": "Elveti a(z) {{count}} eseményt?",
+      "title_other": "Elveti a(z) {{count}} eseményt?",
+      "description_one": "Az esemény törlődik, és a hozzá tartozó sikertelen feliratkozók soha nem fogják kezelni. Ez nem vonható vissza.",
+      "description_other": "Az események törlődnek, és a hozzájuk tartozó sikertelen feliratkozók soha nem fogják kezelni azokat. Ez nem vonható vissza.",
+      "success_one": "{{count}} esemény elvetve",
+      "success_other": "{{count}} esemény elvetve"
+    },
+    "queue": {
+      "updatedAt": "Frissítve: {{time}}",
+      "summary": {
+        "ready": "Kézbesítésre kész",
+        "readyDetail": "{{delivering}} kézbesítés alatt, {{ready}} kész",
+        "scheduled": "Ütemezett",
+        "scheduledDetail": "{{retrying}} újrapróbálás alatt, {{scheduled}} meghatározott időpontra ütemezve",
+        "blocked": "Blokkolt vagy visszatartott",
+        "blockedDetail": "{{blocked}} a kulcsa mögött vár, {{held}} munkafolyamatban visszatartva",
+        "oldest": "Legrégebbi kész esemény",
+        "oldestDetail": "Az esedékesség óta eltelt idő"
+      },
+      "state": {
+        "delivering": "Kézbesítés alatt",
+        "ready": "Kész",
+        "retrying": "Újrapróbálás alatt",
+        "scheduled": "Ütemezett",
+        "blocked": "Blokkolt",
+        "held": "Visszatartva"
+      },
+      "delivery": {
+        "delivering": "Most",
+        "ready": "Következő szabad munkavégző",
+        "retrying": "Késleltetés után",
+        "scheduled": "Meghatározott időpontban",
+        "blocked": "Ugyanezen kulcs korábbi eseménye után",
+        "held": "Munkafolyamata befejezésekor"
+      },
+      "empty": {
+        "heading": "A várólista üres",
+        "description": "Az események addig látszanak itt, amíg minden feliratkozójuk le nem kezelte őket."
+      },
+      "filtered": {
+        "heading": "Nincs találat",
+        "description": "Egyetlen sorban álló esemény sem felel meg a jelenlegi szűrési feltételeknek."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Az alkalmazásában, bővítményeiben és moduljaiban regisztrált feliratkozók.",
+      "everyEvent": "Minden esemény",
+      "inProcess": "Folyamaton belül",
+      "inProcessHint": "Az eseményt kibocsátó példányon fut. Nem kerül sorba, és nem próbálkozik újra.",
+      "notRegisteredHint": "A sikertelen események ezt a feliratkozót nevezik meg, de az alkalmazás már nem regisztrálja.",
+      "empty": {
+        "heading": "Nincsenek feliratkozók",
+        "description": "Az alkalmazáshoz adott feliratkozók itt jelennek meg."
+      },
+      "filtered": {
+        "heading": "Nincs találat",
+        "description": "Egyetlen feliratkozó sem felel meg a keresésnek."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Ezt az eseményt nem lehet újrapróbálni",
+        "missing_one": "{{ids}} sikertelen volt, és már nincs regisztrálva. Regisztrálja újra az újrapróbálkozáshoz.",
+        "missing_other": "{{ids}} sikertelenek voltak, és már nincsenek regisztrálva. Regisztrálja őket újra az újrapróbálkozáshoz.",
+        "noSubscriber": "Nincs több futtatható feliratkozó."
+      },
+      "subscriberStatus": {
+        "succeeded": "Sikeres",
+        "failed": "Sikertelen",
+        "unfinished": "Nem fejeződött be",
+        "not_run": "Nem futott le"
+      },
+      "wontRunAgain": "Nem fut le újra",
+      "notRegisteredHint": "Az alkalmazás már nem regisztrálja ezt a feliratkozót.",
+      "noSubscribers": "Ehhez az eseményhez nincs regisztrált feliratkozó.",
+      "stacksHidden": "Csak a hibaüzenetek láthatók. Nincs jogosultsága a hívási veremkövetések megtekintéséhez."
+    },
+    "payload": {
+      "header": "Adattartalom",
+      "hidden": "Az érzékeny értékek el vannak rejtve.",
+      "hiddenAudited": "Az érzékeny értékek el vannak rejtve. A megjelenítésük bekerül az auditnaplókba.",
+      "revealed": "A teljes adattartalom látható.",
+      "forbidden": "Az érzékeny értékek el vannak rejtve. Nincs jogosultsága a megjelenítésükhöz.",
+      "revealAction": "Megjelenítés",
+      "hideAction": "Elrejtés"
+    },
+    "unsupported": {
+      "heading": "Ez az eseménybusz nem tárolja az eseményeket",
+      "description": "A várólistázott események megtekintéséhez és a sikertelen események újrapróbálásához használja a Postgres eseménymodult.",
+      "action": "Olvassa el a beállítási útmutatót"
+    }
+  },
   "translations": {
     "domain": "Fordítások",
     "settings": {
@@ -3618,8 +3790,133 @@
     "progressLabel": "Haladás",
     "stepsCompletedLabel_one": "{{completed}} a(z) {{count}} lépésből",
     "stepsCompletedLabel_other": "{{completed}} a(z) {{count}} lépésből",
+    "views": {
+      "label": "Szűrés előrehaladás szerint",
+      "all": "Összes",
+      "in_progress": "Folyamatban",
+      "needs_attention": "Beavatkozást igényel",
+      "finished": "Befejezett"
+    },
+    "fields": {
+      "workflow": "Munkafolyamat",
+      "notableStep": "Aktuális vagy sikertelen lépés",
+      "duration": "Időtartam",
+      "started": "Elindítva",
+      "startedBy": "Elindította",
+      "runId": "Futtatási azonosító",
+      "keptUntil": "Megőrizve eddig"
+    },
+    "scheduledFor": "Feladat, {{date}}",
+    "notFinished": "Nem fejeződött be",
+    "noExpiry": "Nincs lejárati dátum",
+    "startedBy": {
+      "workflow": "Másik munkafolyamat",
+      "job": "Feladatütemezés",
+      "code": "API vagy kód"
+    },
+    "status": {
+      "pending": "Nem indult el",
+      "running": "Fut",
+      "waiting": "Várakozik",
+      "compensating": "Visszavonás folyamatban",
+      "succeeded": "Sikeres",
+      "compensated": "Visszavonva",
+      "cancelled": "Megszakítva",
+      "failed": "Visszavonás sikertelen"
+    },
+    "stepStatus": {
+      "pending": "Nem indult el",
+      "running": "Fut",
+      "waiting": "Várakozik",
+      "retry_scheduled": "Újrapróbálás",
+      "succeeded": "Sikeres",
+      "skipped": "Kihagyva",
+      "failed": "Sikertelen",
+      "timed_out": "Időtúllépés",
+      "compensating": "Visszavonás folyamatban",
+      "compensated": "Visszavonva",
+      "compensation_failed": "Visszavonás sikertelen",
+      "not_reached": "Nem jutott el idáig"
+    },
+    "run": {
+      "again": "Újrafuttatás",
+      "title": "Futtatja a(z) {{name}} munkafolyamatot?",
+      "confirm": "Futtatás",
+      "againDescription": "Ez új végrehajtást indít ugyanazzal a bemenettel. A munkafolyamat minden művelete, például rekordok létrehozása vagy e-mailek küldése, újra megtörténik.",
+      "success": "A(z) {{name}} elindult",
+      "failed": "A(z) {{name}} sikertelen"
+    },
+    "cancel": {
+      "action": "Végrehajtás megszakítása",
+      "keep": "Futás folytatása",
+      "title": "Megszakítja ezt a végrehajtást?",
+      "description": "A már befejezett lépések – ahol ezt támogatják – visszavonásra kerülnek. A végrehajtást utána nem lehet folytatni.",
+      "success": "A végrehajtás megszakítva",
+      "revertFailed": "A végrehajtás megszakítva, de néhány lépést nem lehetett visszavonni"
+    },
+    "notice": {
+      "failedTitle": "A(z) {{step}} sikertelen",
+      "timedOutTitle": "A(z) {{step}} időtúllépés miatt leállt",
+      "revertFailedTitle_one": "{{count}} lépést nem lehetett visszavonni, ezért az adatok ellentmondásosak lehetnek",
+      "revertFailedTitle_other": "{{count}} lépést nem lehetett visszavonni, ezért az adatok ellentmondásosak lehetnek",
+      "revertFailedBody": "A(z) {{step}} visszavonása sikertelen: {{message}}. Hárítsa el az okot, majd próbálja újra a visszavonást.",
+      "failedBody": "A végrehajtás leállt, és nem lehetett visszavonni.",
+      "retryRevert": "Visszavonás újrapróbálása",
+      "retryRevertSuccess": "A hátralévő lépések visszavonásra kerültek",
+      "retryRevertFailed": "Néhány lépést még mindig nem lehet visszavonni",
+      "waitingTitle": "Várakozás a(z) {{step}} lépés válaszára",
+      "waitingBody": "Ez a lépés akkor fejeződik be, amikor az alkalmazás vagy egy felhasználó válaszol.",
+      "waitingDeadline": "Ha {{date}}-ig nem érkezik válasz, a lépés időtúllépés miatt leáll.",
+      "retryingTitle": "A(z) {{step}} újrapróbálása",
+      "retryingBody": "A(z) {{attempt}}. kísérlet sikertelen: {{message}}"
+    },
+    "completeStep": {
+      "action": "Lépés befejezése",
+      "description": "A végrehajtás a lépés utáni lépésekkel folytatódik. Ezt nem lehet visszavonni.",
+      "outputLabel": "Kimenet",
+      "outputHint": "JSON, amelyet a későbbi lépések eredményként kapnak meg ettől a lépéstől.",
+      "invalidJson": "Adjon meg érvényes JSON-t",
+      "success": "A lépés befejeződött"
+    },
+    "failStep": {
+      "action": "Lépés sikertelenné tétele",
+      "title": "Sikertelennek jelöli a(z) {{step}} lépést?",
+      "description": "Ha a lépésnek nincs több újrapróbálkozása, a végrehajtás sikertelen lesz, és a befejezett lépései visszavonásra kerülnek.",
+      "reason": "Kézzel, az adminisztrációs felületről sikertelenítve",
+      "success": "A lépés sikertelen"
+    },
+    "steps": {
+      "title": "Lépések",
+      "step": "Lépés",
+      "nested": "Beágyazott",
+      "async": "Aszinkron",
+      "selected": "Kiválasztott lépés",
+      "attempts": "Próbálkozások",
+      "timesOut": "Időtúllépés",
+      "maxRetries": "Újrapróbálkozások",
+      "revertible": "Visszavonható",
+      "yes": "Igen",
+      "no": "Nem",
+      "none": "Nincs",
+      "nestedExecution": "Beágyazott végrehajtás",
+      "viewExecution": "A(z) {{name}} megtekintése",
+      "error": "Hiba",
+      "revertError": "Visszavonási hiba",
+      "output": "Kimenet",
+      "revertInput": "Visszavonási bemenet"
+    },
+    "inputTitle": "Bemenet",
+    "resultTitle": "Eredmény",
     "list": {
-      "noRecordsMessage": "Még nem hajtottak végre munkafolyamatokat."
+      "noRecordsMessage": "Még nem hajtottak végre munkafolyamatokat.",
+      "empty": {
+        "heading": "Nincsenek végrehajtások",
+        "description": "A befejezés után megőrzött munkafolyamat-végrehajtások itt jelennek meg."
+      },
+      "filtered": {
+        "heading": "Nincs találat",
+        "description": "Egyetlen végrehajtás sem felel meg a jelenlegi szűrőknek."
+      }
     },
     "history": {
       "sectionTitle": "Előzmények",
@@ -3993,6 +4290,16 @@
     "saveAsNew": "Mentés új nézetként",
     "updateDefaultForEveryone": "Alapértelmezett frissítése mindenki számára",
     "updateViewName": "Nézet frissítése",
+    "saveDialog": {
+      "editTitle": "Nézet nevének szerkesztése",
+      "createDescription": "Mentse el a jelenlegi konfigurációt új nézetként",
+      "editDescription": "Mentett nézet nevének módosítása",
+      "nameLabel": "Nézet neve",
+      "namePlaceholder": "Adja meg a nézet nevét",
+      "nameRequired": "A név megadása kötelező",
+      "nameEmpty": "A név nem lehet üres",
+      "update": "Frissítés"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Alapértelmezett nézet frissítése",
@@ -4098,6 +4405,8 @@
       "service_zone": "Szolgáltatási zónák",
       "file": "Fájlok",
       "audit_log": "Auditnaplók",
+      "event": "Események",
+      "event_payload": "Eseményadattartalmak",
       "notification": "Értesítések",
       "workflow_execution": "Munkafolyamat-végrehajtások",
       "search_index": "Keresési indexek",

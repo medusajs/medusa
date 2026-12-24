@@ -5,7 +5,6 @@ import getMonorepoRoot from "../utils/get-monorepo-root.js"
 import { GitManager } from "../classes/helpers/git-manager.js"
 import OasGenerator from "../classes/generators/oas.js"
 import { CommonCliOptions } from "../types/index.js"
-import DmlGenerator from "../classes/generators/dml.js"
 import RouteExamplesGenerator from "../classes/generators/route-examples.js"
 import EventsGenerator from "../classes/generators/events.js"
 
@@ -50,15 +49,6 @@ export default async function ({ type, tag, ...options }: CommonCliOptions) {
     })
 
     await oasGenerator.run()
-  }
-
-  if (type === "all" || type === "dml") {
-    const dmlGenerator = new DmlGenerator({
-      paths: filteredFiles,
-      ...options,
-    })
-
-    await dmlGenerator.run()
   }
 
   if (type === "all" || type === "route-examples") {

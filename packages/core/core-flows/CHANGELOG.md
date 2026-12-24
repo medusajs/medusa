@@ -1,5 +1,22 @@
 # @medusajs/core-flows
 
+## 2.25.4
+
+### Patch Changes
+
+- [#18221](https://github.com/medusajs/medusa/pull/18221) [`0401f1a`](https://github.com/medusajs/medusa/commit/0401f1af9d6cd7c0965c51dc4092c2ac5bb0a57b) Thanks [@benjaminkincses](https://github.com/benjaminkincses)! - fix(core-flows): clear the actor key when setAuthAppMetadataStep compensates
+
+- [#18355](https://github.com/medusajs/medusa/pull/18355) [`db9f905`](https://github.com/medusajs/medusa/commit/db9f90550d738a416c9eb18828b09fce186506d5) Thanks [@timhonders](https://github.com/timhonders)! - fix(core-flows): apply automatic promotions to draft orders without a linked promotion
+
+- [#18393](https://github.com/medusajs/medusa/pull/18393) [`992afec`](https://github.com/medusajs/medusa/commit/992afec0180cb15b5135a6ff84c0fbb2512736e9) Thanks [@sradevski](https://github.com/sradevski)! - feat(types,core-flows,event-bus-postgres,event-bus-redis): deliver the events of an ordering key one at a time, in order, on the Postgres event bus
+
+- [#18476](https://github.com/medusajs/medusa/pull/18476) [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,utils,framework,rbac,dashboard,admin-shared): add an Events page to the admin to view, retry and discard failed events, and to see the queue and subscribers
+
+- [#18370](https://github.com/medusajs/medusa/pull/18370) [`de31b10`](https://github.com/medusajs/medusa/commit/de31b10a45baa3cab3f800af4fc9f3ff4736840c) Thanks [@vholik](https://github.com/vholik)! - feat(core-flows): add paymentCaptured and paymentRefunded hooks to the capture and refund payment workflows
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/framework@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

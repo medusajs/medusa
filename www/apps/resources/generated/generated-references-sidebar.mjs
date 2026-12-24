@@ -1633,6 +1633,59 @@ const generatedgeneratedReferencesSidebarSidebar = {
         {
           "loaded": true,
           "type": "category",
+          "title": "Event",
+          "children": [
+            {
+              "loaded": true,
+              "type": "sub-category",
+              "title": "Workflows",
+              "children": [
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/discardFailedEventsWorkflow",
+                  "title": "discardFailedEventsWorkflow",
+                  "description": "Discard failed events.",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/retryFailedEventsWorkflow",
+                  "title": "retryFailedEventsWorkflow",
+                  "description": "Retry failed events.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "loaded": true,
+              "type": "sub-category",
+              "title": "Steps",
+              "children": [
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/discardFailedEventsStep",
+                  "title": "discardFailedEventsStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/retryFailedEventsStep",
+                  "title": "retryFailedEventsStep",
+                  "description": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "loaded": true,
+          "type": "category",
           "title": "File",
           "children": [
             {

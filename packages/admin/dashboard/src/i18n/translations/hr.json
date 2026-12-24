@@ -4,6 +4,8 @@
     "fullList": "Sve",
     "ascending": "Rastuće",
     "descending": "Opadajuće",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku",
     "add": "Dodaj",
     "start": "Započni",
     "end": "Kraj",
@@ -3261,8 +3263,134 @@
     "progressLabel": "Napredak",
     "stepsCompletedLabel_one": "Dovršeno {{completed}} od {{count}} koraka",
     "stepsCompletedLabel_other": "Dovršeno {{completed}} od {{count}} koraka",
+    "views": {
+      "label": "Filtriraj prema napretku",
+      "all": "Sve",
+      "in_progress": "U tijeku",
+      "needs_attention": "Potrebna pozornost",
+      "finished": "Završeno"
+    },
+    "fields": {
+      "workflow": "Radni tijek",
+      "notableStep": "Trenutni ili neuspjeli korak",
+      "duration": "Trajanje",
+      "started": "Pokrenuto",
+      "startedBy": "Pokrenuo",
+      "runId": "ID izvršavanja",
+      "keptUntil": "Čuva se do"
+    },
+    "scheduledFor": "Zadatak, {{date}}",
+    "notFinished": "Nije završeno",
+    "noExpiry": "Bez datuma isteka",
+    "startedBy": {
+      "workflow": "Drugi radni tijek",
+      "job": "Raspored zadataka",
+      "code": "API ili kod"
+    },
+    "status": {
+      "pending": "Nije pokrenuto",
+      "running": "U tijeku",
+      "waiting": "Čeka",
+      "compensating": "Vraćanje u tijeku",
+      "succeeded": "Uspjelo",
+      "compensated": "Vraćeno",
+      "cancelled": "Otkazano",
+      "failed": "Vraćanje nije uspjelo"
+    },
+    "stepStatus": {
+      "pending": "Nije pokrenuto",
+      "running": "U tijeku",
+      "waiting": "Čeka",
+      "retry_scheduled": "Ponovno se pokušava",
+      "succeeded": "Uspjelo",
+      "skipped": "Preskočeno",
+      "failed": "Neuspjelo",
+      "timed_out": "Isteklo vrijeme",
+      "compensating": "Vraćanje u tijeku",
+      "compensated": "Vraćeno",
+      "compensation_failed": "Vraćanje nije uspjelo",
+      "not_reached": "Nije dosegnuto"
+    },
+    "run": {
+      "again": "Pokreni ponovno",
+      "title": "Pokrenuti {{name}}?",
+      "confirm": "Pokreni",
+      "againDescription": "Ovo pokreće novo izvršavanje s istim ulazom. Sve što radni tijek radi, poput stvaranja zapisa ili slanja e-pošte, ponovno će se dogoditi.",
+      "success": "{{name}} je pokrenut",
+      "failed": "{{name}} nije uspio"
+    },
+    "cancel": {
+      "action": "Otkaži izvršavanje",
+      "keep": "Nastavi izvršavanje",
+      "title": "Otkazati ovo izvršavanje?",
+      "description": "Koraci koji su već završeni vraćaju se tamo gdje to podržavaju. Izvršavanje se kasnije ne može nastaviti.",
+      "success": "Izvršavanje je otkazano",
+      "revertFailed": "Izvršavanje je otkazano, ali neke korake nije bilo moguće vratiti"
+    },
+    "notice": {
+      "failedTitle": "{{step}} nije uspio",
+      "timedOutTitle": "Isteklo je vrijeme za {{step}}",
+      "revertFailedTitle_one": "{{count}} korak nije bilo moguće vratiti, pa podaci možda nisu konzistentni",
+      "revertFailedTitle_few": "{{count}} koraka nije bilo moguće vratiti, pa podaci možda nisu konzistentni",
+      "revertFailedTitle_other": "{{count}} koraka nije bilo moguće vratiti, pa podaci možda nisu konzistentni",
+      "revertFailedBody": "Vraćanje koraka {{step}} nije uspjelo: {{message}}. Uklonite uzrok, pa ponovno pokrenite vraćanje.",
+      "failedBody": "Izvršavanje je stalo i nije ga bilo moguće vratiti.",
+      "retryRevert": "Pokušaj ponovno vraćanje",
+      "retryRevertSuccess": "Preostali koraci su vraćeni",
+      "retryRevertFailed": "Neki koraci i dalje nije bilo moguće vratiti",
+      "waitingTitle": "Čeka se odgovor na {{step}}",
+      "waitingBody": "Ovaj korak završava kada vaša aplikacija ili korisnik odgovori.",
+      "waitingDeadline": "Ako nitko ne odgovori do {{date}}, korak će isteći.",
+      "retryingTitle": "Ponovni pokušaj za {{step}}",
+      "retryingBody": "Pokušaj {{attempt}} nije uspio: {{message}}"
+    },
+    "completeStep": {
+      "action": "Završi korak",
+      "description": "Izvršavanje se nastavlja koracima koji slijede nakon ovoga. Ovu radnju nije moguće poništiti.",
+      "outputLabel": "Izlaz",
+      "outputHint": "JSON koji kasniji koraci primaju kao rezultat ovog koraka.",
+      "invalidJson": "Unesite ispravan JSON",
+      "success": "Korak je završen"
+    },
+    "failStep": {
+      "action": "Označi korak kao neuspio",
+      "title": "Označiti {{step}} kao neuspio?",
+      "description": "Ako korak nema preostalih pokušaja, izvršavanje ne uspijeva, a njegovi završeni koraci se vraćaju.",
+      "reason": "Ručno označeno kao neuspjelo iz administratorskog sučelja",
+      "success": "Korak je označen kao neuspio"
+    },
+    "steps": {
+      "title": "Koraci",
+      "step": "Korak",
+      "nested": "Ugniježđeno",
+      "async": "Asinkrono",
+      "selected": "Odabrani korak",
+      "attempts": "Pokušaji",
+      "timesOut": "Vrijeme isteka",
+      "maxRetries": "Ponovni pokušaji",
+      "revertible": "Može se vratiti",
+      "yes": "Da",
+      "no": "Ne",
+      "none": "Nema",
+      "nestedExecution": "Ugniježđeno izvršavanje",
+      "viewExecution": "Prikaži {{name}}",
+      "error": "Pogreška",
+      "revertError": "Pogreška pri vraćanju",
+      "output": "Izlaz",
+      "revertInput": "Ulaz za vraćanje"
+    },
+    "inputTitle": "Ulaz",
+    "resultTitle": "Rezultat",
     "list": {
-      "noRecordsMessage": "Još nema izvršenih workflowa."
+      "noRecordsMessage": "Još nema izvršenih workflowa.",
+      "empty": {
+        "heading": "Nema izvršavanja",
+        "description": "Ovdje se pojavljuju izvršavanja radnih tijekova koja se čuvaju nakon završetka."
+      },
+      "filtered": {
+        "heading": "Nema rezultata",
+        "description": "Nijedno izvršavanje ne odgovara trenutačnim filtrima."
+      }
     },
     "history": {
       "sectionTitle": "Povijest",
@@ -3602,6 +3730,16 @@
     "saveAsNew": "Spremi kao novi prikaz",
     "updateDefaultForEveryone": "Ažuriraj zadani prikaz za sve",
     "updateViewName": "Ažuriraj prikaz",
+    "saveDialog": {
+      "editTitle": "Uredi naziv prikaza",
+      "createDescription": "Spremite trenutačnu konfiguraciju kao novi prikaz",
+      "editDescription": "Promijenite naziv spremljenog prikaza",
+      "nameLabel": "Naziv prikaza",
+      "namePlaceholder": "Unesite naziv prikaza",
+      "nameRequired": "Naziv je obavezan",
+      "nameEmpty": "Naziv ne smije biti prazan",
+      "update": "Ažuriraj"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Ažuriraj zadani prikaz",
@@ -4010,6 +4148,190 @@
       }
     }
   },
+  "events": {
+    "domain": "Događaji",
+    "subtitle": "Događaji koje je vaša aplikacija emitirala i pretplatnici koji ih obrađuju.",
+    "tabs": {
+      "failed": "Neuspjeli",
+      "queue": "Red",
+      "subscribers": "Pretplatnici"
+    },
+    "status": {
+      "failed": "Neuspjelo"
+    },
+    "unnamedSubscriber": "Pretplatnik bez naziva",
+    "notRegistered": "Nije registriran",
+    "attemptsOf": "{{attempts}} od {{max}}",
+    "fields": {
+      "event": "Događaj",
+      "eventId": "ID događaja",
+      "subscriber": "Pretplatnik",
+      "failedSubscriber": "Neuspjeli pretplatnik",
+      "error": "Pogreška",
+      "createdAt": "Kreirano",
+      "failedAt": "Vrijeme neuspjeha",
+      "attempts": "Pokušaji",
+      "orderingKey": "Ključ redoslijeda",
+      "keptUntil": "Čuva se do",
+      "state": "Stanje",
+      "delivery": "Isporuka",
+      "listensTo": "Pretplaćen na",
+      "source": "Izvor",
+      "failedEvents": "Neuspjeli događaji"
+    },
+    "actions": {
+      "retry": "Pokušaj ponovno",
+      "retryAll": "Pokušaj ponovno sve neuspjele",
+      "retryMatching": "Pokušaj ponovno sve odgovarajuće",
+      "discard": "Odbaci",
+      "refresh": "Osvježi"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Nema neuspjelih događaja",
+        "description": "Događaji koji trajno ne uspiju ovdje se čuvaju neko vrijeme kako biste mogli ukloniti uzrok i pokušati ih ponovno."
+      },
+      "filtered": {
+        "heading": "Nema rezultata",
+        "description": "Nijedan neuspjeli događaj ne odgovara trenutačnim kriterijima filtriranja."
+      }
+    },
+    "retry": {
+      "title_one": "Pokušati ponovno {{count}} događaj?",
+      "title_few": "Pokušati ponovno {{count}} događaja?",
+      "title_other": "Pokušati ponovno {{count}} događaja?",
+      "titleSome_one": "Pokušati ponovno {{retryable}} od {{count}} događaja?",
+      "titleSome_few": "Pokušati ponovno {{retryable}} od {{count}} događaja?",
+      "titleSome_other": "Pokušati ponovno {{retryable}} od {{count}} događaja?",
+      "titleNone_one": "Ovaj događaj ne može se ponovno pokušati",
+      "titleNone_few": "Ovi događaji ne mogu se ponovno pokušati",
+      "titleNone_other": "Ovi događaji ne mogu se ponovno pokušati",
+      "titleLoading": "Pokušati ponovno događaje?",
+      "checking": "Provjeravamo koji se događaji mogu ponovno pokušati.",
+      "description": "Pretplatnici koji su već uspjeli neće se ponovno pokrenuti.",
+      "nothing": "Nijedan neuspjeli događaj nije ostao za ponovni pokušaj.",
+      "staysLabel_one": "{{count}} događaj ostaje neuspjel",
+      "staysLabel_few": "{{count}} događaja ostaju neuspjela",
+      "staysLabel_other": "{{count}} događaja ostaje neuspjelo",
+      "staysMissing_one": "Pretplatnik koji je neuspio više nije registriran. Registrirajte ga ponovno da biste mogli pokušati ponovno.",
+      "staysMissing_few": "Pretplatnici koji su neuspjeli više nisu registrirani. Registrirajte ih ponovno da biste mogli pokušati ponovno.",
+      "staysMissing_other": "Pretplatnici koji su neuspjeli više nisu registrirani. Registrirajte ih ponovno da biste mogli pokušati ponovno.",
+      "staysNoSubscriber": "Nijedan pretplatnik nije ostao za izvršavanje.",
+      "confirm_one": "Pokušaj ponovno {{count}} događaj",
+      "confirm_few": "Pokušaj ponovno {{count}} događaja",
+      "confirm_other": "Pokušaj ponovno {{count}} događaja",
+      "success_one": "{{count}} događaj ponovno je stavljen u red",
+      "success_few": "{{count}} događaja ponovno su stavljena u red",
+      "success_other": "{{count}} događaja ponovno je stavljeno u red",
+      "skipped_one": "{{count}} događaj ostao je neuspjel",
+      "skipped_few": "{{count}} događaja ostala su neuspjela",
+      "skipped_other": "{{count}} događaja ostalo je neuspjelo",
+      "droppedLabel": "Uklonjeni pretplatnici ostaju bez obrade",
+      "dropped_one": "Ovaj pretplatnik također je neuspio, ali više nije registriran. Nakon što ostali uspiju, nikada neće obraditi ove događaje.",
+      "dropped_few": "Ovi pretplatnici također su neuspjeli, ali više nisu registrirani. Nakon što ostali uspiju, nikada neće obraditi ove događaje.",
+      "dropped_other": "Ovi pretplatnici također su neuspjeli, ali više nisu registrirani. Nakon što ostali uspiju, nikada neće obraditi ove događaje.",
+      "unverifiedLabel": "Provjerite postoji li pretplatnik i dalje",
+      "unverified_one": "Pretplatnik bez ID-a neuspio je u {{count}} od ovih događaja, a ovaj poslužitelj ga ne registrira. Ako ga ne registriraju ni vaši radnici, nikada neće obraditi događaj, koji se briše ako nijedan drugi pretplatnik nije ostao.",
+      "unverified_few": "Pretplatnici bez ID-a neuspjeli su u {{count}} od ovih događaja, a ovaj poslužitelj ih ne registrira. Ako ih ne registriraju ni vaši radnici, nikada neće obraditi događaje, koji se brišu ako nijedan drugi pretplatnik nije ostao.",
+      "unverified_other": "Pretplatnici bez ID-a neuspjeli su u {{count}} od ovih događaja, a ovaj poslužitelj ih ne registrira. Ako ih ne registriraju ni vaši radnici, nikada neće obraditi događaje, koji se brišu ako nijedan drugi pretplatnik nije ostao."
+    },
+    "discard": {
+      "title_one": "Odbaciti {{count}} događaj?",
+      "title_few": "Odbaciti {{count}} događaja?",
+      "title_other": "Odbaciti {{count}} događaja?",
+      "description_one": "Događaj se briše, a njegovi neuspjeli pretplatnici nikada ga neće obraditi. Ovu radnju nije moguće poništiti.",
+      "description_few": "Događaji se brišu, a njihovi neuspjeli pretplatnici nikada ih neće obraditi. Ovu radnju nije moguće poništiti.",
+      "description_other": "Događaji se brišu, a njihovi neuspjeli pretplatnici nikada ih neće obraditi. Ovu radnju nije moguće poništiti.",
+      "success_one": "{{count}} događaj je odbačen",
+      "success_few": "{{count}} događaja odbačena su",
+      "success_other": "{{count}} događaja odbačeno je"
+    },
+    "queue": {
+      "updatedAt": "Ažurirano {{time}}",
+      "summary": {
+        "ready": "Spremno za isporuku",
+        "readyDetail": "{{delivering}} u isporuci, {{ready}} spremno",
+        "scheduled": "Zakazano",
+        "scheduledDetail": "{{retrying}} u ponovnom pokušaju, {{scheduled}} u zadano vrijeme",
+        "blocked": "Blokirano ili zadržano",
+        "blockedDetail": "{{blocked}} iza njihova ključa, {{held}} u radnom tijeku",
+        "oldest": "Najstariji spremni događaj",
+        "oldestDetail": "Vrijeme od roka za isporuku"
+      },
+      "state": {
+        "delivering": "Isporučuje se",
+        "ready": "Spremno",
+        "retrying": "Ponovno se pokušava",
+        "scheduled": "Zakazano",
+        "blocked": "Blokirano",
+        "held": "Zadržano"
+      },
+      "delivery": {
+        "delivering": "Odmah",
+        "ready": "Sljedeći slobodni radnik",
+        "retrying": "Nakon odgode",
+        "scheduled": "U zadano vrijeme",
+        "blocked": "Nakon ranijeg događaja za ovaj ključ",
+        "held": "Kada radni tijek završi"
+      },
+      "empty": {
+        "heading": "Red je prazan",
+        "description": "Događaji se prikazuju ovdje dok svi njihovi pretplatnici ne obrade."
+      },
+      "filtered": {
+        "heading": "Nema rezultata",
+        "description": "Nijedan događaj u redu ne odgovara trenutačnim kriterijima filtriranja."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Pretplatnici registrirani u vašoj aplikaciji, dodacima i modulima.",
+      "everyEvent": "Svi događaji",
+      "inProcess": "U istom procesu",
+      "inProcessHint": "Izvršava se na instanci koja emitira događaj. Ne stavlja se u red niti se ponovno pokušava.",
+      "notRegisteredHint": "Neuspjeli događaji navode ovog pretplatnika, ali ga vaša aplikacija više ne registrira.",
+      "empty": {
+        "heading": "Nema pretplatnika",
+        "description": "Pretplatnici koje dodate u aplikaciju pojavit će se ovdje."
+      },
+      "filtered": {
+        "heading": "Nema rezultata",
+        "description": "Nijedan pretplatnik ne odgovara vašem pretraživanju."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Ovaj događaj ne može se ponovno pokušati",
+        "missing_one": "{{ids}} je neuspio i više nije registriran. Registrirajte ga ponovno da biste mogli pokušati ponovno.",
+        "missing_few": "{{ids}} su neuspjeli i više nisu registrirani. Registrirajte ih ponovno da biste mogli pokušati ponovno.",
+        "missing_other": "{{ids}} su neuspjeli i više nisu registrirani. Registrirajte ih ponovno da biste mogli pokušati ponovno.",
+        "noSubscriber": "Nijedan pretplatnik nije ostao za izvršavanje."
+      },
+      "subscriberStatus": {
+        "succeeded": "Uspjelo",
+        "failed": "Neuspjelo",
+        "unfinished": "Nije završeno",
+        "not_run": "Nije pokrenuto"
+      },
+      "wontRunAgain": "Neće se ponovno pokrenuti",
+      "notRegisteredHint": "Vaša aplikacija više ne registrira ovog pretplatnika.",
+      "noSubscribers": "Za ovaj događaj nije registriran nijedan pretplatnik.",
+      "stacksHidden": "Prikazuju se samo poruke o pogreškama. Nemate dopuštenje za pregled stack trace zapisa."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "Osjetljive vrijednosti su skrivene.",
+      "hiddenAudited": "Osjetljive vrijednosti su skrivene. Otkrivanje se bilježi u revizijskim zapisima.",
+      "revealed": "Prikazuje se cijeli payload.",
+      "forbidden": "Osjetljive vrijednosti su skrivene. Nemate dopuštenje za njihovo otkrivanje.",
+      "revealAction": "Otkrij",
+      "hideAction": "Sakrij"
+    },
+    "unsupported": {
+      "heading": "Ova sabirnica događaja ne čuva događaje",
+      "description": "Upotrijebite modul Postgres Event za pregled događaja u redu i za ponovni pokušaj neuspjelih događaja.",
+      "action": "Pročitajte vodič za postavljanje"
+    }
+  },
   "searchIndexes": {
     "domain": "Pretraživanje",
     "subtitle": "Pregledajte registrirane indekse pretraživanja i ponovno ih izgradite iz izvornih podataka.",
@@ -4133,6 +4455,8 @@
       "service_zone": "Zone usluga",
       "file": "Datoteke",
       "audit_log": "Zapisnici revizije",
+      "event": "Događaji",
+      "event_payload": "Payloadi događaja",
       "notification": "Obavijesti",
       "workflow_execution": "Pokretanja Workflowa",
       "search_index": "Indeksi pretrage",

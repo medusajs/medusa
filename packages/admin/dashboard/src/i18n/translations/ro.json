@@ -4,6 +4,8 @@
     "fullList": "Toate",
     "ascending": "Ascendent",
     "descending": "Descendent",
+    "showPassword": "Afișați parola",
+    "hidePassword": "Ascundeți parola",
     "add": "Adăuga",
     "start": "Început",
     "end": "Sfârşit",
@@ -3189,6 +3191,190 @@
       }
     }
   },
+  "events": {
+    "domain": "Evenimente",
+    "subtitle": "Evenimentele emise de aplicația dvs. și abonații care le gestionează.",
+    "tabs": {
+      "failed": "Eșuate",
+      "queue": "Coadă",
+      "subscribers": "Abonați"
+    },
+    "status": {
+      "failed": "Eșuat"
+    },
+    "unnamedSubscriber": "Abonat fără nume",
+    "notRegistered": "Neînregistrat",
+    "attemptsOf": "{{attempts}} din {{max}}",
+    "fields": {
+      "event": "Eveniment",
+      "eventId": "ID eveniment",
+      "subscriber": "Abonat",
+      "failedSubscriber": "Abonat eșuat",
+      "error": "Eroare",
+      "createdAt": "Creat",
+      "failedAt": "Eșuat la",
+      "attempts": "Încercări",
+      "orderingKey": "Cheie de ordonare",
+      "keptUntil": "Păstrat până la",
+      "state": "Stare",
+      "delivery": "Livrare",
+      "listensTo": "Ascultă",
+      "source": "Sursă",
+      "failedEvents": "Evenimente eșuate"
+    },
+    "actions": {
+      "retry": "Reîncercați",
+      "retryAll": "Reîncercați toate cele eșuate",
+      "retryMatching": "Reîncercați toate cele care corespund",
+      "discard": "Eliminați",
+      "refresh": "Reîmprospătați"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Niciun eveniment eșuat",
+        "description": "Evenimentele care eșuează definitiv sunt păstrate aici o perioadă, ca să puteți remedia cauza și să le reîncercați."
+      },
+      "filtered": {
+        "heading": "Niciun rezultat",
+        "description": "Niciun eveniment eșuat nu corespunde criteriilor actuale de filtrare."
+      }
+    },
+    "retry": {
+      "title_one": "Reîncercați {{count}} eveniment?",
+      "title_few": "Reîncercați {{count}} evenimente?",
+      "title_other": "Reîncercați {{count}} de evenimente?",
+      "titleSome_one": "Reîncercați {{retryable}} din {{count}} eveniment?",
+      "titleSome_few": "Reîncercați {{retryable}} din {{count}} evenimente?",
+      "titleSome_other": "Reîncercați {{retryable}} din {{count}} de evenimente?",
+      "titleNone_one": "Acest eveniment nu poate fi reîncercat",
+      "titleNone_few": "Aceste evenimente nu pot fi reîncercate",
+      "titleNone_other": "Aceste evenimente nu pot fi reîncercate",
+      "titleLoading": "Reîncercați evenimentele?",
+      "checking": "Se verifică ce evenimente pot fi reîncercate.",
+      "description": "Abonații care au reușit deja nu vor rula din nou.",
+      "nothing": "Nu mai există evenimente eșuate de reîncercat.",
+      "staysLabel_one": "{{count}} eveniment rămâne eșuat",
+      "staysLabel_few": "{{count}} evenimente rămân eșuate",
+      "staysLabel_other": "{{count}} de evenimente rămân eșuate",
+      "staysMissing_one": "Abonatul care a eșuat nu mai este înregistrat. Înregistrați-l din nou pentru a reîncerca.",
+      "staysMissing_few": "Abonații care au eșuat nu mai sunt înregistrați. Înregistrați-i din nou pentru a reîncerca.",
+      "staysMissing_other": "Abonații care au eșuat nu mai sunt înregistrați. Înregistrați-i din nou pentru a reîncerca.",
+      "staysNoSubscriber": "Niciun abonat nu mai rămâne de rulat.",
+      "confirm_one": "Reîncercați {{count}} eveniment",
+      "confirm_few": "Reîncercați {{count}} evenimente",
+      "confirm_other": "Reîncercați {{count}} de evenimente",
+      "success_one": "{{count}} eveniment a fost pus din nou în coadă",
+      "success_few": "{{count}} evenimente au fost puse din nou în coadă",
+      "success_other": "{{count}} de evenimente au fost puse din nou în coadă",
+      "skipped_one": "{{count}} eveniment a rămas eșuat",
+      "skipped_few": "{{count}} evenimente au rămas eșuate",
+      "skipped_other": "{{count}} de evenimente au rămas eșuate",
+      "droppedLabel": "Abonații eliminați vor fi ocoliți",
+      "dropped_one": "Acest abonat a eșuat și el, dar nu mai este înregistrat. Nu va mai gestiona aceste evenimente după ce celelalte reușesc.",
+      "dropped_few": "Acești abonați au eșuat și ei, dar nu mai sunt înregistrați. Nu vor mai gestiona aceste evenimente după ce celelalte reușesc.",
+      "dropped_other": "Acești abonați au eșuat și ei, dar nu mai sunt înregistrați. Nu vor mai gestiona aceste evenimente după ce celelalte reușesc.",
+      "unverifiedLabel": "Verificați că abonatul încă există",
+      "unverified_one": "Un abonat fără ID a eșuat la {{count}} dintre aceste evenimente, iar acest server nu îl înregistrează. Dacă nici workerii dvs. nu îl înregistrează, nu va gestiona niciodată evenimentul, care este șters dacă nu mai rămâne niciun alt abonat.",
+      "unverified_few": "Abonații fără ID au eșuat la {{count}} dintre aceste evenimente, iar acest server nu îi înregistrează. Dacă nici workerii dvs. nu îi înregistrează, nu vor gestiona niciodată evenimentele, care sunt șterse dacă nu mai rămâne niciun alt abonat.",
+      "unverified_other": "Abonații fără ID au eșuat la {{count}} dintre aceste evenimente, iar acest server nu îi înregistrează. Dacă nici workerii dvs. nu îi înregistrează, nu vor gestiona niciodată evenimentele, care sunt șterse dacă nu mai rămâne niciun alt abonat."
+    },
+    "discard": {
+      "title_one": "Eliminați {{count}} eveniment?",
+      "title_few": "Eliminați {{count}} evenimente?",
+      "title_other": "Eliminați {{count}} de evenimente?",
+      "description_one": "Evenimentul este șters, iar abonații săi eșuați nu îl vor mai gestiona niciodată. Această acțiune nu poate fi anulată.",
+      "description_few": "Evenimentele sunt șterse, iar abonații lor eșuați nu le vor mai gestiona niciodată. Această acțiune nu poate fi anulată.",
+      "description_other": "Evenimentele sunt șterse, iar abonații lor eșuați nu le vor mai gestiona niciodată. Această acțiune nu poate fi anulată.",
+      "success_one": "{{count}} eveniment a fost eliminat",
+      "success_few": "{{count}} evenimente au fost eliminate",
+      "success_other": "{{count}} de evenimente au fost eliminate"
+    },
+    "queue": {
+      "updatedAt": "Actualizat {{time}}",
+      "summary": {
+        "ready": "Gata de livrat",
+        "readyDetail": "{{delivering}} în livrare, {{ready}} gata",
+        "scheduled": "Programate",
+        "scheduledDetail": "{{retrying}} în reîncercare, {{scheduled}} la un moment stabilit",
+        "blocked": "Blocate sau reținute",
+        "blockedDetail": "{{blocked}} în spatele cheii lor, {{held}} într-un flux de lucru",
+        "oldest": "Cel mai vechi eveniment gata",
+        "oldestDetail": "Timpul scurs de la scadență"
+      },
+      "state": {
+        "delivering": "În livrare",
+        "ready": "Gata",
+        "retrying": "În reîncercare",
+        "scheduled": "Programat",
+        "blocked": "Blocat",
+        "held": "Reținut"
+      },
+      "delivery": {
+        "delivering": "Acum",
+        "ready": "Următorul worker liber",
+        "retrying": "După o întârziere",
+        "scheduled": "La un moment stabilit",
+        "blocked": "După un eveniment anterior pentru această cheie",
+        "held": "Când se termină fluxul său de lucru"
+      },
+      "empty": {
+        "heading": "Coada este goală",
+        "description": "Evenimentele apar aici până când toți abonații lor le-au gestionat."
+      },
+      "filtered": {
+        "heading": "Niciun rezultat",
+        "description": "Niciun eveniment din coadă nu corespunde criteriilor actuale de filtrare."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Abonații înregistrați în aplicația dvs., în pluginuri și în module.",
+      "everyEvent": "Orice eveniment",
+      "inProcess": "În proces",
+      "inProcessHint": "Rulează pe instanța care emite evenimentul. Nu este pus în coadă și nu este reîncercat.",
+      "notRegisteredHint": "Evenimentele eșuate indică acest abonat, dar aplicația dvs. nu îl mai înregistrează.",
+      "empty": {
+        "heading": "Niciun abonat",
+        "description": "Abonații pe care îi adăugați în aplicația dvs. vor apărea aici."
+      },
+      "filtered": {
+        "heading": "Niciun rezultat",
+        "description": "Niciun abonat nu corespunde căutării dvs."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Acest eveniment nu poate fi reîncercat",
+        "missing_one": "{{ids}} a eșuat și nu mai este înregistrat. Înregistrați-l din nou pentru a reîncerca.",
+        "missing_few": "{{ids}} au eșuat și nu mai sunt înregistrați. Înregistrați-i din nou pentru a reîncerca.",
+        "missing_other": "{{ids}} au eșuat și nu mai sunt înregistrați. Înregistrați-i din nou pentru a reîncerca.",
+        "noSubscriber": "Niciun abonat nu mai rămâne de rulat."
+      },
+      "subscriberStatus": {
+        "succeeded": "Reușit",
+        "failed": "Eșuat",
+        "unfinished": "Nefinalizat",
+        "not_run": "Nu a rulat"
+      },
+      "wontRunAgain": "Nu va mai rula",
+      "notRegisteredHint": "Aplicația dvs. nu mai înregistrează acest abonat.",
+      "noSubscribers": "Niciun abonat nu este înregistrat pentru acest eveniment.",
+      "stacksHidden": "Sunt afișate doar mesajele de eroare. Nu aveți permisiunea de a vedea urmele stivei."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "Valorile sensibile sunt ascunse.",
+      "hiddenAudited": "Valorile sensibile sunt ascunse. Dezvăluirea lor este înregistrată în jurnalele de audit.",
+      "revealed": "Se afișează payload-ul complet.",
+      "forbidden": "Valorile sensibile sunt ascunse. Nu aveți permisiunea de a le dezvălui.",
+      "revealAction": "Dezvăluiți",
+      "hideAction": "Ascundeți"
+    },
+    "unsupported": {
+      "heading": "Acest event bus nu păstrează evenimentele",
+      "description": "Folosiți modulul Postgres Event pentru a vedea evenimentele din coadă și pentru a reîncerca cele eșuate.",
+      "action": "Citiți ghidul de configurare"
+    }
+  },
   "translations": {
     "domain": "Traduceri",
     "settings": {
@@ -3665,7 +3851,15 @@
     "stateLabel": "Stare",
     "progressLabel": "Progres",
     "list": {
-      "noRecordsMessage": "Încă nu au fost executate fluxuri de lucru."
+      "noRecordsMessage": "Încă nu au fost executate fluxuri de lucru.",
+      "empty": {
+        "heading": "Nicio execuție",
+        "description": "Execuțiile fluxurilor de lucru care sunt păstrate după finalizare apar aici."
+      },
+      "filtered": {
+        "heading": "Niciun rezultat",
+        "description": "Nicio execuție nu corespunde criteriilor actuale de filtrare."
+      }
     },
     "history": {
       "sectionTitle": "Istorie",
@@ -3703,7 +3897,125 @@
     },
     "stepsCompletedLabel_one": "{{completed}} de {{count}} pas",
     "stepsCompletedLabel_few": "{{completed}} din {{count}} pași",
-    "stepsCompletedLabel_other": "{{completed}} de {{count}} trepte"
+    "stepsCompletedLabel_other": "{{completed}} de {{count}} trepte",
+    "views": {
+      "label": "Filtrează după progres",
+      "all": "Toate",
+      "in_progress": "În curs",
+      "needs_attention": "Necesită atenție",
+      "finished": "Finalizate"
+    },
+    "fields": {
+      "workflow": "Flux de lucru",
+      "notableStep": "Pasul curent sau eșuat",
+      "duration": "Durată",
+      "started": "Pornit",
+      "startedBy": "Pornit de",
+      "runId": "ID execuție",
+      "keptUntil": "Păstrat până la"
+    },
+    "scheduledFor": "Job, {{date}}",
+    "notFinished": "Nefinalizat",
+    "noExpiry": "Fără dată de expirare",
+    "startedBy": {
+      "workflow": "Alt flux de lucru",
+      "job": "Programarea job-ului",
+      "code": "API sau cod"
+    },
+    "status": {
+      "pending": "Nepornit",
+      "running": "În curs",
+      "waiting": "În așteptare",
+      "compensating": "Revenire",
+      "succeeded": "Reușit",
+      "compensated": "Revenit",
+      "cancelled": "Anulat",
+      "failed": "Revenire eșuată"
+    },
+    "stepStatus": {
+      "pending": "Nepornit",
+      "running": "În curs",
+      "waiting": "În așteptare",
+      "retry_scheduled": "Se reîncearcă",
+      "succeeded": "Reușit",
+      "skipped": "Omis",
+      "failed": "Eșuat",
+      "timed_out": "Expirat",
+      "compensating": "Revenire",
+      "compensated": "Revenit",
+      "compensation_failed": "Revenire eșuată",
+      "not_reached": "Neatins"
+    },
+    "run": {
+      "again": "Rulați din nou",
+      "title": "Rulați {{name}}?",
+      "confirm": "Rulați",
+      "againDescription": "Aceasta pornește o nouă execuție cu aceeași intrare. Tot ce face fluxul de lucru, cum ar fi crearea de înregistrări sau trimiterea de e-mailuri, se va întâmpla din nou.",
+      "success": "{{name}} a fost pornit",
+      "failed": "{{name}} a eșuat"
+    },
+    "cancel": {
+      "action": "Anulați execuția",
+      "keep": "Lăsați să ruleze",
+      "title": "Anulați această execuție?",
+      "description": "Pașii deja finalizați sunt readuși la starea anterioară, acolo unde este posibil. Nu puteți relua execuția după aceea.",
+      "success": "Execuția a fost anulată",
+      "revertFailed": "Execuția a fost anulată, dar unii pași nu au putut fi readuși la starea anterioară"
+    },
+    "notice": {
+      "failedTitle": "{{step}} a eșuat",
+      "timedOutTitle": "{{step}} a expirat",
+      "revertFailedTitle_one": "{{count}} pas nu a putut fi readus la starea anterioară, deci datele pot fi inconsistente",
+      "revertFailedTitle_few": "{{count}} pași nu au putut fi readuși la starea anterioară, deci datele pot fi inconsistente",
+      "revertFailedTitle_other": "{{count}} de pași nu au putut fi readuși la starea anterioară, deci datele pot fi inconsistente",
+      "revertFailedBody": "Readucerea la starea anterioară a {{step}} a eșuat: {{message}}. Remediați cauza, apoi reîncercați readucerea.",
+      "failedBody": "Execuția s-a oprit și nu a putut fi readusă la starea anterioară.",
+      "retryRevert": "Reîncercați readucerea",
+      "retryRevertSuccess": "Pașii rămași au fost readuși la starea anterioară",
+      "retryRevertFailed": "Unii pași încă nu au putut fi readuși la starea anterioară",
+      "waitingTitle": "Se așteaptă un răspuns pentru {{step}}",
+      "waitingBody": "Acest pas se finalizează când aplicația dvs. sau un utilizator răspunde.",
+      "waitingDeadline": "Dacă nimic nu răspunde până la {{date}}, pasul expiră.",
+      "retryingTitle": "Se reîncearcă {{step}}",
+      "retryingBody": "Încercarea {{attempt}} a eșuat: {{message}}"
+    },
+    "completeStep": {
+      "action": "Finalizați pasul",
+      "description": "Execuția continuă cu pașii care rulează după acesta. Nu puteți anula această acțiune.",
+      "outputLabel": "Ieșire",
+      "outputHint": "JSON pe care pașii ulteriori îl primesc ca rezultat al acestui pas.",
+      "invalidJson": "Introduceți un JSON valid",
+      "success": "Pasul a fost finalizat"
+    },
+    "failStep": {
+      "action": "Marcați pasul ca eșuat",
+      "title": "Marcați {{step}} ca eșuat?",
+      "description": "Dacă pasul nu mai are reîncercări, execuția eșuează, iar pașii finalizați sunt readuși la starea anterioară.",
+      "reason": "Marcat manual ca eșuat din administrare",
+      "success": "Pasul a fost marcat ca eșuat"
+    },
+    "steps": {
+      "title": "Pași",
+      "step": "Pas",
+      "nested": "Imbricat",
+      "async": "Asincron",
+      "selected": "Pas selectat",
+      "attempts": "Încercări",
+      "timesOut": "Expiră",
+      "maxRetries": "Reîncercări",
+      "revertible": "Poate fi readus la starea anterioară",
+      "yes": "Da",
+      "no": "Nu",
+      "none": "Niciunul",
+      "nestedExecution": "Execuție imbricată",
+      "viewExecution": "Vizualizați {{name}}",
+      "error": "Eroare",
+      "revertError": "Eroare la readucere",
+      "output": "Ieșire",
+      "revertInput": "Intrarea pentru readucere"
+    },
+    "inputTitle": "Intrare",
+    "resultTitle": "Rezultat"
   },
   "searchIndexes": {
     "domain": "Căutare",
@@ -4049,6 +4361,16 @@
     "saveAsNew": "Salvați ca vizualizare nouă",
     "updateDefaultForEveryone": "Actualizați implicit pentru toți",
     "updateViewName": "Actualizați vizualizarea",
+    "saveDialog": {
+      "editTitle": "Editați numele vizualizării",
+      "createDescription": "Salvați configurația actuală ca o nouă vizualizare",
+      "editDescription": "Schimbați numele vizualizării salvate",
+      "nameLabel": "Numele vizualizării",
+      "namePlaceholder": "Introduceți numele vizualizării",
+      "nameRequired": "Numele este obligatoriu",
+      "nameEmpty": "Numele nu poate fi gol",
+      "update": "Actualizați"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Actualizați vizualizarea implicită",
@@ -4154,6 +4476,8 @@
       "service_zone": "Zone de servicii",
       "file": "Fișiere",
       "audit_log": "Jurnale de audit",
+      "event": "Evenimente",
+      "event_payload": "Payload-urile evenimentelor",
       "notification": "Notificări",
       "workflow_execution": "Execuții de flux de lucru",
       "search_index": "Index de căutare",

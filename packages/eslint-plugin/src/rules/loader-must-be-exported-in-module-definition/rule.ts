@@ -4,6 +4,7 @@ import { parse } from "@typescript-eslint/typescript-estree"
 import { createRule } from "../../create-rule"
 import { FRAMEWORK_UTILS_SOURCE } from "../../constants"
 import { normalizePathForComparison } from "../../util/filename"
+import { getFileReportLoc } from "../../util/report"
 
 type MessageIds = "loaderNotRegistered"
 
@@ -173,7 +174,7 @@ export const rule = createRule<[], MessageIds>({
   defaultOptions: [],
   create(context) {
     return {
-      "Program:exit"(node) {
+      "Program:exit"() {
         const filename = context.filename
         if (!filename || filename === "<input>" || filename === "<text>") {
           return
@@ -193,7 +194,7 @@ export const rule = createRule<[], MessageIds>({
         }
 
         context.report({
-          node,
+          loc: getFileReportLoc(context.sourceCode),
           messageId: "loaderNotRegistered",
           data: { indexPath: located.indexPath },
         })

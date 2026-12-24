@@ -87,18 +87,21 @@ Events are delivered by instances whose `workerMode` is `worker` or `shared`.
 | `database`                | `{ clientUrl, schema?, driverOptions?, pool? }` | Stores events in a [database of their own](#separate-database) instead of the application's.                                                                                     | The application's database             |
 | `subscriberTimeoutMs`     | `number`                                        | How long a subscriber may run before its attempt counts as failed, in milliseconds.                                                                                              | `60000`                                |
 | `deadLetterRetentionDays` | `number`                                        | How many days dead letters are kept before they are deleted.                                                                                                                     | `30`                                   |
+| `orderingLockTimeoutMs`   | `number`                                        | How long an emit, group release or dead-letter retry waits for the lock of its events' [ordering keys](#ordering), in milliseconds, before it fails.                             | `5000`                                 |
+| `orderingHoldTimeoutMs`   | `number`                                        | How long an event with an [ordering key](#ordering) waits for a subscriber that ran past `subscriberTimeoutMs` to return, in milliseconds, before its key continues without it.  | Until the subscriber returns           |
 | `jobOptions`              | `{ attempts?, backoff?, delay?, priority? }`    | Defaults for every emitted event. `backoff` is a number of milliseconds, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`. Options passed to `emit` override them. | `{ attempts: 1 }`                      |
 
 ## Emit options
 
 The provider reads the same emit options as `@medusajs/event-bus-redis`, with the same meaning:
 
-| Option                           | Description                                                                                                                                                                                                         |
-| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `attempts`, `backoff`            | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again.                                                                                        |
-| `delay`                          | Milliseconds to wait before the event can be delivered, at most one year (a longer delay is lowered with a warning). For a grouped event, the wait starts when its group is released, and is at most about 24 days. |
-| `priority`                       | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events.      |
-| `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported.    |
+| Option                           | Description                                                                                                                                                                                                                                          |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `attempts`, `backoff`            | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again.                                                                                                                         |
+| `delay`                          | Milliseconds to wait before the event can be delivered, at most one year (a longer delay is lowered with a warning). For a grouped event, the wait starts when its group is released, and is at most about 24 days.                                  |
+| `priority`                       | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events.                                       |
+| `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending, or queued behind its ordering key. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported. |
+| `orderingKey`                    | Delivers the events that share this key one at a time, in order. Only this provider reads it. See [Ordering](#ordering).                                                                                                                             |
 
 Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
 
@@ -130,12 +133,48 @@ From the Redis provider:
 
 | Behavior                        | Redis provider                                        | Postgres provider                                                                 |
 | ------------------------------- | ----------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `orderingKey`                   | Ignored                                               | Events of a key are delivered one at a time, in order. See [Ordering](#ordering). |
 | A delivery that fails for good  | Removed                                               | Kept 30 days as a [dead letter](#dead-letters), which can be retried.             |
 | Deduplication                   | Lasts until the event is delivered, or for `ttl`      | Lasts until the event is delivered or dead. `ttl` and debounce modes are ignored. |
 | A subscriber that runs too long | Runs to completion, and holds up the worker           | Fails its attempt after `subscriberTimeoutMs`, which is retried like any failure. |
 | Unreleased groups               | Removed after `groupedEventsTTL` (default 10 minutes) | Removed after 24 hours, or after `groupedEventsTTL` if that is longer.            |
 
 From the local provider, events are also stored and survive restarts, delivered by `worker` and `shared` instances only, retried with `attempts` and `backoff`, and ordered by `priority`. Deduplication applies, and a message's own `options` override the emit's, which the local provider ignores. Interceptors run when an event is emitted, before its delay, where the local provider runs them at delivery.
+
+## Ordering
+
+Events emitted with the same `orderingKey`, such as a product's ID, are delivered one at a time, in the order the event bus received them, across all instances. Events without a key are delivered in parallel, in no set order.
+
+```ts
+await eventBus.emit({
+  name: "product.updated",
+  data: { id: product.id },
+  options: { orderingKey: product.id },
+})
+```
+
+- An event that is retrying or delayed holds back the later events of its key.
+- When a subscriber runs past `subscriberTimeoutMs`, its key's next event waits until it returns. If it succeeds late, it isn't run again; otherwise its attempt fails. The instance renews the event's lease meanwhile, so a subscriber that never returns holds back its key until the instance stops, which records the failed attempt. Set `orderingHoldTimeoutMs` to let the key continue sooner; its next event can then overlap with the subscriber that still runs.
+- An event that becomes a dead letter lets its key continue. Retrying it puts it at the end of its key.
+- Events emitted at the same time with the same key can be received in either order.
+- A grouped event joins its key when its group is released, not when it is emitted.
+- Order within a key wins over `priority`: a key's next event waits for the one before it, whatever their priorities. `priority` orders the events of different keys, and events without a key.
+- `orderingKey` can't be a `jobOptions` default, which would deliver every event one at a time. One set there is ignored with a warning. `null` sets no key, also over one passed to `emit`.
+- A key is a string of 1 to 512 characters. Any other value fails the emit.
+
+A keyed emit runs in a `read committed` transaction that locks its keys, about five round trips to the database instead of one, or seven when it has several keys or the lock is taken. Events without a key are unaffected. It waits at most `orderingLockTimeoutMs` (5 seconds) for all of its locks, which a hot key's other emits and deliveries hold briefly, and fails with an error past it, so a hot key can't hold the application's connections for long. One transaction locks at most 500 keys: an emit, release or retry with more is split into transactions by key. Once part of a call is stored, the rest waits up to three times as long. If it still fails, the earlier part stays stored and is delivered, so emitting everything again duplicates it. A group release that fails can be repeated: it takes only the rows that are left. A key delivers about one event per subscriber run plus its own statements; the load benchmark's `hot-key` scenario (`integration-tests/benchmarks/event-bus-postgres`) measures it.
+
+### Deploying and rolling back
+
+Versions up to 2.25.3 don't know ordering keys. During a rolling deploy, an instance on one of them ignores the `orderingKey` of the events it emits, and a worker on one doesn't start a key's next event after delivering its current one. A worker on the new version picks such keys up within about a minute, or, in idle mode, once the database is in use again. To avoid both, start setting `orderingKey` after every instance runs the new version.
+
+Before rolling back, stop emitting with ordering keys and let the queued events drain. Older workers never deliver queued events, and the migration can't be reverted while there are any. If you can't wait, give up their order:
+
+```sql
+UPDATE event_bus_message
+SET status = 'pending', ordering_key = NULL, ordering_seq = NULL
+WHERE status = 'queued';
+```
 
 ## Idle mode
 
@@ -201,10 +240,10 @@ The provider records these metrics through OpenTelemetry. They're exported when 
 | `event_bus.deliveries`        | Counter                                                | `event_name`, `subscriber_id`, `outcome` (`success` or `failure`) |
 | `event_bus.delivery.duration` | Histogram, in ms, buckets at 100ms, 1s and 10s         | `event_name`                                                      |
 | `event_bus.dead_letters`      | Counter                                                | `event_name`                                                      |
-| `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending` or `dead`)                      |
+| `event_bus.queue.depth`       | Gauge                                                  | `event_name`, `status` (`pending`, `queued` or `dead`)            |
 | `event_bus.queue.lag`         | Gauge, in ms: how long the oldest due event has waited | `event_name`                                                      |
 
-Queue depth and lag are sampled while delivering, pending events at most every 15 seconds and dead letters every 5 minutes, so reading them never queries the database. In idle mode, one more sample follows about 15 seconds after a burst, unless the queue is empty. One instance samples at a time: the others skip their turn and keep their last sample, and a sample that takes longer than a second is cut off. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
+Queue depth and lag are sampled while delivering, pending events at most every 15 seconds, and events queued behind their ordering key and dead letters every 5 minutes, so reading them never queries the database. In idle mode, one more sample follows about 15 seconds after a burst, unless the queue is empty. One instance samples at a time: the others skip their turn and keep their last sample, and a sample that takes longer than a second is cut off. They describe the whole queue, so every delivering instance reports the same values: aggregate them across instances with `max`, not `sum`.
 
 `subscriber_id` is the subscriber's `subscriberId`. Subscribers in `src/subscribers` get a stable one. A subscriber registered with `subscribe()` without one is reported as `anonymous`.
 
@@ -224,6 +263,10 @@ await eventBus.retryDeadLetters(deadLetters.map((deadLetter) => deadLetter.id))
 ```
 
 A retry runs only the subscribers that had not succeeded. `listDeadLetters` returns at most 500 dead letters per call.
+
+You can also manage them in the Medusa Admin, under Settings → Events. It lists failed events with the error of each subscriber, retries or discards them, and shows the queue and the registered subscribers. An event stays failed there when all its failed subscribers are no longer registered. When only some are, the retry warns that those will never handle it. It also warns when a subscriber without a `subscriberId` failed and the server doesn't register it, since an event with no subscriber left on your workers either is deleted. The `ready` state in the admin and its API is a `pending` event that is due; the `queued` status of the [queue metrics](#metrics) is the admin's Blocked.
+
+With the RBAC Module installed, viewing needs the `event:read` policy, retrying `event:update`, and discarding `event:delete`. Event data is hidden except for IDs, booleans and empty values; revealing it needs `event_payload:read`, and is recorded in the audit logs when the Audit Module is installed. The stack traces of subscribers' errors need `event_payload:read` too. Their messages are shown as they are to anyone with `event:read`, so don't put secrets in them.
 
 ## Database maintenance
 

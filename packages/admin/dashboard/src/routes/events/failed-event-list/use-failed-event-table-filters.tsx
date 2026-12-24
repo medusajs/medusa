@@ -1,0 +1,53 @@
+import { HttpTypes } from "@medusajs/types"
+import { createDataTableFilterHelper } from "@medusajs/ui"
+import { useMemo } from "react"
+import { useTranslation } from "react-i18next"
+
+import { useDataTableDateFilters } from "../../../components/data-table/helpers/general/use-data-table-date-filters"
+import { useEventSubscribers, useEventSummary } from "../../../hooks/api/events"
+import { getEventNames } from "../common/get-event-names"
+
+const filterHelper = createDataTableFilterHelper<
+  HttpTypes.AdminFailedEvent & { subscriber_id: string }
+>()
+
+export const useFailedEventTableFilters = () => {
+  const { t } = useTranslation()
+  const dateFilters = useDataTableDateFilters()
+  const { subscribers } = useEventSubscribers()
+  const { summary } = useEventSummary()
+  // Those of removed subscribers can only be found by the failed events.
+  const failedNames = summary?.failed_event_names
+
+  return useMemo(() => {
+    // Reuse the shared date filter's presets and custom range for failed_at.
+    const createdAtFilter = dateFilters.find(
+      (filter) => filter.id === "created_at"
+    )!
+
+    return [
+      filterHelper.accessor("name", {
+        type: "multiselect",
+        searchable: true,
+        label: t("events.fields.event"),
+        options: getEventNames(subscribers, failedNames).map((name) => ({
+          label: name,
+          value: name,
+        })),
+      }),
+      filterHelper.accessor("subscriber_id", {
+        type: "multiselect",
+        searchable: true,
+        label: t("events.fields.subscriber"),
+        options: (subscribers ?? [])
+          .filter(({ id, in_process }) => id !== null && !in_process)
+          .map(({ id }) => ({ label: id!, value: id! })),
+      }),
+      {
+        ...createdAtFilter,
+        id: "failed_at",
+        label: t("events.fields.failedAt"),
+      },
+    ]
+  }, [dateFilters, subscribers, failedNames, t])
+}

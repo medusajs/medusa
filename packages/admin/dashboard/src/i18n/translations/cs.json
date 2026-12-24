@@ -3,6 +3,8 @@
   "general": {
     "ascending": "Vzestupně",
     "descending": "Sestupně",
+    "showPassword": "Zobrazit heslo",
+    "hidePassword": "Skrýt heslo",
     "add": "Přidat",
     "start": "Začátek",
     "end": "Konec",
@@ -3223,6 +3225,204 @@
       }
     }
   },
+  "events": {
+    "domain": "Události",
+    "subtitle": "Události, které vaše aplikace vyslala, a odběratelé, kteří je zpracovávají.",
+    "tabs": {
+      "failed": "Selhané",
+      "queue": "Fronta",
+      "subscribers": "Odběratelé"
+    },
+    "status": {
+      "failed": "Selhalo"
+    },
+    "unnamedSubscriber": "Odběratel bez názvu",
+    "notRegistered": "Není zaregistrován",
+    "attemptsOf": "{{attempts}} z {{max}}",
+    "fields": {
+      "event": "Událost",
+      "eventId": "ID události",
+      "subscriber": "Odběratel",
+      "failedSubscriber": "Odběratel, který selhal",
+      "error": "Chyba",
+      "createdAt": "Vytvořeno",
+      "failedAt": "Čas selhání",
+      "attempts": "Pokusy",
+      "orderingKey": "Klíč pořadí",
+      "keptUntil": "Uchováno do",
+      "state": "Stav",
+      "delivery": "Doručení",
+      "listensTo": "Odebírá",
+      "source": "Zdroj",
+      "failedEvents": "Selhané události"
+    },
+    "actions": {
+      "retry": "Opakovat",
+      "retryAll": "Opakovat všechny selhané",
+      "retryMatching": "Opakovat všechny odpovídající",
+      "discard": "Zahodit",
+      "refresh": "Obnovit"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Žádné selhané události",
+        "description": "Události, které trvale selhaly, zde chvíli zůstanou uchované, abyste mohli opravit příčinu a opakovat je."
+      },
+      "filtered": {
+        "heading": "Žádné výsledky",
+        "description": "Žádné selhané události neodpovídají aktuálním kritériím filtru."
+      }
+    },
+    "retry": {
+      "title_one": "Opakovat {{count}} událost?",
+      "title_few": "Opakovat {{count}} události?",
+      "title_many": "Opakovat {{count}} události?",
+      "title_other": "Opakovat {{count}} událostí?",
+      "titleSome_one": "Opakovat {{retryable}} z {{count}} události?",
+      "titleSome_few": "Opakovat {{retryable}} z {{count}} události?",
+      "titleSome_many": "Opakovat {{retryable}} z {{count}} události?",
+      "titleSome_other": "Opakovat {{retryable}} z {{count}} událostí?",
+      "titleNone_one": "Tuto událost nelze opakovat",
+      "titleNone_few": "Tyto události nelze opakovat",
+      "titleNone_many": "Tyto události nelze opakovat",
+      "titleNone_other": "Tyto události nelze opakovat",
+      "titleLoading": "Opakovat události?",
+      "checking": "Zjišťujeme, které události lze opakovat.",
+      "description": "Odběratelé, kteří už uspěli, se znovu nespustí.",
+      "nothing": "Nezbývají žádné selhané události k opakování.",
+      "staysLabel_one": "{{count}} událost zůstane selhaná",
+      "staysLabel_few": "{{count}} události zůstanou selhané",
+      "staysLabel_many": "{{count}} události zůstanou selhané",
+      "staysLabel_other": "{{count}} událostí zůstane selhaných",
+      "staysMissing_one": "Odběratel, který selhal, už není zaregistrován. Zaregistrujte ho znovu, aby bylo možné událost opakovat.",
+      "staysMissing_few": "Odběratelé, kteří selhali, už nejsou zaregistrováni. Zaregistrujte je znovu, aby bylo možné události opakovat.",
+      "staysMissing_many": "Odběratelé, kteří selhali, už nejsou zaregistrováni. Zaregistrujte je znovu, aby bylo možné události opakovat.",
+      "staysMissing_other": "Odběratelé, kteří selhali, už nejsou zaregistrováni. Zaregistrujte je znovu, aby bylo možné události opakovat.",
+      "staysNoSubscriber": "Nezbývá žádný odběratel, který by se mohl spustit.",
+      "confirm_one": "Opakovat {{count}} událost",
+      "confirm_few": "Opakovat {{count}} události",
+      "confirm_many": "Opakovat {{count}} události",
+      "confirm_other": "Opakovat {{count}} událostí",
+      "success_one": "{{count}} událost byla znovu zařazena do fronty",
+      "success_few": "{{count}} události byly znovu zařazeny do fronty",
+      "success_many": "{{count}} události byly znovu zařazeny do fronty",
+      "success_other": "{{count}} událostí bylo znovu zařazeno do fronty",
+      "skipped_one": "{{count}} událost zůstala selhaná",
+      "skipped_few": "{{count}} události zůstaly selhané",
+      "skipped_many": "{{count}} události zůstaly selhané",
+      "skipped_other": "{{count}} událostí zůstalo selhaných",
+      "droppedLabel": "Neregistrovaní odběratelé přijdou zkrátka",
+      "dropped_one": "Také tento odběratel selhal, ale už není zaregistrován. Jakmile ostatní uspějí, už tuto událost nikdy nezpracuje.",
+      "dropped_few": "Také tito odběratelé selhali, ale už nejsou zaregistrováni. Jakmile ostatní uspějí, už tyto události nikdy nezpracují.",
+      "dropped_many": "Také tito odběratelé selhali, ale už nejsou zaregistrováni. Jakmile ostatní uspějí, už tyto události nikdy nezpracují.",
+      "dropped_other": "Také tito odběratelé selhali, ale už nejsou zaregistrováni. Jakmile ostatní uspějí, už tyto události nikdy nezpracují.",
+      "unverifiedLabel": "Ověřte, že odběratel stále existuje",
+      "unverified_one": "Odběratel bez ID selhal u {{count}} z těchto událostí a tento server ho neregistruje. Pokud ho neregistrují ani vaše workery, nikdy ji nezpracuje. Událost se smaže, pokud nezbývá žádný jiný odběratel.",
+      "unverified_few": "Odběratelé bez ID selhali u {{count}} z těchto událostí a tento server je neregistruje. Pokud je neregistrují ani vaše workery, nikdy tyto události nezpracují. Události se smažou, pokud nezbývá žádný jiný odběratel.",
+      "unverified_many": "Odběratelé bez ID selhali u {{count}} z těchto událostí a tento server je neregistruje. Pokud je neregistrují ani vaše workery, nikdy tyto události nezpracují. Události se smažou, pokud nezbývá žádný jiný odběratel.",
+      "unverified_other": "Odběratelé bez ID selhali u {{count}} z těchto událostí a tento server je neregistruje. Pokud je neregistrují ani vaše workery, nikdy tyto události nezpracují. Události se smažou, pokud nezbývá žádný jiný odběratel."
+    },
+    "discard": {
+      "title_one": "Zahodit {{count}} událost?",
+      "title_few": "Zahodit {{count}} události?",
+      "title_many": "Zahodit {{count}} události?",
+      "title_other": "Zahodit {{count}} událostí?",
+      "description_one": "Událost se smaže a odběratelé, kteří u ní selhali, ji nikdy nezpracují. Tuto akci nelze vrátit zpět.",
+      "description_few": "Události se smažou a odběratelé, kteří u nich selhali, je nikdy nezpracují. Tuto akci nelze vrátit zpět.",
+      "description_many": "Události se smažou a odběratelé, kteří u nich selhali, je nikdy nezpracují. Tuto akci nelze vrátit zpět.",
+      "description_other": "Události se smažou a odběratelé, kteří u nich selhali, je nikdy nezpracují. Tuto akci nelze vrátit zpět.",
+      "success_one": "{{count}} událost byla zahozena",
+      "success_few": "{{count}} události byly zahozeny",
+      "success_many": "{{count}} události byly zahozeny",
+      "success_other": "{{count}} událostí bylo zahozeno"
+    },
+    "queue": {
+      "updatedAt": "Aktualizováno {{time}}",
+      "summary": {
+        "ready": "Připraveno k doručení",
+        "readyDetail": "Doručuje se: {{delivering}}, připraveno: {{ready}}",
+        "scheduled": "Naplánováno",
+        "scheduledDetail": "Opakuje se: {{retrying}}, v určený čas: {{scheduled}}",
+        "blocked": "Blokováno nebo pozastaveno",
+        "blockedDetail": "Za předchozí událostí se stejným klíčem: {{blocked}}, v pracovním postupu: {{held}}",
+        "oldest": "Nejstarší připravená událost",
+        "oldestDetail": "Doba od plánovaného doručení"
+      },
+      "state": {
+        "delivering": "Doručuje se",
+        "ready": "Připraveno",
+        "retrying": "Opakuje se",
+        "scheduled": "Naplánováno",
+        "blocked": "Blokováno",
+        "held": "Pozastaveno"
+      },
+      "delivery": {
+        "delivering": "Nyní",
+        "ready": "Při příštím volném workeru",
+        "retrying": "Po prodlevě",
+        "scheduled": "V určený čas",
+        "blocked": "Po předchozí události se stejným klíčem",
+        "held": "Až skončí její pracovní postup"
+      },
+      "empty": {
+        "heading": "Fronta je prázdná",
+        "description": "Události se zde zobrazují, dokud je všichni jejich odběratelé nezpracují."
+      },
+      "filtered": {
+        "heading": "Žádné výsledky",
+        "description": "Žádné události ve frontě neodpovídají aktuálním kritériím filtru."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Odběratelé zaregistrovaní ve vaší aplikaci, pluginech a modulech.",
+      "everyEvent": "Každá událost",
+      "inProcess": "V procesu",
+      "inProcessHint": "Běží na instanci, která událost vyvolala. Nezařazuje se do fronty ani se neopakuje.",
+      "notRegisteredHint": "Selhané události uvádějí tohoto odběratele, ale vaše aplikace ho už neregistruje.",
+      "empty": {
+        "heading": "Žádní odběratelé",
+        "description": "Odběratelé, které přidáte do své aplikace, se zde zobrazí."
+      },
+      "filtered": {
+        "heading": "Žádné výsledky",
+        "description": "Žádní odběratelé neodpovídají vašemu hledání."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Tuto událost nelze opakovat",
+        "missing_one": "{{ids}} selhal a už není zaregistrován. Zaregistrujte ho znovu, aby bylo možné událost opakovat.",
+        "missing_few": "{{ids}} selhali a již nejsou zaregistrováni. Zaregistrujte je znovu, aby bylo možné události opakovat.",
+        "missing_many": "{{ids}} selhali a již nejsou zaregistrováni. Zaregistrujte je znovu, aby bylo možné události opakovat.",
+        "missing_other": "{{ids}} selhali a již nejsou zaregistrováni. Zaregistrujte je znovu, aby bylo možné události opakovat.",
+        "noSubscriber": "Nezbývá žádný odběratel, který by se mohl spustit."
+      },
+      "subscriberStatus": {
+        "succeeded": "Úspěšné",
+        "failed": "Selhalo",
+        "unfinished": "Nedokončeno",
+        "not_run": "Nespuštěno"
+      },
+      "wontRunAgain": "Znovu se nespustí",
+      "notRegisteredHint": "Vaše aplikace tohoto odběratele už neregistruje.",
+      "noSubscribers": "Pro tuto událost není zaregistrován žádný odběratel.",
+      "stacksHidden": "Zobrazují se pouze chybové zprávy. Nemáte oprávnění zobrazit stack trace."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "Citlivé hodnoty jsou skryté.",
+      "hiddenAudited": "Citlivé hodnoty jsou skryté. Jejich zobrazení se zaznamenává do auditních logů.",
+      "revealed": "Zobrazuje se celý payload.",
+      "forbidden": "Citlivé hodnoty jsou skryté. Nemáte oprávnění je zobrazit.",
+      "revealAction": "Zobrazit",
+      "hideAction": "Skrýt"
+    },
+    "unsupported": {
+      "heading": "Tato sběrnice událostí neukládá události",
+      "description": "Pro zobrazení událostí ve frontě a opakování selhaných použijte Postgres Event Module.",
+      "action": "Přečtěte si návod k nastavení"
+    }
+  },
   "store": {
     "domain": "Obchod",
     "manageYourStoresDetails": "Spravujte detaily svého obchodu",
@@ -3635,8 +3835,135 @@
     "stepsCompletedLabel_few": "{{completed}} z {{count}} kroků",
     "stepsCompletedLabel_many": "{{completed}} z {{count}} kroků",
     "stepsCompletedLabel_other": "{{completed}} z {{count}} kroků",
+    "views": {
+      "label": "Filtrovat podle pokroku",
+      "all": "Vše",
+      "in_progress": "Probíhá",
+      "needs_attention": "Vyžaduje pozornost",
+      "finished": "Dokončeno"
+    },
+    "fields": {
+      "workflow": "Pracovní postup",
+      "notableStep": "Aktuální nebo selhaný krok",
+      "duration": "Doba trvání",
+      "started": "Spuštěno",
+      "startedBy": "Zdroj spuštění",
+      "runId": "ID běhu",
+      "keptUntil": "Uchováno do"
+    },
+    "scheduledFor": "Úloha, {{date}}",
+    "notFinished": "Nedokončeno",
+    "noExpiry": "Bez data vypršení",
+    "startedBy": {
+      "workflow": "Jiný pracovní postup",
+      "job": "Plán úloh",
+      "code": "API nebo kód"
+    },
+    "status": {
+      "pending": "Nezačalo",
+      "running": "Běží",
+      "waiting": "Čeká se",
+      "compensating": "Vrací se",
+      "succeeded": "Úspěšné",
+      "compensated": "Vráceno",
+      "cancelled": "Zrušeno",
+      "failed": "Vrácení selhalo"
+    },
+    "stepStatus": {
+      "pending": "Nezačalo",
+      "running": "Běží",
+      "waiting": "Čeká se",
+      "retry_scheduled": "Opakuje se",
+      "succeeded": "Úspěšné",
+      "skipped": "Přeskočeno",
+      "failed": "Selhalo",
+      "timed_out": "Časový limit vypršel",
+      "compensating": "Vrací se",
+      "compensated": "Vráceno",
+      "compensation_failed": "Vrácení selhalo",
+      "not_reached": "Nedosaženo"
+    },
+    "run": {
+      "again": "Spustit znovu",
+      "title": "Spustit {{name}}?",
+      "confirm": "Spustit",
+      "againDescription": "Spustí se nové provádění se stejným vstupem. Vše, co pracovní postup dělá, například vytváření záznamů nebo odesílání e-mailů, se provede znovu.",
+      "success": "Pracovní postup {{name}} byl spuštěn",
+      "failed": "Pracovní postup {{name}} selhal"
+    },
+    "cancel": {
+      "action": "Zrušit provádění",
+      "keep": "Ponechat běžet",
+      "title": "Zrušit toto provádění?",
+      "description": "Kroky, které už byly dokončeny, se vrátí zpět, pokud to podporují. Provádění poté nelze obnovit.",
+      "success": "Provádění bylo zrušeno",
+      "revertFailed": "Provádění bylo zrušeno, ale některé kroky nebylo možné vrátit zpět"
+    },
+    "notice": {
+      "failedTitle": "Krok {{step}} selhal",
+      "timedOutTitle": "Vypršel časový limit kroku {{step}}",
+      "revertFailedTitle_one": "{{count}} krok nebylo možné vrátit zpět, data proto mohou být nekonzistentní",
+      "revertFailedTitle_few": "{{count}} kroky nebylo možné vrátit zpět, data proto mohou být nekonzistentní",
+      "revertFailedTitle_many": "{{count}} kroku nebylo možné vrátit zpět, data proto mohou být nekonzistentní",
+      "revertFailedTitle_other": "{{count}} kroků nebylo možné vrátit zpět, data proto mohou být nekonzistentní",
+      "revertFailedBody": "Vrácení kroku {{step}} selhalo: {{message}}. Opravte příčinu a poté zopakujte vrácení.",
+      "failedBody": "Provádění se zastavilo a nepodařilo se ho vrátit zpět.",
+      "retryRevert": "Zopakovat vrácení",
+      "retryRevertSuccess": "Zbývající kroky byly vráceny",
+      "retryRevertFailed": "Některé kroky se stále nepodařilo vrátit zpět",
+      "waitingTitle": "Čeká se na odpověď na krok {{step}}",
+      "waitingBody": "Tento krok se dokončí, až na něj odpoví vaše aplikace nebo uživatel.",
+      "waitingDeadline": "Pokud do {{date}} neodpoví vaše aplikace ani uživatel, krok vyprší.",
+      "retryingTitle": "Opakování kroku {{step}}",
+      "retryingBody": "Pokus {{attempt}} selhal: {{message}}"
+    },
+    "completeStep": {
+      "action": "Dokončit krok",
+      "description": "Provádění bude pokračovat kroky, které běží po tomto kroku. Tuto akci nelze vrátit zpět.",
+      "outputLabel": "Výstup",
+      "outputHint": "JSON, který další kroky dostanou jako výsledek tohoto kroku.",
+      "invalidJson": "Zadejte platný JSON",
+      "success": "Krok byl dokončen"
+    },
+    "failStep": {
+      "action": "Označit krok jako selhaný",
+      "title": "Označit krok {{step}} jako selhaný?",
+      "description": "Pokud krok nemá žádné zbývající pokusy, provádění selže a jeho dokončené kroky se vrátí zpět.",
+      "reason": "Ručně označeno jako selhané v administraci",
+      "success": "Krok byl označen jako selhaný"
+    },
+    "steps": {
+      "title": "Kroky",
+      "step": "Krok",
+      "nested": "Vnořený",
+      "async": "Asynchronní",
+      "selected": "Vybraný krok",
+      "attempts": "Pokusy",
+      "timesOut": "Časový limit",
+      "maxRetries": "Opakování",
+      "revertible": "Lze vrátit zpět",
+      "yes": "Ano",
+      "no": "Ne",
+      "none": "Žádný",
+      "nestedExecution": "Vnořené provádění",
+      "viewExecution": "Zobrazit {{name}}",
+      "error": "Chyba",
+      "revertError": "Chyba při vracení zpět",
+      "output": "Výstup",
+      "revertInput": "Vstup pro vrácení zpět"
+    },
+    "inputTitle": "Vstup",
+    "resultTitle": "Výsledek",
     "list": {
-      "noRecordsMessage": "Zatím nebyly provedeny žádné pracovní postupy."
+      "noRecordsMessage": "Zatím nebyly provedeny žádné pracovní postupy.",
+      "empty": {
+        "heading": "Žádná provádění",
+        "description": "Zde se zobrazí provádění pracovních postupů, která se po dokončení uchovávají."
+      },
+      "filtered": {
+        "heading": "Žádné výsledky",
+        "description": "Žádná provádění neodpovídají aktuálním filtrům."
+      }
     },
     "history": {
       "sectionTitle": "Historie",
@@ -4098,6 +4425,16 @@
     "saveAsNew": "Uložit jako nové zobrazení",
     "updateDefaultForEveryone": "Aktualizovat výchozí pro všechny",
     "updateViewName": "Aktualizovat zobrazení",
+    "saveDialog": {
+      "editTitle": "Upravit název zobrazení",
+      "createDescription": "Uložte aktuální konfiguraci jako nové zobrazení",
+      "editDescription": "Změňte název uloženého zobrazení",
+      "nameLabel": "Název zobrazení",
+      "namePlaceholder": "Zadejte název zobrazení",
+      "nameRequired": "Název je povinný",
+      "nameEmpty": "Název nemůže být prázdný",
+      "update": "Aktualizovat"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Aktualizovat výchozí zobrazení",
@@ -4203,6 +4540,8 @@
       "service_zone": "Servisní zóny",
       "file": "Soubory",
       "audit_log": "Auditní záznamy",
+      "event": "Události",
+      "event_payload": "Payloady událostí",
       "notification": "Oznámení",
       "workflow_execution": "Spuštění pracovního postupu",
       "search_index": "Indexy vyhledávání",

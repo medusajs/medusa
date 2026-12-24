@@ -15,6 +15,7 @@ describe("resolveDeliveryOptions", () => {
       priority: EventPriority.DEFAULT,
       delayMs: 0,
       dedupId: null,
+      orderingKey: null,
       invalid: [],
       clamped: [],
     })
@@ -113,6 +114,27 @@ describe("resolveDeliveryOptions", () => {
       resolveDeliveryOptions({ jobId: "a", deduplication: { id: "b" } }).dedupId
     ).toBe("job:a")
     expect(resolveDeliveryOptions({ jobId: "" }).dedupId).toBeNull()
+  })
+
+  it("reads the ordering key with the same precedence", () => {
+    expect(resolveDeliveryOptions(undefined, {}).orderingKey).toBeNull()
+    expect(
+      resolveDeliveryOptions(
+        undefined,
+        { orderingKey: "emit" },
+        { orderingKey: "message" }
+      ).orderingKey
+    ).toEqual("message")
+  })
+
+  it("reads a null ordering key as none, over a lower layer's key", () => {
+    const options = resolveDeliveryOptions(
+      undefined,
+      { orderingKey: "emit" },
+      { orderingKey: null }
+    )
+    expect(options.orderingKey).toBeNull()
+    expect(options.invalid).toEqual([])
   })
 })
 

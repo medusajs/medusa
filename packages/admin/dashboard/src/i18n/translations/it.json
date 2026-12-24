@@ -4,6 +4,8 @@
     "fullList": "Tutti",
     "ascending": "Crescente",
     "descending": "Decrescente",
+    "showPassword": "Mostra password",
+    "hidePassword": "Nascondi password",
     "add": "Aggiungi",
     "start": "Inizio",
     "end": "Fine",
@@ -3151,6 +3153,176 @@
       }
     }
   },
+  "events": {
+    "domain": "Eventi",
+    "subtitle": "Eventi emessi dalla tua applicazione e i subscriber che li gestiscono.",
+    "tabs": {
+      "failed": "Falliti",
+      "queue": "Coda",
+      "subscribers": "Subscriber"
+    },
+    "status": {
+      "failed": "Fallito"
+    },
+    "unnamedSubscriber": "Subscriber senza nome",
+    "notRegistered": "Non registrato",
+    "attemptsOf": "{{attempts}} di {{max}}",
+    "fields": {
+      "event": "Evento",
+      "eventId": "ID evento",
+      "subscriber": "Subscriber",
+      "failedSubscriber": "Subscriber fallito",
+      "error": "Errore",
+      "createdAt": "Creato",
+      "failedAt": "Fallito il",
+      "attempts": "Tentativi",
+      "orderingKey": "Chiave di ordinamento",
+      "keptUntil": "Conservato fino al",
+      "state": "Stato",
+      "delivery": "Consegna",
+      "listensTo": "Ascolta",
+      "source": "Origine",
+      "failedEvents": "Eventi falliti"
+    },
+    "actions": {
+      "retry": "Riprova",
+      "retryAll": "Riprova tutti i falliti",
+      "retryMatching": "Riprova tutti quelli corrispondenti",
+      "discard": "Scarta",
+      "refresh": "Aggiorna"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Nessun evento fallito",
+        "description": "Gli eventi che falliscono in modo definitivo vengono conservati qui per un po', così puoi correggere la causa e riprovare."
+      },
+      "filtered": {
+        "heading": "Nessun risultato",
+        "description": "Nessun evento fallito corrisponde ai filtri correnti."
+      }
+    },
+    "retry": {
+      "title_one": "Riprovare {{count}} evento?",
+      "title_other": "Riprovare {{count}} eventi?",
+      "titleSome_one": "Riprovare {{retryable}} di {{count}} evento?",
+      "titleSome_other": "Riprovare {{retryable}} di {{count}} eventi?",
+      "titleNone_one": "Questo evento non può essere riprovato",
+      "titleNone_other": "Questi eventi non possono essere riprovati",
+      "titleLoading": "Riprovare gli eventi?",
+      "checking": "Verifica quali eventi possono essere riprovati.",
+      "description": "I subscriber che hanno già completato con successo non verranno eseguiti di nuovo.",
+      "nothing": "Non ci sono eventi falliti da riprovare.",
+      "staysLabel_one": "{{count}} evento resta fallito",
+      "staysLabel_other": "{{count}} eventi restano falliti",
+      "staysMissing_one": "Il subscriber che è fallito non è più registrato. Registralo di nuovo per riprovare.",
+      "staysMissing_other": "I subscriber che sono falliti non sono più registrati. Registrali di nuovo per riprovare.",
+      "staysNoSubscriber": "Non rimane nessun subscriber da eseguire.",
+      "confirm_one": "Riprova {{count}} evento",
+      "confirm_other": "Riprova {{count}} eventi",
+      "success_one": "{{count}} evento è stato rimesso in coda",
+      "success_other": "{{count}} eventi sono stati rimessi in coda",
+      "skipped_one": "{{count}} evento è rimasto fallito",
+      "skipped_other": "{{count}} eventi sono rimasti falliti",
+      "droppedLabel": "I subscriber rimossi restano esclusi",
+      "dropped_one": "Anche questo subscriber è fallito, ma non è più registrato. Una volta che gli altri avranno completato, non gestirà mai questi eventi.",
+      "dropped_other": "Anche questi subscriber sono falliti, ma non sono più registrati. Una volta che gli altri avranno completato, non gestiranno mai questi eventi.",
+      "unverifiedLabel": "Verifica che il subscriber esista ancora",
+      "unverified_one": "Un subscriber senza ID ha fatto fallire {{count}} di questi eventi, e questo server non lo registra. Se anche i tuoi worker non lo registrano, non gestirà mai l'evento, che viene eliminato se non resta nessun altro subscriber.",
+      "unverified_other": "Subscriber senza ID hanno fatto fallire {{count}} di questi eventi, e questo server non li registra. Se anche i tuoi worker non li registrano, non gestiranno mai gli eventi, che vengono eliminati se non resta nessun altro subscriber."
+    },
+    "discard": {
+      "title_one": "Scartare {{count}} evento?",
+      "title_other": "Scartare {{count}} eventi?",
+      "description_one": "L'evento viene eliminato e i suoi subscriber falliti non lo gestiranno mai. Questa operazione non può essere annullata.",
+      "description_other": "Gli eventi vengono eliminati e i loro subscriber falliti non li gestiranno mai. Questa operazione non può essere annullata.",
+      "success_one": "{{count}} evento è stato scartato",
+      "success_other": "{{count}} eventi sono stati scartati"
+    },
+    "queue": {
+      "updatedAt": "Aggiornato {{time}}",
+      "summary": {
+        "ready": "Pronto per la consegna",
+        "readyDetail": "{{delivering}} in consegna, {{ready}} pronti",
+        "scheduled": "Pianificati",
+        "scheduledDetail": "{{retrying}} in nuovo tentativo, {{scheduled}} a un orario prestabilito",
+        "blocked": "Bloccati o trattenuti",
+        "blockedDetail": "{{blocked}} dietro la loro chiave, {{held}} in un workflow",
+        "oldest": "Evento pronto più vecchio",
+        "oldestDetail": "Tempo trascorso dalla scadenza"
+      },
+      "state": {
+        "delivering": "In consegna",
+        "ready": "Pronto",
+        "retrying": "In nuovo tentativo",
+        "scheduled": "Pianificato",
+        "blocked": "Bloccato",
+        "held": "Trattenuto"
+      },
+      "delivery": {
+        "delivering": "Ora",
+        "ready": "Al prossimo worker libero",
+        "retrying": "Dopo un ritardo",
+        "scheduled": "A un orario prestabilito",
+        "blocked": "Dopo un evento precedente per questa chiave",
+        "held": "Al termine del suo workflow"
+      },
+      "empty": {
+        "heading": "La coda è vuota",
+        "description": "Gli eventi compaiono qui finché tutti i loro subscriber non li hanno gestiti."
+      },
+      "filtered": {
+        "heading": "Nessun risultato",
+        "description": "Nessun evento in coda corrisponde ai filtri correnti."
+      }
+    },
+    "subscribers": {
+      "subtitle": "I subscriber registrati nella tua applicazione, nei plugin e nei moduli.",
+      "everyEvent": "Ogni evento",
+      "inProcess": "In processo",
+      "inProcessHint": "Viene eseguito sull'istanza che emette l'evento. Non viene messo in coda né riprovato.",
+      "notRegisteredHint": "Gli eventi falliti indicano questo subscriber, ma la tua applicazione non lo registra più.",
+      "empty": {
+        "heading": "Nessun subscriber",
+        "description": "I subscriber che aggiungi alla tua applicazione compariranno qui."
+      },
+      "filtered": {
+        "heading": "Nessun risultato",
+        "description": "Nessun subscriber corrisponde alla tua ricerca."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Questo evento non può essere riprovato",
+        "missing_one": "{{ids}} è fallito e non è più registrato. Registralo di nuovo per riprovare.",
+        "missing_other": "{{ids}} sono falliti e non sono più registrati. Registrali di nuovo per riprovare.",
+        "noSubscriber": "Non rimane nessun subscriber da eseguire."
+      },
+      "subscriberStatus": {
+        "succeeded": "Completato",
+        "failed": "Fallito",
+        "unfinished": "Non terminato",
+        "not_run": "Non eseguito"
+      },
+      "wontRunAgain": "Non verrà eseguito di nuovo",
+      "notRegisteredHint": "La tua applicazione non registra più questo subscriber.",
+      "noSubscribers": "Nessun subscriber è registrato per questo evento.",
+      "stacksHidden": "Vengono mostrati solo i messaggi di errore. Non hai il permesso di vedere gli stack trace."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "I valori sensibili sono nascosti.",
+      "hiddenAudited": "I valori sensibili sono nascosti. Mostrarli viene registrato nei log di audit.",
+      "revealed": "Viene mostrato il payload completo.",
+      "forbidden": "I valori sensibili sono nascosti. Non hai il permesso di mostrarli.",
+      "revealAction": "Mostra",
+      "hideAction": "Nascondi"
+    },
+    "unsupported": {
+      "heading": "Questo event bus non conserva gli eventi",
+      "description": "Usa il Postgres Event Module per vedere gli eventi in coda e riprovare quelli falliti.",
+      "action": "Leggi la guida alla configurazione"
+    }
+  },
   "translations": {
     "domain": "Traduzioni",
     "settings": {
@@ -3620,8 +3792,133 @@
     "progressLabel": "Progresso",
     "stepsCompletedLabel_one": "{{completed}} di {{count}} passaggio",
     "stepsCompletedLabel_other": "{{completed}} di {{count}} passaggi",
+    "views": {
+      "label": "Filtra per avanzamento",
+      "all": "Tutte",
+      "in_progress": "In corso",
+      "needs_attention": "Richiede attenzione",
+      "finished": "Terminate"
+    },
+    "fields": {
+      "workflow": "Workflow",
+      "notableStep": "Passaggio corrente o fallito",
+      "duration": "Durata",
+      "started": "Avviato",
+      "startedBy": "Avviato da",
+      "runId": "ID esecuzione",
+      "keptUntil": "Conservato fino al"
+    },
+    "scheduledFor": "Job, {{date}}",
+    "notFinished": "Non terminata",
+    "noExpiry": "Nessuna data di scadenza",
+    "startedBy": {
+      "workflow": "Un altro workflow",
+      "job": "Pianificazione job",
+      "code": "API o codice"
+    },
+    "status": {
+      "pending": "Non avviato",
+      "running": "In esecuzione",
+      "waiting": "In attesa",
+      "compensating": "In ripristino",
+      "succeeded": "Completato",
+      "compensated": "Ripristinato",
+      "cancelled": "Annullato",
+      "failed": "Ripristino non riuscito"
+    },
+    "stepStatus": {
+      "pending": "Non avviato",
+      "running": "In esecuzione",
+      "waiting": "In attesa",
+      "retry_scheduled": "Nuovo tentativo",
+      "succeeded": "Completato",
+      "skipped": "Saltato",
+      "failed": "Fallito",
+      "timed_out": "Scaduto",
+      "compensating": "In ripristino",
+      "compensated": "Ripristinato",
+      "compensation_failed": "Ripristino non riuscito",
+      "not_reached": "Non raggiunto"
+    },
+    "run": {
+      "again": "Esegui di nuovo",
+      "title": "Eseguire {{name}}?",
+      "confirm": "Esegui",
+      "againDescription": "Questa operazione avvia una nuova esecuzione con lo stesso input. Tutto ciò che il workflow fa, come creare record o inviare email, viene ripetuto.",
+      "success": "{{name}} avviato",
+      "failed": "{{name}} non riuscito"
+    },
+    "cancel": {
+      "action": "Annulla esecuzione",
+      "keep": "Continua l'esecuzione",
+      "title": "Annullare questa esecuzione?",
+      "description": "I passaggi già completati vengono ripristinati, dove supportato. Non potrai riprendere l'esecuzione in seguito.",
+      "success": "Esecuzione annullata",
+      "revertFailed": "L'esecuzione è stata annullata, ma alcuni passaggi non sono stati ripristinati"
+    },
+    "notice": {
+      "failedTitle": "{{step}} non riuscito",
+      "timedOutTitle": "{{step}} scaduto",
+      "revertFailedTitle_one": "{{count}} passaggio non è stato ripristinato, quindi i dati potrebbero non essere coerenti",
+      "revertFailedTitle_other": "{{count}} passaggi non sono stati ripristinati, quindi i dati potrebbero non essere coerenti",
+      "revertFailedBody": "Il ripristino di {{step}} non è riuscito: {{message}}. Correggi la causa, poi riprova il ripristino.",
+      "failedBody": "L'esecuzione si è interrotta e non è stato possibile ripristinarla.",
+      "retryRevert": "Riprova ripristino",
+      "retryRevertSuccess": "I passaggi rimanenti sono stati ripristinati",
+      "retryRevertFailed": "Alcuni passaggi non sono ancora stati ripristinati",
+      "waitingTitle": "In attesa di una risposta per {{step}}",
+      "waitingBody": "Questo passaggio si completa quando la tua applicazione o un utente risponde.",
+      "waitingDeadline": "Se nessuno risponde entro {{date}}, il passaggio scade.",
+      "retryingTitle": "Nuovo tentativo per {{step}}",
+      "retryingBody": "Il tentativo {{attempt}} non è riuscito: {{message}}"
+    },
+    "completeStep": {
+      "action": "Completa passaggio",
+      "description": "L'esecuzione prosegue con i passaggi che seguono questo. Non è possibile annullare questa operazione.",
+      "outputLabel": "Output",
+      "outputHint": "JSON che i passaggi successivi ricevono come risultato di questo passaggio.",
+      "invalidJson": "Inserisci JSON valido",
+      "success": "Passaggio completato"
+    },
+    "failStep": {
+      "action": "Segna passaggio come fallito",
+      "title": "Segnare {{step}} come fallito?",
+      "description": "Se il passaggio non ha più tentativi disponibili, l'esecuzione fallisce e i passaggi completati vengono ripristinati.",
+      "reason": "Fallito manualmente dall'admin",
+      "success": "Passaggio segnato come fallito"
+    },
+    "steps": {
+      "title": "Passaggi",
+      "step": "Passaggio",
+      "nested": "Annidato",
+      "async": "Asincrono",
+      "selected": "Passaggio selezionato",
+      "attempts": "Tentativi",
+      "timesOut": "Scadenza",
+      "maxRetries": "Nuovi tentativi",
+      "revertible": "Può essere ripristinato",
+      "yes": "Sì",
+      "no": "No",
+      "none": "Nessuno",
+      "nestedExecution": "Esecuzione annidata",
+      "viewExecution": "Visualizza {{name}}",
+      "error": "Errore",
+      "revertError": "Errore di ripristino",
+      "output": "Output",
+      "revertInput": "Input di ripristino"
+    },
+    "inputTitle": "Input",
+    "resultTitle": "Risultato",
     "list": {
-      "noRecordsMessage": "Nessun flusso di lavoro è stato eseguito, ancora."
+      "noRecordsMessage": "Nessun flusso di lavoro è stato eseguito, ancora.",
+      "empty": {
+        "heading": "Nessuna esecuzione",
+        "description": "Qui compaiono le esecuzioni dei workflow che vengono conservate dopo la fine."
+      },
+      "filtered": {
+        "heading": "Nessun risultato",
+        "description": "Nessuna esecuzione corrisponde ai filtri correnti."
+      }
     },
     "history": {
       "sectionTitle": "Cronologia",
@@ -3995,6 +4292,16 @@
     "saveAsNew": "Salva come nuova vista",
     "updateDefaultForEveryone": "Aggiorna predefinito per tutti",
     "updateViewName": "Aggiorna vista",
+    "saveDialog": {
+      "editTitle": "Modifica nome vista",
+      "createDescription": "Salva la configurazione corrente come nuova vista",
+      "editDescription": "Cambia il nome della vista salvata",
+      "nameLabel": "Nome vista",
+      "namePlaceholder": "Inserisci nome vista",
+      "nameRequired": "Il nome è obbligatorio",
+      "nameEmpty": "Il nome non può essere vuoto",
+      "update": "Aggiorna"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Aggiorna vista predefinita",
@@ -4100,6 +4407,8 @@
       "service_zone": "Zone di servizio",
       "file": "File",
       "audit_log": "Log di audit",
+      "event": "Eventi",
+      "event_payload": "Payload degli eventi",
       "notification": "Notifiche",
       "workflow_execution": "Esecuzioni workflow",
       "search_index": "Indici di ricerca",

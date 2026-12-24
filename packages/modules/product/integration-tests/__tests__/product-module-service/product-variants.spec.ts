@@ -962,6 +962,47 @@ moduleIntegrationTestRunner<IProductModuleService>({
             expect(variantOption?.deleted_at).toBeNull()
           }
         })
+
+        it("should soft delete and restore the variant's image links, but not the images", async () => {
+          const product = await service.createProducts({
+            title: "product with images",
+            options: [{ title: "size", values: ["s", "m"] }],
+            images: [{ url: "image-1" }, { url: "image-2" }],
+          } as CreateProductDTO)
+          const [variant, otherVariant] = await service.createProductVariants(
+            ["s", "m"].map((size) => ({
+              title: size,
+              product_id: product.id,
+              options: { size },
+            })) as CreateProductVariantDTO[]
+          )
+          await service.addImageToVariant([
+            { variant_id: variant.id, image_id: product.images[0].id },
+            { variant_id: variant.id, image_id: product.images[1].id },
+            { variant_id: otherVariant.id, image_id: product.images[0].id },
+          ])
+
+          const countActiveLinks = async (variantId: string) => {
+            const links = await MikroOrmWrapper.forkManager().execute(
+              `select id from product_variant_product_image where variant_id = ? and deleted_at is null`,
+              [variantId]
+            )
+            return links.length
+          }
+
+          await service.softDeleteProductVariants([variant.id])
+
+          expect(await countActiveLinks(variant.id)).toEqual(0)
+          expect(await countActiveLinks(otherVariant.id)).toEqual(1)
+          expect(
+            await service.listProductImages({ product_id: product.id })
+          ).toHaveLength(2)
+
+          await service.restoreProductVariants([variant.id])
+
+          expect(await countActiveLinks(variant.id)).toEqual(2)
+          expect(await countActiveLinks(otherVariant.id)).toEqual(1)
+        })
       })
     })
   },

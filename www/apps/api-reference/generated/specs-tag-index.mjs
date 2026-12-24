@@ -68,6 +68,17 @@ export const specsTagIndex = {
       "admin_draft-orders_{id}_edit_shipping-methods_method_{method_id}.yaml",
       "admin_draft-orders_{id}_edit_shipping-methods_{action_id}.yaml"
     ],
+    "events": [
+      "admin_events_failed.yaml",
+      "admin_events_failed_discard.yaml",
+      "admin_events_failed_retry.yaml",
+      "admin_events_failed_retry_preview.yaml",
+      "admin_events_failed_{id}.yaml",
+      "admin_events_failed_{id}_payload.yaml",
+      "admin_events_queue.yaml",
+      "admin_events_subscribers.yaml",
+      "admin_events_summary.yaml"
+    ],
     "exchanges": [
       "admin_exchanges.yaml",
       "admin_exchanges_{id}.yaml",

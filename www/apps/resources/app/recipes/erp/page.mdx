@@ -224,7 +224,7 @@ After creating a workflow, you can create a scheduled job that runs the workflow
 
 For example, you can create the following scheduled job:
 
-```ts title="src/scheduled-jobs/sync-products.ts"
+```ts title="src/jobs/sync-products.ts"
 import {
   MedusaContainer,
 } from "@medusajs/framework/types"
@@ -269,13 +269,12 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 export type GetVariantErpPriceStepInput = {
   variant_external_id: string
   currencyCode: string
-  quantity: number
 }
 
 export const getVariantErpPriceStep = createStep(
   "get-variant-erp-price",
   async (input: GetVariantErpPriceStepInput, { container }) => {
-    const { variant_external_id, currencyCode, quantity } = input
+    const { variant_external_id, currencyCode } = input
 
     const erpModuleService = container.resolve("erp")
 
@@ -284,16 +283,14 @@ export const getVariantErpPriceStep = createStep(
       currencyCode
     )
 
-    return new StepResponse(
-      price * quantity
-    )
+    return new StepResponse(price)
   }
 )
 ```
 
-You create the step using the `createStep` from the Workflows SDK. The step has a function that receives the variant's ID in the ERP, the currency code, and the quantity as input.
+You create the step using the `createStep` from the Workflows SDK. The step has a function that receives the variant's ID in the ERP and the currency code as input.
 
-The function then resolves the ERP Module's service from the [Medusa container](!docs!/learn/fundamentals/medusa-container) and, assuming you have a `getErpPrice` method in your ERP Module's service, you call it to retrieve that price, and return it multiplied by the quantity.
+The function then resolves the ERP Module's service from the [Medusa container](!docs!/learn/fundamentals/medusa-container) and, assuming you have a `getErpPrice` method in your ERP Module's service, you call it to retrieve the variant's price and return it. The step returns the price of a single unit, since Medusa multiplies the item's unit price by its quantity when calculating the cart's totals.
 
 ### 2. Create Custom Add-to-Cart Workflow
 
@@ -348,7 +345,6 @@ export const addCustomToCartWorkflow = createWorkflow(
     const price = getVariantErpPriceStep({
       variant_external_id: variantExternalId,
       currencyCode: carts[0].currency_code,
-      quantity: item.quantity,
     })
 
     // prepare to add the variant to the cart
@@ -377,7 +373,7 @@ export const addCustomToCartWorkflow = createWorkflow(
 
 In this workflow, you first fetch the details of the cart and the variant from the database using the [useQueryGraphStep](/references/helper-steps/useQueryGraphStep) that Medusa defines.
 
-Then, you use the `getVariantErpPriceStep` you created to retrieve the price from the ERP. You pass it the variant's ERP ID, supposedly stored in the variant's metadata as shown in the [previous section](#1-create-workflow-to-sync-products), the cart's currency code, and the quantity of the item.
+Then, you use the `getVariantErpPriceStep` you created to retrieve the price from the ERP. You pass it the variant's ERP ID, supposedly stored in the variant's metadata as shown in the [previous section](#1-create-workflow-to-sync-products), and the cart's currency code.
 
 Finally, you prepare the item to be added to the cart, setting the unit price to the price you retrieved from the ERP. You then call the `addToCartWorkflow` to add the item to the cart.
 
@@ -577,7 +573,7 @@ Learn more about the compensation function in [this documentation](!docs!/learn/
 
 Then, you create a `syncOrderToErpWorkflow` that retrieves the order's details from the database using the `useQueryGraphStep`, then executes the `syncOrderToErpStep` to sync the order to the ERP system. Finally, you update the order in Medusa to set the ERP order's ID in the `metadata` field.
 
-You can now use this workflow whenever an order is placed. To do that, you can create a subscriber that listens to the `order.created` event and executes the workflow:
+You can now use this workflow whenever an order is placed. To do that, you can create a subscriber that listens to the `order.placed` event and executes the workflow:
 
 ```ts title="src/subscribers/sync-order-to-erp.ts"
 import type {
