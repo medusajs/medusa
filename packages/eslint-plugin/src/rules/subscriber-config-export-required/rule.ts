@@ -1,6 +1,7 @@
 import { AST_NODE_TYPES, TSESTree } from "@typescript-eslint/utils"
 import { createRule } from "../../create-rule"
 import { objectHasProperty, resolveObjectExpression } from "../../util/ast"
+import { getFileReportLoc } from "../../util/report"
 
 type MessageIds = "missingConfigExport" | "missingEventProperty"
 
@@ -79,9 +80,12 @@ export const rule = createRule<[], MessageIds>({
           }
         }
       },
-      "Program:exit"(node: TSESTree.Program) {
+      "Program:exit"() {
         if (!hasConfigExport) {
-          context.report({ node, messageId: "missingConfigExport" })
+          context.report({
+            loc: getFileReportLoc(context.sourceCode),
+            messageId: "missingConfigExport",
+          })
           return
         }
 

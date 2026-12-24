@@ -26,7 +26,7 @@ export default defineConfig([...medusa.configs.recommended])
 - `src/rules/<rule-name>/{index.ts,rule.ts,__tests__/rule.spec.ts}`; `index.ts` re-exports `rule`. Every rule is registered in `src/rules/index.ts`.
 - `src/create-rule.ts`: `createRule` (`ESLintUtils.RuleCreator`) with `MedusaRuleDocs` (`description`, `recommended?`, `strict?`, `requiresTypeChecking?`).
 - `src/constants.ts`: `PLUGIN_NAMESPACE` (`@medusajs`), `ruleId()`, import sources rules match on (`@medusajs/framework/utils`, `.../workflows-sdk`, `.../http`, `.../types`, `@medusajs/admin-sdk`), and `MODULES_BY_VALUE`, a hand-copied map of `Modules` enum values from `packages/core/utils/src/modules-sdk/definition.ts`.
-- `src/util/`: shared detectors (`api-route.ts`, `workflow-scope.ts`, `service-scope.ts`, `admin-scope.ts`, `middlewares.ts`, `link.ts`, `container.ts`, `filename.ts`, `ast.ts`). Rules gate themselves on filename (e.g. `isUnderApiDir`) in addition to the preset `files` globs, and return `{}` for virtual filenames starting with `<`.
+- `src/util/`: shared detectors (`api-route.ts`, `workflow-scope.ts`, `service-scope.ts`, `admin-scope.ts`, `middlewares.ts`, `link.ts`, `container.ts`, `filename.ts`, `ast.ts`, `report.ts`). Rules gate themselves on filename (e.g. `isUnderApiDir`) in addition to the preset `files` globs, and return `{}` for virtual filenames starting with `<`.
 - `src/configs/shared.ts`: `ignoresBlock` (dist, `.medusa`, tests, `integration-tests`, `apps/storefront`, ...), `pluginBlock` (global, no `files`), `tsParserBlock(withProject)`.
 
 ## Development
@@ -47,6 +47,7 @@ export default defineConfig([...medusa.configs.recommended])
 - Keep the plugin registration block free of `files`; scoping it to TS breaks `.js` files with `Could not find plugin "@medusajs"`.
 - Only `strict` may contain rules that need type information; `recommended` and `modules` must stay zero-config.
 - The `subscribers/**` and `jobs/**` blocks mirror the framework's `ResourceLoader` (`packages/core/framework/src/utils/resource-loader.ts`), which loads every file at any depth except `index` files, `_`-prefixed files, `.d.ts`, tests, and `__tests__/`. Shared helpers must use one of those names (e.g. `src/jobs/_utils.ts`) or live outside the directory; a nested helper is loaded as a job or subscriber. Keep `loadedResourceIgnores` in `src/configs/recommended.ts` in sync with the loader.
+- Report whole-file problems with `loc: getFileReportLoc(context.sourceCode)` (`src/util/report.ts`), not `node: program`. `Program` starts at line 1, so ESLint ignores `eslint-disable` comments placed after it. Add the rule to `src/__tests__/file-level-disable.spec.ts`.
 - Admin rules are scoped to `src/admin/**` specifically so they don't hit `src/api/admin/**` server routes.
 - Messages that mention `allowFields` quote `ALLOW_FIELDS_MIN_MEDUSA_VERSION` (`2.21.0`) because the plugin and project Medusa versions can differ.
 - `README.md` still says the plugin ships no rules; it is stale.
