@@ -59,8 +59,14 @@ vi.mock("../../../layout-composer", () => {
   const LayoutComposer = ({
     sections,
   }: {
-    sections: { general: React.ReactNode }
-  }) => <>{sections.general}</>
+    sections: Record<string, React.ReactNode>
+  }) => (
+    <>
+      {Object.entries(sections).map(([id, section]) => (
+        <React.Fragment key={id}>{section}</React.Fragment>
+      ))}
+    </>
+  )
   LayoutComposer.Entry = function Entry({
     children,
   }: {
@@ -124,5 +130,22 @@ describe("SettingsLayout audit logs item", () => {
     mocks.permissions = ["audit_log:read"]
 
     expect(renderSettingsNav()).not.toContain("/settings/audit-logs")
+  })
+})
+
+describe("SettingsLayout events item", () => {
+  afterEach(() => {
+    mocks.installedModules = []
+    mocks.permissions = []
+  })
+
+  it("needs the event:read permission when RBAC is installed", () => {
+    expect(renderSettingsNav()).toContain("/settings/events")
+
+    mocks.installedModules = ["rbac"]
+    expect(renderSettingsNav()).not.toContain("/settings/events")
+
+    mocks.permissions = ["event:read"]
+    expect(renderSettingsNav()).toContain("/settings/events")
   })
 })

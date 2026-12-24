@@ -181,6 +181,35 @@ describe("AbstractEventBusModuleService", () => {
     })
   })
 
+  it("lists every subscriber once, with its events and source", () => {
+    const bus = new MockEventBusModuleService()
+    const named = jest.fn()
+    bus.subscribe("order.placed", named, {
+      subscriberId: "named",
+      source: "src/subscribers/named.ts",
+    })
+    bus.subscribe("order.canceled", named, {
+      subscriberId: "named",
+      source: "src/subscribers/named.ts",
+    })
+    bus.subscribe("order.placed", jest.fn())
+
+    expect(bus.listSubscribers()).toEqual([
+      {
+        id: "named",
+        events: ["order.placed", "order.canceled"],
+        source: "src/subscribers/named.ts",
+        in_process: false,
+      },
+      {
+        id: null,
+        events: ["order.placed"],
+        source: null,
+        in_process: false,
+      },
+    ])
+  })
+
   describe("event metadata timestamps", () => {
     it("should add created_at to metadata", () => {
       jest.useFakeTimers()
