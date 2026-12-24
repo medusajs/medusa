@@ -134,6 +134,18 @@ tags:
     x-associatedSchema:
       $ref: ./components/schemas/AdminDraftOrder.yaml
   - name: Events
+    description: >
+      An event is emitted when an action occurs in the Medusa application, such
+      as when an order is placed. Subscribers listen to events and run when
+      they're emitted.
+
+
+      These API routes allow admin users to view queued and failed events, and
+      to retry or discard failed events. Except for retrieving the summary and
+      subscribers, they only work with the Postgres Event Module.
+    externalDocs:
+      description: Learn more about the Event Module.
+      url: https://docs.medusajs.com/resources/infrastructure-modules/event
   - name: Exchanges
     description: >
       An exchange is the replacement of an item that the customer ordered with

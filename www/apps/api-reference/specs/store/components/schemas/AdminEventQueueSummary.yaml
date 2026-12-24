@@ -1,5 +1,5 @@
 type: object
-description: The event's summary.
+description: The summary of the stored events.
 x-schemaName: AdminEventQueueSummary
 required:
   - states
@@ -21,39 +21,45 @@ properties:
       ready:
         type: number
         title: ready
-        description: The state's ready.
+        description: The number of events waiting for a free worker.
       delivering:
         type: number
         title: delivering
-        description: The state's delivering.
+        description: The number of events whose subscribers are running.
       retrying:
         type: number
         title: retrying
-        description: The state's retrying.
+        description: The number of events waiting for their next attempt.
       scheduled:
         type: number
         title: scheduled
-        description: The state's scheduled.
+        description: The number of events delayed to a later time.
       blocked:
         type: number
         title: blocked
-        description: The state's blocked.
+        description: >-
+          The number of events waiting for an earlier event with the same
+          ordering key.
       held:
         type: number
         title: held
-        description: The state's held.
+        description: >-
+          The number of events waiting for the release of their group, such as
+          when their workflow finishes.
   oldest_ready_ms:
     type: number
     title: oldest_ready_ms
-    description: The summary's oldest ready ms.
+    description: >-
+      How long the oldest `ready` event has waited, in milliseconds. It's `null`
+      when no event is ready.
   failed:
     type: number
     title: failed
     description: The number of failed events.
   failed_event_names:
     type: array
-    description: The names of the failed events, each once.
+    description: The unique names of the failed events.
     items:
       type: string
       title: failed_event_names
-      description: The failed event name's failed event names.
+      description: An event's name.

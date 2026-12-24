@@ -1,7 +1,7 @@
 /**
  * @schema AdminDiscardFailedEventsResponse
  * type: object
- * description: SUMMARY
+ * description: The details of the deleted events.
  * x-schemaName: AdminDiscardFailedEventsResponse
  * required:
  *   - ids
@@ -14,15 +14,15 @@
  *     items:
  *       type: string
  *       title: ids
- *       description: The id's ids.
+ *       description: A deleted event's ID.
  *   object:
  *     type: string
  *     title: object
- *     description: SUMMARY
+ *     description: The name of the deleted object.
  *   deleted:
  *     type: boolean
  *     title: deleted
- *     description: SUMMARY
+ *     description: Whether the events were deleted.
  * 
 */
 

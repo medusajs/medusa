@@ -1,8 +1,8 @@
 /**
  * @oas [post] /admin/events/failed/retry
  * operationId: PostEventsFailedRetry
- * summary: Create Event
- * description: Create a event.
+ * summary: Retry Failed Events
+ * description: Queue failed events for delivery again, either by filters or all of them. Subscribers that already succeeded don't run again, and events that have no subscriber left to run remain failed. This API route only works with the Postgres Event Module.
  * x-authenticated: true
  * parameters: []
  * security:
@@ -15,21 +15,21 @@
  *       schema:
  *         oneOf:
  *           - type: object
- *             description: SUMMARY
+ *             description: The filters of the failed events to retry. At least one filter is required.
  *             required:
  *               - filters
  *             properties:
  *               filters:
  *                 $ref: "#/components/schemas/AdminFailedEventFilters"
  *           - type: object
- *             description: SUMMARY
+ *             description: The option to retry all failed events.
  *             required:
  *               - all
  *             properties:
  *               all:
  *                 type: boolean
  *                 title: all
- *                 description: The event's all.
+ *                 description: Whether to retry all failed events. Its value can only be `true`.
  * x-codeSamples:
  *   - lang: JavaScript
  *     label: JS SDK

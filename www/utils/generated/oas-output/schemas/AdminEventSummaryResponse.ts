@@ -1,7 +1,7 @@
 /**
  * @schema AdminEventSummaryResponse
  * type: object
- * description: SUMMARY
+ * description: The summary of the stored events.
  * x-schemaName: AdminEventSummaryResponse
  * required:
  *   - summary

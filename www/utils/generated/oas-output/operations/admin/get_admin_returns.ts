@@ -52,13 +52,13 @@
  *       oneOf:
  *         - type: string
  *           title: id
- *           description: The return's ID.
+ *           description: Filter by a return's ID.
  *         - type: array
- *           description: The return's ID.
+ *           description: Filter by return IDs.
  *           items:
  *             type: string
  *             title: id
- *             description: The id's ID.
+ *             description: A return ID.
  *         - type: object
  *           properties:
  *             $and:
@@ -165,7 +165,7 @@
  *               title: $exists
  *               description: Filter by whether a value exists or not.
  *           title: id
- *           description: The return's ID.
+ *           description: Filter by conditions on the return's ID.
  *   - name: status
  *     in: query
  *     required: false
@@ -173,15 +173,15 @@
  *       oneOf:
  *         - type: string
  *           title: status
- *           description: The return's status.
+ *           description: Filter by a return status.
  *         - type: object
- *           description: The return's status.
+ *           description: Filter by a return status.
  *         - type: array
- *           description: The return's status.
+ *           description: Filter by return statuses.
  *           items:
  *             type: string
  *             title: status
- *             description: The status's details.
+ *             description: A return status.
  *         - type: object
  *           properties:
  *             $and:
@@ -288,7 +288,7 @@
  *               title: $exists
  *               description: Filter by whether a value exists or not.
  *           title: status
- *           description: The return's status.
+ *           description: Filter by conditions on the return's status.
  *   - name: created_at
  *     in: query
  *     description: Filter by the return's creation date.

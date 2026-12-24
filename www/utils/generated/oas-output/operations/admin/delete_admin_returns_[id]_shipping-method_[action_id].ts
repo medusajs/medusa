@@ -296,15 +296,15 @@
  *       oneOf:
  *         - type: string
  *           title: status
- *           description: The return's status.
+ *           description: Filter by a return's status.
  *         - type: object
- *           description: The return's status.
+ *           description: Filter by a return's status.
  *         - type: array
- *           description: The return's status.
+ *           description: Filter by return statuses.
  *           items:
  *             type: string
  *             title: status
- *             description: The status's details.
+ *             description: A return's status.
  *         - type: object
  *           properties:
  *             $and:
@@ -411,7 +411,7 @@
  *               title: $exists
  *               description: Filter by whether a value exists or not.
  *           title: status
- *           description: The return's status.
+ *           description: Filter by conditions on the return's status.
  *   - name: updated_at
  *     in: query
  *     description: Filter by a return's update date.

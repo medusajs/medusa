@@ -1,8 +1,8 @@
 /**
  * @oas [post] /admin/events/failed/retry/preview
  * operationId: PostEventsFailedRetryPreview
- * summary: Create Event
- * description: Create a event.
+ * summary: Preview Failed Events Retry
+ * description: Retrieve how many failed events would be delivered again if you retry them, either by filters or all of them. This doesn't retry the events. This API route only works with the Postgres Event Module.
  * x-authenticated: true
  * parameters: []
  * security:
@@ -15,21 +15,21 @@
  *       schema:
  *         oneOf:
  *           - type: object
- *             description: SUMMARY
+ *             description: The filters of the failed events to preview retrying. At least one filter is required.
  *             required:
  *               - filters
  *             properties:
  *               filters:
  *                 $ref: "#/components/schemas/AdminFailedEventFilters"
  *           - type: object
- *             description: SUMMARY
+ *             description: The option to preview retrying all failed events.
  *             required:
  *               - all
  *             properties:
  *               all:
  *                 type: boolean
  *                 title: all
- *                 description: The event's all.
+ *                 description: Whether to preview retrying all failed events. Its value can only be `true`.
  * x-codeSamples:
  *   - lang: JavaScript
  *     label: JS SDK

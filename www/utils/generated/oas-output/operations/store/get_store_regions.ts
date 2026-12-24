@@ -81,13 +81,13 @@
  *       oneOf:
  *         - type: string
  *           title: id
- *           description: The region's ID.
+ *           description: Filter by a region's ID.
  *         - type: array
- *           description: The region's ID.
+ *           description: Filter by region IDs.
  *           items:
  *             type: string
  *             title: id
- *             description: The id's ID.
+ *             description: A region's ID.
  *         - type: object
  *           properties:
  *             $and:
@@ -194,7 +194,7 @@
  *               title: $exists
  *               description: Filter by whether a value exists or not.
  *           title: id
- *           description: The region's ID.
+ *           description: Filter by conditions on the region's ID.
  *   - name: name
  *     in: query
  *     required: false

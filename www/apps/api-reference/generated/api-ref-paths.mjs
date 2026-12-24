@@ -807,67 +807,67 @@ export const apiRefPaths = {
         "path": "/admin/events",
         "schemaPath": null,
         "operations": {
-          "GetEventsFailed": {
-            "slug": "list-events",
-            "path": "/admin/events/list-events",
-            "oldHash": "events_geteventsfailed",
-            "title": "List Events",
-            "method": "get"
-          },
-          "GetEventsQueue": {
-            "slug": "list-events-2",
-            "path": "/admin/events/list-events-2",
-            "oldHash": "events_geteventsqueue",
-            "title": "List Events",
-            "method": "get"
-          },
-          "GetEventsSubscribers": {
-            "slug": "list-events-3",
-            "path": "/admin/events/list-events-3",
-            "oldHash": "events_geteventssubscribers",
-            "title": "List Events",
-            "method": "get"
-          },
-          "GetEventsSummary": {
-            "slug": "list-events-4",
-            "path": "/admin/events/list-events-4",
-            "oldHash": "events_geteventssummary",
-            "title": "List Events",
-            "method": "get"
-          },
           "GetEventsFailedId": {
-            "slug": "list-faileds",
-            "path": "/admin/events/list-faileds",
+            "slug": "get-a-failed-event",
+            "path": "/admin/events/get-a-failed-event",
             "oldHash": "events_geteventsfailedid",
-            "title": "List Faileds",
+            "title": "Get a Failed Event",
             "method": "get"
           },
           "GetEventsFailedIdPayload": {
-            "slug": "list-payloads",
-            "path": "/admin/events/list-payloads",
+            "slug": "get-a-failed-events-payload",
+            "path": "/admin/events/get-a-failed-events-payload",
             "oldHash": "events_geteventsfailedidpayload",
-            "title": "List Payloads",
+            "title": "Get a Failed Event's Payload",
+            "method": "get"
+          },
+          "GetEventsSummary": {
+            "slug": "get-events-summary",
+            "path": "/admin/events/get-events-summary",
+            "oldHash": "events_geteventssummary",
+            "title": "Get Events Summary",
+            "method": "get"
+          },
+          "GetEventsSubscribers": {
+            "slug": "list-event-subscribers",
+            "path": "/admin/events/list-event-subscribers",
+            "oldHash": "events_geteventssubscribers",
+            "title": "List Event Subscribers",
+            "method": "get"
+          },
+          "GetEventsFailed": {
+            "slug": "list-failed-events",
+            "path": "/admin/events/list-failed-events",
+            "oldHash": "events_geteventsfailed",
+            "title": "List Failed Events",
+            "method": "get"
+          },
+          "GetEventsQueue": {
+            "slug": "list-queued-events",
+            "path": "/admin/events/list-queued-events",
+            "oldHash": "events_geteventsqueue",
+            "title": "List Queued Events",
             "method": "get"
           },
           "PostEventsFailedDiscard": {
-            "slug": "create-event",
-            "path": "/admin/events/create-event",
+            "slug": "discard-failed-events",
+            "path": "/admin/events/discard-failed-events",
             "oldHash": "events_posteventsfaileddiscard",
-            "title": "Create Event",
-            "method": "post"
-          },
-          "PostEventsFailedRetry": {
-            "slug": "create-event-2",
-            "path": "/admin/events/create-event-2",
-            "oldHash": "events_posteventsfailedretry",
-            "title": "Create Event",
+            "title": "Discard Failed Events",
             "method": "post"
           },
           "PostEventsFailedRetryPreview": {
-            "slug": "create-event-3",
-            "path": "/admin/events/create-event-3",
+            "slug": "preview-failed-events-retry",
+            "path": "/admin/events/preview-failed-events-retry",
             "oldHash": "events_posteventsfailedretrypreview",
-            "title": "Create Event",
+            "title": "Preview Failed Events Retry",
+            "method": "post"
+          },
+          "PostEventsFailedRetry": {
+            "slug": "retry-failed-events",
+            "path": "/admin/events/retry-failed-events",
+            "oldHash": "events_posteventsfailedretry",
+            "title": "Retry Failed Events",
             "method": "post"
           }
         }
@@ -4400,15 +4400,15 @@ export const apiRefRedirects = {
     "draft-orders_deletedraftordersideditshippingmethodsmethodmethod_id": "/admin/draft-orders/remove-shipping-method",
     "draft-orders_draftorder_schema": "/admin/draft-orders/schema",
     "draft-orders": "/admin/draft-orders",
-    "events_geteventsfailed": "/admin/events/list-events",
-    "events_geteventsqueue": "/admin/events/list-events-2",
-    "events_geteventssubscribers": "/admin/events/list-events-3",
-    "events_geteventssummary": "/admin/events/list-events-4",
-    "events_geteventsfailedid": "/admin/events/list-faileds",
-    "events_geteventsfailedidpayload": "/admin/events/list-payloads",
-    "events_posteventsfaileddiscard": "/admin/events/create-event",
-    "events_posteventsfailedretry": "/admin/events/create-event-2",
-    "events_posteventsfailedretrypreview": "/admin/events/create-event-3",
+    "events_geteventsfailedid": "/admin/events/get-a-failed-event",
+    "events_geteventsfailedidpayload": "/admin/events/get-a-failed-events-payload",
+    "events_geteventssummary": "/admin/events/get-events-summary",
+    "events_geteventssubscribers": "/admin/events/list-event-subscribers",
+    "events_geteventsfailed": "/admin/events/list-failed-events",
+    "events_geteventsqueue": "/admin/events/list-queued-events",
+    "events_posteventsfaileddiscard": "/admin/events/discard-failed-events",
+    "events_posteventsfailedretrypreview": "/admin/events/preview-failed-events-retry",
+    "events_posteventsfailedretry": "/admin/events/retry-failed-events",
     "events": "/admin/events",
     "exchanges_getexchangesid": "/admin/exchanges/get-an-exchange",
     "exchanges_getexchanges": "/admin/exchanges/list-exchanges",

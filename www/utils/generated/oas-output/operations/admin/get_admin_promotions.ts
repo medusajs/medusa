@@ -60,13 +60,13 @@
  *       oneOf:
  *         - type: string
  *           title: code
- *           description: The promotion's code.
+ *           description: Filter by a promotion code.
  *         - type: array
- *           description: The promotion's code.
+ *           description: Filter by promotion codes.
  *           items:
  *             type: string
  *             title: code
- *             description: The code's details.
+ *             description: A promotion code.
  *         - type: object
  *           properties:
  *             $and:
@@ -173,7 +173,7 @@
  *               title: $exists
  *               description: Filter by whether a value exists or not.
  *           title: code
- *           description: The promotion's code.
+ *           description: Filter by conditions on the promotion's code.
  *   - name: campaign_id
  *     in: query
  *     required: false

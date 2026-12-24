@@ -1,7 +1,7 @@
 /**
  * @schema AdminFailedEventResponse
  * type: object
- * description: SUMMARY
+ * description: The failed event's details.
  * x-schemaName: AdminFailedEventResponse
  * required:
  *   - event

@@ -1,7 +1,7 @@
 /**
  * @schema AdminEventSubscriberListResponse
  * type: object
- * description: SUMMARY
+ * description: The list of event subscribers.
  * x-schemaName: AdminEventSubscriberListResponse
  * required:
  *   - subscribers
@@ -9,13 +9,13 @@
  * properties:
  *   subscribers:
  *     type: array
- *     description: The event's subscribers.
+ *     description: The list of event subscribers.
  *     items:
  *       $ref: "#/components/schemas/AdminEventSubscriber"
  *   count:
  *     type: number
  *     title: count
- *     description: The event's count.
+ *     description: The total number of subscribers.
  * 
 */
 

@@ -52,13 +52,13 @@
  *       oneOf:
  *         - type: string
  *           title: id
- *           description: The draft order's ID.
+ *           description: Filter by a draft order's ID.
  *         - type: array
- *           description: The draft order's ID.
+ *           description: Filter by draft order IDs.
  *           items:
  *             type: string
  *             title: id
- *             description: The id's ID.
+ *             description: A draft order's ID.
  *   - name: $and
  *     in: query
  *     description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.

@@ -1,13 +1,13 @@
 /**
  * @oas [get] /admin/events/failed/{id}
  * operationId: GetEventsFailedId
- * summary: List Faileds
- * description: Retrieve a list of faileds in a event. The faileds can be filtered by fields like FILTER FIELDS. The faileds can also be paginated.
+ * summary: Get a Failed Event
+ * description: Retrieve a failed event by its ID, including the status of each of its subscribers. Values in the event's data that may be sensitive are replaced with `[hidden]`. This API route only works with the Postgres Event Module.
  * x-authenticated: true
  * parameters:
  *   - name: id
  *     in: path
- *     description: The event's ID.
+ *     description: The failed event's ID.
  *     required: true
  *     schema:
  *       type: string

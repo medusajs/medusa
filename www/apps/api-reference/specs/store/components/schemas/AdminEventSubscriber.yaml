@@ -1,5 +1,5 @@
 type: object
-description: The subscriber's subscribers.
+description: The event subscriber's details.
 x-schemaName: AdminEventSubscriber
 required:
   - registered
@@ -12,33 +12,37 @@ properties:
   registered:
     type: boolean
     title: registered
-    description: |-
-      Whether it's registered on the instance that answered. A subscriber that
-      isn't is listed because failed events still name it.
+    description: >-
+      Whether the subscriber is registered on the Medusa instance that handled
+      the request. Unregistered subscribers are listed if they still have failed
+      events.
   failed_count:
     type: number
     title: failed_count
-    description: |-
-      How many failed events it failed. It's `0` when the event bus doesn't
-      store failed events.
+    description: >-
+      The number of failed events that the subscriber failed to handle. It's `0`
+      when the Event Module Provider doesn't store failed events.
   id:
     type: string
     title: id
-    description: The subscriber's ID.
+    description: >-
+      The subscriber's ID. It's `null` if the subscriber was registered without
+      an ID.
   events:
     type: array
-    description: The events it listens to. `*` is every event.
+    description: The names of the events the subscriber listens to. `*` means every event.
     items:
       type: string
       title: events
-      description: The event's events.
+      description: An event's name.
   source:
     type: string
     title: source
-    description: The subscriber's source.
+    description: The application file or package that registered the subscriber.
   in_process:
     type: boolean
     title: in_process
-    description: |-
-      Whether it runs on the instance that emits the event, instead of through
-      the queue. The event bus doesn't store its events or failures.
+    description: >-
+      Whether the subscriber runs on the instance that emits the event, instead
+      of through the queue. The events and failures of these subscribers aren't
+      stored.

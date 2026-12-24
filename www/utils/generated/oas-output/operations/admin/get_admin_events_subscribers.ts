@@ -1,8 +1,8 @@
 /**
  * @oas [get] /admin/events/subscribers
  * operationId: GetEventsSubscribers
- * summary: List Events
- * description: Retrieve a list of events. The events can be filtered by fields such as `id`. The events can also be sorted or paginated.
+ * summary: List Event Subscribers
+ * description: Retrieve the list of event subscribers registered on the Medusa instance that handles the request, along with subscribers that are no longer registered but have failed events. This API route works with any Event Module Provider.
  * x-authenticated: true
  * parameters: []
  * security:

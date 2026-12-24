@@ -153,7 +153,7 @@
  *       oneOf:
  *         - type: number
  *           title: weight
- *           description: The inventory item's weight.
+ *           description: Filter by an inventory item's weight.
  *         - type: object
  *           properties:
  *             $and:
@@ -260,7 +260,7 @@
  *               title: $exists
  *               description: Filter by whether a value exists or not.
  *           title: weight
- *           description: The inventory item's weight.
+ *           description: Filter by conditions on the inventory item's weight.
  *       description: Filter the inventory item's weight.
  *   - name: length
  *     in: query
@@ -270,7 +270,7 @@
  *       oneOf:
  *         - type: number
  *           title: length
- *           description: The inventory item's length.
+ *           description: Filter by an inventory item's length.
  *         - type: object
  *           properties:
  *             $and:
@@ -377,7 +377,7 @@
  *               title: $exists
  *               description: Filter by whether a value exists or not.
  *           title: length
- *           description: The inventory item's length.
+ *           description: Filter by conditions on the inventory item's length.
  *       description: Filter the inventory item's length.
  *   - name: height
  *     in: query
@@ -387,7 +387,7 @@
  *       oneOf:
  *         - type: number
  *           title: height
- *           description: The inventory item's height.
+ *           description: Filter by an inventory item's height.
  *         - type: object
  *           properties:
  *             $and:
@@ -494,7 +494,7 @@
  *               title: $exists
  *               description: Filter by whether a value exists or not.
  *           title: height
- *           description: The inventory item's height.
+ *           description: Filter by conditions on the inventory item's height.
  *       description: Filter by the inventory item's height.
  *   - name: width
  *     in: query
@@ -504,7 +504,7 @@
  *       oneOf:
  *         - type: number
  *           title: width
- *           description: The inventory item's width.
+ *           description: Filter by an inventory item's width.
  *         - type: object
  *           properties:
  *             $and:
@@ -611,7 +611,7 @@
  *               title: $exists
  *               description: Filter by whether a value exists or not.
  *           title: width
- *           description: The inventory item's width.
+ *           description: Filter by conditions on the inventory item's width.
  *       description: Filter by the inventory item's width.
  *   - name: location_levels
  *     in: query

@@ -1161,8 +1161,8 @@ const generatedgeneratedAdminSidebarSidebar = {
       "children": [
         {
           "type": "link",
-          "path": "/admin/events/list-events",
-          "title": "List Events",
+          "path": "/admin/events/get-a-failed-event",
+          "title": "Get a Failed Event",
           "loaded": true,
           "badge": {
             "variant": "green",
@@ -1171,8 +1171,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/events/list-events-2",
-          "title": "List Events",
+          "path": "/admin/events/get-a-failed-events-payload",
+          "title": "Get a Failed Event's Payload",
           "loaded": true,
           "badge": {
             "variant": "green",
@@ -1181,8 +1181,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/events/list-events-3",
-          "title": "List Events",
+          "path": "/admin/events/get-events-summary",
+          "title": "Get Events Summary",
           "loaded": true,
           "badge": {
             "variant": "green",
@@ -1191,8 +1191,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/events/list-events-4",
-          "title": "List Events",
+          "path": "/admin/events/list-event-subscribers",
+          "title": "List Event Subscribers",
           "loaded": true,
           "badge": {
             "variant": "green",
@@ -1201,8 +1201,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/events/list-faileds",
-          "title": "List Faileds",
+          "path": "/admin/events/list-failed-events",
+          "title": "List Failed Events",
           "loaded": true,
           "badge": {
             "variant": "green",
@@ -1211,8 +1211,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/events/list-payloads",
-          "title": "List Payloads",
+          "path": "/admin/events/list-queued-events",
+          "title": "List Queued Events",
           "loaded": true,
           "badge": {
             "variant": "green",
@@ -1221,8 +1221,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/events/create-event",
-          "title": "Create Event",
+          "path": "/admin/events/discard-failed-events",
+          "title": "Discard Failed Events",
           "loaded": true,
           "badge": {
             "variant": "blue",
@@ -1231,8 +1231,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/events/create-event-2",
-          "title": "Create Event",
+          "path": "/admin/events/preview-failed-events-retry",
+          "title": "Preview Failed Events Retry",
           "loaded": true,
           "badge": {
             "variant": "blue",
@@ -1241,8 +1241,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/events/create-event-3",
-          "title": "Create Event",
+          "path": "/admin/events/retry-failed-events",
+          "title": "Retry Failed Events",
           "loaded": true,
           "badge": {
             "variant": "blue",

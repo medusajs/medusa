@@ -1,5 +1,5 @@
 type: object
-description: SUMMARY
+description: The result of retrying the failed events.
 x-schemaName: AdminRetryFailedEventsResponse
 required:
   - retried_count
@@ -9,14 +9,17 @@ properties:
   retried_count:
     type: number
     title: retried_count
-    description: The event's retried count.
+    description: The number of events queued for delivery again.
   skipped_count:
     type: number
     title: skipped_count
-    description: |-
-      Events left failed: they have no subscriber to run, an event with the same
-      deduplication ID is already queued, or queueing them failed (see `error`).
+    description: >-
+      The number of events that remain failed, either because they have no
+      subscriber to run, an event with the same deduplication ID is already
+      queued, or queueing them failed.
   error:
     type: string
     title: error
-    description: The event's error.
+    description: >-
+      The reason some events couldn't be retried. It's `null` when nothing went
+      wrong.

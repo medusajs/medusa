@@ -1,8 +1,8 @@
 /**
  * @oas [get] /admin/events/summary
  * operationId: GetEventsSummary
- * summary: List Events
- * description: Retrieve a list of events. The events can be filtered by fields such as `id`. The events can also be sorted or paginated.
+ * summary: Get Events Summary
+ * description: Retrieve the number of queued events in each state, and the number of failed events. The summary is `null` if the Event Module Provider in use doesn't store events. Only the Postgres Event Module stores them.
  * x-authenticated: true
  * parameters: []
  * security:

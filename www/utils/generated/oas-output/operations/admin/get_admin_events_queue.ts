@@ -1,8 +1,8 @@
 /**
  * @oas [get] /admin/events/queue
  * operationId: GetEventsQueue
- * summary: List Events
- * description: Retrieve a list of events. The events can be filtered by fields such as `id`. The events can also be sorted or paginated.
+ * summary: List Queued Events
+ * description: Retrieve a list of stored events that haven't failed, with those closest to delivery first. The events can be filtered by fields such as `name` or `state`. The events can also be paginated. This API route only works with the Postgres Event Module.
  * x-authenticated: true
  * parameters:
  *   - name: limit
@@ -32,20 +32,20 @@
  *       oneOf:
  *         - type: string
  *           title: name
- *           description: The event's name.
+ *           description: Filter by an event's name.
  *         - type: array
- *           description: The event's name.
+ *           description: Filter by event names.
  *           items:
  *             type: string
  *             title: name
- *             description: The name's details.
+ *             description: An event's name.
  *   - name: state
  *     in: query
  *     required: false
  *     schema:
  *       oneOf:
  *         - type: string
- *           description: Filter by what the events wait for.
+ *           description: Filter by an event's state.
  *           enum:
  *             - ready
  *             - delivering
@@ -54,10 +54,10 @@
  *             - blocked
  *             - held
  *         - type: array
- *           description: The event's state.
+ *           description: Filter by event states.
  *           items:
  *             type: string
- *             description: The state's details.
+ *             description: An event's state.
  *             enum:
  *               - ready
  *               - delivering
@@ -72,13 +72,13 @@
  *       oneOf:
  *         - type: string
  *           title: ordering_key
- *           description: The event's ordering key.
+ *           description: Filter by an ordering key. Events with the same ordering key are delivered one at a time, in order.
  *         - type: array
- *           description: The event's ordering key.
+ *           description: Filter by ordering keys. Events with the same ordering key are delivered one at a time, in order.
  *           items:
  *             type: string
  *             title: ordering_key
- *             description: The ordering key's details.
+ *             description: An ordering key.
  * security:
  *   - api_token: []
  *   - cookie_auth: []
@@ -116,7 +116,7 @@
  *         schema:
  *           allOf:
  *             - type: object
- *               description: SUMMARY
+ *               description: The pagination details.
  *               required:
  *                 - limit
  *                 - offset
@@ -137,17 +137,17 @@
  *                 estimate_count:
  *                   type: number
  *                   title: estimate_count
- *                   description: The event's estimate count.
+ *                   description: The estimated total number of items.
  *                   deprecated: true
  *                   x-featureFlag: index_engine
  *             - type: object
- *               description: SUMMARY
+ *               description: The paginated list of queued events.
  *               required:
  *                 - events
  *               properties:
  *                 events:
  *                   type: array
- *                   description: The event's events.
+ *                   description: The list of queued events.
  *                   items:
  *                     $ref: "#/components/schemas/AdminQueuedEvent"
  *   "400":

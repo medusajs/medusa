@@ -1,18 +1,18 @@
 /**
  * @schema AdminDiscardFailedEvents
  * type: object
- * description: SUMMARY
+ * description: The failed events to discard.
  * x-schemaName: AdminDiscardFailedEvents
  * required:
  *   - ids
  * properties:
  *   ids:
  *     type: array
- *     description: The IDs of the failed events to delete.
+ *     description: The IDs of the failed events to delete. You can pass up to 500 IDs.
  *     items:
  *       type: string
  *       title: ids
- *       description: The id's ids.
+ *       description: A failed event's ID.
  * 
 */
 

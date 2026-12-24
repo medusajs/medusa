@@ -65,7 +65,7 @@
  *     schema:
  *       oneOf:
  *         - type: string
- *           description: Filter by status(es).
+ *           description: Filter by the order's status.
  *           enum:
  *             - canceled
  *             - completed
@@ -74,10 +74,10 @@
  *             - archived
  *             - requires_action
  *         - type: array
- *           description: The order's status.
+ *           description: Filter by order statuses.
  *           items:
  *             type: string
- *             description: The status's details.
+ *             description: An order's status.
  *             enum:
  *               - canceled
  *               - completed
@@ -191,7 +191,7 @@
  *               title: $exists
  *               description: Filter by whether a value exists or not.
  *           title: status
- *           description: The order's status.
+ *           description: Filter by conditions on the order's status.
  *   - name: $and
  *     in: query
  *     description: Join query parameters with an AND condition. Each object's content is the same type as the expected query parameters.

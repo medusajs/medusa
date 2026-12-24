@@ -159,14 +159,17 @@
  *       oneOf:
  *         - type: string
  *           title: collection_id
- *           description: The product's collection id.
+ *           description: Filter by a collection's ID.
  *         - type: array
- *           description: The product's collection id.
+ *           description: Filter by collection IDs.
  *           items:
  *             type: string
  *             title: collection_id
- *             description: The collection id's details.
+ *             description: A collection's ID.
  *       description: Filter by a collection's ID to retrieve the products in it.
+ *       externalDocs:
+ *         url: https://docs.medusajs.com/resources/storefront-development/products/collections/products
+ *         description: "Storefront guide: Retrieve a collection's products."
  *   - name: tag_id
  *     in: query
  *     description: Filter by a tag's ID to retrieve the products in it.

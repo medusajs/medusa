@@ -1,42 +1,42 @@
 /**
  * @schema AdminFailedEventFilters
  * type: object
- * description: The event's filters.
+ * description: The filters to select failed events by.
  * x-schemaName: AdminFailedEventFilters
  * properties:
  *   id:
  *     oneOf:
  *       - type: string
  *         title: id
- *         description: The filter's ID.
+ *         description: Filter by an event's ID.
  *       - type: array
- *         description: The filter's ID.
+ *         description: Filter by event IDs.
  *         items:
  *           type: string
  *           title: id
- *           description: The id's ID.
+ *           description: An event's ID.
  *   name:
  *     oneOf:
  *       - type: string
  *         title: name
- *         description: The filter's name.
+ *         description: Filter by an event's name.
  *       - type: array
- *         description: The filter's name.
+ *         description: Filter by event names.
  *         items:
  *           type: string
  *           title: name
- *           description: The name's details.
+ *           description: An event's name.
  *   subscriber_id:
  *     oneOf:
  *       - type: string
  *         title: subscriber_id
- *         description: The filter's subscriber id.
+ *         description: Filter by the ID of a subscriber that failed.
  *       - type: array
- *         description: The filter's subscriber id.
+ *         description: Filter by the IDs of subscribers that failed.
  *         items:
  *           type: string
  *           title: subscriber_id
- *           description: The subscriber id's details.
+ *           description: A subscriber's ID.
  *   failed_at:
  *     $ref: "#/components/schemas/AdminFailedEventDateRange"
  * 
