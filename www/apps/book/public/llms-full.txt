@@ -31767,7 +31767,9 @@ Learn more in the [Pricing Concepts](undefined/resources/commerce-modules/pricin
 
 Medusa v1 has gift card features out-of-the-box.
 
-In Medusa v2, gift card features are now only available to [Cloud](https://medusajs.com/cloud/) users.
+In Medusa v2, gift card features are available through the Loyalty Plugin, which you install in your Medusa application.
+
+Learn more in the [Loyalty Module](undefined/resources/commerce-modules/loyalty) documentation.
 
 ***
 
@@ -32506,7 +32508,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.25.3. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.3).
+Medusa's current version is v2.25.4. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.4).
 
 ## Medusa Versioning
 
@@ -41864,8 +41866,6 @@ The following workflows recompute the adjustments:
 
 Medusa recomputes the adjustments even if the draft order has no promotion codes. So, an automatic promotion applies to the draft order as soon as its rules match the draft order, for example, after you add an item that the promotion targets. If no promotion applies anymore, Medusa removes the existing adjustments.
 
-Before v2.25.4, Medusa only recomputed adjustments when the draft order had at least one promotion code, so automatic promotions didn't apply to draft orders without a promotion code.
-
 ### Draft Order Locale
 
 A draft order's `locale` can be set and updated before converting it to a regular order. All item details in the draft order, such as product titles and descriptions, will be presented in the correct language if translations are available.
@@ -45418,11 +45418,14 @@ For example, create the file `src/workflows/hooks/payment-captured.ts` with the 
 ```ts title="src/workflows/hooks/payment-captured.ts"
 import { 
   capturePaymentWorkflow,
+  ContainerRegistrationKeys
 } from "@medusajs/medusa/core-flows"
 
 capturePaymentWorkflow.hooks.paymentCaptured(
   async ({ payment, order_id, amount }, { container }) => {
-    const logger = container.resolve("logger")
+    const logger = container.resolve(
+      ContainerRegistrationKeys.LOGGER
+    )
 
     logger.info(
       `Captured payment ${payment.id} of order ${order_id}`
@@ -45447,6 +45450,7 @@ For example, create the file `src/workflows/hooks/payment-refunded.ts` with the 
 ```ts title="src/workflows/hooks/payment-refunded.ts"
 import { 
   refundPaymentWorkflow,
+  ContainerRegistrationKeys
 } from "@medusajs/medusa/core-flows"
 
 refundPaymentWorkflow.hooks.paymentRefunded(
@@ -45455,7 +45459,9 @@ refundPaymentWorkflow.hooks.paymentRefunded(
       return
     }
 
-    const logger = container.resolve("logger")
+    const logger = container.resolve(
+      ContainerRegistrationKeys.LOGGER
+    )
 
     logger.info(`Refunded payment ${payment.id}`)
   }
@@ -47813,7 +47819,7 @@ In this document, you’ll learn about tax-inclusive pricing and how it's used w
 
 A tax-inclusive price is a price of a resource that includes taxes. Medusa calculates the tax amount from the price rather than adds the amount to it.
 
-For example, if a product’s price is $50, the tax rate is 2%, and tax-inclusive pricing is enabled, then the product's price is $49, and the applied tax amount is $1.
+For example, if a product’s price is $60, the tax rate is 20%, and tax-inclusive pricing is enabled, then the product's price without taxes is $50, and the applied tax amount is $10.
 
 ***
 
@@ -78430,7 +78436,8 @@ export default class AgenticCommerceService {
   }: {
     // base64 encoded signature
     signature: string
-    payload: any
+    // raw request body
+    payload: string | Buffer
   }) {
     try {
       // Decode the base64 signature
@@ -78439,7 +78446,7 @@ export default class AgenticCommerceService {
       // Create HMAC-SHA256 signature using your signing key
       const expectedSignature = crypto
         .createHmac("sha256", this.options.signatureKey)
-        .update(JSON.stringify(payload), "utf8")
+        .update(payload)
         .digest()
       
       // Compare signatures using constant-time comparison to prevent timing attacks
@@ -78452,7 +78459,7 @@ export default class AgenticCommerceService {
 }
 ```
 
-This method receives request signatures and payloads, then verifies signatures using HMAC-SHA256 with the module's `signatureKey` option.
+This method receives request signatures and raw request bodies, then verifies signatures using HMAC-SHA256 with the module's `signatureKey` option. It uses the raw body because parsing and re-serializing the body can change its whitespace, which produces a different signature.
 
 When you apply for [Instant Checkout](https://chatgpt.com/merchants), you'll receive a signature key for verifying request signatures. You can set this key in the module's options.
 
@@ -78465,14 +78472,16 @@ Add the following method to the `AgenticCommerceService` class:
 ```ts title="src/modules/agentic-commerce/service.ts"
 export default class AgenticCommerceService {
   // ...
-  async getSignature(data: any) {
-    return Buffer.from(crypto.createHmac("sha256", this.options.signatureKey)
-      .update(JSON.stringify(data), "utf8").digest()).toString("base64")
+  async getSignature(payload: string | Buffer) {
+    return crypto
+      .createHmac("sha256", this.options.signatureKey)
+      .update(payload)
+      .digest("base64")
   }
 }
 ```
 
-This method receives a payload and generates a signature using HMAC-SHA256 with the module's `signatureKey` option.
+This method receives a raw request body and generates a signature using HMAC-SHA256 with the module's `signatureKey` option.
 
 #### sendWebhookEvent Method
 
@@ -79757,10 +79766,12 @@ export async function validateAgenticRequest(
   const apiKey = req.headers["authorization"]?.replaceAll("Bearer ", "")
 
   const isTokenValid = await apiKeyModuleService.authenticate(apiKey || "")
-  const isSignatureValid = !!req.body || await agenticCommerceModuleService.verifySignature({
-    signature,
-    payload: req.body,
-  })
+  // GET requests don't have a body to sign
+  const isSignatureValid = req.method === "GET" || 
+    await agenticCommerceModuleService.verifySignature({
+      signature,
+      payload: (req.rawBody as Buffer) ?? "",
+    })
 
   if (!isTokenValid || !isSignatureValid) {
     return res.status(401).json({
@@ -79778,7 +79789,7 @@ In this middleware, you:
 
 1. Resolve services of the Agentic Commerce and [API Key](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/commerce-modules/api-key) modules.
 2. Validate that the API key in the `Authorization` header is valid using the API Key Module's service.
-3. Validate that the signature in the `Signature` header is valid using the Agentic Commerce Module's service. If the request has no body, you skip signature validation.
+3. Validate that the signature in the `Signature` header is valid using the Agentic Commerce Module's service. You pass it the raw request body, or an empty string if the request doesn't have a body, such as when canceling a checkout session. You only skip signature validation for `GET` requests.
 4. If either the API key or signature is invalid, you return a `401 Unauthorized` response.
 5. Otherwise, you call the `next` function to proceed to the next middleware or route handler.
 
@@ -79800,6 +79811,7 @@ export default defineMiddlewares({
   routes: [
     {
       matcher: "/checkout_sessions*",
+      bodyParser: { preserveRawBody: true },
       middlewares: [
         validateAgenticRequest,
       ],
@@ -79813,7 +79825,7 @@ export default defineMiddlewares({
 })
 ```
 
-You apply the `validateAgenticRequest` middleware to all routes starting with `/checkout_sessions`.
+You apply the `validateAgenticRequest` middleware to all routes starting with `/checkout_sessions`. You also enable the `preserveRawBody` option of the [body parser](undefined/docs/learn/fundamentals/api-routes/parse-body), which sets the `req.rawBody` property that the middleware uses to verify signatures.
 
 You also apply the `validateAndTransformBody` middleware to the `POST /checkout_sessions` route to ensure request bodies include required fields.
 
@@ -79888,12 +79900,31 @@ export const POST = async (
   res: MedusaResponse
 ) => {
   const agenticCommerceModuleService = req.scope.resolve(AGENTIC_COMMERCE_MODULE)
-  const signature = await agenticCommerceModuleService.getSignature(req.body)
+  const signature = await agenticCommerceModuleService.getSignature(
+    (req.rawBody as Buffer) ?? ""
+  )
   res.json({ signature })
 }
 ```
 
 This API route accepts payloads in request bodies and returns signatures generated using the Agentic Commerce Module's service.
+
+To access the raw request body in the API route, add a new route configuration in `src/api/middlewares.ts`:
+
+```ts title="src/api/middlewares.ts"
+export default defineMiddlewares({
+  routes: [
+    // ...
+    {
+      matcher: "/signature",
+      bodyParser: { preserveRawBody: true },
+    },
+  ],
+  // ...
+})
+```
+
+This API route signs any payload it receives, so only use it for local testing. Remove it before you publish your changes.
 
 Then, start the Medusa application with the following command:
 
@@ -79935,7 +79966,7 @@ Make sure to replace the variant ID with an actual variant ID from your store.
 
 Copy the signature from the response.
 
-Finally, send a `POST` request to `http://localhost:9000/checkout_sessions` with the same JSON body and include the `Authorization` and `Signature` headers:
+Finally, send a `POST` request to `http://localhost:9000/checkout_sessions` with the exact same JSON body, including its whitespace, and include the `Authorization` and `Signature` headers:
 
 ```bash
 curl -X POST 'http://localhost:9000/checkout_sessions' \
@@ -81335,10 +81366,17 @@ ChatGPT will then use it to cancel a checkout session.
 
 ### Test the Cancel Checkout Session API Locally
 
-To test out the `POST /checkout_sessions/:id/cancel` API locally, send a `POST` request to `/checkout_sessions/{cart_id}/cancel`:
+To test out the `POST /checkout_sessions/:id/cancel` API locally, first, send a `POST` request without a body to `http://localhost:9000/signature`:
+
+```bash
+curl -X POST 'http://localhost:9000/signature'
+```
+
+Copy the signature from the response. Then, send a `POST` request to `/checkout_sessions/{cart_id}/cancel`:
 
 ```bash
 curl -X POST 'http://localhost:9000/checkout_sessions/{cart_id}/cancel' \
+-H 'Signature: {signature}' \
 -H 'Idempotency-Key: idp_123' \
 -H 'Request-Id: req_123' \
 -H 'Authorization: Bearer {api_key}'
@@ -81347,6 +81385,7 @@ curl -X POST 'http://localhost:9000/checkout_sessions/{cart_id}/cancel' \
 Make sure to replace:
 
 - `{cart_id}` with the cart ID of the checkout session you created earlier.
+- `{signature}` with the signature you copied from the previous request.
 - `{api_key}` with the API key you created in the Medusa Admin dashboard.
 
 You'll receive in the response the canceled checkout session based on the Agentic Commerce specifications.
@@ -108521,9 +108560,11 @@ The workflow will have the following steps:
 
 - [useQueryGraphStep](undefined/references/helper-steps/useQueryGraphStep): Retrieve cart details.
 - [acquireLockStep](undefined/references/medusa-workflows/steps/acquireLockStep): Acquire a lock on the cart to prevent race conditions.
+- [acquireLockStep](undefined/references/medusa-workflows/steps/acquireLockStep): Acquire a lock on the rental variants to prevent double booking.
 - [completeCartWorkflow](undefined/references/medusa-workflows/completeCartWorkflow): Complete the cart and create the order.
 - [useQueryGraphStep](undefined/references/helper-steps/useQueryGraphStep): Retrieve order details.
 - [useQueryGraphStep](undefined/references/helper-steps/useQueryGraphStep): Retrieve existing rentals for the order to ensure idempotency.
+- [releaseLockStep](undefined/references/medusa-workflows/steps/releaseLockStep): Release the lock on the rental variants.
 - [releaseLockStep](undefined/references/medusa-workflows/steps/releaseLockStep): Release the lock on the cart.
 
 You'll implement the `validateRentalStep` and `createRentalsStep` steps used in the workflow. The rest are provided by Medusa out-of-the-box.
@@ -108551,11 +108592,11 @@ export type ValidateRentalInput = {
     variant_id: string
     quantity: number
     rental_configuration: InferTypeOf<typeof RentalConfiguration>
-    rental_start_date: Date
-    rental_end_date: Date
+    rental_start_date: Date | string
+    rental_end_date: Date | string
     rental_days: number
-    order_id: string
   }[]
+  order_id: string
 }
 
 export const validateRentalStep = createStep(
@@ -108615,16 +108656,16 @@ export const validateRentalStep = createStep(
       const hasCartOverlapResult = hasCartOverlap(
         {
           variant_id,
-          rental_start_date,
-          rental_end_date,
+          rental_start_date: startDate,
+          rental_end_date: endDate,
           rental_days,
         },
         rental_items.slice(i + 1).map((item) => ({
           id: item.line_item_id,
           variant_id: item.variant_id,
           metadata: {
-            rental_start_date: item.rental_start_date.toISOString(),
-            rental_end_date: item.rental_end_date.toISOString(),
+            rental_start_date: item.rental_start_date,
+            rental_end_date: item.rental_end_date,
             rental_days: item.rental_days,
           },
         }))
@@ -108645,12 +108686,12 @@ export const validateRentalStep = createStep(
       }
     }
 
-    return new StepResponse({ validated: true, order_id })
+    return new StepResponse({ validated: true }, order_id)
   },
   async (order_id, { container, context }) => {
     if (!order_id) {return}
 
-    cancelOrderWorkflow(container).run({
+    await cancelOrderWorkflow(container).run({
       input: {
         order_id,
       },
@@ -108827,11 +108868,26 @@ export const createRentalsWorkflow = createWorkflow(
       return rentalItemsList
     })
 
+    const rentalLockKeys = transform({ rentalItems }, (data) => {
+      const keys = data.rentalItems.map(
+        (item) => `rental:${item.variant_id}`
+      )
+
+      return [...new Set<string>(keys)].sort()
+    })
+
     acquireLockStep({
       key: cart_id,
-      timeout: 2,
-      ttl: 10,
+      timeout: 30,
+      ttl: 120,
     })
+
+    acquireLockStep({
+      key: rentalLockKeys,
+      ownerId: cart_id,
+      timeout: 30,
+      ttl: 120,
+    }).config({ name: "acquire-rentals-lock" })
 
     const order = completeCartWorkflow.runAsStep({
       input: { id: cart_id },
@@ -108874,6 +108930,11 @@ export const createRentalsWorkflow = createWorkflow(
     })
 
     releaseLockStep({
+      key: rentalLockKeys,
+      ownerId: cart_id,
+    }).config({ name: "release-rentals-lock" })
+
+    releaseLockStep({
       key: cart_id,
     })
 
@@ -108892,15 +108953,17 @@ In the workflow, you:
 1. Retrieve the cart details using the `useQueryGraphStep`.
 2. Extract the rental items from the cart.
 3. Acquire a lock on the cart to prevent race conditions.
-4. Complete the cart and create the order using the existing `completeCartWorkflow`.
-5. Retrieve the created order details using the `useQueryGraphStep`.
-6. Retrieve existing rentals for the order to ensure idempotency.
+4. Acquire a lock on each rental variant in the cart. This ensures that two carts with the same variant can't be completed at the same time, so the second cart is validated after the first cart's rentals are created. This prevents double booking.
+   - You sort the keys so that carts with the same variants acquire the locks in the same order.
+5. Complete the cart and create the order using the existing `completeCartWorkflow`.
+6. Retrieve the created order details using the `useQueryGraphStep`.
+7. Retrieve existing rentals for the order to ensure idempotency.
    - This is essential to avoid creating duplicate rentals if the workflow is retried.
-7. Perform a condition with `when` to check that there are no existing rentals for the order and there are rental items in the cart. If the condition is met, you:
+8. Perform a condition with `when` to check that there are no existing rentals for the order and there are rental items in the cart. If the condition is met, you:
    1. Validate the rental items in the cart using the `validateRentalStep`.
    2. Create rental records for the rental items in the order using the `createRentalsForOrderStep`.
-8. Release the lock on the cart.
-9. Return the created order in the workflow response.
+9. Release the locks on the rental variants and the cart.
+10. Return the created order in the workflow response.
 
 ### b. Create Rental Orders API Route
 
@@ -154877,6 +154940,15 @@ Download this reference as an OpenApi YAML file. You can import this file to too
 - [DELETE /admin/draft-orders//edit/shipping-methods/method/](undefined/api/admin#draft-orders_deletedraftordersideditshippingmethodsmethodmethod_id)
 - [POST /admin/draft-orders//edit/shipping-methods/](undefined/api/admin#draft-orders_postdraftordersideditshippingmethodsaction_id)
 - [DELETE /admin/draft-orders//edit/shipping-methods/](undefined/api/admin#draft-orders_deletedraftordersideditshippingmethodsaction_id)
+- [GET /admin/events/failed](undefined/api/admin#events_geteventsfailed)
+- [POST /admin/events/failed/discard](undefined/api/admin#events_posteventsfaileddiscard)
+- [POST /admin/events/failed/retry](undefined/api/admin#events_posteventsfailedretry)
+- [POST /admin/events/failed/retry/preview](undefined/api/admin#events_posteventsfailedretrypreview)
+- [GET /admin/events/failed/](undefined/api/admin#events_geteventsfailedid)
+- [GET /admin/events/failed//payload](undefined/api/admin#events_geteventsfailedidpayload)
+- [GET /admin/events/queue](undefined/api/admin#events_geteventsqueue)
+- [GET /admin/events/subscribers](undefined/api/admin#events_geteventssubscribers)
+- [GET /admin/events/summary](undefined/api/admin#events_geteventssummary)
 - [GET /admin/exchanges](undefined/api/admin#exchanges_getexchanges)
 - [POST /admin/exchanges](undefined/api/admin#exchanges_postexchanges)
 - [GET /admin/exchanges/](undefined/api/admin#exchanges_getexchangesid)
@@ -159114,7 +159186,8 @@ It accepts props from the \[Radix UI Dialog Content]\(https://www.radix-ui.com/p
 This component is used to wrap the header content of the drawer.
 This component is based on the \`div\` element and supports all of its props.
 
-
+- translations: (signature) An optional object of words to use in the header.
+  Use this to override the default words, or translate them into another language.
 
 ### Drawer.Title Props
 
@@ -159601,10 +159674,8 @@ It accepts props from the \[Radix UI Dialog Content]\(https://www.radix-ui.com/p
 
 ### FocusModal.Header Props
 
-This component is used to wrap the header content of the modal.
-This component is based on the \`div\` element and supports all of its props
-
-
+- translations: (signature) An optional object of words to use in the header.
+  Use this to override the default words, or translate them into another language.
 
 ### FocusModal.Body Props
 
@@ -160188,6 +160259,8 @@ import { Input } from "@medusajs/ui"
 
 This component is based on the \`input\` element and supports all of its props
 
+- translations: (signature) An optional object of words to use in the input.
+  Use this to override the default words, or translate them into another language.
 - size: (union) The input's size. Default: "base"
 
 ***
@@ -169963,7 +170036,7 @@ const createDigitalProductOrderWorkflow = createWorkflow(
       const { 
         digital_product_order,
       } = createDigitalProductOrderStep({
-        items: orders[0].items,
+        items: itemsWithDigitalProducts,
       } as unknown as CreateDigitalProductOrderStepInput)
   
       createRemoteLinkStep([{
@@ -170109,6 +170182,10 @@ Then, go through the checkout process. Make sure to choose the shipping option y
 
 Once you place the order, the cart completion route you added above will run, creating the order and digital product order, if the order has digital products.
 
+If your digital and physical products have different shipping profiles, a cart with both must have a shipping method for each profile. Otherwise, completing the cart fails.
+
+The `createOrderFulfillmentWorkflow` uses the order's first shipping method by default. So, for these carts, also pass the ID of the digital products' shipping option in the workflow's `shipping_option_id` input.
+
 In a later step, you’ll add an API route to allow customers to view and download their purchased digital products.
 
 ### Further Read
@@ -170236,6 +170313,10 @@ const notificationData = await promiseAll(
 ```
 
 In this snippet, you put together the data to send in the notification. You loop over the digital products in the order and retrieve the URL of their main files using the File Module.
+
+If you use the [S3 File Module Provider](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/file/s3), these are presigned URLs that expire after an hour by default, so the links in the email stop working afterward. You can change the expiry time with the provider's `download_file_duration` option.
+
+Registered customers can always download their files from the storefront page that you'll [create later](#add-digital-purchases-page). So, consider linking to that page in your email template.
 
 Finally, replace the new `TODO` with the following:
 
@@ -170561,6 +170642,13 @@ export const POST = async (
     (order) => order?.digital_product_order !== undefined
   ).map((order) => order!.digital_product_order!.id)
 
+  if (!customerDigitalOrderIds?.length) {
+    throw new MedusaError(
+      MedusaError.Types.NOT_ALLOWED,
+      "Customer didn't purchase digital product."
+    )
+  }
+
   const { data: dpoResult } = await query.graph({
     entity: "digital_product_order",
     fields: [
@@ -170571,22 +170659,10 @@ export const POST = async (
     },
   })
 
-  if (!dpoResult.length) {
-    throw new MedusaError(
-      MedusaError.Types.NOT_ALLOWED,
-      "Customer didn't purchase digital product."
-    )
-  }
-
-  let foundMedia: any | undefined = undefined
-
-  dpoResult[0].products.some((product) => {
-    return product?.medias.some((media) => {
-      foundMedia = media?.id === req.params.mediaId ? media : undefined
-
-      return foundMedia !== undefined
-    })
-  })
+  const foundMedia = dpoResult
+    .flatMap((digitalOrder) => digitalOrder.products)
+    .flatMap((product) => product?.medias ?? [])
+    .find((media) => media?.id === req.params.mediaId)
 
   if (!foundMedia) {
     throw new MedusaError(
@@ -170605,7 +170681,7 @@ export const POST = async (
 
 This adds a `POST` API route at `/store/customers/me/digital-products/[mediaId]`, where `[mediaId]` is the ID of the digital product media to download.
 
-In the route handler, you retrieve the customer’s orders and linked digital orders, then check if the digital orders have the required media file. If not, an error is thrown.
+In the route handler, you retrieve the customer’s orders and linked digital orders, then check if any of the digital orders have the required media file. If not, an error is thrown.
 
 If the media is found in th customer's previous purchases, you use the File Module’s service to retrieve the download URL of the media and return it in the response.
 
@@ -171394,21 +171470,11 @@ In this guide, all file paths of backend customizations are relative to the `app
 
 ***
 
-## Step 2: Install JSONRPC Package
+## Step 2: Create Odoo Module
 
-[Odoo's APIs](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html) are based on the XML-RPC and JSON-RPC protocols. So, to connect to Odoo's APIs, you need a JSON-RPC client library.
+This guide uses Odoo's [External JSON-2 API](https://www.odoo.com/documentation/19.0/developer/reference/external_api.html), which is available starting from Odoo 19. It replaces the XML-RPC and JSON-RPC APIs, which Odoo deprecated in v19.
 
-Run the following command in the Medusa application to install the `json-rpc-2.0` package:
-
-```bash
-npm install json-rpc-2.0
-```
-
-You will use this package in the next steps to connect to Odoo's APIs.
-
-***
-
-## Step 3: Create Odoo Module
+On Odoo's hosted plans, the external API is only available on Custom pricing plans.
 
 To integrate third-party systems into Medusa, you create a custom [module](undefined/docs/learn/fundamentals/modules). A module is a re-usable package with functionalities related to a single feature or domain. Medusa integrates the module into your application without implications or side effects on your setup.
 
@@ -171437,89 +171503,79 @@ To create the service, create the file `src/modules/odoo/service.ts` with the fo
 ![Diagram showcasing directory structure after creating the service file](https://res.cloudinary.com/dza7lstvk/image/upload/v1740474976/Medusa%20Resources/odoo-2_y76dfs.jpg)
 
 ```ts title="src/modules/odoo/service.ts"
-import { JSONRPCClient } from "json-rpc-2.0"
+import { MedusaError } from "@medusajs/framework/utils"
 
 type Options = {
   url: string
-  dbName: string
-  username: string
   apiKey: string
+  dbName?: string
 }
 
 export default class OdooModuleService {
   private options: Options
-  private client: JSONRPCClient
 
   constructor({}, options: Options) {
     this.options = options
+  }
+}
+```
 
-    this.client = new JSONRPCClient((jsonRPCRequest) => {
-      fetch(`${options.url}/jsonrpc`, {
+You create an `OdooModuleService` class that has an `options` class property. It holds the Odoo Module's options, which include the URL, API key, and database name. You'll learn how to pass those to the module later.
+
+The service's constructor accepts as a second parameter the module's options. So, you use those to initialize the `options` property.
+
+Next, you will add the methods to send requests to Odoo and fetch data from it.
+
+### Request Method
+
+Odoo's JSON-2 API exposes the methods of Odoo's models at the `/json/2/<model>/<method>` path. You authenticate requests by passing an API key as a bearer token, and you pass the method's parameters by their names in the request body.
+
+So, add the following `request` method to the `OdooModuleService` class:
+
+```ts title="src/modules/odoo/service.ts"
+export default class OdooModuleService {
+  // ...
+  private async request<T>(
+    model: string,
+    method: string,
+    params: Record<string, unknown>
+  ): Promise<T> {
+    const { url, apiKey, dbName } = this.options
+
+    const response = await fetch(
+      `${url}/json/2/${model}/${method}`, 
+      {
         method: "POST",
         headers: {
-          "content-type": "application/json",
+          "Content-Type": "application/json; charset=utf-8",
+          Authorization: `bearer ${apiKey}`,
+          ...(dbName ? { "X-Odoo-Database": dbName } : {}),
         },
-        body: JSON.stringify(jsonRPCRequest),
-      }).then((response) => {
-        if (response.status === 200) {
-          // Use client.receive when you received a JSON-RPC response.
-          return response
-            .json()
-            .then((jsonRPCResponse) => this.client.receive(jsonRPCResponse))
-        } else if (jsonRPCRequest.id !== undefined) {
-          return Promise.reject(new Error(response.statusText))
-        }
-      })
-    })
+        body: JSON.stringify(params),
+      }
+    )
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => null)
+
+      throw new MedusaError(
+        MedusaError.Types.UNEXPECTED_STATE,
+        `Odoo request failed: ${
+          error?.message || response.statusText
+        }`
+      )
+    }
+
+    return await response.json() as T
   }
 }
 ```
 
-You create an `OdooModuleService` class that has two class properties:
+The `request` method accepts the name of the Odoo model, the method to execute on it, and the method's parameters. It sends the request to Odoo and returns the response's data.
 
-1. `options`: An object that holds the Odoo Module's options. Those include the API key, URL, database name, and username. You'll learn how to pass those to the module later.
-2. `client`: An instance of the `JSONRPCClient` class from the `json-rpc-2.0` package. You'll use this client to connect to Odoo's APIs.
+If you set the `dbName` option, you pass it in the `X-Odoo-Database` header. Odoo only requires this header if multiple databases are available on the same domain.
 
-The service's constructor accepts as a second parameter the module's options. So, you use those to initialize the `options` property and create the `client` property. The `client` property is initialized with a function that sends a JSON-RPC request to Odoo's API and receives the response.
-
-Next, you will add the methods to log in and fetch data from Odoo.
-
-### Login Method
-
-Before sending any request to Odoo's APIs, you need to have an authenticated UID of the user. So, you'll implement a method to retrieve that UID when it's not set.
-
-Start by adding a `uid` property to the `OdooModuleService` class:
-
-```ts title="src/modules/odoo/service.ts"
-export default class OdooModuleService {
-  private uid?: number
-  // ...
-}
-```
-
-Then, add the following `login` method:
-
-```ts title="src/modules/odoo/service.ts"
-export default class OdooModuleService {
-  // ...
-  async login() {
-    this.uid = await this.client.request("call", {
-      service: "common",
-      method: "authenticate",
-      args: [
-        this.options.dbName, 
-        this.options.username, 
-        this.options.apiKey, 
-        {},
-      ],
-    })
-  }
-}
-```
-
-The `login` method sends a JSON-RPC request to [Odoo's API to authenticate the user](https://www.odoo.com/documentation/18.0/developer/reference/external_api.html#logging-in). It uses the `client` property to send a request with the `service`, `method`, and `args` properties.
-
-If the authentication was successful, Odoo returns a UID, which you store in the `uid` property.
+If the request fails, you throw an error with the message that Odoo returns.
 
 ### Fetch Products Method
 
@@ -171595,36 +171651,26 @@ Then, add the following `listProducts` method to the `OdooModuleService` class:
 export default class OdooModuleService {
   // ...
   async listProducts(filters?: any, pagination?: Pagination) {
-    if (!this.uid) {
-      await this.login()
-    }
-
     const { offset, limit } = pagination || { offset: 0, limit: 10 }
 
-    const ids = await this.client.request("call", {
-      service: "object",
-      method: "execute_kw",
-      args: [
-        this.options.dbName, 
-        this.uid, 
-        this.options.apiKey, 
-        "product.template", 
-        "search", 
-        filters || [[
+    const ids = await this.request<number[]>(
+      "product.template", 
+      "search", 
+      {
+        domain: filters || [
           ["is_product_variant", "=", false],
-        ]], {
-          offset,
-          limit,
-        },
-      ],
-    })
+        ],
+        offset,
+        limit,
+      }
+    )
     
     // TODO retrieve product details based on ids
   }
 }
 ```
 
-In the `listProducts` method, you first check if the user is authenticated, and call the `login` method otherwise. Then, you send a JSON-RPC request to retrieve product IDs from Odoo with pagination and filter options. Odoo's APIs require you to first retrieve the IDs of the products and then fetch the details of each product.
+In the `listProducts` method, you send a request to the `search` method of Odoo's `product.template` model to retrieve product IDs with pagination and filter options. You'll then use these IDs to fetch the details of each product.
 
 To retrieve the products, replace the `TODO` with the following:
 
@@ -171657,69 +171703,62 @@ const productSpecifications = {
 }
 
 // retrieve products
-const products: OdooProduct[] = await this.client.request("call", {
-  service: "object",
-  method: "execute_kw",
-  args: [
-    this.options.dbName, 
-    this.uid, 
-    this.options.apiKey, 
-    type, 
-    "web_read", 
-    [ids], 
-    {
-      specification: {
-        ...productSpecifications,
-        product_variant_ids: {
-          fields: {
-            ...productSpecifications,
-            product_template_variant_value_ids: {
-              fields: {
-                name: {},
-                attribute_id: {
-                  fields: {
-                    display_name: {},
-                  },
+const products = await this.request<OdooProduct[]>(
+  "product.template", 
+  "web_read", 
+  {
+    ids,
+    specification: {
+      ...productSpecifications,
+      product_variant_ids: {
+        fields: {
+          ...productSpecifications,
+          product_template_variant_value_ids: {
+            fields: {
+              name: {},
+              attribute_id: {
+                fields: {
+                  display_name: {},
                 },
               },
-              context: {
-                show_attribute: false,
-              },
             },
-            code: {},
+            context: {
+              show_attribute: false,
+            },
           },
-          context: {
-            show_code: false,
-          },
+          code: {},
         },
-        attribute_line_ids: {
-          fields: {
-            attribute_id: {
-              fields: {
-                display_name: {},
-              },
+        context: {
+          show_code: false,
+        },
+      },
+      attribute_line_ids: {
+        fields: {
+          attribute_id: {
+            fields: {
+              display_name: {},
             },
-            value_ids: {
-              fields: {
-                display_name: {},
-              },
-              context: {
-                show_attribute: false,
-              },
+          },
+          value_ids: {
+            fields: {
+              display_name: {},
+            },
+            context: {
+              show_attribute: false,
             },
           },
         },
       },
     },
-  ],
-})
+  }
+)
 
 return products
 ```
 
 You first define the `productSpecifications` object that holds the fields you want to fetch for each product and its variants. So, if you want to add more fields, you can add them in this object.
 
-Then, you send a request to Odoo to fetch the products' details based on the IDs you retrieved earlier. You use the `productSpecifications` object to define the fields you want to fetch for each product and its variants. Finally, you return the fetched products.
+Then, you send a request to the `web_read` method of the `product.template` model to fetch the products' details based on the IDs you retrieved earlier. You use the `productSpecifications` object to define the fields you want to fetch for each product and its variants. Finally, you return the fetched products.
 
 You will use the `listProducts` method to sync products from Odoo to Medusa in the next steps.
 
@@ -171761,9 +171800,8 @@ module.exports = defineConfig({
       resolve: "./src/modules/odoo",
       options: {
         url: process.env.ODOO_URL,
-        dbName: process.env.ODOO_DB_NAME,
-        username: process.env.ODOO_USERNAME,
         apiKey: process.env.ODOO_API_KEY,
+        dbName: process.env.ODOO_DB_NAME,
       },
     },
   ],
@@ -171776,17 +171814,15 @@ Then, set the environment variables in the `.env` file or system environment var
 
 ```plain
 ODOO_URL=https://medusa8.odoo.com
-ODOO_DB_NAME=medusa8
-ODOO_USERNAME=test@gmail.com # username or email
 ODOO_API_KEY=12345...
+ODOO_DB_NAME=medusa8 # optional
 ```
 
 Where:
 
 - `ODOO_URL`: The URL of your Odoo instance, which is of the format `https://<domain>.odoo.com`.
-- `ODOO_DB_NAME`: The name of the database in your Odoo instance, which is the same as the domain in the URL.
-- `ODOO_USERNAME`: The username or email of an Odoo user.
-- `ODOO_API_KEY`: The API key of an Odoo user, or the user's password. To retrieve an API Key:
+- `ODOO_DB_NAME`: (Optional) The name of the database in your Odoo instance. You only need it if multiple databases are available on the same domain.
+- `ODOO_API_KEY`: The API key of an Odoo user. Requests have the same access rights as this user, so use a dedicated user for the integration. To retrieve an API Key:
   - On your Odoo dashboard, click on the user's avatar at the top right and choose "My Profile" from the dropdown.
 
 ![My profile dropdown in Odoo](https://res.cloudinary.com/dza7lstvk/image/upload/v1740476295/Medusa%20Resources/Screenshot_2025-02-25_at_11.36.23_AM_h9iind.png)
@@ -171796,19 +171832,21 @@ Where:
 ![Profile page in Odoo](https://res.cloudinary.com/dza7lstvk/image/upload/v1740476296/Medusa%20Resources/Screenshot_2025-02-25_at_11.36.55_AM_gl4wfu.png)
 
 - In the pop-up that opens, enter your password.
-- Enter the API Key's name, and set the expiration to "Persistent Key", then click the "Generate Key" button.
+- Enter the API Key's name, and set its duration, then click the "Generate Key" button.
 
 ![Generate key pop-up](https://res.cloudinary.com/dza7lstvk/image/upload/v1740476443/Medusa%20Resources/Screenshot_2025-02-25_at_11.40.19_AM_ntbx1c.png)
 
 - Copy the generated API Key and use it as the `ODOO_API_KEY` environment variable's value.
 
-You'll add these variables to your Cloud environment when you [publish to Cloud](#step-5-publish-to-cloud).
+Odoo API keys are valid for three months at most. Make sure to generate a new key and update the environment variable before the current key expires.
+
+You'll add these variables to your Cloud environment when you [publish to Cloud](#step-4-publish-to-cloud).
 
 You will test that the Odoo Module works as expected in the next steps.
 
 ***
 
-## Step 4: Sync Products from Odoo to Medusa
+## Step 3: Sync Products from Odoo to Medusa
 
 There are different use cases you can implement when integrating an ERP like Odoo. One of them is syncing products from the ERP to Medusa. This way, you can manage products in Odoo and have them reflected in your commerce platform.
 
@@ -172174,7 +172212,7 @@ If you encounter any issues, make sure the module options are set correctly as e
 
 ***
 
-## Step 5: Publish to Cloud
+## Step 4: Publish to Cloud
 
 After you test the Odoo integration locally, publish it to your Cloud project.
 
@@ -172192,9 +172230,8 @@ export const config = {
 Create the environment variables that you added in `.env` in your Cloud project:
 
 - `ODOO_URL`: Add it in the environment's **Backend** variables.
-- `ODOO_DB_NAME`: Add it in the environment's **Backend** variables.
-- `ODOO_USERNAME`: Add it in the environment's **Backend** variables.
 - `ODOO_API_KEY`: Add it in the environment's **Backend** variables.
+- `ODOO_DB_NAME`: Add it in the environment's **Backend** variables, if you set it in `.env`.
 
 Add the variables in two places:
 
@@ -172402,7 +172439,7 @@ After creating a workflow, you can create a scheduled job that runs the workflow
 
 For example, you can create the following scheduled job:
 
-```ts title="src/scheduled-jobs/sync-products.ts"
+```ts title="src/jobs/sync-products.ts"
 import {
   MedusaContainer,
 } from "@medusajs/framework/types"
@@ -172443,13 +172480,12 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 export type GetVariantErpPriceStepInput = {
   variant_external_id: string
   currencyCode: string
-  quantity: number
 }
 
 export const getVariantErpPriceStep = createStep(
   "get-variant-erp-price",
   async (input: GetVariantErpPriceStepInput, { container }) => {
-    const { variant_external_id, currencyCode, quantity } = input
+    const { variant_external_id, currencyCode } = input
 
     const erpModuleService = container.resolve("erp")
 
@@ -172458,16 +172494,14 @@ export const getVariantErpPriceStep = createStep(
       currencyCode
     )
 
-    return new StepResponse(
-      price * quantity
-    )
+    return new StepResponse(price)
   }
 )
 ```
 
-You create the step using the `createStep` from the Workflows SDK. The step has a function that receives the variant's ID in the ERP, the currency code, and the quantity as input.
+You create the step using the `createStep` from the Workflows SDK. The step has a function that receives the variant's ID in the ERP and the currency code as input.
 
-The function then resolves the ERP Module's service from the [Medusa container](undefined/docs/learn/fundamentals/medusa-container) and, assuming you have a `getErpPrice` method in your ERP Module's service, you call it to retrieve that price, and return it multiplied by the quantity.
+The function then resolves the ERP Module's service from the [Medusa container](undefined/docs/learn/fundamentals/medusa-container) and, assuming you have a `getErpPrice` method in your ERP Module's service, you call it to retrieve the variant's price and return it. The step returns the price of a single unit, since Medusa multiplies the item's unit price by its quantity when calculating the cart's totals.
 
 ### 2. Create Custom Add-to-Cart Workflow
 
@@ -172522,7 +172556,6 @@ export const addCustomToCartWorkflow = createWorkflow(
     const price = getVariantErpPriceStep({
       variant_external_id: variantExternalId,
       currencyCode: carts[0].currency_code,
-      quantity: item.quantity,
     })
 
     // prepare to add the variant to the cart
@@ -172551,7 +172584,7 @@ export const addCustomToCartWorkflow = createWorkflow(
 
 In this workflow, you first fetch the details of the cart and the variant from the database using the [useQueryGraphStep](undefined/references/helper-steps/useQueryGraphStep) that Medusa defines.
 
-Then, you use the `getVariantErpPriceStep` you created to retrieve the price from the ERP. You pass it the variant's ERP ID, supposedly stored in the variant's metadata as shown in the [previous section](#1-create-workflow-to-sync-products), the cart's currency code, and the quantity of the item.
+Then, you use the `getVariantErpPriceStep` you created to retrieve the price from the ERP. You pass it the variant's ERP ID, supposedly stored in the variant's metadata as shown in the [previous section](#1-create-workflow-to-sync-products), and the cart's currency code.
 
 Finally, you prepare the item to be added to the cart, setting the unit price to the price you retrieved from the ERP. You then call the `addToCartWorkflow` to add the item to the cart.
 
@@ -172747,7 +172780,7 @@ Learn more about the compensation function in [this documentation](undefined/doc
 
 Then, you create a `syncOrderToErpWorkflow` that retrieves the order's details from the database using the `useQueryGraphStep`, then executes the `syncOrderToErpStep` to sync the order to the ERP system. Finally, you update the order in Medusa to set the ERP order's ID in the `metadata` field.
 
-You can now use this workflow whenever an order is placed. To do that, you can create a subscriber that listens to the `order.created` event and executes the workflow:
+You can now use this workflow whenever an order is placed. To do that, you can create a subscriber that listens to the `order.placed` event and executes the workflow:
 
 ```ts title="src/subscribers/sync-order-to-erp.ts"
 import type {
@@ -180136,7 +180169,7 @@ Building a POS system on top of an ecommerce engine introduces challenges relate
 
 Medusa's modular architecture solves these challenges. Any frontend can utilize Medusa's commerce features, such as sales channels or multi-warehouse features, through its REST APIs.
 
-[How Tekla built a POS system with Medusa](https://medusajs.com/blog/tekla-agilo-pos-case/).
+[How Tekla built a POS system with Medusa](https://medusajs.com/blog/tekla-pos).
 
 ***
 
@@ -186267,17 +186300,21 @@ addToCartWorkflow.hooks.validate(
 
     // Check each item being added to cart
     for (const item of items) {
+      const productVariant = productVariants.find(
+        (variant) => variant.id === item.variant_id
+      )
+
+      // Skip items that aren't tickets
+      if (!productVariant?.ticket_product_variant) {continue}
+
       if (item.quantity !== 1) {
         throw new MedusaError(
           MedusaError.Types.INVALID_DATA, 
           "You can only purchase one ticket for a seat."
         )
       }
-      const productVariant = productVariants.find(
-        (variant) => variant.id === item.variant_id
-      )
 
-      if (!productVariant || !item.metadata?.seat_number) {continue}
+      if (!item.metadata?.seat_number) {continue}
 
       if (!item.metadata?.show_date) {
         throw new MedusaError(
@@ -186287,9 +186324,10 @@ addToCartWorkflow.hooks.validate(
       }
 
       // Check if seat has already been purchased
-      const existingPurchase = productVariant.ticket_product_variant?.purchases.find(
+      // The variant is specific to a show date, so you only compare the seat
+      const existingPurchase = productVariant.ticket_product_variant.purchases.find(
         (purchase) => purchase?.seat_number === item.metadata?.seat_number 
-          && purchase?.show_date === item.metadata?.show_date
+          && purchase?.venue_row_id === item.metadata?.venue_row_id
       )
 
       if (existingPurchase) {
@@ -186301,8 +186339,9 @@ addToCartWorkflow.hooks.validate(
 
       // Check if seat is already in the cart
       const existingCartItem = cart.items.find(
-        (cartItem) => cartItem?.metadata?.seat_number === item.metadata?.seat_number 
-          && cartItem?.metadata?.show_date === item.metadata?.show_date
+        (cartItem) => cartItem?.variant_id === item.variant_id
+          && cartItem?.metadata?.seat_number === item.metadata?.seat_number 
+          && cartItem?.metadata?.venue_row_id === item.metadata?.venue_row_id
       )
 
       if (existingCartItem) {
@@ -186323,7 +186362,7 @@ In the step function, you:
 - Retrieve the product variants being added to the cart with their associated ticket product variant purchases.
 - Retrieve the existing cart items to check for conflicts.
 - Throw an error if:
-  - The quantity of any item being added is more than 1 (you can only purchase one ticket for a seat).
+  - The quantity of any ticket being added is more than 1 (you can only purchase one ticket for a seat). Other products in the cart can have any quantity.
   - The show date is missing in the item metadata.
   - The seat has already been purchased for the same show date.
   - The seat is already in the cart for the same show date.
@@ -186343,10 +186382,13 @@ In this step, you'll create a custom complete cart workflow that wraps the defau
 The custom workflow that completes the cart has the following steps:
 
 - [acquireLockStep](undefined/references/medusa-workflows/steps/acquireLockStep): Acquire a lock on the cart to prevent concurrent modifications
+- [useQueryGraphStep](undefined/references/helper-steps/useQueryGraphStep): Retrieve the seats in the cart
+- [acquireLockStep](undefined/references/medusa-workflows/steps/acquireLockStep): Acquire a lock on the seats to prevent double booking
 - [completeCartWorkflow](undefined/references/medusa-workflows/completeCartWorkflow): Complete the cart using Medusa's default completeCartWorkflow
 - [useQueryGraphStep](undefined/references/helper-steps/useQueryGraphStep): Retrieve the cart details
 - [useQueryGraphStep](undefined/references/helper-steps/useQueryGraphStep): Retrieve existing ticket purchases to ensure idempotency
 - [useQueryGraphStep](undefined/references/helper-steps/useQueryGraphStep): Retrieve the order details
+- [releaseLockStep](undefined/references/medusa-workflows/steps/releaseLockStep): Release the lock on the seats
 - [releaseLockStep](undefined/references/medusa-workflows/steps/releaseLockStep): Release the lock on the cart
 
 You only need to implement the `createTicketPurchasesStep` and `validateTicketOrderStep` steps, as the other steps and workflows are provided by Medusa.
@@ -186467,7 +186509,7 @@ export type ValidateTicketOrderStepInput = {
       ticket_product_variant?: {
         purchases?: {
           seat_number: string
-          show_date: Date
+          venue_row_id: string
         }[]
       }
     }
@@ -186482,6 +186524,11 @@ export const validateTicketOrderStep = createStep(
     const seatDateCombinations = new Set<string>()
     
     for (const item of items) {
+      // Skip items that aren't tickets
+      if (!item.variant?.ticket_product_variant) {
+        continue
+      }
+
       if (item.quantity !== 1) {
         throw new MedusaError(
           MedusaError.Types.INVALID_DATA, 
@@ -186489,7 +186536,7 @@ export const validateTicketOrderStep = createStep(
         )
       }
 
-      if (!item.variant || !item.metadata?.seat_number) {continue}
+      if (!item.metadata?.seat_number) {continue}
 
       if (!item.metadata?.show_date) {
         throw new MedusaError(
@@ -186499,7 +186546,12 @@ export const validateTicketOrderStep = createStep(
       }
 
       // Create a unique key for seat and date combination
-      const seatDateKey = `${item.metadata?.seat_number}-${item.metadata?.show_date}`
+      // The variant is specific to a show date
+      const seatDateKey = [
+        item.variant_id, 
+        item.metadata.venue_row_id, 
+        item.metadata.seat_number,
+      ].join("-")
       
       // Check if this seat-date combination already exists in the cart
       if (seatDateCombinations.has(seatDateKey)) {
@@ -186513,9 +186565,9 @@ export const validateTicketOrderStep = createStep(
       seatDateCombinations.add(seatDateKey)
 
       // Check if seat has already been purchased
-      const existingPurchase = item.variant.ticket_product_variant?.purchases?.find(
+      const existingPurchase = item.variant.ticket_product_variant.purchases?.find(
         (purchase) => purchase?.seat_number === item.metadata?.seat_number 
-          && purchase?.show_date === item.metadata?.show_date
+          && purchase?.venue_row_id === item.metadata?.venue_row_id
       )
 
       if (existingPurchase) {
@@ -186531,7 +186583,7 @@ export const validateTicketOrderStep = createStep(
   async (order_id, { container, context }) => {
     if (!order_id) {return}
 
-    cancelOrderWorkflow(container).run({
+    await cancelOrderWorkflow(container).run({
       input: {
         order_id,
       },
@@ -186546,8 +186598,9 @@ The `validateTicketOrderStep` accepts the cart items and order ID as input.
 
 In the step function, you validate that:
 
-1. No seat is purchased more than once for the same date within the cart.
-2. No seat has already been purchased for the same date.
+1. Each ticket has a quantity of `1`. Other products in the cart can have any quantity.
+2. No seat is purchased more than once for the same date within the cart.
+3. No seat has already been purchased for the same date.
 
 If any validation fails, you throw an error to abort the workflow.
 
@@ -186583,9 +186636,41 @@ export const completeCartWithTicketsWorkflow = createWorkflow(
   (input: CompleteCartWithTicketsWorkflowInput) => {
     acquireLockStep({
       key: input.cart_id,
-      timeout: 2,
-      ttl: 10,
+      timeout: 30,
+      ttl: 120,
     })
+
+    const { data: cartsToLock } = useQueryGraphStep({
+      entity: "cart",
+      fields: ["id", "items.variant_id", "items.metadata"],
+      filters: {
+        id: input.cart_id,
+      },
+      options: {
+        throwIfKeyNotFound: true,
+      },
+    }).config({ name: "retrieve-cart-seats" })
+
+    const seatLockKeys = transform({ cartsToLock }, (data) => {
+      const keys = (data.cartsToLock[0].items || [])
+        .filter((item) => !!item?.metadata?.seat_number)
+        .map((item) => [
+          "ticket-seat",
+          item!.variant_id,
+          item!.metadata!.venue_row_id,
+          item!.metadata!.seat_number,
+        ].join(":"))
+
+      return [...new Set<string>(keys)].sort()
+    })
+
+    acquireLockStep({
+      key: seatLockKeys,
+      ownerId: input.cart_id,
+      timeout: 30,
+      ttl: 120,
+    }).config({ name: "acquire-seats-lock" })
+
     const order = completeCartWorkflow.runAsStep({
       input: {
         id: input.cart_id,
@@ -186671,6 +186756,11 @@ export const completeCartWithTicketsWorkflow = createWorkflow(
     }).config({ name: "refetch-order" })
 
     releaseLockStep({
+      key: seatLockKeys,
+      ownerId: input.cart_id,
+    }).config({ name: "release-seats-lock" })
+
+    releaseLockStep({
       key: input.cart_id,
     })
 
@@ -186686,16 +186776,19 @@ The `completeCartWithTicketsWorkflow` accepts the cart ID as input.
 In the workflow function, you:
 
 1. Acquire a lock on the cart to prevent concurrent modifications using the `acquireLockStep`.
-2. Complete the cart using Medusa's `completeCartWorkflow`.
-3. Retrieve the cart details using the `useQueryGraphStep`.
-4. Retrieve existing ticket purchases linked to the order to ensure idempotency using the `useQueryGraphStep`.
+2. Retrieve the seats in the cart, and acquire a lock on each of them using the `acquireLockStep`.
+   - The variant is specific to a show date and row type, so the variant, row, and seat number identify a seat for a show date. Since two carts with the same seat use the same lock key, only one of them can be completed at a time. The other cart is validated after the first cart's ticket purchases are created, which prevents double booking.
+   - You sort the keys so that carts with the same seats acquire the locks in the same order.
+3. Complete the cart using Medusa's `completeCartWorkflow`.
+4. Retrieve the cart details using the `useQueryGraphStep`. You retrieve the seats' purchases after acquiring the locks to validate against the latest purchases.
+5. Retrieve existing ticket purchases linked to the order to ensure idempotency using the `useQueryGraphStep`.
    - This is important because if the workflow is retried, you don't want to create duplicate ticket purchases.
-5. Use `when` to check that there are no existing links between the order and ticket purchases. If so, you:
+6. Use `when` to check that there are no existing links between the order and ticket purchases. If so, you:
    1. Validate that the ticket order can be processed using the `validateTicketOrderStep`.
    2. Create ticket purchases for each ticket product variant in the cart using the `createTicketPurchasesStep`.
    3. Create links between the order and the created ticket purchases using the `createRemoteLinkStep`.
-6. Retrieve the order details using the `useQueryGraphStep`.
-7. Release the lock on the cart using the `releaseLockStep`.
+7. Retrieve the order details using the `useQueryGraphStep`.
+8. Release the locks on the seats and the cart using the `releaseLockStep`.
 
 Finally, you return the order details.
 
@@ -186820,9 +186913,9 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
         if (!variant) {
           return {
             row_type: group.row_type,
-            total_seats: group.totalSeats,
+            total_seats: group.total_seats,
             available_seats: 0,
-            soldOut: true,
+            sold_out: true,
           }
         }
 
@@ -186931,10 +187024,10 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
       return variantDate === date && variantRowType === row.row_type
     })
 
-    // Get purchased seats for this variant
-    const purchasedSeats = variant?.product_variant?.ticket_product_variant?.purchases?.map(
-      (purchase) => purchase?.seat_number
-    ).filter(Boolean) || []
+    // Get purchased seats in this row
+    const purchasedSeats = variant?.product_variant?.ticket_product_variant?.purchases
+      ?.filter((purchase) => purchase?.venue_row_id === row.id)
+      .map((purchase) => purchase?.seat_number) || []
 
     // Generate seat numbers for this row
     const seats = Array.from({ length: row.seat_count }, (_, index) => {
@@ -186969,7 +187062,7 @@ In the route handler, you:
 
 1. Retrieve the ticket product by its associated Medusa product ID, including its venue, rows, variants, and purchases.
 2. For each venue row, you find the corresponding variant for the specified date and row type.
-3. You get the purchased seats for that variant and generate a list of seats for the row, marking which seats are already purchased.
+3. You get the variant's purchased seats that are in the row, since rows of the same type share a variant. Then, you generate a list of seats for the row, marking which seats are already purchased.
 4. Finally, you return the venue details, the specified date, and the seat map in the response.
 
 You also need to apply a middleware to validate the query parameters using the Zod schema you defined. So, in `src/api/middlewares.ts`, add the following import at the top of the file:
