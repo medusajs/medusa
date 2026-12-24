@@ -1888,6 +1888,129 @@ medusaIntegrationTestRunner({
             })
           )
         })
+
+        it("should restore the cart's addresses when an update with new addresses fails", async () => {
+          const salesChannel = await scModuleService.createSalesChannels({
+            name: "Webshop",
+          })
+
+          const regions = await regionModuleService.createRegions([
+            {
+              name: "US",
+              currency_code: "usd",
+              countries: ["us"],
+            },
+          ])
+
+          let cart = await cartModuleService.createCarts({
+            currency_code: "usd",
+            sales_channel_id: salesChannel.id,
+            region_id: regions[0].id,
+            email: "before@test.com",
+            shipping_address: {
+              address_1: "123 Main St",
+              country_code: "us",
+            },
+          })
+
+          const shippingAddressId = cart.shipping_address?.id
+
+          const workflow = await failAfterWorkflow(
+            updateCartWorkflow,
+            "test-update-cart-new-addresses-then-fail",
+            "Simulated failure"
+          )
+
+          const { errors } = await workflow.run({
+            input: {
+              id: cart.id,
+              email: "after@test.com",
+              shipping_address: {
+                address_1: "456 Oak Ave",
+                country_code: "us",
+              },
+              billing_address: {
+                address_1: "789 Business Blvd",
+                country_code: "us",
+              },
+            },
+            throwOnError: false,
+          })
+
+          expect(errors?.length).toBeGreaterThan(0)
+
+          cart = await cartModuleService.retrieveCart(cart.id, {
+            relations: ["shipping_address", "billing_address"],
+          })
+
+          expect(cart.email).toEqual("before@test.com")
+          expect(cart.shipping_address).toEqual(
+            expect.objectContaining({
+              id: shippingAddressId,
+              address_1: "123 Main St",
+            })
+          )
+          expect(cart.billing_address).toBeNull()
+        })
+
+        it("should restore the cart's shipping address when a region update fails", async () => {
+          const salesChannel = await scModuleService.createSalesChannels({
+            name: "Webshop",
+          })
+
+          const [usRegion, euRegion] = await regionModuleService.createRegions([
+            {
+              name: "US",
+              currency_code: "usd",
+              countries: ["us"],
+            },
+            {
+              name: "EU",
+              currency_code: "eur",
+              countries: ["de", "fr"],
+            },
+          ])
+
+          let cart = await cartModuleService.createCarts({
+            currency_code: "usd",
+            sales_channel_id: salesChannel.id,
+            region_id: usRegion.id,
+            shipping_address: {
+              address_1: "123 Main St",
+              country_code: "us",
+            },
+          })
+
+          const shippingAddressId = cart.shipping_address?.id
+
+          const workflow = await failAfterWorkflow(
+            updateCartWorkflow,
+            "test-update-cart-region-then-fail",
+            "Simulated failure"
+          )
+
+          const { errors } = await workflow.run({
+            input: {
+              id: cart.id,
+              region_id: euRegion.id,
+            },
+            throwOnError: false,
+          })
+
+          expect(errors?.length).toBeGreaterThan(0)
+
+          cart = await cartModuleService.retrieveCart(cart.id, {
+            relations: ["shipping_address"],
+          })
+
+          expect(cart.region_id).toEqual(usRegion.id)
+          expect(cart.shipping_address).toEqual(
+            expect.objectContaining({
+              id: shippingAddressId,
+              address_1: "123 Main St",
+            })
+          )
+        })
       })
 
       describe("AddToCartWorkflow", () => {
