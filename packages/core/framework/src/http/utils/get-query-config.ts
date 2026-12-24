@@ -4,19 +4,16 @@ import {
   RbacContext,
   RequestQueryFields,
 } from "@medusajs/types"
-import { MedusaModule } from "@medusajs/modules-sdk"
 import {
   buildOrder,
   ContainerRegistrationKeys,
   isDefined,
   isPresent,
   MedusaError,
-  Modules,
   pickDeep,
   promiseAll,
   stringToSelectRelationObject,
 } from "@medusajs/utils"
-import { listRolePermissions } from "../../policies/has-permission"
 import { AuthContext, MedusaRequest } from "../types"
 import {
   AllowedFieldFilter,
@@ -25,8 +22,10 @@ import {
   IFieldFilter,
   RestrictedFieldFilter,
 } from "./field-filtering"
-import { RBACFieldFilter } from "./policies/rbac-field-filter"
-import { resolveRoles } from "./resolve-roles"
+import {
+  createRequestRbacFilter,
+  validateFilterPaths,
+} from "./policies/request-rbac-filter"
 
 export function pickByConfig<TModel>(
   obj: TModel | TModel[],
@@ -42,6 +41,32 @@ export function pickByConfig<TModel>(
     }
   }
   return obj
+}
+
+/**
+ * Lists the dotted paths a filter object targets. Operators, such as `$and` or
+ * `$gt`, aren't part of the path.
+ */
+function getFilterPaths(filters: unknown, parentPath = ""): string[] {
+  if (Array.isArray(filters) && filters.length) {
+    return filters.flatMap((filter) => getFilterPaths(filter, parentPath))
+  }
+
+  if (filters && typeof filters === "object" && Object.keys(filters).length) {
+    return Object.entries(filters).flatMap(([key, value]) => {
+      if (!isDefined(value)) {
+        return []
+      }
+
+      if (key.startsWith("$")) {
+        return getFilterPaths(value, parentPath)
+      }
+
+      return getFilterPaths(value, parentPath ? `${parentPath}.${key}` : key)
+    })
+  }
+
+  return parentPath ? [parentPath] : []
 }
 
 export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
@@ -67,6 +92,7 @@ export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
     limit = defaultLimit,
     offset = 0,
     with_deleted,
+    ...requestFilters
   } = validated
 
   const parsedFields = FieldParser.parse(fields, defaults as string[])
@@ -74,29 +100,16 @@ export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
 
   const filters: IFieldFilter[] = []
 
-  if (
-    req?.rbac_context?.policies?.length &&
-    req?.auth_context &&
-    entity &&
-    MedusaModule.isInstalled(Modules.RBAC)
-  ) {
-    filters.push(
-      new RBACFieldFilter({
-        getPermissions: async () =>
-          req.rbac_context?.permissions ??
-          listRolePermissions({
-            roles:
-              req.rbac_context?.role_ids ??
-              (await resolveRoles({
-                authContext: req.auth_context!,
-                container: req.scope,
-                scope: req.rbac_context?.scope,
-              })),
-            container: req.scope,
-          }),
-        container: req.scope,
-      })
-    )
+  const rbacFilter = entity ? createRequestRbacFilter(req) : undefined
+
+  if (rbacFilter) {
+    filters.push(rbacFilter)
+
+    await validateFilterPaths({
+      rbacFilter,
+      entity: entity as string,
+      paths: getFilterPaths(requestFilters),
+    })
   }
 
   if (allowed.length) {

@@ -500,6 +500,165 @@ medusaIntegrationTestRunner({
         ])
       })
 
+      it("should reject filters on relations the actor cannot read", async () => {
+        const rbacModule = container.resolve(Modules.RBAC)
+
+        const [productOnlyRole, productAndVariantRole] =
+          await rbacModule.createRbacRoles([
+            { name: "Product Filter Reader" },
+            { name: "Product And Variant Filter Reader" },
+          ])
+
+        await rbacModule.createRbacRolePolicies([
+          { role_id: productOnlyRole.id, policy_id: productReadPolicy[0].id },
+          {
+            role_id: productAndVariantRole.id,
+            policy_id: productReadPolicy[0].id,
+          },
+          {
+            role_id: productAndVariantRole.id,
+            policy_id: productVariantReadPolicy[0].id,
+          },
+        ])
+
+        const loginAs = async (email: string, roleId: string) => {
+          await createAdminUser(
+            dbConnection,
+            { headers: { "x-medusa-access-token": "test_token" } },
+            container,
+            { email, roles: [roleId] }
+          )
+          const loginResponse = await api.post("/auth/user/emailpass", {
+            email,
+            password: "somepassword",
+          })
+          return {
+            headers: { authorization: `Bearer ${loginResponse.data.token}` },
+          }
+        }
+
+        const productOnlyHeaders = await loginAs(
+          "product-filter@medusa.js",
+          productOnlyRole.id
+        )
+        const productAndVariantHeaders = await loginAs(
+          "product-variant-filter@medusa.js",
+          productAndVariantRole.id
+        )
+
+        const variantId = baseProduct.variants[0].id
+        const variantFilters = [
+          `variants[id]=${variantId}`,
+          `$and[0][variants][id]=${variantId}`,
+        ]
+
+        for (const filter of variantFilters) {
+          const restricted = await api
+            .get(`/admin/products?fields=id&${filter}`, productOnlyHeaders)
+            .catch((e) => e.response)
+
+          expect(restricted.status).toEqual(400)
+          expect(restricted.data.message).toEqual(
+            "Filter field variants.id is not valid"
+          )
+
+          const allowed = await api.get(
+            `/admin/products?fields=id&${filter}`,
+            productAndVariantHeaders
+          )
+
+          expect(allowed.status).toEqual(200)
+          expect(allowed.data.products).toEqual([
+            expect.objectContaining({ id: baseProduct.id }),
+          ])
+        }
+
+        const ownField = await api.get(
+          `/admin/products?fields=id&id=${baseProduct.id}`,
+          productOnlyHeaders
+        )
+
+        expect(ownField.status).toEqual(200)
+        expect(ownField.data.products).toHaveLength(1)
+      })
+
+      it.each([
+        ["products", "product", "sales_channel_id", ["sales_channel"]],
+        ["products", "product", "price_list_id", ["product_variant", "price"]],
+        ["sales-channels", "sales_channel", "location_id", ["stock_location"]],
+        ["sales-channels", "sales_channel", "publishable_key_id", ["api_key"]],
+        [
+          "stock-locations",
+          "stock_location",
+          "sales_channel_id",
+          ["sales_channel"],
+        ],
+        [
+          "fulfillment-providers",
+          "fulfillment_provider",
+          "stock_location_id",
+          ["stock_location"],
+        ],
+        [
+          "shipping-options",
+          "shipping_option",
+          "stock_location_id",
+          ["service_zone", "fulfillment_set", "stock_location"],
+        ],
+      ])(
+        "should check the relation behind the cross-module filter on /admin/%s (%s, %s)",
+        async (route, resource, filter, relatedResources) => {
+          const rbacModule = container.resolve(Modules.RBAC)
+
+          const loginWith = async (name: string, resources: string[]) => {
+            const [role] = await rbacModule.createRbacRoles([{ name }])
+            const policies = await rbacModule.listRbacPolicies({
+              resource: resources,
+              operation: PolicyOperation.read,
+            })
+            await rbacModule.createRbacRolePolicies(
+              policies.map((policy) => ({
+                role_id: role.id,
+                policy_id: policy.id,
+              }))
+            )
+
+            const email = `${name}@medusa.js`
+            await createAdminUser(
+              dbConnection,
+              { headers: { "x-medusa-access-token": "test_token" } },
+              container,
+              { email, roles: [role.id] }
+            )
+            const loginResponse = await api.post("/auth/user/emailpass", {
+              email,
+              password: "somepassword",
+            })
+            return {
+              headers: { authorization: `Bearer ${loginResponse.data.token}` },
+            }
+          }
+
+          const url = `/admin/${route}?fields=id&${filter}[]=test`
+
+          const restricted = await api
+            .get(url, await loginWith("restricted", [resource]))
+            .catch((e) => e.response)
+
+          expect(restricted.status).toEqual(400)
+          expect(restricted.data.message).toEqual(
+            `Filter field ${filter} is not valid`
+          )
+
+          const allowed = await api.get(
+            url,
+            await loginWith("allowed", [resource, ...relatedResources])
+          )
+
+          expect(allowed.status).toEqual(200)
+        }
+      )
+
       it("should allow super admin with wildcard permissions to perform all product operations", async () => {
         const superAdminHeaders = {
           headers: { "x-medusa-access-token": "test_token" },
