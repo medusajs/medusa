@@ -204,7 +204,8 @@ export default class AgenticCommerceService {
   }: {
     // base64 encoded signature
     signature: string
-    payload: any
+    // raw request body
+    payload: string | Buffer
   }) {
     try {
       // Decode the base64 signature
@@ -213,7 +214,7 @@ export default class AgenticCommerceService {
       // Create HMAC-SHA256 signature using your signing key
       const expectedSignature = crypto
         .createHmac("sha256", this.options.signatureKey)
-        .update(JSON.stringify(payload), "utf8")
+        .update(payload)
         .digest()
       
       // Compare signatures using constant-time comparison to prevent timing attacks
@@ -226,7 +227,7 @@ export default class AgenticCommerceService {
 }
 ```
 
-This method receives request signatures and payloads, then verifies signatures using HMAC-SHA256 with the module's `signatureKey` option.
+This method receives request signatures and raw request bodies, then verifies signatures using HMAC-SHA256 with the module's `signatureKey` option. It uses the raw body because parsing and re-serializing the body can change its whitespace, which produces a different signature.
 
 When you apply for [Instant Checkout](https://chatgpt.com/merchants), you'll receive a signature key for verifying request signatures. You can set this key in the module's options.
 
@@ -239,14 +240,16 @@ Add the following method to the `AgenticCommerceService` class:
 ```ts title="src/modules/agentic-commerce/service.ts"
 export default class AgenticCommerceService {
   // ...
-  async getSignature(data: any) {
-    return Buffer.from(crypto.createHmac("sha256", this.options.signatureKey)
-      .update(JSON.stringify(data), "utf8").digest()).toString("base64")
+  async getSignature(payload: string | Buffer) {
+    return crypto
+      .createHmac("sha256", this.options.signatureKey)
+      .update(payload)
+      .digest("base64")
   }
 }
 ```
 
-This method receives a payload and generates a signature using HMAC-SHA256 with the module's `signatureKey` option.
+This method receives a raw request body and generates a signature using HMAC-SHA256 with the module's `signatureKey` option.
 
 #### sendWebhookEvent Method
 
@@ -1694,10 +1697,12 @@ export async function validateAgenticRequest(
   const apiKey = req.headers["authorization"]?.replaceAll("Bearer ", "")
 
   const isTokenValid = await apiKeyModuleService.authenticate(apiKey || "")
-  const isSignatureValid = !!req.body || await agenticCommerceModuleService.verifySignature({
-    signature,
-    payload: req.body,
-  })
+  // GET requests don't have a body to sign
+  const isSignatureValid = req.method === "GET" || 
+    await agenticCommerceModuleService.verifySignature({
+      signature,
+      payload: (req.rawBody as Buffer) ?? "",
+    })
 
   if (!isTokenValid || !isSignatureValid) {
     return res.status(401).json({
@@ -1715,7 +1720,7 @@ In this middleware, you:
 
 1. Resolve services of the Agentic Commerce and [API Key](../../../commerce-modules/api-key/page.mdx) modules.
 2. Validate that the API key in the `Authorization` header is valid using the API Key Module's service.
-3. Validate that the signature in the `Signature` header is valid using the Agentic Commerce Module's service. If the request has no body, you skip signature validation.
+3. Validate that the signature in the `Signature` header is valid using the Agentic Commerce Module's service. You pass it the raw request body, or an empty string if the request doesn't have a body, such as when canceling a checkout session. You only skip signature validation for `GET` requests.
 4. If either the API key or signature is invalid, you return a `401 Unauthorized` response.
 5. Otherwise, you call the `next` function to proceed to the next middleware or route handler.
 
@@ -1737,6 +1742,7 @@ export default defineMiddlewares({
   routes: [
     {
       matcher: "/checkout_sessions*",
+      bodyParser: { preserveRawBody: true },
       middlewares: [
         validateAgenticRequest,
       ],
@@ -1750,7 +1756,7 @@ export default defineMiddlewares({
 })
 ```
 
-You apply the `validateAgenticRequest` middleware to all routes starting with `/checkout_sessions`.
+You apply the `validateAgenticRequest` middleware to all routes starting with `/checkout_sessions`. You also enable the `preserveRawBody` option of the [body parser](!docs!/learn/fundamentals/api-routes/parse-body), which sets the `req.rawBody` property that the middleware uses to verify signatures.
 
 You also apply the `validateAndTransformBody` middleware to the `POST /checkout_sessions` route to ensure request bodies include required fields.
 
@@ -1825,12 +1831,35 @@ export const POST = async (
   res: MedusaResponse
 ) => {
   const agenticCommerceModuleService = req.scope.resolve(AGENTIC_COMMERCE_MODULE)
-  const signature = await agenticCommerceModuleService.getSignature(req.body)
+  const signature = await agenticCommerceModuleService.getSignature(
+    (req.rawBody as Buffer) ?? ""
+  )
   res.json({ signature })
 }
 ```
 
 This API route accepts payloads in request bodies and returns signatures generated using the Agentic Commerce Module's service.
+
+To access the raw request body in the API route, add a new route configuration in `src/api/middlewares.ts`:
+
+```ts title="src/api/middlewares.ts"
+export default defineMiddlewares({
+  routes: [
+    // ...
+    {
+      matcher: "/signature",
+      bodyParser: { preserveRawBody: true },
+    },
+  ],
+  // ...
+})
+```
+
+<Note type="warning">
+
+This API route signs any payload it receives, so only use it for local testing. Remove it before you publish your changes.
+
+</Note>
 
 Then, start the Medusa application with the following command:
 
@@ -1876,7 +1905,7 @@ Make sure to replace the variant ID with an actual variant ID from your store.
 
 Copy the signature from the response.
 
-Finally, send a `POST` request to `http://localhost:9000/checkout_sessions` with the same JSON body and include the `Authorization` and `Signature` headers:
+Finally, send a `POST` request to `http://localhost:9000/checkout_sessions` with the exact same JSON body, including its whitespace, and include the `Authorization` and `Signature` headers:
 
 ```bash
 curl -X POST 'http://localhost:9000/checkout_sessions' \
@@ -3500,10 +3529,17 @@ ChatGPT will then use it to cancel a checkout session.
 
 ### Test the Cancel Checkout Session API Locally
 
-To test out the `POST /checkout_sessions/:id/cancel` API locally, send a `POST` request to `/checkout_sessions/{cart_id}/cancel`:
+To test out the `POST /checkout_sessions/:id/cancel` API locally, first, send a `POST` request without a body to `http://localhost:9000/signature`:
+
+```bash
+curl -X POST 'http://localhost:9000/signature'
+```
+
+Copy the signature from the response. Then, send a `POST` request to `/checkout_sessions/{cart_id}/cancel`:
 
 ```bash
 curl -X POST 'http://localhost:9000/checkout_sessions/{cart_id}/cancel' \
+-H 'Signature: {signature}' \
 -H 'Idempotency-Key: idp_123' \
 -H 'Request-Id: req_123' \
 -H 'Authorization: Bearer {api_key}'
@@ -3512,6 +3548,7 @@ curl -X POST 'http://localhost:9000/checkout_sessions/{cart_id}/cancel' \
 Make sure to replace:
 
 - `{cart_id}` with the cart ID of the checkout session you created earlier.
+- `{signature}` with the signature you copied from the previous request.
 - `{api_key}` with the API key you created in the Medusa Admin dashboard.
 
 You'll receive in the response the canceled checkout session based on the Agentic Commerce specifications.
