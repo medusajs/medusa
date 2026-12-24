@@ -4053,6 +4053,116 @@ export default class ProductModuleService
   }
 
   @InjectManager()
+  @EmitEvents()
+  // @ts-expect-error
+  async softDeleteProductVariants<
+    TReturnableLinkableKeys extends string = string
+  >(
+    primaryKeyValues: string | object | string[] | object[],
+    config?: SoftDeleteReturn<TReturnableLinkableKeys>,
+    @MedusaContext() sharedContext: Context = {}
+  ): Promise<Record<string, string[]> | void> {
+    return await this.softDeleteProductVariants_(
+      primaryKeyValues,
+      config,
+      sharedContext
+    )
+  }
+
+  @InjectTransactionManager()
+  protected async softDeleteProductVariants_<
+    TReturnableLinkableKeys extends string = string
+  >(
+    primaryKeyValues: string | object | string[] | object[],
+    config?: SoftDeleteReturn<TReturnableLinkableKeys>,
+    @MedusaContext() sharedContext: Context = {}
+  ): Promise<Record<string, string[]> | void> {
+    const linkIds = await this.getVariantImageLinkIds_(
+      primaryKeyValues,
+      { withDeleted: false },
+      sharedContext
+    )
+
+    if (linkIds.length) {
+      await this.productVariantProductImageService_.softDelete(
+        linkIds,
+        sharedContext
+      )
+    }
+
+    return await super.softDeleteProductVariants(
+      primaryKeyValues,
+      config,
+      sharedContext
+    )
+  }
+
+  @InjectManager()
+  @EmitEvents()
+  // @ts-expect-error
+  async restoreProductVariants<TReturnableLinkableKeys extends string = string>(
+    primaryKeyValues: string | object | string[] | object[],
+    config?: RestoreReturn<TReturnableLinkableKeys>,
+    @MedusaContext() sharedContext: Context = {}
+  ): Promise<Record<string, string[]> | void> {
+    return await this.restoreProductVariants_(
+      primaryKeyValues,
+      config,
+      sharedContext
+    )
+  }
+
+  @InjectTransactionManager()
+  protected async restoreProductVariants_<
+    TReturnableLinkableKeys extends string = string
+  >(
+    primaryKeyValues: string | object | string[] | object[],
+    config?: RestoreReturn<TReturnableLinkableKeys>,
+    @MedusaContext() sharedContext: Context = {}
+  ): Promise<Record<string, string[]> | void> {
+    const linkIds = await this.getVariantImageLinkIds_(
+      primaryKeyValues,
+      { withDeleted: true },
+      sharedContext
+    )
+
+    if (linkIds.length) {
+      await this.productVariantProductImageService_.restore(
+        linkIds,
+        sharedContext
+      )
+    }
+
+    return await super.restoreProductVariants(
+      primaryKeyValues,
+      config,
+      sharedContext
+    )
+  }
+
+  private async getVariantImageLinkIds_(
+    variantIdsOrSelectors: string | object | string[] | object[],
+    { withDeleted }: { withDeleted: boolean },
+    sharedContext: Context
+  ): Promise<string[]> {
+    const variantFilters = [variantIdsOrSelectors]
+      .flat()
+      .map((value) => (isString(value) ? { id: value } : value))
+
+    if (!variantFilters.length) {
+      return []
+    }
+
+    const links = await this.productVariantProductImageService_.list(
+      { variant: { $or: variantFilters } },
+      { select: ["id"], withDeleted },
+      sharedContext
+    )
+
+    return links.map((link) => link.id)
+  }
+
+  @InjectManager()
   async addImageToVariant(
     data: VariantImageInputArray,
     @MedusaContext() sharedContext: Context = {}
