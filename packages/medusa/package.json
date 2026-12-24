@@ -127,7 +127,6 @@
     "fs-exists-cached": "^1.0.0",
     "jsonwebtoken": "^9.0.2",
     "multer": "^2.5.0",
-    "node-schedule": "^2.1.1",
     "qs": "^6.16.1",
     "request-ip": "^3.3.0",
     "slugify": "^1.6.6"
