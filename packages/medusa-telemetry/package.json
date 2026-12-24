@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/telemetry",
-  "version": "2.25.3",
+  "version": "2.25.4",
   "description": "Telemetry for Medusa",
   "main": "dist/index.js",
   "repository": {
