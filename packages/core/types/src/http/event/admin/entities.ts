@@ -9,7 +9,13 @@ import {
 
 export type AdminQueuedEventState = QueuedEventState
 
-export interface AdminFailedEventError extends EventSubscriberErrorDTO {}
+export interface AdminFailedEventError extends EventSubscriberErrorDTO {
+  /**
+   * The error's stack trace. It's `null` when the error has none, or when the
+   * user lacks the `event_payload:read` policy.
+   */
+  stack: string | null
+}
 
 export interface AdminFailedEvent extends Omit<
   FailedEventDTO,

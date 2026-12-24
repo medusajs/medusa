@@ -3,7 +3,7 @@ import {
   AuthenticatedMedusaRequest,
   MedusaResponse,
 } from "@medusajs/framework/http"
-import { resolveStoredEvents } from "../helpers"
+import { hideStacks, resolveStoredEvents } from "../helpers"
 
 /**
  * @since 2.26.0
@@ -23,7 +23,10 @@ export const GET = async (
   ).listAndCountFailedEvents(req.filterableFields, { skip, take, order })
 
   res.json({
-    events: events as unknown as HttpTypes.AdminFailedEvent[],
+    events: (await hideStacks(
+      req,
+      events
+    )) as unknown as HttpTypes.AdminFailedEvent[],
     count,
     offset: skip,
     limit: take,

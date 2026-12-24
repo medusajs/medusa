@@ -12655,6 +12655,9 @@
             },
             "noSubscribers": {
               "type": "string"
+            },
+            "stacksHidden": {
+              "type": "string"
             }
           },
           "required": [
@@ -12662,7 +12665,8 @@
             "subscriberStatus",
             "wontRunAgain",
             "notRegisteredHint",
-            "noSubscribers"
+            "noSubscribers",
+            "stacksHidden"
           ],
           "additionalProperties": false
         },

@@ -1,10 +1,15 @@
+import { AuthenticatedMedusaRequest, hasPermission } from "@medusajs/framework"
 import {
   EventBusTypes,
   HttpTypes,
   IEventBusModuleService,
   MedusaContainer,
 } from "@medusajs/framework/types"
-import { MedusaError, Modules } from "@medusajs/framework/utils"
+import {
+  MedusaError,
+  Modules,
+  PolicyOperation,
+} from "@medusajs/framework/utils"
 
 export const HIDDEN_VALUE = "[hidden]"
 
@@ -53,6 +58,28 @@ export function resolveStoredEvents(scope: MedusaContainer) {
     )
   }
   return eventBus
+}
+
+/**
+ * Failed events for the user of the request. A stack trace can hold values of
+ * the payload, such as a query's parameters, so it needs the same permission.
+ */
+export async function hideStacks<T extends EventBusTypes.FailedEventDTO>(
+  req: Pick<AuthenticatedMedusaRequest, "rbac_context" | "scope">,
+  events: T[]
+): Promise<T[]> {
+  const canReadPayload = await hasPermission({
+    roles: req.rbac_context?.role_ids ?? [],
+    actions: { resource: "event_payload", operation: PolicyOperation.read },
+    container: req.scope,
+  })
+  if (canReadPayload) {
+    return events
+  }
+  return events.map((event) => ({
+    ...event,
+    errors: event.errors.map((error) => ({ ...error, stack: null })),
+  }))
 }
 
 export const toRetryFilters = (

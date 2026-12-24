@@ -3263,7 +3263,8 @@
       },
       "wontRunAgain": "Won't run again",
       "notRegisteredHint": "Your application no longer registers this subscriber.",
-      "noSubscribers": "No subscriber is registered for this event."
+      "noSubscribers": "No subscriber is registered for this event.",
+      "stacksHidden": "Only error messages are shown. You don't have permission to see stack traces."
     },
     "payload": {
       "header": "Payload",

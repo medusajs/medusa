@@ -329,6 +329,23 @@ medusaIntegrationTestRunner({
           403,
         ])
       }
+      // The payload's policy also covers stack traces, but not messages.
+      for (const [headers, stack] of [
+        [readerHeaders, null],
+        [adminHeaders, expect.stringContaining("Too many requests")],
+      ] as const) {
+        const listed = (await api.get("/admin/events/failed", headers)).data
+          .events[0]
+        const { event } = (await api.get(`/admin/events/failed/${id}`, headers))
+          .data
+        const error = { message: "Too many requests", stack }
+        expect(listed.errors).toEqual([
+          { subscriber_id: "send-email", ...error },
+        ])
+        expect(event.errors).toEqual(listed.errors)
+        expect(event.subscribers[0].error).toEqual(error)
+      }
+
       const selection = { filters: { id: [id] } }
       expect(
         await status(

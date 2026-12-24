@@ -2,6 +2,8 @@ import { HttpTypes } from "@medusajs/types"
 import { Badge, Container, Heading, StatusBadge, Text } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
 
+import { useEventPayloadPermissions } from "../../../../hooks/use-resource-permissions"
+
 const STATUS_COLORS: Record<
   HttpTypes.AdminFailedEventSubscriberStatus,
   "green" | "red" | "grey"
@@ -18,11 +20,17 @@ export const EventSubscribersSection = ({
   event: HttpTypes.AdminFailedEventDetail
 }) => {
   const { t } = useTranslation()
+  const { canRead: canReadStacks } = useEventPayloadPermissions()
 
   return (
     <Container className="divide-y p-0">
       <div className="px-6 py-4">
         <Heading level="h2">{t("events.tabs.subscribers")}</Heading>
+        {!canReadStacks && event.errors.length > 0 && (
+          <Text size="small" className="text-ui-fg-subtle">
+            {t("events.detail.stacksHidden")}
+          </Text>
+        )}
       </div>
       {/* No subscriber's own error is known, such as when none was registered. */}
       {!event.errors.length && event.last_error && (

@@ -5,6 +5,7 @@ import {
 } from "@medusajs/framework/http"
 import {
   getFailedEventSubscribers,
+  hideStacks,
   maskEventData,
   resolveStoredEvents,
 } from "../../helpers"
@@ -20,8 +21,9 @@ export const GET = async (
   const {
     data,
     metadata: _metadata,
-    ...event
+    ...failedEvent
   } = await eventBus.retrieveFailedEvent(req.params.id)
+  const [event] = await hideStacks(req, [failedEvent])
 
   res.json({
     event: {
