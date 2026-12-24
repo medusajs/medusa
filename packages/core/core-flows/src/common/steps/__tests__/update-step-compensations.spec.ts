@@ -118,12 +118,13 @@ describe("update*Step compensations (#17500)", () => {
     )
   })
 
-  it("updatePaymentCollectionStep snapshots root amount, currency_code, and metadata for object amount updates", async () => {
+  it("updatePaymentCollectionStep snapshots root amount, currency_code, and metadata for object amount updates without JSON round-tripping amount", async () => {
+    const bigAmount = { value: "690", precision: 20 }
     const service = {
       listPaymentCollections: jest.fn(async () => [
         {
           id: "paycol_1",
-          amount: 690,
+          amount: bigAmount,
           currency_code: "eur",
           metadata: { k: "v" },
         },
@@ -155,11 +156,13 @@ describe("update*Step compensations (#17500)", () => {
     expect(service.upsertPaymentCollections).toHaveBeenCalledWith([
       {
         id: "paycol_1",
-        amount: 690,
+        amount: bigAmount,
         currency_code: "eur",
         metadata: { k: "v" },
       },
     ])
+    const restored = service.upsertPaymentCollections.mock.calls[0][0][0]
+    expect(restored.amount).toBe(bigAmount)
   })
 
   it("updateRegionsStep snapshots required fields and root metadata without setting undefined countries", async () => {

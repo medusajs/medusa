@@ -7,7 +7,6 @@ import {
   Modules,
   getSelectsAndRelationsFromObjectArray,
   isPresent,
-  removeUndefined,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
 
@@ -82,14 +81,14 @@ export const updatePaymentCollectionStep = createStep(
     )
 
     await paymentModuleService.upsertPaymentCollections(
-      prevData.map((pc) =>
-        removeUndefined({
-          id: pc.id,
-          amount: pc.amount,
-          currency_code: pc.currency_code,
-          metadata: pc.metadata,
-        })
-      )
+      prevData.map((pc) => ({
+        id: pc.id,
+        ...(pc.amount !== undefined ? { amount: pc.amount } : {}),
+        ...(pc.currency_code !== undefined
+          ? { currency_code: pc.currency_code }
+          : {}),
+        ...(pc.metadata !== undefined ? { metadata: pc.metadata } : {}),
+      }))
     )
   }
 )
