@@ -4371,10 +4371,10 @@ export const GET = async (req: MedusaRequest, res: MedusaResponse) => {
       return variantDate === date && variantRowType === row.row_type
     })
 
-    // Get purchased seats for this variant
-    const purchasedSeats = variant?.product_variant?.ticket_product_variant?.purchases?.map(
-      (purchase) => purchase?.seat_number
-    ).filter(Boolean) || []
+    // Get purchased seats in this row
+    const purchasedSeats = variant?.product_variant?.ticket_product_variant?.purchases
+      ?.filter((purchase) => purchase?.venue_row_id === row.id)
+      .map((purchase) => purchase?.seat_number) || []
 
     // Generate seat numbers for this row
     const seats = Array.from({ length: row.seat_count }, (_, index) => {
@@ -4409,7 +4409,7 @@ In the route handler, you:
 
 1. Retrieve the ticket product by its associated Medusa product ID, including its venue, rows, variants, and purchases.
 2. For each venue row, you find the corresponding variant for the specified date and row type.
-3. You get the purchased seats for that variant and generate a list of seats for the row, marking which seats are already purchased.
+3. You get the variant's purchased seats that are in the row, since rows of the same type share a variant. Then, you generate a list of seats for the row, marking which seats are already purchased.
 4. Finally, you return the venue details, the specified date, and the seat map in the response.
 
 You also need to apply a middleware to validate the query parameters using the Zod schema you defined. So, in `src/api/middlewares.ts`, add the following import at the top of the file:

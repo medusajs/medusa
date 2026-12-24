@@ -3001,8 +3001,8 @@ export type ValidateRentalInput = {
     variant_id: string
     quantity: number
     rental_configuration: InferTypeOf<typeof RentalConfiguration>
-    rental_start_date: Date
-    rental_end_date: Date
+    rental_start_date: Date | string
+    rental_end_date: Date | string
     rental_days: number
     order_id: string
   }[]
@@ -3065,16 +3065,16 @@ export const validateRentalStep = createStep(
       const hasCartOverlapResult = hasCartOverlap(
         {
           variant_id,
-          rental_start_date,
-          rental_end_date,
+          rental_start_date: startDate,
+          rental_end_date: endDate,
           rental_days,
         },
         rental_items.slice(i + 1).map((item) => ({
           id: item.line_item_id,
           variant_id: item.variant_id,
           metadata: {
-            rental_start_date: item.rental_start_date.toISOString(),
-            rental_end_date: item.rental_end_date.toISOString(),
+            rental_start_date: item.rental_start_date,
+            rental_end_date: item.rental_end_date,
             rental_days: item.rental_days,
           },
         }))
