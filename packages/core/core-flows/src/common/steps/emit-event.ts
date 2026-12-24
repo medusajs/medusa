@@ -18,9 +18,10 @@ type Input = {
    */
   eventName: string
   /**
-   * Options to emit the event.
+   * Options to emit the event, such as `orderingKey` to deliver the events that
+   * share it in order, with an Event Module Provider that supports it.
    */
-  options?: Record<string, any>
+  options?: EventBusTypes.EventBusEmitOptions
   /**
    * Metadata that the subscriber receives in the `metadata` property
    * of its first parameter.
