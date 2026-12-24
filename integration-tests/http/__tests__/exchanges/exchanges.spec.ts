@@ -822,6 +822,63 @@ medusaIntegrationTestRunner({
           ).data.order
         })
 
+        it.each([
+          ["post", "request"],
+          ["delete", "request"],
+          ["post", "request-items"],
+          ["post", "shipping-method"],
+          ["delete", "receive"],
+          ["post", "receive/confirm"],
+          ["post", "receive-items"],
+          ["post", "dismiss-items"],
+        ])(
+          "should not change the draft exchange through %s /admin/returns/:id/%s",
+          async (method, path) => {
+            const { return_id: returnId } = (
+              await api.get(`/admin/exchanges/${exchange.id}`, adminHeaders)
+            ).data.exchange
+
+            const getActiveChange = async () =>
+              (await api.get(`/admin/orders/${order.id}/preview`, adminHeaders))
+                .data.order.order_change
+
+            const orderChange = await getActiveChange()
+            expect(orderChange.change_type).toEqual("exchange")
+
+            const data = {
+              "request-items": {
+                items: [{ id: order.items[0].id, quantity: 1 }],
+              },
+              "receive-items": {
+                items: [{ id: order.items[0].id, quantity: 1 }],
+              },
+              "dismiss-items": {
+                items: [{ id: order.items[0].id, quantity: 1 }],
+              },
+              "shipping-method": {
+                shipping_option_id: returnShippingOption.id,
+              },
+            }[path]
+
+            const error = await api
+              .request({
+                method,
+                url: `/admin/returns/${returnId}/${path}`,
+                data: data ?? {},
+                ...adminHeaders,
+              })
+              .catch((e) => e)
+
+            expect(error.response?.status).toEqual(400)
+            expect(error.response.data.message).toEqual(
+              "An active Order Change is required to proceed"
+            )
+
+            const updatedOrderChange = await getActiveChange()
+            expect(updatedOrderChange).toEqual(orderChange)
+          }
+        )
+
         it("should remove outbound shipping method when outbound items are completely removed", async () => {
           orderPreview = (
             await api.get(`/admin/orders/${order.id}/preview`, adminHeaders)
