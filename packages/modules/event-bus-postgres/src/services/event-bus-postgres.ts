@@ -1,5 +1,6 @@
 import type {
   ConfigModule,
+  EventBusTypes,
   InternalModuleDeclaration,
   Logger,
   Message,
@@ -44,6 +45,7 @@ import {
   Transaction,
   withOrderingKeys,
 } from "./ordering"
+import { StoredEvents } from "./stored-events"
 import {
   CLEAR_GROUP,
   DEAD_ORDERING_KEYS,
@@ -169,6 +171,7 @@ export default class PostgresEventBusService
   readonly #database: ModulesSdkUtils.DispatcherDatabase | undefined
   readonly #ownDatabase: boolean
   readonly #options: EventBusPostgresModuleOptions
+  readonly #storedEvents: StoredEvents
   readonly #warnedOptions = new Set<string>()
   readonly #owner = `evbus_${randomUUID()}`
   #dispatcher: Dispatcher | undefined
@@ -209,6 +212,14 @@ export default class PostgresEventBusService
         return client.query(sql, params)
       },
     }
+    this.#storedEvents = new StoredEvents({
+      client: this.#client,
+      logger: this.logger_,
+      retentionDays: retentionDays(this.#options.deadLetterRetentionDays),
+      delivers: moduleDeclaration.worker_mode !== "server",
+      subscribersOf: (eventName) => this.#queuedSubscribersOf(eventName),
+      retry: (ids) => this.retryDeadLetters(ids),
+    })
     const transaction = transactionOn(eventBusPostgresConnection)
     this.#transaction = (run) => {
       this.#dispatcher?.activity()
@@ -307,10 +318,7 @@ export default class PostgresEventBusService
       deadLetterRetentionDays: retentionDays(
         this.#options.deadLetterRetentionDays
       ),
-      subscribersOf: (eventName) => [
-        ...(this.eventToSubscribersMap.get(eventName) ?? []),
-        ...(this.eventToSubscribersMap.get("*") ?? []),
-      ],
+      subscribersOf: (eventName) => this.#queuedSubscribersOf(eventName),
       toEvent: (row: MessageRow) => ({
         name: row.event_name,
         data: row.data,
@@ -839,6 +847,53 @@ export default class PostgresEventBusService
       }
     }
     return retried
+  }
+
+  async listAndCountFailedEvents(
+    filters: EventBusTypes.FilterableFailedEventProps = {},
+    config: { skip?: number; take?: number; order?: "ASC" | "DESC" } = {}
+  ) {
+    return await this.#storedEvents.listAndCountFailed(filters, config)
+  }
+
+  async retrieveFailedEvent(id: string) {
+    return await this.#storedEvents.retrieveFailed(id)
+  }
+
+  async countFailedEventsBySubscriber() {
+    return await this.#storedEvents.countFailedBySubscriber()
+  }
+
+  async previewFailedEventsRetry(
+    filters: EventBusTypes.FilterableFailedEventProps
+  ) {
+    return await this.#storedEvents.previewRetry(filters)
+  }
+
+  async retryFailedEvents(filters: EventBusTypes.FilterableFailedEventProps) {
+    return await this.#storedEvents.retryFailed(filters)
+  }
+
+  async discardFailedEvents(ids: string[]) {
+    return await this.#storedEvents.discardFailed(ids)
+  }
+
+  async listAndCountQueuedEvents(
+    filters: EventBusTypes.FilterableQueuedEventProps = {},
+    config: { skip?: number; take?: number } = {}
+  ) {
+    return await this.#storedEvents.listAndCountQueued(filters, config)
+  }
+
+  async retrieveQueueSummary() {
+    return await this.#storedEvents.summarizeQueue()
+  }
+
+  #queuedSubscribersOf(eventName: string) {
+    return [
+      ...(this.eventToSubscribersMap.get(eventName) ?? []),
+      ...(this.eventToSubscribersMap.get("*") ?? []),
+    ]
   }
 
   private hasQueuedSubscriber(eventName: string) {

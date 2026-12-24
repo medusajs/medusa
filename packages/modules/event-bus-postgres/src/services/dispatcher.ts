@@ -79,9 +79,13 @@ const SAMPLES: Record<QueueStatus, { sql: string; everyMs: number }> = {
 // the statements queued behind it.
 const SAMPLE_TIMEOUT_MS = 1_000
 const MAX_ERROR_LENGTH = 4000
+const MAX_SUBSCRIBER_ERROR_LENGTH = 2000
+
 // The metrics label of subscribers registered without a `subscriberId`, whose
 // generated ids differ per process.
 const ANONYMOUS_SUBSCRIBER = "anonymous"
+
+type SubscriberError = EventBusTypes.EventSubscriberErrorDTO & { id: string }
 
 export type DispatcherOptions = {
   client: SqlClient
@@ -555,7 +559,7 @@ export class Dispatcher {
       .subscribersOf(row.event_name)
       .filter(({ id }) => !completed.has(id))
     const event = this.options.toEvent(row)
-    const errors = new Map<string, string>()
+    const errors = new Map<string, SubscriberError>()
     const stillRunning = new Map<string, Promise<unknown>>()
 
     await Promise.all(
@@ -580,7 +584,15 @@ export class Dispatcher {
           this.options.logger.warn(
             `An error occurred while processing ${row.event_name} in subscriber ${id}: ${errorMessage(error)}`
           )
-          errors.set(id, `${id}: ${errorMessage(error)}`)
+          errors.set(id, {
+            id,
+            subscriber_id: generatedId ? null : id,
+            message: storableText(errorMessage(error)),
+            stack:
+              error instanceof Error && error.stack
+                ? storableText(String(error.stack))
+                : null,
+          })
         }
       })
     )
@@ -616,7 +628,7 @@ export class Dispatcher {
   async #finish(
     row: MessageRow,
     completed: Set<string>,
-    errors: Map<string, string>
+    errors: Map<string, SubscriberError>
   ): Promise<MessageRow | undefined> {
     const { owner, logger } = this.options
     if (!errors.size) {
@@ -653,7 +665,13 @@ export class Dispatcher {
         JSON.stringify([...completed]),
         dead,
         Math.round(delayMs),
-        [...errors.values()].join("\n").slice(0, MAX_ERROR_LENGTH),
+        [...errors.values()]
+          .map(({ id, message }) => `${id}: ${message}`)
+          .join("\n")
+          .slice(0, MAX_ERROR_LENGTH),
+        JSON.stringify(
+          [...errors.values()].map(({ id: _id, ...error }) => error)
+        ),
       ],
       dead
     )
@@ -900,6 +918,16 @@ export class Dispatcher {
   }
 }
 
+/**
+ * jsonb rejects a NUL, and half of a character that truncating cut in two,
+ * which would lose the whole write.
+ */
+function storableText(text: string) {
+  return Buffer.from(
+    text.slice(0, MAX_SUBSCRIBER_ERROR_LENGTH).replaceAll("\0", "")
+  ).toString()
+}
+
 function errorMessage(error: unknown) {
-  return error instanceof Error ? error.message : String(error)
+  return String(error instanceof Error ? error.message : error)
 }

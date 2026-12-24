@@ -277,7 +277,8 @@ export const DELETE_AND_CLAIM_NEXT = `WITH delivered AS (
 
 /**
  * $1: id, $2: owner, $3: completed subscriber ids (JSON), $4: whether the row
- * is dead, $5: retry delay in milliseconds, $6: last error.
+ * is dead, $5: retry delay in milliseconds, $6: last error, $7: the error of
+ * each failed subscriber (JSON).
  */
 export const RECORD_FAILURE = `UPDATE ${TABLE}
        SET attempts = attempts + 1,
@@ -286,6 +287,7 @@ export const RECORD_FAILURE = `UPDATE ${TABLE}
            available_at = now() + CASE WHEN $4::boolean THEN interval '0' ELSE ${msInterval("$5")} END,
            owner = NULL,
            last_error = $6,
+           subscriber_errors = $7::jsonb,
            updated_at = now()
        WHERE id = $1 AND owner = $2`
 
@@ -315,6 +317,7 @@ export const MARK_DEAD = `UPDATE ${TABLE}
            available_at = now(),
            owner = NULL,
            last_error = $3,
+           subscriber_errors = '[]'::jsonb,
            updated_at = now()
        WHERE id = $1 AND owner = $2`
 
@@ -360,8 +363,9 @@ export const DEAD_ORDERING_KEYS = `SELECT DISTINCT ordering_key AS key FROM ${TA
 
 /**
  * $1: ids, $2: the ordering keys locked for the retry, or null. Completed
- * subscribers are kept, so only the failed ones run again. A dead letter
- * whose dedup id is already pending or queued stays dead, and of several
+ * subscribers are kept, so only the failed ones run again, and so are the last
+ * errors, until the next attempt. A dead letter whose dedup id is already
+ * pending or queued stays dead, and of several
  * with one dedup id only the oldest is retried. With $2 null, only dead
  * letters without an ordering key are retried; otherwise only those with a
  * key in $2, each going to the end of its key's queue, in id order.
@@ -375,7 +379,6 @@ export const RETRY_DEAD = `UPDATE ${TABLE} t
            deliveries = 0,
            owner = NULL,
            available_at = now(),
-           last_error = NULL,
            updated_at = now()
        FROM (
          SELECT retried.id, row_number() OVER (
@@ -485,3 +488,198 @@ export const PURGE_EXPIRED_GROUPS = `DELETE FROM ${TABLE}
          LIMIT ${PURGE_BATCH_SIZE}
          FOR UPDATE SKIP LOCKED
        )`
+
+// Rows that failed on a version without `subscriber_errors` only have
+// `last_error`: a line `<subscriber id>: <message>` for each failed subscriber.
+const LEGACY = `subscriber_errors = '[]'::jsonb`
+const LEGACY_SUBSCRIBER = `substring(last_error FROM '^([^[:space:]]+): ')`
+
+/**
+ * $1 to $7: ids, names, subscriber ids, then `failed_at` later than, from,
+ * earlier than and up to. Each is null when it doesn't filter.
+ */
+const FAILED_FILTERS = `${DEAD}
+         AND ($1::text[] IS NULL OR id = ANY($1::text[]))
+         AND ($2::text[] IS NULL OR event_name = ANY($2::text[]))
+         AND ($3::text[] IS NULL OR EXISTS (
+           SELECT 1 FROM jsonb_array_elements(subscriber_errors) AS e
+           WHERE e->>'subscriber_id' = ANY($3::text[])
+         ) OR (${LEGACY} AND EXISTS (
+           SELECT 1 FROM unnest($3::text[]) AS s
+           WHERE strpos(chr(10) || last_error, chr(10) || s || ': ') > 0
+         )))
+         AND ($4::timestamptz IS NULL OR available_at > $4::timestamptz)
+         AND ($5::timestamptz IS NULL OR available_at >= $5::timestamptz)
+         AND ($6::timestamptz IS NULL OR available_at < $6::timestamptz)
+         AND ($7::timestamptz IS NULL OR available_at <= $7::timestamptz)`
+
+const FAILED_COLUMNS = `id, event_name, attempts, max_attempts, ordering_key,
+              completed_subscriber_ids, subscriber_errors, last_error,
+              created_at, available_at`
+
+export type FailedRow = Pick<
+  MessageRow,
+  | "id"
+  | "event_name"
+  | "attempts"
+  | "max_attempts"
+  | "ordering_key"
+  | "completed_subscriber_ids"
+> & {
+  subscriber_errors: {
+    subscriber_id: string | null
+    message: string
+    stack: string | null
+  }[]
+  last_error: string | null
+  created_at: Date
+  available_at: Date
+}
+
+/**
+ * The filters, then $8: limit, $9: offset. Without the payload, which can be
+ * large.
+ */
+export const listFailedSql = (
+  order: "ASC" | "DESC"
+) => `SELECT ${FAILED_COLUMNS}
+       FROM ${TABLE}
+       WHERE ${FAILED_FILTERS}
+       ORDER BY available_at ${order}, id
+       LIMIT $8 OFFSET $9`
+
+export const COUNT_FAILED = `SELECT count(*)::int AS count FROM ${TABLE}
+       WHERE ${FAILED_FILTERS}`
+
+/**
+ * $1: id.
+ */
+export const GET_FAILED = `SELECT ${FAILED_COLUMNS}, data, metadata
+       FROM ${TABLE}
+       WHERE id = $1 AND ${DEAD}`
+
+/**
+ * One failed subscriber of an event counts once, whatever its attempts. Of a
+ * row without `subscriber_errors`, only the first one counts, and not one with
+ * a generated id.
+ */
+export const COUNT_FAILED_BY_SUBSCRIBER = `SELECT f.id, count(*)::int AS count
+       FROM (
+         SELECT e->>'subscriber_id' AS id
+         FROM ${TABLE}, jsonb_array_elements(subscriber_errors) AS e
+         WHERE ${DEAD}
+         UNION ALL
+         SELECT ${LEGACY_SUBSCRIBER} FROM ${TABLE}
+         WHERE ${DEAD} AND ${LEGACY}
+           AND ${LEGACY_SUBSCRIBER} !~ '-[0-9A-HJKMNP-TV-Z]{26}$'
+       ) f
+       WHERE f.id IS NOT NULL
+       GROUP BY 1`
+
+export type RetryCandidateRow = Pick<
+  MessageRow,
+  "id" | "event_name" | "completed_subscriber_ids"
+> & {
+  failed_subscriber_ids: (string | null)[]
+  // Only when the row has no `subscriber_errors`.
+  legacy_error: string | null
+}
+
+/**
+ * The filters, then $8: only ids after this one, $9: limit. What tells whether
+ * a retry has a subscriber to run, in id order.
+ */
+export const RETRY_CANDIDATES = `SELECT id, event_name, completed_subscriber_ids,
+              jsonb_path_query_array(subscriber_errors, '$[*].subscriber_id')
+                AS failed_subscriber_ids,
+              CASE WHEN ${LEGACY} THEN last_error END AS legacy_error
+       FROM ${TABLE}
+       WHERE ${FAILED_FILTERS}
+         AND ($8::text IS NULL OR id > $8)
+       ORDER BY id
+       LIMIT $9`
+
+export const NOW = `SELECT now()::text AS now`
+
+/**
+ * $1: ids.
+ */
+export const DISCARD_FAILED = `DELETE FROM ${TABLE}
+       WHERE id = ANY($1::text[]) AND ${DEAD}
+       RETURNING id`
+
+/**
+ * Every stored event that isn't dead, with its state. A row whose lease
+ * expired is due again. An expired group's rows only wait to be purged.
+ */
+const UNDELIVERED = `SELECT id, event_name, attempts, max_attempts, ordering_key,
+              ordering_seq, created_at, available_at,
+              CASE
+                WHEN status = 'grouped' THEN 'held'
+                WHEN status = 'queued' THEN 'blocked'
+                WHEN available_at <= now() THEN 'ready'
+                WHEN owner IS NOT NULL THEN 'delivering'
+                WHEN attempts > 0 THEN 'retrying'
+                ELSE 'scheduled'
+              END AS state
+       FROM ${TABLE}
+       WHERE status IN ('pending', 'queued', 'grouped')
+         AND deleted_at IS NULL
+         AND (status <> 'grouped' OR available_at >= now())`
+
+/**
+ * $1: event names, $2: states, $3: ordering keys. Each is null when it doesn't
+ * filter.
+ */
+const QUEUED_FILTERS = `($1::text[] IS NULL OR event_name = ANY($1::text[]))
+         AND ($2::text[] IS NULL OR state = ANY($2::text[]))
+         AND ($3::text[] IS NULL OR ordering_key = ANY($3::text[]))`
+
+export type QueuedRow = {
+  id: string
+  event_name: string
+  state: "delivering" | "ready" | "retrying" | "scheduled" | "blocked" | "held"
+  attempts: number
+  max_attempts: number
+  ordering_key: string | null
+  created_at: Date
+  available_at: Date
+}
+
+/**
+ * The filters, then $4: limit, $5: offset. Those closest to delivery first. A
+ * blocked event's `available_at` says nothing about when it runs, so those are
+ * in the order of their key.
+ */
+export const LIST_QUEUED = `SELECT id, event_name, state, attempts, max_attempts,
+              ordering_key, created_at, available_at
+       FROM (${UNDELIVERED}) queued
+       WHERE ${QUEUED_FILTERS}
+       ORDER BY array_position(
+                  ARRAY['delivering', 'ready', 'retrying', 'scheduled', 'blocked', 'held'],
+                  state
+                ),
+                CASE WHEN state <> 'blocked' THEN available_at END,
+                ordering_key, ordering_seq, id
+       LIMIT $4 OFFSET $5`
+
+export const COUNT_QUEUED = `SELECT count(*)::int AS count
+       FROM (${UNDELIVERED}) queued
+       WHERE ${QUEUED_FILTERS}`
+
+export type QueueSummaryRow = {
+  state: QueuedRow["state"] | "failed"
+  count: number
+  oldest_ms: number | null
+  // Failed events are counted by name.
+  event_name: string | null
+}
+
+export const QUEUE_SUMMARY = `SELECT state, count(*)::int AS count,
+              (extract(epoch FROM now() - min(available_at)) * 1000)::float8 AS oldest_ms,
+              NULL AS event_name
+       FROM (${UNDELIVERED}) queued
+       GROUP BY state
+       UNION ALL
+       SELECT 'failed', count(*)::int, NULL, event_name
+       FROM ${TABLE} WHERE ${DEAD} GROUP BY event_name`

@@ -31,6 +31,11 @@ export type SubscriberContext = {
    */
   subscriberId?: string
   /**
+   * The application file, or the package, that registers the subscriber. It's
+   * only shown to developers.
+   */
+  source?: string
+  /**
    * Whether the subscriber runs in-process on the instance that emits the
    * event, instead of through the event bus's queue. An in-process subscriber
    * runs at most once and is never retried. Its errors are logged and don't
@@ -55,6 +60,7 @@ export type SubscriberDescriptor = {
    * without a `subscriberId`. A generated id differs in every process.
    */
   generatedId?: boolean
+  source?: string
 }
 
 export type EventMetadata = Record<string, unknown> & {
