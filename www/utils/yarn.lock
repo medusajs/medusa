@@ -8341,7 +8341,7 @@ __metadata:
   languageName: unknown
   linkType: soft
 
-"docs-generator@workspace:packages/docs-generator":
+"docs-generator@npm:*, docs-generator@workspace:packages/docs-generator":
   version: 0.0.0-use.local
   resolution: "docs-generator@workspace:packages/docs-generator"
   dependencies:
@@ -15177,6 +15177,7 @@ __metadata:
   dependencies:
     "@types/eslint": "npm:^9.6.1"
     "@types/node": "npm:^20.12.10"
+    docs-generator: "npm:*"
     eslint: "npm:^9.13.0"
     glob: "npm:15.0.9"
     minimatch: "npm:^11.0.1"

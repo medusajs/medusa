@@ -11,7 +11,7 @@ import { load as generateNamespacePlugin } from "./generate-path-namespaces.js"
 import { DmlRelationsResolver } from "./dml-relations-resolver.js"
 import { load as dmlTypesNormalizer } from "./dml-types-normalizer.js"
 import { MermaidDiagramDMLGenerator } from "./mermaid-diagram-dml-generator.js"
-import { load as dmlJsonParser } from "./dml-json-parser.js"
+import { load as dmlDescriptions } from "./dml-descriptions.js"
 import { GenerateCustomNamespacePlugin } from "./generate-custom-namespaces.js"
 import { EventsResolver } from "./events-resolver.js"
 import { load as legacyConversionPlugin } from "./legacy-conversion.js"
@@ -26,7 +26,7 @@ export function load(app: Application) {
   signatureModifierPlugin(app)
   parentIgnorePlugin(app)
   dmlTypesNormalizer(app)
-  dmlJsonParser(app)
+  dmlDescriptions(app)
   generateNamespacePlugin(app)
 
   new MermaidDiagramGenerator(app)

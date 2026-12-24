@@ -8,7 +8,6 @@
     "watch": "yarn run -T tsc --watch",
     "prepublishOnly": "cross-env NODE_ENV=production yarn run -T tsc --build",
     "generate:oas": "yarn generate:route-examples && yarn generate:events && yarn start run ../../../../packages/medusa/src/api ../../../../packages/plugins/loyalty/src/api --type oas && yarn start clean:oas",
-    "generate:dml": "yarn start run ../../../../packages/modules --type dml && yarn start clean:dml",
     "generate:route-examples": "yarn start run ../../../../packages/core/js-sdk/src --type route-examples",
     "generate:events": "yarn start run ../../../../packages/core/utils/src/core-flows/events.ts ../../../../packages/core/utils/src/auth/events.ts --type events"
   },
@@ -17,7 +16,10 @@
   },
   "version": "0.0.0",
   "type": "module",
-  "exports": "./dist/index.js",
+  "exports": {
+    ".": "./dist/index.js",
+    "./knowledge-base": "./dist/classes/helpers/knowledge-base-factory.js"
+  },
   "dependencies": {
     "@octokit/core": "^5.0.2",
     "chalk": "^5.4.1",
