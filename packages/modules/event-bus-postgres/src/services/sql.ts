@@ -589,18 +589,18 @@ export const DISCARD_FAILED = `DELETE FROM ${TABLE}
  * Every stored event that isn't dead, with its state. A row whose lease
  * expired is due again. An expired group's rows only wait to be purged.
  */
-const QUEUED = `SELECT id, event_name, attempts, max_attempts, ordering_key,
+const UNDELIVERED = `SELECT id, event_name, attempts, max_attempts, ordering_key,
               ordering_seq, created_at, available_at,
               CASE
                 WHEN status = 'grouped' THEN 'held'
-                WHEN status = 'waiting' THEN 'blocked'
+                WHEN status = 'queued' THEN 'blocked'
                 WHEN available_at <= now() THEN 'queued'
                 WHEN owner IS NOT NULL THEN 'delivering'
                 WHEN attempts > 0 THEN 'retrying'
                 ELSE 'scheduled'
               END AS state
        FROM ${TABLE}
-       WHERE status IN ('pending', 'waiting', 'grouped')
+       WHERE status IN ('pending', 'queued', 'grouped')
          AND deleted_at IS NULL
          AND (status <> 'grouped' OR available_at >= now())`
 
@@ -630,7 +630,7 @@ export type QueuedRow = {
  */
 export const LIST_QUEUED = `SELECT id, event_name, state, attempts, max_attempts,
               ordering_key, created_at, available_at
-       FROM (${QUEUED}) queued
+       FROM (${UNDELIVERED}) queued
        WHERE ${QUEUED_FILTERS}
        ORDER BY array_position(
                   ARRAY['delivering', 'queued', 'retrying', 'scheduled', 'blocked', 'held'],
@@ -641,7 +641,7 @@ export const LIST_QUEUED = `SELECT id, event_name, state, attempts, max_attempts
        LIMIT $4 OFFSET $5`
 
 export const COUNT_QUEUED = `SELECT count(*)::int AS count
-       FROM (${QUEUED}) queued
+       FROM (${UNDELIVERED}) queued
        WHERE ${QUEUED_FILTERS}`
 
 export type QueueSummaryRow = {
@@ -652,7 +652,7 @@ export type QueueSummaryRow = {
 
 export const QUEUE_SUMMARY = `SELECT state, count(*)::int AS count,
               (extract(epoch FROM now() - min(available_at)) * 1000)::float8 AS oldest_ms
-       FROM (${QUEUED}) queued
+       FROM (${UNDELIVERED}) queued
        GROUP BY state
        UNION ALL
        SELECT 'failed', count(*)::int, NULL FROM ${TABLE} WHERE ${DEAD}`
