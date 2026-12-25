@@ -29729,6 +29729,8 @@ export const helloWorkflow = createWorkflow(
 
 Whenever you execute the `helloWorkflow` now, its execution details will be stored in the database.
 
+A stored execution includes the workflow's input and its steps' outputs. Any admin user with the `workflow_execution:read` [RBAC policy](undefined/resources/enterprise/rbac/concepts#policies-that-expose-payloads) can view them, even if they don't have the policies for the resources in that data. So, don't store the executions of workflows that handle data those users shouldn't see.
+
 Storing a workflow's executions also allows you to [cancel an execution](undefined/learn/fundamentals/workflows/cancel-workflow) by its transaction ID after it's done.
 
 ***
@@ -60518,7 +60520,7 @@ In this subscriber, you:
 - The `template` property of the `createNotifications` method's parameter must be set to `admin-ui`.
 - The `data` property allows you to customize the content of the admin notification. It must contain `title` and `description` properties.
 
-Medusa stores the `data` property of every notification, and the [List Notifications](undefined/api/admin/notifications/list-notifications) and [Get Notification](undefined/api/admin/notifications/get-a-notification) API routes return it. Any admin user with the `notification:read` [RBAC policy](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/enterprise/rbac/concepts#policy) can view it, so don't pass data that those users shouldn't see.
+Medusa stores the `data` property of every notification, and the [List Notifications](undefined/api/admin/notifications/list-notifications) and [Get Notification](undefined/api/admin/notifications/get-a-notification) API routes return it. Any admin user with the `notification:read` [RBAC policy](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/enterprise/rbac/concepts#policies-that-expose-payloads) can view it, so don't pass data that those users shouldn't see.
 
 ### Send Notifications to a Specific Admin User
 
@@ -60615,7 +60617,7 @@ In the example above, you create a workflow that has a step. In the step, you re
 
 Then, you use the `createNotifications` method of the Notification Module to send an email notification.
 
-Medusa stores the `data` property of every notification, and the [List Notifications](undefined/api/admin/notifications/list-notifications) and [Get Notification](undefined/api/admin/notifications/get-a-notification) API routes return it. Any admin user with the `notification:read` [RBAC policy](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/enterprise/rbac/concepts#policy) can view it, so don't pass data that those users shouldn't see.
+Medusa stores the `data` property of every notification, and the [List Notifications](undefined/api/admin/notifications/list-notifications) and [Get Notification](undefined/api/admin/notifications/get-a-notification) API routes return it. Any admin user with the `notification:read` [RBAC policy](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/enterprise/rbac/concepts#policies-that-expose-payloads) can view it, so don't pass data that those users shouldn't see.
 
 Find a full example of sending a notification in the [Send Notification guide](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/notification/send-notification).
 
@@ -60724,7 +60726,7 @@ The `channels` option is an array of strings indicating the channels this provid
 
 In this guide, you'll learn about the different ways to send notifications using the Notification Module.
 
-Medusa stores the `data` property of every notification, and the [List Notifications](undefined/api/admin/notifications/list-notifications) and [Get Notification](undefined/api/admin/notifications/get-a-notification) API routes return it. Any admin user with the `notification:read` [RBAC policy](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/enterprise/rbac/concepts#policy) can view it, so don't pass data that those users shouldn't see.
+Medusa stores the `data` property of every notification, and the [List Notifications](undefined/api/admin/notifications/list-notifications) and [Get Notification](undefined/api/admin/notifications/get-a-notification) API routes return it. Any admin user with the `notification:read` [RBAC policy](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/enterprise/rbac/concepts#policies-that-expose-payloads) can view it, so don't pass data that those users shouldn't see.
 
 ## Using the Create Method
 
@@ -61045,7 +61047,7 @@ In this subscriber, you:
 - The `template` property of the `createNotifications` method's parameter specifies the ID of the template defined in SendGrid.
 - The `data` property allows you to pass data to the template in SendGrid. For example, the product's title and image.
 
-Medusa stores the `data` property of every notification, and the [List Notifications](undefined/api/admin/notifications/list-notifications) and [Get Notification](undefined/api/admin/notifications/get-a-notification) API routes return it. Any admin user with the `notification:read` [RBAC policy](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/enterprise/rbac/concepts#policy) can view it, so don't pass data that those users shouldn't see.
+Medusa stores the `data` property of every notification, and the [List Notifications](undefined/api/admin/notifications/list-notifications) and [Get Notification](undefined/api/admin/notifications/get-a-notification) API routes return it. Any admin user with the `notification:read` [RBAC policy](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/enterprise/rbac/concepts#policies-that-expose-payloads) can view it, so don't pass data that those users shouldn't see.
 
 ### Test Locally
 
