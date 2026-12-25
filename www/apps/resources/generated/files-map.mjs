@@ -16112,6 +16112,10 @@ export const filesMap = [
     "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.discard"
   },
   {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listDelivered/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listDelivered"
+  },
+  {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listFailed/page.json",
     "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.listFailed"
   },
@@ -16126,6 +16130,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.previewRetry/page.json",
     "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.previewRetry"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveDelivered/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveDelivered"
+  },
+  {
+    "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveDeliveredPayload/page.json",
+    "pathname": "/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveDeliveredPayload"
   },
   {
     "filePath": "/www/apps/resources/references/js_sdk/admin/Event/methods/js_sdk.admin.Event.retrieveFailed/page.json",
@@ -26036,6 +26048,14 @@ export const filesMap = [
     "pathname": "/references/types/EventBusTypes/interfaces/types.EventBusTypes.IEventBusStoredEvents"
   },
   {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.DeliveredEventDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.DeliveredEventDTO"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.DeliveredEventWithPayloadDTO/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.DeliveredEventWithPayloadDTO"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.Event/page.json",
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.Event"
   },
@@ -26068,12 +26088,20 @@ export const filesMap = [
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FailedEventWithPayloadDTO"
   },
   {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FilterableDeliveredEventProps/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FilterableDeliveredEventProps"
+  },
+  {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FilterableFailedEventProps/page.json",
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FilterableFailedEventProps"
   },
   {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FilterableQueuedEventProps/page.json",
     "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FilterableQueuedEventProps"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.FinishedEventDateRange/page.json",
+    "pathname": "/references/types/EventBusTypes/types/types.EventBusTypes.FinishedEventDateRange"
   },
   {
     "filePath": "/www/apps/resources/references/types/EventBusTypes/types/types.EventBusTypes.InterceptorSubscriber/page.json",
@@ -26854,6 +26882,30 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeletePaymentCollectionResponse/page.json",
     "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeletePaymentCollectionResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEvent/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEvent"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventDetail/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventDetail"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventListParams/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventListParams"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventPayloadResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventPayloadResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventResponse/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventSubscriber/page.json",
+    "pathname": "/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDeliveredEventSubscriber"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/interfaces/types.HttpTypes.AdminDiscardFailedEvents/page.json",
@@ -29486,6 +29538,14 @@ export const filesMap = [
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminCustomerListResponse/page.json",
     "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminCustomerListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminDeliveredEventListResponse/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminDeliveredEventListResponse"
+  },
+  {
+    "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminDeliveredEventSubscriberStatus/page.json",
+    "pathname": "/references/types/HttpTypes/types/types.HttpTypes.AdminDeliveredEventSubscriberStatus"
   },
   {
     "filePath": "/www/apps/resources/references/types/HttpTypes/types/types.HttpTypes.AdminExchangeListResponse/page.json",
