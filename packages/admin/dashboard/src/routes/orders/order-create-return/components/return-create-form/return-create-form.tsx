@@ -317,7 +317,15 @@ export const ReturnCreateForm = ({
     await Promise.all(promises)
 
     if (selectedOptionId) {
-      await addReturnShipping({ shipping_option_id: selectedOptionId })
+      await addReturnShipping(
+        { shipping_option_id: selectedOptionId },
+        {
+          onError: (error) => {
+            form.setValue("option_id", "")
+            toast.error(error.message)
+          },
+        }
+      )
     }
   }
 

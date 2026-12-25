@@ -38,6 +38,7 @@ import {
   throwIfItemsDoesNotExistsInOrder,
   throwIfOrderIsCancelled,
 } from "../../utils/order-validation"
+import { getShippingOptionAmount } from "../../utils/prepare-shipping-method"
 import { validateReturnReasons } from "../../utils/validate-return-reason"
 
 function prepareShippingMethodData({
@@ -74,7 +75,7 @@ function prepareShippingMethodData({
     if (returnShippingOption.price_type === "calculated") {
       // TODO: retrieve calculated price and assign to amount
     } else {
-      obj.amount = returnShippingOption.calculated_price.calculated_amount
+      obj.amount = getShippingOptionAmount(returnShippingOption)
       obj.is_tax_inclusive =
         !!returnShippingOption.calculated_price
           .is_calculated_price_tax_inclusive
