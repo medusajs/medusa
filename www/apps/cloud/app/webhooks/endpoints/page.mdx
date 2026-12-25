@@ -44,6 +44,15 @@ You can add only one endpoint to your organization. The **Create endpoint** butt
 
 </Note>
 
+<Note title="Tip">
+
+Changing the endpoint redirects all of the organization's webhook events, including production. Only use a test or tunnel URL in an organization with no live traffic:
+
+- **Inspect payloads without a server**: Use a temporary HTTPS endpoint such as [Webhook.site](https://webhook.site) or [Hookdeck Inspect](https://inspect.hookdeck.com).
+- **Forward deliveries to localhost**: Expose a local server using a tunneling tool such as [ngrok](https://ngrok.com) or [localtunnel](https://localtunnel.github.io/www/).
+
+</Note>
+
 ---
 
 ## Manage an Existing Endpoint
