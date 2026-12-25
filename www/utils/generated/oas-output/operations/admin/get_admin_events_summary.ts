@@ -2,9 +2,9 @@
  * @oas [get] /admin/events/summary
  * operationId: GetEventsSummary
  * summary: Get Events Summary
- * description: Retrieve the number of queued events in each state, and the number of failed events. The summary is `null` if the Event Module Provider in use doesn't store events. Only the Postgres Event Module stores them.
+ * description: Retrieve the number of queued events in each state, and the number of failed events. The summary is `null` if the Event Module Provider in use doesn't store events. Only the Postgres
+ *   Event Module stores them.
  * x-authenticated: true
- * parameters: []
  * security:
  *   - api_token: []
  *   - cookie_auth: []

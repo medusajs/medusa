@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.4
+  version: 2.25.5
   title: Medusa Storefront API
   license:
     name: MIT
@@ -24776,6 +24776,187 @@ components:
           type: boolean
           title: deleted
           description: Whether the object was deleted.
+    AdminDeliveredEvent:
+      type: object
+      description: The delivered event's details.
+      x-schemaName: AdminDeliveredEvent
+      required:
+        - errors
+        - created_at
+        - delivered_at
+        - expires_at
+        - id
+        - name
+        - failed_attempts
+        - max_attempts
+        - ordering_key
+        - completed_subscriber_ids
+      properties:
+        errors:
+          type: array
+          description: The error of each subscriber that failed in the last failed attempt. It's empty if no attempt failed.
+          items:
+            $ref: '#/components/schemas/AdminFailedEventError'
+        created_at:
+          type: string
+          format: date-time
+          title: created_at
+          description: The date the event was created.
+        delivered_at:
+          type: string
+          title: delivered_at
+          description: The date the event was delivered.
+        expires_at:
+          type: string
+          title: expires_at
+          description: The date the delivered event can be deleted. It's deleted within a few minutes after this date.
+        id:
+          type: string
+          title: id
+          description: The event's ID.
+        name:
+          type: string
+          title: name
+          description: The event's name.
+        failed_attempts:
+          type: number
+          title: failed_attempts
+          description: The number of failed attempts before the event was delivered.
+        max_attempts:
+          type: number
+          title: max_attempts
+          description: The maximum number of delivery attempts.
+        ordering_key:
+          type: string
+          title: ordering_key
+          description: The event's ordering key. Events with the same ordering key are delivered one at a time, in order.
+        completed_subscriber_ids:
+          type: array
+          description: The IDs of the subscribers that succeeded. It's empty when the worker that delivered the event had no subscribers registered for it.
+          items:
+            type: string
+            title: completed_subscriber_ids
+            description: A subscriber's ID.
+    AdminDeliveredEventDetail:
+      type: object
+      description: The delivered event's details, including its subscribers and data.
+      x-schemaName: AdminDeliveredEventDetail
+      required:
+        - subscribers
+        - data
+        - errors
+        - created_at
+        - delivered_at
+        - expires_at
+        - id
+        - name
+        - failed_attempts
+        - max_attempts
+        - ordering_key
+        - completed_subscriber_ids
+      properties:
+        subscribers:
+          type: array
+          description: The event's subscribers and their statuses.
+          items:
+            $ref: '#/components/schemas/AdminDeliveredEventSubscriber'
+        data:
+          description: The event's data payload. Values that may be sensitive are replaced with `[hidden]`.
+        errors:
+          type: array
+          description: The error of each subscriber that failed in the last failed attempt. It's empty if no attempt failed.
+          items:
+            $ref: '#/components/schemas/AdminFailedEventError'
+        created_at:
+          type: string
+          format: date-time
+          title: created_at
+          description: The date the event was created.
+        delivered_at:
+          type: string
+          title: delivered_at
+          description: The date the event was delivered.
+        expires_at:
+          type: string
+          title: expires_at
+          description: The date the delivered event can be deleted. It's deleted within a few minutes after this date.
+        id:
+          type: string
+          title: id
+          description: The event's ID.
+        name:
+          type: string
+          title: name
+          description: The event's name.
+        failed_attempts:
+          type: number
+          title: failed_attempts
+          description: The number of failed attempts before the event was delivered.
+        max_attempts:
+          type: number
+          title: max_attempts
+          description: The maximum number of delivery attempts.
+        ordering_key:
+          type: string
+          title: ordering_key
+          description: The event's ordering key. Events with the same ordering key are delivered one at a time, in order.
+        completed_subscriber_ids:
+          type: array
+          description: The IDs of the subscribers that succeeded. It's empty when the worker that delivered the event had no subscribers registered for it.
+          items:
+            type: string
+            title: completed_subscriber_ids
+            description: A subscriber's ID.
+    AdminDeliveredEventPayloadResponse:
+      type: object
+      description: The delivered event's payload.
+      x-schemaName: AdminDeliveredEventPayloadResponse
+      required:
+        - payload
+      properties:
+        payload:
+          $ref: '#/components/schemas/AdminFailedEventPayload'
+    AdminDeliveredEventResponse:
+      type: object
+      description: The delivered event's details.
+      x-schemaName: AdminDeliveredEventResponse
+      required:
+        - event
+      properties:
+        event:
+          $ref: '#/components/schemas/AdminDeliveredEventDetail'
+    AdminDeliveredEventSubscriber:
+      type: object
+      description: The details of a delivered event's subscriber.
+      x-schemaName: AdminDeliveredEventSubscriber
+      required:
+        - status
+        - error
+        - id
+        - registered
+        - source
+      properties:
+        status:
+          type: string
+          description: The subscriber's status. `succeeded` means it handled the event, `failed` means it failed and never handled the event because it was no longer registered at the next attempt, and `not_run` means it's registered for the event now, but wasn't when the event was delivered.
+          enum:
+            - succeeded
+            - failed
+            - not_run
+        error:
+          $ref: '#/components/schemas/AdminFailedEventError'
+        id:
+          type: string
+          title: id
+          description: The subscriber's ID. It's `null` if the subscriber was registered without an ID.
+        registered:
+          type: boolean
+          title: registered
+          description: Whether the subscriber is still registered for the event.
+        source:
+          type: string
+          title: source
+          description: The application file or package that registered the subscriber.
     AdminDiscardFailedEvents:
       type: object
       description: The failed events to discard.
@@ -25523,6 +25704,7 @@ components:
         - oldest_ready_ms
         - failed
         - failed_event_names
+        - delivered_retention_minutes
       properties:
         states:
           type: object
@@ -25574,6 +25756,10 @@ components:
             type: string
             title: failed_event_names
             description: An event's name.
+        delivered_retention_minutes:
+          type: number
+          title: delivered_retention_minutes
+          description: The number of minutes that delivered events are kept. It's `null` when events are deleted once they're delivered.
     AdminEventSubscriber:
       type: object
       description: The event subscriber's details.
@@ -26083,11 +26269,11 @@ components:
         - expires_at
         - id
         - name
-        - attempts
+        - errors
         - max_attempts
         - ordering_key
         - completed_subscriber_ids
-        - errors
+        - attempts
         - last_error
         - missing_subscriber_ids
         - can_retry
@@ -26183,12 +26369,17 @@ components:
       x-schemaName: AdminFailedEventError
       required:
         - stack
+        - subscriber_id
         - message
       properties:
         stack:
           type: string
           title: stack
           description: The error's stack trace. It's `null` when the error has none, or when the user doesn't have the `event_payload:read` policy.
+        subscriber_id:
+          type: string
+          title: subscriber_id
+          description: The ID of the subscriber that failed. It's `null` if the subscriber was registered without an ID.
         message:
           type: string
           title: message
@@ -26235,7 +26426,7 @@ components:
           $ref: '#/components/schemas/AdminFailedEventDateRange'
     AdminFailedEventPayload:
       type: object
-      description: The failed event's payload.
+      description: The event's payload.
       x-schemaName: AdminFailedEventPayload
       required:
         - data
