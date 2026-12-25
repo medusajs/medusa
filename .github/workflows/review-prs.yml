@@ -181,6 +181,8 @@ jobs:
               exit 0
             fi
 
+            # Merge commits are reviewed on purpose: commits pushed before the merge
+            # may never have been approved, and their own runs are skipped as stale.
             echo "pr_number=$(jq -r '.[0].number' <<<"$PRS")" >> "$GITHUB_OUTPUT"
             echo "should_review=true" >> "$GITHUB_OUTPUT"
             echo "trigger_reason=workflow runs approved by a maintainer" >> "$GITHUB_OUTPUT"
