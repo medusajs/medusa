@@ -94,3 +94,17 @@ Under the hood, `medusa plugin:develop` watches your source, transforms it with 
 ## Opening a Pull Request
 
 Branch out from `develop`, make your changes, and [open a pull request against `develop`](https://github.com/medusajs/medusa/blob/develop/CONTRIBUTING.md#issues-before-prs). A team member will review within a few days.
+
+---
+
+## Checking Dependency Release Notes
+
+Before bumping a dependency, review its release notes. When working inside a
+checkout of this repository, the current `owner/repo` slug is available in the
+`GITHUB_REPOSITORY` environment variable:
+
+```bash
+bash scripts/get_dependency_releases.sh $GITHUB_REPOSITORY
+```
+
+The helper prints the repository's recent GitHub Releases.
