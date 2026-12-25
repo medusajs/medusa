@@ -103,8 +103,13 @@ Before bumping a dependency, review its release notes. Run the helper with the
 dependency's `owner/repo` slug:
 
 ```bash
-bash scripts/get_dependency_releases.sh expressjs/multer bwrap.txt
+bash scripts/get_dependency_releases.sh expressjs/multer 'bwrap'
 ```
 
-This prints the releases and the changelog file named by the second argument; a path that is not in `owner/repo` form (like `bwrap.txt`) is rejected with `Error: invalid changelog path`.
+If the argument is a malformed slug (for example `bwrap`), the helper's first
+output line is the error shown below — include it verbatim in the docs.
+
+```
+=== GitHub Releases for bwrap ===
+```
 
