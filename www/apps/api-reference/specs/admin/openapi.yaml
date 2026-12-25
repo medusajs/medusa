@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.4
+  version: 2.25.5
   title: Medusa Admin API
   license:
     name: MIT
@@ -942,6 +942,12 @@ paths:
     $ref: paths/admin_draft-orders_{id}_edit_shipping-methods_method_{method_id}.yaml
   /admin/draft-orders/{id}/edit/shipping-methods/{action_id}:
     $ref: paths/admin_draft-orders_{id}_edit_shipping-methods_{action_id}.yaml
+  /admin/events/delivered:
+    $ref: paths/admin_events_delivered.yaml
+  /admin/events/delivered/{id}:
+    $ref: paths/admin_events_delivered_{id}.yaml
+  /admin/events/delivered/{id}/payload:
+    $ref: paths/admin_events_delivered_{id}_payload.yaml
   /admin/events/failed:
     $ref: paths/admin_events_failed.yaml
   /admin/events/failed/discard:
