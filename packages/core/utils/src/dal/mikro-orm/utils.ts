@@ -1,6 +1,9 @@
-import { EntityMetadata, FindOptions } from "@medusajs/deps/mikro-orm/core"
+import {
+  EntityMetadata,
+  FindOptions,
+  LoadStrategy,
+} from "@medusajs/deps/mikro-orm/core"
 import { SqlEntityManager } from "@medusajs/deps/mikro-orm/postgresql"
-import { promiseAll } from "../../common"
 import { isString } from "../../common/is-string"
 import { buildQuery } from "../../modules-sdk/build-query"
 
@@ -58,128 +61,119 @@ function detectCircularDependency(
   }
 }
 
+type SoftDeletableEntity = { id: string; deleted_at?: string | Date | null }
+
+// Keeps each cascade lookup well below Postgres' 65,535 bind parameter limit
+const CASCADE_LOOKUP_BATCH_SIZE = 1000
+
+/**
+ * Marks one level of the cascade tree as deleted and returns the entities of
+ * the next level. Cascading relations are loaded with one query per entity
+ * type and relation (per batch of ids), rather than one query per entity.
+ */
 async function performCascadingSoftDeletion<T>(
   manager: SqlEntityManager,
-  entity: T & { id: string; deleted_at?: string | Date | null },
+  entities: (T & SoftDeletableEntity)[],
   value: Date | null,
-  softDeletedEntitiesMap: Map<
-    string,
-    (T & { id: string; deleted_at?: string | Date | null })[]
-  > = new Map()
-) {
-  if (!("deleted_at" in entity)) return
+  softDeletedEntitiesMap: Map<string, (T & SoftDeletableEntity)[]>,
+  visited: Set<T & SoftDeletableEntity>
+): Promise<(T & SoftDeletableEntity)[]> {
+  const entitiesByType = new Map<string, (T & SoftDeletableEntity)[]>()
 
-  entity.deleted_at = value
+  for (const entity of entities) {
+    // An entity can be reached through more than one relation, process it once
+    if (visited.has(entity) || !("deleted_at" in entity)) continue
+    visited.add(entity)
 
-  const softDeletedEntityMapItem = softDeletedEntitiesMap.get(
-    entity.constructor.name
-  )
-  if (!softDeletedEntityMapItem) {
-    softDeletedEntitiesMap.set(entity.constructor.name, [entity])
-  } else {
-    softDeletedEntityMapItem.push(entity)
-  }
+    entity.deleted_at = value
 
-  const entityName = entity.constructor.name
-  const entityMetadata = manager.getDriver().getMetadata().get(entityName)
-  const relations = entityMetadata.relations
+    const entityName = entity.constructor.name
 
-  const relationsToCascade = relations.filter((relation) =>
-    relation.cascade?.includes("soft-remove" as any)
-  )
-
-  // If there are no relations to cascade, just persist the entity and return
-  if (!relationsToCascade.length) {
-    manager.persist(entity)
-    return
-  }
-
-  // Fetch the entity with all cascading relations in a single query
-  const relationNames = relationsToCascade.map((r) => r.name)
-
-  const query = buildQuery(
-    {
-      id: entity.id,
-    },
-    {
-      select: [
-        "id",
-        "deleted_at",
-        ...relationNames.flatMap((r) => [`${r}.id`, `${r}.deleted_at`]),
-      ],
-      relations: relationNames,
-      withDeleted: true,
-    }
-  )
-
-  const entityWithRelations = await manager.findOne(entityName, query.where, {
-    ...query.options,
-    populateFilter: {
-      withDeleted: true,
-    },
-  } as FindOptions<any>)
-
-  if (!entityWithRelations) {
-    manager.persist(entity)
-    return
-  }
-
-  // Create a map to group related entities by their type
-  const relatedEntitiesByType = new Map<
-    string,
-    T & { id: string; deleted_at?: string | Date | null }[]
-  >()
-
-  // Collect all related entities by type
-  for (const relation of relationsToCascade) {
-    const entityRelation = entityWithRelations[relation.name]
-
-    // Skip if relation is null or undefined
-    if (!entityRelation) {
-      continue
-    }
-
-    const isCollection = "toArray" in entityRelation
-    let relationEntities: any[] = []
-
-    if (isCollection) {
-      relationEntities = entityRelation.getItems()
+    const softDeletedEntityMapItem = softDeletedEntitiesMap.get(entityName)
+    if (!softDeletedEntityMapItem) {
+      softDeletedEntitiesMap.set(entityName, [entity])
     } else {
-      relationEntities = [entityRelation]
+      softDeletedEntityMapItem.push(entity)
     }
 
-    if (!relationEntities.length) {
-      continue
+    const entitiesOfType = entitiesByType.get(entityName)
+    if (!entitiesOfType) {
+      entitiesByType.set(entityName, [entity])
+    } else {
+      entitiesOfType.push(entity)
     }
-
-    // Add to the map of entities by type
-    if (!relatedEntitiesByType.has(relation.type)) {
-      relatedEntitiesByType.set(relation.type, [] as any)
-    }
-    relatedEntitiesByType.get(relation.type)!.push(...relationEntities)
   }
 
-  // Process each type of related entity in batch
-  const promises: Promise<void>[] = []
-  for (const [, entities] of relatedEntitiesByType.entries()) {
-    if (entities.length === 0) continue
+  const nextLevel: (T & SoftDeletableEntity)[] = []
 
-    // Process cascading relations for these entities
-    promises.push(
-      ...entities.map((entity) =>
-        performCascadingSoftDeletion(
-          manager,
-          entity as any,
-          value,
-          softDeletedEntitiesMap
-        )
-      )
+  for (const [entityName, entitiesOfType] of entitiesByType) {
+    const entityMetadata = manager.getDriver().getMetadata().get(entityName)
+
+    const relationsToCascade = entityMetadata.relations.filter((relation) =>
+      relation.cascade?.includes("soft-remove" as any)
     )
+
+    if (relationsToCascade.length) {
+      for (
+        let i = 0;
+        i < entitiesOfType.length;
+        i += CASCADE_LOOKUP_BATCH_SIZE
+      ) {
+        const ids = entitiesOfType
+          .slice(i, i + CASCADE_LOOKUP_BATCH_SIZE)
+          .map((entity) => entity.id)
+
+        for (const { name } of relationsToCascade) {
+          const query = buildQuery(
+            { id: ids },
+            {
+              select: ["id", "deleted_at", `${name}.id`, `${name}.deleted_at`],
+              relations: [name],
+              withDeleted: true,
+            }
+          )
+
+          const loadedEntities = await manager.find<any>(
+            entityName,
+            query.where,
+            {
+              ...query.options,
+              // Joining one relation at a time avoids loading every combination of
+              // their rows. Unlike the other strategies, a join also completes
+              // relations that were already loaded with a filter.
+              strategy: LoadStrategy.JOINED,
+              populateFilter: {
+                withDeleted: true,
+              },
+            } as FindOptions<any>
+          )
+
+          for (const loadedEntity of loadedEntities) {
+            const relation = loadedEntity[name]
+
+            // Skip if relation is null or undefined
+            if (!relation) {
+              continue
+            }
+
+            const relationEntities =
+              "toArray" in relation ? relation.getItems() : [relation]
+
+            for (const relationEntity of relationEntities) {
+              // Keep the original deletion date of what is already deleted
+              if (!value || !relationEntity.deleted_at) {
+                nextLevel.push(relationEntity)
+              }
+            }
+          }
+        }
+      }
+    }
+
+    manager.persist(entitiesOfType)
   }
 
-  await promiseAll(promises)
-
-  manager.persist(entity)
+  return nextLevel
 }
 
 /**
@@ -214,13 +208,18 @@ export const mikroOrmUpdateDeletedAtRecursively = async <
     .get(entities[0].constructor.name)
   detectCircularDependency(manager, entityMetadata)
 
-  // Process each entity type
-  for (const entity of entities) {
-    await performCascadingSoftDeletion(
+  // Walk the cascade tree level by level, so each level costs one query per
+  // entity type instead of one query per entity
+  const visited = new Set<T & SoftDeletableEntity>()
+  let level = entities
+
+  while (level.length) {
+    level = await performCascadingSoftDeletion(
       manager,
-      entity,
+      level,
       value,
-      softDeletedEntitiesMap
+      softDeletedEntitiesMap,
+      visited
     )
   }
 
