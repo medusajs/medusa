@@ -1191,6 +1191,16 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
+          "path": "/admin/events/list-delivereds",
+          "title": "List Delivereds",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
           "path": "/admin/events/list-event-subscribers",
           "title": "List Event Subscribers",
           "loaded": true,
@@ -1201,8 +1211,28 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
+          "path": "/admin/events/list-events",
+          "title": "List Events",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
           "path": "/admin/events/list-failed-events",
           "title": "List Failed Events",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/list-payloads",
+          "title": "List Payloads",
           "loaded": true,
           "badge": {
             "variant": "green",

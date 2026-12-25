@@ -7,7 +7,6 @@ get:
     registered but have failed events. This API route works with any Event
     Module Provider.
   x-authenticated: true
-  parameters: []
   security:
     - api_token: []
     - cookie_auth: []

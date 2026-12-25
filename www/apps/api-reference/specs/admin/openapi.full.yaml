@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.4
+  version: 2.25.5
   title: Medusa Admin API
   license:
     name: MIT
@@ -20515,6 +20515,300 @@ paths:
           $ref: '#/components/responses/500_error'
       x-workflow: removeDraftOrderActionShippingMethodWorkflow
       x-events: []
+  /admin/events/delivered:
+    get:
+      operationId: GetEventsDelivered
+      summary: List Events
+      description: Retrieve a list of events. The events can be filtered by fields such as `id`. The events can also be sorted or paginated.
+      x-authenticated: true
+      parameters:
+        - name: limit
+          in: query
+          description: Limit the number of items returned in the list.
+          required: false
+          schema:
+            type: number
+            title: limit
+            description: Limit the number of items returned in the list.
+            externalDocs:
+              url: '#pagination'
+        - name: offset
+          in: query
+          description: The number of items to skip when retrieving a list.
+          required: false
+          schema:
+            type: number
+            title: offset
+            description: The number of items to skip when retrieving a list.
+            externalDocs:
+              url: '#pagination'
+        - name: id
+          in: query
+          required: false
+          schema:
+            oneOf:
+              - type: string
+                title: id
+                description: The event's ID.
+              - type: array
+                description: The event's ID.
+                items:
+                  type: string
+                  title: id
+                  description: The id's ID.
+        - name: name
+          in: query
+          required: false
+          schema:
+            oneOf:
+              - type: string
+                title: name
+                description: The event's name.
+              - type: array
+                description: The event's name.
+                items:
+                  type: string
+                  title: name
+                  description: The name's details.
+        - name: subscriber_id
+          in: query
+          required: false
+          schema:
+            oneOf:
+              - type: string
+                title: subscriber_id
+                description: The event's subscriber id.
+              - type: array
+                description: The event's subscriber id.
+                items:
+                  type: string
+                  title: subscriber_id
+                  description: The subscriber id's details.
+        - name: order
+          in: query
+          description: The field to sort the data by. By default, the sort order is ascending. To change the order to descending, prefix the field name with `-`.
+          required: false
+          schema:
+            type: string
+            title: order
+            description: The field to sort the data by. By default, the sort order is ascending. To change the order to descending, prefix the field name with `-`.
+            externalDocs:
+              url: '#pagination'
+      security:
+        - api_token: []
+        - cookie_auth: []
+        - jwt_token: []
+      x-codeSamples:
+        - lang: JavaScript
+          label: JS SDK
+          source: |-
+            import Medusa from "@medusajs/js-sdk"
+
+            export const sdk = new Medusa({
+              baseUrl: import.meta.env.VITE_BACKEND_URL || "/",
+              debug: import.meta.env.DEV,
+              auth: {
+                type: "session",
+              },
+            })
+
+            sdk.admin.event.listDelivered({
+              name: "order.placed",
+              limit: 10,
+              offset: 0,
+            })
+            .then(({ events, count, limit, offset }) => {
+              console.log(events)
+            })
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl '{backend_url}/admin/events/delivered' \
+            -H 'Authorization: Bearer {access_token}'
+      tags:
+        - Events
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - type: object
+                    description: SUMMARY
+                    required:
+                      - limit
+                      - offset
+                      - count
+                    properties:
+                      limit:
+                        type: number
+                        title: limit
+                        description: The maximum number of items retrieved.
+                      offset:
+                        type: number
+                        title: offset
+                        description: The number of items to skip before retrieving the returned items.
+                      count:
+                        type: number
+                        title: count
+                        description: The total number of items.
+                      estimate_count:
+                        type: number
+                        title: estimate_count
+                        description: The event's estimate count.
+                        deprecated: true
+                        x-featureFlag: index_engine
+                  - type: object
+                    description: SUMMARY
+                    required:
+                      - events
+                    properties:
+                      events:
+                        type: array
+                        description: The event's events.
+                        items:
+                          $ref: '#/components/schemas/AdminDeliveredEvent'
+        '400':
+          $ref: '#/components/responses/400_error'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not_found_error'
+        '409':
+          $ref: '#/components/responses/invalid_state_error'
+        '422':
+          $ref: '#/components/responses/invalid_request_error'
+        '500':
+          $ref: '#/components/responses/500_error'
+      x-allowed:
+        - id
+        - delivered_at
+      x-since: 2.26.0
+  /admin/events/delivered/{id}:
+    get:
+      operationId: GetEventsDeliveredId
+      summary: List Delivereds
+      description: Retrieve a list of delivereds in a event. The delivereds can be filtered by fields like FILTER FIELDS. The delivereds can also be paginated.
+      x-authenticated: true
+      parameters:
+        - name: id
+          in: path
+          description: The event's ID.
+          required: true
+          schema:
+            type: string
+      security:
+        - api_token: []
+        - cookie_auth: []
+        - jwt_token: []
+      x-codeSamples:
+        - lang: JavaScript
+          label: JS SDK
+          source: |-
+            import Medusa from "@medusajs/js-sdk"
+
+            export const sdk = new Medusa({
+              baseUrl: import.meta.env.VITE_BACKEND_URL || "/",
+              debug: import.meta.env.DEV,
+              auth: {
+                type: "session",
+              },
+            })
+
+            sdk.admin.event.retrieveDelivered("evbus_123")
+            .then(({ event }) => {
+              console.log(event)
+            })
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl '{backend_url}/admin/events/delivered/{id}' \
+            -H 'Authorization: Bearer {access_token}'
+      tags:
+        - Events
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminDeliveredEventResponse'
+        '400':
+          $ref: '#/components/responses/400_error'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not_found_error'
+        '409':
+          $ref: '#/components/responses/invalid_state_error'
+        '422':
+          $ref: '#/components/responses/invalid_request_error'
+        '500':
+          $ref: '#/components/responses/500_error'
+      x-since: 2.26.0
+  /admin/events/delivered/{id}/payload:
+    get:
+      operationId: GetEventsDeliveredIdPayload
+      summary: List Payloads
+      description: Retrieve a list of payloads in a event. The payloads can be filtered by fields like FILTER FIELDS. The payloads can also be paginated.
+      x-authenticated: true
+      parameters:
+        - name: id
+          in: path
+          description: The event's ID.
+          required: true
+          schema:
+            type: string
+      security:
+        - api_token: []
+        - cookie_auth: []
+        - jwt_token: []
+      x-codeSamples:
+        - lang: JavaScript
+          label: JS SDK
+          source: |-
+            import Medusa from "@medusajs/js-sdk"
+
+            export const sdk = new Medusa({
+              baseUrl: import.meta.env.VITE_BACKEND_URL || "/",
+              debug: import.meta.env.DEV,
+              auth: {
+                type: "session",
+              },
+            })
+
+            sdk.admin.event.retrieveDeliveredPayload("evbus_123")
+            .then(({ payload }) => {
+              console.log(payload)
+            })
+        - lang: Shell
+          label: cURL
+          source: |-
+            curl '{backend_url}/admin/events/delivered/{id}/payload' \
+            -H 'Authorization: Bearer {access_token}'
+      tags:
+        - Events
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminDeliveredEventPayloadResponse'
+        '400':
+          $ref: '#/components/responses/400_error'
+        '401':
+          $ref: '#/components/responses/unauthorized'
+        '404':
+          $ref: '#/components/responses/not_found_error'
+        '409':
+          $ref: '#/components/responses/invalid_state_error'
+        '422':
+          $ref: '#/components/responses/invalid_request_error'
+        '500':
+          $ref: '#/components/responses/500_error'
+      x-since: 2.26.0
   /admin/events/failed:
     get:
       operationId: GetEventsFailed
@@ -20594,6 +20888,31 @@ paths:
                   type: string
                   title: subscriber_id
                   description: A subscriber's ID.
+        - name: failed_at
+          in: query
+          description: A date range filter, with dates as ISO 8601 strings.
+          required: false
+          schema:
+            type: object
+            description: A date range filter, with dates as ISO 8601 strings.
+            x-schemaName: AdminFailedEventDateRange
+            properties:
+              $gt:
+                type: string
+                title: $gt
+                description: Filter by values greater than this parameter. Useful for numbers and dates only.
+              $gte:
+                type: string
+                title: $gte
+                description: Filter by values greater than or equal to this parameter. Useful for numbers and dates only.
+              $lt:
+                type: string
+                title: $lt
+                description: Filter by values less than this parameter. Useful for numbers and dates only.
+              $lte:
+                type: string
+                title: $lte
+                description: Filter by values less than or equal to this parameter. Useful for numbers and dates only.
       security:
         - api_token: []
         - cookie_auth: []
@@ -20691,7 +21010,6 @@ paths:
       summary: Discard Failed Events
       description: Delete failed events by their IDs. Deleted events can't be retried afterwards. This API route only works with the Postgres Event Module.
       x-authenticated: true
-      parameters: []
       security:
         - api_token: []
         - cookie_auth: []
@@ -20760,7 +21078,6 @@ paths:
       summary: Retry Failed Events
       description: Queue failed events for delivery again, either by filters or all of them. Subscribers that already succeeded don't run again, and events that have no subscriber left to run remain failed. This API route only works with the Postgres Event Module.
       x-authenticated: true
-      parameters: []
       security:
         - api_token: []
         - cookie_auth: []
@@ -20839,7 +21156,6 @@ paths:
       summary: Preview Failed Events Retry
       description: Retrieve how many failed events would be delivered again if you retry them, either by filters or all of them. This doesn't retry the events. This API route only works with the Postgres Event Module.
       x-authenticated: true
-      parameters: []
       security:
         - api_token: []
         - cookie_auth: []
@@ -21207,7 +21523,6 @@ paths:
       summary: List Event Subscribers
       description: Retrieve the list of event subscribers registered on the Medusa instance that handles the request, along with subscribers that are no longer registered but have failed events. This API route works with any Event Module Provider.
       x-authenticated: true
-      parameters: []
       security:
         - api_token: []
         - cookie_auth: []
@@ -21263,7 +21578,6 @@ paths:
       summary: Get Events Summary
       description: Retrieve the number of queued events in each state, and the number of failed events. The summary is `null` if the Event Module Provider in use doesn't store events. Only the Postgres Event Module stores them.
       x-authenticated: true
-      parameters: []
       security:
         - api_token: []
         - cookie_auth: []
@@ -82164,6 +82478,194 @@ components:
           type: boolean
           title: deleted
           description: Whether the object was deleted.
+    AdminDeliveredEvent:
+      type: object
+      description: The event's events.
+      x-schemaName: AdminDeliveredEvent
+      required:
+        - errors
+        - created_at
+        - delivered_at
+        - expires_at
+        - id
+        - name
+        - failed_attempts
+        - max_attempts
+        - ordering_key
+        - completed_subscriber_ids
+      properties:
+        errors:
+          type: array
+          description: |-
+            The failure of each subscriber in the last failed attempt, if there was
+            one.
+          items:
+            $ref: '#/components/schemas/AdminFailedEventError'
+        created_at:
+          type: string
+          format: date-time
+          title: created_at
+          description: The event's created at.
+        delivered_at:
+          type: string
+          title: delivered_at
+          description: The event's delivered at.
+        expires_at:
+          type: string
+          title: expires_at
+          description: When the event can be deleted. It's deleted within a few minutes after.
+        id:
+          type: string
+          title: id
+          description: The event's ID.
+        name:
+          type: string
+          title: name
+          description: The event's name.
+        failed_attempts:
+          type: number
+          title: failed_attempts
+          description: Attempts that failed before the one that delivered it.
+        max_attempts:
+          type: number
+          title: max_attempts
+          description: The event's max attempts.
+        ordering_key:
+          type: string
+          title: ordering_key
+          description: The event's ordering key.
+        completed_subscriber_ids:
+          type: array
+          description: |-
+            Subscribers that succeeded. It's empty when the worker that delivered it
+            registered none for the event.
+          items:
+            type: string
+            title: completed_subscriber_ids
+            description: The completed subscriber id's completed subscriber ids.
+    AdminDeliveredEventDetail:
+      type: object
+      description: The event's details.
+      x-schemaName: AdminDeliveredEventDetail
+      required:
+        - subscribers
+        - data
+        - errors
+        - created_at
+        - delivered_at
+        - expires_at
+        - id
+        - name
+        - failed_attempts
+        - max_attempts
+        - ordering_key
+        - completed_subscriber_ids
+      properties:
+        subscribers:
+          type: array
+          description: The event's subscribers.
+          items:
+            $ref: '#/components/schemas/AdminDeliveredEventSubscriber'
+        data: {}
+        errors:
+          type: array
+          description: |-
+            The failure of each subscriber in the last failed attempt, if there was
+            one.
+          items:
+            $ref: '#/components/schemas/AdminFailedEventError'
+        created_at:
+          type: string
+          format: date-time
+          title: created_at
+          description: The event's created at.
+        delivered_at:
+          type: string
+          title: delivered_at
+          description: The event's delivered at.
+        expires_at:
+          type: string
+          title: expires_at
+          description: When the event can be deleted. It's deleted within a few minutes after.
+        id:
+          type: string
+          title: id
+          description: The event's ID.
+        name:
+          type: string
+          title: name
+          description: The event's name.
+        failed_attempts:
+          type: number
+          title: failed_attempts
+          description: Attempts that failed before the one that delivered it.
+        max_attempts:
+          type: number
+          title: max_attempts
+          description: The event's max attempts.
+        ordering_key:
+          type: string
+          title: ordering_key
+          description: The event's ordering key.
+        completed_subscriber_ids:
+          type: array
+          description: |-
+            Subscribers that succeeded. It's empty when the worker that delivered it
+            registered none for the event.
+          items:
+            type: string
+            title: completed_subscriber_ids
+            description: The completed subscriber id's completed subscriber ids.
+    AdminDeliveredEventPayloadResponse:
+      type: object
+      description: SUMMARY
+      x-schemaName: AdminDeliveredEventPayloadResponse
+      required:
+        - payload
+      properties:
+        payload:
+          $ref: '#/components/schemas/AdminFailedEventPayload'
+    AdminDeliveredEventResponse:
+      type: object
+      description: SUMMARY
+      x-schemaName: AdminDeliveredEventResponse
+      required:
+        - event
+      properties:
+        event:
+          $ref: '#/components/schemas/AdminDeliveredEventDetail'
+    AdminDeliveredEventSubscriber:
+      type: object
+      description: The subscriber's subscribers.
+      x-schemaName: AdminDeliveredEventSubscriber
+      required:
+        - status
+        - error
+        - id
+        - registered
+        - source
+      properties:
+        status:
+          type: string
+          description: The subscriber's status.
+          enum:
+            - succeeded
+            - failed
+            - not_run
+        error:
+          $ref: '#/components/schemas/AdminFailedEventError'
+        id:
+          type: string
+          title: id
+          description: The subscriber's ID.
+        registered:
+          type: boolean
+          title: registered
+          description: Whether the subscriber is still registered for the event.
+        source:
+          type: string
+          title: source
+          description: The subscriber's source.
     AdminDiscardFailedEvents:
       type: object
       description: The failed events to discard.
@@ -82911,6 +83413,7 @@ components:
         - oldest_ready_ms
         - failed
         - failed_event_names
+        - delivered_retention_minutes
       properties:
         states:
           type: object
@@ -82962,6 +83465,10 @@ components:
             type: string
             title: failed_event_names
             description: An event's name.
+        delivered_retention_minutes:
+          type: number
+          title: delivered_retention_minutes
+          description: The summary's delivered retention minutes.
     AdminEventSubscriber:
       type: object
       description: The event subscriber's details.
@@ -83471,11 +83978,11 @@ components:
         - expires_at
         - id
         - name
-        - attempts
+        - errors
         - max_attempts
         - ordering_key
         - completed_subscriber_ids
-        - errors
+        - attempts
         - last_error
         - missing_subscriber_ids
         - can_retry
@@ -83567,16 +84074,21 @@ components:
           description: Whether the event has a subscriber to run when it's retried. It's also `true` when a subscriber without an ID failed, as it's not possible to check whether that subscriber is still registered.
     AdminFailedEventError:
       type: object
-      description: The error that the subscriber failed with.
+      description: The error's errors.
       x-schemaName: AdminFailedEventError
       required:
         - stack
+        - subscriber_id
         - message
       properties:
         stack:
           type: string
           title: stack
-          description: The error's stack trace. It's `null` when the error has none, or when the user doesn't have the `event_payload:read` policy.
+          description: The error's stack.
+        subscriber_id:
+          type: string
+          title: subscriber_id
+          description: The error's subscriber id.
         message:
           type: string
           title: message
@@ -83623,17 +84135,16 @@ components:
           $ref: '#/components/schemas/AdminFailedEventDateRange'
     AdminFailedEventPayload:
       type: object
-      description: The failed event's payload.
+      description: The event's payload.
       x-schemaName: AdminFailedEventPayload
       required:
         - data
         - metadata
       properties:
-        data:
-          description: The event's data payload, without hidden values.
+        data: {}
         metadata:
           type: object
-          description: The event's metadata, such as the ID of the group it belongs to.
+          description: The payload's metadata.
     AdminFailedEventPayloadResponse:
       type: object
       description: The failed event's payload.

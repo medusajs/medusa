@@ -16,7 +16,8 @@
  *     description: The subscriber's ID. It's `null` if the subscriber was registered without an ID.
  *   status:
  *     type: string
- *     description: The subscriber's status. `succeeded` means it won't run again on retry, `failed` means it failed in the last attempt, `unfinished` means it hasn't completed, such as when its worker stopped, and `not_run` means it was registered after the last attempt and will run on retry.
+ *     description: The subscriber's status. `succeeded` means it won't run again on retry, `failed` means it failed in the last attempt, `unfinished` means it hasn't completed, such as when its worker
+ *       stopped, and `not_run` means it was registered after the last attempt and will run on retry.
  *     enum:
  *       - succeeded
  *       - failed

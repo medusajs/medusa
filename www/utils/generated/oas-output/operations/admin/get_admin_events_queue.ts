@@ -2,7 +2,8 @@
  * @oas [get] /admin/events/queue
  * operationId: GetEventsQueue
  * summary: List Queued Events
- * description: Retrieve a list of stored events that haven't failed, with those closest to delivery first. The events can be filtered by fields such as `name` or `state`. The events can also be paginated. This API route only works with the Postgres Event Module.
+ * description: Retrieve a list of stored events that haven't failed, with those closest to delivery first. The events can be filtered by fields such as `name` or `state`. The events can also be
+ *   paginated. This API route only works with the Postgres Event Module.
  * x-authenticated: true
  * parameters:
  *   - name: limit

@@ -828,6 +828,13 @@ export const apiRefPaths = {
             "title": "Get Events Summary",
             "method": "get"
           },
+          "GetEventsDeliveredId": {
+            "slug": "list-delivereds",
+            "path": "/admin/events/list-delivereds",
+            "oldHash": "events_geteventsdeliveredid",
+            "title": "List Delivereds",
+            "method": "get"
+          },
           "GetEventsSubscribers": {
             "slug": "list-event-subscribers",
             "path": "/admin/events/list-event-subscribers",
@@ -835,11 +842,25 @@ export const apiRefPaths = {
             "title": "List Event Subscribers",
             "method": "get"
           },
+          "GetEventsDelivered": {
+            "slug": "list-events",
+            "path": "/admin/events/list-events",
+            "oldHash": "events_geteventsdelivered",
+            "title": "List Events",
+            "method": "get"
+          },
           "GetEventsFailed": {
             "slug": "list-failed-events",
             "path": "/admin/events/list-failed-events",
             "oldHash": "events_geteventsfailed",
             "title": "List Failed Events",
+            "method": "get"
+          },
+          "GetEventsDeliveredIdPayload": {
+            "slug": "list-payloads",
+            "path": "/admin/events/list-payloads",
+            "oldHash": "events_geteventsdeliveredidpayload",
+            "title": "List Payloads",
             "method": "get"
           },
           "GetEventsQueue": {
@@ -4403,8 +4424,11 @@ export const apiRefRedirects = {
     "events_geteventsfailedid": "/admin/events/get-a-failed-event",
     "events_geteventsfailedidpayload": "/admin/events/get-a-failed-events-payload",
     "events_geteventssummary": "/admin/events/get-events-summary",
+    "events_geteventsdeliveredid": "/admin/events/list-delivereds",
     "events_geteventssubscribers": "/admin/events/list-event-subscribers",
+    "events_geteventsdelivered": "/admin/events/list-events",
     "events_geteventsfailed": "/admin/events/list-failed-events",
+    "events_geteventsdeliveredidpayload": "/admin/events/list-payloads",
     "events_geteventsqueue": "/admin/events/list-queued-events",
     "events_posteventsfaileddiscard": "/admin/events/discard-failed-events",
     "events_posteventsfailedretrypreview": "/admin/events/preview-failed-events-retry",

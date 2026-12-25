@@ -1,16 +1,19 @@
 type: object
-description: The error that the subscriber failed with.
+description: The error's errors.
 x-schemaName: AdminFailedEventError
 required:
   - stack
+  - subscriber_id
   - message
 properties:
   stack:
     type: string
     title: stack
-    description: >-
-      The error's stack trace. It's `null` when the error has none, or when the
-      user doesn't have the `event_payload:read` policy.
+    description: The error's stack.
+  subscriber_id:
+    type: string
+    title: subscriber_id
+    description: The error's subscriber id.
   message:
     type: string
     title: message

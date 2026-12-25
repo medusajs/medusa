@@ -35,7 +35,8 @@
  *   unverified_count:
  *     type: number
  *     title: unverified_count
- *     description: The number of events to retry that have a failed subscriber without an ID that isn't registered on this instance. If no worker registers the subscriber either, it never handles the events, and events with no other subscriber left are deleted.
+ *     description: The number of events to retry that have a failed subscriber without an ID that isn't registered on this instance. If no worker registers the subscriber either, it never handles the
+ *       events, and events with no other subscriber left are deleted.
  * 
 */
 
