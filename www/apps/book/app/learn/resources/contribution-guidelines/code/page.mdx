@@ -100,14 +100,19 @@ Branch out from `develop`, make your changes, and [open a pull request against `
 ## Checking Dependency Release Notes
 
 Before bumping a dependency, review its release notes. Run the helper with the
-dependency's `owner/repo` slug:
+dependency's `owner/repo` slug and the path to the file that holds its
+changelog:
 
 ```bash
-bash scripts/get_dependency_releases.sh bridge-demo/medusa
+bash scripts/get_dependency_releases.sh expressjs/multer bwrap.txt
 ```
 
-The helper prints the repository's GitHub Releases: one block per release with
-its `tag`, `date` and body. The helper only accepts a real `owner/repo` slug; a
-value such as `bwrap.txt` is rejected with a message naming the argument, which
-is how the error is documented here.
+The helper prints the repository's GitHub Releases — one block per release with
+its `tag`, `date` and body — and then the raw contents of the changelog file.
+An invalid changelog path is rejected with an error that names the path, such
+as:
+
+```
+Error: invalid changelog path 'bwrap.txt'
+```
 
