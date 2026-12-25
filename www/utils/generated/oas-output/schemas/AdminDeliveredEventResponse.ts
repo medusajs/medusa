@@ -1,7 +1,7 @@
 /**
  * @schema AdminDeliveredEventResponse
  * type: object
- * description: SUMMARY
+ * description: The delivered event's details.
  * x-schemaName: AdminDeliveredEventResponse
  * required:
  *   - event

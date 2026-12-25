@@ -1,8 +1,8 @@
 /**
  * @oas [get] /admin/events/delivered
  * operationId: GetEventsDelivered
- * summary: List Events
- * description: Retrieve a list of events. The events can be filtered by fields such as `id`. The events can also be sorted or paginated.
+ * summary: List Delivered Events
+ * description: Retrieve a list of delivered events that are still kept. The events can be filtered by fields such as `id`. The events can also be sorted or paginated. This API route only works with the Postgres Event Module, which only keeps delivered events if its `deliveredRetentionMinutes` option is set.
  * x-authenticated: true
  * parameters:
  *   - name: limit
@@ -32,13 +32,13 @@
  *       oneOf:
  *         - type: string
  *           title: id
- *           description: The event's ID.
+ *           description: Filter by an event's ID.
  *         - type: array
- *           description: The event's ID.
+ *           description: Filter by event IDs.
  *           items:
  *             type: string
  *             title: id
- *             description: The id's ID.
+ *             description: An event's ID.
  *   - name: name
  *     in: query
  *     required: false
@@ -46,13 +46,13 @@
  *       oneOf:
  *         - type: string
  *           title: name
- *           description: The event's name.
+ *           description: Filter by an event's name.
  *         - type: array
- *           description: The event's name.
+ *           description: Filter by event names.
  *           items:
  *             type: string
  *             title: name
- *             description: The name's details.
+ *             description: An event's name.
  *   - name: subscriber_id
  *     in: query
  *     required: false
@@ -60,21 +60,21 @@
  *       oneOf:
  *         - type: string
  *           title: subscriber_id
- *           description: The event's subscriber id.
+ *           description: Filter by the ID of a subscriber that succeeded.
  *         - type: array
- *           description: The event's subscriber id.
+ *           description: Filter by the IDs of subscribers that succeeded.
  *           items:
  *             type: string
  *             title: subscriber_id
- *             description: The subscriber id's details.
+ *             description: A subscriber's ID.
  *   - name: order
  *     in: query
- *     description: The field to sort the data by. By default, the sort order is ascending. To change the order to descending, prefix the field name with `-`.
+ *     description: The field to sort the events by. It can be `delivered_at` for the oldest deliveries first, or `-delivered_at` for the newest first. By default, it's `-delivered_at`.
  *     required: false
  *     schema:
  *       type: string
  *       title: order
- *       description: The field to sort the data by. By default, the sort order is ascending. To change the order to descending, prefix the field name with `-`.
+ *       description: The field to sort the events by. It can be `delivered_at` for the oldest deliveries first, or `-delivered_at` for the newest first. By default, it's `-delivered_at`.
  *       externalDocs:
  *         url: "#pagination"
  * security:
@@ -118,7 +118,7 @@
  *         schema:
  *           allOf:
  *             - type: object
- *               description: SUMMARY
+ *               description: The pagination details.
  *               required:
  *                 - limit
  *                 - offset
@@ -139,17 +139,17 @@
  *                 estimate_count:
  *                   type: number
  *                   title: estimate_count
- *                   description: The event's estimate count.
+ *                   description: The estimated total number of items.
  *                   deprecated: true
  *                   x-featureFlag: index_engine
  *             - type: object
- *               description: SUMMARY
+ *               description: The paginated list of delivered events.
  *               required:
  *                 - events
  *               properties:
  *                 events:
  *                   type: array
- *                   description: The event's events.
+ *                   description: The list of delivered events.
  *                   items:
  *                     $ref: "#/components/schemas/AdminDeliveredEvent"
  *   "400":

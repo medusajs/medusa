@@ -1161,6 +1161,26 @@ const generatedgeneratedAdminSidebarSidebar = {
       "children": [
         {
           "type": "link",
+          "path": "/admin/events/get-a-delivered-event",
+          "title": "Get a Delivered Event",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
+          "path": "/admin/events/get-a-delivered-events-payload",
+          "title": "Get a Delivered Event's Payload",
+          "loaded": true,
+          "badge": {
+            "variant": "green",
+            "text": "Get"
+          }
+        },
+        {
+          "type": "link",
           "path": "/admin/events/get-a-failed-event",
           "title": "Get a Failed Event",
           "loaded": true,
@@ -1191,8 +1211,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/events/list-delivereds",
-          "title": "List Delivereds",
+          "path": "/admin/events/list-delivered-events",
+          "title": "List Delivered Events",
           "loaded": true,
           "badge": {
             "variant": "green",
@@ -1211,28 +1231,8 @@ const generatedgeneratedAdminSidebarSidebar = {
         },
         {
           "type": "link",
-          "path": "/admin/events/list-events",
-          "title": "List Events",
-          "loaded": true,
-          "badge": {
-            "variant": "green",
-            "text": "Get"
-          }
-        },
-        {
-          "type": "link",
           "path": "/admin/events/list-failed-events",
           "title": "List Failed Events",
-          "loaded": true,
-          "badge": {
-            "variant": "green",
-            "text": "Get"
-          }
-        },
-        {
-          "type": "link",
-          "path": "/admin/events/list-payloads",
-          "title": "List Payloads",
           "loaded": true,
           "badge": {
             "variant": "green",

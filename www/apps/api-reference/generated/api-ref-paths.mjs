@@ -807,6 +807,20 @@ export const apiRefPaths = {
         "path": "/admin/events",
         "schemaPath": null,
         "operations": {
+          "GetEventsDeliveredId": {
+            "slug": "get-a-delivered-event",
+            "path": "/admin/events/get-a-delivered-event",
+            "oldHash": "events_geteventsdeliveredid",
+            "title": "Get a Delivered Event",
+            "method": "get"
+          },
+          "GetEventsDeliveredIdPayload": {
+            "slug": "get-a-delivered-events-payload",
+            "path": "/admin/events/get-a-delivered-events-payload",
+            "oldHash": "events_geteventsdeliveredidpayload",
+            "title": "Get a Delivered Event's Payload",
+            "method": "get"
+          },
           "GetEventsFailedId": {
             "slug": "get-a-failed-event",
             "path": "/admin/events/get-a-failed-event",
@@ -828,11 +842,11 @@ export const apiRefPaths = {
             "title": "Get Events Summary",
             "method": "get"
           },
-          "GetEventsDeliveredId": {
-            "slug": "list-delivereds",
-            "path": "/admin/events/list-delivereds",
-            "oldHash": "events_geteventsdeliveredid",
-            "title": "List Delivereds",
+          "GetEventsDelivered": {
+            "slug": "list-delivered-events",
+            "path": "/admin/events/list-delivered-events",
+            "oldHash": "events_geteventsdelivered",
+            "title": "List Delivered Events",
             "method": "get"
           },
           "GetEventsSubscribers": {
@@ -842,25 +856,11 @@ export const apiRefPaths = {
             "title": "List Event Subscribers",
             "method": "get"
           },
-          "GetEventsDelivered": {
-            "slug": "list-events",
-            "path": "/admin/events/list-events",
-            "oldHash": "events_geteventsdelivered",
-            "title": "List Events",
-            "method": "get"
-          },
           "GetEventsFailed": {
             "slug": "list-failed-events",
             "path": "/admin/events/list-failed-events",
             "oldHash": "events_geteventsfailed",
             "title": "List Failed Events",
-            "method": "get"
-          },
-          "GetEventsDeliveredIdPayload": {
-            "slug": "list-payloads",
-            "path": "/admin/events/list-payloads",
-            "oldHash": "events_geteventsdeliveredidpayload",
-            "title": "List Payloads",
             "method": "get"
           },
           "GetEventsQueue": {
@@ -4421,14 +4421,14 @@ export const apiRefRedirects = {
     "draft-orders_deletedraftordersideditshippingmethodsmethodmethod_id": "/admin/draft-orders/remove-shipping-method",
     "draft-orders_draftorder_schema": "/admin/draft-orders/schema",
     "draft-orders": "/admin/draft-orders",
+    "events_geteventsdeliveredid": "/admin/events/get-a-delivered-event",
+    "events_geteventsdeliveredidpayload": "/admin/events/get-a-delivered-events-payload",
     "events_geteventsfailedid": "/admin/events/get-a-failed-event",
     "events_geteventsfailedidpayload": "/admin/events/get-a-failed-events-payload",
     "events_geteventssummary": "/admin/events/get-events-summary",
-    "events_geteventsdeliveredid": "/admin/events/list-delivereds",
+    "events_geteventsdelivered": "/admin/events/list-delivered-events",
     "events_geteventssubscribers": "/admin/events/list-event-subscribers",
-    "events_geteventsdelivered": "/admin/events/list-events",
     "events_geteventsfailed": "/admin/events/list-failed-events",
-    "events_geteventsdeliveredidpayload": "/admin/events/list-payloads",
     "events_geteventsqueue": "/admin/events/list-queued-events",
     "events_posteventsfaileddiscard": "/admin/events/discard-failed-events",
     "events_posteventsfailedretrypreview": "/admin/events/preview-failed-events-retry",

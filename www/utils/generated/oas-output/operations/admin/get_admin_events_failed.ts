@@ -80,11 +80,11 @@
  *             description: A subscriber's ID.
  *   - name: failed_at
  *     in: query
- *     description: A date range filter, with dates as ISO 8601 strings.
+ *     description: Filter by the date the event's last attempt failed. Dates are ISO 8601 strings.
  *     required: false
  *     schema:
  *       type: object
- *       description: A date range filter, with dates as ISO 8601 strings.
+ *       description: Filter by the date the event's last attempt failed. Dates are ISO 8601 strings.
  *       x-schemaName: AdminFailedEventDateRange
  *       properties:
  *         $gt:

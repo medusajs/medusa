@@ -7,10 +7,11 @@
  *   - data
  *   - metadata
  * properties:
- *   data: {}
+ *   data:
+ *     description: The event's data payload, without hidden values.
  *   metadata:
  *     type: object
- *     description: The payload's metadata.
+ *     description: The event's metadata, such as the ID of the group it belongs to.
  * 
 */
 

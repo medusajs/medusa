@@ -67,4 +67,6 @@ properties:
   delivered_retention_minutes:
     type: number
     title: delivered_retention_minutes
-    description: The summary's delivered retention minutes.
+    description: >-
+      The number of minutes that delivered events are kept. It's `null` when
+      events are deleted once they're delivered.

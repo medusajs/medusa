@@ -1,7 +1,7 @@
 /**
  * @schema AdminDeliveredEventPayloadResponse
  * type: object
- * description: SUMMARY
+ * description: The delivered event's payload.
  * x-schemaName: AdminDeliveredEventPayloadResponse
  * required:
  *   - payload

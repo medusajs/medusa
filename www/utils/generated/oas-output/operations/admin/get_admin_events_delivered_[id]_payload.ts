@@ -1,13 +1,13 @@
 /**
  * @oas [get] /admin/events/delivered/{id}/payload
  * operationId: GetEventsDeliveredIdPayload
- * summary: List Payloads
- * description: Retrieve a list of payloads in a event. The payloads can be filtered by fields like FILTER FIELDS. The payloads can also be paginated.
+ * summary: Get a Delivered Event's Payload
+ * description: Retrieve the full data and metadata of a delivered event, without hiding sensitive values. If Role-Based Access Control (RBAC) is enabled, the user must have the `event_payload:read` policy. This API route only works with the Postgres Event Module, which only keeps delivered events if its `deliveredRetentionMinutes` option is set.
  * x-authenticated: true
  * parameters:
  *   - name: id
  *     in: path
- *     description: The event's ID.
+ *     description: The delivered event's ID.
  *     required: true
  *     schema:
  *       type: string
