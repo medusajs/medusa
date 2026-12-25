@@ -1,5 +1,14 @@
 # @medusajs/utils
 
+## 2.25.5
+
+### Patch Changes
+
+- [#18551](https://github.com/medusajs/medusa/pull/18551) [`611af9c`](https://github.com/medusajs/medusa/commit/611af9c1cb4731ea025bbfd4786d91fc42b49c85) Thanks [@sradevski](https://github.com/sradevski)! - fix(utils): load cascading soft delete and restore relations with one query per relation and level
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.5
+
 ## 2.25.4
 
 ### Patch Changes

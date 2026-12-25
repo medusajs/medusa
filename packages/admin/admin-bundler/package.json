@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/admin-bundler",
-  "version": "2.25.4",
+  "version": "2.25.5",
   "description": "Bundler for the Medusa admin dashboard.",
   "author": "Kasper Kristensen <kasper@medusajs.com>",
   "scripts": {
@@ -26,13 +26,13 @@
   "llmsFull": "https://docs.medusajs.com/llms-full.txt",
   "mcpServer": "https://docs.medusajs.com/mcp",
   "devDependencies": {
-    "@medusajs/types": "2.25.4"
+    "@medusajs/types": "2.25.5"
   },
   "dependencies": {
-    "@medusajs/admin-shared": "2.25.4",
-    "@medusajs/admin-vite-plugin": "2.25.4",
-    "@medusajs/dashboard": "2.25.4",
-    "@medusajs/ui-preset": "2.25.4",
+    "@medusajs/admin-shared": "2.25.5",
+    "@medusajs/admin-vite-plugin": "2.25.5",
+    "@medusajs/dashboard": "2.25.5",
+    "@medusajs/ui-preset": "2.25.5",
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.3.0",
     "compression": "^1.8.2",
