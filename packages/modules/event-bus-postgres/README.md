@@ -105,7 +105,7 @@ The provider reads the same emit options as `@medusajs/event-bus-redis`, with th
 | `orderingKey`                    | Delivers the events that share this key one at a time, in order. Only this provider reads it. See [Ordering](#ordering).                                                                                                                            |
 | `deleteOnDelivery`               | Deletes the event once it's delivered, whatever the `deliveredRetentionMinutes`. Only this provider reads it. See [Delivered events](#delivered-events).                                                                                            |
 
-Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
+Other BullMQ options, such as `removeOnComplete`, are ignored with a warning. `removeOnFail` is ignored without one, since Medusa sets it on payment webhook events: failed events are always kept as [dead letters](#dead-letters).
 
 Grouped events (emitted with `metadata.eventGroupId`) are stored until `releaseGroupedEvents` makes them deliverable or `clearGroupedEvents` removes them. A group expires after 24 hours, or after `groupedEventsTTL` seconds if that is longer (at most one year). An expired group can't be released, and is removed within the hour.
 
