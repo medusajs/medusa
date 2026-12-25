@@ -1,6 +1,7 @@
 import { Knex } from "@medusajs/deps/mikro-orm/knex"
 import { CrossModuleJoinSpec } from "@medusajs/types"
 import { MedusaError } from "../../../common"
+import { assertSafeQueryKey } from "../assert-safe-query-keys"
 
 export type SqlFragment = {
   sql: string
@@ -129,6 +130,8 @@ export function buildTargetSoftDeleteSql(
 }
 
 export function quoteIdentifier(identifier: string): string {
+  assertSafeQueryKey(identifier)
+
   return `"${identifier.replace(/"/g, '""')}"`
 }
 

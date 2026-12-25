@@ -44,6 +44,12 @@ describe("cross-module-query", () => {
       ])
     })
 
+    it("should refuse a placeholder in a filter key", () => {
+      expect(() =>
+        buildTargetFilterSql("product", { "handle??": "premium" })
+      ).toThrow(/Invalid query key/)
+    })
+
     it("should apply operator filters", () => {
       const qb = buildMockQueryBuilder()
 
