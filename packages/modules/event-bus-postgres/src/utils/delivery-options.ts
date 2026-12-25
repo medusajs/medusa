@@ -18,6 +18,7 @@ const KNOWN_OPTIONS = new Set([
   "debounce",
   "orderingKey",
   "deleteOnDelivery",
+  "removeOnFail",
 ])
 
 /**

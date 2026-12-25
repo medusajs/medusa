@@ -103,6 +103,7 @@ describe("POST /hooks/payment/:provider", () => {
       {
         attempts: 2,
         delay: 1000,
+        removeOnFail: true,
       }
     )
     expect(res.sendStatus).toHaveBeenCalledWith(200)
