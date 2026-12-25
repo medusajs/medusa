@@ -18,7 +18,7 @@ const modules = [] as InputConfigModules
 if (FeatureFlag.isFeatureEnabled(EnvFeatureFlag.key)) {
   modules.push({
     key: "custom",
-    resolve: "src/modules/custom",
+    resolve: require.resolve("./src/modules/custom"),
   })
 }
 
