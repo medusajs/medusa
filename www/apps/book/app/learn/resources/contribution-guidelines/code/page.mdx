@@ -106,6 +106,9 @@ dependency's `owner/repo` slug:
 bash scripts/get_dependency_releases.sh bridge-demo/medusa
 ```
 
-The first line of output reads `=== GitHub Releases for bridge-demo/medusa (most recent 40) ===`
-and is followed by each release's tag, date, and body. A repository without
-GitHub Releases is reported as not accessible.
+The helper prints the repository's GitHub Releases: one block per release with
+its `tag`, `date` and body. Note that this reference example must be a
+literal `owner/repo`; passing a shell variable such as `$GITHUB_REPOSITORY` (as
+an earlier revision of this page did) is rejected by the review tool's Bash
+permission check. If you hit that rejection, quote the denial message verbatim
+in your review so it can be documented here.
