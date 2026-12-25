@@ -19,6 +19,7 @@ import { defineConfig } from "@medusajs/deps/mikro-orm/postgresql"
 import { BigNumberRawValue } from "@medusajs/types"
 import BigNumber from "bignumber.js"
 import { dropDatabase } from "pg-god"
+import { buildQuery } from "../../../../modules-sdk/build-query"
 import { MikroOrmBigNumberProperty } from "../../big-number-field"
 import { mikroOrmBaseRepositoryFactory } from "../../mikro-orm-repository"
 import { mikroOrmSoftDeletableFilterOptions } from "../../mikro-orm-soft-deletable-filter"
@@ -1637,6 +1638,79 @@ describe("mikroOrmRepository", () => {
       const remaining = await schemaCompositePkManager().find({ where: {} })
       expect(remaining).toHaveLength(1)
       expect(remaining[0].foo_id).toEqual("foo-2")
+    })
+  })
+
+  describe("SQL injection", () => {
+    const injectedSql = " is null; create table injected (id int); --"
+
+    const expectNotInjected = async (run: () => Promise<unknown>) => {
+      await expect(run()).rejects.toThrow()
+
+      const [{ injected }] = await orm.em
+        .getConnection()
+        .execute("select to_regclass('injected') as injected")
+      expect(injected).toBeNull()
+    }
+
+    beforeEach(async () => {
+      const seedManager = orm.em.fork()
+      await manager1().create([{ id: "1", title: "en1" }], {
+        transactionManager: seedManager,
+      })
+      await seedManager.flush()
+    })
+
+    it("should not run a filter value as SQL through a placeholder in its key", async () => {
+      const where = { "e0.title??": injectedSql }
+
+      await expectNotInjected(async () =>
+        manager1().find(buildQuery(where) as any)
+      )
+      await expectNotInjected(async () =>
+        manager1().findAndCount(buildQuery(where) as any)
+      )
+      await expectNotInjected(async () => manager1().softDelete(where as any))
+      await expectNotInjected(async () => manager1().restore(where as any))
+      await expectNotInjected(async () => manager1().delete(where as any))
+    })
+
+    it("should not run a string delete filter as SQL", async () => {
+      await expectNotInjected(async () =>
+        manager1().delete("1 = 1 or '' = ''" as any)
+      )
+
+      expect(await manager1().find({ where: {} })).toHaveLength(1)
+    })
+
+    it.each([
+      [
+        "indexHint",
+        { options: { indexHint: "; create table injected (id int); --" } },
+      ],
+      [
+        "having string",
+        {
+          options: {
+            groupBy: ["e0.id"],
+            having: "true); create table injected (id int); --",
+          },
+        },
+      ],
+      [
+        "having key",
+        {
+          options: { groupBy: ["e0.id"], having: { "e0.id??": injectedSql } },
+        },
+      ],
+      [
+        "order direction",
+        { order: { title: "asc; create table injected (id int); --" } },
+      ],
+    ])("should not run the %s config as SQL", async (_, config) => {
+      await expectNotInjected(async () =>
+        manager1().find(buildQuery({}, config as any) as any)
+      )
     })
   })
 
