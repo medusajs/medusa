@@ -1,6 +1,5 @@
 export enum Entities {
   payment = "payment",
-  payment_provider = "payment_provider",
   capture = "capture",
   refund = "refund",
   order = "order",
@@ -40,5 +39,5 @@ export const defaultAdminPaymentPaymentProviderFields = ["id", "is_enabled"]
 export const listTransformPaymentProvidersQueryConfig = {
   defaults: defaultAdminPaymentPaymentProviderFields,
   isList: true,
-  entity: Entities.payment_provider,
+  entity: "payment_provider",
 }
