@@ -1,5 +1,12 @@
 # @medusajs/admin-sdk
 
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de)]:
+  - @medusajs/admin-shared@2.25.5
+
 ## 2.25.4
 
 ### Patch Changes

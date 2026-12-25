@@ -1,5 +1,21 @@
 # @medusajs/loyalty-plugin
 
+## 2.25.5
+
+### Patch Changes
+
+- [#18575](https://github.com/medusajs/medusa/pull/18575) [`74e3675`](https://github.com/medusajs/medusa/commit/74e36757c85b8476d229bedf6aead5a72741cf64) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(loyalty-plugin): add the MWK, TJS, and XPF currencies to the admin
+
+- Updated dependencies [[`b92e5a6`](https://github.com/medusajs/medusa/commit/b92e5a6c1e35b091cf663d53bea63500c5761744), [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de)]:
+  - @medusajs/dashboard@2.25.5
+  - @medusajs/medusa@2.25.5
+  - @medusajs/cli@2.25.5
+  - @medusajs/framework@2.25.5
+  - @medusajs/test-utils@2.25.5
+  - @medusajs/admin-sdk@2.25.5
+  - @medusajs/icons@2.25.5
+  - @medusajs/ui@4.3.12
+
 ## 2.25.4
 
 ### Patch Changes

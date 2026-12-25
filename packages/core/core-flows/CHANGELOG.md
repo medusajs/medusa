@@ -1,5 +1,22 @@
 # @medusajs/core-flows
 
+## 2.25.5
+
+### Patch Changes
+
+- [#18547](https://github.com/medusajs/medusa/pull/18547) [`b92e5a6`](https://github.com/medusajs/medusa/commit/b92e5a6c1e35b091cf663d53bea63500c5761744) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows,dashboard): handle shipping options without a price in order flows
+
+- [#18539](https://github.com/medusajs/medusa/pull/18539) [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,dashboard,admin-shared): add a `deliveredRetentionMinutes` option that keeps delivered events for a number of minutes, a `deleteOnDelivery` emit option, and a list of delivered events in the admin
+
+- [#18550](https://github.com/medusajs/medusa/pull/18550) [`b1dc308`](https://github.com/medusajs/medusa/commit/b1dc308fd526e5de708d6e099506a08c1d374dd0) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): recompute a line's compare-at price when refreshing cart items
+
+- [#18549](https://github.com/medusajs/medusa/pull/18549) [`42834ae`](https://github.com/medusajs/medusa/commit/42834aea814edd894d6cccb46f61569c0247b9af) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows,types): restore a cart's addresses when a cart update is rolled back
+
+- [#18569](https://github.com/medusajs/medusa/pull/18569) [`deacd03`](https://github.com/medusajs/medusa/commit/deacd03ed16af036f2fbc725c4e858f014f85dc0) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): restore all of a cart's tax lines when an update is rolled back
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+
 ## 2.25.4
 
 ### Patch Changes

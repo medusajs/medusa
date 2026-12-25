@@ -1,5 +1,14 @@
 # @medusajs/product
 
+## 2.25.5
+
+### Patch Changes
+
+- [#18525](https://github.com/medusajs/medusa/pull/18525) [`0c7124c`](https://github.com/medusajs/medusa/commit/0c7124c3ac0137b92f3383b8711c944126214bcc) Thanks [@NicolasGorga](https://github.com/NicolasGorga)! - fix(product): delete and restore a variant's image links with the variant
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+
 ## 2.25.4
 
 ### Patch Changes

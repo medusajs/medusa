@@ -1,5 +1,19 @@
 # @medusajs/framework
 
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`611af9c`](https://github.com/medusajs/medusa/commit/611af9c1cb4731ea025bbfd4786d91fc42b49c85), [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de), [`42834ae`](https://github.com/medusajs/medusa/commit/42834aea814edd894d6cccb46f61569c0247b9af)]:
+  - @medusajs/utils@2.25.5
+  - @medusajs/types@2.25.5
+  - @medusajs/cli@2.25.5
+  - @medusajs/modules-sdk@2.25.5
+  - @medusajs/orchestration@2.25.5
+  - @medusajs/workflows-sdk@2.25.5
+  - @medusajs/deps@2.25.5
+  - @medusajs/telemetry@2.25.5
+
 ## 2.25.4
 
 ### Patch Changes

@@ -1,5 +1,75 @@
 # Change Log
 
+## 2.25.5
+
+### Patch Changes
+
+- [#18539](https://github.com/medusajs/medusa/pull/18539) [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,dashboard,admin-shared): add a `deliveredRetentionMinutes` option that keeps delivered events for a number of minutes, a `deleteOnDelivery` emit option, and a list of delivered events in the admin
+
+- Updated dependencies [[`b92e5a6`](https://github.com/medusajs/medusa/commit/b92e5a6c1e35b091cf663d53bea63500c5761744), [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de), [`b1dc308`](https://github.com/medusajs/medusa/commit/b1dc308fd526e5de708d6e099506a08c1d374dd0), [`42834ae`](https://github.com/medusajs/medusa/commit/42834aea814edd894d6cccb46f61569c0247b9af), [`deacd03`](https://github.com/medusajs/medusa/commit/deacd03ed16af036f2fbc725c4e858f014f85dc0), [`0c7124c`](https://github.com/medusajs/medusa/commit/0c7124c3ac0137b92f3383b8711c944126214bcc)]:
+  - @medusajs/core-flows@2.25.5
+  - @medusajs/event-bus-postgres@2.25.5
+  - @medusajs/product@2.25.5
+  - @medusajs/framework@2.25.5
+  - @medusajs/event-bus-redis@2.25.5
+  - @medusajs/admin-bundler@2.25.5
+  - @medusajs/cloud@2.25.5
+  - @medusajs/draft-order@2.25.5
+  - @medusajs/bundler@2.25.5
+  - @medusajs/analytics@2.25.5
+  - @medusajs/api-key@2.25.5
+  - @medusajs/audit@2.25.5
+  - @medusajs/auth@2.25.5
+  - @medusajs/cache-inmemory@2.25.5
+  - @medusajs/cache-redis@2.25.5
+  - @medusajs/caching@2.25.5
+  - @medusajs/cart@2.25.5
+  - @medusajs/currency@2.25.5
+  - @medusajs/customer@2.25.5
+  - @medusajs/event-bus-local@2.25.5
+  - @medusajs/file@2.25.5
+  - @medusajs/fulfillment@2.25.5
+  - @medusajs/index@2.25.5
+  - @medusajs/inventory@2.25.5
+  - @medusajs/link-modules@2.25.5
+  - @medusajs/locking@2.25.5
+  - @medusajs/notification@2.25.5
+  - @medusajs/order@2.25.5
+  - @medusajs/payment@2.25.5
+  - @medusajs/pricing@2.25.5
+  - @medusajs/promotion@2.25.5
+  - @medusajs/analytics-local@2.25.5
+  - @medusajs/analytics-posthog@2.25.5
+  - @medusajs/auth-emailpass@2.25.5
+  - @medusajs/auth-github@2.25.5
+  - @medusajs/auth-google@2.25.5
+  - @medusajs/auth-oidc@2.25.5
+  - @medusajs/caching-redis@2.25.5
+  - @medusajs/file-local@2.25.5
+  - @medusajs/file-s3@2.25.5
+  - @medusajs/fulfillment-manual@2.25.5
+  - @medusajs/locking-postgres@2.25.5
+  - @medusajs/locking-redis@2.25.5
+  - @medusajs/notification-local@2.25.5
+  - @medusajs/notification-sendgrid@2.25.5
+  - @medusajs/payment-adyen@2.25.5
+  - @medusajs/payment-stripe@2.25.5
+  - @medusajs/search-postgres@2.25.5
+  - @medusajs/rbac@2.25.5
+  - @medusajs/region@2.25.5
+  - @medusajs/sales-channel@2.25.5
+  - @medusajs/search@2.25.5
+  - @medusajs/settings@2.25.5
+  - @medusajs/stock-location@2.25.5
+  - @medusajs/store@2.25.5
+  - @medusajs/tax@2.25.5
+  - @medusajs/translation@2.25.5
+  - @medusajs/user@2.25.5
+  - @medusajs/workflow-engine-inmemory@2.25.5
+  - @medusajs/workflow-engine-redis@2.25.5
+  - @medusajs/workflows@2.25.5
+  - @medusajs/telemetry@2.25.5
+
 ## 2.25.4
 
 ### Patch Changes

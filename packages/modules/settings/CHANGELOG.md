@@ -1,5 +1,12 @@
 # @medusajs/settings
 
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+
 ## 2.25.4
 
 ### Patch Changes
