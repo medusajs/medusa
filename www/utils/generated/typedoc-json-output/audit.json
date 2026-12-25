@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 388,
+	"id": 389,
 	"name": "audit",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 508,
+			"id": 509,
 			"name": "AuditOutcome",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -62,7 +62,7 @@
 			}
 		},
 		{
-			"id": 509,
+			"id": 510,
 			"name": "AuditLogRequest",
 			"variant": "declaration",
 			"kind": 256,
@@ -77,7 +77,7 @@
 			},
 			"children": [
 				{
-					"id": 510,
+					"id": 511,
 					"name": "method",
 					"variant": "declaration",
 					"kind": 1024,
@@ -111,7 +111,7 @@
 					}
 				},
 				{
-					"id": 511,
+					"id": 512,
 					"name": "route",
 					"variant": "declaration",
 					"kind": 1024,
@@ -145,7 +145,7 @@
 					}
 				},
 				{
-					"id": 512,
+					"id": 513,
 					"name": "path",
 					"variant": "declaration",
 					"kind": 1024,
@@ -171,7 +171,7 @@
 					}
 				},
 				{
-					"id": 513,
+					"id": 514,
 					"name": "status_code",
 					"variant": "declaration",
 					"kind": 1024,
@@ -197,7 +197,7 @@
 					}
 				},
 				{
-					"id": 514,
+					"id": 515,
 					"name": "request_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -232,7 +232,7 @@
 					}
 				},
 				{
-					"id": 515,
+					"id": 516,
 					"name": "ip_address",
 					"variant": "declaration",
 					"kind": 1024,
@@ -267,7 +267,7 @@
 					}
 				},
 				{
-					"id": 516,
+					"id": 517,
 					"name": "user_agent",
 					"variant": "declaration",
 					"kind": 1024,
@@ -306,13 +306,13 @@
 				{
 					"title": "Properties",
 					"children": [
-						510,
 						511,
 						512,
 						513,
 						514,
 						515,
-						516
+						516,
+						517
 					]
 				}
 			],
@@ -325,7 +325,7 @@
 			]
 		},
 		{
-			"id": 466,
+			"id": 467,
 			"name": "AuditLogDTO",
 			"variant": "declaration",
 			"kind": 256,
@@ -340,7 +340,7 @@
 			},
 			"children": [
 				{
-					"id": 467,
+					"id": 468,
 					"name": "id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -374,7 +374,7 @@
 					}
 				},
 				{
-					"id": 468,
+					"id": 469,
 					"name": "started_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -406,7 +406,7 @@
 					}
 				},
 				{
-					"id": 469,
+					"id": 470,
 					"name": "ended_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -438,7 +438,7 @@
 					}
 				},
 				{
-					"id": 470,
+					"id": 471,
 					"name": "actor_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -464,7 +464,7 @@
 					}
 				},
 				{
-					"id": 471,
+					"id": 472,
 					"name": "actor_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -499,7 +499,7 @@
 					}
 				},
 				{
-					"id": 472,
+					"id": 473,
 					"name": "impersonator_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -534,7 +534,7 @@
 					}
 				},
 				{
-					"id": 473,
+					"id": 474,
 					"name": "action",
 					"variant": "declaration",
 					"kind": 1024,
@@ -576,7 +576,7 @@
 					}
 				},
 				{
-					"id": 474,
+					"id": 475,
 					"name": "resource_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -619,7 +619,7 @@
 					}
 				},
 				{
-					"id": 475,
+					"id": 476,
 					"name": "resource_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -662,7 +662,7 @@
 					}
 				},
 				{
-					"id": 476,
+					"id": 477,
 					"name": "outcome",
 					"variant": "declaration",
 					"kind": 1024,
@@ -684,13 +684,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 508,
+						"target": 509,
 						"name": "AuditOutcome",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 477,
+					"id": 478,
 					"name": "request",
 					"variant": "declaration",
 					"kind": 1024,
@@ -723,7 +723,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 509,
+								"target": 510,
 								"name": "AuditLogRequest",
 								"package": "@medusajs/types"
 							},
@@ -735,7 +735,7 @@
 					}
 				},
 				{
-					"id": 478,
+					"id": 479,
 					"name": "request_data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -786,7 +786,7 @@
 					}
 				},
 				{
-					"id": 479,
+					"id": 480,
 					"name": "response_data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -837,7 +837,7 @@
 					}
 				},
 				{
-					"id": 480,
+					"id": 481,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -892,7 +892,6 @@
 				{
 					"title": "Properties",
 					"children": [
-						467,
 						468,
 						469,
 						470,
@@ -905,7 +904,8 @@
 						477,
 						478,
 						479,
-						480
+						480,
+						481
 					]
 				}
 			],
@@ -918,7 +918,7 @@
 			]
 		},
 		{
-			"id": 517,
+			"id": 518,
 			"name": "AuditLogDateRange",
 			"variant": "declaration",
 			"kind": 256,
@@ -941,7 +941,7 @@
 			},
 			"children": [
 				{
-					"id": 518,
+					"id": 519,
 					"name": "$gt",
 					"variant": "declaration",
 					"kind": 1024,
@@ -984,7 +984,7 @@
 					}
 				},
 				{
-					"id": 519,
+					"id": 520,
 					"name": "$gte",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1027,7 +1027,7 @@
 					}
 				},
 				{
-					"id": 520,
+					"id": 521,
 					"name": "$lt",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1070,7 +1070,7 @@
 					}
 				},
 				{
-					"id": 521,
+					"id": 522,
 					"name": "$lte",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1117,10 +1117,10 @@
 				{
 					"title": "Properties",
 					"children": [
-						518,
 						519,
 						520,
-						521
+						521,
+						522
 					]
 				}
 			],
@@ -1133,7 +1133,7 @@
 			]
 		},
 		{
-			"id": 448,
+			"id": 449,
 			"name": "FilterableAuditLogProps",
 			"variant": "declaration",
 			"kind": 256,
@@ -1148,7 +1148,7 @@
 			},
 			"children": [
 				{
-					"id": 449,
+					"id": 450,
 					"name": "id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1188,7 +1188,7 @@
 					}
 				},
 				{
-					"id": 450,
+					"id": 451,
 					"name": "actor_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1228,7 +1228,7 @@
 					}
 				},
 				{
-					"id": 451,
+					"id": 452,
 					"name": "actor_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1268,7 +1268,7 @@
 					}
 				},
 				{
-					"id": 452,
+					"id": 453,
 					"name": "action",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1308,7 +1308,7 @@
 					}
 				},
 				{
-					"id": 453,
+					"id": 454,
 					"name": "resource_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1348,7 +1348,7 @@
 					}
 				},
 				{
-					"id": 454,
+					"id": 455,
 					"name": "resource_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1388,7 +1388,7 @@
 					}
 				},
 				{
-					"id": 455,
+					"id": 456,
 					"name": "outcome",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1415,7 +1415,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 508,
+								"target": 509,
 								"name": "AuditOutcome",
 								"package": "@medusajs/types"
 							},
@@ -1423,7 +1423,7 @@
 								"type": "array",
 								"elementType": {
 									"type": "reference",
-									"target": 508,
+									"target": 509,
 									"name": "AuditOutcome",
 									"package": "@medusajs/types"
 								}
@@ -1432,7 +1432,7 @@
 					}
 				},
 				{
-					"id": 456,
+					"id": 457,
 					"name": "started_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1456,13 +1456,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 517,
+						"target": 518,
 						"name": "AuditLogDateRange",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 457,
+					"id": 458,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1522,7 +1522,7 @@
 					}
 				},
 				{
-					"id": 458,
+					"id": 459,
 					"name": "q",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1554,7 +1554,6 @@
 				{
 					"title": "Properties",
 					"children": [
-						449,
 						450,
 						451,
 						452,
@@ -1563,7 +1562,8 @@
 						455,
 						456,
 						457,
-						458
+						458,
+						459
 					]
 				}
 			],
@@ -1576,7 +1576,7 @@
 			]
 		},
 		{
-			"id": 459,
+			"id": 460,
 			"name": "AuditLogFindConfig",
 			"variant": "declaration",
 			"kind": 256,
@@ -1591,7 +1591,7 @@
 			},
 			"children": [
 				{
-					"id": 460,
+					"id": 461,
 					"name": "select",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1628,7 +1628,7 @@
 							"operator": "keyof",
 							"target": {
 								"type": "reference",
-								"target": 466,
+								"target": 467,
 								"name": "AuditLogDTO",
 								"package": "@medusajs/types"
 							}
@@ -1636,7 +1636,7 @@
 					}
 				},
 				{
-					"id": 461,
+					"id": 462,
 					"name": "skip",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1673,7 +1673,7 @@
 					}
 				},
 				{
-					"id": 462,
+					"id": 463,
 					"name": "take",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1721,7 +1721,7 @@
 					}
 				},
 				{
-					"id": 463,
+					"id": 464,
 					"name": "order",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1757,14 +1757,14 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 464,
+							"id": 465,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 465,
+									"id": 466,
 									"name": "started_at",
 									"variant": "declaration",
 									"kind": 1024,
@@ -1805,7 +1805,7 @@
 								{
 									"title": "Properties",
 									"children": [
-										465
+										466
 									]
 								}
 							]
@@ -1817,10 +1817,10 @@
 				{
 					"title": "Properties",
 					"children": [
-						460,
 						461,
 						462,
-						463
+						463,
+						464
 					]
 				}
 			],
@@ -1833,7 +1833,7 @@
 			]
 		},
 		{
-			"id": 434,
+			"id": 435,
 			"name": "CreateAuditLogDTO",
 			"variant": "declaration",
 			"kind": 256,
@@ -1848,7 +1848,7 @@
 			},
 			"children": [
 				{
-					"id": 435,
+					"id": 436,
 					"name": "action",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1882,7 +1882,7 @@
 					}
 				},
 				{
-					"id": 436,
+					"id": 437,
 					"name": "actor_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1921,7 +1921,7 @@
 					}
 				},
 				{
-					"id": 437,
+					"id": 438,
 					"name": "actor_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1958,7 +1958,7 @@
 					}
 				},
 				{
-					"id": 438,
+					"id": 439,
 					"name": "impersonator_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -1995,7 +1995,7 @@
 					}
 				},
 				{
-					"id": 439,
+					"id": 440,
 					"name": "resource_type",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2040,7 +2040,7 @@
 					}
 				},
 				{
-					"id": 440,
+					"id": 441,
 					"name": "resource_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2077,7 +2077,7 @@
 					}
 				},
 				{
-					"id": 441,
+					"id": 442,
 					"name": "outcome",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2112,13 +2112,13 @@
 					],
 					"type": {
 						"type": "reference",
-						"target": 508,
+						"target": 509,
 						"name": "AuditOutcome",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 442,
+					"id": 443,
 					"name": "started_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2188,7 +2188,7 @@
 					}
 				},
 				{
-					"id": 443,
+					"id": 444,
 					"name": "ended_at",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2258,7 +2258,7 @@
 					}
 				},
 				{
-					"id": 444,
+					"id": 445,
 					"name": "request",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2285,7 +2285,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 509,
+								"target": 510,
 								"name": "AuditLogRequest",
 								"package": "@medusajs/types"
 							},
@@ -2297,7 +2297,7 @@
 					}
 				},
 				{
-					"id": 445,
+					"id": 446,
 					"name": "request_data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2350,7 +2350,7 @@
 					}
 				},
 				{
-					"id": 446,
+					"id": 447,
 					"name": "response_data",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2403,7 +2403,7 @@
 					}
 				},
 				{
-					"id": 447,
+					"id": 448,
 					"name": "metadata",
 					"variant": "declaration",
 					"kind": 1024,
@@ -2460,7 +2460,6 @@
 				{
 					"title": "Properties",
 					"children": [
-						435,
 						436,
 						437,
 						438,
@@ -2472,7 +2471,8 @@
 						444,
 						445,
 						446,
-						447
+						447,
+						448
 					]
 				}
 			],
@@ -2485,7 +2485,7 @@
 			]
 		},
 		{
-			"id": 389,
+			"id": 390,
 			"name": "IAuditModuleService",
 			"variant": "declaration",
 			"kind": 256,
@@ -2500,7 +2500,7 @@
 			},
 			"children": [
 				{
-					"id": 390,
+					"id": 391,
 					"name": "createAuditLogs",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2510,12 +2510,12 @@
 							"fileName": "audit/service.ts",
 							"line": 30,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/audit/service.ts#L30"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/audit/service.ts#L30"
 						}
 					],
 					"signatures": [
 						{
-							"id": 391,
+							"id": 392,
 							"name": "createAuditLogs",
 							"variant": "signature",
 							"kind": 4096,
@@ -2560,12 +2560,12 @@
 									"fileName": "audit/service.ts",
 									"line": 30,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/audit/service.ts#L30"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/audit/service.ts#L30"
 								}
 							],
 							"parameters": [
 								{
-									"id": 392,
+									"id": 393,
 									"name": "data",
 									"variant": "param",
 									"kind": 32768,
@@ -2583,7 +2583,7 @@
 										"types": [
 											{
 												"type": "reference",
-												"target": 434,
+												"target": 435,
 												"name": "CreateAuditLogDTO",
 												"package": "@medusajs/types"
 											},
@@ -2591,7 +2591,7 @@
 												"type": "array",
 												"elementType": {
 													"type": "reference",
-													"target": 434,
+													"target": 435,
 													"name": "CreateAuditLogDTO",
 													"package": "@medusajs/types"
 												}
@@ -2608,7 +2608,7 @@
 					]
 				},
 				{
-					"id": 393,
+					"id": 394,
 					"name": "listAuditLogs",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2618,12 +2618,12 @@
 							"fileName": "audit/service.ts",
 							"line": 45,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/audit/service.ts#L45"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/audit/service.ts#L45"
 						}
 					],
 					"signatures": [
 						{
-							"id": 394,
+							"id": 395,
 							"name": "listAuditLogs",
 							"variant": "signature",
 							"kind": 4096,
@@ -2661,12 +2661,12 @@
 									"fileName": "audit/service.ts",
 									"line": 45,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/audit/service.ts#L45"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/audit/service.ts#L45"
 								}
 							],
 							"parameters": [
 								{
-									"id": 395,
+									"id": 396,
 									"name": "filters",
 									"variant": "param",
 									"kind": 32768,
@@ -2683,13 +2683,13 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 448,
+										"target": 449,
 										"name": "FilterableAuditLogProps",
 										"package": "@medusajs/types"
 									}
 								},
 								{
-									"id": 396,
+									"id": 397,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -2706,7 +2706,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 459,
+										"target": 460,
 										"name": "AuditLogFindConfig",
 										"package": "@medusajs/types"
 									}
@@ -2724,7 +2724,7 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 466,
+											"target": 467,
 											"name": "AuditLogDTO",
 											"package": "@medusajs/types"
 										}
@@ -2737,7 +2737,7 @@
 					]
 				},
 				{
-					"id": 397,
+					"id": 398,
 					"name": "listAndCountAuditLogs",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2747,12 +2747,12 @@
 							"fileName": "audit/service.ts",
 							"line": 64,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/audit/service.ts#L64"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/audit/service.ts#L64"
 						}
 					],
 					"signatures": [
 						{
-							"id": 398,
+							"id": 399,
 							"name": "listAndCountAuditLogs",
 							"variant": "signature",
 							"kind": 4096,
@@ -2790,12 +2790,12 @@
 									"fileName": "audit/service.ts",
 									"line": 64,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/audit/service.ts#L64"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/audit/service.ts#L64"
 								}
 							],
 							"parameters": [
 								{
-									"id": 399,
+									"id": 400,
 									"name": "filters",
 									"variant": "param",
 									"kind": 32768,
@@ -2812,13 +2812,13 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 448,
+										"target": 449,
 										"name": "FilterableAuditLogProps",
 										"package": "@medusajs/types"
 									}
 								},
 								{
-									"id": 400,
+									"id": 401,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -2835,7 +2835,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 459,
+										"target": 460,
 										"name": "AuditLogFindConfig",
 										"package": "@medusajs/types"
 									}
@@ -2856,7 +2856,7 @@
 												"type": "array",
 												"elementType": {
 													"type": "reference",
-													"target": 466,
+													"target": 467,
 													"name": "AuditLogDTO",
 													"package": "@medusajs/types"
 												}
@@ -2875,7 +2875,7 @@
 					]
 				},
 				{
-					"id": 401,
+					"id": 402,
 					"name": "retrieveAuditLog",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2885,12 +2885,12 @@
 							"fileName": "audit/service.ts",
 							"line": 80,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/audit/service.ts#L80"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/audit/service.ts#L80"
 						}
 					],
 					"signatures": [
 						{
-							"id": 402,
+							"id": 403,
 							"name": "retrieveAuditLog",
 							"variant": "signature",
 							"kind": 4096,
@@ -2936,12 +2936,12 @@
 									"fileName": "audit/service.ts",
 									"line": 80,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/audit/service.ts#L80"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/audit/service.ts#L80"
 								}
 							],
 							"parameters": [
 								{
-									"id": 403,
+									"id": 404,
 									"name": "id",
 									"variant": "param",
 									"kind": 32768,
@@ -2960,7 +2960,7 @@
 									}
 								},
 								{
-									"id": 404,
+									"id": 405,
 									"name": "config",
 									"variant": "param",
 									"kind": 32768,
@@ -2977,7 +2977,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 459,
+										"target": 460,
 										"name": "AuditLogFindConfig",
 										"package": "@medusajs/types"
 									}
@@ -2993,7 +2993,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 466,
+										"target": 467,
 										"name": "AuditLogDTO",
 										"package": "@medusajs/types"
 									}
@@ -3005,7 +3005,7 @@
 					]
 				},
 				{
-					"id": 405,
+					"id": 406,
 					"name": "flush",
 					"variant": "declaration",
 					"kind": 2048,
@@ -3015,12 +3015,12 @@
 							"fileName": "audit/service.ts",
 							"line": 95,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/audit/service.ts#L95"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/audit/service.ts#L95"
 						}
 					],
 					"signatures": [
 						{
-							"id": 406,
+							"id": 407,
 							"name": "flush",
 							"variant": "signature",
 							"kind": 4096,
@@ -3049,7 +3049,7 @@
 									"fileName": "audit/service.ts",
 									"line": 95,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/audit/service.ts#L95"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/audit/service.ts#L95"
 								}
 							],
 							"type": {
@@ -3076,11 +3076,11 @@
 				{
 					"title": "Methods",
 					"children": [
-						390,
-						393,
-						397,
-						401,
-						405
+						391,
+						394,
+						398,
+						402,
+						406
 					]
 				}
 			],
@@ -3089,20 +3089,20 @@
 					"fileName": "audit/service.ts",
 					"line": 12,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/audit/service.ts#L12"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/audit/service.ts#L12"
 				}
 			],
 			"extendedTypes": [
 				{
 					"type": "reference",
-					"target": 420,
+					"target": 421,
 					"name": "IModuleService",
 					"package": "@medusajs/types"
 				}
 			]
 		},
 		{
-			"id": 564,
+			"id": 565,
 			"name": "JoinerRelationship",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -3117,7 +3117,7 @@
 			},
 			"children": [
 				{
-					"id": 566,
+					"id": 567,
 					"name": "alias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3143,7 +3143,7 @@
 					}
 				},
 				{
-					"id": 567,
+					"id": 568,
 					"name": "foreignKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3169,7 +3169,7 @@
 					}
 				},
 				{
-					"id": 568,
+					"id": 569,
 					"name": "primaryKey",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3195,7 +3195,7 @@
 					}
 				},
 				{
-					"id": 569,
+					"id": 570,
 					"name": "serviceName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3221,7 +3221,7 @@
 					}
 				},
 				{
-					"id": 570,
+					"id": 571,
 					"name": "entity",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3249,7 +3249,7 @@
 					}
 				},
 				{
-					"id": 571,
+					"id": 572,
 					"name": "inverse",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3277,7 +3277,7 @@
 					}
 				},
 				{
-					"id": 572,
+					"id": 573,
 					"name": "isList",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3305,7 +3305,7 @@
 					}
 				},
 				{
-					"id": 573,
+					"id": 574,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3353,14 +3353,14 @@
 				{
 					"title": "Properties",
 					"children": [
-						566,
 						567,
 						568,
 						569,
 						570,
 						571,
 						572,
-						573
+						573,
+						574
 					]
 				}
 			],
@@ -3373,7 +3373,7 @@
 			]
 		},
 		{
-			"id": 548,
+			"id": 549,
 			"name": "JoinerServiceConfigAlias",
 			"variant": "declaration",
 			"kind": 256,
@@ -3388,7 +3388,7 @@
 			},
 			"children": [
 				{
-					"id": 549,
+					"id": 550,
 					"name": "name",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3426,7 +3426,7 @@
 					}
 				},
 				{
-					"id": 550,
+					"id": 551,
 					"name": "entity",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3454,7 +3454,7 @@
 					}
 				},
 				{
-					"id": 551,
+					"id": 552,
 					"name": "filterable",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3485,7 +3485,7 @@
 					}
 				},
 				{
-					"id": 552,
+					"id": 553,
 					"name": "__internal",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3513,14 +3513,14 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 553,
+							"id": 554,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 554,
+									"id": 555,
 									"name": "crossjoinable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3551,7 +3551,7 @@
 									}
 								},
 								{
-									"id": 555,
+									"id": 556,
 									"name": "tableName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3579,7 +3579,7 @@
 									}
 								},
 								{
-									"id": 556,
+									"id": 557,
 									"name": "schema",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3607,7 +3607,7 @@
 									}
 								},
 								{
-									"id": 557,
+									"id": 558,
 									"name": "relations",
 									"variant": "declaration",
 									"kind": 1024,
@@ -3644,14 +3644,14 @@
 											{
 												"type": "reflection",
 												"declaration": {
-													"id": 558,
+													"id": 559,
 													"name": "__type",
 													"variant": "declaration",
 													"kind": 65536,
 													"flags": {},
 													"children": [
 														{
-															"id": 559,
+															"id": 560,
 															"name": "entity",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3677,7 +3677,7 @@
 															}
 														},
 														{
-															"id": 560,
+															"id": 561,
 															"name": "foreignKey",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3703,7 +3703,7 @@
 															}
 														},
 														{
-															"id": 561,
+															"id": 562,
 															"name": "foreignKeyOwner",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3754,7 +3754,7 @@
 															}
 														},
 														{
-															"id": 562,
+															"id": 563,
 															"name": "isList",
 															"variant": "declaration",
 															"kind": 1024,
@@ -3778,10 +3778,10 @@
 														{
 															"title": "Properties",
 															"children": [
-																559,
 																560,
 																561,
-																562
+																562,
+																563
 															]
 														}
 													]
@@ -3797,10 +3797,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										554,
 										555,
 										556,
-										557
+										557,
+										558
 									]
 								}
 							]
@@ -3808,7 +3808,7 @@
 					}
 				},
 				{
-					"id": 563,
+					"id": 564,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3856,11 +3856,11 @@
 				{
 					"title": "Properties",
 					"children": [
-						549,
 						550,
 						551,
 						552,
-						563
+						553,
+						564
 					]
 				}
 			],
@@ -3873,7 +3873,7 @@
 			]
 		},
 		{
-			"id": 522,
+			"id": 523,
 			"name": "JoinerServiceConfig",
 			"variant": "declaration",
 			"kind": 256,
@@ -3888,7 +3888,7 @@
 			},
 			"children": [
 				{
-					"id": 523,
+					"id": 524,
 					"name": "serviceName",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3914,7 +3914,7 @@
 					}
 				},
 				{
-					"id": 524,
+					"id": 525,
 					"name": "alias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -3941,7 +3941,7 @@
 						"types": [
 							{
 								"type": "reference",
-								"target": 548,
+								"target": 549,
 								"name": "JoinerServiceConfigAlias",
 								"package": "@medusajs/types"
 							},
@@ -3949,7 +3949,7 @@
 								"type": "array",
 								"elementType": {
 									"type": "reference",
-									"target": 548,
+									"target": 549,
 									"name": "JoinerServiceConfigAlias",
 									"package": "@medusajs/types"
 								}
@@ -3958,7 +3958,7 @@
 					}
 				},
 				{
-					"id": 525,
+					"id": 526,
 					"name": "fieldAlias",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4002,14 +4002,14 @@
 									{
 										"type": "reflection",
 										"declaration": {
-											"id": 526,
+											"id": 527,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 527,
+													"id": 528,
 													"name": "path",
 													"variant": "declaration",
 													"kind": 1024,
@@ -4027,7 +4027,7 @@
 													}
 												},
 												{
-													"id": 528,
+													"id": 529,
 													"name": "forwardArgumentsOnPath",
 													"variant": "declaration",
 													"kind": 1024,
@@ -4052,8 +4052,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														527,
-														528
+														528,
+														529
 													]
 												}
 											]
@@ -4067,7 +4067,7 @@
 					}
 				},
 				{
-					"id": 529,
+					"id": 530,
 					"name": "primaryKeys",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4096,7 +4096,7 @@
 					}
 				},
 				{
-					"id": 530,
+					"id": 531,
 					"name": "relationships",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4122,14 +4122,14 @@
 						"type": "array",
 						"elementType": {
 							"type": "reference",
-							"target": 564,
+							"target": 565,
 							"name": "JoinerRelationship",
 							"package": "@medusajs/types"
 						}
 					}
 				},
 				{
-					"id": 531,
+					"id": 532,
 					"name": "extends",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4156,14 +4156,14 @@
 						"elementType": {
 							"type": "reflection",
 							"declaration": {
-								"id": 532,
+								"id": 533,
 								"name": "__type",
 								"variant": "declaration",
 								"kind": 65536,
 								"flags": {},
 								"children": [
 									{
-										"id": 533,
+										"id": 534,
 										"name": "serviceName",
 										"variant": "declaration",
 										"kind": 1024,
@@ -4181,7 +4181,7 @@
 										}
 									},
 									{
-										"id": 534,
+										"id": 535,
 										"name": "entity",
 										"variant": "declaration",
 										"kind": 1024,
@@ -4201,7 +4201,7 @@
 										}
 									},
 									{
-										"id": 535,
+										"id": 536,
 										"name": "relationship",
 										"variant": "declaration",
 										"kind": 1024,
@@ -4215,7 +4215,7 @@
 										],
 										"type": {
 											"type": "reference",
-											"target": 564,
+											"target": 565,
 											"name": "JoinerRelationship",
 											"package": "@medusajs/types"
 										}
@@ -4225,9 +4225,9 @@
 									{
 										"title": "Properties",
 										"children": [
-											533,
 											534,
-											535
+											535,
+											536
 										]
 									}
 								]
@@ -4236,7 +4236,7 @@
 					}
 				},
 				{
-					"id": 536,
+					"id": 537,
 					"name": "args",
 					"variant": "declaration",
 					"kind": 1024,
@@ -4284,13 +4284,13 @@
 				{
 					"title": "Properties",
 					"children": [
-						523,
 						524,
 						525,
-						529,
+						526,
 						530,
 						531,
-						536
+						532,
+						537
 					]
 				}
 			],
@@ -4303,7 +4303,7 @@
 			]
 		},
 		{
-			"id": 542,
+			"id": 543,
 			"name": "LinkModulesExtraFields",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -4330,14 +4330,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 543,
+							"id": 544,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 544,
+									"id": 545,
 									"name": "type",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4440,7 +4440,7 @@
 									}
 								},
 								{
-									"id": 545,
+									"id": 546,
 									"name": "defaultValue",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4460,7 +4460,7 @@
 									}
 								},
 								{
-									"id": 546,
+									"id": 547,
 									"name": "nullable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4480,7 +4480,7 @@
 									}
 								},
 								{
-									"id": 547,
+									"id": 548,
 									"name": "options",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4528,10 +4528,10 @@
 								{
 									"title": "Properties",
 									"children": [
-										544,
 										545,
 										546,
-										547
+										547,
+										548
 									]
 								}
 							]
@@ -4543,7 +4543,7 @@
 			}
 		},
 		{
-			"id": 481,
+			"id": 482,
 			"name": "ModuleJoinerConfig",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -4568,7 +4568,7 @@
 						"typeArguments": [
 							{
 								"type": "reference",
-								"target": 522,
+								"target": 523,
 								"name": "JoinerServiceConfig",
 								"package": "@medusajs/types"
 							},
@@ -4600,14 +4600,14 @@
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 482,
+							"id": 483,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 483,
+									"id": 484,
 									"name": "schema",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4635,7 +4635,7 @@
 									}
 								},
 								{
-									"id": 484,
+									"id": 485,
 									"name": "idPrefixToEntityName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4671,7 +4671,7 @@
 									}
 								},
 								{
-									"id": 485,
+									"id": 486,
 									"name": "relationships",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4689,14 +4689,14 @@
 										"type": "array",
 										"elementType": {
 											"type": "reference",
-											"target": 537,
+											"target": 538,
 											"name": "ModuleJoinerRelationship",
 											"package": "@medusajs/types"
 										}
 									}
 								},
 								{
-									"id": 486,
+									"id": 487,
 									"name": "extends",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4715,14 +4715,14 @@
 										"elementType": {
 											"type": "reflection",
 											"declaration": {
-												"id": 487,
+												"id": 488,
 												"name": "__type",
 												"variant": "declaration",
 												"kind": 65536,
 												"flags": {},
 												"children": [
 													{
-														"id": 488,
+														"id": 489,
 														"name": "serviceName",
 														"variant": "declaration",
 														"kind": 1024,
@@ -4740,7 +4740,7 @@
 														}
 													},
 													{
-														"id": 489,
+														"id": 490,
 														"name": "entity",
 														"variant": "declaration",
 														"kind": 1024,
@@ -4760,7 +4760,7 @@
 														}
 													},
 													{
-														"id": 490,
+														"id": 491,
 														"name": "fieldAlias",
 														"variant": "declaration",
 														"kind": 1024,
@@ -4796,14 +4796,14 @@
 																		{
 																			"type": "reflection",
 																			"declaration": {
-																				"id": 491,
+																				"id": 492,
 																				"name": "__type",
 																				"variant": "declaration",
 																				"kind": 65536,
 																				"flags": {},
 																				"children": [
 																					{
-																						"id": 492,
+																						"id": 493,
 																						"name": "path",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -4821,7 +4821,7 @@
 																						}
 																					},
 																					{
-																						"id": 493,
+																						"id": 494,
 																						"name": "forwardArgumentsOnPath",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -4844,7 +4844,7 @@
 																						}
 																					},
 																					{
-																						"id": 494,
+																						"id": 495,
 																						"name": "isList",
 																						"variant": "declaration",
 																						"kind": 1024,
@@ -4868,9 +4868,9 @@
 																					{
 																						"title": "Properties",
 																						"children": [
-																							492,
 																							493,
-																							494
+																							494,
+																							495
 																						]
 																					}
 																				]
@@ -4884,7 +4884,7 @@
 														}
 													},
 													{
-														"id": 495,
+														"id": 496,
 														"name": "relationship",
 														"variant": "declaration",
 														"kind": 1024,
@@ -4906,7 +4906,7 @@
 															"typeArguments": [
 																{
 																	"type": "reference",
-																	"target": 537,
+																	"target": 538,
 																	"name": "ModuleJoinerRelationship",
 																	"package": "@medusajs/types"
 																},
@@ -4924,10 +4924,10 @@
 													{
 														"title": "Properties",
 														"children": [
-															488,
 															489,
 															490,
-															495
+															491,
+															496
 														]
 													}
 												]
@@ -4936,7 +4936,7 @@
 									}
 								},
 								{
-									"id": 496,
+									"id": 497,
 									"name": "serviceName",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4956,7 +4956,7 @@
 									}
 								},
 								{
-									"id": 497,
+									"id": 498,
 									"name": "primaryKeys",
 									"variant": "declaration",
 									"kind": 1024,
@@ -4979,7 +4979,7 @@
 									}
 								},
 								{
-									"id": 498,
+									"id": 499,
 									"name": "isLink",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5007,7 +5007,7 @@
 									}
 								},
 								{
-									"id": 499,
+									"id": 500,
 									"name": "linkableKeys",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5051,7 +5051,7 @@
 									}
 								},
 								{
-									"id": 500,
+									"id": 501,
 									"name": "isReadOnlyLink",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5079,7 +5079,7 @@
 									}
 								},
 								{
-									"id": 501,
+									"id": 502,
 									"name": "extraDataFields",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5110,7 +5110,7 @@
 									}
 								},
 								{
-									"id": 502,
+									"id": 503,
 									"name": "databaseClientUrl",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5141,7 +5141,7 @@
 									}
 								},
 								{
-									"id": 503,
+									"id": 504,
 									"name": "databaseConfig",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5158,14 +5158,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 504,
+											"id": 505,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 505,
+													"id": 506,
 													"name": "tableName",
 													"variant": "declaration",
 													"kind": 1024,
@@ -5193,7 +5193,7 @@
 													}
 												},
 												{
-													"id": 506,
+													"id": 507,
 													"name": "idPrefix",
 													"variant": "declaration",
 													"kind": 1024,
@@ -5221,7 +5221,7 @@
 													}
 												},
 												{
-													"id": 507,
+													"id": 508,
 													"name": "extraFields",
 													"variant": "declaration",
 													"kind": 1024,
@@ -5237,7 +5237,7 @@
 													],
 													"type": {
 														"type": "reference",
-														"target": 542,
+														"target": 543,
 														"name": "LinkModulesExtraFields",
 														"package": "@medusajs/types"
 													}
@@ -5247,9 +5247,9 @@
 												{
 													"title": "Properties",
 													"children": [
-														505,
 														506,
-														507
+														507,
+														508
 													]
 												}
 											]
@@ -5261,18 +5261,18 @@
 								{
 									"title": "Properties",
 									"children": [
-										483,
 										484,
 										485,
 										486,
-										496,
+										487,
 										497,
 										498,
 										499,
 										500,
 										501,
 										502,
-										503
+										503,
+										504
 									]
 								}
 							]
@@ -5282,7 +5282,7 @@
 			}
 		},
 		{
-			"id": 537,
+			"id": 538,
 			"name": "ModuleJoinerRelationship",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -5299,21 +5299,21 @@
 				"types": [
 					{
 						"type": "reference",
-						"target": 564,
+						"target": 565,
 						"name": "JoinerRelationship",
 						"package": "@medusajs/types"
 					},
 					{
 						"type": "reflection",
 						"declaration": {
-							"id": 538,
+							"id": 539,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 539,
+									"id": 540,
 									"name": "deleteCascade",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5341,7 +5341,7 @@
 									}
 								},
 								{
-									"id": 540,
+									"id": 541,
 									"name": "filterable",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5372,7 +5372,7 @@
 									}
 								},
 								{
-									"id": 541,
+									"id": 542,
 									"name": "hasMany",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5404,9 +5404,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										539,
 										540,
-										541
+										541,
+										542
 									]
 								}
 							]
@@ -5416,14 +5416,14 @@
 			}
 		},
 		{
-			"id": 420,
+			"id": 421,
 			"name": "IModuleService",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 421,
+					"id": 422,
 					"name": "__joinerConfig",
 					"variant": "declaration",
 					"kind": 2048,
@@ -5439,7 +5439,7 @@
 					],
 					"signatures": [
 						{
-							"id": 422,
+							"id": 423,
 							"name": "__joinerConfig",
 							"variant": "signature",
 							"kind": 4096,
@@ -5459,7 +5459,7 @@
 							],
 							"type": {
 								"type": "reference",
-								"target": 481,
+								"target": 482,
 								"name": "ModuleJoinerConfig",
 								"package": "@medusajs/types"
 							}
@@ -5467,7 +5467,7 @@
 					]
 				},
 				{
-					"id": 423,
+					"id": 424,
 					"name": "__hooks",
 					"variant": "declaration",
 					"kind": 1024,
@@ -5490,14 +5490,14 @@
 					"type": {
 						"type": "reflection",
 						"declaration": {
-							"id": 424,
+							"id": 425,
 							"name": "__type",
 							"variant": "declaration",
 							"kind": 65536,
 							"flags": {},
 							"children": [
 								{
-									"id": 425,
+									"id": 426,
 									"name": "onApplicationStart",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5514,14 +5514,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 426,
+											"id": 427,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 427,
+													"id": 428,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -5548,7 +5548,7 @@
 									}
 								},
 								{
-									"id": 428,
+									"id": 429,
 									"name": "onApplicationShutdown",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5565,14 +5565,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 429,
+											"id": 430,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 430,
+													"id": 431,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -5599,7 +5599,7 @@
 									}
 								},
 								{
-									"id": 431,
+									"id": 432,
 									"name": "onApplicationPrepareShutdown",
 									"variant": "declaration",
 									"kind": 1024,
@@ -5616,14 +5616,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 432,
+											"id": 433,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"signatures": [
 												{
-													"id": 433,
+													"id": 434,
 													"name": "__type",
 													"variant": "signature",
 													"kind": 4096,
@@ -5654,9 +5654,9 @@
 								{
 									"title": "Properties",
 									"children": [
-										425,
-										428,
-										431
+										426,
+										429,
+										432
 									]
 								}
 							]
@@ -5668,13 +5668,13 @@
 				{
 					"title": "Properties",
 					"children": [
-						423
+						424
 					]
 				},
 				{
 					"title": "Methods",
 					"children": [
-						421
+						422
 					]
 				}
 			],
@@ -5688,7 +5688,7 @@
 			"extendedBy": [
 				{
 					"type": "reference",
-					"target": 389,
+					"target": 390,
 					"name": "IAuditModuleService"
 				}
 			]
@@ -5698,45 +5698,40 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				509,
-				466,
-				517,
-				448,
-				459,
-				434,
-				389,
-				548,
-				522,
-				420
+				510,
+				467,
+				518,
+				449,
+				460,
+				435,
+				390,
+				549,
+				523,
+				421
 			]
 		},
 		{
 			"title": "Type Aliases",
 			"children": [
-				508,
-				564,
-				542,
-				481,
-				537
+				509,
+				565,
+				543,
+				482,
+				538
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"388": {
+		"389": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": ""
 		},
-		"389": {
-			"packageName": "@medusajs/types",
-			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "IAuditModuleService"
-		},
 		"390": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "IAuditModuleService.createAuditLogs"
+			"qualifiedName": "IAuditModuleService"
 		},
 		"391": {
 			"packageName": "@medusajs/types",
@@ -5746,12 +5741,12 @@
 		"392": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "data"
+			"qualifiedName": "IAuditModuleService.createAuditLogs"
 		},
 		"393": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "IAuditModuleService.listAuditLogs"
+			"qualifiedName": "data"
 		},
 		"394": {
 			"packageName": "@medusajs/types",
@@ -5761,17 +5756,17 @@
 		"395": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "filters"
+			"qualifiedName": "IAuditModuleService.listAuditLogs"
 		},
 		"396": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "config"
+			"qualifiedName": "filters"
 		},
 		"397": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "IAuditModuleService.listAndCountAuditLogs"
+			"qualifiedName": "config"
 		},
 		"398": {
 			"packageName": "@medusajs/types",
@@ -5781,17 +5776,17 @@
 		"399": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "filters"
+			"qualifiedName": "IAuditModuleService.listAndCountAuditLogs"
 		},
 		"400": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "config"
+			"qualifiedName": "filters"
 		},
 		"401": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "IAuditModuleService.retrieveAuditLog"
+			"qualifiedName": "config"
 		},
 		"402": {
 			"packageName": "@medusajs/types",
@@ -5801,32 +5796,32 @@
 		"403": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "id"
+			"qualifiedName": "IAuditModuleService.retrieveAuditLog"
 		},
 		"404": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "config"
+			"qualifiedName": "id"
 		},
 		"405": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
-			"qualifiedName": "IAuditModuleService.flush"
+			"qualifiedName": "config"
 		},
 		"406": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/service.ts",
 			"qualifiedName": "IAuditModuleService.flush"
 		},
-		"420": {
+		"407": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "IModuleService"
+			"packagePath": "src/audit/service.ts",
+			"qualifiedName": "IAuditModuleService.flush"
 		},
 		"421": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "IModuleService.__joinerConfig"
+			"qualifiedName": "IModuleService"
 		},
 		"422": {
 			"packageName": "@medusajs/types",
@@ -5836,22 +5831,22 @@
 		"423": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "IModuleService.__hooks"
+			"qualifiedName": "IModuleService.__joinerConfig"
 		},
 		"424": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "IModuleService.__hooks"
 		},
 		"425": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.onApplicationStart"
+			"qualifiedName": "__type"
 		},
 		"426": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.onApplicationStart"
 		},
 		"427": {
 			"packageName": "@medusajs/types",
@@ -5861,12 +5856,12 @@
 		"428": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.onApplicationShutdown"
+			"qualifiedName": "__type"
 		},
 		"429": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.onApplicationShutdown"
 		},
 		"430": {
 			"packageName": "@medusajs/types",
@@ -5876,12 +5871,12 @@
 		"431": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.onApplicationPrepareShutdown"
+			"qualifiedName": "__type"
 		},
 		"432": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.onApplicationPrepareShutdown"
 		},
 		"433": {
 			"packageName": "@medusajs/types",
@@ -5890,695 +5885,700 @@
 		},
 		"434": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO"
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type"
 		},
 		"435": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.action"
+			"qualifiedName": "CreateAuditLogDTO"
 		},
 		"436": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.actor_type"
+			"qualifiedName": "CreateAuditLogDTO.action"
 		},
 		"437": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.actor_id"
+			"qualifiedName": "CreateAuditLogDTO.actor_type"
 		},
 		"438": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.impersonator_id"
+			"qualifiedName": "CreateAuditLogDTO.actor_id"
 		},
 		"439": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.resource_type"
+			"qualifiedName": "CreateAuditLogDTO.impersonator_id"
 		},
 		"440": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.resource_id"
+			"qualifiedName": "CreateAuditLogDTO.resource_type"
 		},
 		"441": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.outcome"
+			"qualifiedName": "CreateAuditLogDTO.resource_id"
 		},
 		"442": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.started_at"
+			"qualifiedName": "CreateAuditLogDTO.outcome"
 		},
 		"443": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.ended_at"
+			"qualifiedName": "CreateAuditLogDTO.started_at"
 		},
 		"444": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.request"
+			"qualifiedName": "CreateAuditLogDTO.ended_at"
 		},
 		"445": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.request_data"
+			"qualifiedName": "CreateAuditLogDTO.request"
 		},
 		"446": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.response_data"
+			"qualifiedName": "CreateAuditLogDTO.request_data"
 		},
 		"447": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/mutations.ts",
-			"qualifiedName": "CreateAuditLogDTO.metadata"
+			"qualifiedName": "CreateAuditLogDTO.response_data"
 		},
 		"448": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "FilterableAuditLogProps"
+			"packagePath": "src/audit/mutations.ts",
+			"qualifiedName": "CreateAuditLogDTO.metadata"
 		},
 		"449": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "FilterableAuditLogProps.id"
+			"qualifiedName": "FilterableAuditLogProps"
 		},
 		"450": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "FilterableAuditLogProps.actor_type"
+			"qualifiedName": "FilterableAuditLogProps.id"
 		},
 		"451": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "FilterableAuditLogProps.actor_id"
+			"qualifiedName": "FilterableAuditLogProps.actor_type"
 		},
 		"452": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "FilterableAuditLogProps.action"
+			"qualifiedName": "FilterableAuditLogProps.actor_id"
 		},
 		"453": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "FilterableAuditLogProps.resource_type"
+			"qualifiedName": "FilterableAuditLogProps.action"
 		},
 		"454": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "FilterableAuditLogProps.resource_id"
+			"qualifiedName": "FilterableAuditLogProps.resource_type"
 		},
 		"455": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "FilterableAuditLogProps.outcome"
+			"qualifiedName": "FilterableAuditLogProps.resource_id"
 		},
 		"456": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "FilterableAuditLogProps.started_at"
+			"qualifiedName": "FilterableAuditLogProps.outcome"
 		},
 		"457": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "FilterableAuditLogProps.metadata"
+			"qualifiedName": "FilterableAuditLogProps.started_at"
 		},
 		"458": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "FilterableAuditLogProps.q"
+			"qualifiedName": "FilterableAuditLogProps.metadata"
 		},
 		"459": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogFindConfig"
+			"qualifiedName": "FilterableAuditLogProps.q"
 		},
 		"460": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogFindConfig.select"
+			"qualifiedName": "AuditLogFindConfig"
 		},
 		"461": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogFindConfig.skip"
+			"qualifiedName": "AuditLogFindConfig.select"
 		},
 		"462": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogFindConfig.take"
+			"qualifiedName": "AuditLogFindConfig.skip"
 		},
 		"463": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogFindConfig.order"
+			"qualifiedName": "AuditLogFindConfig.take"
 		},
 		"464": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "AuditLogFindConfig.order"
 		},
 		"465": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "__type.started_at"
+			"qualifiedName": "__type"
 		},
 		"466": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO"
+			"qualifiedName": "__type.started_at"
 		},
 		"467": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.id"
+			"qualifiedName": "AuditLogDTO"
 		},
 		"468": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.started_at"
+			"qualifiedName": "AuditLogDTO.id"
 		},
 		"469": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.ended_at"
+			"qualifiedName": "AuditLogDTO.started_at"
 		},
 		"470": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.actor_type"
+			"qualifiedName": "AuditLogDTO.ended_at"
 		},
 		"471": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.actor_id"
+			"qualifiedName": "AuditLogDTO.actor_type"
 		},
 		"472": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.impersonator_id"
+			"qualifiedName": "AuditLogDTO.actor_id"
 		},
 		"473": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.action"
+			"qualifiedName": "AuditLogDTO.impersonator_id"
 		},
 		"474": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.resource_type"
+			"qualifiedName": "AuditLogDTO.action"
 		},
 		"475": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.resource_id"
+			"qualifiedName": "AuditLogDTO.resource_type"
 		},
 		"476": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.outcome"
+			"qualifiedName": "AuditLogDTO.resource_id"
 		},
 		"477": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.request"
+			"qualifiedName": "AuditLogDTO.outcome"
 		},
 		"478": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.request_data"
+			"qualifiedName": "AuditLogDTO.request"
 		},
 		"479": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.response_data"
+			"qualifiedName": "AuditLogDTO.request_data"
 		},
 		"480": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDTO.metadata"
+			"qualifiedName": "AuditLogDTO.response_data"
 		},
 		"481": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "ModuleJoinerConfig"
+			"packagePath": "src/audit/common.ts",
+			"qualifiedName": "AuditLogDTO.metadata"
 		},
 		"482": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "ModuleJoinerConfig"
 		},
 		"483": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.schema"
+			"qualifiedName": "__type"
 		},
 		"484": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.idPrefixToEntityName"
+			"qualifiedName": "__type.schema"
 		},
 		"485": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.relationships"
+			"qualifiedName": "__type.idPrefixToEntityName"
 		},
 		"486": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.extends"
+			"qualifiedName": "__type.relationships"
 		},
 		"487": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.extends"
 		},
 		"488": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.serviceName"
+			"qualifiedName": "__type"
 		},
 		"489": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.entity"
+			"qualifiedName": "__type.serviceName"
 		},
 		"490": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.fieldAlias"
+			"qualifiedName": "__type.entity"
 		},
 		"491": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.fieldAlias"
 		},
 		"492": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.path"
+			"qualifiedName": "__type"
 		},
 		"493": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.forwardArgumentsOnPath"
+			"qualifiedName": "__type.path"
 		},
 		"494": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.isList"
+			"qualifiedName": "__type.forwardArgumentsOnPath"
 		},
 		"495": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.relationship"
+			"qualifiedName": "__type.isList"
 		},
 		"496": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.serviceName"
+			"qualifiedName": "__type.relationship"
 		},
 		"497": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.primaryKeys"
+			"qualifiedName": "__type.serviceName"
 		},
 		"498": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.isLink"
+			"qualifiedName": "__type.primaryKeys"
 		},
 		"499": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.linkableKeys"
+			"qualifiedName": "__type.isLink"
 		},
 		"500": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.isReadOnlyLink"
+			"qualifiedName": "__type.linkableKeys"
 		},
 		"501": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.extraDataFields"
+			"qualifiedName": "__type.isReadOnlyLink"
 		},
 		"502": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.databaseClientUrl"
+			"qualifiedName": "__type.extraDataFields"
 		},
 		"503": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.databaseConfig"
+			"qualifiedName": "__type.databaseClientUrl"
 		},
 		"504": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.databaseConfig"
 		},
 		"505": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.tableName"
+			"qualifiedName": "__type"
 		},
 		"506": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.idPrefix"
+			"qualifiedName": "__type.tableName"
 		},
 		"507": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.extraFields"
+			"qualifiedName": "__type.idPrefix"
 		},
 		"508": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditOutcome"
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.extraFields"
 		},
 		"509": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogRequest"
+			"qualifiedName": "AuditOutcome"
 		},
 		"510": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogRequest.method"
+			"qualifiedName": "AuditLogRequest"
 		},
 		"511": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogRequest.route"
+			"qualifiedName": "AuditLogRequest.method"
 		},
 		"512": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogRequest.path"
+			"qualifiedName": "AuditLogRequest.route"
 		},
 		"513": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogRequest.status_code"
+			"qualifiedName": "AuditLogRequest.path"
 		},
 		"514": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogRequest.request_id"
+			"qualifiedName": "AuditLogRequest.status_code"
 		},
 		"515": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogRequest.ip_address"
+			"qualifiedName": "AuditLogRequest.request_id"
 		},
 		"516": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogRequest.user_agent"
+			"qualifiedName": "AuditLogRequest.ip_address"
 		},
 		"517": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDateRange"
+			"qualifiedName": "AuditLogRequest.user_agent"
 		},
 		"518": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDateRange.$gt"
+			"qualifiedName": "AuditLogDateRange"
 		},
 		"519": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDateRange.$gte"
+			"qualifiedName": "AuditLogDateRange.$gt"
 		},
 		"520": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDateRange.$lt"
+			"qualifiedName": "AuditLogDateRange.$gte"
 		},
 		"521": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/audit/common.ts",
-			"qualifiedName": "AuditLogDateRange.$lte"
+			"qualifiedName": "AuditLogDateRange.$lt"
 		},
 		"522": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfig"
+			"packagePath": "src/audit/common.ts",
+			"qualifiedName": "AuditLogDateRange.$lte"
 		},
 		"523": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfig.serviceName"
+			"qualifiedName": "JoinerServiceConfig"
 		},
 		"524": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfig.alias"
+			"qualifiedName": "JoinerServiceConfig.serviceName"
 		},
 		"525": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfig.fieldAlias"
+			"qualifiedName": "JoinerServiceConfig.alias"
 		},
 		"526": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "JoinerServiceConfig.fieldAlias"
 		},
 		"527": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.path"
+			"qualifiedName": "__type"
 		},
 		"528": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.forwardArgumentsOnPath"
+			"qualifiedName": "__type.path"
 		},
 		"529": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfig.primaryKeys"
+			"qualifiedName": "__type.forwardArgumentsOnPath"
 		},
 		"530": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfig.relationships"
+			"qualifiedName": "JoinerServiceConfig.primaryKeys"
 		},
 		"531": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfig.extends"
+			"qualifiedName": "JoinerServiceConfig.relationships"
 		},
 		"532": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "JoinerServiceConfig.extends"
 		},
 		"533": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.serviceName"
+			"qualifiedName": "__type"
 		},
 		"534": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.entity"
+			"qualifiedName": "__type.serviceName"
 		},
 		"535": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.relationship"
+			"qualifiedName": "__type.entity"
 		},
 		"536": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfig.args"
+			"qualifiedName": "__type.relationship"
 		},
 		"537": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "ModuleJoinerRelationship"
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "JoinerServiceConfig.args"
 		},
 		"538": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "ModuleJoinerRelationship"
 		},
 		"539": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.deleteCascade"
+			"qualifiedName": "__type"
 		},
 		"540": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.filterable"
+			"qualifiedName": "__type.deleteCascade"
 		},
 		"541": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.hasMany"
+			"qualifiedName": "__type.filterable"
 		},
 		"542": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "LinkModulesExtraFields"
+			"qualifiedName": "__type.hasMany"
 		},
 		"543": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "LinkModulesExtraFields"
 		},
 		"544": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.type"
+			"qualifiedName": "__type"
 		},
 		"545": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.defaultValue"
+			"qualifiedName": "__type.type"
 		},
 		"546": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.nullable"
+			"qualifiedName": "__type.defaultValue"
 		},
 		"547": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/modules-sdk/index.ts",
-			"qualifiedName": "__type.options"
+			"qualifiedName": "__type.nullable"
 		},
 		"548": {
 			"packageName": "@medusajs/types",
-			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias"
+			"packagePath": "src/modules-sdk/index.ts",
+			"qualifiedName": "__type.options"
 		},
 		"549": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias.name"
+			"qualifiedName": "JoinerServiceConfigAlias"
 		},
 		"550": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias.entity"
+			"qualifiedName": "JoinerServiceConfigAlias.name"
 		},
 		"551": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias.filterable"
+			"qualifiedName": "JoinerServiceConfigAlias.entity"
 		},
 		"552": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias.__internal"
+			"qualifiedName": "JoinerServiceConfigAlias.filterable"
 		},
 		"553": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "JoinerServiceConfigAlias.__internal"
 		},
 		"554": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.crossjoinable"
+			"qualifiedName": "__type"
 		},
 		"555": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.tableName"
+			"qualifiedName": "__type.crossjoinable"
 		},
 		"556": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.schema"
+			"qualifiedName": "__type.tableName"
 		},
 		"557": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.relations"
+			"qualifiedName": "__type.schema"
 		},
 		"558": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type"
+			"qualifiedName": "__type.relations"
 		},
 		"559": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.entity"
+			"qualifiedName": "__type"
 		},
 		"560": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.foreignKey"
+			"qualifiedName": "__type.entity"
 		},
 		"561": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.foreignKeyOwner"
+			"qualifiedName": "__type.foreignKey"
 		},
 		"562": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.isList"
+			"qualifiedName": "__type.foreignKeyOwner"
 		},
 		"563": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerServiceConfigAlias.args"
+			"qualifiedName": "__type.isList"
 		},
 		"564": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "JoinerRelationship"
+			"qualifiedName": "JoinerServiceConfigAlias.args"
 		},
-		"566": {
+		"565": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.alias"
+			"qualifiedName": "JoinerRelationship"
 		},
 		"567": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.foreignKey"
+			"qualifiedName": "__type.alias"
 		},
 		"568": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.primaryKey"
+			"qualifiedName": "__type.foreignKey"
 		},
 		"569": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.serviceName"
+			"qualifiedName": "__type.primaryKey"
 		},
 		"570": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.entity"
+			"qualifiedName": "__type.serviceName"
 		},
 		"571": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.inverse"
+			"qualifiedName": "__type.entity"
 		},
 		"572": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
-			"qualifiedName": "__type.isList"
+			"qualifiedName": "__type.inverse"
 		},
 		"573": {
+			"packageName": "@medusajs/types",
+			"packagePath": "src/joiner/index.ts",
+			"qualifiedName": "__type.isList"
+		},
+		"574": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/joiner/index.ts",
 			"qualifiedName": "__type.args"
@@ -6589,7 +6589,7 @@
 			"1": "../../../../packages/core/types/src/audit/service.ts"
 		},
 		"reflections": {
-			"1": 388
+			"1": 389
 		}
 	}
 }

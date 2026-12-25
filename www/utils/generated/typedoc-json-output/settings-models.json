@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 17881,
+	"id": 17896,
 	"name": "settings-models",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 17903,
+			"id": 17918,
 			"name": "LayoutConfiguration",
 			"variant": "declaration",
 			"kind": 32,
@@ -19,7 +19,7 @@
 					"fileName": "layout-configuration.ts",
 					"line": 3,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/layout-configuration.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/layout-configuration.ts#L3"
 				}
 			],
 			"type": {
@@ -41,14 +41,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 17904,
+									"id": 17919,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 17905,
+											"id": 17920,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -66,7 +66,7 @@
 													"fileName": "layout-configuration.ts",
 													"line": 5,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/layout-configuration.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/layout-configuration.ts#L5"
 												}
 											],
 											"type": {
@@ -94,7 +94,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17906,
+											"id": 17921,
 											"name": "zone",
 											"variant": "declaration",
 											"kind": 1024,
@@ -103,7 +103,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The zone of the layout configuration"
+														"text": "The zone of the layout configuration."
 													}
 												]
 											},
@@ -112,7 +112,7 @@
 													"fileName": "layout-configuration.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/layout-configuration.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/layout-configuration.ts#L6"
 												}
 											],
 											"type": {
@@ -128,7 +128,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17907,
+											"id": 17922,
 											"name": "user_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -139,7 +139,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The user ID of the layout configuration"
+														"text": "The ID of the associated user."
 													}
 												]
 											},
@@ -148,7 +148,7 @@
 													"fileName": "layout-configuration.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/layout-configuration.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/layout-configuration.ts#L7"
 												}
 											],
 											"type": {
@@ -164,7 +164,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17908,
+											"id": 17923,
 											"name": "is_system_default",
 											"variant": "declaration",
 											"kind": 1024,
@@ -173,7 +173,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "Whether the layout configuration is system default."
+														"text": "Whether the layout configuration is the system default."
 													}
 												]
 											},
@@ -182,7 +182,7 @@
 													"fileName": "layout-configuration.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/layout-configuration.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/layout-configuration.ts#L8"
 												}
 											],
 											"type": {
@@ -198,7 +198,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17909,
+											"id": 17924,
 											"name": "configuration",
 											"variant": "declaration",
 											"kind": 1024,
@@ -207,7 +207,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The configuration of the layout."
+														"text": "The configuration of the layout configuration."
 													}
 												]
 											},
@@ -216,7 +216,7 @@
 													"fileName": "layout-configuration.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/layout-configuration.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/layout-configuration.ts#L9"
 												}
 											],
 											"type": {
@@ -270,11 +270,11 @@
 										{
 											"title": "Properties",
 											"children": [
-												17905,
-												17906,
-												17907,
-												17908,
-												17909
+												17920,
+												17921,
+												17922,
+												17923,
+												17924
 											]
 										}
 									]
@@ -295,7 +295,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 17896,
+			"id": 17911,
 			"name": "PropertyLabel",
 			"variant": "declaration",
 			"kind": 32,
@@ -315,7 +315,7 @@
 					"fileName": "property-label.ts",
 					"line": 8,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/property-label.ts#L8"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/property-label.ts#L8"
 				}
 			],
 			"type": {
@@ -337,14 +337,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 17897,
+									"id": 17912,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 17898,
+											"id": 17913,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -362,7 +362,7 @@
 													"fileName": "property-label.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/property-label.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/property-label.ts#L10"
 												}
 											],
 											"type": {
@@ -390,7 +390,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17899,
+											"id": 17914,
 											"name": "entity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -400,10 +400,6 @@
 													{
 														"kind": "text",
 														"text": "The entity this label applies to (e.g., \"Order\", \"Product\")"
-													},
-													{
-														"kind": "text",
-														"text": "The entity of the property label"
 													}
 												]
 											},
@@ -412,7 +408,7 @@
 													"fileName": "property-label.ts",
 													"line": 14,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/property-label.ts#L14"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/property-label.ts#L14"
 												}
 											],
 											"type": {
@@ -428,7 +424,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17900,
+											"id": 17915,
 											"name": "property",
 											"variant": "declaration",
 											"kind": 1024,
@@ -438,10 +434,6 @@
 													{
 														"kind": "text",
 														"text": "The property path (e.g., \"display_id\", \"customer.email\")"
-													},
-													{
-														"kind": "text",
-														"text": "The property of the property label"
 													}
 												]
 											},
@@ -450,7 +442,7 @@
 													"fileName": "property-label.ts",
 													"line": 18,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/property-label.ts#L18"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/property-label.ts#L18"
 												}
 											],
 											"type": {
@@ -466,7 +458,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17901,
+											"id": 17916,
 											"name": "label",
 											"variant": "declaration",
 											"kind": 1024,
@@ -476,10 +468,6 @@
 													{
 														"kind": "text",
 														"text": "Custom display name for the property"
-													},
-													{
-														"kind": "text",
-														"text": "The label of the property label"
 													}
 												]
 											},
@@ -488,7 +476,7 @@
 													"fileName": "property-label.ts",
 													"line": 22,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/property-label.ts#L22"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/property-label.ts#L22"
 												}
 											],
 											"type": {
@@ -504,7 +492,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17902,
+											"id": 17917,
 											"name": "description",
 											"variant": "declaration",
 											"kind": 1024,
@@ -516,10 +504,6 @@
 													{
 														"kind": "text",
 														"text": "Optional description providing context about the property"
-													},
-													{
-														"kind": "text",
-														"text": "The description of the property label"
 													}
 												]
 											},
@@ -528,7 +512,7 @@
 													"fileName": "property-label.ts",
 													"line": 26,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/property-label.ts#L26"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/property-label.ts#L26"
 												}
 											],
 											"type": {
@@ -548,11 +532,11 @@
 										{
 											"title": "Properties",
 											"children": [
-												17898,
-												17899,
-												17900,
-												17901,
-												17902
+												17913,
+												17914,
+												17915,
+												17916,
+												17917
 											]
 										}
 									]
@@ -573,7 +557,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 17890,
+			"id": 17905,
 			"name": "UserPreference",
 			"variant": "declaration",
 			"kind": 32,
@@ -585,7 +569,7 @@
 					"fileName": "user-preference.ts",
 					"line": 3,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/user-preference.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/user-preference.ts#L3"
 				}
 			],
 			"type": {
@@ -607,14 +591,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 17891,
+									"id": 17906,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 17892,
+											"id": 17907,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -632,7 +616,7 @@
 													"fileName": "user-preference.ts",
 													"line": 5,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/user-preference.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/user-preference.ts#L5"
 												}
 											],
 											"type": {
@@ -660,7 +644,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17893,
+											"id": 17908,
 											"name": "user_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -669,7 +653,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The user id of the user preference"
+														"text": "The ID of the associated user."
 													}
 												]
 											},
@@ -678,7 +662,7 @@
 													"fileName": "user-preference.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/user-preference.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/user-preference.ts#L6"
 												}
 											],
 											"type": {
@@ -694,7 +678,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17894,
+											"id": 17909,
 											"name": "key",
 											"variant": "declaration",
 											"kind": 1024,
@@ -703,7 +687,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The key of the user preference"
+														"text": "The key of the user preference."
 													}
 												]
 											},
@@ -712,7 +696,7 @@
 													"fileName": "user-preference.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/user-preference.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/user-preference.ts#L7"
 												}
 											],
 											"type": {
@@ -728,7 +712,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17895,
+											"id": 17910,
 											"name": "value",
 											"variant": "declaration",
 											"kind": 1024,
@@ -737,7 +721,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The value of the user preference"
+														"text": "The value of the user preference."
 													}
 												]
 											},
@@ -746,7 +730,7 @@
 													"fileName": "user-preference.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/user-preference.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/user-preference.ts#L8"
 												}
 											],
 											"type": {
@@ -800,10 +784,10 @@
 										{
 											"title": "Properties",
 											"children": [
-												17892,
-												17893,
-												17894,
-												17895
+												17907,
+												17908,
+												17909,
+												17910
 											]
 										}
 									]
@@ -824,7 +808,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 17882,
+			"id": 17897,
 			"name": "ViewConfiguration",
 			"variant": "declaration",
 			"kind": 32,
@@ -836,7 +820,7 @@
 					"fileName": "view-configuration.ts",
 					"line": 3,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/view-configuration.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/view-configuration.ts#L3"
 				}
 			],
 			"type": {
@@ -858,14 +842,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 17883,
+									"id": 17898,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 17884,
+											"id": 17899,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -883,7 +867,7 @@
 													"fileName": "view-configuration.ts",
 													"line": 5,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/view-configuration.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/view-configuration.ts#L5"
 												}
 											],
 											"type": {
@@ -911,7 +895,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17885,
+											"id": 17900,
 											"name": "entity",
 											"variant": "declaration",
 											"kind": 1024,
@@ -920,7 +904,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The entity of the view configuration"
+														"text": "The entity of the view configuration."
 													}
 												]
 											},
@@ -929,7 +913,7 @@
 													"fileName": "view-configuration.ts",
 													"line": 6,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/view-configuration.ts#L6"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/view-configuration.ts#L6"
 												}
 											],
 											"type": {
@@ -945,7 +929,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17886,
+											"id": 17901,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -956,7 +940,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The name of the view configuration"
+														"text": "The name of the view configuration."
 													}
 												]
 											},
@@ -965,7 +949,7 @@
 													"fileName": "view-configuration.ts",
 													"line": 7,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/view-configuration.ts#L7"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/view-configuration.ts#L7"
 												}
 											],
 											"type": {
@@ -981,7 +965,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17887,
+											"id": 17902,
 											"name": "user_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -992,7 +976,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The user ID of the view configuration"
+														"text": "The ID of the associated user."
 													}
 												]
 											},
@@ -1001,7 +985,7 @@
 													"fileName": "view-configuration.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/view-configuration.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/view-configuration.ts#L8"
 												}
 											],
 											"type": {
@@ -1017,7 +1001,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17888,
+											"id": 17903,
 											"name": "is_system_default",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1026,7 +1010,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "Whether the view configuration is system default."
+														"text": "Whether the view configuration is the system default."
 													}
 												]
 											},
@@ -1035,7 +1019,7 @@
 													"fileName": "view-configuration.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/view-configuration.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/view-configuration.ts#L9"
 												}
 											],
 											"type": {
@@ -1051,7 +1035,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 17889,
+											"id": 17904,
 											"name": "configuration",
 											"variant": "declaration",
 											"kind": 1024,
@@ -1060,7 +1044,7 @@
 												"summary": [
 													{
 														"kind": "text",
-														"text": "The configuration of the view configuration"
+														"text": "The configuration of the view configuration."
 													}
 												]
 											},
@@ -1069,7 +1053,7 @@
 													"fileName": "view-configuration.ts",
 													"line": 10,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/settings/src/models/view-configuration.ts#L10"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/settings/src/models/view-configuration.ts#L10"
 												}
 											],
 											"type": {
@@ -1123,12 +1107,12 @@
 										{
 											"title": "Properties",
 											"children": [
-												17884,
-												17885,
-												17886,
-												17887,
-												17888,
-												17889
+												17899,
+												17900,
+												17901,
+												17902,
+												17903,
+												17904
 											]
 										}
 									]
@@ -1153,156 +1137,156 @@
 		{
 			"title": "Variables",
 			"children": [
-				17903,
-				17896,
-				17890,
-				17882
+				17918,
+				17911,
+				17905,
+				17897
 			]
 		}
 	],
 	"packageName": "@medusajs/settings",
 	"symbolIdMap": {
-		"17881": {
+		"17896": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"17882": {
+		"17897": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/view-configuration.ts",
 			"qualifiedName": "ViewConfiguration"
 		},
-		"17883": {
+		"17898": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/view-configuration.ts",
 			"qualifiedName": "__object"
 		},
-		"17884": {
+		"17899": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/view-configuration.ts",
 			"qualifiedName": "__object.id"
 		},
-		"17885": {
+		"17900": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/view-configuration.ts",
 			"qualifiedName": "__object.entity"
 		},
-		"17886": {
+		"17901": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/view-configuration.ts",
 			"qualifiedName": "__object.name"
 		},
-		"17887": {
+		"17902": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/view-configuration.ts",
 			"qualifiedName": "__object.user_id"
 		},
-		"17888": {
+		"17903": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/view-configuration.ts",
 			"qualifiedName": "__object.is_system_default"
 		},
-		"17889": {
+		"17904": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/view-configuration.ts",
 			"qualifiedName": "__object.configuration"
 		},
-		"17890": {
+		"17905": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/user-preference.ts",
 			"qualifiedName": "UserPreference"
 		},
-		"17891": {
+		"17906": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/user-preference.ts",
 			"qualifiedName": "__object"
 		},
-		"17892": {
+		"17907": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/user-preference.ts",
 			"qualifiedName": "__object.id"
 		},
-		"17893": {
+		"17908": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/user-preference.ts",
 			"qualifiedName": "__object.user_id"
 		},
-		"17894": {
+		"17909": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/user-preference.ts",
 			"qualifiedName": "__object.key"
 		},
-		"17895": {
+		"17910": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/user-preference.ts",
 			"qualifiedName": "__object.value"
 		},
-		"17896": {
+		"17911": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/property-label.ts",
 			"qualifiedName": "PropertyLabel"
 		},
-		"17897": {
+		"17912": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/property-label.ts",
 			"qualifiedName": "__object"
 		},
-		"17898": {
+		"17913": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/property-label.ts",
 			"qualifiedName": "__object.id"
 		},
-		"17899": {
+		"17914": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/property-label.ts",
 			"qualifiedName": "__object.entity"
 		},
-		"17900": {
+		"17915": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/property-label.ts",
 			"qualifiedName": "__object.property"
 		},
-		"17901": {
+		"17916": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/property-label.ts",
 			"qualifiedName": "__object.label"
 		},
-		"17902": {
+		"17917": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/property-label.ts",
 			"qualifiedName": "__object.description"
 		},
-		"17903": {
+		"17918": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/layout-configuration.ts",
 			"qualifiedName": "LayoutConfiguration"
 		},
-		"17904": {
+		"17919": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/layout-configuration.ts",
 			"qualifiedName": "__object"
 		},
-		"17905": {
+		"17920": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/layout-configuration.ts",
 			"qualifiedName": "__object.id"
 		},
-		"17906": {
+		"17921": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/layout-configuration.ts",
 			"qualifiedName": "__object.zone"
 		},
-		"17907": {
+		"17922": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/layout-configuration.ts",
 			"qualifiedName": "__object.user_id"
 		},
-		"17908": {
+		"17923": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/layout-configuration.ts",
 			"qualifiedName": "__object.is_system_default"
 		},
-		"17909": {
+		"17924": {
 			"packageName": "@medusajs/settings",
 			"packagePath": "src/models/layout-configuration.ts",
 			"qualifiedName": "__object.configuration"
@@ -1313,7 +1297,7 @@
 			"1": "../../../../packages/modules/settings/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 17881
+			"1": 17896
 		}
 	}
 }
