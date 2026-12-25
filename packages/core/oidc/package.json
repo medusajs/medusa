@@ -1,6 +1,6 @@
 {
   "name": "@medusajs/oidc",
-  "version": "2.25.4",
+  "version": "2.25.5",
   "description": "Medusa OIDC tokens for code running in Medusa Cloud",
   "main": "dist/index.js",
   "exports": {

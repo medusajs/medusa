@@ -1,5 +1,15 @@
 # integration-tests-workflow-engine
 
+## 0.0.8
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+  - @medusajs/workflow-engine@2.25.5
+  - @medusajs/test-utils@2.25.5
+  - @medusajs/workflows@2.25.5
+
 ## 0.0.7
 
 ### Patch Changes
