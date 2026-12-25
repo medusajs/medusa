@@ -397,7 +397,7 @@ export const generatedEditDates = {
   "app/commerce-modules/product/guides/filter-products/page.mdx": "2026-06-04T06:31:12.858Z",
   "app/lint/rules/link-uses-linkable-properties/page.mdx": "2026-06-18T14:23:23.151Z",
   "app/lint/rules/read-only-link-requires-field/page.mdx": "2026-06-18T14:23:41.893Z",
-  "app/lint/page.mdx": "2026-10-05T08:39:17.341Z",
+  "app/lint/page.mdx": "2026-12-24T14:58:13.499Z",
   "app/medusa-cli/commands/lint/page.mdx": "2026-06-19T09:20:30.518Z",
   "app/infrastructure-modules/caching/concepts/page.mdx": "2026-12-18T15:31:23.704Z",
   "app/commerce-modules/loyalty/page.mdx": "2026-06-30T20:48:15.888Z",
@@ -529,5 +529,6 @@ export const generatedEditDates = {
   "app/commerce-modules/store-credit/workflows/page.mdx": "2026-11-27T14:25:19.686Z",
   "app/enterprise/rbac/admin-customizations/page.mdx": "2026-12-17T09:28:40.399Z",
   "app/enterprise/sso/provider-options/page.mdx": "2026-12-14T12:37:45.046Z",
-  "app/medusa-cli/commands/bundle-analyze/page.mdx": "2026-12-18T10:03:10.252Z"
+  "app/medusa-cli/commands/bundle-analyze/page.mdx": "2026-12-18T10:03:10.252Z",
+  "app/lint/rules/loader-must-be-exported-in-module-definition/page.mdx": "2026-12-24T14:58:07.781Z"
 }

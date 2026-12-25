@@ -327,6 +327,10 @@ Or disable a rule for a whole file:
 // The rest of the file's code
 ```
 
+The file-level comment doesn't have to be on the first line. You can place it after other comments, such as a license header, as long as it comes before the file's first line of code.
+
+Some rules report a problem with the whole file rather than a specific line, such as a subscriber file missing its `config` export or a middlewares file in the wrong location. These rules report the problem at the file's first line of code, so use a file-level comment to disable them.
+
 ### Don't Disable Error Rules
 
 Rules with the `error` severity flag code that heavily violates Medusa's conventions. Disabling them can lead to runtime errors or unexpected behavior in your application. If a rule's severity is `error`, fix the underlying issue instead of disabling the rule.
