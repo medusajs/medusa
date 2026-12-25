@@ -22,7 +22,7 @@
   "devDependencies": {
     "@atomico/rollup-plugin-sizes": "^1.1.4",
     "@eslint/js": "^10.0.1",
-    "@faker-js/faker": "^10.6.0",
+    "@faker-js/faker": "^10.6.1",
     "@medusajs/eslint-plugin": "workspace:^",
     "@rollup/plugin-node-resolve": "^16.0.3",
     "@rollup/plugin-replace": "^6.0.3",
