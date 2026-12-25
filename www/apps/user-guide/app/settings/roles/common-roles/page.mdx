@@ -286,3 +286,9 @@ A marketing manager runs promotions and campaigns.
 A read-only analyst views data across the store without making changes.
 
 To create this role, select the `read` operation for every resource, such as `product:read`, `order:read`, and `customer:read`. Don't select any `create`, `update`, or `delete` operations.
+
+<Note type="warning">
+
+The `workflow_execution:read`, `notification:read`, and `event_payload:read` policies allow users to view stored data that can include customer details and other sensitive information, even if they can't view orders or customers. Leave these policies out unless the role's users can view all data in your store.
+
+</Note>
