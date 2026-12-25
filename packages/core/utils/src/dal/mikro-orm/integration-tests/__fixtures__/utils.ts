@@ -9,6 +9,50 @@ import {
 } from "@medusajs/deps/mikro-orm/core"
 import { Searchable } from "../../decorators/searchable"
 
+// Several cascading to-many relations
+@Entity()
+class MultipleRelationsParent {
+  @PrimaryKey()
+  id: string
+
+  @Property({ nullable: true })
+  deleted_at: Date | null = null
+
+  @OneToMany(() => MultipleRelationsChild1, (child) => child.parent, {
+    cascade: ["soft-remove"] as any,
+  })
+  children1 = new Collection<MultipleRelationsChild1>(this)
+
+  @OneToMany(() => MultipleRelationsChild2, (child) => child.parent, {
+    cascade: ["soft-remove"] as any,
+  })
+  children2 = new Collection<MultipleRelationsChild2>(this)
+}
+
+@Entity()
+class MultipleRelationsChild1 {
+  @PrimaryKey()
+  id: string
+
+  @Property({ nullable: true })
+  deleted_at: Date | null = null
+
+  @ManyToOne(() => MultipleRelationsParent)
+  parent: Rel<MultipleRelationsParent>
+}
+
+@Entity()
+class MultipleRelationsChild2 {
+  @PrimaryKey()
+  id: string
+
+  @Property({ nullable: true })
+  deleted_at: Date | null = null
+
+  @ManyToOne(() => MultipleRelationsParent)
+  parent: Rel<MultipleRelationsParent>
+}
+
 // Circular dependency one level
 @Entity()
 class RecursiveEntity1 {
@@ -92,7 +136,7 @@ class Entity2 {
   @Property({ nullable: true })
   deleted_at: Date | null
 
-  @ManyToOne(() => Entity1, { mapToPk: true })
+  @ManyToOne(() => Entity1, { mapToPk: true, fieldName: "entity1_id" })
   entity1_id: string
 
   @ManyToOne(() => Entity1, { persist: false })
@@ -335,7 +379,79 @@ class SearchableEntity2 {
   entity1: Rel<SearchableEntity1>
 }
 
+// Three levels of cascading soft deletion, persisted to the database
+@Entity()
+class CascadeParentEntity {
+  constructor(props: { id: string; deleted_at: Date | null }) {
+    this.id = props.id
+    this.deleted_at = props.deleted_at
+  }
+
+  @PrimaryKey()
+  id: string
+
+  @Property({ nullable: true })
+  deleted_at: Date | null
+
+  @OneToMany(() => CascadeChildEntity, (child) => child.parent, {
+    cascade: ["soft-remove"] as any,
+  })
+  children = new Collection<CascadeChildEntity>(this)
+}
+
+@Entity()
+class CascadeChildEntity {
+  constructor(props: {
+    id: string
+    deleted_at: Date | null
+    parent: CascadeParentEntity
+  }) {
+    this.id = props.id
+    this.deleted_at = props.deleted_at
+    this.parent = props.parent
+  }
+
+  @PrimaryKey()
+  id: string
+
+  @Property({ nullable: true })
+  deleted_at: Date | null
+
+  @ManyToOne(() => CascadeParentEntity)
+  parent: Rel<CascadeParentEntity>
+
+  @OneToMany(() => CascadeGrandChildEntity, (grandChild) => grandChild.parent, {
+    cascade: ["soft-remove"] as any,
+  })
+  grandChildren = new Collection<CascadeGrandChildEntity>(this)
+}
+
+@Entity()
+class CascadeGrandChildEntity {
+  constructor(props: {
+    id: string
+    deleted_at: Date | null
+    parent: CascadeChildEntity
+  }) {
+    this.id = props.id
+    this.deleted_at = props.deleted_at
+    this.parent = props.parent
+  }
+
+  @PrimaryKey()
+  id: string
+
+  @Property({ nullable: true })
+  deleted_at: Date | null
+
+  @ManyToOne(() => CascadeChildEntity)
+  parent: Rel<CascadeChildEntity>
+}
+
 export {
+  CascadeChildEntity,
+  CascadeGrandChildEntity,
+  CascadeParentEntity,
   DeepRecursiveEntity1,
   DeepRecursiveEntity2,
   DeepRecursiveEntity3,
@@ -345,6 +461,9 @@ export {
   Entity2,
   Entity2WithUnDecoratedProp,
   InternalCircularDependencyEntity1,
+  MultipleRelationsChild1,
+  MultipleRelationsChild2,
+  MultipleRelationsParent,
   RecursiveEntity1,
   RecursiveEntity2,
   SearchableEntity1,
