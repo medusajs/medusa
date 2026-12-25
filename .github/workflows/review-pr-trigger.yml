@@ -12,7 +12,8 @@ jobs:
   trigger:
     if: |
       github.event.pull_request.draft == false &&
-      (github.event.action != 'edited' || contains(github.event.pull_request.labels.*.name, 'requires-rewrite')) &&
+      (github.event.action != 'edited' ||
+       (github.event.sender.type != 'Bot' && contains(github.event.pull_request.labels.*.name, 'requires-rewrite'))) &&
       (github.event.action != 'unlabeled' || github.event.label.name == 'requires-linked-issue')
     runs-on: ubuntu-latest
     steps:
