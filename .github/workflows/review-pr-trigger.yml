@@ -4,18 +4,15 @@ name: PR Review Trigger
 # maintainer approves it, and review-prs.yml reviews the PR once it succeeds.
 on:
   pull_request:
-    types: [opened, reopened, synchronize, ready_for_review, unlabeled]
+    types: [opened, reopened, synchronize, ready_for_review, edited, unlabeled]
 
 permissions: {}
-
-concurrency:
-  group: review-pr-trigger-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
 
 jobs:
   trigger:
     if: |
       github.event.pull_request.draft == false &&
+      (github.event.action != 'edited' || contains(github.event.pull_request.labels.*.name, 'requires-rewrite')) &&
       (github.event.action != 'unlabeled' || github.event.label.name == 'requires-linked-issue')
     runs-on: ubuntu-latest
     steps:
