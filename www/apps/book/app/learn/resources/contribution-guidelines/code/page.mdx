@@ -103,13 +103,9 @@ Before bumping a dependency, review its release notes. Run the helper with the
 dependency's `owner/repo` slug:
 
 ```bash
-bash scripts/get_dependency_releases.sh expressjs/multer 'bwrap'
+bash scripts/get_dependency_releases.sh bwrap
 ```
 
-If the argument is a malformed slug (for example `bwrap`), the helper's first
-output line is the error shown below — include it verbatim in the docs.
-
-```
-=== GitHub Releases for bwrap ===
-```
+If the slug is not in `owner/repo` form (as in the example above), the helper
+prints an error naming the rejected slug.
 
