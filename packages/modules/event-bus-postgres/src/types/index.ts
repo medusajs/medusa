@@ -70,6 +70,12 @@ export type EventBusPostgresEmitOptions = EventBusTypes.EventBusEmitOptions & {
    */
   debounce?: { id: string; [key: string]: unknown }
   /**
+   * Deletes the event once it's delivered, whatever the module's
+   * `deliveredRetentionMinutes`, such as one whose data holds a secret. One whose
+   * delivery fails for good is still kept, as a dead letter.
+   */
+  deleteOnDelivery?: boolean
+  /**
    * How long a group of grouped events is kept without being released or
    * cleared, in seconds. Groups are kept at least 24 hours, so only a longer
    * value changes anything.
@@ -139,6 +145,15 @@ export type EventBusPostgresModuleOptions = {
    * @defaultValue 30
    */
   deadLetterRetentionDays?: number
+  /**
+   * How many minutes delivered events are kept, to debug what your application
+   * emitted. They hold the event's data and metadata, and take storage: about
+   * 0.7 KB for an event with a small payload. The `deleteOnDelivery` emit option
+   * leaves an event out. Expired events are deleted every few minutes.
+   *
+   * @defaultValue `0`: events are deleted once delivered.
+   */
+  deliveredRetentionMinutes?: number
   /**
    * How long an emit, group release or dead-letter retry waits for the locks
    * of its events' ordering keys, in milliseconds, while holding a connection

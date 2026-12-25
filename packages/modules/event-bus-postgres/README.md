@@ -78,30 +78,32 @@ Events are delivered by instances whose `workerMode` is `worker` or `shared`.
 
 ## Configuration
 
-| Option                    | Type                                            | Description                                                                                                                                                                      | Default                                |
-| ------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
-| `concurrency`             | `number`                                        | How many events an instance delivers at once.                                                                                                                                    | `10`                                   |
-| `pollIntervalMs`          | `number`                                        | How often an idle instance checks for due events, in milliseconds. Not used in idle mode.                                                                                        | `1000`                                 |
-| `idlePollIntervalMs`      | `number`                                        | Turns on [idle mode](#idle-mode) and sets how often an idle instance checks for due events, in milliseconds. Set it above your database's suspend delay.                         | None: idle mode is off                 |
-| `notifier`                | `{ type: "redis", url: string }`                | Wakes the delivering instances when an event is emitted on an instance that doesn't deliver. Losing a wake only delays delivery to the next poll.                                | None: wake-ups stay within an instance |
-| `database`                | `{ clientUrl, schema?, driverOptions?, pool? }` | Stores events in a [database of their own](#separate-database) instead of the application's.                                                                                     | The application's database             |
-| `subscriberTimeoutMs`     | `number`                                        | How long a subscriber may run before its attempt counts as failed, in milliseconds.                                                                                              | `60000`                                |
-| `deadLetterRetentionDays` | `number`                                        | How many days dead letters are kept before they are deleted.                                                                                                                     | `30`                                   |
-| `orderingLockTimeoutMs`   | `number`                                        | How long an emit, group release or dead-letter retry waits for the lock of its events' [ordering keys](#ordering), in milliseconds, before it fails.                             | `5000`                                 |
-| `orderingHoldTimeoutMs`   | `number`                                        | How long an event with an [ordering key](#ordering) waits for a subscriber that ran past `subscriberTimeoutMs` to return, in milliseconds, before its key continues without it.  | Until the subscriber returns           |
-| `jobOptions`              | `{ attempts?, backoff?, delay?, priority? }`    | Defaults for every emitted event. `backoff` is a number of milliseconds, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`. Options passed to `emit` override them. | `{ attempts: 1 }`                      |
+| Option                      | Type                                            | Description                                                                                                                                                                      | Default                                |
+| --------------------------- | ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------- |
+| `concurrency`               | `number`                                        | How many events an instance delivers at once.                                                                                                                                    | `10`                                   |
+| `pollIntervalMs`            | `number`                                        | How often an idle instance checks for due events, in milliseconds. Not used in idle mode.                                                                                        | `1000`                                 |
+| `idlePollIntervalMs`        | `number`                                        | Turns on [idle mode](#idle-mode) and sets how often an idle instance checks for due events, in milliseconds. Set it above your database's suspend delay.                         | None: idle mode is off                 |
+| `notifier`                  | `{ type: "redis", url: string }`                | Wakes the delivering instances when an event is emitted on an instance that doesn't deliver. Losing a wake only delays delivery to the next poll.                                | None: wake-ups stay within an instance |
+| `database`                  | `{ clientUrl, schema?, driverOptions?, pool? }` | Stores events in a [database of their own](#separate-database) instead of the application's.                                                                                     | The application's database             |
+| `subscriberTimeoutMs`       | `number`                                        | How long a subscriber may run before its attempt counts as failed, in milliseconds.                                                                                              | `60000`                                |
+| `deadLetterRetentionDays`   | `number`                                        | How many days dead letters are kept before they are deleted.                                                                                                                     | `30`                                   |
+| `deliveredRetentionMinutes` | `number`                                        | How many minutes [delivered events](#delivered-events) are kept, for debugging.                                                                                                  | `0`: deleted once delivered            |
+| `orderingLockTimeoutMs`     | `number`                                        | How long an emit, group release or dead-letter retry waits for the lock of its events' [ordering keys](#ordering), in milliseconds, before it fails.                             | `5000`                                 |
+| `orderingHoldTimeoutMs`     | `number`                                        | How long an event with an [ordering key](#ordering) waits for a subscriber that ran past `subscriberTimeoutMs` to return, in milliseconds, before its key continues without it.  | Until the subscriber returns           |
+| `jobOptions`                | `{ attempts?, backoff?, delay?, priority? }`    | Defaults for every emitted event. `backoff` is a number of milliseconds, `{ type: "fixed", delay }` or `{ type: "exponential", delay }`. Options passed to `emit` override them. | `{ attempts: 1 }`                      |
 
 ## Emit options
 
 The provider reads the same emit options as `@medusajs/event-bus-redis`, with the same meaning:
 
-| Option                           | Description                                                                                                                                                                                                                                          |
-| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `attempts`, `backoff`            | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again.                                                                                                                         |
-| `delay`                          | Milliseconds to wait before the event can be delivered, at most one year (a longer delay is lowered with a warning). For a grouped event, the wait starts when its group is released, and is at most about 24 days.                                  |
-| `priority`                       | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events.                                       |
+| Option                           | Description                                                                                                                                                                                                                                         |
+| -------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `attempts`, `backoff`            | How many times subscribers are attempted, and how long to wait between attempts. Only the subscribers that failed run again.                                                                                                                        |
+| `delay`                          | Milliseconds to wait before the event can be delivered, at most one year (a longer delay is lowered with a warning). For a grouped event, the wait starts when its group is released, and is at most about 24 days.                                 |
+| `priority`                       | From `1` to `EventPriority.LOWEST`. A lower number is delivered first, strictly: under steady load, higher numbers wait. Defaults to `EventPriority.DEFAULT`, or `EventPriority.LOWEST` for `internal` events.                                      |
 | `jobId`, `deduplication: { id }` | Drops the event while an earlier one with the same id is still pending, or queued behind its ordering key. Once that one is delivered or dead, the id is accepted again. Longer deduplication windows (`ttl`) and debounce modes are not supported. |
-| `orderingKey`                    | Delivers the events that share this key one at a time, in order. Only this provider reads it. See [Ordering](#ordering).                                                                                                                             |
+| `orderingKey`                    | Delivers the events that share this key one at a time, in order. Only this provider reads it. See [Ordering](#ordering).                                                                                                                            |
+| `deleteOnDelivery`               | Deletes the event once it's delivered, whatever the `deliveredRetentionMinutes`. Only this provider reads it. See [Delivered events](#delivered-events).                                                                                            |
 
 Other BullMQ options, such as `removeOnComplete`, are ignored with a warning.
 
@@ -268,9 +270,35 @@ You can also manage them in the Medusa Admin, under Settings → Events. It list
 
 With the RBAC Module installed, viewing needs the `event:read` policy, retrying `event:update`, and discarding `event:delete`. Event data is hidden except for IDs, booleans and empty values; revealing it needs `event_payload:read`, and is recorded in the audit logs when the Audit Module is installed. The stack traces of subscribers' errors need `event_payload:read` too. Their messages are shown as they are to anyone with `event:read`, so don't put secrets in them.
 
+## Delivered events
+
+By default, an event is deleted once its subscribers handled it. To see what your application emitted while you debug, keep delivered events for a number of minutes with `deliveredRetentionMinutes`:
+
+```ts
+{
+  resolve: "@medusajs/medusa/event-bus-postgres",
+  options: {
+    deliveredRetentionMinutes: 60,
+  },
+}
+```
+
+The Medusa Admin lists them under Settings → Events → Delivered, with the subscribers that ran, the errors of the last failed attempt, and the payload, behind the same policies as failed events. From the module's service, use `listAndCountDeliveredEvents` and `retrieveDeliveredEvent`. They can't be delivered again.
+
+- Expired events are no longer listed, and are deleted every 5 minutes. In idle mode, they can stay in the table until the database is in use again, and at most about 12 hours.
+- An event that no subscriber is registered for, that is dropped as a duplicate, or whose group is cleared isn't delivered, so it isn't kept.
+- Kept events hold their data and metadata in plain text. Emit an event with `deleteOnDelivery: true` to delete it once it's delivered, such as one that holds a token. Medusa does so for `auth.password_reset` and `auth.verification_requested`. If its delivery fails for good, it's still kept as a [dead letter](#dead-letters).
+- Each kept event takes about 0.7 KB with a small payload, and about 50% more write traffic than one that is deleted. On a busy store, keep the period short and apply the settings in [Database maintenance](#database-maintenance).
+
+Before reverting the migration that added this, turn `deliveredRetentionMinutes` off and delete the kept events, since the older table doesn't accept them:
+
+```sql
+DELETE FROM event_bus_message WHERE status = 'delivered';
+```
+
 ## Database maintenance
 
-Every event is inserted, updated when it is claimed, and deleted once delivered, so `event_bus_message` accumulates dead tuples quickly under load. Postgres's default autovacuum settings react late on such a table, and a long-running transaction elsewhere on the database (a report, `pg_dump`) holds vacuum back, which slows claims down. On a busy store, vacuum the table more often:
+Every event is inserted, updated when it is claimed, and deleted (or updated again, with `deliveredRetentionMinutes`) once delivered, so `event_bus_message` accumulates dead tuples quickly under load. Postgres's default autovacuum settings react late on such a table, more so the more delivered events it keeps, and a long-running transaction elsewhere on the database (a report, `pg_dump`) holds vacuum back, which slows claims down. On a busy store, vacuum the table more often:
 
 ```sql
 ALTER TABLE event_bus_message SET (

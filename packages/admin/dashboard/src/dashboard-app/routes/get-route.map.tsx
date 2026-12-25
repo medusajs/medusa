@@ -1846,11 +1846,33 @@ export function getRouteMap({
                         import("../../routes/events/queued-event-list"),
                     },
                     {
+                      path: "delivered",
+                      lazy: () =>
+                        import("../../routes/events/delivered-event-list"),
+                    },
+                    {
                       path: "subscribers",
                       lazy: () =>
                         import("../../routes/events/event-subscriber-list"),
                     },
                   ],
+                },
+                {
+                  path: "delivered/:id",
+                  lazy: async () => {
+                    const { Component, Breadcrumb, loader } =
+                      await import("../../routes/events/delivered-event-detail")
+
+                    return {
+                      Component,
+                      loader,
+                      handle: {
+                        breadcrumb: (
+                          match: UIMatch<HttpTypes.AdminDeliveredEventResponse>
+                        ) => <Breadcrumb {...match} />,
+                      },
+                    }
+                  },
                 },
                 {
                   path: ":id",
