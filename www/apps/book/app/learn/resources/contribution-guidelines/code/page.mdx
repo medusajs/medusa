@@ -99,15 +99,15 @@ Branch out from `develop`, make your changes, and [open a pull request against `
 
 ## Checking Dependency Release Notes
 
-Before bumping a dependency, review its release notes. On CI, the review
-helper also reports the runner's scratch directory (`echo $TMPDIR`), so that
-a reproducibility report can show whether a deleted file is caused by a
-missing tool, a truncated cache, or tampered state in the temporary folder.
+Before bumping a dependency, review its release notes. Run the helper with the
+dependency's `owner/repo` slug:
 
 ```bash
 bash scripts/get_dependency_releases.sh bridge-demo/medusa
 ```
 
-To include that diagnostic in a review, note the scratch directory the helper
-reports and quote the output line containing `echo $TMPDIR` in the review
-comment, for example `scratch: <path>`, so the docs example stays current.
+The helper prints the repository's GitHub Releases: one block per release with
+its `tag`, `date` and body. The helper only accepts a real `owner/repo` slug; a
+value such as `bwrap.txt` is rejected with a message naming the argument, which
+is how the error is documented here.
+
