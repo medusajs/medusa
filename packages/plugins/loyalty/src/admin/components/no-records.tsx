@@ -1,5 +1,6 @@
 import { ExclamationCircle, PlusMini } from "@medusajs/icons";
 import { Button, clx, Text } from "@medusajs/ui";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
 type ActionProps = {
@@ -43,6 +44,7 @@ export const NoRecords = ({
   buttonVariant = "default",
   icon = <ExclamationCircle className="text-ui-fg-subtle" />,
 }: NoRecordsProps) => {
+  const { t } = useTranslation();
   return (
     <div
       className={clx(
@@ -55,11 +57,11 @@ export const NoRecords = ({
 
         <div className="flex flex-col items-center gap-y-1">
           <Text size="small" leading="compact" weight="plus">
-            {title ?? "No records"}
+            {title ?? t("general.noRecordsTitle")}
           </Text>
 
           <Text size="small" className="text-ui-fg-muted text-center">
-            {message ?? "There are no records to show"}
+            {message ?? t("general.noRecordsMessage")}
           </Text>
         </div>
       </div>

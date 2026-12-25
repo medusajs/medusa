@@ -1,6 +1,7 @@
 import { XMark } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import { Badge, IconButton, Skeleton, Text } from "@medusajs/ui"
+import { useTranslation } from "react-i18next"
 import { useCustomerAddress } from "../../hooks/api/customers"
 import { getFormattedAddress } from "../../lib/utils/address-utils"
 
@@ -17,6 +18,7 @@ export const AddressCard = ({
   tag = "shipping",
   onRemove,
 }: AddressCardProps) => {
+  const { t } = useTranslation()
   const { address, isPending, isError, error } = useCustomerAddress(
     customerId,
     addressId
@@ -32,7 +34,9 @@ export const AddressCard = ({
     <div className="px-3 py-2 rounded-lg bg-ui-bg-component shadow-elevation-card-rest flex items-center gap-4">
       {!isReady ? <LoadingState /> : <AddressInfo address={address} />}
       <Badge size="2xsmall">
-        {tag === "shipping" ? "Shipping" : "Billing"}
+        {tag === "shipping"
+          ? t("fields.shipping")
+          : t("draftOrders.addresses.billing")}
       </Badge>
       {onRemove && (
         <IconButton

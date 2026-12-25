@@ -1,6 +1,7 @@
 import { usePermissions } from "@medusajs/dashboard/hooks";
 import { createDataTableFilterHelper } from "@medusajs/ui";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useCustomers } from "../api/customers";
 
 const filterHelper = createDataTableFilterHelper<any>();
@@ -20,6 +21,7 @@ const useCustomerFilterOptions = (enabled: boolean) => {
 };
 
 export const useCustomerFilters = () => {
+  const { t } = useTranslation();
   const { hasPermission } = usePermissions();
   const canReadCustomers = hasPermission("customer:read");
   const customerFilterOptions = useCustomerFilterOptions(canReadCustomers);
@@ -32,9 +34,9 @@ export const useCustomerFilters = () => {
     return [
       filterHelper.accessor("customer_id", {
         type: "select",
-        label: "Customer",
+        label: t("fields.customer"),
         options: customerFilterOptions ?? [],
       }),
     ];
-  }, [canReadCustomers, customerFilterOptions]);
+  }, [t, canReadCustomers, customerFilterOptions]);
 };

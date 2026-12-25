@@ -26,6 +26,7 @@ import React, {
   useState,
 } from "react";
 import { FieldValues, UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { useCommandHistory } from "../../../hooks/commands/use-command-history";
 import { ConditionalTooltip } from "../../conditional-tooltip";
 import { DataGridContext } from "../context";
@@ -695,6 +696,7 @@ const DataGridHeader = ({
   onToggleErrorHighlighting,
   onHeaderInteractionChange,
 }: DataGridHeaderProps) => {
+  const { t } = useTranslation();
   const [columnsOpen, setColumnsOpen] = useState(false);
 
   // Since all columns are checked by default, we can check if any column is unchecked
@@ -710,12 +712,12 @@ const DataGridHeader = ({
         <DropdownMenu open={columnsOpen} onOpenChange={handleColumnsOpenChange}>
           <ConditionalTooltip
             showTooltip={isDisabled}
-            content={"Changing which columns are visible is disabled."}
+            content={t("dataGrid.columns.disabled")}
           >
             <DropdownMenu.Trigger asChild disabled={isDisabled}>
               <Button size="small" variant="secondary">
                 {hasChanged ? <AdjustmentsDone /> : <Adjustments />}
-                View
+                {t("dataGrid.columns.view")}
               </Button>
             </DropdownMenu.Trigger>
           </ConditionalTooltip>
@@ -749,7 +751,7 @@ const DataGridHeader = ({
             className="text-ui-fg-muted hover:text-ui-fg-subtle"
             data-id="reset-columns"
           >
-            Reset to default
+            {t("dataGrid.columns.resetToDefault")}
           </Button>
         )}
       </div>
@@ -765,7 +767,7 @@ const DataGridHeader = ({
             })}
           >
             <ExclamationCircle className="text-ui-fg-subtle" />
-            <span>{errorCount} errors</span>
+            <span>{t("dataGrid.errors.count", { count: errorCount })}</span>
           </Button>
         )}
       </div>

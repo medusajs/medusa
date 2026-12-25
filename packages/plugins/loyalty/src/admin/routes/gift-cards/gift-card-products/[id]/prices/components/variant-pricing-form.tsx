@@ -2,6 +2,7 @@ import { usePermissions } from "@medusajs/dashboard/hooks";
 import { HttpTypes } from "@medusajs/types";
 import { useMemo } from "react";
 import { UseFormReturn, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   createDataGridHelper,
   createDataGridPriceColumns,
@@ -68,11 +69,12 @@ const useVariantPriceGridColumns = ({
   regions?: HttpTypes.AdminRegion[];
   pricePreferences?: HttpTypes.AdminPricePreference[];
 }) => {
+  const { t } = useTranslation();
   return useMemo(() => {
     return [
       columnHelper.column({
         id: "Title",
-        header: "Title",
+        header: t("fields.title"),
         cell: (context) => {
           const entity = context.row.original;
           return (
@@ -95,7 +97,8 @@ const useVariantPriceGridColumns = ({
         getFieldName: (context, value) => {
           return `variants.${context.row.index}.prices.${value}`;
         },
+        t,
       }),
     ];
-  }, [currencies, regions, pricePreferences]);
+  }, [t, currencies, regions, pricePreferences]);
 };

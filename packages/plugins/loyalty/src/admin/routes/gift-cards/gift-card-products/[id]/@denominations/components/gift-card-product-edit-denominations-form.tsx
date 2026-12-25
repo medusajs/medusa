@@ -4,6 +4,7 @@ import { HttpTypes } from "@medusajs/types"
 import { Alert, Button, Input, toast } from "@medusajs/ui"
 import { useFieldArray, useForm } from "react-hook-form"
 import { z } from "@medusajs/framework/zod"
+import { useTranslation } from "react-i18next"
 import { Form } from "../../../../../../components/form"
 import { KeyboundForm } from "../../../../../../components/keybound-form"
 import { RouteDrawer, useRouteModal } from "../../../../../../components/modals"
@@ -34,6 +35,7 @@ const EditProductSchema = z.object({
 export const GiftCardProductEditDenominationsForm = ({
   product,
 }: GiftCardProductEditDenominationsProps) => {
+  const { t } = useTranslation()
   const { handleSuccess } = useRouteModal()
 
   const form = useForm<z.infer<typeof EditProductSchema>>({
@@ -68,7 +70,9 @@ export const GiftCardProductEditDenominationsForm = ({
     if (newValues.length) {
       if (!denominationOption) {
         toast.error(
-          `The product has no "${DENOMINATION_OPTION_TITLE}" option to add denominations to.`
+          t("giftCardProducts.denominations.missingOption", {
+            option: DENOMINATION_OPTION_TITLE,
+          })
         )
         return
       }
@@ -101,7 +105,7 @@ export const GiftCardProductEditDenominationsForm = ({
       },
       {
         onSuccess: () => {
-          toast.success(`Denominations updated successfully`)
+          toast.success(t("giftCardProducts.denominations.successToast"))
           handleSuccess()
         },
         onError: (e) => {
@@ -179,12 +183,12 @@ export const GiftCardProductEditDenominationsForm = ({
                     addDenomination({ value: "", prices: {} })
                   }}
                 >
-                  Add denomination
+                  {t("giftCardProducts.denominations.add")}
                 </Button>
 
                 {form.formState.errors.denominations && (
                   <Alert variant="error">
-                    Please add at least one denomination.
+                    {t("giftCardProducts.denominations.required")}
                   </Alert>
                 )}
               </div>
@@ -196,7 +200,7 @@ export const GiftCardProductEditDenominationsForm = ({
           <div className="flex items-center justify-end gap-x-2">
             <RouteDrawer.Close asChild>
               <Button size="small" variant="secondary">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </RouteDrawer.Close>
             <Button
@@ -204,7 +208,7 @@ export const GiftCardProductEditDenominationsForm = ({
               type="submit"
               isLoading={isPending || isLinkingOptions}
             >
-              Save
+              {t("actions.save")}
             </Button>
           </div>
         </RouteDrawer.Footer>

@@ -2,25 +2,27 @@ import { HttpTypes } from "@medusajs/types";
 import { useMemo } from "react";
 
 import { createDataTableColumnHelper, Tooltip } from "@medusajs/ui";
+import { useTranslation } from "react-i18next";
 import { DataTableStatusCell } from "../../components/data-table-status-cell/data-table-status-cell";
 import { useDataTableDateColumns } from "../general/use-data-table-date-columns";
 
 const columnHelper = createDataTableColumnHelper<HttpTypes.AdminSalesChannel>();
 
 export const useSalesChannelTableColumns = () => {
+  const { t } = useTranslation();
   const dateColumns = useDataTableDateColumns<HttpTypes.AdminSalesChannel>();
 
   return useMemo(
     () => [
       columnHelper.accessor("name", {
-        header: () => "Name",
+        header: () => t("fields.name"),
         enableSorting: true,
-        sortLabel: "Name",
-        sortAscLabel: "Asc",
-        sortDescLabel: "Desc",
+        sortLabel: t("fields.name"),
+        sortAscLabel: t("general.ascending"),
+        sortDescLabel: t("general.descending"),
       }),
       columnHelper.accessor("description", {
-        header: () => "Description",
+        header: () => t("fields.description"),
         cell: ({ getValue }) => {
           return (
             <Tooltip content={getValue()}>
@@ -31,29 +33,29 @@ export const useSalesChannelTableColumns = () => {
           );
         },
         enableSorting: true,
-        sortLabel: "Description",
-        sortAscLabel: "Asc",
-        sortDescLabel: "Desc",
+        sortLabel: t("fields.description"),
+        sortAscLabel: t("general.ascending"),
+        sortDescLabel: t("general.descending"),
         maxSize: 250,
         minSize: 100,
       }),
       columnHelper.accessor("is_disabled", {
-        header: () => "Status",
+        header: () => t("fields.status"),
         enableSorting: true,
-        sortLabel: "Status",
-        sortAscLabel: "Asc",
-        sortDescLabel: "Desc",
+        sortLabel: t("fields.status"),
+        sortAscLabel: t("general.ascending"),
+        sortDescLabel: t("general.descending"),
         cell: ({ getValue }) => {
           const value = getValue();
           return (
             <DataTableStatusCell color={value ? "grey" : "green"}>
-              {value ? "Disabled" : "Enabled"}
+              {value ? t("general.disabled") : t("general.enabled")}
             </DataTableStatusCell>
           );
         },
       }),
       ...dateColumns,
     ],
-    [dateColumns]
+    [t, dateColumns]
   );
 };

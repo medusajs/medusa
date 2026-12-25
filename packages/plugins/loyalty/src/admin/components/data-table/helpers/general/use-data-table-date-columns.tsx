@@ -1,10 +1,11 @@
+import { useDate } from "@medusajs/dashboard/hooks";
 import {
   createDataTableColumnHelper,
   DataTableColumnDef,
   Tooltip,
 } from "@medusajs/ui";
 import { useMemo } from "react";
-import { useDate } from "../../../../hooks/common/use-date";
+import { useTranslation } from "react-i18next";
 
 type EntityWithDates = {
   created_at: string;
@@ -14,12 +15,13 @@ type EntityWithDates = {
 const columnHelper = createDataTableColumnHelper<EntityWithDates>();
 
 export const useDataTableDateColumns = <TData extends EntityWithDates>() => {
+  const { t } = useTranslation();
   const { getFullDate } = useDate();
 
   return useMemo(() => {
     return [
       columnHelper.accessor("created_at", {
-        header: "Created at",
+        header: t("fields.createdAt"),
         cell: ({ row }) => {
           return (
             <Tooltip
@@ -33,11 +35,11 @@ export const useDataTableDateColumns = <TData extends EntityWithDates>() => {
           );
         },
         enableSorting: true,
-        sortAscLabel: "Asc",
-        sortDescLabel: "Desc",
+        sortAscLabel: t("general.ascending"),
+        sortDescLabel: t("general.descending"),
       }),
       columnHelper.accessor("updated_at", {
-        header: "Updated at",
+        header: t("fields.updatedAt"),
         cell: ({ row }) => {
           return (
             <Tooltip
@@ -51,9 +53,9 @@ export const useDataTableDateColumns = <TData extends EntityWithDates>() => {
           );
         },
         enableSorting: true,
-        sortAscLabel: "Asc",
-        sortDescLabel: "Desc",
+        sortAscLabel: t("general.ascending"),
+        sortDescLabel: t("general.descending"),
       }),
     ] as DataTableColumnDef<TData>[];
-  }, [getFullDate]);
+  }, [t, getFullDate]);
 };

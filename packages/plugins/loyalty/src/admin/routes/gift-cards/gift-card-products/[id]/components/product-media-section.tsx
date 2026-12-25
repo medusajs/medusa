@@ -13,6 +13,7 @@ import {
   usePrompt,
 } from "@medusajs/ui";
 import { useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { useUpdateProduct } from "../../../../../hooks/api/products";
 
@@ -21,6 +22,7 @@ type ProductMedisaSectionProps = {
 };
 
 export const ProductMediaSection = ({ product }: ProductMedisaSectionProps) => {
+  const { t } = useTranslation();
   const prompt = usePrompt();
   const [selection, setSelection] = useState<Record<string, boolean>>({});
   const { hasPermission } = usePermissions();
@@ -48,12 +50,12 @@ export const ProductMediaSection = ({ product }: ProductMedisaSectionProps) => {
     );
 
     const res = await prompt({
-      title: "Are you sure?",
+      title: t("general.areYouSure"),
       description: includingThumbnail
-        ? `Deleting ${ids.length} image(s) including the thumbnail. This will remove the thumbnail from the product.`
-        : `Deleting ${ids.length} image(s).`,
-      confirmText: "Delete",
-      cancelText: "Cancel",
+        ? t("products.media.deleteWarningWithThumbnail", { count: ids.length })
+        : t("products.media.deleteWarning", { count: ids.length }),
+      confirmText: t("actions.delete"),
+      cancelText: t("actions.cancel"),
     });
 
     if (!res) {
@@ -80,14 +82,14 @@ export const ProductMediaSection = ({ product }: ProductMedisaSectionProps) => {
   return (
     <Container className="p-0">
       <div className="flex items-center justify-between px-6 py-4">
-        <Heading level="h2">Media</Heading>
+        <Heading level="h2">{t("products.media.label")}</Heading>
 
         {canUpdate && media.length > 0 && (
           <Link
             to={`media?view=edit`}
             className="text-ui-fg-muted text-sm  txt-compact-medium-plus"
           >
-            Edit
+            {t("actions.edit")}
           </Link>
         )}
       </div>
@@ -119,7 +121,7 @@ export const ProductMediaSection = ({ product }: ProductMedisaSectionProps) => {
                 )}
                 {i.isThumbnail && (
                   <div className="absolute left-2 top-2">
-                    <Tooltip content="Thumbnail">
+                    <Tooltip content={t("products.media.thumbnailTooltip")}>
                       <ThumbnailBadge />
                     </Tooltip>
                   </div>
@@ -144,15 +146,17 @@ export const ProductMediaSection = ({ product }: ProductMedisaSectionProps) => {
               weight="plus"
               className="text-ui-fg-subtle"
             >
-              No media yet
+              {t("products.media.emptyState.header")}
             </Text>
             <Text size="small" className="text-ui-fg-muted">
-              Add images to your product
+              {t("products.media.emptyState.description")}
             </Text>
           </div>
           {canUpdate && (
             <Button size="small" variant="secondary" asChild>
-              <Link to="media?view=edit">Add images</Link>
+              <Link to="media?view=edit">
+                {t("products.media.emptyState.action")}
+              </Link>
             </Button>
           )}
         </div>
@@ -160,12 +164,14 @@ export const ProductMediaSection = ({ product }: ProductMedisaSectionProps) => {
       <CommandBar open={canUpdate && !!Object.keys(selection).length}>
         <CommandBar.Bar>
           <CommandBar.Value>
-            {Object.keys(selection).length} selected
+            {t("general.countSelected", {
+              count: Object.keys(selection).length,
+            })}
           </CommandBar.Value>
           <CommandBar.Seperator />
           <CommandBar.Command
             action={handleDelete}
-            label="Delete"
+            label={t("actions.delete")}
             shortcut="d"
           />
         </CommandBar.Bar>

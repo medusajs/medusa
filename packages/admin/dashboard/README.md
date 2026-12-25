@@ -83,6 +83,8 @@ The dev server reads these variables from a `.env` file:
 
 Translation files live in `src/i18n/translations`. `en.json` is the source of truth, and every other `<locale>.json` file is translated from it.
 
+The draft order and loyalty plugins keep their own translation files in `packages/plugins/<plugin>/src/admin/i18n/json`. The commands below cover them too.
+
 ### Find missing translations
 
 ```bash
@@ -97,7 +99,7 @@ Pass `--output` to also write the missing strings to a JSON file:
 yarn i18n:sync missing --output missing.json
 ```
 
-The file is keyed by locale. Each entry has the number of missing strings (`count`), the locale's plural forms (`pluralForms`), and the missing keys nested as in `en.json` with their English text as values (`missing`).
+The file is keyed by locale. Each entry has the number of missing strings (`count`), the locale's plural forms (`pluralForms`), and the missing keys with their English text as values (`missing`). `missing` is keyed by package (`dashboard`, `draft-order`, or `loyalty`), and each package's keys are nested as in its `en.json`.
 
 ### Apply translations
 
@@ -105,7 +107,7 @@ The file is keyed by locale. Each entry has the number of missing strings (`coun
 yarn i18n:sync apply --input <directory>
 ```
 
-Merges translated strings into the locale files. The directory must contain JSON files named `<locale>.json`, or `<locale>.<anything>.json` to split a locale across several files (for example, `de.part-1.json`). Each file uses the same nested shape as `missing` in the `missing` output, with translated values.
+Merges translated strings into the locale files. The directory must contain JSON files named `<locale>.json`, or `<locale>.<anything>.json` to split a locale across several files (for example, `de.part-1.json`). Each file uses the same shape as `missing` in the `missing` output, including the package keys, with translated values.
 
 New keys are inserted next to their neighbors in `en.json`, and existing keys keep their order. A translation is skipped with a warning if:
 

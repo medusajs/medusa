@@ -8,7 +8,7 @@ Widgets and UI routes are declared with `@medusajs/admin-sdk`. This package supp
 
 - `@medusajs/dashboard/components`: `LayoutComposer`, `DataTable`, `DataGrid`, `ActionMenu`, `RouteDrawer`, `RouteFocusModal`, `StackedDrawer`, `StackedFocusModal`, `useRouteModal`, `Form`, `Combobox`, `SectionRow`, `JsonViewSection`, product table cells, ...
 - `@medusajs/dashboard/hooks`: TanStack Query hooks per resource (`useProducts`, `useOrder`, `useRegions`, ...) and their query key factories (`productsQueryKeys`, ...), plus `useQueryParams`, `useDate`, `useComboboxData`.
-- `@medusajs/dashboard/lib`: `defineCellRenderer`, `defineSearchEntity`, `formatCurrency`, `getStylizedAmount`, address and validation helpers.
+- `@medusajs/dashboard/lib`: `defineCellRenderer`, `defineSearchEntity`, `formatCurrency`, `getStylizedAmount`, `countries`, `getCountryDisplayName`, address and validation helpers.
 - `@medusajs/dashboard` (root): types `Resources` (for i18next type augmentation) and `DashboardPlugin`.
 
 Only what `src/exports/*` re-exports is public. Never deep-import from `src/`.
@@ -85,6 +85,8 @@ yarn i18n:sync missing
 
 - After adding or removing keys in `en.json`, run `yarn i18n:schema` and commit `$schema.json`; `src/i18n/translations/__tests__/validate-translations.spec.ts` validates every locale against it.
 - Add new strings to `en.json` only. Other locales are filled by the daily `.github/workflows/admin-i18n-sync.yml` workflow.
+- The official plugins keep their own strings in `packages/plugins/{draft-order,loyalty}/src/admin/i18n/json`, but also use keys from this `en.json` (`fields.*`, `actions.*`, `products.*`, some of `draftOrders.*` and `giftCards.*`, ...). Before renaming or removing a key that looks unused here, search `packages/plugins/*/src/admin` too.
+- `scripts/i18n/sync-translations.js` covers the dashboard and the plugins listed in its `PACKAGES`. When adding a plugin there, also add its directory to `TRANSLATION_DIRS` in `admin-i18n-sync.yml`. When adding a locale, add its file and `index.ts` entry to each plugin too.
 - A new `widgetsZonePrefix` on a core page also needs its zones added to `INJECTION_ZONES` in `@medusajs/admin-shared`. Do not add `.before` / `.after` zones; they are legacy.
 - Layout preferences are stored per `widgetsZonePrefix`, keyed by widget id and `LayoutComposer.Entry` id. Renaming an entry id drops users' saved placement for it.
 - The `src/exports/*` surface is documented API for extensions. Changing a signature breaks plugins; update the matching page under `www/apps/resources/app/admin-components`.

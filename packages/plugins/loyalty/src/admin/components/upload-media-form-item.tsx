@@ -1,6 +1,7 @@
 import { useCallback } from "react"
 import { UseFormReturn } from "react-hook-form"
 import { z } from "@medusajs/framework/zod"
+import { useTranslation } from "react-i18next"
 import { MediaSchema } from "../routes/gift-cards/gift-card-products/components/gift-card-product-create-form/schema"
 import {
   EditProductMediaSchemaType,
@@ -40,6 +41,7 @@ export const UploadMediaFormItem = ({
   append: (value: Media) => void
   showHint?: boolean
 }) => {
+  const { t } = useTranslation()
   const hasInvalidFiles = useCallback(
     (fileList: FileType[]) => {
       const invalidFile = fileList.find(
@@ -49,11 +51,10 @@ export const UploadMediaFormItem = ({
       if (invalidFile) {
         form.setError("media", {
           type: "invalid_file",
-          message: `"'${
-            invalidFile.file.name
-          }' is not a supported file type. Supported file types are: ${SUPPORTED_FORMATS_FILE_EXTENSIONS.join(
-            ", "
-          )}.",`,
+          message: t("products.media.invalidFileType", {
+            name: invalidFile.file.name,
+            types: SUPPORTED_FORMATS_FILE_EXTENSIONS.join(", "),
+          }),
         })
 
         return true
@@ -61,7 +62,7 @@ export const UploadMediaFormItem = ({
 
       return false
     },
-    [form]
+    [form, t]
   )
 
   const onUploaded = useCallback(
@@ -87,15 +88,17 @@ export const UploadMediaFormItem = ({
           <Form.Item>
             <div className="flex flex-col gap-y-2">
               <div className="flex flex-col gap-y-1">
-                <Form.Label optional>Media</Form.Label>
+                <Form.Label optional>{t("products.media.label")}</Form.Label>
                 {showHint && (
-                  <Form.Hint>Upload images for the gift card product</Form.Hint>
+                  <Form.Hint>
+                    {t("giftCardProducts.media.uploadHint")}
+                  </Form.Hint>
                 )}
               </div>
               <Form.Control>
                 <FileUpload
-                  label="Upload images"
-                  hint="Upload images for the gift card product"
+                  label={t("products.media.uploadImagesLabel")}
+                  hint={t("giftCardProducts.media.uploadHint")}
                   hasError={!!form.formState.errors.media}
                   formats={SUPPORTED_FORMATS}
                   onUploaded={onUploaded}

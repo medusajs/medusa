@@ -57,6 +57,13 @@ export {
 } from "../lib/data/currencies"
 
 export {
+  countries,
+  getCountryByIso2,
+  getCountryDisplayName,
+  type StaticCountry,
+} from "../lib/data/countries"
+
+export {
   getDecimalDigits,
   getLocaleAmount,
   getNativeSymbol,

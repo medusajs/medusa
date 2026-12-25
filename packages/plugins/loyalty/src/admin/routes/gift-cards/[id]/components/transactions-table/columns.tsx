@@ -1,14 +1,15 @@
+import { useDate } from "@medusajs/dashboard/hooks";
 import { Badge, createDataTableColumnHelper, Text } from "@medusajs/ui";
 import { useMemo } from "react";
 
 import { AdminTransaction } from "../../../../../../types";
 import DisplayId from "../../../../../components/display-id";
-import { getRelativeDate } from "../../../../../utils/date-utils";
 import { formatAmount } from "../../../../../utils/format-amount";
 
 const columnHelper = createDataTableColumnHelper<AdminTransaction>();
 
 export const useTransactionColumns = () => {
+  const { getRelativeDate } = useDate();
   return useMemo(() => {
     return [
       columnHelper.accessor("type", {
@@ -63,5 +64,5 @@ export const useTransactionColumns = () => {
         cell: ({ row }) => getRelativeDate(row.original.created_at),
       }),
     ];
-  }, []);
+  }, [getRelativeDate]);
 };

@@ -3,7 +3,12 @@ const path = require("path")
 
 const pluralConfig = require("../../src/i18n/plural-config.json")
 
-const translationsDir = path.join(__dirname, "../../src/i18n/translations")
+const pluginsDir = path.join(__dirname, "../../../../plugins")
+const PACKAGES = {
+  dashboard: path.join(__dirname, "../../src/i18n/translations"),
+  "draft-order": path.join(pluginsDir, "draft-order/src/admin/i18n/json"),
+  loyalty: path.join(pluginsDir, "loyalty/src/admin/i18n/json"),
+}
 const PLURAL_SUFFIX = /^(.+)_(zero|one|two|few|many|other)$/
 const IGNORED_KEYS = new Set(["$schema"])
 
@@ -21,11 +26,16 @@ function writeJson(filePath, data) {
 
 function getLocales() {
   return fs
-    .readdirSync(translationsDir)
+    .readdirSync(PACKAGES.dashboard)
     .filter((file) => file.endsWith(".json") && file !== "$schema.json")
     .map((file) => file.replace(".json", ""))
     .filter((locale) => locale !== "en")
     .sort()
+}
+
+function readLocale(dir, locale) {
+  const filePath = path.join(dir, `${locale}.json`)
+  return fs.existsSync(filePath) ? readJson(filePath) : {}
 }
 
 function getPlaceholders(value, isPlural) {
@@ -199,8 +209,33 @@ function parseArgs(argv) {
   return args
 }
 
+function findMissingInPackages(enByPackage, localeByPackage, forms) {
+  const missing = {}
+  let count = 0
+
+  Object.entries(enByPackage).forEach(([name, en]) => {
+    const result = findMissing(en, localeByPackage[name], forms)
+
+    if (result.count > 0) {
+      missing[name] = result.missing
+      count += result.count
+    }
+  })
+
+  return { missing, count }
+}
+
+function readPackages(locale) {
+  return Object.fromEntries(
+    Object.entries(PACKAGES).map(([name, dir]) => [
+      name,
+      readLocale(dir, locale),
+    ])
+  )
+}
+
 function runMissing({ output }) {
-  const en = readJson(path.join(translationsDir, "en.json"))
+  const enByPackage = readPackages("en")
   const report = {}
   let total = 0
 
@@ -210,8 +245,11 @@ function runMissing({ output }) {
       throw new Error(`Language "${locale}" not found in plural-config.json`)
     }
 
-    const localeJson = readJson(path.join(translationsDir, `${locale}.json`))
-    const { missing, count } = findMissing(en, localeJson, forms)
+    const { missing, count } = findMissingInPackages(
+      enByPackage,
+      readPackages(locale),
+      forms
+    )
 
     if (count > 0) {
       report[locale] = { count, pluralForms: forms, missing }
@@ -234,7 +272,7 @@ function runApply({ input }) {
     process.exit(1)
   }
 
-  const en = readJson(path.join(translationsDir, "en.json"))
+  const enByPackage = readPackages("en")
   const locales = new Set(getLocales())
   const files = fs.existsSync(input)
     ? fs
@@ -258,23 +296,40 @@ function runApply({ input }) {
       return
     }
 
-    const localePath = path.join(translationsDir, `${locale}.json`)
+    if (!isObject(translations)) {
+      console.warn(`Skipping ${file}: expected an object`)
+      return
+    }
+
     const errors = []
-    const merged = mergeLevel(
-      en,
-      readJson(localePath),
-      translations,
-      pluralConfig[locale],
-      [],
-      errors
-    )
+
+    Object.entries(translations).forEach(([name, translated]) => {
+      if (!Object.hasOwn(PACKAGES, name)) {
+        errors.push(`Unknown package "${name}"`)
+        return
+      }
+
+      if (!isObject(translated)) {
+        errors.push(`Expected an object at "${name}"`)
+        return
+      }
+
+      const merged = mergeLevel(
+        enByPackage[name],
+        readLocale(PACKAGES[name], locale),
+        translated,
+        pluralConfig[locale],
+        [name],
+        errors
+      )
+
+      writeJson(path.join(PACKAGES[name], `${locale}.json`), merged)
+      console.log(`Updated ${locale}.json in ${name}`)
+    })
 
     if (errors.length > 0) {
       console.warn(`Skipped keys in ${file}:\n  ${errors.join("\n  ")}`)
     }
-
-    writeJson(localePath, merged)
-    console.log(`Updated ${locale}.json`)
   })
 }
 
@@ -296,4 +351,11 @@ if (require.main === module) {
   main()
 }
 
-module.exports = { findMissing, getPlaceholders, mergeLevel }
+module.exports = {
+  PACKAGES,
+  findMissing,
+  findMissingInPackages,
+  getExpectedEntries,
+  getPlaceholders,
+  mergeLevel,
+}

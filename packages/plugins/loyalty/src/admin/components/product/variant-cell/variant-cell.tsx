@@ -1,4 +1,5 @@
 import { HttpTypes } from "@medusajs/types";
+import { useTranslation } from "react-i18next";
 import { PlaceholderCell } from "../../placeholder-cell";
 
 type VariantCellProps = {
@@ -6,6 +7,8 @@ type VariantCellProps = {
 };
 
 export const VariantCell = ({ variants }: VariantCellProps) => {
+  const { t } = useTranslation();
+
   if (!variants || !variants.length) {
     return <PlaceholderCell />;
   }
@@ -13,16 +16,17 @@ export const VariantCell = ({ variants }: VariantCellProps) => {
   return (
     <div className="flex h-full w-full items-center overflow-hidden">
       <span className="truncate">
-        {`${variants.length} denomination${variants.length > 1 ? "s" : ""}`}
+        {t("giftCardProducts.denominations.count", { count: variants.length })}
       </span>
     </div>
   );
 };
 
 export const VariantHeader = () => {
+  const { t } = useTranslation();
   return (
     <div className="flex h-full w-full items-center">
-      <span>Denominations</span>
+      <span>{t("giftCardProducts.denominations.label")}</span>
     </div>
   );
 };

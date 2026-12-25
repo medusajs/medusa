@@ -1,0 +1,170 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "اختر المنطقة",
+      "chooseSalesChannelHint": "اختر قناة البيع",
+      "selectSalesChannel": "اختر قناة البيع",
+      "emailHint": "أدخل بريدًا إلكترونيًا لربطه بالطلب",
+      "emailDisabledTooltip": "لا يمكنك تغيير البريد الإلكتروني عند اختيار عميل",
+      "customerHint": "اختر عميلاً موجودًا",
+      "selectCustomer": "اختر العميل"
+    },
+    "validation": {
+      "customerOrEmailRequired": "يجب تحديد عميل أو بريد إلكتروني",
+      "shippingAddressRequired": "عنوان الشحن مطلوب",
+      "billingAddressRequired": "عنوان الفواتير مطلوب"
+    },
+    "header": "الطلب المسودة #{{displayId}}",
+    "total": "الإجمالي",
+    "deleteDraftOrder": "حذف الطلب المسودة",
+    "convertToOrder": "تحويل إلى طلب",
+    "convertWarning": "أنت على وشك تحويل هذا الطلب المسودة إلى طلب. لا يمكن التراجع عن هذا الإجراء.",
+    "convertSuccessToast": "تم تحويل الطلب المسودة إلى طلب",
+    "jsonDescription": "عرض تمثيل JSON للطلب المسودة.",
+    "loading": "جارٍ تحميل بيانات الطلب المسودة، يرجى الانتظار...",
+    "numberInput": {
+      "decrease": "إنقاص بمقدار {{step}}",
+      "increase": "زيادة بمقدار {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "يوجد تعديل معلق على هذا الطلب المسودة بدون تغييرات. انقر أدناه لإلغائه، أو افتح إحدى القوائم لبدء إجراء التغييرات.",
+      "withChanges": "يوجد تعديل معلق على هذا الطلب المسودة يتضمن تغييرات. انقر أدناه لإلغائه، أو تابع لإكمال التعديل."
+    },
+    "edit": {
+      "requestError": "فشل طلب تعديل الطلب: {{message}}",
+      "confirmError": "فشل تأكيد تعديل الطلب: {{message}}"
+    },
+    "activity": {
+      "created": "تم إنشاء الطلب المسودة",
+      "transferred": "تم النقل",
+      "transferredDescription": "تم نقل الطلب المسودة",
+      "customerUpdated": "تم تحديث العميل",
+      "salesChannelUpdated": "تم تحديث قناة البيع",
+      "items": {
+        "updated": "تم تحديث العناصر",
+        "added": "تمت إضافة عناصر",
+        "removed": "تمت إزالة عناصر",
+        "addedCount_zero": "لم تتم إضافة أي عنصر",
+        "addedCount_one": "تمت إضافة عنصر واحد",
+        "addedCount_two": "تمت إضافة عنصرين",
+        "addedCount_few": "تمت إضافة {{count}} عناصر",
+        "addedCount_many": "تمت إضافة {{count}} عنصرًا",
+        "addedCount_other": "تمت إضافة {{count}} عنصر",
+        "removedCount_zero": "لم تتم إزالة أي عنصر",
+        "removedCount_one": "تمت إزالة عنصر واحد",
+        "removedCount_two": "تمت إزالة عنصرين",
+        "removedCount_few": "تمت إزالة {{count}} عناصر",
+        "removedCount_many": "تمت إزالة {{count}} عنصرًا",
+        "removedCount_other": "تمت إزالة {{count}} عنصر"
+      },
+      "shipping": {
+        "updated": "تم تحديث طرق الشحن",
+        "added": "تمت إضافة طرق شحن",
+        "removed": "تمت إزالة طرق شحن",
+        "addedCount_zero": "لم تتم إضافة أي طريقة شحن",
+        "addedCount_one": "تمت إضافة طريقة شحن واحدة",
+        "addedCount_two": "تمت إضافة طريقتي شحن",
+        "addedCount_few": "تمت إضافة {{count}} طرق شحن",
+        "addedCount_many": "تمت إضافة {{count}} طريقة شحن",
+        "addedCount_other": "تمت إضافة {{count}} طريقة شحن",
+        "removedCount_zero": "لم تتم إزالة أي طريقة شحن",
+        "removedCount_one": "تمت إزالة طريقة شحن واحدة",
+        "removedCount_two": "تمت إزالة طريقتي شحن",
+        "removedCount_few": "تمت إزالة {{count}} طرق شحن",
+        "removedCount_many": "تمت إزالة {{count}} طريقة شحن",
+        "removedCount_other": "تمت إزالة {{count}} طريقة شحن"
+      },
+      "promotions": {
+        "updated": "تم تحديث العروض الترويجية",
+        "added": "تمت إضافة عروض ترويجية",
+        "removed": "تمت إزالة عروض ترويجية",
+        "addedCount_zero": "لم تتم إضافة أي عرض ترويجي",
+        "addedCount_one": "تمت إضافة عرض ترويجي واحد",
+        "addedCount_two": "تمت إضافة عرضين ترويجيين",
+        "addedCount_few": "تمت إضافة {{count}} عروض ترويجية",
+        "addedCount_many": "تمت إضافة {{count}} عرضًا ترويجيًا",
+        "addedCount_other": "تمت إضافة {{count}} عرض ترويجي",
+        "removedCount_zero": "لم تتم إزالة أي عرض ترويجي",
+        "removedCount_one": "تمت إزالة عرض ترويجي واحد",
+        "removedCount_two": "تمت إزالة عرضين ترويجيين",
+        "removedCount_few": "تمت إزالة {{count}} عروض ترويجية",
+        "removedCount_many": "تمت إزالة {{count}} عرضًا ترويجيًا",
+        "removedCount_other": "تمت إزالة {{count}} عرض ترويجي"
+      }
+    },
+    "addresses": {
+      "billing": "الفواتير",
+      "shippingHint": "العنوان المستخدم للشحن",
+      "billingHint": "العنوان المستخدم للفواتير",
+      "sameAsShippingHint": "استخدام العنوان نفسه للفواتير والشحن",
+      "savedAddressesLabel": "العناوين المحفوظة",
+      "savedAddressesHint": "اختر أحد عناوين العميل المحفوظة.",
+      "selectShippingAddress": "اختر عنوان الشحن",
+      "selectBillingAddress": "اختر عنوان الفواتير",
+      "editShippingDescription": "تعديل عنوان الشحن للطلب المسودة",
+      "editBillingDescription": "تعديل عنوان الفواتير للطلب المسودة"
+    },
+    "email": {
+      "description": "تعديل البريد الإلكتروني للطلب المسودة"
+    },
+    "metadata": {
+      "description": "إضافة بيانات وصفية إلى الطلب المسودة."
+    },
+    "salesChannel": {
+      "description": "تحديث قناة البيع المرتبطة بالطلب المسودة"
+    },
+    "transferOwnership": {
+      "description": "نقل ملكية هذا الطلب المسودة إلى عميل جديد",
+      "currentOwnerHint": "العميل المرتبط حاليًا بهذا الطلب المسودة.",
+      "newCustomerLabel": "العميل الجديد",
+      "newCustomerHint": "العميل الذي سيُنقل إليه هذا الطلب المسودة."
+    },
+    "promotions": {
+      "edit": "تعديل العروض الترويجية",
+      "applyLabel": "تطبيق العروض الترويجية",
+      "applyHint": "إدارة العروض الترويجية التي يجب تطبيقها على الطلب."
+    },
+    "items": {
+      "edit": "تعديل العناصر",
+      "editCustomItems": "تعديل العناصر المخصصة",
+      "description": "تعديل عناصر الطلب المسودة",
+      "hint": "اختر عناصر من كتالوج المنتجات.",
+      "search": "البحث عن عناصر",
+      "emptyHeading": "لا توجد عناصر في هذا الطلب",
+      "emptyDescription": "أضف عناصر إلى الطلب للبدء.",
+      "notFoundHeading": "لم يتم العثور على عناصر",
+      "notFoundDescription": "لم يتم العثور على عناصر لـ \"{{query}}\".",
+      "addVariantsHint": "اختر متغيرات المنتجات لإضافتها إلى الطلب.",
+      "update": "تحديث العناصر",
+      "stock": "المخزون",
+      "available": "{{quantity}} متاح",
+      "customItemDescription": "إضافة عنصر مخصص إلى الطلب. سيؤدي ذلك إلى إضافة عنصر جديد غير مرتبط بمنتج موجود.",
+      "titleHint": "أدخل عنوان العنصر",
+      "unitPriceHint": "أدخل سعر وحدة العنصر",
+      "quantityHint": "أدخل كمية العنصر",
+      "add": "إضافة عنصر"
+    },
+    "shipping": {
+      "edit": "تعديل الشحن",
+      "add": "إضافة الشحن",
+      "noItems": "لا يحتوي هذا الطلب المسودة على عناصر حاليًا. أضف عناصر إلى الطلب قبل إضافة الشحن.",
+      "hint": "اختر طرق الشحن المراد استخدامها لعناصر الطلب.",
+      "action": "الإجراء",
+      "addOption": "إضافة خيار شحن",
+      "removeOption": "إزالة خيار الشحن",
+      "update": "تحديث",
+      "methodHint": "أضف طريقة شحن لملف الشحن المحدد. يمكنك رؤية العناصر التي ستُشحن بهذه الطريقة في المعاينة أدناه.",
+      "itemsToShipLabel": "العناصر المراد شحنها",
+      "itemsToShipHint": "العناصر ذات ملف الشحن المحدد.",
+      "locationHint": "اختر الموقع الذي تريد شحن العناصر منه.",
+      "selectLocation": "اختر الموقع",
+      "chooseLocationAndProfileFirst": "اختر موقعًا وملف شحن أولاً.",
+      "chooseLocationFirst": "اختر موقعًا أولاً.",
+      "chooseProfileFirst": "اختر ملف شحن أولاً.",
+      "optionHint": "اختر خيار الشحن المراد استخدامه.",
+      "selectOption": "اختر خيار الشحن",
+      "customAmountLabel": "مبلغ مخصص",
+      "customAmountHint": "تعيين مبلغ مخصص لخيار الشحن."
+    }
+  }
+}

@@ -1,10 +1,12 @@
 import { usePermissions } from "@medusajs/dashboard/hooks";
 import { Container, Text } from "@medusajs/ui";
+import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 import { AdminGiftCard } from "../../../../../types";
 import { Header } from "../../../../components/header";
 
 const GiftCardNoteSection = ({ giftCard }: { giftCard: AdminGiftCard }) => {
+  const { t } = useTranslation();
   const { hasPermission } = usePermissions();
   const canUpdate = hasPermission("gift_card:update");
 
@@ -15,11 +17,11 @@ const GiftCardNoteSection = ({ giftCard }: { giftCard: AdminGiftCard }) => {
   return (
     <Container className="p-0">
       <div className="flex items-center justify-between">
-        <Header title="Note" />
+        <Header title={t("fields.note")} />
 
         {canUpdate && (
           <Link to="note" className="text-ui-fg-muted text-sm px-6">
-            Edit note
+            {t("giftCards.note.edit")}
           </Link>
         )}
       </div>

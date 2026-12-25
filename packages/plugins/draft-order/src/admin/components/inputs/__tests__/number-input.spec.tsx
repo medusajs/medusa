@@ -3,6 +3,10 @@ import { renderToStaticMarkup } from "react-dom/server"
 
 import { NumberInput } from "../number-input"
 
+jest.mock("react-i18next", () => ({
+  useTranslation: () => ({ t: (key: string) => `t(${key})` }),
+}))
+
 const renderTree = (props: { value: number; onChange: (v: number) => void }) =>
   (NumberInput as any).render(props, null) as ReactElement<any>
 
