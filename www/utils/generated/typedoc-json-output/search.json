@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 71595,
+	"id": 71738,
 	"name": "search",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 71596,
+			"id": 71739,
 			"name": "SearchReindexStrategy",
 			"variant": "declaration",
 			"kind": 2097152,
@@ -41,7 +41,7 @@
 					"fileName": "search/service.ts",
 					"line": 19,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L19"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L19"
 				}
 			],
 			"type": {
@@ -59,7 +59,7 @@
 			}
 		},
 		{
-			"id": 71597,
+			"id": 71740,
 			"name": "SearchReindexInput",
 			"variant": "declaration",
 			"kind": 256,
@@ -74,7 +74,7 @@
 			},
 			"children": [
 				{
-					"id": 71598,
+					"id": 71741,
 					"name": "index",
 					"variant": "declaration",
 					"kind": 1024,
@@ -94,7 +94,7 @@
 							"fileName": "search/service.ts",
 							"line": 29,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L29"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L29"
 						}
 					],
 					"type": {
@@ -115,7 +115,7 @@
 					}
 				},
 				{
-					"id": 71599,
+					"id": 71742,
 					"name": "strategy",
 					"variant": "declaration",
 					"kind": 1024,
@@ -146,18 +146,18 @@
 							"fileName": "search/service.ts",
 							"line": 36,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L36"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L36"
 						}
 					],
 					"type": {
 						"type": "reference",
-						"target": 71596,
+						"target": 71739,
 						"name": "SearchReindexStrategy",
 						"package": "@medusajs/types"
 					}
 				},
 				{
-					"id": 71600,
+					"id": 71743,
 					"name": "filters",
 					"variant": "declaration",
 					"kind": 1024,
@@ -185,7 +185,7 @@
 							"fileName": "search/service.ts",
 							"line": 42,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L42"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L42"
 						}
 					],
 					"type": {
@@ -210,7 +210,7 @@
 					}
 				},
 				{
-					"id": 71601,
+					"id": 71744,
 					"name": "since",
 					"variant": "declaration",
 					"kind": 1024,
@@ -246,7 +246,7 @@
 							"fileName": "search/service.ts",
 							"line": 50,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L50"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L50"
 						}
 					],
 					"type": {
@@ -265,10 +265,10 @@
 				{
 					"title": "Properties",
 					"children": [
-						71598,
-						71599,
-						71600,
-						71601
+						71741,
+						71742,
+						71743,
+						71744
 					]
 				}
 			],
@@ -277,12 +277,12 @@
 					"fileName": "search/service.ts",
 					"line": 24,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L24"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L24"
 				}
 			]
 		},
 		{
-			"id": 71602,
+			"id": 71745,
 			"name": "SearchReindexResult",
 			"variant": "declaration",
 			"kind": 256,
@@ -297,7 +297,7 @@
 			},
 			"children": [
 				{
-					"id": 71603,
+					"id": 71746,
 					"name": "job_id",
 					"variant": "declaration",
 					"kind": 1024,
@@ -315,7 +315,7 @@
 							"fileName": "search/service.ts",
 							"line": 60,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L60"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L60"
 						}
 					],
 					"type": {
@@ -324,7 +324,7 @@
 					}
 				},
 				{
-					"id": 71604,
+					"id": 71747,
 					"name": "indexes",
 					"variant": "declaration",
 					"kind": 1024,
@@ -342,7 +342,7 @@
 							"fileName": "search/service.ts",
 							"line": 65,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L65"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L65"
 						}
 					],
 					"type": {
@@ -358,8 +358,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						71603,
-						71604
+						71746,
+						71747
 					]
 				}
 			],
@@ -368,12 +368,12 @@
 					"fileName": "search/service.ts",
 					"line": 56,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L56"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L56"
 				}
 			]
 		},
 		{
-			"id": 71605,
+			"id": 71748,
 			"name": "SearchIndexDeleteResult",
 			"variant": "declaration",
 			"kind": 256,
@@ -388,7 +388,7 @@
 			},
 			"children": [
 				{
-					"id": 71606,
+					"id": 71749,
 					"name": "index",
 					"variant": "declaration",
 					"kind": 1024,
@@ -406,7 +406,7 @@
 							"fileName": "search/service.ts",
 							"line": 75,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L75"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L75"
 						}
 					],
 					"type": {
@@ -415,7 +415,7 @@
 					}
 				},
 				{
-					"id": 71607,
+					"id": 71750,
 					"name": "deleted_versions",
 					"variant": "declaration",
 					"kind": 1024,
@@ -441,7 +441,7 @@
 							"fileName": "search/service.ts",
 							"line": 81,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L81"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L81"
 						}
 					],
 					"type": {
@@ -454,8 +454,8 @@
 				{
 					"title": "Properties",
 					"children": [
-						71606,
-						71607
+						71749,
+						71750
 					]
 				}
 			],
@@ -464,19 +464,19 @@
 					"fileName": "search/service.ts",
 					"line": 71,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L71"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L71"
 				}
 			]
 		},
 		{
-			"id": 71608,
+			"id": 71751,
 			"name": "ISearchModuleService",
 			"variant": "declaration",
 			"kind": 256,
 			"flags": {},
 			"children": [
 				{
-					"id": 71609,
+					"id": 71752,
 					"name": "search",
 					"variant": "declaration",
 					"kind": 2048,
@@ -486,12 +486,12 @@
 							"fileName": "search/service.ts",
 							"line": 129,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L129"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L129"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71610,
+							"id": 71753,
 							"name": "search",
 							"variant": "signature",
 							"kind": 4096,
@@ -557,12 +557,12 @@
 									"fileName": "search/service.ts",
 									"line": 129,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L129"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L129"
 								}
 							],
 							"typeParameters": [
 								{
-									"id": 71611,
+									"id": 71754,
 									"name": "T",
 									"variant": "typeParam",
 									"kind": 131072,
@@ -591,7 +591,7 @@
 							],
 							"parameters": [
 								{
-									"id": 71612,
+									"id": 71755,
 									"name": "query",
 									"variant": "param",
 									"kind": 32768,
@@ -634,7 +634,7 @@
 										"typeArguments": [
 											{
 												"type": "reference",
-												"target": 71611,
+												"target": 71754,
 												"name": "T",
 												"package": "@medusajs/types",
 												"refersToTypeParameter": true
@@ -651,7 +651,7 @@
 					]
 				},
 				{
-					"id": 71613,
+					"id": 71756,
 					"name": "searchMany",
 					"variant": "declaration",
 					"kind": 2048,
@@ -661,12 +661,12 @@
 							"fileName": "search/service.ts",
 							"line": 159,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L159"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L159"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71614,
+							"id": 71757,
 							"name": "searchMany",
 							"variant": "signature",
 							"kind": 4096,
@@ -720,12 +720,12 @@
 									"fileName": "search/service.ts",
 									"line": 159,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L159"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L159"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71615,
+									"id": 71758,
 									"name": "queries",
 									"variant": "param",
 									"kind": 32768,
@@ -810,7 +810,7 @@
 					]
 				},
 				{
-					"id": 71616,
+					"id": 71759,
 					"name": "upsertDocuments",
 					"variant": "declaration",
 					"kind": 2048,
@@ -820,12 +820,12 @@
 							"fileName": "search/service.ts",
 							"line": 190,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L190"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L190"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71617,
+							"id": 71760,
 							"name": "upsertDocuments",
 							"variant": "signature",
 							"kind": 4096,
@@ -887,12 +887,12 @@
 									"fileName": "search/service.ts",
 									"line": 190,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L190"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L190"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71618,
+									"id": 71761,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -908,14 +908,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71619,
+											"id": 71762,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71620,
+													"id": 71763,
 													"name": "index",
 													"variant": "declaration",
 													"kind": 1024,
@@ -933,7 +933,7 @@
 															"fileName": "search/service.ts",
 															"line": 191,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L191"
+															"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L191"
 														}
 													],
 													"type": {
@@ -942,7 +942,7 @@
 													}
 												},
 												{
-													"id": 71621,
+													"id": 71764,
 													"name": "documents",
 													"variant": "declaration",
 													"kind": 1024,
@@ -968,7 +968,7 @@
 															"fileName": "search/service.ts",
 															"line": 192,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L192"
+															"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L192"
 														}
 													],
 													"type": {
@@ -990,8 +990,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														71620,
-														71621
+														71763,
+														71764
 													]
 												}
 											]
@@ -1025,7 +1025,7 @@
 					]
 				},
 				{
-					"id": 71622,
+					"id": 71765,
 					"name": "deleteDocuments",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1035,12 +1035,12 @@
 							"fileName": "search/service.ts",
 							"line": 230,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L230"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L230"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71623,
+							"id": 71766,
 							"name": "deleteDocuments",
 							"variant": "signature",
 							"kind": 4096,
@@ -1098,12 +1098,12 @@
 									"fileName": "search/service.ts",
 									"line": 230,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L230"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L230"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71624,
+									"id": 71767,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -1119,14 +1119,14 @@
 									"type": {
 										"type": "reflection",
 										"declaration": {
-											"id": 71625,
+											"id": 71768,
 											"name": "__type",
 											"variant": "declaration",
 											"kind": 65536,
 											"flags": {},
 											"children": [
 												{
-													"id": 71626,
+													"id": 71769,
 													"name": "index",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1144,7 +1144,7 @@
 															"fileName": "search/service.ts",
 															"line": 231,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L231"
+															"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L231"
 														}
 													],
 													"type": {
@@ -1153,7 +1153,7 @@
 													}
 												},
 												{
-													"id": 71627,
+													"id": 71770,
 													"name": "filters",
 													"variant": "declaration",
 													"kind": 1024,
@@ -1171,7 +1171,7 @@
 															"fileName": "search/service.ts",
 															"line": 232,
 															"character": 4,
-															"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L232"
+															"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L232"
 														}
 													],
 													"type": {
@@ -1190,8 +1190,8 @@
 												{
 													"title": "Properties",
 													"children": [
-														71626,
-														71627
+														71769,
+														71770
 													]
 												}
 											]
@@ -1225,7 +1225,7 @@
 					]
 				},
 				{
-					"id": 71628,
+					"id": 71771,
 					"name": "ingest",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1235,12 +1235,12 @@
 							"fileName": "search/service.ts",
 							"line": 259,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L259"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L259"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71629,
+							"id": 71772,
 							"name": "ingest",
 							"variant": "signature",
 							"kind": 4096,
@@ -1294,12 +1294,12 @@
 									"fileName": "search/service.ts",
 									"line": 259,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L259"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L259"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71630,
+									"id": 71773,
 									"name": "event",
 									"variant": "param",
 									"kind": 32768,
@@ -1359,7 +1359,7 @@
 					]
 				},
 				{
-					"id": 71631,
+					"id": 71774,
 					"name": "listIndexes",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1369,12 +1369,12 @@
 							"fileName": "search/service.ts",
 							"line": 271,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L271"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L271"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71632,
+							"id": 71775,
 							"name": "listIndexes",
 							"variant": "signature",
 							"kind": 4096,
@@ -1420,7 +1420,7 @@
 									"fileName": "search/service.ts",
 									"line": 271,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L271"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L271"
 								}
 							],
 							"type": {
@@ -1452,7 +1452,7 @@
 					]
 				},
 				{
-					"id": 71633,
+					"id": 71776,
 					"name": "listRetrievableFields",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1462,12 +1462,12 @@
 							"fileName": "search/service.ts",
 							"line": 285,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L285"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L285"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71634,
+							"id": 71777,
 							"name": "listRetrievableFields",
 							"variant": "signature",
 							"kind": 4096,
@@ -1537,12 +1537,12 @@
 									"fileName": "search/service.ts",
 									"line": 285,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L285"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L285"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71635,
+									"id": 71778,
 									"name": "index",
 									"variant": "param",
 									"kind": 32768,
@@ -1572,7 +1572,7 @@
 					]
 				},
 				{
-					"id": 71636,
+					"id": 71779,
 					"name": "getIndex",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1582,12 +1582,12 @@
 							"fileName": "search/service.ts",
 							"line": 299,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L299"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L299"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71637,
+							"id": 71780,
 							"name": "getIndex",
 							"variant": "signature",
 							"kind": 4096,
@@ -1641,12 +1641,12 @@
 									"fileName": "search/service.ts",
 									"line": 299,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L299"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L299"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71638,
+									"id": 71781,
 									"name": "index",
 									"variant": "param",
 									"kind": 32768,
@@ -1679,7 +1679,7 @@
 					]
 				},
 				{
-					"id": 71639,
+					"id": 71782,
 					"name": "reindex",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1689,12 +1689,12 @@
 							"fileName": "search/service.ts",
 							"line": 339,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L339"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L339"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71640,
+							"id": 71783,
 							"name": "reindex",
 							"variant": "signature",
 							"kind": 4096,
@@ -1760,12 +1760,12 @@
 									"fileName": "search/service.ts",
 									"line": 339,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L339"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L339"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71641,
+									"id": 71784,
 									"name": "input",
 									"variant": "param",
 									"kind": 32768,
@@ -1790,7 +1790,7 @@
 									},
 									"type": {
 										"type": "reference",
-										"target": 71597,
+										"target": 71740,
 										"name": "SearchReindexInput",
 										"package": "@medusajs/types"
 									}
@@ -1806,7 +1806,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 71602,
+										"target": 71745,
 										"name": "SearchReindexResult",
 										"package": "@medusajs/types"
 									}
@@ -1818,7 +1818,7 @@
 					]
 				},
 				{
-					"id": 71642,
+					"id": 71785,
 					"name": "deleteIndex",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1828,12 +1828,12 @@
 							"fileName": "search/service.ts",
 							"line": 359,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L359"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L359"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71643,
+							"id": 71786,
 							"name": "deleteIndex",
 							"variant": "signature",
 							"kind": 4096,
@@ -1871,12 +1871,12 @@
 									"fileName": "search/service.ts",
 									"line": 359,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L359"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L359"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71644,
+									"id": 71787,
 									"name": "index",
 									"variant": "param",
 									"kind": 32768,
@@ -1905,7 +1905,7 @@
 								"typeArguments": [
 									{
 										"type": "reference",
-										"target": 71605,
+										"target": 71748,
 										"name": "SearchIndexDeleteResult",
 										"package": "@medusajs/types"
 									}
@@ -1917,7 +1917,7 @@
 					]
 				},
 				{
-					"id": 71645,
+					"id": 71788,
 					"name": "createIndexMigrationPlan",
 					"variant": "declaration",
 					"kind": 2048,
@@ -1927,12 +1927,12 @@
 							"fileName": "search/service.ts",
 							"line": 378,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L378"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L378"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71646,
+							"id": 71789,
 							"name": "createIndexMigrationPlan",
 							"variant": "signature",
 							"kind": 4096,
@@ -1947,7 +1947,7 @@
 										"kind": "inline-tag",
 										"tag": "@link",
 										"text": "executeIndexMigrationPlan",
-										"target": 71647
+										"target": 71790
 									},
 									{
 										"kind": "text",
@@ -1982,7 +1982,7 @@
 												"kind": "inline-tag",
 												"tag": "@link",
 												"text": "executeIndexMigrationPlan",
-												"target": 71647
+												"target": 71790
 											},
 											{
 												"kind": "text",
@@ -2006,7 +2006,7 @@
 									"fileName": "search/service.ts",
 									"line": 378,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L378"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L378"
 								}
 							],
 							"type": {
@@ -2038,7 +2038,7 @@
 					]
 				},
 				{
-					"id": 71647,
+					"id": 71790,
 					"name": "executeIndexMigrationPlan",
 					"variant": "declaration",
 					"kind": 2048,
@@ -2048,12 +2048,12 @@
 							"fileName": "search/service.ts",
 							"line": 397,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L397"
+							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L397"
 						}
 					],
 					"signatures": [
 						{
-							"id": 71648,
+							"id": 71791,
 							"name": "executeIndexMigrationPlan",
 							"variant": "signature",
 							"kind": 4096,
@@ -2091,12 +2091,12 @@
 									"fileName": "search/service.ts",
 									"line": 397,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L397"
+									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L397"
 								}
 							],
 							"parameters": [
 								{
-									"id": 71649,
+									"id": 71792,
 									"name": "actions",
 									"variant": "param",
 									"kind": 32768,
@@ -2111,7 +2111,7 @@
 												"kind": "inline-tag",
 												"tag": "@link",
 												"text": "createIndexMigrationPlan",
-												"target": 71645
+												"target": 71788
 											},
 											{
 												"kind": "text",
@@ -2158,18 +2158,18 @@
 				{
 					"title": "Methods",
 					"children": [
-						71609,
-						71613,
-						71616,
-						71622,
-						71628,
-						71631,
-						71633,
-						71636,
-						71639,
-						71642,
-						71645,
-						71647
+						71752,
+						71756,
+						71759,
+						71765,
+						71771,
+						71774,
+						71776,
+						71779,
+						71782,
+						71785,
+						71788,
+						71790
 					]
 				}
 			],
@@ -2178,7 +2178,7 @@
 					"fileName": "search/service.ts",
 					"line": 84,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/core/types/src/search/service.ts#L84"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/types/src/search/service.ts#L84"
 				}
 			],
 			"extendedTypes": [
@@ -2199,292 +2199,292 @@
 		{
 			"title": "Interfaces",
 			"children": [
-				71597,
-				71602,
-				71605,
-				71608
+				71740,
+				71745,
+				71748,
+				71751
 			]
 		},
 		{
 			"title": "Type Aliases",
 			"children": [
-				71596
+				71739
 			]
 		}
 	],
 	"packageName": "@medusajs/types",
 	"symbolIdMap": {
-		"71595": {
+		"71738": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": ""
 		},
-		"71596": {
+		"71739": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchReindexStrategy"
 		},
-		"71597": {
+		"71740": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchReindexInput"
 		},
-		"71598": {
+		"71741": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchReindexInput.index"
 		},
-		"71599": {
+		"71742": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchReindexInput.strategy"
 		},
-		"71600": {
+		"71743": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchReindexInput.filters"
 		},
-		"71601": {
+		"71744": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchReindexInput.since"
 		},
-		"71602": {
+		"71745": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchReindexResult"
 		},
-		"71603": {
+		"71746": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchReindexResult.job_id"
 		},
-		"71604": {
+		"71747": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchReindexResult.indexes"
 		},
-		"71605": {
+		"71748": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchIndexDeleteResult"
 		},
-		"71606": {
+		"71749": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchIndexDeleteResult.index"
 		},
-		"71607": {
+		"71750": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "SearchIndexDeleteResult.deleted_versions"
 		},
-		"71608": {
+		"71751": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService"
 		},
-		"71609": {
+		"71752": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.search"
 		},
-		"71610": {
+		"71753": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.search"
 		},
-		"71611": {
+		"71754": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "T"
 		},
-		"71612": {
+		"71755": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "query"
 		},
-		"71613": {
+		"71756": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.searchMany"
 		},
-		"71614": {
+		"71757": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.searchMany"
 		},
-		"71615": {
+		"71758": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "queries"
 		},
-		"71616": {
+		"71759": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.upsertDocuments"
 		},
-		"71617": {
+		"71760": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.upsertDocuments"
 		},
-		"71618": {
+		"71761": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "input"
 		},
-		"71619": {
+		"71762": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "__type"
 		},
-		"71620": {
+		"71763": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "__type.index"
 		},
-		"71621": {
+		"71764": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "__type.documents"
 		},
-		"71622": {
+		"71765": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.deleteDocuments"
 		},
-		"71623": {
+		"71766": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.deleteDocuments"
 		},
-		"71624": {
+		"71767": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "input"
 		},
-		"71625": {
+		"71768": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "__type"
 		},
-		"71626": {
+		"71769": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "__type.index"
 		},
-		"71627": {
+		"71770": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "__type.filters"
 		},
-		"71628": {
+		"71771": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.ingest"
 		},
-		"71629": {
+		"71772": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.ingest"
 		},
-		"71630": {
+		"71773": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "event"
 		},
-		"71631": {
+		"71774": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.listIndexes"
 		},
-		"71632": {
+		"71775": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.listIndexes"
 		},
-		"71633": {
+		"71776": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.listRetrievableFields"
 		},
-		"71634": {
+		"71777": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.listRetrievableFields"
 		},
-		"71635": {
+		"71778": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "index"
 		},
-		"71636": {
+		"71779": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.getIndex"
 		},
-		"71637": {
+		"71780": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.getIndex"
 		},
-		"71638": {
+		"71781": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "index"
 		},
-		"71639": {
+		"71782": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.reindex"
 		},
-		"71640": {
+		"71783": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.reindex"
 		},
-		"71641": {
+		"71784": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "input"
 		},
-		"71642": {
+		"71785": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.deleteIndex"
 		},
-		"71643": {
+		"71786": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.deleteIndex"
 		},
-		"71644": {
+		"71787": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "index"
 		},
-		"71645": {
+		"71788": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.createIndexMigrationPlan"
 		},
-		"71646": {
+		"71789": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.createIndexMigrationPlan"
 		},
-		"71647": {
+		"71790": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.executeIndexMigrationPlan"
 		},
-		"71648": {
+		"71791": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "ISearchModuleService.executeIndexMigrationPlan"
 		},
-		"71649": {
+		"71792": {
 			"packageName": "@medusajs/types",
 			"packagePath": "src/search/service.ts",
 			"qualifiedName": "actions"
@@ -2495,7 +2495,7 @@
 			"1": "../../../../packages/core/types/src/search/service.ts"
 		},
 		"reflections": {
-			"1": 71595
+			"1": 71738
 		}
 	}
 }

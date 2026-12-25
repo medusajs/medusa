@@ -1,13 +1,13 @@
 {
 	"schemaVersion": "2.0",
-	"id": 20377,
+	"id": 20396,
 	"name": "translation-models",
 	"variant": "project",
 	"kind": 1,
 	"flags": {},
 	"children": [
 		{
-			"id": 20386,
+			"id": 20405,
 			"name": "Locale",
 			"variant": "declaration",
 			"kind": 32,
@@ -19,7 +19,7 @@
 					"fileName": "locale.ts",
 					"line": 3,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/locale.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/locale.ts#L3"
 				}
 			],
 			"type": {
@@ -41,14 +41,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 20387,
+									"id": 20406,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 20388,
+											"id": 20407,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -66,7 +66,7 @@
 													"fileName": "locale.ts",
 													"line": 5,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/locale.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/locale.ts#L5"
 												}
 											],
 											"type": {
@@ -94,7 +94,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 20389,
+											"id": 20408,
 											"name": "code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -104,10 +104,6 @@
 													{
 														"kind": "text",
 														"text": "The BCP 47 language tag code of the locale (e.g., \"en-US\", \"da-DK\")."
-													},
-													{
-														"kind": "text",
-														"text": "The code of the locale in BCP 47 format. For example, `en-US`."
 													}
 												]
 											},
@@ -116,7 +112,7 @@
 													"fileName": "locale.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/locale.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/locale.ts#L9"
 												}
 											],
 											"type": {
@@ -132,7 +128,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 20390,
+											"id": 20409,
 											"name": "name",
 											"variant": "declaration",
 											"kind": 1024,
@@ -142,10 +138,6 @@
 													{
 														"kind": "text",
 														"text": "The human-readable name of the locale (e.g., \"English (US)\", \"Danish\")."
-													},
-													{
-														"kind": "text",
-														"text": "The display name of the locale"
 													}
 												]
 											},
@@ -154,7 +146,7 @@
 													"fileName": "locale.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/locale.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/locale.ts#L13"
 												}
 											],
 											"type": {
@@ -174,9 +166,9 @@
 										{
 											"title": "Properties",
 											"children": [
-												20388,
-												20389,
-												20390
+												20407,
+												20408,
+												20409
 											]
 										}
 									]
@@ -197,7 +189,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 20391,
+			"id": 20410,
 			"name": "Settings",
 			"variant": "declaration",
 			"kind": 32,
@@ -223,7 +215,7 @@
 					"fileName": "settings.ts",
 					"line": 6,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/settings.ts#L6"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/settings.ts#L6"
 				}
 			],
 			"type": {
@@ -245,24 +237,32 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 20392,
+									"id": 20411,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 20393,
+											"id": 20412,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
 											"flags": {},
+											"comment": {
+												"summary": [
+													{
+														"kind": "text",
+														"text": "The ID of the settings."
+													}
+												]
+											},
 											"sources": [
 												{
 													"fileName": "settings.ts",
 													"line": 8,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/settings.ts#L8"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/settings.ts#L8"
 												}
 											],
 											"type": {
@@ -290,7 +290,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 20394,
+											"id": 20413,
 											"name": "entity_type",
 											"variant": "declaration",
 											"kind": 1024,
@@ -308,7 +308,7 @@
 													"fileName": "settings.ts",
 													"line": 12,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/settings.ts#L12"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/settings.ts#L12"
 												}
 											],
 											"type": {
@@ -324,7 +324,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 20395,
+											"id": 20414,
 											"name": "fields",
 											"variant": "declaration",
 											"kind": 1024,
@@ -353,7 +353,7 @@
 													"fileName": "settings.ts",
 													"line": 20,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/settings.ts#L20"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/settings.ts#L20"
 												}
 											],
 											"type": {
@@ -403,7 +403,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 20396,
+											"id": 20415,
 											"name": "is_active",
 											"variant": "declaration",
 											"kind": 1024,
@@ -432,7 +432,7 @@
 													"fileName": "settings.ts",
 													"line": 26,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/settings.ts#L26"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/settings.ts#L26"
 												}
 											],
 											"type": {
@@ -452,10 +452,10 @@
 										{
 											"title": "Properties",
 											"children": [
-												20393,
-												20394,
-												20395,
-												20396
+												20412,
+												20413,
+												20414,
+												20415
 											]
 										}
 									]
@@ -476,7 +476,7 @@
 			"defaultValue": "..."
 		},
 		{
-			"id": 20378,
+			"id": 20397,
 			"name": "Translation",
 			"variant": "declaration",
 			"kind": 32,
@@ -488,7 +488,7 @@
 					"fileName": "translation.ts",
 					"line": 3,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/translation.ts#L3"
+					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/translation.ts#L3"
 				}
 			],
 			"type": {
@@ -510,14 +510,14 @@
 							{
 								"type": "reflection",
 								"declaration": {
-									"id": 20379,
+									"id": 20398,
 									"name": "__type",
 									"variant": "declaration",
 									"kind": 65536,
 									"flags": {},
 									"children": [
 										{
-											"id": 20380,
+											"id": 20399,
 											"name": "id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -535,7 +535,7 @@
 													"fileName": "translation.ts",
 													"line": 5,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/translation.ts#L5"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/translation.ts#L5"
 												}
 											],
 											"type": {
@@ -563,7 +563,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 20381,
+											"id": 20400,
 											"name": "reference_id",
 											"variant": "declaration",
 											"kind": 1024,
@@ -573,10 +573,6 @@
 													{
 														"kind": "text",
 														"text": "The ID of the entity that the translation belongs to. For example, the ID of a product or a product variant."
-													},
-													{
-														"kind": "text",
-														"text": "The ID of the resource that this translation belongs to. For example, the product ID."
 													}
 												]
 											},
@@ -585,7 +581,7 @@
 													"fileName": "translation.ts",
 													"line": 9,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/translation.ts#L9"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/translation.ts#L9"
 												}
 											],
 											"type": {
@@ -601,7 +597,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 20382,
+											"id": 20401,
 											"name": "reference",
 											"variant": "declaration",
 											"kind": 1024,
@@ -611,10 +607,6 @@
 													{
 														"kind": "text",
 														"text": "The name of the table that the translation belongs to. For example, \"product\" or \"product_variant\"."
-													},
-													{
-														"kind": "text",
-														"text": "The name of the table that the resource belongs to. For example, `product`."
 													}
 												]
 											},
@@ -623,7 +615,7 @@
 													"fileName": "translation.ts",
 													"line": 13,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/translation.ts#L13"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/translation.ts#L13"
 												}
 											],
 											"type": {
@@ -639,7 +631,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 20383,
+											"id": 20402,
 											"name": "locale_code",
 											"variant": "declaration",
 											"kind": 1024,
@@ -649,10 +641,6 @@
 													{
 														"kind": "text",
 														"text": "The BCP 47 language tag code of the locale"
-													},
-													{
-														"kind": "text",
-														"text": "The translation's locale code in BCP 47 format. For example, `en-US`."
 													}
 												],
 												"blockTags": [
@@ -672,7 +660,7 @@
 													"fileName": "translation.ts",
 													"line": 20,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/translation.ts#L20"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/translation.ts#L20"
 												}
 											],
 											"type": {
@@ -688,7 +676,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 20384,
+											"id": 20403,
 											"name": "translations",
 											"variant": "declaration",
 											"kind": 1024,
@@ -698,10 +686,6 @@
 													{
 														"kind": "text",
 														"text": "The translations of the entity.\nThe object's keys are the field names of the entity, and its value is the translated value."
-													},
-													{
-														"kind": "text",
-														"text": "The key-value pairs of the translated fields. The key is a property in the referenced resource, and the value is the translated value for that property."
 													}
 												],
 												"blockTags": [
@@ -721,7 +705,7 @@
 													"fileName": "translation.ts",
 													"line": 31,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/translation.ts#L31"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/translation.ts#L31"
 												}
 											],
 											"type": {
@@ -771,7 +755,7 @@
 											"defaultValue": "..."
 										},
 										{
-											"id": 20385,
+											"id": 20404,
 											"name": "translated_field_count",
 											"variant": "declaration",
 											"kind": 1024,
@@ -781,10 +765,6 @@
 													{
 														"kind": "text",
 														"text": "Precomputed count of translated fields of a resource.\nUseful for optimization purposes."
-													},
-													{
-														"kind": "text",
-														"text": "The translated field count of the translation"
 													}
 												]
 											},
@@ -793,7 +773,7 @@
 													"fileName": "translation.ts",
 													"line": 36,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/e7bf3be586a0c56545cc6924e2ab50f7ade653c9/packages/modules/translation/src/models/translation.ts#L36"
+													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/modules/translation/src/models/translation.ts#L36"
 												}
 											],
 											"type": {
@@ -813,12 +793,12 @@
 										{
 											"title": "Properties",
 											"children": [
-												20380,
-												20381,
-												20382,
-												20383,
-												20384,
-												20385
+												20399,
+												20400,
+												20401,
+												20402,
+												20403,
+												20404
 											]
 										}
 									]
@@ -843,110 +823,110 @@
 		{
 			"title": "Variables",
 			"children": [
-				20386,
-				20391,
-				20378
+				20405,
+				20410,
+				20397
 			]
 		}
 	],
 	"packageName": "@medusajs/translation",
 	"symbolIdMap": {
-		"20377": {
+		"20396": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/index.ts",
 			"qualifiedName": ""
 		},
-		"20378": {
+		"20397": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/translation.ts",
 			"qualifiedName": "Translation"
 		},
-		"20379": {
+		"20398": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/translation.ts",
 			"qualifiedName": "__object"
 		},
-		"20380": {
+		"20399": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/translation.ts",
 			"qualifiedName": "__object.id"
 		},
-		"20381": {
+		"20400": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/translation.ts",
 			"qualifiedName": "__object.reference_id"
 		},
-		"20382": {
+		"20401": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/translation.ts",
 			"qualifiedName": "__object.reference"
 		},
-		"20383": {
+		"20402": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/translation.ts",
 			"qualifiedName": "__object.locale_code"
 		},
-		"20384": {
+		"20403": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/translation.ts",
 			"qualifiedName": "__object.translations"
 		},
-		"20385": {
+		"20404": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/translation.ts",
 			"qualifiedName": "__object.translated_field_count"
 		},
-		"20386": {
+		"20405": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "Locale"
 		},
-		"20387": {
+		"20406": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object"
 		},
-		"20388": {
+		"20407": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object.id"
 		},
-		"20389": {
+		"20408": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object.code"
 		},
-		"20390": {
+		"20409": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/locale.ts",
 			"qualifiedName": "__object.name"
 		},
-		"20391": {
+		"20410": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/settings.ts",
 			"qualifiedName": "Settings"
 		},
-		"20392": {
+		"20411": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/settings.ts",
 			"qualifiedName": "__object"
 		},
-		"20393": {
+		"20412": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/settings.ts",
 			"qualifiedName": "__object.id"
 		},
-		"20394": {
+		"20413": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/settings.ts",
 			"qualifiedName": "__object.entity_type"
 		},
-		"20395": {
+		"20414": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/settings.ts",
 			"qualifiedName": "__object.fields"
 		},
-		"20396": {
+		"20415": {
 			"packageName": "@medusajs/translation",
 			"packagePath": "src/models/settings.ts",
 			"qualifiedName": "__object.is_active"
@@ -957,7 +937,7 @@
 			"1": "../../../../packages/modules/translation/src/models/index.ts"
 		},
 		"reflections": {
-			"1": 20377
+			"1": 20396
 		}
 	}
 }
