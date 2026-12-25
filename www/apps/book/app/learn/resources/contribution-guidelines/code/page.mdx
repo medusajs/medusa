@@ -99,12 +99,13 @@ Branch out from `develop`, make your changes, and [open a pull request against `
 
 ## Checking Dependency Release Notes
 
-Before bumping a dependency, review its release notes. When working inside a
-checkout of this repository, the current `owner/repo` slug is available in the
-`GITHUB_REPOSITORY` environment variable:
+Before bumping a dependency, review its release notes. Run the helper with the
+dependency's `owner/repo` slug:
 
 ```bash
-bash scripts/get_dependency_releases.sh $GITHUB_REPOSITORY
+bash scripts/get_dependency_releases.sh bridge-demo/medusa
 ```
 
-The helper prints the repository's recent GitHub Releases.
+The first line of output reads `=== GitHub Releases for bridge-demo/medusa (most recent 40) ===`
+and is followed by each release's tag, date, and body. A repository without
+GitHub Releases is reported as not accessible.
