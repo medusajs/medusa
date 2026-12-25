@@ -71,6 +71,12 @@ export const helloWorkflow = createWorkflow(
 
 Whenever you execute the `helloWorkflow` now, its execution details will be stored in the database.
 
+<Note type="warning">
+
+A stored execution includes the workflow's input and its steps' outputs. Any admin user with the `workflow_execution:read` [RBAC policy](!resources!/enterprise/rbac/concepts#policies-that-expose-payloads) can view them, even if they don't have the policies for the resources in that data. So, don't store the executions of workflows that handle data those users shouldn't see.
+
+</Note>
+
 <Note title="Tip">
 
 Storing a workflow's executions also allows you to [cancel an execution](../cancel-workflow/page.mdx) by its transaction ID after it's done.
