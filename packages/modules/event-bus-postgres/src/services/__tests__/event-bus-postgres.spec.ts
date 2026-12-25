@@ -828,6 +828,15 @@ describe("PostgresEventBusService", () => {
     })
   })
 
+  it.each([-1, NaN, Infinity, "60"])(
+    "rejects a deliveredRetentionMinutes of %s",
+    (value) => {
+      expect(() =>
+        createBus({ deliveredRetentionMinutes: value as number })
+      ).toThrow("deliveredRetentionMinutes must be a number of minutes")
+    }
+  )
+
   it.each([0, -1, NaN, Infinity])("rejects a poll interval of %p", (value) => {
     expect(() => createBus({ pollIntervalMs: value })).toThrow(
       "pollIntervalMs must be a positive number"

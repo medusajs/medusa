@@ -153,43 +153,45 @@ export const generateResetPasswordTokenWorkflow = createWorkflow(
       ttlSeconds: RESET_PASSWORD_TOKEN_TTL_SECONDS,
     })
 
-    const token = transform(
-      { input, resetToken },
-      ({ input, resetToken }) => {
-        return generateJwtToken(
-          {
-            entity_id: input.entityId,
-            provider: input.provider,
-            actor_type: input.actorType,
-            purpose: "reset",
+    const token = transform({ input, resetToken }, ({ input, resetToken }) => {
+      return generateJwtToken(
+        {
+          entity_id: input.entityId,
+          provider: input.provider,
+          actor_type: input.actorType,
+          purpose: "reset",
+        },
+        {
+          secret: input.secret,
+          expiresIn: `${RESET_PASSWORD_TOKEN_TTL_SECONDS}s`,
+          jwtOptions: {
+            ...input.jwtOptions,
+            jwtid: resetToken.jti,
           },
-          {
-            secret: input.secret,
-            expiresIn: `${RESET_PASSWORD_TOKEN_TTL_SECONDS}s`,
-            jwtOptions: {
-              ...input.jwtOptions,
-              jwtid: resetToken.jti,
-            },
-          }
-        )
+        }
+      )
+    })
+
+    const payload = transform(
+      {
+        input,
+        token,
+      },
+      (data) => {
+        return {
+          entity_id: data.input.entityId,
+          actor_type: data.input.actorType,
+          token: data.token,
+          metadata: data.input.metadata ?? {},
+        }
       }
     )
-
-    const payload = transform({
-      input,
-      token,
-    }, (data) => {
-      return {
-        entity_id: data.input.entityId,
-        actor_type: data.input.actorType,
-        token: data.token,
-        metadata: data.input.metadata ?? {},
-      }
-    })
 
     emitEventStep({
       eventName: AuthWorkflowEvents.PASSWORD_RESET,
       data: payload,
+      // The payload holds the token.
+      options: { deleteOnDelivery: true },
     })
 
     return new WorkflowResponse(token)

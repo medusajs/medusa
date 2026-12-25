@@ -11,7 +11,7 @@ vi.mock("react-i18next", () => ({
   useTranslation: () => ({ t: (key: string) => key }),
 }))
 
-vi.mock("../../../../../hooks/use-resource-permissions", () => ({
+vi.mock("../../../../hooks/use-resource-permissions", () => ({
   useEventPayloadPermissions: () => ({ canRead: mocks.canRead }),
 }))
 
@@ -32,6 +32,27 @@ describe("EventSubscribersSection", () => {
 
     screen.getByText("Error: at send")
     expect(screen.queryByText("events.detail.stacksHidden")).toBeNull()
+  })
+
+  it("shows the earlier failure of a subscriber that handled a delivered event", () => {
+    mocks.canRead = true
+    const event = failedEvent(null)
+    render(
+      <EventSubscribersSection
+        event={
+          {
+            ...event,
+            delivered_at: "2026-12-24T00:00:00.000Z",
+            subscribers: [{ ...event.subscribers[0], status: "succeeded" }],
+          } as unknown as HttpTypes.AdminDeliveredEventDetail
+        }
+      />
+    )
+
+    screen.getByText("events.detail.subscriberStatus.succeeded")
+    screen.getByText("events.detail.failedBefore")
+    screen.getByText("down")
+    expect(screen.queryByText("events.detail.wontRunAgain")).toBeNull()
   })
 
   it("shows the message, and why there's no stack trace, without the permission", () => {
