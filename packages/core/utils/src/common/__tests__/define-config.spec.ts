@@ -27,6 +27,11 @@ describe("defineConfig", function () {
     "MEDUSA_CLOUD_OAUTH_JWKS_ENDPOINT",
     "MEDUSA_CLOUD_OAUTH_AUDIENCE",
     "MEDUSA_CLOUD_OAUTH_CLIENT_SECRET",
+    "MEDUSA_CLOUD_TRACING",
+    "MEDUSA_CLOUD_OTEL_EXPORTER_OTLP_ENDPOINT",
+    "MEDUSA_CLOUD_OTEL_SERVICE_NAME",
+    "MEDUSA_CLOUD_OTEL_RESOURCE_ATTRIBUTES",
+    "MEDUSA_CLOUD_OTEL_TRACES_SAMPLER_ARG",
     "MEDUSA_OIDC_TOKEN",
     "MEDUSA_OIDC_TOKEN_FILE",
   ]
@@ -3161,6 +3166,10 @@ describe("defineConfig", function () {
             "paymentsEndpoint": "test-payments-endpoint",
             "searchEndpoint": undefined,
             "searchSeedOnStart": undefined,
+            "tracesEndpoint": undefined,
+            "tracesResourceAttributes": undefined,
+            "tracesSampleRatio": undefined,
+            "tracesServiceName": undefined,
             "webhookSecret": "test-webhook-secret",
           },
           "databaseUrl": "postgres://localhost/medusa-starter-default",
@@ -3480,6 +3489,10 @@ describe("defineConfig", function () {
             "paymentsEndpoint": "overriden-payments-endpoint",
             "searchEndpoint": undefined,
             "searchSeedOnStart": undefined,
+            "tracesEndpoint": undefined,
+            "tracesResourceAttributes": undefined,
+            "tracesSampleRatio": undefined,
+            "tracesServiceName": undefined,
             "webhookSecret": "overriden-webhook-secret",
           },
           "databaseUrl": "postgres://localhost/medusa-starter-default",
@@ -3596,6 +3609,31 @@ describe("defineConfig", function () {
     expect(config.modules!["search"]).toEqual(
       expect.objectContaining({
         options: expect.objectContaining({ seed_on_start: false }),
+      })
+    )
+  })
+
+  it("should add the Medusa Cloud tracing options while MEDUSA_CLOUD_TRACING is true", function () {
+    process.env.MEDUSA_CLOUD_OTEL_EXPORTER_OTLP_ENDPOINT =
+      "http://collector:4318"
+    process.env.MEDUSA_CLOUD_OTEL_SERVICE_NAME = "cloud-env"
+    process.env.MEDUSA_CLOUD_OTEL_RESOURCE_ATTRIBUTES =
+      "medusajs.cloud.project_handle=project, url=https://a.b/?c=d,,invalid"
+    process.env.MEDUSA_CLOUD_OTEL_TRACES_SAMPLER_ARG = "0.25"
+
+    expect(defineConfig().projectConfig.cloud?.tracesEndpoint).toBeUndefined()
+
+    process.env.MEDUSA_CLOUD_TRACING = "true"
+
+    expect(defineConfig().projectConfig.cloud).toEqual(
+      expect.objectContaining({
+        tracesEndpoint: "http://collector:4318",
+        tracesServiceName: "cloud-env",
+        tracesResourceAttributes: {
+          "medusajs.cloud.project_handle": "project",
+          url: "https://a.b/?c=d",
+        },
+        tracesSampleRatio: 0.25,
       })
     )
   })

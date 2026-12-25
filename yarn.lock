@@ -3562,6 +3562,7 @@ __metadata:
     "@mikro-orm/migrations": "npm:6.6.17"
     "@mikro-orm/postgresql": "npm:6.6.17"
     "@opentelemetry/api": "npm:^1.10.0"
+    "@opentelemetry/exporter-trace-otlp-proto": "npm:^0.301.2"
     "@opentelemetry/instrumentation-pg": "npm:^0.78.0"
     "@opentelemetry/resources": "npm:^3.0.0"
     "@opentelemetry/sdk-node": "npm:^0.301.2"
@@ -5115,7 +5116,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@opentelemetry/exporter-trace-otlp-proto@npm:0.301.2":
+"@opentelemetry/exporter-trace-otlp-proto@npm:0.301.2, @opentelemetry/exporter-trace-otlp-proto@npm:^0.301.2":
   version: 0.301.2
   resolution: "@opentelemetry/exporter-trace-otlp-proto@npm:0.301.2"
   dependencies:
