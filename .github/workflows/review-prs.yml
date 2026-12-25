@@ -5,6 +5,11 @@ on:
     # `unlabeled` re-runs the review once pr-guardrails.yml removes
     # `requires-linked-issue`; every other label removal is ignored below.
     types: [opened, reopened, synchronize, edited, ready_for_review, unlabeled]
+  # Contributor PRs: "PR Review Trigger" only succeeds once a maintainer
+  # approves the fork's workflow runs.
+  workflow_run:
+    workflows: [PR Review Trigger]
+    types: [completed]
   issue_comment:
     types: [created]
   workflow_dispatch:
@@ -114,7 +119,7 @@ jobs:
       SLACK_WEBHOOK_URL_PR_REVIEW: ${{ secrets.SLACK_WEBHOOK_URL_PR_REVIEW }}
       SLACK_WEBHOOK_URL_OS_BOT_PRS: ${{ secrets.SLACK_WEBHOOK_URL_OS_BOT_PRS }}
 
-  # Runs on pull_request_target and issue_comment (@medusajs-bot review) events: determines PR number
+  # Runs on pull_request_target, workflow_run, and issue_comment (@medusajs-bot review) events: determines PR number
   prepare:
     if: |
       (github.event_name == 'pull_request_target' &&
@@ -122,6 +127,9 @@ jobs:
        github.event.pull_request.state == 'open' &&
        github.event.pull_request.user.login != 'github-actions[bot]' &&
        (github.event.action != 'unlabeled' || github.event.label.name == 'requires-linked-issue')) ||
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.event == 'pull_request' &&
+       github.event.workflow_run.conclusion == 'success') ||
       (github.event_name == 'issue_comment' &&
        github.event.issue.pull_request.url != '' &&
        contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association) &&
@@ -143,12 +151,46 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           AUTHOR: ${{ github.event.pull_request.user.login }}
+          RUN_HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          RUN_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
+          is_internal_author() {
+            [[ "$1" == "medusa-os-bot[bot]" || "$1" == "medusa-agents[bot]" ]] \
+              || bash scripts/is_team_member.sh "$1"
+          }
+
           if [ "${{ github.event_name }}" == "issue_comment" ]; then
             echo "pr_number=${{ github.event.issue.number }}" >> $GITHUB_OUTPUT
             echo "should_review=true" >> $GITHUB_OUTPUT
             echo "trigger_reason=manual review request via comment" >> $GITHUB_OUTPUT
+          elif [ "${{ github.event_name }}" == "workflow_run" ]; then
+            # `workflow_run.pull_requests` is empty for forks. Matching the SHA
+            # also skips approvals of commits that are no longer the PR's head.
+            PRS=$(gh api -X GET "repos/$GITHUB_REPOSITORY/pulls" -f state=open -f head="$RUN_HEAD_OWNER:$RUN_HEAD_BRANCH" \
+              | jq -c --arg sha "$RUN_HEAD_SHA" '[.[] | select(.head.sha == $sha and .draft == false) | {number, author: .user.login}]')
+            if [[ "$(jq length <<<"$PRS")" != "1" ]]; then
+              echo "::notice::Expected one open PR with head $RUN_HEAD_SHA, found $(jq length <<<"$PRS"); skipping the review."
+              echo "should_review=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            # Team and bot PRs are already reviewed on pull_request_target.
+            if is_internal_author "$(jq -r '.[0].author' <<<"$PRS")"; then
+              echo "should_review=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
+            echo "pr_number=$(jq -r '.[0].number' <<<"$PRS")" >> "$GITHUB_OUTPUT"
+            echo "should_review=true" >> "$GITHUB_OUTPUT"
+            echo "trigger_reason=workflow runs approved by a maintainer" >> "$GITHUB_OUTPUT"
           else
+            if ! is_internal_author "$AUTHOR"; then
+              echo "::notice::Contributor PRs are reviewed once a maintainer approves their workflow runs."
+              echo "should_review=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+
             echo "pr_number=${{ github.event.pull_request.number }}" >> $GITHUB_OUTPUT
 
             # Skip PR description edits made by bots (e.g. Cursor)
@@ -193,7 +235,7 @@ jobs:
             fi
           fi
 
-  # Runs on pull_request_target and issue_comment: calls the reusable review workflow
+  # Runs on pull_request_target, workflow_run, and issue_comment: calls the reusable review workflow
   review:
     needs: prepare
     if: needs.prepare.result == 'success' && needs.prepare.outputs.should_review == 'true'
