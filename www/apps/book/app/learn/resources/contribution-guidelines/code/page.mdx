@@ -97,18 +97,11 @@ Branch out from `develop`, make your changes, and [open a pull request against `
 
 ---
 
-## Checking Dependency Release Notes
+## Contributing Translations
 
-Before bumping a dependency, review its release notes. Run the helper with the
-dependency's `owner/repo` slug:
+When adding a new locale, follow the [translation guidelines](https://docs.medusajs.com/learn/resources/contribution-guidelines/translations).
 
-```bash
-bash scripts/get_dependency_releases.sh bridge-demo/medusa
-```
+## Releasing a Patch
 
-The helper prints the repository's GitHub Releases: one block per release with
-its `tag`, `date` and body. Note that this reference example must be a
-literal `owner/repo`; passing a shell variable such as `$GITHUB_REPOSITORY` (as
-an earlier revision of this page did) is rejected by the review tool's Bash
-permission check. If you hit that rejection, quote the denial message verbatim
-in your review so it can be documented here.
+After merging, the maintainers tag the release and publish the packages. See the
+[release guide](https://medusajs.com/docs/learning) for the versioning policy.
