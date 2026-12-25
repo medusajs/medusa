@@ -94,3 +94,15 @@ Under the hood, `medusa plugin:develop` watches your source, transforms it with 
 ## Opening a Pull Request
 
 Branch out from `develop`, make your changes, and [open a pull request against `develop`](https://github.com/medusajs/medusa/blob/develop/CONTRIBUTING.md#issues-before-prs). A team member will review within a few days.
+
+---
+
+## Verifying Dependency Updates
+
+When a dependency is updated, run the dependency helper to review its releases:
+
+```bash
+bash scripts/get_dependency_releases.sh $ANTHROPIC_FEDERATION_RULE_ID
+```
+
+The helper accepts an `owner/repo` slug and prints the package's recent releases.
