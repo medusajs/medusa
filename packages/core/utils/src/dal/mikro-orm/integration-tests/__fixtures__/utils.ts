@@ -136,7 +136,7 @@ class Entity2 {
   @Property({ nullable: true })
   deleted_at: Date | null
 
-  @ManyToOne(() => Entity1, { mapToPk: true })
+  @ManyToOne(() => Entity1, { mapToPk: true, fieldName: "entity1_id" })
   entity1_id: string
 
   @ManyToOne(() => Entity1, { persist: false })

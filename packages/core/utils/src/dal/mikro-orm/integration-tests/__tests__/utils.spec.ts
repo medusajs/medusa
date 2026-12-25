@@ -269,12 +269,12 @@ describe("mikroOrmUpdateDeletedAtRecursively", () => {
         new Date()
       )
 
-      // Two levels, each with one lookup for the entities and one for their
-      // relation, however many entities there are
+      // One lookup for the parents' children and one for the children's
+      // children, rather than one per parent (3) plus one per child (6)
       const selects = sqlCapture.queries.filter(({ sql }) =>
         sql.trim().toLowerCase().startsWith("select")
       )
-      expect(selects).toHaveLength(4)
+      expect(selects).toHaveLength(2)
 
       expect(
         Object.fromEntries(
@@ -394,7 +394,9 @@ describe("mikroOrmUpdateDeletedAtRecursively", () => {
       expect(updated.get("MultipleRelationsChild1")).toHaveLength(3)
       expect(updated.get("MultipleRelationsChild2")).toHaveLength(3)
       expect(queries.length).toBeGreaterThan(0)
-      expect(queries.filter((sql) => sql.includes(" join "))).toEqual([])
+      expect(queries.filter((sql) => sql.split(" join ").length > 2)).toEqual(
+        []
+      )
     })
 
     it("should keep the deletion date of relations that are already deleted", async () => {
@@ -408,6 +410,32 @@ describe("mikroOrmUpdateDeletedAtRecursively", () => {
         .fork()
         .findOneOrFail(MultipleRelationsChild1, { id: "child-2" })
       expect(new Date(child.deleted_at!)).toEqual(deletedChildAt)
+    })
+
+    it("should delete and restore relations that were only partly loaded", async () => {
+      await createParent(null)
+
+      for (const value of [new Date(), null]) {
+        const manager = orm.em.fork() as SqlEntityManager
+        const parent = await manager.findOneOrFail(
+          MultipleRelationsParent,
+          { id: "parent" },
+          {
+            populate: ["children1"],
+            populateWhere: { children1: { id: "child-0" } },
+          }
+        )
+        expect(parent.children1).toHaveLength(1)
+
+        await mikroOrmUpdateDeletedAtRecursively(manager, [parent], value)
+        await manager.flush()
+
+        expect(
+          await orm.em.fork().count(MultipleRelationsChild1, {
+            deleted_at: value ? { $ne: null } : null,
+          })
+        ).toBe(3)
+      }
     })
 
     it("should restore the deleted relations", async () => {

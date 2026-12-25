@@ -2,7 +2,6 @@ import {
   EntityMetadata,
   FindOptions,
   LoadStrategy,
-  wrap,
 } from "@medusajs/deps/mikro-orm/core"
 import { SqlEntityManager } from "@medusajs/deps/mikro-orm/postgresql"
 import { isString } from "../../common/is-string"
@@ -67,25 +66,6 @@ type SoftDeletableEntity = { id: string; deleted_at?: string | Date | null }
 // Keeps each cascade lookup well below Postgres' 65,535 bind parameter limit
 const CASCADE_LOOKUP_BATCH_SIZE = 1000
 
-function areRelationsLoaded(entity: object, relationNames: string[]): boolean {
-  return relationNames.every((name) => {
-    const relation = entity[name]
-
-    // A to-one relation known to be empty, nothing to load
-    if (relation === null) {
-      return true
-    }
-
-    if (relation === undefined) {
-      return false
-    }
-
-    return "toArray" in relation
-      ? relation.isInitialized()
-      : wrap(relation).isInitialized()
-  })
-}
-
 /**
  * Marks one level of the cascade tree as deleted and returns the entities of
  * the next level. Cascading relations are loaded with one query per entity
@@ -134,45 +114,38 @@ async function performCascadingSoftDeletion<T>(
     )
 
     if (relationsToCascade.length) {
-      const relationNames = relationsToCascade.map((r) => r.name)
-
-      const entitiesToLoad = entitiesOfType.filter(
-        (entity) => !areRelationsLoaded(entity, relationNames)
-      )
-
-      // Populate the cascading relations of the whole batch together.
       // The loaded entities are the same instances as the ones in the identity
       // map, so the relations are read from `entitiesOfType` below.
       for (
         let i = 0;
-        i < entitiesToLoad.length;
+        i < entitiesOfType.length;
         i += CASCADE_LOOKUP_BATCH_SIZE
       ) {
-        const batch = entitiesToLoad.slice(i, i + CASCADE_LOOKUP_BATCH_SIZE)
+        const ids = entitiesOfType
+          .slice(i, i + CASCADE_LOOKUP_BATCH_SIZE)
+          .map((entity) => entity.id)
 
-        const query = buildQuery(
-          {
-            id: batch.map((entity) => entity.id),
-          },
-          {
-            select: [
-              "id",
-              "deleted_at",
-              ...relationNames.flatMap((r) => [`${r}.id`, `${r}.deleted_at`]),
-            ],
-            relations: relationNames,
-            withDeleted: true,
-          }
-        )
+        for (const { name } of relationsToCascade) {
+          const query = buildQuery(
+            { id: ids },
+            {
+              select: ["id", "deleted_at", `${name}.id`, `${name}.deleted_at`],
+              relations: [name],
+              withDeleted: true,
+            }
+          )
 
-        await manager.find(entityName, query.where, {
-          ...query.options,
-          // Joining several to-many relations returns every combination of their rows
-          strategy: LoadStrategy.BALANCED,
-          populateFilter: {
-            withDeleted: true,
-          },
-        } as FindOptions<any>)
+          await manager.find(entityName, query.where, {
+            ...query.options,
+            // Joining one relation at a time avoids loading every combination of
+            // their rows. Unlike the other strategies, a join also completes
+            // relations that were already loaded with a filter.
+            strategy: LoadStrategy.JOINED,
+            populateFilter: {
+              withDeleted: true,
+            },
+          } as FindOptions<any>)
+        }
       }
 
       for (const entity of entitiesOfType) {
