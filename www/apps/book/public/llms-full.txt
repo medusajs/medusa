@@ -11468,9 +11468,11 @@ In this chapter, you'll learn about allowed fields in API routes, how to set the
 
 An API route's `fields` query parameter accepts any field or relation name by default, including custom [linked data models](undefined/learn/fundamentals/api-routes/retrieve-custom-links) that you add after the route is created.
 
-To restrict which fields and relations a route can retrieve, pass an `allowed` array to the route's `validateAndTransformQuery` configuration. Once you set `allowed`, a client can only request a field whose full path appears in that array. A relation in `allowed` doesn't grant access to the fields nested under it. Medusa silently removes every other field from the query before it executes.
+To restrict which fields and relations a route can retrieve, pass an `allowed` array to the route's `validateAndTransformQuery` configuration. Once you set `allowed`, a client can only request a field whose full path appears in that array. Medusa silently removes every other field from the query before it executes.
 
 Set `allowed` even on your custom API routes, not only on Medusa's routes. Since the `fields` query parameter is open by default, a route without `allowed` exposes every relation you link to its underlying data model, including relations you add later without realizing they're now reachable through that route.
+
+A relation's name in `allowed`, such as `brand`, lets clients select all of the relation's own fields with `*brand` or `brand.*`. This includes fields that you don't list, such as `brand.internal_notes`. If a data model has private fields, don't add the relation's name. List the full path of each field instead, such as `brand.id` and `brand.name`.
 
 `allowed` is different than [disallowed fields](undefined/learn/fundamentals/api-routes/disallowed-fields):
 
@@ -11501,7 +11503,7 @@ export default defineMiddlewares({
           {
             defaults: ["id", "title"],
             isList: true,
-            allowed: ["id", "title", "brand"],
+            allowed: ["id", "title", "brand.name"],
           }
         ),
       ],
@@ -11512,7 +11514,9 @@ export default defineMiddlewares({
 
 In this example, a request to `GET /store/custom?fields=*owner` doesn't retrieve the `owner` field, since it's not in the `allowed` array, even though the underlying data model has an `owner` relation.
 
-An entry in `allowed` only matches a requested field equal to it. Medusa normalizes the `*` and `.*` prefixes and suffixes before it compares the paths, so `variants` in `allowed` also allows `*variants`. It rejects `variants.options` and `variants.prices`, unless you add those exact paths to the array as well:
+An entry in `allowed` only matches a requested field equal to it. Medusa normalizes the `*` and `.*` prefixes and suffixes before it compares the paths, so `variants` in `allowed` also allows `*variants`, which retrieves all of the variant's own fields.
+
+However, `variants` doesn't allow a path nested under it that a client requests explicitly, such as `variants.sku`. It also doesn't allow nested relations, such as `variants.options` and `variants.prices`. To allow these, add their exact paths to the array as well:
 
 ```ts title="src/api/middlewares.ts"
 import {
@@ -11593,9 +11597,9 @@ For the routes mentioned above, you need to override the allowed fields and rela
 
 Since every Store API route restricts its retrievable fields, retrieving a custom linked data model through a Store API route always requires this override.
 
-Only add the specific fields and relations that the client needs. A broad entry, such as a relation that pulls in multiple relations, or a sensitive relation like an order, a payment, or another customer, exposes that data to anyone who calls the route. Store API routes are public, so treat every path you add to `allowed` as data you're willing to publish.
+Only add the full paths of the fields that the client needs, such as `b2b_company.name`. A relation's name, such as `b2b_company`, exposes all of that data model's own fields through `*b2b_company`. A sensitive relation like an order, a payment, or another customer also exposes that data to anyone who calls the route. Store API routes are public, so treat every path you add to `allowed` as data you're willing to publish.
 
-For example, to allow retrieving the `b2b_company` of a customer using the [Get Customer Store API Route](undefined/api/store/customers/get-customer), create the file `src/api/middlewares.ts` with the following content:
+For example, to allow retrieving the ID and name of a customer's `b2b_company` using the [Get Customer Store API Route](undefined/api/store/customers/get-customer), create the file `src/api/middlewares.ts` with the following content:
 
 ```ts title="src/api/middlewares.ts"
 import {
@@ -11607,13 +11611,18 @@ export default defineMiddlewares({
   routes: [
     {
       matcher: "/store/customers/me",
-      middlewares: [allowFields("b2b_company")],
+      middlewares: [
+        allowFields(
+          "b2b_company.id",
+          "b2b_company.name"
+        ),
+      ],
     },
   ],
 })
 ```
 
-In this example, you apply the `allowFields` middleware to the [Get Customer Store API Route](undefined/api/store/customers/get-customer). The middleware adds `b2b_company` to the fields and relations that the route already allows.
+In this example, you apply the `allowFields` middleware to the [Get Customer Store API Route](undefined/api/store/customers/get-customer). The middleware adds `b2b_company.id` and `b2b_company.name` to the fields and relations that the route already allows. Medusa removes any other `b2b_company` field from the query, including when a client requests `*b2b_company`.
 
 `allowFields` is available since Medusa [v2.21.0](https://github.com/medusajs/medusa/releases/tag/v2.21.0). In earlier versions, write the middleware yourself and push the fields to the request's `allowed` property:
 
@@ -11629,7 +11638,10 @@ export default defineMiddlewares({
       matcher: "/store/customers/me",
       middlewares: [
         (req, res, next) => {
-          req.allowed.push("b2b_company")
+          req.allowed.push(
+            "b2b_company.id",
+            "b2b_company.name"
+          )
           next()
         },
       ],
@@ -11641,8 +11653,8 @@ export default defineMiddlewares({
 `allowFields` accepts the field paths as separate parameters, an array, or a mix of both:
 
 ```ts
-allowFields("b2b_company", "b2b_company.name")
-allowFields(["b2b_company", "b2b_company.name"])
+allowFields("b2b_company.id", "b2b_company.name")
+allowFields(["b2b_company.id", "b2b_company.name"])
 ```
 
 Pass the normalized field path, without a `*`, `+`, or `.*` prefix or suffix.
@@ -11651,15 +11663,15 @@ Each `allowFields` middleware adds to what the route and the other middlewares a
 
 Learn how to create a middleware in the [Middlewares](undefined/learn/fundamentals/api-routes/middlewares) chapter.
 
-You can now retrieve the `b2b_company` field using the `fields` query parameter of the [Get Customer Store API Route](undefined/api/store/customers/get-customer):
+You can now retrieve the allowed `b2b_company` fields using the `fields` query parameter of the [Get Customer Store API Route](undefined/api/store/customers/get-customer):
 
 ```bash
-curl 'http://localhost:9000/store/customers/me?fields=*b2b_company' \
+curl 'http://localhost:9000/store/customers/me?fields=+b2b_company.id,+b2b_company.name' \
 -H 'x-publishable-api-key: {your_publishable_api_key}' \
 -H 'Authorization: Bearer {jwt_token}'
 ```
 
-In this example, you retrieve the `b2b_company` relation of the customer using the `fields` query parameter.
+In this example, you retrieve the ID and name of the customer's `b2b_company` using the `fields` query parameter.
 
 This approach only works using a global middleware. It doesn't work in a route middleware.
 
@@ -13925,15 +13937,15 @@ By prefixing `brand` with an asterisk (`*`), you retrieve all the default fields
 
 Some of Medusa's API routes restrict the fields and relations you can retrieve, which means you can't pass your custom linked data models in the `fields` query parameter. Medusa makes this restriction to ensure the API routes are performant and secure.
 
-Every Store API route sets this restriction. A route only accepts a requested field whose full path is in its allowed list, and a relation in that list doesn't grant access to the fields nested under it. Medusa strips every other field from the query without an error, and only logs the removed fields as a `debug` message.
+Every Store API route sets this restriction. A route only accepts a requested field whose full path is in its allowed list. Medusa strips every other field from the query without an error, and only logs the removed fields as a `debug` message.
 
 Learn more about restricting retrievable fields, including how to apply the same restriction to your custom API routes and the full list of restricted core routes, in the [Allowed Fields in API Routes](undefined/learn/fundamentals/api-routes/allowed-fields) chapter.
 
 For these routes, you need to override the allowed fields and relations to be retrieved. You can do this by applying a [global middleware](undefined/learn/fundamentals/api-routes/middlewares) to those routes.
 
-For example, to allow retrieving the `brand` of a product using the [List Products Store API Route](undefined/api/store/products/list-products), create the file `src/api/middlewares.ts` with the following content:
+For example, to allow retrieving the ID and name of a product's `brand` using the [List Products Store API Route](undefined/api/store/products/list-products), create the file `src/api/middlewares.ts` with the following content:
 
-Only add the specific paths that the client needs. A broad entry, such as a relation that pulls in a whole data model, or a sensitive relation like an order, a payment, or another customer, exposes that data to anyone who calls the route. Store API routes are public, so treat every path you add to `allowed` as data you're willing to publish.
+Only add the full paths of the fields that the client needs, such as `brand.name`. A relation's name, such as `brand`, exposes all of that data model's own fields through `*brand`. A sensitive relation like an order, a payment, or another customer also exposes that data to anyone who calls the route. Store API routes are public, so treat every path you add to `allowed` as data you're willing to publish.
 
 ```ts title="src/api/middlewares.ts"
 import {
@@ -13945,26 +13957,26 @@ export default defineMiddlewares({
   routes: [
     {
       matcher: "/store/products",
-      middlewares: [allowFields("brand")],
+      middlewares: [allowFields("brand.id", "brand.name")],
     },
   ],
 })
 ```
 
-In this example, you apply the `allowFields` middleware to the [List Products Store API Route](undefined/api/store/products/list-products). The middleware adds `brand` to the fields and relations that the route already allows.
+In this example, you apply the `allowFields` middleware to the [List Products Store API Route](undefined/api/store/products/list-products). The middleware adds `brand.id` and `brand.name` to the fields and relations that the route already allows. Medusa removes any other `brand` field from the query, including when a client requests `*brand`.
 
 `allowFields` is available since Medusa [v2.21.0](https://github.com/medusajs/medusa/releases/tag/v2.21.0). In earlier versions, write the middleware yourself and push the fields to the request's `allowed` property, as explained in the [Allowed Fields](undefined/learn/fundamentals/api-routes/allowed-fields#how-to-override-allowed-fields-of-medusas-api-routes) chapter.
 
-Pass the plain field path, without a `*`, `+`, or `.*` prefix or suffix. To also retrieve a field nested under the link, such as `brand.name`, pass that full path too.
+Pass the plain field path, without a `*`, `+`, or `.*` prefix or suffix. To let clients retrieve all of the brand's own fields with `*brand`, pass `brand` instead. Only do this if the data model has no private fields.
 
-You can now retrieve the `brand` field using the `fields` query parameter of the [List Products Store API Route](undefined/api/store/products/list-products):
+You can now retrieve the allowed `brand` fields using the `fields` query parameter of the [List Products Store API Route](undefined/api/store/products/list-products):
 
 ```bash
-curl 'http://localhost:9000/store/products?fields=*brand' \
+curl 'http://localhost:9000/store/products?fields=+brand.id,+brand.name' \
 -H 'x-publishable-api-key: {your_publishable_api_key}'
 ```
 
-In this example, you retrieve the `brand` relation of each product using the `fields` query parameter.
+In this example, you retrieve the ID and name of each product's `brand` using the `fields` query parameter.
 
 This approach only works using a global middleware. It doesn't work in a route middleware.
 
