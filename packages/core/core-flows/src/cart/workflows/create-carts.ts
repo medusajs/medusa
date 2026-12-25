@@ -29,6 +29,7 @@ import {
   findSalesChannelStep,
 } from "../steps"
 import { validateSalesChannelStep } from "../steps/validate-sales-channel"
+import { copyCartAddress } from "../utils/copy-cart-address"
 import { productVariantsFields } from "../utils/fields"
 import { requiredVariantFieldsForInventoryConfirmation } from "../utils/prepare-confirm-inventory-input"
 import { pricingContextResult } from "../utils/schemas"
@@ -77,11 +78,11 @@ export interface PrepareCartToCreateStepInput {
  * This step prepares the data used to create a cart, resolving the cart's
  * currency, region, customer, sales channel, and a default shipping address
  * when the region has a single country. It throws an error if no region is
- * provided.
+ * provided. An address passed by its ID is copied to a new address.
  */
 export const prepareCartToCreateStep = createStep(
   "prepare-cart-to-create",
-  async (data: PrepareCartToCreateStepInput) => {
+  async (data: PrepareCartToCreateStepInput, { container }) => {
     if (!data.region) {
       throw new MedusaError(MedusaError.Types.NOT_FOUND, "No regions found")
     }
@@ -114,7 +115,15 @@ export const prepareCartToCreateStep = createStep(
 
     data_.sales_channel_id = data.salesChannel!.id
 
-    const shippingAddress = data.input.shipping_address
+    for (const field of ["shipping_address", "billing_address"] as const) {
+      const address = data.input[field]
+
+      if (typeof address === "string") {
+        data_[field] = await copyCartAddress(address, container)
+      }
+    }
+
+    const shippingAddress = data_.shipping_address
     if (
       typeof shippingAddress === "object" &&
       shippingAddress?.country_code &&
