@@ -114,8 +114,6 @@ async function performCascadingSoftDeletion<T>(
     )
 
     if (relationsToCascade.length) {
-      // The loaded entities are the same instances as the ones in the identity
-      // map, so the relations are read from `entitiesOfType` below.
       for (
         let i = 0;
         i < entitiesOfType.length;
@@ -135,40 +133,37 @@ async function performCascadingSoftDeletion<T>(
             }
           )
 
-          await manager.find(entityName, query.where, {
-            ...query.options,
-            // Joining one relation at a time avoids loading every combination of
-            // their rows. Unlike the other strategies, a join also completes
-            // relations that were already loaded with a filter.
-            strategy: LoadStrategy.JOINED,
-            populateFilter: {
-              withDeleted: true,
-            },
-          } as FindOptions<any>)
-        }
-      }
+          const loadedEntities = await manager.find<any>(
+            entityName,
+            query.where,
+            {
+              ...query.options,
+              // Joining one relation at a time avoids loading every combination of
+              // their rows. Unlike the other strategies, a join also completes
+              // relations that were already loaded with a filter.
+              strategy: LoadStrategy.JOINED,
+              populateFilter: {
+                withDeleted: true,
+              },
+            } as FindOptions<any>
+          )
 
-      for (const entity of entitiesOfType) {
-        for (const relation of relationsToCascade) {
-          const entityRelation = entity[relation.name]
+          for (const loadedEntity of loadedEntities) {
+            const relation = loadedEntity[name]
 
-          // Skip if relation is null or undefined
-          if (!entityRelation) {
-            continue
-          }
+            // Skip if relation is null or undefined
+            if (!relation) {
+              continue
+            }
 
-          let relationEntities = [entityRelation]
-          if ("toArray" in entityRelation) {
-            // Not initialized when the entity doesn't exist in the database
-            relationEntities = entityRelation.isInitialized()
-              ? entityRelation.getItems()
-              : []
-          }
+            const relationEntities =
+              "toArray" in relation ? relation.getItems() : [relation]
 
-          for (const relationEntity of relationEntities) {
-            // Keep the original deletion date of what is already deleted
-            if (!value || !relationEntity.deleted_at) {
-              nextLevel.push(relationEntity)
+            for (const relationEntity of relationEntities) {
+              // Keep the original deletion date of what is already deleted
+              if (!value || !relationEntity.deleted_at) {
+                nextLevel.push(relationEntity)
+              }
             }
           }
         }

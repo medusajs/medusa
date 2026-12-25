@@ -438,6 +438,25 @@ describe("mikroOrmUpdateDeletedAtRecursively", () => {
       }
     })
 
+    it("should cascade from entities loaded by another manager", async () => {
+      await createParent(null)
+      const parent = await orm.em
+        .fork()
+        .findOneOrFail(MultipleRelationsParent, { id: "parent" })
+
+      const manager = orm.em.fork() as SqlEntityManager
+      await mikroOrmUpdateDeletedAtRecursively(manager, [parent], new Date())
+      await manager.flush()
+
+      const verifyManager = orm.em.fork()
+      expect(
+        await verifyManager.count(MultipleRelationsChild1, { deleted_at: null })
+      ).toBe(0)
+      expect(
+        await verifyManager.count(MultipleRelationsChild2, { deleted_at: null })
+      ).toBe(0)
+    })
+
     it("should restore the deleted relations", async () => {
       await createParent(null)
       await updateDeletedAt(new Date())
