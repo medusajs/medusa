@@ -10,6 +10,7 @@ export const CartShippingOption: ModuleJoinerConfig = {
       entity: "ShippingMethod",
       relationship: {
         serviceName: Modules.FULFILLMENT,
+        entity: "ShippingOption",
         primaryKey: "id",
         foreignKey: "shipping_option_id",
         alias: "shipping_option",
