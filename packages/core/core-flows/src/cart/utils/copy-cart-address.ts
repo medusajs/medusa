@@ -2,7 +2,6 @@ import { CreateAddressDTO, MedusaContainer } from "@medusajs/framework/types"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
 
 const addressFieldsToCopy = [
-  "customer_id",
   "company",
   "first_name",
   "last_name",
