@@ -16,6 +16,7 @@ export const PERMISSION_GROUPS: { id: string; resources: string[] }[] = [
       "order_exchange",
       "order_credit_line",
       "return",
+      "cart",
     ],
   },
   {
@@ -27,6 +28,7 @@ export const PERMISSION_GROUPS: { id: string; resources: string[] }[] = [
       "payment_session",
       "refund",
       "capture",
+      "account_holder",
     ],
   },
   {

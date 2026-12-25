@@ -35,6 +35,7 @@ export const CartProduct: ModuleJoinerConfig = {
     },
     {
       serviceName: Modules.PRODUCT,
+      entity: "ProductVariant",
       relationship: {
         serviceName: Modules.CART,
         entity: "LineItem",

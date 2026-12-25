@@ -16998,6 +16998,9 @@
             "return": {
               "type": "string"
             },
+            "cart": {
+              "type": "string"
+            },
             "payment": {
               "type": "string"
             },
@@ -17014,6 +17017,9 @@
               "type": "string"
             },
             "capture": {
+              "type": "string"
+            },
+            "account_holder": {
               "type": "string"
             },
             "price_preference": {
@@ -17151,12 +17157,14 @@
             "order_exchange",
             "order_credit_line",
             "return",
+            "cart",
             "payment",
             "payment_collection",
             "payment_method",
             "payment_session",
             "refund",
             "capture",
+            "account_holder",
             "price_preference",
             "price",
             "currency",
