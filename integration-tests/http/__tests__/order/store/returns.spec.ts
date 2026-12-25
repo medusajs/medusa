@@ -315,6 +315,73 @@ medusaIntegrationTestRunner({
           `Shipping option ${outboundShippingOption.id} isn't a return shipping option.`
         )
       })
+
+      it("should fail to request a return with a return shipping option that has no price in the order's currency", async () => {
+        const unpricedOption = (
+          await api.post(
+            "/admin/shipping-options",
+            {
+              name: "Unpriced return shipping",
+              service_zone_id: fulfillmentSet.service_zones[0].id,
+              shipping_profile_id: shippingProfile.id,
+              provider_id: shippingProviderId,
+              price_type: "flat",
+              type: {
+                label: "Test type",
+                description: "Test description",
+                code: "test-code",
+              },
+              prices: [],
+              rules: [
+                {
+                  operator: RuleOperator.EQ,
+                  attribute: "is_return",
+                  value: "true",
+                },
+              ],
+            },
+            adminHeaders
+          )
+        ).data.shipping_option
+
+        await api.post(
+          `/admin/orders/${order.id}/fulfillments`,
+          {
+            location_id: location.id,
+            items: [
+              {
+                id: item.id,
+                quantity: item.detail.quantity - item.detail.fulfilled_quantity,
+              },
+            ],
+          },
+          adminHeaders
+        )
+
+        const response = await api
+          .post(
+            "/store/returns",
+            {
+              order_id: order.id,
+              items: [
+                {
+                  id: order.items[0].id,
+                  quantity: 1,
+                },
+              ],
+              return_shipping: {
+                option_id: unpricedOption.id,
+              },
+            },
+            storeHeadersWithCustomer
+          )
+          .catch((e) => e.response)
+
+        expect(response.status).toEqual(400)
+        expect(response.data.message).toEqual(
+          `Shipping option ${unpricedOption.name} does not have a price for this order`
+        )
+      })
     })
   },
 })
