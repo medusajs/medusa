@@ -47,6 +47,8 @@ export const updateCartsStep = createStep(
         "currency_code",
         "metadata",
         "completed_at",
+        "shipping_address.id",
+        "billing_address.id",
       ],
     })
     const cartsBeforeUpdate = await cartModule.listCarts(
@@ -113,6 +115,8 @@ export const updateCartsStep = createStep(
         currency_code: cart.currency_code,
         metadata: cart.metadata,
         completed_at: cart.completed_at,
+        shipping_address: cart.shipping_address?.id ?? null,
+        billing_address: cart.billing_address?.id ?? null,
       })
     }
 

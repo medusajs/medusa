@@ -5,9 +5,10 @@ import { FieldFilterContext, IFieldFilter } from "./index"
  * Fields not in the allowed list are returned as not allowed
  *
  * A field is allowed only if its full path is in the allowed list as-is, both
- * for a plain selection and for a relation selected in full (`*region`). A
- * relation therefore never grants access to anything nested under it: `region`
- * allows `region` alone, while `region.id` needs `region.id` to be allowed too.
+ * for a plain selection and for a relation selected in full (`*region`). So,
+ * `region` allows `*region`, which selects every column of the region, but not
+ * an explicit `region.id` or a nested relation such as `*region.countries`. To
+ * expose only some columns, allow their full paths without the bare `region`.
  */
 export class AllowedFieldFilter implements IFieldFilter {
   private allowed: Set<string>
