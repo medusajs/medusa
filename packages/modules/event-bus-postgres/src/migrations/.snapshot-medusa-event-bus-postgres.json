@@ -332,8 +332,8 @@
           "enumItems": [],
           "mappedType": "json"
         },
-        "no_retention": {
-          "name": "no_retention",
+        "delete_on_delivery": {
+          "name": "delete_on_delivery",
           "type": "boolean",
           "unsigned": false,
           "autoincrement": false,
@@ -489,15 +489,6 @@
           "primary": false,
           "unique": false,
           "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_delivered_available_at\" ON \"event_bus_message\" (\"available_at\") WHERE status = 'delivered' AND deleted_at IS NULL"
-        },
-        {
-          "keyName": "IDX_event_bus_message_delivered",
-          "columnNames": [],
-          "composite": false,
-          "constraint": false,
-          "primary": false,
-          "unique": false,
-          "expression": "CREATE INDEX IF NOT EXISTS \"IDX_event_bus_message_delivered\" ON \"event_bus_message\" (\"event_name\", \"available_at\") WHERE status = 'delivered' AND deleted_at IS NULL"
         },
         {
           "keyName": "event_bus_message_pkey",

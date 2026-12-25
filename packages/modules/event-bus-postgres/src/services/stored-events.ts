@@ -40,7 +40,7 @@ type StoredEventsOptions = {
   /**
    * How many minutes delivered events are kept.
    */
-  retentionPeriod: number
+  deliveredRetentionMinutes: number
   /**
    * Whether this instance delivers events, so that it registers every
    * subscriber. A server may lack those registered on workers only.
@@ -79,7 +79,10 @@ export class StoredEvents {
     const [rows, count] = await this.#listAndCount(
       listDeliveredSql(config.order === "ASC" ? "ASC" : "DESC"),
       COUNT_DELIVERED,
-      finishedParams(filters, filters.delivered_at),
+      [
+        ...finishedParams(filters, filters.delivered_at),
+        this.options.deliveredRetentionMinutes,
+      ],
       config
     )
     return [rows.map((row) => this.#toDeliveredEvent(row)), count]
@@ -104,7 +107,7 @@ export class StoredEvents {
   async retrieveFailed(
     id: string
   ): Promise<EventBusTypes.FailedEventWithPayloadDTO> {
-    const row = await this.#retrieve(GET_FAILED, id)
+    const row = await this.#retrieve(GET_FAILED, [id])
     if (!row) {
       throw new MedusaError(
         MedusaError.Types.NOT_FOUND,
@@ -121,7 +124,10 @@ export class StoredEvents {
   async retrieveDelivered(
     id: string
   ): Promise<EventBusTypes.DeliveredEventWithPayloadDTO> {
-    const row = await this.#retrieve(GET_DELIVERED, id)
+    const row = await this.#retrieve(GET_DELIVERED, [
+      id,
+      this.options.deliveredRetentionMinutes,
+    ])
     if (!row) {
       throw new MedusaError(
         MedusaError.Types.NOT_FOUND,
@@ -135,10 +141,10 @@ export class StoredEvents {
     }
   }
 
-  async #retrieve(statement: string, id: string) {
+  async #retrieve(statement: string, params: unknown[]) {
     const { rows } = await this.options.client.query<
       FinishedRow & { data: unknown; metadata: Record<string, unknown> | null }
-    >(statement, [id])
+    >(statement, params)
     return rows[0]
   }
 
@@ -276,7 +282,8 @@ export class StoredEvents {
       oldest_ready_ms: null,
       failed: 0,
       failed_event_names: [],
-      retention_period: this.options.retentionPeriod || null,
+      delivered_retention_minutes:
+        this.options.deliveredRetentionMinutes || null,
     }
     for (const { state, count, oldest_ms, event_name } of rows) {
       if (state === "failed") {
@@ -339,7 +346,8 @@ export class StoredEvents {
       created_at: new Date(row.created_at),
       delivered_at: deliveredAt,
       expires_at: new Date(
-        deliveredAt.getTime() + this.options.retentionPeriod * MINUTE_MS
+        deliveredAt.getTime() +
+          this.options.deliveredRetentionMinutes * MINUTE_MS
       ),
     }
   }

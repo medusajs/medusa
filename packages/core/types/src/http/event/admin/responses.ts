@@ -6,7 +6,6 @@ import { PaginatedResponse } from "../../common"
 import {
   AdminDeliveredEvent,
   AdminDeliveredEventDetail,
-  AdminDeliveredEventPayload,
   AdminEventQueueSummary,
   AdminEventSubscriber,
   AdminFailedEvent,
@@ -44,7 +43,7 @@ export interface AdminDeliveredEventResponse {
 }
 
 export interface AdminDeliveredEventPayloadResponse {
-  payload: AdminDeliveredEventPayload
+  payload: AdminFailedEventPayload
 }
 
 export interface AdminRetryFailedEventsPreviewResponse extends RetryFailedEventsPreviewDTO {}

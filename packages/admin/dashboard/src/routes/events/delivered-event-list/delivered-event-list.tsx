@@ -51,8 +51,8 @@ export const DeliveredEventList = () => {
     return <EventsUnsupported />
   }
 
-  const retentionPeriod = summary?.retention_period
-  const emptyState = retentionPeriod ? "empty" : "off"
+  const deliveredRetentionMinutes = summary?.delivered_retention_minutes
+  const emptyState = deliveredRetentionMinutes ? "empty" : "off"
 
   return (
     <DataTable
@@ -66,8 +66,8 @@ export const DeliveredEventList = () => {
       isLoading={eventsQuery.isPending}
       enableSearch={false}
       subHeading={
-        retentionPeriod
-          ? t("events.delivered.keptFor", { count: retentionPeriod })
+        deliveredRetentionMinutes
+          ? t("events.delivered.keptFor", { count: deliveredRetentionMinutes })
           : undefined
       }
       // By hand: polling would keep an idle database awake.

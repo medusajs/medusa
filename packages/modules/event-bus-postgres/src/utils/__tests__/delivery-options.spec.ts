@@ -16,7 +16,7 @@ describe("resolveDeliveryOptions", () => {
       delayMs: 0,
       dedupId: null,
       orderingKey: null,
-      noRetention: false,
+      deleteOnDelivery: false,
       invalid: [],
       clamped: [],
     })
@@ -32,12 +32,17 @@ describe("resolveDeliveryOptions", () => {
 
   it("lets a message be kept when its emit opts out, and the other way around", () => {
     expect(
-      resolveDeliveryOptions({ noRetention: true }, { noRetention: false })
-    ).toMatchObject({ noRetention: false })
-    expect(resolveDeliveryOptions({}, { noRetention: true })).toMatchObject({
-      noRetention: true,
+      resolveDeliveryOptions(
+        { deleteOnDelivery: true },
+        { deleteOnDelivery: false }
+      )
+    ).toMatchObject({ deleteOnDelivery: false })
+    expect(
+      resolveDeliveryOptions({}, { deleteOnDelivery: true })
+    ).toMatchObject({
+      deleteOnDelivery: true,
     })
-    expect(unsupportedOptions({ noRetention: true })).toEqual([])
+    expect(unsupportedOptions({ deleteOnDelivery: true })).toEqual([])
   })
 
   it("lets message options win over emit options, and those over module options", () => {

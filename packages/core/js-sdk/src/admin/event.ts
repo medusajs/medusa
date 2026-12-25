@@ -210,7 +210,7 @@ export class Event {
    * This method retrieves a paginated list of delivered events that are still
    * kept, newest first. It sends a request to the List Delivered Events API
    * route. The list is empty unless the Postgres Event Module's
-   * `retentionPeriod` option is set.
+   * `deliveredRetentionMinutes` option is set.
    *
    * @param query - Filters and pagination configurations.
    * @param headers - Headers to pass in the request.

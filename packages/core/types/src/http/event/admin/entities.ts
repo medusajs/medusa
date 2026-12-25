@@ -116,8 +116,6 @@ export interface AdminDeliveredEventDetail extends AdminDeliveredEvent {
   data: unknown
 }
 
-export interface AdminDeliveredEventPayload extends AdminFailedEventPayload {}
-
 export interface AdminFailedEventPayload {
   data: unknown
   metadata: Record<string, unknown> | null

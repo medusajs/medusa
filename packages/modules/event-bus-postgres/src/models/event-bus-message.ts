@@ -2,7 +2,7 @@ import { EventPriority, model } from "@medusajs/framework/utils"
 
 /**
  * One emitted event, whatever its number of subscribers. Delivered rows are
- * deleted, or kept for the `retentionPeriod` option.
+ * deleted, or kept for the `deliveredRetentionMinutes` option.
  */
 export const EventBusMessage = model
   .define("event_bus_message", {
@@ -53,9 +53,9 @@ export const EventBusMessage = model
     subscriber_errors: model
       .json<{ subscriber_id: string | null; message: string }[]>()
       .default([]),
-    // The `noRetention` emit option: deleted once delivered, whatever the
-    // `retentionPeriod`.
-    no_retention: model.boolean().default(false),
+    // The `deleteOnDelivery` emit option: deleted once delivered, whatever the
+    // `deliveredRetentionMinutes`.
+    delete_on_delivery: model.boolean().default(false),
   })
   .indexes([
     {
@@ -116,13 +116,10 @@ export const EventBusMessage = model
       where: "status = 'grouped'",
     },
     {
+      // Serves the purge and the listing, newest first. Listing by name scans
+      // it: one more index would cost every kept event more than that saves.
       name: "IDX_event_bus_message_delivered_available_at",
       on: ["available_at"],
-      where: "status = 'delivered'",
-    },
-    {
-      name: "IDX_event_bus_message_delivered",
-      on: ["event_name", "available_at"],
       where: "status = 'delivered'",
     },
   ])

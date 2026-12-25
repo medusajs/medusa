@@ -4,7 +4,7 @@ import {
   MedusaResponse,
 } from "@medusajs/framework/http"
 import {
-  getDeliveredEventSubscribers,
+  getEventSubscriberRuns,
   hideStacks,
   maskEventData,
   resolveStoredEvents,
@@ -28,7 +28,7 @@ export const GET = async (
   res.json({
     event: {
       ...event,
-      subscribers: getDeliveredEventSubscribers(
+      subscribers: getEventSubscriberRuns(
         event,
         eventBus.listSubscribers?.() ?? []
       ),

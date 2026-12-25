@@ -216,7 +216,7 @@ export default class PostgresEventBusService
       client: this.#client,
       logger: this.logger_,
       retentionDays: retentionDays(this.#options.deadLetterRetentionDays),
-      retentionPeriod: this.#options.retentionPeriod ?? 0,
+      deliveredRetentionMinutes: this.#options.deliveredRetentionMinutes ?? 0,
       delivers: moduleDeclaration.worker_mode !== "server",
       subscribersOf: (eventName) => this.#queuedSubscribersOf(eventName),
       retry: (ids) => this.retryDeadLetters(ids),
@@ -243,14 +243,17 @@ export default class PostgresEventBusService
         )
       }
     }
-    const retentionPeriod = this.#options.retentionPeriod
+    const deliveredRetentionMinutes = this.#options.deliveredRetentionMinutes
     if (
-      retentionPeriod !== undefined &&
-      !(Number.isFinite(retentionPeriod) && retentionPeriod >= 0)
+      deliveredRetentionMinutes !== undefined &&
+      !(
+        Number.isFinite(deliveredRetentionMinutes) &&
+        deliveredRetentionMinutes >= 0
+      )
     ) {
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
-        "The Postgres event bus option retentionPeriod must be a number of minutes, or 0 to keep no delivered events."
+        "The Postgres event bus option deliveredRetentionMinutes must be a number of minutes, or 0 to keep no delivered events."
       )
     }
     const idlePollIntervalMs = this.#options.idlePollIntervalMs
@@ -329,7 +332,7 @@ export default class PostgresEventBusService
       deadLetterRetentionDays: retentionDays(
         this.#options.deadLetterRetentionDays
       ),
-      retentionMs: Math.round((this.#options.retentionPeriod ?? 0) * 60_000),
+      deliveredRetentionMinutes: this.#options.deliveredRetentionMinutes ?? 0,
       subscribersOf: (eventName) => this.#queuedSubscribersOf(eventName),
       toEvent: (row: MessageRow) => ({
         name: row.event_name,
@@ -1012,7 +1015,7 @@ export default class PostgresEventBusService
       event_group_id: eventGroupId ?? null,
       ordering_key: delivery.orderingKey,
       delay_ms: delayMs || null,
-      no_retention: delivery.noRetention,
+      delete_on_delivery: delivery.deleteOnDelivery,
       status,
       wait_ms: waitMs,
     }

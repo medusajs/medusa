@@ -20,9 +20,12 @@ import { fromKnex } from "@medusajs/framework/utils/distributed-dispatcher"
 import PostgresEventBusService from "../../src/services/event-bus-postgres"
 import {
   CLAIM_MESSAGES,
+  COUNT_QUEUED,
   DELETE_DELIVERED,
+  LIST_QUEUED,
   LOCK_ORDERING_KEYS,
   MARK_DEAD,
+  QUEUE_SUMMARY,
   RECORD_FAILURE,
   RELEASE_HELD,
 } from "../../src/services/sql"
@@ -944,7 +947,7 @@ function providerSuite(mode: Mode) {
               oldest_ready_ms: expect.any(Number),
               failed: 1,
               failed_event_names: ["order.placed"],
-              retention_period: null,
+              delivered_retention_minutes: null,
             })
             expect(summary.oldest_ready_ms).toBeGreaterThanOrEqual(20_000)
 
@@ -969,7 +972,7 @@ function providerSuite(mode: Mode) {
           it("keeps delivered events with the subscribers that ran, and what failed before", async () => {
             const bus = createInstance("worker", {
               ...moduleOptions,
-              retentionPeriod: 10,
+              deliveredRetentionMinutes: 10,
             })
             bus.subscribe("kept", async () => undefined, { subscriberId: "ok" })
             bus.subscribe(
@@ -1015,17 +1018,86 @@ function providerSuite(mode: Mode) {
             // It is neither left to deliver nor failed.
             expect((await bus.listAndCountQueuedEvents())[1]).toBe(0)
             expect(await bus.retrieveQueueSummary()).toEqual(
-              expect.objectContaining({ failed: 0, retention_period: 10 })
+              expect.objectContaining({
+                failed: 0,
+                delivered_retention_minutes: 10,
+              })
             )
             expect(await bus.retryDeadLetters([event.id])).toEqual([])
             expect(await bus.discardFailedEvents([event.id])).toEqual([])
+          })
+
+          it("leaves out delivered events that expired, before they are purged", async () => {
+            const bus = createInstance("server", {
+              ...moduleOptions,
+              deliveredRetentionMinutes: 10,
+            })
+            await knex.raw(
+              `INSERT INTO event_bus_message (id, event_name, status, available_at)
+               VALUES ('expired', 'e', 'delivered', now() - interval '11 minutes'),
+                      ('kept', 'e', 'delivered', now() - interval '9 minutes')`
+            )
+
+            const [events, count] = await bus.listAndCountDeliveredEvents()
+            expect(events.map(({ id }) => id)).toEqual(["kept"])
+            expect(count).toBe(1)
+            await expect(bus.retrieveDeliveredEvent("expired")).rejects.toThrow(
+              "was not found"
+            )
+          })
+
+          it("doesn't show what a retried event died of once it's delivered", async () => {
+            const bus = createInstance("worker", {
+              ...moduleOptions,
+              deliveredRetentionMinutes: 10,
+            })
+            bus.subscribe(
+              "retried",
+              jest
+                .fn()
+                .mockRejectedValueOnce(new Error("down"))
+                .mockResolvedValue(undefined),
+              { subscriberId: "flaky" }
+            )
+            await start(bus)
+            await bus.emit(message("retried"))
+            await waitFor(async () => (await rows())[0]?.status === "dead")
+
+            await bus.retryFailedEvents({})
+            await waitFor(async () => (await rows())[0]?.status === "delivered")
+
+            const [[event]] = await bus.listAndCountDeliveredEvents()
+            expect(event).toEqual(
+              expect.objectContaining({ failed_attempts: 0, errors: [] })
+            )
+          })
+
+          it("doesn't read delivered events to tell what is queued", async () => {
+            await knex.raw(
+              `INSERT INTO event_bus_message (id, event_name, status, available_at)
+               SELECT 'kept' || i, 'e', 'delivered', now()
+               FROM generate_series(1, 5000) i`
+            )
+            await knex.raw("ANALYZE event_bus_message")
+
+            for (const [sql, params] of [
+              [QUEUE_SUMMARY, []],
+              [COUNT_QUEUED, [null, null, null]],
+              [LIST_QUEUED, [null, null, null, 20, 0]],
+            ] as [string, unknown[]][]) {
+              const { rows: plan } = await fromKnex(knex).query(
+                `EXPLAIN ${sql}`,
+                params
+              )
+              expect(JSON.stringify(plan)).not.toContain("Seq Scan")
+            }
           })
 
           it("filters delivered events by name, subscriber and time, and pages them", async () => {
             const bus = createInstance("worker", {
               ...moduleOptions,
               concurrency: 1,
-              retentionPeriod: 10,
+              deliveredRetentionMinutes: 10,
             })
             bus.subscribe("a", async () => undefined, { subscriberId: "first" })
             bus.subscribe("b", async () => undefined, {
@@ -1063,10 +1135,10 @@ function providerSuite(mode: Mode) {
             ).toEqual([[], 0])
           })
 
-          it("deletes a delivered event emitted with noRetention, also in a group, and keeps it if it fails", async () => {
+          it("deletes a delivered event emitted with deleteOnDelivery, also in a group, and keeps it if it fails", async () => {
             const bus = createInstance("worker", {
               ...moduleOptions,
-              retentionPeriod: 10,
+              deliveredRetentionMinutes: 10,
             })
             const ran = jest.fn().mockResolvedValue(undefined)
             bus.subscribe("secret", ran, { subscriberId: "secret" })
@@ -1077,9 +1149,11 @@ function providerSuite(mode: Mode) {
 
             const grouped = message("secret")
             grouped.metadata = { ...grouped.metadata, eventGroupId: "group" }
-            await bus.emit([message("secret"), grouped], { noRetention: true })
+            await bus.emit([message("secret"), grouped], {
+              deleteOnDelivery: true,
+            })
             await bus.releaseGroupedEvents("group")
-            await bus.emit(message("secret-fails"), { noRetention: true })
+            await bus.emit(message("secret-fails"), { deleteOnDelivery: true })
 
             await waitFor(() => ran.mock.calls.length === 2)
             await waitFor(async () => {
@@ -1091,7 +1165,7 @@ function providerSuite(mode: Mode) {
           it("keeps the delivered events of an ordering key without holding back the key or its dedup id", async () => {
             const bus = createInstance("worker", {
               ...moduleOptions,
-              retentionPeriod: 10,
+              deliveredRetentionMinutes: 10,
             })
             const order: number[] = []
             bus.subscribe(
@@ -1125,11 +1199,11 @@ function providerSuite(mode: Mode) {
             [10, 1],
             [undefined, 0],
           ])(
-            "purges delivered events past a retentionPeriod of %s minutes, and leaves dead letters",
-            async (retentionPeriod, left) => {
+            "purges delivered events past a deliveredRetentionMinutes of %s minutes, and leaves dead letters",
+            async (deliveredRetentionMinutes, left) => {
               const bus = createInstance("worker", {
                 ...moduleOptions,
-                retentionPeriod,
+                deliveredRetentionMinutes,
               })
               bus.subscribe("old", jest.fn())
               await bus.emit([message("old"), message("old"), message("old")])
@@ -1166,7 +1240,7 @@ function providerSuite(mode: Mode) {
               oldest_ready_ms: null,
               failed: 0,
               failed_event_names: [],
-              retention_period: null,
+              delivered_retention_minutes: null,
             })
           })
         })

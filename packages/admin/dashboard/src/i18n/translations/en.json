@@ -3249,7 +3249,7 @@
       },
       "off": {
         "heading": "Delivered events aren't kept",
-        "description": "Set the retentionPeriod option of the Postgres Event Module to see them here."
+        "description": "Set the deliveredRetentionMinutes option of the Postgres Event Module to see them here."
       },
       "filtered": {
         "heading": "No results",

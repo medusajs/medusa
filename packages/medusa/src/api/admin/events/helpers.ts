@@ -92,109 +92,64 @@ export const toRetryFilters = (
 }
 
 /**
- * What became of each subscriber of a failed event: those that succeeded, those
- * that failed, and those registered that did neither. An attempt that recorded
- * errors ran every subscriber registered then, so any other was added since.
+ * What became of each subscriber of a failed or delivered event: those that
+ * failed, those that succeeded, and those registered that did neither. An
+ * attempt that recorded errors ran every subscriber registered then, so any
+ * other was added since.
+ *
+ * The errors of a delivered event are of an earlier attempt. A subscriber with
+ * one that didn't succeed since was no longer registered.
  */
-export function getFailedEventSubscribers(
-  event: EventBusTypes.FailedEventDTO,
+export function getEventSubscriberRuns(
+  event: EventBusTypes.FailedEventDTO | EventBusTypes.DeliveredEventDTO,
   registered: EventBusTypes.EventSubscriberDTO[]
 ): HttpTypes.AdminFailedEventSubscriber[] {
-  const { queued, describe, succeeded } = subscribersOf(event, registered)
-  const failed = event.errors.map(({ subscriber_id }) => subscriber_id)
-  const finished = [...failed, ...succeeded]
-
-  return [
-    ...event.errors.map(({ subscriber_id, message, stack }) => ({
-      ...describe(subscriber_id),
-      status: "failed" as const,
-      error: { message, stack },
-    })),
-    ...queued
-      .filter(({ id }) => !takeId(finished, id))
-      .map(({ id }) => ({
-        ...describe(id),
-        status: event.errors.length
-          ? ("not_run" as const)
-          : ("unfinished" as const),
-        error: null,
-      })),
-    ...succeeded.map((id) => ({
-      ...describe(id),
-      status: "succeeded" as const,
-      error: null,
-    })),
-  ]
-}
-
-/**
- * What became of each subscriber of a delivered event. One that failed isn't
- * among those that succeeded when it was no longer registered at the next
- * attempt.
- */
-export function getDeliveredEventSubscribers(
-  event: EventBusTypes.DeliveredEventDTO,
-  registered: EventBusTypes.EventSubscriberDTO[]
-): HttpTypes.AdminDeliveredEventSubscriber[] {
-  const { queued, describe, succeeded } = subscribersOf(event, registered)
-  const errors = [...event.errors]
-  const recovered = succeeded.map((id) => {
-    const index = errors.findIndex(({ subscriber_id }) => subscriber_id === id)
-    const [error] = index === -1 ? [] : errors.splice(index, 1)
-    return {
-      ...describe(id),
-      status: "succeeded" as const,
-      error: error ? { message: error.message, stack: error.stack } : null,
-    }
-  })
-  const finished = [
-    ...succeeded,
-    ...errors.map(({ subscriber_id }) => subscriber_id),
-  ]
-
-  return [
-    ...errors.map(({ subscriber_id, message, stack }) => ({
-      ...describe(subscriber_id),
-      status: "failed" as const,
-      error: { message, stack },
-    })),
-    ...recovered,
-    ...queued
-      .filter(({ id }) => !takeId(finished, id))
-      .map(({ id }) => ({
-        ...describe(id),
-        status: "not_run" as const,
-        error: null,
-      })),
-  ]
-}
-
-function subscribersOf(
-  event: Pick<
-    EventBusTypes.FailedEventDTO,
-    "name" | "completed_subscriber_ids"
-  >,
-  registered: EventBusTypes.EventSubscriberDTO[]
-) {
+  const isDelivered = "delivered_at" in event
   const queued = registered.filter(
     ({ events, in_process }) =>
       !in_process && (events.includes(event.name) || events.includes("*"))
   )
-  return {
-    queued,
-    describe: (id: string | null) => {
-      const subscriber = queued.find((candidate) => candidate.id === id)
-      return {
-        id,
-        registered: !!subscriber,
-        source: subscriber?.source ?? null,
-      }
-    },
-    // A generated ID differs on every instance, so it says nothing to people.
-    succeeded: event.completed_subscriber_ids.map((id) => {
-      return isGeneratedId(id, event.name) ? null : id
-    }),
+  const run = (
+    id: string | null,
+    status: HttpTypes.AdminFailedEventSubscriberStatus,
+    error?: EventBusTypes.EventSubscriberErrorDTO
+  ) => {
+    const subscriber = queued.find((candidate) => candidate.id === id)
+    return {
+      id,
+      status,
+      registered: !!subscriber,
+      source: subscriber?.source ?? null,
+      error: error ? { message: error.message, stack: error.stack } : null,
+    }
   }
+
+  const errors = [...event.errors]
+  const succeeded = event.completed_subscriber_ids.map((completedId) => {
+    // A generated ID differs on every instance, so it says nothing to people.
+    const id = isGeneratedId(completedId, event.name) ? null : completedId
+    const index = isDelivered
+      ? errors.findIndex(({ subscriber_id }) => subscriber_id === id)
+      : -1
+    return run(
+      id,
+      "succeeded",
+      index === -1 ? undefined : errors.splice(index, 1)[0]
+    )
+  })
+  const failed = errors.map((error) =>
+    run(error.subscriber_id, "failed", error)
+  )
+  const finished = [...failed, ...succeeded].map(({ id }) => id)
+  const others = queued
+    .filter(({ id }) => !takeId(finished, id))
+    .map(({ id }) =>
+      run(id, isDelivered || event.errors.length ? "not_run" : "unfinished")
+    )
+
+  return isDelivered
+    ? [...failed, ...succeeded, ...others]
+    : [...failed, ...others, ...succeeded]
 }
 
 /**

@@ -26,6 +26,8 @@ const QUEUED = queued()
 const DEAD = dead()
 const GROUPED = grouped()
 const DELIVERED = delivered()
+const minutesAgo = (minutes: string) =>
+  `now() - ${minutes}::float8 * interval '1 minute'`
 // The dedup index's predicate, which `ON CONFLICT` must name.
 const DEDUP_CONFLICT = `(dedup_id) WHERE ${live()} AND dedup_id IS NOT NULL`
 
@@ -34,7 +36,7 @@ export const PURGE_BATCH_SIZE = 1000
 // The order rows are claimed in, and the columns a claim returns.
 const CLAIM_ORDER = "priority, available_at, id"
 const CLAIMED_COLUMNS =
-  "id, event_name, data, metadata, max_attempts, backoff, attempts, deliveries, completed_subscriber_ids, ordering_key, no_retention"
+  "id, event_name, data, metadata, max_attempts, backoff, attempts, deliveries, completed_subscriber_ids, ordering_key, delete_on_delivery"
 
 export type MessageRow = {
   id: string
@@ -47,7 +49,7 @@ export type MessageRow = {
   deliveries: number
   completed_subscriber_ids: string[]
   ordering_key: string | null
-  no_retention: boolean
+  delete_on_delivery: boolean
 }
 
 export type DeadLetterRow = Pick<
@@ -146,10 +148,10 @@ export const STRANDED_KEYS = `SELECT DISTINCT w.ordering_key AS key FROM ${TABLE
 export const INSERT_MESSAGES = `INSERT INTO ${TABLE}
        (id, event_name, data, metadata, max_attempts, backoff, priority,
         dedup_id, event_group_id, ordering_key, ordering_seq, delay_ms,
-        no_retention, status, available_at)
+        delete_on_delivery, status, available_at)
        SELECT q.id, q.event_name, q.data, q.metadata, q.max_attempts, q.backoff,
               q.priority, q.dedup_id, q.event_group_id, q.ordering_key,
-              q.position, q.delay_ms, q.no_retention,
+              q.position, q.delay_ms, q.delete_on_delivery,
               CASE WHEN q.position > 1 THEN 'queued' ELSE q.status END,
               now() + ${msInterval("q.wait_ms")}
        FROM (
@@ -171,7 +173,7 @@ export const INSERT_MESSAGES = `INSERT INTO ${TABLE}
            event_group_id text,
            ordering_key text,
            delay_ms integer,
-           no_retention boolean,
+           delete_on_delivery boolean,
            status text,
            wait_ms bigint,
            ord integer
@@ -251,11 +253,14 @@ export const DEAD_STATS = `SELECT event_name, count(*)::int AS count
 export const DELETE_DELIVERED = `DELETE FROM ${TABLE}
        WHERE id = $1 AND owner = $2`
 
+// A retried dead letter starts over at 0 attempts, with the errors it died of.
 const keepDelivered = (completed: string) => `UPDATE ${TABLE}
        SET status = 'delivered',
            completed_subscriber_ids = ${completed}::jsonb,
            available_at = now(),
            owner = NULL,
+           subscriber_errors = CASE WHEN attempts > 0
+                                 THEN subscriber_errors ELSE '[]'::jsonb END,
            updated_at = now()
        WHERE id = $1 AND owner = $2`
 
@@ -372,13 +377,13 @@ export const PURGE_DEAD = `DELETE FROM ${TABLE}
        )`
 
 /**
- * $1: retention in milliseconds.
+ * $1: retention in minutes.
  */
 export const PURGE_DELIVERED = `DELETE FROM ${TABLE}
        WHERE id IN (
          SELECT id FROM ${TABLE}
          WHERE ${DELIVERED}
-           AND available_at < now() - ${msInterval("$1")}
+           AND available_at < ${minutesAgo("$1")}
          LIMIT ${PURGE_BATCH_SIZE}
          FOR UPDATE SKIP LOCKED
        )`
@@ -469,19 +474,19 @@ export const RELEASE_GROUP = `WITH taken AS (
            AND (ordering_key IS NULL OR ordering_key = ANY($4::text[]))
          RETURNING id, event_name, data, metadata, max_attempts, backoff,
                    priority, dedup_id, event_group_id, ordering_key, delay_ms,
-                   no_retention, created_at
+                   delete_on_delivery, created_at
        ),
        released AS (
          INSERT INTO ${TABLE}
            (id, event_name, data, metadata, max_attempts, backoff, priority,
             dedup_id, event_group_id, ordering_key, ordering_seq,
-            no_retention, status, created_at, available_at)
+            delete_on_delivery, status, created_at, available_at)
          SELECT tk.id, tk.event_name, tk.data,
                 coalesce(tk.metadata, '{}'::jsonb)
                   || jsonb_build_object('published_at', $3::text),
                 tk.max_attempts, tk.backoff, tk.priority, tk.dedup_id,
                 tk.event_group_id, tk.ordering_key, tk.position,
-                tk.no_retention,
+                tk.delete_on_delivery,
                 CASE WHEN tk.position > 1 THEN 'queued' ELSE 'pending' END,
                 tk.created_at,
                 now() + ${msInterval("coalesce(tk.delay_ms, 0)")}
@@ -559,8 +564,12 @@ const FAILED_FILTERS = finishedFilters(
          ))`
 )
 
+/**
+ * The filters, then $8: retention in minutes. An expired event can wait for its
+ * purge for hours in idle mode.
+ */
 const DELIVERED_FILTERS = finishedFilters(
-  DELIVERED,
+  `${DELIVERED} AND available_at >= ${minutesAgo("$8")}`,
   `EXISTS (
            SELECT 1 FROM jsonb_array_elements_text(completed_subscriber_ids) AS s
            WHERE s = ANY($3::text[])
@@ -613,7 +622,7 @@ export const GET_FAILED = `SELECT ${FINISHED_COLUMNS}, data, metadata
        WHERE id = $1 AND ${DEAD}`
 
 /**
- * The filters, then $8: limit, $9: offset.
+ * The filters, then $9: limit, $10: offset.
  */
 export const listDeliveredSql = (
   order: "ASC" | "DESC"
@@ -621,17 +630,18 @@ export const listDeliveredSql = (
        FROM ${TABLE}
        WHERE ${DELIVERED_FILTERS}
        ORDER BY available_at ${order}, id
-       LIMIT $8 OFFSET $9`
+       LIMIT $9 OFFSET $10`
 
 export const COUNT_DELIVERED = `SELECT count(*)::int AS count FROM ${TABLE}
        WHERE ${DELIVERED_FILTERS}`
 
 /**
- * $1: id.
+ * $1: id, $2: retention in minutes.
  */
 export const GET_DELIVERED = `SELECT ${FINISHED_COLUMNS}, data, metadata
        FROM ${TABLE}
-       WHERE id = $1 AND ${DELIVERED}`
+       WHERE id = $1 AND ${DELIVERED}
+         AND available_at >= ${minutesAgo("$2")}`
 
 /**
  * One failed subscriber of an event counts once, whatever its attempts. Of a
@@ -685,9 +695,13 @@ export const DISCARD_FAILED = `DELETE FROM ${TABLE}
 
 /**
  * Every stored event left to deliver, with its state. A row whose lease
- * expired is due again. An expired group's rows only wait to be purged.
+ * expired is due again. An expired group's rows only wait to be purged. One
+ * branch per status: each has partial indexes, and no index covers several, so
+ * an `IN` would scan the delivered rows too.
  */
-const UNDELIVERED = `SELECT id, event_name, attempts, max_attempts, ordering_key,
+const UNDELIVERED = [PENDING, QUEUED, `${GROUPED} AND available_at >= now()`]
+  .map(
+    (where) => `SELECT id, event_name, attempts, max_attempts, ordering_key,
               ordering_seq, created_at, available_at,
               CASE
                 WHEN status = 'grouped' THEN 'held'
@@ -698,9 +712,9 @@ const UNDELIVERED = `SELECT id, event_name, attempts, max_attempts, ordering_key
                 ELSE 'scheduled'
               END AS state
        FROM ${TABLE}
-       WHERE status IN ('pending', 'queued', 'grouped')
-         AND deleted_at IS NULL
-         AND (status <> 'grouped' OR available_at >= now())`
+       WHERE ${where}`
+  )
+  .join("\n       UNION ALL\n       ")
 
 /**
  * $1: event names, $2: states, $3: ordering keys. Each is null when it doesn't

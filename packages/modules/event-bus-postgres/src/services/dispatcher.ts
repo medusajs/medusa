@@ -133,17 +133,17 @@ export type DispatcherOptions = {
   acquireTimeoutMs?: number
   deadLetterRetentionDays: number
   /**
-   * How long delivered events are kept. 0 deletes them once delivered.
+   * How many minutes delivered events are kept. 0 deletes them once delivered.
    */
-  retentionMs: number
+  deliveredRetentionMinutes: number
   subscribersOf(eventName: string): EventBusTypes.SubscriberDescriptor[]
   toEvent(row: MessageRow): EventBusTypes.Event<unknown>
 }
 
 /**
  * Claims due messages, runs the subscribers that have not succeeded yet, and
- * deletes each message, keeps it for its retention or schedules its retry. Polling alone delivers
- * everything; `wake` only shortens the wait.
+ * deletes each message, keeps it for its retention or schedules its retry.
+ * Polling alone delivers everything; `wake` only shortens the wait.
  */
 export class Dispatcher {
   readonly #loop: PollingLoop
@@ -357,7 +357,7 @@ export class Dispatcher {
   async purgeDelivered() {
     await this.#purge(
       PURGE_DELIVERED,
-      [this.options.retentionMs],
+      [this.options.deliveredRetentionMinutes],
       this.options.client
     )
   }
@@ -666,7 +666,7 @@ export class Dispatcher {
     const { owner, logger } = this.options
     if (!errors.size) {
       const kept =
-        this.options.retentionMs > 0 && !row.no_retention
+        this.options.deliveredRetentionMinutes > 0 && !row.delete_on_delivery
           ? [JSON.stringify([...completed])]
           : null
       // A keyed row is finished under its key's lock, so it can't claim.
@@ -757,8 +757,8 @@ export class Dispatcher {
    * Runs a write that only the row's owner may make. None matching means the
    * lease expired, or was handed back at shutdown, and another dispatcher may
    * deliver the row again. A write that deletes the row, keeps it as delivered
-   * or makes it dead (`endsHead`) ends a keyed row's turn as its key's head, so the key's next
-   * row is promoted with it, in one transaction.
+   * or makes it dead (`endsHead`) ends a keyed row's turn as its key's head, so
+   * the key's next row is promoted with it, in one transaction.
    */
   async #write(
     row: MessageRow,

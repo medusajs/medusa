@@ -127,7 +127,7 @@ export type EventBusEmitOptions = {
    *
    * Only the Postgres event bus keeps delivered events, so others ignore it.
    */
-  noRetention?: boolean
+  deleteOnDelivery?: boolean
   [key: string]: unknown
 }
 

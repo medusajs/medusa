@@ -211,7 +211,7 @@ export type EventQueueSummaryDTO = {
    * How many minutes delivered events are kept. It's `null` when they are
    * deleted once delivered.
    */
-  retention_period: number | null
+  delivered_retention_minutes: number | null
 }
 
 export type RetryFailedEventsPreviewDTO = {

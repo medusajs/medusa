@@ -154,7 +154,7 @@ if (process.env.ENABLE_POSTGRES_EVENT_BUS === "true") {
   modules[Modules.EVENT_BUS] = {
     resolve: "@medusajs/medusa/event-bus-postgres",
     /** @type {import('@medusajs/event-bus-postgres').EventBusPostgresModuleOptions} */
-    options: { pollIntervalMs: 50, retentionPeriod: 60 },
+    options: { pollIntervalMs: 50, deliveredRetentionMinutes: 60 },
   }
 }
 

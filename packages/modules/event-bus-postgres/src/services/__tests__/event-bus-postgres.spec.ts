@@ -829,11 +829,11 @@ describe("PostgresEventBusService", () => {
   })
 
   it.each([-1, NaN, Infinity, "60"])(
-    "rejects a retentionPeriod of %s",
+    "rejects a deliveredRetentionMinutes of %s",
     (value) => {
-      expect(() => createBus({ retentionPeriod: value as number })).toThrow(
-        "retentionPeriod must be a number of minutes"
-      )
+      expect(() =>
+        createBus({ deliveredRetentionMinutes: value as number })
+      ).toThrow("deliveredRetentionMinutes must be a number of minutes")
     }
   )
 

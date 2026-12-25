@@ -90,7 +90,7 @@ const row = (overrides: Partial<MessageRow> = {}): MessageRow => ({
   deliveries: 1,
   ordering_key: null,
   completed_subscriber_ids: [],
-  no_retention: false,
+  delete_on_delivery: false,
   ...overrides,
 })
 
@@ -102,7 +102,7 @@ function setup({
   concurrency = 10,
   writeRowCount = 1,
   purgeRowCounts = [] as number[],
-  retentionMs = 0,
+  deliveredRetentionMinutes = 0,
   claimError = undefined as Error | undefined,
   idlePollIntervalMs = undefined as number | undefined,
   onBacklog = undefined as (() => void) | undefined,
@@ -213,7 +213,7 @@ function setup({
     subscriberTimeoutMs: 500,
     orderingHoldTimeoutMs,
     deadLetterRetentionDays: 30,
-    retentionMs,
+    deliveredRetentionMinutes,
     subscribersOf: () =>
       Object.entries(subscribers).map(([id, subscriber]) => ({
         id,
@@ -842,11 +842,11 @@ describe("Dispatcher", () => {
     const { dispatcher, queries, written } = setup({
       rows: [
         row({ id: "kept", completed_subscriber_ids: ["earlier"] }),
-        row({ id: "opted-out", no_retention: true }),
+        row({ id: "opted-out", delete_on_delivery: true }),
         row({ id: "keyed", ordering_key: "key" }),
       ],
       concurrency: 1,
-      retentionMs: 60_000,
+      deliveredRetentionMinutes: 1,
       subscribers: { a: async () => undefined },
     })
 
@@ -866,11 +866,13 @@ describe("Dispatcher", () => {
   })
 
   it("purges delivered events every few minutes", async () => {
-    const { dispatcher, clock, written } = setup({ retentionMs: 60_000 })
+    const { dispatcher, clock, written } = setup({
+      deliveredRetentionMinutes: 1,
+    })
     dispatcher.start()
     clock.advance(0)
     await settle()
-    expect(written(PURGE_DELIVERED)).toEqual([[60_000]])
+    expect(written(PURGE_DELIVERED)).toEqual([[1]])
 
     clock.advance(5 * 60 * 1000)
     await settle()
@@ -1037,7 +1039,7 @@ describe("Dispatcher", () => {
   it("doesn't keep an idle database awake by purging delivered events", async () => {
     const { dispatcher, clock, written } = setup({
       idlePollIntervalMs: 24 * 60 * 60 * 1000,
-      retentionMs: 60_000,
+      deliveredRetentionMinutes: 1,
     })
     dispatcher.start()
     clock.advance(0)
