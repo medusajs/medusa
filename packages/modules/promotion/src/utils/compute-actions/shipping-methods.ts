@@ -22,7 +22,8 @@ export function getComputedActionsForShippingMethods(
   shippingMethodApplicationContext: PromotionTypes.ComputeActionContext[ApplicationMethodTargetType.SHIPPING_METHODS],
   methodIdPromoValueMap: Map<string, number>,
   attributeUsage?: CampaignBudgetUsageDTO,
-  budgetAllottedAmounts?: Map<string, BigNumberInput>
+  budgetAllottedAmounts?: Map<string, BigNumberInput>,
+  ignoreStoredUsage?: boolean
 ): PromotionTypes.ComputeActions[] {
   let applicableShippingItems: PromotionTypes.ComputeActionContext[ApplicationMethodTargetType.SHIPPING_METHODS] =
     []
@@ -60,7 +61,8 @@ export function getComputedActionsForShippingMethods(
     applicableShippingItems,
     methodIdPromoValueMap,
     attributeUsage,
-    budgetAllottedAmounts
+    budgetAllottedAmounts,
+    ignoreStoredUsage
   )
 }
 
@@ -69,7 +71,8 @@ export function applyPromotionToShippingMethods(
   shippingMethods: PromotionTypes.ComputeActionContext[ApplicationMethodTargetType.SHIPPING_METHODS],
   methodIdPromoValueMap: Map<string, BigNumberInput>,
   attributeUsage?: CampaignBudgetUsageDTO,
-  budgetAllottedAmounts?: Map<string, BigNumberInput>
+  budgetAllottedAmounts?: Map<string, BigNumberInput>,
+  ignoreStoredUsage?: boolean
 ): PromotionTypes.ComputeActions[] {
   const { application_method: applicationMethod } = promotion
   const allocation = applicationMethod?.allocation!
@@ -113,7 +116,8 @@ export function applyPromotionToShippingMethods(
         promotion,
         amount,
         attributeUsage,
-        budgetAllottedAmounts
+        budgetAllottedAmounts,
+        ignoreStoredUsage
       )
 
       if (budgetExceededAction) {
@@ -185,7 +189,8 @@ export function applyPromotionToShippingMethods(
         promotion,
         amount,
         attributeUsage,
-        budgetAllottedAmounts
+        budgetAllottedAmounts,
+        ignoreStoredUsage
       )
 
       if (budgetExceededAction) {

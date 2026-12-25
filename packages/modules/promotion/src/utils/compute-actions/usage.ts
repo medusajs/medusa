@@ -26,13 +26,16 @@ import { Promotion } from "@models"
  * @param budgetAllottedAmounts - the amounts already given out per budget id by earlier adjustments
  * in the same computeActions call. Updated with `amount` when a spend or spend_by_attribute adjustment fits.
  * For usage and use_by_attribute budgets, holds the number of promotions already applied in the call.
+ * @param ignoreStoredUsage - whether to leave out the usage already stored on the budget, as
+ * `skip_usage_limit_checks` asks for promotions that are already applied.
  * @returns the exceeded action if the budget is exceeded, otherwise undefined
  */
 export function computeActionForBudgetExceeded(
   promotion: PromotionDTO | InferEntityType<typeof Promotion>,
   amount: BigNumberInput,
   attributeUsage?: CampaignBudgetUsageDTO,
-  budgetAllottedAmounts?: Map<string, BigNumberInput>
+  budgetAllottedAmounts?: Map<string, BigNumberInput>,
+  ignoreStoredUsage?: boolean
 ): CampaignBudgetExceededAction | void {
   const campaignBudget = promotion.campaign?.budget
 
@@ -52,11 +55,16 @@ export function computeActionForBudgetExceeded(
 
   // A spend_by_attribute budget's own `used` is the aggregate across all
   // attribute values, so it never applies to a single attribute value.
-  const campaignBudgetUsed = attributeUsage
-    ? attributeUsage.used
-    : isSpendByAttribute
-      ? 0
-      : (campaignBudget.used ?? 0)
+  // When the stored usage is ignored (skip_usage_limit_checks), the promotion is
+  // already applied, for example to an order being edited, and the stored usage
+  // already counts it, so only what this call allots is checked.
+  const campaignBudgetUsed = ignoreStoredUsage
+    ? 0
+    : attributeUsage
+      ? attributeUsage.used
+      : isSpendByAttribute
+        ? 0
+        : (campaignBudget.used ?? 0)
 
   const isSpend =
     campaignBudget.type === CampaignBudgetType.SPEND || isSpendByAttribute

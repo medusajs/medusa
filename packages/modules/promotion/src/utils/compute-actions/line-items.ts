@@ -37,7 +37,8 @@ export function getComputedActionsForItems(
   appliedPromotionsMap: Map<string, number>,
   allocationOverride?: ApplicationMethodAllocationValues,
   attributeUsage?: CampaignBudgetUsageDTO,
-  budgetAllottedAmounts?: Map<string, BigNumberInput>
+  budgetAllottedAmounts?: Map<string, BigNumberInput>,
+  ignoreStoredUsage?: boolean
 ): PromotionTypes.ComputeActions[] {
   validateContext("items", items)
 
@@ -47,7 +48,8 @@ export function getComputedActionsForItems(
     appliedPromotionsMap,
     allocationOverride,
     attributeUsage,
-    budgetAllottedAmounts
+    budgetAllottedAmounts,
+    ignoreStoredUsage
   )
 }
 
@@ -57,7 +59,8 @@ function applyPromotionToItems(
   appliedPromotionsMap: Map<string, BigNumberInput>,
   allocationOverride?: ApplicationMethodAllocationValues,
   attributeUsage?: CampaignBudgetUsageDTO,
-  budgetAllottedAmounts?: Map<string, BigNumberInput>
+  budgetAllottedAmounts?: Map<string, BigNumberInput>,
+  ignoreStoredUsage?: boolean
 ): PromotionTypes.ComputeActions[] {
   const { application_method: applicationMethod } = promotion
 
@@ -182,7 +185,8 @@ function applyPromotionToItems(
       promotion,
       amount,
       attributeUsage,
-      budgetAllottedAmounts
+      budgetAllottedAmounts,
+      ignoreStoredUsage
     )
 
     if (budgetExceededAction) {

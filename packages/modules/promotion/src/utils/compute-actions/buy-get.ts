@@ -341,7 +341,8 @@ function applyPromotionToTargetItems(
   itemsMap: Map<string, ComputeActionItemLine>,
   applicationConfig: PromotionConfig,
   attributeUsage?: CampaignBudgetUsageDTO,
-  budgetAllottedAmounts?: Map<string, BigNumberInput>
+  budgetAllottedAmounts?: Map<string, BigNumberInput>,
+  ignoreStoredUsage?: boolean
 ): {
   computedActions: PromotionTypes.ComputeActions[]
   appliedPromotionQuantity: BigNumberInput
@@ -391,7 +392,8 @@ function applyPromotionToTargetItems(
       promotion,
       amount,
       attributeUsage,
-      budgetAllottedAmounts
+      budgetAllottedAmounts,
+      ignoreStoredUsage
     )
 
     if (budgetExceededAction) {
@@ -579,7 +581,8 @@ export function getComputedActionsForBuyGet(
   eligibleBuyItemMap: Map<string, EligibleItem[]>,
   eligibleTargetItemMap: Map<string, EligibleItem[]>,
   attributeUsage?: CampaignBudgetUsageDTO,
-  budgetAllottedAmounts?: Map<string, BigNumberInput>
+  budgetAllottedAmounts?: Map<string, BigNumberInput>,
+  ignoreStoredUsage?: boolean
 ): PromotionTypes.ComputeActions[] {
   if (!isValidPromotionContext(promotion, itemsContext)) {
     return []
@@ -686,7 +689,8 @@ export function getComputedActionsForBuyGet(
       itemsMap,
       applicationConfig,
       attributeUsage,
-      budgetAllottedAmounts
+      budgetAllottedAmounts,
+      ignoreStoredUsage
     )
 
     computedActions.push(...application.computedActions)

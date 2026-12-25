@@ -9741,6 +9741,130 @@ moduleIntegrationTestRunner({
         })
       })
 
+      // Order edits, exchanges and claims recompute the order's promotions with
+      // skip_usage_limit_checks. The budget's stored usage already counts the
+      // order, so it must not be counted against the budget a second time.
+      describe("when skip_usage_limit_checks is set", () => {
+        const items = (...subtotals: number[]) =>
+          subtotals.map((subtotal, i) => ({
+            id: `item_${i + 1}`,
+            quantity: 1,
+            subtotal,
+            original_total: subtotal,
+            is_discountable: true,
+            product: { id: `prod_${i + 1}` },
+          }))
+
+        it("should not compute budget exceeded action for type usage when the stored usage reaches the limit", async () => {
+          await createDefaultPromotion(service, {
+            campaign_id: "campaign-id-2",
+            application_method: {
+              type: "percentage",
+              target_type: "items",
+              allocation: "each",
+              value: 10,
+              max_quantity: 1,
+            } as any,
+          })
+          await service.updateCampaigns({
+            id: "campaign-id-2",
+            budget: { limit: 1, used: 1 },
+          })
+
+          const context = { currency_code: "usd", items: items(1000) }
+
+          const result = await service.computeActions(
+            ["PROMOTION_TEST"],
+            context,
+            { skip_usage_limit_checks: true }
+          )
+
+          expect(JSON.parse(JSON.stringify(result))).toEqual([
+            {
+              action: "addItemAdjustment",
+              item_id: "item_1",
+              amount: 100,
+              code: "PROMOTION_TEST",
+              is_tax_inclusive: false,
+            },
+          ])
+
+          const resultWithChecks = await service.computeActions(
+            ["PROMOTION_TEST"],
+            context
+          )
+
+          expect(JSON.parse(JSON.stringify(resultWithChecks))).toEqual([
+            { action: "campaignBudgetExceeded", code: "PROMOTION_TEST" },
+          ])
+        })
+
+        it("should not compute budget exceeded action for type spend when the stored usage already includes the adjustment", async () => {
+          await createDefaultPromotion(service, {
+            application_method: {
+              type: "fixed",
+              target_type: "items",
+              allocation: "each",
+              value: 600,
+              max_quantity: 1,
+            } as any,
+          })
+          await service.updateCampaigns({
+            id: "campaign-id-1",
+            budget: { used: 600 },
+          })
+
+          const context = { currency_code: "usd", items: items(1000) }
+
+          const result = await service.computeActions(
+            ["PROMOTION_TEST"],
+            context,
+            { skip_usage_limit_checks: true }
+          )
+
+          expect(JSON.parse(JSON.stringify(result))).toEqual([
+            {
+              action: "addItemAdjustment",
+              item_id: "item_1",
+              amount: 600,
+              code: "PROMOTION_TEST",
+              is_tax_inclusive: false,
+            },
+          ])
+
+          const resultWithChecks = await service.computeActions(
+            ["PROMOTION_TEST"],
+            context
+          )
+
+          expect(JSON.parse(JSON.stringify(resultWithChecks))).toEqual([
+            { action: "campaignBudgetExceeded", code: "PROMOTION_TEST" },
+          ])
+        })
+
+        it("should still compute budget exceeded action for type spend when the adjustments of the call exceed the limit", async () => {
+          await createDefaultPromotion(service, {
+            application_method: {
+              type: "fixed",
+              target_type: "items",
+              allocation: "each",
+              value: 600,
+              max_quantity: 1,
+            } as any,
+          })
+
+          const result = await service.computeActions(
+            ["PROMOTION_TEST"],
+            { currency_code: "usd", items: items(1000, 1000) },
+            { skip_usage_limit_checks: true }
+          )
+
+          expect(JSON.parse(JSON.stringify(result))).toEqual([
+            { action: "campaignBudgetExceeded", code: "PROMOTION_TEST" },
+          ])
+        })
+      })
+
       describe("automatic promotions prefilter", () => {
         beforeEach(async () => {
           const rules = [

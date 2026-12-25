@@ -1097,7 +1097,8 @@ export default class PromotionModuleService
             eligibleBuyItemMap,
             eligibleTargetItemMap,
             campaignBudgetUsagePerAttribute,
-            budgetAllottedAmounts
+            budgetAllottedAmounts,
+            skipUsageLimitChecks
           )
 
         promotionActions.push(...computedActionsForItems)
@@ -1121,7 +1122,8 @@ export default class PromotionModuleService
               methodIdPromoValueMap,
               allocationOverride,
               campaignBudgetUsagePerAttribute,
-              budgetAllottedAmounts
+              budgetAllottedAmounts,
+              skipUsageLimitChecks
             )
 
           promotionActions.push(...computedActionsForItems)
@@ -1134,7 +1136,8 @@ export default class PromotionModuleService
               applicationContext[ApplicationMethodTargetType.SHIPPING_METHODS],
               methodIdPromoValueMap,
               campaignBudgetUsagePerAttribute,
-              budgetAllottedAmounts
+              budgetAllottedAmounts,
+              skipUsageLimitChecks
             )
 
           promotionActions.push(...computedActionsForShippingMethods)

@@ -1980,6 +1980,64 @@ medusaIntegrationTestRunner({
         expect(orderResult2.total).toEqual(19.8)
       })
 
+      it("should keep adjustments when updating an item of an order whose promotion used up its campaign budget", async () => {
+        // The order's own use of the promotion is the one that used up the budget
+        const [campaign] = await promotionModule.createCampaigns([
+          {
+            name: "Limited campaign",
+            campaign_identifier: "limited-campaign",
+            budget: { type: "usage", limit: 1 },
+          },
+        ])
+        await promotionModule.updateCampaigns({
+          id: campaign.id,
+          budget: { used: 1 },
+        })
+        await promotionModule.updatePromotions([
+          { id: appliedPromotion.id, campaign_id: campaign.id },
+        ])
+
+        let result = await api.post(
+          "/admin/order-edits",
+          {
+            order_id: order.id,
+            description: "Test",
+          },
+          adminHeaders
+        )
+
+        const orderId = result.data.order_change.order_id
+
+        await api.post(
+          `/admin/order-changes/${result.data.order_change.id}`,
+          {
+            carry_over_promotions: true,
+          },
+          adminHeaders
+        )
+
+        const item = order.items[0]
+
+        result = (
+          await api.post(
+            `/admin/order-edits/${orderId}/items/item/${item.id}`,
+            {
+              quantity: 2,
+            },
+            adminHeaders
+          )
+        ).data.order_preview
+
+        expect(result.original_total).toEqual(22) // $20 + 10% tax
+        expect(result.total).toEqual(19.8) // ($20 - 10% discount) + 10% tax
+        expect(result.items[0].adjustments).toEqual([
+          expect.objectContaining({
+            amount: 2,
+            item_id: item.id,
+          }),
+        ])
+      })
+
       it("should update adjustments when removing an item", async () => {
         let result = await api.post(
           "/admin/order-edits",
