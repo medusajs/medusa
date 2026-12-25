@@ -5,7 +5,11 @@ import {
 } from "@medusajs/deps/mikro-orm/postgresql"
 import { dropDatabase } from "pg-god"
 import { mikroOrmUpdateDeletedAtRecursively } from "../../utils"
-import { getDatabaseURL, pgGodCredentials } from "../__fixtures__/database"
+import {
+  createSqlCapture,
+  getDatabaseURL,
+  pgGodCredentials,
+} from "../__fixtures__/database"
 import {
   DeepRecursiveEntity1,
   DeepRecursiveEntity2,
@@ -14,6 +18,9 @@ import {
   Entity1,
   Entity2,
   InternalCircularDependencyEntity1,
+  MultipleRelationsChild1,
+  MultipleRelationsChild2,
+  MultipleRelationsParent,
   RecursiveEntity1,
   RecursiveEntity2,
 } from "../__fixtures__/utils"
@@ -173,6 +180,118 @@ describe("mikroOrmUpdateDeletedAtRecursively", () => {
       expect(entity1.deleted_at).toBeNull()
       expect(entity2.deleted_at).toBeNull()
       expect(entity3.deleted_at).toBeNull()
+    })
+  })
+
+  describe("with several to-many relations", () => {
+    const capture = createSqlCapture()
+    let orm!: MikroORM
+
+    beforeEach(async () => {
+      await dropDatabase(
+        { databaseName: dbName, errorIfNonExist: false },
+        pgGodCredentials
+      )
+
+      orm = await MikroORM.init(
+        defineConfig({
+          entities: [
+            MultipleRelationsParent,
+            MultipleRelationsChild1,
+            MultipleRelationsChild2,
+          ],
+          clientUrl: getDatabaseURL(dbName),
+          onQuery: capture.onQuery,
+        })
+      )
+
+      const generator = orm.getSchemaGenerator()
+      await generator.ensureDatabase()
+      await generator.createSchema()
+    })
+
+    afterEach(async () => {
+      await orm?.close(true)
+
+      await dropDatabase(
+        { databaseName: dbName, errorIfNonExist: false },
+        pgGodCredentials
+      )
+    })
+
+    const createParent = async (deletedChildAt: Date | null) => {
+      const manager = orm.em.fork() as SqlEntityManager
+      manager.create(MultipleRelationsParent, {
+        id: "parent",
+        deleted_at: null,
+      })
+      for (const [index, deleted_at] of [
+        null,
+        null,
+        deletedChildAt,
+      ].entries()) {
+        const data = { id: `child-${index}`, deleted_at, parent: "parent" }
+        manager.create(MultipleRelationsChild1, data)
+        manager.create(MultipleRelationsChild2, data)
+      }
+      await manager.flush()
+    }
+
+    const updateDeletedAt = async (value: Date | null) => {
+      const manager = orm.em.fork() as SqlEntityManager
+      const parent = await manager.findOneOrFail(MultipleRelationsParent, {
+        id: "parent",
+      })
+      capture.clear()
+      const updated = await mikroOrmUpdateDeletedAtRecursively(
+        manager,
+        [parent],
+        value
+      )
+      const queries = capture.queries.map(({ sql }) => sql)
+      await manager.flush()
+
+      return { updated, queries }
+    }
+
+    it("should load each relation in its own query", async () => {
+      await createParent(null)
+
+      const { updated, queries } = await updateDeletedAt(new Date())
+
+      expect(updated.get("MultipleRelationsChild1")).toHaveLength(3)
+      expect(updated.get("MultipleRelationsChild2")).toHaveLength(3)
+      expect(queries.length).toBeGreaterThan(0)
+      expect(queries.filter((sql) => sql.includes(" join "))).toEqual([])
+    })
+
+    it("should keep the deletion date of relations that are already deleted", async () => {
+      const deletedChildAt = new Date("2026-01-01")
+      await createParent(deletedChildAt)
+
+      const { updated } = await updateDeletedAt(new Date())
+
+      expect(updated.get("MultipleRelationsChild1")).toHaveLength(2)
+      const child = await orm.em
+        .fork()
+        .findOneOrFail(MultipleRelationsChild1, { id: "child-2" })
+      expect(new Date(child.deleted_at!)).toEqual(deletedChildAt)
+    })
+
+    it("should restore the deleted relations", async () => {
+      await createParent(null)
+      await updateDeletedAt(new Date())
+
+      const { updated } = await updateDeletedAt(null)
+
+      expect(updated.get("MultipleRelationsChild1")).toHaveLength(3)
+      const manager = orm.em.fork()
+      expect(
+        await manager.count(MultipleRelationsChild1, { deleted_at: null })
+      ).toBe(3)
+      expect(
+        await manager.count(MultipleRelationsChild2, { deleted_at: null })
+      ).toBe(3)
     })
   })
 })

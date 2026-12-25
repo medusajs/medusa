@@ -1,4 +1,8 @@
-import { EntityMetadata, FindOptions } from "@medusajs/deps/mikro-orm/core"
+import {
+  EntityMetadata,
+  FindOptions,
+  LoadStrategy,
+} from "@medusajs/deps/mikro-orm/core"
 import { SqlEntityManager } from "@medusajs/deps/mikro-orm/postgresql"
 import { promiseAll } from "../../common"
 import { isString } from "../../common/is-string"
@@ -94,7 +98,6 @@ async function performCascadingSoftDeletion<T>(
     return
   }
 
-  // Fetch the entity with all cascading relations in a single query
   const relationNames = relationsToCascade.map((r) => r.name)
 
   const query = buildQuery(
@@ -114,6 +117,8 @@ async function performCascadingSoftDeletion<T>(
 
   const entityWithRelations = await manager.findOne(entityName, query.where, {
     ...query.options,
+    // Joining several to-many relations returns every combination of their rows
+    strategy: LoadStrategy.BALANCED,
     populateFilter: {
       withDeleted: true,
     },
@@ -146,6 +151,10 @@ async function performCascadingSoftDeletion<T>(
       relationEntities = entityRelation.getItems()
     } else {
       relationEntities = [entityRelation]
+    }
+
+    if (value) {
+      relationEntities = relationEntities.filter((e) => !e.deleted_at)
     }
 
     if (!relationEntities.length) {
