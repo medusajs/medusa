@@ -350,3 +350,18 @@ export const useCanOpenTranslations = (): boolean => {
 
   return hasAllPermissions(TRANSLATION_EDITOR_READ_PERMISSIONS)
 }
+
+/**
+ * Whether the user can filter shipping options by stock location. The API
+ * rejects the filter unless every relation it goes through is readable.
+ */
+export const useCanFilterShippingOptionsByLocation = () => {
+  const { hasAllPermissions } = usePermissions()
+
+  return hasAllPermissions([
+    "shipping_option:read",
+    "service_zone:read",
+    "fulfillment_set:read",
+    "stock_location:read",
+  ])
+}

@@ -54,7 +54,10 @@ import {
 } from "../../../../../hooks/api/claims"
 import { useUpdateOrderChange } from "../../../../../hooks/api/orders"
 import { useUpdateReturn } from "../../../../../hooks/api/returns"
-import { useOrderPermissions } from "../../../../../hooks/use-resource-permissions"
+import {
+  useCanFilterShippingOptionsByLocation,
+  useOrderPermissions,
+} from "../../../../../hooks/use-resource-permissions"
 import { sdk } from "../../../../../lib/client"
 import { currencies } from "../../../../../lib/data/currencies"
 import { getEstimatedDifference } from "../../../../../lib/rma"
@@ -264,6 +267,7 @@ export const ClaimCreateForm = ({
   /**
    * HOOKS
    */
+  const canSelectReturnShipping = useCanFilterShippingOptionsByLocation()
   const { stock_locations = [] } = useStockLocations({ limit: 999 })
   const { shipping_options = [] } = useShippingOptions(
     {
@@ -272,7 +276,7 @@ export const ClaimCreateForm = ({
       stock_location_id: locationId,
     },
     {
-      enabled: !!locationId,
+      enabled: !!locationId && canSelectReturnShipping,
     }
   )
 
@@ -635,7 +639,7 @@ export const ClaimCreateForm = ({
 
               <StackedFocusModal id="inbound-items">
                 <StackedFocusModal.Trigger asChild>
-                  <a className="txt-compact-small-plus cursor-pointer text-blue-500 outline-hidden transition-fg hover:text-blue-400 focus-visible:shadow-borders-focus">
+                  <a className="txt-compact-small-plus transition-fg focus-visible:shadow-borders-focus cursor-pointer text-blue-500 outline-hidden hover:text-blue-400">
                     {t("actions.addItems")}
                   </a>
                 </StackedFocusModal.Trigger>
@@ -781,62 +785,64 @@ export const ClaimCreateForm = ({
                 </div>
 
                 {/* INBOUND SHIPPING*/}
-                <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
-                  <div>
-                    <Form.Label>
-                      {t("orders.returns.inboundShipping")}
-                      <Text
-                        size="small"
-                        leading="compact"
-                        className="ml-1 inline text-ui-fg-muted"
-                      >
-                        ({t("fields.optional")})
-                      </Text>
-                    </Form.Label>
+                {canSelectReturnShipping && (
+                  <div className="grid grid-cols-1 gap-2 md:grid-cols-2">
+                    <div>
+                      <Form.Label>
+                        {t("orders.returns.inboundShipping")}
+                        <Text
+                          size="small"
+                          leading="compact"
+                          className="text-ui-fg-muted ml-1 inline"
+                        >
+                          ({t("fields.optional")})
+                        </Text>
+                      </Form.Label>
 
-                    <Form.Hint className="mt-1!">
-                      {t("orders.returns.inboundShippingHint")}
-                    </Form.Hint>
+                      <Form.Hint className="mt-1!">
+                        {t("orders.returns.inboundShippingHint")}
+                      </Form.Hint>
+                    </div>
+
+                    <Form.Field
+                      control={form.control}
+                      name="inbound_option_id"
+                      render={({ field: { value, onChange, ...field } }) => {
+                        return (
+                          <Form.Item>
+                            <Form.Control>
+                              <Combobox
+                                allowClear
+                                value={value ?? undefined}
+                                onChange={(val) => {
+                                  onChange(val)
+                                  onShippingOptionChange(val)
+                                }}
+                                {...field}
+                                options={inboundShippingOptions.map((so) => ({
+                                  label: so.name,
+                                  value: so.id,
+                                }))}
+                                disabled={!locationId}
+                                noResultsPlaceholder={
+                                  <ReturnShippingPlaceholder />
+                                }
+                              />
+                            </Form.Control>
+                          </Form.Item>
+                        )
+                      }}
+                    />
                   </div>
-
-                  <Form.Field
-                    control={form.control}
-                    name="inbound_option_id"
-                    render={({ field: { value, onChange, ...field } }) => {
-                      return (
-                        <Form.Item>
-                          <Form.Control>
-                            <Combobox
-                              allowClear
-                              value={value ?? undefined}
-                              onChange={(val) => {
-                                onChange(val)
-                                onShippingOptionChange(val)
-                              }}
-                              {...field}
-                              options={inboundShippingOptions.map((so) => ({
-                                label: so.name,
-                                value: so.id,
-                              }))}
-                              disabled={!locationId}
-                              noResultsPlaceholder={
-                                <ReturnShippingPlaceholder />
-                              }
-                            />
-                          </Form.Control>
-                        </Form.Item>
-                      )
-                    }}
-                  />
-                </div>
+                )}
               </div>
             )}
             {showLevelsWarning && (
               <Alert variant="warning" dismissible className="mt-4 p-5">
-                <div className="txt-small pb-2 font-medium leading-[20px] text-ui-fg-subtle">
+                <div className="txt-small text-ui-fg-subtle pb-2 leading-[20px] font-medium">
                   {t("orders.returns.noInventoryLevel")}
                 </div>
-                <Text className="txt-small leading-normal text-ui-fg-subtle">
+                <Text className="txt-small text-ui-fg-subtle leading-normal">
                   {t("orders.returns.noInventoryLevelDesc")}
                 </Text>
               </Alert>
@@ -899,7 +905,7 @@ export const ClaimCreateForm = ({
                   {t("orders.returns.inboundShipping")}
                 </span>
 
-                <span className="txt-small flex items-center text-ui-fg-subtle">
+                <span className="txt-small text-ui-fg-subtle flex items-center">
                   {!isShippingInboundPriceEdit && (
                     <IconButton
                       onClick={() => setIsShippingInboundPriceEdit(true)}
@@ -977,7 +983,7 @@ export const ClaimCreateForm = ({
                   {t("orders.claims.outboundShipping")}
                 </span>
 
-                <span className="txt-small flex items-center text-ui-fg-subtle">
+                <span className="txt-small text-ui-fg-subtle flex items-center">
                   {!isShippingOutboundPriceEdit && (
                     <IconButton
                       onClick={() => setIsShippingOutboundPriceEdit(true)}
@@ -1063,7 +1069,7 @@ export const ClaimCreateForm = ({
 
             {/* CARRY OVER PROMOTION */}
             {hasPromotions && (
-              <div className="mt-4 rounded-lg border bg-ui-bg-field py-2 pl-2 pr-4">
+              <div className="bg-ui-bg-field mt-4 rounded-lg border py-2 pr-4 pl-2">
                 <Form.Field
                   control={form.control}
                   name="carry_over_promotions"
@@ -1114,7 +1120,7 @@ export const ClaimCreateForm = ({
             )}
 
             {/* SEND NOTIFICATION*/}
-            <div className="mt-8 rounded-lg border bg-ui-bg-field py-2 pl-2 pr-4">
+            <div className="bg-ui-bg-field mt-8 rounded-lg border py-2 pr-4 pl-2">
               <Form.Field
                 control={form.control}
                 name="send_notification"
