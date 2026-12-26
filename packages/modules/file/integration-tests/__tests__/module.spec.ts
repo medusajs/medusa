@@ -28,13 +28,35 @@ moduleIntegrationTestRunner<IFileModuleService>({
           service: FileModuleService,
         }).linkable
 
-        expect(Object.keys(linkable)).toEqual(["file"])
+        expect(Object.keys(linkable)).toEqual([
+          "asset",
+          "assetReference",
+          "file",
+        ])
 
         Object.keys(linkable).forEach((key) => {
           delete linkable[key].toJSON
         })
 
         expect(linkable).toEqual({
+          asset: {
+            id: {
+              entity: "Asset",
+              field: "asset",
+              linkable: "asset_id",
+              primaryKey: "id",
+              serviceName: "file",
+            },
+          },
+          assetReference: {
+            id: {
+              entity: "AssetReference",
+              field: "assetReference",
+              linkable: "asset_reference_id",
+              primaryKey: "id",
+              serviceName: "file",
+            },
+          },
           file: {
             id: {
               entity: "File",
@@ -57,6 +79,7 @@ moduleIntegrationTestRunner<IFileModuleService>({
         expect(res).toEqual({
           id: "test.jpg",
           url: "test.jpg",
+          asset: expect.objectContaining({ file_id: "test.jpg", size: 4 }),
         })
 
         // The fake provider returns the file content as the url
