@@ -11,7 +11,7 @@ export const normalizeProductFormValues = (
   const thumbnail = values.media?.find((media) => media.isThumbnail)?.url
   const images = values.media
     ?.filter((media) => !media.isThumbnail)
-    .map((media) => ({ url: media.url }))
+    .map(({ url }) => ({ url }))
 
   const options = values.options.filter((o) => o.title) // clean temp. values
 

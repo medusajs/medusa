@@ -574,6 +574,13 @@
         "action": "Add media"
       },
       "successToast": "Media was successfully updated.",
+      "deleteUnusedFiles": {
+        "title": "Delete unused files",
+        "description_one": "{{count}} file is no longer used by anything. Do you want to delete it from storage? This action cannot be undone.",
+        "description_other": "{{count}} files are no longer used by anything. Do you want to delete them from storage? This action cannot be undone.",
+        "successToast_one": "{{count}} file was deleted from storage.",
+        "successToast_other": "{{count}} files were deleted from storage."
+      },
       "variantImages": "Variant images",
       "showAvailableImages": "Show available images",
       "availableImages": "Select images",
