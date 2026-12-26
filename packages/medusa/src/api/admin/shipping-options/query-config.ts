@@ -44,6 +44,7 @@ export const defaultAdminShippingOptionRuleFields = [
 export const retrieveRuleTransformQueryConfig = {
   defaults: defaultAdminShippingOptionRuleFields,
   isList: false,
+  entity: "shipping_option_rule",
 }
 
 export const listRuleTransformQueryConfig = {

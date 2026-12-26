@@ -37,13 +37,13 @@ export const adminPriceListRemoteQueryFields = [
 export const retrivePriceListPriceQueryConfig = {
   defaults: adminPriceListPriceQueryFields,
   isList: false,
-  entity: Entities.price_list,
+  entity: Entities.price,
 }
 
 export const listPriceListPriceQueryConfig = {
   ...retrivePriceListPriceQueryConfig,
   isList: true,
-  entity: Entities.price_list,
+  entity: Entities.price,
 }
 
 export const retrivePriceListQueryConfig = {
