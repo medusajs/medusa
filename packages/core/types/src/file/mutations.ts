@@ -128,3 +128,35 @@ export interface CreateAssetReferenceDTO {
    */
   reference_id: string
 }
+
+/**
+ * The new location of an asset's file.
+ *
+ * @since 2.26.0
+ */
+export interface RelocateAssetDTO {
+  /**
+   * The ID of the asset to relocate.
+   */
+  id: string
+
+  /**
+   * The new URL of the file.
+   */
+  url: string
+
+  /**
+   * The new key of the file in the File Module Provider's storage. It must be passed
+   * together with `provider_id`.
+   */
+  file_id?: string
+
+  /**
+   * The registered ID of the File Module Provider that now stores the file. It must be
+   * passed together with `file_id`.
+   *
+   * @example
+   * s3_s3
+   */
+  provider_id?: string
+}
