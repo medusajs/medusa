@@ -49,9 +49,13 @@ export const updatePaymentCollectionStep = createStep(
       Modules.PAYMENT
     )
 
-    const { selects, relations } = getSelectsAndRelationsFromObjectArray([
-      data.update,
-    ])
+    const { selects, relations } = getSelectsAndRelationsFromObjectArray(
+      [data.update],
+      {
+        objectFields: ["metadata", "amount"],
+        requiredFields: ["id", "amount", "currency_code", "metadata"],
+      }
+    )
 
     const prevData = await paymentModuleService.listPaymentCollections(
       data.selector,
@@ -79,9 +83,11 @@ export const updatePaymentCollectionStep = createStep(
     await paymentModuleService.upsertPaymentCollections(
       prevData.map((pc) => ({
         id: pc.id,
-        amount: pc.amount,
-        currency_code: pc.currency_code,
-        metadata: pc.metadata,
+        ...(pc.amount !== undefined ? { amount: pc.amount } : {}),
+        ...(pc.currency_code !== undefined
+          ? { currency_code: pc.currency_code }
+          : {}),
+        ...(pc.metadata !== undefined ? { metadata: pc.metadata } : {}),
       }))
     )
   }
