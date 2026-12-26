@@ -5,9 +5,9 @@ import {
   deduplicate,
 } from "@medusajs/framework/utils"
 import { StepResponse, createStep } from "@medusajs/framework/workflows-sdk"
-import { Writable } from "stream"
 import { json2csv } from "json-2-csv"
 
+import { writeToStream } from "../../common/utils/write-to-stream"
 import { normalizeCustomerForExport } from "../helpers/normalize-for-export"
 
 export type ExportCustomersStepInput = {
@@ -51,13 +51,6 @@ export type ExportCustomersStepOutput = {
 }
 
 export const exportCustomersStepId = "export-customers"
-
-const writeToStream = async (writeStream: Writable, data: string) => {
-  const ok = writeStream.write(data)
-  if (!ok) {
-    await new Promise((resolve) => writeStream.once("drain", resolve))
-  }
-}
 
 /**
  * This step exports the specified customers' data to a file, uploaded through
