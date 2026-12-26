@@ -1,5 +1,6 @@
 import { Client } from "../client.js"
 import { ApiKey } from "./api-key.js"
+import { Asset } from "./asset.js"
 import { AuditLog } from "./audit-log.js"
 import { Event } from "./event.js"
 import { Campaign } from "./campaign.js"
@@ -102,6 +103,11 @@ export class Admin {
    * @tags file
    */
   public upload: Upload
+  /**
+   * @tags file
+   * @since 2.26.0
+   */
+  public asset: Asset
   /**
    * @tags region
    */
@@ -309,6 +315,7 @@ export class Admin {
     this.product = new Product(client)
     this.productType = new ProductType(client)
     this.upload = new Upload(client)
+    this.asset = new Asset(client)
     this.region = new Region(client)
     this.returnReason = new ReturnReason(client)
     this.stockLocation = new StockLocation(client)
