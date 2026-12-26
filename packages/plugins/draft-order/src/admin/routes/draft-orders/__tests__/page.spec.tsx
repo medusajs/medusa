@@ -17,6 +17,10 @@ jest.mock("@medusajs/dashboard/components", () => ({
 }))
 
 jest.mock("@medusajs/dashboard/hooks", () => ({
+  useDate: () => ({
+    getFullDate: ({ date }: { date: string }) => date,
+    getRelativeDate: (date: string) => date,
+  }),
   usePermissions: () => ({
     hasPermission: () => true,
     hasAllPermissions: () => true,

@@ -1,6 +1,7 @@
 import { XMark } from "@medusajs/icons";
 import { Alert, Button, IconButton, Input, Text } from "@medusajs/ui";
 import { UseFormReturn, useFieldArray } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { Form } from "../../../../../components/form";
 import { ProductCreateSchemaType } from "./types";
 
@@ -11,6 +12,7 @@ type GiftCardProductCreateFormDenominationsProps = {
 export const GiftCardProductCreateFormDenominations = ({
   form,
 }: GiftCardProductCreateFormDenominationsProps) => {
+  const { t } = useTranslation();
   const {
     fields: denominationsFields,
     append: addDenomination,
@@ -27,12 +29,11 @@ export const GiftCardProductCreateFormDenominations = ({
     >
       <div>
         <Text className="txt-small-plus text-ui-fg-base" weight="plus">
-          Denominations
+          {t("giftCardProducts.denominations.label")}
         </Text>
 
         <Text className="txt-small text-ui-fg-muted">
-          Denominations are the different values that can be selected for the
-          gift card product.
+          {t("giftCardProducts.denominations.hint")}
         </Text>
       </div>
 
@@ -91,12 +92,12 @@ export const GiftCardProductCreateFormDenominations = ({
                 addDenomination({ value: "", prices: {} });
               }}
             >
-              Add denomination
+              {t("giftCardProducts.denominations.add")}
             </Button>
 
             {form.formState.errors.denominations && (
               <Alert variant="error">
-                Please add at least one denomination.
+                {t("giftCardProducts.denominations.required")}
               </Alert>
             )}
           </div>

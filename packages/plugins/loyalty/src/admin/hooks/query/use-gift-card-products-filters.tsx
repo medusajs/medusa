@@ -1,23 +1,25 @@
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { useDataTableDateFilters } from "../common/use-data-table-date-filters";
 
 const useGiftCardProductStatusFilterOptions = () => {
+  const { t } = useTranslation();
   return useMemo(() => {
     const options: { label: string; value: string }[] = [
       {
-        label: "Draft",
+        label: t("products.productStatus.draft"),
         value: "draft",
       },
       {
-        label: "Proposed",
+        label: t("products.productStatus.proposed"),
         value: "proposed",
       },
       {
-        label: "Published",
+        label: t("products.productStatus.published"),
         value: "published",
       },
       {
-        label: "Rejected",
+        label: t("products.productStatus.rejected"),
         value: "rejected",
       },
     ];
@@ -26,7 +28,7 @@ const useGiftCardProductStatusFilterOptions = () => {
       label,
       value,
     }));
-  }, []);
+  }, [t]);
 };
 
 export const useGiftCardProductsFilters = () => {

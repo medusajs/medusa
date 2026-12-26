@@ -3,6 +3,7 @@ import { Button, Heading, Textarea, toast } from "@medusajs/ui"
 import { useForm } from "react-hook-form"
 import { useParams } from "react-router-dom"
 import { z } from "@medusajs/framework/zod"
+import { useTranslation } from "react-i18next"
 import { AdminGiftCard } from "../../../../../types"
 import { Form } from "../../../../components/form"
 import { KeyboundForm } from "../../../../components/keybound-form"
@@ -13,6 +14,7 @@ import {
 } from "../../../../hooks/api/gift-cards"
 
 const Note = () => {
+  const { t } = useTranslation()
   const { id } = useParams()
   const {
     gift_card: giftCard,
@@ -31,11 +33,11 @@ const Note = () => {
     <RouteDrawer>
       <RouteDrawer.Header>
         <RouteDrawer.Title asChild>
-          <Heading>Edit note</Heading>
+          <Heading>{t("giftCards.note.edit")}</Heading>
         </RouteDrawer.Title>
 
         <RouteDrawer.Description asChild>
-          <span className="sr-only">Edit the note for the gift card</span>
+          <span className="sr-only">{t("giftCards.note.description")}</span>
         </RouteDrawer.Description>
       </RouteDrawer.Header>
 
@@ -49,6 +51,7 @@ interface GiftCardNoteFormProps {
 }
 
 const GiftCardNoteForm = ({ giftCard }: GiftCardNoteFormProps) => {
+  const { t } = useTranslation()
   const form = useForm<z.infer<typeof schema>>({
     defaultValues: {
       note: giftCard.note ?? "",
@@ -81,7 +84,7 @@ const GiftCardNoteForm = ({ giftCard }: GiftCardNoteFormProps) => {
             name="note"
             render={({ field }) => (
               <Form.Item>
-                <Form.Label>Note</Form.Label>
+                <Form.Label>{t("fields.note")}</Form.Label>
                 <Form.Control>
                   <Textarea {...field} />
                 </Form.Control>
@@ -95,12 +98,12 @@ const GiftCardNoteForm = ({ giftCard }: GiftCardNoteFormProps) => {
           <div className="flex justify-end gap-2">
             <RouteDrawer.Close asChild>
               <Button size="small" variant="secondary">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </RouteDrawer.Close>
 
             <Button size="small" type="submit" isLoading={isPending}>
-              Save
+              {t("actions.save")}
             </Button>
           </div>
         </RouteDrawer.Footer>

@@ -5,6 +5,7 @@ import { Button } from "@medusajs/ui"
 import { useMemo } from "react"
 import { useForm } from "react-hook-form"
 import * as zod from "@medusajs/framework/zod"
+import { useTranslation } from "react-i18next"
 import { KeyboundForm } from "../../../../../../components/keybound-form"
 import {
   RouteFocusModal,
@@ -36,6 +37,7 @@ export const PricingEdit = ({
   product: HttpTypes.AdminProduct
   variantId?: string
 }) => {
+  const { t } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const { mutateAsync, isPending } = useUpdateProductVariantsBatch(product.id)
 
@@ -136,7 +138,7 @@ export const PricingEdit = ({
           <div className="flex w-full items-center justify-end gap-x-2">
             <RouteFocusModal.Close asChild>
               <Button variant="secondary" size="small">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </RouteFocusModal.Close>
             <Button
@@ -145,7 +147,7 @@ export const PricingEdit = ({
               size="small"
               isLoading={isPending}
             >
-              Save
+              {t("actions.save")}
             </Button>
           </div>
         </RouteFocusModal.Footer>

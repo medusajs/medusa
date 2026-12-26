@@ -10,6 +10,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { HttpTypes } from "@medusajs/types"
 import { keepPreviousData } from "@tanstack/react-query"
 import { useForm } from "react-hook-form"
+import { useTranslation } from "react-i18next"
 import { DataTable } from "../../../../../../components/data-table"
 import * as hooks from "../../../../../../components/data-table/helpers/sales-channels"
 import {
@@ -33,6 +34,7 @@ const PREFIX = "sc"
 export const EditSalesChannelsForm = ({
   product,
 }: EditSalesChannelsFormProps) => {
+  const { t } = useTranslation()
   const { handleSuccess } = useRouteModal()
 
   const form = useForm<zod.infer<typeof EditSalesChannelsSchema>>({
@@ -131,11 +133,11 @@ export const EditSalesChannelsForm = ({
           <div className="flex items-center justify-end gap-x-2">
             <RouteFocusModal.Close asChild>
               <Button size="small" variant="secondary">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </RouteFocusModal.Close>
             <Button size="small" isLoading={isMutating} onClick={handleSubmit}>
-              Save
+              {t("actions.save")}
             </Button>
           </div>
         </RouteFocusModal.Footer>

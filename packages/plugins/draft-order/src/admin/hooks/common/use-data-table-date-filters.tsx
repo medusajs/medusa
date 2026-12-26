@@ -1,9 +1,8 @@
+import { useDate } from "@medusajs/dashboard/hooks"
 import { createDataTableFilterHelper } from "@medusajs/ui"
 import { subDays, subMonths } from "date-fns"
 import { useMemo } from "react"
 import { useTranslation } from "react-i18next"
-
-import { getFullDate } from "../../lib/utils/date-utils"
 
 const filterHelper = createDataTableFilterHelper<any>()
 
@@ -53,6 +52,7 @@ const useDateFilterOptions = () => {
 }
 
 export const useDataTableDateFilters = (disableRangeOption?: boolean) => {
+  const { getFullDate } = useDate()
   const { t } = useTranslation()
   const dateFilterOptions = useDateFilterOptions()
 

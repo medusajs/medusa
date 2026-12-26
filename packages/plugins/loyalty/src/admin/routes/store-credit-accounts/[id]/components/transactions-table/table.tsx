@@ -1,5 +1,6 @@
 import { Container } from "@medusajs/ui";
 import { Fragment } from "react";
+import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router-dom";
 
 import { AdminTransaction } from "../../../../../../types";
@@ -12,6 +13,7 @@ import { useTransactionsTableQuery } from "./query";
 const PAGE_SIZE = 10;
 
 export function TransactionsTable({ id }: { id: string }) {
+  const { t } = useTranslation();
   const queryParams = useTransactionsTableQuery({
     pageSize: PAGE_SIZE,
   });
@@ -40,14 +42,14 @@ export function TransactionsTable({ id }: { id: string }) {
           pageSize={PAGE_SIZE}
           rowCount={count}
           enableSearch={false}
-          heading="Transactions"
+          heading={t("storeCredits.transactions.title")}
           emptyState={{
             empty: {
-              heading: "No transactions found",
+              heading: t("storeCredits.transactions.empty.heading"),
             },
             filtered: {
-              heading: "No results found",
-              description: "No transactions match your filter criteria.",
+              heading: t("general.noResultsTitle"),
+              description: t("storeCredits.transactions.filtered.description"),
             },
           }}
         />

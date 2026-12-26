@@ -1,34 +1,37 @@
+import { useDate } from "@medusajs/dashboard/hooks";
 import { createDataTableColumnHelper, Text } from "@medusajs/ui";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { AdminTransaction } from "../../../../../../types";
 import DisplayId from "../../../../../components/display-id";
 import { formatAmount } from "../../../../../utils/format-amount";
-import { formatDate } from "../../../../../utils/format-date";
 
 const columnHelper = createDataTableColumnHelper<AdminTransaction>();
 
 export const useTransactionsTableColumns = () => {
+  const { getFullDate } = useDate();
+  const { t } = useTranslation();
   return useMemo(() => {
     return [
       columnHelper.accessor("id", {
-        header: "ID",
+        header: t("fields.id"),
         cell: ({ row }) => {
           return <DisplayId id={row.original.id} />;
         },
       }),
 
       columnHelper.accessor("created_at", {
-        header: "Created At",
-        cell: ({ row }) => formatDate(row.original.created_at, false),
+        header: t("fields.createdAt"),
+        cell: ({ row }) => getFullDate({ date: row.original.created_at }),
       }),
 
       columnHelper.accessor("note", {
-        header: "Description",
+        header: t("fields.description"),
         cell: ({ row }) => row.original.note,
       }),
 
       columnHelper.accessor("note", {
-        header: "Note",
+        header: t("fields.note"),
         cell: ({ row }) => {
           return (
             <Text title={row.original.note} className="max-w-[300px] truncate">
@@ -39,7 +42,7 @@ export const useTransactionsTableColumns = () => {
       }),
 
       columnHelper.accessor("amount", {
-        header: "Amount",
+        header: t("fields.amount"),
         cell: ({ row }) => {
           const isDebit = row.original.type === "debit";
 
@@ -53,5 +56,5 @@ export const useTransactionsTableColumns = () => {
         },
       }),
     ];
-  }, []);
+  }, [t, getFullDate]);
 };

@@ -1,4 +1,5 @@
 import { Container, Text } from "@medusajs/ui";
+import { useTranslation } from "react-i18next";
 import { AdminStoreCreditAccount } from "../../../../../types";
 import { formatAmount } from "../../../../utils/format-amount";
 
@@ -7,6 +8,7 @@ const StoreCreditAccountBalanceSection = ({
 }: {
   storeCreditAccount: AdminStoreCreditAccount;
 }) => {
+  const { t } = useTranslation();
   if (
     !storeCreditAccount ||
     typeof storeCreditAccount.balance === "undefined"
@@ -21,7 +23,7 @@ const StoreCreditAccountBalanceSection = ({
 
         <div>
           <Text weight="plus" size="small" className="text-ui-fg-subtle">
-            Current Balance
+            {t("giftCards.currentBalance")}
           </Text>
 
           <Text

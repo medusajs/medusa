@@ -2,7 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { useForm } from "react-hook-form"
 import { z } from "zod"
 
-import { usePermissions } from "@medusajs/dashboard/hooks"
+import { useDate, usePermissions } from "@medusajs/dashboard/hooks"
 import { Check, Component, PencilSquare, Plus } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import {
@@ -21,8 +21,10 @@ import {
   Tooltip,
 } from "@medusajs/ui"
 import { keepPreviousData } from "@tanstack/react-query"
+import type { TFunction } from "i18next"
 import { matchSorter } from "match-sorter"
 import { useCallback, useEffect, useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { useParams } from "react-router-dom"
 
 import type { AdminOrderPreviewLineItem } from "../../../../../types/http/orders/entity"
@@ -57,13 +59,13 @@ import {
   getNativeSymbol,
   getStylizedAmount,
 } from "../../../../lib/data/currencies"
-import { getFullDate } from "../../../../lib/utils/date-utils"
 import { convertNumber } from "../../../../lib/utils/number-utils"
 import { EDIT_DRAFT_ORDER_PERMISSIONS } from "../../../../lib/permissions"
 
 const STACKED_MODAL_ID = "items_stacked_modal"
 
 const Items = () => {
+  const { t } = useTranslation()
   const { id } = useParams()
 
   const {
@@ -106,12 +108,10 @@ const Items = () => {
       ) : (
         <div>
           <RouteFocusModal.Title asChild>
-            <span className="sr-only">Edit Items</span>
+            <span className="sr-only">{t("draftOrders.items.edit")}</span>
           </RouteFocusModal.Title>
           <RouteFocusModal.Description asChild>
-            <span className="sr-only">
-              Loading data for the draft order, please wait...
-            </span>
+            <span className="sr-only">{t("draftOrders.loading")}</span>
           </RouteFocusModal.Description>
         </div>
       )}
@@ -125,6 +125,7 @@ interface ItemsFormProps {
 }
 
 const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
+  const { t } = useTranslation()
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [modalContent, setModalContent] = useState<StackedModalContent | null>(
     null
@@ -154,7 +155,7 @@ const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
 
     await requestOrderEdit(undefined, {
       onError: (e) => {
-        toast.error(`Failed to request order edit: ${e.message}`)
+        toast.error(t("draftOrders.edit.requestError", { message: e.message }))
       },
       onSuccess: () => {
         requestSucceeded = true
@@ -168,7 +169,7 @@ const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
 
     await confirmOrderEdit(undefined, {
       onError: (e) => {
-        toast.error(`Failed to confirm order edit: ${e.message}`)
+        toast.error(t("draftOrders.edit.confirmError", { message: e.message }))
       },
       onSuccess: () => {
         handleSuccess()
@@ -217,11 +218,11 @@ const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
             <div className="flex w-full max-w-[720px] flex-col gap-y-6 px-6 py-16">
               <div>
                 <RouteFocusModal.Title asChild>
-                  <Heading>Edit Items</Heading>
+                  <Heading>{t("draftOrders.items.edit")}</Heading>
                 </RouteFocusModal.Title>
                 <RouteFocusModal.Description asChild>
                   <Text size="small" className="text-ui-fg-subtle">
-                    Edit the items in the draft order
+                    {t("draftOrders.items.description")}
                   </Text>
                 </RouteFocusModal.Description>
               </div>
@@ -230,17 +231,17 @@ const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
                 <div className="grid grid-cols-2 items-center gap-3">
                   <div className="flex flex-col">
                     <Text size="small" weight="plus" leading="compact">
-                      Items
+                      {t("fields.items")}
                     </Text>
                     <Text size="small" className="text-ui-fg-subtle">
-                      Choose items from the product catalog.
+                      {t("draftOrders.items.hint")}
                     </Text>
                   </div>
                   <div className="flex items-center gap-2">
                     <div className="flex-1">
                       <Input
                         type="search"
-                        placeholder="Search items"
+                        placeholder={t("draftOrders.items.search")}
                         value={searchValue}
                         onChange={(e) => onSearchValueChange(e.target.value)}
                       />
@@ -271,17 +272,17 @@ const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
                     <div className="text-ui-fg-muted grid grid-cols-[2fr_1fr_2fr_28px] gap-3 px-4 py-2">
                       <div>
                         <Text size="small" weight="plus">
-                          Item
+                          {t("fields.item")}
                         </Text>
                       </div>
                       <div>
                         <Text size="small" weight="plus">
-                          Quantity
+                          {t("fields.quantity")}
                         </Text>
                       </div>
                       <div className="text-right">
                         <Text size="small" weight="plus">
-                          Price
+                          {t("fields.price")}
                         </Text>
                       </div>
                       <div />
@@ -291,10 +292,10 @@ const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
                     {itemCount <= 0 ? (
                       <div className="bg-ui-bg-base shadow-elevation-card-rest flex flex-col items-center justify-center gap-1 gap-x-3 rounded-lg p-4">
                         <Text size="small" weight="plus" leading="compact">
-                          There are no items in this order
+                          {t("draftOrders.items.emptyHeading")}
                         </Text>
                         <Text size="small" className="text-ui-fg-subtle">
-                          Add items to the order to get started.
+                          {t("draftOrders.items.emptyDescription")}
                         </Text>
                       </div>
                     ) : matches.length > 0 ? (
@@ -309,10 +310,12 @@ const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
                     ) : (
                       <div className="bg-ui-bg-base shadow-elevation-card-rest flex flex-col items-center justify-center gap-1 gap-x-3 rounded-lg p-4">
                         <Text size="small" weight="plus" leading="compact">
-                          No items found
+                          {t("draftOrders.items.notFoundHeading")}
                         </Text>
                         <Text size="small" className="text-ui-fg-subtle">
-                          No items found for "{query}".
+                          {t("draftOrders.items.notFoundDescription", {
+                            query,
+                          })}
                         </Text>
                       </div>
                     )}
@@ -323,7 +326,7 @@ const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
               <div className="grid grid-cols-[1fr_0.5fr_0.5fr] gap-3">
                 <div>
                   <Text size="small" weight="plus" leading="compact">
-                    Subtotal
+                    {t("fields.subtotal")}
                   </Text>
                 </div>
                 <div>
@@ -332,7 +335,7 @@ const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
                     leading="compact"
                     className="text-ui-fg-subtle"
                   >
-                    {itemCount} {itemCount === 1 ? "item" : "items"}
+                    {t("general.items", { count: itemCount })}
                   </Text>
                 </div>
                 <div className="text-right">
@@ -358,7 +361,7 @@ const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
         <div className="flex items-center justify-end gap-x-2">
           <RouteFocusModal.Close asChild>
             <Button size="small" variant="secondary" type="button">
-              Cancel
+              {t("actions.cancel")}
             </Button>
           </RouteFocusModal.Close>
           <Button
@@ -367,7 +370,7 @@ const ItemsForm = ({ preview, currencyCode }: ItemsFormProps) => {
             onClick={onSubmit}
             isLoading={isSubmitting}
           >
-            Save
+            {t("actions.save")}
           </Button>
         </div>
       </RouteFocusModal.Footer>
@@ -800,6 +803,7 @@ const StackedModalTrigger = ({
   type,
   setModalContent,
 }: StackedModalTriggerProps) => {
+  const { t } = useTranslation()
   const { setIsOpen } = useStackedModal()
 
   const onClick = useCallback(() => {
@@ -811,8 +815,8 @@ const StackedModalTrigger = ({
     <StackedFocusModal.Trigger asChild>
       <DropdownMenu.Item onClick={onClick}>
         {type === StackedModalContent.ADD_ITEMS
-          ? "Add items"
-          : "Add custom item"}
+          ? t("actions.addItems")
+          : t("draftOrders.create.addCustomItemAction")}
       </DropdownMenu.Item>
     </StackedFocusModal.Trigger>
   )
@@ -827,6 +831,7 @@ interface ExistingItemsFormProps {
 }
 
 const ExistingItemsForm = ({ orderId, items }: ExistingItemsFormProps) => {
+  const { t } = useTranslation()
   const { setIsOpen } = useStackedModal()
   const [rowSelection, setRowSelection] = useState<DataTableRowSelectionState>(
     items.reduce((acc, item) => {
@@ -914,11 +919,11 @@ const ExistingItemsForm = ({ orderId, items }: ExistingItemsFormProps) => {
     >
       <StackedFocusModal.Header>
         <StackedFocusModal.Title asChild>
-          <span className="sr-only">Product Variants</span>
+          <span className="sr-only">{t("products.fields.variants.label")}</span>
         </StackedFocusModal.Title>
         <StackedFocusModal.Description asChild>
           <span className="sr-only">
-            Choose product variants to add to the order.
+            {t("draftOrders.items.addVariantsHint")}
           </span>
         </StackedFocusModal.Description>
       </StackedFocusModal.Header>
@@ -945,11 +950,11 @@ const ExistingItemsForm = ({ orderId, items }: ExistingItemsFormProps) => {
         <div className="flex items-center justify-end gap-x-2">
           <StackedFocusModal.Close asChild>
             <Button size="small" variant="secondary" type="button">
-              Cancel
+              {t("actions.cancel")}
             </Button>
           </StackedFocusModal.Close>
           <Button size="small" type="button" onClick={onSubmit}>
-            Update items
+            {t("draftOrders.items.update")}
           </Button>
         </div>
       </StackedFocusModal.Footer>
@@ -960,9 +965,16 @@ const ExistingItemsForm = ({ orderId, items }: ExistingItemsFormProps) => {
 const columnHelper =
   createDataTableColumnHelper<HttpTypes.AdminProductVariant>()
 
-const getVariantInventory = (variant: HttpTypes.AdminProductVariant) => {
+const getVariantInventory = (
+  variant: HttpTypes.AdminProductVariant,
+  t: TFunction
+) => {
   if (!variant.manage_inventory) {
-    return { text: "Not managed", hasInventoryKit: false, notManaged: true }
+    return {
+      text: t("products.variant.inventory.notManaged"),
+      hasInventoryKit: false,
+      notManaged: true,
+    }
   }
 
   const quantity = variant.inventory_quantity
@@ -982,20 +994,24 @@ const getVariantInventory = (variant: HttpTypes.AdminProductVariant) => {
   const locationCount = Object.keys(locations).length
 
   const text = hasInventoryKit
-    ? `${quantity} available`
-    : `${quantity} available at ${locationCount} location${
-        locationCount === 1 ? "" : "s"
-      }`
+    ? t("draftOrders.items.available", { quantity })
+    : t("products.variant.tableItem", {
+        availableCount: quantity,
+        locationCount,
+        count: locationCount,
+      })
 
   return { text, hasInventoryKit, quantity, notManaged: false }
 }
 
 const useColumns = () => {
+  const { t } = useTranslation()
+  const { getFullDate } = useDate()
   return useMemo(() => {
     return [
       columnHelper.select(),
       columnHelper.accessor("product.title", {
-        header: "Product",
+        header: t("fields.product"),
         cell: ({ row }) => {
           return (
             <div className="flex items-center gap-x-2">
@@ -1010,18 +1026,18 @@ const useColumns = () => {
         enableSorting: true,
       }),
       columnHelper.accessor("title", {
-        header: "Variant",
+        header: t("fields.variant"),
         enableSorting: true,
       }),
       columnHelper.accessor("sku", {
-        header: "SKU",
+        header: t("fields.sku"),
         cell: ({ getValue }) => {
           return getValue() ?? "-"
         },
         enableSorting: true,
       }),
       columnHelper.accessor("updated_at", {
-        header: "Updated",
+        header: t("fields.updatedAt"),
         cell: ({ getValue }) => {
           return (
             <Tooltip
@@ -1032,11 +1048,11 @@ const useColumns = () => {
           )
         },
         enableSorting: true,
-        sortAscLabel: "Oldest first",
-        sortDescLabel: "Newest first",
+        sortAscLabel: t("filters.sorting.dateAsc"),
+        sortDescLabel: t("filters.sorting.dateDesc"),
       }),
       columnHelper.accessor("created_at", {
-        header: "Created",
+        header: t("fields.createdAt"),
         cell: ({ getValue }) => {
           return (
             <Tooltip
@@ -1047,15 +1063,15 @@ const useColumns = () => {
           )
         },
         enableSorting: true,
-        sortAscLabel: "Oldest first",
-        sortDescLabel: "Newest first",
+        sortAscLabel: t("filters.sorting.dateAsc"),
+        sortDescLabel: t("filters.sorting.dateDesc"),
       }),
       columnHelper.display({
         id: "inventory",
-        header: "Stock",
+        header: t("draftOrders.items.stock"),
         cell: ({ row }) => {
           const { text, hasInventoryKit, quantity, notManaged } =
-            getVariantInventory(row.original)
+            getVariantInventory(row.original, t)
 
           return (
             <Tooltip content={text}>
@@ -1074,7 +1090,7 @@ const useColumns = () => {
         },
       }),
     ]
-  }, [])
+  }, [t, getFullDate])
 }
 
 interface CustomItemFormProps {
@@ -1083,6 +1099,7 @@ interface CustomItemFormProps {
 }
 
 const CustomItemForm = ({ orderId, currencyCode }: CustomItemFormProps) => {
+  const { t } = useTranslation()
   const { setIsOpen } = useStackedModal()
   const { mutateAsync: addItems } = useDraftOrderAddItems(orderId)
 
@@ -1127,12 +1144,13 @@ const CustomItemForm = ({ orderId, currencyCode }: CustomItemFormProps) => {
               <div className="flex w-full max-w-[720px] flex-col gap-y-6 px-2 py-16">
                 <div>
                   <StackedFocusModal.Title asChild>
-                    <Heading>Add custom item</Heading>
+                    <Heading>
+                      {t("draftOrders.create.addCustomItemAction")}
+                    </Heading>
                   </StackedFocusModal.Title>
                   <StackedFocusModal.Description asChild>
                     <Text size="small" className="text-ui-fg-subtle">
-                      Add a custom item to the order. This will add a new line
-                      item that is not associated with an existing product.
+                      {t("draftOrders.items.customItemDescription")}
                     </Text>
                   </StackedFocusModal.Description>
                 </div>
@@ -1144,8 +1162,10 @@ const CustomItemForm = ({ orderId, currencyCode }: CustomItemFormProps) => {
                     <Form.Item>
                       <div className="grid grid-cols-2 gap-x-3">
                         <div>
-                          <Form.Label>Title</Form.Label>
-                          <Form.Hint>Enter the title of the item</Form.Hint>
+                          <Form.Label>{t("fields.title")}</Form.Label>
+                          <Form.Hint>
+                            {t("draftOrders.items.titleHint")}
+                          </Form.Hint>
                         </div>
                         <div>
                           <Form.Control>
@@ -1165,9 +1185,9 @@ const CustomItemForm = ({ orderId, currencyCode }: CustomItemFormProps) => {
                     <Form.Item>
                       <div className="grid grid-cols-2 gap-x-3">
                         <div>
-                          <Form.Label>Unit price</Form.Label>
+                          <Form.Label>{t("fields.unitPrice")}</Form.Label>
                           <Form.Hint>
-                            Enter the unit price of the item
+                            {t("draftOrders.items.unitPriceHint")}
                           </Form.Hint>
                         </div>
                         <div>
@@ -1195,8 +1215,10 @@ const CustomItemForm = ({ orderId, currencyCode }: CustomItemFormProps) => {
                     <Form.Item>
                       <div className="grid grid-cols-2 gap-x-3">
                         <div>
-                          <Form.Label>Quantity</Form.Label>
-                          <Form.Hint>Enter the quantity of the item</Form.Hint>
+                          <Form.Label>{t("fields.quantity")}</Form.Label>
+                          <Form.Hint>
+                            {t("draftOrders.items.quantityHint")}
+                          </Form.Hint>
                         </div>
                         <div className="w-full flex-1">
                           <Form.Control>
@@ -1217,11 +1239,11 @@ const CustomItemForm = ({ orderId, currencyCode }: CustomItemFormProps) => {
             <div className="flex items-center justify-end gap-x-2">
               <StackedFocusModal.Close asChild>
                 <Button size="small" variant="secondary" type="button">
-                  Cancel
+                  {t("actions.cancel")}
                 </Button>
               </StackedFocusModal.Close>
               <Button size="small" type="button" onClick={onSubmit}>
-                Add item
+                {t("draftOrders.items.add")}
               </Button>
             </div>
           </StackedFocusModal.Footer>

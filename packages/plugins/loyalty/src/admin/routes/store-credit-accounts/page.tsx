@@ -25,7 +25,8 @@ const StoreCreditAccountsPage = () => {
 }
 
 export const config = defineRouteConfig({
-  label: "Store Credits",
+  label: "storeCredits.domain",
+  translationNs: "translation",
   icon: StoreCreditIcon,
   permissions: ["store_credit_account:read"],
 })

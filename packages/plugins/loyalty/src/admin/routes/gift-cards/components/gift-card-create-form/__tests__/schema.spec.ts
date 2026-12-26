@@ -1,5 +1,9 @@
 import { GiftCardCreateSchema } from "../schema"
 
+jest.mock("react-i18next", () => ({
+  getI18n: () => ({ t: (key: string) => `t(${key})` }),
+}))
+
 const baseInput = {
   currency_code: "eur",
   expires_at: null,
@@ -38,7 +42,7 @@ describe("GiftCardCreateSchema", () => {
     expect(result.error?.issues).toEqual([
       expect.objectContaining({
         path: ["value"],
-        message: "Value must be a positive number",
+        message: "t(validation.mustBePositive)",
       }),
     ])
   })
@@ -53,7 +57,7 @@ describe("GiftCardCreateSchema", () => {
     expect(result.error?.issues).toEqual([
       expect.objectContaining({
         path: ["value"],
-        message: "Value must be a positive number",
+        message: "t(validation.mustBePositive)",
       }),
     ])
   })

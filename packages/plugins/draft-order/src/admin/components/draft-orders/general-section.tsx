@@ -1,4 +1,4 @@
-import { usePermissions } from "@medusajs/dashboard/hooks"
+import { useDate, usePermissions } from "@medusajs/dashboard/hooks"
 import { Channels, Trash } from "@medusajs/icons"
 import { HttpTypes } from "@medusajs/types"
 import {
@@ -10,9 +10,9 @@ import {
   Text,
   toast,
 } from "@medusajs/ui"
+import { useTranslation } from "react-i18next"
 import { Link, useNavigate } from "react-router-dom"
 import { useRegion } from "../../hooks/api/regions"
-import { getFullDate } from "../../lib/utils/date-utils"
 import { ActionMenu } from "../common/action-menu"
 import { useDeleteDraftOrder } from "../../hooks/api/draft-orders"
 import { EDIT_DRAFT_ORDER_SALES_CHANNEL_PERMISSIONS } from "../../lib/permissions"
@@ -22,6 +22,8 @@ interface GeneralSectionProps {
 }
 
 export const GeneralSection = ({ order }: GeneralSectionProps) => {
+  const { t } = useTranslation()
+  const { getFullDate } = useDate()
   const navigate = useNavigate()
   const { hasPermission, hasAllPermissions } = usePermissions()
   const canReadRegion = hasPermission("region:read")
@@ -51,7 +53,9 @@ export const GeneralSection = ({ order }: GeneralSectionProps) => {
     <Container className="flex items-center justify-between gap-4">
       <div>
         <div className="flex items-center gap-x-2">
-          <Heading>Draft Order #{order.display_id}</Heading>
+          <Heading>
+            {t("draftOrders.header", { displayId: order.display_id })}
+          </Heading>
           <Copy content={`#${order.display_id}`} />
           {canReadRegion &&
             (isRegionLoaded ? (
@@ -65,10 +69,10 @@ export const GeneralSection = ({ order }: GeneralSectionProps) => {
             ))}
         </div>
         <Text size="small" className="text-ui-fg-subtle">
-          {`${getFullDate({
-            date: order.created_at,
-            includeTime: true,
-          })} from ${order.sales_channel?.name}`}
+          {t("orders.onDateFromSalesChannel", {
+            date: getFullDate({ date: order.created_at, includeTime: true }),
+            salesChannel: order.sales_channel?.name,
+          })}
         </Text>
       </div>
       {(canEditSalesChannel || canDelete) && (
@@ -79,7 +83,7 @@ export const GeneralSection = ({ order }: GeneralSectionProps) => {
                 ...(canEditSalesChannel
                   ? [
                       {
-                        label: "Edit sales channel",
+                        label: t("salesChannels.editSalesChannel"),
                         icon: <Channels />,
                         to: "sales-channel",
                       },
@@ -88,7 +92,7 @@ export const GeneralSection = ({ order }: GeneralSectionProps) => {
                 ...(canDelete
                   ? [
                       {
-                        label: "Delete draft order",
+                        label: t("draftOrders.deleteDraftOrder"),
                         icon: <Trash />,
                         onClick: async () => {
                           try {

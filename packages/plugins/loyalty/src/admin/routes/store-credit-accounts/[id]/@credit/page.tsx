@@ -3,6 +3,7 @@ import { Button, CurrencyInput, Heading, Textarea, toast } from "@medusajs/ui"
 import { useForm } from "react-hook-form"
 import { useParams } from "react-router-dom"
 import { z } from "@medusajs/framework/zod"
+import { useTranslation } from "react-i18next"
 
 import { AdminStoreCreditAccount } from "../../../../../types"
 import { Form } from "../../../../components/form"
@@ -15,6 +16,7 @@ import {
 import { currencies } from "../../../../lib/currencies"
 
 const Note = () => {
+  const { t } = useTranslation()
   const { id } = useParams()
   const {
     store_credit_account: storeCreditAccount,
@@ -33,11 +35,13 @@ const Note = () => {
     <RouteDrawer>
       <RouteDrawer.Header>
         <RouteDrawer.Title asChild>
-          <Heading>Credit store credit account</Heading>
+          <Heading>{t("storeCredits.credit.title")}</Heading>
         </RouteDrawer.Title>
 
         <RouteDrawer.Description asChild>
-          <span className="sr-only">Credit the store credit account</span>
+          <span className="sr-only">
+            {t("storeCredits.credit.description")}
+          </span>
         </RouteDrawer.Description>
       </RouteDrawer.Header>
 
@@ -55,6 +59,7 @@ interface StoreCreditAccountCreditFormProps {
 const StoreCreditAccountCreditForm = ({
   storeCreditAccount,
 }: StoreCreditAccountCreditFormProps) => {
+  const { t } = useTranslation()
   const form = useForm<z.infer<typeof schema>>({
     defaultValues: {
       amount: {
@@ -73,7 +78,9 @@ const StoreCreditAccountCreditForm = ({
 
   const onSubmit = form.handleSubmit(async (data) => {
     if (data.amount.float <= 0) {
-      form.setError("amount", { message: "Amount must be greater than 0" })
+      form.setError("amount", {
+        message: t("storeCredits.validation.amountPositive"),
+      })
       return
     }
 
@@ -98,7 +105,7 @@ const StoreCreditAccountCreditForm = ({
             name="amount"
             render={({ field }) => (
               <Form.Item>
-                <Form.Label>Amount</Form.Label>
+                <Form.Label>{t("fields.amount")}</Form.Label>
                 <Form.Control>
                   <CurrencyInput
                     min={0}
@@ -127,7 +134,7 @@ const StoreCreditAccountCreditForm = ({
             name="note"
             render={({ field }) => (
               <Form.Item>
-                <Form.Label>Note</Form.Label>
+                <Form.Label>{t("fields.note")}</Form.Label>
                 <Form.Control>
                   <Textarea {...field} />
                 </Form.Control>
@@ -141,12 +148,12 @@ const StoreCreditAccountCreditForm = ({
           <div className="flex justify-end gap-2">
             <RouteDrawer.Close asChild>
               <Button size="small" variant="secondary">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </RouteDrawer.Close>
 
             <Button size="small" type="submit" isLoading={isPending}>
-              Save
+              {t("actions.save")}
             </Button>
           </div>
         </RouteDrawer.Footer>

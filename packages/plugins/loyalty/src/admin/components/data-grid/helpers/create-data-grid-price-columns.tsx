@@ -1,3 +1,4 @@
+import type { TFunction } from "i18next";
 import { DataTableRowData } from "@medusajs/ui";
 import { HttpTypes } from "@medusajs/types";
 import { ColumnDef } from "@tanstack/react-table";
@@ -21,6 +22,7 @@ type CreateDataGridPriceColumnsProps<
     context: FieldContext<TData>,
     value: string
   ) => FieldPath<TFieldValues> | null;
+  t: TFunction;
 };
 
 export const createDataGridPriceColumns = <
@@ -32,6 +34,7 @@ export const createDataGridPriceColumns = <
   pricePreferences,
   isReadyOnly,
   getFieldName,
+  t,
 }: CreateDataGridPriceColumnsProps<TData, TFieldValues>): ColumnDef<DataGridFeatures, 
   TData,
   unknown
@@ -44,7 +47,9 @@ export const createDataGridPriceColumns = <
         (p) => p.attribute === "currency_code" && p.value === currency
       );
 
-      const translatedCurrencyName = `Price ${currency.toUpperCase()}`;
+      const translatedCurrencyName = t("fields.priceTemplate", {
+        regionOrCurrency: currency.toUpperCase(),
+      });
 
       return columnHelper.column({
         id: `currency_prices.${currency}`,
@@ -81,7 +86,9 @@ export const createDataGridPriceColumns = <
         (p) => p.attribute === "region_id" && p.value === region.id
       );
 
-      const translatedRegionName = `Price ${region.name}`;
+      const translatedRegionName = t("fields.priceTemplate", {
+        regionOrCurrency: region.name,
+      });
 
       return columnHelper.column({
         id: `region_prices.${region.id}`,

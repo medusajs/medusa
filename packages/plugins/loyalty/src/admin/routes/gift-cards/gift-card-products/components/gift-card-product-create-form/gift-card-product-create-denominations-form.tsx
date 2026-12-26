@@ -1,6 +1,7 @@
 import { HttpTypes } from "@medusajs/types";
 import { useMemo } from "react";
 import { UseFormReturn, useWatch } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import {
   createDataGridHelper,
   createDataGridPriceColumns,
@@ -81,13 +82,16 @@ const useColumns = ({
   regions?: HttpTypes.AdminRegion[];
   pricePreferences?: HttpTypes.AdminPricePreference[];
 }) => {
+  const { t } = useTranslation();
   return useMemo(
     () => [
       columnHelper.column({
         id: "denominations",
         header: () => (
           <div className="flex size-full items-center overflow-hidden">
-            <span className="truncate">Denomination</span>
+            <span className="truncate">
+              {t("giftCardProducts.denominations.singular")}
+            </span>
           </div>
         ),
         cell: (context: any) => {
@@ -110,8 +114,9 @@ const useColumns = ({
         getFieldName: (context, value) => {
           return `denominations.${context.row.original.originalIndex}.prices.${value}`;
         },
+        t,
       }),
     ],
-    [currencies, regions, denominations, pricePreferences]
+    [t, currencies, regions, denominations, pricePreferences]
   );
 };

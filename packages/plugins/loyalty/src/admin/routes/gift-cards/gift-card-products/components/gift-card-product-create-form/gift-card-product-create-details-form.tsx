@@ -1,5 +1,6 @@
 import { Divider, Heading } from "@medusajs/ui";
 import { UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { GiftCardProductCreateFormDenominations } from "./gift-card-product-create-form-denominations";
 import { GiftCardProductCreateFormGeneral } from "./gift-card-product-create-form-general";
 import { GiftCardProductCreateFormMedia } from "./gift-card-product-create-form-media";
@@ -35,9 +36,10 @@ export const GiftCardProductCreateDetailsForm = ({
 };
 
 const Header = () => {
+  const { t } = useTranslation();
   return (
     <div className="flex flex-col">
-      <Heading>Create Gift Card Product</Heading>
+      <Heading>{t("giftCardProducts.create")}</Heading>
     </div>
   );
 };

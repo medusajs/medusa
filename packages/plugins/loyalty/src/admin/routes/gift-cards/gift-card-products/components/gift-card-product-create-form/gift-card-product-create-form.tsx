@@ -4,6 +4,7 @@ import { Button, ProgressStatus, ProgressTabs, toast } from "@medusajs/ui"
 import { useEffect, useMemo, useState } from "react"
 import { useForm } from "react-hook-form"
 import { z } from "@medusajs/framework/zod"
+import { useTranslation } from "react-i18next"
 import { KeyboundForm } from "../../../../../components/keybound-form"
 import {
   RouteFocusModal,
@@ -38,6 +39,7 @@ export const GiftCardProductCreateForm = ({
   store,
   pricePreferences,
 }: ProductCreateFormProps) => {
+  const { t } = useTranslation()
   const [tab, setTab] = useState<Tab>(Tab.DETAILS)
   const [tabState, setTabState] = useState<TabState>({
     [Tab.DETAILS]: "in-progress",
@@ -123,7 +125,7 @@ export const GiftCardProductCreateForm = ({
       {
         onSuccess: (data) => {
           toast.success(
-            `Product ${data.product.title} was successfully created.`
+            t("products.create.successToast", { title: data.product.title })
           )
 
           handleSuccess(`../${data.product.id}`)
@@ -212,14 +214,14 @@ export const GiftCardProductCreateForm = ({
                   value={Tab.DETAILS}
                   className="max-w-[200px] truncate"
                 >
-                  Details
+                  {t("general.details")}
                 </ProgressTabs.Trigger>
                 <ProgressTabs.Trigger
                   status={tabState[Tab.PRICES]}
                   value={Tab.PRICES}
                   className="max-w-[200px] truncate"
                 >
-                  Prices
+                  {t("labels.prices")}
                 </ProgressTabs.Trigger>
               </ProgressTabs.List>
             </div>
@@ -249,7 +251,7 @@ export const GiftCardProductCreateForm = ({
           <div className="flex items-center justify-end gap-x-2">
             <RouteFocusModal.Close asChild>
               <Button variant="secondary" size="small">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </RouteFocusModal.Close>
             <Button
@@ -259,7 +261,7 @@ export const GiftCardProductCreateForm = ({
               isLoading={isPending}
               className="whitespace-nowrap"
             >
-              Save as draft
+              {t("actions.saveAsDraft")}
             </Button>
 
             <PrimaryButton tab={tab} next={onNext} isLoading={isPending} />
@@ -277,6 +279,7 @@ type PrimaryButtonProps = {
 }
 
 const PrimaryButton = ({ tab, next, isLoading }: PrimaryButtonProps) => {
+  const { t } = useTranslation()
   if (tab === Tab.PRICES) {
     return (
       <Button
@@ -287,7 +290,7 @@ const PrimaryButton = ({ tab, next, isLoading }: PrimaryButtonProps) => {
         size="small"
         isLoading={isLoading}
       >
-        Publish
+        {t("actions.publish")}
       </Button>
     )
   }
@@ -300,7 +303,7 @@ const PrimaryButton = ({ tab, next, isLoading }: PrimaryButtonProps) => {
       size="small"
       onClick={() => next(tab)}
     >
-      Continue
+      {t("actions.continue")}
     </Button>
   )
 }

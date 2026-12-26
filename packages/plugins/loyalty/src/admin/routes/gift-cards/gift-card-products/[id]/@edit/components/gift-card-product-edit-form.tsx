@@ -3,6 +3,7 @@ import { HttpTypes } from "@medusajs/types"
 import { Button, Input, Select, Text, Textarea, toast } from "@medusajs/ui"
 import { useForm } from "react-hook-form"
 import { z } from "@medusajs/framework/zod"
+import { useTranslation } from "react-i18next"
 import { Form } from "../../../../../../components/form"
 import { KeyboundForm } from "../../../../../../components/keybound-form"
 import { RouteDrawer, useRouteModal } from "../../../../../../components/modals"
@@ -23,6 +24,7 @@ const EditProductSchema = z.object({
 export const GiftCardProductEditForm = ({
   product,
 }: GiftCardProductEditFormProps) => {
+  const { t } = useTranslation()
   const { handleSuccess } = useRouteModal()
 
   const form = useForm<z.infer<typeof EditProductSchema>>({
@@ -51,7 +53,7 @@ export const GiftCardProductEditForm = ({
       {
         onSuccess: ({ product }) => {
           toast.success(
-            `Gift card product ${product.title} updated successfully`
+            t("products.edit.successToast", { title: product.title })
           )
           handleSuccess()
         },
@@ -77,7 +79,7 @@ export const GiftCardProductEditForm = ({
                 render={({ field: { onChange, ref, ...field } }) => {
                   return (
                     <Form.Item>
-                      <Form.Label>Status</Form.Label>
+                      <Form.Label>{t("fields.status")}</Form.Label>
                       <Form.Control>
                         <Select {...field} onValueChange={onChange}>
                           <Select.Trigger ref={ref} className="capitalize">
@@ -99,7 +101,7 @@ export const GiftCardProductEditForm = ({
                                   value={status}
                                   className="capitalize"
                                 >
-                                  {status}
+                                  {t(`products.productStatus.${status}`)}
                                 </Select.Item>
                               )
                             })}
@@ -118,7 +120,7 @@ export const GiftCardProductEditForm = ({
                 render={({ field }) => {
                   return (
                     <Form.Item>
-                      <Form.Label>Title</Form.Label>
+                      <Form.Label>{t("fields.title")}</Form.Label>
                       <Form.Control>
                         <Input {...field} />
                       </Form.Control>
@@ -134,7 +136,7 @@ export const GiftCardProductEditForm = ({
                 render={({ field }) => {
                   return (
                     <Form.Item>
-                      <Form.Label optional>Subtitle</Form.Label>
+                      <Form.Label optional>{t("fields.subtitle")}</Form.Label>
                       <Form.Control>
                         <Input {...field} />
                       </Form.Control>
@@ -149,7 +151,7 @@ export const GiftCardProductEditForm = ({
                 render={({ field }) => {
                   return (
                     <Form.Item>
-                      <Form.Label>Handle</Form.Label>
+                      <Form.Label>{t("fields.handle")}</Form.Label>
                       <Form.Control>
                         <div className="relative">
                           <div className="absolute inset-y-0 left-0 z-10 flex w-8 items-center justify-center border-r">
@@ -177,7 +179,9 @@ export const GiftCardProductEditForm = ({
                 render={({ field }) => {
                   return (
                     <Form.Item>
-                      <Form.Label optional>Description</Form.Label>
+                      <Form.Label optional>
+                        {t("fields.description")}
+                      </Form.Label>
                       <Form.Control>
                         <Textarea {...field} />
                       </Form.Control>
@@ -194,11 +198,11 @@ export const GiftCardProductEditForm = ({
           <div className="flex items-center justify-end gap-x-2">
             <RouteDrawer.Close asChild>
               <Button size="small" variant="secondary">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </RouteDrawer.Close>
             <Button size="small" type="submit" isLoading={isPending}>
-              Save
+              {t("actions.save")}
             </Button>
           </div>
         </RouteDrawer.Footer>

@@ -34,7 +34,8 @@ const GiftCardsPage = () => {
 }
 
 export const config = defineRouteConfig({
-  label: "Gift Cards",
+  label: "giftCards.domain",
+  translationNs: "translation",
   icon: GiftCardIcon,
   permissions: ["gift_card:read"],
 })
