@@ -3153,10 +3153,12 @@
     "tabs": {
       "failed": "Falhados",
       "queue": "Fila",
+      "delivered": "Entregues",
       "subscribers": "Subscritores"
     },
     "status": {
-      "failed": "Falhou"
+      "failed": "Falhou",
+      "delivered": "Entregue"
     },
     "unnamedSubscriber": "Subscritor sem nome",
     "notRegistered": "Não registado",
@@ -3166,10 +3168,13 @@
       "eventId": "ID do evento",
       "subscriber": "Subscritor",
       "failedSubscriber": "Subscritor com falha",
+      "handledBy": "Tratado por",
       "error": "Erro",
       "createdAt": "Criado",
       "failedAt": "Falhou em",
+      "deliveredAt": "Entregue em",
       "attempts": "Tentativas",
+      "failedAttempts": "Tentativas falhadas",
       "orderingKey": "Chave de ordenação",
       "keptUntil": "Mantido até",
       "state": "Estado",
@@ -3269,6 +3274,24 @@
         "description": "Nenhum evento em fila corresponde aos critérios de filtro atuais."
       }
     },
+    "delivered": {
+      "keptFor_one": "Guardado durante {{count}} minuto após a entrega.",
+      "keptFor_other": "Guardado durante {{count}} minutos após a entrega.",
+      "subscribers_one": "{{count}} subscritor",
+      "subscribers_other": "{{count}} subscritores",
+      "empty": {
+        "heading": "Não há eventos entregues",
+        "description": "Os eventos ficam guardados aqui durante algum tempo depois de os subscritores os tratarem."
+      },
+      "off": {
+        "heading": "Os eventos entregues não são guardados",
+        "description": "Define a opção deliveredRetentionMinutes do Postgres Event Module para os ver aqui."
+      },
+      "filtered": {
+        "heading": "Sem resultados",
+        "description": "Nenhum evento entregue corresponde aos critérios de filtro atuais."
+      }
+    },
     "subscribers": {
       "subtitle": "Os subscritores registados na tua aplicação, plugins e módulos.",
       "everyEvent": "Todos os eventos",
@@ -3298,6 +3321,7 @@
         "not_run": "Não foi executado"
       },
       "wontRunAgain": "Não volta a ser executado",
+      "failedBefore": "Falhou numa tentativa anterior:",
       "notRegisteredHint": "A tua aplicação já não regista este subscritor.",
       "noSubscribers": "Não há nenhum subscritor registado para este evento.",
       "stacksHidden": "Só são mostradas as mensagens de erro. Não tens permissão para ver os stack traces."

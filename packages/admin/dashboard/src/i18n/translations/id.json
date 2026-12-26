@@ -3146,10 +3146,12 @@
     "tabs": {
       "failed": "Gagal",
       "queue": "Antrean",
+      "delivered": "Terkirim",
       "subscribers": "Subscriber"
     },
     "status": {
-      "failed": "Gagal"
+      "failed": "Gagal",
+      "delivered": "Terkirim"
     },
     "unnamedSubscriber": "Subscriber tanpa nama",
     "notRegistered": "Belum terdaftar",
@@ -3159,10 +3161,13 @@
       "eventId": "ID Event",
       "subscriber": "Subscriber",
       "failedSubscriber": "Subscriber yang gagal",
+      "handledBy": "Ditangani oleh",
       "error": "Error",
       "createdAt": "Dibuat",
       "failedAt": "Gagal pada",
+      "deliveredAt": "Terkirim pada",
       "attempts": "Percobaan",
+      "failedAttempts": "Percobaan gagal",
       "orderingKey": "Kunci urutan",
       "keptUntil": "Disimpan hingga",
       "state": "Status",
@@ -3249,6 +3254,22 @@
         "description": "Tidak ada event dalam antrean yang cocok dengan kriteria filter saat ini."
       }
     },
+    "delivered": {
+      "keptFor_other": "Disimpan selama {{count}} menit setelah terkirim.",
+      "subscribers_other": "{{count}} subscriber",
+      "empty": {
+        "heading": "Tidak ada event yang terkirim",
+        "description": "Event disimpan di sini untuk sementara waktu setelah subscriber-nya menanganinya."
+      },
+      "off": {
+        "heading": "Event yang terkirim tidak disimpan",
+        "description": "Atur opsi deliveredRetentionMinutes pada Postgres Event Module untuk melihatnya di sini."
+      },
+      "filtered": {
+        "heading": "Tidak ada hasil",
+        "description": "Tidak ada event yang terkirim yang cocok dengan kriteria filter saat ini."
+      }
+    },
     "subscribers": {
       "subtitle": "Subscriber yang terdaftar di aplikasi, plugin, dan modul Anda.",
       "everyEvent": "Setiap event",
@@ -3277,6 +3298,7 @@
         "not_run": "Belum dijalankan"
       },
       "wontRunAgain": "Tidak akan dijalankan lagi",
+      "failedBefore": "Gagal pada percobaan sebelumnya:",
       "notRegisteredHint": "Aplikasi Anda tidak lagi mendaftarkan subscriber ini.",
       "noSubscribers": "Tidak ada subscriber yang terdaftar untuk event ini.",
       "stacksHidden": "Hanya pesan error yang ditampilkan. Anda tidak memiliki izin untuk melihat stack trace."

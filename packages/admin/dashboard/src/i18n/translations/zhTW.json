@@ -3144,10 +3144,12 @@
     "tabs": {
       "failed": "失敗",
       "queue": "佇列",
+      "delivered": "已送達",
       "subscribers": "訂閱者"
     },
     "status": {
-      "failed": "失敗"
+      "failed": "失敗",
+      "delivered": "已送達"
     },
     "unnamedSubscriber": "未命名的訂閱者",
     "notRegistered": "未註冊",
@@ -3157,10 +3159,13 @@
       "eventId": "事件 ID",
       "subscriber": "訂閱者",
       "failedSubscriber": "失敗的訂閱者",
+      "handledBy": "處理者",
       "error": "錯誤",
       "createdAt": "建立時間",
       "failedAt": "失敗時間",
+      "deliveredAt": "送達時間",
       "attempts": "嘗試次數",
+      "failedAttempts": "失敗嘗試次數",
       "orderingKey": "排序鍵",
       "keptUntil": "保留至",
       "state": "狀態",
@@ -3247,6 +3252,22 @@
         "description": "沒有符合目前篩選條件的佇列事件。"
       }
     },
+    "delivered": {
+      "keptFor_other": "送達後保留 {{count}} 分鐘。",
+      "subscribers_other": "{{count}} 個訂閱者",
+      "empty": {
+        "heading": "沒有已送達的事件",
+        "description": "訂閱者處理完成後，事件會在此保留一段時間。"
+      },
+      "off": {
+        "heading": "不保留已送達的事件",
+        "description": "設定 Postgres 事件模組的 deliveredRetentionMinutes 選項，即可在此查看。"
+      },
+      "filtered": {
+        "heading": "沒有結果",
+        "description": "沒有符合目前篩選條件的已送達事件。"
+      }
+    },
     "subscribers": {
       "subtitle": "應用程式、外掛與模組中註冊的訂閱者。",
       "everyEvent": "所有事件",
@@ -3275,6 +3296,7 @@
         "not_run": "尚未執行"
       },
       "wontRunAgain": "不會再執行",
+      "failedBefore": "先前嘗試中失敗：",
       "notRegisteredHint": "您的應用程式已不再註冊此訂閱者。",
       "noSubscribers": "此事件沒有註冊任何訂閱者。",
       "stacksHidden": "僅顯示錯誤訊息。您沒有權限查看堆疊追蹤。"

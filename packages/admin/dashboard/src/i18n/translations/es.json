@@ -3305,10 +3305,12 @@
     "tabs": {
       "failed": "Fallidos",
       "queue": "Cola",
+      "delivered": "Entregados",
       "subscribers": "Suscriptores"
     },
     "status": {
-      "failed": "Fallido"
+      "failed": "Fallido",
+      "delivered": "Entregado"
     },
     "unnamedSubscriber": "Suscriptor sin nombre",
     "notRegistered": "No registrado",
@@ -3318,10 +3320,13 @@
       "eventId": "ID del evento",
       "subscriber": "Suscriptor",
       "failedSubscriber": "Suscriptor fallido",
+      "handledBy": "Procesado por",
       "error": "Error",
       "createdAt": "Creado",
       "failedAt": "Fecha de fallo",
+      "deliveredAt": "Fecha de entrega",
       "attempts": "Intentos",
+      "failedAttempts": "Intentos fallidos",
       "orderingKey": "Clave de orden",
       "keptUntil": "Conservado hasta",
       "state": "Estado",
@@ -3421,6 +3426,24 @@
         "description": "Ningún evento en cola coincide con los criterios de filtro actuales."
       }
     },
+    "delivered": {
+      "keptFor_one": "Se conserva durante {{count}} minuto después de la entrega.",
+      "keptFor_other": "Se conservan durante {{count}} minutos después de la entrega.",
+      "subscribers_one": "{{count}} suscriptor",
+      "subscribers_other": "{{count}} suscriptores",
+      "empty": {
+        "heading": "No hay eventos entregados",
+        "description": "Aquí se conservan los eventos durante un tiempo después de que sus suscriptores los procesaron."
+      },
+      "off": {
+        "heading": "Los eventos entregados no se conservan",
+        "description": "Configura la opción deliveredRetentionMinutes del módulo de eventos de Postgres para verlos aquí."
+      },
+      "filtered": {
+        "heading": "No hay resultados",
+        "description": "Ningún evento entregado coincide con los criterios de filtro actuales."
+      }
+    },
     "subscribers": {
       "subtitle": "Los suscriptores registrados en tu aplicación, plugins y módulos.",
       "everyEvent": "Todos los eventos",
@@ -3450,6 +3473,7 @@
         "not_run": "No se ha ejecutado"
       },
       "wontRunAgain": "No se volverá a ejecutar",
+      "failedBefore": "Falló en un intento anterior:",
       "notRegisteredHint": "Tu aplicación ya no registra este suscriptor.",
       "noSubscribers": "Ningún suscriptor está registrado para este evento.",
       "stacksHidden": "Solo se muestran los mensajes de error. No tienes permiso para ver las trazas de pila."

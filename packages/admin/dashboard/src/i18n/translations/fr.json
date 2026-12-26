@@ -3159,10 +3159,12 @@
     "tabs": {
       "failed": "Échecs",
       "queue": "File d'attente",
+      "delivered": "Livrés",
       "subscribers": "Abonnés"
     },
     "status": {
-      "failed": "Échec"
+      "failed": "Échec",
+      "delivered": "Livré"
     },
     "unnamedSubscriber": "Abonné sans nom",
     "notRegistered": "Non enregistré",
@@ -3172,10 +3174,13 @@
       "eventId": "ID de l'événement",
       "subscriber": "Abonné",
       "failedSubscriber": "Abonné en échec",
+      "handledBy": "Traité par",
       "error": "Erreur",
       "createdAt": "Créé le",
       "failedAt": "Échoué le",
+      "deliveredAt": "Livré le",
       "attempts": "Tentatives",
+      "failedAttempts": "Tentatives échouées",
       "orderingKey": "Clé d'ordre",
       "keptUntil": "Conservé jusqu'au",
       "state": "État",
@@ -3275,6 +3280,24 @@
         "description": "Aucun événement en file d'attente ne correspond aux critères de filtre actuels."
       }
     },
+    "delivered": {
+      "keptFor_one": "Conservé pendant {{count}} minute après la livraison.",
+      "keptFor_other": "Conservé pendant {{count}} minutes après la livraison.",
+      "subscribers_one": "{{count}} abonné",
+      "subscribers_other": "{{count}} abonnés",
+      "empty": {
+        "heading": "Aucun événement livré",
+        "description": "Les événements sont conservés ici pendant un certain temps après leur traitement par leurs abonnés."
+      },
+      "off": {
+        "heading": "Les événements livrés ne sont pas conservés",
+        "description": "Définissez l'option deliveredRetentionMinutes du module d'événements Postgres pour les afficher ici."
+      },
+      "filtered": {
+        "heading": "Aucun résultat",
+        "description": "Aucun événement livré ne correspond aux critères de filtre actuels."
+      }
+    },
     "subscribers": {
       "subtitle": "Les abonnés enregistrés dans votre application, vos plugins et vos modules.",
       "everyEvent": "Tous les événements",
@@ -3304,6 +3327,7 @@
         "not_run": "Non exécuté"
       },
       "wontRunAgain": "Ne sera pas réexécuté",
+      "failedBefore": "Échec lors d'une tentative précédente :",
       "notRegisteredHint": "Votre application n'enregistre plus cet abonné.",
       "noSubscribers": "Aucun abonné n'est enregistré pour cet événement.",
       "stacksHidden": "Seuls les messages d'erreur sont affichés. Vous n'avez pas la permission de voir les traces de pile."

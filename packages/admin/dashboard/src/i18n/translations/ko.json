@@ -3146,10 +3146,12 @@
     "tabs": {
       "failed": "실패",
       "queue": "대기열",
+      "delivered": "전달 완료",
       "subscribers": "구독자"
     },
     "status": {
-      "failed": "실패"
+      "failed": "실패",
+      "delivered": "전달 완료"
     },
     "unnamedSubscriber": "이름 없는 구독자",
     "notRegistered": "등록되지 않음",
@@ -3159,10 +3161,13 @@
       "eventId": "이벤트 ID",
       "subscriber": "구독자",
       "failedSubscriber": "실패한 구독자",
+      "handledBy": "처리 주체",
       "error": "오류",
       "createdAt": "생성일",
       "failedAt": "실패 시간",
+      "deliveredAt": "전달 시간",
       "attempts": "시도 횟수",
+      "failedAttempts": "실패한 시도 횟수",
       "orderingKey": "순서 키",
       "keptUntil": "보관 기한",
       "state": "상태",
@@ -3249,6 +3254,22 @@
         "description": "현재 필터 조건과 일치하는 대기 중인 이벤트가 없습니다."
       }
     },
+    "delivered": {
+      "keptFor_other": "전달 후 {{count}}분 동안 보관됩니다.",
+      "subscribers_other": "구독자 {{count}}명",
+      "empty": {
+        "heading": "전달된 이벤트가 없습니다",
+        "description": "구독자가 처리한 이벤트는 잠시 동안 여기에 보관됩니다."
+      },
+      "off": {
+        "heading": "전달된 이벤트는 보관되지 않습니다",
+        "description": "Postgres Event Module의 deliveredRetentionMinutes 옵션을 설정하면 여기에서 확인할 수 있습니다."
+      },
+      "filtered": {
+        "heading": "결과 없음",
+        "description": "현재 필터 조건과 일치하는 전달된 이벤트가 없습니다."
+      }
+    },
     "subscribers": {
       "subtitle": "애플리케이션, 플러그인 및 모듈에 등록된 구독자입니다.",
       "everyEvent": "모든 이벤트",
@@ -3277,6 +3298,7 @@
         "not_run": "실행되지 않음"
       },
       "wontRunAgain": "다시 실행되지 않음",
+      "failedBefore": "이전 시도에서 실패함:",
       "notRegisteredHint": "애플리케이션에 이 구독자가 더 이상 등록되어 있지 않습니다.",
       "noSubscribers": "이 이벤트에 등록된 구독자가 없습니다.",
       "stacksHidden": "오류 메시지만 표시됩니다. 스택 트레이스를 볼 권한이 없습니다."

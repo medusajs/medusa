@@ -3159,10 +3159,12 @@
     "tabs": {
       "failed": "Falliti",
       "queue": "Coda",
+      "delivered": "Consegnati",
       "subscribers": "Subscriber"
     },
     "status": {
-      "failed": "Fallito"
+      "failed": "Fallito",
+      "delivered": "Consegnato"
     },
     "unnamedSubscriber": "Subscriber senza nome",
     "notRegistered": "Non registrato",
@@ -3172,10 +3174,13 @@
       "eventId": "ID evento",
       "subscriber": "Subscriber",
       "failedSubscriber": "Subscriber fallito",
+      "handledBy": "Gestito da",
       "error": "Errore",
       "createdAt": "Creato",
       "failedAt": "Fallito il",
+      "deliveredAt": "Consegnato il",
       "attempts": "Tentativi",
+      "failedAttempts": "Tentativi falliti",
       "orderingKey": "Chiave di ordinamento",
       "keptUntil": "Conservato fino al",
       "state": "Stato",
@@ -3275,6 +3280,24 @@
         "description": "Nessun evento in coda corrisponde ai filtri correnti."
       }
     },
+    "delivered": {
+      "keptFor_one": "Conservato per {{count}} minuto dopo la consegna.",
+      "keptFor_other": "Conservato per {{count}} minuti dopo la consegna.",
+      "subscribers_one": "{{count}} subscriber",
+      "subscribers_other": "{{count}} subscriber",
+      "empty": {
+        "heading": "Nessun evento consegnato",
+        "description": "Gli eventi vengono conservati qui per un po' dopo che i loro subscriber li hanno gestiti."
+      },
+      "off": {
+        "heading": "Gli eventi consegnati non vengono conservati",
+        "description": "Imposta l'opzione deliveredRetentionMinutes del Postgres Event Module per vederli qui."
+      },
+      "filtered": {
+        "heading": "Nessun risultato",
+        "description": "Nessun evento consegnato corrisponde ai filtri correnti."
+      }
+    },
     "subscribers": {
       "subtitle": "I subscriber registrati nella tua applicazione, nei plugin e nei moduli.",
       "everyEvent": "Ogni evento",
@@ -3304,6 +3327,7 @@
         "not_run": "Non eseguito"
       },
       "wontRunAgain": "Non verrà eseguito di nuovo",
+      "failedBefore": "Fallito in un tentativo precedente:",
       "notRegisteredHint": "La tua applicazione non registra più questo subscriber.",
       "noSubscribers": "Nessun subscriber è registrato per questo evento.",
       "stacksHidden": "Vengono mostrati solo i messaggi di errore. Non hai il permesso di vedere gli stack trace."
