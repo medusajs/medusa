@@ -166,6 +166,7 @@ export const dismissItemReturnRequestWorkflow = createWorkflow(
           order_id: orderReturn.order_id,
           return_id: orderReturn.id,
           status: [OrderChangeStatus.PENDING, OrderChangeStatus.REQUESTED],
+          change_type: "return_receive",
         },
       },
       list: false,

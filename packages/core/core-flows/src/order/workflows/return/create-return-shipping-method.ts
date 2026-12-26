@@ -160,6 +160,14 @@ export const createReturnShippingMethodWorkflow = createWorkflow(
       throw_if_key_not_found: true,
     }).config({ name: "order-query" })
 
+    const changeType = transform({ input }, ({ input }) => {
+      if (input.claim_id) {
+        return "claim"
+      }
+
+      return input.exchange_id ? "exchange" : "return_request"
+    })
+
     const orderChange: OrderChangeDTO = useRemoteQueryStep({
       entry_point: "order_change",
       fields: ["id", "status", "version", "actions.*"],
@@ -168,10 +176,17 @@ export const createReturnShippingMethodWorkflow = createWorkflow(
           order_id: orderReturn.order_id,
           return_id: orderReturn.id,
           status: [OrderChangeStatus.PENDING, OrderChangeStatus.REQUESTED],
+          change_type: changeType,
         },
       },
       list: false,
     }).config({ name: "order-change-query" })
+
+    createReturnShippingMethodValidationStep({
+      order,
+      orderReturn,
+      orderChange,
+    })
 
     const shippingOptionFetchInput = transform(
       { orderChange, input, order, orderReturn },
@@ -206,12 +221,6 @@ export const createReturnShippingMethodWorkflow = createWorkflow(
     const translatedShippingOptions = getTranslatedShippingOptionsStep({
       shippingOptions: shippingOptions,
       locale: order.locale!,
-    })
-
-    createReturnShippingMethodValidationStep({
-      order,
-      orderReturn,
-      orderChange,
     })
 
     const shippingMethodInput = transform(
