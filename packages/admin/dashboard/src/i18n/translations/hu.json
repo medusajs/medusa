@@ -3157,10 +3157,12 @@
     "tabs": {
       "failed": "Sikertelen",
       "queue": "Várólista",
+      "delivered": "Kézbesített",
       "subscribers": "Feliratkozók"
     },
     "status": {
-      "failed": "Sikertelen"
+      "failed": "Sikertelen",
+      "delivered": "Kézbesített"
     },
     "unnamedSubscriber": "Névtelen feliratkozó",
     "notRegistered": "Nincs regisztrálva",
@@ -3170,10 +3172,13 @@
       "eventId": "Esemény azonosító",
       "subscriber": "Feliratkozó",
       "failedSubscriber": "Sikertelen feliratkozó",
+      "handledBy": "Kezelő",
       "error": "Hiba",
       "createdAt": "Létrehozva",
       "failedAt": "Sikertelen ekkor",
+      "deliveredAt": "Kézbesítve ekkor",
       "attempts": "Próbálkozások",
+      "failedAttempts": "Sikertelen próbálkozások",
       "orderingKey": "Sorrendi kulcs",
       "keptUntil": "Megőrizve eddig",
       "state": "Állapot",
@@ -3273,6 +3278,24 @@
         "description": "Egyetlen sorban álló esemény sem felel meg a jelenlegi szűrési feltételeknek."
       }
     },
+    "delivered": {
+      "keptFor_one": "Kézbesítés után {{count}} percig megőrizve.",
+      "keptFor_other": "Kézbesítés után {{count}} percig megőrizve.",
+      "subscribers_one": "{{count}} feliratkozó",
+      "subscribers_other": "{{count}} feliratkozó",
+      "empty": {
+        "heading": "Nincsenek kézbesített események",
+        "description": "Az események egy ideig itt maradnak meg, miután a feliratkozóik kezelték őket."
+      },
+      "off": {
+        "heading": "A kézbesített események nem maradnak meg",
+        "description": "Állítsa be a Postgres Event Module deliveredRetentionMinutes opcióját, hogy itt láthassa őket."
+      },
+      "filtered": {
+        "heading": "Nincs találat",
+        "description": "Egyetlen kézbesített esemény sem felel meg a jelenlegi szűrési feltételeknek."
+      }
+    },
     "subscribers": {
       "subtitle": "Az alkalmazásában, bővítményeiben és moduljaiban regisztrált feliratkozók.",
       "everyEvent": "Minden esemény",
@@ -3302,6 +3325,7 @@
         "not_run": "Nem futott le"
       },
       "wontRunAgain": "Nem fut le újra",
+      "failedBefore": "Egy korábbi próbálkozásnál sikertelen:",
       "notRegisteredHint": "Az alkalmazás már nem regisztrálja ezt a feliratkozót.",
       "noSubscribers": "Ehhez az eseményhez nincs regisztrált feliratkozó.",
       "stacksHidden": "Csak a hibaüzenetek láthatók. Nincs jogosultsága a hívási veremkövetések megtekintéséhez."

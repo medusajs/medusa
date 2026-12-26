@@ -3827,10 +3827,12 @@
     "tabs": {
       "failed": "Thất bại",
       "queue": "Hàng đợi",
+      "delivered": "Đã gửi",
       "subscribers": "Trình đăng ký"
     },
     "status": {
-      "failed": "Thất bại"
+      "failed": "Thất bại",
+      "delivered": "Đã gửi"
     },
     "unnamedSubscriber": "Trình đăng ký chưa đặt tên",
     "notRegistered": "Chưa đăng ký",
@@ -3840,10 +3842,13 @@
       "eventId": "ID sự kiện",
       "subscriber": "Trình đăng ký",
       "failedSubscriber": "Trình đăng ký thất bại",
+      "handledBy": "Được xử lý bởi",
       "error": "Lỗi",
       "createdAt": "Ngày tạo",
       "failedAt": "Thất bại lúc",
+      "deliveredAt": "Đã gửi lúc",
       "attempts": "Số lần thử",
+      "failedAttempts": "Số lần thử thất bại",
       "orderingKey": "Khóa thứ tự",
       "keptUntil": "Giữ đến",
       "state": "Trạng thái",
@@ -3930,6 +3935,22 @@
         "description": "Không có sự kiện trong hàng đợi nào khớp với tiêu chí lọc hiện tại."
       }
     },
+    "delivered": {
+      "keptFor_other": "Giữ lại {{count}} phút sau khi gửi.",
+      "subscribers_other": "{{count}} trình đăng ký",
+      "empty": {
+        "heading": "Không có sự kiện đã gửi",
+        "description": "Các sự kiện được giữ lại tại đây một thời gian sau khi trình đăng ký của chúng đã xử lý xong."
+      },
+      "off": {
+        "heading": "Sự kiện đã gửi không được giữ lại",
+        "description": "Đặt tùy chọn deliveredRetentionMinutes của Postgres Event Module để xem chúng tại đây."
+      },
+      "filtered": {
+        "heading": "Không có kết quả",
+        "description": "Không có sự kiện đã gửi nào khớp với tiêu chí lọc hiện tại."
+      }
+    },
     "subscribers": {
       "subtitle": "Các trình đăng ký được đăng ký trong ứng dụng, plugin và module của bạn.",
       "everyEvent": "Mọi sự kiện",
@@ -3958,6 +3979,7 @@
         "not_run": "Chưa chạy"
       },
       "wontRunAgain": "Sẽ không chạy lại",
+      "failedBefore": "Đã thất bại ở lần thử trước:",
       "notRegisteredHint": "Ứng dụng của bạn không còn đăng ký trình đăng ký này.",
       "noSubscribers": "Không có trình đăng ký nào được đăng ký cho sự kiện này.",
       "stacksHidden": "Chỉ hiển thị thông báo lỗi. Bạn không có quyền xem stack trace."

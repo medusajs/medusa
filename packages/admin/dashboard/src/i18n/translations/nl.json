@@ -3157,10 +3157,12 @@
     "tabs": {
       "failed": "Mislukt",
       "queue": "Wachtrij",
+      "delivered": "Afgeleverd",
       "subscribers": "Subscribers"
     },
     "status": {
-      "failed": "Mislukt"
+      "failed": "Mislukt",
+      "delivered": "Afgeleverd"
     },
     "unnamedSubscriber": "Naamloze subscriber",
     "notRegistered": "Niet geregistreerd",
@@ -3170,10 +3172,13 @@
       "eventId": "Event-ID",
       "subscriber": "Subscriber",
       "failedSubscriber": "Mislukte subscriber",
+      "handledBy": "Afgehandeld door",
       "error": "Fout",
       "createdAt": "Aangemaakt",
       "failedAt": "Mislukt op",
+      "deliveredAt": "Afgeleverd op",
       "attempts": "Pogingen",
+      "failedAttempts": "Mislukte pogingen",
       "orderingKey": "Ordeningssleutel",
       "keptUntil": "Bewaard tot",
       "state": "Status",
@@ -3273,6 +3278,24 @@
         "description": "Geen events in de wachtrij voldoen aan de huidige filtercriteria."
       }
     },
+    "delivered": {
+      "keptFor_one": "Bewaard gedurende {{count}} minuut na aflevering.",
+      "keptFor_other": "Bewaard gedurende {{count}} minuten na aflevering.",
+      "subscribers_one": "{{count}} subscriber",
+      "subscribers_other": "{{count}} subscribers",
+      "empty": {
+        "heading": "Geen afgeleverde events",
+        "description": "Events worden hier een tijdje bewaard nadat hun subscribers ze hebben verwerkt."
+      },
+      "off": {
+        "heading": "Afgeleverde events worden niet bewaard",
+        "description": "Stel de deliveredRetentionMinutes-optie van de Postgres Event Module in om ze hier te zien."
+      },
+      "filtered": {
+        "heading": "Geen resultaten",
+        "description": "Geen afgeleverde events voldoen aan de huidige filtercriteria."
+      }
+    },
     "subscribers": {
       "subtitle": "De subscribers die zijn geregistreerd in uw applicatie, plugins en modules.",
       "everyEvent": "Elk event",
@@ -3302,6 +3325,7 @@
         "not_run": "Niet uitgevoerd"
       },
       "wontRunAgain": "Wordt niet opnieuw uitgevoerd",
+      "failedBefore": "Mislukt bij een eerdere poging:",
       "notRegisteredHint": "Uw applicatie registreert deze subscriber niet langer.",
       "noSubscribers": "Er is geen subscriber geregistreerd voor dit event.",
       "stacksHidden": "Alleen foutmeldingen worden getoond. U heeft geen toestemming om stacktraces te bekijken."

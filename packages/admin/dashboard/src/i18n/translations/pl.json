@@ -1567,10 +1567,12 @@
     "tabs": {
       "failed": "Nieudane",
       "queue": "Kolejka",
+      "delivered": "Dostarczone",
       "subscribers": "Subskrybenci"
     },
     "status": {
-      "failed": "Nieudane"
+      "failed": "Nieudane",
+      "delivered": "Dostarczone"
     },
     "unnamedSubscriber": "Subskrybent bez nazwy",
     "notRegistered": "Niezarejestrowany",
@@ -1580,10 +1582,13 @@
       "eventId": "Identyfikator zdarzenia",
       "subscriber": "Subskrybent",
       "failedSubscriber": "Nieudany subskrybent",
+      "handledBy": "Obsłużone przez",
       "error": "Błąd",
       "createdAt": "Utworzono",
       "failedAt": "Nieudane o",
+      "deliveredAt": "Dostarczone o",
       "attempts": "Próby",
+      "failedAttempts": "Nieudane próby",
       "orderingKey": "Klucz kolejności",
       "keptUntil": "Przechowywane do",
       "state": "Stan",
@@ -1709,6 +1714,28 @@
         "description": "Żadne zdarzenia w kolejce nie pasują do bieżących kryteriów filtrowania."
       }
     },
+    "delivered": {
+      "keptFor_one": "Przechowywane przez {{count}} minutę po dostarczeniu.",
+      "keptFor_few": "Przechowywane przez {{count}} minuty po dostarczeniu.",
+      "keptFor_many": "Przechowywane przez {{count}} minut po dostarczeniu.",
+      "keptFor_other": "Przechowywane przez {{count}} minut po dostarczeniu.",
+      "subscribers_one": "{{count}} subskrybent",
+      "subscribers_few": "{{count}} subskrybenci",
+      "subscribers_many": "{{count}} subskrybentów",
+      "subscribers_other": "{{count}} subskrybentów",
+      "empty": {
+        "heading": "Brak dostarczonych zdarzeń",
+        "description": "Zdarzenia są tu przechowywane przez jakiś czas po tym, jak ich subskrybenci je obsłużyli."
+      },
+      "off": {
+        "heading": "Dostarczone zdarzenia nie są przechowywane",
+        "description": "Ustaw opcję deliveredRetentionMinutes modułu zdarzeń Postgres, aby zobaczyć je tutaj."
+      },
+      "filtered": {
+        "heading": "Brak wyników",
+        "description": "Żadne dostarczone zdarzenia nie pasują do bieżących kryteriów filtrowania."
+      }
+    },
     "subscribers": {
       "subtitle": "Subskrybenci zarejestrowani w Twojej aplikacji, wtyczkach i modułach.",
       "everyEvent": "Każde zdarzenie",
@@ -1740,6 +1767,7 @@
         "not_run": "Nie uruchomiono"
       },
       "wontRunAgain": "Nie uruchomi się ponownie",
+      "failedBefore": "Nieudane we wcześniejszej próbie:",
       "notRegisteredHint": "Twoja aplikacja już nie rejestruje tego subskrybenta.",
       "noSubscribers": "Dla tego zdarzenia nie jest zarejestrowany żaden subskrybent.",
       "stacksHidden": "Wyświetlane są tylko komunikaty o błędach. Nie masz uprawnień do wyświetlania stosów wywołań."

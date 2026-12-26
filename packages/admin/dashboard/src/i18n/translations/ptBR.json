@@ -3153,10 +3153,12 @@
     "tabs": {
       "failed": "Falhas",
       "queue": "Fila",
+      "delivered": "Entregues",
       "subscribers": "Assinantes"
     },
     "status": {
-      "failed": "Falhou"
+      "failed": "Falhou",
+      "delivered": "Entregue"
     },
     "unnamedSubscriber": "Assinante sem nome",
     "notRegistered": "Não registrado",
@@ -3166,10 +3168,13 @@
       "eventId": "ID do evento",
       "subscriber": "Assinante",
       "failedSubscriber": "Assinante com falha",
+      "handledBy": "Processado por",
       "error": "Erro",
       "createdAt": "Criado em",
       "failedAt": "Falhou em",
+      "deliveredAt": "Entregue em",
       "attempts": "Tentativas",
+      "failedAttempts": "Tentativas com falha",
       "orderingKey": "Chave de ordenação",
       "keptUntil": "Mantido até",
       "state": "Estado",
@@ -3269,6 +3274,24 @@
         "description": "Nenhum evento na fila corresponde aos critérios de filtro atuais."
       }
     },
+    "delivered": {
+      "keptFor_one": "Mantido por {{count}} minuto após a entrega.",
+      "keptFor_other": "Mantido por {{count}} minutos após a entrega.",
+      "subscribers_one": "{{count}} assinante",
+      "subscribers_other": "{{count}} assinantes",
+      "empty": {
+        "heading": "Nenhum evento entregue",
+        "description": "Os eventos ficam guardados aqui por um tempo depois que seus assinantes os processam."
+      },
+      "off": {
+        "heading": "Eventos entregues não são mantidos",
+        "description": "Defina a opção deliveredRetentionMinutes do Postgres Event Module para vê-los aqui."
+      },
+      "filtered": {
+        "heading": "Nenhum resultado",
+        "description": "Nenhum evento entregue corresponde aos critérios de filtro atuais."
+      }
+    },
     "subscribers": {
       "subtitle": "Os assinantes registrados na sua aplicação, plugins e módulos.",
       "everyEvent": "Todos os eventos",
@@ -3298,6 +3321,7 @@
         "not_run": "Não executado"
       },
       "wontRunAgain": "Não será executado novamente",
+      "failedBefore": "Falhou em uma tentativa anterior:",
       "notRegisteredHint": "Sua aplicação não registra mais este assinante.",
       "noSubscribers": "Nenhum assinante está registrado para este evento.",
       "stacksHidden": "Apenas mensagens de erro são exibidas. Você não tem permissão para ver os stack traces."

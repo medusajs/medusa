@@ -3159,10 +3159,12 @@
     "tabs": {
       "failed": "Fehlgeschlagen",
       "queue": "Warteschlange",
+      "delivered": "Zugestellt",
       "subscribers": "Abonnenten"
     },
     "status": {
-      "failed": "Fehlgeschlagen"
+      "failed": "Fehlgeschlagen",
+      "delivered": "Zugestellt"
     },
     "unnamedSubscriber": "Abonnent ohne Namen",
     "notRegistered": "Nicht registriert",
@@ -3172,10 +3174,13 @@
       "eventId": "Ereignis-ID",
       "subscriber": "Abonnent",
       "failedSubscriber": "Fehlgeschlagener Abonnent",
+      "handledBy": "Verarbeitet von",
       "error": "Fehler",
       "createdAt": "Erstellt",
       "failedAt": "Fehlgeschlagen am",
+      "deliveredAt": "Zugestellt am",
       "attempts": "Versuche",
+      "failedAttempts": "Fehlgeschlagene Versuche",
       "orderingKey": "Reihenfolgeschlüssel",
       "keptUntil": "Aufbewahrt bis",
       "state": "Status",
@@ -3275,6 +3280,24 @@
         "description": "Keine Ereignisse in der Warteschlange entsprechen den aktuellen Filterkriterien."
       }
     },
+    "delivered": {
+      "keptFor_one": "Wird {{count}} Minute nach der Zustellung aufbewahrt.",
+      "keptFor_other": "Wird {{count}} Minuten nach der Zustellung aufbewahrt.",
+      "subscribers_one": "{{count}} Abonnent",
+      "subscribers_other": "{{count}} Abonnenten",
+      "empty": {
+        "heading": "Keine zugestellten Ereignisse",
+        "description": "Ereignisse werden hier eine Zeit lang aufbewahrt, nachdem ihre Abonnenten sie verarbeitet haben."
+      },
+      "off": {
+        "heading": "Zugestellte Ereignisse werden nicht aufbewahrt",
+        "description": "Setzen Sie die Option deliveredRetentionMinutes des Postgres Event Module, um sie hier anzuzeigen."
+      },
+      "filtered": {
+        "heading": "Keine Ergebnisse",
+        "description": "Keine zugestellten Ereignisse entsprechen den aktuellen Filterkriterien."
+      }
+    },
     "subscribers": {
       "subtitle": "Die Abonnenten, die in Ihrer Anwendung, in Plugins und in Modulen registriert sind.",
       "everyEvent": "Jedes Ereignis",
@@ -3304,6 +3327,7 @@
         "not_run": "Nicht ausgeführt"
       },
       "wontRunAgain": "Wird nicht erneut ausgeführt",
+      "failedBefore": "Bei einem früheren Versuch fehlgeschlagen:",
       "notRegisteredHint": "Ihre Anwendung registriert diesen Abonnenten nicht mehr.",
       "noSubscribers": "Für dieses Ereignis ist kein Abonnent registriert.",
       "stacksHidden": "Nur Fehlermeldungen werden angezeigt. Sie haben keine Berechtigung, Stack-Traces einzusehen."
