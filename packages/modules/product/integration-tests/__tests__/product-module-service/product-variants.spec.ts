@@ -60,6 +60,67 @@ moduleIntegrationTestRunner<IProductModuleService>({
         jest.clearAllMocks()
       })
 
+      describe("variant images", () => {
+        let product: ProductDTO
+        let variants: ProductVariantDTO[]
+
+        const listImages = async (variantId: string) => {
+          const [variant] = await service.listProductVariants(
+            { id: variantId },
+            { relations: ["images"] }
+          )
+          return variant.images!
+        }
+
+        beforeEach(async () => {
+          product = await service.createProducts({
+            title: "product with variant images",
+            options: [{ title: "size", values: ["s", "m"] }],
+            images: [
+              { url: "https://via.placeholder.com/100" },
+              { url: "https://via.placeholder.com/200" },
+            ],
+          } as CreateProductDTO)
+
+          variants = await service.createProductVariants(
+            ["s", "m"].map((size) => ({
+              title: size,
+              product_id: product.id,
+              options: { size },
+            })) as CreateProductVariantDTO[]
+          )
+
+          await service.addImageToVariant([
+            { variant_id: variants[1].id, image_id: product.images[1].id },
+          ])
+        })
+
+        it("should not load the variants linked to the images", async () => {
+          const images = await listImages(variants[1].id)
+
+          expect(images).toHaveLength(2)
+          for (const image of images) {
+            expect(image).not.toHaveProperty("variants")
+          }
+        })
+
+        it("should return an image to all variants when it's only linked to a deleted variant", async () => {
+          expect(await listImages(variants[0].id)).toHaveLength(1)
+
+          await service.softDeleteProductVariants([variants[1].id])
+
+          expect(await listImages(variants[0].id)).toHaveLength(2)
+        })
+
+        it("should return an image to all variants when its link is soft-deleted", async () => {
+          await MikroOrmWrapper.forkManager().execute(
+            `update product_variant_product_image set deleted_at = now()`
+          )
+
+          expect(await listImages(variants[0].id)).toHaveLength(2)
+        })
+      })
+
       describe("listAndCountVariants", () => {
         it("should return variants and count queried by ID", async () => {
           const results = await service.listAndCountProductVariants({
