@@ -17,7 +17,7 @@ export const deleteShippingOptionRulesStep = createStep(
     { container }
   ) => {
     if (!input.ids?.length) {
-      return
+      return new StepResponse([], [])
     }
 
     const { ids } = input
