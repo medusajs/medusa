@@ -1,6 +1,13 @@
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
-import { updateProductsWorkflow } from "@medusajs/core-flows"
-import { MedusaError, Modules } from "@medusajs/framework/utils"
+import {
+  deleteProductsWorkflow,
+  updateProductsWorkflow,
+} from "@medusajs/core-flows"
+import {
+  ContainerRegistrationKeys,
+  MedusaError,
+  Modules,
+} from "@medusajs/framework/utils"
 import {
   adminHeaders,
   createAdminUser,
@@ -28,6 +35,51 @@ medusaIntegrationTestRunner({
     let newTag
 
     let shippingProfile
+
+    const uploadedFileIds: string[] = []
+
+    const createAsset = async () => {
+      const { id, asset } = await getContainer()
+        .resolve(Modules.FILE)
+        .createFiles({
+          filename: "shirt.png",
+          mimeType: "image/png",
+          content: Buffer.from("shirt").toString("base64"),
+          access: "public",
+        })
+      uploadedFileIds.push(id)
+      return asset!
+    }
+
+    const retrieveImageAssets = async (productId: string) => {
+      const { data } = await getContainer()
+        .resolve(ContainerRegistrationKeys.QUERY)
+        .graph({
+          entity: "product",
+          fields: ["images.id", "images.url", "images.assets.id"],
+          filters: { id: productId },
+        })
+
+      return data[0].images.map((image) => ({
+        url: image.url,
+        asset_ids: image.assets.map((asset) => asset.id),
+      }))
+    }
+
+    const retrieveReferences = async (assetId: string) =>
+      (await api.get(`/admin/assets/${assetId}/references`, adminHeaders)).data
+        .references
+
+    afterEach(async () => {
+      // Removes the files that the local provider wrote to disk.
+      const fileModule = getContainer().resolve(Modules.FILE)
+      const fileIds = uploadedFileIds.splice(0)
+      const assets = await fileModule.listAssets({ file_id: fileIds })
+      await fileModule.deleteAssetReferences({
+        asset_id: assets.map((asset) => asset.id),
+      })
+      await fileModule.deleteFiles(fileIds)
+    })
 
     beforeAll(async () => {
       await createAdminUser(dbConnection, adminHeaders, getContainer())
@@ -2464,6 +2516,258 @@ medusaIntegrationTestRunner({
           })
         })
 
+        describe("when images use assets", () => {
+          const externalUrl = "https://test.com/external.png"
+          let asset
+
+          const createProductWithImages = async (images: { url: string }[]) =>
+            (
+              await api.post(
+                "/admin/products",
+                {
+                  title: "Product with assets",
+                  shipping_profile_id: shippingProfile.id,
+                  options: [{ title: "size", values: ["large"] }],
+                  images,
+                },
+                adminHeaders
+              )
+            ).data.product
+
+          const updateImages = async (
+            productId: string,
+            images: { id?: string; url: string }[]
+          ) =>
+            (
+              await api.post(
+                `/admin/products/${productId}`,
+                { images },
+                adminHeaders
+              )
+            ).data.product
+
+          beforeEach(async () => {
+            asset = await createAsset()
+          })
+
+          it("references the asset whose URL an image is created with", async () => {
+            const product = await createProductWithImages([
+              { url: asset.url },
+              { url: externalUrl },
+            ])
+
+            expect(product.thumbnail).toEqual(asset.url)
+            expect(await retrieveImageAssets(product.id)).toEqual([
+              { url: asset.url, asset_ids: [asset.id] },
+              { url: externalUrl, asset_ids: [] },
+            ])
+            expect(await retrieveReferences(asset.id)).toEqual([
+              {
+                id: expect.stringMatching(/^assetref_/),
+                asset_id: asset.id,
+                reference: "product_image",
+                reference_id: product.images[0].id,
+                created_at: expect.any(String),
+              },
+            ])
+
+            const response = await api.get(
+              `/admin/products/${product.id}?fields=*images.assets`,
+              adminHeaders
+            )
+            expect(
+              response.data.product.images.map((image) => image.assets)
+            ).toEqual([
+              [expect.objectContaining({ id: asset.id, url: asset.url })],
+              [],
+            ])
+          })
+
+          it("references the assets of updated images", async () => {
+            const otherAsset = await createAsset()
+            const product = await createProductWithImages([
+              { url: externalUrl },
+            ])
+
+            await updateImages(product.id, [
+              { id: product.images[0].id, url: asset.url },
+              { url: otherAsset.url },
+            ])
+
+            expect(await retrieveImageAssets(product.id)).toEqual([
+              { url: asset.url, asset_ids: [asset.id] },
+              { url: otherAsset.url, asset_ids: [otherAsset.id] },
+            ])
+          })
+
+          it("deletes the reference of a removed image and keeps the asset", async () => {
+            const product = await createProductWithImages([{ url: asset.url }])
+
+            await updateImages(product.id, [])
+
+            expect(await retrieveReferences(asset.id)).toEqual([])
+            const { data } = await api.get(
+              `/admin/assets/${asset.id}`,
+              adminHeaders
+            )
+            expect(data.asset.id).toEqual(asset.id)
+          })
+
+          it("updates the reference when the URL of an image changes", async () => {
+            const otherAsset = await createAsset()
+            const product = await createProductWithImages([{ url: asset.url }])
+            const imageId = product.images[0].id
+
+            await updateImages(product.id, [
+              { id: imageId, url: otherAsset.url },
+            ])
+
+            expect(await retrieveReferences(asset.id)).toEqual([])
+            expect(await retrieveReferences(otherAsset.id)).toEqual([
+              expect.objectContaining({ reference_id: imageId }),
+            ])
+
+            await updateImages(product.id, [{ id: imageId, url: externalUrl }])
+
+            expect(await retrieveReferences(otherAsset.id)).toEqual([])
+          })
+
+          it("keeps referencing assets when images are sent again by URL without IDs", async () => {
+            const product = await createProductWithImages([
+              { url: asset.url },
+              { url: externalUrl },
+            ])
+
+            const updated = await updateImages(product.id, [
+              { url: asset.url },
+              { url: externalUrl },
+            ])
+
+            expect(updated.images[0].id).not.toEqual(product.images[0].id)
+            expect(await retrieveReferences(asset.id)).toEqual([
+              expect.objectContaining({ reference_id: updated.images[0].id }),
+            ])
+          })
+
+          it("keeps the reference when the update has no images", async () => {
+            const product = await createProductWithImages([{ url: asset.url }])
+
+            await api.post(
+              `/admin/products/${product.id}`,
+              { title: "Renamed" },
+              adminHeaders
+            )
+
+            expect(await retrieveReferences(asset.id)).toHaveLength(1)
+          })
+
+          it("creates a reference for each image that uses the same asset", async () => {
+            const product = await createProductWithImages([
+              { url: asset.url },
+              { url: asset.url },
+            ])
+
+            const references = await retrieveReferences(asset.id)
+            expect(references.map((r) => r.reference_id).sort()).toEqual(
+              product.images.map((image) => image.id).sort()
+            )
+
+            await updateImages(product.id, [
+              { id: product.images[0].id, url: asset.url },
+            ])
+
+            expect(await retrieveReferences(asset.id)).toEqual([
+              expect.objectContaining({ reference_id: product.images[0].id }),
+            ])
+          })
+
+          it("references assets in a batch request", async () => {
+            const product = await createProductWithImages([
+              { url: externalUrl },
+            ])
+
+            const { data } = await api.post(
+              "/admin/products/batch",
+              {
+                create: [
+                  {
+                    title: "Batch product",
+                    shipping_profile_id: shippingProfile.id,
+                    options: [{ title: "size", values: ["large"] }],
+                    images: [{ url: asset.url }],
+                  },
+                ],
+                update: [{ id: product.id, images: [{ url: asset.url }] }],
+              },
+              adminHeaders
+            )
+
+            const references = await retrieveReferences(asset.id)
+            expect(references.map((r) => r.reference_id).sort()).toEqual(
+              [
+                data.created[0].images[0].id,
+                data.updated[0].images[0].id,
+              ].sort()
+            )
+          })
+
+          describe("when the product is deleted", () => {
+            let rejectDeletion = false
+
+            // Hook handlers can't be deregistered, so this one is gated on a flag
+            deleteProductsWorkflow.hooks.productsDeleted(() => {
+              if (rejectDeletion) {
+                throw new MedusaError(
+                  MedusaError.Types.NOT_ALLOWED,
+                  "Product deletion rejected"
+                )
+              }
+            })
+
+            afterEach(() => {
+              rejectDeletion = false
+            })
+
+            it("deletes the reference and keeps the asset", async () => {
+              const product = await createProductWithImages([
+                { url: asset.url },
+              ])
+
+              await api.delete(`/admin/products/${product.id}`, adminHeaders)
+
+              expect(await retrieveReferences(asset.id)).toEqual([])
+              const { data } = await api.get(
+                `/admin/assets/${asset.id}`,
+                adminHeaders
+              )
+              expect(data.asset.id).toEqual(asset.id)
+            })
+
+            it("restores the reference if the deletion fails", async () => {
+              const product = await createProductWithImages([
+                { url: asset.url },
+              ])
+              const referencesBefore = await retrieveReferences(asset.id)
+              rejectDeletion = true
+
+              const { response } = await api
+                .delete(`/admin/products/${product.id}`, adminHeaders)
+                .catch((e) => e)
+
+              expect(response.data.message).toEqual("Product deletion rejected")
+              expect(await retrieveReferences(asset.id)).toEqual(
+                referencesBefore.map((reference) => ({
+                  ...reference,
+                  created_at: expect.any(String),
+                }))
+              )
+              expect(await retrieveImageAssets(product.id)).toEqual([
+                { url: asset.url, asset_ids: [asset.id] },
+              ])
+            })
+          })
+        })
+
         it("updating the product without variants keeps the variants and prices intact", async () => {
           const payload = {
             title: "Test an update",
@@ -2647,6 +2951,52 @@ medusaIntegrationTestRunner({
             expect(product.variants).toEqual([
               expect.objectContaining({ id: variantId, thumbnail }),
             ])
+          })
+
+          it("restores the references of images to assets", async () => {
+            const [asset, otherAsset] = [
+              await createAsset(),
+              await createAsset(),
+            ]
+            const { images } = (
+              await api.post(
+                `/admin/products/${baseProduct.id}`,
+                { images: [{ url: asset.url }] },
+                adminHeaders
+              )
+            ).data.product
+            const referencesBefore = await retrieveReferences(asset.id)
+            expect(referencesBefore).toHaveLength(1)
+
+            for (const update of [
+              [{ url: otherAsset.url }],
+              [{ id: images[0].id, url: otherAsset.url }],
+              [],
+            ]) {
+              rejectUpdates = true
+
+              const error = await api
+                .post(
+                  `/admin/products/${baseProduct.id}`,
+                  { images: update },
+                  adminHeaders
+                )
+                .catch((e) => e)
+
+              expect(error.response.data.message).toEqual(
+                "Product update rejected"
+              )
+              expect(await retrieveReferences(asset.id)).toEqual(
+                referencesBefore.map((reference) => ({
+                  ...reference,
+                  created_at: expect.any(String),
+                }))
+              )
+              expect(await retrieveReferences(otherAsset.id)).toEqual([])
+              expect(await retrieveImageAssets(baseProduct.id)).toEqual([
+                { url: asset.url, asset_ids: [asset.id] },
+              ])
+            }
           })
         })
 
