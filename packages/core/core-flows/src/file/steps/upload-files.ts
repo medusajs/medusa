@@ -34,13 +34,33 @@ export type UploadFilesStepInput = {
      * import data.
      */
     access: "public" | "private"
+    /**
+     * The alternative text that describes the file. It's stored in the file's asset.
+     *
+     * @since 2.26.0
+     */
+    alt_text?: string | null
+    /**
+     * Custom data in key-value pairs. It's stored in the file's asset.
+     *
+     * @since 2.26.0
+     */
+    metadata?: Record<string, unknown> | null
+    /**
+     * Whether to record the file as an asset. Defaults to `true`. Pass `false` for
+     * temporary files.
+     *
+     * @since 2.26.0
+     */
+    track?: boolean
   }[]
 }
 
 export const uploadFilesStepId = "upload-files"
 /**
  * This step uploads one or more files using the installed
- * [File Module Provider](https://docs.medusajs.com/resources/infrastructure-modules/file).
+ * [File Module Provider](https://docs.medusajs.com/resources/infrastructure-modules/file),
+ * and records each of them as an asset. The asset is returned in the file's `asset` property.
  *
  * @example
  * const data = uploadFilesStep({

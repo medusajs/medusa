@@ -11,7 +11,11 @@ export const deleteFilesStepId = "delete-files"
 /**
  * This step deletes one or more files using the installed
  * [File Module Provider](https://docs.medusajs.com/resources/infrastructure-modules/file). The files
- * will be removed from the database and the storage.
+ * will be removed from the database and the storage. It can't be undone, so the step must be the
+ * last one in a workflow.
+ *
+ * If any of the files is used by other records, such as product images, or was stored by another File Module
+ * Provider, the step throws an error and no files are deleted.
  *
  * @example
  * const data = deleteFilesStep([
