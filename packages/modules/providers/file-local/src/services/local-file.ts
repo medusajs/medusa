@@ -3,6 +3,7 @@ import {
   AbstractFileProviderService,
   MedusaError,
 } from "@medusajs/framework/utils"
+import { randomBytes } from "crypto"
 import { createReadStream, createWriteStream } from "fs"
 import fs from "fs/promises"
 import path from "path"
@@ -74,13 +75,7 @@ export class LocalFileService extends AbstractFileProviderService {
       file.access === "public" ? this.uploadDir_ : this.privateUploadDir_
     await this.ensureDirExists(baseDir, parsedFilename.dir)
 
-    const fileKey = path.join(
-      parsedFilename.dir,
-      // We prepend "private" to the file key so deletions and presigned URLs can know which folder to look into
-      `${file.access === "public" ? "" : "private-"}${Date.now()}-${
-        parsedFilename.base
-      }`
-    )
+    const fileKey = this.buildFileKey(parsedFilename, file.access)
 
     const filePath = this.getUploadFilePath(baseDir, fileKey)
     const fileUrl = this.getUploadFileUrl(fileKey)
@@ -113,13 +108,7 @@ export class LocalFileService extends AbstractFileProviderService {
       fileData.access === "public" ? this.uploadDir_ : this.privateUploadDir_
     await this.ensureDirExists(baseDir, parsedFilename.dir)
 
-    const fileKey = path.join(
-      parsedFilename.dir,
-      // We prepend "private" to the file key so deletions and presigned URLs can know which folder to look into
-      `${fileData.access === "public" ? "" : "private-"}${Date.now()}-${
-        parsedFilename.base
-      }`
-    )
+    const fileKey = this.buildFileKey(parsedFilename, fileData.access)
 
     const filePath = this.getUploadFilePath(baseDir, fileKey)
     const fileUrl = this.getUploadFileUrl(fileKey)
@@ -235,6 +224,18 @@ export class LocalFileService extends AbstractFileProviderService {
       url: "/admin/uploads",
       key: fileData.filename,
     }
+  }
+
+  private buildFileKey = (
+    { dir, base }: path.ParsedPath,
+    access?: FileTypes.FileAccessPermission
+  ) => {
+    // We prepend "private" to the file key so deletions and presigned URLs can know which folder to look into
+    const prefix = access === "public" ? "" : "private-"
+    // Same-named files can be uploaded in the same millisecond, so the timestamp alone isn't unique
+    const uniqueId = `${Date.now()}-${randomBytes(4).toString("hex")}`
+
+    return path.join(dir, `${prefix}${uniqueId}-${base}`)
   }
 
   private getUploadFilePath = (baseDir: string, fileKey: string) => {

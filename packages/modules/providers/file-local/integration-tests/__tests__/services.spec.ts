@@ -117,6 +117,51 @@ describe("Local File Plugin", () => {
     await expect(fs.access(filePath)).rejects.toThrow()
   })
 
+  it("keeps every file when same-named files are uploaded at the same time", async () => {
+    const now = jest.spyOn(Date, "now").mockReturnValue(1700000000000)
+
+    try {
+      const file = { filename: "image.txt", mimeType: "text/plain" }
+      const upload = (content: string) =>
+        localService.upload({
+          ...file,
+          content: Buffer.from(content).toString("base64"),
+          access: "public",
+        })
+      const uploadStream = async (content: string) => {
+        const { writeStream, promise } = await localService.getUploadStream({
+          ...file,
+          access: "public",
+        })
+        writeStream.end(content)
+        return await promise
+      }
+
+      const contents = ["one", "two", "three", "four"]
+      const results = await Promise.all([
+        upload("one"),
+        upload("two"),
+        uploadStream("three"),
+        uploadStream("four"),
+      ])
+
+      const keys = results.map((result) => result.key)
+      expect(new Set(keys).size).toEqual(4)
+      keys.forEach((key) =>
+        expect(key).toMatch(/^1700000000000-[a-f0-9]{8}-image\.txt$/)
+      )
+
+      const stored = await Promise.all(
+        keys.map((fileKey) => localService.getAsBuffer({ fileKey }))
+      )
+      expect(stored.map((buffer) => buffer.toString())).toEqual(contents)
+
+      await localService.delete(keys.map((fileKey) => ({ fileKey })))
+    } finally {
+      now.mockRestore()
+    }
+  })
+
   it("doesn't create directories outside the upload directory", async () => {
     const escapedDir = path.join(uploadDir, "../../escaped-dir")
 
@@ -166,7 +211,9 @@ describe("Local File Plugin", () => {
         access: "private",
       })
 
-      expect(resp.key).toMatch(/^invoices[\\/]private-\d+-test\.txt$/)
+      expect(resp.key).toMatch(
+        /^invoices[\\/]private-\d+-[a-f0-9]{8}-test\.txt$/
+      )
 
       const filePath = path.join(privateDir, resp.key)
       expect(await fs.readFile(filePath)).toEqual(content)
