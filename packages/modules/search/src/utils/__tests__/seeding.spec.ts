@@ -507,6 +507,90 @@ describe("search index seeding", () => {
     })
   })
 
+  describe("a product updated while a swap is being built", () => {
+    // The update lands after the catch-up pass read its changes but before
+    // the swap, so the event that carried it was written to the old version.
+    const updatedAfterCatchUp = () => {
+      const products = [
+        { id: "1", status: "published", updated_at: new Date(0) },
+      ]
+      let updated = false
+
+      const index = definition("product", async function* ({ catchup }: any) {
+        const documents = products
+          .filter((product) => !catchup || product.updated_at >= catchup.since)
+          .map(({ updated_at, ...document }) => document)
+
+        if (catchup && !updated) {
+          updated = true
+          products[0] = { id: "1", status: "draft", updated_at: new Date() }
+        }
+
+        if (documents.length) {
+          yield [{ action: "upsert", documents }]
+        }
+      })
+
+      return index
+    }
+
+    const lastWritten = (
+      context: ReturnType<typeof buildContext>,
+      physicalName: string,
+      id: string
+    ) =>
+      context.provider.upsertDocuments.mock.calls
+        .map(([call]) => call)
+        .filter((call) => call.index === physicalName)
+        .flatMap((call) => call.documents)
+        .filter((document) => document.id === id)
+        .pop()
+
+    it("should hold the update in the version a reindex swaps in", async () => {
+      const context = buildContext({
+        indexes: [updatedAfterCatchUp()],
+        locking: passthroughLocking(),
+      })
+
+      await reindexIndexes(context as any, { index: "product" })
+
+      expect(context.records[0].active_version).toBe(2)
+      expect(lastWritten(context, "product_v2", "1")).toEqual({
+        id: "1",
+        status: "draft",
+      })
+    })
+
+    it("should hold the update in the version a startup seed swaps in", async () => {
+      const context = buildContext({
+        indexes: [updatedAfterCatchUp()],
+        locking: passthroughLocking(),
+      })
+
+      context.versions[0].status = SearchIndexState.READY
+      context.versions.push({
+        id: "ver_2",
+        search_index_id: "idx_1",
+        version: 2,
+        provider: "test",
+        physical_name: "product_v2",
+        definition_hash: "abcdef0123456789abcdef0123456789",
+        status: SearchIndexState.PENDING,
+      })
+
+      await executeSeedPlan(
+        context as any,
+        await createSeedPlan(context as any)
+      )
+
+      expect(context.records[0].active_version).toBe(2)
+      expect(lastWritten(context, "product_v2", "1")).toEqual({
+        id: "1",
+        status: "draft",
+      })
+    })
+  })
+
   describe("when the lock cannot be acquired", () => {
     it("should skip the index without touching its records", async () => {
       const index = definition("product", async function* () {})
