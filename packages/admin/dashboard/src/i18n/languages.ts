@@ -225,6 +225,12 @@ export const languages: Language[] = [
     date_locale: id,
   },
   {
+    code: "kmr",
+    display_name: "Kurdî (Kurmancî)",
+    ltr: true,
+    date_locale: enUS,
+  },
+  {
     code: "ko",
     display_name: "한국어",
     ltr: true,
@@ -247,11 +253,5 @@ export const languages: Language[] = [
     display_name: "Swedish",
     ltr: true,
     date_locale: sv,
-  },
-  {
-    code: "kmr",
-    display_name: "Kurdî (Kurmancî)",
-    ltr: true,
-    date_locale: enUS,
   },
 ]

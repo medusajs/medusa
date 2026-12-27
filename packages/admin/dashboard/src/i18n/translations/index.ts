@@ -27,13 +27,13 @@ import cs from "./cs.json"
 import ru from "./ru.json"
 import lt from "./lt.json"
 import vi from "./vi.json"
+import kmr from "./kmr.json"
 import ko from "./ko.json"
 import nl from "./nl.json"
 import bs from "./bs.json"
 import id from "./id.json"
 import zhTW from "./zhTW.json"
 import sv from "./sv.json"
-import kmr from "./kmr.json"
 
 export default {
   bs: {
@@ -126,6 +126,9 @@ export default {
   vi: {
     translation: vi,
   },
+  kmr: {
+    translation: kmr,
+  },
   ko: {
     translation: ko,
   },
@@ -140,8 +143,5 @@ export default {
   },
   sv: {
     translation: sv,
-  },
-  kmr: {
-    translation: kmr,
   },
 }
