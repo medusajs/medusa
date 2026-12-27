@@ -46,6 +46,12 @@ export const languages: Language[] = [
     date_locale: bs,
   },
   {
+    code: "ckb",
+    display_name: "کوردی (سۆرانی)",
+    ltr: false,
+    date_locale: ckb,
+  },
+  {
     code: "bg",
     display_name: "Български",
     ltr: true,
@@ -248,11 +254,5 @@ export const languages: Language[] = [
     display_name: "Swedish",
     ltr: true,
     date_locale: sv,
-  },
-  {
-    code: "ckb",
-    display_name: "کوردی (سۆرانی)",
-    ltr: false,
-    date_locale: ckb,
   },
 ]

@@ -30,14 +30,17 @@ import vi from "./vi.json"
 import ko from "./ko.json"
 import nl from "./nl.json"
 import bs from "./bs.json"
+import ckb from "./ckb.json"
 import id from "./id.json"
 import zhTW from "./zhTW.json"
 import sv from "./sv.json"
-import ckb from "./ckb.json"
 
 export default {
   bs: {
     translation: bs,
+  },
+  ckb: {
+    translation: ckb,
   },
   bg: {
     translation: bg,
@@ -140,8 +143,5 @@ export default {
   },
   sv: {
     translation: sv,
-  },
-  ckb: {
-    translation: ckb,
   },
 }
