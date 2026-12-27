@@ -248,4 +248,10 @@ export const languages: Language[] = [
     ltr: true,
     date_locale: sv,
   },
+  {
+    code: "kmr",
+    display_name: "Kurdî (Kurmancî)",
+    ltr: true,
+    date_locale: enUS,
+  },
 ]

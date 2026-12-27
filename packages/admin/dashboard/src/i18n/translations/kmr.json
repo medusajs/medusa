@@ -1,0 +1,4415 @@
+{
+  "$schema": "./$schema.json",
+  "general": {
+    "fullList": "Hemû",
+    "ascending": "Berjor",
+    "descending": "Berjêr",
+    "showPassword": "Şîfreyê nîşan bide",
+    "hidePassword": "Şîfreyê veşêre",
+    "add": "Zêde bike",
+    "start": "Destpêk",
+    "end": "Dawî",
+    "open": "Veke",
+    "close": "Bigire",
+    "apply": "Bisepîne",
+    "range": "Navber",
+    "search": "Lêgerîn",
+    "original": "Resen",
+    "of": "ji",
+    "results": "encam",
+    "pages": "rûpel",
+    "next": "Pêş",
+    "prev": "Paş",
+    "is": "ye",
+    "timeline": "Rêzdem",
+    "success": "Serkeftî",
+    "warning": "Hişyarî",
+    "tip": "Şîret",
+    "error": "Çewtî",
+    "select": "Hilbijêre",
+    "selectAll": "Hemûyan hilbijêre",
+    "unselectAll": "Hemû hilbijartinan rake",
+    "selected": "Hilbijartî",
+    "enabled": "Çalak",
+    "disabled": "Neçalak",
+    "expired": "Demborî",
+    "active": "Çalak",
+    "revoked": "Betalkirî",
+    "new": "Nû",
+    "modified": "Guhertî",
+    "added": "Zêdekirî",
+    "removed": "Rakirî",
+    "remaining": "Mayî",
+    "admin": "Rêveber",
+    "store": "Firoşgeh",
+    "rank": "Rêz",
+    "details": "Hûrgulî",
+    "items_one": "{{count}} hêman",
+    "items_other": "{{count}} hêman",
+    "values_one": "{{count}} nirx",
+    "values_other": "{{count}} nirx",
+    "countSelected": "{{count}} hilbijartî",
+    "countOfTotalSelected": "{{count}} ji {{total}} hilbijartî",
+    "plusCount": "+ {{count}}",
+    "plusCountMore": "+ {{count}} zêdetir",
+    "areYouSure": "Tu piştrast î?",
+    "areYouSureDescription": "Tu li ber jêbirina {{entity}} {{title}} yî. Ev çalakî nikare were paşvegerandin.",
+    "noRecordsFound": "Ti tomar nehat dîtin",
+    "typeToConfirm": "Ji kerema xwe {val} binivîse da ku piştrast bikî:",
+    "noResultsTitle": "Ti encam tune",
+    "noResultsMessage": "Biceribîne parzûn an jî lêgerînê biguherînî",
+    "noSearchResults": "Encama lêgerînê tune",
+    "noSearchResultsFor": "Ti encama lêgerînê ji bo <0>'{{query}}'</0> tune",
+    "noRecordsTitle": "Ti tomar tune",
+    "noRecordsMessage": "Tomarên ku werin nîşandan tune ne",
+    "noRecordsMessageFiltered": "Tomarên ku li gorî parzûnan bin tune ne",
+    "unsavedChangesTitle": "Tu piştrast î ku dixwazî ji vê formê derkevî?",
+    "unsavedChangesDescription": "Guhertinên te yên netomarkirî hene ku eger tu ji vê formê derkevî dê winda bibin.",
+    "includesTaxTooltip": "Bihayên di vê stûnê de bacê dihewînin.",
+    "excludesTaxTooltip": "Bihayên di vê stûnê de bê bac in.",
+    "noMoreData": "Zêdetir dane tune",
+    "quantityPrice": "Bihayê li gorî hejmarê",
+    "exclusive": "Taybetî berhemê",
+    "global": "Giştî"
+  },
+  "json": {
+    "header": "JSON",
+    "expand": "{{title}} fireh bike",
+    "numberOfKeys_one": "{{count}} mifte",
+    "numberOfKeys_other": "{{count}} mifte",
+    "drawer": {
+      "header_one": "JSON <0>· {{count}} mifte</0>",
+      "header_other": "JSON <0>· {{count}} mifte</0>",
+      "description": "Daneyên JSON ên vê hêmanê bibîne."
+    }
+  },
+  "metadata": {
+    "header": "Daneyên pêvek (metadata)",
+    "numberOfKeys_one": "{{count}} mifte",
+    "numberOfKeys_other": "{{count}} mifte",
+    "edit": {
+      "header": "Daneyên pêvek (metadata) biguherîne",
+      "description": "Daneyên pêvek (metadata) ên vê hêmanê biguherîne.",
+      "successToast": "Daneyên pêvek (metadata) bi serkeftî hatin nûvekirin.",
+      "actions": {
+        "insertRowAbove": "Rêzê li jor zêde bike",
+        "insertRowBelow": "Rêzê li jêr zêde bike",
+        "deleteRow": "Rêzê jê bibe",
+        "addRow": "Rêz zêde bike"
+      },
+      "labels": {
+        "key": "Mifte",
+        "value": "Nirx"
+      },
+      "complexRow": {
+        "label": "Hin rêz neçalak in",
+        "description": "Di vê hêmanê de daneyên pêvek (metadata) ên ne-sade hene, wekî rêzik (array) an objeyan, ku li vir nayên guhertin. Ji bo guhertina rêzên neçalak, rasterast API bi kar bîne.",
+        "tooltip": "Ev rêz neçalak e ji ber ku daneyên ne-sade dihewîne."
+      }
+    }
+  },
+  "validation": {
+    "mustBeInt": "Divê nirx hejmareke tam be.",
+    "mustBePositive": "Divê nirx hejmareke erênî be."
+  },
+  "actions": {
+    "save": "Tomar bike",
+    "saveChanges": "Guhertinan tomar bike",
+    "saveAsDraft": "Wekî pêşnivîs tomar bike",
+    "saveAndClose": "Tomar bike û bigire",
+    "copy": "Kopî bike",
+    "copied": "Hate kopîkirin",
+    "duplicate": "Dubare bike",
+    "publish": "Biweşîne",
+    "create": "Biafirîne",
+    "delete": "Jê bibe",
+    "remove": "Rake",
+    "revoke": "Betal bike",
+    "cancel": "Betal bike",
+    "forceConfirm": "Bi darê zorê piştrast bike",
+    "continueEdit": "Guhertinê berdewam bike",
+    "enable": "Çalak bike",
+    "disable": "Neçalak bike",
+    "undo": "Paşve vegerîne",
+    "complete": "Temam bike",
+    "viewDetails": "Hûrguliyan bibîne",
+    "back": "Paş",
+    "close": "Bigire",
+    "showMore": "Zêdetir nîşan bide",
+    "continue": "Berdewam bike",
+    "continueWithEmail": "Bi E-nameyê berdewam bike",
+    "idCopiedToClipboard": "ID li panoyê hate kopîkirin",
+    "editVariantImages": "Wêneyên guhertoyê biguherîne",
+    "editImages": "Wêneyan biguherîne",
+    "addReason": "Sedem zêde bike",
+    "addNote": "Têbînî zêde bike",
+    "reset": "Ji nû ve mîheng bike",
+    "confirm": "Piştrast bike",
+    "edit": "Biguherîne",
+    "view": "Bibîne",
+    "addItems": "Hêmanan zêde bike",
+    "download": "Daxe",
+    "clear": "Paqij bike",
+    "clearAll": "Hemûyan paqij bike",
+    "apply": "Bisepîne",
+    "add": "Zêde bike",
+    "select": "Hilbijêre",
+    "browse": "Bigere",
+    "logout": "Derkeve",
+    "hide": "Veşêre",
+    "show": "Nîşan bide",
+    "export": "Derxe",
+    "import": "Bîne hundir",
+    "cannotUndo": "Ev çalakî nikare were paşvegerandin",
+    "manage": "Rêve bibe",
+    "goToProductOption": "Biçe vebijarka berhemê"
+  },
+  "operators": {
+    "in": "Di nav"
+  },
+  "app": {
+    "search": {
+      "label": "Lêgerîn",
+      "title": "Lêgerîn",
+      "description": "Li tevahiya firoşgeha xwe bigere, ferman, berhem, xerîdar û hwd. di nav de ne.",
+      "allAreas": "Hemû qad",
+      "navigation": "Gerîn",
+      "openResult": "Encamê veke",
+      "showMore": "Zêdetir nîşan bide",
+      "placeholder": "Biçe cihekî an tiştekî bibîne...",
+      "noResultsTitle": "Ti encam nehat dîtin",
+      "noResultsMessage": "Me tiştek li gorî lêgerîna te nedît.",
+      "emptySearchTitle": "Ji bo lêgerînê binivîse",
+      "emptySearchMessage": "Ji bo keşfkirinê peyvek an hevokek binivîse.",
+      "loadMore": "{{count}} zêdetir bar bike",
+      "groups": {
+        "all": "Hemû qad",
+        "customer": "Xerîdar",
+        "customer_group": "Komên xerîdaran",
+        "product": "Berhem",
+        "product_variant": "Guhertoyên berhemê",
+        "inventory_item": "Envanter",
+        "reservation": "Rezervasyon",
+        "product_category": "Kategorî",
+        "product_collection": "Koleksiyon",
+        "order": "Ferman",
+        "promotion": "Daxistin",
+        "campaign": "Kampanya",
+        "price_list": "Lîsteyên bihayan",
+        "user": "Bikarhêner",
+        "region": "Herêm",
+        "tax_region": "Herêmên bacê",
+        "return_reason": "Sedemên vegerandinê",
+        "sales_channel": "Kanalên firotanê",
+        "product_type": "Cureyên berhemê",
+        "product_tag": "Etîketên berhemê",
+        "stock_location": "Cihên stokê",
+        "shipping_profile": "Profîlên şandinê",
+        "publishable_api_key": "Mifteyên API yên weşandinê",
+        "secret_api_key": "Mifteyên API yên nehênî",
+        "command": "Fermanên pergalê",
+        "navigation": "Gerîn"
+      }
+    },
+    "keyboardShortcuts": {
+      "pageShortcut": "Biçe",
+      "settingShortcut": "Mîheng",
+      "commandShortcut": "Fermanên pergalê",
+      "then": "paşê",
+      "navigation": {
+        "goToOrders": "Ferman",
+        "goToProducts": "Berhem",
+        "goToCollections": "Koleksiyon",
+        "goToCategories": "Kategorî",
+        "goToCustomers": "Xerîdar",
+        "goToCustomerGroups": "Komên xerîdaran",
+        "goToInventory": "Envanter",
+        "goToReservations": "Rezervasyon",
+        "goToPriceLists": "Lîsteyên bihayan",
+        "goToPromotions": "Daxistin",
+        "goToCampaigns": "Kampanya"
+      },
+      "settings": {
+        "goToSettings": "Mîheng",
+        "goToStore": "Firoşgeh",
+        "goToUsers": "Bikarhêner",
+        "goToRegions": "Herêm",
+        "goToTaxRegions": "Herêmên bacê",
+        "goToSalesChannels": "Kanalên firotanê",
+        "goToProductTypes": "Cureyên berhemê",
+        "goToLocations": "Cihên stokê",
+        "goToPublishableApiKeys": "Mifteyên API yên weşandinê",
+        "goToSecretApiKeys": "Mifteyên API yên nehênî",
+        "goToWorkflows": "Herikên kar",
+        "goToProfile": "Profîl",
+        "goToReturnReasons": "Sedemên vegerandinê"
+      }
+    },
+    "menus": {
+      "user": {
+        "documentation": "Belgekirin",
+        "changelog": "Tomara guhertinan",
+        "shortcuts": "Kurterê",
+        "profileSettings": "Mîhengên profîlê",
+        "theme": {
+          "label": "Rûkar",
+          "dark": "Tarî",
+          "light": "Ronî",
+          "system": "Sîstem"
+        }
+      },
+      "store": {
+        "label": "Firoşgeh",
+        "storeSettings": "Mîhengên firoşgehê"
+      },
+      "actions": {
+        "logout": "Derkeve"
+      }
+    },
+    "nav": {
+      "accessibility": {
+        "title": "Gerîn",
+        "description": "Menuya gerînê ji bo panela rêveberiyê."
+      },
+      "toggleSidebar": "Panela kêlekê veke/bigire",
+      "common": {
+        "extensions": "Pêvek"
+      },
+      "main": {
+        "store": "Firoşgeh",
+        "storeSettings": "Mîhengên firoşgehê"
+      },
+      "settings": {
+        "header": "Mîheng",
+        "general": "Giştî",
+        "developer": "Pêşdebir",
+        "myAccount": "Hesabê min"
+      }
+    }
+  },
+  "layout": {
+    "customizeTopbar": "Şerîta jorîn kesane bike",
+    "customizeSidebar": "Panela kêlekê kesane bike",
+    "customizeSettingsSidebar": "Panela kêlekê ya mîhengan kesane bike",
+    "customizePage": "Rûpelê kesane bike",
+    "customizeLayout": "Şêwaza rûpelê kesane bike",
+    "viewingPersonalLayout": "Tu şêwaza rûpelê ya kesane dibînî",
+    "viewingSystemLayout": "Tu şêwaza rûpelê ya sîstemê dibînî",
+    "personalView": "Kesane",
+    "defaultView": "Bingehîn",
+    "empty": "Vala",
+    "dropToSectionEnd": "Li vir bihêle da ku biçe dawiyê",
+    "dragToReorder": "Bikşîne da ku rêzê biguherînî",
+    "saveForEveryone": "Ji bo her kesî tomar bike",
+    "saveForEveryoneTitle": "Şêwaza rûpelê ji bo her kesî tomar bike",
+    "saveForEveryoneDescription": "Ev şêwaza bingehîn a vê rûpelê ji bo hemû bikarhênerên ku ew kesane nekirine nûve dike. Tu piştrast î?",
+    "saveSuccess": "Şêwaza rûpelê hate tomarkirin"
+  },
+  "dataGrid": {
+    "columns": {
+      "view": "Dîtin",
+      "resetToDefault": "Vegere bingehînê",
+      "disabled": "Guhertina stûnên xuya neçalak e."
+    },
+    "shortcuts": {
+      "label": "Kurterê",
+      "commands": {
+        "undo": "Paşve vegerîne",
+        "redo": "Ji nû ve bike",
+        "copy": "Kopî bike",
+        "paste": "Pêve bike",
+        "edit": "Biguherîne",
+        "delete": "Jê bibe",
+        "clear": "Paqij bike",
+        "moveUp": "Bibe jor",
+        "moveDown": "Bibe jêr",
+        "moveLeft": "Bibe çepê",
+        "moveRight": "Bibe rastê",
+        "moveTop": "Bibe herî jor",
+        "moveBottom": "Bibe herî jêr",
+        "selectDown": "Berjêr hilbijêre",
+        "selectUp": "Berjor hilbijêre",
+        "selectColumnDown": "Stûnê berjêr hilbijêre",
+        "selectColumnUp": "Stûnê berjor hilbijêre",
+        "focusToolbar": "Li ser şerîta amûran hûr bibe",
+        "focusCancel": "Li ser betalkirinê hûr bibe"
+      }
+    },
+    "errors": {
+      "fixError": "Çewtiyê sererast bike",
+      "count_one": "{{count}} çewtî",
+      "count_other": "{{count}} çewtî"
+    }
+  },
+  "filters": {
+    "sortLabel": "Rêz bike",
+    "columnsLabel": "Stûn",
+    "collapse": {
+      "all": "Hemûyan bigire"
+    },
+    "filterLabel": "Parzûn",
+    "searchLabel": "Lêgerîn",
+    "date": {
+      "today": "Îro",
+      "lastSevenDays": "7 rojên dawî",
+      "lastThirtyDays": "30 rojên dawî",
+      "lastNinetyDays": "90 rojên dawî",
+      "lastTwelveMonths": "12 mehên dawî",
+      "custom": "Taybet",
+      "from": "Ji",
+      "to": "Heta",
+      "starting": "Destpêk",
+      "ending": "Dawî"
+    },
+    "compare": {
+      "lessThan": "Kêmtir ji",
+      "greaterThan": "Zêdetir ji",
+      "exact": "Tam",
+      "range": "Navber",
+      "lessThanLabel": "ji {{value}} kêmtir",
+      "greaterThanLabel": "ji {{value}} zêdetir",
+      "andLabel": "û"
+    },
+    "sorting": {
+      "alphabeticallyAsc": "Ji A heta Z",
+      "alphabeticallyDesc": "Ji Z heta A",
+      "dateAsc": "Pêşî yên herî kevin",
+      "dateDesc": "Pêşî yên herî nû"
+    },
+    "radio": {
+      "yes": "Erê",
+      "no": "Na",
+      "true": "Rast",
+      "false": "Şaş"
+    },
+    "addFilter": "Parzûn zêde bike"
+  },
+  "errorBoundary": {
+    "badRequestTitle": "400 - Daxwaza şaş",
+    "badRequestMessage": "Ji ber şaşiya rêzimanî, daxwaz ji aliyê rajekar ve nehat fêmkirin.",
+    "notFoundTitle": "404 - Li vê navnîşanê ti rûpel tune",
+    "notFoundMessage": "URL-ê kontrol bike û dîsa biceribîne, an jî barê lêgerînê bi kar bîne da ku tiştê ku lê digerî bibînî.",
+    "internalServerErrorTitle": "500 - Çewtiya navxweyî ya rajekar",
+    "internalServerErrorMessage": "Çewtiyeke nehêvîkirî li ser rajekar çêbû. Ji kerema xwe paşê dîsa biceribîne.",
+    "defaultTitle": "Çewtiyek çêbû",
+    "defaultMessage": "Di dema nîşandana vê rûpelê de çewtiyeke nehêvîkirî çêbû.",
+    "noMatchMessage": "Rûpela ku tu lê digerî tune ye.",
+    "backToDashboard": "Vegere panela rêveberiyê"
+  },
+  "addresses": {
+    "title": "Navnîşan",
+    "shippingAddress": {
+      "header": "Navnîşana Şandinê",
+      "editHeader": "Navnîşana Şandinê Biguherîne",
+      "editLabel": "Navnîşana şandinê",
+      "label": "Navnîşana şandinê"
+    },
+    "billingAddress": {
+      "header": "Navnîşana Fatûreyê",
+      "editHeader": "Navnîşana Fatûreyê Biguherîne",
+      "editLabel": "Navnîşana fatûreyê",
+      "label": "Navnîşana fatûreyê",
+      "sameAsShipping": "Wekî navnîşana şandinê"
+    },
+    "contactHeading": "Têkilî",
+    "locationHeading": "Cih"
+  },
+  "email": {
+    "editHeader": "E-nameyê Biguherîne",
+    "editLabel": "E-name",
+    "label": "E-name"
+  },
+  "transferOwnership": {
+    "header": "Xwedîtiyê Veguhêze",
+    "label": "Xwedîtiyê veguhêze",
+    "details": {
+      "order": "Hûrguliyên fermanê",
+      "draft": "Hûrguliyên pêşnivîsê"
+    },
+    "currentOwner": {
+      "label": "Xwediyê niha",
+      "hint": "Xwediyê niha yê fermanê."
+    },
+    "newOwner": {
+      "label": "Xwediyê nû",
+      "hint": "Xwediyê nû yê ku ferman jê re tê veguhastin."
+    },
+    "validation": {
+      "mustBeDifferent": "Divê xwediyê nû ji xwediyê niha cuda be.",
+      "required": "Xwediyê nû pêwîst e."
+    }
+  },
+  "sales_channels": {
+    "availableIn": "Di <0>{{x}}</0> ji <1>{{y}}</1> kanalên firotanê de berdest e"
+  },
+  "products": {
+    "domain": "Berhem",
+    "list": {
+      "noRecordsMessage": "Berhema xwe ya yekem biafirîne da ku dest bi firotanê bikî."
+    },
+    "edit": {
+      "header": "Berhemê Biguherîne",
+      "description": "Hûrguliyên berhemê biguherîne.",
+      "successToast": "Berhema {{title}} bi serkeftî hate nûvekirin."
+    },
+    "create": {
+      "title": "Berhem Biafirîne",
+      "description": "Berhemeke nû biafirîne.",
+      "header": "Giştî",
+      "tabs": {
+        "details": "Hûrgulî",
+        "organize": "Rêkxistin",
+        "variants": "Guherto",
+        "inventory": "Kîtên envanterê"
+      },
+      "errors": {
+        "variants": "Ji kerema xwe herî kêm guhertoyekê hilbijêre.",
+        "options": "Ji kerema xwe herî kêm vebijarkekê biafirîne.",
+        "uniqueSku": "Divê SKU bêhempa be."
+      },
+      "inventory": {
+        "heading": "Kîtên envanterê",
+        "label": "Hêmanên envanterê li kîta envanterê ya guhertoyê zêde bike.",
+        "itemPlaceholder": "Hêmana envanterê hilbijêre",
+        "quantityPlaceholder": "Ji bo kîtê çend ji van pêwîst in?"
+      },
+      "variants": {
+        "header": "Guherto",
+        "subHeadingTitle": "Erê, ev berhemek bi guhertoyan e",
+        "subHeadingDescription": "Gava neyê nîşankirin, em ê ji bo te guhertoyeke bingehîn biafirînin",
+        "optionTitle": {
+          "placeholder": "Mezinahî"
+        },
+        "optionValues": {
+          "placeholder": "Piçûk, Navîn, Mezin"
+        },
+        "productVariants": {
+          "label": "Guhertoyên berhemê",
+          "hint": "Ev rêzkirin dê bandorê li rêza guhertoyan di firoşgeha te ya serhêl de bike.",
+          "alert": "Ji bo afirandina guhertoyan vebijarkan zêde bike.",
+          "tip": "Guhertoyên ku neyên nîşankirin nayên afirandin. Tu her dem dikarî paşê guhertoyan biafirînî û biguherînî, lê ev lîste li gorî cudahiyên di vebijarkên berhema te de ye."
+        },
+        "productOptions": {
+          "label": "Vebijarkên berhemê",
+          "hint": "Vebijarkên berhemê diyar bike, mînak reng, mezinahî û hwd."
+        },
+        "selectValuesHint": "Hilbijêre kîjan nirx ji bo her vebijarkê werin bikaranîn"
+      },
+      "successToast": "Berhema {{title}} bi serkeftî hate afirandin."
+    },
+    "export": {
+      "header": "Lîsteya Berheman Derxe",
+      "description": "Lîsteya berheman derxe pelê CSV.",
+      "success": {
+        "title": "Em derxistina te pêvajoyê dikin",
+        "description": "Derxistina daneyan dibe ku çend xulekan bidome. Dema ku me qedand em ê te agahdar bikin."
+      },
+      "filters": {
+        "title": "Parzûn",
+        "description": "Ji bo sererastkirina vê dîtinê parzûnan di tabloya giştî de bisepîne"
+      },
+      "columns": {
+        "title": "Stûn",
+        "description": "Daneyên derxistî li gorî pêdiviyên taybetî kesane bike"
+      }
+    },
+    "import": {
+      "header": "Lîsteya Berheman Bîne Hundir",
+      "uploadLabel": "Berheman Bîne Hundir",
+      "uploadHint": "Pelekî CSV bikşîne û bihêle an bikirtîne da ku bar bikî",
+      "description": "Bi peydakirina pelekî CSV di şêwazeke pêşwext-diyarkirî de berheman bîne hundir",
+      "template": {
+        "title": "Tu ne piştrast î ka çawa lîsteya xwe rêz bikî?",
+        "description": "Şablona li jêr daxe da ku piştrast bî ku tu şêwaza rast dişopînî."
+      },
+      "upload": {
+        "title": "Pelekî CSV bar bike",
+        "description": "Bi rêya anîna hundir tu dikarî berheman zêde bikî an nûve bikî. Ji bo nûvekirina berhemên heyî divê tu handle û ID-ya heyî bi kar bînî, ji bo nûvekirina guhertoyên heyî divê tu ID-ya heyî bi kar bînî. Berî ku em berheman bînin hundir dê piştrastkirin ji te were xwestin.",
+        "preprocessing": "Pêş-pêvajokirin...",
+        "productsToCreate": "Berhemên ku dê werin afirandin",
+        "productsToUpdate": "Berhemên ku dê werin nûvekirin"
+      },
+      "success": {
+        "title": "Em anîna hundir a te pêvajoyê dikin",
+        "description": "Anîna hundir a daneyan dibe ku demekê bidome. Dema ku me qedand em ê te agahdar bikin."
+      }
+    },
+    "deleteWarning": "Tu li ber jêbirina berhema {{title}} yî. Ev çalakî nikare were paşvegerandin.",
+    "variants": {
+      "header": "Guherto",
+      "empty": {
+        "heading": "Guherto tune",
+        "description": "Guhertoyên ku werin nîşandan tune ne."
+      },
+      "filtered": {
+        "heading": "Ti encam tune",
+        "description": "Ti guherto li gorî pîvanên parzûnê yên niha nînin."
+      }
+    },
+    "attributes": "Taybetmendî",
+    "editAttributes": "Taybetmendiyan Biguherîne",
+    "editOptions": "Vebijarkan Biguherîne",
+    "editPrices": "Bihayan biguherîne",
+    "media": {
+      "label": "Medya",
+      "editHint": "Medya li berhemê zêde bike da ku wê di firoşgeha xwe ya serhêl de nîşan bidî.",
+      "manageImageVariants": "Guhertoyên têkildar rêve bibe",
+      "makeThumbnail": "Bike wêneyê piçûk",
+      "uploadImagesLabel": "Wêneyan bar bike",
+      "uploadImagesHint": "Wêneyan bikşîne û li vir bihêle an bikirtîne da ku bar bikî.",
+      "invalidFileType": "'{{name}}' cureyekî pelê yê piştgirîkirî nîne. Cureyên pelan ên piştgirîkirî ev in: {{types}}.",
+      "fileTooLarge": "Pelek an zêdetir ji mezinahiya herî zêde ya pelê ya {{size}} derbas dibin: {{name}}",
+      "failedToUpload": "Barkirina medyaya zêdekirî bi ser neket. Ji kerema xwe dîsa biceribîne.",
+      "deleteWarning_one": "Tu li ber jêbirina {{count}} wêneyî yî. Ev çalakî nikare were paşvegerandin.",
+      "deleteWarning_other": "Tu li ber jêbirina {{count}} wêneyan yî. Ev çalakî nikare were paşvegerandin.",
+      "deleteWarningWithThumbnail_one": "Tu li ber jêbirina {{count}} wêneyî yî, wêneyê piçûk jî di nav de ye. Ev çalakî nikare were paşvegerandin.",
+      "deleteWarningWithThumbnail_other": "Tu li ber jêbirina {{count}} wêneyan yî, wêneyê piçûk jî di nav de ye. Ev çalakî nikare were paşvegerandin.",
+      "thumbnailTooltip": "Wêneyê piçûk",
+      "galleryLabel": "Galerî",
+      "downloadImageLabel": "Wêneyê niha daxe",
+      "deleteImageLabel": "Wêneyê niha jê bibe",
+      "emptyState": {
+        "header": "Hîn medya tune",
+        "description": "Medya zêde bike da ku wê di firoşgeha xwe ya serhêl de nîşan bidî.",
+        "action": "Medya zêde bike"
+      },
+      "successToast": "Medya bi serkeftî hate nûvekirin.",
+      "variantImages": "Wêneyên guhertoyê",
+      "showAvailableImages": "Wêneyên berdest nîşan bide",
+      "availableImages": "Wêneyan hilbijêre",
+      "selectToAdd": "Wêneyên berhemê li guhertoyê zêde bike. Ji bo zêdekirina wêneyên nû, pêşî wan li berhemê zêde bike.",
+      "removeSelected": "Yên Hilbijartî Rake"
+    },
+    "variantMedia": {
+      "label": "Medyaya Guhertoyê",
+      "manageVariants": "Guhertoyan rêve bibe",
+      "addToMultipleVariants": "Li gelek guhertoyan zêde bike",
+      "manageVariantsDescription": "Guhertoyên têkildar ên wêneyê rêve bibe",
+      "successToast": "Guhertoyên wêneyê bi serkeftî hatin nûvekirin.",
+      "emptyState": {
+        "header": "Hîn medya tune",
+        "description": "Medya li guhertoyê zêde bike da ku wê di firoşgeha xwe ya serhêl de nîşan bidî.",
+        "action": "Medya zêde bike"
+      }
+    },
+    "discountableHint": "Gava neyê nîşankirin, daxistin dê li ser vê berhemê neyên sepandin.",
+    "noSalesChannels": "Di ti kanala firotanê de ne berdest e",
+    "variantCount_one": "{{count}} guherto",
+    "variantCount_other": "{{count}} guherto",
+    "deleteVariantWarning": "Tu li ber jêbirina guhertoya {{title}} yî. Ev çalakî nikare were paşvegerandin.",
+    "productStatus": {
+      "draft": "Pêşnivîs",
+      "published": "Weşandî",
+      "proposed": "Pêşniyarkirî",
+      "rejected": "Redkirî"
+    },
+    "columns": {
+      "product_display": "Berhem",
+      "variants_count": "Guherto",
+      "sales_channels_display": "Kanalên firotanê",
+      "collection": "Koleksiyon",
+      "status": "Rewş",
+      "thumbnail": "Wêneyê piçûk",
+      "title": "Sernav",
+      "handle": "Navnîşana kurt",
+      "created_at": "Dema afirandinê",
+      "updated_at": "Dema nûvekirinê"
+    },
+    "fields": {
+      "title": {
+        "label": "Sernav",
+        "hint": "Sernavekî kurt û zelal bide berhema xwe.<0/>50-60 tîp dirêjahiya pêşniyarkirî ye ji bo motorên lêgerînê.",
+        "placeholder": "Çakêtê zivistanê"
+      },
+      "subtitle": {
+        "label": "Bin-sernav",
+        "placeholder": "Germ û rehet"
+      },
+      "handle": {
+        "label": "Navnîşana kurt (handle)",
+        "tooltip": "Navnîşana kurt (handle) ji bo destnîşankirina berhemê di firoşgeha te ya serhêl de tê bikaranîn. Eger neyê diyarkirin, dê ji sernavê berhemê were çêkirin.",
+        "placeholder": "cakete-zivistane"
+      },
+      "description": {
+        "label": "Danasîn",
+        "hint": "Danasînek kurt û zelal bide berhema xwe.<0/>120-160 tîp dirêjahiya pêşniyarkirî ye ji bo motorên lêgerînê.",
+        "placeholder": "Çakêtekî germ û rehet"
+      },
+      "discountable": {
+        "label": "Ji daxistinê re guncav",
+        "hint": "Gava neyê nîşankirin, daxistin dê li ser vê berhemê neyên sepandin"
+      },
+      "shipping_profile": {
+        "label": "Profîla şandinê",
+        "hint": "Berhemê bi profîla şandinê ve girê bide"
+      },
+      "type": {
+        "label": "Cure"
+      },
+      "collection": {
+        "label": "Koleksiyon"
+      },
+      "categories": {
+        "label": "Kategorî"
+      },
+      "tags": {
+        "label": "Etîket"
+      },
+      "sales_channels": {
+        "label": "Kanalên firotanê",
+        "hint": "Eger neyê guhertin, ev berhem dê tenê di kanala firotanê ya bingehîn de berdest be."
+      },
+      "countryOrigin": {
+        "label": "Welatê jêderê"
+      },
+      "material": {
+        "label": "Materyal"
+      },
+      "width": {
+        "label": "Firehî"
+      },
+      "length": {
+        "label": "Dirêjahî"
+      },
+      "height": {
+        "label": "Bilindahî"
+      },
+      "weight": {
+        "label": "Giranî"
+      },
+      "options": {
+        "label": "Vebijarkên berhemê",
+        "hint": "Vebijark ji bo diyarkirina reng, mezinahî û hwd. ên berhemê tên bikaranîn",
+        "add": "Vebijark zêde bike",
+        "optionTitle": "Sernavê vebijarkê",
+        "optionTitlePlaceholder": "Reng",
+        "variations": "Cudahî (bi bêhnokê veqetandî)",
+        "variantionsPlaceholder": "Sor, Şîn, Kesk"
+      },
+      "variants": {
+        "label": "Guhertoyên berhemê",
+        "hint": "Guhertoyên ku neyên nîşankirin nayên afirandin. Ev rêzkirin dê bandorê li rêza guhertoyan di rûyê malperê de bike."
+      },
+      "mid_code": {
+        "label": "Koda MID"
+      },
+      "hs_code": {
+        "label": "Koda HS"
+      }
+    },
+    "variant": {
+      "edit": {
+        "header": "Guhertoyê Biguherîne",
+        "success": "Guhertoya berhemê bi serkeftî hate guhertin"
+      },
+      "create": {
+        "header": "Hûrguliyên guhertoyê"
+      },
+      "deleteWarning": "Tu piştrast î ku dixwazî vê guhertoyê jê bibî?",
+      "pricesPagination": "1 - {{current}} ji {{total}} bihayan",
+      "tableItemAvailable": "{{availableCount}} berdest",
+      "tableItem_one": "{{availableCount}} li {{locationCount}} cihî berdest e",
+      "tableItem_other": "{{availableCount}} li {{locationCount}} cihan berdest e",
+      "inventory": {
+        "notManaged": "Nayê rêvebirin",
+        "manageItems": "Hêmanên envanterê rêve bibe",
+        "notManagedDesc": "Envanter ji bo vê guhertoyê nayê rêvebirin. Ji bo şopandina envantera guhertoyê ‘Envanterê rêve bibe’ çalak bike.",
+        "manageKit": "Kîta envanterê rêve bibe",
+        "navigateToItem": "Biçe hêmana envanterê",
+        "actions": {
+          "inventoryItems": "Biçe hêmana envanterê",
+          "inventoryKit": "Hêmanên envanterê nîşan bide"
+        },
+        "inventoryKit": "Kîta Envanterê",
+        "inventoryKitHint": "Ma ev guherto ji çend hêmanên envanterê pêk tê?",
+        "validation": {
+          "itemId": "Ji kerema xwe hêmana envanterê hilbijêre.",
+          "quantity": "Hejmar pêwîst e. Ji kerema xwe hejmareke erênî binivîse."
+        },
+        "header": "Stok û Envanter",
+        "editItemDetails": "Hûrguliyên hêmanê biguherîne",
+        "manageInventoryLabel": "Envanterê rêve bibe",
+        "manageInventoryHint": "Gava çalak be, em ê dema ku ferman û vegerandin werin afirandin hejmara envanterê ji bo te biguherînin.",
+        "allowBackordersLabel": "Destûrê bide fermanên paşvemayî",
+        "allowBackordersHint": "Gava çalak be, xerîdar dikarin guhertoyê bikirin her çend hejmareke berdest tune be jî.",
+        "toast": {
+          "levelsBatch": "Astên envanterê hatin nûvekirin.",
+          "update": "Hêmana envanterê bi serkeftî hate nûvekirin.",
+          "updateLevel": "Asta envanterê bi serkeftî hate nûvekirin.",
+          "itemsManageSuccess": "Hêmanên envanterê bi serkeftî hatin nûvekirin."
+        }
+      }
+    },
+    "options": {
+      "header": "Vebijark",
+      "edit": {
+        "header": "Vebijarkê Biguherîne",
+        "successToast": "Vebijarka {{title}} bi serkeftî hate nûvekirin."
+      },
+      "create": {
+        "header": "Vebijark Biafirîne",
+        "successToast": "Vebijarka {{title}} bi serkeftî hate afirandin."
+      },
+      "manage": {
+        "header": "Vebijarkên Berhemê Rêve Bibe",
+        "description": "Vebijarkên berhemê bi vê berhemê ve girê bide an ji wê veqetîne.",
+        "label": "Vebijarkên Berhemê",
+        "hint": "Hilbijêre kîjan vebijark divê bi vê berhemê ve werin girêdan.",
+        "placeholder": "Vebijarkan hilbijêre",
+        "error": {
+          "noValues": "Ji kerema xwe ji bo vebijarkên zêdekirî herî kêm nirxekê hilbijêre."
+        }
+      },
+      "deleteWarning": "Tu li ber jêbirina vebijarka berhemê: {{title}} yî. Ev çalakî nikare were paşvegerandin."
+    },
+    "organization": {
+      "header": "Rêkxistin",
+      "edit": {
+        "header": "Rêkxistinê Biguherîne",
+        "toasts": {
+          "success": "Rêkxistina {{title}} bi serkeftî hate nûvekirin."
+        }
+      }
+    },
+    "stock": {
+      "heading": "Ast û cihên stoka berhemê rêve bibe",
+      "description": "Astên envantera stokkirî ji bo hemû guhertoyên berhemê nûve bike.",
+      "loading": "Hinekî bisekine, dibe ku ev demekê bigire...",
+      "tooltips": {
+        "alreadyManaged": "Ev hêmana envanterê jixwe di bin {{title}} de dikare were guhertin.",
+        "alreadyManagedWithSku": "Ev hêmana envanterê jixwe di bin {{title}} ({{sku}}) de dikare were guhertin."
+      }
+    },
+    "shippingProfile": {
+      "header": "Mîhengkirina şandinê",
+      "edit": {
+        "header": "Mîhengkirina Şandinê",
+        "toasts": {
+          "success": "Profîla şandinê ji bo {{title}} bi serkeftî hate nûvekirin."
+        }
+      },
+      "create": {
+        "errors": {
+          "required": "Profîla şandinê pêwîst e"
+        }
+      }
+    },
+    "toasts": {
+      "delete": {
+        "success": {
+          "header": "Berhem hate jêbirin",
+          "description": "{{title}} bi serkeftî hate jêbirin."
+        },
+        "error": {
+          "header": "Jêbirina berhemê bi ser neket"
+        }
+      }
+    }
+  },
+  "collections": {
+    "domain": "Koleksiyon",
+    "subtitle": "Berheman di nav koleksiyonan de rêz bike.",
+    "list": {
+      "empty": {
+        "heading": "Koleksiyon tune ne",
+        "description": "Tu koleksiyonên ji bo nîşandanê tune ne."
+      },
+      "filtered": {
+        "heading": "Encam tune ne",
+        "description": "Tu koleksiyon bi pîvanên parzûna niha re li hev nayên."
+      }
+    },
+    "createCollection": "Koleksiyonê biafirîne",
+    "createCollectionHint": "Ji bo rêzkirina berhemên xwe koleksiyoneke nû biafirîne.",
+    "createSuccess": "Koleksiyon bi serkeftî hat afirandin.",
+    "editCollection": "Koleksiyonê biguherîne",
+    "handleTooltip": "Nasnav (handle) ji bo destnîşankirina koleksiyonê di rûpela firoşgeha te de tê bikaranîn. Heke neyê diyarkirin, dê ji sernavê koleksiyonê were çêkirin.",
+    "deleteWarning": "Tu dê koleksiyona {{title}} jê bibî. Ev çalakî nayê paşvegerandin.",
+    "removeSingleProductWarning": "Tu dê berhema {{title}} ji koleksiyonê rakî. Ev çalakî nayê paşvegerandin.",
+    "removeProductsWarning_one": "Tu dê {{count}} berhemê ji koleksiyonê rakî. Ev çalakî nayê paşvegerandin.",
+    "removeProductsWarning_other": "Tu dê {{count}} berheman ji koleksiyonê rakî. Ev çalakî nayê paşvegerandin.",
+    "products": {
+      "list": {
+        "noRecordsMessage": "Tu berhem di vê koleksiyonê de tune ne."
+      },
+      "add": {
+        "successToast_one": "Berhem bi serkeftî li koleksiyonê hat zêdekirin.",
+        "successToast_other": "Berhem bi serkeftî li koleksiyonê hatin zêdekirin."
+      },
+      "remove": {
+        "successToast_one": "Berhem bi serkeftî ji koleksiyonê hat rakirin.",
+        "successToast_other": "Berhem bi serkeftî ji koleksiyonê hatin rakirin."
+      }
+    }
+  },
+  "categories": {
+    "domain": "Kategorî",
+    "subtitle": "Berheman di nav kategoriyan de rêz bike, û rêzbendî û hiyerarşiya van kategoriyan birêve bibe.",
+    "create": {
+      "header": "Kategoriyê biafirîne",
+      "hint": "Ji bo rêzkirina berhemên xwe kategoriyeke nû biafirîne.",
+      "tabs": {
+        "details": "Hûrgulî",
+        "organize": "Rêzbendiyê saz bike"
+      },
+      "successToast": "Kategoriya {{name}} bi serkeftî hat afirandin."
+    },
+    "edit": {
+      "header": "Kategoriyê biguherîne",
+      "description": "Ji bo nûvekirina hûrguliyên wê, kategoriyê biguherîne.",
+      "successToast": "Kategorî bi serkeftî hat nûvekirin."
+    },
+    "delete": {
+      "confirmation": "Tu dê kategoriya {{name}} jê bibî. Ev çalakî nayê paşvegerandin.",
+      "successToast": "Kategoriya {{name}} bi serkeftî hat jêbirin."
+    },
+    "products": {
+      "add": {
+        "disabledTooltip": "Ev berhem jixwe di vê kategoriyê de ye.",
+        "successToast_one": "{{count}} berhem li kategoriyê hat zêdekirin.",
+        "successToast_other": "{{count}} berhem li kategoriyê hatin zêdekirin."
+      },
+      "remove": {
+        "confirmation_one": "Tu dê {{count}} berhemê ji kategoriyê rakî. Ev çalakî nayê paşvegerandin.",
+        "confirmation_other": "Tu dê {{count}} berheman ji kategoriyê rakî. Ev çalakî nayê paşvegerandin.",
+        "successToast_one": "{{count}} berhem ji kategoriyê hat rakirin.",
+        "successToast_other": "{{count}} berhem ji kategoriyê hatin rakirin."
+      },
+      "list": {
+        "noRecordsMessage": "Tu berhem di vê kategoriyê de tune ne."
+      }
+    },
+    "organize": {
+      "header": "Rêz bike",
+      "action": "Rêzbendiyê biguherîne"
+    },
+    "fields": {
+      "visibility": {
+        "label": "Xuyangî",
+        "internal": "Navxweyî",
+        "public": "Giştî"
+      },
+      "status": {
+        "label": "Rewş",
+        "active": "Çalak",
+        "inactive": "Neçalak"
+      },
+      "path": {
+        "label": "Rêç",
+        "tooltip": "Rêça tevahî ya kategoriyê nîşan bide."
+      },
+      "children": {
+        "label": "Binkategorî"
+      },
+      "new": {
+        "label": "Nû"
+      }
+    }
+  },
+  "productOptions": {
+    "domain": "Vebijark",
+    "subtitle": "Vebijarkên berheman û nirxên wan ên girêdayî birêve bibe.",
+    "values": {
+      "header": "Nirx",
+      "list": {
+        "noRecords": "Tu nirx ji bo vê vebijarkê tune ne."
+      },
+      "delete": {
+        "confirmation": "Tu dê nirxa vebijarkê \"{{value}}\" jê bibî. Ev çalakî nayê paşvegerandin.",
+        "successToast": "Nirxa vebijarkê bi serkeftî hat jêbirin."
+      }
+    },
+    "products": {
+      "list": {
+        "noRecords": "Tu berhem bi vê vebijarkê tune ne."
+      }
+    },
+    "create": {
+      "header": "Vebijarka berhemê biafirîne",
+      "hint": "Vebijarkeke nû ya berhemê biafirîne û nirxên wê birêve bibe.",
+      "successToast": "Vebijarka berhemê \"{{title}}\" bi serkeftî hat afirandin.",
+      "tabs": {
+        "details": "Hûrgulî",
+        "organize": "Rêzbendiyan saz bike"
+      }
+    },
+    "manage": {
+      "exclusiveOption": "Vebijarka taybet a berhemê",
+      "globalOption": "Vebijarka giştî: nirxên wê bi berhemên din re tên parvekirin, lewra ew ji rûpela vebijarkê tên afirandin û rêzkirin"
+    },
+    "edit": {
+      "header": "Vebijarka berhemê biguherîne",
+      "description": "Ji bo nûvekirina hûrgulî û nirxên girêdayî, vebijarka berhemê biguherîne.",
+      "successToast": "Vebijarka berhemê \"{{title}}\" bi serkeftî hat nûvekirin."
+    },
+    "delete": {
+      "confirmation": "Tu dê vebijarka berhemê \"{{title}}\" jê bibî. Ev çalakî nayê paşvegerandin.",
+      "successToast": "Vebijarka berhemê bi serkeftî hat jêbirin."
+    },
+    "fields": {
+      "title": {
+        "label": "Sernav",
+        "placeholder": "Mezinahî"
+      },
+      "values": {
+        "label": "Nirx",
+        "placeholder": "S, M, L"
+      }
+    }
+  },
+  "inventory": {
+    "domain": "Envanter",
+    "subtitle": "Hêmanên envantera xwe birêve bibe",
+    "export": {
+      "header": "Lîsteya envanterê derxe",
+      "description": "Lîsteya envanterê wekî pela CSV derxe.",
+      "success": {
+        "title": "Em derxistina te amade dikin",
+        "description": "Derxistina daneyan dibe ku çend xulekan bidome. Dema ku biqede em ê te agahdar bikin."
+      },
+      "filters": {
+        "title": "Parzûn",
+        "description": "Ji bo eyarkirina vê dîtinê, di kurteya tabloyê de parzûnan bi kar bîne"
+      }
+    },
+    "reserved": "Veqetandî",
+    "available": "Berdest",
+    "locationLevels": "Cih",
+    "associatedVariants": "Guhertoyên girêdayî",
+    "manageLocations": "Cihan birêve bibe",
+    "manageLocationQuantity": "Mîqdara cihî birêve bibe",
+    "deleteWarning": "Tu dê hêmaneke envanterê jê bibî. Ev çalakî nayê paşvegerandin.",
+    "editItemDetails": "Hûrguliyên hêmanê biguherîne",
+    "quantityAcrossLocations": "{{quantity}} li seranserê {{locations}} cihan",
+    "unitOfMeasurePlaceholder": "lb",
+    "unitOfMeasureHint": "Yekîneya ku stok pê tê girtin û hejmartin. Di seranserê panela rêveberiyê de li kêleka mîqdaran tê nîşandan.",
+    "levelDeleted": "Asta envanterê bi serkeftî hat jêbirin.",
+    "create": {
+      "title": "Hêmana envanterê biafirîne",
+      "details": "Hûrgulî",
+      "availability": "Berdestî",
+      "locations": "Cih",
+      "attributes": "Taybetmendî",
+      "requiresShipping": "Şandinê dixwaze",
+      "requiresShippingHint": "Gelo hêmana envanterê şandinê dixwaze?",
+      "successToast": "Hêmana envanterê bi serkeftî hat afirandin."
+    },
+    "reservation": {
+      "header": "Veqetandina {{itemName}}",
+      "editItemDetails": "Veqetandinê biguherîne",
+      "lineItemId": "ID'ya hêmana rêzê",
+      "orderID": "ID'ya fermanê",
+      "description": "Danasîn",
+      "location": "Cih",
+      "inStockAtLocation": "Li vî cihî di stokê de",
+      "availableAtLocation": "Li vî cihî berdest e",
+      "reservedAtLocation": "Li vî cihî veqetandî ye",
+      "reservedAmount": "Mîqdara veqetandinê",
+      "create": "Veqetandinê biafirîne",
+      "itemToReserve": "Hêmana ji bo veqetandinê",
+      "quantityPlaceholder": "Tu dixwazî çiqas veqetînî?",
+      "descriptionPlaceholder": "Ev çi cure veqetandin e?",
+      "successToast": "Veqetandin bi serkeftî hat afirandin.",
+      "updateSuccessToast": "Veqetandin bi serkeftî hat nûvekirin.",
+      "deleteSuccessToast": "Veqetandin bi serkeftî hat jêbirin.",
+      "errors": {
+        "noAvaliableQuantity": "Li cihê stokê mîqdara berdest tune ye.",
+        "quantityOutOfRange": "Mîqdara herî kêm 1 û herî zêde {{max}} e"
+      }
+    },
+    "adjustInventory": {
+      "errors": {
+        "stockedQuantity": "Mîqdara di stokê de nikare ji mîqdara veqetandî ya {{quantity}} kêmtir were nûvekirin."
+      }
+    },
+    "toast": {
+      "updateLocations": "Cih bi serkeftî hatin nûvekirin.",
+      "updateLevel": "Asta envanterê bi serkeftî hat nûvekirin.",
+      "updateItem": "Hêmana envanterê bi serkeftî hat nûvekirin."
+    },
+    "stock": {
+      "title": "Astên envanterê nûve bike",
+      "description": "Astên envantera di stokê de ji bo hêmanên envanterê yên hilbijartî nûve bike.",
+      "action": "Astên stokê biguherîne",
+      "placeholder": "Ne çalak e",
+      "disablePrompt_one": "Tu dê {{count}} asta cihî neçalak bikî. Ev çalakî nayê paşvegerandin.",
+      "disablePrompt_other": "Tu dê {{count}} astên cihî neçalak bikî. Ev çalakî nayê paşvegerandin.",
+      "disabledToggleTooltip": "Nikare were neçalakkirin: berî neçalakkirinê mîqdara di rê de û/an veqetandî paqij bike.",
+      "successToast": "Astên envanterê bi serkeftî hatin nûvekirin."
+    }
+  },
+  "giftCards": {
+    "domain": "Kartên diyariyê",
+    "editGiftCard": "Karta diyariyê biguherîne",
+    "createGiftCard": "Karta diyariyê biafirîne",
+    "createGiftCardHint": "Bi destan karteke diyariyê biafirîne ku dikare di firoşgeha te de wekî rêbazeke dayînê were bikaranîn.",
+    "selectRegionFirst": "Pêşî herêmekê hilbijêre",
+    "deleteGiftCardWarning": "Tu dê karta diyariyê {{code}} jê bibî. Ev çalakî nayê paşvegerandin.",
+    "balanceHigherThanValue": "Bakiye nikare ji mîqdara destpêkê zêdetir be.",
+    "balanceLowerThanZero": "Bakiye nikare neyînî be.",
+    "expiryDateHint": "Derbarê tarîxên qedandina kartên diyariyê de qanûnên welatan ji hev cuda ne. Berî ku tarîxeke qedandinê diyar bikî, piştrast be ku te rêziknameyên herêmî kontrol kirine.",
+    "regionHint": "Guhertina herêma karta diyariyê dê pereyê wê jî biguherîne, û ev dikare bandorê li nirxa wê ya darayî bike.",
+    "enabledHint": "Diyar bike ka karta diyariyê çalak e an neçalak e.",
+    "balance": "Bakiye",
+    "currentBalance": "Bakiyeya niha",
+    "initialBalance": "Bakiyeya destpêkê",
+    "personalMessage": "Peyama kesane",
+    "recipient": "Wergir"
+  },
+  "customers": {
+    "domain": "Xerîdar",
+    "list": {
+      "empty": {
+        "heading": "Xerîdar tune ne",
+        "description": "Tu xerîdarên ji bo nîşandanê tune ne."
+      },
+      "filtered": {
+        "heading": "Encam tune ne",
+        "description": "Tu xerîdar bi pîvanên parzûna niha re li hev nayên."
+      },
+      "noRecordsMessage": "Xerîdarên te dê li vir werin nîşandan."
+    },
+    "create": {
+      "header": "Xerîdar biafirîne",
+      "hint": "Xerîdarekî nû biafirîne û hûrguliyên wî birêve bibe.",
+      "successToast": "Xerîdar {{email}} bi serkeftî hat afirandin."
+    },
+    "export": {
+      "header": "Lîsteya xerîdaran derxe",
+      "description": "Lîsteya xerîdaran wekî pelekê derxe.",
+      "success": {
+        "title": "Em derxistina te amade dikin",
+        "description": "Derxistina daneyan dibe ku çend xulekan bidome. Dema ku biqede em ê te agahdar bikin."
+      },
+      "format": {
+        "label": "Format",
+        "description": "Formata pela derxistî hilbijêre. JSON daneyên di nav hev de yên li seranserê modulan bê windahî tomar dike, ku ji bo daxwazên gihîştina xwediyê daneyan tê pêşniyarkirin.",
+        "json": "JSON",
+        "csv": "CSV"
+      },
+      "filters": {
+        "title": "Parzûn",
+        "description": "Ji bo eyarkirina vê dîtinê, di kurteya tabloyê de parzûnan bi kar bîne"
+      }
+    },
+    "groups": {
+      "label": "Komên xerîdaran",
+      "remove": "Tu piştrast î ku dixwazî xerîdar ji koma xerîdaran a \"{{name}}\" rakî?",
+      "removeMany": "Tu piştrast î ku dixwazî xerîdar ji van komên xerîdaran rakî: {{groups}}?",
+      "alreadyAddedTooltip": "Xerîdar jixwe di vê koma xerîdaran de ye.",
+      "list": {
+        "noRecordsMessage": "Ev xerîdar di tu komê de nîne."
+      },
+      "add": {
+        "success": "Xerîdar li van hat zêdekirin: {{groups}}.",
+        "list": {
+          "noRecordsMessage": "Ji kerema xwe pêşî komeke xerîdaran biafirîne."
+        }
+      },
+      "removed": {
+        "success": "Xerîdar ji van hat rakirin: {{groups}}.",
+        "list": {
+          "noRecordsMessage": "Ji kerema xwe pêşî komeke xerîdaran biafirîne."
+        }
+      }
+    },
+    "edit": {
+      "header": "Xerîdar biguherîne",
+      "emailDisabledTooltip": "Navnîşana e-peyamê ji bo xerîdarên tomarkirî nikare were guhertin.",
+      "successToast": "Xerîdar {{email}} bi serkeftî hat nûvekirin."
+    },
+    "delete": {
+      "title": "Xerîdar jê bibe",
+      "description": "Tu dê xerîdar {{email}} jê bibî. Ev çalakî nayê paşvegerandin.",
+      "successToast": "Xerîdar {{email}} bi serkeftî hat jêbirin."
+    },
+    "fields": {
+      "guest": "Mêvan",
+      "registered": "Tomarkirî",
+      "groups": "Kom"
+    },
+    "registered": "Tomarkirî",
+    "guest": "Mêvan",
+    "hasAccount": "Hesab heye",
+    "addresses": {
+      "title": "Navnîşan",
+      "fields": {
+        "addressName": "Navê navnîşanê",
+        "address1": "Navnîşan 1",
+        "address2": "Navnîşan 2",
+        "city": "Bajar",
+        "province": "Parêzgeh",
+        "postalCode": "Koda posteyê",
+        "country": "Welat",
+        "phone": "Telefon",
+        "company": "Pargîdanî",
+        "countryCode": "Koda welêt",
+        "provinceCode": "Koda parêzgehê"
+      },
+      "create": {
+        "header": "Navnîşanê biafirîne",
+        "hint": "Ji bo xerîdar navnîşaneke nû biafirîne.",
+        "successToast": "Navnîşan bi serkeftî hat afirandin."
+      }
+    }
+  },
+  "customerGroups": {
+    "domain": "Komên xerîdaran",
+    "subtitle": "Xerîdaran di nav koman de rêz bike. Daxistin û bihayên koman dikarin ji hev cuda bin.",
+    "list": {
+      "empty": {
+        "heading": "Komên xerîdaran tune ne",
+        "description": "Tu komên xerîdaran ên ji bo nîşandanê tune ne."
+      },
+      "filtered": {
+        "heading": "Encam tune ne",
+        "description": "Tu komên xerîdaran bi pîvanên parzûna niha re li hev nayên."
+      }
+    },
+    "create": {
+      "header": "Koma xerîdaran biafirîne",
+      "hint": "Ji bo dabeşkirina xerîdarên xwe komeke nû ya xerîdaran biafirîne.",
+      "successToast": "Koma xerîdaran {{name}} bi serkeftî hat afirandin."
+    },
+    "edit": {
+      "header": "Koma xerîdaran biguherîne",
+      "successToast": "Koma xerîdaran {{name}} bi serkeftî hat nûvekirin."
+    },
+    "delete": {
+      "title": "Koma xerîdaran jê bibe",
+      "description": "Tu dê koma xerîdaran {{name}} jê bibî. Ev çalakî nayê paşvegerandin.",
+      "successToast": "Koma xerîdaran {{name}} bi serkeftî hat jêbirin."
+    },
+    "customers": {
+      "alreadyAddedTooltip": "Xerîdar jixwe li vê komê hatiye zêdekirin.",
+      "add": {
+        "successToast_one": "Xerîdar bi serkeftî li komê hat zêdekirin.",
+        "successToast_other": "Xerîdar bi serkeftî li komê hatin zêdekirin.",
+        "list": {
+          "noRecordsMessage": "Pêşî xerîdarekî biafirîne."
+        }
+      },
+      "remove": {
+        "title_one": "Xerîdar rake",
+        "title_other": "Xerîdaran rake",
+        "description_one": "Tu dê {{count}} xerîdarî ji koma xerîdaran rakî. Ev çalakî nayê paşvegerandin.",
+        "description_other": "Tu dê {{count}} xerîdaran ji koma xerîdaran rakî. Ev çalakî nayê paşvegerandin."
+      },
+      "list": {
+        "noRecordsMessage": "Di vê komê de tu xerîdar tune ne."
+      }
+    }
+  },
+  "orders": {
+    "giftCardsStoreCreditLines": "Kartên diyarî û xetên krediyê",
+    "creditLines": {
+      "title": "Xetên krediyê",
+      "total": "Koma hemû xetên krediyê",
+      "creditOrDebit": "Kredî / Debît",
+      "createCreditLine": "Xeta krediyê biafirîne",
+      "createCreditLineSuccess": "Xeta krediyê bi serkeftî hate afirandin",
+      "createCreditLineError": "Di afirandina xeta krediyê de çewtî çêbû",
+      "createCreditLineDescription": "Xeta krediyê ji bo mîqdara {{amount}} biafirîne",
+      "operation": "Operasyon",
+      "credit": "Kredî",
+      "creditDescription": "Mîqdareke erênî li fermanê zêde dike",
+      "debit": "Debît",
+      "debitDescription": "Mîqdareke neyînî ji fermanê kêm dike"
+    },
+    "balanceSettlement": {
+      "title": "Lihevanîna hevsengiyê",
+      "settlementType": "Cureyê lihevanînê",
+      "settlementTypes": {
+        "paymentMethod": "Rêbaza dravdanê",
+        "paymentMethodDescription": "Mîqdarê li ser rêbaza dravdanê vegerîne",
+        "creditLine": "Krediya firoşgehê",
+        "creditLineDescription": "Mîqdarê wekî krediya firoşgehê vegerîne",
+        "creditLineNoOutstandingAmountDescription": "Tenê dema ku di fermanê de mîqdareke nehatî dayîn hebe berdest e. Pêşî vegerandinek an guherînek li fermanê biafirîne.",
+        "creditLineGuestDescription": "Tenê ji bo xerîdarên xwedî hesab berdest e. Ev ferman ji hêla mêvanekî ve hatiye dayîn."
+      }
+    },
+    "domain": "Ferman",
+    "claim": "Daxwaza tazmînatê",
+    "exchange": "Guhertin",
+    "return": "Vegerandin",
+    "cancelWarning": "Tu li ber betalkirina fermana {{id}} yî. Ev kiryar nayê paşde vegerandin.",
+    "orderCanceled": "Ferman bi serkeftî hate betalkirin",
+    "onDateFromSalesChannel": "{{date}} ji {{salesChannel}}",
+    "list": {
+      "noRecordsMessage": "Fermanên te dê li vir werin nîşandan."
+    },
+    "export": {
+      "header": "Lîsteya fermanan derxîne",
+      "description": "Lîsteya fermanan li pelek CSV derxîne.",
+      "success": {
+        "title": "Derxistin dest pê kir",
+        "description": "Dema derxistin amade bibe tu yê werî agahdarkirin."
+      },
+      "filters": {
+        "title": "Parzûn",
+        "description": "Parzûnên jêrîn dê li ser derxistinê werin sepandin."
+      }
+    },
+    "status": {
+      "not_paid": "Nehatiye dayîn",
+      "pending": "Li bendê ye",
+      "completed": "Temam bû",
+      "draft": "Pêşnivîs",
+      "archived": "Arşîvkirî",
+      "canceled": "Betalkirî",
+      "requires_action": "Pêdivî bi kiryarê heye"
+    },
+    "summary": {
+      "requestReturn": "Daxwaza vegerandinê bike",
+      "allocateItems": "Hêmanan veqetîne",
+      "editOrder": "Fermanê biguherîne",
+      "editOrderContinue": "Guhertina fermanê bidomîne",
+      "inventoryKit": "Ji {{count}}x hêmanên envanterê pêk tê",
+      "itemTotal": "Koma hêmanan",
+      "shippingTotal": "Koma şandinê",
+      "discountTotal": "Koma dakêşanê",
+      "taxTotalIncl": "Koma bacê (tê de)",
+      "itemSubtotal": "Binkoma hêmanan",
+      "shippingSubtotal": "Binkoma şandinê",
+      "discountSubtotal": "Binkoma dakêşanê",
+      "taxTotal": "Koma bacê",
+      "originalTotal": "Koma resen",
+      "totalAfterDiscount": "Koma piştî dakêşanê"
+    },
+    "transfer": {
+      "title": "Xwedîtiyê veguhêze",
+      "requestSuccess": "Daxwaza veguhastina fermanê ji {{email}} re hate şandin.",
+      "guestSuccess": "Ferman ji xerîdarê mêvan re hate veguhastin: {{email}}.",
+      "ownerType": "Cureyê hesabê",
+      "registered": "Tomarkirî",
+      "registeredDescription": "Ji xerîdarekî tomarkirî re veguhêze, ku divê daxwazê qebûl bike.",
+      "guest": "Mêvan",
+      "guestDescription": "Bi rêya e-nameyê ji xerîdarekî mêvan re veguhêze. Tavilê tê sepandin.",
+      "currentOwner": "Xwediyê niha",
+      "newOwner": "Xwediyê nû",
+      "newGuestOwner": "E-nameya xwediyê nû",
+      "currentOwnerDescription": "Xerîdarê ku niha bi vê fermanê ve girêdayî ye.",
+      "newOwnerDescription": "Xerîdarê ku ev ferman dê jê re were veguhastin.",
+      "newGuestOwnerDescription": "E-nameya xerîdarê mêvan ku ev ferman dê jê re were veguhastin. Heke tune be xerîdarekî mêvan tê afirandin."
+    },
+    "payment": {
+      "title": "Dravdan",
+      "isReadyToBeCaptured": "Dravdana <0/> ji bo stendina dravê amade ye.",
+      "totalPaidByCustomer": "Tevahiya ji hêla xerîdar ve hatiye dayîn",
+      "totalPending": "Tevahiya li bendê",
+      "storeCreditRefund": "Vegerandina pereyan a krediya firoşgehê",
+      "totalStoreCreditRefunds": "Koma vegerandinên pereyan ên krediya firoşgehê",
+      "capture": "Dravê bistîne",
+      "capture_short": "Bistîne",
+      "refund": "Pereyan vegerîne",
+      "markAsPaid": "Wekî dayî nîşan bide",
+      "statusLabel": "Rewşa dravdanê",
+      "statusTitle": "Rewşa dravdanê",
+      "status": {
+        "notPaid": "Nehatiye dayîn",
+        "authorized": "Destûrdarkirî",
+        "partiallyAuthorized": "Bi qismî destûrdarkirî",
+        "awaiting": "Li bendê",
+        "pending": "Li bendê ye",
+        "captured": "Hatiye stendin",
+        "partiallyRefunded": "Bi qismî vegerandî",
+        "partiallyCaptured": "Bi qismî stendî",
+        "refunded": "Pere vegerandî",
+        "canceled": "Betalkirî",
+        "requiresAction": "Pêdivî bi kiryarê heye"
+      },
+      "capturePayment": "Dravdana {{amount}} dê were stendin.",
+      "capturePaymentSuccess": "Dravdana {{amount}} bi serkeftî hate stendin",
+      "markAsPaidPayment": "Dravdana {{amount}} dê wekî dayî were nîşankirin.",
+      "markAsPaidPaymentSuccess": "Dravdana {{amount}} bi serkeftî wekî dayî hate nîşankirin",
+      "pendingAuthorization": "Dravdan li benda destûra dabînkerê dravdanê ye.",
+      "checkStatus": "Rewşê kontrol bike",
+      "checkStatusSuccess": "Dravdan bi serkeftî hate destûrdarkirin.",
+      "stillPending": "Dravdan hîn li benda destûrê ye.",
+      "createRefund": "Vegerandina pereyan biafirîne",
+      "refundPaymentSuccess": "Vegerandina pereyan a bi mîqdara {{amount}} bi serkeftî pêk hat",
+      "createRefundWrongQuantity": "Divê hejmar di navbera 1 û {{number}} de be",
+      "refundAmount": "{{ amount }} vegerîne",
+      "paymentLink": "Girêdana dravdanê ya ji bo {{ amount }} kopî bike",
+      "selectPaymentToRefund": "Dravdanê ji bo vegerandina pereyan hilbijêre"
+    },
+    "edits": {
+      "title": "Fermanê biguherîne",
+      "confirm": "Guhertinê bipejirîne",
+      "confirmText": "Tu li ber pejirandina guhertina fermanê yî. Ev kiryar nayê paşde vegerandin.",
+      "cancel": "Guhertinê betal bike",
+      "currentItems": "Hêmanên niha",
+      "currentItemsDescription": "Hejmara hêmanan rast bike an rake.",
+      "addItemsDescription": "Tu dikarî hêmanên nû li fermanê zêde bikî.",
+      "addItems": "Hêmanan zêde bike",
+      "amountPaid": "Mîqdara dayî",
+      "newTotal": "Koma nû",
+      "differenceDue": "Cudahiya mayî",
+      "create": "Fermanê biguherîne",
+      "currentTotal": "Koma niha",
+      "noteHint": "Ji bo guhertinê nîşeyeke navxweyî zêde bike",
+      "sendNotification": "Agahdariyê bişîne",
+      "sendNotificationHint": "Xerîdar li ser vê guhertina fermanê agahdar bike.",
+      "cancelSuccessToast": "Guhertina fermanê hate betalkirin",
+      "createSuccessToast": "Daxwaza guhertina fermanê hate afirandin",
+      "activeChangeError": "Li ser vê fermanê jixwe guherîneke çalak heye (vegerandin, daxwaza tazmînatê, guhertin û hwd.). Berî guhertina fermanê ji kerema xwe wê guherînê biqedîne an betal bike.",
+      "panel": {
+        "title": "Guhertina fermanê hate xwestin",
+        "titlePending": "Guhertina fermanê li bendê ye"
+      },
+      "toast": {
+        "canceledSuccessfully": "Guhertina fermanê hate betalkirin",
+        "confirmedSuccessfully": "Guhertina fermanê hate pejirandin"
+      },
+      "validation": {
+        "quantityLowerThanFulfillment": "Hejmar nikare ji hejmara bicihanî kêmtir an wekhev be"
+      }
+    },
+    "edit": {
+      "email": {
+        "title": "E-nameyê biguherîne",
+        "requestSuccess": "E-nameya fermanê bi {{email}} hate nûvekirin."
+      },
+      "shippingAddress": {
+        "title": "Navnîşana şandinê biguherîne",
+        "requestSuccess": "Navnîşana şandinê ya fermanê hate nûvekirin."
+      },
+      "billingAddress": {
+        "title": "Navnîşana fatûreyê biguherîne",
+        "requestSuccess": "Navnîşana fatûreyê ya fermanê hate nûvekirin."
+      }
+    },
+    "returns": {
+      "create": "Vegerandinê biafirîne",
+      "confirm": "Vegerandinê bipejirîne",
+      "confirmText": "Tu li ber pejirandina vegerandinekê yî. Ev kiryar nayê paşde vegerandin.",
+      "inbound": "Hatî",
+      "outbound": "Çûyî",
+      "sendNotification": "Agahdariyê bişîne",
+      "sendNotificationHint": "Xerîdar li ser vegerandinê agahdar bike.",
+      "returnTotal": "Koma vegerandinê",
+      "inboundTotal": "Koma hatî",
+      "estDifference": "Cudahiya texmînkirî",
+      "outstandingAmount": "Mîqdara mayî",
+      "reason": "Sedem",
+      "reasonHint": "Hilbijêre ka çima xerîdar dixwaze hêmanan vegerîne.",
+      "note": "Nîşe",
+      "noInventoryLevel": "Asta envanterê tune ye",
+      "noInventoryLevelDesc": "Ji bo hêmanên hilbijartî li cihê hilbijartî asta envanterê tune ye. Vegerandin dikare were xwestin, lê heta ku asta envanterê ji bo cihê hilbijartî neyê afirandin nikare were wergirtin.",
+      "noteHint": "Heke tu dixwazî tiştekî diyar bikî, dikarî bi serbestî binivîsî.",
+      "location": "Cih",
+      "locationHint": "Hilbijêre ka tu dixwazî hêmanan li kîjan cihî vegerînî.",
+      "inboundShipping": "Şandina vegerandinê",
+      "inboundShippingHint": "Hilbijêre ka tu dixwazî kîjan rêbazê bi kar bînî.",
+      "returnableQuantityLabel": "Hejmara vegerandinbar",
+      "refundableAmountLabel": "Mîqdara vegerandinbar",
+      "returnRequestedInfo": "Vegerandina {{requestedItemsCount}}x hêmanan hate xwestin",
+      "returnReceivedInfo": "Vegerandina {{requestedItemsCount}}x hêmanan hate wergirtin",
+      "itemReceived": "Hêman hatin wergirtin",
+      "returnRequested": "Vegerandin hate xwestin",
+      "damagedItemReceived": "Hêmanên ziyandîtî hatin wergirtin",
+      "damagedItemsReturned": "{{quantity}}x hêmanên ziyandîtî hatin vegerandin",
+      "activeChangeError": "Li ser vê fermanê guherîneke çalak di pêvajoyê de ye. Ji kerema xwe pêşî wê guherînê biqedîne an betal bike.",
+      "cancel": {
+        "title": "Vegerandinê betal bike",
+        "description": "Tu piştrast î ku dixwazî daxwaza vegerandinê betal bikî?"
+      },
+      "placeholders": {
+        "noReturnShippingOptions": {
+          "title": "Tu vebijarka şandina vegerandinê nehat dîtin",
+          "hint": "Ji bo vî cihî tu vebijarka şandina vegerandinê nehatiye afirandin. Tu dikarî li <LinkComponent>Cih û Şandin</LinkComponent> yekê biafirînî."
+        },
+        "outboundShippingOptions": {
+          "title": "Tu vebijarka şandina derketî nehat dîtin",
+          "hint": "Ji bo vî cihî tu vebijarka şandina derketî nehatiye afirandin. Tu dikarî li <LinkComponent>Cih û Şandin</LinkComponent> yekê biafirînî."
+        }
+      },
+      "receive": {
+        "action": "Hêmanan wergire",
+        "receiveItems": "{{ returnType }} {{ id }}",
+        "restockAll": "Hemû hêmanan dîsa têxe stokê",
+        "itemsLabel": "Hêmanên hatî wergirtin",
+        "title": "Hêmanên ji bo #{{returnId}} wergire",
+        "sendNotificationHint": "Xerîdar li ser vegerandina wergirtî agahdar bike.",
+        "inventoryWarning": "Ji kerema xwe bala xwe bide ku em ê li gorî têketina te ya li jor astên envanterê bixweber rast bikin.",
+        "writeOffInputLabel": "Çend ji van hêmanan ziyandîtî ne?",
+        "toast": {
+          "success": "Vegerandin bi serkeftî hate wergirtin.",
+          "errorLargeValue": "Hejmar ji hejmara hêmanên hatî xwestin mezintir e.",
+          "errorNegativeValue": "Hejmar nikare nirxekî neyînî be.",
+          "errorLargeDamagedValue": "Hejmara hêmanên ziyandîtî + hejmara hêmanên ne-ziyandîtî yên hatî wergirtin ji koma giştî ya hêmanên vegerandinê derbas dibe. Ji kerema xwe hejmara hêmanên ne-ziyandîtî kêm bike."
+        }
+      },
+      "toast": {
+        "canceledSuccessfully": "Vegerandin bi serkeftî hate betalkirin",
+        "confirmedSuccessfully": "Vegerandin bi serkeftî hate pejirandin"
+      },
+      "panel": {
+        "title": "Vegerandin hate destpêkirin",
+        "description": "Daxwazeke vegerandinê ya vekirî heye ku divê were temamkirin"
+      }
+    },
+    "claims": {
+      "create": "Daxwaza tazmînatê biafirîne",
+      "confirm": "Daxwaza tazmînatê bipejirîne",
+      "confirmText": "Tu li ber pejirandina daxwaza tazmînatê yî. Ev kiryar nayê paşde vegerandin.",
+      "manage": "Daxwaza tazmînatê birêve bibe",
+      "outbound": "Çûyî",
+      "outboundItemAdded": "{{itemsCount}}x bi rêya daxwaza tazmînatê hate zêdekirin",
+      "outboundTotal": "Koma çûyî",
+      "outboundShipping": "Şandina derketî",
+      "outboundShippingHint": "Hilbijêre ka tu dixwazî kîjan rêbazê bi kar bînî.",
+      "refundAmount": "Cudahiya texmînkirî",
+      "carryOverPromotion": "Kampanyayan veguhezîne",
+      "carryOverPromotionHint": "Kampanyayên fermanê li ser hêmanên daxwaza tazmînatê bisepîne",
+      "carryOverPromotionTooltip": "Tenê kampanyayên celebê sabît ên bi dabeşkirina EACH û kampanyayên celebê sedî yên bi dabeşkirina EACH an ACROSS dikarin li hêmanên derketî yên daxwaza tazmînatê werin veguhastin.",
+      "activeChangeError": "Li ser vê fermanê guherîneke çalak heye. Ji kerema xwe guherîna berê biqedîne an jê bibe.",
+      "actions": {
+        "cancelClaim": {
+          "successToast": "Daxwaza tazmînatê bi serkeftî hate betalkirin."
+        }
+      },
+      "cancel": {
+        "title": "Daxwaza tazmînatê betal bike",
+        "description": "Tu piştrast î ku dixwazî daxwaza tazmînatê betal bikî?"
+      },
+      "tooltips": {
+        "onlyReturnShippingOptions": "Ev lîste dê tenê ji vebijarkên şandina vegerandinê pêk bê."
+      },
+      "toast": {
+        "canceledSuccessfully": "Daxwaza tazmînatê bi serkeftî hate betalkirin",
+        "confirmedSuccessfully": "Daxwaza tazmînatê bi serkeftî hate pejirandin"
+      },
+      "panel": {
+        "title": "Daxwaza tazmînatê hate destpêkirin",
+        "description": "Daxwazeke tazmînatê ya vekirî heye ku divê were temamkirin"
+      }
+    },
+    "exchanges": {
+      "create": "Guhertinê biafirîne",
+      "manage": "Guhertinê birêve bibe",
+      "confirm": "Guhertinê bipejirîne",
+      "confirmText": "Tu li ber pejirandina guhertinekê yî. Ev kiryar nayê paşde vegerandin.",
+      "outbound": "Çûyî",
+      "outboundItemAdded": "{{itemsCount}}x bi rêya guhertinê hate zêdekirin",
+      "outboundTotal": "Koma çûyî",
+      "outboundShipping": "Şandina derketî",
+      "outboundShippingHint": "Hilbijêre ka tu dixwazî kîjan rêbazê bi kar bînî.",
+      "refundAmount": "Cudahiya texmînkirî",
+      "carryOverPromotion": "Kampanyayan veguhezîne",
+      "carryOverPromotionHint": "Kampanyayên fermanê li ser hêmanên guhertinê bisepîne",
+      "carryOverPromotionTooltip": "Tenê kampanyayên celebê sabît ên bi dabeşkirina EACH û kampanyayên celebê sedî yên bi dabeşkirina EACH an ACROSS dikarin li hêmanên derketî yên guhertinê werin veguhastin.",
+      "activeChangeError": "Li ser vê fermanê guherîneke çalak heye. Ji kerema xwe guherîna berê biqedîne an jê bibe.",
+      "actions": {
+        "cancelExchange": {
+          "successToast": "Guhertin bi serkeftî hate betalkirin."
+        }
+      },
+      "cancel": {
+        "title": "Guhertinê betal bike",
+        "description": "Tu piştrast î ku dixwazî guhertinê betal bikî?"
+      },
+      "tooltips": {
+        "onlyReturnShippingOptions": "Ev lîste dê tenê ji vebijarkên şandina vegerandinê pêk bê."
+      },
+      "toast": {
+        "canceledSuccessfully": "Guhertin bi serkeftî hate betalkirin",
+        "confirmedSuccessfully": "Guhertin bi serkeftî hate pejirandin"
+      },
+      "panel": {
+        "title": "Guhertin hate destpêkirin",
+        "description": "Daxwazeke guhertinê ya vekirî heye ku divê were temamkirin"
+      }
+    },
+    "reservations": {
+      "allocatedLabel": "Veqetandî",
+      "notAllocatedLabel": "Neveqetandî"
+    },
+    "allocateItems": {
+      "action": "Hêmanan veqetîne",
+      "title": "Hêmanên fermanê veqetîne",
+      "locationDescription": "Hilbijêre ka tu dixwazî ji kîjan cihî veqetînî.",
+      "itemsToAllocate": "Hêmanên ji bo veqetandinê",
+      "itemsToAllocateDesc": "Hejmara hêmanên ku tu dixwazî veqetînî hilbijêre",
+      "search": "Li hêmanan bigere",
+      "consistsOf": "Ji {{num}}x hêmanên envanterê pêk tê",
+      "requires": "Ji bo her guhertoyekê {{num}} pêwîst e",
+      "toast": {
+        "created": "Hêman bi serkeftî hatin veqetandin",
+        "error": "Veqetandina hêmanên jêrîn bi ser neket: {{items}}"
+      },
+      "error": {
+        "quantityNotAllocated": "Hêmanên neveqetandî hene."
+      }
+    },
+    "shipment": {
+      "title": "Bicihanînê wekî şandî nîşan bide",
+      "trackingNumber": "Hejmara şopandinê",
+      "trackingUrl": "URL-ya şopandinê",
+      "labelUrl": "URL-ya etîketê",
+      "addTracking": "Hejmara şopandinê zêde bike",
+      "sendNotification": "Agahdariyê bişîne",
+      "sendNotificationHint": "Xerîdar li ser vê şandiniyê agahdar bike.",
+      "toastCreated": "Şandinî bi serkeftî hate afirandin."
+    },
+    "fulfillment": {
+      "cancelWarning": "Tu li ber betalkirina bicihanînekê yî. Ev kiryar nayê paşde vegerandin.",
+      "markAsDeliveredWarning": "Tu li ber wê yekê yî ku bicihanînê wekî radestkirî nîşan bidî. Ev kiryar nayê paşde vegerandin.",
+      "differentOptionSelected": "Vebijarka şandinê ya hilbijartî ji ya ku xerîdar hilbijartiye cuda ye.",
+      "disabledItemTooltip": "Vebijarka şandinê ya ku te hilbijartiye destûrê nade bicihanîna vê hêmanê",
+      "unfulfilledItems": "Hêmanên nehatine bicihanîn",
+      "statusLabel": "Rewşa bicihanînê",
+      "statusTitle": "Rewşa bicihanînê",
+      "fulfillItems": "Hêmanan bicih bîne",
+      "awaitingFulfillmentBadge": "Li benda bicihanînê",
+      "requiresShipping": "Pêdivî bi şandinê heye",
+      "number": "Bicihanîn #{{number}}",
+      "itemsToFulfill": "Hêmanên ji bo bicihanînê",
+      "create": "Bicihanînê biafirîne",
+      "available": "Berdest",
+      "inStock": "Di stokê de",
+      "markAsShipped": "Wekî şandî nîşan bide",
+      "markAsPickedUp": "Wekî wergirtî nîşan bide",
+      "markAsDelivered": "Wekî radestkirî nîşan bide",
+      "itemsToFulfillDesc": "Hêman û hejmarên ji bo bicihanînê hilbijêre",
+      "locationDescription": "Hilbijêre ka tu dixwazî hêmanan ji kîjan cihî bicih bînî.",
+      "locationUnavailable": "Cih hate jêbirin/neberdest e",
+      "sendNotificationHint": "Xerîdaran li ser bicihanîna afirandî agahdar bike.",
+      "methodDescription": "Rêbazeke şandinê ya ji ya ku xerîdar hilbijartiye cuda hilbijêre",
+      "error": {
+        "wrongQuantity": "Tenê yek hêman ji bo bicihanînê berdest e",
+        "wrongQuantity_one": "Tenê yek hêman ji bo bicihanînê berdest e",
+        "wrongQuantity_other": "Divê hejmar di navbera 1 û {{number}} de be",
+        "noItems": "Hêmanên ji bo bicihanînê tune ne.",
+        "noShippingOption": "Vebijarka şandinê pêwîst e",
+        "noLocation": "Cih pêwîst e"
+      },
+      "status": {
+        "notFulfilled": "Nehatiye bicihanîn",
+        "partiallyFulfilled": "Bi qismî bicihanî",
+        "fulfilled": "Bicihanî",
+        "partiallyShipped": "Bi qismî şandî",
+        "shipped": "Şandî",
+        "delivered": "Radestkirî",
+        "partiallyDelivered": "Bi qismî radestkirî",
+        "partiallyReturned": "Bi qismî vegerandî",
+        "returned": "Vegerandî",
+        "canceled": "Betalkirî",
+        "requiresAction": "Pêdivî bi kiryarê heye",
+        "awaitingPickup": "Li benda wergirtinê",
+        "awaitingShipping": "Li benda şandinê",
+        "awaitingDelivery": "Li benda radestkirinê"
+      },
+      "toast": {
+        "created": "Bicihanîn bi serkeftî hate afirandin",
+        "canceled": "Bicihanîn bi serkeftî hate betalkirin",
+        "fulfillmentShipped": "Bicihanîneke ku jixwe hatiye şandin nikare were betalkirin",
+        "fulfillmentDelivered": "Bicihanîn bi serkeftî wekî radestkirî hate nîşankirin",
+        "fulfillmentPickedUp": "Bicihanîn bi serkeftî wekî wergirtî hate nîşankirin"
+      },
+      "trackingLabel": "Şopandin",
+      "shippingFromLabel": "Şandin ji",
+      "itemsLabel": "Hêman"
+    },
+    "refund": {
+      "title": "Vegerandina pereyan biafirîne",
+      "sendNotificationHint": "Xerîdaran li ser vegerandina pereyan a afirandî agahdar bike.",
+      "systemPayment": "Dravdana pergalê",
+      "systemPaymentDesc": "Yek an çend dravdanên te dravdana pergalê ne. Haydar be ku stendina dravê û vegerandina pereyan ji bo van dravdanan ji hêla Medusa ve nayên birêvebirin.",
+      "error": {
+        "amountToLarge": "Nikare ji mîqdara resen a fermanê zêdetir pere were vegerandin.",
+        "amountNegative": "Divê mîqdara vegerandina pereyan hejmareke erênî be.",
+        "reasonRequired": "Ji kerema xwe sedema vegerandina pereyan hilbijêre."
+      }
+    },
+    "customer": {
+      "contactLabel": "Têkilî",
+      "editEmail": "E-nameyê biguherîne",
+      "transferOwnership": "Xwedîtiyê veguhêze",
+      "editBillingAddress": "Navnîşana fatûreyê biguherîne",
+      "editShippingAddress": "Navnîşana şandinê biguherîne"
+    },
+    "activity": {
+      "header": "Çalakî",
+      "showMoreActivities_one": "{{count}} çalakiya din nîşan bide",
+      "showMoreActivities_other": "{{count}} çalakiyên din nîşan bide",
+      "comment": {
+        "label": "Şîrove",
+        "placeholder": "Şîroveyekê bihêle",
+        "addButtonText": "Şîroveyê zêde bike",
+        "deleteButtonText": "Şîroveyê jê bibe"
+      },
+      "from": "Ji",
+      "to": "Bo",
+      "events": {
+        "common": {
+          "toReturn": "Ji bo vegerandinê",
+          "toSend": "Ji bo şandinê"
+        },
+        "placed": {
+          "title": "Ferman hate dayîn",
+          "fromSalesChannel": "ji {{salesChannel}}"
+        },
+        "canceled": {
+          "title": "Ferman hate betalkirin"
+        },
+        "payment": {
+          "awaiting": "Li benda dravdanê",
+          "captured": "Drav hate stendin",
+          "canceled": "Dravdan hate betalkirin",
+          "refunded": "Pere hate vegerandin"
+        },
+        "fulfillment": {
+          "created": "Hêman hatin bicihanîn",
+          "canceled": "Bicihanîn hate betalkirin",
+          "shipped": "Hêman hatin şandin",
+          "delivered": "Hêman hatin radestkirin",
+          "items_one": "{{count}} hêman",
+          "items_other": "{{count}} hêman"
+        },
+        "return": {
+          "created": "Vegerandina #{{returnId}} hate xwestin",
+          "canceled": "Vegerandina #{{returnId}} hate betalkirin",
+          "received": "Vegerandina #{{returnId}} hate wergirtin",
+          "items_one": "{{count}} hêman hate vegerandin",
+          "items_other": "{{count}} hêman hatin vegerandin"
+        },
+        "note": {
+          "comment": "Şîrove",
+          "byLine": "ji hêla {{author}}"
+        },
+        "claim": {
+          "created": "Daxwaza tazmînatê #{{claimId}} hate xwestin",
+          "canceled": "Daxwaza tazmînatê #{{claimId}} hate betalkirin",
+          "itemsInbound": "{{count}} hêman ji bo vegerandinê",
+          "itemsOutbound": "{{count}} hêman ji bo şandinê"
+        },
+        "exchange": {
+          "created": "Guhertina #{{exchangeId}} hate xwestin",
+          "canceled": "Guhertina #{{exchangeId}} hate betalkirin",
+          "itemsInbound": "{{count}} hêman ji bo vegerandinê",
+          "itemsOutbound": "{{count}} hêman ji bo şandinê"
+        },
+        "edit": {
+          "requested": "Guhertina fermanê #{{editId}} hate xwestin",
+          "confirmed": "Guhertina fermanê #{{editId}} hate pejirandin"
+        },
+        "transfer": {
+          "requested": "Veguhastina fermanê #{{transferId}} hate xwestin",
+          "confirmed": "Veguhastina fermanê #{{transferId}} hate pejirandin",
+          "declined": "Veguhastina fermanê #{{transferId}} hate redkirin"
+        },
+        "update_order": {
+          "shipping_address": "Navnîşana şandinê hate nûvekirin",
+          "billing_address": "Navnîşana fatûreyê hate nûvekirin",
+          "email": "E-name hate nûvekirin"
+        }
+      }
+    },
+    "fields": {
+      "displayId": "ID-ya xuyangkirinê",
+      "refundableAmount": "Mîqdara vegerandinbar",
+      "returnableQuantity": "Hejmara vegerandinbar"
+    }
+  },
+  "draftOrders": {
+    "domain": "Pêşnivîsên fermanan",
+    "deleteWarning": "Tu li ber jêbirina pêşnivîsa fermanê {{id}} yî. Ev kiryar nayê paşde vegerandin.",
+    "paymentLinkLabel": "Girêdana dravdanê",
+    "cartIdLabel": "ID-ya selikê",
+    "markAsPaid": {
+      "label": "Wekî dayî nîşan bide",
+      "warningTitle": "Wekî dayî nîşan bide",
+      "warningDescription": "Tu li ber wê yekê yî ku pêşnivîsa fermanê wekî dayî nîşan bidî. Ev kiryar nayê paşde vegerandin û paşê wergirtina dravdanê dê ne pêkan be."
+    },
+    "status": {
+      "open": "Vekirî",
+      "completed": "Temam bû"
+    },
+    "create": {
+      "createDraftOrder": "Pêşnivîsa fermanê biafirîne",
+      "createDraftOrderHint": "Ji bo birêvebirina hûrguliyên fermanekê berî ku were dayîn, pêşnivîseke nû ya fermanê biafirîne.",
+      "chooseRegionHint": "Herêmê hilbijêre",
+      "existingItemsLabel": "Hêmanên heyî",
+      "existingItemsHint": "Berhemên heyî li pêşnivîsa fermanê zêde bike.",
+      "customItemsLabel": "Hêmanên taybet",
+      "customItemsHint": "Hêmanên taybet li pêşnivîsa fermanê zêde bike.",
+      "addExistingItemsAction": "Hêmanên heyî zêde bike",
+      "addCustomItemAction": "Hêmana taybet zêde bike",
+      "noCustomItemsAddedLabel": "Hîn tu hêmana taybet nehatiye zêdekirin",
+      "noExistingItemsAddedLabel": "Hîn tu hêmana heyî nehatiye zêdekirin",
+      "chooseRegionTooltip": "Pêşî herêmekê hilbijêre",
+      "useExistingCustomerLabel": "Xerîdarê heyî bi kar bîne",
+      "addShippingMethodsAction": "Rêbazên şandinê zêde bike",
+      "unitPriceOverrideLabel": "Guhertina bihayê yekîneyê",
+      "shippingOptionLabel": "Vebijarka şandinê",
+      "shippingOptionHint": "Vebijarka şandinê ji bo pêşnivîsa fermanê hilbijêre.",
+      "shippingPriceOverrideLabel": "Guhertina bihayê şandinê",
+      "shippingPriceOverrideHint": "Bihayê şandinê ji bo pêşnivîsa fermanê biguherîne.",
+      "sendNotificationLabel": "Agahdariyê bişîne",
+      "sendNotificationHint": "Dema pêşnivîsa fermanê tê afirandin agahdariyekê ji xerîdar re bişîne."
+    },
+    "list": {
+      "noRecordsMessage": "Tu pêşnivîsa fermanê nehat dîtin",
+      "description": "Ji bo destpêkirinê pêşnivîseke nû ya fermanê biafirîne.",
+      "filtered": {
+        "heading": "Tu encam nehat dîtin",
+        "description": "Tu pêşnivîsa fermanê li gorî pîvanên parzûna te nehat dîtin."
+      }
+    },
+    "validation": {
+      "requiredEmailOrCustomer": "E-name an xerîdar pêwîst e.",
+      "requiredItems": "Herî kêm yek hêman pêwîst e.",
+      "invalidEmail": "Divê e-name navnîşaneke e-nameyê ya derbasdar be."
+    }
+  },
+  "stockLocations": {
+    "domain": "Cih û Şandin",
+    "list": {
+      "description": "Cihên stokê û vebijarkên şandinê yên firoşgeha xwe birêve bibe.",
+      "noRecordsMessage": "Tomar tune ne",
+      "noRecordsMessageEmpty": "Tu cih nehat dîtin",
+      "noRecordsMessageFiltered": "Tu cih li gorî parzûnan nehat dîtin"
+    },
+    "create": {
+      "header": "Cihê stokê biafirîne",
+      "hint": "Cihê stokê cihekî fizîkî ye ku berhem lê tên hilanîn û ji wir tên şandin.",
+      "successToast": "Cihê {{name}} bi serkeftî hate afirandin."
+    },
+    "edit": {
+      "header": "Cihê stokê biguherîne",
+      "viewInventory": "Envanterê bibîne",
+      "successToast": "Cihê {{name}} bi serkeftî hate nûvekirin."
+    },
+    "delete": {
+      "confirmation": "Tu li ber jêbirina cihê stokê \"{{name}}\" yî. Ev kiryar nayê paşde vegerandin.",
+      "successToast": "Cihê \"{{name}}\" bi serkeftî hate jêbirin."
+    },
+    "fulfillmentProviders": {
+      "header": "Dabînkerên bicihanînê",
+      "shippingOptionsTooltip": "Ev lîsteya daxistî dê tenê ji dabînkerên ku ji bo vî cihî hatine çalakkirin pêk bê. Heke lîste neçalak be, wan li cihî zêde bike.",
+      "label": "Dabînkerên bicihanînê yên girêdayî",
+      "connectedTo": "Bi {{count}} ji {{total}} dabînkerên bicihanînê ve girêdayî ye",
+      "noProviders": "Ev cihê stokê bi tu dabînkerê bicihanînê ve ne girêdayî ye.",
+      "action": "Dabînkeran girê bide",
+      "successToast": "Dabînkerên bicihanînê yên ji bo cihê stokê bi serkeftî hatin nûvekirin."
+    },
+    "fulfillmentSets": {
+      "pickup": {
+        "header": "Wergirtin"
+      },
+      "shipping": {
+        "header": "Şandin"
+      },
+      "disable": {
+        "confirmation": "Tu piştrast î ku dixwazî \"{{name}}\" neçalak bikî? Ev ê hemû herêmên xizmetê û vebijarkên şandinê yên têkildar jê bibe, û nayê paşde vegerandin.",
+        "pickup": "Wergirtin bi serkeftî hate neçalakkirin.",
+        "shipping": "Şandin bi serkeftî hate neçalakkirin."
+      },
+      "enable": {
+        "pickup": "Wergirtin bi serkeftî hate çalakkirin.",
+        "shipping": "Şandin bi serkeftî hate çalakkirin."
+      }
+    },
+    "sidebar": {
+      "header": "Veavakirina şandinê",
+      "shippingProfiles": {
+        "label": "Profîlên şandinê",
+        "description": "Berheman li gorî pêwîstiyên şandinê kom bike"
+      },
+      "shippingOptionTypes": {
+        "label": "Cureyên vebijarka şandinê",
+        "description": "Vebijarkên şandinê li gorî cureyan kom bike"
+      }
+    },
+    "salesChannels": {
+      "header": "Kanalên firotanê",
+      "hint": "Kanalên firotanê yên ku bi vî cihî ve girêdayî ne birêve bibe.",
+      "label": "Kanalên firotanê yên girêdayî",
+      "connectedTo": "Bi {{count}} ji {{total}} kanalên firotanê ve girêdayî ye",
+      "noChannels": "Ev cih bi tu kanala firotanê ve ne girêdayî ye.",
+      "action": "Kanalên firotanê girê bide",
+      "successToast": "Kanalên firotanê bi serkeftî hatin nûvekirin."
+    },
+    "pickupOptions": {
+      "edit": {
+        "header": "Vebijarka wergirtinê biguherîne"
+      }
+    },
+    "shippingOptions": {
+      "create": {
+        "shipping": {
+          "header": "Ji bo {{zone}} vebijarka şandinê biafirîne",
+          "hint": "Vebijarkeke nû ya şandinê biafirîne da ku diyar bikî berhem çawa ji vî cihî tên şandin.",
+          "label": "Vebijarkên şandinê",
+          "successToast": "Vebijarka şandinê {{name}} bi serkeftî hate afirandin."
+        },
+        "pickup": {
+          "header": "Ji bo {{zone}} vebijarka wergirtinê biafirîne",
+          "hint": "Vebijarkeke nû ya wergirtinê biafirîne da ku diyar bikî berhem çawa ji vî cihî tên wergirtin.",
+          "label": "Vebijarkên wergirtinê",
+          "successToast": "Vebijarka wergirtinê {{name}} bi serkeftî hate afirandin."
+        },
+        "returns": {
+          "header": "Ji bo {{zone}} vebijarka vegerandinê biafirîne",
+          "hint": "Vebijarkeke nû ya vegerandinê biafirîne da ku diyar bikî berhem çawa li vî cihî tên vegerandin.",
+          "label": "Vebijarkên vegerandinê",
+          "successToast": "Vebijarka vegerandinê {{name}} bi serkeftî hate afirandin."
+        },
+        "tabs": {
+          "details": "Hûrgulî",
+          "prices": "Biha"
+        },
+        "action": "Vebijarkê biafirîne"
+      },
+      "delete": {
+        "confirmation": "Tu li ber jêbirina vebijarka şandinê \"{{name}}\" yî. Ev kiryar nayê paşde vegerandin.",
+        "successToast": "Vebijarka şandinê {{name}} bi serkeftî hate jêbirin."
+      },
+      "edit": {
+        "header": "Vebijarka şandinê biguherîne",
+        "action": "Vebijarkê biguherîne",
+        "successToast": "Vebijarka şandinê {{name}} bi serkeftî hate nûvekirin."
+      },
+      "pricing": {
+        "action": "Bihayan biguherîne"
+      },
+      "conditionalPrices": {
+        "header": "Bihayên bi şert ji bo {{name}}",
+        "description": "Bihayên bi şert ên ji bo vê vebijarka şandinê li gorî koma hêmanên selikê birêve bibe.",
+        "attributes": {
+          "cartItemTotal": "Koma hêmanên selikê"
+        },
+        "summaries": {
+          "range": "Heke <0>{{attribute}}</0> di navbera <1>{{gte}}</1> û <2>{{lte}}</2> de be",
+          "greaterThan": "Heke <0>{{attribute}}</0> ≥ <1>{{gte}}</1> be",
+          "lessThan": "Heke <0>{{attribute}}</0> ≤ <1>{{lte}}</1> be"
+        },
+        "actions": {
+          "addPrice": "Biha zêde bike",
+          "manageConditionalPrices": "Bihayên bi şert birêve bibe"
+        },
+        "rules": {
+          "amount": "Bihayê vebijarka şandinê",
+          "gte": "Kêmtirîn koma hêmanên selikê",
+          "lte": "Herî zêde koma hêmanên selikê"
+        },
+        "customRules": {
+          "label": "Rêzikên taybet",
+          "tooltip": "Di vî bihayê bi şert de rêzikên ku di panelê de nayên birêvebirin hene.",
+          "eq": "Divê koma hêmanên selikê wekhev be bi",
+          "gt": "Divê koma hêmanên selikê mezintir be ji",
+          "lt": "Divê koma hêmanên selikê kêmtir be ji"
+        },
+        "errors": {
+          "amountRequired": "Bihayê vebijarka şandinê pêwîst e",
+          "minOrMaxRequired": "Divê herî kêm kêmtirîn an herî zêde koma hêmanên selikê were dayîn",
+          "minGreaterThanMax": "Divê kêmtirîn koma hêmanên selikê ji herî zêde koma hêmanên selikê kêmtir an wekhev be",
+          "duplicateAmount": "Divê bihayê vebijarka şandinê ji bo her şertê yekta be",
+          "overlappingConditions": "Divê şert di hemû rêzikên bihayan de yekta bin"
+        }
+      },
+      "fields": {
+        "count": {
+          "shipping_one": "{{count}} vebijarka şandinê",
+          "shipping_other": "{{count}} vebijarkên şandinê",
+          "pickup_one": "{{count}} vebijarka wergirtinê",
+          "pickup_other": "{{count}} vebijarkên wergirtinê",
+          "returns_one": "{{count}} vebijarka vegerandinê",
+          "returns_other": "{{count}} vebijarkên vegerandinê"
+        },
+        "priceType": {
+          "label": "Cureyê bihayê",
+          "options": {
+            "fixed": {
+              "label": "Sabît",
+              "hint": "Bihayê vebijarka şandinê sabît e û li gorî naveroka fermanê nayê guhertin."
+            },
+            "calculated": {
+              "label": "Hesabkirî",
+              "hint": "Bihayê vebijarka şandinê di dema temamkirina kirînê de ji hêla dabînkerê bicihanînê ve tê hesabkirin."
+            }
+          }
+        },
+        "enableInStore": {
+          "label": "Di firoşgehê de çalak bike",
+          "hint": "Gelo xerîdar dikarin vê vebijarkê di dema temamkirina kirînê de bi kar bînin."
+        },
+        "provider": "Dabînkerê bicihanînê",
+        "profile": "Profîla şandinê",
+        "type": "Cureyê vebijarka şandinê",
+        "fulfillmentOption": "Vebijarka bicihanînê"
+      }
+    },
+    "serviceZones": {
+      "create": {
+        "headerPickup": "Ji bo wergirtina ji {{location}} herêma xizmetê biafirîne",
+        "headerShipping": "Ji bo şandina ji {{location}} herêma xizmetê biafirîne",
+        "action": "Herêma xizmetê biafirîne",
+        "successToast": "Herêma xizmetê {{name}} bi serkeftî hate afirandin."
+      },
+      "edit": {
+        "header": "Herêma xizmetê biguherîne",
+        "successToast": "Herêma xizmetê {{name}} bi serkeftî hate nûvekirin."
+      },
+      "delete": {
+        "confirmation": "Tu li ber jêbirina herêma xizmetê \"{{name}}\" yî. Ev kiryar nayê paşde vegerandin.",
+        "successToast": "Herêma xizmetê {{name}} bi serkeftî hate jêbirin."
+      },
+      "manageAreas": {
+        "header": "Qadên ji bo {{name}} birêve bibe",
+        "action": "Qadan birêve bibe",
+        "label": "Qad",
+        "hint": "Qadên erdnîgarî yên ku herêma xizmetê digire nav xwe hilbijêre.",
+        "successToast": "Qadên ji bo {{name}} bi serkeftî hatin nûvekirin."
+      },
+      "fields": {
+        "noRecords": "Tu herêma xizmetê tune ye ku vebijarkên şandinê lê werin zêdekirin.",
+        "tip": "Herêma xizmetê komeke herêm an qadên erdnîgarî ye. Ew ji bo sînordarkirina vebijarkên şandinê yên berdest li ser komeke diyarkirî ya cihan tê bikaranîn."
+      }
+    }
+  },
+  "shippingProfile": {
+    "domain": "Profîlên şandinê",
+    "subtitle": "Berhemên bi pêwîstiyên şandinê yên wekhev di profîlan de kom bike.",
+    "create": {
+      "header": "Profîla şandinê biafirîne",
+      "hint": "Profîla şandinê ya nû biafirîne da ku berhemên bi pêwîstiyên şandinê yên wekhev kom bikî.",
+      "successToast": "Profîla şandinê {{name}} bi serkeftî hate afirandin."
+    },
+    "delete": {
+      "title": "Profîla şandinê jê bibe",
+      "description": "Tu li ber jêbirina profîla şandinê {{name}} yî. Ev kiryar nayê paşde vegerandin.",
+      "successToast": "Profîla şandinê {{name}} bi serkeftî hate jêbirin."
+    },
+    "tooltip": {
+      "type": "Cureyê profîla şandinê binivîse, mînak: Giran, Pir mezin, Tenê barkêşî û hwd."
+    }
+  },
+  "taxRegions": {
+    "domain": "Herêmên bacê",
+    "list": {
+      "hint": "Rêve bike ka tu çi berdêlê ji xerîdarên xwe distînî dema ew ji welat û herêmên cuda kirînê dikin."
+    },
+    "delete": {
+      "confirmation": "Tu li ber jêbirina herêmeke bacê yî. Ev çalakî nayê vegerandin.",
+      "successToast": "Herêma bacê bi serkeftî hate jêbirin."
+    },
+    "create": {
+      "header": "Herêma bacê biafirîne",
+      "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo welatekî diyar pênase bikî.",
+      "errors": {
+        "missingProvider": "Dema herêmeke bacê tê afirandin, dabînker pêwîst e.",
+        "missingCountry": "Dema herêmeke bacê tê afirandin, welat pêwîst e."
+      },
+      "successToast": "Herêma bacê bi serkeftî hate afirandin."
+    },
+    "edit": {
+      "header": "Herêma bacê biguherîne",
+      "hint": "Hûrguliyên herêma bacê biguherîne.",
+      "successToast": "Herêma bacê bi serkeftî hate nûvekirin."
+    },
+    "province": {
+      "header": "Parêzgeh",
+      "create": {
+        "header": "Herêma bacê ya parêzgehê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo parêzgeheke diyar pênase bikî."
+      }
+    },
+    "provider": {
+      "header": "Dabînkerê bacê"
+    },
+    "state": {
+      "header": "Eyalet",
+      "create": {
+        "header": "Herêma bacê ya eyaletê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo eyaleteke diyar pênase bikî."
+      }
+    },
+    "stateOrTerritory": {
+      "header": "Eyalet an Xak",
+      "create": {
+        "header": "Herêma bacê ya Eyalet/Xakê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo eyalet an xakeke diyar pênase bikî."
+      }
+    },
+    "county": {
+      "header": "Navçe",
+      "create": {
+        "header": "Herêma bacê ya navçeyê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo navçeyeke diyar pênase bikî."
+      }
+    },
+    "region": {
+      "header": "Herêm",
+      "create": {
+        "header": "Herêma bacê ya herêmê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo herêmeke diyar pênase bikî."
+      }
+    },
+    "department": {
+      "header": "Departman",
+      "create": {
+        "header": "Herêma bacê ya departmanê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo departmaneke diyar pênase bikî."
+      }
+    },
+    "territory": {
+      "header": "Xak",
+      "create": {
+        "header": "Herêma bacê ya xakê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo xakeke diyar pênase bikî."
+      }
+    },
+    "prefecture": {
+      "header": "Prefektorî",
+      "create": {
+        "header": "Herêma bacê ya prefektoriyê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo prefektoriyeke diyar pênase bikî."
+      }
+    },
+    "district": {
+      "header": "Qeza",
+      "create": {
+        "header": "Herêma bacê ya qezayê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo qezayeke diyar pênase bikî."
+      }
+    },
+    "governorate": {
+      "header": "Parêzgarî",
+      "create": {
+        "header": "Herêma bacê ya parêzgariyê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo parêzgariyeke diyar pênase bikî."
+      }
+    },
+    "canton": {
+      "header": "Kanton",
+      "create": {
+        "header": "Herêma bacê ya kantonê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo kantoneke diyar pênase bikî."
+      }
+    },
+    "emirate": {
+      "header": "Mîrnişîn",
+      "create": {
+        "header": "Herêma bacê ya mîrnişînê biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo mîrnişîneke diyar pênase bikî."
+      }
+    },
+    "sublevel": {
+      "header": "Astên jêrîn",
+      "create": {
+        "header": "Herêma bacê ya asta jêrîn biafirîne",
+        "hint": "Herêmeke bacê ya nû biafirîne da ku rêjeyên bacê ji bo asteke jêrîn a diyar pênase bikî."
+      }
+    },
+    "taxOverrides": {
+      "header": "Guhertinên taybet",
+      "create": {
+        "header": "Guhertina taybet biafirîne",
+        "hint": "Rêjeyeke bacê biafirîne ku ji bo mercên hilbijartî li şûna rêjeyên bacê yên xwerû tê bicihanîn."
+      },
+      "edit": {
+        "header": "Guhertina taybet biguherîne",
+        "hint": "Rêjeya bacê ya ku ji bo mercên hilbijartî li şûna rêjeyên bacê yên xwerû tê bicihanîn biguherîne."
+      }
+    },
+    "taxRates": {
+      "create": {
+        "header": "Rêjeya bacê biafirîne",
+        "hint": "Rêjeyeke bacê ya nû biafirîne da ku rêjeya bacê ji bo herêmekê pênase bikî.",
+        "successToast": "Rêjeya bacê bi serkeftî hate afirandin."
+      },
+      "edit": {
+        "header": "Rêjeya bacê biguherîne",
+        "hint": "Rêjeya bacê biguherîne da ku rêjeya bacê ji bo herêmekê pênase bikî.",
+        "successToast": "Rêjeya bacê bi serkeftî hate nûvekirin."
+      },
+      "delete": {
+        "confirmation": "Tu li ber jêbirina rêjeya bacê \"{{name}}\" yî. Ev çalakî nayê vegerandin.",
+        "successToast": "Rêjeya bacê bi serkeftî hate jêbirin."
+      }
+    },
+    "fields": {
+      "isCombinable": {
+        "label": "Têkelbar",
+        "hint": "Gelo ev rêjeya bacê dikare bi rêjeya xwerû ya herêma bacê re were têkelkirin.",
+        "true": "Têkelbar",
+        "false": "Ne têkelbar"
+      },
+      "defaultTaxRate": {
+        "label": "Rêjeya bacê ya xwerû",
+        "tooltip": "Rêjeya bacê ya xwerû ji bo vê herêmê. Nimûneyek rêjeya VAT ya standard a welatekî an herêmekê ye.",
+        "action": "Rêjeya bacê ya xwerû biafirîne"
+      },
+      "taxRate": "Rêjeya bacê",
+      "taxCode": "Koda bacê",
+      "taxProvider": "Dabînkerê bacê",
+      "targets": {
+        "label": "Armanc",
+        "hint": "Armancên ku ev rêjeya bacê dê li ser wan were bicihanîn hilbijêre.",
+        "options": {
+          "product": "Berhem",
+          "productCollection": "Koleksiyonên berheman",
+          "productTag": "Etîketên berheman",
+          "productType": "Cureyên berheman",
+          "customerGroup": "Komên xerîdaran",
+          "shippingOption": "Vebijarkên şandinê"
+        },
+        "operators": {
+          "in": "di",
+          "on": "li ser",
+          "and": "û"
+        },
+        "placeholders": {
+          "product": "Li berheman bigere",
+          "productCollection": "Li koleksiyonên berheman bigere",
+          "productTag": "Li etîketên berheman bigere",
+          "productType": "Li cureyên berheman bigere",
+          "customerGroup": "Li komên xerîdaran bigere",
+          "shippingOption": "Li vebijarkên şandinê bigere"
+        },
+        "tags": {
+          "product": "Berhem",
+          "productCollection": "Koleksiyona berheman",
+          "productTag": "Etîketa berheman",
+          "productType": "Cureyê berheman",
+          "customerGroup": "Koma xerîdaran",
+          "shippingOption": "Vebijarka şandinê"
+        },
+        "modal": {
+          "header": "Armancan lê zêde bike"
+        },
+        "values_one": "{{count}} nirx",
+        "values_other": "{{count}} nirx",
+        "numberOfTargets_one": "{{count}} armanc",
+        "numberOfTargets_other": "{{count}} armanc",
+        "additionalValues_one": "û {{count}} nirxê din",
+        "additionalValues_other": "û {{count}} nirxên din",
+        "action": "Armancê lê zêde bike"
+      },
+      "sublevels": {
+        "labels": {
+          "province": "Parêzgeh",
+          "state": "Eyalet",
+          "region": "Herêm",
+          "stateOrTerritory": "Eyalet/Xak",
+          "department": "Departman",
+          "county": "Navçe",
+          "territory": "Xak",
+          "prefecture": "Prefektorî",
+          "district": "Qeza",
+          "governorate": "Parêzgarî",
+          "emirate": "Mîrnişîn",
+          "canton": "Kanton",
+          "sublevel": "Koda asta jêrîn"
+        },
+        "placeholders": {
+          "province": "Parêzgehê hilbijêre",
+          "state": "Eyaletê hilbijêre",
+          "region": "Herêmê hilbijêre",
+          "stateOrTerritory": "Eyalet/Xakê hilbijêre",
+          "department": "Departmanê hilbijêre",
+          "county": "Navçeyê hilbijêre",
+          "territory": "Xakê hilbijêre",
+          "prefecture": "Prefektoriyê hilbijêre",
+          "district": "Qezayê hilbijêre",
+          "governorate": "Parêzgariyê hilbijêre",
+          "emirate": "Mîrnişînê hilbijêre",
+          "canton": "Kantonê hilbijêre"
+        },
+        "tooltips": {
+          "sublevel": "Koda ISO 3166-2 ji bo herêma bacê ya asta jêrîn binivîse.",
+          "notPartOfCountry": "Wisa xuya dike ku {{province}} ne beşek ji {{country}} ye. Ji kerema xwe dubare kontrol bike ka ev rast e yan na."
+        },
+        "alert": {
+          "header": "Herêmên asta jêrîn ji bo vê herêma bacê neçalak in",
+          "description": "Herêmên asta jêrîn ji bo vê herêmê bi awayê xwerû neçalak in. Tu dikarî wan çalak bikî da ku herêmên asta jêrîn ên wekî parêzgeh, eyalet an xakan biafirînî.",
+          "action": "Herêmên asta jêrîn çalak bike"
+        }
+      },
+      "noDefaultRate": {
+        "label": "Rêjeya xwerû tune",
+        "tooltip": "Ev herêma bacê xwedî rêjeyeke bacê ya xwerû nîne. Heke rêjeyeke standard hebe, wekî VAT ya welatekî, ji kerema xwe li vê herêmê zêde bike."
+      }
+    }
+  },
+  "promotions": {
+    "domain": "Daxistin",
+    "list": {
+      "empty": {
+        "heading": "Daxistin tune ne",
+        "description": "Tu daxistinên ji bo nîşandanê tune ne."
+      },
+      "filtered": {
+        "heading": "Encam tune",
+        "description": "Tu daxistin bi pîvanên parzûnê yên heyî re li hev nayên."
+      }
+    },
+    "sections": {
+      "details": "Hûrguliyên daxistinê"
+    },
+    "tabs": {
+      "template": "Cure",
+      "details": "Hûrgulî",
+      "campaign": "Kampanya"
+    },
+    "fields": {
+      "type": "Cure",
+      "value_type": "Cureyê nirxê",
+      "value": "Nirx",
+      "campaign": "Kampanya",
+      "method": "Rêbaz",
+      "allocation": "Dabeşkirin",
+      "allocationTooltip": "Her yek sînora hejmarê li ser her tiştî bicih tîne, lê Carekê sînora hejmarê li ser tevahiya selikê bicih tîne",
+      "targetSelectionStrategy": "Tiştên daxistî",
+      "targetSelectionStrategyTooltip": "Kîjan tiştên guncan di selikê de daxistinê distînin",
+      "addCondition": "Merc lê zêde bike",
+      "clearAll": "Hemûyan paqij bike",
+      "taxInclusive": "Bac tê de ye",
+      "usageLimit": "Sînora bikaranînê",
+      "usage": "Bikaranîn",
+      "amount": {
+        "tooltip": "Ji bo çalakkirina diyarkirina mîqdarê, koda diravê hilbijêre"
+      },
+      "conditions": {
+        "rules": {
+          "title": "Kî dikare vê kodê bi kar bîne?",
+          "description": "Kîjan xerîdar destûr heye ku koda daxistinê bi kar bîne? Heke neyê destlêdan, koda daxistinê dikare ji aliyê hemû xerîdaran ve were bikaranîn."
+        },
+        "target-rules": {
+          "order": {
+            "title": "Daxistin dê li ser kîjan tiştan were bicihanîn?",
+            "description": "Daxistin dê li ser tiştên ku bi mercên jêrîn re li hev tên were bicihanîn."
+          },
+          "shipping_methods": {
+            "title": "Daxistin dê li ser kîjan rêbazên şandinê were bicihanîn?",
+            "description": "Daxistin dê li ser rêbazên şandinê yên ku bi mercên jêrîn re li hev tên were bicihanîn."
+          },
+          "items": {
+            "title": "Daxistin dê li ser kîjan tiştan were bicihanîn?",
+            "description": "Daxistin dê li ser tiştên ku bi mercên jêrîn re li hev tên were bicihanîn."
+          }
+        },
+        "buy-rules": {
+          "title": "Ji bo vekirina daxistinê divê çi di selikê de be?",
+          "description": "Heke ev merc li hev bên, em daxistinê li ser tiştên armanc çalak dikin."
+        }
+      }
+    },
+    "tooltips": {
+      "campaignType": "Ji bo diyarkirina bûdceya xerckirinê divê koda diravê di daxistinê de were hilbijartin."
+    },
+    "errors": {
+      "requiredField": "Qada pêwîst",
+      "promotionTabError": "Berî berdewamkirinê, çewtiyên di tabloya Daxistinê de sererast bike"
+    },
+    "toasts": {
+      "promotionCreateSuccess": "Daxistin ({{code}}) bi serkeftî hate afirandin."
+    },
+    "create": {},
+    "edit": {
+      "title": "Hûrguliyên daxistinê biguherîne",
+      "rules": {
+        "title": "Mercên bikaranînê biguherîne"
+      },
+      "target-rules": {
+        "title": "Mercên tiştan biguherîne"
+      },
+      "buy-rules": {
+        "title": "Rêzikên kirînê biguherîne"
+      }
+    },
+    "campaign": {
+      "header": "Kampanya",
+      "edit": {
+        "header": "Kampanyayê biguherîne",
+        "successToast": "Kampanyaya daxistinê bi serkeftî hate nûvekirin."
+      },
+      "actions": {
+        "goToCampaign": "Biçe kampanyayê"
+      }
+    },
+    "campaign_currency": {
+      "tooltip": "Ev diravê daxistinê ye. Wê ji tabloya Hûrguliyan biguherîne."
+    },
+    "form": {
+      "required": "Pêwîst",
+      "and": "Û",
+      "selectAttribute": "Taybetmendiyê hilbijêre",
+      "campaign": {
+        "existing": {
+          "title": "Kampanyaya heyî",
+          "description": "Daxistinê li kampanyayeke heyî zêde bike.",
+          "placeholder": {
+            "title": "Tu kampanyayên heyî tune ne",
+            "desc": "Tu dikarî yekê biafirînî da ku gelek daxistinan bişopînî û sînorên bûdceyê diyar bikî."
+          }
+        },
+        "new": {
+          "title": "Kampanyaya nû",
+          "description": "Ji bo vê daxistinê kampanyayeke nû biafirîne."
+        },
+        "none": {
+          "title": "Bê kampanya",
+          "description": "Bêyî girêdana daxistinê bi kampanyayekê re berdewam bike"
+        }
+      },
+      "taxInclusive": {
+        "title": "Gelo bac di daxistinê de heye?",
+        "description": "Vê qadê çalak bike da ku daxistin piştî bacan were bicihanîn"
+      },
+      "status": {
+        "label": "Rewş",
+        "draft": {
+          "title": "Reşnivîs",
+          "description": "Xerîdar hîn dê nikaribin kodê bi kar bînin"
+        },
+        "active": {
+          "title": "Çalak",
+          "description": "Xerîdar dê bikaribin kodê bi kar bînin"
+        },
+        "inactive": {
+          "title": "Neçalak",
+          "description": "Xerîdar êdî dê nikaribin kodê bi kar bînin"
+        }
+      },
+      "method": {
+        "label": "Rêbaz",
+        "code": {
+          "title": "Koda daxistinê",
+          "description": "Divê xerîdar vê kodê di dema dravdanê de binivîsin"
+        },
+        "automatic": {
+          "title": "Xweber",
+          "description": "Xerîdar dê vê daxistinê di dema dravdanê de bibînin"
+        }
+      },
+      "max_quantity": {
+        "title": "Hejmara herî zêde",
+        "description": "Hejmara herî zêde ya tiştên ku ev daxistin li ser wan tê bicihanîn."
+      },
+      "line_item_min_quantity": {
+        "title": "Hejmara herî kêm",
+        "description": "Hejmara herî kêm a ku divê tiştekî yekane hebe da ku ev daxistin li ser wî were bicihanîn."
+      },
+      "type": {
+        "standard": {
+          "title": "Standard",
+          "description": "Daxistineke standard"
+        },
+        "buyget": {
+          "title": "Bikire û Bistîne",
+          "description": "Daxistina X bikire Y bistîne"
+        }
+      },
+      "allocation": {
+        "each": {
+          "title": "Her yek",
+          "description": "Nirxê li ser her tiştî bicih tîne"
+        },
+        "across": {
+          "title": "Li ser hemûyan",
+          "description": "Nirxê li ser hemû tiştan belav dike"
+        },
+        "once": {
+          "title": "Carekê",
+          "description": "Nirxê li ser hejmareke sînordar a tiştan bicih tîne"
+        }
+      },
+      "target_selection_strategy": {
+        "most_expensive_first": {
+          "title": "Pêşî yên herî biha",
+          "description": "Daxistinê li ser tiştên guncan ên herî biha yên di selikê de bicih tîne"
+        },
+        "cheapest_first": {
+          "title": "Pêşî yên herî erzan",
+          "description": "Daxistinê li ser tiştên guncan ên herî erzan ên di selikê de bicih tîne"
+        }
+      },
+      "code": {
+        "title": "Kod",
+        "description": "Koda ku xerîdarên te dê di dema dravdanê de binivîsin."
+      },
+      "value": {
+        "title": "Nirxa daxistinê",
+        "invalid": "Nirxa daxistinê nederbasdar e"
+      },
+      "value_type": {
+        "fixed": {
+          "title": "Mîqdara sabît",
+          "description": "Mîqdara ku dê were daxistin. mînak: 100"
+        },
+        "percentage": {
+          "title": "Rêje",
+          "description": "Rêjeya ji sedî ya ku dê ji mîqdarê were daxistin. mînak: 8%"
+        }
+      },
+      "limit": {
+        "title": "Sînora bikaranînê",
+        "description": "Hejmara herî zêde ya carên ku ev daxistin dikare di hemû fermanan de were bikaranîn. Ji bo bikaranîna bêsînor vala bihêle."
+      }
+    },
+    "templates": {
+      "amount_off_products": {
+        "title": "Mîqdar ji berheman kêm bike",
+        "description": "Daxistinê li ser berhemên diyar an koleksiyona berheman bicih bike"
+      },
+      "amount_off_order": {
+        "title": "Mîqdar ji fermanê kêm bike",
+        "description": "Daxistinê li ser mîqdara giştî ya fermanê bicih tîne"
+      },
+      "percentage_off_product": {
+        "title": "Rêje ji berhemê kêm bike",
+        "description": "Rêjeyeke ji sedî ji berhemên hilbijartî dadixe"
+      },
+      "percentage_off_order": {
+        "title": "Rêje ji fermanê kêm bike",
+        "description": "Rêjeyeke ji sedî ji mîqdara giştî ya fermanê dadixe"
+      },
+      "buy_get": {
+        "title": "X Bikire Y Bistîne",
+        "description": "X berhem(an) bikire, Y berhem(an) bistîne"
+      },
+      "shipping_discount": {
+        "title": "Şandina belaş",
+        "description": "Daxistineke %100 li ser xercên şandinê bicih tîne"
+      }
+    },
+    "deleteWarning": "Tu li ber jêbirina daxistina {{code}} yî. Ev çalakî nayê vegerandin.",
+    "createPromotionTitle": "Daxistinê biafirîne",
+    "type": "Cureyê daxistinê",
+    "conditions": {
+      "add": "Merc lê zêde bike",
+      "list": {
+        "noRecordsMessage": "Mercekî lê zêde bike da ku sînor bikî ka daxistin li ser kîjan tiştan tê bicihanîn."
+      }
+    }
+  },
+  "campaigns": {
+    "domain": "Kampanya",
+    "list": {
+      "empty": {
+        "heading": "Kampanya tune ne",
+        "description": "Tu kampanyayên ji bo nîşandanê tune ne."
+      },
+      "filtered": {
+        "heading": "Encam tune",
+        "description": "Tu kampanya bi pîvanên parzûnê yên heyî re li hev nayên."
+      }
+    },
+    "details": "Hûrguliyên kampanyayê",
+    "status": {
+      "active": "Çalak",
+      "expired": "Demborî",
+      "scheduled": "Plankirî"
+    },
+    "delete": {
+      "title": "Ma tu piştrast î?",
+      "description": "Tu li ber jêbirina kampanyaya '{{name}}' yî. Ev çalakî nayê vegerandin.",
+      "successToast": "Kampanyaya '{{name}}' bi serkeftî hate jêbirin."
+    },
+    "edit": {
+      "header": "Kampanyayê biguherîne",
+      "description": "Hûrguliyên kampanyayê biguherîne.",
+      "successToast": "Kampanyaya '{{name}}' bi serkeftî hate nûvekirin."
+    },
+    "configuration": {
+      "header": "Veavakirin",
+      "edit": {
+        "header": "Veavakirina kampanyayê biguherîne",
+        "description": "Veavakirina kampanyayê biguherîne.",
+        "successToast": "Veavakirina kampanyayê bi serkeftî hate nûvekirin."
+      }
+    },
+    "create": {
+      "title": "Kampanyayê biafirîne",
+      "description": "Kampanyayeke daxistinê biafirîne.",
+      "hint": "Kampanyayeke daxistinê biafirîne.",
+      "header": "Kampanyayê biafirîne",
+      "successToast": "Kampanyaya '{{name}}' bi serkeftî hate afirandin."
+    },
+    "fields": {
+      "name": "Nav",
+      "identifier": "Nasname",
+      "start_date": "Dîroka destpêkê",
+      "end_date": "Dîroka bidawîbûnê",
+      "total_spend": "Bûdceya xerckirî",
+      "total_used": "Bûdceya bikaranî",
+      "totalUsedByAttribute": "Bi tevahî hatiye bikaranîn",
+      "budget_limit": "Sînora bûdceyê",
+      "campaign_id": {
+        "hint": "Kampanyayên neçalak xwedî bûdceyek bi diravekî cuda ji daxistinê ne."
+      }
+    },
+    "budget": {
+      "attribute": {
+        "customer_id": "xerîdar",
+        "customer_email": "e-peyam"
+      },
+      "create": {
+        "hint": "Ji bo kampanyayê bûdceyek biafirîne.",
+        "header": "Bûdceya kampanyayê"
+      },
+      "details": "Bûdceya kampanyayê",
+      "fields": {
+        "type": "Cure",
+        "currency": "Dirav",
+        "limit": "Sînor",
+        "used": "Hatiye bikaranîn",
+        "budgetAttribute": "Bikaranînê sînor bike li ser her",
+        "budgetAttributeTooltip": "Diyar bike ka daxistin çend caran dikare ji aliyê her xerîdar an e-peyamê ve were bikaranîn.",
+        "totalUsedByAttribute": "Sînora bûdceyê li ser her: {{attribute}}",
+        "totalUsedByAttributeCustomerId": "Sînora bûdceyê ji bo her xerîdarî",
+        "totalUsedByAttributeEmail": "Sînora bûdceyê ji bo her e-peyamê"
+      },
+      "type": {
+        "spend": {
+          "title": "Xerc",
+          "description": "Sînorekî li ser mîqdara giştî ya daxistî ya hemû bikaranînên daxistinê diyar bike."
+        },
+        "usage": {
+          "title": "Bikaranîn",
+          "description": "Sînorekî li ser ka daxistin çend caran dikare were bikaranîn diyar bike."
+        },
+        "useByAttribute": {
+          "title": "Bikaranîn li gorî taybetmendiyê (ID ya xerîdar, e-peyam, hwd.)",
+          "titleCustomerId": "Bikaranîn ji bo her xerîdarî",
+          "titleEmail": "Bikaranîn ji bo her e-peyamê",
+          "description": "Sînorekî li ser ka daxistin çend caran dikare bi nirxekî taybetmendiyê yê diyar were bikaranîn diyar bike."
+        }
+      },
+      "edit": {
+        "header": "Bûdceya kampanyayê biguherîne"
+      }
+    },
+    "promotions": {
+      "remove": {
+        "title": "Daxistinê ji kampanyayê rake",
+        "description": "Tu li ber rakirina {{count}} daxistinê(an) ji kampanyayê yî. Ev çalakî nayê vegerandin."
+      },
+      "alreadyAdded": "Ev daxistin jixwe li kampanyayê hatiye zêdekirin.",
+      "alreadyAddedDiffCampaign": "Ev daxistin jixwe li kampanyayeke din hatiye zêdekirin ({{name}}).",
+      "currencyMismatch": "Diravê daxistinê û yê kampanyayê li hev nayên",
+      "toast": {
+        "success": "{{count}} daxistin bi serkeftî li kampanyayê hate/hatin zêdekirin"
+      },
+      "add": {
+        "list": {
+          "noRecordsMessage": "Pêşî daxistinekê biafirîne."
+        }
+      },
+      "list": {
+        "noRecordsMessage": "Di kampanyayê de tu daxistin tune ne."
+      }
+    },
+    "deleteCampaignWarning": "Tu li ber jêbirina kampanyaya {{name}} yî. Ev çalakî nayê vegerandin.",
+    "totalSpend": "<0>{{amount}}</0> <1>{{currency}}</1>"
+  },
+  "priceLists": {
+    "domain": "Lîsteyên bihayan",
+    "subtitle": "Ji bo mercên diyar erzanî biafirîne an bihayan biguherîne.",
+    "list": {
+      "empty": {
+        "heading": "Lîsteyên bihayan tune ne",
+        "description": "Tu lîsteyên bihayan ên ji bo nîşandanê tune ne."
+      },
+      "filtered": {
+        "heading": "Encam tune",
+        "description": "Tu lîsteyên bihayan bi pîvanên parzûnê yên heyî re li hev nayên."
+      }
+    },
+    "delete": {
+      "confirmation": "Tu li ber jêbirina lîsteya bihayan \"{{title}}\" yî. Ev çalakî nayê vegerandin.",
+      "successToast": "Lîsteya bihayan \"{{title}}\" bi serkeftî hate jêbirin."
+    },
+    "create": {
+      "header": "Lîsteya bihayan biafirîne",
+      "subheader": "Lîsteyeke bihayan a nû biafirîne da ku bihayên berhemên xwe birêve bibî.",
+      "tabs": {
+        "details": "Hûrgulî",
+        "products": "Berhem",
+        "prices": "Biha"
+      },
+      "successToast": "Lîsteya bihayan {{title}} bi serkeftî hate afirandin.",
+      "products": {
+        "list": {
+          "noRecordsMessage": "Pêşî berhemekê biafirîne."
+        }
+      }
+    },
+    "edit": {
+      "header": "Lîsteya bihayan biguherîne",
+      "successToast": "Lîsteya bihayan {{title}} bi serkeftî hate nûvekirin."
+    },
+    "configuration": {
+      "header": "Veavakirin",
+      "edit": {
+        "header": "Veavakirina lîsteya bihayan biguherîne",
+        "description": "Veavakirina lîsteya bihayan biguherîne.",
+        "successToast": "Veavakirina lîsteya bihayan bi serkeftî hate nûvekirin."
+      }
+    },
+    "products": {
+      "header": "Berhem",
+      "actions": {
+        "addProducts": "Berheman lê zêde bike",
+        "editPrices": "Bihayan biguherîne"
+      },
+      "delete": {
+        "confirmation_one": "Tu li ber jêbirina bihayên {{count}} berhemî di lîsteya bihayan de yî. Ev çalakî nayê vegerandin.",
+        "confirmation_other": "Tu li ber jêbirina bihayên {{count}} berheman di lîsteya bihayan de yî. Ev çalakî nayê vegerandin.",
+        "successToast_one": "Bihayên {{count}} berhemî bi serkeftî hatin jêbirin.",
+        "successToast_other": "Bihayên {{count}} berheman bi serkeftî hatin jêbirin."
+      },
+      "add": {
+        "successToast": "Biha bi serkeftî li lîsteya bihayan hatin zêdekirin."
+      },
+      "edit": {
+        "successToast": "Biha bi serkeftî hatin nûvekirin."
+      }
+    },
+    "quantityPricing": {
+      "header": "Bihayên mercdar ji bo {{name}}",
+      "description": "Bihayên mercdar ên vê guhartoya berhemê li gorî hejmarên wê yên di selikê de birêve bibe.",
+      "actions": {
+        "addPrice": "Biha lê zêde bike"
+      },
+      "rules": {
+        "amount": "Bihayê guhartoya berhemê",
+        "minQuantity": "Hejmara herî kêm a selikê",
+        "maxQuantity": "Hejmara herî zêde a selikê",
+        "qty": "HEJM.",
+        "allQuantities": "Hemû hejmar",
+        "min": "Kêmtirîn",
+        "max": "Zêdetirîn"
+      },
+      "attributes": {
+        "quantity": "Hejmara selikê"
+      },
+      "summaries": {
+        "range": "Heke <0>{{attribute}}</0> di navbera <1>{{min}}</1> û <2>{{max}}</2> de be",
+        "greaterThan": "Heke <0>{{attribute}}</0> ≥ <1>{{min}}</1> be",
+        "lessThan": "Heke <0>{{attribute}}</0> ≤ <1>{{max}}</1> be"
+      },
+      "errors": {
+        "minGreaterThanMax": "Hejmara herî kêm nikare ji hejmara herî zêde mezintir be",
+        "mustBePositive": "Divê hejmar herî kêm 1 be"
+      }
+    },
+    "fields": {
+      "priceOverrides": {
+        "label": "Guhertinên bihayan",
+        "header": "Guhertinên bihayan"
+      },
+      "status": {
+        "label": "Rewş",
+        "options": {
+          "active": "Çalak",
+          "draft": "Reşnivîs",
+          "expired": "Demborî",
+          "scheduled": "Plankirî"
+        }
+      },
+      "type": {
+        "label": "Cure",
+        "hint": "Cureyê lîsteya bihayan a ku tu dixwazî biafirînî hilbijêre.",
+        "options": {
+          "sale": {
+            "label": "Erzanî",
+            "description": "Bihayên erzaniyê guhertinên demkî yên bihayên berheman in."
+          },
+          "override": {
+            "label": "Guhertina bihayê",
+            "description": "Guhertinên bihayê bi gelemperî ji bo afirandina bihayên taybetî yên xerîdaran tên bikaranîn."
+          }
+        }
+      },
+      "startsAt": {
+        "label": "Gelo dîroka destpêkê ya lîsteya bihayan heye?",
+        "hint": "Lîsteya bihayan plan bike ku di pêşerojê de çalak bibe."
+      },
+      "endsAt": {
+        "label": "Gelo dîroka bidawîbûnê ya lîsteya bihayan heye?",
+        "hint": "Lîsteya bihayan plan bike ku di pêşerojê de neçalak bibe."
+      },
+      "customerAvailability": {
+        "header": "Komên xerîdaran hilbijêre",
+        "label": "Berdestbûna ji bo xerîdaran",
+        "hint": "Hilbijêre ka lîsteya bihayan divê li ser kîjan komên xerîdaran were bicihanîn.",
+        "placeholder": "Li komên xerîdaran bigere",
+        "attribute": "Komên xerîdaran"
+      }
+    }
+  },
+  "profile": {
+    "domain": "Profîl",
+    "manageYourProfileDetails": "Hûrguliyên profîla xwe birêve bibe.",
+    "fields": {
+      "languageLabel": "Ziman",
+      "usageInsightsLabel": "Agahiyên bikaranînê"
+    },
+    "mfa": {
+      "title": "Piştrastkirina du-gavî",
+      "description": "Dema têketinê sepana piştrastker bixwaze.",
+      "status": "Rewş",
+      "method": "Rêbaz",
+      "enabled": "Çalak",
+      "disabled": "Neçalak",
+      "pending": "Li benda sazkirinê",
+      "authenticatorApp": "Sepana piştrastker",
+      "noMethod": "Tu rêbaza piştrastkirinê ne çalak e",
+      "setupTitle": "Sepana piştrastker saz bike",
+      "setupAuthenticatorApp": "Sepana piştrastker saz bike",
+      "setupDescription": "Koda QR bi sepana piştrastker a xwe şopîne, paşê koda 6-hejmarî binivîse da ku sazkirinê biqedînî.",
+      "setupError": "Sepana piştrastker nekarî were sazkirin.",
+      "verifyError": "Koda piştrastkirinê nekarî were pejirandin.",
+      "qrError": "Koda QR nekarî were çêkirin.",
+      "recoveryCodesTitle": "Kodên vegerandinê",
+      "recoveryCodesDescription": "Van kodên vegerandinê kopî bike û hilîne heke tu gihîştina sepana piştrastker a xwe winda bikî.",
+      "recoveryCodesError": "Kodên vegerandinê nekarîn werin çêkirin.",
+      "disableTitle": "Piştrastkirina du-gavî neçalak bike",
+      "disableDescription": "Tu li ber neçalakkirina piştrastkirina du-gavî ji bo hesabê xwe yî.",
+      "disableChallengeDescription": "Ji bo neçalakkirina piştrastkirina du-gavî, koda 6-hejmarî ji sepana piştrastker a xwe binivîse.",
+      "disableError": "Piştrastkirina du-gavî nekarî were neçalakkirin.",
+      "disableSuccess": "Piştrastkirina du-gavî hate neçalakkirin"
+    },
+    "edit": {
+      "header": "Profîlê biguherîne",
+      "languageHint": "Zimanê ku tu dixwazî di panela rêveberiyê de bi kar bînî. Ev zimanê firoşgeha te naguhere.",
+      "languagePlaceholder": "Ziman hilbijêre",
+      "usageInsightsHint": "Agahiyên bikaranînê parve bike û alîkariya me bike ku em Medusa baştir bikin. Tu dikarî bêtir derbarê tiştên em berhev dikin û çawa wan bi kar tînin di <0>belgeyên</0> me de bixwînî."
+    },
+    "toast": {
+      "edit": "Guhertinên profîlê hatin tomarkirin"
+    }
+  },
+  "users": {
+    "domain": "Bikarhêner",
+    "editUser": "Bikarhêner biguherîne",
+    "inviteUser": "Bikarhêner vexwîne",
+    "inviteUserHint": "Bikarhênerekî nû vexwîne firoşgeha xwe.",
+    "inviteRolesTooltip": "Heke tu rol neyê hilbijartin, bikarhêner dê bêyî tu destûran were vexwendin. Tu dikarî paşê rolan destnîşan bikî.",
+    "sendInvite": "Vexwendnameyê bişîne",
+    "pendingInvites": "Vexwendnameyên li bendê",
+    "deleteInviteWarning": "Tu li ber jêbirina vexwendnameya ji bo {{email}} yî. Ev çalakî nayê vegerandin.",
+    "resendInvite": "Vexwendnameyê dîsa bişîne",
+    "copyInviteLink": "Lînka vexwendnameyê kopî bike",
+    "copyResetPasswordLink": "Lînka nûkirina şîfreyê kopî bike",
+    "copyResetPasswordLinkSuccess": "Lînka nûkirina şîfreyê li panoyê hate kopîkirin",
+    "copyResetPasswordLinkHint": "Lînk di demeke kurt de demborî dibe û her lînka nûkirina şîfreyê ya berê ji bo vî bikarhênerî hatî şandin betal dike.",
+    "expiredOnDate": "Di {{date}} de demborî bûye",
+    "validFromUntil": "Derbasdar ji <0>{{from}}</0> - <1>{{until}}</1>",
+    "acceptedOnDate": "Di {{date}} de hate pejirandin",
+    "inviteStatus": {
+      "accepted": "Pejirandî",
+      "pending": "Li bendê",
+      "expired": "Demborî"
+    },
+    "roles": {
+      "admin": "Rêveber",
+      "developer": "Pêşdebir",
+      "member": "Endam"
+    },
+    "list": {
+      "empty": {
+        "heading": "Tu bikarhêner nehatin dîtin",
+        "description": "Piştî ku bikarhênerek were vexwendin, dê li vir xuya bibe."
+      },
+      "filtered": {
+        "heading": "Encam tune",
+        "description": "Tu bikarhêner bi pîvanên parzûnê yên heyî re li hev nayên."
+      }
+    },
+    "deleteUserWarning": "Tu li ber jêbirina bikarhêner {{name}} yî. Ev çalakî nayê vegerandin.",
+    "deleteUserSuccess": "Bikarhêner {{name}} bi serkeftî hate jêbirin",
+    "invite": "Vexwîne"
+  },
+  "roles": {
+    "domain": "Rol",
+    "subtitle": "Rolên gihîştinê û destûran birêve bibe.",
+    "create": {
+      "header": "Rol biafirîne",
+      "hint": "Rolekê biafirîne da ku gihîştina di panela rêveberiyê de birêve bibî.",
+      "successToast": "Rola {{name}} hate afirandin",
+      "tabs": {
+        "details": "Hûrgulî",
+        "permissions": "Destûr"
+      }
+    },
+    "edit": {
+      "header": "Rolê biguherîne",
+      "successToast": "Rola {{name}} hate nûvekirin"
+    },
+    "delete": {
+      "title": "Rolê jê bibe",
+      "description": "Tu li ber jêbirina rola {{name}} yî. Ev çalakî nayê vegerandin.",
+      "descriptionWithUsers_one": "Tu li ber jêbirina rola {{name}} yî. {{count}} bikarhêner xwedî vê rolê ye û dê destûrên ku ew dide winda bike. Ev çalakî nayê vegerandin.",
+      "descriptionWithUsers_other": "Tu li ber jêbirina rola {{name}} yî. {{count}} bikarhêner xwedî vê rolê ne û dê destûrên ku ew dide winda bikin. Ev çalakî nayê vegerandin.",
+      "successToast": "Rola {{name}} hate jêbirin"
+    },
+    "actions": {
+      "managePermissions": "Destûran birêve bibe"
+    },
+    "users": {
+      "alreadyAddedTooltip": "Bikarhêner jixwe xwedî vê rolê ye.",
+      "add": {
+        "successToast_one": "Bikarhêner bi serkeftî li rolê hate zêdekirin.",
+        "successToast_other": "Bikarhêner bi serkeftî li rolê hatin zêdekirin.",
+        "list": {
+          "noRecordsMessage": "Pêşî bikarhênerekî biafirîne."
+        }
+      },
+      "remove": {
+        "title_one": "Bikarhêner rake",
+        "title_other": "Bikarhêneran rake",
+        "description_one": "Tu li ber rakirina {{count}} bikarhênerî ji rolê yî. Ev çalakî nayê vegerandin.",
+        "description_other": "Tu li ber rakirina {{count}} bikarhêneran ji rolê yî. Ev çalakî nayê vegerandin."
+      },
+      "list": {
+        "noRecordsMessage": "Tu bikarhênerên vê rolê tune ne."
+      }
+    },
+    "permissions": {
+      "header": "Destûran birêve bibe",
+      "hint": "Destûrên ku divê ev rol wan bihewîne hilbijêre.",
+      "manage": {
+        "successToast": "Destûr bi serkeftî hatin nûvekirin."
+      },
+      "matrix": {
+        "groups": {
+          "orders": {
+            "label": "Ferman",
+            "description": "Ferman, guhertinên fermanê, daxwaz, guhertin û vegerandin"
+          },
+          "payments": {
+            "label": "Dravdan",
+            "description": "Dravdan, berhevkirina dravdanan, vegerandina pereyan û kişandin"
+          },
+          "products": {
+            "label": "Berhem",
+            "description": "Berhem, guharto, vebijark, kategorî, koleksiyon, cure û etîket"
+          },
+          "inventory": {
+            "label": "Embar",
+            "description": "Tiştên embarê, astên stokê, veqetandin û cih"
+          },
+          "customers": {
+            "label": "Xerîdar",
+            "description": "Xerîdar, navnîşan û komên xerîdaran"
+          },
+          "pricing": {
+            "label": "Bihadankirin û daxistin",
+            "description": "Lîsteyên bihayan, biha, daxistin û kampanya"
+          },
+          "shipping": {
+            "label": "Şandin û bicihanîn",
+            "description": "Vebijark û profîlên şandinê, bicihanîn û herêmên xizmetê"
+          },
+          "store": {
+            "label": "Mîhengên firoşgehê",
+            "description": "Hûrguliyên firoşgehê, herêm, kanalên firotanê, dirav, bac û werger"
+          },
+          "team": {
+            "label": "Tîm û gihîştin",
+            "description": "Bikarhêner, vexwendname, rol û mifteyên API"
+          },
+          "system": {
+            "label": "Pergal",
+            "description": "Pel, agahdarî û xebitandinên herikîna kar"
+          },
+          "custom": {
+            "label": "Taybet",
+            "description": "Destûrên ku ji aliyê pêvek û modulên te yên taybet ve hatine zêdekirin"
+          }
+        },
+        "levels": {
+          "none": "Gihîştin tune",
+          "view": "Tenê dîtin",
+          "full": "Gihîştina tam",
+          "mixed": "Tevlihev"
+        },
+        "levelControlLabel": "Asta gihîştinê ji bo {{group}}",
+        "resourceColumn": "Çavkanî",
+        "notAvailable": "neberdest",
+        "notAvailableTooltip": "Ev çavkanî vê destûrê pênase nake",
+        "rowToggle": "Hemû destûrên {{resource}}",
+        "columnToggle": {
+          "on": "{{operation}} ji bo hemû {{group}} çalak bike",
+          "off": "{{operation}} ji bo hemû {{group}} neçalak bike"
+        },
+        "search": {
+          "placeholder": "Li destûran bigere",
+          "emptyHeading": "Tu destûr bi lêgerîna te re li hev nayên",
+          "emptyDescription": "Navekî çavkaniyê yê wekî ferman an embar biceribîne."
+        },
+        "showKeys": "Mifteyên destûran nîşan bide",
+        "clearAll": "Hemûyan paqij bike",
+        "lockedBadge_one": "{{count}} kilîtkirî",
+        "lockedBadge_other": "{{count}} kilîtkirî",
+        "lockedNote_one": "{{count}} destûr di vê komê de ji hesabê te nayê guhertin, ji ber ku ew li cem te bi xwe tune ye. Gihîştin tune, Tenê dîtin û Gihîştina tam ji bo yên din derbas dibin.",
+        "lockedNote_other": "{{count}} destûr di vê komê de ji hesabê te nayên guhertin, ji ber ku ew li cem te bi xwe tune ne. Gihîştin tune, Tenê dîtin û Gihîştina tam ji bo yên din derbas dibin.",
+        "tooltips": {
+          "cannotGrant": "Tu nikarî vê bidî ji ber ku hesabê te xwediyê wê nîne.",
+          "cannotRemove": "Ev rol xwedî vê destûrê ye. Tu nikarî wê biguherînî ji ber ku hesabê te xwediyê wê nîne.",
+          "viewRequired": "Destûrên din ên li ser vê çavkaniyê pêdivî bi dîtinê hene. Pêşî wan rake."
+        },
+        "noViewAccess": "Gihîştina dîtinê tune",
+        "templates": {
+          "heading": "Ji şablonekê dest pê bike",
+          "hint": "Vebijarkî. Bicihanîna şablonekê şûna hilbijartina heyî digire.",
+          "full": {
+            "label": "Gihîştina tam",
+            "description": "Her tiştê ku tu îro dikarî bidî, di nav de mîhengên tîmê û destûrên taybet."
+          },
+          "readonly": {
+            "label": "Tenê xwendin",
+            "description": "Her tiştê ku tu îro dikarî bidî bibîne. Tiştekî neguherîne."
+          },
+          "snapshotNote": "Şablon destûrên ku îro hene bi kar tînin. Destûrên ku paşê tên zêdekirin, mînakî ji aliyê pêvekeke nû ve, bixweber nayên têxistin."
+        },
+        "confirm": {
+          "template": {
+            "title": "Hilbijartina te were guhertin?",
+            "description": "Bicihanîna şablona {{template}} şûna destûrên ku te hilbijartine digire.",
+            "confirm": "Şablonê bicih bike"
+          },
+          "clear": {
+            "title": "Hemû destûr werin paqijkirin?",
+            "descriptionCreate": "Ev her destûra ku te hilbijartiye radike.",
+            "descriptionEdit": "Ev her destûra ku tu dikarî ji vê rolê biguherînî radike. Heta ku tu Tomar bike hilbijêrî tiştek nayê tomarkirin."
+          }
+        },
+        "summary": {
+          "heading": "Kurteya rolê",
+          "name": "Nav",
+          "permissions": "Destûr",
+          "selectedOfTotal": "{{selected}} ji {{total}} hatiye hilbijartin",
+          "unsavedChanges": "Guhertinên netomarkirî",
+          "noChanges": "Hîn tu guhertin tune ne",
+          "changes": "{{added}} hate zêdekirin, {{removed}} hate rakirin",
+          "footnote": "Qadên ku wekî Gihîştin tune hatine mîhengkirin ji endamên xwedî vê rolê tên veşartin. Gihîştina tam destûrên ku îro hene vedigire. Destûrên ku paşê tên zêdekirin divê li vir werin dayîn.",
+          "wildcards": "Ev rol xwedî destûrên giştî ({{keys}}) jî ye. Ew bi rêya API tên birêvebirin û li vir nayên nîşandan."
+        },
+        "createHint": "Ji bo afirandina rolê herî kêm destûrekê hilbijêre.",
+        "custom": {
+          "calloutHeading": "Destûrên xwe lê zêde bike",
+          "calloutDescription": "Pêvek û modulên taybet dikarin destûrên xwe pênase bikin. Piştî afirandinê, ew di vê komê de xuya dibin, amade ne ku ji her rolê re werin destnîşankirin.",
+          "calloutAction": "Rêberê bixwîne"
+        },
+        "detail": {
+          "heading": "Destûr",
+          "count": "{{selected}} ji {{total}} destûran",
+          "countOnly_one": "{{count}} destûr",
+          "countOnly_other": "{{count}} destûr",
+          "granted": "Hat dayîn",
+          "notGranted": "Nehat dayîn",
+          "wildcards": "Ev rol xwedî destûrên giştî ({{keys}}) ye. Ew her destûra ku pê re li hev tên didin, tevî yên ku paşê tên zêdekirin, û bi rêya API tên birêvebirin."
+        }
+      }
+    },
+    "list": {
+      "empty": {
+        "heading": "Tu rol nehatin dîtin",
+        "description": "Rolan biafirîne da ku gihîştina di panela rêveberiyê de birêve bibî."
+      },
+      "filtered": {
+        "heading": "Encam tune",
+        "description": "Tu rol bi pîvanên parzûnê yên heyî re li hev nayên."
+      }
+    }
+  },
+  "policies": {
+    "domain": "Polîtîka",
+    "subtitle": "Destûrên ku rol dikarin bidin diyar bike.",
+    "create": {
+      "header": "Polîtîkayê biafirîne",
+      "hint": "Destûreke nû diyar bike ku dikare bi rolan ve were girêdan.",
+      "successToast": "Polîtîkaya {{key}} hat afirandin"
+    },
+    "edit": {
+      "header": "Polîtîkayê biguherîne",
+      "identityHint": "Mifte, çavkanî û operasyon polîtîkayê diyar dikin û nayên guhertin. Li şûna wê polîtîkayeke nû biafirîne.",
+      "successToast": "Polîtîkaya {{key}} hat nûvekirin"
+    },
+    "delete": {
+      "title": "Polîtîkayê jê bibe",
+      "description": "Tu li ber wê yekê yî ku polîtîkaya {{key}} jê bibî. Ev çalakî nayê betalkirin.",
+      "successToast": "Polîtîkaya {{key}} hat jêbirin"
+    },
+    "fields": {
+      "roles": "Rol",
+      "users": "Bikarhêner"
+    },
+    "list": {
+      "empty": {
+        "heading": "Tu polîtîka nehat dîtin",
+        "description": "Polîtîkayan biafirîne da ku destûrên ku rol dikarin bidin birêve bibî."
+      },
+      "filtered": {
+        "heading": "Encam nîne",
+        "description": "Tu polîtîka li gorî pîvanên parzûnê yên niha nînin."
+      }
+    },
+    "roles": {
+      "list": {
+        "noRecordsMessage": "Heta niha tu rol vê polîtîkayê nagire nav xwe."
+      },
+      "empty": {
+        "heading": "Rol nînin",
+        "description": "Heta niha tu rol vê polîtîkayê nagire nav xwe."
+      }
+    }
+  },
+  "auditLogs": {
+    "domain": "Tomarên çavdêriyê",
+    "subtitle": "Binêre kî li firoşgeha te çi kir, li ser kîjan çavkaniyê û çawa bi dawî bû.",
+    "impersonatedBy": "Li şûna bikarhêner ji aliyê {{id}} ve",
+    "outcome": {
+      "succeeded": "Serketî",
+      "denied": "Hat redkirin",
+      "failed": "Biserneket"
+    },
+    "fields": {
+      "time": "Dem",
+      "actor": "Kiryar",
+      "actorType": "Cureyê kiryar",
+      "actorId": "ID-ya kiryar",
+      "impersonatorId": "ID-ya kesê li şûnê",
+      "action": "Çalakî",
+      "resource": "Çavkanî",
+      "resourceType": "Cureyê çavkaniyê",
+      "resourceId": "ID-ya çavkaniyê",
+      "outcome": "Encam",
+      "startedAt": "Dema destpêkê",
+      "endedAt": "Dema qedandinê",
+      "requestData": "Daneyên daxwazê",
+      "responseData": "Daneyên bersivê"
+    },
+    "request": {
+      "header": "Daxwaz",
+      "method": "Rêbaz",
+      "route": "Rê",
+      "path": "Şop",
+      "statusCode": "Koda rewşê",
+      "requestId": "ID-ya daxwazê",
+      "ipAddress": "Navnîşana IP",
+      "userAgent": "Nûnerê bikarhêner",
+      "none": "Ev tomara çavdêriyê ji bo daxwazeke API nehatiye tomarkirin."
+    },
+    "list": {
+      "empty": {
+        "heading": "Heta niha tomarên çavdêriyê nînin",
+        "description": "Çalakiyên ku di firoşgeha te de tên kirin dê li vir xuya bibin."
+      },
+      "filtered": {
+        "heading": "Encam nîne",
+        "description": "Tu tomarên çavdêriyê li gorî pîvanên parzûnê yên niha nînin."
+      },
+      "searchError": {
+        "heading": "Lêgerîn biserneket"
+      }
+    }
+  },
+  "events": {
+    "domain": "Bûyer",
+    "subtitle": "Bûyerên ku sepana te weşandine û aboneyên ku wan birêve dibin.",
+    "tabs": {
+      "failed": "Biserneketî",
+      "queue": "Rêz",
+      "delivered": "Gihîştî",
+      "subscribers": "Abone"
+    },
+    "status": {
+      "failed": "Biserneket",
+      "delivered": "Gihîşt"
+    },
+    "unnamedSubscriber": "Aboneyê bênav",
+    "notRegistered": "Ne tomarkirî ye",
+    "attemptsOf": "{{attempts}} ji {{max}}",
+    "fields": {
+      "event": "Bûyer",
+      "eventId": "ID-ya bûyerê",
+      "subscriber": "Abone",
+      "failedSubscriber": "Aboneyê biserneketî",
+      "handledBy": "Birêvebir",
+      "error": "Çewtî",
+      "createdAt": "Hat afirandin",
+      "failedAt": "Dema biserneketinê",
+      "deliveredAt": "Dema gihîştinê",
+      "attempts": "Hewl",
+      "failedAttempts": "Hewlên biserneketî",
+      "orderingKey": "Mifteya rêzkirinê",
+      "keptUntil": "Tê parastin heta",
+      "state": "Rewş",
+      "delivery": "Gihandin",
+      "listensTo": "Guh dide",
+      "source": "Çavkanî",
+      "failedEvents": "Bûyerên biserneketî"
+    },
+    "actions": {
+      "retry": "Dîsa biceribîne",
+      "retryAll": "Hemû biserneketiyan dîsa biceribîne",
+      "retryMatching": "Hemû yên lihevhatî dîsa biceribîne",
+      "discard": "Biavêje",
+      "refresh": "Nû bike"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Bûyerên biserneketî nînin",
+        "description": "Bûyerên ku bi temamî bisernekevin ji bo demekê li vir tên parastin da ku tu sedemê çareser bikî û wan dîsa biceribînî."
+      },
+      "filtered": {
+        "heading": "Encam nîne",
+        "description": "Tu bûyerên biserneketî li gorî pîvanên parzûnê yên niha nînin."
+      }
+    },
+    "retry": {
+      "title_one": "{{count}} bûyerê dîsa biceribîne?",
+      "title_other": "{{count}} bûyeran dîsa biceribîne?",
+      "titleSome_one": "{{retryable}} ji {{count}} bûyerê dîsa biceribîne?",
+      "titleSome_other": "{{retryable}} ji {{count}} bûyeran dîsa biceribîne?",
+      "titleNone_one": "Ev bûyer nikare dîsa were ceribandin",
+      "titleNone_other": "Ev bûyer nikarin dîsa werin ceribandin",
+      "titleLoading": "Bûyeran dîsa biceribîne?",
+      "checking": "Tê kontrolkirin ka kîjan bûyer dikarin dîsa werin ceribandin.",
+      "description": "Aboneyên ku jixwe biserketine dê dîsa nexebitin.",
+      "nothing": "Tu bûyerên biserneketî nemane ku dîsa werin ceribandin.",
+      "staysLabel_one": "{{count}} bûyer biserneketî dimîne",
+      "staysLabel_other": "{{count}} bûyer biserneketî dimînin",
+      "staysMissing_one": "Aboneyê ku biserneket êdî ne tomarkirî ye. Ji bo dubare ceribandinê dîsa tomar bike.",
+      "staysMissing_other": "Aboneyên ku biserneketin êdî ne tomarkirî ne. Ji bo dubare ceribandinê wan dîsa tomar bike.",
+      "staysNoSubscriber": "Tu abone nemaye ku bixebite.",
+      "confirm_one": "{{count}} bûyerê dîsa biceribîne",
+      "confirm_other": "{{count}} bûyeran dîsa biceribîne",
+      "success_one": "{{count}} bûyer dîsa ket rêzê",
+      "success_other": "{{count}} bûyer dîsa ketin rêzê",
+      "skipped_one": "{{count}} bûyer biserneketî ma",
+      "skipped_other": "{{count}} bûyer biserneketî man",
+      "droppedLabel": "Aboneyên rakirî tên derbaskirin",
+      "dropped_one": "Ev abone jî biserneket, lê êdî ne tomarkirî ye. Piştî ku yên din biserkevin dê tu carî van bûyeran birêve nabe.",
+      "dropped_other": "Ev abone jî biserneketin, lê êdî ne tomarkirî ne. Piştî ku yên din biserkevin dê tu carî van bûyeran birêve nabin.",
+      "unverifiedLabel": "Kontrol bike ka abone hê jî heye",
+      "unverified_one": "Aboneyek bê ID di {{count}} ji van bûyeran de biserneket û ev server wî tomar nake. Heke karkerên te jî wî tomar nekin, dê tu carî bûyerê birêve nabe û heke tu aboneyê din nemîne bûyer dê were jêbirin.",
+      "unverified_other": "Aboneyên bê ID di {{count}} ji van bûyeran de biserneketin û ev server wan tomar nake. Heke karkerên te jî wan tomar nekin, dê tu carî bûyeran birêve nabin û heke tu aboneyê din nemîne bûyer dê werin jêbirin."
+    },
+    "discard": {
+      "title_one": "{{count}} bûyerê biavêje?",
+      "title_other": "{{count}} bûyeran biavêje?",
+      "description_one": "Bûyer dê were jêbirin û aboneyên wê yên biserneketî dê tu carî wê birêve nabin. Ev çalakî nayê betalkirin.",
+      "description_other": "Bûyer dê werin jêbirin û aboneyên wan ên biserneketî dê tu carî wan birêve nabin. Ev çalakî nayê betalkirin.",
+      "success_one": "{{count}} bûyer hat avêtin",
+      "success_other": "{{count}} bûyer hatin avêtin"
+    },
+    "queue": {
+      "updatedAt": "Hat nûvekirin di {{time}}",
+      "summary": {
+        "ready": "Amade ji bo gihandinê",
+        "readyDetail": "{{delivering}} tê gihandin, {{ready}} amade",
+        "scheduled": "Plankirî",
+        "scheduledDetail": "{{retrying}} tê dubare ceribandin, {{scheduled}} di demeke diyarkirî de",
+        "blocked": "Astengkirî an ragirtî",
+        "blockedDetail": "{{blocked}} li pey mifteya xwe, {{held}} di herikîna kar de",
+        "oldest": "Bûyera amade ya herî kevn",
+        "oldestDetail": "Dema ku ji dema wê derbas bûye"
+      },
+      "state": {
+        "delivering": "Tê gihandin",
+        "ready": "Amade",
+        "retrying": "Tê dubare ceribandin",
+        "scheduled": "Plankirî",
+        "blocked": "Astengkirî",
+        "held": "Ragirtî"
+      },
+      "delivery": {
+        "delivering": "Niha",
+        "ready": "Karkerê vala yê pêşî",
+        "retrying": "Piştî derengmayînekê",
+        "scheduled": "Di demeke diyarkirî de",
+        "blocked": "Piştî bûyereke berê ya vê mifteyê",
+        "held": "Dema ku herikîna karê wê biqede"
+      },
+      "empty": {
+        "heading": "Rêz vala ye",
+        "description": "Bûyer li vir xuya dibin heta ku hemû aboneyên wan wan birêve bibin."
+      },
+      "filtered": {
+        "heading": "Encam nîne",
+        "description": "Tu bûyerên di rêzê de li gorî pîvanên parzûnê yên niha nînin."
+      }
+    },
+    "delivered": {
+      "keptFor_one": "Piştî gihandinê {{count}} xulekê tê parastin.",
+      "keptFor_other": "Piştî gihandinê {{count}} xulekan tê parastin.",
+      "subscribers_one": "{{count}} abone",
+      "subscribers_other": "{{count}} abone",
+      "empty": {
+        "heading": "Bûyerên gihîştî nînin",
+        "description": "Bûyer piştî ku aboneyên wan wan birêve dibin ji bo demekê li vir tên parastin."
+      },
+      "off": {
+        "heading": "Bûyerên gihîştî nayên parastin",
+        "description": "Ji bo dîtina wan li vir, vebijarka deliveredRetentionMinutes a Postgres Event Module mîheng bike."
+      },
+      "filtered": {
+        "heading": "Encam nîne",
+        "description": "Tu bûyerên gihîştî li gorî pîvanên parzûnê yên niha nînin."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Aboneyên ku di sepana te, pêvek û modulan de tomarkirî ne.",
+      "everyEvent": "Her bûyer",
+      "inProcess": "Di pêvajoyê de",
+      "inProcessHint": "Li ser heman mînaka ku bûyerê diweşîne dixebite. Nakeve rêzê û dîsa nayê ceribandin.",
+      "notRegisteredHint": "Bûyerên biserneketî navê vî aboneyî tînin, lê sepana te êdî wî tomar nake.",
+      "empty": {
+        "heading": "Abone nînin",
+        "description": "Aboneyên ku tu li sepana xwe zêde bikî dê li vir xuya bibin."
+      },
+      "filtered": {
+        "heading": "Encam nîne",
+        "description": "Tu abone li gorî lêgerîna te nînin."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Ev bûyer nikare dîsa were ceribandin",
+        "missing_one": "{{ids}} biserneket û êdî ne tomarkirî ye. Ji bo dubare ceribandinê dîsa tomar bike.",
+        "missing_other": "{{ids}} biserneketin û êdî ne tomarkirî ne. Ji bo dubare ceribandinê wan dîsa tomar bike.",
+        "noSubscriber": "Tu abone nemaye ku bixebite."
+      },
+      "subscriberStatus": {
+        "succeeded": "Serketî",
+        "failed": "Biserneket",
+        "unfinished": "Neqediya",
+        "not_run": "Nexebitiye"
+      },
+      "wontRunAgain": "Dîsa naxebite",
+      "failedBefore": "Di hewleke berê de biserneket:",
+      "notRegisteredHint": "Sepana te êdî vî aboneyî tomar nake.",
+      "noSubscribers": "Ji bo vê bûyerê tu abone nehatiye tomarkirin.",
+      "stacksHidden": "Tenê peyamên çewtiyê tên nîşandan. Destûra te ji bo dîtina şopên stackê nîne."
+    },
+    "payload": {
+      "header": "Naveroka daneyan",
+      "hidden": "Nirxên hesas veşartî ne.",
+      "hiddenAudited": "Nirxên hesas veşartî ne. Eşkerekirina wan di tomarên çavdêriyê de tê tomarkirin.",
+      "revealed": "Naveroka daneyan a temam tê nîşandan.",
+      "forbidden": "Nirxên hesas veşartî ne. Destûra te ji bo eşkerekirina wan nîne.",
+      "revealAction": "Eşkere bike",
+      "hideAction": "Veşêre"
+    },
+    "unsupported": {
+      "heading": "Ev kanala bûyeran bûyeran naparêze",
+      "description": "Ji bo dîtina bûyerên di rêzê de û dubare ceribandina yên biserneketî, Postgres Event Module bi kar bîne.",
+      "action": "Rêbera sazkirinê bixwîne"
+    }
+  },
+  "translations": {
+    "domain": "Werger",
+    "settings": {
+      "header": "Hebûnên wergerbar birêve bibe",
+      "successToast": "Mîheng bi serkeftî hatin nûvekirin"
+    },
+    "actions": {
+      "manage": "Wergeran birêve bibe",
+      "manageEntities": "Hebûnan birêve bibe",
+      "manageLocales": "Ziman û herêman birêve bibe"
+    },
+    "subtitle": "Wergerên daneyên xwe di Medusa de birêve bibe",
+    "list": {
+      "metrics": "{{translated}} ji {{total}} wergeran"
+    },
+    "edit": {
+      "successToast": "Werger bi serkeftî hatin nûvekirin",
+      "unsavedChanges": {
+        "title": "Wergerên netomarkirî",
+        "description": "Karê xwe winda neke. Guhertinên te hene ku hê nehatine tomarkirin"
+      }
+    },
+    "bulk": {
+      "header": "Guherkarê wergeran ê komî",
+      "mainColumn": "Ziman û herêm"
+    },
+    "activeLocales": {
+      "heading": "Ziman û herêm",
+      "subtitle": "Wergerên çalakkirî",
+      "noLocalesTip": "Ji bo destpêkirina wergerandina daneyên xwe herî kêm ziman û herêmekê mîheng bike",
+      "noLocalesTipConfigureAction": "Mîheng bike"
+    },
+    "completion": {
+      "heading": "Qadên wergerandî",
+      "translated": "Wergerandî",
+      "toTranslate": "Kêm",
+      "footer": "Ziman û herêm"
+    }
+  },
+  "store": {
+    "domain": "Firoşgeh",
+    "manageYourStoresDetails": "Hûrguliyên firoşgeha xwe birêve bibe",
+    "editStore": "Firoşgehê biguherîne",
+    "defaultCurrency": "Diravê xwerû",
+    "defaultLocale": "Ziman û herêma xwerû",
+    "defaultRegion": "Herêma xwerû",
+    "defaultSalesChannel": "Kanala firotanê ya xwerû",
+    "defaultLocation": "Cihê xwerû",
+    "swapLinkTemplate": "Şablona girêdana guhertinê",
+    "paymentLinkTemplate": "Şablona girêdana dravdanê",
+    "inviteLinkTemplate": "Şablona girêdana vexwendinê",
+    "locales": "Ziman û herêm",
+    "currencies": "Dirav",
+    "addCurrencies": "Diravan zêde bike",
+    "enableTaxInclusivePricing": "Nirxkirina bi baca tê de çalak bike",
+    "disableTaxInclusivePricing": "Nirxkirina bi baca tê de neçalak bike",
+    "removeCurrencyWarning_one": "Tu li ber wê yekê yî ku {{count}} diravî ji firoşgeha xwe rakî. Berî ku bidomînî piştrast be ku te hemû buhayên ku vî diravî bi kar tînin rakirine.",
+    "removeCurrencyWarning_other": "Tu li ber wê yekê yî ku {{count}} diravan ji firoşgeha xwe rakî. Berî ku bidomînî piştrast be ku te hemû buhayên ku van diravan bi kar tînin rakirine.",
+    "removeLocaleWarning_one": "Tu li ber wê yekê yî ku {{count}} ziman û herêmê ji firoşgeha xwe rakî. Her wergera ku vê ziman û herêmê bi kar tîne dê were rakirin.",
+    "removeLocaleWarning_other": "Tu li ber wê yekê yî ku {{count}} ziman û herêman ji firoşgeha xwe rakî. Her wergera ku van ziman û herêman bi kar tîne dê were rakirin.",
+    "currencyAlreadyAdded": "Ev dirav jixwe li firoşgeha te hatiye zêdekirin.",
+    "edit": {
+      "header": "Firoşgehê biguherîne"
+    },
+    "toast": {
+      "update": "Firoşgeh bi serkeftî hat nûvekirin",
+      "currenciesUpdated": "Dirav bi serkeftî hatin nûvekirin",
+      "localesUpdated": "Ziman û herêm bi serkeftî hatin nûvekirin",
+      "currenciesRemoved": "Dirav bi serkeftî ji firoşgehê hatin rakirin",
+      "localesRemoved": "Ziman û herêm bi serkeftî ji firoşgehê hatin rakirin",
+      "updatedTaxInclusivitySuccessfully": "Nirxkirina bi baca tê de bi serkeftî hat nûvekirin"
+    }
+  },
+  "regions": {
+    "domain": "Herêm",
+    "subtitle": "Herêm qadek e ku tu tê de berheman difiroşî. Dikare gelek welatan bigire nav xwe û rêjeyên bacê, dabînker û diravên cuda hebin.",
+    "createRegion": "Herêmê biafirîne",
+    "createRegionHint": "Rêjeyên bacê û dabînkeran ji bo komeke welatan birêve bibe.",
+    "addCountries": "Welatan zêde bike",
+    "editRegion": "Herêmê biguherîne",
+    "countriesHint": "Welatên ku di vê herêmê de cih digirin zêde bike.",
+    "deleteRegionWarning": "Tu li ber wê yekê yî ku herêma {{name}} jê bibî. Ev çalakî nayê betalkirin.",
+    "removeCountriesWarning_one": "Tu li ber wê yekê yî ku {{count}} welatî ji herêmê rakî. Ev çalakî nayê betalkirin.",
+    "removeCountriesWarning_other": "Tu li ber wê yekê yî ku {{count}} welatan ji herêmê rakî. Ev çalakî nayê betalkirin.",
+    "removeCountryWarning": "Tu li ber wê yekê yî ku welatê {{name}} ji herêmê rakî. Ev çalakî nayê betalkirin.",
+    "automaticTaxesHint": "Dema ku çalak be, bac dê tenê di dema dravdanê de li gorî navnîşana şandinê were hesabkirin.",
+    "taxInclusiveHint": "Dema ku çalak be, buhayên di herêmê de dê bac tê de be.",
+    "providersHint": "Dabînkerên dravdanê yên ku di vê herêmê de berdest in zêde bike.",
+    "shippingOptions": "Vebijarkên şandinê",
+    "deleteShippingOptionWarning": "Tu li ber wê yekê yî ku vebijarka şandinê {{name}} jê bibî. Ev çalakî nayê betalkirin.",
+    "return": "Vegerandin",
+    "outbound": "Şandin",
+    "priceType": "Cureyê buhayê",
+    "flatRate": "Rêjeya sabît",
+    "calculated": "Hesabkirî",
+    "list": {
+      "noRecordsMessage": "Ji bo qadên ku tu tê de difiroşî herêmekê biafirîne.",
+      "empty": {
+        "heading": "Herêm nînin",
+        "description": "Tu herêm nînin ku werin nîşandan."
+      },
+      "filtered": {
+        "heading": "Encam nîne",
+        "description": "Tu herêm li gorî pîvanên parzûnê yên niha nînin."
+      }
+    },
+    "toast": {
+      "delete": "Herêm bi serkeftî hat jêbirin",
+      "edit": "Guhertina herêmê hat tomarkirin",
+      "create": "Herêm bi serkeftî hat afirandin",
+      "countries": "Welatên herêmê bi serkeftî hatin nûvekirin"
+    },
+    "shippingOption": {
+      "createShippingOption": "Vebijarka şandinê biafirîne",
+      "createShippingOptionHint": "Ji bo herêmê vebijarkeke şandinê ya nû biafirîne.",
+      "editShippingOption": "Vebijarka şandinê biguherîne",
+      "fulfillmentMethod": "Rêbaza bicihanînê",
+      "type": {
+        "outbound": "Şandin",
+        "outboundHint": "Vê bi kar bîne heke tu vebijarkeke şandinê ji bo şandina berheman bo xerîdar diafirînî.",
+        "return": "Vegerandin",
+        "returnHint": "Vê bi kar bîne heke tu vebijarkeke şandinê diafirînî da ku xerîdar berheman li te vegerîne."
+      },
+      "priceType": {
+        "label": "Cureyê buhayê",
+        "flatRate": "Rêjeya sabît",
+        "calculated": "Hesabkirî"
+      },
+      "availability": {
+        "adminOnly": "Tenê rêveber",
+        "adminOnlyHint": "Dema ku çalak be, vebijarka şandinê dê tenê di panela rêveber de berdest be û ne di rûpela firoşgehê de."
+      },
+      "taxInclusiveHint": "Dema ku çalak be, buhayê vebijarka şandinê dê bac tê de be.",
+      "requirements": {
+        "label": "Merc",
+        "hint": "Mercên ji bo vebijarka şandinê diyar bike."
+      }
+    }
+  },
+  "taxes": {
+    "domain": "Herêmên bacê",
+    "domainDescription": "Herêma xwe ya bacê birêve bibe",
+    "countries": {
+      "taxCountriesHint": "Mîhengên bacê li ser welatên lîstekirî tên bicihanîn."
+    },
+    "settings": {
+      "editTaxSettings": "Mîhengên bacê biguherîne",
+      "taxProviderLabel": "Dabînkerê bacê",
+      "systemTaxProviderLabel": "Dabînkerê bacê yê pergalê",
+      "calculateTaxesAutomaticallyLabel": "Bacan bixweber hesab bike",
+      "calculateTaxesAutomaticallyHint": "Dema ku çalak be, rêjeyên bacê dê bixweber werin hesabkirin û li selikan werin bicihanîn. Dema ku neçalak be, divê bac di dema dravdanê de bi destan werin hesabkirin. Baca destan ji bo bikaranîna bi dabînkerên bacê yên aliyê sêyem tê pêşniyarkirin.",
+      "applyTaxesOnGiftCardsLabel": "Bacan li ser kartên diyariyê bicih bîne",
+      "applyTaxesOnGiftCardsHint": "Dema ku çalak be, bac dê di dema dravdanê de li ser kartên diyariyê werin bicihanîn. Li hin welatan, rêzikên bacê di dema kirînê de bicihanîna bacê li ser kartên diyariyê dixwazin.",
+      "defaultTaxRateLabel": "Rêjeya bacê ya xwerû",
+      "defaultTaxCodeLabel": "Koda bacê ya xwerû"
+    },
+    "defaultRate": {
+      "sectionTitle": "Rêjeya bacê ya xwerû"
+    },
+    "taxRate": {
+      "sectionTitle": "Rêjeyên bacê",
+      "createTaxRate": "Rêjeya bacê biafirîne",
+      "createTaxRateHint": "Ji bo herêmê rêjeyeke bacê ya nû biafirîne.",
+      "deleteRateDescription": "Tu li ber wê yekê yî ku rêjeya bacê {{name}} jê bibî. Ev çalakî nayê betalkirin.",
+      "editRateAction": "Rêjeyê biguherîne",
+      "editOverridesAction": "Awarte biguherîne",
+      "editOverridesTitle": "Awarteyên rêjeya bacê biguherîne",
+      "editOverridesHint": "Awarteyên ji bo rêjeya bacê diyar bike.",
+      "deleteTaxRateWarning": "Tu li ber wê yekê yî ku rêjeya bacê {{name}} jê bibî. Ev çalakî nayê betalkirin.",
+      "productOverridesLabel": "Awarteyên berheman",
+      "productOverridesHint": "Awarteyên berheman ji bo rêjeya bacê diyar bike.",
+      "addProductOverridesAction": "Awarteyên berheman zêde bike",
+      "productTypeOverridesLabel": "Awarteyên cureyê berhemê",
+      "productTypeOverridesHint": "Awarteyên cureyê berhemê ji bo rêjeya bacê diyar bike.",
+      "addProductTypeOverridesAction": "Awarteyên cureyê berhemê zêde bike",
+      "shippingOptionOverridesLabel": "Awarteyên vebijarka şandinê",
+      "shippingOptionOverridesHint": "Awarteyên vebijarka şandinê ji bo rêjeya bacê diyar bike.",
+      "addShippingOptionOverridesAction": "Awarteyên vebijarka şandinê zêde bike",
+      "productOverridesHeader": "Berhem",
+      "productTypeOverridesHeader": "Cureyên berheman",
+      "shippingOptionOverridesHeader": "Vebijarkên şandinê"
+    }
+  },
+  "locations": {
+    "domain": "Cih",
+    "editLocation": "Cih biguherîne",
+    "addSalesChannels": "Kanalên firotanê zêde bike",
+    "noLocationsFound": "Tu cih nehat dîtin",
+    "selectLocations": "Cihên ku tişt tê de stokkirî ye hilbijêre.",
+    "deleteLocationWarning": "Tu li ber wê yekê yî ku cihê {{name}} jê bibî. Ev çalakî nayê betalkirin.",
+    "removeSalesChannelsWarning_one": "Tu li ber wê yekê yî ku {{count}} kanala firotanê ji cih rakî.",
+    "removeSalesChannelsWarning_other": "Tu li ber wê yekê yî ku {{count}} kanalên firotanê ji cih rakî.",
+    "toast": {
+      "create": "Cih bi serkeftî hat afirandin",
+      "update": "Cih bi serkeftî hat nûvekirin",
+      "removeChannel": "Kanala firotanê bi serkeftî hat rakirin"
+    }
+  },
+  "reservations": {
+    "domain": "Veqetandin",
+    "subtitle": "Hejmara veqetandî ya hêmanên envanterê birêve bibe.",
+    "deleteWarning": "Tu li ber wê yekê yî ku veqetandinekê jê bibî. Ev çalakî nayê betalkirin."
+  },
+  "salesChannels": {
+    "domain": "Kanalên firotanê",
+    "subtitle": "Kanalên serhêl û ne-serhêl ên ku tu berheman li ser difiroşî birêve bibe.",
+    "list": {
+      "empty": {
+        "heading": "Tu kanala firotanê nehat dîtin",
+        "description": "Gava ku kanaleke firotanê were afirandin, dê li vir xuya bibe."
+      },
+      "filtered": {
+        "heading": "Encam nîne",
+        "description": "Tu kanalên firotanê li gorî pîvanên parzûnê yên niha nînin."
+      }
+    },
+    "createSalesChannel": "Kanala firotanê biafirîne",
+    "createSalesChannelHint": "Kanaleke firotanê ya nû biafirîne da ku berhemên xwe li ser bifiroşî.",
+    "enabledHint": "Diyar bike ka kanala firotanê çalak e an na.",
+    "removeProductsWarning_one": "Tu li ber wê yekê yî ku {{count}} berhemî ji {{sales_channel}} rakî.",
+    "removeProductsWarning_other": "Tu li ber wê yekê yî ku {{count}} berheman ji {{sales_channel}} rakî.",
+    "addProducts": "Berheman zêde bike",
+    "editSalesChannel": "Kanala firotanê biguherîne",
+    "productAlreadyAdded": "Ev berhem jixwe li kanala firotanê hatiye zêdekirin.",
+    "deleteSalesChannelWarning": "Tu li ber wê yekê yî ku kanala firotanê {{name}} jê bibî. Ev çalakî nayê betalkirin.",
+    "toast": {
+      "create": "Kanala firotanê bi serkeftî hat afirandin",
+      "update": "Kanala firotanê bi serkeftî hat nûvekirin",
+      "delete": "Kanala firotanê bi serkeftî hat jêbirin"
+    },
+    "tooltip": {
+      "cannotDeleteDefault": "Kanala firotanê ya xwerû nayê jêbirin"
+    },
+    "products": {
+      "list": {
+        "noRecordsMessage": "Di kanala firotanê de tu berhem nîne."
+      },
+      "add": {
+        "list": {
+          "noRecordsMessage": "Pêşî berhemekê biafirîne."
+        }
+      }
+    }
+  },
+  "apiKeyManagement": {
+    "domain": {
+      "publishable": "Mifteyên API yên Publishable",
+      "secret": "Mifteyên API yên Secret"
+    },
+    "subtitle": {
+      "publishable": "Mifteyên API yên ku di rûpela firoşgehê de tên bikaranîn birêve bibe da ku çarçoveya daxwazan bi kanalên firotanê yên diyarkirî re sînordar bikî.",
+      "secret": "Mifteyên API yên ku ji bo piştrastkirina bikarhênerên rêveber di sepanên rêveber de tên bikaranîn birêve bibe."
+    },
+    "status": {
+      "active": "Çalak",
+      "revoked": "Betalkirî"
+    },
+    "type": {
+      "publishable": "Publishable",
+      "secret": "Secret"
+    },
+    "create": {
+      "createPublishableHeader": "Mifteya API ya Publishable biafirîne",
+      "createPublishableHint": "Mifteyeke API ya Publishable ya nû biafirîne da ku çarçoveya daxwazan bi kanalên firotanê yên diyarkirî re sînordar bikî.",
+      "createSecretHeader": "Mifteya API ya Secret biafirîne",
+      "createSecretHint": "Mifteyeke API ya Secret ya nû biafirîne da ku wekî bikarhênerê rêveber ê piştrastkirî bigihîjî API-ya Medusa.",
+      "secretKeyCreatedHeader": "Mifteya Secret hat afirandin",
+      "secretKeyCreatedHint": "Mifteya te ya Secret a nû hat çêkirin. Niha wê kopî bike û bi ewlehî tomar bike. Ev cara tenê ye ku dê were nîşandan.",
+      "copySecretTokenSuccess": "Mifteya Secret li clipboardê hat kopîkirin.",
+      "copySecretTokenFailure": "Kopîkirina mifteya Secret li clipboardê biserneket.",
+      "successToast": "Mifteya API bi serkeftî hat afirandin."
+    },
+    "edit": {
+      "header": "Mifteya API biguherîne",
+      "description": "Sernavê mifteya API biguherîne.",
+      "successToast": "Mifteya API {{title}} bi serkeftî hat nûvekirin."
+    },
+    "salesChannels": {
+      "title": "Kanalên firotanê zêde bike",
+      "description": "Kanalên firotanê yên ku divê mifteya API bi wan re sînordar be zêde bike.",
+      "successToast_one": "{{count}} kanala firotanê bi serkeftî li mifteya API hat zêdekirin.",
+      "successToast_other": "{{count}} kanalên firotanê bi serkeftî li mifteya API hatin zêdekirin.",
+      "alreadyAddedTooltip": "Ev kanala firotanê jixwe li mifteya API hatiye zêdekirin.",
+      "list": {
+        "noRecordsMessage": "Di çarçoveya mifteya API ya Publishable de tu kanala firotanê nîne."
+      }
+    },
+    "delete": {
+      "warning": "Tu li ber wê yekê yî ku mifteya API {{title}} jê bibî. Ev çalakî nayê betalkirin.",
+      "successToast": "Mifteya API {{title}} bi serkeftî hat jêbirin."
+    },
+    "revoke": {
+      "warning": "Tu li ber wê yekê yî ku mifteya API {{title}} betal bikî. Ev çalakî nayê betalkirin.",
+      "successToast": "Mifteya API {{title}} bi serkeftî hat betalkirin."
+    },
+    "addSalesChannels": {
+      "list": {
+        "noRecordsMessage": "Pêşî kanaleke firotanê biafirîne."
+      }
+    },
+    "removeSalesChannel": {
+      "warning": "Tu li ber wê yekê yî ku kanala firotanê {{name}} ji mifteya API rakî. Ev çalakî nayê betalkirin.",
+      "warningBatch_one": "Tu li ber wê yekê yî ku {{count}} kanala firotanê ji mifteya API rakî. Ev çalakî nayê betalkirin.",
+      "warningBatch_other": "Tu li ber wê yekê yî ku {{count}} kanalên firotanê ji mifteya API rakî. Ev çalakî nayê betalkirin.",
+      "successToast": "Kanala firotanê bi serkeftî ji mifteya API hat rakirin.",
+      "successToastBatch_one": "{{count}} kanala firotanê bi serkeftî ji mifteya API hat rakirin.",
+      "successToastBatch_other": "{{count}} kanalên firotanê bi serkeftî ji mifteya API hatin rakirin."
+    },
+    "actions": {
+      "revoke": "Mifteya API betal bike",
+      "copy": "Mifteya API kopî bike",
+      "copySuccessToast": "Mifteya API li clipboardê hat kopîkirin."
+    },
+    "table": {
+      "lastUsedAtHeader": "Bikaranîna dawî",
+      "createdAtHeader": "Dema betalkirinê"
+    },
+    "fields": {
+      "lastUsedAtLabel": "Bikaranîna dawî",
+      "revokedByLabel": "Hat betalkirin ji aliyê",
+      "revokedAtLabel": "Dema betalkirinê",
+      "createdByLabel": "Hat afirandin ji aliyê"
+    }
+  },
+  "returnReasons": {
+    "domain": "Sedemên vegerandinê",
+    "subtitle": "Sedemên ji bo tiştên vegerandî birêve bibe.",
+    "calloutHint": "Sedemên ji bo kategorîzekirina vegerandinan birêve bibe.",
+    "editReason": "Sedema vegerandinê biguherîne",
+    "create": {
+      "header": "Sedema vegerandinê zêde bike",
+      "subtitle": "Sedemên herî berbelav ên vegerandinê diyar bike.",
+      "hint": "Ji bo kategorîzekirina vegerandinan sedemeke vegerandinê ya nû biafirîne.",
+      "successToast": "Sedema vegerandinê {{label}} bi serkeftî hat afirandin."
+    },
+    "edit": {
+      "header": "Sedema vegerandinê biguherîne",
+      "subtitle": "Nirxa sedema vegerandinê biguherîne.",
+      "successToast": "Sedema vegerandinê {{label}} bi serkeftî hat nûvekirin."
+    },
+    "delete": {
+      "confirmation": "Tu li ber wê yekê yî ku sedema vegerandinê \"{{label}}\" jê bibî. Ev çalakî nayê betalkirin.",
+      "successToast": "Sedema vegerandinê \"{{label}}\" bi serkeftî hat jêbirin."
+    },
+    "fields": {
+      "value": {
+        "label": "Nirx",
+        "placeholder": "wrong_size",
+        "tooltip": "Divê nirx nasnameyeke bêhempa ji bo sedema vegerandinê be."
+      },
+      "label": {
+        "label": "Etîket",
+        "placeholder": "Mezinahiya xelet"
+      },
+      "description": {
+        "label": "Danasîn",
+        "placeholder": "Xerîdar mezinahiya xelet wergirt"
+      }
+    }
+  },
+  "refundReasons": {
+    "domain": "Sedemên vegerandina pereyan",
+    "subtitle": "Sedemên ji bo dayîna vegerandina pereyan birêve bibe.",
+    "calloutHint": "Sedemên ji bo kategorîzekirina vegerandina pereyan birêve bibe.",
+    "editReason": "Sedema vegerandina pereyan biguherîne",
+    "create": {
+      "header": "Sedema vegerandina pereyan zêde bike",
+      "subtitle": "Sedemên herî berbelav ên vegerandina pereyan diyar bike.",
+      "hint": "Ji bo kategorîzekirina vegerandina pereyan sedemeke vegerandina pereyan a nû biafirîne.",
+      "successToast": "Sedema vegerandina pereyan {{label}} bi serkeftî hat afirandin."
+    },
+    "edit": {
+      "header": "Sedema vegerandina pereyan biguherîne",
+      "subtitle": "Nirxa sedema vegerandina pereyan biguherîne.",
+      "successToast": "Sedema vegerandina pereyan {{label}} bi serkeftî hat nûvekirin."
+    },
+    "delete": {
+      "confirmation": "Tu li ber wê yekê yî ku sedema vegerandina pereyan \"{{label}}\" jê bibî. Ev çalakî nayê betalkirin.",
+      "successToast": "Sedema vegerandina pereyan bi serkeftî hat jêbirin."
+    },
+    "fields": {
+      "label": {
+        "label": "Etîket",
+        "placeholder": "Nîşana dilpakiyê"
+      },
+      "code": {
+        "label": "Kod",
+        "placeholder": "gesture_of_goodwill"
+      },
+      "description": {
+        "label": "Danasîn",
+        "placeholder": "Xerîdar ezmûneke kirînê ya xerab derbas kir"
+      }
+    }
+  },
+  "login": {
+    "forgotPassword": "Te şîfre ji bîr kiriye? - <0>Ji nû ve mîheng bike</0>",
+    "title": "Bi xêr hatî Medusa",
+    "hint": "Ji bo gihîştina qada hesabê têkeve",
+    "mfa": {
+      "title": "Piştrastkirina du-gavî",
+      "description": "Koda 6-reqemî ya ji sepana xwe ya piştrastkirinê binivîse.",
+      "recoveryDescription": "Yek ji kodên xwe yên vegerandinê binivîse.",
+      "recoveryCodePlaceholder": "Koda vegerandinê",
+      "verify": "Piştrast bike",
+      "verifyError": "Koda piştrastkirinê nehat erêkirin.",
+      "completeError": "Piştrastkirin nehat temamkirin.",
+      "backToLogin": "Vegere têketinê",
+      "useRecoveryCodePrompt": "Te gihîştina sepana xwe ya piştrastkirinê winda kir?",
+      "useRecoveryCode": "Kodeke vegerandinê bi kar bîne",
+      "useAuthenticatorPrompt": "Gihîştina te ya sepana piştrastkirinê heye?",
+      "useAuthenticator": "Kodeke piştrastkirinê bi kar bîne"
+    }
+  },
+  "invite": {
+    "title": "Bi xêr hatî Medusa",
+    "hint": "Hesabê xwe li jêr biafirîne",
+    "backToLogin": "Vegere têketinê",
+    "createAccount": "Hesab biafirîne",
+    "alreadyHaveAccount": "Jixwe hesabê te heye? - <0>Têkeve</0>",
+    "emailTooltip": "E-nameya te nayê guhertin. Heke tu bixwazî e-nameyeke din bi kar bînî, divê vexwendineke nû were şandin.",
+    "invalidInvite": "Vexwendin nederbasdar e an dema wê qediyaye.",
+    "successTitle": "Hesabê te hat tomarkirin",
+    "successHint": "Tavilê bi Medusa Admin dest pê bike.",
+    "successAction": "Medusa Admin dest pê bike",
+    "invalidTokenTitle": "Tokena te ya vexwendinê nederbasdar e",
+    "invalidTokenHint": "Biceribîne ku girêdaneke vexwendinê ya nû bixwazî.",
+    "passwordMismatch": "Şîfre li hev nayên",
+    "signedInTitle": "Tu jixwe têketî yî",
+    "signedInHint": "Tu wekî {{email}} têketî yî. Ji bo pejirandina vê vexwendinê derkeve.",
+    "signOut": "Derkeve",
+    "toast": {
+      "accepted": "Vexwendin bi serkeftî hat pejirandin"
+    }
+  },
+  "resetPassword": {
+    "title": "Şîfreyê ji nû ve mîheng bike",
+    "hint": "E-nameya xwe li jêr binivîse û em ê rêbernameya ji nû ve mîhengkirina şîfreyê ji te re bişînin.",
+    "email": "E-name",
+    "sendResetInstructions": "Rêbernameya ji nû ve mîhengkirinê bişîne",
+    "backToLogin": "<0>Vegere têketinê</0>",
+    "newPasswordHint": "Li jêr şîfreyeke nû hilbijêre.",
+    "invalidTokenTitle": "Tokena te ya ji nû ve mîhengkirinê nederbasdar e",
+    "invalidTokenHint": "Biceribîne ku girêdaneke ji nû ve mîhengkirinê ya nû bixwazî.",
+    "expiredTokenTitle": "Dema tokena te ya ji nû ve mîhengkirinê qediyaye",
+    "goToResetPassword": "Biçe rûpela ji nû ve mîhengkirina şîfreyê",
+    "resetPassword": "Şîfreyê ji nû ve mîheng bike",
+    "newPassword": "Şîfreya nû",
+    "repeatNewPassword": "Şîfreya nû dubare bike",
+    "tokenExpiresIn": "Token di <0>{{time}}</0> xulekan de diqede",
+    "successfulRequestTitle": "E-name bi serkeftî ji te re hat şandin",
+    "successfulRequest": "Me e-nameyek ji te re şand ku tu dikarî pê şîfreya xwe ji nû ve mîheng bikî. Heke piştî çend xulekan nehatibe, peldanka spamê kontrol bike.",
+    "successfulResetTitle": "Şîfre bi serkeftî ji nû ve hat mîhengkirin",
+    "successfulReset": "Ji kerema xwe li rûpela têketinê têkeve.",
+    "passwordMismatch": "Şîfre li hev nayên",
+    "invalidLinkTitle": "Girêdana te ya ji nû ve mîhengkirinê nederbasdar e",
+    "invalidLinkHint": "Biceribîne ku şîfreya xwe dîsa ji nû ve mîheng bikî."
+  },
+  "workflowExecutions": {
+    "domain": "Herikên kar",
+    "subtitle": "Bicihanînên herika kar di sepana xwe ya Medusa de bibîne û bişopîne.",
+    "transactionIdLabel": "ID ya danûstandinê",
+    "workflowIdLabel": "ID ya herika kar",
+    "stateLabel": "Rewş",
+    "progressLabel": "Pêşveçûn",
+    "stepsCompletedLabel_one": "{{completed}} ji {{count}} gavê",
+    "stepsCompletedLabel_other": "{{completed}} ji {{count}} gavan",
+    "views": {
+      "label": "Li gorî pêşveçûnê parzûn bike",
+      "all": "Hemû",
+      "in_progress": "Di pêvajoyê de",
+      "needs_attention": "Baldariyê dixwaze",
+      "finished": "Qediya"
+    },
+    "fields": {
+      "workflow": "Herika kar",
+      "notableStep": "Gava niha an ya biserneketî",
+      "duration": "Mawe",
+      "started": "Dest pê kir",
+      "startedBy": "Destpêker",
+      "runId": "ID ya xebitandinê",
+      "keptUntil": "Parastin heta"
+    },
+    "scheduledFor": "Kar, {{date}}",
+    "notFinished": "Neqediya",
+    "noExpiry": "Bê dîroka bidawîbûnê",
+    "startedBy": {
+      "workflow": "Herikeke din a kar",
+      "job": "Bernameya kar",
+      "code": "API an kod"
+    },
+    "status": {
+      "pending": "Dest pê nekiriye",
+      "running": "Dixebite",
+      "waiting": "Li bendê ye",
+      "compensating": "Tê vegerandin",
+      "succeeded": "Bi ser ket",
+      "compensated": "Hate vegerandin",
+      "cancelled": "Hate betalkirin",
+      "failed": "Vegerandin bi ser neket"
+    },
+    "stepStatus": {
+      "pending": "Dest pê nekiriye",
+      "running": "Dixebite",
+      "waiting": "Li bendê ye",
+      "retry_scheduled": "Dîsa tê ceribandin",
+      "succeeded": "Bi ser ket",
+      "skipped": "Hate derbaskirin",
+      "failed": "Bi ser neket",
+      "timed_out": "Dema wê qediya",
+      "compensating": "Tê vegerandin",
+      "compensated": "Hate vegerandin",
+      "compensation_failed": "Vegerandin bi ser neket",
+      "not_reached": "Negihîştê"
+    },
+    "run": {
+      "again": "Dîsa bixebitîne",
+      "title": "{{name}} bixebitîne?",
+      "confirm": "Bixebitîne",
+      "againDescription": "Ev yek bi heman têketinê bicihanîneke nû dide destpêkirin. Her tiştê ku herika kar dike, wekî afirandina tomaran an şandina e-nameyan, dîsa diqewime.",
+      "success": "{{name}} dest pê kir",
+      "failed": "{{name}} bi ser neket"
+    },
+    "cancel": {
+      "action": "Bicihanînê betal bike",
+      "keep": "Xebitandinê bidomîne",
+      "title": "Vê bicihanînê betal bikî?",
+      "description": "Gavên ku berê qediyane, li cihê ku piştgirî dikin, tên vegerandin. Piştî vê yekê tu nikarî bicihanînê bidomînî.",
+      "success": "Bicihanîn hate betalkirin",
+      "revertFailed": "Bicihanîn hate betalkirin, lê hin gav nehatin vegerandin"
+    },
+    "notice": {
+      "failedTitle": "{{step}} bi ser neket",
+      "timedOutTitle": "Dema {{step}} qediya",
+      "revertFailedTitle_one": "{{count}} gav nehat vegerandin, ji ber vê yekê dibe ku dane ne lihevhatî bin",
+      "revertFailedTitle_other": "{{count}} gav nehatin vegerandin, ji ber vê yekê dibe ku dane ne lihevhatî bin",
+      "revertFailedBody": "Vegerandina {{step}} bi ser neket: {{message}}. Sedemê çareser bike û paşê dîsa vegerandinê biceribîne.",
+      "failedBody": "Bicihanîn sekinî û nehat vegerandin.",
+      "retryRevert": "Vegerandinê dîsa biceribîne",
+      "retryRevertSuccess": "Gavên mayî hatin vegerandin",
+      "retryRevertFailed": "Hin gav hê jî nehatin vegerandin",
+      "waitingTitle": "Li benda bersiva ji bo {{step}} e",
+      "waitingBody": "Dema ku sepana te an bikarhênerek bersiv dide ev gav diqede.",
+      "waitingDeadline": "Heke heta {{date}} tu bersiv neyê, dema gavê diqede.",
+      "retryingTitle": "{{step}} dîsa tê ceribandin",
+      "retryingBody": "Hewldana {{attempt}} bi ser neket: {{message}}"
+    },
+    "completeStep": {
+      "action": "Gavê biqedîne",
+      "description": "Bicihanîn bi gavên ku piştî vê dixebitin berdewam dike. Tu nikarî vê yekê paşve vegerînî.",
+      "outputLabel": "Derketin",
+      "outputHint": "JSON ku gavên paşîn wekî encama vê gavê werdigirin.",
+      "invalidJson": "JSONeke derbasdar binivîse",
+      "success": "Gav qediya"
+    },
+    "failStep": {
+      "action": "Gavê biserneketî bike",
+      "title": "{{step}} biserneketî bikî?",
+      "description": "Heke tu hewldanên din ên gavê nemabin, bicihanîn bi ser nakeve û gavên wê yên qedandî tên vegerandin.",
+      "reason": "Ji rêveberiyê bi destan biserneketî hate nîşandan",
+      "success": "Gav biserneketî hate nîşandan"
+    },
+    "steps": {
+      "title": "Gav",
+      "step": "Gav",
+      "nested": "Di nav hev de",
+      "async": "Asenkron",
+      "selected": "Gava bijartî",
+      "attempts": "Hewldan",
+      "timesOut": "Qedandina demê",
+      "maxRetries": "Ceribandinên dubare",
+      "revertible": "Dikare bê vegerandin",
+      "yes": "Erê",
+      "no": "Na",
+      "none": "Tune",
+      "nestedExecution": "Bicihanîna di nav hev de",
+      "viewExecution": "{{name}} bibîne",
+      "error": "Çewtî",
+      "revertError": "Çewtiya vegerandinê",
+      "output": "Derketin",
+      "revertInput": "Têketina vegerandinê"
+    },
+    "inputTitle": "Têketin",
+    "resultTitle": "Encam",
+    "list": {
+      "noRecordsMessage": "Hê tu herikên kar nehatine bicihanîn.",
+      "empty": {
+        "heading": "Tu bicihanîn tune ne",
+        "description": "Bicihanînên herikên kar ên ku piştî qedandinê tên parastin li vir xuya dibin."
+      },
+      "filtered": {
+        "heading": "Tu encam tune ne",
+        "description": "Tu bicihanîn bi parzûnên niha re li hev nayên."
+      }
+    },
+    "history": {
+      "sectionTitle": "Dîrokçe",
+      "runningState": "Dixebite...",
+      "awaitingState": "Li bendê ye",
+      "failedState": "Bi ser neket",
+      "skippedState": "Hate derbaskirin",
+      "skippedFailureState": "Hate derbaskirin (Biserneketî)",
+      "definitionLabel": "Pênase",
+      "outputLabel": "Derketin",
+      "compensateInputLabel": "Têketina tezmînatê",
+      "revertedLabel": "Hate vegerandin",
+      "errorLabel": "Çewtî"
+    },
+    "state": {
+      "done": "Qediya",
+      "failed": "Bi ser neket",
+      "reverted": "Hate vegerandin",
+      "invoking": "Tê bangkirin",
+      "compensating": "Tezmînat tê kirin",
+      "notStarted": "Dest pê nekiriye"
+    },
+    "transaction": {
+      "state": {
+        "waitingToCompensate": "Li benda tezmînatê ye"
+      }
+    },
+    "step": {
+      "state": {
+        "skipped": "Hate derbaskirin",
+        "skippedFailure": "Hate derbaskirin (Biserneketî)",
+        "dormant": "Bêçalak",
+        "timeout": "Dema wê qediya"
+      }
+    }
+  },
+  "searchIndexes": {
+    "domain": "Lêgerîn",
+    "subtitle": "Indeksên lêgerînê yên tomarkirî bibîne û wan ji daneyên çavkaniyê ji nû ve ava bike.",
+    "fieldsLabel": "Qadên indekskirî",
+    "providerLabel": "Pêşkêşkar",
+    "lastSyncedAtLabel": "Hevdengkirina dawî",
+    "reindex": "Ji nû ve indeks bike",
+    "reindexConfirmationTitle": "{{name}} ji nû ve indeks bikî?",
+    "reindexConfirmation": "Ev yek indeksa \"{{name}}\" ji daneyên çavkaniyê ji nû ve ava dike. Heta ku ji nû ve avakirin biqede, dibe ku encamên lêgerînê yên vê indeksê kêm bin.",
+    "reindexSuccess": "Ji nû ve indekskirina {{name}} dest pê kir",
+    "reindexSinceLabel": "Ji dîroka",
+    "reindexSinceHint": "Tenê belgeyên ku di vê dîrokê an piştî wê de hatine guherandin ji nû ve ava bike. Ji bo ji nû ve avakirina her tiştî vala bihêle.",
+    "reindexEntityIdsLabel": "ID yên hebûnan",
+    "reindexEntityIdsHint": "ID yên bi bêhnok an rêza nû veqetandî ji bo ji nû ve avakirina tenê wan belgeyan. Piştgirî bi pênaseya vê indeksê bi xwe ve girêdayî ye.",
+    "delete": "Indeksê jê bibe",
+    "deleteWarning": "Ev yek indeksa \"{{name}}\" û her guhertoya ku ji bo wê hatiye avakirin, tevî daneyên wê di motora lêgerînê de, jê dibe. Heta ku koçberiya din wê ji sifirê ji nû ve ava neke, tu tişt li ser vê indeksê nayê lêgerîn. Ev çalakî nayê paşve vegerandin.",
+    "deleteSuccess": "Indeksa {{name}} hate jêbirin",
+    "noFields": "Tu qad nehatine indekskirin.",
+    "list": {
+      "noRecordsMessage": "Tu indeksên lêgerînê nehatine tomarkirin."
+    },
+    "status": {
+      "pending": "Li bendê",
+      "building": "Tê avakirin",
+      "ready": "Amade",
+      "error": "Çewtî"
+    }
+  },
+  "shippingOptionTypes": {
+    "domain": "Cureyên vebijarka şandinê",
+    "subtitle": "Vebijarkên xwe yên şandinê li gorî cureyan rêz bike.",
+    "create": {
+      "header": "Cureyê vebijarka şandinê biafirîne",
+      "hint": "Ji bo kategorîzekirina vebijarkên xwe yên şandinê cureyekî nû yê vebijarka şandinê biafirîne.",
+      "successToast": "Cureyê vebijarka şandinê {{label}} bi serkeftî hate afirandin."
+    },
+    "edit": {
+      "header": "Cureyê vebijarka şandinê biguherîne",
+      "successToast": "Cureyê vebijarka şandinê {{label}} bi serkeftî hate nûvekirin."
+    },
+    "delete": {
+      "confirmation": "Tu li ber wê yekê yî ku cureyê vebijarka şandinê \"{{label}}\" jê bibî. Ev çalakî nayê paşve vegerandin.",
+      "successToast": "Cureyê vebijarka şandinê \"{{label}}\" bi serkeftî hate jêbirin."
+    },
+    "fields": {
+      "label": "Etîket",
+      "code": "Kod",
+      "description": "Danasîn"
+    }
+  },
+  "productTypes": {
+    "domain": "Cureyên berhemê",
+    "subtitle": "Berhemên xwe li gorî cureyan rêz bike.",
+    "create": {
+      "header": "Cureyê berhemê biafirîne",
+      "hint": "Ji bo kategorîzekirina berhemên xwe cureyekî nû yê berhemê biafirîne.",
+      "successToast": "Cureyê berhemê {{value}} bi serkeftî hate afirandin."
+    },
+    "edit": {
+      "header": "Cureyê berhemê biguherîne",
+      "successToast": "Cureyê berhemê {{value}} bi serkeftî hate nûvekirin."
+    },
+    "delete": {
+      "confirmation": "Tu li ber wê yekê yî ku cureyê berhemê \"{{value}}\" jê bibî. Ev çalakî nayê paşve vegerandin.",
+      "successToast": "Cureyê berhemê \"{{value}}\" bi serkeftî hate jêbirin."
+    },
+    "fields": {
+      "value": "Nirx"
+    }
+  },
+  "productTags": {
+    "domain": "Etîketên berhemê",
+    "create": {
+      "header": "Etîketa berhemê biafirîne",
+      "subtitle": "Ji bo kategorîzekirina berhemên xwe etîketeke nû ya berhemê biafirîne.",
+      "successToast": "Etîketa berhemê {{value}} bi serkeftî hate afirandin."
+    },
+    "edit": {
+      "header": "Etîketa berhemê biguherîne",
+      "subtitle": "Nirxa etîketa berhemê biguherîne.",
+      "successToast": "Etîketa berhemê {{value}} bi serkeftî hate nûvekirin."
+    },
+    "delete": {
+      "confirmation": "Tu li ber wê yekê yî ku etîketa berhemê {{value}} jê bibî. Ev çalakî nayê paşve vegerandin.",
+      "successToast": "Etîketa berhemê {{value}} bi serkeftî hate jêbirin."
+    },
+    "fields": {
+      "value": "Nirx"
+    }
+  },
+  "propertyLabels": {
+    "domain": "Navên taybetmendiyê",
+    "title": "Navên taybetmendiyê",
+    "subtitle": "Navên taybetmendiyê yên kesanekirî ji bo tabloyên mîhengbar ên hebûnên xwe birêve bibe.",
+    "editTitle": "Navên taybetmendiyê biguherîne",
+    "editDescription": "Awayê nîşandana navên taybetmendiyan ji bo {{entity}} kesane bike",
+    "customLabel": "Etîketa kesanekirî",
+    "updateSuccess": "Navên taybetmendiyê bi serkeftî hatin nûvekirin",
+    "fields": {
+      "module": "Modul",
+      "model": "Model",
+      "propertyCount": "Hejmara taybetmendiyan",
+      "hasOverrides": "Guhertinên taybet hene"
+    }
+  },
+  "notifications": {
+    "domain": "Agahdarî",
+    "emptyState": {
+      "title": "Tu agahdarî tune ne",
+      "description": "Niha tu agahdariyên te tune ne, lê gava hebin ew ê li vir xuya bibin."
+    },
+    "accessibility": {
+      "description": "Agahdariyên derbarê çalakiyên Medusa de dê li vir bên rêzkirin."
+    }
+  },
+  "errors": {
+    "serverError": "Çewtiya pêşkêşkerê - Paşê dîsa biceribîne.",
+    "passwordLoginBlocked": "Têketin hate astengkirin. Heke ev şîfre di binpêkirineke daneyan de eşkere bûye, wê ji nû ve saz bike an rêbazeke din a têketinê bi kar bîne.",
+    "passwordChangeBlocked": "Ev daxwaz hate astengkirin. Şîfreyeke bêhempa ku te berê bi kar neaniye biceribîne.",
+    "invalidCredentials": "E-name an şîfre çewt e"
+  },
+  "statuses": {
+    "scheduled": "Bernamekirî",
+    "expired": "Dema wê qediya",
+    "active": "Çalak",
+    "inactive": "Neçalak",
+    "draft": "Reşnivîs",
+    "enabled": "Çalakkirî",
+    "disabled": "Neçalakkirî"
+  },
+  "labels": {
+    "productVariant": "Guhertoya berhemê",
+    "prices": "Biha",
+    "available": "Berdest",
+    "inStock": "Di embarê de",
+    "added": "Hate zêdekirin",
+    "removed": "Hate rakirin",
+    "from": "Ji",
+    "to": "Heta",
+    "beaware": "Hişyar be",
+    "loading": "Tê barkirin",
+    "selectValue": "Nirxê hilbijêre",
+    "selectValues": "Nirxan hilbijêre"
+  },
+  "fields": {
+    "actions": "Çalakî",
+    "amount": "Mîqdar",
+    "yes": "Erê",
+    "no": "Na",
+    "field": "Qad",
+    "reference": "Referans",
+    "reference_id": "ID ya referansê",
+    "refundAmount": "Mîqdara vegerandina pereyî",
+    "name": "Nav",
+    "default": "Xwerû",
+    "lastName": "Paşnav",
+    "firstName": "Nav",
+    "title": "Sernav",
+    "customTitle": "Sernavê kesanekirî",
+    "manageInventory": "Embarê birêve bibe",
+    "inventoryKit": "Pakêta embarê heye",
+    "inventoryItems": "Hêmanên embarê",
+    "inventoryItem": "Hêmana embarê",
+    "requiredQuantity": "Hejmara pêwîst",
+    "description": "Danasîn",
+    "email": "E-name",
+    "password": "Şîfre",
+    "repeatPassword": "Şîfreyê dubare bike",
+    "confirmPassword": "Şîfreyê piştrast bike",
+    "newPassword": "Şîfreya nû",
+    "repeatNewPassword": "Şîfreya nû dubare bike",
+    "categories": "Kategorî",
+    "shippingMethod": "Rêbaza şandinê",
+    "configurations": "Veavakirin",
+    "enabledInStore": "Di firoşgehê de çalak e",
+    "isReturn": "Vegerandin e",
+    "conditions": "Şert",
+    "category": "Kategorî",
+    "collection": "Koleksiyon",
+    "discountable": "Daxistin pêkan e",
+    "promotionCode": "Koda promosyonê",
+    "handle": "Nasnav",
+    "subtitle": "Binsernav",
+    "by": "Ji aliyê",
+    "item": "Hêman",
+    "qty": "hjm.",
+    "limit": "Sînor",
+    "tags": "Etîket",
+    "type": "Cure",
+    "reason": "Sedem",
+    "none": "tune",
+    "all": "hemû",
+    "search": "Lêgerîn",
+    "percentage": "Sedî",
+    "sales_channels": "Kanalên firotinê",
+    "customer_groups": "Komên xerîdaran",
+    "product_tags": "Etîketên berhemê",
+    "product_types": "Cureyên berhemê",
+    "product_collections": "Koleksiyonên berhemê",
+    "status": "Rewş",
+    "code": "Kod",
+    "value": "Nirx",
+    "disabled": "Neçalakkirî",
+    "dynamic": "Dînamîk",
+    "normal": "Asayî",
+    "years": "Sal",
+    "months": "Meh",
+    "days": "Roj",
+    "hours": "Saet",
+    "minutes": "Deqîqe",
+    "totalRedemptions": "Tevahiya bikaranînan",
+    "countries": "Welat",
+    "serviceZone": "Herêma xizmetê",
+    "paymentProviders": "Pêşkêşkarên dravdanê",
+    "refundReason": "Sedema vegerandina pereyî",
+    "fulfillmentProviders": "Pêşkêşkarên bicihanînê",
+    "fulfillmentProvider": "Pêşkêşkarê bicihanînê",
+    "providers": "Pêşkêşkar",
+    "availability": "Berdestbûn",
+    "inventory": "Embar",
+    "optional": "Vebijarkî",
+    "note": "Nîşe",
+    "automaticTaxes": "Bacên xweser",
+    "taxInclusivePricing": "Bihayê tevî bacê",
+    "currency": "Dirav",
+    "address": "Navnîşan",
+    "address2": "Apartman, daîre û hwd.",
+    "city": "Bajar",
+    "postalCode": "Koda posteyê",
+    "country": "Welat",
+    "state": "Eyalet",
+    "province": "Parêzgeh",
+    "company": "Şîrket",
+    "phone": "Telefon",
+    "metadata": "Daneyên meta",
+    "selectCountry": "Welat hilbijêre",
+    "products": "Berhem",
+    "variants": "Guherto",
+    "orders": "Ferman",
+    "account": "Hesab",
+    "total": "Tevahiya fermanê",
+    "paidTotal": "Tevahiya dravdayî",
+    "creditTotal": "Tevahiya rêzikên krediyê",
+    "totalExclTax": "Tevahî bê bac",
+    "subtotal": "Bintevahî",
+    "shipping": "Şandin",
+    "outboundShipping": "Şandina derketinê",
+    "returnShipping": "Şandina vegerê",
+    "tax": "Bac",
+    "created": "Hate afirandin",
+    "key": "Mifte",
+    "customer": "Xerîdar",
+    "date": "Dîrok",
+    "order": "Ferman",
+    "fulfillment": "Bicihanîn",
+    "provider": "Pêşkêşkar",
+    "payment": "Dravdan",
+    "items": "Hêman",
+    "salesChannel": "Kanala firotinê",
+    "region": "Herêm",
+    "discount": "Daxistin",
+    "role": "Rol",
+    "resource": "Çavkanî",
+    "sent": "Hate şandin",
+    "salesChannels": "Kanalên firotinê",
+    "product": "Berhem",
+    "createdAt": "Hate afirandin",
+    "updatedAt": "Hate nûvekirin",
+    "operation": "Operasyon",
+    "revokedAt": "Hate betalkirin di",
+    "true": "Rast",
+    "false": "Çewt",
+    "giftCard": "Karta diyariyê",
+    "tag": "Etîket",
+    "dateIssued": "Dîroka dayînê",
+    "issuedDate": "Dîroka derxistinê",
+    "expiryDate": "Dîroka bidawîbûnê",
+    "price": "Biha",
+    "priceTemplate": "Biha {{regionOrCurrency}}",
+    "height": "Bilindahî",
+    "width": "Firehî",
+    "length": "Dirêjahî",
+    "weight": "Giranî",
+    "midCode": "Koda MID",
+    "hsCode": "Koda HS",
+    "ean": "EAN",
+    "upc": "UPC",
+    "inventoryQuantity": "Hejmara embarê",
+    "barcode": "Barkod",
+    "countryOfOrigin": "Welatê jêderê",
+    "material": "Materyal",
+    "unitOfMeasure": "Yekîneya pîvanê",
+    "thumbnail": "Wêneyê piçûk",
+    "sku": "SKU",
+    "managedInventory": "Embara birêvebirî",
+    "allowBackorder": "Destûrê bide fermana paşerojê",
+    "inStock": "Di embarê de",
+    "location": "Cih",
+    "quantity": "Hejmar",
+    "variant": "Guherto",
+    "id": "ID",
+    "parent": "Sereke",
+    "minSubtotal": "Kêmtirîn bintevahî",
+    "maxSubtotal": "Zêdetirîn bintevahî",
+    "shippingProfile": "Profîla şandinê",
+    "summary": "Kurte",
+    "details": "Hûrgilî",
+    "label": "Etîket",
+    "rate": "Rêje",
+    "requiresShipping": "Şandinê dixwaze",
+    "unitPrice": "Bihayê yekîneyê",
+    "startDate": "Dîroka destpêkê",
+    "endDate": "Dîroka dawî",
+    "draft": "Reşnivîs",
+    "values": "Nirx"
+  },
+  "dateTime": {
+    "years_one": "Sal",
+    "years_other": "Sal",
+    "months_one": "Meh",
+    "months_other": "Meh",
+    "weeks_one": "Hefte",
+    "weeks_other": "Hefte",
+    "days_one": "Roj",
+    "days_other": "Roj",
+    "hours_one": "Saet",
+    "hours_other": "Saet",
+    "minutes_one": "Deqîqe",
+    "minutes_other": "Deqîqe",
+    "seconds_one": "Çirke",
+    "seconds_other": "Çirke"
+  },
+  "views": {
+    "save": "Tomar bike",
+    "saveAsNew": "Wekî dîtineke nû tomar bike",
+    "updateDefaultForEveryone": "Dîtina xwerû ji bo her kesî nûve bike",
+    "updateViewName": "Dîtinê nûve bike",
+    "saveDialog": {
+      "editTitle": "Navê dîtinê biguherîne",
+      "createDescription": "Veavakirina xwe ya niha wekî dîtineke nû tomar bike",
+      "editDescription": "Navê dîtina xwe ya tomarkirî biguherîne",
+      "nameLabel": "Navê dîtinê",
+      "namePlaceholder": "Navê dîtinê binivîse",
+      "nameRequired": "Nav pêwîst e",
+      "nameEmpty": "Nav nikare vala be",
+      "update": "Nûve bike"
+    },
+    "prompts": {
+      "updateDefault": {
+        "title": "Dîtina xwerû nûve bike",
+        "description": "Ev yek dê dîtina xwerû ji bo hemû bikarhêneran nûve bike. Tu piştrast î?",
+        "confirmText": "Ji bo her kesî nûve bike",
+        "cancelText": "Betal bike"
+      },
+      "updateView": {
+        "title": "Dîtinê nûve bike",
+        "description": "Tu piştrast î ku dixwazî \"{{name}}\" nûve bikî?",
+        "confirmText": "Nûve bike",
+        "cancelText": "Betal bike"
+      }
+    }
+  },
+  "auth": {
+    "login": {
+      "noProviders": "Ji bo ku bikaribî têkevî, di veavakirina xwe ya Medusa de pêşkêşkarê nasnameyê tomar bike",
+      "authenticationFailed": "Piştrastkirina nasnameyê bi ser neket",
+      "cloud": "Bi Medusa Cloud têkeve",
+      "continueWithProvider": "Bi {{provider}} bidomîne",
+      "or": "an",
+      "provisioningFailed": "Me nekarî têketina te biqedînin. Ji kerema xwe bi rêveberekî re têkilî dayne."
+    }
+  },
+  "permissions": {
+    "accessDenied": {
+      "title": "Gihîştin hate redkirin",
+      "description": "Destûra te ya gihîştina vê rûpelê tune ye.",
+      "requiredPermission": "Destûra pêwîst: {{permission}}",
+      "action": "Destûra te ya pêkanîna vê çalakiyê tune ye."
+    },
+    "noPermissions": {
+      "title": "Hê tu destûr tune ne",
+      "description": "Hê tu destûr ji te re nehatine diyarkirin. Ji bo daxwaza gihîştina beşên ku pêwîstiya te pê heye bi rêveberê xwe re têkilî dayne.",
+      "noRoleDescription": "Hê tu rol ji te re nehatiye diyarkirin. Ji rêveberekî bixwaze ku rolekê bide te."
+    },
+    "requiredPermissions": {
+      "title": "Destûrên pêwîst",
+      "none": "Di vê dîtinê de tu destûr nehatine ragihandin.",
+      "anyOf": "Her yek ji",
+      "allOf": "Hemû ji",
+      "source": "Çavkanî: {{source}}"
+    },
+    "resources": {
+      "customer": "Xerîdar",
+      "customer_group": "Komên xerîdaran",
+      "order": "Ferman",
+      "product": "Berhem",
+      "product_category": "Kategoriyên berhemê",
+      "product_collection": "Koleksiyonên berhemê",
+      "product_tag": "Etîketên berhemê",
+      "product_type": "Cureyên berhemê",
+      "inventory": "Embar",
+      "reservation": "Rezervasyon",
+      "promotion": "Promosyon",
+      "campaign": "Kampanya",
+      "price_list": "Lîsteyên bihayan",
+      "region": "Herêm",
+      "store": "Hûrgiliyên firoşgehê",
+      "user": "Bikarhêner",
+      "role": "Rol",
+      "permission": "Destûr",
+      "sales_channel": "Kanalên firotinê",
+      "stock_location": "Cihên embarê",
+      "shipping_profile": "Profîlên şandinê",
+      "shipping_option": "Vebijarkên şandinê",
+      "tax_region": "Herêmên bacê",
+      "api_key": "Mifteyên API",
+      "return_reason": "Sedemên vegerê",
+      "refund_reason": "Sedemên vegerandina pereyî",
+      "workflow": "Herika kar",
+      "translation": "Werger",
+      "customer_address": "Navnîşanên xerîdaran",
+      "inventory_item": "Hêmanên embarê",
+      "inventory_level": "Astên embarê",
+      "reservation_item": "Rezervasyon",
+      "order_item": "Hêmanên fermanê",
+      "order_change": "Guhertinên fermanê",
+      "order_address": "Navnîşanên fermanê",
+      "order_claim": "Daxwazên qerebûyê",
+      "order_claim_item": "Hêmanên daxwaza qerebûyê",
+      "order_exchange": "Pevguherîn",
+      "order_credit_line": "Rêzikên krediya fermanê",
+      "return": "Veger",
+      "payment": "Dravdan",
+      "payment_collection": "Berhevkirinên dravdanê",
+      "payment_method": "Rêbazên dravdanê",
+      "payment_session": "Danişînên dravdanê",
+      "refund": "Vegerandinên pereyî",
+      "capture": "Wergirtinên dravdanê",
+      "price_preference": "Bijarteyên bihayê",
+      "price": "Biha",
+      "currency": "Dirav",
+      "product_variant": "Guhertoyên berhemê",
+      "product_option": "Vebijarkên berhemê",
+      "product_option_value": "Nirxên vebijarka berhemê",
+      "property_label": "Navên taybetmendiyê",
+      "shipping_option_type": "Cureyên vebijarka şandinê",
+      "fulfillment": "Bicihanîn",
+      "fulfillment_provider": "Pêşkêşkarên bicihanînê",
+      "fulfillment_set": "Komên bicihanînê",
+      "service_zone": "Herêmên xizmetê",
+      "file": "Pel",
+      "audit_log": "Tomarên kontrolê",
+      "event": "Bûyer",
+      "event_payload": "Naveroka bûyeran",
+      "notification": "Agahdarî",
+      "workflow_execution": "Bicihanînên herika kar",
+      "search_index": "Indeksên lêgerînê",
+      "search_index_sync": "Hevdengkirinên indeksa lêgerînê",
+      "index_engine": "Modula Indeksê",
+      "view_configuration": "Dîtinên tabloyê yên xwerû",
+      "layout_configuration": "Sêwiranên rûpelê yên xwerû",
+      "store_locale": "Zimanên firoşgehê",
+      "tax_provider": "Pêşkêşkarên bacê",
+      "tax_rate": "Rêjeyên bacê",
+      "translation_setting": "Mîhengên wergerê",
+      "invite": "Vexwendname",
+      "rbac_role": "Rol",
+      "rbac_policy": "Destûr",
+      "rbac_role_assignment": "Diyarkirina rolan"
+    },
+    "actions": {
+      "read": "Dîtin",
+      "create": "Biafirîne",
+      "update": "Biguherîne",
+      "delete": "Jê bibe"
+    }
+  }
+}
