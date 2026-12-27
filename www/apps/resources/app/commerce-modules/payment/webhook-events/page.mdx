@@ -75,6 +75,8 @@ The `payment.webhook_failed` event is available since [Medusa v2.24.0](https://g
 
 If processing the webhook event fails, the built-in subscriber emits the `payment.webhook_failed` event, then throws the error so that the Event Module can retry the event based on the `webhook_retries` option. Medusa emits the event once per failed attempt, so a retried webhook may emit it more than once.
 
+Since the webhook listener route doesn't verify requests before emitting the `payment.webhook_received` event, it emits the event with the `removeOnFail` option. So, the [Redis Event Module](../../../infrastructure-modules/event/redis/page.mdx) doesn't keep the webhook event in Redis after its last attempt fails. To keep track of failed webhooks, listen to the `payment.webhook_failed` event as explained below.
+
 The event's data has the following properties:
 
 - `provider`: The provider segment from the webhook route, such as `stripe_stripe`.

@@ -32522,7 +32522,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.25.4. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.4).
+Medusa's current version is v2.25.5. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.5).
 
 ## Medusa Versioning
 
@@ -46203,6 +46203,8 @@ You can also create your own [subscriber](undefined/docs/learn/fundamentals/even
 The `payment.webhook_failed` event is available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
 
 If processing the webhook event fails, the built-in subscriber emits the `payment.webhook_failed` event, then throws the error so that the Event Module can retry the event based on the `webhook_retries` option. Medusa emits the event once per failed attempt, so a retried webhook may emit it more than once.
+
+Since the webhook listener route doesn't verify requests before emitting the `payment.webhook_received` event, it emits the event with the `removeOnFail` option. So, the [Redis Event Module](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/event/redis) doesn't keep the webhook event in Redis after its last attempt fails. To keep track of failed webhooks, listen to the `payment.webhook_failed` event as explained below.
 
 The event's data has the following properties:
 
@@ -154954,6 +154956,9 @@ Download this reference as an OpenApi YAML file. You can import this file to too
 - [DELETE /admin/draft-orders//edit/shipping-methods/method/](undefined/api/admin#draft-orders_deletedraftordersideditshippingmethodsmethodmethod_id)
 - [POST /admin/draft-orders//edit/shipping-methods/](undefined/api/admin#draft-orders_postdraftordersideditshippingmethodsaction_id)
 - [DELETE /admin/draft-orders//edit/shipping-methods/](undefined/api/admin#draft-orders_deletedraftordersideditshippingmethodsaction_id)
+- [GET /admin/events/delivered](undefined/api/admin#events_geteventsdelivered)
+- [GET /admin/events/delivered/](undefined/api/admin#events_geteventsdeliveredid)
+- [GET /admin/events/delivered//payload](undefined/api/admin#events_geteventsdeliveredidpayload)
 - [GET /admin/events/failed](undefined/api/admin#events_geteventsfailed)
 - [POST /admin/events/failed/discard](undefined/api/admin#events_posteventsfaileddiscard)
 - [POST /admin/events/failed/retry](undefined/api/admin#events_posteventsfailedretry)
