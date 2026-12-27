@@ -2,6 +2,7 @@ import {
   ar,
   bg,
   bs,
+  ckb,
   cs,
   de,
   el,
@@ -247,5 +248,11 @@ export const languages: Language[] = [
     display_name: "Swedish",
     ltr: true,
     date_locale: sv,
+  },
+  {
+    code: "ckb",
+    display_name: "کوردی (سۆرانی)",
+    ltr: false,
+    date_locale: ckb,
   },
 ]
