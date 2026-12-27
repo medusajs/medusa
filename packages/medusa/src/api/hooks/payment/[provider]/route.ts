@@ -46,6 +46,9 @@ export const POST = async (req: MedusaRequest, res: MedusaResponse) => {
       {
         delay: options.webhook_delay || 5000,
         attempts: options.webhook_retries || 3,
+        // Requests aren't verified yet, so failed ones must not pile up in Redis.
+        // BullMQ applies an age or count limit to every failed event, not just this one.
+        removeOnFail: true,
       }
     )
   } catch (err) {
