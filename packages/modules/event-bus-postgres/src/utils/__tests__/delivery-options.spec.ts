@@ -181,6 +181,10 @@ describe("backoffDelayMs", () => {
 })
 
 describe("unsupportedOptions", () => {
+  it("accepts removeOnFail, which core sets for the Redis provider", () => {
+    expect(unsupportedOptions({ removeOnFail: true })).toEqual([])
+  })
+
   it("names the options this provider doesn't read", () => {
     expect(
       unsupportedOptions({
