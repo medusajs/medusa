@@ -137,9 +137,11 @@ function __medusaInstallVirtualFs(directories, files) {
       if (!error || error.code !== "ENOENT" || error.syscall !== "open" || typeof error.message !== "string" || error.message.indexOf("bundle.include") !== -1) return error;
       var file = toPath(p);
       if (!file || (__medusaPathToKey(file) === file && kindOf(file) !== "missing")) return error;
+      // Read before the message changes: V8 formats the stack on first access
+      var stack = error.stack;
       var message = error.message;
       error.message = message + ". If this file ships with your app and is read through a path computed at run time, add it to bundle.include in medusa-config and rebuild: the build doesn't find such files on its own.";
-      if (typeof error.stack === "string" && error.stack.indexOf(message) !== -1) error.stack = error.stack.replace(message, error.message);
+      if (typeof stack === "string" && stack.indexOf(message) !== -1) error.stack = stack.replace(message, error.message);
     } catch (e) {}
     return error;
   };
