@@ -1175,6 +1175,24 @@ moduleIntegrationTestRunner<IInventoryService>({
           )
           expect(updatedLevel.stocked_quantity).toEqual(1!)
         })
+
+        it("should apply every adjustment when adjusting the same level concurrently", async () => {
+          await Promise.all(
+            Array.from({ length: 10 }, (_, i) =>
+              service.adjustInventory(
+                inventoryItem.id,
+                "location-1",
+                i % 2 === 0 ? 3 : -1
+              )
+            )
+          )
+
+          const level = await service.retrieveInventoryLevelByItemAndLocation(
+            inventoryItem.id,
+            "location-1"
+          )
+          expect(level.stocked_quantity).toEqual(12)
+        })
       })
 
       describe("retrieveInventoryLevelByItemAndLocation", () => {
