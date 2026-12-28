@@ -1,5 +1,6 @@
 import { Button, Text } from "@medusajs/ui";
 import { UseFormReturn, useFieldArray } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { Form } from "../../../../../components/form";
 import { IconAvatar } from "../../../../../components/icon-avatar";
 import { ChannelIcon } from "../../../../../components/icons/channel-icon";
@@ -15,6 +16,7 @@ type GiftCardProductCreateOrganizationSectionProps = {
 export const GiftCardProductCreateOrganizationSection = ({
   form,
 }: GiftCardProductCreateOrganizationSectionProps) => {
+  const { t } = useTranslation();
   const { count } = useSalesChannels();
   const { fields } = useFieldArray({
     control: form.control,
@@ -29,11 +31,10 @@ export const GiftCardProductCreateOrganizationSection = ({
     >
       <div>
         <Text className="txt-small-plus text-ui-fg-base" weight="plus">
-          Sales Channel(s)
+          {t("products.fields.sales_channels.label")}
         </Text>
         <Text className="txt-small text-ui-fg-muted">
-          The product will only be available in the default sales channel if
-          left untouched
+          {t("products.fields.sales_channels.hint")}
         </Text>
       </div>
 
@@ -47,8 +48,14 @@ export const GiftCardProductCreateOrganizationSection = ({
                 <Form.Control className="mt-0">
                   {
                     <Listicle
-                      labelKey={fields[0]?.name ?? "Not Configured"}
-                      descriptionKey={`Available in ${fields.length} out of ${count}`}
+                      labelKey={
+                        fields[0]?.name ??
+                        t("giftCardProducts.salesChannels.notConfigured")
+                      }
+                      descriptionKey={t(
+                        "giftCardProducts.salesChannels.availableIn",
+                        { available: fields.length, total: count }
+                      )}
                       icon={
                         <IconAvatar
                           size="small"
@@ -65,7 +72,7 @@ export const GiftCardProductCreateOrganizationSection = ({
                           type="button"
                           className="px-2 py-1"
                         >
-                          Edit
+                          {t("actions.edit")}
                         </Button>
                       </StackedFocusModal.Trigger>
                     </Listicle>

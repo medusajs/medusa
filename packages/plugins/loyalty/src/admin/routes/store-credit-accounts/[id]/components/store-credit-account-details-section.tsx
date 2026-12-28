@@ -1,6 +1,7 @@
 import { usePermissions } from "@medusajs/dashboard/hooks";
 import { Container, Text } from "@medusajs/ui";
 import { CreditCard, MinusMini } from "@medusajs/icons";
+import { useTranslation } from "react-i18next";
 
 import { AdminStoreCreditAccount } from "../../../../../types";
 import DisplayId from "../../../../components/display-id";
@@ -12,6 +13,7 @@ const StoreCreditAccountDetailsSection = ({
 }: {
   storeCreditAccount: AdminStoreCreditAccount;
 }) => {
+  const { t } = useTranslation();
   const { hasPermission } = usePermissions();
   const canUpdate = hasPermission("store_credit_account:update");
 
@@ -34,7 +36,9 @@ const StoreCreditAccountDetailsSection = ({
         </div>
         <div>
           <div className="text-ui-fg-subtle">
-            {storeCreditAccount.currency_code.toUpperCase()} Account
+            {t("storeCredits.currencyAccount", {
+              currency: storeCreditAccount.currency_code.toUpperCase(),
+            })}
           </div>
           <div className="text-ui-fg-base">
             <Text
@@ -56,12 +60,12 @@ const StoreCreditAccountDetailsSection = ({
                 actions: [
                   {
                     icon: <CreditCard />,
-                    label: "Credit the account",
+                    label: t("storeCredits.credit.action"),
                     to: "credit",
                   },
                   {
                     icon: <MinusMini />,
-                    label: "Debit the account",
+                    label: t("storeCredits.debit.action"),
                     to: "debit",
                     disabled: !Number(storeCreditAccount.balance),
                   },

@@ -8,6 +8,7 @@ import { useEffect, useMemo, useState } from "react";
 import { UseFormReturn } from "react-hook-form";
 
 import { keepPreviousData } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 import { DataTable } from "../../../../../components/data-table";
 import * as hooks from "../../../../../components/data-table/helpers/sales-channels";
 import {
@@ -27,6 +28,7 @@ const PAGE_SIZE = 50;
 export const GiftCardProductSalesChannelStackedModal = ({
   form,
 }: GiftCardProductSalesChannelStackedModalProps) => {
+  const { t } = useTranslation();
   const { getValues, setValue } = form;
   const { setIsOpen, getIsOpen } = useStackedModal();
 
@@ -135,11 +137,11 @@ export const GiftCardProductSalesChannelStackedModal = ({
         <div className="flex items-center justify-end gap-x-2">
           <StackedFocusModal.Close asChild>
             <Button size="small" variant="secondary" type="button">
-              Cancel
+              {t("actions.cancel")}
             </Button>
           </StackedFocusModal.Close>
           <Button size="small" onClick={handleAdd} type="button">
-            Save
+            {t("actions.save")}
           </Button>
         </div>
       </StackedFocusModal.Footer>

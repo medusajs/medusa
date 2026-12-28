@@ -12,6 +12,7 @@ import {
 } from "@medusajs/ui";
 import { keepPreviousData } from "@tanstack/react-query";
 import { useCallback, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { DataTable } from "../../../../../components/data-table";
@@ -38,6 +39,7 @@ const PREFIX = "pv";
 export const ProductVariantSection = ({
   product,
 }: ProductVariantSectionProps) => {
+  const { t } = useTranslation();
   const {
     q,
     order,
@@ -107,18 +109,18 @@ export const ProductVariantSection = ({
         getRowId={(row) => row.id}
         pageSize={PAGE_SIZE}
         isLoading={isPending}
-        heading={"Denominations"}
+        heading={t("giftCardProducts.denominations.label")}
         emptyState={{
           empty: {
-            heading: "No denominations",
-            description: "Add a denomination to get started",
+            heading: t("giftCardProducts.denominations.emptyHeading"),
+            description: t("giftCardProducts.denominations.emptyDescription"),
           },
         }}
         actions={[
           ...(canEditDenominations
             ? [
                 {
-                  label: "Edit denominations",
+                  label: t("giftCardProducts.denominations.edit"),
                   to: `denominations`,
                 },
               ]
@@ -126,7 +128,7 @@ export const ProductVariantSection = ({
           ...(canEditPrices
             ? [
                 {
-                  label: "Edit prices",
+                  label: t("products.editPrices"),
                   to: `prices`,
                 },
               ]
@@ -139,7 +141,7 @@ export const ProductVariantSection = ({
                   {
                     actions: [
                       {
-                        label: "Edit prices",
+                        label: t("products.editPrices"),
                         to: `prices`,
                         icon: <PencilSquare />,
                       },
@@ -162,6 +164,7 @@ const useColumns = (
   product: HttpTypes.AdminProduct,
   canDeleteDenomination: boolean
 ) => {
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { mutateAsync } = useDeleteVariantLazy(product.id);
   const prompt = usePrompt();
@@ -182,10 +185,12 @@ const useColumns = (
   const handleDelete = useCallback(
     async (id: string, title: string) => {
       const res = await prompt({
-        title: "Are you sure?",
-        description: `Are you sure you want to delete denomination ${title}?`,
-        confirmText: "Delete",
-        cancelText: "Cancel",
+        title: t("general.areYouSure"),
+        description: t("giftCardProducts.denominations.deleteWarning", {
+          title,
+        }),
+        confirmText: t("actions.delete"),
+        cancelText: t("actions.cancel"),
       });
 
       if (!res) {
@@ -194,7 +199,7 @@ const useColumns = (
 
       await mutateAsync({ variantId: id });
     },
-    [mutateAsync, prompt]
+    [t, mutateAsync, prompt]
   );
 
   const optionColumns = useMemo(() => {
@@ -242,23 +247,23 @@ const useColumns = (
       const mainActions: DataTableAction<HttpTypes.AdminProductVariant>[] = [
         {
           icon: <Trash />,
-          label: "Delete",
+          label: t("actions.delete"),
           onClick: () => handleDelete(variant.id, variant.title!),
         },
       ];
 
       return [mainActions];
     },
-    [handleDelete, navigate, tableSearchParams]
+    [t, handleDelete, navigate, tableSearchParams]
   );
 
   return useMemo(() => {
     return [
       columnHelper.accessor("title", {
-        header: "Title",
+        header: t("fields.title"),
         enableSorting: false,
-        sortAscLabel: "Asc",
-        sortDescLabel: "Desc",
+        sortAscLabel: t("general.ascending"),
+        sortDescLabel: t("general.descending"),
       }),
       ...(canDeleteDenomination
         ? [
@@ -268,7 +273,7 @@ const useColumns = (
           ]
         : []),
     ];
-  }, [optionColumns, dateColumns, getActions, canDeleteDenomination]);
+  }, [t, optionColumns, dateColumns, getActions, canDeleteDenomination]);
 };
 
 const useFilters = () => {

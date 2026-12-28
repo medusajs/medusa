@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import { RouteFocusModal } from "../../../../components/modals";
 import { usePricePreferences } from "../../../../hooks/api/price-preferences";
 import { useRegions } from "../../../../hooks/api/regions";
@@ -6,6 +7,7 @@ import { useStore } from "../../../../hooks/api/store";
 import { GiftCardProductCreateForm } from "../components/gift-card-product-create-form";
 
 const GiftCardProductCreate = () => {
+  const { t } = useTranslation();
   const {
     store,
     isPending: isStorePending,
@@ -69,11 +71,13 @@ const GiftCardProductCreate = () => {
   return (
     <RouteFocusModal>
       <RouteFocusModal.Title asChild>
-        <span className="sr-only">Create Gift Card Product</span>
+        <span className="sr-only">{t("giftCardProducts.create")}</span>
       </RouteFocusModal.Title>
 
       <RouteFocusModal.Description asChild>
-        <span className="sr-only">Create a new gift card product</span>
+        <span className="sr-only">
+          {t("giftCardProducts.createDescription")}
+        </span>
       </RouteFocusModal.Description>
 
       {ready && (

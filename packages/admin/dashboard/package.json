@@ -91,7 +91,7 @@
     "i18next-browser-languagedetector": "8.3.0",
     "lodash.debounce": "^4.0.8",
     "match-sorter": "^8.3.0",
-    "motion": "^14.6.0",
+    "motion": "^15.0.3",
     "qrcode": "^1.5.4",
     "qs": "^6.16.1",
     "radix-ui": "1.8.1",
