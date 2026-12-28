@@ -186,7 +186,7 @@ await linkGiftCardsToOrderWorkflow(container)
 
 ### Claim Gift Card
 
-Claim a gift card for a customer:
+Claim a gift card for a customer. The workflow throws an error if the gift card has expired:
 
 ```ts
 import { claimGiftCardWorkflow } from "@medusajs/loyalty-plugin/workflows"
