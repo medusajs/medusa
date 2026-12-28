@@ -299,6 +299,7 @@ export const dbTestUtilFactory = (): any => ({
   }) {
     try {
       await restorePostgresDatabaseFromTemplate({ databaseName, templateName })
+      disposePoolConnections(this.pgConnection_)
     } catch (error) {
       logger.error(
         `Error restoring database from template:\n${formatError(error)}`
@@ -429,6 +430,19 @@ export const dbTestUtilFactory = (): any => ({
     }
   },
 })
+
+/**
+ * The restore terminates every backend of the database, but a connection that was
+ * running a query at that moment isn't marked as disposed by knex until its socket
+ * closes. Mark them all so the pool replaces them instead of handing them out.
+ */
+function disposePoolConnections(pgConnection: any) {
+  const pool = pgConnection?.client?.pool
+
+  for (const { resource } of [...(pool?.free ?? []), ...(pool?.used ?? [])]) {
+    resource.__knex__disposed ??= "Connection terminated by the database restore"
+  }
+}
 
 async function closePgConnection(pgConnection: any) {
   if (!pgConnection) {
