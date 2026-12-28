@@ -6,6 +6,7 @@ import {
   comparePrices,
   sortPrices,
   formatQuantityPrices,
+  exctractPricesFromProducts,
 } from "../utils"
 
 const makePrice = (
@@ -143,6 +144,36 @@ describe("initRecord", () => {
         id: "price_4",
         min_quantity: "5",
         max_quantity: undefined,
+      },
+    ])
+    expect(variant.region_prices["reg_eu"]).toBeUndefined()
+  })
+
+  it("should read quantity tiers from the price's min_quantity and max_quantity", () => {
+    const priceList = {
+      prices: [
+        makePrice({
+          id: "price_5",
+          variant_id: "var_1",
+          currency_code: "eur",
+          amount: 1500,
+          min_quantity: 5,
+          max_quantity: 9,
+          rules: { region_id: "reg_eu" },
+        }),
+      ],
+    } as unknown as HttpTypes.AdminPriceList
+
+    const products = [makeProduct("prod_1", ["var_1"])]
+    const result = initRecord(priceList, products)
+
+    const variant = result["prod_1"].variants["var_1"]
+    expect(variant.conditional_region_prices!["reg_eu"]).toEqual([
+      {
+        amount: "1500",
+        id: "price_5",
+        min_quantity: "5",
+        max_quantity: "9",
       },
     ])
     expect(variant.region_prices["reg_eu"]).toBeUndefined()
@@ -375,7 +406,7 @@ describe("comparePrices", () => {
     expect(pricesToCreate[0].rules).toBeUndefined()
   })
 
-  it("should keep region and quantity rules on prices that have them", () => {
+  it("should send quantity tiers as min_quantity and max_quantity, not as rules, on update", () => {
     const initial = [
       {
         variantId: "var_1",
@@ -398,10 +429,60 @@ describe("comparePrices", () => {
 
     const { pricesToUpdate } = comparePrices(initial as any, updated as any)
     expect(pricesToUpdate).toHaveLength(1)
-    expect(pricesToUpdate[0].rules).toEqual({
-      region_id: "reg_1",
-      min_quantity: "5",
-    })
+    expect(pricesToUpdate[0].rules).toEqual({ region_id: "reg_1" })
+    expect(pricesToUpdate[0].min_quantity).toBe(5)
+    expect(pricesToUpdate[0].max_quantity).toBeNull()
+  })
+
+  it("should clear the quantity tier when it is removed from a price", () => {
+    const initial = [
+      {
+        variantId: "var_1",
+        currencyCode: "usd",
+        amount: 1000,
+        id: "price_1",
+        minQuantity: 5,
+        maxQuantity: 9,
+      },
+    ]
+    const updated = [
+      {
+        variantId: "var_1",
+        currencyCode: "usd",
+        amount: 1000,
+        id: "price_1",
+      },
+    ]
+
+    const { pricesToUpdate } = comparePrices(initial as any, updated as any)
+    expect(pricesToUpdate).toHaveLength(1)
+    expect(pricesToUpdate[0].rules).toBeUndefined()
+    expect(pricesToUpdate[0].min_quantity).toBeNull()
+    expect(pricesToUpdate[0].max_quantity).toBeNull()
+  })
+
+  it("should send quantity tiers as min_quantity and max_quantity, not as rules, on create", () => {
+    const updated = [
+      {
+        variantId: "var_1",
+        currencyCode: "eur",
+        amount: 8,
+        minQuantity: 5,
+        maxQuantity: 9,
+      },
+    ]
+
+    const { pricesToCreate } = comparePrices([], updated as any)
+    expect(pricesToCreate).toEqual([
+      {
+        variant_id: "var_1",
+        currency_code: "eur",
+        amount: 8,
+        min_quantity: 5,
+        max_quantity: 9,
+        rules: undefined,
+      },
+    ])
   })
 
   it("should detect updated prices", () => {
@@ -527,5 +608,64 @@ describe("formatQuantityPrices", () => {
     const prices = [{ amount: "500", id: "price_1" }]
     const result = formatQuantityPrices(prices)
     expect(result[0].id).toBe("price_1")
+  })
+})
+
+describe("exctractPricesFromProducts", () => {
+  it("should send quantity tiers as min_quantity and max_quantity, not as rules", () => {
+    const products = {
+      prod_1: {
+        variants: {
+          var_1: {
+            currency_prices: { eur: [{ amount: "9" }] },
+            region_prices: {},
+            conditional_currency_prices: {
+              eur: [
+                { amount: "8", min_quantity: "5", max_quantity: "9" },
+                { amount: "7", min_quantity: "10" },
+              ],
+            },
+            conditional_region_prices: {
+              reg_eu: [{ amount: "6", min_quantity: "20" }],
+            },
+          },
+        },
+      },
+    }
+
+    const result = exctractPricesFromProducts(products, [
+      makeRegion("reg_eu", "eur"),
+    ])
+
+    expect(result).toEqual([
+      {
+        amount: 9,
+        currency_code: "eur",
+        variant_id: "var_1",
+        rules: undefined,
+      },
+      {
+        amount: 8,
+        currency_code: "eur",
+        variant_id: "var_1",
+        min_quantity: 5,
+        max_quantity: 9,
+        rules: undefined,
+      },
+      {
+        amount: 7,
+        currency_code: "eur",
+        variant_id: "var_1",
+        min_quantity: 10,
+        rules: undefined,
+      },
+      {
+        amount: 6,
+        currency_code: "eur",
+        variant_id: "var_1",
+        min_quantity: 20,
+        rules: { region_id: "reg_eu" },
+      },
+    ])
   })
 })

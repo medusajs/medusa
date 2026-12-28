@@ -273,6 +273,7 @@ export const ExchangeInboundSection = ({
         { shipping_option_id: selectedOptionId },
         {
           onError: (error) => {
+            form.setValue("inbound_option_id", "")
             toast.error(error.message)
           },
         }
@@ -314,8 +315,12 @@ export const ExchangeInboundSection = ({
       }
 
       const variantIds = inboundItems
-        .map((item) => item?.variant_id)
+        .map((item) => itemsMap.get(item.item_id)?.variant_id)
         .filter(Boolean) as string[]
+
+      if (!variantIds.length) {
+        return ret
+      }
 
       const variants = (
         await sdk.admin.productVariant.list({

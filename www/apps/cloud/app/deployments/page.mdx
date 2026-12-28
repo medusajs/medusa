@@ -1,5 +1,5 @@
 import { Note, Table, InlineIcon, getOsShortcut, Kbd } from "docs-ui"
-import { XMarkMini } from "@medusajs/icons"
+import { EllipsisHorizontal, XMarkMini } from "@medusajs/icons"
 
 export const metadata = {
   title: `Deployments`,
@@ -194,7 +194,7 @@ A deployment can have one of the following statuses:
         Build canceled
       </Table.Cell>
       <Table.Cell>
-        The build process was canceled due to a newer commit pushed to the branch, which resulted in a new deployment.
+        The build process was canceled, either because you [canceled the build](#cancel-a-build) or because a newer commit pushed to the branch resulted in a new deployment.
       </Table.Cell>
     </Table.Row>
     <Table.Row>
@@ -297,6 +297,28 @@ If a deployment's status is "Deploy failed", you can:
 If the logs don't show a cause related to your application, [check the Cloud status page](../status/page.mdx) for ongoing Cloud incidents. If the **Build & Deploy** service isn't operational, wait for Cloud to resolve the incident, then [redeploy the deployment](#redeploy-a-deployment).
 
 </Note>
+
+---
+
+## Cancel a Build
+
+<RolesBadge roles={["developer"]} />
+
+You can cancel a deployment's build while it's running, for example, if you pushed a commit by mistake. You can cancel a build from the environment's deployments table or from the deployment's details page.
+
+To cancel a build from the environment's deployments table:
+
+1. [Go to the environment's deployments](#find-environment-deployments).
+2. Click the <InlineIcon Icon={EllipsisHorizontal} alt="three dots" /> icon in the row of the running build.
+3. Choose **Cancel** from the dropdown.
+4. Confirm the cancellation.
+
+To cancel a build from the deployment's details page:
+
+1. [Go to the deployment's details page](#find-deployment-details).
+2. Click the **Cancel** button at the top right of the page.
+
+After you cancel the build, the deployment's status changes to "Build canceled". The **Cancel** option only shows while the build is running, so you can't cancel a build that has already finished or failed.
 
 ---
 

@@ -293,7 +293,7 @@ export const confirmReturnReceiveWorkflow = createWorkflow(
         })
 
         const itemMap = retItems.reduce((acc, item: any) => {
-          acc[item.item_id] = item.id
+          acc[item.item_id] = item
           return acc
         }, {})
 
@@ -316,13 +316,20 @@ export const confirmReturnReceiveWorkflow = createWorkflow(
             return
           }
 
+          const returnItem = itemMap[itemId]
           itemUpdates[itemId] = {
-            id: itemMap[itemId],
-            received_quantity: act.details!.quantity,
+            id: returnItem?.id,
+            received_quantity: MathBN.add(
+              returnItem?.received_quantity ?? 0,
+              act.details!.quantity as BigNumberInput
+            ),
             damaged_quantity:
               act.action === ChangeActionType.RECEIVE_DAMAGED_RETURN_ITEM
-                ? act.details!.quantity
-                : 0,
+                ? MathBN.add(
+                    returnItem?.damaged_quantity ?? 0,
+                    act.details!.quantity as BigNumberInput
+                  )
+                : returnItem?.damaged_quantity ?? 0,
           }
         })
 

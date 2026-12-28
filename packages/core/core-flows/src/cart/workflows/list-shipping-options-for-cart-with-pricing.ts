@@ -8,6 +8,7 @@ import {
   createWorkflow,
   parallelize,
   transform,
+  when,
   WorkflowData,
   WorkflowResponse,
 } from "@medusajs/framework/workflows-sdk"
@@ -68,6 +69,20 @@ const cartFields = [
   "item_total",
   "total",
 ]
+
+const allowedCartTopLevelKeys = new Set(
+  cartFields.map((field) => field.split(".")[0])
+)
+
+function pickCartFieldsForPricing(cart: Record<string, any>) {
+  const picked: Record<string, any> = {}
+  for (const key of allowedCartTopLevelKeys) {
+    if (key in cart) {
+      picked[key] = cart[key]
+    }
+  }
+  return picked
+}
 
 export const listShippingOptionsForCartWithPricingWorkflowId =
   "list-shipping-options-for-cart-with-pricing"
@@ -190,14 +205,22 @@ export const listShippingOptionsForCartWithPricingWorkflow = createWorkflow(
       (input.options ?? []).map(({ id }) => id)
     )
 
-    const cartQuery = useQueryGraphStep({
-      entity: "cart",
-      filters: { id: input.cart_id },
-      fields: cartFields,
-      options: { throwIfKeyNotFound: true },
-    }).config({ name: "get-cart" })
+    const fetchedCart = when("should-fetch-cart", { input }, ({ input }) => {
+      return !input.cart
+    }).then(() => {
+      const cartQuery = useQueryGraphStep({
+        entity: "cart",
+        filters: { id: input.cart_id },
+        fields: cartFields,
+        options: { throwIfKeyNotFound: true },
+      }).config({ name: "get-cart" })
 
-    const cart = transform({ cartQuery }, ({ cartQuery }) => cartQuery.data[0])
+      return transform({ cartQuery }, ({ cartQuery }) => cartQuery.data[0])
+    })
+
+    const cart = transform({ fetchedCart, input }, ({ fetchedCart, input }) => {
+      return input.cart ? pickCartFieldsForPricing(input.cart) : fetchedCart
+    })
 
     validatePresenceOfStep({
       entity: cart,
@@ -352,17 +375,40 @@ export const listShippingOptionsForCartWithPricingWorkflow = createWorkflow(
       }
     )
 
-    const [shippingOptionsFlatRate, shippingOptionsCalculated] = parallelize(
-      useRemoteQueryStep({
-        entry_point: "shipping_options",
-        fields: flatRateFields,
-        variables: flatRateOptionsQuery,
-      }).config({ name: "shipping-options-query-flat-rate" }),
-      useRemoteQueryStep({
-        entry_point: "shipping_options",
-        fields: COMMON_OPTIONS_FIELDS,
-        variables: calculatedShippingOptionsQuery,
-      }).config({ name: "shipping-options-query-calculated" })
+    const [fetchedFlatRate, fetchedCalculated] = parallelize(
+      when(
+        "should-fetch-flat-rate-options",
+        { flatRateOptionsQuery },
+        ({ flatRateOptionsQuery }) => !!flatRateOptionsQuery.id?.length
+      ).then(() => {
+        return useRemoteQueryStep({
+          entry_point: "shipping_options",
+          fields: flatRateFields,
+          variables: flatRateOptionsQuery,
+        }).config({ name: "shipping-options-query-flat-rate" })
+      }),
+      when(
+        "should-fetch-calculated-options",
+        { calculatedShippingOptionsQuery },
+        ({ calculatedShippingOptionsQuery }) =>
+          !!calculatedShippingOptionsQuery.id?.length
+      ).then(() => {
+        return useRemoteQueryStep({
+          entry_point: "shipping_options",
+          fields: COMMON_OPTIONS_FIELDS,
+          variables: calculatedShippingOptionsQuery,
+        }).config({ name: "shipping-options-query-calculated" })
+      })
+    )
+
+    const shippingOptionsFlatRate = transform(
+      { fetchedFlatRate },
+      ({ fetchedFlatRate }) => fetchedFlatRate ?? []
+    )
+
+    const shippingOptionsCalculated = transform(
+      { fetchedCalculated },
+      ({ fetchedCalculated }) => fetchedCalculated ?? []
     )
 
     const setCalculatedShippingPricingContext = createHook(

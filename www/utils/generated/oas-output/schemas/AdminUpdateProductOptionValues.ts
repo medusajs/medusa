@@ -34,6 +34,13 @@
  *       type: string
  *       title: remove
  *       description: The ID of the value to remove from the product option.
+ *   ranks:
+ *     type: object
+ *     description: "The rank of each of the option's values. The keys are the option values, and the values are their respective ranks. Only allowed for exclusive options: the values of global options are
+ *       ranked by updating the option itself."
+ *     example:
+ *       S: 0
+ *       M: 1
  * 
 */
 

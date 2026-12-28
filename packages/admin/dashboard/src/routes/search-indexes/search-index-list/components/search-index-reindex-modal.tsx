@@ -80,7 +80,7 @@ export const SearchIndexReindexModal = ({
             className="flex size-full flex-col overflow-hidden"
             onSubmit={handleSubmit}
           >
-            <FocusModal.Header />
+            <FocusModal.Header translations={{ close: t("actions.close") }} />
             <FocusModal.Body className="flex flex-1 justify-center overflow-auto px-6 py-16">
               <div className="flex w-full max-w-[560px] flex-col gap-y-8">
                 <div className="flex flex-col gap-y-1">

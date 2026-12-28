@@ -29,7 +29,10 @@ import {
  * core policies seeded by the RBAC module's loader and policies created at
  * runtime by admins or plugins.
  *
- * Wildcard-only tuples are excluded — they're grants, not permissions.
+ * Partial wildcard tuples (`*:read`, `product:*`) are excluded — they're
+ * grants, not permissions. `*:*` is the exception: it is returned when the
+ * actor holds the super admin grant, so clients can guard operations that
+ * only `*:*` allows.
  *
  * Clients can rely on literal set membership.
  *
@@ -102,6 +105,11 @@ export const GET = async (
   for (const policy of persistedPolicies ?? []) {
     consider(policy?.resource, policy?.operation)
   }
+
+  // Routes guarded by `*:*` are satisfied only by a literal `*:*` grant, so
+  // it is part of the universe. This also means only `*:*` holders cover the
+  // super admin role.
+  universe.push({ resource: WILDCARD, operation: WILDCARD })
 
   const roleIds = await resolveRoles({
     authContext: { actor_id, actor_type },

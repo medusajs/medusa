@@ -4,6 +4,8 @@
     "fullList": "全部",
     "ascending": "升序",
     "descending": "降序",
+    "showPassword": "显示密码",
+    "hidePassword": "隐藏密码",
     "add": "添加",
     "start": "开始",
     "end": "结束",
@@ -250,8 +252,8 @@
         "goToSalesChannels": "销售渠道",
         "goToProductTypes": "产品类型",
         "goToLocations": "位置",
-        "goToPublishableApiKeys": "可发布的API密钥",
-        "goToSecretApiKeys": "密钥API密钥",
+        "goToPublishableApiKeys": "可发布 API 密钥",
+        "goToSecretApiKeys": "私密 API 密钥",
         "goToWorkflows": "工作流",
         "goToProfile": "个人资料",
         "goToReturnReasons": "退货原因"
@@ -385,14 +387,14 @@
     "sorting": {
       "alphabeticallyAsc": "A to Z",
       "alphabeticallyDesc": "Z to A",
-      "dateAsc": "按最新的",
-      "dateDesc": "按最旧的"
+      "dateAsc": "按最旧的",
+      "dateDesc": "按最新的"
     },
     "radio": {
-      "yes": "Yes",
-      "no": "No",
-      "true": "True",
-      "false": "False"
+      "yes": "是",
+      "no": "否",
+      "true": "是",
+      "false": "否"
     },
     "addFilter": "添加筛选"
   },
@@ -409,7 +411,7 @@
     "backToDashboard": "返回仪表板"
   },
   "addresses": {
-    "title": "标题",
+    "title": "地址",
     "shippingAddress": {
       "header": "配送地址",
       "editHeader": "编辑配送地址",
@@ -927,7 +929,7 @@
         "noRecords": "此选项暂无值。"
       },
       "delete": {
-        "confirmation": "您即将删除选项值\"{{value}}\"。此操作无法撤消。",
+        "confirmation": "您即将删除选项值“{{value}}”。此操作无法撤消。",
         "successToast": "选项值已成功删除。"
       }
     },
@@ -939,22 +941,23 @@
     "create": {
       "header": "创建产品选项",
       "hint": "创建新产品选项并管理其值。",
-      "successToast": "产品选项\"{{title}}\"已成功创建。",
+      "successToast": "产品选项“{{title}}”已成功创建。",
       "tabs": {
         "details": "详情",
         "organize": "管理排名"
       }
     },
     "manage": {
-      "exclusiveOption": "产品专属选项"
+      "exclusiveOption": "产品专属选项",
+      "globalOption": "全局选项：其值与其他产品共享，因此需在选项页面中创建和排序这些值"
     },
     "edit": {
       "header": "编辑产品选项",
       "description": "编辑产品选项以更新其详情和关联值。",
-      "successToast": "产品选项\"{{title}}\"已成功更新。"
+      "successToast": "产品选项“{{title}}”已成功更新。"
     },
     "delete": {
-      "confirmation": "您即将删除产品选项\"{{title}}\"。此操作无法撤消。",
+      "confirmation": "您即将删除产品选项“{{title}}”。此操作无法撤消。",
       "successToast": "产品选项已成功删除。"
     },
     "fields": {
@@ -964,7 +967,7 @@
       },
       "values": {
         "label": "值",
-        "placeholder": "S, M, L"
+        "placeholder": "S、M、L"
       }
     }
   },
@@ -993,7 +996,7 @@
     "editItemDetails": "编辑项目详情",
     "quantityAcrossLocations": "{{quantity}} 分布于 {{locations}} 个地点",
     "unitOfMeasurePlaceholder": "lb",
-    "unitOfMeasureHint": "库存持有和计量的单位。在管理后台各处数量旁显示。",
+    "unitOfMeasureHint": "库存计量所使用的单位。该单位会显示在管理后台的数量旁。",
     "levelDeleted": "库存级别已成功删除。",
     "create": {
       "title": "创建库存项目",
@@ -1284,6 +1287,7 @@
       "shippingSubtotal": "运费小计",
       "discountSubtotal": "折扣小计",
       "taxTotal": "税费总计",
+      "originalTotal": "原始总计",
       "totalAfterDiscount": "折扣后总计"
     },
     "transfer": {
@@ -1583,7 +1587,7 @@
       "markAsDelivered": "标记为已送达",
       "itemsToFulfillDesc": "选择要履行的商品和数量",
       "locationDescription": "选择您想要从哪个位置履行商品。",
-      "locationUnavailable": "位置已删除/不可用",
+      "locationUnavailable": "位置已删除或不可用",
       "sendNotificationHint": "通知客户关于已创建的履行。",
       "methodDescription": "选择与客户所选不同的配送方式",
       "error": {
@@ -1792,7 +1796,7 @@
     },
     "delete": {
       "confirmation": "您即将删除库存位置 {{name}}。此操作无法撤销。",
-      "successToast": "库存位置\"{{name}}\"已成功删除。"
+      "successToast": "库存位置“{{name}}”已成功删除。"
     },
     "fulfillmentProviders": {
       "header": "履约供应商",
@@ -2368,7 +2372,7 @@
       },
       "taxInclusive": {
         "title": "促销是否含税？",
-        "description": "启用此字段以在税后应用促销"
+        "description": "启用后，促销将在计税后应用。"
       },
       "status": {
         "label": "状态",
@@ -2399,6 +2403,10 @@
       "max_quantity": {
         "title": "最大数量",
         "description": "此促销适用的最大商品数量。"
+      },
+      "line_item_min_quantity": {
+        "title": "最低数量",
+        "description": "此促销适用的单个行项目所需的最低数量。"
       },
       "type": {
         "standard": {
@@ -2804,7 +2812,7 @@
     "copyInviteLink": "复制邀请链接",
     "copyResetPasswordLink": "复制重置密码链接",
     "copyResetPasswordLinkSuccess": "重置密码链接已复制到剪贴板",
-    "copyResetPasswordLinkHint": "该链接即将过期，并使之前发送给此用户的任何重置密码链接失效。",
+    "copyResetPasswordLinkHint": "该链接将在短时间内过期，并会使此前发送给此用户的所有重置密码链接失效。",
     "expiredOnDate": "已过期 {{date}}",
     "validFromUntil": "有效期 <0>{{from}}</0> - <1>{{until}}</1>",
     "acceptedOnDate": "已接受 {{date}}",
@@ -3130,6 +3138,184 @@
       "searchError": {
         "heading": "搜索失败"
       }
+    }
+  },
+  "events": {
+    "domain": "事件",
+    "subtitle": "您的应用程序发出的事件，以及处理这些事件的订阅者。",
+    "tabs": {
+      "failed": "失败",
+      "queue": "队列",
+      "delivered": "已送达",
+      "subscribers": "订阅者"
+    },
+    "status": {
+      "failed": "失败",
+      "delivered": "已送达"
+    },
+    "unnamedSubscriber": "未命名订阅者",
+    "notRegistered": "未注册",
+    "attemptsOf": "{{attempts}}/{{max}} 次",
+    "fields": {
+      "event": "事件",
+      "eventId": "事件 ID",
+      "subscriber": "订阅者",
+      "failedSubscriber": "失败的订阅者",
+      "handledBy": "处理者",
+      "error": "错误",
+      "createdAt": "创建时间",
+      "failedAt": "失败时间",
+      "deliveredAt": "送达时间",
+      "attempts": "尝试次数",
+      "failedAttempts": "失败尝试次数",
+      "orderingKey": "排序键",
+      "keptUntil": "保留至",
+      "state": "状态",
+      "delivery": "投递",
+      "listensTo": "监听的事件",
+      "source": "来源",
+      "failedEvents": "失败的事件"
+    },
+    "actions": {
+      "retry": "重试",
+      "retryAll": "重试全部失败事件",
+      "retryMatching": "重试所有匹配项",
+      "discard": "丢弃",
+      "refresh": "刷新"
+    },
+    "failed": {
+      "empty": {
+        "heading": "没有失败的事件",
+        "description": "彻底失败的事件会在此处保留一段时间，以便您修复原因后重试。"
+      },
+      "filtered": {
+        "heading": "没有结果",
+        "description": "没有失败的事件符合当前筛选条件。"
+      }
+    },
+    "retry": {
+      "title_other": "重试 {{count}} 个事件？",
+      "titleSome_other": "重试 {{count}} 个事件中的 {{retryable}} 个？",
+      "titleNone_other": "这些事件无法重试",
+      "titleLoading": "重试事件？",
+      "checking": "正在检查哪些事件可以重试。",
+      "description": "已成功执行的订阅者不会再次运行。",
+      "nothing": "没有剩余的失败事件可供重试。",
+      "staysLabel_other": "{{count}} 个事件将保持失败状态",
+      "staysMissing_other": "失败的订阅者已不再注册。请重新注册后再重试。",
+      "staysNoSubscriber": "没有剩余可运行的订阅者。",
+      "confirm_other": "重试 {{count}} 个事件",
+      "success_other": "已重新排队 {{count}} 个事件",
+      "skipped_other": "{{count}} 个事件仍保持失败状态",
+      "droppedLabel": "已移除的订阅者将无法处理",
+      "dropped_other": "这些订阅者也已失败，但已不再注册。当其他订阅者成功后，它们将永远不会处理这些事件。",
+      "unverifiedLabel": "请确认订阅者仍然存在",
+      "unverified_other": "没有 ID 的订阅者导致其中 {{count}} 个事件失败，而此服务器不会注册它们。如果您的工作进程也不注册它们，它们将永远无法处理这些事件；若再没有其他订阅者，这些事件将被删除。"
+    },
+    "discard": {
+      "title_other": "丢弃 {{count}} 个事件？",
+      "description_other": "这些事件将被删除，其失败的订阅者将永远无法处理它们。此操作无法撤消。",
+      "success_other": "已丢弃 {{count}} 个事件"
+    },
+    "queue": {
+      "updatedAt": "更新于 {{time}}",
+      "summary": {
+        "ready": "准备投递",
+        "readyDetail": "{{delivering}} 个投递中，{{ready}} 个待投递",
+        "scheduled": "已计划",
+        "scheduledDetail": "{{retrying}} 个重试中，{{scheduled}} 个定时投递",
+        "blocked": "已阻塞或暂停",
+        "blockedDetail": "{{blocked}} 个因其键而被阻塞，{{held}} 个因工作流而暂停",
+        "oldest": "最早的待投递事件",
+        "oldestDetail": "自到期以来的时长"
+      },
+      "state": {
+        "delivering": "投递中",
+        "ready": "待投递",
+        "retrying": "重试中",
+        "scheduled": "已计划",
+        "blocked": "已阻塞",
+        "held": "已暂停"
+      },
+      "delivery": {
+        "delivering": "立即",
+        "ready": "下一个空闲工作进程",
+        "retrying": "延迟之后",
+        "scheduled": "在设定时间",
+        "blocked": "该键的前一个事件之后",
+        "held": "工作流完成时"
+      },
+      "empty": {
+        "heading": "队列为空",
+        "description": "事件会一直显示在此处，直到所有订阅者都处理完毕。"
+      },
+      "filtered": {
+        "heading": "没有结果",
+        "description": "没有排队中的事件符合当前筛选条件。"
+      }
+    },
+    "delivered": {
+      "keptFor_other": "送达后保留 {{count}} 分钟。",
+      "subscribers_other": "{{count}} 个订阅者",
+      "empty": {
+        "heading": "没有已送达的事件",
+        "description": "订阅者处理事件后，事件会在此处保留一段时间。"
+      },
+      "off": {
+        "heading": "不保留已送达的事件",
+        "description": "在 Postgres 事件模块中设置 deliveredRetentionMinutes 选项，即可在此处查看。"
+      },
+      "filtered": {
+        "heading": "没有结果",
+        "description": "没有已送达的事件符合当前的筛选条件。"
+      }
+    },
+    "subscribers": {
+      "subtitle": "在您的应用程序、插件和模块中注册的订阅者。",
+      "everyEvent": "所有事件",
+      "inProcess": "进程内",
+      "inProcessHint": "在发出事件的实例上运行，不会排队或重试。",
+      "notRegisteredHint": "失败的事件引用了此订阅者，但您的应用程序已不再注册它。",
+      "empty": {
+        "heading": "没有订阅者",
+        "description": "您添加到应用程序中的订阅者将显示在此处。"
+      },
+      "filtered": {
+        "heading": "没有结果",
+        "description": "没有订阅者符合您的搜索条件。"
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "此事件无法重试",
+        "missing_other": "{{ids}} 失败，且已不再注册。请重新注册后再重试。",
+        "noSubscriber": "没有剩余可运行的订阅者。"
+      },
+      "subscriberStatus": {
+        "succeeded": "成功",
+        "failed": "失败",
+        "unfinished": "未完成",
+        "not_run": "未运行"
+      },
+      "wontRunAgain": "不会再次运行",
+      "failedBefore": "在之前的尝试中失败：",
+      "notRegisteredHint": "您的应用程序已不再注册此订阅者。",
+      "noSubscribers": "没有为此事件注册任何订阅者。",
+      "stacksHidden": "仅显示错误信息。您没有查看堆栈跟踪的权限。"
+    },
+    "payload": {
+      "header": "载荷",
+      "hidden": "敏感值已隐藏。",
+      "hiddenAudited": "敏感值已隐藏。显示这些值的操作将记录在审计日志中。",
+      "revealed": "正在显示完整载荷。",
+      "forbidden": "敏感值已隐藏。您没有显示这些值的权限。",
+      "revealAction": "显示",
+      "hideAction": "隐藏"
+    },
+    "unsupported": {
+      "heading": "此事件总线不保留事件",
+      "description": "使用 Postgres 事件模块可查看排队中的事件，并重试失败的事件。",
+      "action": "阅读设置指南"
     }
   },
   "translations": {
@@ -3509,13 +3695,13 @@
       "successToast": "退款原因 {{label}} 已成功更新。"
     },
     "delete": {
-      "confirmation": "您即将删除退款原因\"{{label}}\"。此操作无法撤消。",
+      "confirmation": "您即将删除退款原因“{{label}}”。此操作无法撤消。",
       "successToast": "退款原因已成功删除。"
     },
     "fields": {
       "label": {
         "label": "标签",
-        "placeholder": "善意手势"
+        "placeholder": "善意补偿"
       },
       "code": {
         "label": "代码",
@@ -3599,8 +3785,132 @@
     "progressLabel": "进度",
     "stepsCompletedLabel_one": "已完成 {{completed}}/{{count}} 步",
     "stepsCompletedLabel_other": "已完成 {{completed}}/{{count}} 步",
+    "views": {
+      "label": "按进度筛选",
+      "all": "全部",
+      "in_progress": "进行中",
+      "needs_attention": "需要处理",
+      "finished": "已完成"
+    },
+    "fields": {
+      "workflow": "工作流",
+      "notableStep": "当前或失败的步骤",
+      "duration": "耗时",
+      "started": "开始时间",
+      "startedBy": "发起方",
+      "runId": "运行 ID",
+      "keptUntil": "保留至"
+    },
+    "scheduledFor": "任务，{{date}}",
+    "notFinished": "未完成",
+    "noExpiry": "无过期日期",
+    "startedBy": {
+      "workflow": "其他工作流",
+      "job": "任务计划",
+      "code": "API 或代码"
+    },
+    "status": {
+      "pending": "未开始",
+      "running": "运行中",
+      "waiting": "等待中",
+      "compensating": "回滚中",
+      "succeeded": "成功",
+      "compensated": "已回滚",
+      "cancelled": "已取消",
+      "failed": "回滚失败"
+    },
+    "stepStatus": {
+      "pending": "未开始",
+      "running": "运行中",
+      "waiting": "等待中",
+      "retry_scheduled": "重试中",
+      "succeeded": "成功",
+      "skipped": "已跳过",
+      "failed": "失败",
+      "timed_out": "已超时",
+      "compensating": "回滚中",
+      "compensated": "已回滚",
+      "compensation_failed": "回滚失败",
+      "not_reached": "未到达"
+    },
+    "run": {
+      "again": "再次运行",
+      "title": "运行 {{name}}？",
+      "confirm": "运行",
+      "againDescription": "这将使用相同的输入启动一次新的执行。工作流执行的任何操作（例如创建记录或发送邮件）都会再次发生。",
+      "success": "{{name}} 已启动",
+      "failed": "{{name}} 失败"
+    },
+    "cancel": {
+      "action": "取消执行",
+      "keep": "继续运行",
+      "title": "取消此执行？",
+      "description": "已完成的步骤将在支持的情况下回滚。之后无法恢复该执行。",
+      "success": "执行已取消",
+      "revertFailed": "执行已取消，但部分步骤无法回滚"
+    },
+    "notice": {
+      "failedTitle": "{{step}} 失败",
+      "timedOutTitle": "{{step}} 已超时",
+      "revertFailedTitle_other": "{{count}} 个步骤无法回滚，数据可能不一致",
+      "revertFailedBody": "回滚 {{step}} 失败：{{message}}。请修复原因后重试回滚。",
+      "failedBody": "执行已停止，且无法回滚。",
+      "retryRevert": "重试回滚",
+      "retryRevertSuccess": "剩余步骤已回滚",
+      "retryRevertFailed": "仍有部分步骤无法回滚",
+      "waitingTitle": "正在等待对 {{step}} 的响应",
+      "waitingBody": "此步骤将在您的应用程序或用户做出响应后完成。",
+      "waitingDeadline": "如果到 {{date}} 仍无响应，此步骤将超时。",
+      "retryingTitle": "正在重试 {{step}}",
+      "retryingBody": "第 {{attempt}} 次尝试失败：{{message}}"
+    },
+    "completeStep": {
+      "action": "完成步骤",
+      "description": "执行将继续运行此步骤之后的步骤。此操作无法撤消。",
+      "outputLabel": "输出",
+      "outputHint": "后续步骤接收此步骤结果的 JSON。",
+      "invalidJson": "请输入有效的 JSON",
+      "success": "步骤已完成"
+    },
+    "failStep": {
+      "action": "使步骤失败",
+      "title": "使 {{step}} 失败？",
+      "description": "如果该步骤已没有剩余重试次数，执行将失败，且其已完成的步骤将被回滚。",
+      "reason": "已在管理后台手动设为失败",
+      "success": "步骤已设为失败"
+    },
+    "steps": {
+      "title": "步骤",
+      "step": "步骤",
+      "nested": "嵌套",
+      "async": "异步",
+      "selected": "所选步骤",
+      "attempts": "尝试次数",
+      "timesOut": "超时时间",
+      "maxRetries": "重试次数",
+      "revertible": "可回滚",
+      "yes": "是",
+      "no": "否",
+      "none": "无",
+      "nestedExecution": "嵌套执行",
+      "viewExecution": "查看 {{name}}",
+      "error": "错误",
+      "revertError": "回滚错误",
+      "output": "输出",
+      "revertInput": "回滚输入"
+    },
+    "inputTitle": "输入",
+    "resultTitle": "结果",
     "list": {
-      "noRecordsMessage": "尚未执行任何工作流。"
+      "noRecordsMessage": "尚未执行任何工作流。",
+      "empty": {
+        "heading": "没有执行记录",
+        "description": "执行完成后仍被保留的工作流执行记录将显示在此处。"
+      },
+      "filtered": {
+        "heading": "没有结果",
+        "description": "没有执行记录符合当前筛选条件。"
+      }
     },
     "history": {
       "sectionTitle": "历史",
@@ -3642,16 +3952,17 @@
     "subtitle": "查看已注册的搜索索引并从源数据重建它们。",
     "fieldsLabel": "已索引字段",
     "providerLabel": "提供商",
+    "lastSyncedAtLabel": "上次同步时间",
     "reindex": "重建索引",
     "reindexConfirmationTitle": "重建 {{name}} 的索引？",
-    "reindexConfirmation": "这将从源数据重建\"{{name}}\"索引。在重建完成之前，此索引的搜索结果可能不完整。",
+    "reindexConfirmation": "这将从源数据重建“{{name}}”索引。在重建完成之前，此索引的搜索结果可能不完整。",
     "reindexSuccess": "{{name}} 的重建索引已开始",
     "reindexSinceLabel": "起始时间",
     "reindexSinceHint": "仅重建此日期或之后更改的文档。留空则重建所有内容。",
     "reindexEntityIdsLabel": "实体 ID",
     "reindexEntityIdsHint": "以逗号或换行分隔的 ID，仅重建这些文档。是否支持取决于此索引自身的定义。",
     "delete": "删除索引",
-    "deleteWarning": "这将删除\"{{name}}\"索引及其所有历史版本，包括搜索引擎中的数据。在下次迁移从头重建之前，此索引上的内容无法搜索。此操作无法撤消。",
+    "deleteWarning": "这将删除“{{name}}”索引及其所有历史版本，包括搜索引擎中的数据。在下次迁移从头重建之前，此索引上的内容无法搜索。此操作无法撤消。",
     "deleteSuccess": "索引 {{name}} 已删除",
     "noFields": "没有已索引的字段。",
     "list": {
@@ -3677,8 +3988,8 @@
       "successToast": "配送选项类型 {{label}} 已成功更新。"
     },
     "delete": {
-      "confirmation": "您即将删除配送选项类型\"{{label}}\"。此操作无法撤消。",
-      "successToast": "配送选项类型\"{{label}}\"已成功删除。"
+      "confirmation": "您即将删除配送选项类型“{{label}}”。此操作无法撤消。",
+      "successToast": "配送选项类型“{{label}}”已成功删除。"
     },
     "fields": {
       "label": "标签",
@@ -3753,6 +4064,8 @@
   },
   "errors": {
     "serverError": "服务器错误 - 请稍后重试。",
+    "passwordLoginBlocked": "登录已被阻止。如果此密码已在数据泄露事件中暴露，请重置密码或使用其他登录方式。",
+    "passwordChangeBlocked": "此请求已被阻止。请尝试使用您之前从未用过的唯一密码。",
     "invalidCredentials": "电子邮件或密码错误"
   },
   "statuses": {
@@ -3856,7 +4169,7 @@
     "inventory": "库存",
     "optional": "可选",
     "note": "备注",
-    "automaticTaxes": "自动费",
+    "automaticTaxes": "自动税费",
     "taxInclusivePricing": "含税定价",
     "currency": "货币",
     "address": "地址",
@@ -3971,6 +4284,16 @@
     "saveAsNew": "另存为新视图",
     "updateDefaultForEveryone": "为所有人更新默认视图",
     "updateViewName": "更新视图",
+    "saveDialog": {
+      "editTitle": "编辑视图名称",
+      "createDescription": "将当前配置保存为新视图",
+      "editDescription": "更改已保存视图的名称",
+      "nameLabel": "视图名称",
+      "namePlaceholder": "输入视图名称",
+      "nameRequired": "名称为必填项",
+      "nameEmpty": "名称不能为空",
+      "update": "更新"
+    },
     "prompts": {
       "updateDefault": {
         "title": "更新默认视图",
@@ -3980,7 +4303,7 @@
       },
       "updateView": {
         "title": "更新视图",
-        "description": "您确定要更新\"{{name}}\"吗？",
+        "description": "您确定要更新“{{name}}”吗？",
         "confirmText": "更新",
         "cancelText": "取消"
       }
@@ -3999,9 +4322,9 @@
   "permissions": {
     "accessDenied": {
       "title": "访问被拒绝",
-      "description": "您没有访问此页面的权限。",
+      "description": "您没有权限访问此页面。",
       "requiredPermission": "所需权限：{{permission}}",
-      "action": "您没有执行此操作的权限。"
+      "action": "您没有权限执行此操作。"
     },
     "noPermissions": {
       "title": "暂无权限",
@@ -4076,6 +4399,8 @@
       "service_zone": "服务区域",
       "file": "文件",
       "audit_log": "审计日志",
+      "event": "事件",
+      "event_payload": "事件载荷",
       "notification": "通知",
       "workflow_execution": "工作流执行",
       "search_index": "搜索索引",

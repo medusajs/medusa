@@ -22,7 +22,27 @@ describe("BUILD_TOOLING", () => {
   })
 
   it("doesn't match what compiled code requires at run time", () => {
-    for (const name of ["@swc/helpers", "@swc/counter", "esbuild-wasm-loader"]) {
+    for (const name of [
+      "@swc/helpers",
+      "@swc/counter",
+      "esbuild-wasm-loader",
+    ]) {
+      expect(BUILD_TOOLING.test(name)).toBe(false)
+    }
+  })
+
+  it("matches the Tailwind plugin of the admin build, not what an app can use at run time", () => {
+    expect(BUILD_TOOLING.test("@tailwindcss/vite")).toBe(true)
+    for (const name of [
+      "tailwindcss",
+      "tailwindcss/plugin",
+      "postcss",
+      "autoprefixer",
+      "lightningcss",
+      "jiti",
+      "@tailwindcss/typography",
+      "@tailwindcss/node",
+    ]) {
       expect(BUILD_TOOLING.test(name)).toBe(false)
     }
   })
@@ -57,5 +77,39 @@ describe("scanDirectory", () => {
       "jobs/sync.js",
       "migration-scripts/seed.js",
     ])
+  })
+
+  it("leaves out a folder named like a file", () => {
+    const root = realpathSync(mkdtempSync(path.join(tmpdir(), "medusa-scan-")))
+    const routeDir = path.join(root, "api/widget.js")
+    mkdirSync(routeDir, { recursive: true })
+    writeFileSync(path.join(routeDir, "route.js"), "")
+    mkdirSync(path.join(root, "data.json"))
+
+    const found: string[] = []
+    scanDirectory(root, (file) => found.push(file))
+
+    expect(found).toContain(path.join(routeDir, "route.js"))
+    expect(found).not.toContain(routeDir)
+    expect(found).not.toContain(path.join(root, "data.json"))
+  })
+
+  it("leaves out what a previous build wrote next to the bundle", () => {
+    const root = realpathSync(mkdtempSync(path.join(tmpdir(), "medusa-scan-")))
+    for (const file of [
+      "index.js",
+      "data.json",
+      "medusa-bundle.js",
+      "medusa-bundle.main.js",
+      "medusa-bundle.packages.json",
+      "medusa-bundle.analysis.json",
+    ]) {
+      writeFileSync(path.join(root, file), "{}")
+    }
+
+    const found: string[] = []
+    scanDirectory(root, (file) => found.push(path.relative(root, file)))
+
+    expect(found.sort()).toEqual(["data.json", "index.js"])
   })
 })

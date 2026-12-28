@@ -1226,12 +1226,21 @@ export const generatedSidebars = [
           },
           {
             "loaded": true,
+            "type": "link",
+            "path": "/learn/best-practices/hard-deletes",
+            "title": "Hard Deletes on Large Databases",
+            "children": [],
+            "chapterTitle": "7.2. Hard Deletes on Large Databases",
+            "number": "7.2."
+          },
+          {
+            "loaded": true,
             "type": "ref",
             "path": "/learn/fundamentals/scheduled-jobs/interval",
             "title": "Scheduled Job Intervals",
             "children": [],
-            "chapterTitle": "7.2. Scheduled Job Intervals",
-            "number": "7.2."
+            "chapterTitle": "7.3. Scheduled Job Intervals",
+            "number": "7.3."
           }
         ],
         "chapterTitle": "7. Best Practices",

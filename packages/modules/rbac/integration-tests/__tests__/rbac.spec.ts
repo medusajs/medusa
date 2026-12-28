@@ -332,6 +332,18 @@ moduleIntegrationTestRunner<IRbacModuleService>({
         })
       })
 
+      it("should not seed core policies that guard nothing", async () => {
+        const policies = await service.listRbacPolicies({
+          resource: "workflow_execution",
+        })
+
+        expect(policies.map((p) => p.operation).sort()).toEqual([
+          "delete",
+          "read",
+          "update",
+        ])
+      })
+
       it("should upsert roles correctly", async () => {
         // Create a new role
         const newRole = await service.createRbacRoles([

@@ -21,6 +21,7 @@ import { useDataTable } from "../../../../../hooks/use-data-table"
 import {
   StaticCountry,
   countries as staticCountries,
+  getCountryDisplayName,
 } from "../../../../../lib/data/countries"
 import { useCountries } from "../../../../regions/common/hooks/use-countries"
 import { useCountryTableColumns } from "../../../../regions/common/hooks/use-country-table-columns"
@@ -90,7 +91,7 @@ const GeoZoneFormImpl = <TForm extends UseFormReturn<any>>({
                 >
                   {fields.map((field, index) => (
                     <ChipGroup.Chip key={field.iso_2} index={index}>
-                      {field.display_name}
+                      {getCountryDisplayName(field)}
                     </ChipGroup.Chip>
                   ))}
                 </ChipGroup>

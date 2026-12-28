@@ -3,7 +3,7 @@ import { Badge, Tooltip } from "@medusajs/ui"
 import { HttpTypes } from "@medusajs/types"
 import ReactCountryFlag from "react-country-flag"
 import { ArrowUpRightOnBox } from "@medusajs/icons"
-import { getCountryByIso2 } from "../data/countries"
+import { getCountryDisplayName } from "../data/countries"
 import { formatQuantity } from "../format-quantity"
 import { ProductCell } from "../../components/table/table-cells/product/product-cell"
 import { CollectionCell } from "../../components/table/table-cells/product/collection-cell"
@@ -416,8 +416,7 @@ const CountryCodeRenderer: CellRenderer = (_, row, column, _t) => {
     return "-"
   }
 
-  const country = getCountryByIso2(countryCode)
-  const displayName = country?.display_name || countryCode.toUpperCase()
+  const displayName = getCountryDisplayName(countryCode)
 
   return (
     <Tooltip content={displayName}>

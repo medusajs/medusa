@@ -1,7 +1,7 @@
 import { Note, Prerequisites } from "docs-ui"
 
 export const metadata = {
-  title: `Adyen Account`,
+  title: `Adyen Account on Cloud`,
 }
 
 # {metadata.title}
@@ -10,19 +10,29 @@ In this guide, you'll learn how to take payments with your own Adyen account in 
 
 ## Adyen on Cloud
 
+Medusa's Adyen integration is built in partnership with Adyen, so Medusa supports it as an official payment solution.
+
 To connect your Adyen account, use Medusa's official [Adyen Module Provider](!resources!/commerce-modules/payment/payment-provider/adyen). You register it in your Medusa application and configure it with your Adyen credentials in each environment's variables. The provider identifies every payment it sends to Adyen as processed through Medusa, so it automatically connects your Adyen payments to your Cloud account.
 
 If you use your own Adyen provider instead, it must identify its requests the same way. Learn more in the [Use a Custom Adyen Provider](#use-a-custom-adyen-provider) section.
 
 Learn how it compares to the other payment account types in the [Differences Between Payment Account Types](../page.mdx#differences-between-payment-account-types) section.
 
-{/* TODO: explain why users should use their own Adyen account instead of setting up Medusa Payments.
-
-## Why Use Your Adyen Account?
-
 ---
 
-*/}
+## Why Connect Adyen?
+
+Take payments with your own Adyen account and contract, through a provider that ships with Medusa.
+
+- **Official partnership**: Medusa's core team builds and maintains the provider together with Adyen.
+- **Cards and wallets**: Take cards, Apple Pay, and Google Pay in Adyen's Drop-in, with 3D Secure built in.
+- **Saved cards and subscriptions**: Customers with an account save cards, and you can charge them off-session for renewals.
+- **Flexible capture**: Capture automatically or manually, and refund or cancel payments from Medusa Admin.
+- **Multiple merchant accounts**: Register one provider per Adyen merchant account, for example one per market.
+- **Risk and reporting**: Adyen's risk checks and reporting cover every payment, in your Customer Area.
+- **Bring your own rates**: Keep the rates you negotiated with Adyen, with no Medusa fees on top.
+
+The provider supports Adyen's core card and wallet payments. If a feature you rely on is missing or unclear, contact [support@medusajs.com](mailto:support@medusajs.com) and Medusa's team will help.
 
 ---
 

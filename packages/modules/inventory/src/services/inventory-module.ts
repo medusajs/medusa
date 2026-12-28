@@ -12,6 +12,7 @@ import {
   RestoreReturn,
   SoftDeleteReturn,
 } from "@medusajs/framework/types"
+import { SqlEntityManager } from "@medusajs/framework/mikro-orm/postgresql"
 import {
   arrayDifference,
   BigNumber,
@@ -171,6 +172,8 @@ export default class InventoryModuleService
     }
 
     if (validateQuantityAtLocation) {
+      const requestedQuantities = new Map<string, BigNumberInput>()
+
       for (const item of data) {
         if (!!item.allow_backorder) {
           continue
@@ -182,7 +185,14 @@ export default class InventoryModuleService
 
         const level = locations?.get(item.location_id)!
 
-        if (MathBN.lt(level.available_quantity, item.quantity!)) {
+        const key = `${item.inventory_item_id}:${item.location_id}`
+        const requestedQuantity = MathBN.add(
+          requestedQuantities.get(key) ?? 0,
+          item.quantity ?? 0
+        )
+        requestedQuantities.set(key, requestedQuantity)
+
+        if (MathBN.lt(level.available_quantity, requestedQuantity)) {
           throw new MedusaError(
             MedusaError.Types.NOT_ALLOWED,
             `Not enough stock available for item ${item.inventory_item_id} at location ${item.location_id}`
@@ -1003,9 +1013,27 @@ export default class InventoryModuleService
     adjustment: BigNumberInput,
     @MedusaContext() context: Context = {}
   ): Promise<InferEntityType<typeof InventoryLevel>> {
+    // Lock the level row so concurrent adjustments read the committed
+    // stocked_quantity instead of overwriting each other's update.
+    const manager = context.transactionManager as SqlEntityManager
+    const knex = manager?.getTransactionContext()
+    if (!knex) {
+      throw new MedusaError(
+        MedusaError.Types.UNEXPECTED_STATE,
+        "adjustInventory_ must run inside a transaction to serialize concurrent adjustments."
+      )
+    }
+    // `SET LOCAL` bounds the lock wait for this transaction only.
+    await knex.raw("SET LOCAL lock_timeout = '3s'")
+    await knex("inventory_level")
+      .where({ inventory_item_id: inventoryItemId, location_id: locationId })
+      .whereNull("deleted_at")
+      .forUpdate()
+      .select("id")
+
     const [inventoryLevel] = await this.inventoryLevelService_.list(
       { inventory_item_id: inventoryItemId, location_id: locationId },
-      {},
+      { options: { refresh: true } },
       context
     )
 

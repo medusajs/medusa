@@ -10,8 +10,9 @@ Run commands from the root of a Medusa application or plugin (`npx medusa <comma
 | --- | --- |
 | `develop` | `-H/--host`, `-p/--port` (default `PORT` env or `9000`), `--types` (default `true`), `--lint`, `--fix` |
 | `start` | `-H`, `-p`, `--types` (default `false`), `--cluster [n or %]`, `--workers`, `--servers` |
-| `build` | `--admin-only` (outputs `.medusa/admin`), `--bundle` (also enabled by `MEDUSA_BUILD_BUNDLE=true`; bundles the backend into `medusa-bundle.js`, needs `@medusajs/bundler` installed), `--lint`, `--fix`, `--quiet` |
+| `build` | `--admin-only` (outputs `.medusa/admin`), `--bundle` (also enabled by `MEDUSA_BUILD_BUNDLE=true`; bundles the backend into `medusa-bundle.js`, needs `@medusajs/bundler` installed), `--analyze` (with `--bundle`: writes `medusa-bundle.analysis.json` for `bundle:analyze`), `--lint`, `--fix`, `--quiet` |
 | `lint [paths...]` | `--fix`, `--quiet` |
+| `bundle:analyze [name]` | `name` (a package or part of a file's path to explain, instead of the summary), `--json`, `--limit <n>` (default `20`, `0` for all); reads `.medusa/server/medusa-bundle.analysis.json` (written by `build --bundle --analyze`), loads no configuration |
 | `db:setup` / `db:create` | `--db <name>`, `--no-interactive`; `db:setup` also takes the `db:migrate` link/search flags |
 | `db:migrate` | `--skip-scripts`, `--skip-links`, `--skip-search`, `--execute-all-links`, `--execute-safe-links`, `--execute-all-search`, `--execute-safe-search`, `--concurrency <n>`, `--all-or-nothing` |
 | `db:generate <modules...>` / `db:rollback <modules...>` | module names are required |

@@ -1,5 +1,12 @@
 import { FocusModal, clx } from "@medusajs/ui"
-import { PropsWithChildren, useEffect, useState } from "react"
+import {
+  ComponentPropsWithoutRef,
+  PropsWithChildren,
+  forwardRef,
+  useEffect,
+  useState,
+} from "react"
+import { useTranslation } from "react-i18next"
 import { Path, useNavigate } from "react-router-dom"
 import { useStateAwareTo } from "../hooks/use-state-aware-to"
 import { RouteModalForm } from "../route-modal-form"
@@ -83,7 +90,20 @@ const Content = ({ stackedModalOpen, children }: ContentProps) => {
   )
 }
 
-const Header = FocusModal.Header
+const Header = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+  (props, ref) => {
+    const { t } = useTranslation()
+
+    return (
+      <FocusModal.Header
+        ref={ref}
+        translations={{ close: t("actions.close") }}
+        {...props}
+      />
+    )
+  }
+)
+Header.displayName = "RouteFocusModal.Header"
 const Title = FocusModal.Title
 const Description = FocusModal.Description
 const Footer = FocusModal.Footer
@@ -98,7 +118,7 @@ const Form = RouteModalForm
  * a lot of space.
  */
 type RouteFocusModalComponent = typeof Root & {
-  Header: typeof FocusModal.Header
+  Header: typeof Header
   Title: typeof FocusModal.Title
   Body: typeof FocusModal.Body
   Description: typeof FocusModal.Description

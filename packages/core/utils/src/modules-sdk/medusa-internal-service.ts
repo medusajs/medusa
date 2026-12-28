@@ -603,6 +603,11 @@ export function MedusaInternalService<
       idsOrFilter: string[] | InternalFilterQuery,
       @MedusaContext() sharedContext: Context = {}
     ): Promise<[InferEntityType<TEntity>[], Record<string, unknown[]>]> {
+      registerInternalServiceEventSubscriber(
+        sharedContext,
+        this.#eventSubscriber
+      )
+
       return await this[propertyRepositoryName].restore(
         idsOrFilter,
         sharedContext

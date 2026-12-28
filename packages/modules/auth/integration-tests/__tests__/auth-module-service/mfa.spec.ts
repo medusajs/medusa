@@ -8,13 +8,16 @@ import { generateTotpCode } from "../../../src/utils/totp"
 jest.setTimeout(30000)
 
 const mockCache = new Map()
-const inMemoryCache = {
-  get: async (key: string) => mockCache.get(key) ?? null,
-  set: async (key: string, data: any) => {
+const inMemoryCaching = {
+  get: async ({ key }: { key?: string }) =>
+    key ? (mockCache.get(key) ?? null) : null,
+  set: async ({ key, data }: { key: string; data: any }) => {
     mockCache.set(key, data)
   },
-  invalidate: async (key: string) => {
-    mockCache.delete(key)
+  clear: async ({ key }: { key?: string }) => {
+    if (key) {
+      mockCache.delete(key)
+    }
   },
 }
 
@@ -96,9 +99,9 @@ moduleIntegrationTestRunner<IAuthModuleService>({
       ],
     },
   },
-  moduleDependencies: [Modules.CACHE, Modules.LOCKING],
+  moduleDependencies: [Modules.CACHING, Modules.LOCKING],
   injectedDependencies: {
-    [Modules.CACHE]: inMemoryCache,
+    [Modules.CACHING]: inMemoryCaching,
     [Modules.LOCKING]: inMemoryLocking,
   },
   testSuite: ({ MikroOrmWrapper, service }) => {
@@ -751,9 +754,9 @@ moduleIntegrationTestRunner<IAuthModuleService>({
       disable_policy: "challenge",
     },
   },
-  moduleDependencies: [Modules.CACHE, Modules.LOCKING],
+  moduleDependencies: [Modules.CACHING, Modules.LOCKING],
   injectedDependencies: {
-    [Modules.CACHE]: inMemoryCache,
+    [Modules.CACHING]: inMemoryCaching,
     [Modules.LOCKING]: inMemoryLocking,
   },
   testSuite: ({ service }) => {
@@ -829,9 +832,9 @@ moduleIntegrationTestRunner<IAuthModuleService>({
       challenge_max_attempts: 2,
     },
   },
-  moduleDependencies: [Modules.CACHE, Modules.LOCKING],
+  moduleDependencies: [Modules.CACHING, Modules.LOCKING],
   injectedDependencies: {
-    [Modules.CACHE]: inMemoryCache,
+    [Modules.CACHING]: inMemoryCaching,
     [Modules.LOCKING]: inMemoryLocking,
   },
   testSuite: ({ service }) => {

@@ -1,12 +1,18 @@
-import { existsSync, readdirSync, readFileSync } from "fs"
+import { existsSync, readdirSync, readFileSync, statSync } from "fs"
 import path from "path"
 import {
+  findNamedPackageRoot,
   findPackageRoot,
   packageNameOf,
   readPackageName,
   resolveFrom,
 } from "./packages"
-import { BUNDLE_FILE_NAME, MAIN_FILE_NAME } from "./constants"
+import {
+  ANALYSIS_FILE_NAME,
+  BUNDLE_FILE_NAME,
+  MAIN_FILE_NAME,
+  PACKAGES_FILE_NAME,
+} from "./constants"
 
 // Packages only `medusa build` and `medusa develop` use (bundlers, compilers,
 // the linter the build runs). The commands that require them stay in the
@@ -15,9 +21,12 @@ import { BUNDLE_FILE_NAME, MAIN_FILE_NAME } from "./constants"
 // what the code it compiles requires at run time. `ts-node` and
 // `tsconfig-paths` are the loaders the CLI registers to run an application
 // that isn't bundled: the collection pass registers them too, so they show
-// up among the files it loaded.
+// up among the files it loaded. Tailwind, PostCSS and what they load are not
+// listed: Medusa only reaches them through Vite and `@tailwindcss/vite`, and
+// an app can need them at run time (emails styled with Tailwind, sanitizing
+// HTML).
 export const BUILD_TOOLING =
-  /^(vite|rollup|esbuild|ts-node|tsconfig-paths|typescript|tailwindcss|postcss|autoprefixer|lightningcss|eslint|jiti|@medusajs\/admin-vite-plugin|@medusajs\/eslint-plugin|@medusajs\/bundler|@vercel\/nft)(\/|$)|^(@vitejs|@rollup|@esbuild|@tailwindcss|@eslint|@eslint-community|@typescript-eslint)\/|^@swc\/(core|cli|jest|wasm)(-[^/]+)?(\/|$)/
+  /^(vite|rollup|esbuild|ts-node|tsconfig-paths|typescript|eslint|@medusajs\/admin-vite-plugin|@medusajs\/eslint-plugin|@medusajs\/bundler|@vercel\/nft|@tailwindcss\/vite)(\/|$)|^(@vitejs|@rollup|@esbuild|@eslint|@eslint-community|@typescript-eslint)\/|^@swc\/(core|cli|jest|wasm)(-[^/]+)?(\/|$)/
 
 /**
  * Commands that build or scaffold a project. They are reachable from the
@@ -27,7 +36,7 @@ export const BUILD_TOOLING =
  */
 export function createBuildOnlyCommandMatcher(medusaDist: string) {
   const commands = path.resolve(medusaDist, "commands")
-  const files = ["build", "develop", "lint"].map((name) =>
+  const files = ["build", "develop", "lint", "bundle-analyze"].map((name) =>
     path.join(commands, name + ".js")
   )
   const dirs = [path.join(commands, "plugin") + path.sep]
@@ -171,22 +180,28 @@ export function packagesResolvedByName(source: string): string[] {
   ].map(([, request]) => request)
 }
 
+// The files that can be registered, by name
+const REGISTRABLE_NAME = /\.(c|m)?js$|\.json$/
+
 /**
  * Whether a file belongs in the bundle's registry: loadable code or JSON,
  * minus build tooling, the files in `bundleDir` (the collection pass, which
- * only `medusa build` runs), the module entries left out of the bundle and
- * JSON nothing can require.
+ * only `medusa build` runs), the module entries left out of the bundle, the
+ * packages `bundle.external` names and JSON nothing can require.
  */
 export function createRegistrable({
   unusedModules,
   bundleDir,
+  external = new Set(),
 }: {
   unusedModules: Record<string, string>
   /** The folder (with a trailing separator) holding the collection pass */
   bundleDir: string
+  /** Names of the packages `bundle.external` keeps out of the bundle */
+  external?: ReadonlySet<string>
 }) {
   return (file: string) => {
-    if (!/\.(c|m)?js$|\.json$/.test(file) || file.endsWith(".d.ts")) {
+    if (!REGISTRABLE_NAME.test(file) || file.endsWith(".d.ts")) {
       return false
     }
     // Build tooling the collection pass happened to load isn't needed to run
@@ -201,6 +216,10 @@ export function createRegistrable({
     if (file in unusedModules) {
       return false
     }
+    // Loaded from the copy next to the bundle, not from the bundle
+    if (isInExternalPackage(file, external)) {
+      return false
+    }
     // Scanned folders can hold JSON with comments (e.g. tsconfig.json),
     // which nothing can require
     if (file.endsWith(".json") && !isRequirableJson(file)) {
@@ -210,12 +229,28 @@ export function createRegistrable({
   }
 }
 
+/** Whether a file is in an installed copy of a package `bundle.external` names */
+export function isInExternalPackage(
+  file: string,
+  external: ReadonlySet<string>
+) {
+  const root = external.size ? findNamedPackageRoot(file) : null
+  return !!root && external.has(readPackageName(root)!)
+}
+
 const SKIP_DIR =
   /[\\/](node_modules|__tests__|__fixtures__|__mocks__|integration-tests|public)([\\/]|$)/
 // A plugin's admin extensions (src/admin in its build output): browser code
 // that is compiled into the admin build, and never loaded by the server
 const ADMIN_EXTENSIONS =
   /(^|[\\/]\.medusa[\\/]server)[\\/]src[\\/]admin([\\/]|$)/
+
+const BUNDLE_FILES = [
+  BUNDLE_FILE_NAME,
+  MAIN_FILE_NAME,
+  PACKAGES_FILE_NAME,
+  ANALYSIS_FILE_NAME,
+]
 
 /**
  * Calls `add` with every file under `dir` that isn't tests, fixtures, the
@@ -224,12 +259,22 @@ const ADMIN_EXTENSIONS =
 export function scanDirectory(dir: string, add: (file: string) => void) {
   for (const file of readdirSync(dir, { recursive: true } as any)) {
     const absolute = path.join(dir, String(file))
+    // A folder can be named like a file: the route `/widget.js` is the
+    // folder `api/widget.js`
+    if (
+      REGISTRABLE_NAME.test(absolute) &&
+      !statSync(absolute, { throwIfNoEntry: false })?.isFile()
+    ) {
+      continue
+    }
     if (
       !SKIP_DIR.test(absolute.slice(dir.length)) &&
       !ADMIN_EXTENSIONS.test(absolute.slice(dir.length)) &&
       // A plugin scanned from its `.medusa/server/src` folder
       !ADMIN_EXTENSIONS.test(absolute) &&
-      ![BUNDLE_FILE_NAME, MAIN_FILE_NAME].includes(path.basename(absolute))
+      // What a previous build wrote next to the bundle: its JSON files would
+      // otherwise be compiled in as modules
+      !BUNDLE_FILES.includes(path.basename(absolute))
     ) {
       add(absolute)
     }

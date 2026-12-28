@@ -103,7 +103,7 @@ export class Upload {
    */
   async retrieve(id: string, query?: SelectParams, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminFileResponse>(
-      `/admin/uploads/${id}`,
+      `/admin/uploads/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -128,7 +128,7 @@ export class Upload {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminFileDeleteResponse>(
-      `/admin/uploads/${id}`,
+      `/admin/uploads/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,

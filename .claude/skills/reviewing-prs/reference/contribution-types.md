@@ -42,6 +42,7 @@
 - [ ] Cross-project links use the correct syntax (e.g., `!resources!`, `!api!`, `!ui!`) — not hardcoded URLs
 - [ ] If adding a new page, a corresponding sidebar entry exists
 - [ ] Prose does not use first-person pronouns
+- [ ] Tables use the `Table` component from `docs-ui` (`<Table>`, `<Table.Header>`, `<Table.Row>`, `<Table.Cell>`), not Markdown table syntax (`| --- |`). Flag any added or changed Markdown table in an MDX file under `www/apps/`
 - [ ] Content is Cloud-first (see `writing-docs/reference/cloud-first.md`): no self-hosting or non-Cloud deployment instructions, no `create-medusa-app` installs outside its reference page, and "Merchant Guide" instead of "User Guide"
 - [ ] **Components under `www/packages/docs-ui/` must include tests** — check for a `__tests__/` directory or `.spec.tsx` / `.test.tsx` alongside the component
 

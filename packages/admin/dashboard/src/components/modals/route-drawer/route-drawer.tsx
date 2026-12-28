@@ -1,5 +1,12 @@
 import { Drawer, clx } from "@medusajs/ui"
-import { PropsWithChildren, useEffect, useState } from "react"
+import {
+  ComponentPropsWithoutRef,
+  PropsWithChildren,
+  forwardRef,
+  useEffect,
+  useState,
+} from "react"
+import { useTranslation } from "react-i18next"
 import { Path, useNavigate } from "react-router-dom"
 import { useStateAwareTo } from "../hooks/use-state-aware-to"
 import { RouteModalForm } from "../route-modal-form"
@@ -62,7 +69,20 @@ const Root = ({ prev = "..", children }: RouteDrawerProps) => {
   )
 }
 
-const Header = Drawer.Header
+const Header = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<"div">>(
+  (props, ref) => {
+    const { t } = useTranslation()
+
+    return (
+      <Drawer.Header
+        ref={ref}
+        translations={{ close: t("actions.close") }}
+        {...props}
+      />
+    )
+  }
+)
+Header.displayName = "RouteDrawer.Header"
 const Title = Drawer.Title
 const Description = Drawer.Description
 const Body = Drawer.Body
@@ -76,7 +96,7 @@ const Form = RouteModalForm
  * Typically used for forms editing a resource.
  */
 type RouteDrawerComponent = typeof Root & {
-  Header: typeof Drawer.Header
+  Header: typeof Header
   Title: typeof Drawer.Title
   Body: typeof Drawer.Body
   Description: typeof Drawer.Description

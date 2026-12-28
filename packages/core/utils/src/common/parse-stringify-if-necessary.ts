@@ -18,6 +18,10 @@ export function parseStringifyIfNecessary(result: unknown): any {
     return result.map((item) => parseStringifyIfNecessary(item))
   }
 
+  if (result instanceof Error) {
+    return copyError(result)
+  }
+
   const isPlainObject =
     result.constructor === Object || result.constructor === undefined
 
@@ -45,5 +49,32 @@ export function parseStringifyIfNecessary(result: unknown): any {
       }
     }
   }
+  return copy
+}
+
+/**
+ * JSON drops an error's name and message, which are not enumerable. An error
+ * with its own `toJSON` keeps its shape; the other properties of one without
+ * are kept when they can be serialized (an HTTP client's request can't).
+ */
+function copyError(error: Error): Record<string, unknown> {
+  if (typeof (error as any).toJSON === "function") {
+    return parseStringifyIfNecessary((error as any).toJSON())
+  }
+
+  const copy: Record<string, unknown> = {}
+  for (const [key, value] of Object.entries(error)) {
+    try {
+      JSON.stringify(value)
+    } catch {
+      continue
+    }
+    const copiedValue = parseStringifyIfNecessary(value)
+    if (copiedValue !== undefined) {
+      copy[key] = copiedValue
+    }
+  }
+  copy.name = error.name
+  copy.message = error.message
   return copy
 }

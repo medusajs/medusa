@@ -1,4 +1,8 @@
-import { refundPaymentsWorkflow } from "@medusajs/core-flows"
+import {
+  capturePaymentWorkflow,
+  refundPaymentsWorkflow,
+  refundPaymentWorkflow,
+} from "@medusajs/core-flows"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import { ClaimType, Modules, OrderStatus } from "@medusajs/utils"
 import {
@@ -449,6 +453,61 @@ medusaIntegrationTestRunner({
         expect(retry.data.payment.refunds).toHaveLength(1)
 
         jest.restoreAllMocks()
+      })
+
+      it("should record a half-written refund at its own amount when a later refund finishes its bookkeeping", async () => {
+        const orderModule = container.resolve(Modules.ORDER)
+        const paymentModule = container.resolve(Modules.PAYMENT)
+        const payment = order.payment_collections[0].payments[0]
+
+        await api.post(
+          `/admin/payments/${payment.id}/capture`,
+          undefined,
+          adminHeaders
+        )
+
+        jest
+          .spyOn(orderModule, "addOrderTransactions")
+          .mockRejectedValueOnce(new Error("order bookkeeping failed"))
+
+        const failure = await api
+          .post(
+            `/admin/payments/${payment.id}/refund`,
+            { amount: 25, idempotency_key: "rma_1_refund" },
+            adminHeaders
+          )
+          .catch((e) => e)
+
+        expect(failure.response.status).toEqual(500)
+
+        jest.restoreAllMocks()
+
+        await api.post(
+          `/admin/payments/${payment.id}/refund`,
+          { amount: 10, idempotency_key: "rma_2_refund" },
+          adminHeaders
+        )
+
+        const refunds = await paymentModule.listRefunds({
+          payment_id: payment.id,
+        })
+        const transactions = await orderModule.listOrderTransactions({
+          order_id: order.id,
+          reference: "refund",
+        })
+
+        const amountsByKey = Object.fromEntries(
+          refunds.map((refund) => [
+            refund.idempotency_key,
+            transactions.find((t) => t.reference_id === refund.id)?.amount,
+          ])
+        )
+
+        expect(transactions).toHaveLength(2)
+        expect(amountsByKey).toEqual({
+          rma_1_refund: -25,
+          rma_2_refund: -10,
+        })
       })
 
       it("should reject a replayed idempotency key used for a different amount", async () => {
@@ -1006,6 +1065,82 @@ medusaIntegrationTestRunner({
         })
         expect(transactions).toHaveLength(1)
         expect(transactions[0].amount).toEqual(-50)
+      })
+    })
+
+    describe("workflow hooks", () => {
+      const captured: Record<string, unknown>[] = []
+      const refunded: Record<string, unknown>[] = []
+
+      // hook handlers cannot be deregistered and are registered when the suite is
+      // collected, so they also record the runs of the tests above
+      capturePaymentWorkflow.hooks.paymentCaptured((data) => {
+        captured.push(data)
+      })
+      refundPaymentWorkflow.hooks.paymentRefunded((data) => {
+        refunded.push(data)
+      })
+
+      beforeEach(() => {
+        captured.length = 0
+        refunded.length = 0
+      })
+
+      it("should run paymentCaptured with the captured payment and its order", async () => {
+        const payment = order.payment_collections[0].payments[0]
+
+        await api.post(
+          `/admin/payments/${payment.id}/capture`,
+          undefined,
+          adminHeaders
+        )
+
+        expect(captured).toEqual([
+          expect.objectContaining({
+            payment: expect.objectContaining({ id: payment.id }),
+            order_id: order.id,
+            amount: null,
+          }),
+        ])
+      })
+
+      it("should run paymentRefunded and flag a replayed refund", async () => {
+        const payment = order.payment_collections[0].payments[0]
+
+        await api.post(
+          `/admin/payments/${payment.id}/capture`,
+          undefined,
+          adminHeaders
+        )
+
+        const body = { amount: 50, idempotency_key: "hook_refund" }
+
+        await api.post(
+          `/admin/payments/${payment.id}/refund`,
+          body,
+          adminHeaders
+        )
+        await api.post(
+          `/admin/payments/${payment.id}/refund`,
+          body,
+          adminHeaders
+        )
+
+        expect(refunded).toEqual([
+          expect.objectContaining({
+            payment: expect.objectContaining({ id: payment.id }),
+            order_id: order.id,
+            amount: 50,
+            refund_reason: null,
+            is_replay: false,
+          }),
+          expect.objectContaining({
+            payment: expect.objectContaining({ id: payment.id }),
+            order_id: order.id,
+            amount: 50,
+            is_replay: true,
+          }),
+        ])
       })
     })
   },

@@ -17,7 +17,9 @@ The Workers monitoring page covers the performance of your environment's worker 
 
 ## Worker Metrics Overview
 
-For your [long-lived environments](../../environments/long-lived/page.mdx), Medusa hosts server and worker instances. Worker instances handle background jobs, such as subscribers and scheduled jobs.
+For your [long-lived environments](../../environments/long-lived/page.mdx) that use the Scale or Enterprise [infrastructure specs](../../environments/long-lived/page.mdx#change-infrastructure-specifications-for-long-lived-environment), Medusa hosts separate server and worker instances. Worker instances handle background jobs, such as subscribers and scheduled jobs.
+
+Environments that use the Develop or Launch specs don't have worker instances, so their server instances run background jobs. Monitor those environments in the [Servers monitoring page](../servers/page.mdx) instead.
 
 The Workers monitoring dashboard provides insights into the performance of your worker instances, allowing you to track key metrics such as CPU usage, memory usage, and restarts.
 

@@ -30,14 +30,6 @@ export type FacetQuery = {
   field: string
   request: RangeFacetRequest | ValueFacetRequest | StatsFacetRequest
   range?: RangeFacetRequest["ranges"][number]
-  /**
-   * Cloud has no Min/Max aggregates, so a numeric stats facet orders by the
-   * attribute for min and max, plus a Count and a Sum. Count and Sum are
-   * packed with the other aggregations over the same filters before sending
-   * (see `packAggregations`). Dates skip Sum (scalar numeric only) and keep
-   * Count so the result still has a document total.
-   */
-  stats?: "min" | "max" | "count" | "sum"
   is_date?: boolean
   query: IndexQuery
 }
@@ -78,13 +70,6 @@ function toStatsNumber(value: unknown, isDate?: boolean): number {
   return Number.isNaN(n) ? 0 : n
 }
 
-function emptyStatsResult(): Extract<
-  SearchTypes.SearchFacetResult,
-  { type: "stats" }
-> {
-  return { type: "stats", min: 0, max: 0, count: 0 }
-}
-
 export function buildFacetQueries(
   input: SearchTypes.ProviderSearchQuery,
   plan: IndexPlan
@@ -101,53 +86,28 @@ export function buildFacetQueries(
     }
     if (request.type === "stats") {
       assertStatsField(field, request.field)
-      const present = mergeFilters([base, [request.field, "NotEq", null]])
+      // Packed with the other aggregations over the same filters before
+      // sending (see `packAggregations`). Sum and Avg take numbers only, so
+      // dates get Min, Max, and Count.
       result.push({
         field: request.field,
         request,
-        stats: "min",
         is_date: field.is_date,
         query: {
-          rank_by: [request.field, "asc"],
-          limit: 1,
-          include_attributes: [request.field],
-          filters: present,
-        },
-      })
-      result.push({
-        field: request.field,
-        request,
-        stats: "max",
-        is_date: field.is_date,
-        query: {
-          rank_by: [request.field, "desc"],
-          limit: 1,
-          include_attributes: [request.field],
-          filters: present,
-        },
-      })
-      result.push({
-        field: request.field,
-        request,
-        stats: "count",
-        is_date: field.is_date,
-        query: {
-          aggregate_by: { count: ["Count"] },
+          aggregate_by: {
+            min: ["Min", request.field],
+            max: ["Max", request.field],
+            count: ["Count"],
+            ...(field.is_date
+              ? {}
+              : {
+                  sum: ["Sum", request.field],
+                  avg: ["Avg", request.field],
+                }),
+          },
           filters: base,
         },
       })
-      if (!field.is_date) {
-        result.push({
-          field: request.field,
-          request,
-          stats: "sum",
-          is_date: field.is_date,
-          query: {
-            aggregate_by: { sum: ["Sum", request.field] },
-            filters: base,
-          },
-        })
-      }
       continue
     }
 
@@ -240,26 +200,22 @@ export function parseFacetResults(
     }
 
     if (query.request.type === "stats") {
-      const current = (result[query.field] ?? emptyStatsResult()) as Extract<
-        SearchTypes.SearchFacetResult,
-        { type: "stats" }
-      >
-
-      if (query.stats === "min" || query.stats === "max") {
-        current[query.stats] = toStatsNumber(
-          response?.rows?.[0]?.[query.field],
-          query.is_date
-        )
-      } else if (query.stats === "count") {
-        current.count = Number(response?.aggregations?.count ?? 0)
-      } else if (query.stats === "sum") {
-        const sum = response?.aggregations?.sum
-        if (sum !== undefined && sum !== null) {
-          current.sum = Number(sum)
-        }
+      const aggregations = response?.aggregations ?? {}
+      const stats: Extract<SearchTypes.SearchFacetResult, { type: "stats" }> = {
+        type: "stats",
+        // Omitted by the engine when every value is null
+        min: toStatsNumber(aggregations.min, query.is_date),
+        max: toStatsNumber(aggregations.max, query.is_date),
+        count: Number(aggregations.count ?? 0),
+      }
+      if (aggregations.sum != null) {
+        stats.sum = Number(aggregations.sum)
+      }
+      if (aggregations.avg != null) {
+        stats.avg = Number(aggregations.avg)
       }
 
-      result[query.field] = current
+      result[query.field] = stats
       return
     }
 

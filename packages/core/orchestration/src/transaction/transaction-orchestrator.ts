@@ -1216,8 +1216,9 @@ export class TransactionOrchestrator extends EventEmitter {
       .then(async (response: any) => {
         await this.handleStepExpiration(transaction, step, nextSteps)
 
-        const output =
-          response?.__type || response?.output?.__type
+        const output = SkipStepResponse.isSkipStepResponse(response)
+          ? response
+          : response?.__type || response?.output?.__type
             ? response.output
             : response
 
@@ -1259,8 +1260,9 @@ export class TransactionOrchestrator extends EventEmitter {
   ): Promise<void | unknown> {
     return promiseFn()
       .then(async (response: any) => {
-        const output =
-          response?.__type || response?.output?.__type
+        const output = SkipStepResponse.isSkipStepResponse(response)
+          ? response
+          : response?.__type || response?.output?.__type
             ? response.output
             : response
 
@@ -1518,12 +1520,16 @@ export class TransactionOrchestrator extends EventEmitter {
     const hasTransactionTimeout = !!this.options.timeout
     const isIdempotent = !!this.options.idempotent
 
+    if (this.options.durability) {
+      this.options.store = this.options.durability !== "none"
+    }
+
     if (
       hasStepTimeouts ||
       hasRetriesTimeout ||
       hasTransactionTimeout ||
       isIdempotent ||
-      this.options.retentionTime ||
+      (this.options.retentionTime && this.options.store !== false) ||
       hasAsyncSteps
     ) {
       this.options.store = true

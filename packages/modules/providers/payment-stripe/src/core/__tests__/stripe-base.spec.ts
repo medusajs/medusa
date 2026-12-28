@@ -267,6 +267,67 @@ describe("StripeBase", () => {
     })
   })
 
+  describe("authorizePayment", () => {
+    const intent = { id: "pi_123", status: "requires_capture" }
+
+    it("uses the payment intent id from the session data", async () => {
+      const service = new StripeProviderService({}, defaultOptions)
+      const retrieve = jest
+        .spyOn(service["stripe_"].paymentIntents, "retrieve")
+        .mockResolvedValue(intent as any)
+      const search = jest.spyOn(service["stripe_"].paymentIntents, "search")
+
+      const result = await service.authorizePayment({
+        data: { id: "pi_123" },
+        context: { session_id: "payses_123" },
+      })
+
+      expect(search).not.toHaveBeenCalled()
+      expect(retrieve).toHaveBeenCalledWith("pi_123", {
+        expand: ["payment_method"],
+      })
+      expect(result).toEqual({ status: "authorized", data: intent })
+    })
+
+    it("finds the payment intent by session id when the session data has no intent id", async () => {
+      const service = new StripeProviderService({}, defaultOptions)
+      const search = jest
+        .spyOn(service["stripe_"].paymentIntents, "search")
+        .mockResolvedValue({ data: [intent] } as any)
+      const retrieve = jest
+        .spyOn(service["stripe_"].paymentIntents, "retrieve")
+        .mockResolvedValue(intent as any)
+
+      const result = await service.authorizePayment({
+        data: {},
+        context: { session_id: "payses_123" },
+      })
+
+      expect(search).toHaveBeenCalledWith({
+        query: "metadata['session_id']:'payses_123'",
+        limit: 1,
+      })
+      expect(retrieve).toHaveBeenCalledWith("pi_123", {
+        expand: ["payment_method"],
+      })
+      expect(result).toEqual({ status: "authorized", data: intent })
+    })
+
+    it("throws when no payment intent has the session id yet", async () => {
+      const service = new StripeProviderService({}, defaultOptions)
+      jest
+        .spyOn(service["stripe_"].paymentIntents, "search")
+        .mockResolvedValue({ data: [] } as any)
+
+      await expect(
+        service.authorizePayment({
+          data: {},
+          context: { session_id: "payses_123" },
+        })
+      ).rejects.toThrow("No payment intent ID provided")
+    })
+  })
+
   describe("cancelPayment", () => {
     it("throws when the payment intent already succeeded", async () => {
       const service = new StripeProviderService({}, defaultOptions)

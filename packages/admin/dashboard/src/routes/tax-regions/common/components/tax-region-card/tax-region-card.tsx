@@ -18,7 +18,7 @@ import {
   ActionMenu,
 } from "../../../../../components/common/action-menu"
 import { IconAvatar } from "../../../../../components/common/icon-avatar"
-import { getCountryByIso2 } from "../../../../../lib/data/countries"
+import { getCountryDisplayName } from "../../../../../lib/data/countries"
 import {
   getProvinceByIso2,
   isProvinceInCountry,
@@ -49,7 +49,7 @@ export const TaxRegionCard = ({
 
   const { id, country_code, province_code } = taxRegion
 
-  const country = getCountryByIso2(country_code)
+  const countryName = getCountryDisplayName(country_code)
   const province = getProvinceByIso2(province_code)
 
   let name = "N/A"
@@ -57,8 +57,8 @@ export const TaxRegionCard = ({
 
   if (province || province_code) {
     name = province ? province : province_code!.toUpperCase()
-  } else if (country || country_code) {
-    name = country ? country.display_name : country_code!.toUpperCase()
+  } else if (countryName) {
+    name = countryName
   }
 
   if (
@@ -70,7 +70,7 @@ export const TaxRegionCard = ({
     misconfiguredSublevelTooltip = t(
       "taxRegions.fields.sublevels.tooltips.notPartOfCountry",
       {
-        country: country?.display_name,
+        country: countryName,
         province: province_code.toUpperCase(),
       }
     )
@@ -111,7 +111,7 @@ export const TaxRegionCard = ({
                       ? { width: "12px", height: "9px" }
                       : { width: "16px", height: "12px" }
                   }
-                  aria-label={country?.display_name}
+                  aria-label={countryName}
                 />
               </div>
             ) : (

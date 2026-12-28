@@ -3072,6 +3072,10 @@ export interface OrderPreviewDTO extends Omit<
     actions?: OrderChangeActionDTO[]
   })[]
   /**
+   * The order-level changes made on the order, such as a customer transfer.
+   */
+  actions?: OrderChangeActionDTO[]
+  /**
    * The total amount for the requested return.
    */
   return_requested_total: number

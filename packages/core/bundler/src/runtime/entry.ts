@@ -6,6 +6,8 @@ import { RUNTIME_CALL_ENTRY } from "./call-entry"
 import { RUNTIME_MISSING_MODULE_HINT } from "./missing-module-hint"
 import { RUNTIME_VIRTUAL_FS } from "./virtual-fs"
 
+export type EmbeddedFiles = Record<string, string | { base64: string }>
+
 /**
  * The bundle's entry: resolves the manifest's keys for where the bundle
  * runs, routes requires of bundled files to the bundled modules (files
@@ -34,7 +36,7 @@ export function createEntry({
   migrateFiles: Record<string, string>
   globalSetupFiles: string[]
   directories: Record<string, [string, boolean][]>
-  files: Record<string, string>
+  files: EmbeddedFiles
   resolutions: Record<string, string>
   /** Module entry files left out of the bundle, by key, with their name */
   unbundled: Record<string, string>
@@ -45,7 +47,10 @@ export function createEntry({
   const dotenvFile = createRequire(
     resolveFrom(medusaDist, "@medusajs/framework")
   ).resolve("dotenv")
+  // In key order: the registry fills in the order the collection pass loaded
+  // files, which changes from one build to the next
   const entries = [...registry]
+    .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))
     .map(
       ([key, file]) =>
         `__r.set(${JSON.stringify(key)}, () => require(${JSON.stringify(
@@ -222,23 +227,31 @@ ${Object.entries(migrateFiles)
   )
   .join("\n")}
 };
-if (__command.name === "check") {
-  process.env.NODE_ENV = process.env.NODE_ENV || "production";
-  require(${JSON.stringify(checkFile)}).default({ directory: process.cwd() });
-} else if (__migrateFiles[__command.name]) {
-  process.env.NODE_ENV = process.env.NODE_ENV || "development";
-  __migrateFiles[__command.name]().default(Object.assign({ directory: process.cwd() }, __args));
-} else {
-  process.env.NODE_ENV = process.env.NODE_ENV || "production";
-  require(${JSON.stringify(startFile)}).default(Object.assign({
-    directory: process.cwd(),
-    port: __args.port || process.env.PORT || "9000",
-    host: __args.host || process.env.HOST,
-    types: false,
-    workers: __args.workers || "0",
-    servers: __args.servers || "0",
-  }, "cluster" in __args ? { cluster: __args.cluster } : {}));
-}
+// Catch sync throws and rejected promises from the command so Node doesn't
+// dump the minified source line of medusa-bundle.main.js to stderr.
+var __run = () => {
+  if (__command.name === "check") {
+    process.env.NODE_ENV = process.env.NODE_ENV || "production";
+    return require(${JSON.stringify(checkFile)}).default({ directory: process.cwd() });
+  } else if (__migrateFiles[__command.name]) {
+    process.env.NODE_ENV = process.env.NODE_ENV || "development";
+    return __migrateFiles[__command.name]().default(Object.assign({ directory: process.cwd() }, __args));
+  } else {
+    process.env.NODE_ENV = process.env.NODE_ENV || "production";
+    return require(${JSON.stringify(startFile)}).default(Object.assign({
+      directory: process.cwd(),
+      port: __args.port || process.env.PORT || "9000",
+      host: __args.host || process.env.HOST,
+      types: false,
+      workers: __args.workers || "0",
+      servers: __args.servers || "0",
+    }, "cluster" in __args ? { cluster: __args.cluster } : {}));
+  }
+};
+Promise.resolve().then(__run).catch((error) => {
+  console.error(error);
+  process.exit(1);
+});
 }
 `
 }

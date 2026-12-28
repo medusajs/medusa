@@ -8,15 +8,21 @@ import {
   MedusaError,
 } from "@medusajs/framework/utils"
 import { StoreProductCategoryParamsType } from "../validators"
+import { filterProductsBySalesChannels } from "../../utils/filter-products-by-sales-channels"
 import { publishedProductsContext } from "../../utils/published-products-context"
+import {
+  addNestedCategoryVisibilityFields,
+  removeHiddenNestedCategories,
+} from "../helpers"
 
 export const GET = async (
   req: AuthenticatedMedusaRequest<StoreProductCategoryParamsType>,
   res: MedusaResponse<StoreProductCategoryResponse>
 ) => {
   const query = req.scope.resolve(ContainerRegistrationKeys.QUERY)
+  addNestedCategoryVisibilityFields(req.queryConfig.fields)
 
-  const { data: category } = await query.graph(
+  const { data: categories } = await query.graph(
     {
       entity: "product_category",
       filters: { id: req.params.id, ...req.filterableFields },
@@ -28,6 +34,8 @@ export const GET = async (
     }
   )
 
+  const category = categories[0]
+
   if (!category) {
     throw new MedusaError(
       MedusaError.Types.NOT_FOUND,
@@ -35,5 +43,8 @@ export const GET = async (
     )
   }
 
-  res.json({ product_category: category[0] })
+  removeHiddenNestedCategories([category])
+  await filterProductsBySalesChannels(req, category)
+
+  res.json({ product_category: category })
 }

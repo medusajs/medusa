@@ -21,6 +21,7 @@ import {
 } from "../../../../../components/modals"
 
 import { Form } from "../../../../../components/common/form"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
 import { getStylizedAmount } from "../../../../../lib/money-amount-helpers"
 import { CreateExchangeSchemaType, ExchangeCreateSchema } from "./schema"
 
@@ -35,6 +36,7 @@ import {
 import { useUpdateOrderChange } from "../../../../../hooks/api/orders"
 import { useOrderPermissions } from "../../../../../hooks/use-resource-permissions"
 import { currencies } from "../../../../../lib/data/currencies"
+import { getEstimatedDifference } from "../../../../../lib/rma"
 import { ExchangeInboundSection } from "./exchange-inbound-section.tsx"
 import { ExchangeOutboundSection } from "./exchange-outbound-section"
 
@@ -53,7 +55,7 @@ export const ExchangeCreateForm = ({
   exchange,
   orderReturn,
 }: ReturnCreateFormProps) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { handleSuccess } = useRouteModal()
   const { canUpdate: canConfirm } = useOrderPermissions()
 
@@ -281,15 +283,10 @@ export const ExchangeCreateForm = ({
     }
   }, [])
 
-  /**
-   * For estimated difference show pending difference and subtract the total of inbound items (assume all items will be returned correctly)
-   * We don't include inbound total in the pending difference because it will be considered returned when the receive flow is completed
-   */
-  const estimatedDifference =
-    preview.summary.pending_difference -
-    inboundPreviewItems.reduce((acc, item) => {
-      return acc + item.total
-    }, 0)
+  const estimatedDifference = getEstimatedDifference(
+    preview,
+    inboundPreviewItems
+  )
 
   const inboundShippingTotal = useMemo(() => {
     const method = preview.shipping_methods.find(
@@ -401,6 +398,9 @@ export const ExchangeCreateForm = ({
 
                   {isInboundShippingPriceEdit ? (
                     <CurrencyInput
+                      intlConfig={{
+                        locale: getCurrencyInputLocale(i18n.language),
+                      }}
                       id="js-inbound-shipping-input"
                       onBlur={() => {
                         let actionId
@@ -477,6 +477,9 @@ export const ExchangeCreateForm = ({
 
                   {isOutboundShippingPriceEdit ? (
                     <CurrencyInput
+                      intlConfig={{
+                        locale: getCurrencyInputLocale(i18n.language),
+                      }}
                       id="js-outbound-shipping-input"
                       onBlur={() => {
                         let actionId

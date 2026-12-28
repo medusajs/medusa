@@ -103,7 +103,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacRoleResponse>(
-      `/rbac/roles/${id}`,
+      `/rbac/roles/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -176,7 +176,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacRoleResponse>(
-      `/rbac/roles/${id}`,
+      `/rbac/roles/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -202,7 +202,7 @@ export class RbacRole {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminRbacRoleDeleteResponse>(
-      `/rbac/roles/${id}`,
+      `/rbac/roles/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -231,7 +231,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacPolicyListResponse>(
-      `/rbac/roles/${roleId}/policies`,
+      `/rbac/roles/${encodeURIComponent(roleId)}/policies`,
       {
         query: queryParams,
         headers,
@@ -260,7 +260,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacRoleUserListResponse>(
-      `/rbac/roles/${roleId}/users`,
+      `/rbac/roles/${encodeURIComponent(roleId)}/users`,
       {
         query: queryParams,
         headers,
@@ -291,7 +291,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacRoleUsersResponse>(
-      `/rbac/roles/${roleId}/users`,
+      `/rbac/roles/${encodeURIComponent(roleId)}/users`,
       {
         method: "POST",
         headers,
@@ -323,7 +323,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacRoleUsersDeleteResponse>(
-      `/rbac/roles/${roleId}/users`,
+      `/rbac/roles/${encodeURIComponent(roleId)}/users`,
       {
         method: "DELETE",
         headers,
@@ -356,7 +356,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacRoleAssignmentListResponse>(
-      `/rbac/roles/${roleId}/assignments`,
+      `/rbac/roles/${encodeURIComponent(roleId)}/assignments`,
       {
         query: queryParams,
         headers,
@@ -389,7 +389,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacRoleAssignmentsResponse>(
-      `/rbac/roles/${roleId}/assignments`,
+      `/rbac/roles/${encodeURIComponent(roleId)}/assignments`,
       {
         method: "POST",
         headers,
@@ -423,7 +423,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacRoleAssignmentsDeleteResponse>(
-      `/rbac/roles/${roleId}/assignments`,
+      `/rbac/roles/${encodeURIComponent(roleId)}/assignments`,
       {
         method: "DELETE",
         headers,
@@ -455,7 +455,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacRolePoliciesResponse>(
-      `/rbac/roles/${roleId}/policies`,
+      `/rbac/roles/${encodeURIComponent(roleId)}/policies`,
       {
         method: "POST",
         headers,
@@ -485,7 +485,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacRolePolicyDeleteResponse>(
-      `/rbac/roles/${roleId}/policies/${policyId}`,
+      `/rbac/roles/${encodeURIComponent(roleId)}/policies/${encodeURIComponent(policyId)}`,
       {
         method: "DELETE",
         headers,
@@ -516,7 +516,7 @@ export class RbacRole {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminRbacRolePoliciesDeleteResponse>(
-      `/rbac/roles/${roleId}/policies`,
+      `/rbac/roles/${encodeURIComponent(roleId)}/policies`,
       {
         method: "DELETE",
         headers,

@@ -68,7 +68,7 @@ export class PaymentCollection {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminDeletePaymentCollectionResponse>(
-      `/admin/payment-collections/${id}`,
+      `/admin/payment-collections/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -108,7 +108,7 @@ export class PaymentCollection {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminPaymentCollectionResponse>(
-      `/admin/payment-collections/${id}/mark-as-paid`,
+      `/admin/payment-collections/${encodeURIComponent(id)}/mark-as-paid`,
       {
         method: "POST",
         headers,
@@ -147,7 +147,7 @@ export class PaymentCollection {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminPaymentCollectionResponse>(
-      `/admin/payment-collections/${id}/payment-sessions`,
+      `/admin/payment-collections/${encodeURIComponent(id)}/payment-sessions`,
       {
         method: "POST",
         headers,

@@ -12,7 +12,7 @@ module.exports = defineConfig({
   modules: [
     {
       resolve: "@medusajs/medusa/auth",
-      dependencies: [Modules.CACHE, ContainerRegistrationKeys.LOGGER],
+      dependencies: [Modules.CACHING, ContainerRegistrationKeys.LOGGER],
       options: {
         mfa: { encryption_key: process.env.AUTH_MFA_ENCRYPTION_KEY },
         providers: [
@@ -90,7 +90,7 @@ yarn migration:create      # after any change to src/models; never hand-write mi
 
 ## Gotchas
 
-- MFA challenges and OAuth state live in the Cache Module (`Modules.CACHE`), not the DB: challenge key `auth:mfa:challenge:<id>`; state defaults to a 1200s TTL and is deleted on first read (single-use). Without a cache dependency these paths throw `INVALID_ARGUMENT`.
+- MFA challenges and OAuth state live in the Caching Module (`Modules.CACHING`), not the DB: challenge key `auth:mfa:challenge:<id>`; state defaults to a 1200s TTL and is deleted on first read (single-use). Without a caching dependency these paths throw `INVALID_ARGUMENT`.
 - Every MFA code check (`verifyAuthMfaChallenge`, and `disableAuthMfa` / `generateAuthMfaRecoveryCodes` when they check a code) runs under a Locking Module lock (`Modules.LOCKING`) keyed on `auth:mfa:identity:<auth_identity_id>`, so concurrent requests can't share an attempt, and counts failures per identity in the cache (`auth:mfa:failed_attempts:<auth_identity_id>`) on top of each challenge's `attempts`. Past `identity_max_failed_attempts`, checks throw "Too many failed MFA attempts. Try again later." until the count expires. Without cache and locking dependencies these paths throw `INVALID_ARGUMENT`.
 - `generateAuthMfaRecoveryCodes` with `method` and `code` throws "Invalid MFA verification code" unless the code is valid; without them it doesn't check. `POST /auth/mfa/recovery-codes` always passes them, and `POST /auth/mfa/factors/:id/verify` returns the first set when it enables a factor.
 - A TOTP code is accepted once: the matched time step is stored as `provider_metadata.last_used_time_step` on the factor, and codes from that step or earlier are rejected. Tests that enroll and then verify a challenge need codes from different time steps.

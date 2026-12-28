@@ -215,6 +215,11 @@ export const troubleshootingSidebar = [
       },
       {
         type: "link",
+        path: "/troubleshooting/medusa-admin/error-occurred",
+        title: "An error occurred",
+      },
+      {
+        type: "link",
         path: "/troubleshooting/medusa-admin/build-error",
         title: "index.html Error",
       },

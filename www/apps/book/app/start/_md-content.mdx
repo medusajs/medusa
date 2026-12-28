@@ -230,18 +230,35 @@ Show the user:
 
 Omit the storefront line if the project has no storefront. Without a custom domain, the URLs are subdomains of `medusajs.app` (backend) and `medusajs.site` (storefront).
 
-Then ask the user: **"Would you like to set up the project on your machine so I can help you build custom features? (yes / no / later)"** Use your ask-question tool for this.
+Then ask the user: **"How would you like to build custom features for your store?"** Use your ask-question tool for this, with these options:
 
-- **Yes** → continue to Step 7.
-- **No / Later** → skip to Step 10. Tell the user they can ask you to set up the project locally at any time by fetching https://docs.medusajs.com/cloud/setup-locally.md.
+- **In an agent environment (recommended)**: I build and preview changes in an isolated copy of your store on Medusa Cloud, with nothing to install on your machine → continue to Step 7.
+- **On my machine**: I set up the project locally, for example if you want to edit and run the code yourself → skip to Step 8.
+- **Later** → skip to Step 11. Tell the user they can ask you to set up agent environments at any time by fetching https://docs.medusajs.com/cloud/ai-toolkit/agent-environments.md.
+
+Recommend agent environments unless the user says they want the code on their machine.
 
 ---
 
-## Step 7: Set Up the Project Locally
+## Step 7: Make Changes with Agent Environments
 
-Customizations are built locally, then pushed to the GitHub repository. Cloud deploys every push to the Production environment's branch, so the local setup is how the user builds on top of their store.
+Agent environments are the main way to build customizations. An agent environment is a short-lived copy of the Cloud project with a fork of its database and search data, and a sandbox where the repository is checked out on its own `medusa/<name>` branch. You change and run the code in the sandbox, the user previews the backend and storefront on public URLs, and you submit the changes as a GitHub pull request. Merging the pull request deploys the changes to Cloud.
 
-### 7a. Verify prerequisites
+You work in agent environments through the Medusa MCP server, so set it up now:
+
+1. Add the Medusa MCP server as explained in Step 11, using the commands for your agent.
+2. Ask the user to authenticate it now, and wait for them to confirm. On the consent page, the **Agent Environments** row shows that you can manage agent environments in their projects. They don't need to select deployed stores for this. Selecting the project's Production environment also lets you answer questions about the live store.
+3. If your agent loads MCP servers only when it starts, ask the user to restart it, then continue from this step.
+
+Then, fetch https://docs.medusajs.com/cloud/ai-toolkit/agent-environments.md and follow its steps from "Step 2: Load the Medusa Skills" through "Step 6: Hand Off to the User", for the project from Step 4. Don't stop after its hand-off. Continue to Step 9 instead, and skip Step 8 and Step 11.
+
+---
+
+## Step 8: Set Up the Project Locally
+
+With a local setup, the user builds customizations on their machine, then pushes them to the GitHub repository. Cloud deploys every push to the Production environment's branch.
+
+### 8a. Verify prerequisites
 
 Check each prerequisite. Only install if the check fails, and don't upgrade existing tools without asking the user.
 
@@ -257,7 +274,7 @@ If a prerequisite is missing, ask the user how they want to install it:
 - **Git**: `xcode-select --install` or `brew install git` on macOS, `sudo apt-get install -y git` on Debian/Ubuntu, or https://git-scm.com/downloads on Windows.
 - **PostgreSQL**: `brew install postgresql@16 && brew services start postgresql@16` on macOS, `sudo apt-get install -y postgresql && sudo systemctl enable --now postgresql` on Debian/Ubuntu, or https://www.postgresql.org/download/windows/ on Windows. If the user prefers Docker, follow https://docs.medusajs.com/cloud/setup-locally/docker.md instead of the rest of this step.
 
-### 7b. Clone the repository
+### 8b. Clone the repository
 
 Get the repository linked to the project:
 
@@ -275,11 +292,11 @@ cd <repo>
 
 If cloning fails because the user isn't authenticated with GitHub, point them to `gh auth login` (https://cli.github.com/) or to set up an SSH key, then retry.
 
-### 7c. Install and run the project
+### 8c. Install and run the project
 
 Resolve the two directories used below:
 
-- `<backend-dir>`: the `root_path` from Step 7b, without the leading `/`. If it's empty, the Medusa application is at the repository root. For starters, it's `apps/backend`.
+- `<backend-dir>`: the `root_path` from Step 8b, without the leading `/`. If it's empty, the Medusa application is at the repository root. For starters, it's `apps/backend`.
 - `<storefront-dir>`: for starters, `apps/storefront`. For an imported application, use the storefront root directory the user set in Step 4b, or ask the user. Skip the storefront steps if the project has no storefront.
 
 Fetch https://docs.medusajs.com/cloud/setup-locally.md and follow its steps from "Install Dependencies" to "Run the Storefront", using these directories wherever the guide uses `apps/backend` and `apps/storefront`. In short:
@@ -312,11 +329,11 @@ Your local setup uses its own database, so changes to local data don't affect yo
 
 ---
 
-## Step 8: Install Medusa Agent Skills
+## Step 9: Install Medusa Agent Skills
 
 Install skills so the agent has the right context for building Medusa features and storefronts.
 
-Run from the repository root:
+If you set up the project locally, run from the repository root. Otherwise, run from the current directory:
 
 ### Claude Code
 
@@ -356,7 +373,7 @@ Don't commit the installed skills unless the user asks to.
 
 ---
 
-## Step 9: Add the Docs MCP Server
+## Step 10: Add the Docs MCP Server
 
 The Docs MCP server gives the agent live access to the Medusa documentation. The server is public and doesn't require authentication. The connection method depends on the agent.
 
@@ -365,7 +382,8 @@ The Docs MCP server gives the agent live access to the Medusa documentation. The
 Run the following command to add the MCP server to the Claude Code agent:
 
 ```bash
-claude mcp add --transport http medusa https://docs.medusajs.com/mcp
+claude mcp add --transport http medusa-docs \
+  https://docs.medusajs.com/mcp
 ```
 
 ### Cursor
@@ -375,7 +393,7 @@ Add the following to `.cursor/mcp.json` (project) or the user's Cursor settings:
 ```json
 {
   "mcpServers": {
-    "medusa": {
+    "medusa-docs": {
       "url": "https://docs.medusajs.com/mcp"
     }
   }
@@ -389,7 +407,7 @@ Add the following to `.vscode/mcp.json`:
 ```json
 {
   "servers": {
-    "medusa": {
+    "medusa-docs": {
       "type": "http",
       "url": "https://docs.medusajs.com/mcp"
     }
@@ -403,20 +421,22 @@ Configure the agent to connect to the Streamable HTTP MCP server at `https://doc
 
 ---
 
-## Step 10: Add the Medusa MCP Server
+## Step 11: Add the Medusa MCP Server
 
-The Medusa MCP server gives the agent access to the user's deployed store and Cloud project: commerce data (orders, products, customers), data from custom `GET` API routes, and Cloud data (deployments, build and runtime logs, environment variables). In environments the user gives write access, the agent can also create, update, and delete commerce data. This lets the agent answer questions about the live store, change its data, and debug deployments. Learn more at https://docs.medusajs.com/cloud/ai-toolkit/medusa-mcp.md.
+The Medusa MCP server gives the agent access to the user's deployed store and Cloud project: commerce data (orders, products, customers), data from custom `GET` API routes, and Cloud data (deployments, build and runtime logs, environment variables). In environments the user gives write access, the agent can also create, update, and delete commerce data, and manage Cloud resources, such as deployments, environment variables, and domains. This lets the agent answer questions about the live store, change its data, and debug deployments. Learn more at https://docs.medusajs.com/cloud/ai-toolkit/medusa-mcp.md.
+
+If you already added and authenticated the server in Step 7, skip this step.
 
 Add the MCP server but do not authenticate yet or block next steps. In the wrap up, remind the user to authenticate. When they authenticate, Cloud shows a consent page where they select the environments the agent can access, such as the Production environment of the project from Step 4, choose whether the agent can change data in each of them, and click **Approve**.
 
 ### Claude Code
 
 ```bash
-claude mcp add --transport http medusa-commerce \
+claude mcp add --transport http medusa \
   https://cloud.medusajs.com/mcp
 ```
 
-Then instruct the user to run `/mcp`, select the `medusa-commerce` server, and choose **Authenticate**.
+Then instruct the user to run `/mcp`, select the `medusa` server, and choose **Authenticate**.
 
 ### Cursor
 
@@ -425,14 +445,14 @@ Add the following to `.cursor/mcp.json` (project) or the user's Cursor settings:
 ```json
 {
   "mcpServers": {
-    "medusa-commerce": {
+    "medusa": {
       "url": "https://cloud.medusajs.com/mcp"
     }
   }
 }
 ```
 
-Then ask the user to open **Settings > Tools & MCPs** and click **Connect** next to the `medusa-commerce` server.
+Then ask the user to open **Settings > Tools & MCPs** and click **Connect** next to the `medusa` server.
 
 ### VS Code (with MCP support)
 
@@ -441,7 +461,7 @@ Add the following to `.vscode/mcp.json`:
 ```json
 {
   "servers": {
-    "medusa-commerce": {
+    "medusa": {
       "type": "http",
       "url": "https://cloud.medusajs.com/mcp"
     }
@@ -454,11 +474,11 @@ VS Code prompts the user to log in to their Medusa account when the server start
 ### Codex
 
 ```bash
-codex mcp add medusa-commerce \
+codex mcp add medusa \
   --url https://cloud.medusajs.com/mcp
 ```
 
-Then ask the user to run `codex mcp login medusa-commerce`.
+Then ask the user to run `codex mcp login medusa`.
 
 ### Gemini CLI
 
@@ -475,14 +495,15 @@ Configure the agent to connect to the Streamable HTTP MCP server at `https://clo
 
 ---
 
-## Step 11: Wrap Up
+## Step 12: Wrap Up
 
 Tell the user, in one short message:
 
 - Their ecommerce store is live on Medusa Cloud, with the URLs from Step 6.
+- If they set up agent environments: they can now build features by asking, and you build and preview them in the agent environment from Step 7. When they're happy with a change, you open a pull request, and merging it deploys the change to Cloud. Mention which preview settings got placeholder values, and that the agent environment sleeps after 30 minutes without use and is deleted after 7 days asleep.
 - If they set up the project locally: they can now build features by asking. The installed skills (`medusa-dev`, `ecommerce-storefront`) and the Docs MCP server give the agent everything it needs to add modules, API routes, admin UI, storefront pages, and integrations. Pushing to the repository's default branch deploys the changes to Cloud.
-- If they skipped the local setup: they can ask the agent to set it up at any time, or manage the store from the Medusa Admin.
-- Remind the user to authenticate the Medusa MCP server from the agent's MCP settings. It gives the agent access to the store's data and Cloud project. On the consent page, they must select the store's environment and whether the agent can change data in it.
+- If they chose to build later: they can ask the agent to set up agent environments or the local project at any time, or manage the store from the Medusa Admin.
+- If they didn't authenticate it in Step 7, remind the user to authenticate the Medusa MCP server from the agent's MCP settings. It gives the agent access to the store's data and Cloud project. On the consent page, they must select the store's environment and whether the agent can change data in it.
 - Suggest a question they can ask through the Medusa MCP server, such as "Why did my latest deployment fail?" or "Show me the 5 most recent orders in my store."
 - Before launch, they should follow the going-live checklist at https://docs.medusajs.com/cloud/going-live.md, such as adding a custom domain and setting up payment providers.
 - If any step was blocked due to execution mode or permissions, mention them in the message and tell the user how to re-run them.

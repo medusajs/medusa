@@ -153,9 +153,14 @@ export const ProductCreateForm = ({
         }[]
       }
     } catch (error) {
-      if (error instanceof Error) {
-        toast.error(error.message)
-      }
+      form.setError("media", {
+        type: "invalid_file",
+        message:
+          (error instanceof Error && error.message) ||
+          t("products.media.failedToUpload"),
+      })
+      setTab(Tab.DETAILS)
+      return
     }
 
     await mutateAsync(
@@ -353,7 +358,7 @@ export const ProductCreateForm = ({
               data-name={SAVE_DRAFT_BUTTON}
               size="small"
               type="submit"
-              isLoading={isPending}
+              isLoading={isPending || form.formState.isSubmitting}
               className="whitespace-nowrap"
             >
               {t("actions.saveAsDraft")}
@@ -361,7 +366,7 @@ export const ProductCreateForm = ({
             <PrimaryButton
               tab={tab}
               next={onNext}
-              isLoading={isPending}
+              isLoading={isPending || form.formState.isSubmitting}
               showInventoryTab={showInventoryTab}
             />
           </div>

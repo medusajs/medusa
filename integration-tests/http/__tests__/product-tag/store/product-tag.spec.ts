@@ -15,6 +15,8 @@ medusaIntegrationTestRunner({
     let tag2
     let publishableKey
     let storeHeaders
+    let retailChannel
+    let wholesaleChannel
 
     beforeAll(async () => {
       const container = getContainer()
@@ -22,6 +24,22 @@ medusaIntegrationTestRunner({
 
       publishableKey = await generatePublishableKey(container)
       storeHeaders = generateStoreHeaders({ publishableKey })
+
+      retailChannel = (
+        await api.post("/admin/sales-channels", { name: "retail" }, adminHeaders)
+      ).data.sales_channel
+      wholesaleChannel = (
+        await api.post(
+          "/admin/sales-channels",
+          { name: "wholesale" },
+          adminHeaders
+        )
+      ).data.sales_channel
+      await api.post(
+        `/admin/api-keys/${publishableKey.id}/sales-channels`,
+        { add: [retailChannel.id] },
+        adminHeaders
+      )
 
       tag1 = (
         await api.post(
@@ -100,7 +118,12 @@ medusaIntegrationTestRunner({
     })
 
     describe("published products", () => {
-      const createTaggedProduct = async (title, status, tagId) =>
+      const createTaggedProduct = async (
+        title,
+        status,
+        tagId,
+        channelId = retailChannel.id
+      ) =>
         (
           await api.post(
             "/admin/products",
@@ -108,6 +131,7 @@ medusaIntegrationTestRunner({
               title,
               status,
               tags: [{ id: tagId }],
+              sales_channels: [{ id: channelId }],
               options: [{ title: "size", values: ["one"] }],
               variants: [
                 {
@@ -125,6 +149,12 @@ medusaIntegrationTestRunner({
       const seed = async () => {
         await createTaggedProduct("draft product", "draft", tag1.id)
         await createTaggedProduct("published product", "published", tag1.id)
+        await createTaggedProduct(
+          "wholesale product",
+          "published",
+          tag1.id,
+          wholesaleChannel.id
+        )
       }
 
       const titlesOf = (tags, value) =>
@@ -176,10 +206,40 @@ medusaIntegrationTestRunner({
 
         expect(JSON.stringify(res.data)).not.toContain("draft product-sku")
         expect(JSON.stringify(res.data)).toContain("published product-sku")
+        expect(JSON.stringify(res.data)).not.toContain("wholesale product-sku")
       })
     })
 
     describe("GET /store/product-tags/:id", () => {
+      it("does not expand products outside the publishable key's sales channels", async () => {
+        await api.post(
+          "/admin/products",
+          {
+            title: "wholesale product",
+            status: "published",
+            tags: [{ id: tag1.id }],
+            sales_channels: [{ id: wholesaleChannel.id }],
+            options: [{ title: "size", values: ["one"] }],
+            variants: [
+              {
+                title: "one",
+                options: { size: "one" },
+                prices: [{ currency_code: "usd", amount: 10 }],
+              },
+            ],
+          },
+          adminHeaders
+        )
+
+        const res = await api.get(
+          `/store/product-tags/${tag1.id}?fields=*products`,
+          storeHeaders
+        )
+
+        expect(res.status).toEqual(200)
+        expect(res.data.product_tag.products).toEqual([])
+      })
+
       it("does not expand unpublished products", async () => {
         await api.post(
           "/admin/products",

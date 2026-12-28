@@ -110,6 +110,8 @@ export const PERMISSION_GROUPS: { id: string; resources: string[] }[] = [
     id: "system",
     resources: [
       "audit_log",
+      "event",
+      "event_payload",
       "file",
       "notification",
       "workflow_execution",

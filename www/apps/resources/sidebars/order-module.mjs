@@ -103,6 +103,16 @@ export const orderSidebar = [
             path: "/commerce-modules/order/order-totals",
             title: "Retrieve Order Totals",
           },
+          {
+            type: "link",
+            path: "/commerce-modules/order/secure-order-retrieval",
+            title: "Restrict Order Retrieval",
+          },
+          {
+            type: "link",
+            path: "/commerce-modules/order/secure-return-creation",
+            title: "Restrict Return Creation",
+          },
         ],
       },
       {

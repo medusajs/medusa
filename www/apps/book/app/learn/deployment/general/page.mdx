@@ -21,7 +21,7 @@ In this guide, you'll learn how to deploy your Medusa application to Cloud, and,
 
 When you deploy to Cloud, Medusa:
 
-- Creates the [server and worker instances](../../production/worker-mode/page.mdx) of your Medusa application.
+- Creates the server instances of your Medusa application, and separate [worker instances](../../production/worker-mode/page.mdx) for environments that use the Scale or Enterprise specs.
 - Provisions and connects the [PostgreSQL database](!cloud!/database) and [Redis](!cloud!/redis).
 - Sets up production modules and providers, such as the Redis Caching, Event, Locking, and Workflow Engine modules, and the S3 File Module Provider.
 - Auto-scales your application's resources based on the traffic it receives.

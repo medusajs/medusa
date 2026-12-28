@@ -16,6 +16,25 @@ import { normalizeName } from "../../utils/str-formatting.js"
 
 const singular = pluralize.singular
 
+const ACRONYMS = new Set([
+  "api",
+  "ean",
+  "hs",
+  "id",
+  "mfa",
+  "mid",
+  "rbac",
+  "sku",
+  "upc",
+  "url",
+])
+
+const ABBREVIATIONS: Record<string, string> = {
+  max: "maximum",
+  min: "minimum",
+  num: "numeric",
+}
+
 type TemplateOptions = {
   pluralIndicatorStr?: string
   parentName?: string
@@ -147,9 +166,9 @@ class KnowledgeBaseFactory {
     {
       endsWith: "_id",
       template: (str: string): string => {
-        const formatted = str.replace(/_id$/, "").split("_").join(" ")
+        const formatted = snakeToWords(str.replace(/_id$/, ""))
 
-        return `The associated ${formatted}'s ID.`
+        return `The ID of the associated ${formatted}.`
       },
       kind: [ts.SyntaxKind.PropertySignature],
     },
@@ -297,6 +316,213 @@ class KnowledgeBaseFactory {
         return `Find records whose property's value is less than or equal to the specified number or date.`
       },
       kind: [ts.SyntaxKind.PropertySignature],
+    },
+  ]
+  /**
+   * Summaries of object properties that aren't booleans or relations.
+   */
+  private propertySummaryKnowledgeBase: KnowledgeBase[] = [
+    {
+      // for example, starts_at and expires_at
+      pattern: /^[a-z]+s_at$/,
+      template: (str, options) =>
+        `The date the ${options?.parentName} ${str.replace(/_at$/, "")}.`,
+    },
+    {
+      // for example, canceled_at and last_used_at
+      pattern: /ed_at$/,
+      template: (str, options) =>
+        `The date the ${options?.parentName} was ${snakeToWords(
+          str.replace(/_at$/, "")
+        )}.`,
+    },
+    {
+      // for example, marked_shipped_by
+      pattern: /^marked_[a-z]+_by$/,
+      template: (str, options) =>
+        `The ID of the user that marked the ${options?.parentName} as ${str
+          .replace(/^marked_/, "")
+          .replace(/_by$/, "")}.`,
+    },
+    {
+      // for example, created_by
+      pattern: /^[a-z]+ed_by$/,
+      template: (str, options) =>
+        `The ID of the user that ${str.replace(/_by$/, "")} the ${
+          options?.parentName
+        }.`,
+    },
+    {
+      // for example, rules_count
+      pattern: /_count$/,
+      template: (str, options) =>
+        `The number of ${pluralize(
+          snakeToWords(str.replace(/_count$/, ""))
+        )} of the ${options?.parentName}.`,
+    },
+    {
+      // for example, a line item's product_title and variant_sku
+      pattern:
+        /^(product|variant)_(title|subtitle|description|type|collection|handle|sku|barcode|option_values)$/,
+      template: (str, options) => {
+        const [relation, ...property] = str.split("_")
+        if (options?.parentName?.includes(relation)) {
+          return
+        }
+
+        return `The ${this.formatWords(property.join(" "))} of the ${
+          options?.parentName
+        }'s ${relation}.`
+      },
+    },
+    {
+      exact: "external_id",
+      template: (_str, options) =>
+        `The ID of the ${options?.parentName} in an external system.`,
+    },
+    {
+      exact: "display_id",
+      template: (_str, options) =>
+        `The display ID of the ${options?.parentName}.`,
+    },
+    {
+      exact: "reference",
+      template: (_str, options) =>
+        `The type of record that the ${options?.parentName} references.`,
+    },
+    {
+      exact: "reference_id",
+      template: (_str, options) =>
+        `The ID of the record that the ${options?.parentName} references.`,
+    },
+    {
+      exact: "country_code",
+      template: (_str, options) =>
+        `The ISO 2 country code of the ${options?.parentName}. For example, \`us\`.`,
+    },
+    {
+      exact: "currency_code",
+      template: (_str, options) =>
+        `The ISO 3 currency code of the ${options?.parentName}. For example, \`usd\`.`,
+    },
+    {
+      exact: "iso_2",
+      template: (_str, options) =>
+        `The two-letter ISO code of the ${options?.parentName}.`,
+    },
+    {
+      exact: "iso_3",
+      template: (_str, options) =>
+        `The three-letter ISO code of the ${options?.parentName}.`,
+    },
+    {
+      exact: "address_1",
+      template: (_str, options) =>
+        `The first line of the ${options?.parentName}.`,
+    },
+    {
+      exact: "address_2",
+      template: (_str, options) =>
+        `The second line of the ${options?.parentName}.`,
+    },
+    {
+      exact: "phone",
+      template: (_str, options) =>
+        `The phone number of the ${options?.parentName}.`,
+    },
+    {
+      exact: "thumbnail",
+      template: (_str, options) =>
+        `The URL of the ${options?.parentName}'s thumbnail.`,
+    },
+    {
+      exact: "compare_at_unit_price",
+      template: (_str, options) =>
+        `The original unit price of the ${options?.parentName} before a promotion or sale.`,
+    },
+    {
+      exact: "used",
+      template: (_str, options) =>
+        `How much of the ${options?.parentName} has been used.`,
+    },
+    {
+      exact: "redacted",
+      template: (_str, options) =>
+        `The redacted form of the ${options?.parentName}.`,
+    },
+  ]
+  /**
+   * Summaries of boolean object properties.
+   */
+  private booleanSummaryKnowledgeBase: KnowledgeBase[] = [
+    {
+      exact: "allow_backorder",
+      template: (_str, options) =>
+        `Whether backorders are allowed for the ${options?.parentName}.`,
+    },
+    {
+      exact: "manage_inventory",
+      template: (_str, options) =>
+        `Whether inventory is managed for the ${options?.parentName}.`,
+    },
+    {
+      exact: "automatic_taxes",
+      template: (_str, options) =>
+        `Whether taxes are calculated automatically for the ${options?.parentName}.`,
+    },
+    {
+      exact: "no_notification",
+      template: (_str, options) =>
+        `Whether notifications are disabled for the ${options?.parentName}.`,
+    },
+    {
+      exact: "is_giftcard",
+      template: (_str, options) =>
+        `Whether the ${options?.parentName} is a gift card.`,
+    },
+    {
+      // for example, is_default_shipping
+      pattern: /^is_default_/,
+      template: (str, options) =>
+        `Whether the ${options?.parentName} is the default for ${snakeToWords(
+          str.replace(/^is_default_/, "")
+        )}.`,
+    },
+    {
+      // for example, is_default and is_system_default
+      pattern: /^is_([a-z]+_)*default$/,
+      template: (str, options) =>
+        `Whether the ${options?.parentName} is the ${snakeToWords(
+          str.replace(/^is_/, "")
+        )}.`,
+    },
+    {
+      // for example, is_custom_price
+      pattern: /^is_custom_/,
+      template: (str, options) =>
+        `Whether the ${options?.parentName} has a ${snakeToWords(
+          str.replace(/^is_/, "")
+        )}.`,
+    },
+    {
+      // for example, has_account
+      pattern: /^has_/,
+      template: (str, options) => {
+        const name = snakeToWords(str.replace(/^has_/, ""))
+        if (pluralize.isPlural(name)) {
+          return `Whether the ${options?.parentName} has ${name}.`
+        }
+
+        const article = /^[aeiou]/.test(name) ? "an" : "a"
+
+        return `Whether the ${options?.parentName} has ${article} ${name}.`
+      },
+    },
+    {
+      // for example, accepted and discountable
+      pattern: /^[a-z]+(ed|able)$/,
+      template: (str, options) =>
+        `Whether the ${options?.parentName} is ${str}.`,
     },
   ]
   private functionSummaryKnowledgeBase: KnowledgeBase[] = [
@@ -987,24 +1213,53 @@ class KnowledgeBaseFactory {
       classOrInterfaceName?: string
     }
   }): string {
-    let summary = this.tryToGetSummary(retrieveOptions)
+    const { str, kind } = retrieveOptions
+    const templateOptions = {
+      ...retrieveOptions.templateOptions,
+      parentName: this.formatWords(
+        retrieveOptions.templateOptions?.parentName || "{name}"
+      ),
+    }
+
+    const summary =
+      (!isClassOrInterface &&
+        this.tryToFindInKnowledgeBase({
+          str,
+          templateOptions,
+          knowledgeBase: isBoolean
+            ? this.booleanSummaryKnowledgeBase
+            : this.propertySummaryKnowledgeBase,
+        })) ||
+      this.tryToGetSummary({ str, kind, templateOptions })
 
     if (summary) {
       return summary
     }
 
     if (isClassOrInterface) {
-      summary = `The associated ${classOrInterfaceName}.`
-    } else if (isBoolean) {
-      summary = `Whether the ${retrieveOptions.templateOptions
-        ?.parentName} ${snakeToWords(retrieveOptions.str)}.`
-    } else {
-      summary = `The ${snakeToWords(
-        retrieveOptions.str
-      )} of the ${retrieveOptions.templateOptions?.parentName}`
+      return `The associated ${this.formatWords(classOrInterfaceName || "")}.`
     }
 
-    return summary
+    const words = this.formatWords(snakeToWords(str))
+
+    return isBoolean
+      ? `Whether the ${templateOptions.parentName} ${words}.`
+      : `The ${words} of the ${templateOptions.parentName}.`
+  }
+
+  /**
+   * Capitalize acronyms and expand abbreviations.
+   *
+   * @param str - The lowercase words to format.
+   * @returns The formatted words.
+   */
+  private formatWords(str: string): string {
+    return str
+      .split(" ")
+      .map((word) =>
+        ACRONYMS.has(word) ? word.toUpperCase() : ABBREVIATIONS[word] || word
+      )
+      .join(" ")
   }
 }
 

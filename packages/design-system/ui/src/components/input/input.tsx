@@ -32,7 +32,12 @@ const inputVariants = cva({
 interface InputProps
   extends
     VariantProps<typeof inputVariants>,
-    Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {}
+    Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
+  translations?: {
+    showPassword?: string
+    hidePassword?: string
+  }
+}
 
 /**
  * This component is based on the `input` element and supports all of its props
@@ -46,6 +51,11 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
        * The input's size.
        */
       size = "base",
+      /**
+       * An optional object of words to use in the input.
+       * Use this to override the default words, or translate them into another language.
+       */
+      translations,
       ...props
     }: InputProps,
     ref
@@ -104,7 +114,9 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
               }}
             >
               <span className="sr-only">
-                {typeState === "password" ? "Show password" : "Hide password"}
+                {typeState === "password"
+                  ? translations?.showPassword ?? "Show password"
+                  : translations?.hidePassword ?? "Hide password"}
               </span>
               {typeState === "password" ? <Eye /> : <EyeSlash />}
             </button>

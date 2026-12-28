@@ -7,6 +7,7 @@ import {
 import { MedusaModule } from "@medusajs/modules-sdk"
 import {
   buildOrder,
+  ContainerRegistrationKeys,
   isDefined,
   isPresent,
   MedusaError,
@@ -128,6 +129,16 @@ export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
       allFields.delete(field)
       starFields.delete(field)
     })
+    notAllowedFields.push(...disallowedFields)
+  }
+
+  if (notAllowedFields.length && req?.scope) {
+    const removedFields = [...new Set(notAllowedFields)].join(", ")
+    req.scope
+      .resolve(ContainerRegistrationKeys.LOGGER)
+      .debug(
+        `Fields removed from the query on ${req.method} ${req.path} because they aren't allowed: ${removedFields}`
+      )
   }
 
   // TODO: maintain backward compatibility, remove in the future
@@ -149,7 +160,23 @@ export async function prepareListQuery<T extends RequestQueryFields, TEntity>(
       orderBy = { [order]: "ASC" }
     }
 
-    if (allowed.length && !allowed.includes(orderField)) {
+    const parsedOrderFields = {
+      fields: new Set([orderField]),
+      starFields: new Set<string>(),
+    }
+    const orderFilters = disallowed.length
+      ? [...filters, new DisallowedFieldFilter({ disallowed })]
+      : filters
+    const notAllowedOrderFields = await promiseAll(
+      orderFilters.map((f) =>
+        f.getNotAllowedFields({
+          entity: entity as string,
+          parsedFields: parsedOrderFields,
+        })
+      )
+    )
+
+    if (notAllowedOrderFields.flat().length) {
       throw new MedusaError(
         MedusaError.Types.INVALID_DATA,
         `Order field ${orderField} is not valid`

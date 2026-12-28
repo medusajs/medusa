@@ -8,7 +8,7 @@ Widgets and UI routes are declared with `@medusajs/admin-sdk`. This package supp
 
 - `@medusajs/dashboard/components`: `LayoutComposer`, `DataTable`, `DataGrid`, `ActionMenu`, `RouteDrawer`, `RouteFocusModal`, `StackedDrawer`, `StackedFocusModal`, `useRouteModal`, `Form`, `Combobox`, `SectionRow`, `JsonViewSection`, product table cells, ...
 - `@medusajs/dashboard/hooks`: TanStack Query hooks per resource (`useProducts`, `useOrder`, `useRegions`, ...) and their query key factories (`productsQueryKeys`, ...), plus `useQueryParams`, `useDate`, `useComboboxData`.
-- `@medusajs/dashboard/lib`: `defineCellRenderer`, `defineSearchEntity`, `formatCurrency`, `getStylizedAmount`, address and validation helpers.
+- `@medusajs/dashboard/lib`: `defineCellRenderer`, `defineSearchEntity`, `formatCurrency`, `getStylizedAmount`, `countries`, `getCountryDisplayName`, `formatLocaleCode`, address and validation helpers.
 - `@medusajs/dashboard` (root): types `Resources` (for i18next type augmentation) and `DashboardPlugin`.
 
 Only what `src/exports/*` re-exports is public. Never deep-import from `src/`.
@@ -59,6 +59,7 @@ Docs:
 - Detail and list pages render `LayoutComposer` with `widgetsZonePrefix` set to the page's injection zone and wrap each core section in `<LayoutComposer.Entry id="...">`.
 - `src/hooks/api/modules.tsx`: `useIsModuleInstalled(key)` / `isModuleInstalled(modules, key)` read `GET /admin/modules`, which lists only modules that loaded (a licensed module doesn't load without its license). Keys: `RBAC_MODULE_KEY` (`"rbac"`), `AUDIT_MODULE_KEY` (`"audit"`).
 - `src/routes/audit-logs/`: read-only audit log pages at `/settings/audit-logs` and `/settings/audit-logs/:id`, behind `audit_log:read`. The Settings item shows only when `AUDIT_MODULE_KEY` is installed and the user can read `audit_log`; `common/audit-module-loader.ts` on the parent route throws a 404 so a direct URL without the module renders the not-found screen. `user` actors are shown by name and email (`common/use-audit-log-actor-users.ts`, one batched `useUsers` call, skipped without `user:read`); the ID shows on the detail page and as the fallback.
+- `src/routes/events/`: the Events pages at `/settings/events` (failed events, `/queue`, `/delivered`, `/subscribers`), `/settings/events/:id` (a failed event) and `/settings/events/delivered/:id`, behind `event:read`; retry needs `event:update`, discard `event:delete`, and revealing a payload `event_payload:read`. `useEventSummary` returns `summary: null` when the event bus doesn't store events, and only Subscribers works then. The queue is refreshed by hand: polling would keep an idle database awake.
 - `src/lib/client/client.ts`: JS SDK instance built from bundler defines `__BACKEND_URL__`, `__AUTH_TYPE__` (default `"session"`), `__JWT_TOKEN_STORAGE_KEY__`.
 - `src/i18n/translations/`: `en.json` is the source of truth; `$schema.json` is generated from it.
 
@@ -84,6 +85,8 @@ yarn i18n:sync missing
 
 - After adding or removing keys in `en.json`, run `yarn i18n:schema` and commit `$schema.json`; `src/i18n/translations/__tests__/validate-translations.spec.ts` validates every locale against it.
 - Add new strings to `en.json` only. Other locales are filled by the daily `.github/workflows/admin-i18n-sync.yml` workflow.
+- The official plugins keep their own strings in `packages/plugins/{draft-order,loyalty}/src/admin/i18n/json`, but also use keys from this `en.json` (`fields.*`, `actions.*`, `products.*`, some of `draftOrders.*` and `giftCards.*`, ...). Before renaming or removing a key that looks unused here, search `packages/plugins/*/src/admin` too.
+- `scripts/i18n/sync-translations.js` covers the dashboard and the plugins listed in its `PACKAGES`. When adding a plugin there, also add its directory to `TRANSLATION_DIRS` in `admin-i18n-sync.yml`. When adding a locale, add its file and `index.ts` entry to each plugin too.
 - A new `widgetsZonePrefix` on a core page also needs its zones added to `INJECTION_ZONES` in `@medusajs/admin-shared`. Do not add `.before` / `.after` zones; they are legacy.
 - Layout preferences are stored per `widgetsZonePrefix`, keyed by widget id and `LayoutComposer.Entry` id. Renaming an entry id drops users' saved placement for it.
 - The `src/exports/*` surface is documented API for extensions. Changing a signature breaks plugins; update the matching page under `www/apps/resources/app/admin-components`.
@@ -94,4 +97,7 @@ yarn i18n:sync missing
 - The roles permissions UI hardcodes two things from the RBAC module, both in `src/routes/roles/common/constants.ts`:
   - `PERMISSION_GROUPS` maps every core policy resource to a group (Orders, Products, ...). A resource missing from the map lands in the Custom group, next to plugin permissions. When a module adds a core resource, add it to a group and give it a label under `permissions.resources` in `en.json`; `common/__tests__/utils.spec.ts` fails until every entry of `CORE_POLICY_RESOURCES` (`@medusajs/types`) is in exactly one group.
   - `SUPER_ADMIN_ROLE_ID` mirrors `RBAC_SUPER_ADMIN_ROLE_ID` from `@medusajs/utils`, which the dashboard can't import. It hides the Delete action on that role; keep the two in sync.
+- The workflow pages (`src/routes/workflow-executions/`) need the `workflow_engine_v2` feature flag for everything but `legacy/`, which holds the list table and detail sections used without it, since the legacy workflow engine modules store less about each step. The legacy modules also reject fields such as `status`, so only request `EXECUTION_LIST_FIELDS` and `EXECUTION_DETAIL_FIELDS` with the flag on.
+- Pages show the executions of the v2 engine by polling: only the instance that runs a workflow streams its steps.
+- Show country names with `getCountryDisplayName(iso2)` from `src/lib/data/countries.ts`, not `display_name`. It localizes the name to the admin language with `Intl.DisplayNames`, while `display_name` (static list and API) is always English.
 - `yarn generate:static` writes `src/lib/currencies.ts`, but the app imports `src/lib/data/currencies.ts`. Move the output before relying on it.

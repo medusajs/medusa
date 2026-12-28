@@ -190,7 +190,7 @@ The following table lists the supported attributes for each rule scope:
       </Table.Cell>
       <Table.Cell>
 
-      `customer.groups.id`, `region.id`, `shipping_address.country_code`, `sales_channel_id`, `currency_code`
+      `customer.id`, `customer.groups.id`, `region.id`, `shipping_address.country_code`, `sales_channel_id`, `currency_code`
 
       </Table.Cell>
     </Table.Row>
@@ -232,6 +232,12 @@ The following table lists the supported attributes for each rule scope:
 </Table>
 
 To retrieve the supported attributes programmatically, use the [listRuleAttributes](/references/js_sdk/admin/Promotion/methods/js_sdk.admin.Promotion.listRuleAttributes) JS SDK method or the [List Rule Attribute Options](!api!/admin/promotions/list-potential-rule-attributes) Admin API route.
+
+<Note>
+
+When you use [RBAC](../../../enterprise/rbac/page.mdx), an admin user needs the `customer:read` policy, along with `promotion:read`, to use the `customer.id` attribute. Without it, the List Rule Attribute Options route doesn't return the attribute, the List Rule Value Options route returns a `403` error for it, and the values of existing `customer.id` rules show customer IDs instead of customer emails.
+
+</Note>
 
 ### Restrict a Promotion by Order Value
 

@@ -227,6 +227,17 @@ export const useRbacPolicyPermissions = () =>
 export const useAuditLogPermissions = () => useResourcePermissions("audit_log")
 
 /**
+ * Hook for checking event permissions. Retrying a failed event updates it.
+ */
+export const useEventPermissions = () => useResourcePermissions("event")
+
+/**
+ * Hook for checking permissions on event payloads, which can hold secrets.
+ */
+export const useEventPayloadPermissions = () =>
+  useResourcePermissions("event_payload")
+
+/**
  * Hook for checking API key-specific permissions.
  */
 export const useApiKeyPermissions = () => useResourcePermissions("api_key")

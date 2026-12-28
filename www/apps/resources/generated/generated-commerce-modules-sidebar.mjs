@@ -6465,16 +6465,16 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
             },
             {
               "loaded": true,
-              "type": "ref",
+              "type": "link",
+              "path": "/commerce-modules/order/secure-order-retrieval",
               "title": "Restrict Order Retrieval",
-              "path": "https://docs.medusajs.com/resources/commerce-modules/order/secure-order-retrieval",
               "children": []
             },
             {
               "loaded": true,
-              "type": "ref",
+              "type": "link",
+              "path": "/commerce-modules/order/secure-return-creation",
               "title": "Restrict Return Creation",
-              "path": "https://docs.medusajs.com/resources/commerce-modules/order/secure-return-creation",
               "children": []
             },
             {
@@ -12220,6 +12220,13 @@ const generatedgeneratedCommerceModulesSidebarSidebar = {
                       "type": "ref",
                       "title": "removeProductOptionsFromProductStep",
                       "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/removeProductOptionsFromProductStep",
+                      "children": []
+                    },
+                    {
+                      "loaded": true,
+                      "type": "ref",
+                      "title": "setProductOptionRanksStep",
+                      "path": "https://docs.medusajs.com/resources/references/medusa-workflows/steps/setProductOptionRanksStep",
                       "children": []
                     },
                     {

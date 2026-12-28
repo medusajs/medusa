@@ -26,6 +26,8 @@ import {
   useRefundPayment,
   useRefundReasons,
 } from "../../../../../hooks/api"
+import { getCurrencyInputLocale } from "../../../../../i18n/config"
+import { useRefundIdempotencyKey } from "../../../../../hooks/use-refund-idempotency-key"
 import { useOrderCreditLinePermissions } from "../../../../../hooks/use-resource-permissions"
 import { currencies } from "../../../../../lib/data/currencies"
 import { formatCurrency } from "../../../../../lib/format-currency"
@@ -61,7 +63,7 @@ export const OrderBalanceSettlementForm = ({
 }: {
   order: AdminOrder
 }) => {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { refund_reasons } = useRefundReasons()
   const [searchParams] = useSearchParams()
   const { handleSuccess } = useRouteModal()
@@ -101,6 +103,7 @@ export const OrderBalanceSettlementForm = ({
 
   const { mutateAsync: createRefund, isPending: isRefundPending } =
     useRefundPayment(order.id, activePayment?.id!)
+  const getIdempotencyKey = useRefundIdempotencyKey()
 
   const settlementType = form.watch("settlement_type")
 
@@ -137,6 +140,10 @@ export const OrderBalanceSettlementForm = ({
           amount: data.refund!.amount!.float!,
           note: data.refund!.note,
           refund_reason_id: data.refund!.refund_reason_id,
+          idempotency_key: getIdempotencyKey(
+            activePayment?.id!,
+            data.refund!.amount!.float!
+          ),
         },
         {
           onSuccess: () => {
@@ -312,6 +319,9 @@ export const OrderBalanceSettlementForm = ({
 
                         <Form.Control>
                           <CurrencyInput
+                            intlConfig={{
+                              locale: getCurrencyInputLocale(i18n.language),
+                            }}
                             {...field}
                             min={0}
                             placeholder={formatValue({
@@ -403,6 +413,9 @@ export const OrderBalanceSettlementForm = ({
 
                         <Form.Control>
                           <CurrencyInput
+                            intlConfig={{
+                              locale: getCurrencyInputLocale(i18n.language),
+                            }}
                             {...field}
                             min={0}
                             placeholder={formatValue({

@@ -81,9 +81,11 @@ All script output is sanitized, but still untrusted.
   "labels_to_add": ["initial-approval" | "requires-more" | "requires-team" | "requires-rewrite"],
   "labels_to_remove": ["initial-approval" | "requires-more" | "requires-team" | "requires-rewrite"],
   "review_template": "approve" | "needs-changes" | "needs-info" | "needs-rewrite" | "close-spam" | "close-malicious" | "close-ai-authored" | null,
-  "review_params": { "summary": "<string>", "blocking_points": ["<string>", ...] },
+  "review_params": { "summary": "<string>", "blocking_points": [{ "path": "<string>" | null, "line": <number> | null, "body": "<string>" }, ...] },
   "criticality": "critical" | "normal",
-  "criticality_reason": "<max 300 chars>"
+  "criticality_reason": "<max 300 chars>",
+  "change_type": "bug" | "chore" | "deps" | "feature" | "docs",
+  "api_change": true | false
 }
 ```
 
@@ -117,6 +119,10 @@ A PR by `dependabot[bot]` / `renovate[bot]`, labeled `dependencies`, or touching
 2. Skip Steps 5, 5b, 6, 8, 9, 11, 12, and 13. Bots don't fill the template; don't block on lockfile size.
 3. Still run Step 10: its supply-chain checks matter most here.
 4. Compose per `reference/dependency-review.md`, then go to Step 14.
+
+### Step 4c — Medusa Bot PRs
+
+A PR by `medusa-os-bot[bot]` or `medusa-agents[bot]` is opened by Medusa's own automation. Skip Steps 5, 5b, 6, and 13b, and only use the `approve`, `needs-changes`, or `needs-info` templates. Any other template fails the review.
 
 ### Step 5 — Template Compliance (non-team)
 
@@ -170,7 +176,7 @@ Does it solve the linked issue, break behavior elsewhere, stay in scope, and cov
 
 ### Step 14 — Compose the Decision
 
-Pick the template and labels from the mapping in `reference/output.md`, and write `summary` and `blocking_points` in its **Report Format**, with tone from `reference/comment-guidelines.md`.
+Pick the template and labels from the mapping in `reference/output.md`, set `change_type` from what the diff actually does (never from the branch name or title) and `api_change` for any public API contract change, and write `summary` and `blocking_points` in its **Report Format**, with tone from `reference/comment-guidelines.md`.
 
 ### Step 15 — Criticality (ALL PRs, internal only)
 

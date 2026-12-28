@@ -37,13 +37,17 @@ import {
   updateCartsStep,
   validateCartItemsStep,
   validateCartPaymentsStep,
+  validateCartShippingCountryStep,
   validateCartTaxCountryStep,
   validateShippingStep,
 } from "../steps"
 import { compensatePaymentIfNeededStep } from "../steps/compensate-payment-if-needed"
 import { reserveInventoryStep } from "../steps/reserve-inventory"
 import { completeCartFields } from "../utils/fields"
-import { prepareConfirmInventoryInput } from "../utils/prepare-confirm-inventory-input"
+import {
+  getPreferredLocationIdsByVariant,
+  prepareConfirmInventoryInput,
+} from "../utils/prepare-confirm-inventory-input"
 import {
   prepareAdjustmentsData,
   prepareLineItemData,
@@ -355,7 +359,7 @@ export const completeCartWorkflowId = "complete-cart"
 export const completeCartWorkflow = createWorkflow(
   {
     name: completeCartWorkflowId,
-    store: true,
+    durability: "full",
     idempotent: false,
     retentionTime: THREE_DAYS,
   },
@@ -431,22 +435,9 @@ export const completeCartWorkflow = createWorkflow(
         name: "shipping-options-query",
       })
 
-      // The stock locations the cart's selected shipping options ship from.
-      // Inventory is reserved at one of these first, when it stocks the item.
-      const preferredLocationIds = transform(
+      const preferredLocationIdsByVariant = transform(
         { cart: cartData.data, shippingOptions: shippingOptionsData.data },
-        ({ cart, shippingOptions }) => {
-          const locationByOptionId = new Map(
-            (shippingOptions ?? []).map((shippingOption) => [
-              shippingOption.id,
-              shippingOption.service_zone?.fulfillment_set?.location?.id,
-            ])
-          )
-
-          return (cart.shipping_methods ?? [])
-            .map((method) => locationByOptionId.get(method.shipping_option_id))
-            .filter((locationId): locationId is string => !!locationId)
-        }
+        getPreferredLocationIdsByVariant
       )
 
       validateShippingStep({
@@ -454,6 +445,7 @@ export const completeCartWorkflow = createWorkflow(
         shippingOptions: shippingOptionsData.data,
       })
 
+      validateCartShippingCountryStep({ cart: cartData.data })
       validateCartTaxCountryStep({ cart: cartData.data })
 
       const { variants, sales_channel_id } = transform(
@@ -587,7 +579,7 @@ export const completeCartWorkflow = createWorkflow(
             sales_channel_id,
             variants,
             items: reservationItemsData,
-            preferred_location_ids: preferredLocationIds,
+            preferred_location_ids_by_variant: preferredLocationIdsByVariant,
           },
         },
         prepareConfirmInventoryInput

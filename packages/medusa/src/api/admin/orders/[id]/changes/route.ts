@@ -7,6 +7,7 @@ import {
   AuthenticatedMedusaRequest,
   MedusaResponse,
 } from "@medusajs/framework/http"
+import { stripOrderTransferTokens } from "../../../utils/strip-order-transfer-tokens"
 
 export const GET = async (
   req: AuthenticatedMedusaRequest<HttpTypes.AdminOrderChangesFilters>,
@@ -28,5 +29,10 @@ export const GET = async (
 
   const order_changes = await remoteQuery(queryObject)
 
-  res.status(200).json({ order_changes })
+  res.status(200).json({
+    order_changes: order_changes.map((orderChange) => ({
+      ...orderChange,
+      actions: stripOrderTransferTokens(orderChange.actions),
+    })),
+  })
 }

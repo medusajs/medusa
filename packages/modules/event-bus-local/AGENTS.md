@@ -14,7 +14,7 @@ await eventBus.emit({ name: "brand.created", data: { id: brand.id } })
 await eventBus.emit({ name: "digest.ready", data: {} }, { delay: 5000 }) // ms
 ```
 
-- Methods: `emit(message | message[], options?)`, `subscribe(event, subscriber, context?)` (supports `"*"`), `unsubscribe`, `releaseGroupedEvents(eventGroupId)`, `clearGroupedEvents(eventGroupId, { eventNames? })`, plus `addInterceptor` from `AbstractEventBusModuleService`.
+- Methods: `emit(message | message[], options?)`, `subscribe(event, subscriber, context?)` (supports `"*"`; `context.inProcess: true` makes it an in-process subscriber, see Gotchas), `unsubscribe`, `releaseGroupedEvents(eventGroupId)`, `clearGroupedEvents(eventGroupId, { eventNames? })`, plus `addInterceptor` from `AbstractEventBusModuleService`.
 - No data models, events of its own, links, or providers.
 - Docs: https://docs.medusajs.com/resources/infrastructure-modules/event/local.md, https://docs.medusajs.com/resources/infrastructure-modules/event.md
 
@@ -34,10 +34,14 @@ yarn test:integration      # integration-tests/__tests__/index.spec.ts
 yarn test:integration -t "<test name>"
 ```
 
+The contract suite shared with the other event bus providers lives in `integration-tests/modules` (`helpers/event-bus-contract/`). It asserts the behavior this provider declares in `providers.ts` where providers differ, so a behavior change updates that declaration.
+
 ## Gotchas
 
 - The `EventEmitter` is a module-level singleton shared by every instance in the process, and events never leave the process: no delivery to other server/worker instances, no persistence, no retries.
 - Subscriber errors are caught and logged, never rethrown or retried.
 - `"*"` listeners are counted at emit time: a `"*"` subscriber added after `emit` (during a delay) won't receive that event.
 - Grouped events are JSON round-tripped on release, so non-JSON data (Dates, class instances) in `data` is serialized. Only `metadata` dates are restored.
+- A message's own `options` are ignored: `emit` replaces them with its second argument, so a per-message `delay` doesn't apply (the Redis and Postgres providers read message options over the emit's).
 - Messages with `options.internal` (e.g. module mutation events) are not logged as "Processing ...".
+- In-process subscribers (`subscribe(..., { inProcess: true })`) are not registered on the `EventEmitter`. They run when `emit` is called (ignoring `delay`) or when their group is released, never for a cleared group. `emit` doesn't wait for them, and their errors are logged.

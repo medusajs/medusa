@@ -247,6 +247,9 @@ export const CORE_POLICY_RESOURCES = [
 
   // System
   "audit_log",
+  "event",
+  // Reading what an event's subscribers receive, which can hold secrets.
+  "event_payload",
   "file",
   "notification",
   "workflow_execution",

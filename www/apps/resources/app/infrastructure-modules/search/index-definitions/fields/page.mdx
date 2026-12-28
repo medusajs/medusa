@@ -466,7 +466,7 @@ export const productIndex = defineSearchIndex({
 })
 ```
 
-In this example, a query can filter on `created_at` and order results by it with `pagination.order`. Adding `facetable()` would also let a query summarize the matched documents by date brackets.
+In this example, a query can filter on `created_at` and order results by it with `pagination.order`. A filter value on a date field can be a `Date` object or an ISO string, such as `{ created_at: { $gte: "2024-01-01T00:00:00Z" } }`. Adding `facetable()` would also let a query summarize the matched documents by date brackets.
 
 ---
 

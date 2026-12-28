@@ -9,10 +9,14 @@ import {
   MedusaCloudOptions,
 } from "@medusajs/types"
 import {
+  LEGACY_WORKFLOW_ENGINE_PACKAGE_NAMES,
   MODULE_PACKAGE_NAMES,
   Modules,
+  POSTGRES_EVENT_BUS_MODULE_PACKAGE_NAME,
   REVERSED_MODULE_PACKAGE_NAMES,
   TEMPORARY_REDIS_MODULE_PACKAGE_NAMES,
+  WORKFLOW_ENGINE_V2_FLAG,
+  WORKFLOWS_MODULE_PACKAGE_NAME,
 } from "../modules-sdk"
 import { LicenseFeature, loadLicense } from "../license"
 import { isObject } from "./is-object"
@@ -22,6 +26,7 @@ import { normalizeImportPathWithSource } from "./normalize-import-path-with-sour
 import { resolveExports } from "./resolve-exports"
 import { resolveFromProject } from "./resolve-from-project"
 import { tryConvertToNumber } from "./try-convert-to-number"
+import { isWorkflowEngineV2Enabled } from "../feature-flags/workflow-engine-v2"
 
 const MEDUSA_CLOUD_EXECUTION_CONTEXT = "medusa-cloud"
 const DEFAULT_SECRET = "supersecret"
@@ -120,7 +125,8 @@ export function defineConfig(config: InputConfig = {}): ConfigModule {
     options,
     config.projectConfig,
     projectDir,
-    projectConfig?.cloud
+    projectConfig?.cloud,
+    isWorkflowEngineV2Enabled(config.featureFlags ?? {})
   )
   applyCloudOptionsToModules(modules, projectConfig?.cloud, adminConfig)
   const plugins = resolvePlugins(config.plugins)
@@ -311,8 +317,13 @@ function resolveModules(
   { isCloud }: { isCloud: boolean },
   projectConfig: InputConfig["projectConfig"],
   projectDir: string = process.cwd(),
-  cloudOptions?: MedusaCloudOptions
+  cloudOptions?: MedusaCloudOptions,
+  workflowEngineV2: boolean = false
 ): Exclude<ConfigModule["modules"], undefined> {
+  const workflowEngine = workflowEngineV2
+    ? WORKFLOWS_MODULE_PACKAGE_NAME
+    : MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE]
+
   const authMfaEncryptionKey = process.env.AUTH_MFA_ENCRYPTION_KEY
   const authModuleOptions = {
     mfa: {
@@ -412,9 +423,9 @@ function resolveModules(
 
   const defaultModules = [
     ...sharedModules,
-    { resolve: MODULE_PACKAGE_NAMES[Modules.CACHE] },
+    { resolve: MODULE_PACKAGE_NAMES[Modules.CACHING] },
     { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] },
-    { resolve: MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE] },
+    { resolve: workflowEngine },
     { resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING] },
 
     {
@@ -456,24 +467,24 @@ function resolveModules(
   if (process.env.REDIS_URL) {
     cloudModules.push(
       ...[
-        {
-          resolve:
-            TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE],
-          options: {
-            redis: { redisUrl: process.env.REDIS_URL },
-          },
-        },
-        {
-          resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.CACHE],
-          options: { redisUrl: process.env.REDIS_URL },
-        },
-        {
-          resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
-          options: {
-            redisUrl: process.env.REDIS_URL,
-            workerOptions: { concurrency: 1 },
-          },
-        },
+        workflowEngineV2
+          ? {
+              resolve: WORKFLOWS_MODULE_PACKAGE_NAME,
+              options: {
+                notifier: { type: "redis", url: process.env.REDIS_URL },
+                // Cloud's database pooler supports protocol-level prepared
+                // statements.
+                preparedStatements: true,
+              },
+            }
+          : {
+              resolve:
+                TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE],
+              options: {
+                redis: { redisUrl: process.env.REDIS_URL },
+              },
+            },
+        cloudEventBus(),
         {
           resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING],
           options: {
@@ -494,9 +505,8 @@ function resolveModules(
   } else {
     cloudModules.push(
       ...[
-        { resolve: MODULE_PACKAGE_NAMES[Modules.CACHE] },
-        { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] },
-        { resolve: MODULE_PACKAGE_NAMES[Modules.WORKFLOW_ENGINE] },
+        cloudEventBus(),
+        { resolve: workflowEngine },
         { resolve: MODULE_PACKAGE_NAMES[Modules.LOCKING] },
       ]
     )
@@ -510,7 +520,8 @@ function resolveModules(
     cloudModules.push({ resolve: MODULE_PACKAGE_NAMES[Modules.AUDIT] })
   }
 
-  if (process.env.CACHE_REDIS_URL) {
+  const cachingRedisUrl = process.env.CACHE_REDIS_URL || process.env.REDIS_URL
+  if (cachingRedisUrl) {
     cloudModules.push({
       resolve: MODULE_PACKAGE_NAMES[Modules.CACHING],
       options: {
@@ -520,12 +531,14 @@ function resolveModules(
             resolve: "@medusajs/medusa/caching-redis",
             is_default: true,
             options: {
-              redisUrl: process.env.CACHE_REDIS_URL,
+              redisUrl: cachingRedisUrl,
             },
           },
         ],
       },
     })
+  } else {
+    cloudModules.push({ resolve: MODULE_PACKAGE_NAMES[Modules.CACHING] })
   }
 
   /**
@@ -565,7 +578,144 @@ function resolveModules(
 
   applyDefaultAuthMfaOptions(modules, authModuleOptions)
 
-  return transformModules(modules, projectDir)
+  const resolvedModules = transformModules(
+    workflowEngineV2 ? replaceLegacyWorkflowEngines(modules) : modules,
+    projectDir
+  )
+  if (isCloud) {
+    addRedisEventBusDrain(resolvedModules)
+  }
+  return resolvedModules
+}
+
+/**
+ * The key of the Redis event bus registered to drain its queue after a switch
+ * to another event bus.
+ */
+const REDIS_EVENT_BUS_DRAIN_KEY = "event_bus_redis_drain"
+
+/**
+ * The event bus on Cloud. `MEDUSA_CLOUD_EVENT_BUS` picks it, so the platform
+ * can roll the Postgres event bus out: `postgres` or `redis`. Unset, it is
+ * the Redis event bus when `REDIS_URL` is set, and the local one otherwise.
+ */
+function cloudEventBus(): InputConfigModules[number] {
+  const choice = process.env.MEDUSA_CLOUD_EVENT_BUS
+  if (choice === "postgres") {
+    return { resolve: POSTGRES_EVENT_BUS_MODULE_PACKAGE_NAME }
+  }
+  if (choice && choice !== "redis") {
+    console.warn(
+      `MEDUSA_CLOUD_EVENT_BUS is "${choice}", which isn't an event bus: use "postgres" or "redis". Using the default event bus.`
+    )
+  }
+  if (!process.env.REDIS_URL) {
+    if (choice === "redis") {
+      console.warn(
+        `MEDUSA_CLOUD_EVENT_BUS is "redis", but REDIS_URL isn't set. Using the local event bus.`
+      )
+    }
+    return { resolve: MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] }
+  }
+  return {
+    resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
+    options: {
+      redisUrl: process.env.REDIS_URL,
+      workerOptions: { concurrency: 1 },
+    },
+  }
+}
+
+/**
+ * On Cloud, with `MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE=redis`, a project that
+ * switched from the Redis event bus to another one keeps the Redis event bus
+ * registered in drain mode, delivering the events left in its queue with the
+ * new event bus's subscribers for 10 minutes after each start. The platform
+ * sets it for the switch, and removes it once the queue is drained.
+ */
+function addRedisEventBusDrain(
+  modules: Exclude<ConfigModule["modules"], undefined>
+) {
+  const drainMode = process.env.MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE
+  if (!drainMode) {
+    return
+  }
+  if (drainMode !== "redis") {
+    console.warn(
+      `Unknown MEDUSA_CLOUD_EVENT_BUS_DRAIN_MODE "${drainMode}": only "redis" is supported. No event bus is drained.`
+    )
+    return
+  }
+  const eventBus = modules[Modules.EVENT_BUS]
+  const resolve =
+    isObject(eventBus) && "resolve" in eventBus ? eventBus.resolve : undefined
+  if (
+    !process.env.REDIS_URL ||
+    resolve === TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS] ||
+    resolve === "@medusajs/event-bus-redis" ||
+    REDIS_EVENT_BUS_DRAIN_KEY in modules
+  ) {
+    return
+  }
+
+  modules[REDIS_EVENT_BUS_DRAIN_KEY] = {
+    resolve: TEMPORARY_REDIS_MODULE_PACKAGE_NAMES[Modules.EVENT_BUS],
+    options: {
+      redisUrl: process.env.REDIS_URL,
+      workerOptions: { concurrency: 1 },
+      drainOnly: true,
+    },
+  }
+}
+
+/**
+ * With the "workflow_engine_v2" feature flag on, the in-memory and Redis
+ * workflow engines are replaced by the workflows module. A Redis URL configured for the old engine is kept as the new
+ * module's notifier; its queue and worker options have no equivalent.
+ */
+function replaceLegacyWorkflowEngines(
+  modules: InputConfigModules
+): InputConfigModules {
+  return modules.map((moduleConfig) => {
+    const resolve = "resolve" in moduleConfig ? moduleConfig.resolve : undefined
+    if (
+      !isString(resolve) ||
+      !LEGACY_WORKFLOW_ENGINE_PACKAGE_NAMES.includes(resolve)
+    ) {
+      return moduleConfig
+    }
+
+    const options = asRecord(moduleConfig.options)
+    const redis = asRecord(options.redis)
+    const redisUrl = (redis.url ?? redis.redisUrl ?? options.url) as
+      string | undefined
+    const replacement = WORKFLOWS_MODULE_PACKAGE_NAME
+
+    console.warn(
+      `The "${WORKFLOW_ENGINE_V2_FLAG.key}" feature flag is on, so the workflow engine module "${resolve}" is replaced by "${replacement}". ` +
+        (redisUrl
+          ? "Its Redis URL is used to notify workers; its queue and worker options are ignored. "
+          : "") +
+        "It is used again when the flag is off."
+    )
+    const clientOptions = asRecord(redis.options ?? redis.redisOptions)
+    if (redisUrl && Object.keys(clientOptions).length) {
+      console.warn(
+        `WARNING: the Redis client options of "${resolve}" (${Object.keys(
+          clientOptions
+        ).join(", ")}) are not kept. ` +
+          "The workflows module connects to the same Redis URL without them, which can fail or skip settings such as TLS. " +
+          'Set the workflows module\'s `notifier` option yourself, with a URL that carries what the connection needs (such as "rediss://" for TLS).'
+      )
+    }
+
+    const { key } = moduleConfig as { key?: string }
+    return {
+      ...(key ? { key } : {}),
+      resolve: replacement,
+      options: redisUrl ? { notifier: { type: "redis", url: redisUrl } } : {},
+    } as InputConfigModules[number]
+  })
 }
 
 function normalizeProjectConfig(

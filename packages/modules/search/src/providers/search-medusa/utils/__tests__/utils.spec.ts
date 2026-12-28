@@ -472,7 +472,7 @@ describe("Medusa search utilities", () => {
     ])
   })
 
-  it("builds stats facets as min/max rank queries plus separate Count and Sum aggregations", () => {
+  it("builds a stats facet as one Min/Max/Count/Sum/Avg aggregation", () => {
     const queries = buildFacetQueries(
       {
         index: definition,
@@ -485,40 +485,15 @@ describe("Medusa search utilities", () => {
       plan
     )
 
-    expect(queries).toHaveLength(4)
-    expect(queries.map((query) => query.stats)).toEqual([
-      "min",
-      "max",
-      "count",
-      "sum",
-    ])
-
-    const present: unknown = [
-      "And",
-      [
-        ["title", "ContainsAllTokens", "chair"],
-        ["price", "NotEq", null],
-      ],
-    ]
-
+    expect(queries).toHaveLength(1)
     expect(queries[0].query).toEqual({
-      rank_by: ["price", "asc"],
-      limit: 1,
-      include_attributes: ["price"],
-      filters: present,
-    })
-    expect(queries[1].query).toEqual({
-      rank_by: ["price", "desc"],
-      limit: 1,
-      include_attributes: ["price"],
-      filters: present,
-    })
-    expect(queries[2].query).toEqual({
-      aggregate_by: { count: ["Count"] },
-      filters: ["title", "ContainsAllTokens", "chair"],
-    })
-    expect(queries[3].query).toEqual({
-      aggregate_by: { sum: ["Sum", "price"] },
+      aggregate_by: {
+        min: ["Min", "price"],
+        max: ["Max", "price"],
+        count: ["Count"],
+        sum: ["Sum", "price"],
+        avg: ["Avg", "price"],
+      },
       filters: ["title", "ContainsAllTokens", "chair"],
     })
   })
@@ -541,23 +516,27 @@ describe("Medusa search utilities", () => {
       plan
     )
 
-    expect(dated.map((query) => query.stats)).toEqual(["min", "max", "count"])
-    expect(dated[2].query.aggregate_by).toEqual({ count: ["Count"] })
+    expect(dated[0].query.aggregate_by).toEqual({
+      min: ["Min", "created_at"],
+      max: ["Max", "created_at"],
+      count: ["Count"],
+    })
     expect(
       parseFacetResults(numeric, [
-        { rows: [{ id: "prod_1", price: 10 }] },
-        { rows: [{ id: "prod_2", price: 80 }] },
-        { aggregations: { count: 3 } },
-        { aggregations: { sum: 90 } },
+        { aggregations: { min: 10, max: 80, count: 3, sum: 90, avg: 30 } },
       ])
     ).toEqual({
-      price: { type: "stats", min: 10, max: 80, count: 3, sum: 90 },
+      price: { type: "stats", min: 10, max: 80, count: 3, sum: 90, avg: 30 },
     })
     expect(
       parseFacetResults(dated, [
-        { rows: [{ id: "prod_1", created_at: "2024-01-15T00:00:00.000Z" }] },
-        { rows: [{ id: "prod_2", created_at: "2024-06-01T00:00:00.000Z" }] },
-        { aggregations: { count: 2 } },
+        {
+          aggregations: {
+            min: "2024-01-15T00:00:00.000Z",
+            max: "2024-06-01T00:00:00.000Z",
+            count: 2,
+          },
+        },
       ])
     ).toEqual({
       created_at: {
@@ -569,7 +548,7 @@ describe("Medusa search utilities", () => {
     })
   })
 
-  it("treats missing min/max rows as zero", () => {
+  it("treats aggregates omitted over all-null values as zero", () => {
     const queries = buildFacetQueries(
       {
         index: definition,
@@ -580,13 +559,9 @@ describe("Medusa search utilities", () => {
     )
 
     expect(
-      parseFacetResults(queries, [
-        { rows: [] },
-        { rows: [] },
-        { aggregations: { count: 0 } },
-      ])
+      parseFacetResults(queries, [{ aggregations: { count: 0, sum: 0 } }])
     ).toEqual({
-      price: { type: "stats", min: 0, max: 0, count: 0 },
+      price: { type: "stats", min: 0, max: 0, count: 0, sum: 0 },
     })
   })
 
@@ -990,6 +965,67 @@ describe("Medusa search utilities", () => {
           },
         ],
       })
+    })
+
+    it("ranks fragments by typo-tolerant matches when typo tolerance is on", () => {
+      const query = buildQueryPlan(
+        {
+          index: definition,
+          q: "red runing",
+          attributes_to_retrieve: ["title"],
+          search_options: {
+            typo_tolerance: true,
+            highlight: { fields: ["title"] },
+          },
+        },
+        plan
+      )
+
+      expect(
+        query.query.compute_attributes?.__medusa_highlight_0__[2]
+          .rank_fragments_by
+      ).toEqual([
+        "Sum",
+        [
+          ["$fragment", "BM25", "red runing"],
+          [
+            "Product",
+            0.01,
+            [
+              "$fragment",
+              "Fuzzy",
+              "runing",
+              {
+                max_edit_distance: [
+                  { min_query_chars: 6, distance: 1 },
+                  { min_query_chars: 9, distance: 2 },
+                ],
+                case_sensitive: false,
+              },
+            ],
+          ],
+        ],
+      ])
+    })
+
+    it("ranks fragments by BM25 only when no word is long enough for a typo", () => {
+      const query = buildQueryPlan(
+        {
+          index: definition,
+          q: "red",
+          attributes_to_retrieve: ["title"],
+          search_options: {
+            typo_tolerance: true,
+            highlight: { fields: ["title"] },
+          },
+        },
+        plan
+      )
+
+      expect(
+        query.query.compute_attributes?.__medusa_highlight_0__[2]
+          .rank_fragments_by
+      ).toEqual(["$fragment", "BM25", "red"])
     })
 
     it("crops fragments and honors custom tags when snippet is requested", () => {

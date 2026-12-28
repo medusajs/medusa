@@ -2,7 +2,7 @@ import { InlineIcon, Note } from "docs-ui"
 import { EllipsisHorizontal } from "@medusajs/icons"
 
 export const metadata = {
-  title: `Stripe Account`,
+  title: `Stripe Account on Cloud`,
 }
 
 # {metadata.title}
@@ -10,6 +10,8 @@ export const metadata = {
 In this guide, you'll learn how to connect your own Stripe accounts to take payments with them on Cloud.
 
 ## How Stripe Account Connection Works
+
+Medusa's Stripe integration is built in partnership with Stripe, so Medusa supports it as an official payment solution.
 
 Connecting your own Stripe account is for businesses that already take payments with Stripe and want to keep using their existing account, along with its settings, history, and Stripe dashboard.
 
@@ -37,11 +39,17 @@ Connecting your Stripe account in the Cloud dashboard is different from register
 
 ### Why Connect Your Stripe Account?
 
-Connecting your Stripe account gives you the following benefits:
+Take payments through Medusa Payments with the Stripe account you already run, without API keys or webhooks to manage.
 
-- **Backed by Medusa**: Medusa's core team supports you with payment and integration issues.
-- **Bring your own rates**: You keep the rates you negotiated with Stripe, and Medusa doesn't charge fees on top of them. If you want better terms, Medusa can introduce you to its payment partners.
-- **Medusa rewards**: Once you pass $5M in yearly GMV, you unlock rewards such as free support, enterprise-only features, and infrastructure discounts.
+- **Official partnership**: Medusa's core team builds and maintains Medusa Payments together with Stripe.
+- **Payment methods**: Offer cards, Apple Pay, Google Pay, Klarna, and iDEAL, turned on in your Stripe dashboard.
+- **Fraud protection**: Stripe Radar screens payments, and 3D Secure runs whenever the card issuer asks for it.
+- **Capture and refunds**: Capture and refund payments in the Cloud dashboard, with payouts and disputes alongside.
+- **Multiple accounts**: Connect several Stripe accounts and use more than one per environment, for example per region.
+- **Test mode**: Every environment gets its own test account, so you can test checkout with Stripe's test cards.
+- **Bring your own rates**: Keep the rates you negotiated with Stripe, with no Medusa fees on top.
+
+Medusa Payments supports Stripe's core payment features. If one you rely on is missing or unclear, contact [support@medusajs.com](mailto:support@medusajs.com) and Medusa's team will help.
 
 ---
 

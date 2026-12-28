@@ -1,4 +1,5 @@
 export const sitemapUrls = [
+  "/learn/best-practices/hard-deletes",
   "/learn/best-practices/third-party-sync",
   "/learn/build",
   "/learn/codemods",

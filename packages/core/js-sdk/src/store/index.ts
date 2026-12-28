@@ -122,7 +122,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreRegionResponse>(
-        `/store/regions/${id}`,
+        `/store/regions/${encodeURIComponent(id)}`,
         {
           query,
           headers,
@@ -235,7 +235,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCollectionResponse>(
-        `/store/collections/${id}`,
+        `/store/collections/${encodeURIComponent(id)}`,
         {
           query,
           headers,
@@ -348,7 +348,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreProductCategoryResponse>(
-        `/store/product-categories/${id}`,
+        `/store/product-categories/${encodeURIComponent(id)}`,
         {
           query,
           headers,
@@ -458,7 +458,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreProductOptionResponse>(
-        `/store/product-options/${id}`,
+        `/store/product-options/${encodeURIComponent(id)}`,
         {
           query,
           headers,
@@ -577,7 +577,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreProductResponse>(
-        `/store/products/${id}`,
+        `/store/products/${encodeURIComponent(id)}`,
         {
           query,
           headers,
@@ -650,7 +650,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${id}`,
+        `/store/carts/${encodeURIComponent(id)}`,
         {
           method: "POST",
           headers,
@@ -699,7 +699,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${id}`,
+        `/store/carts/${encodeURIComponent(id)}`,
         {
           headers,
           query,
@@ -734,7 +734,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${cartId}/line-items`,
+        `/store/carts/${encodeURIComponent(cartId)}/line-items`,
         {
           method: "POST",
           headers,
@@ -776,7 +776,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${cartId}/line-items/${lineItemId}`,
+        `/store/carts/${encodeURIComponent(cartId)}/line-items/${encodeURIComponent(lineItemId)}`,
         {
           method: "POST",
           headers,
@@ -813,7 +813,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreLineItemDeleteResponse>(
-        `/store/carts/${cartId}/line-items/${lineItemId}`,
+        `/store/carts/${encodeURIComponent(cartId)}/line-items/${encodeURIComponent(lineItemId)}`,
         {
           method: "DELETE",
           query,
@@ -851,7 +851,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${cartId}/shipping-methods`,
+        `/store/carts/${encodeURIComponent(cartId)}/shipping-methods`,
         {
           method: "POST",
           headers,
@@ -890,7 +890,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${cartId}/promotions`,
+        `/store/carts/${encodeURIComponent(cartId)}/promotions`,
         {
           method: "POST",
           headers,
@@ -929,7 +929,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${cartId}/promotions`,
+        `/store/carts/${encodeURIComponent(cartId)}/promotions`,
         {
           method: "DELETE",
           headers,
@@ -969,7 +969,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCompleteCartResponse>(
-        `/store/carts/${cartId}/complete`,
+        `/store/carts/${encodeURIComponent(cartId)}/complete`,
         {
           method: "POST",
           headers,
@@ -999,7 +999,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCartResponse>(
-        `/store/carts/${id}/customer`,
+        `/store/carts/${encodeURIComponent(id)}/customer`,
         {
           method: "POST",
           headers,
@@ -1071,7 +1071,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return await this.client.fetch<HttpTypes.StoreShippingOptionResponse>(
-        `/store/shipping-options/${id}/calculate`,
+        `/store/shipping-options/${encodeURIComponent(id)}/calculate`,
         {
           method: "POST",
           headers,
@@ -1210,7 +1210,7 @@ export class Store {
       }
 
       return this.client.fetch<HttpTypes.StorePaymentCollectionResponse>(
-        `/store/payment-collections/${paymentCollectionId}/payment-sessions`,
+        `/store/payment-collections/${encodeURIComponent(paymentCollectionId)}/payment-sessions`,
         {
           method: "POST",
           headers,
@@ -1255,7 +1255,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StorePaymentCollectionResponse>(
-        `/store/payment-collections/${paymentCollectionId}/payment-sessions/${paymentSessionId}`,
+        `/store/payment-collections/${encodeURIComponent(paymentCollectionId)}/payment-sessions/${encodeURIComponent(paymentSessionId)}`,
         {
           method: "POST",
           headers,
@@ -1370,7 +1370,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<{ order: HttpTypes.StoreOrder }>(
-        `/store/orders/${id}`,
+        `/store/orders/${encodeURIComponent(id)}`,
         {
           headers,
           query,
@@ -1411,7 +1411,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreOrderResponse>(
-        `/store/orders/${id}/transfer/request`,
+        `/store/orders/${encodeURIComponent(id)}/transfer/request`,
         {
           method: "POST",
           headers,
@@ -1449,7 +1449,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreOrderResponse>(
-        `/store/orders/${id}/transfer/cancel`,
+        `/store/orders/${encodeURIComponent(id)}/transfer/cancel`,
         {
           method: "POST",
           headers,
@@ -1487,7 +1487,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreOrderResponse>(
-        `/store/orders/${id}/transfer/accept`,
+        `/store/orders/${encodeURIComponent(id)}/transfer/accept`,
         {
           method: "POST",
           headers,
@@ -1526,7 +1526,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreOrderResponse>(
-        `/store/orders/${id}/transfer/decline`,
+        `/store/orders/${encodeURIComponent(id)}/transfer/decline`,
         {
           method: "POST",
           headers,
@@ -1726,7 +1726,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCustomerResponse>(
-        `/store/customers/me/addresses/${addressId}`,
+        `/store/customers/me/addresses/${encodeURIComponent(addressId)}`,
         {
           method: "POST",
           headers,
@@ -1851,7 +1851,7 @@ export class Store {
       headers?: ClientHeaders
     ) => {
       return this.client.fetch<HttpTypes.StoreCustomerAddressResponse>(
-        `/store/customers/me/addresses/${addressId}`,
+        `/store/customers/me/addresses/${encodeURIComponent(addressId)}`,
         {
           query,
           headers,
@@ -1880,7 +1880,7 @@ export class Store {
      */
     deleteAddress: async (addressId: string, headers?: ClientHeaders) => {
       return this.client.fetch<HttpTypes.StoreCustomerAddressDeleteResponse>(
-        `/store/customers/me/addresses/${addressId}`,
+        `/store/customers/me/addresses/${encodeURIComponent(addressId)}`,
         {
           method: "DELETE",
           headers,

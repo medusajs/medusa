@@ -1,4 +1,10 @@
-import { mkdirSync, mkdtempSync, realpathSync, writeFileSync } from "fs"
+import {
+  mkdirSync,
+  mkdtempSync,
+  realpathSync,
+  symlinkSync,
+  writeFileSync,
+} from "fs"
 import { tmpdir } from "os"
 import path from "path"
 import { EXTERNAL_PREFIX } from "../constants"
@@ -58,13 +64,44 @@ async function bundle(root: string, entry = "app/index.js") {
     .flatMap((input) => input.imports)
     .filter((imported) => imported.external)
     .map((imported) => imported.path)
-  return { inputs, externals, resolved, vendorRoots: transform.vendorRoots }
+  return {
+    inputs,
+    externals,
+    resolved,
+    vendorRoots: transform.vendorRoots,
+    code: result.outputFiles[0].text,
+  }
 }
 
 const pkg = (name: string, extra = {}) =>
   JSON.stringify({ name, main: "index.js", ...extra })
 
 describe("the build's import resolution", () => {
+  it.each(["tsx", "jsx"])(
+    "uses the workspace package's JSX runtime for .%s exports",
+    async (extension) => {
+      const root = createApp({
+        "app/index.js": `module.exports = require("email")`,
+        "email/package.json": pkg("email", { exports: `./index.${extension}` }),
+        "email/tsconfig.json": JSON.stringify({
+          compilerOptions: { jsx: "react-jsx", jsxImportSource: "custom" },
+        }),
+        [`email/index.${extension}`]: `module.exports = <p>Hello</p>`,
+        "node_modules/custom/jsx-runtime.js": `exports.jsx = (tag, props) => props.children`,
+      })
+      symlinkSync(
+        path.join(root, "email"),
+        path.join(root, "node_modules/email"),
+        "junction"
+      )
+
+      const { code } = await bundle(root)
+      const output = { exports: {} }
+      new Function("module", code)(output)
+      expect(output.exports).toBe("Hello")
+    }
+  )
+
   it("compiles in files and folders imported by path without asking esbuild to resolve them", async () => {
     const root = createApp({
       "app/index.js": `require("./file"); require("./file.js"); require("./folder"); require("./data.json"); require("../app/typed");`,
@@ -215,6 +252,30 @@ describe("the build's import resolution", () => {
     expect([...vendorRoots]).toEqual([path.join(root, "node_modules/native")])
     expect(plain.inputs).toContain("node_modules/plain/index.js")
     expect([...plain.vendorRoots]).toEqual([])
+  })
+
+  it("compiles in the CSS tooling an app uses at run time", async () => {
+    const root = createApp({
+      "app/index.js": `require("tailwindcss"); require("sanitizer"); require("@tailwindcss/vite");`,
+      "node_modules/tailwindcss/package.json": pkg("tailwindcss"),
+      "node_modules/tailwindcss/index.js": `require("postcss")`,
+      "node_modules/postcss/package.json": pkg("postcss"),
+      "node_modules/postcss/index.js": "",
+      "node_modules/sanitizer/package.json": pkg("sanitizer"),
+      "node_modules/sanitizer/index.js": `require("postcss")`,
+      "node_modules/@tailwindcss/vite/package.json": pkg("@tailwindcss/vite"),
+      "node_modules/@tailwindcss/vite/index.js": `require("vite")`,
+    })
+
+    const { inputs, externals } = await bundle(root)
+
+    expect(inputs.sort()).toEqual([
+      "app/index.js",
+      "node_modules/postcss/index.js",
+      "node_modules/sanitizer/index.js",
+      "node_modules/tailwindcss/index.js",
+    ])
+    expect(externals).toEqual(["@tailwindcss/vite"])
   })
 
   it("asks esbuild to resolve the imports of an ES module package", async () => {

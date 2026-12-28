@@ -53,7 +53,7 @@ class Reservation {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReservationResponse>(
-      `/admin/reservations/${id}`,
+      `/admin/reservations/${encodeURIComponent(id)}`,
       {
         method: "GET",
         headers,
@@ -185,7 +185,7 @@ class Reservation {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminReservationResponse>(
-      `/admin/reservations/${id}`,
+      `/admin/reservations/${encodeURIComponent(id)}`,
       {
         method: "POST",
         body,
@@ -212,7 +212,7 @@ class Reservation {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminReservationDeleteResponse>(
-      `/admin/reservations/${id}`,
+      `/admin/reservations/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,

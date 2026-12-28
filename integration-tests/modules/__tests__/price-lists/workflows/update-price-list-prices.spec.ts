@@ -1,4 +1,9 @@
 import { updatePriceListPricesWorkflow } from "@medusajs/core-flows"
+import {
+  createStep,
+  createWorkflow,
+  WorkflowResponse,
+} from "@medusajs/framework/workflows-sdk"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import {
   IPricingModuleService,
@@ -58,12 +63,21 @@ medusaIntegrationTestRunner({
           price_list_id: [priceList.id],
         })
 
-        const workflow = updatePriceListPricesWorkflow(container)
-        workflow.appendAction("throw", "update-price-list-prices", {
-          invoke: async function failStep() {
-            throw new Error("Failed to update price list prices")
-          },
+        const failStep = createStep("throw", async () => {
+          throw new Error("Failed to update price list prices")
         })
+        const failingWorkflow = createWorkflow(
+          "test-update-price-list-prices-then-fail",
+          (input: any) => {
+            const result = updatePriceListPricesWorkflow.runAsStep({ input })
+            failStep(result)
+            return new WorkflowResponse(result)
+          }
+        )
+        await container
+          .resolve(Modules.WORKFLOW_ENGINE)
+          .registerWorkflows([failingWorkflow])
+        const workflow = failingWorkflow(container)
 
         const { errors } = await workflow.run({
           input: {

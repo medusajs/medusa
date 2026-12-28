@@ -145,6 +145,23 @@ Refer to the [Build Medusa Application](!docs!/learn/build) guide for next steps
 
       </Table.Cell>
     </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `--analyze` (v2.25.1+)
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Use with `--bundle`. After bundling, also write the `medusa-bundle.analysis.json` file that describes what the bundle contains, so that the [bundle:analyze](../bundle-analyze/page.mdx) command can read it. Learn more in the [Analyze the Bundle](#analyze-the-bundle) section.
+
+      </Table.Cell>
+      <Table.Cell>
+
+      `false`
+
+      </Table.Cell>
+    </Table.Row>
   </Table.Body>
 </Table>
 
@@ -206,6 +223,7 @@ In addition to the usual build output, a bundled build adds the following to the
 - `medusa-bundle.main.js`: The bundled backend code.
 - `medusa-bundle.main.cache`: The V8 code cache of the bundled backend code. The launcher uses it to skip parsing `medusa-bundle.main.js` when the application starts, which reduces the memory that the application uses. If the build can't create the code cache, it logs a warning and the bundle still runs without it.
 - `node_modules`: A small directory with the files that the bundle loads from disk, such as packages that can't be bundled.
+- `medusa-bundle.analysis.json`: Only when you pass the `--analyze` option. The analysis that the [bundle:analyze](../bundle-analyze/page.mdx) command reads. The application doesn't use it at runtime.
 
 <Note>
 
@@ -263,6 +281,22 @@ The check doesn't cover files that your code requires inside functions at runtim
 
 </Note>
 
+### Analyze the Bundle
+
+Since Medusa v2.25.1, you can inspect what a bundled build contains and what it still loads from disk. First, pass the `--analyze` option with the `--bundle` option:
+
+```bash npx2yarn
+npx medusa build --bundle --analyze
+```
+
+After bundling, the `build` command writes a `medusa-bundle.analysis.json` file to the `.medusa/server` directory. If the build can't write the file, it logs a warning and the build still succeeds.
+
+Then, run the [bundle:analyze](../bundle-analyze/page.mdx) command to view the analysis, such as the largest packages in the bundle, the packages that the bundle requires at runtime but that are missing, and why a specific package is or isn't in the bundle:
+
+```bash npx2yarn
+npx medusa bundle:analyze
+```
+
 ### Include Files Read at Runtime
 
 The bundle only contains the files that the build finds. If your application reads a file from a path that it computes at runtime, such as an email template that it picks by name, the build doesn't find the file, and the bundled application fails to read it.
@@ -288,9 +322,40 @@ Each item is a path or a glob pattern relative to the root of your project. When
 
 The `build` command throws an error if a pattern is an absolute path or contains `..`. It logs a warning if a pattern matches no files, and it doesn't copy matched files that are outside your project and its `node_modules` directory. Builds without the `--bundle` option ignore `bundle.include`.
 
+The bundle never embeds files that your application reads from your project while it loads, such as certificates, secrets, or `.env` files that `medusa-config.ts` reads. It only embeds such files when they belong to an installed package or a bundled plugin. So, make sure these files exist where your application runs.
+
 <Note title="Tip">
 
 When the bundled application fails to read a missing file inside the build output or a bundled package's directory, the error message suggests adding the file to `bundle.include` and building again.
+
+</Note>
+
+### Keep Packages Out of the Bundle
+
+Some packages break when the build compiles them into the bundle, such as packages that locate a platform-specific binary or their own files at runtime. For example, `lightningcss` requires its platform package by a name that it computes at runtime.
+
+Since [Medusa v2.24.4](https://github.com/medusajs/medusa/releases/tag/v2.24.4), you can list such packages in the `bundle.external` option of `medusa-config.ts`. For example:
+
+```ts title="medusa-config.ts"
+module.exports = defineConfig({
+  bundle: {
+    external: ["lightningcss", "@scope/package"],
+  },
+  // ...
+})
+```
+
+When you create a bundled build, the `build` command doesn't compile the listed packages into the bundle. Instead, it copies each package whole into the bundle's `node_modules` directory, with its installed dependencies, including optional ones. The bundled application then loads the package from disk, so the package doesn't benefit from the bundle's faster startup.
+
+Since Medusa v2.25.1, the `build` command copies a package installed in your project's `node_modules` directory to the same path in the bundle's `node_modules` directory. So, when your project installs several versions of a package, such as with pnpm, the bundle keeps each version, and each package loads the version it was installed with.
+
+Each item must be a package name, such as `name` or `@scope/name`. The `build` command throws an error before building if an item is a path, a subpath, or a pattern. It logs a warning and skips a package that isn't installed in your project and that no bundled file imports. Builds without the `--bundle` option ignore `bundle.external`.
+
+Since Medusa v2.25.1, the `build` command always keeps the `pg` package out of the bundle, even if you don't list it in `bundle.external`. This allows [OpenTelemetry instrumentation](!docs!/learn/debugging-and-testing/instrumentation) to trace database queries in the bundled application.
+
+<Note title="Tip">
+
+When the bundled application fails to load a module that isn't in the bundle or on disk, the error message suggests listing the package in `bundle.external` if it loads its own files or platform binaries at runtime.
 
 </Note>
 
@@ -317,6 +382,7 @@ The bundle loads a file when the application starts, instead of on first use, in
 - The file is a `middlewares` file, or it calls `defineFileConfig`.
 - An API route handler is wrapped in a function call, such as `export const GET = wrap(handler)`, or the route's `AUTHENTICATE` or `CORS` export is computed at runtime.
 - A subscriber's `config` isn't written out as plain data in the file, or the build can't tell the name of the subscriber's handler function.
+- An exported value, such as `AUTHENTICATE` or a subscriber's `config`, references a variable that the file reassigns or changes after declaring it. For example, the file assigns the variable inside a condition or a function, changes a property of the `config` object, or calls `Object.assign` or an array method like `push` on it.
 - The build can't read a workflow's ID or the workflow that a hook is registered on, for example, when you build the workflow ID at runtime. Files that import such a workflow file, directly or through other relative imports, also load at startup.
 - The file sets its exports in a way that the build can't follow, such as with `Object.assign(exports, ...)`, `module.exports =`, or inside a condition, or it uses ES module syntax or has a syntax error.
 
@@ -344,5 +410,43 @@ To resolve the warning, use the version of the conflicting dependency that Medus
 <Note>
 
 The warning doesn't fail the build, since the application runs the same way without bundling.
+
+</Note>
+
+### Conflicting Versions of Packages that Can't Be Bundled
+
+The `build` command copies packages that it can't bundle, along with their dependencies, into the bundle's `node_modules` directory. Each package has a single location there, `node_modules/<package-name>`, so the bundle can only keep one copy of each package.
+
+If your project has two different versions of the same package installed, and the bundle needs both of them, the build fails with an error like the following:
+
+```text
+Cannot vendor "some-package": 1.0.0 at "..." and 2.0.0 at "..." both target "node_modules/some-package". Align the installed versions and rebuild.
+```
+
+To resolve the error, make sure your project installs a single version of the package. For example, update the dependencies that require different versions of it, or add a resolution for it in your package manager's configuration. Then, install the dependencies and build again.
+
+If your project has more than one installation of a package with the same version, for example, because the installations have different peer dependencies, the build keeps the first one and logs a warning like the following:
+
+```text
+Multiple installations of "some-package" target "node_modules/some-package". Keeping "..." instead of "...". Check for different peer dependencies.
+```
+
+The warning doesn't fail the build. If the bundled application behaves unexpectedly, check that the installations' peer dependencies resolve to the same versions, then install the dependencies again.
+
+### Ambiguous Package Lookups Warning
+
+The bundle records a single file for each package specifier that your application or its dependencies look up with `require.resolve()`, such as `some-package` or `some-package/template.html`. When the bundled application looks up that specifier, it always gets the recorded file.
+
+If two files in your project look up the same specifier with `require.resolve()` and get different files, for example, because each caller has its own installation of the package, the build keeps the file of the first lookup and logs a warning like the following:
+
+```text
+Bundle warning: ambiguous require.resolve("some-package") from "...": resolved to "...", but the bundle recorded "..." for the first caller "...". The bundle uses one lookup per specifier. Align both callers' installations or use distinct package names.
+```
+
+The build logs the warning once per specifier, and the warning doesn't fail the build. To resolve it, check the two callers in the warning and make sure they resolve the specifier to the same installation, for example, by aligning the versions of their dependencies. Then, install the dependencies and build again.
+
+<Note>
+
+The build only detects lookups that run while it loads your application, and it may not detect lookups that go through custom module resolution hooks. Importing different copies of a package with `require` or `import` doesn't log the warning.
 
 </Note>

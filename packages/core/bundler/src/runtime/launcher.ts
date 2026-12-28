@@ -55,26 +55,31 @@ var codeCache;
 try {
   codeCache = require("fs").readFileSync(path.join(__dirname, "${CODE_CACHE_FILE_NAME}"));
 } catch (e) {}
-if (!codeCache) {
-  require(mainFile);
-} else {
-  // V8 ignores a cache it can't use (made by another Node version, on another
-  // architecture or with other V8 flags) and parses the file as usual
-  var Module = require("module");
-  var vm = require("vm");
-  var compiled = vm.compileFunction(require("fs").readFileSync(mainFile, "utf8"), ${JSON.stringify(
-    MAIN_PARAMETERS
-  )}, {
-    filename: mainFile,
-    cachedData: codeCache,
-    importModuleDynamically: vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER,
-  });
-  codeCache = undefined;
-  var main = new Module(mainFile, module);
-  main.filename = mainFile;
-  main.paths = Module._nodeModulePaths(__dirname);
-  require.cache[mainFile] = main;
-  compiled.call(main.exports, main.exports, Module.createRequire(mainFile), main, mainFile, __dirname);
-  main.loaded = true;
+try {
+  if (!codeCache) {
+    require(mainFile);
+  } else {
+    // V8 ignores a cache it can't use (made by another Node version, on another
+    // architecture or with other V8 flags) and parses the file as usual
+    var Module = require("module");
+    var vm = require("vm");
+    var compiled = vm.compileFunction(require("fs").readFileSync(mainFile, "utf8"), ${JSON.stringify(
+      MAIN_PARAMETERS
+    )}, {
+      filename: mainFile,
+      cachedData: codeCache,
+      importModuleDynamically: vm.constants.USE_MAIN_CONTEXT_DEFAULT_LOADER,
+    });
+    codeCache = undefined;
+    var main = new Module(mainFile, module);
+    main.filename = mainFile;
+    main.paths = Module._nodeModulePaths(__dirname);
+    require.cache[mainFile] = main;
+    compiled.call(main.exports, main.exports, Module.createRequire(mainFile), main, mainFile, __dirname);
+    main.loaded = true;
+  }
+} catch (error) {
+  console.error(error);
+  process.exit(1);
 }
 `

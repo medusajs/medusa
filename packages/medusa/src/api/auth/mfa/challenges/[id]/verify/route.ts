@@ -10,6 +10,7 @@ import {
 } from "@medusajs/framework/utils"
 import { generateJwtTokenForAuthIdentity } from "../../../../utils/generate-jwt-token"
 import { validateTokenIssuedAfterCredentialsUpdate } from "../../../../utils/validate-token-issued-after-credentials-update"
+import { validateVerification } from "../../../../utils/validate-verification"
 import { AuthMfaVerifyChallengeRequestType } from "../../../../validators"
 
 /**
@@ -44,6 +45,24 @@ export const POST = async (
     authIdentity,
     authProvider: req.auth_context.auth_provider,
   })
+
+  if (req.auth_context.auth_provider) {
+    const { requiresVerification, verification } = await validateVerification(
+      req.scope,
+      {
+        actor_type: req.auth_context.actor_type,
+        auth_provider: req.auth_context.auth_provider,
+        auth_identity: authIdentity,
+      }
+    )
+
+    if (requiresVerification && !verification?.verified_at) {
+      throw new MedusaError(
+        MedusaError.Types.UNAUTHORIZED,
+        "Verification is required before completing the MFA challenge"
+      )
+    }
+  }
 
   const challenge = await authService.verifyAuthMfaChallenge({
     id,

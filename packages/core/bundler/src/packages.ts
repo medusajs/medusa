@@ -25,6 +25,21 @@ export function findPackageRoot(file: string): string | null {
   return root
 }
 
+/**
+ * The root of the closest package with a name: a folder inside a package that
+ * has its own `package.json` (e.g. `dist/esm` with `{ "type": "module" }`)
+ * belongs to the package around it.
+ */
+export function findNamedPackageRoot(file: string): string | null {
+  for (let root = findPackageRoot(file); root;) {
+    if (readPackageName(root)) {
+      return root
+    }
+    root = findPackageRoot(path.join(path.dirname(root), "x"))
+  }
+  return null
+}
+
 // Asked for every import the build resolves: read each package.json once
 const packages = new Map<string, { name?: string; type?: string }>()
 function readPackage(root: string): { name?: string; type?: string } {

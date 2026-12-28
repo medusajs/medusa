@@ -7,6 +7,7 @@ import {
   Heading,
   StatusBadge,
   Text,
+  toast,
   usePrompt,
 } from "@medusajs/ui"
 import { useTranslation } from "react-i18next"
@@ -76,6 +77,9 @@ export const PromotionGeneralSection = ({
     await mutateAsync(undefined, {
       onSuccess: () => {
         navigate("/promotions", { replace: true })
+      },
+      onError: (e) => {
+        toast.error(e.message)
       },
     })
   }

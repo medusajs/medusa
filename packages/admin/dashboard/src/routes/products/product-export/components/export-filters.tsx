@@ -3,7 +3,8 @@ import { DataTableFilter } from "../../../../components/table/data-table/data-ta
 import { useTranslation } from "react-i18next"
 import { useProductTableFilters } from "../../../../hooks/table/filters"
 import { useFeatureFlag } from "../../../../providers/feature-flag-provider"
-import { ConfigurableExportFilters } from "./configurable-export-filters"
+import { ConfigurableExportFilters } from "../../../../components/table/configurable-data-table"
+import { useProductTableAdapter } from "../../product-list/components/product-list-table/product-table-adapter"
 
 export const ExportFilters = () => {
   const { t } = useTranslation()
@@ -18,13 +19,19 @@ export const ExportFilters = () => {
 
       <div className="mt-4">
         {isViewConfigEnabled ? (
-          <ConfigurableExportFilters />
+          <ConfigurableProductExportFilters />
         ) : (
           <LegacyExportFilters />
         )}
       </div>
     </div>
   )
+}
+
+const ConfigurableProductExportFilters = () => {
+  const adapter = useProductTableAdapter()
+
+  return <ConfigurableExportFilters adapter={adapter} />
 }
 
 const LegacyExportFilters = () => {

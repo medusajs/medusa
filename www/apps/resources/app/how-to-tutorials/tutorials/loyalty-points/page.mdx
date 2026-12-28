@@ -1588,10 +1588,10 @@ You can now use the returned data to create a promotion and apply it to the cart
 export const createLoyaltyPromoStepHighlights = [
   ["1", "createPromotionsStep", "Create the loyalty promotion."],
   ["5", "transform", "Prepare the data to update the cart's promotions."],
-  ["25", "updateCartPromotionsWorkflow", "Update the cart's promotions with the new loyalty promotion."],
-  ["29", "updateCartsStep", "Update the cart to store the ID of the loyalty promotion in the metadata."],
-  ["37", "useQueryGraphStep", "Retrieve the cart's details again."],
-  ["43", "releaseLockStep", "Release the lock on the cart."],
+  ["26", "updateCartPromotionsWorkflow", "Update the cart's promotions with the new loyalty promotion."],
+  ["30", "updateCartsStep", "Update the cart to store the ID of the loyalty promotion in the metadata."],
+  ["38", "useQueryGraphStep", "Retrieve the cart's details again."],
+  ["44", "releaseLockStep", "Release the lock on the cart."],
 ]
 
 ```ts title="src/workflows/apply-loyalty-on-cart.ts" highlights={createLoyaltyPromoStepHighlights}
@@ -1613,6 +1613,7 @@ const { metadata, ...updatePromoData } = transform({
     cart_id: data.carts[0].id,
     promo_codes: promos,
     action: PromotionActions.ADD,
+    force_refresh_payment_collection: true,
     metadata: {
       loyalty_promo_id: data.loyaltyPromo[0].id,
     },
@@ -1648,7 +1649,7 @@ In the rest of the workflow, you:
 
 - Create the loyalty promotion using the data you prepared earlier using the `createPromotionsStep`.
 - Use the `transform` function to prepare the data to update the cart's promotions. You add the new loyalty promotion code to the cart's promotions codes, and set the `loyalty_promo_id` in the cart's metadata.
-- Update the cart's promotions with the new loyalty promotion using the `updateCartPromotionsWorkflow` workflow.
+- Update the cart's promotions with the new loyalty promotion using the `updateCartPromotionsWorkflow` workflow. You set `force_refresh_payment_collection` to `true` so that the workflow updates the cart's payment collection amount with the discounted total.
 - Update the cart's metadata with the loyalty promotion ID using the `updateCartsStep`.
 - Retrieve the cart's details again using `useQueryGraphStep` to get the updated cart with the new loyalty promotion.
 - Release the lock on the cart using the `releaseLockStep`.
@@ -1854,11 +1855,11 @@ export const removeLoyaltyFromCartWorkflowHighlights = [
   ["48", "getCartLoyaltyPromoStep", "Retrieve the cart's loyalty promotion."],
   ["53", "acquireLockStep", "Acquire a lock on the cart to prevent concurrent modifications."],
   ["59", "updateCartPromotionsWorkflow", "Update the cart's promotions to remove the loyalty promotion."],
-  ["67", "transform", "Prepare the new metadata to remove the loyalty promotion ID."],
-  ["78", "updateCartsStep", "Update the cart to remove the loyalty promotion ID from the metadata."],
-  ["85", "updatePromotionsStep", "Deactivate the loyalty promotion."],
-  ["93", "useQueryGraphStep", "Retrieve the cart's details again."],
-  ["99", "releaseLockStep", "Release the lock on the cart."]
+  ["68", "transform", "Prepare the new metadata to remove the loyalty promotion ID."],
+  ["79", "updateCartsStep", "Update the cart to remove the loyalty promotion ID from the metadata."],
+  ["86", "updatePromotionsStep", "Deactivate the loyalty promotion."],
+  ["94", "useQueryGraphStep", "Retrieve the cart's details again."],
+  ["100", "releaseLockStep", "Release the lock on the cart."]
 ]
 
 ```ts title="src/workflows/remove-loyalty-from-cart.ts" collapsibleLines="1-15" expandButtonLabel="Show Imports" highlights={removeLoyaltyFromCartWorkflowHighlights}
@@ -1925,6 +1926,7 @@ export const removeLoyaltyFromCartWorkflow = createWorkflow(
         cart_id: input.cart_id,
         promo_codes: [loyaltyPromo.code!],
         action: PromotionActions.REMOVE,
+        force_refresh_payment_collection: true,
       },
     })
 
@@ -1976,7 +1978,7 @@ In the workflow, you:
 - Use `useQueryGraphStep` to retrieve the cart's details. You pass the cart's ID as a filter to retrieve the cart.
 - Check whether the cart has a loyalty promotion using the `getCartLoyaltyPromoStep`. You pass the `throwErrorOn` parameter with the value `not-found` to throw an error if a loyalty promotion isn't found in the cart.
 - Acquire a lock on the cart using the `acquireLockStep` to prevent concurrent modifications.
-- Update the cart's promotions using the `updateCartPromotionsWorkflow`, removing the loyalty promotion.
+- Update the cart's promotions using the `updateCartPromotionsWorkflow`, removing the loyalty promotion. You set `force_refresh_payment_collection` to `true` so that the workflow updates the cart's payment collection amount with the new total.
 - Use the `transform` function to prepare the new metadata of the cart. You remove the `loyalty_promo_id` from the metadata.
 - Update the cart's metadata with the new metadata using the `updateCartsStep`.
 - Deactivate the loyalty promotion using the `updatePromotionsStep`.

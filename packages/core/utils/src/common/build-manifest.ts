@@ -213,6 +213,14 @@ export function setWorkflowBeingDefined(workflowId: string, defining: boolean) {
 }
 
 /**
+ * Whether a workflow constructor is running. Lookups must not load deferred
+ * files then: hook files import the workflow they attach to.
+ */
+export function isWorkflowBeingDefined(): boolean {
+  return workflowsBeingDefined.size > 0
+}
+
+/**
  * Loads the files registering hook handlers on a workflow, if the build
  * manifest deferred them. Must run before the workflow executes.
  */

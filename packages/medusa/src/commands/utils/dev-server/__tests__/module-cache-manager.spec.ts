@@ -97,10 +97,7 @@ describe("ModuleCacheManager", () => {
   })
 
   it("should skip node_modules entries when traversing parents", async () => {
-    const target = writeModule(
-      "lib/helper.js",
-      "module.exports = { ok: true }"
-    )
+    const target = writeModule("lib/helper.js", "module.exports = { ok: true }")
     const nodeMod = writeModule(
       "node_modules/some-pkg/index.js",
       `module.exports = require(${JSON.stringify(target)})`

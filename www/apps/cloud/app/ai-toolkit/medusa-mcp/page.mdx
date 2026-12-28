@@ -96,7 +96,7 @@ Add the [Claude Connector](./claude/page.mdx) from [Claude's connectors director
 Run:
 
 ```bash
-claude mcp add --transport http medusa-commerce \
+claude mcp add --transport http medusa \
   https://cloud.medusajs.com/mcp
 ```
 
@@ -107,7 +107,7 @@ claude
 /mcp
 ```
 
-Select the `medusa-commerce` server and choose **Authenticate**.
+Select the `medusa` server and choose **Authenticate**.
 
 #### ChatGPT
 
@@ -120,14 +120,14 @@ Add the following to your `.cursor/mcp.json` file or Cursor settings, as explain
 ```json title=".cursor/mcp.json"
 {
   "mcpServers": {
-    "medusa-commerce": {
+    "medusa": {
       "url": "https://cloud.medusajs.com/mcp"
     }
   }
 }
 ```
 
-Then, open **Settings** > **Tools & MCPs** and click **Connect** next to the `medusa-commerce` server.
+Then, open **Settings** > **Tools & MCPs** and click **Connect** next to the `medusa` server.
 
 #### VS Code
 
@@ -136,7 +136,7 @@ These steps also apply to GitHub Copilot's agent mode in VS Code. Add the follow
 ```json title=".vscode/mcp.json"
 {
   "servers": {
-    "medusa-commerce": {
+    "medusa": {
       "type": "http",
       "url": "https://cloud.medusajs.com/mcp"
     }
@@ -151,9 +151,9 @@ When you start the server, VS Code prompts you to log in to your Medusa account.
 Run:
 
 ```bash
-codex mcp add medusa-commerce \
+codex mcp add medusa \
   --url https://cloud.medusajs.com/mcp
-codex mcp login medusa-commerce
+codex mcp login medusa
 ```
 
 #### OpenCode
@@ -164,7 +164,7 @@ Add the following to your [OpenCode config file](https://opencode.ai/docs/config
 {
   "$schema": "https://opencode.ai/config.json",
   "mcp": {
-    "medusa-commerce": {
+    "medusa": {
       "type": "remote",
       "url": "https://cloud.medusajs.com/mcp"
     }
@@ -175,7 +175,7 @@ Add the following to your [OpenCode config file](https://opencode.ai/docs/config
 Then, log in to your Medusa account:
 
 ```bash
-opencode mcp auth medusa-commerce
+opencode mcp auth medusa
 ```
 
 #### Gemini CLI
@@ -207,7 +207,7 @@ To connect an agent that you build, follow the [Connect a Custom Agent](./custom
 After you log in, Cloud shows a consent page with the AI tool's name and the access it requests. It lists your organizations and their environments, with a **Read** and a **Write** checkbox for each environment:
 
 - **Read**: The AI tool can retrieve the environment's commerce data and its project's Cloud data.
-- **Write**: The AI tool can also create, update, and delete the environment's commerce data. Checking **Write** also checks **Read**.
+- **Write**: The AI tool can also create, update, and delete the environment's commerce data, and manage its Cloud resources, such as deployments, environment variables, and domains. Checking **Write** also checks **Read**.
 
 To approve the connection:
 
@@ -221,7 +221,7 @@ If you have no environments to select, click **Create Project** on the consent p
 
 <Note type="warning">
 
-Only approve connections you started yourself. Once approved, the AI tool acts as you with your role in each organization. It can read data in the selected stores and their projects' Cloud data, such as deployments and logs, and change data in stores with write access.
+Only approve connections you started yourself. Once approved, the AI tool acts as you with your role in each organization. It can read data in the selected stores and their projects' Cloud data, such as deployments and logs, and change store data and Cloud resources in environments with write access.
 
 </Note>
 
@@ -249,18 +249,20 @@ If a store requires multi-factor authentication, the AI tool asks you to confirm
 - **Read store data**: Retrieve orders, products, customers, inventory, and other commerce data from your store's Admin API routes as your admin user, and storefront data, such as a sales channel's products, from its Store API routes as a guest customer.
 - **Change store data**: Create, update, and delete products, orders, promotions, and other commerce data through your store's Admin API routes as your admin user, in environments with [read and write access](#read-and-write-access).
 - **Read custom store data**: Retrieve data from your store's custom `GET` API routes under the `/store` and `/admin` prefixes. Learn more in the [Custom API Routes](#custom-api-routes) section.
-- **Read Cloud data**: Retrieve your organizations and projects, and an environment's deployments, build and runtime logs, and environment variables. Learn more in the [Cloud Tools](#cloud-tools) section.
+- **Read Cloud data**: Retrieve your organizations and projects, and an environment's deployments, logs, metrics, health, environment variables, and security analytics. Learn more in the [Cloud Tools](#cloud-tools) section.
+- **Manage Cloud resources**: Build and redeploy environments, manage environment variables, custom domains, database backups, webhook endpoints, and project, environment, and storefront settings, in environments with [read and write access](#read-and-write-access).
 - **Check Cloud status**: Check whether Cloud is operational or has an ongoing incident.
 - **Answer Medusa questions**: Search the Medusa documentation to answer general questions about Medusa.
+- **Build in agent environments**: Start isolated copies of your project, change and preview your store's code, and open pull requests. Learn more in the [Agent Environments](../agent-environments/page.mdx) guide.
 
 ### Read and Write Access
 
 You choose each environment's access when you [approve the connection](#approve-the-connection), and can change it later from the [MCP and Connectors](../../organizations/connections/page.mdx#change-environments-and-access) settings:
 
-- **Read only**: The AI tool can retrieve the environment's commerce data but not change it. If you ask it to, it explains that the environment has read-only access.
-- **Read and write**: The AI tool can also send `POST` and `DELETE` requests to the environment's Admin API routes, such as to create a product, update an order, or delete a promotion.
+- **Read only**: The AI tool can retrieve the environment's commerce and Cloud data but not change it. If you ask it to, it explains that the environment has read-only access.
+- **Read and write**: The AI tool can also send `POST` and `DELETE` requests to the environment's Admin API routes, such as to create a product, update an order, or delete a promotion. It can also use the [Cloud tools](#cloud-tools) that change the environment, such as to trigger a build or add a custom domain.
 
-In a production environment, the AI tool tells you exactly what will change and waits for your confirmation. In other environments, such as staging or preview, it makes the change and then tells you what changed.
+In a production environment, the AI tool tells you exactly what will change and waits for your confirmation. It also asks you before it takes an action that's hard to undo in any environment, such as restoring a database backup or removing a custom domain. In other environments, such as staging or preview, it makes the change and then tells you what changed.
 
 <Note type="warning">
 
@@ -270,7 +272,8 @@ Production changes affect your live store and customers. Give production write a
 
 These limits apply regardless of access:
 
-- Cloud data is read-only. The AI tool can't redeploy an environment or change an environment variable. Use the Cloud dashboard or the [Cloud CLI](../../cli/page.mdx) instead.
+- The AI tool never receives secret values, such as secret environment variables, webhook signing secrets, or local access keys. To set one, it gives you a link to a page in the Cloud dashboard where you enter or copy the value.
+- The AI tool can't make changes that add to your bill, such as moving to larger infrastructure specs or adding a custom domain beyond your plan. Make those changes in the Cloud dashboard.
 - The AI tool calls Store API routes as a guest customer, so it can't access routes that require a logged-in customer or change data through them.
 
 ### Permissions
@@ -309,6 +312,16 @@ These tools retrieve data from your stores, including custom API routes, and cha
       </Table.Cell>
       <Table.Cell>
         Lists the environments that you connected to the AI tool, with each environment's type and access.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `get_commerce_readiness`
+
+      </Table.Cell>
+      <Table.Cell>
+        Checks whether the commerce tools can reach a store environment, and what to do when they can't, such as deploying the environment or enabling Log in with Medusa Cloud.
       </Table.Cell>
     </Table.Row>
     <Table.Row>
@@ -376,14 +389,20 @@ These tools retrieve data from your stores, including custom API routes, and cha
 
 ### Cloud Tools
 
-These tools retrieve data about your organizations, projects, and environments on Cloud. For example, ask:
+These tools retrieve and manage your organizations, projects, and environments on Cloud. For example, ask:
 
 - "Why did the latest deployment of my production environment fail?"
 - "Show me the errors in my backend's runtime logs from the last hour."
-- "Which environment variables are set in my staging environment?"
+- "Which API routes in my staging environment are the slowest this week?"
+- "Add the `shop.example.com` domain to my production storefront."
+- "Back up my staging database, then redeploy the environment."
 - "Is Cloud having an incident right now?"
 
-The AI tool can only access the organizations, projects, and environments you connected.
+The AI tool can only access the organizations, projects, and environments you connected. Tools that change Cloud resources require [write access](#read-and-write-access) to the environment they change. Tools that change organization resources, such as webhook endpoints, require write access to at least one of the organization's environments.
+
+#### Organizations and Projects
+
+These tools retrieve and manage your organizations and projects.
 
 <Table>
   <Table.Header>
@@ -404,7 +423,9 @@ The AI tool can only access the organizations, projects, and environments you co
 
       </Table.Cell>
       <Table.Cell>
-        Lists the organizations that you connected to the AI tool.
+
+      Lists the organizations that you connected to the AI tool.
+
       </Table.Cell>
     </Table.Row>
     <Table.Row>
@@ -414,7 +435,21 @@ The AI tool can only access the organizations, projects, and environments you co
 
       </Table.Cell>
       <Table.Cell>
-        Retrieves an organization's details, including its members and subscription plan.
+
+      Retrieves an organization's details, including its members and subscription plan.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `list_audit_logs`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Lists an organization's [audit logs](../../organizations/audit-logs/page.mdx), newest first, to find who changed what and when. Requires audit logs to be enabled in the organization.
+
       </Table.Cell>
     </Table.Row>
     <Table.Row>
@@ -424,7 +459,9 @@ The AI tool can only access the organizations, projects, and environments you co
 
       </Table.Cell>
       <Table.Cell>
-        Lists the projects that you connected to the AI tool, with their connected environments.
+
+      Lists the projects that you connected to the AI tool, with their connected environments.
+
       </Table.Cell>
     </Table.Row>
     <Table.Row>
@@ -434,9 +471,169 @@ The AI tool can only access the organizations, projects, and environments you co
 
       </Table.Cell>
       <Table.Cell>
-        Retrieves a project's details, including its region, repository, environments, and domains.
+
+      Retrieves a project's details, including its region, repository, environments, and domains.
+
       </Table.Cell>
     </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `update_project`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Changes a project's name, GitHub repository, or backend root path. Requires write access to all of the project's environments, and applies from each environment's next build.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `update_project_specs`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Changes the infrastructure specs of a project's production environment to the same or smaller specs, then redeploys the project's environments. Choose larger specs in the Cloud dashboard, where the cost is shown.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `refresh_project`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Retries a project's failed provisioning, which redeploys all of its environments. The AI tool asks you before it calls it.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `list_github_repositories`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Lists the GitHub repositories and branches that you can deploy to Cloud from.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+#### Environments
+
+These tools retrieve and manage your environments' settings, health, and performance.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Tool
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `get_environment`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Retrieves an environment's details, including its status, branch, deploy rules, infrastructure specs, and domains.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `update_environment`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Changes an environment's name, branch, or deploy rules. The AI tool asks you before it changes a production environment.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `update_environment_specs`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Changes a long-lived environment's infrastructure specs to the same or smaller specs, then redeploys it. Choose larger specs in the Cloud dashboard, where the cost is shown.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `get_environment_health`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Checks whether an environment's backend and storefront are up.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `get_environment_metrics`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Retrieves one of an environment's backend metrics over time, such as restarts, memory and CPU usage, requests per second, or request durations.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `list_endpoint_metrics`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Ranks an environment's backend API routes by requests, server errors, requests without a response, or duration, to find which routes cause slowness or errors.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+#### Deployments and Logs
+
+These tools retrieve, build, and redeploy your environments' deployments.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Tool
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
     <Table.Row>
       <Table.Cell>
 
@@ -444,7 +641,9 @@ The AI tool can only access the organizations, projects, and environments you co
 
       </Table.Cell>
       <Table.Cell>
-        Lists an environment's deployments, newest first, with their backend and storefront statuses. Can filter by commit.
+
+      Lists an environment's deployments, newest first, with their backend and storefront statuses. Can filter by commit.
+
       </Table.Cell>
     </Table.Row>
     <Table.Row>
@@ -454,7 +653,33 @@ The AI tool can only access the organizations, projects, and environments you co
 
       </Table.Cell>
       <Table.Cell>
-        Retrieves a deployment's details, including its commit, branch, statuses, timings, and Medusa and Node.js versions.
+
+      Retrieves a deployment's details, including its commit, branch, statuses, timings, and Medusa and Node.js versions.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `trigger_medusa_build`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Builds the latest commit of an environment's branch and deploys it. The AI tool asks you before it builds a production environment.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `redeploy_medusa_deployment`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Redeploys an environment's live deployment without building, or rolls the environment back to an earlier successful build. The AI tool asks you before it redeploys or rolls back a production environment.
+
       </Table.Cell>
     </Table.Row>
     <Table.Row>
@@ -464,9 +689,30 @@ The AI tool can only access the organizations, projects, and environments you co
 
       </Table.Cell>
       <Table.Cell>
-        Retrieves an environment's backend or storefront runtime or build logs. Can search runtime logs and filter them by a time range of up to 30 days.
+
+      Retrieves an environment's backend or storefront runtime or build logs. Can search runtime logs and filter them by a time range of up to 30 days.
+
       </Table.Cell>
     </Table.Row>
+  </Table.Body>
+</Table>
+
+#### Environment Variables
+
+These tools retrieve and manage your environments' environment variables.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Tool
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
     <Table.Row>
       <Table.Cell>
 
@@ -474,7 +720,9 @@ The AI tool can only access the organizations, projects, and environments you co
 
       </Table.Cell>
       <Table.Cell>
-        Lists an environment's backend or storefront environment variables, without secret values.
+
+      Lists an environment's backend or storefront environment variables, without secret values.
+
       </Table.Cell>
     </Table.Row>
     <Table.Row>
@@ -484,9 +732,456 @@ The AI tool can only access the organizations, projects, and environments you co
 
       </Table.Cell>
       <Table.Cell>
-        Retrieves an environment variable by its key or ID, without a secret value.
+
+      Retrieves an environment variable by its key or ID, without a secret value.
+
       </Table.Cell>
     </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `set_environment_variable`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Returns a link to a page in the Cloud dashboard where you enter and save the variable's value, so the value never passes through the conversation.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `delete_environment_variable`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Deletes an environment variable that you set. Redeploy or rebuild the environment to apply the change.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+#### Storefronts
+
+These tools retrieve and manage the [storefronts](../../storefront/page.mdx) that Cloud deploys with your environments.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Tool
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `get_storefront`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Retrieves an environment's storefront, including its repository, root path, branch, domains, and settings.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `update_storefront`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Changes a storefront's GitHub repository or root path. Requires write access to all of the storefront's environments, and applies from each storefront environment's next build.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `update_storefront_environment`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Changes an environment's [storefront settings](../../storefront/settings/page.mdx), such as caching and image transformation. The AI tool asks you before it changes a production environment's storefront.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+#### Custom Domains
+
+These tools manage your environments' [custom domains](../../environments/custom-domains/page.mdx).
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Tool
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `list_custom_domains`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Lists an environment's backend and storefront custom domains, with their DNS checks.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `add_custom_domain`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Adds a custom domain to an environment's backend or storefront, and returns the DNS records to create. Only adds domains included in your plan; add other domains in the Cloud dashboard.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `verify_custom_domain`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Checks a custom domain's DNS records now, after you create or fix them.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `remove_custom_domain`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Removes a custom domain from an environment's backend or storefront. The AI tool asks you before it removes a domain.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+#### Database Backups
+
+These tools manage your environments' [database backups](../../database/page.mdx).
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Tool
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `list_database_backups`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Lists an environment's database backups, newest first, and whether an export or import is running.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `export_database`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Creates a backup of an environment's database.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `import_database`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Restores one of an environment's backups into its database, replacing its current data. The AI tool asks you before it restores a backup.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+#### Security
+
+These tools retrieve data from your project's [security analytics](../../security/analytics/page.mdx).
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Tool
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `get_security_analytics`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Counts the requests to an environment's domains and how many the firewall blocked, over a window of up to 7 days.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `list_security_events`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Lists the latest requests that the firewall blocked, challenged, or logged, or finds a request by its Ray ID.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+#### Webhooks
+
+These tools manage your organization's [webhook endpoints](../../webhooks/endpoints/page.mdx) and the events Cloud sends them. The AI tool never receives an endpoint's signing secret. Instead, it gives you a link to copy the secret from the Cloud dashboard.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Tool
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `list_webhook_endpoints`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Lists the organization's webhook endpoints and whether each is enabled.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `get_webhook_endpoint`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Retrieves a webhook endpoint's URL and status.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `create_webhook_endpoint`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Adds a webhook endpoint to the organization.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `update_webhook_endpoint`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Changes a webhook endpoint's URL, or enables or disables it.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `disable_webhook_endpoint`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Stops sending events to a webhook endpoint, while keeping it and its secret.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `delete_webhook_endpoint`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Deletes a webhook endpoint and its signing secret. The AI tool asks you before it deletes an endpoint.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `rotate_webhook_secret`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Replaces a webhook endpoint's signing secret. The AI tool asks you before it rotates the secret.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `list_webhook_events`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Lists the events that Cloud sent or tried to send to the organization's endpoint, with their delivery status.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `get_webhook_event`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Retrieves a webhook event's payload and delivery status.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `retry_webhook_event`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Sends a webhook event to the organization's enabled endpoint again.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+#### Local Development
+
+These tools let a Medusa application running on your machine use an environment's Cloud services. The AI tool never receives the access keys. Instead, it gives you a link to the Cloud dashboard, where you enable local access and copy the variables to your `.env` file.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Tool
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `enable_local_search`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Returns a link to enable local access to an environment's [Medusa Search](../../search/page.mdx) service. On production environments, only the organization's owner can enable it.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `enable_local_payments`
+
+      </Table.Cell>
+      <Table.Cell>
+
+      Returns a link to enable local test payments with an environment's [Medusa Payments](../../payments/page.mdx) service.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+#### Cloud Status
+
+This tool checks whether Cloud is operational.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Tool
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
     <Table.Row>
       <Table.Cell>
 
@@ -494,7 +1189,9 @@ The AI tool can only access the organizations, projects, and environments you co
 
       </Table.Cell>
       <Table.Cell>
-        Retrieves Cloud's current status from the [Cloud status page](https://status.medusajs.com/).
+
+      Retrieves Cloud's current status from the [Cloud status page](https://status.medusajs.com/).
+
       </Table.Cell>
     </Table.Row>
   </Table.Body>
@@ -505,6 +1202,145 @@ The AI tool can only access the organizations, projects, and environments you co
 The AI tool never receives the values of secret environment variables. It only receives their keys and whether they're available at build time or runtime.
 
 </Note>
+
+### Agent Environment Tools
+
+These tools start and work in [agent environments](../agent-environments/page.mdx), where the AI tool changes, runs, and previews your project's code.
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>
+        Tool
+      </Table.HeaderCell>
+      <Table.HeaderCell>
+        Description
+      </Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+      `start_agent_environment`
+
+      </Table.Cell>
+      <Table.Cell>
+        Starts a new agent environment for a project, or wakes an agent environment that's asleep.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `get_agent_environment`
+
+      </Table.Cell>
+      <Table.Cell>
+        Retrieves an agent environment's status, and notices such as a failed dependency install.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `list_agent_environments`
+
+      </Table.Cell>
+      <Table.Cell>
+        Lists the agent environments of your projects, with each environment's branch and status.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `stop_agent_environment`
+
+      </Table.Cell>
+      <Table.Cell>
+        Deletes an agent environment, its sandbox, and its forked database and search data.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `sandbox_bash`
+
+      </Table.Cell>
+      <Table.Cell>
+        Runs a command in the sandbox, such as installing dependencies, running migrations, or reading an app's logs.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `sandbox_read`, `sandbox_write`, `sandbox_edit`
+
+      </Table.Cell>
+      <Table.Cell>
+        Reads, writes, and edits files in the sandbox.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `sandbox_stop_task`
+
+      </Table.Cell>
+      <Table.Cell>
+        Stops a command that runs in the background of the sandbox.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `sandbox_preview`
+
+      </Table.Cell>
+      <Table.Cell>
+        Opens a page of the Medusa Admin or storefront in a browser in the sandbox, and returns a screenshot, console errors, and failed requests.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `submit_changes`
+
+      </Table.Cell>
+      <Table.Cell>
+        Commits the changes as you, pushes the branch to GitHub, and opens a pull request or returns the one already open.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `get_preview_settings`
+
+      </Table.Cell>
+      <Table.Cell>
+        Retrieves the environment variables and database source that new agent and preview environments start with. It never returns secret values.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `set_preview_environment_variable`
+
+      </Table.Cell>
+      <Table.Cell>
+        Adds or changes a variable in the preview settings, or returns a link where you enter a secret's value in Cloud.
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+      `update_preview_data_sources`
+
+      </Table.Cell>
+      <Table.Cell>
+        Changes the environment whose database and search data new agent and preview environments copy.
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
 
 ### Documentation and Feedback Tools
 
@@ -566,7 +1402,7 @@ https://cloud.medusajs.com/mcp?mode=static
 For example, to connect Claude Code in static mode:
 
 ```bash
-claude mcp add --transport http medusa-commerce \
+claude mcp add --transport http medusa \
   "https://cloud.medusajs.com/mcp?mode=static"
 ```
 

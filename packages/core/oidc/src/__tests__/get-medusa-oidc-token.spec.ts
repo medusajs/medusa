@@ -8,7 +8,9 @@ jest.mock("child_process", () => ({ execFile: jest.fn() }))
 const execFileMock = execFile as unknown as jest.Mock
 
 const now = () => Math.floor(Date.now() / 1000)
-const token = (name: string, exp = now() + 3600) =>
+// One exp for the whole run, so a token built twice compares equal across a second boundary
+const validExp = now() + 3600
+const token = (name: string, exp = validExp) =>
   [
     "header",
     Buffer.from(JSON.stringify({ exp, name })).toString("base64url"),

@@ -74,7 +74,7 @@ export class InventoryItem {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminInventoryItemResponse>(
-      `/admin/inventory-items/${id}`,
+      `/admin/inventory-items/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -214,7 +214,7 @@ export class InventoryItem {
    */
   async retrieve(id: string, query?: SelectParams, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminInventoryItemResponse>(
-      `/admin/inventory-items/${id}`,
+      `/admin/inventory-items/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -239,7 +239,7 @@ export class InventoryItem {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminInventoryItemDeleteResponse>(
-      `/admin/inventory-items/${id}`,
+      `/admin/inventory-items/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,
@@ -301,7 +301,7 @@ export class InventoryItem {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminInventoryLevelListResponse>(
-      `/admin/inventory-items/${id}/location-levels`,
+      `/admin/inventory-items/${encodeURIComponent(id)}/location-levels`,
       {
         query,
         headers,
@@ -344,7 +344,7 @@ export class InventoryItem {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminInventoryItemResponse>(
-      `/admin/inventory-items/${id}/location-levels/${locationId}`,
+      `/admin/inventory-items/${encodeURIComponent(id)}/location-levels/${encodeURIComponent(locationId)}`,
       {
         method: "POST",
         headers,
@@ -378,7 +378,7 @@ export class InventoryItem {
    */
   async deleteLevel(id: string, locationId: string, headers?: ClientHeaders) {
     return await this.client.fetch<HttpTypes.AdminInventoryLevelDeleteResponse>(
-      `/admin/inventory-items/${id}/location-levels/${locationId}`,
+      `/admin/inventory-items/${encodeURIComponent(id)}/location-levels/${encodeURIComponent(locationId)}`,
       {
         method: "DELETE",
         headers,
@@ -418,7 +418,7 @@ export class InventoryItem {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminBatchInventoryItemLocationLevelsResponse>(
-      `/admin/inventory-items/${id}/location-levels/batch`,
+      `/admin/inventory-items/${encodeURIComponent(id)}/location-levels/batch`,
       {
         method: "POST",
         headers,
@@ -456,7 +456,7 @@ export class InventoryItem {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminBatchInventoryItemLocationLevelsResponse>(
-      `/admin/inventory-items/${id}/location-levels/batch`,
+      `/admin/inventory-items/${encodeURIComponent(id)}/location-levels/batch`,
       {
         method: "POST",
         headers,

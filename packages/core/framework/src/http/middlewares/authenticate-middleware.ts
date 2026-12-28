@@ -5,6 +5,7 @@ import {
   Logger,
 } from "@medusajs/types"
 import { ContainerRegistrationKeys, Modules } from "@medusajs/utils"
+import { createPublicKey, KeyObject } from "crypto"
 import { NextFunction, RequestHandler } from "express"
 import type {
   JwtPayload,
@@ -119,6 +120,17 @@ export const authenticate = (
     }
 
     const requireMfa = requireMfaOption ?? !allowUnauthenticated
+
+    // The claim is frozen when the token or session is issued, so one issued
+    // before MFA was enabled must be checked against the database.
+    if (
+      requireMfa &&
+      authContext?.auth_identity_id &&
+      !authContext.mfa_enabled &&
+      (await hasEnabledMfa(req, authContext.auth_identity_id))
+    ) {
+      authContext = { ...authContext, mfa_enabled: true }
+    }
 
     if (requireMfa && authContext?.mfa_enabled) {
       const mfaError = getMfaRequirementError(authContext, requireMfa)
@@ -272,6 +284,19 @@ const getAuthContextFromSession = (
   return null
 }
 
+const hasEnabledMfa = async (
+  req: MedusaRequest,
+  authIdentityId: string
+): Promise<boolean> => {
+  const authService = req.scope.resolve<IAuthModuleService>(Modules.AUTH)
+  const [enabledFactor] = await authService.listAuthMfa(
+    { auth_identity_id: authIdentityId, status: "enabled" },
+    { select: ["id"], take: 1 }
+  )
+
+  return !!enabledFactor
+}
+
 const isSessionIssuedBeforeCredentialsUpdate = async (
   req: MedusaRequest,
   authContext: AuthContext
@@ -345,9 +370,11 @@ export const getAuthContextFromJwtToken = (
           options.ignoreNotBefore = false
         }
 
+        // A KeyObject keeps jsonwebtoken from using a public key it can't
+        // parse as an HMAC secret, which would accept HS256 tokens signed with it
         const verified = verify(
           token,
-          jwtPublicKey ?? jwtSecret!,
+          jwtPublicKey ? toPublicKeyObject(jwtPublicKey) : jwtSecret!,
           options
         ) as JwtPayload
         if (isActorTypePermitted(actorTypes, verified.actor_type)) {
@@ -363,6 +390,14 @@ export const getAuthContextFromJwtToken = (
   }
 
   return null
+}
+
+const toPublicKeyObject = (key: Secret): KeyObject => {
+  if (key instanceof KeyObject) {
+    return key
+  }
+
+  return createPublicKey(key as Parameters<typeof createPublicKey>[0])
 }
 
 const isActorTypePermitted = (

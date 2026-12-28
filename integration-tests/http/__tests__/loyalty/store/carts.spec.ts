@@ -683,6 +683,77 @@ medusaIntegrationTestRunner({
         )
       })
 
+      it("should restore the gift card balance when payment authorization fails", async () => {
+        const {
+          data: { cart: cartWithPaymentCollection },
+        } = await api.get(
+          `/store/carts/${cart.id}?fields=+payment_collection.id`,
+          storeHeaders
+        )
+
+        await api.post(
+          `/store/payment-collections/${cartWithPaymentCollection.payment_collection.id}/payment-sessions`,
+          { provider_id: "pp_system_default" },
+          storeHeaders
+        )
+
+        const paymentModule = getContainer().resolve(Modules.PAYMENT)
+        const authorizeSpy = jest
+          .spyOn(paymentModule, "authorizePaymentSession")
+          .mockImplementation(() => {
+            throw new MedusaError(
+              MedusaError.Types.PAYMENT_AUTHORIZATION_ERROR,
+              "Payment authorization failed"
+            )
+          })
+
+        try {
+          for (let attempt = 0; attempt < 2; attempt++) {
+            const { response } = await api
+              .post(`/store/carts/${cart.id}/complete`, {}, storeHeaders)
+              .catch((err) => err)
+
+            expect(response?.data?.order).toBeUndefined()
+
+            const giftCardWithStoreCreditAccount = (
+              await api.get(
+                `/store/gift-cards/${giftCard.code}?fields=*store_credit_account`,
+                storeHeaders
+              )
+            ).data.gift_card
+
+            expect(giftCardWithStoreCreditAccount.store_credit_account).toEqual(
+              expect.objectContaining({ balance: 400, debits: 0 })
+            )
+          }
+        } finally {
+          authorizeSpy.mockRestore()
+        }
+
+        const {
+          data: { order },
+        } = await api.post(`/store/carts/${cart.id}/complete`, {}, storeHeaders)
+
+        expect(order.credit_lines).toEqual([
+          expect.objectContaining({
+            amount: 400,
+            reference: "gift-card",
+            reference_id: giftCard.id,
+          }),
+        ])
+
+        const giftCardWithStoreCreditAccount = (
+          await api.get(
+            `/store/gift-cards/${giftCard.code}?fields=*store_credit_account`,
+            storeHeaders
+          )
+        ).data.gift_card
+
+        expect(giftCardWithStoreCreditAccount.store_credit_account).toEqual(
+          expect.objectContaining({ balance: 0, credits: 400, debits: 400 })
+        )
+      })
+
       it("should reject adding or removing a gift card on a completed cart", async () => {
         const {
           data: { cart: cartWithPaymentCollection },
@@ -1470,6 +1541,86 @@ medusaIntegrationTestRunner({
         ).data.cart
 
         expect(updatedCart.credit_lines).toEqual([])
+      })
+
+      it("should remove the store credits of the previous customer when the cart is transferred", async () => {
+        const customerAccount = (
+          await api.post(
+            `/admin/store-credit-accounts`,
+            { currency_code: giftCard.currency_code, customer_id: customer.id },
+            adminHeaders
+          )
+        ).data.store_credit_account
+
+        await api.post(
+          `/admin/store-credit-accounts/${customerAccount.id}/credit`,
+          { amount: 150, note: "Crediting customers account" },
+          adminHeaders
+        )
+
+        await api.post(
+          `/store/carts/${cart.id}/store-credits`,
+          {},
+          storeHeadersWithAuth
+        )
+
+        const otherUser = await createAuthenticatedCustomer(api, storeHeaders, {
+          email: "other@customer.com",
+        })
+        const otherHeaders = {
+          headers: {
+            ...storeHeaders.headers,
+            Authorization: `Bearer ${otherUser.jwt}`,
+          },
+        }
+
+        const transferredCart = (
+          await api.post(
+            `/store/carts/${cart.id}/customer?fields=+credit_line_total,*credit_lines`,
+            {},
+            otherHeaders
+          )
+        ).data.cart
+
+        expect(transferredCart).toEqual(
+          expect.objectContaining({
+            customer_id: otherUser.customer.id,
+            credit_line_total: 0,
+            total: 800,
+            credit_lines: [],
+          })
+        )
+
+        await api.post(
+          `/store/payment-collections/${paymentCollection.id}/payment-sessions`,
+          { provider_id: "pp_system_default" },
+          otherHeaders
+        )
+
+        const { order } = (
+          await api.post(`/store/carts/${cart.id}/complete`, {}, otherHeaders)
+        ).data
+
+        expect(order).toEqual(
+          expect.objectContaining({
+            total: 800,
+            credit_line_total: 0,
+          })
+        )
+
+        const updatedAccount = (
+          await api.get(
+            `/admin/store-credit-accounts/${customerAccount.id}`,
+            adminHeaders
+          )
+        ).data.store_credit_account
+
+        expect(updatedAccount).toEqual(
+          expect.objectContaining({
+            balance: 150,
+            debits: 0,
+          })
+        )
       })
 
       it("should remove the store credits from the cart when the amount is 0", async () => {

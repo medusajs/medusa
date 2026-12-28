@@ -31,6 +31,9 @@ describe("createBuildOnlyCommandMatcher", () => {
     expect(isBuildOnly(path.join(medusaDist, "commands/build.js"))).toBe(true)
     expect(isBuildOnly(path.join(medusaDist, "commands/develop.js"))).toBe(true)
     expect(isBuildOnly(path.join(medusaDist, "commands/lint.js"))).toBe(true)
+    expect(
+      isBuildOnly(path.join(medusaDist, "commands/bundle-analyze.js"))
+    ).toBe(true)
     expect(isBuildOnly(path.join(medusaDist, "commands/plugin/build.js"))).toBe(
       true
     )

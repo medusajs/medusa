@@ -63,7 +63,11 @@ This flow is only supported if the chosen payment provider has implemented the n
 
 ## Account Holder Idempotency
 
-Account holder creation is idempotent per customer. When the Payment Module calls `createAccountHolder` on the payment provider, it passes `idempotency_key: customer.id` as part of the provider context. This means that if the same customer's account holder is created more than once, the payment provider returns the same result rather than creating a duplicate.
+Account holder creation is idempotent per customer and payment provider. When the Payment Module calls `createAccountHolder` on the payment provider, it passes an `idempotency_key` in the provider context that combines the provider's ID and the customer's ID, in the format `{provider_id}:{customer_id}`. For example, `pp_stripe_stripe:cus_123`. This means that if the same customer's account holder is created more than once in the same provider, the payment provider returns the same result rather than creating a duplicate.
+
+Since Medusa v2.24.4, the idempotency key includes the provider's ID. Before that, the key was only the customer's ID, so two payment providers that share the same third-party account, such as two Stripe providers for different payment methods, could replay each other's account holder creation. If you pass your own `idempotency_key` in the `context` of the Payment Module's `createAccountHolder` method, the Payment Module uses your key instead.
+
+Since Medusa v2.24.4, the Payment Module's `createAccountHolder` method also handles concurrent calls for the same customer. If another call already stored an account holder with the same provider and `external_id`, the method returns that existing account holder instead of throwing an error.
 
 <Note title="Warning" type="warning">
 

@@ -6,7 +6,7 @@ import {
   Context,
   DAL,
   FindConfig,
-  ICacheService,
+  ICachingModuleService,
   ILockingModule,
   InferEntityType,
   InternalModuleDeclaration,
@@ -49,7 +49,7 @@ type InjectedDependencies = {
   authMfaProviderService: AuthMfaProviderService
   authVerificationProviderService: AuthVerificationProviderService
   logger?: Logger
-  cache?: ICacheService
+  caching?: ICachingModuleService
   locking?: ILockingModule
 }
 
@@ -83,7 +83,7 @@ export default class AuthModuleService
   protected readonly authProviderService_: AuthProviderService
   protected readonly authMfaProviderService_: AuthMfaProviderService
   protected readonly authVerificationProviderService_: AuthVerificationProviderService
-  protected readonly cache_: ICacheService | undefined
+  protected readonly caching_: ICachingModuleService | undefined
   protected readonly locking_: ILockingModule | undefined
   protected readonly moduleOptions_: AuthModuleOptions
 
@@ -99,7 +99,7 @@ export default class AuthModuleService
       authMfaProviderService,
       authVerificationProviderService,
       baseRepository,
-      cache,
+      caching,
       locking,
     }: InjectedDependencies,
     moduleOptions: AuthModuleOptions = {},
@@ -118,7 +118,7 @@ export default class AuthModuleService
     this.authMfaProviderService_ = authMfaProviderService
     this.authVerificationProviderService_ = authVerificationProviderService
     this.providerIdentityService_ = providerIdentityService
-    this.cache_ = cache
+    this.caching_ = caching
     this.locking_ = locking
     this.moduleOptions_ = moduleOptions
   }
@@ -1073,8 +1073,10 @@ export default class AuthModuleService
     const { maxFailedAttempts, failedAttemptsTtlSeconds } =
       this.getMfaIdentityLimitConfig_()
     const failedAttemptsKey = `auth:mfa:failed_attempts:${data.auth_identity_id}`
-    const failedAttempts =
-      (await this.getCache_().get<number>(failedAttemptsKey)) ?? 0
+    const failedAttemptsData = (await this.getCaching_().get({
+      key: failedAttemptsKey,
+    })) as { count: number } | null
+    const failedAttempts = failedAttemptsData?.count ?? 0
 
     if (failedAttempts >= maxFailedAttempts) {
       throw new MedusaError(
@@ -1093,13 +1095,15 @@ export default class AuthModuleService
     )
 
     if (!valid) {
-      await this.getCache_().set(
-        failedAttemptsKey,
-        failedAttempts + 1,
-        failedAttemptsTtlSeconds
-      )
+      await this.getCaching_().set({
+        key: failedAttemptsKey,
+        data: { count: failedAttempts + 1 },
+        ttl: failedAttemptsTtlSeconds,
+        tags: [],
+        options: { autoInvalidate: false },
+      })
     } else if (failedAttempts > 0) {
-      await this.getCache_().invalidate(failedAttemptsKey)
+      await this.getCaching_().clear({ key: failedAttemptsKey })
     }
 
     return valid
@@ -1181,9 +1185,9 @@ export default class AuthModuleService
   protected async retrieveMfaChallenge_(
     id: string
   ): Promise<AuthTypes.AuthMfaChallengeDTO> {
-    const challenge = await this.getCache_().get<AuthTypes.AuthMfaChallengeDTO>(
-      this.getMfaChallengeCacheKey_(id)
-    )
+    const challenge = (await this.getCaching_().get({
+      key: this.getMfaChallengeCacheKey_(id),
+    })) as AuthTypes.AuthMfaChallengeDTO | null
 
     if (!challenge) {
       throw new MedusaError(
@@ -1213,26 +1217,28 @@ export default class AuthModuleService
       return
     }
 
-    await this.getCache_().set(
-      this.getMfaChallengeCacheKey_(challenge.id),
-      challenge,
-      ttl
-    )
+    await this.getCaching_().set({
+      key: this.getMfaChallengeCacheKey_(challenge.id),
+      data: challenge,
+      ttl,
+      tags: [],
+      options: { autoInvalidate: false },
+    })
   }
 
   protected getMfaChallengeCacheKey_(id: string): string {
     return `auth:mfa:challenge:${id}`
   }
 
-  protected getCache_(): ICacheService {
-    if (!this.cache_) {
+  protected getCaching_(): ICachingModuleService {
+    if (!this.caching_) {
       throw new MedusaError(
         MedusaError.Types.INVALID_ARGUMENT,
-        "Cache module dependency is required when using MFA challenges"
+        "Caching module dependency is required when using MFA challenges"
       )
     }
 
-    return this.cache_
+    return this.caching_
   }
 
   protected getLocking_(): ILockingModule {
@@ -1378,29 +1384,37 @@ export default class AuthModuleService
         value: Record<string, unknown>,
         ttlSeconds?: number
       ) => {
-        if (!this.cache_) {
+        if (!this.caching_) {
           throw new MedusaError(
             MedusaError.Types.INVALID_ARGUMENT,
-            "Cache module dependency is required when using OAuth providers that require state"
+            "Caching module dependency is required when using OAuth providers that require state"
           )
         }
 
         // 20 minutes default. Can be overridden per call, but this is a good default.
-        await this.cache_.set(key, value, ttlSeconds ?? 1200)
+        await this.caching_.set({
+          key,
+          data: value,
+          ttl: ttlSeconds ?? 1200,
+          tags: [],
+          options: { autoInvalidate: false },
+        })
       },
       getState: async (key: string) => {
-        if (!this.cache_) {
+        if (!this.caching_) {
           throw new MedusaError(
             MedusaError.Types.INVALID_ARGUMENT,
-            "Cache module dependency is required when using OAuth providers that require state"
+            "Caching module dependency is required when using OAuth providers that require state"
           )
         }
 
-        const value = await this.cache_.get<Record<string, unknown>>(key)
+        const value = (await this.caching_.get({
+          key,
+        })) as Record<string, unknown> | null
 
         // State is single-use: consume it on read so that a state value can't be replayed
         if (value !== null && value !== undefined) {
-          await this.cache_.invalidate(key)
+          await this.caching_.clear({ key })
         }
 
         return value

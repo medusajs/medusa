@@ -92,6 +92,9 @@ function applyPromotionToItems(
   const promotionValue = applicationMethod?.value ?? 0
   const maxQuantity = applicationMethod?.max_quantity!
   let remainingQuota = maxQuantity ?? 0
+  const remainingQuotaByVariant = new Map<string, number>()
+  const isEachWithMaxQuantity =
+    allocation === ApplicationMethodAllocation.EACH && maxQuantity != null
 
   let lineItemsAmount = MathBN.convert(0)
   if (allocation === ApplicationMethodAllocation.ACROSS) {
@@ -133,10 +136,18 @@ function applyPromotionToItems(
 
     const appliedPromoValue = appliedPromotionsMap.get(item.id) ?? 0
 
+    const variantKey = item.variant_id ?? item.id
+    const remainingVariantQuota =
+      remainingQuotaByVariant.get(variantKey) ?? maxQuantity
+
+    if (isEachWithMaxQuantity && remainingVariantQuota <= 0) {
+      continue
+    }
+
     const effectiveMaxQuantity =
       allocation === ApplicationMethodAllocation.ONCE
         ? Math.min(remainingQuota ?? 0, Number(item.quantity))
-        : maxQuantity
+        : remainingVariantQuota
 
     // If the allocation is once, we rely on the existing logic for each allocation, as the calculate is the same: apply the promotion value to the line item
     const effectiveAllocation =
@@ -156,6 +167,12 @@ function applyPromotionToItems(
       },
       lineItemsAmount
     )
+
+    // Units already fully discounted by an earlier promotion still use the quota,
+    // so splitting a variant over several line items can't free it up.
+    if (allocation === ApplicationMethodAllocation.ONCE) {
+      remainingQuota -= effectiveMaxQuantity
+    }
 
     if (MathBN.lte(amount, 0)) {
       continue
@@ -182,13 +199,11 @@ function applyPromotionToItems(
       MathBN.add(appliedPromoValue, appliedAmountExclTax)
     )
 
-    if (allocation === ApplicationMethodAllocation.ONCE) {
-      // We already know exactly how many units we applied via effectiveMaxQuantity
-      const quantityApplied = Math.min(
-        effectiveMaxQuantity,
-        Number(item.quantity)
+    if (isEachWithMaxQuantity) {
+      remainingQuotaByVariant.set(
+        variantKey,
+        Math.max(remainingVariantQuota - Number(item.quantity), 0)
       )
-      remainingQuota -= quantityApplied
     }
 
     if (isTargetLineItems || isTargetOrder) {

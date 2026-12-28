@@ -2,6 +2,7 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { HttpTypes } from "@medusajs/types"
 import { Button, Heading, Hint, Label, Select, toast } from "@medusajs/ui"
 import { Control, useForm } from "react-hook-form"
+import { useTranslation } from "react-i18next"
 import { useParams } from "react-router-dom"
 import { z } from "zod"
 import { Form } from "../../../../components/common/form"
@@ -17,6 +18,7 @@ import { sdk } from "../../../../lib/queries/sdk"
 import { TRANSFER_DRAFT_ORDER_PERMISSIONS } from "../../../../lib/permissions"
 
 const TransferOwnership = () => {
+  const { t } = useTranslation()
   const { id } = useParams()
 
   const { draft_order, isPending, isError, error } = useDraftOrder(id!, {
@@ -33,11 +35,11 @@ const TransferOwnership = () => {
     <RouteDrawer>
       <RouteDrawer.Header>
         <RouteDrawer.Title asChild>
-          <Heading>Transfer Ownership</Heading>
+          <Heading>{t("transferOwnership.header")}</Heading>
         </RouteDrawer.Title>
         <RouteDrawer.Description asChild>
           <span className="sr-only">
-            Transfer the ownership of this draft order to a new customer
+            {t("draftOrders.transferOwnership.description")}
           </span>
         </RouteDrawer.Description>
       </RouteDrawer.Header>
@@ -51,6 +53,7 @@ interface TransferOwnershipFormProps {
 }
 
 const TransferOwnershipForm = ({ order }: TransferOwnershipFormProps) => {
+  const { t } = useTranslation()
   const form = useForm<z.infer<typeof schema>>({
     defaultValues: {
       customer_id: order.customer_id || "",
@@ -79,7 +82,7 @@ const TransferOwnershipForm = ({ order }: TransferOwnershipFormProps) => {
       { customer_id: data.customer_id },
       {
         onSuccess: () => {
-          toast.success("Customer updated")
+          toast.success(t("draftOrders.activity.customerUpdated"))
           handleSuccess()
         },
         onError: (error) => {
@@ -103,11 +106,10 @@ const TransferOwnershipForm = ({ order }: TransferOwnershipFormProps) => {
             <div className="flex flex-col gap-y-3">
               <div className="flex flex-col">
                 <Label size="small" weight="plus" htmlFor="current-customer">
-                  Current owner
+                  {t("transferOwnership.currentOwner.label")}
                 </Label>
                 <Hint>
-                  The customer that is currently associated with this draft
-                  order.
+                  {t("draftOrders.transferOwnership.currentOwnerHint")}
                 </Hint>
               </div>
               <Select disabled value={currentCustomer.value}>
@@ -131,11 +133,11 @@ const TransferOwnershipForm = ({ order }: TransferOwnershipFormProps) => {
           <div className="flex items-center justify-end gap-x-2">
             <RouteDrawer.Close asChild>
               <Button variant="secondary" size="small">
-                Cancel
+                {t("actions.cancel")}
               </Button>
             </RouteDrawer.Close>
             <Button size="small" type="submit" isLoading={isPending}>
-              Save
+              {t("actions.save")}
             </Button>
           </div>
         </RouteDrawer.Footer>
@@ -150,6 +152,7 @@ interface CustomerFieldProps {
 }
 
 const CustomerField = ({ control, currentCustomerId }: CustomerFieldProps) => {
+  const { t } = useTranslation()
   const customers = useComboboxData({
     queryFn: async (params) => {
       return await sdk.admin.customer.list({
@@ -183,8 +186,12 @@ const CustomerField = ({ control, currentCustomerId }: CustomerFieldProps) => {
       render={({ field }) => (
         <Form.Item className="gap-y-3">
           <div className="flex flex-col">
-            <Form.Label>New customer</Form.Label>
-            <Form.Hint>The customer to transfer this draft order to.</Form.Hint>
+            <Form.Label>
+              {t("draftOrders.transferOwnership.newCustomerLabel")}
+            </Form.Label>
+            <Form.Hint>
+              {t("draftOrders.transferOwnership.newCustomerHint")}
+            </Form.Hint>
           </div>
           <Form.Control>
             <Combobox
@@ -193,7 +200,7 @@ const CustomerField = ({ control, currentCustomerId }: CustomerFieldProps) => {
               isFetchingNextPage={customers.isFetchingNextPage}
               searchValue={customers.searchValue}
               onSearchValueChange={customers.onSearchValueChange}
-              placeholder="Select customer"
+              placeholder={t("draftOrders.create.selectCustomer")}
               {...field}
             />
           </Form.Control>

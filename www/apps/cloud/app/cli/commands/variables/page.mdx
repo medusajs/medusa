@@ -147,28 +147,6 @@ List all environment variables for a Cloud environment.
     <Table.Row>
       <Table.Cell>
 
-      `--reveal`
-
-      </Table.Cell>
-      <Table.Cell>
-
-      Print secret values in plain text instead of masking them.
-
-      </Table.Cell>
-      <Table.Cell>
-
-      No
-
-      </Table.Cell>
-      <Table.Cell>
-
-      `false`
-
-      </Table.Cell>
-    </Table.Row>
-    <Table.Row>
-      <Table.Cell>
-
       `--include-system`
 
       </Table.Cell>
@@ -471,28 +449,6 @@ This returns the variable's details, similar to the following:
       <Table.Cell>
 
       `backend`
-
-      </Table.Cell>
-    </Table.Row>
-    <Table.Row>
-      <Table.Cell>
-
-      `--reveal`
-
-      </Table.Cell>
-      <Table.Cell>
-
-      Print the secret value in plain text instead of masking it.
-
-      </Table.Cell>
-      <Table.Cell>
-
-      No
-
-      </Table.Cell>
-      <Table.Cell>
-
-      `false`
 
       </Table.Cell>
     </Table.Row>
@@ -1118,32 +1074,30 @@ Like setting a variable, deleting one doesn't rebuild or redeploy your applicati
 
 ---
 
-## Reveal Secret Values
+## Secret Values
 
-By default, the CLI masks values for variables marked as secrets. Pass `--reveal` to print the plaintext value:
+The CLI can't read the values of variables marked as secrets, so it always masks them in the output of `mcloud variables list` and `mcloud variables get`.
 
-<Note type="warning">
+<Note>
 
-Avoid `--reveal` on shared terminals or in shell history. The plaintext value is printed to standard output, which is captured by terminal scrollback, log aggregators, and process listings.
+Since CLI v0.1.17, the `--reveal` flag is removed, and you can't print secret values in plain text through the CLI.
 
 </Note>
-
-```bash
-mcloud variables get DATABASE_URL --reveal
-```
 
 ---
 
 ## Export Variables to a `.env` File
 
-Use the `--dotenv` flag with `--reveal` to output the variables in `.env` file format, then write them to a local `.env` file. This is useful for replicating a Cloud environment's variables to a local development environment:
+Use the `--dotenv` flag to output the variables in `.env` file format, then write them to a local `.env` file. This is useful for replicating a Cloud environment's variables to a local development environment:
 
 ```bash
-mcloud variables list --reveal --dotenv > .env
+mcloud variables list --dotenv > .env
 ```
+
+The CLI masks secret values in the output, so replace them in the resulting `.env` file with the actual values before using it.
 
 <Note type="warning">
 
-`--reveal` prints secret values in plain text. Avoid running this on shared terminals or storing the resulting `.env` file in version control.
+Avoid storing the resulting `.env` file in version control.
 
 </Note>

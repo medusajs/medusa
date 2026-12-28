@@ -1,6 +1,28 @@
 {
-  "description": "This component is used to wrap the header content of the modal.\nThis component is based on the `div` element and supports all of its props",
+  "description": "",
   "methods": [],
   "displayName": "FocusModal.Header",
-  "props": {}
+  "props": {
+    "translations": {
+      "required": false,
+      "tsType": {
+        "name": "signature",
+        "type": "object",
+        "raw": "{\n  /**\n   * The accessible label of the close button.\n   */\n  close?: string\n}",
+        "signature": {
+          "properties": [
+            {
+              "key": "close",
+              "value": {
+                "name": "string",
+                "required": false
+              },
+              "description": "The accessible label of the close button."
+            }
+          ]
+        }
+      },
+      "description": "An optional object of words to use in the header.\nUse this to override the default words, or translate them into another language."
+    }
+  }
 }

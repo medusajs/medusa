@@ -73,7 +73,7 @@ export const brandIndex = defineSearchIndex({
 - [`graphSeed`](#fill-the-index-from-query-with-graphseed) reads the entity's records to fill the index for the first time.
 - [`graphConsume`](#consume-events-from-query-with-graphconsume) reads the records that an event changed to keep the index current.
 
-Most indexes are a projection of an entity that Query already exposes, so the helpers cover them. Refer to [Custom `seed` and `consume` Implementation](#custom-seed-and-consume-implementation) for an index whose data doesn't come from Query.
+Most indexes are a projection of an entity that Query already exposes, so the helpers cover them. Refer to [Custom `seed` and `consume` Implementation](#custom-seed-and-consume) for an index whose data doesn't come from Query.
 
 If you're using the [PostgreSQL Search Module Provider](../providers/postgres/page.mdx) or a provider that makes changes to the database, you must also run the migrations that create the necessary tables:
 

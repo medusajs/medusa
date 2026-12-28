@@ -1,4 +1,4 @@
-import { Modules, PolicyOperation } from "@medusajs/framework/utils"
+import { Modules } from "@medusajs/framework/utils"
 import { medusaIntegrationTestRunner } from "@medusajs/test-utils"
 import {
   adminHeaders,
@@ -12,7 +12,7 @@ process.env.ENABLE_RBAC_MODULE = "true"
 medusaIntegrationTestRunner({
   testSuite: ({ dbConnection, api, getContainer, dbUtils }) => {
     const readerHeaders = { headers: { ...adminHeaders.headers } }
-    const runnerHeaders = { headers: { ...adminHeaders.headers } }
+    const allOperationsHeaders = { headers: { ...adminHeaders.headers } }
 
     const statusOf = (request: Promise<{ status: number }>) =>
       request
@@ -28,15 +28,28 @@ medusaIntegrationTestRunner({
 
       const rbacModule = container.resolve(Modules.RBAC)
 
+      // Find or create each `resource:operation` policy by key.
+      const policiesFor = (keys: string[]) =>
+        Promise.all(
+          keys.map(async (key) => {
+            const [existing] = await rbacModule.listRbacPolicies({ key })
+            if (existing) {
+              return existing
+            }
+            const [resource, operation] = key.split(":")
+            const [created] = await rbacModule.createRbacPolicies([
+              { key, resource, operation, name: key },
+            ])
+            return created
+          })
+        )
+
       const createUserWith = async (
         name: string,
         headers: typeof adminHeaders,
-        operations: string[]
+        keys: string[]
       ) => {
-        const policies = await rbacModule.listRbacPolicies({
-          resource: "workflow_execution",
-          operation: operations,
-        })
+        const policies = await policiesFor(keys)
         const role = await rbacModule.createRbacRoles({ name })
         await rbacModule.createRbacRolePolicies(
           policies.map((policy) => ({ role_id: role.id, policy_id: policy.id }))
@@ -48,11 +61,13 @@ medusaIntegrationTestRunner({
       }
 
       await createUserWith("Workflow Reader", readerHeaders, [
-        PolicyOperation.read,
+        "workflow_execution:read",
       ])
-      await createUserWith("Workflow Runner", runnerHeaders, [
-        PolicyOperation.read,
-        PolicyOperation.create,
+      await createUserWith("All Operations", allOperationsHeaders, [
+        "*:read",
+        "*:create",
+        "*:update",
+        "*:delete",
       ])
 
       await dbUtils.snapshot()
@@ -62,14 +77,32 @@ medusaIntegrationTestRunner({
       delete process.env.ENABLE_RBAC_MODULE
     })
 
+    describe("managing executions", () => {
+      const paths = [
+        "/admin/workflows-executions/nope/cancel",
+        "/admin/workflows-executions/nope/compensation/retry",
+      ]
+
+      it.each(paths)("forbids a read-only role on %s", async (path) => {
+        const body = { transaction_id: "trx" }
+        expect(await statusOf(api.post(path, body, readerHeaders))).toEqual(403)
+        expect(
+          await statusOf(api.post(path, body, allOperationsHeaders))
+        ).not.toEqual(403)
+      })
+    })
+
     describe("POST /admin/workflows-executions/:workflow_id/run", () => {
-      it("forbids a role without workflow_execution:create", async () => {
+      it("forbids a role holding workflow_execution:read", async () => {
         expect(await statusOf(run(readerHeaders))).toEqual(403)
       })
 
-      it("lets a role holding workflow_execution:create past the policy check", async () => {
-        // The workflow doesn't exist, so the request fails after authorization.
-        expect(await statusOf(run(runnerHeaders))).not.toEqual(403)
+      it("forbids a role holding every operation wildcard but not `*:*`", async () => {
+        expect(await statusOf(run(allOperationsHeaders))).toEqual(403)
+      })
+
+      it("lets a super admin past the policy check", async () => {
+        expect(await statusOf(run(adminHeaders))).not.toEqual(403)
       })
     })
   },

@@ -1,0 +1,164 @@
+name: Quick Merge Safeguards
+
+# Safeguards for the quick-merge approvals that review-pr-action.yml submits
+# as medusa-os-bot. Nothing here ever approves or merges a PR.
+on:
+  pull_request_target:
+    types: [synchronize]
+  pull_request_review:
+    types: [submitted]
+  # Fork PRs get no secrets on pull_request_review, and a PR can edit this
+  # file for its own review events, so a scheduled sweep from develop
+  # re-checks every open PR the bot has approved.
+  schedule:
+    - cron: "*/15 * * * *"
+
+permissions: {}
+
+env:
+  APPROVER: medusa-os-bot[bot]
+
+jobs:
+  # A new push dismisses the bot's approval unless the PR's own diff
+  # against the base branch is unchanged (e.g. a merge from develop).
+  dismiss-stale:
+    if: github.event_name == 'pull_request_target'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: quick-merge-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ secrets.MEDUSA_APP_ID }}
+          private-key: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
+          permission-pull-requests: write
+          permission-contents: read
+
+      - name: Dismiss approvals of a different diff
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_REF: ${{ github.event.pull_request.base.ref }}
+        run: |
+          set -euo pipefail
+
+          APPROVALS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews" \
+            --jq ".[] | select(.user.login == \"$APPROVER\" and .state == \"APPROVED\" and .commit_id != \"$HEAD_SHA\") | [.id, .commit_id] | @tsv")
+          if [[ -z "$APPROVALS" ]]; then
+            echo "No earlier approval from $APPROVER to check."
+            exit 0
+          fi
+
+          # The PR's own changes as of a commit, with hunk line numbers
+          # dropped so a merge from the base branch that only shifts lines
+          # still compares equal. Prints nothing when it can't be compared.
+          own_diff() {
+            gh api "repos/$GITHUB_REPOSITORY/compare/$BASE_REF...$1" --jq '
+              if (.files | length) >= 300 or any(.files[]; .patch == null) then empty
+              else [.files[] | {filename, status, patch: (.patch | gsub("(?m)^@@ -[0-9,]+ \\+[0-9,]+ @@"; "@@"))}]
+                | sort_by(.filename) | tojson
+              end' 2>/dev/null || true
+          }
+
+          HEAD_DIFF=$(own_diff "$HEAD_SHA")
+          while IFS=$'\t' read -r REVIEW_ID APPROVED_SHA; do
+            APPROVED_DIFF=$(own_diff "$APPROVED_SHA")
+            if [[ -n "$HEAD_DIFF" && "$HEAD_DIFF" == "$APPROVED_DIFF" ]]; then
+              echo "The PR's own diff is unchanged since $APPROVED_SHA; keeping review $REVIEW_ID."
+              continue
+            fi
+            gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews/$REVIEW_ID/dismissals" \
+              -f event=DISMISS -f message="New commits changed this PR's diff after the quick-merge approval." >/dev/null
+            echo "Dismissed review $REVIEW_ID (approved $APPROVED_SHA)."
+          done <<<"$APPROVALS"
+
+  # Tripwire: any approval from the bot on a PR that doesn't qualify for a
+  # quick merge is dismissed and reported to Slack.
+  tripwire:
+    if: |
+      github.event_name == 'schedule' ||
+      (github.event_name == 'pull_request_review' &&
+       github.event.review.user.login == 'medusa-os-bot[bot]' &&
+       github.event.review.state == 'approved' &&
+       github.event.pull_request.head.repo.full_name == github.repository)
+    runs-on: ubuntu-latest
+    concurrency:
+      group: quick-merge-tripwire-${{ github.event.pull_request.number || 'sweep' }}
+      cancel-in-progress: false
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # pull_request_review checks out the PR's merge commit by default;
+          # the scripts below must come from the base branch.
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        with:
+          app-id: ${{ secrets.MEDUSA_APP_ID }}
+          private-key: ${{ secrets.MEDUSA_APP_PRIVATE_KEY }}
+          permission-pull-requests: write
+          permission-contents: read
+
+      - name: Re-check approved PRs
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          EVENT_PR_NUMBER: ${{ github.event.pull_request.number }}
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL_OS_BOT_PRS }}
+        run: |
+          set -euo pipefail
+
+          if [[ -n "$EVENT_PR_NUMBER" ]]; then
+            PRS="$EVENT_PR_NUMBER"
+          else
+            # All approved reviews, not latestReviews: a later comment review
+            # from the bot could otherwise hide its approval.
+            PRS=$(gh api graphql --paginate -f owner="${GITHUB_REPOSITORY%/*}" -f name="${GITHUB_REPOSITORY#*/}" -f query='
+              query($owner: String!, $name: String!, $endCursor: String) {
+                repository(owner: $owner, name: $name) {
+                  pullRequests(states: OPEN, first: 50, after: $endCursor) {
+                    pageInfo { hasNextPage endCursor }
+                    nodes { number reviews(states: APPROVED, first: 100) { nodes { author { login } } } }
+                  }
+                }
+              }' --jq '.data.repository.pullRequests.nodes[]
+                | select(any(.reviews.nodes[]; .author.login | test("^(app/)?medusa-os-bot(\\[bot\\])?$"))) | .number')
+          fi
+
+          for PR_NUMBER in $PRS; do
+            REVIEW_IDS=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews" \
+              --jq ".[] | select(.user.login == \"$APPROVER\" and .state == \"APPROVED\") | .id")
+            [[ -n "$REVIEW_IDS" ]] || continue
+
+            RC=0
+            RESULT=$(bash scripts/check_quick_merge_eligibility.sh "$PR_NUMBER") || RC=$?
+            if [[ "$RC" -eq 0 ]]; then
+              echo "#$PR_NUMBER still qualifies."
+              continue
+            elif [[ "$RC" -ne 1 ]]; then
+              echo "::warning::Eligibility check errored for #$PR_NUMBER; the next sweep retries it."
+              continue
+            fi
+            REASON=$(jq -r '.reason' <<<"$RESULT")
+            echo "::warning::#$PR_NUMBER has an approval from $APPROVER but doesn't qualify: $REASON"
+
+            for REVIEW_ID in $REVIEW_IDS; do
+              gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR_NUMBER/reviews/$REVIEW_ID/dismissals" \
+                -f event=DISMISS -f message="This PR doesn't qualify for a quick-merge approval: $REASON" >/dev/null
+              echo "Dismissed review $REVIEW_ID on #$PR_NUMBER."
+            done
+            bash scripts/notify_slack.sh --type tripwire --pr "$PR_NUMBER" --reason "$REASON" \
+              || echo "::warning::Couldn't post the tripwire alert for #$PR_NUMBER."
+          done

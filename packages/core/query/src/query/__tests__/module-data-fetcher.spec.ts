@@ -1,4 +1,7 @@
-import { getAllFieldsAndRelations } from "../module-data-fetcher"
+import {
+  getAllFieldsAndRelations,
+  ModuleDataFetcher,
+} from "../module-data-fetcher"
 
 describe("ModuleDataFetcher", () => {
   describe("getAllFieldsAndRelations", () => {
@@ -155,6 +158,82 @@ describe("ModuleDataFetcher", () => {
       } finally {
         parseSpy.mockRestore()
       }
+    })
+  })
+
+  describe("fetch", () => {
+    const crossModuleJoins = [
+      {
+        link: { table: "link", sourceKey: "order_id", targetKey: "user_id" },
+        target: { table: "user", primaryKey: "id", filters: { id: "u_1" } },
+      },
+    ]
+    const injectedJoins = [
+      {
+        link: { table: "link", sourceKey: "order_id", targetKey: "user_id" },
+        target: {
+          table: "auth_identity",
+          primaryKey: "id",
+          filters: { provider_metadata: "x" },
+        },
+      },
+    ]
+
+    const setup = () => {
+      const list = jest.fn().mockResolvedValue([])
+      const fetcher = new ModuleDataFetcher(
+        new Map([["order", { list } as any]])
+      )
+      return { list, fetcher }
+    }
+
+    it("should ignore __internal passed as a query arg or in ORM options", async () => {
+      const { list, fetcher } = setup()
+
+      await fetcher.fetch(
+        {
+          property: "",
+          parent: "",
+          serviceConfig: { serviceName: "order" } as any,
+          fields: ["id"],
+          args: [
+            { name: "__internal", value: { crossModuleJoins: injectedJoins } },
+            {
+              name: "options",
+              value: {
+                __internal: { crossModuleJoins: injectedJoins },
+                strategy: "select-in",
+              },
+            },
+          ],
+        },
+        "id"
+      )
+
+      const [, options] = list.mock.calls[0]
+      expect(options.__internal).toBeUndefined()
+      expect(options.options).toEqual({ strategy: "select-in" })
+    })
+
+    it("should pass the cross-module joins compiled on the expand", async () => {
+      const { list, fetcher } = setup()
+
+      await fetcher.fetch(
+        {
+          property: "",
+          parent: "",
+          serviceConfig: { serviceName: "order" } as any,
+          fields: ["id"],
+          args: [
+            { name: "__internal", value: { crossModuleJoins: injectedJoins } },
+          ],
+          crossModuleJoins,
+        },
+        "id"
+      )
+
+      const [, options] = list.mock.calls[0]
+      expect(options.__internal).toEqual({ crossModuleJoins })
     })
   })
 })

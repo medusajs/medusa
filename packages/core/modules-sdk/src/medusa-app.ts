@@ -366,14 +366,14 @@ export function getLastMergedSchemaInput() {
 }
 
 /**
- * Hash of the current joiner configs' schemas, for matching them against a
- * build manifest's `graphqlSchema.inputHash`. Modules load concurrently, so
- * joiner configs register in a varying order: the hash is taken over a copy
- * sorted by service name, then schema text, so it doesn't depend on that
- * order. The merge itself still uses the registration order.
+ * The current joiner configs' schemas, sorted by service name, then schema
+ * text. Modules load concurrently, so joiner configs register in a varying
+ * order: this is the same text whatever that order was. A build precomputes
+ * the query graph schema from it, so that two builds of the same app merge
+ * the same input and give the same type definitions.
  */
-export function getLoadedSchemaHash(): string {
-  const sorted = MedusaModule.getAllJoinerConfigs()
+export function getSortedLoadedSchema(): string {
+  return MedusaModule.getAllJoinerConfigs()
     .map((joinerConfig) => ({
       key: joinerConfig?.serviceName ?? "",
       schema: joinerConfig?.schema ?? "",
@@ -385,8 +385,16 @@ export function getLoadedSchemaHash(): string {
     )
     .map(({ schema }) => schema)
     .join("\n")
+}
 
-  return createHash("sha1").update(sorted).digest("hex")
+/**
+ * Hash of the current joiner configs' schemas, for matching them against a
+ * build manifest's `graphqlSchema.inputHash`. Taken over the sorted schemas,
+ * so it doesn't depend on the order the joiner configs registered in. At boot
+ * the merge itself still uses the registration order.
+ */
+export function getLoadedSchemaHash(): string {
+  return createHash("sha1").update(getSortedLoadedSchema()).digest("hex")
 }
 
 /**

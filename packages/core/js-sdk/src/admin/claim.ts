@@ -109,7 +109,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimResponse>(
-      `/admin/claims/${id}`,
+      `/admin/claims/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -172,7 +172,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimResponse>(
-      `/admin/claims/${id}/cancel`,
+      `/admin/claims/${encodeURIComponent(id)}/cancel`,
       {
         method: "POST",
         headers,
@@ -211,7 +211,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimPreviewResponse>(
-      `/admin/claims/${id}/claim-items`,
+      `/admin/claims/${encodeURIComponent(id)}/claim-items`,
       {
         method: "POST",
         headers,
@@ -255,7 +255,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimPreviewResponse>(
-      `/admin/claims/${id}/claim-items/${actionId}`,
+      `/admin/claims/${encodeURIComponent(id)}/claim-items/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -295,7 +295,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimPreviewResponse>(
-      `/admin/claims/${id}/claim-items/${actionId}`,
+      `/admin/claims/${encodeURIComponent(id)}/claim-items/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -339,7 +339,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimReturnPreviewResponse>(
-      `/admin/claims/${id}/inbound/items`,
+      `/admin/claims/${encodeURIComponent(id)}/inbound/items`,
       {
         method: "POST",
         headers,
@@ -384,7 +384,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimReturnPreviewResponse>(
-      `/admin/claims/${id}/inbound/items/${actionId}`,
+      `/admin/claims/${encodeURIComponent(id)}/inbound/items/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -424,7 +424,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimReturnPreviewResponse>(
-      `/admin/claims/${id}/inbound/items/${actionId}`,
+      `/admin/claims/${encodeURIComponent(id)}/inbound/items/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -465,7 +465,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimReturnPreviewResponse>(
-      `/admin/claims/${id}/inbound/shipping-method`,
+      `/admin/claims/${encodeURIComponent(id)}/inbound/shipping-method`,
       {
         method: "POST",
         headers,
@@ -510,7 +510,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimPreviewResponse>(
-      `/admin/claims/${id}/inbound/shipping-method/${actionId}`,
+      `/admin/claims/${encodeURIComponent(id)}/inbound/shipping-method/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -550,7 +550,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimReturnPreviewResponse>(
-      `/admin/claims/${id}/inbound/shipping-method/${actionId}`,
+      `/admin/claims/${encodeURIComponent(id)}/inbound/shipping-method/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -591,7 +591,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimPreviewResponse>(
-      `/admin/claims/${id}/outbound/items`,
+      `/admin/claims/${encodeURIComponent(id)}/outbound/items`,
       {
         method: "POST",
         headers,
@@ -636,7 +636,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimPreviewResponse>(
-      `/admin/claims/${id}/outbound/items/${actionId}`,
+      `/admin/claims/${encodeURIComponent(id)}/outbound/items/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -676,7 +676,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimPreviewResponse>(
-      `/admin/claims/${id}/outbound/items/${actionId}`,
+      `/admin/claims/${encodeURIComponent(id)}/outbound/items/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -718,7 +718,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimPreviewResponse>(
-      `/admin/claims/${id}/outbound/shipping-method`,
+      `/admin/claims/${encodeURIComponent(id)}/outbound/shipping-method`,
       {
         method: "POST",
         headers,
@@ -763,7 +763,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimPreviewResponse>(
-      `/admin/claims/${id}/outbound/shipping-method/${actionId}`,
+      `/admin/claims/${encodeURIComponent(id)}/outbound/shipping-method/${encodeURIComponent(actionId)}`,
       {
         method: "POST",
         headers,
@@ -801,7 +801,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimPreviewResponse>(
-      `/admin/claims/${id}/outbound/shipping-method/${actionId}`,
+      `/admin/claims/${encodeURIComponent(id)}/outbound/shipping-method/${encodeURIComponent(actionId)}`,
       {
         method: "DELETE",
         headers,
@@ -837,7 +837,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimRequestResponse>(
-      `/admin/claims/${id}/request`,
+      `/admin/claims/${encodeURIComponent(id)}/request`,
       {
         method: "POST",
         headers,
@@ -871,7 +871,7 @@ export class Claim {
     headers?: ClientHeaders
   ) {
     return await this.client.fetch<HttpTypes.AdminClaimDeleteResponse>(
-      `/admin/claims/${id}/request`,
+      `/admin/claims/${encodeURIComponent(id)}/request`,
       {
         method: "DELETE",
         headers,

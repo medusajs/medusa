@@ -93,6 +93,8 @@ mcloud local build \
   -v NODE_ENV=production
 ```
 
+The CLI can't read the values of secret variables. If the build requires secret variables, the CLI prints a warning that lists their names. Supply their values with `--var KEY=VALUE` or `--env-file`. The CLI skips this warning when you pass `--env-file`.
+
 ### Build the Storefront
 
 To build the storefront instead of the backend, pass `--type storefront` (or `-t storefront`). The CLI infers the storefront's path from the linked Cloud project, or you can set it with `--storefront-path`:

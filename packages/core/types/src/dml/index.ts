@@ -368,6 +368,15 @@ export type EntityIndex<
    * The type of the index. (e.g: GIN)
    */
   type?: string
+  /**
+   * `NULLS FIRST` or `NULLS LAST` on the first column. Postgres defaults to
+   * `NULLS LAST` for ascending indexes.
+   */
+  nulls?: "first" | "last"
+  /**
+   * Operator class appended to each column, such as `gin_trgm_ops`.
+   */
+  operatorClass?: string
 }
 
 /**

@@ -197,14 +197,14 @@ export interface UpdateCartDataDTO {
   billing_address_id?: string | null
 
   /**
-   * The billing address of the cart.
+   * The billing address of the cart, or the ID of an existing address.
    */
-  billing_address?: CreateAddressDTO | UpdateAddressDTO | null
+  billing_address?: CreateAddressDTO | UpdateAddressDTO | string | null
 
   /**
-   * The shipping address of the cart.
+   * The shipping address of the cart, or the ID of an existing address.
    */
-  shipping_address?: CreateAddressDTO | UpdateAddressDTO | null
+  shipping_address?: CreateAddressDTO | UpdateAddressDTO | string | null
 
   /**
    * Holds custom data in key-value pairs.

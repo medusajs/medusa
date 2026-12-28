@@ -9,6 +9,7 @@ import {
   AuthenticatedMedusaRequest,
   MiddlewareRoute,
 } from "@medusajs/framework/http"
+import type { PolicyAction } from "@medusajs/framework/types"
 import { PolicyOperation } from "@medusajs/framework/utils"
 import multer from "multer"
 import { DEFAULT_BATCH_ENDPOINTS_SIZE_LIMIT } from "../../../utils/middlewares"
@@ -103,6 +104,26 @@ const authorizeNestedProductWrites = <TBody>(
     ),
   ]
 }
+
+/**
+ * An import writes variants, prices, and sales channels from the file, and its
+ * update rows replace each product's variants, so it needs their policies too.
+ */
+const importProductsPolicies: PolicyAction[] = [
+  {
+    resource: Entities.product,
+    operation: [PolicyOperation.create, PolicyOperation.update],
+  },
+  {
+    resource: Entities.product_variant,
+    operation: [
+      PolicyOperation.create,
+      PolicyOperation.update,
+      PolicyOperation.delete,
+    ],
+  },
+  { resource: "sales_channel", operation: PolicyOperation.update },
+]
 
 export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
   {
@@ -241,26 +262,13 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
   {
     method: ["POST"],
     matcher: "/admin/products/import",
-    middlewares: [
-      authorize([
-        {
-          resource: Entities.product,
-          operation: [PolicyOperation.create, PolicyOperation.update],
-        },
-      ]),
-      upload.single("file"),
-    ],
+    middlewares: [authorize(importProductsPolicies), upload.single("file")],
   },
   {
     method: ["POST"],
     matcher: "/admin/products/imports",
     middlewares: [
-      authorize([
-        {
-          resource: Entities.product,
-          operation: [PolicyOperation.create, PolicyOperation.update],
-        },
-      ]),
+      authorize(importProductsPolicies),
       validateAndTransformBody(AdminImportProducts),
     ],
   },
@@ -271,14 +279,7 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
       action: "product.import.confirm",
       resource: paramAuditResource("product_import", "transaction_id"),
     },
-    middlewares: [
-      authorize([
-        {
-          resource: Entities.product,
-          operation: [PolicyOperation.create, PolicyOperation.update],
-        },
-      ]),
-    ],
+    middlewares: [authorize(importProductsPolicies)],
   },
   {
     method: ["POST"],
@@ -287,14 +288,7 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
       action: "product.import.confirm",
       resource: paramAuditResource("product_import", "transaction_id"),
     },
-    middlewares: [
-      authorize([
-        {
-          resource: Entities.product,
-          operation: [PolicyOperation.create, PolicyOperation.update],
-        },
-      ]),
-    ],
+    middlewares: [authorize(importProductsPolicies)],
   },
   {
     method: ["GET"],

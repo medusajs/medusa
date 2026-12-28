@@ -45,9 +45,9 @@ export const ModulesDefinition: {
   },
   [Modules.CACHE]: {
     key: Modules.CACHE,
-    defaultPackage: MODULE_PACKAGE_NAMES[Modules.CACHE],
+    defaultPackage: false,
     label: upperCaseFirst(Modules.CACHE),
-    isRequired: true,
+    isRequired: false,
     isQueryable: false,
     defaultModuleDeclaration: {
       scope: MODULE_SCOPE.INTERNAL,
@@ -55,9 +55,9 @@ export const ModulesDefinition: {
   },
   [Modules.CACHING]: {
     key: Modules.CACHING,
-    defaultPackage: false,
+    defaultPackage: MODULE_PACKAGE_NAMES[Modules.CACHING],
     label: upperCaseFirst(Modules.CACHING),
-    isRequired: false,
+    isRequired: true,
     isQueryable: false,
     dependencies: [Modules.EVENT_BUS, ContainerRegistrationKeys.LOGGER],
     defaultModuleDeclaration: {
@@ -105,7 +105,7 @@ export const ModulesDefinition: {
     isQueryable: true,
     dependencies: [
       ContainerRegistrationKeys.LOGGER,
-      Modules.CACHE,
+      Modules.CACHING,
       Modules.LOCKING,
     ],
     defaultModuleDeclaration: {

@@ -25,6 +25,7 @@ export default class LocalEventBusService extends AbstractEventBusModuleService 
   protected readonly logger_: Logger
   protected readonly eventEmitter_: EventEmitter
   protected groupedEventsMap_: StagingQueueType
+  protected readonly supportsInProcessSubscribers = true
 
   constructor(
     { logger }: MedusaContainer & InjectedDependencies,
@@ -94,6 +95,13 @@ export default class LocalEventBusService extends AbstractEventBusModuleService 
     if (eventGroupId) {
       await this.groupEvent(eventGroupId, eventData)
     } else {
+      this.runInProcessSubscribers([
+        {
+          ...eventBody,
+          metadata: this.withPublishedAtMetadata(eventBody.metadata),
+        },
+      ])
+
       const options_ = eventData.options as { delay: number }
       const delay = (ms?: number) => (ms ? setTimeout(ms) : Promise.resolve())
 
@@ -142,6 +150,15 @@ export default class LocalEventBusService extends AbstractEventBusModuleService 
     groupedEvents = JSON.parse(JSON.stringify(groupedEvents))
 
     const hasStarSubscriber = this.eventEmitter_.listenerCount("*") > 0
+
+    this.runInProcessSubscribers(
+      groupedEvents.map(({ options, ...eventBody }) => ({
+        ...eventBody,
+        metadata: this.withPublishedAtMetadata(
+          this.parseEventMetadataDates(eventBody.metadata)
+        ),
+      }))
+    )
 
     for (const event of groupedEvents) {
       const { options, ...eventBody } = event
@@ -200,6 +217,10 @@ export default class LocalEventBusService extends AbstractEventBusModuleService 
     context?: EventBusTypes.SubscriberContext
   ): this {
     super.subscribe(event, subscriber, context)
+
+    if (this.isInProcessSubscription(context)) {
+      return this
+    }
 
     const subscriberId =
       context?.subscriberId ?? (subscriber as any).subscriberId

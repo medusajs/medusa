@@ -116,6 +116,7 @@ export const metadata = {
 - [ ] Updating a `page.mdx` without updating the `_md-content.mdx` prompt next to it
 - [ ] Removing `${pageNumber}` from book page titles
 - [ ] Using `<img>` or bare HTML instead of MDX components
+- [ ] Using Markdown table syntax (`| --- |`) instead of the `Table` component from `docs-ui`
 - [ ] Documenting internal implementation details (only public APIs)
 - [ ] Calling a module's service directly from an API route, job, subscriber, or script in a code example. Use a workflow from `@medusajs/core-flows` when one exists; otherwise, create a custom step that uses the service, use it in a workflow, and execute the workflow
 

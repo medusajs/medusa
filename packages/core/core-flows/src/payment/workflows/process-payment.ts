@@ -74,14 +74,20 @@ export const processPaymentWorkflow = createWorkflow(
         paymentSessionResult.data[0]?.payment_collection_id
     )
 
-    const cartPaymentCollectionResult = useQueryGraphStep({
-      entity: "cart_payment_collection",
-      fields: ["cart_id"],
-      filters: {
-        payment_collection_id: paymentCollectionId,
-      },
-    }).config({
-      name: "cart-payment-query",
+    const cartPaymentCollectionResult = when(
+      "cart-payment-query-when-payment-collection",
+      { paymentCollectionId },
+      ({ paymentCollectionId }) => !!paymentCollectionId
+    ).then(() => {
+      return useQueryGraphStep({
+        entity: "cart_payment_collection",
+        fields: ["cart_id"],
+        filters: {
+          payment_collection_id: paymentCollectionId,
+        },
+      }).config({
+        name: "cart-payment-query",
+      })
     })
 
     const cartId = transform(
@@ -96,22 +102,33 @@ export const processPaymentWorkflow = createWorkflow(
           return undefined
         }
 
-        return cartPaymentCollectionResult.data[0]?.cart_id
+        return cartPaymentCollectionResult?.data[0]?.cart_id
       }
     )
 
-    const { data: order } = useQueryGraphStep({
-      entity: "order_cart",
-      fields: ["id"],
-      filters: {
-        cart_id: cartId,
-      },
-      options: {
-        isList: false,
-      },
-    }).config({
-      name: "cart-order-query",
+    const orderResult = when(
+      "cart-order-query-when-cart",
+      { cartId },
+      ({ cartId }) => !!cartId
+    ).then(() => {
+      return useQueryGraphStep({
+        entity: "order_cart",
+        fields: ["id"],
+        filters: {
+          cart_id: cartId,
+        },
+        options: {
+          isList: false,
+        },
+      }).config({
+        name: "cart-order-query",
+      })
     })
+
+    const order = transform(
+      { orderResult },
+      ({ orderResult }) => orderResult?.data
+    )
 
     when("lock-cart-when-available", { cartId }, ({ cartId }) => {
       return !!cartId

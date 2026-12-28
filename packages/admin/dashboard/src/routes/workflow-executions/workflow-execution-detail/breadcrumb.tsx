@@ -1,7 +1,7 @@
 import { HttpTypes } from "@medusajs/types"
 import { UIMatch } from "react-router-dom"
 
-import { useWorkflowExecution } from "../../../hooks/api"
+import { getExecutionName } from "../common/execution"
 
 type WorkflowExecutionDetailBreadcrumbProps =
   UIMatch<HttpTypes.AdminWorkflowExecutionResponse>
@@ -9,24 +9,18 @@ type WorkflowExecutionDetailBreadcrumbProps =
 export const WorkflowExecutionDetailBreadcrumb = (
   props: WorkflowExecutionDetailBreadcrumbProps
 ) => {
-  const { id } = props.params || {}
+  return <span>{getTitle(props.loaderData?.workflow_execution)}</span>
+}
 
-  const { workflow_execution } = useWorkflowExecution(id!, {
-    initialData: props.loaderData,
-    enabled: Boolean(id),
-  })
-
-  if (!workflow_execution) {
-    return null
-  }
-
-  const cleanId = workflow_execution.id.replace("wf_exec_", "")
-
-  return <span>{cleanId}</span>
+const getTitle = (execution?: HttpTypes.AdminWorkflowExecution) => {
+  // Only the executions of the v2 engine have a status.
+  return execution?.status
+    ? getExecutionName(execution)
+    : execution?.id.replace("wf_exec_", "")
 }
 
 export const seo = (
   match: UIMatch<HttpTypes.AdminWorkflowExecutionResponse>
 ) => ({
-  title: match.loaderData?.workflow_execution?.id?.replace("wf_exec_", ""),
+  title: getTitle(match.loaderData?.workflow_execution),
 })

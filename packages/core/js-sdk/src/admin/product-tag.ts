@@ -74,7 +74,7 @@ export class ProductTag {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminProductTagResponse>(
-      `/admin/product-tags/${id}`,
+      `/admin/product-tags/${encodeURIComponent(id)}`,
       {
         method: "POST",
         headers,
@@ -181,7 +181,7 @@ export class ProductTag {
     headers?: ClientHeaders
   ) {
     return this.client.fetch<HttpTypes.AdminProductTagResponse>(
-      `/admin/product-tags/${id}`,
+      `/admin/product-tags/${encodeURIComponent(id)}`,
       {
         query,
         headers,
@@ -206,7 +206,7 @@ export class ProductTag {
    */
   async delete(id: string, headers?: ClientHeaders) {
     return this.client.fetch<HttpTypes.AdminProductTagDeleteResponse>(
-      `/admin/product-tags/${id}`,
+      `/admin/product-tags/${encodeURIComponent(id)}`,
       {
         method: "DELETE",
         headers,

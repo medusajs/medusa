@@ -69,9 +69,10 @@ export const prepareCartToUpdateStep = createStep(
     const regionIsNew = data.region?.id !== data.cartToUpdate.region?.id
     const shippingAddress = data.input.shipping_address
 
-    if (shippingAddress?.country_code) {
+    if (shippingAddress?.country_code && data.region.countries.length) {
+      const countryCode = shippingAddress.country_code.toLowerCase()
       const country = data.region.countries.find(
-        (c: { iso_2: string }) => c.iso_2 === shippingAddress.country_code
+        (c: { iso_2: string }) => c.iso_2.toLowerCase() === countryCode
       )
 
       if (!country) {

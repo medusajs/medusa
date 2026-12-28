@@ -2,7 +2,6 @@ import { track } from "@medusajs/telemetry"
 import cluster from "cluster"
 import express from "express"
 import http from "http"
-import { scheduleJob } from "node-schedule"
 import os from "os"
 import path from "path"
 
@@ -24,13 +23,13 @@ import {
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import { Logger, MedusaContainer } from "@medusajs/framework/types"
 import { parse } from "url"
+import { shutdownOtel } from "../instrumentation"
 import loaders, { initializeContainer } from "../loaders"
 import { hmrStatusTracker, reloadChangedFiles } from "./utils/dev-server"
 import { startLicenseRemoteCheck } from "./utils/license-check"
 import { HMRReloadError } from "./utils/dev-server/errors"
 
-const EVERY_SIXTH_HOUR = "0 */6 * * *"
-const CRON_SCHEDULE = EVERY_SIXTH_HOUR
+const PING_INTERVAL_MS = 6 * 60 * 60 * 1000
 const INSTRUMENTATION_FILE = "instrumentation"
 
 function parseValueOrPercentage(value: string, base: number): number {
@@ -166,6 +165,17 @@ function findExpressRoutePath({
   return undefined
 }
 
+export function tryFindExpressRoutePath(
+  options: Parameters<typeof findExpressRoutePath>[0]
+): string | void {
+  try {
+    return findExpressRoutePath(options)
+  } catch {
+    // Let Express handle malformed URLs even if route tracing fails.
+    return undefined
+  }
+}
+
 function handleHMRReload(logger: Logger) {
   // Set up HMR reload handler if running in HMR mode
   if (process.env.MEDUSA_HMR_ENABLED === "true" && process.send) {
@@ -261,7 +271,7 @@ async function start(args: {
       await new Promise((resolve) => {
         res.on("finish", resolve)
         if (traceRequestHandler) {
-          const expressHandlerPath = findExpressRoutePath({
+          const expressHandlerPath = tryFindExpressRoutePath({
             stack,
             url: parse(req.url!, false).pathname!,
           })
@@ -342,12 +352,24 @@ async function start(args: {
       )
 
       // Handle graceful shutdown
+      let isShuttingDown = false
       const gracefulShutDown = () => {
+        if (isShuttingDown) {
+          return
+        }
+        isShuttingDown = true
+
         logger.info("Gracefully shutting down server")
         server
           .shutdown()
           .then(async () => {
             await shutdown()
+            await shutdownOtel().catch((e) => {
+              logger.error(
+                "Error received when shutting down OpenTelemetry.",
+                e
+              )
+            })
             process.exit(0)
           })
           .catch((e) => {
@@ -359,9 +381,9 @@ async function start(args: {
       process.on("SIGTERM", gracefulShutDown)
       process.on("SIGINT", gracefulShutDown)
 
-      scheduleJob(CRON_SCHEDULE, () => {
+      setInterval(() => {
         track("PING")
-      })
+      }, PING_INTERVAL_MS).unref()
 
       handleHMRReload(logger)
 

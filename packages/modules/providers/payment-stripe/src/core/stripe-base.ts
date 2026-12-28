@@ -344,7 +344,32 @@ abstract class StripeBase extends AbstractPaymentProvider<StripeOptions> {
   async authorizePayment(
     input: AuthorizePaymentInput
   ): Promise<AuthorizePaymentOutput> {
-    return this.getPaymentStatus(input)
+    if (input.data?.id) {
+      return this.getPaymentStatus(input)
+    }
+
+    // The session can miss the intent id and the intent carries the
+    // session id in its metadata, so we look it up by that.
+    const id = await this.findPaymentIntentIdBySessionId(
+      input.context?.session_id
+    )
+
+    return this.getPaymentStatus({ ...input, data: { ...input.data, id } })
+  }
+
+  private async findPaymentIntentIdBySessionId(
+    sessionId: string | undefined
+  ): Promise<string | undefined> {
+    if (!sessionId) {
+      return undefined
+    }
+
+    const { data } = await this.stripe_.paymentIntents.search({
+      query: `metadata['session_id']:'${sessionId}'`,
+      limit: 1,
+    })
+
+    return data[0]?.id
   }
 
   async cancelPayment(input: CancelPaymentInput): Promise<CancelPaymentOutput> {

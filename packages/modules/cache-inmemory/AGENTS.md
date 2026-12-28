@@ -1,10 +1,10 @@
 # @medusajs/cache-inmemory
 
-In-memory implementation of the legacy Cache Module (`Modules.CACHE`, container key `"cache"`). It is the default Cache Module registered by `defineConfig` for non-Cloud projects. Deprecated since v2.11.0 in favor of the Caching Module (`@medusajs/caching`).
+In-memory implementation of the legacy Cache Module (`Modules.CACHE`, container key `"cache"`). Not registered by default (replaced by `@medusajs/caching`). Deprecated since v2.11.0 in favor of the Caching Module (`@medusajs/caching`).
 
 ## Using this package
 
-- Registered by default as `@medusajs/medusa/cache-inmemory` (`MODULE_PACKAGE_NAMES[Modules.CACHE]`). Explicit config:
+- Opt-in only; configure explicitly as `@medusajs/medusa/cache-inmemory`:
 
 ```ts
 module.exports = defineConfig({
@@ -18,7 +18,7 @@ module.exports = defineConfig({
 ```
 
 - Options (`InMemoryCacheModuleOptions`): `ttl` in seconds, default `30`.
-- Resolve: `container.resolve(Modules.CACHE)` (`ICacheService`). Still used internally by the Auth Module (MFA challenges, OAuth state).
+- Resolve: `container.resolve(Modules.CACHE)` (`ICacheService`).
 - Methods: `get(key)`, `set(key, data, ttl?)`, `invalidate(key)` (supports `*`), `clear()` (in-memory only, not on `ICacheService`).
 - No data models, events, links, or providers.
 - Docs: https://docs.medusajs.com/resources/infrastructure-modules/cache/in-memory.md, https://docs.medusajs.com/resources/infrastructure-modules/caching.md

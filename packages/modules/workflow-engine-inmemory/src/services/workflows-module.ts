@@ -17,14 +17,19 @@ import {
   MedusaContext,
   ModulesSdkUtils,
 } from "@medusajs/framework/utils"
-import type {
-  ReturnWorkflow,
-  UnwrapWorkflowInputDataType,
-} from "@medusajs/framework/workflows-sdk"
+import type { LegacyWorkflowsSdk } from "@medusajs/framework/workflows-sdk"
 import { SqlEntityManager } from "@medusajs/framework/mikro-orm/postgresql"
 import { WorkflowExecution } from "@models"
 import { WorkflowOrchestratorService } from "@services"
 import { WorkflowOrchestratorCancelOptions } from "@types"
+
+type ReturnWorkflow<
+  TData,
+  TResult,
+  THooks extends any[],
+> = LegacyWorkflowsSdk.ReturnWorkflow<TData, TResult, THooks>
+type UnwrapWorkflowInputDataType<T extends ReturnWorkflow<any, any, any>> =
+  LegacyWorkflowsSdk.UnwrapWorkflowInputDataType<T>
 
 type InjectedDependencies = {
   manager: SqlEntityManager

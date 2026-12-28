@@ -2,6 +2,7 @@ import { Tooltip } from "@medusajs/ui"
 import ReactCountryFlag from "react-country-flag"
 import { PlaceholderCell } from "../../common/placeholder-cell"
 import { HttpTypes } from "@medusajs/types"
+import { getCountryDisplayName } from "../../../../../lib/data/countries"
 
 type Country = Omit<HttpTypes.AdminRegionCountry, "id"> & {
   id?: string
@@ -12,9 +13,11 @@ export const CountryCell = ({ country }: { country?: Country | null }) => {
     return <PlaceholderCell />
   }
 
+  const displayName = getCountryDisplayName(country)
+
   return (
     <div className="flex size-5 items-center justify-center">
-      <Tooltip content={country.display_name}>
+      <Tooltip content={displayName}>
         <div className="flex size-4 items-center justify-center overflow-hidden rounded-xs">
           <ReactCountryFlag
             countryCode={country.iso_2!.toUpperCase()}
@@ -23,7 +26,7 @@ export const CountryCell = ({ country }: { country?: Country | null }) => {
               width: "16px",
               height: "16px",
             }}
-            aria-label={country.display_name}
+            aria-label={displayName}
           />
         </div>
       </Tooltip>

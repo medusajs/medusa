@@ -732,6 +732,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                 {
                   "loaded": true,
                   "type": "link",
+                  "path": "/references/medusa-workflows/steps/validateCartShippingCountryStep",
+                  "title": "validateCartShippingCountryStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
                   "path": "/references/medusa-workflows/steps/validateCartShippingOptionsPriceStep",
                   "title": "validateCartShippingOptionsPriceStep",
                   "description": "",
@@ -854,6 +862,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "type": "link",
                   "path": "/references/medusa-workflows/validateCartStep",
                   "title": "validateCartStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/validateCreditAccountsCurrencyStep",
+                  "title": "validateCreditAccountsCurrencyStep",
                   "description": "",
                   "children": []
                 },
@@ -1607,6 +1623,59 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "type": "link",
                   "path": "/references/medusa-workflows/updateDraftOrderStep",
                   "title": "updateDraftOrderStep",
+                  "description": "",
+                  "children": []
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "loaded": true,
+          "type": "category",
+          "title": "Event",
+          "children": [
+            {
+              "loaded": true,
+              "type": "sub-category",
+              "title": "Workflows",
+              "children": [
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/discardFailedEventsWorkflow",
+                  "title": "discardFailedEventsWorkflow",
+                  "description": "Discard failed events.",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/retryFailedEventsWorkflow",
+                  "title": "retryFailedEventsWorkflow",
+                  "description": "Retry failed events.",
+                  "children": []
+                }
+              ]
+            },
+            {
+              "loaded": true,
+              "type": "sub-category",
+              "title": "Steps",
+              "children": [
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/discardFailedEventsStep",
+                  "title": "discardFailedEventsStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/retryFailedEventsStep",
+                  "title": "retryFailedEventsStep",
                   "description": "",
                   "children": []
                 }
@@ -4240,6 +4309,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "title": "validateOrderCreditLinesStep",
                   "description": "",
                   "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/validateReturnShippingOptionStep",
+                  "title": "validateReturnShippingOptionStep",
+                  "description": "",
+                  "children": []
                 }
               ]
             }
@@ -5319,6 +5396,14 @@ const generatedgeneratedReferencesSidebarSidebar = {
                   "type": "link",
                   "path": "/references/medusa-workflows/steps/removeProductOptionsFromProductStep",
                   "title": "removeProductOptionsFromProductStep",
+                  "description": "",
+                  "children": []
+                },
+                {
+                  "loaded": true,
+                  "type": "link",
+                  "path": "/references/medusa-workflows/steps/setProductOptionRanksStep",
+                  "title": "setProductOptionRanksStep",
                   "description": "",
                   "children": []
                 },
@@ -7978,14 +8063,6 @@ const generatedgeneratedReferencesSidebarSidebar = {
           "initialOpen": true,
           "autogenerate_path": "/references/workflows/functions",
           "children": [
-            {
-              "loaded": true,
-              "type": "link",
-              "path": "/references/workflows/applyStep",
-              "title": "applyStep",
-              "description": "",
-              "children": []
-            },
             {
               "loaded": true,
               "type": "link",

@@ -194,6 +194,10 @@ export const adminOrderRoutesMiddlewares: MiddlewareRoute[] = [
           resource: Entities.order,
           operation: PolicyOperation.update,
         },
+        {
+          resource: Entities.payment_collection,
+          operation: PolicyOperation.update,
+        },
       ]),
       validateAndTransformBody(AdminAuthorizeOrderPaymentSession),
       validateAndTransformQuery(

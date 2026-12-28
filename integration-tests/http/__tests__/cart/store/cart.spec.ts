@@ -261,6 +261,29 @@ medusaIntegrationTestRunner({
           )
         })
 
+        it("should throw when the shipping address country is not within the region", async () => {
+          const response = await api
+            .post(
+              `/store/carts`,
+              {
+                sales_channel_id: salesChannel.id,
+                region_id: region.id,
+                shipping_address: {
+                  ...shippingAddressData,
+                  country_code: "dk",
+                },
+                items: [{ variant_id: product.variants[0].id, quantity: 1 }],
+              },
+              storeHeaders
+            )
+            .catch((e) => e.response)
+
+          expect(response.status).toEqual(400)
+          expect(response.data.message).toEqual(
+            `Country with code dk is not within region ${region.name}`
+          )
+        })
+
         it("should reject a currency_code that does not match the region's currency", async () => {
           const multiCurrencyProduct = (
             await api.post(
@@ -4598,6 +4621,23 @@ medusaIntegrationTestRunner({
               "Cannot complete a cart whose shipping address has no country, as it's required to calculate taxes"
             )
           })
+
+          it("should fail to complete a cart whose shipping address country is not within its region", async () => {
+            const taxedCart = await setupTaxedCart(["gb"])
+
+            await appContainer.resolve(Modules.CART).updateCarts(taxedCart.id, {
+              shipping_address: { country_code: "us" },
+            })
+
+            const response = await api
+              .post(`/store/carts/${taxedCart.id}/complete`, {}, storeHeaders)
+              .catch((e) => e.response)
+
+            expect(response.status).toEqual(400)
+            expect(response.data.message).toEqual(
+              "Country with code us is not within region Taxed Region"
+            )
+          })
         })
 
         describe("empty cart validation", () => {
@@ -4960,7 +5000,7 @@ medusaIntegrationTestRunner({
             )
           })
 
-          it("should complete a cart that spans two shipping profiles when each profile has a shipping method", async () => {
+          it("should reserve items at the stock locations of their selected shipping profiles", async () => {
             // --- Profile A setup ---
             const stockLocationA = (
               await api.post(
@@ -5030,6 +5070,14 @@ medusaIntegrationTestRunner({
               )
             ).data.shipping_option
 
+            const inventoryItemA = (
+              await api.post(
+                `/admin/inventory-items`,
+                { sku: "inventory-profile-a" },
+                adminHeaders
+              )
+            ).data.inventory_item
+
             const productA = (
               await api.post(
                 `/admin/products`,
@@ -5042,7 +5090,13 @@ medusaIntegrationTestRunner({
                       title: "One",
                       sku: "product-a-sku",
                       options: { Size: "One" },
-                      manage_inventory: false,
+                      manage_inventory: true,
+                      inventory_items: [
+                        {
+                          inventory_item_id: inventoryItemA.id,
+                          required_quantity: 1,
+                        },
+                      ],
                       prices: [{ amount: 1000, currency_code: "usd" }],
                     },
                   ],
@@ -5121,6 +5175,14 @@ medusaIntegrationTestRunner({
               )
             ).data.shipping_option
 
+            const inventoryItemB = (
+              await api.post(
+                `/admin/inventory-items`,
+                { sku: "inventory-profile-b" },
+                adminHeaders
+              )
+            ).data.inventory_item
+
             const productB = (
               await api.post(
                 `/admin/products`,
@@ -5133,7 +5195,13 @@ medusaIntegrationTestRunner({
                       title: "One",
                       sku: "product-b-sku",
                       options: { Size: "One" },
-                      manage_inventory: false,
+                      manage_inventory: true,
+                      inventory_items: [
+                        {
+                          inventory_item_id: inventoryItemB.id,
+                          required_quantity: 1,
+                        },
+                      ],
                       prices: [{ amount: 2000, currency_code: "usd" }],
                     },
                   ],
@@ -5142,6 +5210,18 @@ medusaIntegrationTestRunner({
                 adminHeaders
               )
             ).data.product
+
+            // Both warehouses can fulfill either item, so availability alone
+            // cannot distinguish the intended reservation location.
+            for (const inventoryItem of [inventoryItemA, inventoryItemB]) {
+              for (const stockLocation of [stockLocationA, stockLocationB]) {
+                await api.post(
+                  `/admin/inventory-items/${inventoryItem.id}/location-levels`,
+                  { location_id: stockLocation.id, stocked_quantity: 10 },
+                  adminHeaders
+                )
+              }
+            }
 
             // --- Cart with items from both profiles ---
             const cart = (
@@ -5213,6 +5293,25 @@ medusaIntegrationTestRunner({
                 id: expect.any(String),
                 shipping_total: 1500,
               })
+            )
+
+            const reservations = (
+              await api.get(`/admin/reservations`, adminHeaders)
+            ).data.reservations
+
+            expect(reservations).toEqual(
+              expect.arrayContaining([
+                expect.objectContaining({
+                  inventory_item_id: inventoryItemA.id,
+                  location_id: stockLocationA.id,
+                  quantity: 1,
+                }),
+                expect.objectContaining({
+                  inventory_item_id: inventoryItemB.id,
+                  location_id: stockLocationB.id,
+                  quantity: 1,
+                }),
+              ])
             )
           })
 
@@ -6422,6 +6521,34 @@ medusaIntegrationTestRunner({
               }),
             })
           )
+        })
+
+        it("should accept an upper-case shipping address country code within the region", async () => {
+          const updated = (
+            await api.post(
+              `/store/carts/${cart.id}`,
+              { shipping_address: { country_code: "US" } },
+              storeHeaders
+            )
+          ).data.cart
+
+          expect(updated.shipping_address.country_code).toEqual("us")
+        })
+
+        it("should accept any shipping address country code when the region has no countries", async () => {
+          const updated = (
+            await api.post(
+              `/store/carts/${cart.id}`,
+              {
+                region_id: noAutomaticRegion.id,
+                shipping_address: { country_code: "dk" },
+              },
+              storeHeaders
+            )
+          ).data.cart
+
+          expect(updated.region_id).toEqual(noAutomaticRegion.id)
+          expect(updated.shipping_address.country_code).toEqual("dk")
         })
 
         it("should throw when updating shipping address country code when country is not within region", async () => {
@@ -9487,6 +9614,9 @@ medusaIntegrationTestRunner({
         const workflow = createWorkflow("test-workflow", () => {
           return new WorkflowResponse(updateCartsStep([]))
         })
+        await appContainer
+          .resolve(Modules.WORKFLOW_ENGINE)
+          .registerWorkflows?.([workflow])
 
         const { result } = await workflow(appContainer).run({
           input: [],

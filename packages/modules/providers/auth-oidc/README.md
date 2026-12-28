@@ -102,6 +102,7 @@ The environment variable names above are examples; the provider doesn't read any
 | `issuer` | `string` | Required. The identity provider's issuer URL. Must be `https`, except `localhost` outside production. | - |
 | `client_id` | `string` | Required. The OAuth 2 client ID. | - |
 | `client_secret` | `string` | The OAuth 2 client secret. Omit it for a public client using PKCE only. | - |
+| `token_endpoint_auth_method` | `"client_secret_post"` \| `"client_secret_basic"` | How the client authenticates at the token endpoint when `client_secret` is set. Use `client_secret_basic` for identity providers that only accept credentials in an `Authorization: Basic` header. Requires `client_secret`. If the client ID or secret contains `%`, `+`, `:` (ID only), or non-ASCII characters, they're form-urlencoded per RFC 6749, which providers that don't decode Basic credentials (such as Google and Okta) reject; use `client_secret_post` then. | `"client_secret_post"` |
 | `callback_url` | `string` | Required. The default redirect URI after authentication. | - |
 | `allowed_callback_urls` | `string[]` | Exact-match allowlist for callback URLs passed in a request's `callback_url` body field. If unset, any callback URL is accepted. | - |
 | `scopes` | `string[]` | Scopes to request. Always include `openid`. | `["openid", "email", "profile"]` |

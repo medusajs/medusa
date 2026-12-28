@@ -1887,16 +1887,35 @@ class OasKindGenerator extends FunctionKindGenerator {
           }
         }
 
-        const oneOfItems = cleanedUpTypes.map((unionType) =>
-          this.typeToSchema({
-            itemType: unionType,
-            level: maybeIncrementLevel(level, "oneOf"),
-            title,
-            descriptionOptions,
-            saveSchema,
-            ...rest,
-          })
+        const stringLiteralTypes = cleanedUpTypes.filter((unionType) =>
+          unionType.isStringLiteral()
         )
+        const groupStringLiterals = stringLiteralTypes.length > 1
+
+        const oneOfItems: OpenApiSchema[] = cleanedUpTypes
+          .filter(
+            (unionType) => !groupStringLiterals || !unionType.isStringLiteral()
+          )
+          .map((unionType) =>
+            this.typeToSchema({
+              itemType: unionType,
+              level: maybeIncrementLevel(level, "oneOf"),
+              title,
+              descriptionOptions,
+              saveSchema,
+              ...rest,
+            })
+          )
+
+        if (groupStringLiterals) {
+          oneOfItems.unshift({
+            type: "string",
+            description,
+            enum: stringLiteralTypes.map(
+              (unionType) => (unionType as ts.StringLiteralType).value
+            ),
+          })
+        }
 
         if (oneOfItems.length === 1) {
           return {
@@ -2014,10 +2033,14 @@ class OasKindGenerator extends FunctionKindGenerator {
         const isDeleteResponse =
           baseType?.aliasSymbol?.getEscapedName() === "DeleteResponse"
 
+        // `Pick` and `Omit` types are resolved with the full type, so naming them
+        // would overwrite the full type's schema with a subset of its properties.
+        const isSubset = !!allowedChildren || !!disallowedChildren
         const schemaName =
-          itemType.isClassOrInterface() ||
-          itemType.isTypeParameter() ||
-          (isZodObject(itemType) && zodObjectTypeName)
+          !isSubset &&
+          (itemType.isClassOrInterface() ||
+            itemType.isTypeParameter() ||
+            (isZodObject(itemType) && zodObjectTypeName))
             ? this.oasSchemaHelper.normalizeSchemaName(typeAsString)
             : undefined
 
@@ -2414,7 +2437,11 @@ class OasKindGenerator extends FunctionKindGenerator {
           updateResult?.schema ||
           (updatedParameter.schema as OpenAPIV3.ArraySchemaObject).items
         wasUpdated = updateResult?.wasUpdated || wasUpdated
-      } else if ((updatedParameter.schema as OpenApiSchema).type === "object") {
+      } else if (
+        ["object", "oneOf", "anyOf", "allOf"].includes(
+          this.inferOasSchemaType(updatedParameter.schema as OpenApiSchema)!
+        )
+      ) {
         const updateResult = this.updateSchema({
           oldSchema: parameter.schema,
           newSchema: updatedParameter.schema,
@@ -2516,6 +2543,21 @@ class OasKindGenerator extends FunctionKindGenerator {
         ? this.oasSchemaHelper.getSchemaByName(newSchema.$ref)?.schema
         : newSchema
     ) as OpenApiSchema | undefined
+
+    if (
+      level > 1 &&
+      oldSchemaObj?.["x-schemaName"] &&
+      oldSchema &&
+      "$ref" in oldSchema &&
+      newSchemaObj?.properties &&
+      !newSchemaObj["x-schemaName"]
+    ) {
+      // a nested type without a name is inline, so the merged schema must not
+      // overwrite the schema it previously referenced. Request bodies (level 1)
+      // are excluded since their Zod types can be unnamed.
+      delete oldSchemaObj["x-schemaName"]
+      wasUpdated = true
+    }
 
     const oldSchemaKeys = oldSchemaObj ? Object.keys(oldSchemaObj) : []
     const hasOldSchemaObj =

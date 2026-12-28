@@ -2,7 +2,8 @@
  * @oas [get] /admin/audit-logs
  * operationId: GetAuditLogs
  * summary: List Audit Logs
- * description: Retrieve a list of audit logs, newest first. The audit logs can be filtered by fields such as `actor_id`, `resource_type`, or `outcome`. The audit logs can also be sorted or paginated. This API route is only available when the Audit Module is installed.
+ * description: Retrieve a list of audit logs, newest first. The audit logs can be filtered by fields such as `actor_id`, `resource_type`, or `outcome`. The audit logs can also be sorted or paginated.
+ *   This API route is only available when the Audit Module is installed.
  * externalDocs:
  *   url: https://docs.medusajs.com/resources/enterprise/audit
  *   description: Learn more about the Audit Module.

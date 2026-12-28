@@ -3,6 +3,7 @@ import { asFunction, createContainer } from "@medusajs/framework/awilix"
 import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import { Modules } from "@medusajs/framework/utils"
 import { createWorkflow, WorkflowResponse } from "@medusajs/workflows-sdk"
+import { registerWorkflowEngine } from "../../../common/steps/__fixtures__/workflow-engine"
 import { ensureSuperAdminRemainsStep } from "../ensure-super-admin-remains"
 
 const makeContainer = (superAdminAssignmentIds: string[]) => {
@@ -15,14 +16,14 @@ const makeContainer = (superAdminAssignmentIds: string[]) => {
         ({
           listRbacRoleAssignments: () =>
             Promise.resolve(superAdminAssignmentIds.map((id) => ({ id }))),
-        } as any)
+        }) as any
     )
   )
 
   return container
 }
 
-const run = (
+const run = async (
   name: string,
   superAdminAssignmentIds: string[],
   excluded: string[]
@@ -33,7 +34,9 @@ const run = (
     )
   })
 
-  return workflow(makeContainer(superAdminAssignmentIds)).run({
+  const container = makeContainer(superAdminAssignmentIds)
+  await registerWorkflowEngine(container, workflow)
+  return workflow(container).run({
     input: {},
     throwOnError: false,
   })

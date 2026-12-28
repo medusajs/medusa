@@ -12,7 +12,13 @@ import {
   prepareInventoryQuantityFields,
   wrapVariantsWithInventoryQuantityForSalesChannel,
 } from "../../utils/middlewares"
-import { RequestWithContext, wrapProductsWithTaxPrices } from "./helpers"
+import {
+  addCategoryVisibilityFields,
+  filterOutInternalProductCategories,
+  filterVariantsLocationLevelsBySalesChannel,
+  RequestWithContext,
+  wrapProductsWithTaxPrices,
+} from "./helpers"
 
 export const GET = async (
   req: RequestWithContext<HttpTypes.StoreProductListParams>,
@@ -25,6 +31,7 @@ export const GET = async (
     { relation: "variants" }
   )
   req.queryConfig.fields = fields
+  addCategoryVisibilityFields(req.queryConfig.fields)
 
   if (isPresent(req.pricingContext)) {
     context["variants"] ??= {}
@@ -51,6 +58,11 @@ export const GET = async (
     }
   )
 
+  await filterVariantsLocationLevelsBySalesChannel(
+    req,
+    products.flatMap((product) => product.variants ?? [])
+  )
+
   if (withInventoryQuantity) {
     await wrapVariantsWithInventoryQuantityForSalesChannel(
       req,
@@ -58,6 +70,7 @@ export const GET = async (
     )
   }
 
+  filterOutInternalProductCategories(products)
   await wrapProductsWithTaxPrices(req, products)
 
   res.json({

@@ -107,4 +107,16 @@ describe("buildQuery", () => {
     const result = buildQuery({}, config)
     expect(result.options).toHaveProperty("customOption", "value")
   })
+
+  test("should not take __internal from config options", () => {
+    const crossModuleJoins = [{ link: {}, target: {} }] as any
+    const result = buildQuery(
+      {},
+      {
+        options: { __internal: { crossModuleJoins }, customOption: "value" },
+      }
+    )
+    expect(result.options.__internal).toBeUndefined()
+    expect(result.options).toHaveProperty("customOption", "value")
+  })
 })

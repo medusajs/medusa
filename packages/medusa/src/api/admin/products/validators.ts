@@ -105,6 +105,7 @@ export const AdminUpdateProductOptionValues = z.object({
     )
     .optional(),
   remove: z.array(z.string()).optional(),
+  ranks: z.record(z.string(), z.number().int()).optional(),
 })
 
 export type AdminLinkProductOptionsType = z.infer<
@@ -122,6 +123,7 @@ export const AdminLinkProductOptions = z.object({
     .optional(),
   remove: z.array(z.string()).optional(),
   update: z.array(AdminUpdateProductOptionValues).optional(),
+  ranks: z.record(z.string(), z.number().int()).optional(),
 })
 
 export type AdminUpdateProductOptionType = z.infer<typeof UpdateProductOption>

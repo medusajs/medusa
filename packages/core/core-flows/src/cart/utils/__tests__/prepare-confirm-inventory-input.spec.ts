@@ -1,6 +1,9 @@
 import type { ConfirmVariantInventoryWorkflowInputDTO } from "@medusajs/framework/types"
 import { MedusaError } from "@medusajs/framework/utils"
-import { prepareConfirmInventoryInput } from "../prepare-confirm-inventory-input"
+import {
+  getPreferredLocationIdsByVariant,
+  prepareConfirmInventoryInput,
+} from "../prepare-confirm-inventory-input"
 
 describe("prepareConfirmInventoryInput", () => {
   it("should use the quantity from the itemsToUpdate", () => {
@@ -967,7 +970,7 @@ describe("prepareConfirmInventoryInput", () => {
           id: "item_1",
         },
       ],
-      preferred_location_ids: ["sl_2"],
+      preferred_location_ids_by_variant: { pv_1: ["sl_2"] },
     }
 
     const result = prepareConfirmInventoryInput({ input })
@@ -1037,7 +1040,7 @@ describe("prepareConfirmInventoryInput", () => {
           id: "item_1",
         },
       ],
-      preferred_location_ids: ["sl_2"],
+      preferred_location_ids_by_variant: { pv_1: ["sl_2"] },
     }
 
     const result = prepareConfirmInventoryInput({ input })
@@ -1107,7 +1110,7 @@ describe("prepareConfirmInventoryInput", () => {
           id: "item_1",
         },
       ],
-      preferred_location_ids: ["sl_9"],
+      preferred_location_ids_by_variant: { pv_1: ["sl_9"] },
     }
 
     const result = prepareConfirmInventoryInput({ input })
@@ -1124,5 +1127,91 @@ describe("prepareConfirmInventoryInput", () => {
         },
       ],
     })
+  })
+
+  it("should prefer a different location for each variant and fall back when necessary", () => {
+    const variants = ["pv_1", "pv_2", "pv_3"].map((id, i) => ({
+      id,
+      manage_inventory: true,
+      inventory_items: [
+        {
+          inventory_item_id: `ii_${i + 1}`,
+          variant_id: id,
+          required_quantity: 1,
+          inventory: ["sl_1", "sl_2"].map((locationId) => ({
+            location_levels: {
+              stocked_quantity: id === "pv_3" && locationId === "sl_2" ? 0 : 10,
+              reserved_quantity: 0,
+              location_id: locationId,
+              stock_locations: [
+                {
+                  id: locationId,
+                  sales_channels: [{ id: "sc_1" }],
+                },
+              ],
+            },
+          })),
+        },
+      ],
+    }))
+
+    const result = prepareConfirmInventoryInput({
+      input: {
+        sales_channel_id: "sc_1",
+        variants,
+        items: variants.map(({ id }, i) => ({
+          variant_id: id,
+          quantity: 1,
+          id: `item_${i + 1}`,
+        })),
+        preferred_location_ids_by_variant: {
+          pv_1: ["sl_1"],
+          pv_2: ["sl_2", "sl_2", "sl_9"],
+          pv_3: ["sl_2"],
+        },
+      },
+    })
+
+    expect(result.items.map((item) => item.location_ids)).toEqual([
+      ["sl_1", "sl_2"],
+      ["sl_2", "sl_1"],
+      ["sl_1"],
+    ])
+  })
+})
+
+describe("getPreferredLocationIdsByVariant", () => {
+  it("should only prefer selected shipping locations matching each variant's profile", () => {
+    const items = [
+      { variant_id: "pv_1", requires_shipping: true, profile: "sp_1" },
+      { variant_id: "pv_2", requires_shipping: true, profile: "sp_2" },
+      { variant_id: "pv_3", requires_shipping: false, profile: "sp_1" },
+      { variant_id: "pv_4", requires_shipping: true, profile: "sp_3" },
+    ].map(({ profile, ...item }) => ({
+      ...item,
+      variant: { product: { shipping_profile: { id: profile } } },
+    }))
+    const shippingOptions = [
+      { id: "so_1", shipping_profile_id: "sp_1", location: "sl_1" },
+      { id: "so_2", shipping_profile_id: "sp_2", location: "sl_2" },
+      { id: "so_3", shipping_profile_id: "sp_3", location: "sl_3" },
+    ].map(({ location, ...option }) => ({
+      ...option,
+      service_zone: { fulfillment_set: { location: { id: location } } },
+    }))
+
+    expect(
+      getPreferredLocationIdsByVariant({
+        cart: {
+          items,
+          shipping_methods: [
+            { shipping_option_id: "so_2" },
+            { shipping_option_id: "so_1" },
+            { shipping_option_id: "so_2" },
+          ],
+        },
+        shippingOptions,
+      })
+    ).toEqual({ pv_1: ["sl_1"], pv_2: ["sl_2"] })
   })
 })

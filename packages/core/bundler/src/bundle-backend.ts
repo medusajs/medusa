@@ -1,15 +1,22 @@
+import { isUtf8 } from "buffer"
 import { existsSync, readdirSync, readFileSync, rmSync, statSync } from "fs"
 import { writeFile } from "fs/promises"
 import { createRequire } from "module"
 import path from "path"
+import { writeBundleAnalysis } from "./analysis"
 import { writeCodeCache } from "./code-cache"
 import {
   BUNDLE_FILE_NAME,
   CODE_CACHE_FILE_NAME,
+  ENTRY_FILE_NAME,
   PACKAGES_FILE_NAME,
   MAIN_FILE_NAME,
 } from "./constants"
 import { describeDuplicatePackages, findDuplicatePackages } from "./duplicates"
+import {
+  resolveExternalPackages,
+  warnMissingExternalPackages,
+} from "./external"
 import { copyIncludedFiles } from "./include"
 import {
   describeManifest,
@@ -27,7 +34,7 @@ import {
   readPackageName,
 } from "./packages"
 import { createPathKeys } from "./paths"
-import { createEntry } from "./runtime/entry"
+import { createEntry, type EmbeddedFiles } from "./runtime/entry"
 import { LAUNCHER } from "./runtime/launcher"
 import {
   addPackageExportResolutions,
@@ -35,6 +42,7 @@ import {
   createLeftOut,
   createRegistrable,
   findUnusedModuleEntries,
+  isInExternalPackage,
   packagesResolvedByName,
   scanDirectory,
 } from "./selection"
@@ -46,7 +54,12 @@ import {
   traceFiles,
   vendorPackages,
 } from "./trace"
-import { createTransforms, SIDE_EFFECT } from "./transforms"
+import {
+  createTransforms,
+  SIDE_EFFECT,
+  warnEmptyImportMeta,
+} from "./transforms"
+import { ignoreProjectTsconfig } from "./tsconfig"
 import type { BundleBackendOptions } from "./types"
 
 /**
@@ -63,6 +76,7 @@ export async function bundleBackend({
   logger,
   medusaDist,
   collect,
+  analyze,
 }: BundleBackendOptions) {
   const startedAt = performance.now()
   // The collection pass's files (`medusa build` only): left out of the bundle
@@ -80,8 +94,14 @@ export async function bundleBackend({
     loaded,
     configured,
     include,
+    external,
     unreadable,
   } = await collect()
+  // Fails on an invalid entry before anything is built
+  const externalPackages = resolveExternalPackages({
+    names: external ?? [],
+    directory,
+  })
   logger.info(describeManifest(manifest))
   const unreadableMessage = describeUnreadable(unreadable)
   if (unreadableMessage) {
@@ -112,7 +132,11 @@ export async function bundleBackend({
   // jobs, instrumentation, ...), each module's package (providers, loaders),
   // and whatever else the collection pass loaded
   const registry = new Map<string, string>()
-  const registrable = createRegistrable({ unusedModules, bundleDir })
+  const registrable = createRegistrable({
+    unusedModules,
+    bundleDir,
+    external: externalPackages.names,
+  })
   const add = (file: string) => {
     if (registrable(file)) {
       registry.set(toKey(file), file)
@@ -247,7 +271,7 @@ export async function bundleBackend({
     ...packageRoots,
     ...[...bundledPackageJsons].map((file) => path.dirname(file)),
   ])
-  const files: Record<string, string> = {}
+  const files: EmbeddedFiles = {}
   for (const file of [...reads, ...bundledPackageJsons]) {
     if (!isEmbeddable(file, embeddableRoots)) {
       continue
@@ -256,7 +280,12 @@ export async function bundleBackend({
       continue
     }
     if (existsSync(file) && statSync(file).size < 512 * 1024) {
-      files[toKey(file)] = readFileSync(file, "utf8")
+      // Keep package.json and other UTF-8 reads cheap. Only encode bytes
+      // that would be replaced when converting to a JavaScript string.
+      const bytes = readFileSync(file)
+      files[toKey(file)] = isUtf8(bytes)
+        ? bytes.toString("utf8")
+        : { base64: bytes.toString("base64") }
     }
   }
 
@@ -266,10 +295,19 @@ export async function bundleBackend({
   // export, so a bundle resolves them without node_modules
   addPackageExportResolutions(new Set(registry.values()), resolutions)
 
-  const resolutionKeys = Object.fromEntries(
-    Object.entries(resolutions)
-      .filter(([, file]) => path.isAbsolute(file))
-      .map(([request, file]) => [request, toKey(file)])
+  // In key order, like the other tables: requests are added as the collection
+  // pass loads modules, in an order that changes from one build to the next
+  const resolutionKeys = sortKeys(
+    Object.fromEntries(
+      Object.entries(resolutions)
+        // A package kept out of the bundle is found on disk, next to it
+        .filter(
+          ([, file]) =>
+            path.isAbsolute(file) &&
+            !isInExternalPackage(file, externalPackages.names)
+        )
+        .map(([request, file]) => [request, toKey(file)])
+    )
   )
 
   const startFile = path.join(medusaDist, "commands/start.js")
@@ -279,19 +317,23 @@ export async function bundleBackend({
     "db:migrate:scripts": path.join(medusaDist, "commands/db/run-scripts.js"),
     "db:migrate:search": path.join(medusaDist, "commands/db/migrate-search.js"),
   }
-  const globalSetupFiles = [...registry.values()].filter(
-    (file) =>
-      file.endsWith(".js") &&
-      packageNameOf(file)?.startsWith("@medusajs/") &&
-      SIDE_EFFECT.test(readFileSync(file, "utf8"))
-  )
+  // In path order, so they load in the same order in every build
+  const globalSetupFiles = [...registry.values()]
+    .filter(
+      (file) =>
+        file.endsWith(".js") &&
+        packageNameOf(file)?.startsWith("@medusajs/") &&
+        SIDE_EFFECT.test(readFileSync(file, "utf8"))
+    )
+    .sort()
 
-  const entryFile = path.join(outDir, "__medusa-entry.js")
+  const entryFile = path.join(outDir, ENTRY_FILE_NAME)
   const transform = createTransforms({
     outDir,
     entryFile,
     toKey,
     isBuildOnlyCommand,
+    external: externalPackages.names,
   })
 
   await writeFile(
@@ -337,7 +379,11 @@ export async function bundleBackend({
     logLevel: "error",
   }
   const bundledFiles = new Set<string>()
+  let metafile: any
   const collectInputs = (result: any) => {
+    metafile = result.metafile
+    // esbuild returns its warnings whatever the log level
+    warnEmptyImportMeta(result.warnings, logger)
     for (const input of Object.keys(result.metafile.inputs)) {
       bundledFiles.add(path.resolve(input))
     }
@@ -360,6 +406,7 @@ export async function bundleBackend({
     leftOut: leftOutInput,
   }
   const tracing = startTrace(traceInput)
+  const restoreTsconfig = ignoreProjectTsconfig(outDir)
   try {
     collectInputs(
       await esbuild.build({
@@ -373,18 +420,33 @@ export async function bundleBackend({
     tracing.stop()
     throw error
   } finally {
+    restoreTsconfig()
     rmSync(entryFile, { force: true })
   }
 
   // The trace reads the output folder as it was before anything is copied
   // into it
   let trace = await tracing.result
-  const vendored = vendorPackages(transform.vendorRoots, outDir)
+  warnMissingExternalPackages({
+    notInProject: externalPackages.notInProject,
+    vendorRoots: transform.vendorRoots,
+    logger,
+  })
+  // Copied even when no bundled file imports them: they can be loaded through
+  // a computed require
+  externalPackages.roots.forEach((root) => transform.vendorRoots.add(root))
+  const vendored = vendorPackages(
+    transform.vendorRoots,
+    outDir,
+    logger,
+    nodeModulesRoot
+  )
   if (vendored.size) {
+    const names = new Set(
+      [...vendored.values()].map((root) => readPackageName(root))
+    )
     logger.info(
-      `Copied packages that can't be bundled: ${[...vendored.keys()].join(
-        ", "
-      )}`
+      `Copied packages that can't be bundled: ${[...names].join(", ")}`
     )
     // The app itself loads one of them: traced again, now that the app finds
     // the copy next to the bundle
@@ -415,6 +477,20 @@ export async function bundleBackend({
       directory,
       outDir,
       nodeModulesRoot,
+      logger,
+    })
+  }
+
+  if (analyze) {
+    writeBundleAnalysis({
+      externalPackages: externalPackages.names,
+      duplicates,
+      outDir,
+      nodeModulesRoot,
+      metafile,
+      toKey,
+      registry: registry.keys(),
+      unusedModules,
       logger,
     })
   }

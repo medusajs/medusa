@@ -52,17 +52,12 @@ jest.mock("../module-cache-manager", () => ({
 }))
 
 ;(global as any).__MEDUSA_HMR_API_LOADER__ = mockApiLoader
-;(global as any).WorkflowManager = { unregister: jest.fn() }
 
 import { logger } from "@medusajs/framework/logger"
 import fs from "fs"
 import os from "os"
 import path from "path"
-import {
-  hmrStatusTracker,
-  reloadChangedFiles,
-  reloadResources,
-} from "../index"
+import { hmrStatusTracker, reloadChangedFiles, reloadResources } from "../index"
 
 const reload = (absoluteFilePath: string) =>
   reloadResources({
@@ -282,7 +277,10 @@ describe("reloadResources", () => {
         reloadChangedFiles({
           logSource: "[HMR]",
           changes: [
-            { action: "change", file: "/project/src/api/store/broken/route.ts" },
+            {
+              action: "change",
+              file: "/project/src/api/store/broken/route.ts",
+            },
           ],
           logger: logger as any,
           rootDirectory: "/project",
