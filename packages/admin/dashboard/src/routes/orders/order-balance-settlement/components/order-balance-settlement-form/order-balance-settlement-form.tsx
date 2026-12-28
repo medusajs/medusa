@@ -27,6 +27,7 @@ import {
   useRefundReasons,
 } from "../../../../../hooks/api"
 import { getCurrencyInputLocale } from "../../../../../i18n/config"
+import { useRefundIdempotencyKey } from "../../../../../hooks/use-refund-idempotency-key"
 import { useOrderCreditLinePermissions } from "../../../../../hooks/use-resource-permissions"
 import { currencies } from "../../../../../lib/data/currencies"
 import { formatCurrency } from "../../../../../lib/format-currency"
@@ -102,6 +103,7 @@ export const OrderBalanceSettlementForm = ({
 
   const { mutateAsync: createRefund, isPending: isRefundPending } =
     useRefundPayment(order.id, activePayment?.id!)
+  const getIdempotencyKey = useRefundIdempotencyKey()
 
   const settlementType = form.watch("settlement_type")
 
@@ -138,6 +140,10 @@ export const OrderBalanceSettlementForm = ({
           amount: data.refund!.amount!.float!,
           note: data.refund!.note,
           refund_reason_id: data.refund!.refund_reason_id,
+          idempotency_key: getIdempotencyKey(
+            activePayment?.id!,
+            data.refund!.amount!.float!
+          ),
         },
         {
           onSuccess: () => {
