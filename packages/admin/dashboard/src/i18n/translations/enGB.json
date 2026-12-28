@@ -3153,10 +3153,12 @@
     "tabs": {
       "failed": "Failed",
       "queue": "Queue",
+      "delivered": "Delivered",
       "subscribers": "Subscribers"
     },
     "status": {
-      "failed": "Failed"
+      "failed": "Failed",
+      "delivered": "Delivered"
     },
     "unnamedSubscriber": "Unnamed subscriber",
     "notRegistered": "Not registered",
@@ -3166,10 +3168,13 @@
       "eventId": "Event ID",
       "subscriber": "Subscriber",
       "failedSubscriber": "Failed subscriber",
+      "handledBy": "Handled by",
       "error": "Error",
       "createdAt": "Created",
       "failedAt": "Failed at",
+      "deliveredAt": "Delivered at",
       "attempts": "Attempts",
+      "failedAttempts": "Failed attempts",
       "orderingKey": "Ordering key",
       "keptUntil": "Kept until",
       "state": "State",
@@ -3269,6 +3274,24 @@
         "description": "No queued events match the current filter criteria."
       }
     },
+    "delivered": {
+      "keptFor_one": "Kept for {{count}} minute after delivery.",
+      "keptFor_other": "Kept for {{count}} minutes after delivery.",
+      "subscribers_one": "{{count}} subscriber",
+      "subscribers_other": "{{count}} subscribers",
+      "empty": {
+        "heading": "No delivered events",
+        "description": "Events are kept here for a while after their subscribers have handled them."
+      },
+      "off": {
+        "heading": "Delivered events aren't kept",
+        "description": "Set the deliveredRetentionMinutes option of the Postgres Event Module to see them here."
+      },
+      "filtered": {
+        "heading": "No results",
+        "description": "No delivered events match the current filter criteria."
+      }
+    },
     "subscribers": {
       "subtitle": "The subscribers registered in your application, plugins and modules.",
       "everyEvent": "Every event",
@@ -3298,6 +3321,7 @@
         "not_run": "Hasn't run"
       },
       "wontRunAgain": "Won't run again",
+      "failedBefore": "Failed in an earlier attempt:",
       "notRegisteredHint": "Your application no longer registers this subscriber.",
       "noSubscribers": "No subscriber is registered for this event.",
       "stacksHidden": "Only error messages are shown. You don't have permission to see stack traces."

@@ -4118,10 +4118,12 @@
     "tabs": {
       "failed": "Başarısız",
       "queue": "Kuyruk",
+      "delivered": "Teslim edilenler",
       "subscribers": "Aboneler"
     },
     "status": {
-      "failed": "Başarısız"
+      "failed": "Başarısız",
+      "delivered": "Teslim edildi"
     },
     "unnamedSubscriber": "Adsız abone",
     "notRegistered": "Kayıtlı değil",
@@ -4131,10 +4133,13 @@
       "eventId": "Olay ID",
       "subscriber": "Abone",
       "failedSubscriber": "Başarısız olan abone",
+      "handledBy": "İşleyen",
       "error": "Hata",
       "createdAt": "Oluşturulma",
       "failedAt": "Başarısız olma zamanı",
+      "deliveredAt": "Teslim edilme zamanı",
       "attempts": "Denemeler",
+      "failedAttempts": "Başarısız denemeler",
       "orderingKey": "Sıralama anahtarı",
       "keptUntil": "Şu tarihe kadar saklanır",
       "state": "Durum",
@@ -4234,6 +4239,24 @@
         "description": "Geçerli filtre ölçütlerine uyan kuyruktaki olay yok."
       }
     },
+    "delivered": {
+      "keptFor_one": "Teslimden sonra {{count}} dakika saklanır.",
+      "keptFor_other": "Teslimden sonra {{count}} dakika saklanır.",
+      "subscribers_one": "{{count}} abone",
+      "subscribers_other": "{{count}} abone",
+      "empty": {
+        "heading": "Teslim edilen olay yok",
+        "description": "Olaylar, aboneleri tarafından işlendikten sonra bir süre burada saklanır."
+      },
+      "off": {
+        "heading": "Teslim edilen olaylar saklanmaz",
+        "description": "Bunları burada görmek için Postgres Event Module'ün deliveredRetentionMinutes seçeneğini ayarlayın."
+      },
+      "filtered": {
+        "heading": "Sonuç yok",
+        "description": "Geçerli filtre ölçütlerine uyan teslim edilen olay yok."
+      }
+    },
     "subscribers": {
       "subtitle": "Uygulamanızda, eklentilerinizde ve modüllerinizde kayıtlı aboneler.",
       "everyEvent": "Her olay",
@@ -4263,6 +4286,7 @@
         "not_run": "Çalışmadı"
       },
       "wontRunAgain": "Bir daha çalışmayacak",
+      "failedBefore": "Önceki bir denemede başarısız oldu:",
       "notRegisteredHint": "Uygulamanız bu aboneyi artık kaydetmiyor.",
       "noSubscribers": "Bu olay için kayıtlı abone yok.",
       "stacksHidden": "Yalnızca hata mesajları gösteriliyor. Yığın izlerini görme yetkiniz yok."

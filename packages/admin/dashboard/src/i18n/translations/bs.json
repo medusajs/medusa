@@ -3196,10 +3196,12 @@
     "tabs": {
       "failed": "Neuspješni",
       "queue": "Red",
+      "delivered": "Isporučeni",
       "subscribers": "Pretplatnici"
     },
     "status": {
-      "failed": "Neuspješno"
+      "failed": "Neuspješno",
+      "delivered": "Isporučeno"
     },
     "unnamedSubscriber": "Pretplatnik bez naziva",
     "notRegistered": "Nije registriran",
@@ -3209,10 +3211,13 @@
       "eventId": "ID događaja",
       "subscriber": "Pretplatnik",
       "failedSubscriber": "Neuspjeli pretplatnik",
+      "handledBy": "Obradio",
       "error": "Greška",
       "createdAt": "Kreirano",
       "failedAt": "Vrijeme neuspjeha",
+      "deliveredAt": "Vrijeme isporuke",
       "attempts": "Pokušaji",
+      "failedAttempts": "Neuspjeli pokušaji",
       "orderingKey": "Ključ redoslijeda",
       "keptUntil": "Čuva se do",
       "state": "Stanje",
@@ -3325,6 +3330,26 @@
         "description": "Nijedan događaj u redu ne odgovara trenutnim kriterijima filtera."
       }
     },
+    "delivered": {
+      "keptFor_one": "Čuva se {{count}} minutu nakon isporuke.",
+      "keptFor_few": "Čuva se {{count}} minute nakon isporuke.",
+      "keptFor_other": "Čuva se {{count}} minuta nakon isporuke.",
+      "subscribers_one": "{{count}} pretplatnik",
+      "subscribers_few": "{{count}} pretplatnika",
+      "subscribers_other": "{{count}} pretplatnika",
+      "empty": {
+        "heading": "Nema isporučenih događaja",
+        "description": "Događaji se ovdje čuvaju neko vrijeme nakon što ih pretplatnici obrade."
+      },
+      "off": {
+        "heading": "Isporučeni događaji se ne čuvaju",
+        "description": "Postavite opciju deliveredRetentionMinutes u Postgres Event Module da biste ih vidjeli ovdje."
+      },
+      "filtered": {
+        "heading": "Nema rezultata",
+        "description": "Nijedan isporučeni događaj ne odgovara trenutnim kriterijima filtera."
+      }
+    },
     "subscribers": {
       "subtitle": "Pretplatnici registrirani u vašoj aplikaciji, dodacima i modulima.",
       "everyEvent": "Svaki događaj",
@@ -3355,6 +3380,7 @@
         "not_run": "Nije pokrenuto"
       },
       "wontRunAgain": "Neće se ponovo pokrenuti",
+      "failedBefore": "Neuspjelo u ranijem pokušaju:",
       "notRegisteredHint": "Vaša aplikacija više ne registrira ovog pretplatnika.",
       "noSubscribers": "Za ovaj događaj nije registriran nijedan pretplatnik.",
       "stacksHidden": "Prikazane su samo poruke o greškama. Nemate dozvolu za pregled stack trace-a."
