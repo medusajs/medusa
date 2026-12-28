@@ -19,7 +19,7 @@
 					"fileName": "modules-sdk/src/definitions.ts",
 					"line": 10,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/definitions.ts#L10"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/definitions.ts#L10"
 				}
 			],
 			"type": {
@@ -79,7 +79,7 @@
 					"fileName": "modules-sdk/src/definitions.ts",
 					"line": 349,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/definitions.ts#L349"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/definitions.ts#L349"
 				}
 			],
 			"type": {
@@ -116,7 +116,7 @@
 					"fileName": "modules-sdk/src/link.ts",
 					"line": 28,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L28"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L28"
 				}
 			],
 			"type": {
@@ -195,7 +195,7 @@
 					"fileName": "modules-sdk/src/link.ts",
 					"line": 31,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L31"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L31"
 				}
 			],
 			"type": {
@@ -225,7 +225,7 @@
 							"fileName": "modules-sdk/src/link.ts",
 							"line": 62,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L62"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L62"
 						}
 					],
 					"type": {
@@ -245,7 +245,7 @@
 							"fileName": "modules-sdk/src/link.ts",
 							"line": 68,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L68"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L68"
 						}
 					],
 					"signatures": [
@@ -260,7 +260,7 @@
 									"fileName": "modules-sdk/src/link.ts",
 									"line": 68,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L68"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L68"
 								}
 							],
 							"parameters": [
@@ -368,7 +368,7 @@
 							"fileName": "modules-sdk/src/link.ts",
 							"line": 80,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L80"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L80"
 						}
 					],
 					"signatures": [
@@ -383,7 +383,7 @@
 									"fileName": "modules-sdk/src/link.ts",
 									"line": 80,
 									"character": 9,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L80"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L80"
 								}
 							],
 							"parameters": [
@@ -482,7 +482,7 @@
 							"fileName": "modules-sdk/src/link.ts",
 							"line": 155,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L155"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L155"
 						}
 					],
 					"signatures": [
@@ -497,7 +497,7 @@
 									"fileName": "modules-sdk/src/link.ts",
 									"line": 155,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L155"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L155"
 								}
 							],
 							"parameters": [
@@ -579,7 +579,7 @@
 							"fileName": "modules-sdk/src/link.ts",
 							"line": 165,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L165"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L165"
 						}
 					],
 					"signatures": [
@@ -594,7 +594,7 @@
 									"fileName": "modules-sdk/src/link.ts",
 									"line": 165,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L165"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L165"
 								}
 							],
 							"type": {
@@ -656,7 +656,7 @@
 							"fileName": "modules-sdk/src/link.ts",
 							"line": 396,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L396"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L396"
 						}
 					],
 					"signatures": [
@@ -671,7 +671,7 @@
 									"fileName": "modules-sdk/src/link.ts",
 									"line": 396,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L396"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L396"
 								}
 							],
 							"parameters": [
@@ -762,7 +762,7 @@
 							"fileName": "modules-sdk/src/link.ts",
 							"line": 589,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L589"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L589"
 						}
 					],
 					"signatures": [
@@ -777,7 +777,7 @@
 									"fileName": "modules-sdk/src/link.ts",
 									"line": 589,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L589"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L589"
 								}
 							],
 							"parameters": [
@@ -868,7 +868,7 @@
 							"fileName": "modules-sdk/src/link.ts",
 							"line": 626,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L626"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L626"
 						}
 					],
 					"signatures": [
@@ -883,7 +883,7 @@
 									"fileName": "modules-sdk/src/link.ts",
 									"line": 626,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L626"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L626"
 								}
 							],
 							"parameters": [
@@ -982,7 +982,7 @@
 							"fileName": "modules-sdk/src/link.ts",
 							"line": 637,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L637"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L637"
 						}
 					],
 					"signatures": [
@@ -997,7 +997,7 @@
 									"fileName": "modules-sdk/src/link.ts",
 									"line": 637,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L637"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L637"
 								}
 							],
 							"parameters": [
@@ -1096,7 +1096,7 @@
 							"fileName": "modules-sdk/src/link.ts",
 							"line": 644,
 							"character": 8,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L644"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L644"
 						}
 					],
 					"signatures": [
@@ -1111,7 +1111,7 @@
 									"fileName": "modules-sdk/src/link.ts",
 									"line": 644,
 									"character": 8,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L644"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L644"
 								}
 							],
 							"parameters": [
@@ -1180,7 +1180,7 @@
 															"fileName": "modules-sdk/src/link.ts",
 															"line": 646,
 															"character": 16,
-															"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L646"
+															"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L646"
 														}
 													],
 													"type": {
@@ -1289,7 +1289,7 @@
 					"fileName": "modules-sdk/src/link.ts",
 					"line": 60,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/link.ts#L60"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/link.ts#L60"
 				}
 			]
 		},
@@ -1304,7 +1304,7 @@
 					"fileName": "modules-sdk/src/loaders/module-loader.ts",
 					"line": 8,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-loader.ts#L8"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-loader.ts#L8"
 				}
 			],
 			"signatures": [
@@ -1319,7 +1319,7 @@
 							"fileName": "modules-sdk/src/loaders/module-loader.ts",
 							"line": 8,
 							"character": 28,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-loader.ts#L8"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-loader.ts#L8"
 						}
 					],
 					"parameters": [
@@ -1349,7 +1349,7 @@
 													"fileName": "modules-sdk/src/loaders/module-loader.ts",
 													"line": 16,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-loader.ts#L16"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-loader.ts#L16"
 												}
 											],
 											"type": {
@@ -1374,7 +1374,7 @@
 													"fileName": "modules-sdk/src/loaders/module-loader.ts",
 													"line": 17,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-loader.ts#L17"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-loader.ts#L17"
 												}
 											],
 											"type": {
@@ -1415,7 +1415,7 @@
 													"fileName": "modules-sdk/src/loaders/module-loader.ts",
 													"line": 18,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-loader.ts#L18"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-loader.ts#L18"
 												}
 											],
 											"type": {
@@ -1442,7 +1442,7 @@
 													"fileName": "modules-sdk/src/loaders/module-loader.ts",
 													"line": 19,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-loader.ts#L19"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-loader.ts#L19"
 												}
 											],
 											"type": {
@@ -1463,7 +1463,7 @@
 													"fileName": "modules-sdk/src/loaders/module-loader.ts",
 													"line": 20,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-loader.ts#L20"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-loader.ts#L20"
 												}
 											],
 											"type": {
@@ -1484,7 +1484,7 @@
 													"fileName": "modules-sdk/src/loaders/module-loader.ts",
 													"line": 21,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-loader.ts#L21"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-loader.ts#L21"
 												}
 											],
 											"type": {
@@ -1540,7 +1540,7 @@
 					"fileName": "modules-sdk/src/loaders/module-provider-loader.ts",
 					"line": 13,
 					"character": 22,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L13"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L13"
 				}
 			],
 			"signatures": [
@@ -1555,7 +1555,7 @@
 							"fileName": "modules-sdk/src/loaders/module-provider-loader.ts",
 							"line": 13,
 							"character": 22,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L13"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L13"
 						}
 					],
 					"parameters": [
@@ -1585,7 +1585,7 @@
 													"fileName": "modules-sdk/src/loaders/module-provider-loader.ts",
 													"line": 18,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L18"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L18"
 												}
 											],
 											"type": {
@@ -1610,7 +1610,7 @@
 													"fileName": "modules-sdk/src/loaders/module-provider-loader.ts",
 													"line": 19,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L19"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L19"
 												}
 											],
 											"type": {
@@ -1640,7 +1640,7 @@
 													"fileName": "modules-sdk/src/loaders/module-provider-loader.ts",
 													"line": 20,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L20"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L20"
 												}
 											],
 											"type": {
@@ -1765,7 +1765,7 @@
 					"fileName": "modules-sdk/src/loaders/module-provider-loader.ts",
 					"line": 37,
 					"character": 22,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L37"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L37"
 				}
 			],
 			"signatures": [
@@ -1780,7 +1780,7 @@
 							"fileName": "modules-sdk/src/loaders/module-provider-loader.ts",
 							"line": 37,
 							"character": 22,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L37"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/module-provider-loader.ts#L37"
 						}
 					],
 					"parameters": [
@@ -1940,7 +1940,7 @@
 					"fileName": "modules-sdk/src/loaders/register-modules.ts",
 					"line": 17,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/register-modules.ts#L17"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/register-modules.ts#L17"
 				}
 			],
 			"signatures": [
@@ -1955,7 +1955,7 @@
 							"fileName": "modules-sdk/src/loaders/register-modules.ts",
 							"line": 17,
 							"character": 36,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/register-modules.ts#L17"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/register-modules.ts#L17"
 						}
 					],
 					"parameters": [
@@ -1985,7 +1985,7 @@
 													"fileName": "modules-sdk/src/loaders/register-modules.ts",
 													"line": 24,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/register-modules.ts#L24"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/register-modules.ts#L24"
 												}
 											],
 											"type": {
@@ -2006,7 +2006,7 @@
 													"fileName": "modules-sdk/src/loaders/register-modules.ts",
 													"line": 25,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/register-modules.ts#L25"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/register-modules.ts#L25"
 												}
 											],
 											"type": {
@@ -2073,7 +2073,7 @@
 													"fileName": "modules-sdk/src/loaders/register-modules.ts",
 													"line": 29,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/register-modules.ts#L29"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/register-modules.ts#L29"
 												}
 											],
 											"type": {
@@ -2100,7 +2100,7 @@
 													"fileName": "modules-sdk/src/loaders/register-modules.ts",
 													"line": 30,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/register-modules.ts#L30"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/register-modules.ts#L30"
 												}
 											],
 											"type": {
@@ -2127,7 +2127,7 @@
 													"fileName": "modules-sdk/src/loaders/register-modules.ts",
 													"line": 31,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/register-modules.ts#L31"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/register-modules.ts#L31"
 												}
 											],
 											"type": {
@@ -2192,7 +2192,7 @@
 					"fileName": "modules-sdk/src/loaders/register-modules.ts",
 					"line": 111,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/register-modules.ts#L111"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/register-modules.ts#L111"
 				}
 			],
 			"signatures": [
@@ -2207,7 +2207,7 @@
 							"fileName": "modules-sdk/src/loaders/register-modules.ts",
 							"line": 111,
 							"character": 40,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/loaders/register-modules.ts#L111"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/loaders/register-modules.ts#L111"
 						}
 					],
 					"parameters": [
@@ -2329,7 +2329,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 67,
 					"character": 22,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L67"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L67"
 				}
 			],
 			"signatures": [
@@ -2352,7 +2352,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 67,
 							"character": 22,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L67"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L67"
 						}
 					],
 					"parameters": [
@@ -2410,7 +2410,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 112,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L112"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L112"
 				}
 			],
 			"type": {
@@ -2459,7 +2459,7 @@
 															"fileName": "modules-sdk/src/medusa-app.ts",
 															"line": 113,
 															"character": 2,
-															"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L113"
+															"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L113"
 														}
 													],
 													"type": {
@@ -2512,7 +2512,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 115,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L115"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L115"
 				}
 			],
 			"type": {
@@ -2578,7 +2578,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 116,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L116"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L116"
 				}
 			],
 			"type": {
@@ -2644,7 +2644,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 117,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L117"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L117"
 				}
 			],
 			"type": {
@@ -2688,7 +2688,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 119,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L119"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L119"
 				}
 			],
 			"type": {
@@ -2794,7 +2794,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 127,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L127"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L127"
 						}
 					],
 					"type": {
@@ -2847,7 +2847,7 @@
 													"fileName": "modules-sdk/src/medusa-app.ts",
 													"line": 142,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L142"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L142"
 												}
 											],
 											"type": {
@@ -2899,7 +2899,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 126,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L126"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L126"
 				}
 			]
 		},
@@ -2914,7 +2914,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 146,
 					"character": 22,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L146"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L146"
 				}
 			],
 			"signatures": [
@@ -2929,7 +2929,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 146,
 							"character": 22,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L146"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L146"
 						}
 					],
 					"parameters": [
@@ -2959,7 +2959,7 @@
 													"fileName": "modules-sdk/src/medusa-app.ts",
 													"line": 147,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L147"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L147"
 												}
 											],
 											"type": {
@@ -2980,7 +2980,7 @@
 													"fileName": "modules-sdk/src/medusa-app.ts",
 													"line": 148,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L148"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L148"
 												}
 											],
 											"type": {
@@ -3007,7 +3007,7 @@
 													"fileName": "modules-sdk/src/medusa-app.ts",
 													"line": 149,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L149"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L149"
 												}
 											],
 											"type": {
@@ -3030,7 +3030,7 @@
 													"fileName": "modules-sdk/src/medusa-app.ts",
 													"line": 150,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L150"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L150"
 												}
 											],
 											"type": {
@@ -3051,7 +3051,7 @@
 													"fileName": "modules-sdk/src/medusa-app.ts",
 													"line": 151,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L151"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L151"
 												}
 											],
 											"type": {
@@ -3072,7 +3072,7 @@
 													"fileName": "modules-sdk/src/medusa-app.ts",
 													"line": 152,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L152"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L152"
 												}
 											],
 											"type": {
@@ -3093,7 +3093,7 @@
 													"fileName": "modules-sdk/src/medusa-app.ts",
 													"line": 153,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L153"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L153"
 												}
 											],
 											"type": {
@@ -3127,7 +3127,7 @@
 													"fileName": "modules-sdk/src/medusa-app.ts",
 													"line": 154,
 													"character": 2,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L154"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L154"
 												}
 											],
 											"type": {
@@ -3185,7 +3185,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 342,
 					"character": 16,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L342"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L342"
 				}
 			],
 			"signatures": [
@@ -3208,7 +3208,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 342,
 							"character": 16,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L342"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L342"
 						}
 					],
 					"parameters": [
@@ -3244,7 +3244,7 @@
 											"fileName": "modules-sdk/src/medusa-app.ts",
 											"line": 352,
 											"character": 4,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L352"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L352"
 										}
 									],
 									"type": {
@@ -3270,7 +3270,7 @@
 											"fileName": "modules-sdk/src/medusa-app.ts",
 											"line": 353,
 											"character": 4,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L353"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L353"
 										}
 									],
 									"type": {
@@ -3336,7 +3336,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 364,
 					"character": 16,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L364"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L364"
 				}
 			],
 			"signatures": [
@@ -3359,7 +3359,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 364,
 							"character": 16,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L364"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L364"
 						}
 					],
 					"type": {
@@ -3389,7 +3389,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 375,
 					"character": 16,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L375"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L375"
 				}
 			],
 			"signatures": [
@@ -3412,7 +3412,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 375,
 							"character": 16,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L375"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L375"
 						}
 					],
 					"type": {
@@ -3433,7 +3433,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 396,
 					"character": 16,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L396"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L396"
 				}
 			],
 			"signatures": [
@@ -3464,7 +3464,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 396,
 							"character": 16,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L396"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L396"
 						}
 					],
 					"type": {
@@ -3492,7 +3492,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 433,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L433"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L433"
 						}
 					],
 					"type": {
@@ -3551,7 +3551,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 434,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L434"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L434"
 						}
 					],
 					"type": {
@@ -3581,7 +3581,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 435,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L435"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L435"
 						}
 					],
 					"type": {
@@ -3608,7 +3608,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 436,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L436"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L436"
 						}
 					],
 					"type": {
@@ -3645,7 +3645,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 437,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L437"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L437"
 						}
 					],
 					"type": {
@@ -3673,7 +3673,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 438,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L438"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L438"
 						}
 					],
 					"type": {
@@ -3724,7 +3724,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 439,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L439"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L439"
 						}
 					],
 					"type": {
@@ -3745,7 +3745,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 440,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L440"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L440"
 						}
 					],
 					"type": {
@@ -3766,7 +3766,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 441,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L441"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L441"
 						}
 					],
 					"type": {
@@ -3787,7 +3787,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 442,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L442"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L442"
 						}
 					],
 					"type": {
@@ -3808,7 +3808,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 443,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L443"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L443"
 						}
 					],
 					"type": {
@@ -3858,7 +3858,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 444,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L444"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L444"
 						}
 					],
 					"type": {
@@ -3908,7 +3908,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 445,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L445"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L445"
 						}
 					],
 					"type": {
@@ -3960,7 +3960,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 446,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L446"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L446"
 						}
 					],
 					"type": {
@@ -4001,7 +4001,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 432,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L432"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L432"
 				}
 			]
 		},
@@ -4025,7 +4025,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 450,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L450"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L450"
 						}
 					],
 					"type": {
@@ -4059,7 +4059,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 451,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L451"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L451"
 						}
 					],
 					"type": {
@@ -4086,7 +4086,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 452,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L452"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L452"
 						}
 					],
 					"type": {
@@ -4109,7 +4109,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 453,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L453"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L453"
 						}
 					],
 					"type": {
@@ -4139,7 +4139,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 454,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L454"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L454"
 						}
 					],
 					"type": {
@@ -4160,7 +4160,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 455,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L455"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L455"
 						}
 					],
 					"type": {
@@ -4181,7 +4181,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 456,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L456"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L456"
 						}
 					],
 					"type": {
@@ -4204,7 +4204,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 457,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L457"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L457"
 						}
 					],
 					"type": {
@@ -4241,7 +4241,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 458,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L458"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L458"
 						}
 					],
 					"type": {
@@ -4262,7 +4262,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 459,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L459"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L459"
 						}
 					],
 					"type": {
@@ -4310,7 +4310,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 463,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L463"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L463"
 						}
 					],
 					"type": {
@@ -4339,7 +4339,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 468,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L468"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L468"
 						}
 					],
 					"type": {
@@ -4368,7 +4368,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 473,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L473"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L473"
 						}
 					],
 					"type": {
@@ -4389,7 +4389,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 474,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L474"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L474"
 						}
 					],
 					"type": {
@@ -4424,7 +4424,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 449,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L449"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L449"
 				}
 			]
 		},
@@ -4439,7 +4439,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 861,
 					"character": 22,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L861"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L861"
 				}
 			],
 			"signatures": [
@@ -4454,7 +4454,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 861,
 							"character": 22,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L861"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L861"
 						}
 					],
 					"parameters": [
@@ -4505,7 +4505,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 867,
 					"character": 22,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L867"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L867"
 				}
 			],
 			"signatures": [
@@ -4520,7 +4520,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 867,
 							"character": 22,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L867"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L867"
 						}
 					],
 					"parameters": [
@@ -4561,7 +4561,7 @@
 															"fileName": "modules-sdk/src/medusa-app.ts",
 															"line": 868,
 															"character": 32,
-															"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L868"
+															"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L868"
 														}
 													],
 													"type": {
@@ -4615,7 +4615,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 882,
 					"character": 22,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L882"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L882"
 				}
 			],
 			"signatures": [
@@ -4630,7 +4630,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 882,
 							"character": 22,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L882"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L882"
 						}
 					],
 					"parameters": [
@@ -4693,7 +4693,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 896,
 					"character": 22,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L896"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L896"
 				}
 			],
 			"signatures": [
@@ -4708,7 +4708,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 896,
 							"character": 22,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L896"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L896"
 						}
 					],
 					"parameters": [
@@ -4771,7 +4771,7 @@
 					"fileName": "modules-sdk/src/medusa-app.ts",
 					"line": 910,
 					"character": 22,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L910"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L910"
 				}
 			],
 			"signatures": [
@@ -4786,7 +4786,7 @@
 							"fileName": "modules-sdk/src/medusa-app.ts",
 							"line": 910,
 							"character": 22,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-app.ts#L910"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-app.ts#L910"
 						}
 					],
 					"parameters": [
@@ -4848,7 +4848,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 63,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L63"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L63"
 						}
 					],
 					"type": {
@@ -4867,7 +4867,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 64,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L64"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L64"
 						}
 					],
 					"type": {
@@ -4888,7 +4888,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 65,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L65"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L65"
 						}
 					],
 					"type": {
@@ -4915,7 +4915,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 66,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L66"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L66"
 						}
 					],
 					"type": {
@@ -4952,7 +4952,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 67,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L67"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L67"
 						}
 					],
 					"type": {
@@ -4979,7 +4979,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 68,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L68"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L68"
 						}
 					],
 					"type": {
@@ -5006,7 +5006,7 @@
 					"fileName": "modules-sdk/src/medusa-module.ts",
 					"line": 62,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L62"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L62"
 				}
 			]
 		},
@@ -5028,7 +5028,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 72,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L72"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L72"
 						}
 					],
 					"type": {
@@ -5047,7 +5047,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 73,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L73"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L73"
 						}
 					],
 					"type": {
@@ -5068,7 +5068,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 74,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L74"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L74"
 						}
 					],
 					"type": {
@@ -5095,7 +5095,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 75,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L75"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L75"
 						}
 					],
 					"type": {
@@ -5122,7 +5122,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 76,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L76"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L76"
 						}
 					],
 					"type": {
@@ -5149,7 +5149,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 77,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L77"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L77"
 						}
 					],
 					"type": {
@@ -5176,7 +5176,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 78,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L78"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L78"
 						}
 					],
 					"type": {
@@ -5221,7 +5221,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 83,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L83"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L83"
 						}
 					],
 					"type": {
@@ -5250,7 +5250,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 89,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L89"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L89"
 						}
 					],
 					"type": {
@@ -5271,7 +5271,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 90,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L90"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L90"
 						}
 					],
 					"type": {
@@ -5305,7 +5305,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 91,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L91"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L91"
 						}
 					],
 					"type": {
@@ -5337,7 +5337,7 @@
 					"fileName": "modules-sdk/src/medusa-module.ts",
 					"line": 71,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L71"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L71"
 				}
 			]
 		},
@@ -5359,7 +5359,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 95,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L95"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L95"
 						}
 					],
 					"type": {
@@ -5386,7 +5386,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 96,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L96"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L96"
 						}
 					],
 					"type": {
@@ -5413,7 +5413,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 97,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L97"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L97"
 						}
 					],
 					"type": {
@@ -5440,7 +5440,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 98,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L98"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L98"
 						}
 					],
 					"type": {
@@ -5477,7 +5477,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 99,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L99"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L99"
 						}
 					],
 					"type": {
@@ -5498,7 +5498,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 100,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L100"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L100"
 						}
 					],
 					"type": {
@@ -5519,7 +5519,7 @@
 							"fileName": "modules-sdk/src/medusa-module.ts",
 							"line": 101,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L101"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L101"
 						}
 					],
 					"type": {
@@ -5547,7 +5547,7 @@
 					"fileName": "modules-sdk/src/medusa-module.ts",
 					"line": 94,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L94"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L94"
 				}
 			]
 		},
@@ -5562,7 +5562,7 @@
 					"fileName": "modules-sdk/src/medusa-module.ts",
 					"line": 104,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L104"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L104"
 				}
 			],
 			"type": {
@@ -5645,7 +5645,7 @@
 					"fileName": "modules-sdk/src/medusa-module.ts",
 					"line": 1202,
 					"character": 6,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/medusa-module.ts#L1202"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/medusa-module.ts#L1202"
 				}
 			],
 			"type": {
@@ -5682,7 +5682,7 @@
 							"fileName": "modules-sdk/src/types/index.ts",
 							"line": 2,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/types/index.ts#L2"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/types/index.ts#L2"
 						}
 					],
 					"type": {
@@ -5701,7 +5701,7 @@
 							"fileName": "modules-sdk/src/types/index.ts",
 							"line": 3,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/types/index.ts#L3"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/types/index.ts#L3"
 						}
 					],
 					"type": {
@@ -5724,7 +5724,7 @@
 					"fileName": "modules-sdk/src/types/index.ts",
 					"line": 1,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/types/index.ts#L1"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/types/index.ts#L1"
 				}
 			]
 		},
@@ -5739,7 +5739,7 @@
 					"fileName": "modules-sdk/src/utils/convert-data-to-link-definition.ts",
 					"line": 4,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/utils/convert-data-to-link-definition.ts#L4"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/utils/convert-data-to-link-definition.ts#L4"
 				}
 			],
 			"signatures": [
@@ -5754,7 +5754,7 @@
 							"fileName": "modules-sdk/src/utils/convert-data-to-link-definition.ts",
 							"line": 4,
 							"character": 46,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/utils/convert-data-to-link-definition.ts#L4"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/utils/convert-data-to-link-definition.ts#L4"
 						}
 					],
 					"parameters": [
@@ -5884,7 +5884,7 @@
 					"fileName": "modules-sdk/src/utils/linking-error.ts",
 					"line": 18,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/utils/linking-error.ts#L18"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/utils/linking-error.ts#L18"
 				}
 			],
 			"signatures": [
@@ -5907,7 +5907,7 @@
 							"fileName": "modules-sdk/src/utils/linking-error.ts",
 							"line": 18,
 							"character": 35,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/modules-sdk/src/utils/linking-error.ts#L18"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/modules-sdk/src/utils/linking-error.ts#L18"
 						}
 					],
 					"parameters": [
