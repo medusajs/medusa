@@ -12,7 +12,8 @@
  * properties:
  *   status:
  *     type: string
- *     description: The subscriber's status. `succeeded` means it handled the event, `failed` means it failed and never handled the event because it was no longer registered at the next attempt, and `not_run` means it's registered for the event now, but wasn't when the event was delivered.
+ *     description: The subscriber's status. `succeeded` means it handled the event, `failed` means it failed and never handled the event because it was no longer registered at the next attempt, and
+ *       `not_run` means it's registered for the event now, but wasn't when the event was delivered.
  *     enum:
  *       - succeeded
  *       - failed
