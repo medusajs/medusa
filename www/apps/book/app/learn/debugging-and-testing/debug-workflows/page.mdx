@@ -417,7 +417,7 @@ By viewing the workflow executions through the Medusa Admin, you can:
 
 ### How to Monitor Workflow Executions in the Admin
 
-The Workflows settings page in the Medusa Admin shows you the history of stored workflow executions only. Workflow executions are stored if a workflow is [long-running](../../fundamentals/workflows/long-running-workflow/page.mdx), or if the `store` and `retentionTime` options are set on the workflow.
+The Workflows settings page in the Medusa Admin shows you the history of stored workflow executions only. Workflow executions are stored if a workflow is [long-running](../../fundamentals/workflows/long-running-workflow/page.mdx), or if the `durability` and `retentionTime` options are set on the workflow. Learn more in the [Store Workflow Executions](../../fundamentals/workflows/store-executions/page.mdx) chapter.
 
 For example, to store workflow executions:
 
@@ -453,7 +453,7 @@ export const myWorkflow = createWorkflow(
   {
     name: "my-workflow",
     retentionTime: 99999,
-    store: true,
+    durability: "full",
   },
   () => {
     const response = step1()
