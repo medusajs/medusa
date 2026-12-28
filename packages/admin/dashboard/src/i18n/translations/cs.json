@@ -3231,10 +3231,12 @@
     "tabs": {
       "failed": "Selhané",
       "queue": "Fronta",
+      "delivered": "Doručené",
       "subscribers": "Odběratelé"
     },
     "status": {
-      "failed": "Selhalo"
+      "failed": "Selhalo",
+      "delivered": "Doručeno"
     },
     "unnamedSubscriber": "Odběratel bez názvu",
     "notRegistered": "Není zaregistrován",
@@ -3244,10 +3246,13 @@
       "eventId": "ID události",
       "subscriber": "Odběratel",
       "failedSubscriber": "Odběratel, který selhal",
+      "handledBy": "Zpracovatel",
       "error": "Chyba",
       "createdAt": "Vytvořeno",
       "failedAt": "Čas selhání",
+      "deliveredAt": "Čas doručení",
       "attempts": "Pokusy",
+      "failedAttempts": "Neúspěšné pokusy",
       "orderingKey": "Klíč pořadí",
       "keptUntil": "Uchováno do",
       "state": "Stav",
@@ -3373,6 +3378,28 @@
         "description": "Žádné události ve frontě neodpovídají aktuálním kritériím filtru."
       }
     },
+    "delivered": {
+      "keptFor_one": "Uchováno {{count}} minutu po doručení.",
+      "keptFor_few": "Uchováno {{count}} minuty po doručení.",
+      "keptFor_many": "Uchováno {{count}} minut po doručení.",
+      "keptFor_other": "Uchováno {{count}} minut po doručení.",
+      "subscribers_one": "{{count}} odběratel",
+      "subscribers_few": "{{count}} odběratelé",
+      "subscribers_many": "{{count}} odběratelů",
+      "subscribers_other": "{{count}} odběratelů",
+      "empty": {
+        "heading": "Žádné doručené události",
+        "description": "Události se zde po zpracování odběrateli nějakou dobu uchovávají."
+      },
+      "off": {
+        "heading": "Doručené události se neuchovávají",
+        "description": "Chcete-li je zde zobrazit, nastavte možnost deliveredRetentionMinutes modulu Postgres Event Module."
+      },
+      "filtered": {
+        "heading": "Žádné výsledky",
+        "description": "Aktuálnímu filtru neodpovídají žádné doručené události."
+      }
+    },
     "subscribers": {
       "subtitle": "Odběratelé zaregistrovaní ve vaší aplikaci, pluginech a modulech.",
       "everyEvent": "Každá událost",
@@ -3404,6 +3431,7 @@
         "not_run": "Nespuštěno"
       },
       "wontRunAgain": "Znovu se nespustí",
+      "failedBefore": "Selhalo při dřívějším pokusu:",
       "notRegisteredHint": "Vaše aplikace tohoto odběratele už neregistruje.",
       "noSubscribers": "Pro tuto událost není zaregistrován žádný odběratel.",
       "stacksHidden": "Zobrazují se pouze chybové zprávy. Nemáte oprávnění zobrazit stack trace."

@@ -1681,6 +1681,7 @@ describe("ephemeral retention for resumed unretained runs", () => {
 describe("summary durability", () => {
   it.each([
     ["the definition", { store: true }, {}],
+    ["the definition", { retentionTimeMs: 60_000 }, {}],
     ["the definition", { idempotent: true }, {}],
     ["the call", {}, { retentionTimeMs: 60_000 }],
     ["the call", {}, { idempotent: true }],
@@ -1717,12 +1718,48 @@ describe("summary durability", () => {
         steps: [
           { id: "a", invoke: async () => "ok", compensate: async () => {} },
         ],
-        options: { store: true, durability: "summary" },
+        options: { retentionTimeMs: 60_000, durability: "summary" },
       })
     )
     const handle = await instance.start({ workflowId: "undo-summary" })
     expect(handle.run.durability).toEqual("summary")
   })
+})
+
+describe("none durability", () => {
+  it.each([
+    ["the definition", { retentionTimeMs: 60_000 }, {}],
+    ["the call", {}, { retentionTimeMs: 60_000 }],
+  ])(
+    "never writes the run when %s sets a retention time",
+    async (_, definitionOptions, callOptions) => {
+      const store = new MemoryStore()
+      const createRun = jest.spyOn(store, "createRun")
+      const instance = engine({ store })
+      instance.register(
+        defineWorkflow({
+          id: "secret",
+          steps: [
+            {
+              id: "a",
+              invoke: async () => "token",
+              compensate: async () => {},
+            },
+          ],
+          options: { durability: "none", ...definitionOptions },
+        })
+      )
+
+      const handle = await instance.start({
+        workflowId: "secret",
+        options: callOptions,
+      })
+
+      expect(handle.status).toEqual("succeeded")
+      expect(createRun).not.toHaveBeenCalled()
+      expect(await store.queryRuns({})).toEqual([[], 0])
+    }
+  )
 })
 
 describe("interrupted summary runs", () => {
@@ -1910,7 +1947,7 @@ describe("store writes of a stored run", () => {
           { id: "b", invoke: async () => "b", compensate: undo },
           { id: "c", invoke: async () => "c", compensate: undo },
         ],
-        options: { store: true, retentionTimeMs: 60_000 },
+        options: { retentionTimeMs: 60_000 },
       })
     )
 

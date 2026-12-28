@@ -3138,10 +3138,12 @@
     "tabs": {
       "failed": "Epäonnistuneet",
       "queue": "Jono",
+      "delivered": "Toimitetut",
       "subscribers": "Tilaajat"
     },
     "status": {
-      "failed": "Epäonnistunut"
+      "failed": "Epäonnistunut",
+      "delivered": "Toimitettu"
     },
     "unnamedSubscriber": "Nimetön tilaaja",
     "notRegistered": "Ei rekisteröity",
@@ -3151,10 +3153,13 @@
       "eventId": "Tapahtuman tunnus",
       "subscriber": "Tilaaja",
       "failedSubscriber": "Epäonnistunut tilaaja",
+      "handledBy": "Käsittelijä",
       "error": "Virhe",
       "createdAt": "Luotu",
       "failedAt": "Epäonnistui",
+      "deliveredAt": "Toimitettu",
       "attempts": "Yritykset",
+      "failedAttempts": "Epäonnistuneet yritykset",
       "orderingKey": "Järjestysavain",
       "keptUntil": "Säilytys päättyy",
       "state": "Tila",
@@ -3254,6 +3259,24 @@
         "description": "Mikään jonossa oleva tapahtuma ei vastaa nykyisiä suodatinehtoja."
       }
     },
+    "delivered": {
+      "keptFor_one": "Säilytetään {{count}} minuutti toimituksen jälkeen.",
+      "keptFor_other": "Säilytetään {{count}} minuuttia toimituksen jälkeen.",
+      "subscribers_one": "{{count}} tilaaja",
+      "subscribers_other": "{{count}} tilaajaa",
+      "empty": {
+        "heading": "Ei toimitettuja tapahtumia",
+        "description": "Tapahtumia säilytetään täällä jonkin aikaa sen jälkeen, kun niiden tilaajat ovat käsitelleet ne."
+      },
+      "off": {
+        "heading": "Toimitettuja tapahtumia ei säilytetä",
+        "description": "Nähdäksesi ne täällä, aseta Postgres Event Module -moduulin deliveredRetentionMinutes-asetus."
+      },
+      "filtered": {
+        "heading": "Ei tuloksia",
+        "description": "Mikään toimitettu tapahtuma ei vastaa nykyisiä suodatinehtoja."
+      }
+    },
     "subscribers": {
       "subtitle": "Sovelluksessasi, liitännäisissä ja moduuleissa rekisteröidyt tilaajat.",
       "everyEvent": "Kaikki tapahtumat",
@@ -3283,6 +3306,7 @@
         "not_run": "Ei suoritettu"
       },
       "wontRunAgain": "Ei suoriteta uudelleen",
+      "failedBefore": "Epäonnistui aiemmassa yrityksessä:",
       "notRegisteredHint": "Sovelluksesi ei enää rekisteröi tätä tilaajaa.",
       "noSubscribers": "Tälle tapahtumalle ei ole rekisteröity tilaajaa.",
       "stacksHidden": "Näkyvissä ovat vain virheviestit. Sinulla ei ole oikeutta nähdä pinojälkiä."

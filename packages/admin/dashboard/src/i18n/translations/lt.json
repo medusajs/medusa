@@ -3236,10 +3236,12 @@
     "tabs": {
       "failed": "Nepavykę",
       "queue": "Eilė",
+      "delivered": "Pristatyti",
       "subscribers": "Prenumeratoriai"
     },
     "status": {
-      "failed": "Nepavyko"
+      "failed": "Nepavyko",
+      "delivered": "Pristatytas"
     },
     "unnamedSubscriber": "Prenumeratorius be pavadinimo",
     "notRegistered": "Neregistruotas",
@@ -3249,10 +3251,13 @@
       "eventId": "Įvykio ID",
       "subscriber": "Prenumeratorius",
       "failedSubscriber": "Nepavykęs prenumeratorius",
+      "handledBy": "Apdorojo",
       "error": "Klaida",
       "createdAt": "Sukurta",
       "failedAt": "Nepavykimo laikas",
+      "deliveredAt": "Pristatymo laikas",
       "attempts": "Bandymai",
+      "failedAttempts": "Nepavykę bandymai",
       "orderingKey": "Eiliškumo raktas",
       "keptUntil": "Saugoma iki",
       "state": "Būsena",
@@ -3378,6 +3383,28 @@
         "description": "Nė vienas eilėje esantis įvykis neatitinka dabartinių filtrų."
       }
     },
+    "delivered": {
+      "keptFor_one": "Saugoma {{count}} minutę po pristatymo.",
+      "keptFor_few": "Saugoma {{count}} minutes po pristatymo.",
+      "keptFor_many": "Saugoma {{count}} minutės po pristatymo.",
+      "keptFor_other": "Saugoma {{count}} minučių po pristatymo.",
+      "subscribers_one": "{{count}} prenumeratorius",
+      "subscribers_few": "{{count}} prenumeratoriai",
+      "subscribers_many": "{{count}} prenumeratoriaus",
+      "subscribers_other": "{{count}} prenumeratorių",
+      "empty": {
+        "heading": "Pristatytų įvykių nėra",
+        "description": "Įvykiai čia saugomi tam tikrą laiką po to, kai juos apdorojo jų prenumeratoriai."
+      },
+      "off": {
+        "heading": "Pristatyti įvykiai nesaugomi",
+        "description": "Nustatykite Postgres Event Module parametrą deliveredRetentionMinutes, kad čia matytumėte pristatytus įvykius."
+      },
+      "filtered": {
+        "heading": "Rezultatų nėra",
+        "description": "Nė vienas pristatytas įvykis neatitinka dabartinių filtrų kriterijų."
+      }
+    },
     "subscribers": {
       "subtitle": "Jūsų programoje, papildiniuose ir moduliuose užregistruoti prenumeratoriai.",
       "everyEvent": "Visi įvykiai",
@@ -3409,6 +3436,7 @@
         "not_run": "Dar nepaleista"
       },
       "wontRunAgain": "Daugiau nebus paleista",
+      "failedBefore": "Nepavyko ankstesnio bandymo metu:",
       "notRegisteredHint": "Jūsų programa šio prenumeratoriaus nebeužregistruoja.",
       "noSubscribers": "Šiam įvykiui neužregistruotas nė vienas prenumeratorius.",
       "stacksHidden": "Rodomi tik klaidų pranešimai. Neturite leidimo matyti steko pėdsakų."

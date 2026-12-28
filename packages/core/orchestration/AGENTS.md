@@ -11,7 +11,7 @@ Application code should not build transactions with this package; use `@medusajs
 - `async` (step completes only via `setStepSuccess`/`setStepFailure`), `backgroundExecution` (async step that completes on its own), `compensateAsync`
 - `continueOnPermanentFailure`, `skipOnPermanentFailure` (`true` or a step name to resume from), `noCompensation`, `saveResponse`
 
-Workflow-level options (`TransactionModelOptions`): `timeout`, `store`, `retentionTime`, `idempotent`, `schedule` (cron string, or `SchedulerOptions`: `cron` or `interval` in ms, plus `concurrency` (`"allow" | "forbid"`, default forbid) and `numberOfExecutions`).
+Workflow-level options (`TransactionModelOptions`): `timeout`, `durability` (`store` is its deprecated form), `retentionTime`, `idempotent`, `schedule` (cron string, or `SchedulerOptions`: `cron` or `interval` in ms, plus `concurrency` (`"allow" | "forbid"`, default forbid) and `numberOfExecutions`).
 
 Things you may import from `@medusajs/framework/orchestration`: `TransactionState`, `TransactionStepStatus`, `TransactionHandlerType`, `SchedulerOptions`, `PermanentStepFailureError`, `SkipStepResponse`, and `TransactionOrchestrator` (only for its static `traceTransaction`/`traceStep` instrumentation hooks).
 
@@ -40,7 +40,7 @@ yarn test src/__tests__/transaction/transaction-orchestrator.ts
 ## Gotchas
 
 - `DistributedTransaction`, `WorkflowManager`, and `WorkflowScheduler` are stored on `global` (`global.X ??= X`) so duplicate package copies share state; storage set by a workflow engine module applies process-wide.
-- Checkpointing (`store`) is forced on when any step has `timeout`, `retryInterval`/`retryIntervalAwaiting`, or `async`, or the workflow has `timeout`, `idempotent`, or `retentionTime` (`parseFlowOptions`).
+- Checkpointing (`store`) is forced on when any step has `timeout`, `retryInterval`/`retryIntervalAwaiting`, or `async`, or the workflow has `timeout`, `idempotent`, or `retentionTime` (`parseFlowOptions`). `durability: "none"` (or `store: false`) only overrides `retentionTime`: nothing is saved, so nothing is retained.
 - The context is `JSON.stringify`-ed on every checkpoint; non-serializable workflow input or step output throws `NonSerializableCheckPointError` (errors are sanitized instead of throwing).
 - Re-registering a workflow id with a different step definition throws `Workflow with id "<id>" and step definition already exists.` (step `uuid`s are ignored in the comparison).
 - Step `timeout` is not an execution timeout: the handler keeps running, and the workflow reverts once the response arrives.
