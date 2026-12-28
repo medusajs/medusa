@@ -1023,6 +1023,8 @@ export default class InventoryModuleService
         "adjustInventory_ must run inside a transaction to serialize concurrent adjustments."
       )
     }
+    // `SET LOCAL` bounds the lock wait for this transaction only.
+    await knex.raw("SET LOCAL lock_timeout = '3s'")
     await knex("inventory_level")
       .where({ inventory_item_id: inventoryItemId, location_id: locationId })
       .whereNull("deleted_at")
