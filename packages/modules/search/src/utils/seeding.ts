@@ -210,7 +210,7 @@ async function runSeed(
       assertLockHeld,
     })
 
-    await catchUp(context, {
+    const caughtUpSince = await catchUp(context, {
       definition,
       target,
       since: sync.started_at!,
@@ -242,6 +242,14 @@ async function runSeed(
         physical_name: target.physical_name,
         provider: target.provider,
         version: target.version,
+      })
+
+      await catchUp(context, {
+        definition,
+        target,
+        since: caughtUpSince,
+        jobId: sync.job_id!,
+        assertLockHeld,
       })
     }
 
@@ -276,8 +284,9 @@ async function runSeed(
 // A second seed pass, filtered to what changed since the first one started —
 // catches a live write the bulk pass's own snapshot could otherwise miss or
 // revert, including a delete (`streamSeed` applies whatever mutations `seed`
-// yields, in order). Runs once, into the same target, right before the
-// version is considered ready. Race-conditions are still possible, but unlikely.
+// yields, in order). Runs into the same target right before the version is
+// considered ready, and again right after a swap, since live writes reach the
+// previous version until then. Returns when this pass started, for the next one.
 async function catchUp(
   context: SearchSeedRuntime,
   {
@@ -293,7 +302,7 @@ async function catchUp(
     jobId: string
     assertLockHeld: () => void
   }
-): Promise<void> {
+): Promise<Date> {
   const sync = await startSync(context, {
     versionId: target.id,
     jobId,
@@ -317,6 +326,8 @@ async function catchUp(
         documents_synced
       )} synced since ${since.toISOString()}`
     )
+
+    return sync.started_at!
   } catch (error) {
     await failSync(context, { sync_id: sync.id, version_id: target.id, error })
     throw error
@@ -455,15 +466,15 @@ async function reindexOne(
     // Skipped for a scoped reindex: it's already a narrow, caller-scoped
     // rebuild, and catching up on everything changed since would silently
     // do more than asked.
-    if (!scoped) {
-      await catchUp(context, {
-        definition,
-        target,
-        since: sync.started_at!,
-        jobId,
-        assertLockHeld,
-      })
-    }
+    const caughtUpSince = scoped
+      ? undefined
+      : await catchUp(context, {
+          definition,
+          target,
+          since: sync.started_at!,
+          jobId,
+          assertLockHeld,
+        })
 
     // Ensure it is this instance that holds the lock before marking anything as ready.
     assertLockHeld()
@@ -485,6 +496,15 @@ async function reindexOne(
         physical_name: target.physical_name,
         provider: target.provider,
         version: target.version,
+      })
+
+      // A swap is never scoped, so the first catch-up pass ran.
+      await catchUp(context, {
+        definition,
+        target,
+        since: caughtUpSince!,
+        jobId,
+        assertLockHeld,
       })
     }
 
