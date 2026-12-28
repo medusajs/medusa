@@ -2,7 +2,8 @@
  * @oas [get] /admin/events/delivered/{id}
  * operationId: GetEventsDeliveredId
  * summary: Get a Delivered Event
- * description: Retrieve a delivered event by its ID, including the status of each of its subscribers. Values in the event's data that may be sensitive are replaced with `[hidden]`. This API route only works with the Postgres Event Module, which only keeps delivered events if its `deliveredRetentionMinutes` option is set.
+ * description: Retrieve a delivered event by its ID, including the status of each of its subscribers. Values in the event's data that may be sensitive are replaced with `[hidden]`. This API route only
+ *   works with the Postgres Event Module, which only keeps delivered events if its `deliveredRetentionMinutes` option is set.
  * x-authenticated: true
  * parameters:
  *   - name: id

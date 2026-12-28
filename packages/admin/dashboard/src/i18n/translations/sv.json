@@ -3138,10 +3138,12 @@
     "tabs": {
       "failed": "Misslyckade",
       "queue": "Kö",
+      "delivered": "Levererade",
       "subscribers": "Prenumeranter"
     },
     "status": {
-      "failed": "Misslyckad"
+      "failed": "Misslyckad",
+      "delivered": "Levererad"
     },
     "unnamedSubscriber": "Namnlös prenumerant",
     "notRegistered": "Inte registrerad",
@@ -3151,10 +3153,13 @@
       "eventId": "Händelse-ID",
       "subscriber": "Prenumerant",
       "failedSubscriber": "Misslyckad prenumerant",
+      "handledBy": "Hanterad av",
       "error": "Fel",
       "createdAt": "Skapad",
       "failedAt": "Misslyckades vid",
+      "deliveredAt": "Levererad vid",
       "attempts": "Försök",
+      "failedAttempts": "Misslyckade försök",
       "orderingKey": "Ordningsnyckel",
       "keptUntil": "Sparas till",
       "state": "Delstat",
@@ -3254,6 +3259,24 @@
         "description": "Inga köade händelser matchar det aktuella filtret."
       }
     },
+    "delivered": {
+      "keptFor_one": "Sparas i {{count}} minut efter leverans.",
+      "keptFor_other": "Sparas i {{count}} minuter efter leverans.",
+      "subscribers_one": "{{count}} prenumerant",
+      "subscribers_other": "{{count}} prenumeranter",
+      "empty": {
+        "heading": "Inga levererade händelser",
+        "description": "Händelser sparas här en stund efter att deras prenumeranter har hanterat dem."
+      },
+      "off": {
+        "heading": "Levererade händelser sparas inte",
+        "description": "Ange alternativet deliveredRetentionMinutes i Postgres Event Module för att se dem här."
+      },
+      "filtered": {
+        "heading": "Inga resultat",
+        "description": "Inga levererade händelser matchar det aktuella filtret."
+      }
+    },
     "subscribers": {
       "subtitle": "Prenumeranterna som är registrerade i din applikation, plugins och moduler.",
       "everyEvent": "Alla händelser",
@@ -3283,6 +3306,7 @@
         "not_run": "Har inte körts"
       },
       "wontRunAgain": "Körs inte igen",
+      "failedBefore": "Misslyckades i ett tidigare försök:",
       "notRegisteredHint": "Din applikation registrerar inte längre den här prenumeranten.",
       "noSubscribers": "Ingen prenumerant är registrerad för den här händelsen.",
       "stacksHidden": "Endast felmeddelanden visas. Du har inte behörighet att se stackspårningar."

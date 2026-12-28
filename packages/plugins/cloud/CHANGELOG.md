@@ -1,5 +1,19 @@
 # @medusajs/cloud
 
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/dashboard@2.25.6
+  - @medusajs/framework@2.25.6
+  - @medusajs/js-sdk@2.25.6
+  - @medusajs/test-utils@2.25.6
+  - @medusajs/admin-sdk@2.25.6
+  - @medusajs/cli@2.25.6
+  - @medusajs/icons@2.25.6
+  - @medusajs/ui@4.3.13
+
 ## 2.25.5
 
 ### Patch Changes

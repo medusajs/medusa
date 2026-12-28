@@ -3314,10 +3314,12 @@
     "tabs": {
       "failed": "الفاشلة",
       "queue": "قائمة الانتظار",
+      "delivered": "المُسلَّمة",
       "subscribers": "المشتركون"
     },
     "status": {
-      "failed": "فشل"
+      "failed": "فشل",
+      "delivered": "تم التسليم"
     },
     "unnamedSubscriber": "مشترك بدون اسم",
     "notRegistered": "غير مسجّل",
@@ -3327,10 +3329,13 @@
       "eventId": "معرّف الحدث",
       "subscriber": "المشترك",
       "failedSubscriber": "المشترك الذي فشل",
+      "handledBy": "تمت المعالجة بواسطة",
       "error": "الخطأ",
       "createdAt": "تاريخ الإنشاء",
       "failedAt": "تاريخ الفشل",
+      "deliveredAt": "تاريخ التسليم",
       "attempts": "المحاولات",
+      "failedAttempts": "المحاولات الفاشلة",
       "orderingKey": "مفتاح الترتيب",
       "keptUntil": "يُحفظ حتى",
       "state": "الحالة",
@@ -3482,6 +3487,32 @@
         "description": "لا توجد أحداث في قائمة الانتظار تطابق معايير الفلتر الحالية."
       }
     },
+    "delivered": {
+      "keptFor_zero": "تُحفظ لمدة {{count}} دقائق بعد التسليم.",
+      "keptFor_one": "تُحفظ لمدة {{count}} دقيقة بعد التسليم.",
+      "keptFor_two": "تُحفظ لمدة دقيقتين ({{count}}) بعد التسليم.",
+      "keptFor_few": "تُحفظ لمدة {{count}} دقائق بعد التسليم.",
+      "keptFor_many": "تُحفظ لمدة {{count}} دقيقةً بعد التسليم.",
+      "keptFor_other": "تُحفظ لمدة {{count}} دقيقة بعد التسليم.",
+      "subscribers_zero": "{{count}} مشتركين",
+      "subscribers_one": "{{count}} مشترك",
+      "subscribers_two": "مشتركان ({{count}})",
+      "subscribers_few": "{{count}} مشتركين",
+      "subscribers_many": "{{count}} مشتركًا",
+      "subscribers_other": "{{count}} مشترك",
+      "empty": {
+        "heading": "لا توجد أحداث مُسلَّمة",
+        "description": "تُحفظ الأحداث هنا لفترة بعد أن يعالجها المشتركون فيها."
+      },
+      "off": {
+        "heading": "لا تُحفظ الأحداث المُسلَّمة",
+        "description": "اضبط الخيار deliveredRetentionMinutes في وحدة Postgres Event Module لعرضها هنا."
+      },
+      "filtered": {
+        "heading": "لا توجد نتائج",
+        "description": "لا توجد أحداث مُسلَّمة تطابق معايير الفلتر الحالية."
+      }
+    },
     "subscribers": {
       "subtitle": "المشتركون المسجّلون في تطبيقك وإضافاتك ووحداتك.",
       "everyEvent": "كل الأحداث",
@@ -3515,6 +3546,7 @@
         "not_run": "لم يُشغَّل"
       },
       "wontRunAgain": "لن يُعاد تشغيله",
+      "failedBefore": "فشلت في محاولة سابقة:",
       "notRegisteredHint": "لم يعد تطبيقك يسجّل هذا المشترك.",
       "noSubscribers": "لا يوجد مشترك مسجّل لهذا الحدث.",
       "stacksHidden": "تظهر رسائل الخطأ فقط. ليست لديك صلاحية لعرض تتبعات المكدس."

@@ -3155,10 +3155,12 @@
     "tabs": {
       "failed": "失敗",
       "queue": "キュー",
+      "delivered": "配信済み",
       "subscribers": "サブスクライバー"
     },
     "status": {
-      "failed": "失敗"
+      "failed": "失敗",
+      "delivered": "配信済み"
     },
     "unnamedSubscriber": "名前のないサブスクライバー",
     "notRegistered": "未登録",
@@ -3168,10 +3170,13 @@
       "eventId": "イベントID",
       "subscriber": "サブスクライバー",
       "failedSubscriber": "失敗したサブスクライバー",
+      "handledBy": "処理したサブスクライバー",
       "error": "エラー",
       "createdAt": "作成日時",
       "failedAt": "失敗日時",
+      "deliveredAt": "配信日時",
       "attempts": "試行回数",
+      "failedAttempts": "失敗した試行回数",
       "orderingKey": "順序キー",
       "keptUntil": "保持期限",
       "state": "状態",
@@ -3258,6 +3263,22 @@
         "description": "現在のフィルター条件に一致するキュー内のイベントはありません。"
       }
     },
+    "delivered": {
+      "keptFor_other": "配信後{{count}}分間保持されます。",
+      "subscribers_other": "{{count}}件のサブスクライバー",
+      "empty": {
+        "heading": "配信済みのイベントはありません",
+        "description": "イベントは、サブスクライバーが処理した後、一定期間ここに保持されます。"
+      },
+      "off": {
+        "heading": "配信済みのイベントは保持されません",
+        "description": "Postgres Event Module の deliveredRetentionMinutes オプションを設定すると、ここに表示されます。"
+      },
+      "filtered": {
+        "heading": "結果がありません",
+        "description": "現在のフィルター条件に一致する配信済みのイベントはありません。"
+      }
+    },
     "subscribers": {
       "subtitle": "アプリケーション、プラグイン、モジュールに登録されているサブスクライバーです。",
       "everyEvent": "すべてのイベント",
@@ -3286,6 +3307,7 @@
         "not_run": "未実行"
       },
       "wontRunAgain": "再度実行されません",
+      "failedBefore": "以前の試行で失敗しました:",
       "notRegisteredHint": "アプリケーションではこのサブスクライバーがもう登録されていません。",
       "noSubscribers": "このイベントに登録されているサブスクライバーはありません。",
       "stacksHidden": "エラーメッセージのみ表示されています。スタックトレースを表示する権限がありません。"

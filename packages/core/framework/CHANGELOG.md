@@ -1,5 +1,19 @@
 # @medusajs/framework
 
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies [[`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a)]:
+  - @medusajs/types@2.25.6
+  - @medusajs/orchestration@2.25.6
+  - @medusajs/workflows-sdk@2.25.6
+  - @medusajs/modules-sdk@2.25.6
+  - @medusajs/utils@2.25.6
+  - @medusajs/cli@2.25.6
+  - @medusajs/deps@2.25.6
+  - @medusajs/telemetry@2.25.6
+
 ## 2.25.5
 
 ### Patch Changes
