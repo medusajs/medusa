@@ -514,6 +514,7 @@ describe("Audit middleware", () => {
       }
       next()
     })
+    app.all(/^\/admin\/guarded/, (_req, _res, next) => next())
     routes.forEach((route) =>
       app[route.method.toLowerCase()](route.path, route.handler)
     )
@@ -665,6 +666,25 @@ describe("Audit middleware", () => {
         outcome: "failed",
       })
     )
+  })
+
+  it("records an unknown route that a regular expression middleware matched", async () => {
+    const res = await request
+      .post("/admin/guarded/unknown")
+      .set("x-user", "user_1")
+    expect(res.status).toBe(404)
+
+    const [entry] = await waitForRecords(1)
+    expect(entry).toEqual(
+      expect.objectContaining({
+        action: "POST /admin/guarded/unknown",
+        resource_type: null,
+        resource_id: null,
+        outcome: "failed",
+        request: expect.objectContaining({ route: "/admin/guarded/unknown" }),
+      })
+    )
+    expect(logger.warn).not.toHaveBeenCalled()
   })
 
   it("caps the stored path", async () => {
