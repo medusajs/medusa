@@ -8,7 +8,8 @@ const DURABILITY_RANK: Record<Durability, number> = {
 
 /**
  * Raises the durability to what the workflow options need. Options never
- * lower it.
+ * lower it, but with an explicit `none` there is nothing to retain, so
+ * `retentionTimeMs` does not raise it.
  */
 export function raiseDurability(
   base: Durability,
@@ -26,7 +27,11 @@ export function raiseDurability(
   if (options.timeoutMs) {
     raise("full")
   }
-  if (options.idempotent || options.retentionTimeMs || options.store) {
+  if (
+    options.idempotent ||
+    options.store ||
+    (options.retentionTimeMs && options.durability !== "none")
+  ) {
     raise("summary")
   }
   return durability
