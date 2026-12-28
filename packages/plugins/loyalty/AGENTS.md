@@ -1,6 +1,6 @@
 # @medusajs/loyalty-plugin
 
-An official Medusa plugin that adds gift cards and store credit. It ships two modules (`loyalty`, `store_credit`), module links, admin and store API routes, workflows, workflow hook handlers, a subscriber, and admin UI. It's published from `.medusa/server` only.
+An official Medusa plugin that adds gift cards and store credit. It ships two modules (`loyalty`, `store_credit`), module links, admin and store API routes, workflows, workflow hook handlers, subscribers, and admin UI. It's published from `.medusa/server` only.
 
 ## Using this package
 
@@ -24,8 +24,8 @@ module.exports = defineConfig({
 ```
 
 - Resolve modules by name (`PluginModule` in `src/types/modules.ts`): `container.resolve("loyalty")` (model `GiftCard`, table `loyalty_gift_card`) and `container.resolve("store_credit")` (models `StoreCreditAccount`, `AccountTransaction`).
-- Import workflows from `@medusajs/loyalty-plugin/workflows` and types from `@medusajs/loyalty-plugin/types`. Exported workflows include `createGiftCardsWorkflow`, `updateGiftCardsWorkflow`, `deleteGiftCardWorkflow`, `redeemGiftCardWorkflow`, `claimGiftCardWorkflow`, `createStoreCreditAccountsWorkflow`, `creditAccountsWorkflow`, `debitAccountsWorkflow`, `creditStoreCreditAccountWorkflow`, `debitStoreCreditAccountWorkflow`, `claimStoreCreditAccountWorkflow`, plus the cart workflows (`addGiftCardToCartWorkflow`, `removeGiftCardFromCartWorkflow`, `addStoreCreditsToCartWorkflow`, ...).
-- Store-credit service extras: `creditAccounts`, `debitAccounts`, `retrieveAccountStats({ account_id })` (returns `balance`, `credits`, `debits`). `listStoreCreditAccounts` also fills these fields on each account.
+- Import workflows from `@medusajs/loyalty-plugin/workflows` and types from `@medusajs/loyalty-plugin/types`. Exported workflows include `createGiftCardsWorkflow`, `updateGiftCardsWorkflow`, `deleteGiftCardWorkflow`, `redeemGiftCardWorkflow`, `claimGiftCardWorkflow`, `voidOrderGiftCardsWorkflow`, `createStoreCreditAccountsWorkflow`, `creditAccountsWorkflow`, `debitAccountsWorkflow`, `creditStoreCreditAccountWorkflow`, `debitStoreCreditAccountWorkflow`, `claimStoreCreditAccountWorkflow`, plus the cart workflows (`addGiftCardToCartWorkflow`, `removeGiftCardFromCartWorkflow`, `addStoreCreditsToCartWorkflow`, ...).
+- Store-credit service extras: `creditAccounts`, `debitAccounts`, `claimAccount` (moves a balance to a customer's account in one transaction), `voidAccounts` (debits the remaining balance, following claims), `retrieveAccountStats({ account_id })` (returns `balance`, `credits`, `debits`). `listStoreCreditAccounts` also fills these fields on each account.
 - Routes:
   - Admin: `/admin/gift-cards`, `/admin/store-credit-accounts` (with `/:id/credit`, `/:id/debit`, `/:id/transactions`).
   - With the RBAC module installed, admin routes are guarded by the `gift_card` and `store_credit_account` resources (`read` for GETs, `create` / `update` for writes; credit and debit are `store_credit_account:update`; `GET /admin/gift-cards/:id/orders` also needs `order:read`). `src/types/rbac.ts` declares the resources and `src/migration-scripts/create-loyalty-rbac-policies.ts` creates their policies on `db:migrate` (skipped, and retried later, while RBAC isn't installed).
@@ -36,6 +36,7 @@ module.exports = defineConfig({
 
 - A gift card is backed by an anonymous store credit account. `createGiftCardsWorkflow` creates the cards, creates and links accounts (`links/gift-card-store-credit.ts`), credits them, and marks the cards `redeemed`. Balances are never stored: they're computed from the transaction ledger.
 - `src/subscribers/create-gift-card.ts`: on `order.placed`, creates one gift card per unit of each line item whose product has `is_giftcard`.
+- `src/subscribers/void-gift-cards.ts`: on `order.canceled`, voids the gift cards purchased in the order through `voidAccounts`. Claimed amounts are debited from the claiming customer's store credit account, up to its balance. Spent amounts aren't recovered, and refunds that don't cancel the order leave gift cards untouched.
 - `src/workflows/hooks/`: handlers on core hooks: `completeCartWorkflow.hooks.orderCreated` and `.beforePaymentAuthorization`, `createOrderCreditLinesWorkflow.hooks.creditLinesCreated`, `refreshCartItemsWorkflow.hooks.beforeRefreshingPaymentCollection`.
 - `src/links/`: cart and order to gift cards (list links), gift card to store credit account, plus read-only links (account `customer_id` to customer; gift card `line_item_id` to `OrderLineItem`).
 - `src/api/middlewares.ts`: aggregates route middlewares and uses `allowFields` so individual gift card fields (e.g. `gift_cards.code`) can be requested on core `/store/carts` and `/store/orders` routes. `*gift_cards` is deliberately not allowed: it would select `reference_id`, the purchasing order's id.

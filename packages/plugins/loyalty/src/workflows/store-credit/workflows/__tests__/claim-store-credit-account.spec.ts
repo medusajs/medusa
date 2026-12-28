@@ -38,8 +38,7 @@ const setup = (giftCardExpiresAt: string | null) => {
 
   const storeCreditModule = {
     createStoreCreditAccounts: jest.fn(),
-    debitAccounts: jest.fn().mockResolvedValue([]),
-    creditAccounts: jest.fn().mockResolvedValue([]),
+    claimAccount: jest.fn().mockResolvedValue([]),
     deleteTransactions: jest.fn(),
   }
 
@@ -66,8 +65,7 @@ describe("claimStoreCreditAccountWorkflow", () => {
     })
 
     expect(errors[0]?.error.message).toEqual("Gift card (GC-CARD) has expired")
-    expect(storeCreditModule.debitAccounts).not.toHaveBeenCalled()
-    expect(storeCreditModule.creditAccounts).not.toHaveBeenCalled()
+    expect(storeCreditModule.claimAccount).not.toHaveBeenCalled()
   })
 
   it("should claim the account of a gift card that has not expired", async () => {
@@ -79,8 +77,11 @@ describe("claimStoreCreditAccountWorkflow", () => {
     })
 
     expect(errors).toEqual([])
-    expect(storeCreditModule.creditAccounts).toHaveBeenCalledWith([
-      expect.objectContaining({ account_id: "sca_target" }),
-    ])
+    expect(storeCreditModule.claimAccount).toHaveBeenCalledWith(
+      expect.objectContaining({
+        account_id: "sca_source",
+        claimant_account_id: "sca_target",
+      })
+    )
   })
 })
