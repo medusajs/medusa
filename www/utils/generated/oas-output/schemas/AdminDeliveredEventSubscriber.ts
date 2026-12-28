@@ -19,7 +19,20 @@
  *       - failed
  *       - not_run
  *   error:
- *     $ref: "#/components/schemas/AdminFailedEventError"
+ *     type: object
+ *     description: The error that the subscriber failed with.
+ *     required:
+ *       - stack
+ *       - message
+ *     properties:
+ *       stack:
+ *         type: string
+ *         title: stack
+ *         description: The error's stack trace. It's `null` when the error has none, or when the user doesn't have the `event_payload:read` policy.
+ *       message:
+ *         type: string
+ *         title: message
+ *         description: The error's message.
  *   id:
  *     type: string
  *     title: id
