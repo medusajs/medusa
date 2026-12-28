@@ -13,6 +13,7 @@ import { ModuleStoreCreditAccount } from "../../../types";
 import { debitAccountStep } from "../steps/debit-account";
 import { creditAccountStep } from "../steps/credit-account";
 import { createStoreCreditAccountsStep } from "../steps/create-store-credit-accounts";
+import { validateGiftCardsNotExpiredStep } from "../../carts/workflows/confirm-cart-credit-lines";
 
 /**
  * Input to claim an anonymous store credit account for a customer.
@@ -139,7 +140,8 @@ export const validateSourceStoreCreditAccountsStep = createStep(
  * This workflow claims an anonymous store credit account for a customer. It transfers
  * the balance from the source account (identified by code) to the customer's store credit
  * account in the same currency. If the customer does not have an account in that currency,
- * a new one is created. The customer must have a registered account to claim.
+ * a new one is created. The customer must have a registered account to claim, and
+ * the account can't be claimed if a gift card linked to it has expired.
  *
  * You can use this workflow within your own customizations or custom workflows,
  * allowing you to wrap custom logic around claiming store credit accounts.
@@ -213,6 +215,25 @@ export const claimStoreCreditAccountWorkflow = createWorkflow(
         return existingCustomerStoreCreditAccountData.data[0];
       }
     );
+
+    const linkedGiftCardsData = useQueryGraphStep({
+      entity: "gift_card_store_credit_account",
+      fields: ["gift_card.code", "gift_card.expires_at"],
+      filters: { store_credit_account_id: sourceStoreCreditAccount.id },
+    }).config({
+      name: "linked-gift-cards-data",
+    });
+
+    const linkedGiftCards = transform(
+      { linkedGiftCardsData },
+      ({ linkedGiftCardsData }) => {
+        return linkedGiftCardsData.data
+          .map((link) => link.gift_card)
+          .filter(Boolean);
+      }
+    );
+
+    validateGiftCardsNotExpiredStep({ giftCards: linkedGiftCards });
 
     const createdStoreCreditAccount = when(
       "store-account-does-not-exist",
