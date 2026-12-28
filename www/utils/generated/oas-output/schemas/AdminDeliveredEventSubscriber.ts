@@ -12,13 +12,27 @@
  * properties:
  *   status:
  *     type: string
- *     description: The subscriber's status. `succeeded` means it handled the event, `failed` means it failed and never handled the event because it was no longer registered at the next attempt, and `not_run` means it's registered for the event now, but wasn't when the event was delivered.
+ *     description: The subscriber's status. `succeeded` means it handled the event, `failed` means it failed and never handled the event because it was no longer registered at the next attempt, and
+ *       `not_run` means it's registered for the event now, but wasn't when the event was delivered.
  *     enum:
  *       - succeeded
  *       - failed
  *       - not_run
  *   error:
- *     $ref: "#/components/schemas/AdminFailedEventError"
+ *     type: object
+ *     description: The error that the subscriber failed with.
+ *     required:
+ *       - stack
+ *       - message
+ *     properties:
+ *       stack:
+ *         type: string
+ *         title: stack
+ *         description: The error's stack trace. It's `null` when the error has none, or when the user doesn't have the `event_payload:read` policy.
+ *       message:
+ *         type: string
+ *         title: message
+ *         description: The error's message.
  *   id:
  *     type: string
  *     title: id

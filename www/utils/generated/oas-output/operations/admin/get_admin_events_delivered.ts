@@ -2,7 +2,8 @@
  * @oas [get] /admin/events/delivered
  * operationId: GetEventsDelivered
  * summary: List Delivered Events
- * description: Retrieve a list of delivered events that are still kept. The events can be filtered by fields such as `id`. The events can also be sorted or paginated. This API route only works with the Postgres Event Module, which only keeps delivered events if its `deliveredRetentionMinutes` option is set.
+ * description: Retrieve a list of delivered events that are still kept. The events can be filtered by fields such as `id`. The events can also be sorted or paginated. This API route only works with the
+ *   Postgres Event Module, which only keeps delivered events if its `deliveredRetentionMinutes` option is set.
  * x-authenticated: true
  * parameters:
  *   - name: limit
@@ -77,6 +78,31 @@
  *       description: The field to sort the events by. It can be `delivered_at` for the oldest deliveries first, or `-delivered_at` for the newest first. By default, it's `-delivered_at`.
  *       externalDocs:
  *         url: "#pagination"
+ *   - name: delivered_at
+ *     in: query
+ *     description: A date range filter, with dates as ISO 8601 strings.
+ *     required: false
+ *     schema:
+ *       type: object
+ *       description: A date range filter, with dates as ISO 8601 strings.
+ *       x-schemaName: AdminFailedEventDateRange
+ *       properties:
+ *         $gt:
+ *           type: string
+ *           title: $gt
+ *           description: Filter by values greater than this parameter. Useful for numbers and dates only.
+ *         $gte:
+ *           type: string
+ *           title: $gte
+ *           description: Filter by values greater than or equal to this parameter. Useful for numbers and dates only.
+ *         $lt:
+ *           type: string
+ *           title: $lt
+ *           description: Filter by values less than this parameter. Useful for numbers and dates only.
+ *         $lte:
+ *           type: string
+ *           title: $lte
+ *           description: Filter by values less than or equal to this parameter. Useful for numbers and dates only.
  * security:
  *   - api_token: []
  *   - cookie_auth: []
