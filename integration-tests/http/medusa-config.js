@@ -181,6 +181,9 @@ module.exports = defineConfig({
       authMethodsPerActor: {
         user: ["emailpass", "oidc-okta"],
       },
+      storeRelationsLimit: process.env.STORE_RELATIONS_LIMIT
+        ? Number(process.env.STORE_RELATIONS_LIMIT)
+        : undefined,
     },
   },
   featureFlags: {

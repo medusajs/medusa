@@ -1,5 +1,9 @@
-import { AuthenticatedMedusaRequest } from "@medusajs/framework/http"
+import {
+  AuthenticatedMedusaRequest,
+  MedusaStoreRequest,
+} from "@medusajs/framework/http"
 import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import { filterVariantsLocationLevelsBySalesChannel } from "../products/helpers"
 
 const PRODUCTS_RELATION = "products"
 
@@ -26,7 +30,8 @@ const collectProductHolders = (
 
 /**
  * Removes the expanded `products` of the given entities, at any depth, that
- * aren't in one of the publishable key's sales channels.
+ * aren't in one of the publishable key's sales channels, and the location levels
+ * of the remaining products' variants at stock locations outside those channels.
  *
  * `/store/products` filters on sales channels as route middleware, but sales
  * channels are linked to products from another module, so store endpoints that
@@ -74,4 +79,11 @@ export const filterProductsBySalesChannels = async (
       visibleIds.has(product?.id)
     )
   }
+
+  await filterVariantsLocationLevelsBySalesChannel(
+    req as MedusaStoreRequest<unknown>,
+    holders.flatMap((holder) =>
+      holder[PRODUCTS_RELATION].flatMap((product) => product?.variants ?? [])
+    )
+  )
 }
