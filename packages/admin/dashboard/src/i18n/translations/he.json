@@ -3233,10 +3233,12 @@
     "tabs": {
       "failed": "נכשלו",
       "queue": "תור",
+      "delivered": "נמסרו",
       "subscribers": "מאזינים"
     },
     "status": {
-      "failed": "נכשל"
+      "failed": "נכשל",
+      "delivered": "נמסר"
     },
     "unnamedSubscriber": "מאזין ללא שם",
     "notRegistered": "לא רשום",
@@ -3246,10 +3248,13 @@
       "eventId": "מזהה אירוע",
       "subscriber": "מאזין",
       "failedSubscriber": "מאזין שנכשל",
+      "handledBy": "טופל על ידי",
       "error": "שגיאה",
       "createdAt": "נוצר",
       "failedAt": "זמן הכשלה",
+      "deliveredAt": "זמן מסירה",
       "attempts": "ניסיונות",
+      "failedAttempts": "ניסיונות שנכשלו",
       "orderingKey": "מפתח סדר",
       "keptUntil": "נשמר עד",
       "state": "מצב",
@@ -3375,6 +3380,28 @@
         "description": "אין אירועים בתור התואמים את קריטריוני הסינון הנוכחיים."
       }
     },
+    "delivered": {
+      "keptFor_one": "נשמר למשך {{count}} דקה לאחר המסירה.",
+      "keptFor_two": "נשמר למשך {{count}} דקות לאחר המסירה.",
+      "keptFor_many": "נשמר למשך {{count}} דקות לאחר המסירה.",
+      "keptFor_other": "נשמר למשך {{count}} דקות לאחר המסירה.",
+      "subscribers_one": "{{count}} מאזין",
+      "subscribers_two": "{{count}} מאזינים",
+      "subscribers_many": "{{count}} מאזינים",
+      "subscribers_other": "{{count}} מאזינים",
+      "empty": {
+        "heading": "אין אירועים שנמסרו",
+        "description": "אירועים נשמרים כאן זמן מה לאחר שהמאזינים שלהם טיפלו בהם."
+      },
+      "off": {
+        "heading": "אירועים שנמסרו אינם נשמרים",
+        "description": "הגדר את האפשרות deliveredRetentionMinutes של מודול האירועים של Postgres כדי לראות אותם כאן."
+      },
+      "filtered": {
+        "heading": "אין תוצאות",
+        "description": "אין אירועים שנמסרו התואמים לקריטריוני הסינון הנוכחיים."
+      }
+    },
     "subscribers": {
       "subtitle": "המאזינים הרשומים באפליקציה שלך, בתוספים ובמודולים.",
       "everyEvent": "כל האירועים",
@@ -3406,6 +3433,7 @@
         "not_run": "טרם רץ"
       },
       "wontRunAgain": "לא ירוץ שוב",
+      "failedBefore": "נכשל בניסיון קודם:",
       "notRegisteredHint": "האפליקציה שלך כבר אינה רושמת את המאזין הזה.",
       "noSubscribers": "אין מאזין רשום לאירוע הזה.",
       "stacksHidden": "מוצגות רק הודעות השגיאה. אין לך הרשאה לראות את עקבות המחסנית."

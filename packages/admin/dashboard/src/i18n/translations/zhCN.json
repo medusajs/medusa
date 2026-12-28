@@ -3146,10 +3146,12 @@
     "tabs": {
       "failed": "失败",
       "queue": "队列",
+      "delivered": "已送达",
       "subscribers": "订阅者"
     },
     "status": {
-      "failed": "失败"
+      "failed": "失败",
+      "delivered": "已送达"
     },
     "unnamedSubscriber": "未命名订阅者",
     "notRegistered": "未注册",
@@ -3159,10 +3161,13 @@
       "eventId": "事件 ID",
       "subscriber": "订阅者",
       "failedSubscriber": "失败的订阅者",
+      "handledBy": "处理者",
       "error": "错误",
       "createdAt": "创建时间",
       "failedAt": "失败时间",
+      "deliveredAt": "送达时间",
       "attempts": "尝试次数",
+      "failedAttempts": "失败尝试次数",
       "orderingKey": "排序键",
       "keptUntil": "保留至",
       "state": "状态",
@@ -3249,6 +3254,22 @@
         "description": "没有排队中的事件符合当前筛选条件。"
       }
     },
+    "delivered": {
+      "keptFor_other": "送达后保留 {{count}} 分钟。",
+      "subscribers_other": "{{count}} 个订阅者",
+      "empty": {
+        "heading": "没有已送达的事件",
+        "description": "订阅者处理事件后，事件会在此处保留一段时间。"
+      },
+      "off": {
+        "heading": "不保留已送达的事件",
+        "description": "在 Postgres 事件模块中设置 deliveredRetentionMinutes 选项，即可在此处查看。"
+      },
+      "filtered": {
+        "heading": "没有结果",
+        "description": "没有已送达的事件符合当前的筛选条件。"
+      }
+    },
     "subscribers": {
       "subtitle": "在您的应用程序、插件和模块中注册的订阅者。",
       "everyEvent": "所有事件",
@@ -3277,6 +3298,7 @@
         "not_run": "未运行"
       },
       "wontRunAgain": "不会再次运行",
+      "failedBefore": "在之前的尝试中失败：",
       "notRegisteredHint": "您的应用程序已不再注册此订阅者。",
       "noSubscribers": "没有为此事件注册任何订阅者。",
       "stacksHidden": "仅显示错误信息。您没有查看堆栈跟踪的权限。"

@@ -3197,10 +3197,12 @@
     "tabs": {
       "failed": "Eșuate",
       "queue": "Coadă",
+      "delivered": "Livrate",
       "subscribers": "Abonați"
     },
     "status": {
-      "failed": "Eșuat"
+      "failed": "Eșuat",
+      "delivered": "Livrat"
     },
     "unnamedSubscriber": "Abonat fără nume",
     "notRegistered": "Neînregistrat",
@@ -3210,10 +3212,13 @@
       "eventId": "ID eveniment",
       "subscriber": "Abonat",
       "failedSubscriber": "Abonat eșuat",
+      "handledBy": "Gestionat de",
       "error": "Eroare",
       "createdAt": "Creat",
       "failedAt": "Eșuat la",
+      "deliveredAt": "Livrat la",
       "attempts": "Încercări",
+      "failedAttempts": "Încercări eșuate",
       "orderingKey": "Cheie de ordonare",
       "keptUntil": "Păstrat până la",
       "state": "Stare",
@@ -3326,6 +3331,26 @@
         "description": "Niciun eveniment din coadă nu corespunde criteriilor actuale de filtrare."
       }
     },
+    "delivered": {
+      "keptFor_one": "Păstrat timp de {{count}} minut după livrare.",
+      "keptFor_few": "Păstrat timp de {{count}} minute după livrare.",
+      "keptFor_other": "Păstrat timp de {{count}} de minute după livrare.",
+      "subscribers_one": "{{count}} abonat",
+      "subscribers_few": "{{count}} abonați",
+      "subscribers_other": "{{count}} de abonați",
+      "empty": {
+        "heading": "Niciun eveniment livrat",
+        "description": "Evenimentele sunt păstrate aici o perioadă după ce abonații lor le-au gestionat."
+      },
+      "off": {
+        "heading": "Evenimentele livrate nu sunt păstrate",
+        "description": "Setați opțiunea deliveredRetentionMinutes a modulului Postgres Event pentru a le vedea aici."
+      },
+      "filtered": {
+        "heading": "Niciun rezultat",
+        "description": "Niciun eveniment livrat nu corespunde criteriilor actuale de filtrare."
+      }
+    },
     "subscribers": {
       "subtitle": "Abonații înregistrați în aplicația dvs., în pluginuri și în module.",
       "everyEvent": "Orice eveniment",
@@ -3356,6 +3381,7 @@
         "not_run": "Nu a rulat"
       },
       "wontRunAgain": "Nu va mai rula",
+      "failedBefore": "Eșuat într-o încercare anterioară:",
       "notRegisteredHint": "Aplicația dvs. nu mai înregistrează acest abonat.",
       "noSubscribers": "Niciun abonat nu este înregistrat pentru acest eveniment.",
       "stacksHidden": "Sunt afișate doar mesajele de eroare. Nu aveți permisiunea de a vedea urmele stivei."
