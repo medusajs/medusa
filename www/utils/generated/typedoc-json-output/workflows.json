@@ -7961,17 +7961,87 @@
 						"isOptional": true
 					},
 					"comment": {
-						"summary": [
+						"summary": [],
+						"blockTags": [
 							{
-								"kind": "text",
-								"text": "If true, the execution is stored."
+								"tag": "@deprecated",
+								"content": [
+									{
+										"kind": "text",
+										"text": "Use "
+									},
+									{
+										"kind": "code",
+										"text": "`durability`"
+									},
+									{
+										"kind": "text",
+										"text": " instead: "
+									},
+									{
+										"kind": "code",
+										"text": "`\"none\"`"
+									},
+									{
+										"kind": "text",
+										"text": " for "
+									},
+									{
+										"kind": "code",
+										"text": "`false`"
+									},
+									{
+										"kind": "text",
+										"text": ", and "
+									},
+									{
+										"kind": "code",
+										"text": "`\"summary\"`"
+									},
+									{
+										"kind": "text",
+										"text": " or "
+									},
+									{
+										"kind": "code",
+										"text": "`\"full\"`"
+									},
+									{
+										"kind": "text",
+										"text": " for\n"
+									},
+									{
+										"kind": "code",
+										"text": "`true`"
+									},
+									{
+										"kind": "text",
+										"text": ", which picks "
+									},
+									{
+										"kind": "code",
+										"text": "`\"full\"`"
+									},
+									{
+										"kind": "text",
+										"text": " when a step has a compensation function.\nIgnored when "
+									},
+									{
+										"kind": "code",
+										"text": "`durability`"
+									},
+									{
+										"kind": "text",
+										"text": " is set."
+									}
+								]
 							}
 						]
 					},
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 108,
+							"line": 110,
 							"character": 4
 						}
 					],
@@ -7999,7 +8069,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 112,
+							"line": 114,
 							"character": 4
 						}
 					],
@@ -8028,7 +8098,7 @@
 									},
 									{
 										"kind": "code",
-										"text": "`store`"
+										"text": "`durability`"
 									},
 									{
 										"kind": "text",
@@ -8041,7 +8111,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 116,
+							"line": 118,
 							"character": 4
 						}
 					],
@@ -8069,7 +8139,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 121,
+							"line": 123,
 							"character": 4
 						}
 					],
@@ -8097,7 +8167,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 125,
+							"line": 127,
 							"character": 4
 						}
 					],
@@ -8129,14 +8199,78 @@
 						"summary": [
 							{
 								"kind": "text",
-								"text": "How much of the execution is saved: nothing, the start and the end, or\nevery step. Derived from the other options when not set."
+								"text": "How much of the execution is saved while it runs:\n\n- "
+							},
+							{
+								"kind": "code",
+								"text": "`none`"
+							},
+							{
+								"kind": "text",
+								"text": ": nothing, so "
+							},
+							{
+								"kind": "code",
+								"text": "`retentionTime`"
+							},
+							{
+								"kind": "text",
+								"text": " is ignored. Options that can't work\n  without saving the execution still save it: "
+							},
+							{
+								"kind": "code",
+								"text": "`idempotent`"
+							},
+							{
+								"kind": "text",
+								"text": ", "
+							},
+							{
+								"kind": "code",
+								"text": "`timeout`"
+							},
+							{
+								"kind": "text",
+								"text": ",\n  "
+							},
+							{
+								"kind": "code",
+								"text": "`schedule`"
+							},
+							{
+								"kind": "text",
+								"text": ", and async steps or steps with a timeout or retry interval.\n- "
+							},
+							{
+								"kind": "code",
+								"text": "`summary`"
+							},
+							{
+								"kind": "text",
+								"text": ": only its start and end.\n- "
+							},
+							{
+								"kind": "code",
+								"text": "`full`"
+							},
+							{
+								"kind": "text",
+								"text": ": every step, so an interrupted execution can resume or be\n  compensated.\n\nDerived from the other options when not set. Use "
+							},
+							{
+								"kind": "code",
+								"text": "`retentionTime`"
+							},
+							{
+								"kind": "text",
+								"text": " to keep\nthe execution after it finishes."
 							}
 						]
 					},
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 130,
+							"line": 141,
 							"character": 4
 						}
 					],
@@ -8197,7 +8331,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 133,
+							"line": 144,
 							"character": 4
 						}
 					],
@@ -8215,7 +8349,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 134,
+							"line": 145,
 							"character": 4
 						}
 					],
@@ -8242,7 +8376,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 135,
+							"line": 146,
 							"character": 4
 						}
 					],
@@ -8280,7 +8414,7 @@
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-					"line": 132,
+					"line": 143,
 					"character": 12
 				}
 			]
@@ -8309,7 +8443,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 141,
+							"line": 152,
 							"character": 4
 						}
 					],
@@ -8327,7 +8461,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 142,
+							"line": 153,
 							"character": 4
 						}
 					],
@@ -8345,7 +8479,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 143,
+							"line": 154,
 							"character": 4
 						}
 					],
@@ -8370,7 +8504,7 @@
 											"sources": [
 												{
 													"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-													"line": 144,
+													"line": 155,
 													"character": 8
 												}
 											],
@@ -8408,7 +8542,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 146,
+							"line": 157,
 							"character": 4
 						}
 					],
@@ -8430,7 +8564,7 @@
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-											"line": 147,
+											"line": 158,
 											"character": 8
 										}
 									],
@@ -8448,7 +8582,7 @@
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-											"line": 148,
+											"line": 159,
 											"character": 8
 										}
 									],
@@ -8479,7 +8613,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 150,
+							"line": 161,
 							"character": 4
 						}
 					],
@@ -8501,7 +8635,7 @@
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-											"line": 151,
+											"line": 162,
 											"character": 8
 										}
 									],
@@ -8519,7 +8653,7 @@
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-											"line": 152,
+											"line": 163,
 											"character": 8
 										}
 									],
@@ -8550,7 +8684,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 154,
+							"line": 165,
 							"character": 4
 						}
 					],
@@ -8568,7 +8702,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 155,
+							"line": 166,
 							"character": 4
 						}
 					],
@@ -8588,7 +8722,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 156,
+							"line": 167,
 							"character": 4
 						}
 					],
@@ -8608,7 +8742,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 157,
+							"line": 168,
 							"character": 4
 						}
 					],
@@ -8646,7 +8780,7 @@
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-					"line": 140,
+					"line": 151,
 					"character": 12
 				}
 			]
@@ -8667,7 +8801,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 160,
+							"line": 171,
 							"character": 4
 						}
 					],
@@ -8685,7 +8819,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 161,
+							"line": 172,
 							"character": 4
 						}
 					],
@@ -8703,7 +8837,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 162,
+							"line": 173,
 							"character": 4
 						}
 					],
@@ -8721,7 +8855,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 163,
+							"line": 174,
 							"character": 4
 						}
 					],
@@ -8741,7 +8875,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 164,
+							"line": 175,
 							"character": 4
 						}
 					],
@@ -8759,7 +8893,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 165,
+							"line": 176,
 							"character": 4
 						}
 					],
@@ -8777,7 +8911,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 166,
+							"line": 177,
 							"character": 4
 						}
 					],
@@ -8795,7 +8929,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 167,
+							"line": 178,
 							"character": 4
 						}
 					],
@@ -8813,7 +8947,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 168,
+							"line": 179,
 							"character": 4
 						}
 					],
@@ -8831,7 +8965,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 169,
+							"line": 180,
 							"character": 4
 						}
 					],
@@ -8849,7 +8983,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 170,
+							"line": 181,
 							"character": 4
 						}
 					],
@@ -8876,7 +9010,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 171,
+							"line": 182,
 							"character": 4
 						}
 					],
@@ -8903,7 +9037,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 172,
+							"line": 183,
 							"character": 4
 						}
 					],
@@ -8921,7 +9055,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 173,
+							"line": 184,
 							"character": 4
 						}
 					],
@@ -8955,7 +9089,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 174,
+							"line": 185,
 							"character": 4
 						}
 					],
@@ -9008,7 +9142,7 @@
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-					"line": 159,
+					"line": 170,
 					"character": 12
 				}
 			]
@@ -9039,7 +9173,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 180,
+							"line": 191,
 							"character": 13
 						}
 					],
@@ -9059,7 +9193,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 181,
+							"line": 192,
 							"character": 13
 						}
 					],
@@ -9079,7 +9213,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 182,
+							"line": 193,
 							"character": 13
 						}
 					],
@@ -9097,7 +9231,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 183,
+							"line": 194,
 							"character": 4
 						}
 					],
@@ -9111,7 +9245,7 @@
 							"sources": [
 								{
 									"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-									"line": 183,
+									"line": 194,
 									"character": 4
 								}
 							],
@@ -9131,7 +9265,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 184,
+							"line": 195,
 							"character": 4
 						}
 					],
@@ -9145,7 +9279,7 @@
 							"sources": [
 								{
 									"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-									"line": 184,
+									"line": 195,
 									"character": 4
 								}
 							],
@@ -9165,7 +9299,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 185,
+							"line": 196,
 							"character": 4
 						}
 					],
@@ -9179,7 +9313,7 @@
 							"sources": [
 								{
 									"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-									"line": 185,
+									"line": 196,
 									"character": 4
 								}
 							],
@@ -9228,7 +9362,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 186,
+							"line": 197,
 							"character": 4
 						}
 					],
@@ -9242,7 +9376,7 @@
 							"sources": [
 								{
 									"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-									"line": 186,
+									"line": 197,
 									"character": 4
 								}
 							],
@@ -9264,7 +9398,7 @@
 											"sources": [
 												{
 													"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-													"line": 187,
+													"line": 198,
 													"character": 8
 												}
 											],
@@ -9282,7 +9416,7 @@
 											"sources": [
 												{
 													"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-													"line": 188,
+													"line": 199,
 													"character": 8
 												}
 											],
@@ -9316,7 +9450,7 @@
 																	"sources": [
 																		{
 																			"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-																			"line": 189,
+																			"line": 200,
 																			"character": 12
 																		}
 																	],
@@ -9338,7 +9472,7 @@
 																					"sources": [
 																						{
 																							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-																							"line": 190,
+																							"line": 201,
 																							"character": 16
 																						}
 																					],
@@ -9356,7 +9490,7 @@
 																					"sources": [
 																						{
 																							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-																							"line": 191,
+																							"line": 202,
 																							"character": 16
 																						}
 																					],
@@ -9403,7 +9537,7 @@
 											"sources": [
 												{
 													"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-													"line": 194,
+													"line": 205,
 													"character": 8
 												}
 											],
@@ -9453,7 +9587,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 196,
+							"line": 207,
 							"character": 4
 						}
 					],
@@ -9467,7 +9601,7 @@
 							"sources": [
 								{
 									"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-									"line": 196,
+									"line": 207,
 									"character": 4
 								}
 							],
@@ -9504,7 +9638,7 @@
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-					"line": 179,
+					"line": 190,
 					"character": 17
 				}
 			]
@@ -9525,7 +9659,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 199,
+							"line": 210,
 							"character": 4
 						}
 					],
@@ -9548,7 +9682,7 @@
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-					"line": 198,
+					"line": 209,
 					"character": 5
 				}
 			]
@@ -9562,7 +9696,7 @@
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-					"line": 201,
+					"line": 212,
 					"character": 5
 				}
 			],
@@ -9593,7 +9727,7 @@
 									"sources": [
 										{
 											"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-											"line": 202,
+											"line": 213,
 											"character": 4
 										}
 									],
@@ -9644,7 +9778,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 208,
+							"line": 219,
 							"character": 4
 						}
 					],
@@ -9698,7 +9832,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 209,
+							"line": 220,
 							"character": 4
 						}
 					],
@@ -9752,7 +9886,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 210,
+							"line": 221,
 							"character": 4
 						}
 					],
@@ -9807,7 +9941,7 @@
 																	"sources": [
 																		{
 																			"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-																			"line": 211,
+																			"line": 222,
 																			"character": 8
 																		}
 																	],
@@ -9827,7 +9961,7 @@
 																	"sources": [
 																		{
 																			"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-																			"line": 212,
+																			"line": 223,
 																			"character": 8
 																		}
 																	],
@@ -9875,7 +10009,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 214,
+							"line": 225,
 							"character": 4
 						}
 					],
@@ -9929,7 +10063,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 215,
+							"line": 226,
 							"character": 4
 						}
 					],
@@ -9983,7 +10117,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 216,
+							"line": 227,
 							"character": 4
 						}
 					],
@@ -10037,7 +10171,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 217,
+							"line": 228,
 							"character": 4
 						}
 					],
@@ -10091,7 +10225,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 218,
+							"line": 229,
 							"character": 4
 						}
 					],
@@ -10145,7 +10279,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 219,
+							"line": 230,
 							"character": 4
 						}
 					],
@@ -10199,7 +10333,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 220,
+							"line": 231,
 							"character": 4
 						}
 					],
@@ -10253,7 +10387,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 221,
+							"line": 232,
 							"character": 4
 						}
 					],
@@ -10307,7 +10441,7 @@
 					"sources": [
 						{
 							"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-							"line": 222,
+							"line": 233,
 							"character": 4
 						}
 					],
@@ -10373,7 +10507,7 @@
 			"sources": [
 				{
 					"fileName": "/home/runner/work/medusa/medusa/packages/core/types/dist/workflows-sdk/engine.d.ts",
-					"line": 207,
+					"line": 218,
 					"character": 12
 				}
 			]
@@ -14142,7 +14276,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-hook.ts",
 							"line": 24,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L24"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L24"
 						}
 					],
 					"type": {
@@ -14167,7 +14301,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-hook.ts",
 							"line": 25,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L25"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L25"
 						}
 					],
 					"type": {
@@ -14189,7 +14323,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-hook.ts",
 							"line": 30,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L30"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L30"
 						}
 					],
 					"signatures": [
@@ -14212,7 +14346,7 @@
 									"fileName": "workflows-sdk/src/utils/composer/create-hook.ts",
 									"line": 30,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L30"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L30"
 								}
 							],
 							"type": {
@@ -14253,7 +14387,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-hook.ts",
 							"line": 38,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L38"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L38"
 						}
 					],
 					"type": {
@@ -14275,7 +14409,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-hook.ts",
 							"line": 39,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L39"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L39"
 						}
 					],
 					"type": {
@@ -14309,7 +14443,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/create-hook.ts",
 					"line": 23,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L23"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L23"
 				}
 			],
 			"typeParameters": [
@@ -14351,7 +14485,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/create-hook.ts",
 					"line": 77,
 					"character": 16,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L77"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L77"
 				}
 			],
 			"signatures": [
@@ -14394,7 +14528,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-hook.ts",
 							"line": 77,
 							"character": 16,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L77"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L77"
 						}
 					],
 					"typeParameters": [
@@ -14497,7 +14631,7 @@
 													"fileName": "workflows-sdk/src/utils/composer/create-hook.ts",
 													"line": 81,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L81"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-hook.ts#L81"
 												}
 											],
 											"type": {
@@ -14581,7 +14715,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 					"line": 29,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L29"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L29"
 				}
 			],
 			"typeParameters": [
@@ -14837,7 +14971,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 					"line": 57,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L57"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L57"
 				}
 			],
 			"typeParameters": [
@@ -14965,7 +15099,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 					"line": 68,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L68"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L68"
 				}
 			],
 			"type": {
@@ -14993,7 +15127,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 											"line": 68,
 											"character": 32,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L68"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L68"
 										}
 									],
 									"type": {
@@ -15039,7 +15173,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 							"line": 78,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L78"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L78"
 						}
 					],
 					"type": {
@@ -15060,7 +15194,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 							"line": 79,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L79"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L79"
 						}
 					],
 					"type": {
@@ -15083,7 +15217,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 							"line": 80,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L80"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L80"
 						}
 					],
 					"type": {
@@ -15106,7 +15240,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 							"line": 81,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L81"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L81"
 						}
 					],
 					"type": {
@@ -15155,7 +15289,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 							"line": 86,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L86"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L86"
 						}
 					],
 					"type": {
@@ -15193,7 +15327,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 					"line": 70,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L70"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L70"
 				}
 			],
 			"typeParameters": [
@@ -15284,7 +15418,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 					"line": 238,
 					"character": 16,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L238"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L238"
 				}
 			],
 			"signatures": [
@@ -15347,7 +15481,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 							"line": 238,
 							"character": 16,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L238"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L238"
 						}
 					],
 					"typeParameters": [
@@ -15442,7 +15576,7 @@
 																	"fileName": "workflows-sdk/src/utils/composer/create-step.ts",
 																	"line": 246,
 																	"character": 28,
-																	"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L246"
+																	"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-step.ts#L246"
 																}
 															],
 															"type": {
@@ -15631,7 +15765,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/create-workflow.ts",
 					"line": 122,
 					"character": 16,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-workflow.ts#L122"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-workflow.ts#L122"
 				}
 			],
 			"signatures": [
@@ -15710,7 +15844,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/create-workflow.ts",
 							"line": 122,
 							"character": 16,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-workflow.ts#L122"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-workflow.ts#L122"
 						}
 					],
 					"typeParameters": [
@@ -15812,7 +15946,7 @@
 																	"fileName": "workflows-sdk/src/utils/composer/create-workflow.ts",
 																	"line": 126,
 																	"character": 28,
-																	"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/create-workflow.ts#L126"
+																	"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/create-workflow.ts#L126"
 																}
 															],
 															"type": {
@@ -16003,7 +16137,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/helpers/resolve-value.ts",
 					"line": 183,
 					"character": 16,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/resolve-value.ts#L183"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/resolve-value.ts#L183"
 				}
 			],
 			"signatures": [
@@ -16018,7 +16152,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/resolve-value.ts",
 							"line": 183,
 							"character": 16,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/resolve-value.ts#L183"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/resolve-value.ts#L183"
 						}
 					],
 					"parameters": [
@@ -16086,7 +16220,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 							"line": 11,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L11"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L11"
 						}
 					],
 					"signatures": [
@@ -16101,7 +16235,7 @@
 									"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 									"line": 11,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L11"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L11"
 								}
 							],
 							"parameters": [
@@ -16176,7 +16310,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 							"line": 17,
 							"character": 6,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L17"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L17"
 						}
 					],
 					"getSignature": {
@@ -16190,7 +16324,7 @@
 								"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 								"line": 17,
 								"character": 6,
-								"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L17"
+								"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L17"
 							}
 						],
 						"type": {
@@ -16210,7 +16344,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 							"line": 21,
 							"character": 6,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L21"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L21"
 						}
 					],
 					"getSignature": {
@@ -16224,7 +16358,7 @@
 								"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 								"line": 21,
 								"character": 6,
-								"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L21"
+								"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L21"
 							}
 						],
 						"type": {
@@ -16246,7 +16380,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 							"line": 25,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L25"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L25"
 						}
 					],
 					"signatures": [
@@ -16261,7 +16395,7 @@
 									"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 									"line": 25,
 									"character": 9,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L25"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L25"
 								}
 							],
 							"parameters": [
@@ -16308,7 +16442,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 							"line": 34,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L34"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L34"
 						}
 					],
 					"signatures": [
@@ -16323,7 +16457,7 @@
 									"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 									"line": 34,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L34"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L34"
 								}
 							],
 							"type": {
@@ -16382,7 +16516,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 					"line": 7,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L7"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L7"
 				}
 			],
 			"extendedTypes": [
@@ -16456,7 +16590,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 							"line": 43,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L43"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L43"
 						}
 					],
 					"type": {
@@ -16485,7 +16619,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 					"line": 42,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L42"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L42"
 				}
 			]
 		},
@@ -16523,7 +16657,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 							"line": 67,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L67"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L67"
 						}
 					],
 					"signatures": [
@@ -16546,7 +16680,7 @@
 									"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 									"line": 67,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L67"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L67"
 								}
 							],
 							"typeParameters": [
@@ -16705,7 +16839,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 							"line": 159,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L159"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L159"
 						}
 					],
 					"signatures": [
@@ -16739,7 +16873,7 @@
 									"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 									"line": 159,
 									"character": 9,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L159"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L159"
 								}
 							],
 							"parameters": [
@@ -16797,7 +16931,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 							"line": 169,
 							"character": 9,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L169"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L169"
 						}
 					],
 					"signatures": [
@@ -16812,7 +16946,7 @@
 									"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 									"line": 169,
 									"character": 9,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L169"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L169"
 								}
 							],
 							"type": {
@@ -16845,7 +16979,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/helpers/step-response.ts",
 					"line": 54,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L54"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/step-response.ts#L54"
 				}
 			],
 			"typeParameters": [
@@ -16931,7 +17065,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/workflow-response.ts",
 							"line": 11,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L11"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L11"
 						}
 					],
 					"type": {
@@ -16951,7 +17085,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/workflow-response.ts",
 							"line": 14,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L14"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L14"
 						}
 					],
 					"signatures": [
@@ -16966,7 +17100,7 @@
 									"fileName": "workflows-sdk/src/utils/composer/helpers/workflow-response.ts",
 									"line": 14,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L14"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L14"
 								}
 							],
 							"typeParameters": [
@@ -17166,7 +17300,7 @@
 															"fileName": "workflows-sdk/src/utils/composer/helpers/workflow-response.ts",
 															"line": 23,
 															"character": 23,
-															"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L23"
+															"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L23"
 														}
 													],
 													"type": {
@@ -17231,7 +17365,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/workflow-response.ts",
 							"line": 15,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L15"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L15"
 						}
 					],
 					"type": {
@@ -17378,7 +17512,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/helpers/workflow-response.ts",
 							"line": 23,
 							"character": 11,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L23"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L23"
 						}
 					],
 					"type": {
@@ -17401,7 +17535,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/helpers/workflow-response.ts",
 											"line": 23,
 											"character": 23,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L23"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L23"
 										}
 									],
 									"type": {
@@ -17447,7 +17581,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/helpers/workflow-response.ts",
 					"line": 7,
 					"character": 13,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L7"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/helpers/workflow-response.ts#L7"
 				}
 			],
 			"typeParameters": [
@@ -17494,7 +17628,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/parallelize.ts",
 					"line": 47,
 					"character": 16,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/parallelize.ts#L47"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/parallelize.ts#L47"
 				}
 			],
 			"signatures": [
@@ -17537,7 +17671,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/parallelize.ts",
 							"line": 47,
 							"character": 16,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/parallelize.ts#L47"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/parallelize.ts#L47"
 						}
 					],
 					"typeParameters": [
@@ -17980,7 +18114,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/transform.ts",
 					"line": 67,
 					"character": 16,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/transform.ts#L67"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/transform.ts#L67"
 				}
 			],
 			"signatures": [
@@ -18049,7 +18183,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/transform.ts",
 							"line": 67,
 							"character": 16,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/transform.ts#L67"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/transform.ts#L67"
 						}
 					],
 					"typeParameters": [
@@ -18188,7 +18322,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 14,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L14"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L14"
 				}
 			],
 			"typeParameters": [
@@ -18288,7 +18422,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 18,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L18"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L18"
 						}
 					],
 					"signatures": [
@@ -18303,7 +18437,7 @@
 									"fileName": "workflows-sdk/src/utils/composer/type.ts",
 									"line": 18,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L18"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L18"
 								}
 							],
 							"parameters": [
@@ -18338,7 +18472,7 @@
 																	"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																	"line": 18,
 																	"character": 19,
-																	"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L18"
+																	"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L18"
 																}
 															],
 															"type": {
@@ -18399,7 +18533,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 17,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L17"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L17"
 				}
 			],
 			"typeParameters": [
@@ -18478,7 +18612,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 22,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L22"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L22"
 				}
 			],
 			"type": {
@@ -18853,7 +18987,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 44,
 							"character": 21,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L44"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L44"
 						}
 					],
 					"type": {
@@ -18875,7 +19009,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 44,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L44"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L44"
 				}
 			]
 		},
@@ -18898,7 +19032,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 52,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L52"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L52"
 				}
 			],
 			"typeParameters": [
@@ -19046,7 +19180,7 @@
 																			"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																			"line": 84,
 																			"character": 4,
-																			"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+																			"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 																		}
 																	],
 																	"signatures": [
@@ -19061,7 +19195,7 @@
 																					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																					"line": 84,
 																					"character": 4,
-																					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+																					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 																				}
 																			],
 																			"parameters": [
@@ -19096,7 +19230,7 @@
 																													"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																													"line": 84,
 																													"character": 21,
-																													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+																													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 																												}
 																											],
 																											"type": {
@@ -19253,7 +19387,7 @@
 																			"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																			"line": 84,
 																			"character": 4,
-																			"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+																			"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 																		}
 																	],
 																	"signatures": [
@@ -19268,7 +19402,7 @@
 																					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																					"line": 84,
 																					"character": 4,
-																					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+																					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 																				}
 																			],
 																			"parameters": [
@@ -19303,7 +19437,7 @@
 																													"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																													"line": 84,
 																													"character": 21,
-																													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+																													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 																												}
 																											],
 																											"type": {
@@ -19517,7 +19651,7 @@
 																		"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																		"line": 84,
 																		"character": 4,
-																		"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+																		"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 																	}
 																],
 																"signatures": [
@@ -19532,7 +19666,7 @@
 																				"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																				"line": 84,
 																				"character": 4,
-																				"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+																				"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 																			}
 																		],
 																		"parameters": [
@@ -19567,7 +19701,7 @@
 																												"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																												"line": 84,
 																												"character": 21,
-																												"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+																												"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 																											}
 																										],
 																										"type": {
@@ -19683,7 +19817,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 71,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L71"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L71"
 						}
 					],
 					"type": {
@@ -19702,7 +19836,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 72,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L72"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L72"
 						}
 					],
 					"type": {
@@ -19725,7 +19859,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 70,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L70"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L70"
 				}
 			],
 			"typeParameters": [
@@ -19761,7 +19895,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 80,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L80"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L80"
 				}
 			],
 			"typeParameters": [
@@ -19861,7 +19995,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 84,
 											"character": 4,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 										}
 									],
 									"signatures": [
@@ -19876,7 +20010,7 @@
 													"fileName": "workflows-sdk/src/utils/composer/type.ts",
 													"line": 84,
 													"character": 4,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 												}
 											],
 											"parameters": [
@@ -19911,7 +20045,7 @@
 																					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																					"line": 84,
 																					"character": 21,
-																					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
+																					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L84"
 																				}
 																			],
 																			"type": {
@@ -19983,7 +20117,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 87,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L87"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L87"
 				}
 			],
 			"type": {
@@ -20043,7 +20177,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 97,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L97"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L97"
 						}
 					],
 					"type": {
@@ -20070,7 +20204,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 101,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L101"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L101"
 						}
 					],
 					"type": {
@@ -20130,7 +20264,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 105,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L105"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L105"
 						}
 					],
 					"type": {
@@ -20159,7 +20293,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 109,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L109"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L109"
 						}
 					],
 					"type": {
@@ -20186,7 +20320,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 93,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L93"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L93"
 				}
 			]
 		},
@@ -20224,7 +20358,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 119,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L119"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L119"
 						}
 					],
 					"type": {
@@ -20251,7 +20385,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 124,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L124"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L124"
 						}
 					],
 					"type": {
@@ -20278,7 +20412,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 129,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L129"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L129"
 						}
 					],
 					"type": {
@@ -20307,7 +20441,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 134,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L134"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L134"
 						}
 					],
 					"type": {
@@ -20336,7 +20470,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 139,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L139"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L139"
 						}
 					],
 					"type": {
@@ -20363,7 +20497,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 144,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L144"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L144"
 						}
 					],
 					"type": {
@@ -20390,7 +20524,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 149,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L149"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L149"
 						}
 					],
 					"type": {
@@ -20426,7 +20560,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 154,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L154"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L154"
 						}
 					],
 					"type": {
@@ -20455,7 +20589,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 158,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L158"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L158"
 						}
 					],
 					"type": {
@@ -20478,7 +20612,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 159,
 											"character": 4,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L159"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L159"
 										}
 									],
 									"type": {
@@ -20497,7 +20631,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 160,
 											"character": 4,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L160"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L160"
 										}
 									],
 									"type": {
@@ -20516,7 +20650,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 161,
 											"character": 4,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L161"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L161"
 										}
 									],
 									"type": {
@@ -20535,7 +20669,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 162,
 											"character": 4,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L162"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L162"
 										}
 									],
 									"type": {
@@ -20563,7 +20697,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 163,
 											"character": 4,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L163"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L163"
 										}
 									],
 									"type": {
@@ -20582,7 +20716,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 164,
 											"character": 4,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L164"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L164"
 										}
 									],
 									"type": {
@@ -20627,7 +20761,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 169,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L169"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L169"
 						}
 					],
 					"type": {
@@ -20658,7 +20792,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 173,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L173"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L173"
 						}
 					],
 					"type": {
@@ -20687,7 +20821,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 177,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L177"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L177"
 						}
 					],
 					"type": {
@@ -20716,7 +20850,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 182,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L182"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L182"
 						}
 					],
 					"type": {
@@ -20735,7 +20869,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 190,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L190"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L190"
 						}
 					],
 					"signatures": [
@@ -20758,7 +20892,7 @@
 									"fileName": "workflows-sdk/src/utils/composer/type.ts",
 									"line": 190,
 									"character": 2,
-									"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L190"
+									"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L190"
 								}
 							],
 							"parameters": [
@@ -20822,7 +20956,7 @@
 							"fileName": "workflows-sdk/src/utils/composer/type.ts",
 							"line": 195,
 							"character": 2,
-							"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L195"
+							"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L195"
 						}
 					],
 					"type": {
@@ -20854,7 +20988,7 @@
 													"fileName": "workflows-sdk/src/utils/composer/type.ts",
 													"line": 195,
 													"character": 44,
-													"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L195"
+													"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L195"
 												}
 											],
 											"type": {
@@ -20909,7 +21043,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 115,
 					"character": 17,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L115"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L115"
 				}
 			]
 		},
@@ -20924,7 +21058,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 198,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L198"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L198"
 				}
 			],
 			"type": {
@@ -20958,7 +21092,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 199,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L199"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L199"
 										}
 									],
 									"type": {
@@ -20985,7 +21119,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 203,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L203"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L203"
 										}
 									],
 									"type": {
@@ -21050,7 +21184,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 207,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L207"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L207"
 										}
 									],
 									"type": {
@@ -21166,7 +21300,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 257,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L257"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L257"
 				}
 			],
 			"typeParameters": [
@@ -21386,7 +21520,7 @@
 																	"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																	"line": 261,
 																	"character": 4,
-																	"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L261"
+																	"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L261"
 																}
 															],
 															"type": {
@@ -21473,7 +21607,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 272,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L272"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L272"
 										}
 									],
 									"type": {
@@ -21540,7 +21674,7 @@
 																					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 																					"line": 278,
 																					"character": 4,
-																					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L278"
+																					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L278"
 																				}
 																			],
 																			"type": {
@@ -21642,7 +21776,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 286,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L286"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L286"
 										}
 									],
 									"type": {
@@ -21851,7 +21985,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 296,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L296"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L296"
 										}
 									],
 									"type": {
@@ -21897,7 +22031,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 300,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L300"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L300"
 										}
 									],
 									"type": {
@@ -21958,7 +22092,7 @@
 											"fileName": "workflows-sdk/src/utils/composer/type.ts",
 											"line": 306,
 											"character": 2,
-											"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L306"
+											"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L306"
 										}
 									],
 									"type": {
@@ -22021,7 +22155,7 @@
 												"fileName": "workflows-sdk/src/utils/composer/type.ts",
 												"line": 314,
 												"character": 30,
-												"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L314"
+												"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L314"
 											}
 										],
 										"type": {
@@ -22043,7 +22177,7 @@
 												"fileName": "workflows-sdk/src/utils/composer/type.ts",
 												"line": 314,
 												"character": 44,
-												"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L314"
+												"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L314"
 											}
 										],
 										"type": {
@@ -22101,7 +22235,7 @@
 					"fileName": "workflows-sdk/src/utils/composer/type.ts",
 					"line": 323,
 					"character": 12,
-					"url": "https://github.com/medusajs/medusa/blob/80805d49acfe644e846c37db7035a50cf02c424d/packages/core/workflows-sdk/src/utils/composer/type.ts#L323"
+					"url": "https://github.com/medusajs/medusa/blob/099ee0fc6e36300f7b5d654fbfd157ab573014e9/packages/core/workflows-sdk/src/utils/composer/type.ts#L323"
 				}
 			],
 			"typeParameters": [
