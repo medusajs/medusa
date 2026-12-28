@@ -27,6 +27,7 @@ import {
 } from "../../../../../lib/money-amount-helpers"
 import { getPaymentsFromOrder } from "../../../../../lib/orders"
 import { useDocumentDirection } from "../../../../../hooks/use-document-direction"
+import { useRefundIdempotencyKey } from "../../../../../hooks/use-refund-idempotency-key"
 import { formatProvider } from "../../../../../lib/format-provider.ts"
 
 type CreateRefundFormProps = {
@@ -100,6 +101,7 @@ export const CreateRefundForm = ({ order }: CreateRefundFormProps) => {
   }, [payment?.id || ""])
 
   const { mutateAsync, isPending } = useRefundPayment(order.id, payment?.id!)
+  const getIdempotencyKey = useRefundIdempotencyKey()
 
   const handleSubmit = form.handleSubmit(async (data) => {
     await mutateAsync(
@@ -107,6 +109,7 @@ export const CreateRefundForm = ({ order }: CreateRefundFormProps) => {
         amount: data.amount.float!,
         note: data.note,
         refund_reason_id: data.refund_reason_id,
+        idempotency_key: getIdempotencyKey(payment?.id!, data.amount.float!),
       },
       {
         onSuccess: () => {
