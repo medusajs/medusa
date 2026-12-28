@@ -2482,6 +2482,29 @@ moduleIntegrationTestRunner<IPaymentModuleService>({
           expect(result).toEqual({ action: PaymentActions.NOT_SUPPORTED })
         })
 
+        it.each([undefined, null, 123, {}, []])(
+          "throws invalid data error for non-string provider: %p",
+          async (provider) => {
+            await expect(
+              service.getWebhookActionAndData({
+                provider: provider as any,
+                payload: { data: {}, rawData: Buffer.from(""), headers: {} },
+              })
+            ).rejects.toThrow(
+              "Invalid provider: expected a non-empty string"
+            )
+          }
+        )
+
+        it("throws invalid data error for empty provider", async () => {
+          await expect(
+            service.getWebhookActionAndData({
+              provider: "",
+              payload: { data: {}, rawData: Buffer.from(""), headers: {} },
+            })
+          ).rejects.toThrow("Invalid provider: expected a non-empty string")
+        })
+
         it("resolves the provider when already given a pp_-prefixed provider id", async () => {
           const result = await service.getWebhookActionAndData({
             provider: "pp_system_default",
