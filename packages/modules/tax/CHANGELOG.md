@@ -1,5 +1,12 @@
 # @medusajs/tax
 
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.6
+
 ## 2.25.5
 
 ### Patch Changes
