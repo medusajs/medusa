@@ -497,6 +497,7 @@ export const ClaimCreateForm = ({
         { shipping_option_id: selectedOptionId },
         {
           onError: (error) => {
+            form.setValue("inbound_option_id", "")
             toast.error(error.message)
           },
         }

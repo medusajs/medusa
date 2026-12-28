@@ -1,4 +1,4 @@
-import { Prerequisites } from "docs-ui"
+import { Prerequisites, Table } from "docs-ui"
 
 export const metadata = {
   title: `${pageNumber} Store Workflow Executions`,
@@ -35,14 +35,14 @@ You can view stored workflow executions from the Medusa Admin dashboard by going
 
 `createWorkflow` from the Workflows SDK can accept an object as a first parameter to set the workflow's configuration. To enable storing a workflow's executions:
 
-- Enable the `store` option. If your workflow is a [Long-Running Workflow](../long-running-workflow/page.mdx), this option is enabled by default.
+- Set the `durability` option to `"summary"` or `"full"`. If your workflow is a [Long-Running Workflow](../long-running-workflow/page.mdx), Medusa stores its executions by default.
 - Set the `retentionTime` option to the number of seconds that the workflow execution should be stored in the database.
 
 For example:
 
 export const highlights = [
   ["15", "retentionTime", "The number of seconds that the workflow's executions should be stored in the database."],
-  ["16", "store", "Enable storing the workflow's executions in the database."],
+  ["16", "durability", "Store every step of the workflow's executions in the database."],
 ]
 
 ```ts highlights={highlights}
@@ -61,7 +61,7 @@ export const helloWorkflow = createWorkflow(
   {
     name: "hello-workflow",
     retentionTime: 99999,
-    store: true,
+    durability: "full",
   },
   () => {
     step1()
@@ -70,6 +70,86 @@ export const helloWorkflow = createWorkflow(
 ```
 
 Whenever you execute the `helloWorkflow` now, its execution details will be stored in the database.
+
+<Note>
+
+The `durability` option is available since [Medusa v2.25.6](https://github.com/medusajs/medusa/releases/tag/v2.25.6). In older versions, enable the `store` option instead.
+
+</Note>
+
+### Durability Levels
+
+The `durability` option sets how much of an execution Medusa saves while it runs. It accepts the following values:
+
+<Table>
+  <Table.Header>
+    <Table.Row>
+      <Table.HeaderCell>Value</Table.HeaderCell>
+      <Table.HeaderCell>Description</Table.HeaderCell>
+    </Table.Row>
+  </Table.Header>
+  <Table.Body>
+    <Table.Row>
+      <Table.Cell>
+
+`none`
+
+      </Table.Cell>
+      <Table.Cell>
+
+Medusa doesn't save the execution, and it ignores the `retentionTime` option. Medusa still saves the execution if the workflow needs it to work, as explained in the note below.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+`summary`
+
+      </Table.Cell>
+      <Table.Cell>
+
+Medusa saves only the start and end of the execution.
+
+      </Table.Cell>
+    </Table.Row>
+    <Table.Row>
+      <Table.Cell>
+
+`full`
+
+      </Table.Cell>
+      <Table.Cell>
+
+Medusa saves every step of the execution, so it can resume or compensate an interrupted execution.
+
+      </Table.Cell>
+    </Table.Row>
+  </Table.Body>
+</Table>
+
+If you don't set the `durability` option, Medusa derives it from the workflow's other options and steps.
+
+The `durability` option controls what Medusa saves while the execution runs. To keep the execution stored after it finishes, set the `retentionTime` option.
+
+<Note>
+
+Some options and steps can't work without a stored execution. So, Medusa saves a workflow's executions, even if you set `durability` to `none`, when you enable the `idempotent`, `timeout`, or `schedule` options, or when the workflow has async steps or steps with a timeout or retry interval.
+
+</Note>
+
+### Deprecated store Option
+
+The `store` option is deprecated in favor of `durability`. Medusa ignores the `store` option if you set the `durability` option. Otherwise:
+
+- `store: true` is the same as setting `durability` to `"summary"`, or to `"full"` if a step in the workflow has a compensation function.
+- `store: false` is the same as setting `durability` to `"none"`. So, Medusa doesn't save the execution because of the `retentionTime` option.
+
+<Note type="warning">
+
+A stored execution includes the workflow's input and its steps' outputs. Any admin user with the `workflow_execution:read` [RBAC policy](!resources!/enterprise/rbac/concepts#policies-that-expose-payloads) can view them, even if they don't have the policies for the resources in that data. So, don't store the executions of workflows that handle data those users shouldn't see.
+
+</Note>
 
 <Note title="Tip">
 
@@ -199,7 +279,7 @@ If the workflow stores its executions, Medusa looks up an existing execution wit
 
 <Note>
 
-This behavior only applies to workflows that store their executions. Medusa stores a workflow's executions if you enable its `store`, `retentionTime`, or `idempotent` options, or if it's a [Long-Running Workflow](../long-running-workflow/page.mdx), has a [timeout](../workflow-timeout/page.mdx), or has steps with a timeout or retry interval. Otherwise, Medusa runs the workflow from the start every time, even if you pass the same transaction ID.
+This behavior only applies to workflows that store their executions. Medusa stores a workflow's executions if you set its `durability` option to `"summary"` or `"full"`, set its `retentionTime` option without setting `durability` to `"none"`, enable its `idempotent` option, or if it's a [Long-Running Workflow](../long-running-workflow/page.mdx), has a [timeout](../workflow-timeout/page.mdx), or has steps with a timeout or retry interval. Otherwise, Medusa runs the workflow from the start every time, even if you pass the same transaction ID.
 
 </Note>
 

@@ -1,5 +1,35 @@
 # @medusajs/admin-bundler
 
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/dashboard@2.25.6
+  - @medusajs/admin-shared@2.25.6
+  - @medusajs/admin-vite-plugin@2.25.6
+  - @medusajs/ui-preset@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`b92e5a6`](https://github.com/medusajs/medusa/commit/b92e5a6c1e35b091cf663d53bea63500c5761744), [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de)]:
+  - @medusajs/dashboard@2.25.5
+  - @medusajs/admin-shared@2.25.5
+  - @medusajs/admin-vite-plugin@2.25.5
+  - @medusajs/ui-preset@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`9a243f0`](https://github.com/medusajs/medusa/commit/9a243f00b722849d30b852628e74b20a52db9506), [`fe3f6c0`](https://github.com/medusajs/medusa/commit/fe3f6c02851df71a5ce14d83ba7d5dea755582d0), [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3), [`d75885d`](https://github.com/medusajs/medusa/commit/d75885d65c2893703a874af8c8ca71c33244042c)]:
+  - @medusajs/dashboard@2.25.4
+  - @medusajs/admin-shared@2.25.4
+  - @medusajs/admin-vite-plugin@2.25.4
+  - @medusajs/ui-preset@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

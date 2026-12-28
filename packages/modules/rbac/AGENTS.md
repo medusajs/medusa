@@ -61,7 +61,7 @@ Generated CRUD for `RbacRole`, `RbacPolicy`, `RbacRolePolicy`, `RbacRoleAssignme
 
 - Two loaders run on every module load, in this order (`src/index.ts`):
   - `src/loaders/initial-data.ts` upserts the super admin role (`RBAC_SUPER_ADMIN_ROLE_ID`, `role_super_admin`), its `*:*` policy (`RBAC_SUPER_ADMIN_POLICY_ID`, `rpol_super_admin`), and their join `rlpl_super_admin`. Both constants come from `@medusajs/framework/utils`.
-  - `src/loaders/core-policies.ts` syncs `CORE_POLICY_DEFINITIONS` (`src/loaders/core-policy-definitions.ts`: `buildPolicies` over `CORE_POLICY_RESOURCES`, one policy per core resource and operation, minus `EXCLUDED_CORE_POLICY_KEYS` for pairs that guard nothing, such as `workflow_execution:create`). Rows are matched by `key`: missing ones are created, soft-deleted ones restored, and drifted `name` / `description` updated. Policies it doesn't define are never touched, and it never deletes.
+  - `src/loaders/core-policies.ts` syncs `CORE_POLICY_DEFINITIONS` (`src/loaders/core-policy-definitions.ts`: `buildPolicies` over `CORE_POLICY_RESOURCES`, one policy per core resource and operation, minus `EXCLUDED_CORE_POLICY_KEYS` for pairs that guard nothing, such as `workflow_execution:create` and `event:create`). Rows are matched by `key`: missing ones are created, soft-deleted ones restored, and drifted `name` / `description` updated. Policies it doesn't define are never touched, and it never deletes.
 - `src/repositories/rbac.ts` (`RbacRepository`) uses raw SQL against `rbac_role`, `rbac_role_policy`, `rbac_policy`; renaming those tables or columns requires updating these queries.
 
 ## Development

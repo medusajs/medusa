@@ -1,5 +1,31 @@
 # @medusajs/payment
 
+## 2.25.6
+
+### Patch Changes
+
+- [#18572](https://github.com/medusajs/medusa/pull/18572) [`1405d3d`](https://github.com/medusajs/medusa/commit/1405d3df4ba82d04732b9192aeda8a1492996e1b) Thanks [@sradevski](https://github.com/sradevski)! - fix(medusa,payment,event-bus-postgres): remove failed payment webhooks from Redis
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.6
+  - @medusajs/oidc@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/framework@2.25.5
+  - @medusajs/oidc@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/framework@2.25.4
+  - @medusajs/oidc@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

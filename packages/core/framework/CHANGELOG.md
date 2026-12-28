@@ -1,5 +1,49 @@
 # @medusajs/framework
 
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies [[`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a)]:
+  - @medusajs/types@2.25.6
+  - @medusajs/orchestration@2.25.6
+  - @medusajs/workflows-sdk@2.25.6
+  - @medusajs/modules-sdk@2.25.6
+  - @medusajs/utils@2.25.6
+  - @medusajs/cli@2.25.6
+  - @medusajs/deps@2.25.6
+  - @medusajs/telemetry@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`611af9c`](https://github.com/medusajs/medusa/commit/611af9c1cb4731ea025bbfd4786d91fc42b49c85), [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de), [`42834ae`](https://github.com/medusajs/medusa/commit/42834aea814edd894d6cccb46f61569c0247b9af)]:
+  - @medusajs/utils@2.25.5
+  - @medusajs/types@2.25.5
+  - @medusajs/cli@2.25.5
+  - @medusajs/modules-sdk@2.25.5
+  - @medusajs/orchestration@2.25.5
+  - @medusajs/workflows-sdk@2.25.5
+  - @medusajs/deps@2.25.5
+  - @medusajs/telemetry@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- [#18476](https://github.com/medusajs/medusa/pull/18476) [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3) Thanks [@sradevski](https://github.com/sradevski)! - feat(event-bus-postgres,medusa,core-flows,js-sdk,types,utils,framework,rbac,dashboard,admin-shared): add an Events page to the admin to view, retry and discard failed events, and to see the queue and subscribers
+
+- Updated dependencies [[`992afec`](https://github.com/medusajs/medusa/commit/992afec0180cb15b5135a6ff84c0fbb2512736e9), [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/types@2.25.4
+  - @medusajs/utils@2.25.4
+  - @medusajs/modules-sdk@2.25.4
+  - @medusajs/orchestration@2.25.4
+  - @medusajs/workflows-sdk@2.25.4
+  - @medusajs/cli@2.25.4
+  - @medusajs/deps@2.25.4
+  - @medusajs/telemetry@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

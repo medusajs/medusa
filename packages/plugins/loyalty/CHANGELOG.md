@@ -1,5 +1,49 @@
 # @medusajs/loyalty-plugin
 
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies [[`1405d3d`](https://github.com/medusajs/medusa/commit/1405d3df4ba82d04732b9192aeda8a1492996e1b)]:
+  - @medusajs/medusa@2.25.6
+  - @medusajs/dashboard@2.25.6
+  - @medusajs/framework@2.25.6
+  - @medusajs/test-utils@2.25.6
+  - @medusajs/admin-sdk@2.25.6
+  - @medusajs/cli@2.25.6
+  - @medusajs/icons@2.25.6
+  - @medusajs/ui@4.3.13
+
+## 2.25.5
+
+### Patch Changes
+
+- [#18575](https://github.com/medusajs/medusa/pull/18575) [`74e3675`](https://github.com/medusajs/medusa/commit/74e36757c85b8476d229bedf6aead5a72741cf64) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(loyalty-plugin): add the MWK, TJS, and XPF currencies to the admin
+
+- Updated dependencies [[`b92e5a6`](https://github.com/medusajs/medusa/commit/b92e5a6c1e35b091cf663d53bea63500c5761744), [`eedbb55`](https://github.com/medusajs/medusa/commit/eedbb5545edb8f321c649e4ae2f3012d473555de)]:
+  - @medusajs/dashboard@2.25.5
+  - @medusajs/medusa@2.25.5
+  - @medusajs/cli@2.25.5
+  - @medusajs/framework@2.25.5
+  - @medusajs/test-utils@2.25.5
+  - @medusajs/admin-sdk@2.25.5
+  - @medusajs/icons@2.25.5
+  - @medusajs/ui@4.3.12
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`9a243f0`](https://github.com/medusajs/medusa/commit/9a243f00b722849d30b852628e74b20a52db9506), [`fe3f6c0`](https://github.com/medusajs/medusa/commit/fe3f6c02851df71a5ce14d83ba7d5dea755582d0), [`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3), [`d6d6aa5`](https://github.com/medusajs/medusa/commit/d6d6aa577108bc7ed92dd70b89a83469cb7e5f4c), [`5445b27`](https://github.com/medusajs/medusa/commit/5445b271247d2fe16be8ca747cc4365833ac523e), [`d75885d`](https://github.com/medusajs/medusa/commit/d75885d65c2893703a874af8c8ca71c33244042c)]:
+  - @medusajs/dashboard@2.25.4
+  - @medusajs/medusa@2.25.4
+  - @medusajs/framework@2.25.4
+  - @medusajs/ui@4.3.11
+  - @medusajs/test-utils@2.25.4
+  - @medusajs/cli@2.25.4
+  - @medusajs/admin-sdk@2.25.4
+  - @medusajs/icons@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

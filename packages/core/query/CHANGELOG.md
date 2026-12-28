@@ -1,5 +1,29 @@
 # @medusajs/query
 
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/utils@2.25.6
+  - @medusajs/deps@2.25.6
+
+## 2.25.5
+
+### Patch Changes
+
+- Updated dependencies [[`611af9c`](https://github.com/medusajs/medusa/commit/611af9c1cb4731ea025bbfd4786d91fc42b49c85)]:
+  - @medusajs/utils@2.25.5
+  - @medusajs/deps@2.25.5
+
+## 2.25.4
+
+### Patch Changes
+
+- Updated dependencies [[`3d67b96`](https://github.com/medusajs/medusa/commit/3d67b96e0491b29b73305696031ef396fc066db3)]:
+  - @medusajs/utils@2.25.4
+  - @medusajs/deps@2.25.4
+
 ## 2.25.3
 
 ### Patch Changes

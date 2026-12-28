@@ -1888,6 +1888,129 @@ medusaIntegrationTestRunner({
             })
           )
         })
+
+        it("should restore the cart's addresses when an update with new addresses fails", async () => {
+          const salesChannel = await scModuleService.createSalesChannels({
+            name: "Webshop",
+          })
+
+          const regions = await regionModuleService.createRegions([
+            {
+              name: "US",
+              currency_code: "usd",
+              countries: ["us"],
+            },
+          ])
+
+          let cart = await cartModuleService.createCarts({
+            currency_code: "usd",
+            sales_channel_id: salesChannel.id,
+            region_id: regions[0].id,
+            email: "before@test.com",
+            shipping_address: {
+              address_1: "123 Main St",
+              country_code: "us",
+            },
+          })
+
+          const shippingAddressId = cart.shipping_address?.id
+
+          const workflow = await failAfterWorkflow(
+            updateCartWorkflow,
+            "test-update-cart-new-addresses-then-fail",
+            "Simulated failure"
+          )
+
+          const { errors } = await workflow.run({
+            input: {
+              id: cart.id,
+              email: "after@test.com",
+              shipping_address: {
+                address_1: "456 Oak Ave",
+                country_code: "us",
+              },
+              billing_address: {
+                address_1: "789 Business Blvd",
+                country_code: "us",
+              },
+            },
+            throwOnError: false,
+          })
+
+          expect(errors?.length).toBeGreaterThan(0)
+
+          cart = await cartModuleService.retrieveCart(cart.id, {
+            relations: ["shipping_address", "billing_address"],
+          })
+
+          expect(cart.email).toEqual("before@test.com")
+          expect(cart.shipping_address).toEqual(
+            expect.objectContaining({
+              id: shippingAddressId,
+              address_1: "123 Main St",
+            })
+          )
+          expect(cart.billing_address).toBeNull()
+        })
+
+        it("should restore the cart's shipping address when a region update fails", async () => {
+          const salesChannel = await scModuleService.createSalesChannels({
+            name: "Webshop",
+          })
+
+          const [usRegion, euRegion] = await regionModuleService.createRegions([
+            {
+              name: "US",
+              currency_code: "usd",
+              countries: ["us"],
+            },
+            {
+              name: "EU",
+              currency_code: "eur",
+              countries: ["de", "fr"],
+            },
+          ])
+
+          let cart = await cartModuleService.createCarts({
+            currency_code: "usd",
+            sales_channel_id: salesChannel.id,
+            region_id: usRegion.id,
+            shipping_address: {
+              address_1: "123 Main St",
+              country_code: "us",
+            },
+          })
+
+          const shippingAddressId = cart.shipping_address?.id
+
+          const workflow = await failAfterWorkflow(
+            updateCartWorkflow,
+            "test-update-cart-region-then-fail",
+            "Simulated failure"
+          )
+
+          const { errors } = await workflow.run({
+            input: {
+              id: cart.id,
+              region_id: euRegion.id,
+            },
+            throwOnError: false,
+          })
+
+          expect(errors?.length).toBeGreaterThan(0)
+
+          cart = await cartModuleService.retrieveCart(cart.id, {
+            relations: ["shipping_address"],
+          })
+
+          expect(cart.region_id).toEqual(usRegion.id)
+          expect(cart.shipping_address).toEqual(
+            expect.objectContaining({
+              id: shippingAddressId,
+              address_1: "123 Main St",
+            })
+          )
+        })
       })
 
       describe("AddToCartWorkflow", () => {
@@ -5336,6 +5459,121 @@ medusaIntegrationTestRunner({
           expect(fetchedCart.shipping_methods[0].name).toEqual(
             "Standard Shipping"
           )
+        })
+
+        describe("compensation", () => {
+          let cartId: string
+
+          beforeEach(async () => {
+            const taxModule = appContainer.resolve(Modules.TAX)
+
+            const region = await regionModuleService.createRegions({
+              name: "North America",
+              currency_code: "usd",
+              countries: ["us", "ca"],
+            })
+
+            await taxModule.createTaxRegions({
+              country_code: "us",
+              provider_id: "tp_system",
+              default_tax_rate: { name: "US tax", code: "us-tax", rate: 10 },
+            })
+
+            const cart = await cartModuleService.createCarts({
+              currency_code: "usd",
+              region_id: region.id,
+              sales_channel_id: salesChannel.id,
+              shipping_address: { country_code: "us" },
+              items: [
+                { quantity: 1, unit_price: 5000, title: "First item" },
+                { quantity: 1, unit_price: 3000, title: "Second item" },
+              ],
+            })
+
+            await cartModuleService.addShippingMethods(cart.id, [
+              {
+                name: "Standard Shipping",
+                amount: 1000,
+                shipping_option_id: "so_test_option",
+              },
+            ])
+
+            cartId = cart.id
+          })
+
+          const retrieveTaxLineRates = async () => {
+            const cart = await cartModuleService.retrieveCart(cartId, {
+              relations: ["items.tax_lines", "shipping_methods.tax_lines"],
+            })
+
+            return {
+              items: cart.items!.map((item) =>
+                item.tax_lines!.map((taxLine) => taxLine.rate)
+              ),
+              shipping_methods: cart.shipping_methods!.map((method) =>
+                method.tax_lines!.map((taxLine) => taxLine.rate)
+              ),
+            }
+          }
+
+          it("should restore the tax lines when the failed update removed all of them", async () => {
+            await updateTaxLinesWorkflow(appContainer).run({
+              input: { cart_id: cartId },
+            })
+
+            const expectedRates = {
+              items: [[10], [10]],
+              shipping_methods: [[10]],
+            }
+            expect(await retrieveTaxLineRates()).toEqual(expectedRates)
+
+            await cartModuleService.updateCarts(cartId, {
+              shipping_address: { country_code: "ca" },
+            })
+
+            const workflow = await failAfterWorkflow(
+              updateTaxLinesWorkflow,
+              "test-update-tax-lines-then-fail",
+              "Simulated failure"
+            )
+
+            const { errors } = await workflow.run({
+              input: { cart_id: cartId },
+              throwOnError: false,
+            })
+
+            expect(errors?.[0].error.message).toEqual("Simulated failure")
+            expect(await retrieveTaxLineRates()).toEqual(expectedRates)
+          })
+
+          it("should restore the item tax lines when a cart update to an untaxed country fails", async () => {
+            await updateTaxLinesWorkflow(appContainer).run({
+              input: { cart_id: cartId },
+            })
+
+            const workflow = await failAfterWorkflow(
+              updateCartWorkflow,
+              "test-update-cart-untaxed-country-then-fail",
+              "Simulated failure"
+            )
+
+            const { errors } = await workflow.run({
+              input: {
+                id: cartId,
+                shipping_address: { country_code: "ca" },
+              },
+              throwOnError: false,
+            })
+
+            expect(errors?.[0].error.message).toEqual("Simulated failure")
+
+            const cart = await cartModuleService.retrieveCart(cartId, {
+              relations: ["shipping_address"],
+            })
+
+            expect(cart.shipping_address!.country_code).toEqual("us")
+            expect((await retrieveTaxLineRates()).items).toEqual([[10], [10]])
+          })
         })
       })
 

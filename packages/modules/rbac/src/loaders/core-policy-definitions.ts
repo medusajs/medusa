@@ -4,9 +4,16 @@ import { buildPolicies } from "@medusajs/framework/utils"
 /**
  * Core `(resource, operation)` pairs that guard nothing, so they are not
  * seeded. Running a workflow requires `*:*`, so `workflow_execution:create`
- * would only suggest a grant that has no effect.
+ * would only suggest a grant that has no effect. Events are emitted by the
+ * application, never through the API, and their payloads can only be read.
  */
-export const EXCLUDED_CORE_POLICY_KEYS = new Set(["workflow_execution:create"])
+export const EXCLUDED_CORE_POLICY_KEYS = new Set([
+  "workflow_execution:create",
+  "event:create",
+  "event_payload:create",
+  "event_payload:update",
+  "event_payload:delete",
+])
 
 /**
  * The fully expanded core policy list, one policy per

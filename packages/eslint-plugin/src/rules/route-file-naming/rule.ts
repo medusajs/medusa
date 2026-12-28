@@ -2,6 +2,7 @@ import * as path from "path"
 import { AST_NODE_TYPES, TSESTree } from "@typescript-eslint/utils"
 import { createRule } from "../../create-rule"
 import { isUnderApiDir } from "../../util/api-route"
+import { getFileReportLoc } from "../../util/report"
 
 type MessageIds = "wrongFileName" | "noHttpExports"
 
@@ -97,7 +98,7 @@ export const rule = createRule<[], MessageIds>({
         }
       },
 
-      "Program:exit"(node) {
+      "Program:exit"() {
         if (!isRouteFile) {
           for (const hit of httpExports) {
             const name =
@@ -117,7 +118,10 @@ export const rule = createRule<[], MessageIds>({
         }
 
         if (httpExports.length === 0) {
-          context.report({ node, messageId: "noHttpExports" })
+          context.report({
+            loc: getFileReportLoc(context.sourceCode),
+            messageId: "noHttpExports",
+          })
         }
       },
     }

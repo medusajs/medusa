@@ -16,8 +16,8 @@
  *   - reference_id
  *   - value
  *   - code
- *   - note
  *   - expires_at
+ *   - note
  * properties:
  *   line_item:
  *     $ref: "#/components/schemas/AdminOrderLineItem"

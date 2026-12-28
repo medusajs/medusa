@@ -1823,6 +1823,77 @@ export function getRouteMap({
               ],
             },
             {
+              path: "events",
+              errorElement: <ErrorBoundary />,
+              element: <RoutePermissionGuard />,
+              handle: {
+                breadcrumb: () => t("events.domain"),
+                permissions: "event:read",
+              },
+              children: [
+                {
+                  path: "",
+                  lazy: () => import("../../routes/events/event-list"),
+                  children: [
+                    {
+                      index: true,
+                      lazy: () =>
+                        import("../../routes/events/failed-event-list"),
+                    },
+                    {
+                      path: "queue",
+                      lazy: () =>
+                        import("../../routes/events/queued-event-list"),
+                    },
+                    {
+                      path: "delivered",
+                      lazy: () =>
+                        import("../../routes/events/delivered-event-list"),
+                    },
+                    {
+                      path: "subscribers",
+                      lazy: () =>
+                        import("../../routes/events/event-subscriber-list"),
+                    },
+                  ],
+                },
+                {
+                  path: "delivered/:id",
+                  lazy: async () => {
+                    const { Component, Breadcrumb, loader } =
+                      await import("../../routes/events/delivered-event-detail")
+
+                    return {
+                      Component,
+                      loader,
+                      handle: {
+                        breadcrumb: (
+                          match: UIMatch<HttpTypes.AdminDeliveredEventResponse>
+                        ) => <Breadcrumb {...match} />,
+                      },
+                    }
+                  },
+                },
+                {
+                  path: ":id",
+                  lazy: async () => {
+                    const { Component, Breadcrumb, loader } =
+                      await import("../../routes/events/failed-event-detail")
+
+                    return {
+                      Component,
+                      loader,
+                      handle: {
+                        breadcrumb: (
+                          match: UIMatch<HttpTypes.AdminFailedEventResponse>
+                        ) => <Breadcrumb {...match} />,
+                      },
+                    }
+                  },
+                },
+              ],
+            },
+            {
               path: "sales-channels",
               errorElement: <ErrorBoundary />,
               element: (

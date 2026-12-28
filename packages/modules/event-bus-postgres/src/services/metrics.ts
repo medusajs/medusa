@@ -6,7 +6,7 @@ import {
 const METER_NAME = "@medusajs/event-bus-postgres"
 const DURATION_BUCKETS_MS = [100, 1_000, 10_000]
 
-export type QueueStatus = "pending" | "dead"
+export type QueueStatus = "pending" | "queued" | "dead"
 
 export type QueueSample = {
   eventName: string
@@ -58,7 +58,7 @@ export class EventBusMetrics {
     })
     const depth = meter.createObservableGauge("event_bus.queue.depth", {
       description:
-        "Events in the queue, by event and status (pending or dead), as of the last sample",
+        "Events in the queue, by event and status (pending, queued or dead), as of the last sample",
     })
     const observeDepth: ObservableCallback = (result) => {
       for (const sample of this.#samples.values()) {
@@ -144,7 +144,8 @@ export class EventBusMetrics {
 
   /**
    * Nothing is pending: known without a query, from the dispatcher's
-   * look-ahead.
+   * look-ahead. Queued rows are left to their sample, so a key left without
+   * a head still shows.
    */
   drained() {
     this.sampled("pending", [])

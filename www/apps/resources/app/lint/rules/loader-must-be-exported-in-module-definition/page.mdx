@@ -71,9 +71,15 @@ export default defineConfig([
 ])
 ```
 
-Or disable it for a single line using an inline comment:
+Or disable it for a loader file using a file-level comment. Since the rule reports the whole file, place the comment before the file's first line of code. The comment can come after other comments, such as a license header:
 
-```ts
-// eslint-disable-next-line @medusajs/loader-must-be-exported-in-module-definition
-export default async function myLoader() {}
+```ts title="src/modules/blog/loaders/my-loader.ts"
+/* eslint-disable @medusajs/loader-must-be-exported-in-module-definition */
+import { LoaderOptions } from "@medusajs/framework/types"
+
+export default async function myLoader({
+  container,
+}: LoaderOptions) {
+  // ...
+}
 ```

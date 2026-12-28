@@ -1,5 +1,5 @@
+import { getCountryDisplayName } from "@medusajs/dashboard/lib"
 import { HttpTypes } from "@medusajs/types"
-import { getCountryByIso2 } from "../data/countries"
 
 export function isSameAddress(
   a?: HttpTypes.AdminOrderAddress | null,
@@ -72,16 +72,10 @@ export function getFormattedAddress(
     formattedAddress.push(cityProvincePostal)
   }
 
-  if (country) {
-    formattedAddress.push(country.display_name!)
-  } else if (country_code) {
-    const country = getCountryByIso2(country_code)
+  const countryCode = country?.iso_2 ?? country_code
 
-    if (country) {
-      formattedAddress.push(country.display_name)
-    } else {
-      formattedAddress.push(country_code.toUpperCase())
-    }
+  if (countryCode) {
+    formattedAddress.push(getCountryDisplayName(countryCode))
   }
 
   return formattedAddress
