@@ -15,6 +15,43 @@ import {
   localLinksRehypePlugin,
 } from "remark-rehype-plugins"
 
+const appsDir = path.join(process.cwd(), "..")
+const appUrlPrefixes = {
+  book: "",
+  resources: "/resources",
+  "api-reference": "/api",
+  ui: "/ui",
+}
+
+function getPlugins(dir, baseUrl) {
+  const [app, section] = path.relative(appsDir, dir).split(path.sep)
+  const appDir = path.join(appsDir, app)
+  const basePath = section === "references" ? appDir : path.join(appDir, "app")
+
+  return {
+    before: [
+      [
+        crossProjectLinksPlugin,
+        {
+          baseUrl,
+          projectUrls: {
+            docs: {
+              url: baseUrl,
+              path: "",
+            },
+          },
+          useBaseUrl: true,
+        },
+      ],
+      [localLinksRehypePlugin, { basePath }],
+    ],
+    after: [
+      [addUrlToRelativeLink, { url: `${baseUrl}${appUrlPrefixes[app]}` }],
+      [changeLinksToHtmlMdPlugin],
+    ],
+  }
+}
+
 async function main() {
   await generateEditedDates()
   await generateSidebar(sidebars, {
@@ -22,34 +59,9 @@ async function main() {
   })
   await generateSitemapUrls()
   const baseUrl =
-    process.env.NEXT_PUBLIC_PROD_BASE_URL || process.env.NEXT_PUBLIC_BASE_URL
-  const plugins = {
-    before: [
-      [
-        crossProjectLinksPlugin,
-        {
-          baseUrl,
-          projectUrls: {
-            resources: {
-              url: baseUrl,
-            },
-            "user-guide": {
-              url: baseUrl,
-            },
-            ui: {
-              url: baseUrl,
-            },
-            api: {
-              url: baseUrl,
-            },
-          },
-          useBaseUrl: true,
-        },
-      ],
-      [localLinksRehypePlugin],
-    ],
-    after: [[addUrlToRelativeLink, { url: baseUrl }]],
-  }
+    process.env.NEXT_PUBLIC_PROD_BASE_URL ||
+    process.env.NEXT_PUBLIC_BASE_URL ||
+    "https://docs.medusajs.com"
   if (process.env.CLOUDFLARE_ENV) {
     await copyMdxToPublic({
       srcDir: path.join(process.cwd(), "app"),
@@ -58,10 +70,6 @@ async function main() {
   }
   await generateLlmsFull({
     outputPath: path.join(process.cwd(), "public", "llms-full.txt"),
-    plugins: {
-      ...plugins,
-      after: [...plugins.after, [changeLinksToHtmlMdPlugin]],
-    },
     scanDirs: [
       {
         dir: path.join(process.cwd(), "app"),
@@ -99,7 +107,7 @@ async function main() {
         generator: {
           name: "workflows",
           options: {
-            baseUrl,
+            baseUrl: `${baseUrl}/resources`,
           },
         },
       },
@@ -115,7 +123,7 @@ async function main() {
         generator: {
           name: "steps",
           options: {
-            baseUrl,
+            baseUrl: `${baseUrl}/resources`,
           },
         },
       },
@@ -169,7 +177,7 @@ async function main() {
         generator: {
           name: "jsSdk",
           options: {
-            baseUrl,
+            baseUrl: `${baseUrl}/resources`,
             type: "Admin",
           },
         },
@@ -187,7 +195,7 @@ async function main() {
         generator: {
           name: "jsSdk",
           options: {
-            baseUrl,
+            baseUrl: `${baseUrl}/resources`,
             type: "Auth",
           },
         },
@@ -205,7 +213,7 @@ async function main() {
         generator: {
           name: "jsSdk",
           options: {
-            baseUrl,
+            baseUrl: `${baseUrl}/resources`,
             type: "Store",
           },
         },
@@ -258,9 +266,6 @@ async function main() {
             type: "Admin",
           },
         },
-        options: {
-          plugins,
-        },
       },
       {
         dir: path.join(
@@ -278,9 +283,6 @@ async function main() {
             baseUrl: `${baseUrl}/api/store`,
             type: "Store",
           },
-        },
-        options: {
-          plugins,
         },
       },
       {
@@ -312,7 +314,13 @@ async function main() {
       {
         dir: path.join(process.cwd(), "..", "resources", "app", "recipes"),
       },
-    ],
+    ].map((scanDir) => ({
+      ...scanDir,
+      options: {
+        ...scanDir.options,
+        plugins: getPlugins(scanDir.dir, baseUrl),
+      },
+    })),
   })
 }
 
