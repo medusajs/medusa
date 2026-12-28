@@ -62877,6 +62877,8 @@ export const productIndex = defineSearchIndex({
 
 A full seed or rebuild reads your data while your application keeps writing to it, so a record that changes mid-run can land in the index stale, or not at all. To close that gap, the Search Module runs `seed` a second time as soon as the run finishes, passing `catchup.since`, which is the time the run started.
 
+When the run fills a new version of the index and makes it active, the module runs the pass once more right after the swap, passing the time the previous pass started. This picks up the writes that reached the previous version until the swap. So, your `seed` function can run more than one catch-up pass for the same run.
+
 The pass must read the records updated at or after `catchup.since`, including the ones that were deleted, then write the changes to the index. `graphSeed` does all of that, so an index using it needs nothing else. Refer to [Handle the Catch-Up Pass](#handle-the-catch-up-pass) to handle it in a `seed` you write yourself.
 
 The module skips the pass for a [partial rebuild](https://docs.medusajs.com/resources/infrastructure-modules/search/reindexing/index.html.md#seeding-on-demand), since a filtered run is already scoped to what the caller asked for.
@@ -65025,7 +65027,9 @@ A full seed run reads your data while your application keeps writing to it, so a
 
 To close that gap, the module runs `seed` a second time as soon as the run finishes, passing it `catchup.since`, which is the time the run started. A swap only makes the new index active once this pass finishes.
 
-The following diagram shows a full seed run and the catch-up pass that follows it:
+Until the swap, your application's live writes still reach the previous version of the index. So, after a swap, the module runs a second catch-up pass into the new version, passing it the time the first catch-up pass started. This keeps the changes made while the first pass ran or while the swap happened in the new version.
+
+The following diagram shows a full seed run that ends with a swap, and the catch-up passes around it:
 
 ```mermaid
 sequenceDiagram
@@ -65039,11 +65043,17 @@ sequenceDiagram
     M->>IDX: Write documents
     Note over DB: A record changes<br/>while the run is writing
     Note over M: Full seed run finishes
+    Note over M: First catch-up pass starts at t1
     M->>DB: Read records updated since t0
     DB-->>M: The changed record
     M->>IDX: Write the catch-up documents
     M->>IDX: Make this version active
+    M->>DB: Read records updated since t1
+    DB-->>M: Records changed before the swap
+    M->>IDX: Write the catch-up documents
 ```
+
+An in-place rebuild doesn't swap versions, so it only runs the first catch-up pass.
 
 `graphSeed` handles the pass for you. To handle it in a `seed` function you write yourself, refer to [Handle the Catch-Up Pass](https://docs.medusajs.com/resources/infrastructure-modules/search/index-definitions/index.html.md#handle-the-catch-up-pass).
 
