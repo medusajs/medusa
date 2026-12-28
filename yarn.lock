@@ -3534,7 +3534,7 @@ __metadata:
     i18next-browser-languagedetector: "npm:8.3.0"
     lodash.debounce: "npm:^4.0.8"
     match-sorter: "npm:^8.3.0"
-    motion: "npm:^14.6.0"
+    motion: "npm:^15.0.3"
     qrcode: "npm:^1.5.4"
     qs: "npm:^6.16.1"
     radix-ui: "npm:1.8.1"
@@ -13652,13 +13652,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"framer-motion@npm:14.14.0":
-  version: 14.14.0
-  resolution: "framer-motion@npm:14.14.0"
+"framer-motion@npm:15.0.3":
+  version: 15.0.3
+  resolution: "framer-motion@npm:15.0.3"
   dependencies:
-    motion-dom: "npm:14.14.0"
-    motion-utils: "npm:14.7.0"
-    tslib: "npm:^2.4.0"
+    motion-dom: "npm:15.0.3"
+    motion-utils: "npm:15.0.0"
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
@@ -13670,7 +13669,7 @@ __metadata:
       optional: true
     remix:
       optional: true
-  checksum: 10c0/405c7ac033bcc308a2444f54526cfc100b2a4373db66ec6d0da5b97c799802490c72a4623d1929a52642470ce6b5c451a1f15806d8bb8c9498a2e5b3d88825e3
+  checksum: 10c0/3ed5ab67bb31d3a3542f422a6286263b6adc99950a57a425506c195d41a5f45fdca6b7bd64fb12404ab35efeac6dc5d78ab951f7fa614a8d1f3bcfc4c181a503
   languageName: node
   linkType: hard
 
@@ -16927,28 +16926,27 @@ __metadata:
   languageName: node
   linkType: hard
 
-"motion-dom@npm:14.14.0":
-  version: 14.14.0
-  resolution: "motion-dom@npm:14.14.0"
+"motion-dom@npm:15.0.3":
+  version: 15.0.3
+  resolution: "motion-dom@npm:15.0.3"
   dependencies:
-    motion-utils: "npm:14.7.0"
-  checksum: 10c0/8a320425f280d2b413bc4da3b161da30d192180e5b367c4379e17eccdb6070089c71ab794267f073ff4dbeea31b75dfdbfd45d44d9888865fc0b0d22d3ec13c5
+    motion-utils: "npm:15.0.0"
+  checksum: 10c0/3b7aa1a03e300f83f5369e17184d2947fb394db1b528e74ea215071fd23aaddc566bc42be70ed4fa72778305bd7d1327263353576916f5a2094e2f62477d25df
   languageName: node
   linkType: hard
 
-"motion-utils@npm:14.7.0":
-  version: 14.7.0
-  resolution: "motion-utils@npm:14.7.0"
-  checksum: 10c0/99f4fff3c164998a053ae698f171858735631d4da980d27de67817899a708b2d6ba7246a8fb007b1d883dfd90ee06cfaa1dcfb55abb00511c8e169eb0bd14769
+"motion-utils@npm:15.0.0":
+  version: 15.0.0
+  resolution: "motion-utils@npm:15.0.0"
+  checksum: 10c0/caa96496d2ccfbfbcc4dc177a1629c50068d566dfcffe4217c4e5eccdcd54430e39ebae1252c068d4d882d5c7e981291b082b81995f8f27cd798c79cfd0e1b17
   languageName: node
   linkType: hard
 
-"motion@npm:^14.6.0":
-  version: 14.14.0
-  resolution: "motion@npm:14.14.0"
+"motion@npm:^15.0.3":
+  version: 15.0.3
+  resolution: "motion@npm:15.0.3"
   dependencies:
-    framer-motion: "npm:14.14.0"
-    tslib: "npm:^2.4.0"
+    framer-motion: "npm:15.0.3"
   peerDependencies:
     react: ^18.0.0 || ^19.0.0
     react-dom: ^18.0.0 || ^19.0.0
@@ -16960,7 +16958,7 @@ __metadata:
       optional: true
     remix:
       optional: true
-  checksum: 10c0/1edade40f79b69a1ad187e2023b869a49575c92f25a30cd3781d574e484aea077e0d239cb2243b4b2b72421b13f430f7491ce8d2782a30158b8378308d090322
+  checksum: 10c0/6abfceb7e1fa554b3d82e5c8cbd6310ed29a903a59dfdb1e7150815d6bc1805ae1f6d868fc8e9db1e6c16c687b014208eefd2c6f2778a0285063bfbc5b25e914
   languageName: node
   linkType: hard
 
