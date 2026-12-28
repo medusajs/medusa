@@ -6479,7 +6479,7 @@ By viewing the workflow executions through the Medusa Admin, you can:
 
 ### How to Monitor Workflow Executions in the Admin
 
-The Workflows settings page in the Medusa Admin shows you the history of stored workflow executions only. Workflow executions are stored if a workflow is [long-running](undefined/learn/fundamentals/workflows/long-running-workflow), or if the `store` and `retentionTime` options are set on the workflow.
+The Workflows settings page in the Medusa Admin shows you the history of stored workflow executions only. Workflow executions are stored if a workflow is [long-running](undefined/learn/fundamentals/workflows/long-running-workflow), or if the `durability` and `retentionTime` options are set on the workflow. Learn more in the [Store Workflow Executions](undefined/learn/fundamentals/workflows/store-executions) chapter.
 
 For example, to store workflow executions:
 
@@ -6510,7 +6510,7 @@ export const myWorkflow = createWorkflow(
   {
     name: "my-workflow",
     retentionTime: 99999,
-    store: true,
+    durability: "full",
   },
   () => {
     const response = step1()
@@ -27084,14 +27084,14 @@ await helloWorkflow(container).cancel({
 
 Medusa loads the execution from the database, so this only works if the workflow [stores its executions](undefined/learn/fundamentals/workflows/store-executions). Otherwise, Medusa removes the execution once it's done, and the `cancel` method throws a `Transaction {id} could not be found` error.
 
-To cancel a completed execution by its transaction ID, set the `store` and `retentionTime` options when you create the workflow:
+To cancel a completed execution by its transaction ID, set the `durability` and `retentionTime` options when you create the workflow:
 
 ```ts
 export const helloWorkflow = createWorkflow(
   {
     name: "hello-workflow",
     retentionTime: 3600,
-    store: true,
+    durability: "full",
   },
   () => {
     step1()
@@ -27099,7 +27099,9 @@ export const helloWorkflow = createWorkflow(
 )
 ```
 
-Medusa enables the `store` option by default for long-running workflows, workflows with a [timeout](undefined/learn/fundamentals/workflows/workflow-timeout), and idempotent workflows. Even then, you still need the `retentionTime` option to cancel an execution after it's done.
+The `durability` option is available since [Medusa v2.25.6](https://github.com/medusajs/medusa/releases/tag/v2.25.6). In older versions, enable the deprecated `store` option instead.
+
+Medusa stores the executions of long-running workflows, workflows with a [timeout](undefined/learn/fundamentals/workflows/workflow-timeout), and idempotent workflows by default. Even then, you still need the `retentionTime` option to cancel an execution after it's done.
 
 If you don't want to store the workflow's executions, keep a reference to the `transaction` that the `run` method returns and pass it to the `cancel` method instead.
 
@@ -29698,7 +29700,7 @@ You can view stored workflow executions from the Medusa Admin dashboard by going
 
 `createWorkflow` from the Workflows SDK can accept an object as a first parameter to set the workflow's configuration. To enable storing a workflow's executions:
 
-- Enable the `store` option. If your workflow is a [Long-Running Workflow](undefined/learn/fundamentals/workflows/long-running-workflow), this option is enabled by default.
+- Set the `durability` option to `"summary"` or `"full"`. If your workflow is a [Long-Running Workflow](undefined/learn/fundamentals/workflows/long-running-workflow), Medusa stores its executions by default.
 - Set the `retentionTime` option to the number of seconds that the workflow execution should be stored in the database.
 
 For example:
@@ -29719,7 +29721,7 @@ export const helloWorkflow = createWorkflow(
   {
     name: "hello-workflow",
     retentionTime: 99999,
-    store: true,
+    durability: "full",
   },
   () => {
     step1()
@@ -29728,6 +29730,31 @@ export const helloWorkflow = createWorkflow(
 ```
 
 Whenever you execute the `helloWorkflow` now, its execution details will be stored in the database.
+
+The `durability` option is available since [Medusa v2.25.6](https://github.com/medusajs/medusa/releases/tag/v2.25.6). In older versions, enable the `store` option instead.
+
+### Durability Levels
+
+The `durability` option sets how much of an execution Medusa saves while it runs. It accepts the following values:
+
+|Value|Description|
+|---|---|---|
+|`none`|Medusa doesn't save the execution, and it ignores the `retentionTime` option. Medusa still saves the execution if the workflow needs it to work, as explained in the note below.|
+|`summary`|Medusa saves only the start and end of the execution.|
+|`full`|Medusa saves every step of the execution, so it can resume or compensate an interrupted execution.|
+
+If you don't set the `durability` option, Medusa derives it from the workflow's other options and steps.
+
+The `durability` option controls what Medusa saves while the execution runs. To keep the execution stored after it finishes, set the `retentionTime` option.
+
+Some options and steps can't work without a stored execution. So, Medusa saves a workflow's executions, even if you set `durability` to `none`, when you enable the `idempotent`, `timeout`, or `schedule` options, or when the workflow has async steps or steps with a timeout or retry interval.
+
+### Deprecated store Option
+
+The `store` option is deprecated in favor of `durability`. Medusa ignores the `store` option if you set the `durability` option. Otherwise:
+
+- `store: true` is the same as setting `durability` to `"summary"`, or to `"full"` if a step in the workflow has a compensation function.
+- `store: false` is the same as setting `durability` to `"none"`. So, Medusa doesn't save the execution because of the `retentionTime` option.
 
 A stored execution includes the workflow's input and its steps' outputs. Any admin user with the `workflow_execution:read` [RBAC policy](undefined/resources/enterprise/rbac/concepts#policies-that-expose-payloads) can view them, even if they don't have the policies for the resources in that data. So, don't store the executions of workflows that handle data those users shouldn't see.
 
@@ -29843,7 +29870,7 @@ const { result } = await helloWorkflow(container).run({
 
 If the workflow stores its executions, Medusa looks up an existing execution with the same transaction ID before running the workflow. What happens next depends on the state of that execution, as explained in the following sections.
 
-This behavior only applies to workflows that store their executions. Medusa stores a workflow's executions if you enable its `store`, `retentionTime`, or `idempotent` options, or if it's a [Long-Running Workflow](undefined/learn/fundamentals/workflows/long-running-workflow), has a [timeout](undefined/learn/fundamentals/workflows/workflow-timeout), or has steps with a timeout or retry interval. Otherwise, Medusa runs the workflow from the start every time, even if you pass the same transaction ID.
+This behavior only applies to workflows that store their executions. Medusa stores a workflow's executions if you set its `durability` option to `"summary"` or `"full"`, set its `retentionTime` option without setting `durability` to `"none"`, enable its `idempotent` option, or if it's a [Long-Running Workflow](undefined/learn/fundamentals/workflows/long-running-workflow), has a [timeout](undefined/learn/fundamentals/workflows/workflow-timeout), or has steps with a timeout or retry interval. Otherwise, Medusa runs the workflow from the start every time, even if you pass the same transaction ID.
 
 ### Execution Is Still Running
 
@@ -32522,7 +32549,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.25.4. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.4).
+Medusa's current version is v2.25.5. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.5).
 
 ## Medusa Versioning
 
@@ -46203,6 +46230,8 @@ You can also create your own [subscriber](undefined/docs/learn/fundamentals/even
 The `payment.webhook_failed` event is available since [Medusa v2.24.0](https://github.com/medusajs/medusa/releases/tag/v2.24.0).
 
 If processing the webhook event fails, the built-in subscriber emits the `payment.webhook_failed` event, then throws the error so that the Event Module can retry the event based on the `webhook_retries` option. Medusa emits the event once per failed attempt, so a retried webhook may emit it more than once.
+
+Since the webhook listener route doesn't verify requests before emitting the `payment.webhook_received` event, it emits the event with the `removeOnFail` option. So, the [Redis Event Module](undefined/home/runner/work/medusa/medusa/www/apps/resources/app/infrastructure-modules/event/redis) doesn't keep the webhook event in Redis after its last attempt fails. To keep track of failed webhooks, listen to the `payment.webhook_failed` event as explained below.
 
 The event's data has the following properties:
 
@@ -120255,7 +120284,7 @@ export const migrateProductsFromMagentoWorkflow = createWorkflow(
   {
     name: migrateProductsFromMagentoWorkflowId,
     retentionTime: 10000,
-    store: true,
+    durability: "full",
   },
   (input: MigrateProductsFromMagentoWorkflowInput) => {
     const { pagination, products, attributes } = getMagentoProductsStep(
@@ -120268,7 +120297,7 @@ export const migrateProductsFromMagentoWorkflow = createWorkflow(
 
 You create a workflow using `createWorkflow` from the Workflows SDK. It accepts two parameters:
 
-1. An object with the workflow's configuration, including the name and whether to store the workflow's executions. You enable storing the workflow execution so that you can view it later in the Medusa Admin dashboard.
+1. An object with the workflow's configuration, including the name and whether to store the workflow's executions. You set the `durability` option to store the workflow execution so that you can view it later in the Medusa Admin dashboard. If you use a Medusa version before v2.25.6, set the `store` option to `true` instead.
 2. A workflow constructor function, which holds the workflow's implementation. The function receives the input data for the workflow, which is the pagination parameters.
 
 In the workflow constructor function, you use the `getMagentoProductsStep` step to retrieve the products from Magento, passing it the pagination parameters from the workflow's input.
@@ -154954,6 +154983,9 @@ Download this reference as an OpenApi YAML file. You can import this file to too
 - [DELETE /admin/draft-orders//edit/shipping-methods/method/](undefined/api/admin#draft-orders_deletedraftordersideditshippingmethodsmethodmethod_id)
 - [POST /admin/draft-orders//edit/shipping-methods/](undefined/api/admin#draft-orders_postdraftordersideditshippingmethodsaction_id)
 - [DELETE /admin/draft-orders//edit/shipping-methods/](undefined/api/admin#draft-orders_deletedraftordersideditshippingmethodsaction_id)
+- [GET /admin/events/delivered](undefined/api/admin#events_geteventsdelivered)
+- [GET /admin/events/delivered/](undefined/api/admin#events_geteventsdeliveredid)
+- [GET /admin/events/delivered//payload](undefined/api/admin#events_geteventsdeliveredidpayload)
 - [GET /admin/events/failed](undefined/api/admin#events_geteventsfailed)
 - [POST /admin/events/failed/discard](undefined/api/admin#events_posteventsfaileddiscard)
 - [POST /admin/events/failed/retry](undefined/api/admin#events_posteventsfailedretry)
@@ -174971,7 +175003,7 @@ export const handleDeliveryWorkflowId = "handle-delivery-workflow"
 export const handleDeliveryWorkflow = createWorkflow(
   {
     name: handleDeliveryWorkflowId,
-    store: true,
+    durability: "full",
     retentionTime: TWO_HOURS,
   },
   function (input: WorkflowInput) {
@@ -175006,7 +175038,7 @@ export const handleDeliveryWorkflow = createWorkflow(
 
 In the workflow, you execute the steps in the same order mentioned earlier. The workflow has the following options:
 
-- `store` set to `true` to indicate that this workflow’s executions should be stored.
+- `durability` set to `full` to store every step of this workflow’s executions. If you use a Medusa version before v2.25.6, set the `store` option to `true` instead.
 - `retentionTime` which indicates how long the workflow should be stored. It’s set to two hours.
 
 In the next steps, you’ll execute the workflow and see it in action as you add more API routes to handle the delivery.
