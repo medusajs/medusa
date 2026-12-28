@@ -8,7 +8,7 @@ Widgets and UI routes are declared with `@medusajs/admin-sdk`. This package supp
 
 - `@medusajs/dashboard/components`: `LayoutComposer`, `DataTable`, `DataGrid`, `ActionMenu`, `RouteDrawer`, `RouteFocusModal`, `StackedDrawer`, `StackedFocusModal`, `useRouteModal`, `Form`, `Combobox`, `SectionRow`, `JsonViewSection`, product table cells, ...
 - `@medusajs/dashboard/hooks`: TanStack Query hooks per resource (`useProducts`, `useOrder`, `useRegions`, ...) and their query key factories (`productsQueryKeys`, ...), plus `useQueryParams`, `useDate`, `useComboboxData`.
-- `@medusajs/dashboard/lib`: `defineCellRenderer`, `defineSearchEntity`, `formatCurrency`, `getStylizedAmount`, `countries`, `getCountryDisplayName`, address and validation helpers.
+- `@medusajs/dashboard/lib`: `defineCellRenderer`, `defineSearchEntity`, `formatCurrency`, `getStylizedAmount`, `countries`, `getCountryDisplayName`, `formatLocaleCode`, address and validation helpers.
 - `@medusajs/dashboard` (root): types `Resources` (for i18next type augmentation) and `DashboardPlugin`.
 
 Only what `src/exports/*` re-exports is public. Never deep-import from `src/`.
