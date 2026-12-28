@@ -416,6 +416,8 @@ describe("AdyenProviderService", () => {
       checkout.PaymentsApi.paymentsDetails.mockResolvedValue({
         resultCode: "Authorised",
         pspReference: "PSP_123",
+        merchantReference: SESSION_ID,
+        amount: { currency: "EUR", value: 1000 },
       })
 
       const challenged = await provider.authorizePayment({
@@ -446,6 +448,49 @@ describe("AdyenProviderService", () => {
         data: expect.objectContaining({ action: null }),
       })
     })
+
+    it.each([
+      ["another payment's reference", { merchantReference: "payses_other" }],
+      ["no reference", {}],
+      [
+        "a different amount",
+        {
+          merchantReference: SESSION_ID,
+          amount: { currency: "EUR", value: 1 },
+        },
+      ],
+      [
+        "a different currency",
+        {
+          merchantReference: SESSION_ID,
+          amount: { currency: "USD", value: 1000 },
+        },
+      ],
+    ])(
+      "doesn't authorize the session with details for %s",
+      async (_, result) => {
+        const { provider, checkout } = createProvider()
+        checkout.PaymentsApi.paymentsDetails.mockResolvedValue({
+          resultCode: "Authorised",
+          pspReference: "PSP_OTHER",
+          ...result,
+        })
+
+        const error = await provider
+          .authorizePayment({
+            data: sessionData({
+              client: { details: { redirectResult: "abc" } },
+            }),
+          })
+          .catch((e) => e)
+
+        expect(error).toBeInstanceOf(MedusaError)
+        expect(error.type).toEqual(MedusaError.Types.NOT_ALLOWED)
+        expect(error.message).toEqual(
+          "The Adyen payment details don't belong to this payment session"
+        )
+      }
+    )
 
     it("returns an error status when the payment is refused", async () => {
       const { provider, checkout } = createProvider()
