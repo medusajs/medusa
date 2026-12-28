@@ -303,6 +303,8 @@ export default class PromotionModuleService
     methodName: string,
     sharedContext: Context
   ): Promise<void> {
+    // Only promotions with a numeric limit have their `used` updated, so only
+    // those rows are locked. Rows are locked in id order to avoid deadlocks.
     const lockPromotionIds = promotions
       .filter((promotion) => typeof promotion.limit === "number")
       .map((promotion) => promotion.id)
@@ -321,10 +323,10 @@ export default class PromotionModuleService
     if (!knex) {
       throw new MedusaError(
         MedusaError.Types.UNEXPECTED_STATE,
-        `${methodName} must run inside a transaction to serialize concurrent usage registration.`
+        `${methodName} must run inside a transaction to serialize concurrent usage updates.`
       )
     }
-    // Bound the wait for these row locks so a contended registration fails fast
+    // Bound the wait for these row locks so a contended usage update fails fast
     // instead of hanging: `SET LOCAL` scopes the timeout to this transaction.
     await knex.raw("SET LOCAL lock_timeout = '3s'")
     if (lockPromotionIds.length) {
@@ -382,19 +384,13 @@ export default class PromotionModuleService
       sharedContext
     )
 
-    // Serialize concurrent usage registration against the same promotions and
-    // budgets. Two concurrent registrations that read the same used value would
-    // both pass the limit guard below and both write, over-spending a spend
-    // budget or exceeding a usage limit. Lock the promotion and budget rows for
-    // the remainder of this transaction, then re-read the usage totals under the
-    // lock so the guards see committed values. Rows are locked in a stable id
-    // order to avoid deadlocks between concurrent multi-promotion registrations,
-    // and the re-read uses `refresh: true` (rather than detaching the identity
-    // map) so a surrounding transaction's pending state is preserved.
-    // Only promotions with a numeric usage limit have their `promotion` row
-    // updated below (see the `typeof promotion.limit === "number"` guard), so
-    // lock only those rows; budgets are locked separately just below.
-    await this.lockUsageRows_(existingPromotions, "registerUsage", sharedContext)
+    // Re-read under the row locks so the limit guards below see committed values.
+    // `refresh: true` keeps a surrounding transaction's pending state.
+    await this.lockUsageRows_(
+      existingPromotions,
+      "registerUsage",
+      sharedContext
+    )
 
     existingPromotions = await this.listActivePromotions_(
       { code: promotionCodes },
