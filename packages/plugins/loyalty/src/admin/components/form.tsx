@@ -23,6 +23,7 @@ import {
   useFormContext,
   useFormState,
 } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 
 const Provider: typeof FormProvider = (props) => <FormProvider {...props} />;
 
@@ -121,6 +122,7 @@ const Label = forwardRef<
     ref
   ) => {
     const { formLabelId, formItemId } = useFormField();
+    const { t } = useTranslation();
 
     return (
       <div className="flex items-center gap-x-1">
@@ -146,7 +148,7 @@ const Label = forwardRef<
         {icon}
         {optional && (
           <Text size="small" leading="compact" className="text-ui-fg-muted">
-            (Optional)
+            ({t("fields.optional")})
           </Text>
         )}
       </div>
