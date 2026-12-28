@@ -12,6 +12,7 @@ import {
   RestoreReturn,
   SoftDeleteReturn,
 } from "@medusajs/framework/types"
+import { SqlEntityManager } from "@medusajs/framework/mikro-orm/postgresql"
 import {
   arrayDifference,
   BigNumber,
@@ -1012,9 +1013,27 @@ export default class InventoryModuleService
     adjustment: BigNumberInput,
     @MedusaContext() context: Context = {}
   ): Promise<InferEntityType<typeof InventoryLevel>> {
+    // Lock the level row so concurrent adjustments read the committed
+    // stocked_quantity instead of overwriting each other's update.
+    const manager = context.transactionManager as SqlEntityManager
+    const knex = manager?.getTransactionContext()
+    if (!knex) {
+      throw new MedusaError(
+        MedusaError.Types.UNEXPECTED_STATE,
+        "adjustInventory_ must run inside a transaction to serialize concurrent adjustments."
+      )
+    }
+    // `SET LOCAL` bounds the lock wait for this transaction only.
+    await knex.raw("SET LOCAL lock_timeout = '3s'")
+    await knex("inventory_level")
+      .where({ inventory_item_id: inventoryItemId, location_id: locationId })
+      .whereNull("deleted_at")
+      .forUpdate()
+      .select("id")
+
     const [inventoryLevel] = await this.inventoryLevelService_.list(
       { inventory_item_id: inventoryItemId, location_id: locationId },
-      {},
+      { options: { refresh: true } },
       context
     )
 
