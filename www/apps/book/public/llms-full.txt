@@ -48518,6 +48518,8 @@ const { added, removed } =
 
 The `add` and `remove` arrays accept variant IDs.
 
+If you add an image to a variant that it's already associated with, Medusa keeps the existing association and doesn't create a duplicate. So you can safely retry a request or send the same `add` array more than once.
+
 In workflows, use the [batchVariantImagesWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/batchVariantImagesWorkflow/index.html.md) and [batchImageVariantsWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/batchImageVariantsWorkflow/index.html.md), which accept the same `add` and `remove` arrays along with a `variant_id` or `image_id`.
 
 ### Set a Variant's Thumbnail
