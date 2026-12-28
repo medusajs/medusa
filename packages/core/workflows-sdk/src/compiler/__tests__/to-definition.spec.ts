@@ -106,14 +106,14 @@ describe("compiling a composer function", () => {
       async () => {}
     )
     const workflow = createWorkflow(
-      { name: nextId(), store: true, retentionTime: 60, durability: "summary" },
+      { name: nextId(), retentionTime: 60, durability: "summary" },
       () => {
         undo()
       }
     )
 
     expect(getWorkflowDefinition(workflow).options).toEqual(
-      expect.objectContaining({ store: true, durability: "summary" })
+      expect.objectContaining({ durability: "summary" })
     )
   })
 

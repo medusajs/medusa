@@ -43,8 +43,9 @@ const warnedOptions = new Set<string>()
 
 /**
  * Resolves the deprecated options, so the rest of the compiler only reads
- * current ones. `storeExecution` is an alias of `store`; the ignored step
- * options are dropped.
+ * current ones. Without a `durability`, `store: false` sets it to `none`, and
+ * `store: true` or its alias `storeExecution` lets the engine pick `summary` or
+ * `full` from the steps. The ignored step options are dropped.
  */
 export function normalizeLegacyOptions(
   options: WorkflowConfigOptions
@@ -58,8 +59,15 @@ export function normalizeLegacyOptions(
   step?: { workflowId: string; stepId: string }
 ): WorkflowConfigOptions | WorkflowStepConfig {
   if (!step) {
-    const { storeExecution, ...options } = config as WorkflowConfigOptions
-    return { ...options, store: options.store || storeExecution || undefined }
+    const { store, storeExecution, ...options } =
+      config as WorkflowConfigOptions
+    if (options.durability) {
+      return options
+    }
+    if (store || storeExecution) {
+      return { ...options, store: true }
+    }
+    return store === false ? { ...options, durability: "none" } : options
   }
 
   const normalized = { ...(config as WorkflowStepConfig) }
