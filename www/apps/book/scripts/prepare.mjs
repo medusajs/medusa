@@ -13,6 +13,7 @@ import {
   changeLinksToHtmlMdPlugin,
   crossProjectLinksPlugin,
   localLinksRehypePlugin,
+  prerequisitesLinkFixerPlugin,
 } from "remark-rehype-plugins"
 
 const appsDir = path.join(process.cwd(), "..")
@@ -44,6 +45,7 @@ function getPlugins(dir, baseUrl) {
         },
       ],
       [localLinksRehypePlugin, { basePath }],
+      [prerequisitesLinkFixerPlugin, { basePath, checkLinksType: "value" }],
     ],
     after: [
       [addUrlToRelativeLink, { url: `${baseUrl}${appUrlPrefixes[app]}` }],
