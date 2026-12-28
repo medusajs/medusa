@@ -8,6 +8,7 @@ import {
 } from "@medusajs/framework/types"
 import { Modules, ProductStatus } from "@medusajs/framework/utils"
 import { moduleIntegrationTestRunner } from "@medusajs/test-utils"
+import { setTimeout } from "timers/promises"
 import { trackOverlappingQueries } from "../../__fixtures__/track-overlapping-queries"
 
 jest.setTimeout(30000)
@@ -58,6 +59,110 @@ moduleIntegrationTestRunner<IProductModuleService>({
         } as CreateProductVariantDTO)
 
         jest.clearAllMocks()
+      })
+
+      describe("variant image associations", () => {
+        let product: ProductDTO
+        let variants: ProductVariantDTO[]
+
+        const getLinks = async () =>
+          await MikroOrmWrapper.forkManager().execute(
+            `select id, variant_id, image_id from product_variant_product_image where deleted_at is null`
+          )
+
+        beforeEach(async () => {
+          product = await service.createProducts({
+            title: "product with variant images",
+            options: [{ title: "size", values: ["s", "m"] }],
+            images: [
+              { url: "https://via.placeholder.com/100" },
+              { url: "https://via.placeholder.com/200" },
+              { url: "https://via.placeholder.com/300" },
+            ],
+          } as CreateProductDTO)
+
+          variants = await service.createProductVariants([
+            {
+              title: "s",
+              product_id: product.id,
+              options: { size: "s" },
+            },
+            {
+              title: "m",
+              product_id: product.id,
+              options: { size: "m" },
+            },
+          ] as CreateProductVariantDTO[])
+        })
+
+        it("should not create another link when adding an image the variant already has", async () => {
+          const pair = {
+            variant_id: variants[0].id,
+            image_id: product.images[1].id,
+          }
+          const newPair = {
+            variant_id: variants[0].id,
+            image_id: product.images[2].id,
+          }
+
+          const [first] = await service.addImageToVariant([pair])
+          const repeated = await service.addImageToVariant([pair])
+          const mixed = await service.addImageToVariant([newPair, pair])
+
+          const links = await getLinks()
+          expect(links).toHaveLength(2)
+          expect(links).toEqual(
+            expect.arrayContaining([
+              { id: first.id, ...pair },
+              expect.objectContaining(newPair),
+            ])
+          )
+          expect(repeated).toEqual([first])
+          expect(mixed.map((link) => link.id).sort()).toEqual(
+            links.map((link) => link.id).sort()
+          )
+        })
+
+        it("should reuse the link that a concurrent request is creating for the same pair", async () => {
+          const pair = {
+            variant_id: variants[0].id,
+            image_id: product.images[1].id,
+          }
+
+          const manager = MikroOrmWrapper.forkManager()
+          await manager.begin()
+          await manager.execute(
+            `insert into product_variant_product_image (id, variant_id, image_id) values ('pvpi_concurrent', ?, ?)`,
+            [pair.variant_id, pair.image_id]
+          )
+
+          const pendingAdd = service.addImageToVariant([pair])
+          await setTimeout(200)
+          await manager.commit()
+
+          expect(await pendingAdd).toEqual([{ id: "pvpi_concurrent" }])
+          expect(await getLinks()).toEqual([{ id: "pvpi_concurrent", ...pair }])
+        })
+
+        it("should throw when the image doesn't exist", async () => {
+          await expect(
+            service.addImageToVariant([
+              { variant_id: variants[0].id, image_id: "img_missing" },
+            ])
+          ).rejects.toThrow("such entity does not exist")
+        })
+
+        it("should create a single link when the same pair is passed more than once", async () => {
+          const pair = {
+            variant_id: variants[0].id,
+            image_id: product.images[1].id,
+          }
+
+          const result = await service.addImageToVariant([pair, pair])
+
+          expect(await getLinks()).toEqual([{ id: result[0].id, ...pair }])
+          expect(result).toHaveLength(1)
+        })
       })
 
       describe("listAndCountVariants", () => {
