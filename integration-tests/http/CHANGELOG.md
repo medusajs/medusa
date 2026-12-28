@@ -1,5 +1,38 @@
 # integration-tests-http
 
+## 1.1.48
+
+### Patch Changes
+
+- Updated dependencies [[`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a), [`1405d3d`](https://github.com/medusajs/medusa/commit/1405d3df4ba82d04732b9192aeda8a1492996e1b)]:
+  - @medusajs/workflows@2.25.6
+  - @medusajs/core-flows@2.25.6
+  - @medusajs/medusa@2.25.6
+  - @medusajs/framework@2.25.6
+  - @medusajs/modules-sdk@2.25.6
+  - @medusajs/utils@2.25.6
+  - @medusajs/event-bus-redis@2.25.6
+  - @medusajs/cloud@2.25.6
+  - @medusajs/loyalty-plugin@2.25.6
+  - @medusajs/test-utils@2.25.6
+  - @medusajs/api-key@2.25.6
+  - @medusajs/auth@2.25.6
+  - @medusajs/cache-inmemory@2.25.6
+  - @medusajs/customer@2.25.6
+  - @medusajs/event-bus-local@2.25.6
+  - @medusajs/fulfillment@2.25.6
+  - @medusajs/inventory@2.25.6
+  - @medusajs/pricing@2.25.6
+  - @medusajs/product@2.25.6
+  - @medusajs/promotion@2.25.6
+  - @medusajs/fulfillment-manual@2.25.6
+  - @medusajs/region@2.25.6
+  - @medusajs/stock-location@2.25.6
+  - @medusajs/store@2.25.6
+  - @medusajs/tax@2.25.6
+  - @medusajs/translation@2.25.6
+  - @medusajs/user@2.25.6
+
 ## 1.1.47
 
 ### Patch Changes

@@ -1,5 +1,14 @@
 # Change Log
 
+## 2.25.6
+
+### Patch Changes
+
+- Updated dependencies [[`c4e9ef1`](https://github.com/medusajs/medusa/commit/c4e9ef1a13938cd8eb2f10c4382eff2fc2dbce4a), [`1405d3d`](https://github.com/medusajs/medusa/commit/1405d3df4ba82d04732b9192aeda8a1492996e1b)]:
+  - @medusajs/core-flows@2.25.6
+  - @medusajs/medusa@2.25.6
+  - @medusajs/framework@2.25.6
+
 ## 2.25.5
 
 ### Patch Changes
