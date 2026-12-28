@@ -12,7 +12,7 @@ export const generatedEditDates = {
   "app/environments/environment-variables/page.mdx": "2026-12-15T11:21:22.321Z",
   "app/environments/long-lived/page.mdx": "2026-12-16T10:39:42.417Z",
   "app/environments/preview/page.mdx": "2026-12-23T07:38:47.965Z",
-  "app/faq/page.mdx": "2026-11-13T12:38:57.879Z",
+  "app/faq/page.mdx": "2026-12-28T11:51:46.199Z",
   "app/billing/page.mdx": "2026-12-22T06:22:43.803Z",
   "app/usage/page.mdx": "2026-12-22T06:22:38.895Z",
   "app/billing/manage/page.mdx": "2026-11-24T07:54:59.921Z",
