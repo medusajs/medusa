@@ -56,7 +56,7 @@
     "@medusajs/framework": "2.25.5"
   },
   "dependencies": {
-    "@inquirer/checkbox": "^5.2.7",
+    "@inquirer/checkbox": "^7.0.2",
     "@inquirer/confirm": "^6.3.4",
     "@inquirer/input": "^5.1.8",
     "@medusajs/admin-bundler": "2.25.5",
