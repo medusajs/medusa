@@ -11,7 +11,7 @@ import { PRODUCT_IMAGE_ASSET_REFERENCE } from "../utils/product-image-assets"
 /**
  * The products whose images should reference their assets.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export type SyncProductImageAssetReferencesStepInput = {
   /**
@@ -55,7 +55,7 @@ export const syncProductImageAssetReferencesStepId =
  *
  * If the File Module isn't installed, the step does nothing.
  *
- * @since 2.26.0
+ * @since 2.25.8
  *
  * @example
  * syncProductImageAssetReferencesStep({
