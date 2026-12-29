@@ -13,6 +13,7 @@ import {
   MedusaContainer,
 } from "@medusajs/framework/types"
 import {
+  deserializeError,
   isString,
   MedusaError,
   promiseAll,
@@ -312,7 +313,7 @@ export class WorkflowOrchestratorService {
         throw ret.thrownError
       }
 
-      throw ret.errors[0].error
+      throw deserializeError(ret.errors[0].error)
     }
 
     return { acknowledgement, ...ret }
@@ -423,7 +424,7 @@ export class WorkflowOrchestratorService {
         throw ret.thrownError
       }
 
-      throw ret.errors[0].error
+      throw deserializeError(ret.errors[0].error)
     }
 
     return { acknowledgement, ...ret }
@@ -516,7 +517,7 @@ export class WorkflowOrchestratorService {
         throw ret.thrownError
       }
 
-      throw ret.errors[0].error
+      throw deserializeError(ret.errors[0].error)
     }
 
     return ret
@@ -587,7 +588,7 @@ export class WorkflowOrchestratorService {
         throw ret.thrownError
       }
 
-      throw ret.errors[0].error
+      throw deserializeError(ret.errors[0].error)
     }
 
     return ret
@@ -660,7 +661,7 @@ export class WorkflowOrchestratorService {
         throw ret.thrownError
       }
 
-      throw ret.errors[0].error
+      throw deserializeError(ret.errors[0].error)
     }
 
     return ret
