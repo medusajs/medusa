@@ -14,6 +14,7 @@ import { debitAccountStep } from "../steps/debit-account";
 import { creditAccountStep } from "../steps/credit-account";
 import { createStoreCreditAccountsStep } from "../steps/create-store-credit-accounts";
 import { validateGiftCardsNotExpiredStep } from "../../carts/workflows/confirm-cart-credit-lines";
+import { validatePresenceOfStep } from "../../common/steps/validate-presence-of";
 
 /**
  * Input to claim an anonymous store credit account for a customer.
@@ -197,6 +198,12 @@ export const claimStoreCreditAccountWorkflow = createWorkflow(
     });
 
     validateClaimStoreCreditAccountInputStep({ input, customer });
+
+    validatePresenceOfStep({
+      entity: sourceStoreCreditAccount,
+      entityName: "Store credit account",
+      identifier: input.code,
+    });
 
     const existingCustomerStoreCreditAccountData = useQueryGraphStep({
       entity: "store_credit_account",

@@ -1,6 +1,9 @@
 import { MedusaContainer } from "@medusajs/framework"
 import { asValue, createContainer } from "@medusajs/framework/awilix"
-import { ContainerRegistrationKeys } from "@medusajs/framework/utils"
+import {
+  ContainerRegistrationKeys,
+  MedusaError,
+} from "@medusajs/framework/utils"
 import { claimStoreCreditAccountWorkflow } from "../claim-store-credit-account"
 
 const hoursFromNow = (hours: number) =>
@@ -18,7 +21,7 @@ const setup = (giftCardExpiresAt: string | null) => {
               currency_code: "usd",
               balance: 50,
             },
-          ]
+          ].filter(({ code }) => code === filters.code)
         : [
             {
               id: "sca_target",
@@ -82,5 +85,21 @@ describe("claimStoreCreditAccountWorkflow", () => {
     expect(storeCreditModule.creditAccounts).toHaveBeenCalledWith([
       expect.objectContaining({ account_id: "sca_target" }),
     ])
+  })
+
+  it("should throw a not found error when no account has the code", async () => {
+    const { container, storeCreditModule } = setup(null)
+
+    const { errors } = await claimStoreCreditAccountWorkflow(container).run({
+      input: { code: "DOES-NOT-EXIST", customer_id: "cus_123" },
+      throwOnError: false,
+    })
+
+    expect(errors[0]?.error).toMatchObject({
+      type: MedusaError.Types.NOT_FOUND,
+      message: "Store credit account DOES-NOT-EXIST not found",
+    })
+    expect(storeCreditModule.createStoreCreditAccounts).not.toHaveBeenCalled()
+    expect(storeCreditModule.creditAccounts).not.toHaveBeenCalled()
   })
 })
