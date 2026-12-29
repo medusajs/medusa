@@ -185,6 +185,14 @@ export const generatedSidebars = [
               {
                 "loaded": true,
                 "type": "link",
+                "title": "Migrate from BigCommerce",
+                "path": "/ai-toolkit/docs-mcp/migrate-from-bigcommerce",
+                "description": "Migrate your store's data from BigCommerce to Medusa.",
+                "children": []
+              },
+              {
+                "loaded": true,
+                "type": "link",
                 "title": "Integrate Providers",
                 "path": "/ai-toolkit/docs-mcp/integrate-providers",
                 "description": "Build payment and fulfillment module providers for third-party services.",
