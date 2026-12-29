@@ -27,7 +27,7 @@ const location = await stockLocationModuleService.createStockLocations({
 
 ### Service methods (`src/services/stock-location-module.ts`)
 
-Generated CRUD for both models, with overrides for `createStockLocations`, `updateStockLocations` (by id or selector), `upsertStockLocations`, `updateStockLocationAddresses`, and `upsertStockLocationAddresses`. Location inputs accept either `address_id` or a nested `address` object.
+Generated CRUD for both models, with overrides for `createStockLocations`, `updateStockLocations` (`(id, data)`, `(selector, data)`, `{ id, ...data }`, `{ selector, data }`, or an array of either object), `upsertStockLocations`, `updateStockLocationAddresses`, and `upsertStockLocationAddresses`. Location inputs accept either `address_id` or a nested `address` object.
 
 ### Events and links
 
@@ -58,6 +58,6 @@ yarn migration:create           # after any change in src/models
 
 ## Gotchas
 
-- `updateStockLocations(selector, data)` returns `serialized[0]` whenever `data` is a single object, so the selector form returns only the first updated location despite its `StockLocationDTO[]` signature.
+- `updateStockLocations(selector, data)` returns `serialized[0]` whenever `data` is a single object, so the selector form returns only the first updated location despite its `StockLocationDTO[]` signature. Use `updateStockLocations({ selector, data })` to get all of them.
 - `upsertStockLocations` splits input by presence of `id`: entries with `id` are updated, the rest created.
 - The service interface is `IStockLocationService` (not `IStockLocationModuleService`).

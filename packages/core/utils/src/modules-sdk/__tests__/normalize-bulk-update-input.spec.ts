@@ -33,15 +33,18 @@ describe("normalizeBulkUpdateInput", () => {
     expect(service.list).not.toHaveBeenCalled()
   })
 
-  it("throws without querying when a selector is undefined", async () => {
-    await expect(
-      normalizeBulkUpdateInput(
-        [{ selector: undefined as any, data: { name: "a" } }],
-        service
-      )
-    ).rejects.toThrow(`"selector" must be an object`)
-    expect(service.list).not.toHaveBeenCalled()
-  })
+  it.each([undefined, null, "1", ["1"]])(
+    "throws without querying when a selector is %p",
+    async (selector) => {
+      await expect(
+        normalizeBulkUpdateInput(
+          [{ selector: selector as any, data: { name: "a" } }],
+          service
+        )
+      ).rejects.toThrow(`"selector" must be an object`)
+      expect(service.list).not.toHaveBeenCalled()
+    }
+  )
 
   it("throws when an update has no id or selector", async () => {
     await expect(

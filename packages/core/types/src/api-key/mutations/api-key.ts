@@ -1,4 +1,4 @@
-import { ApiKeyType } from "../common"
+import { FilterableApiKeyProps, ApiKeyType } from "../common"
 
 /**
  * The API key to be created.
@@ -72,4 +72,39 @@ export interface RevokeApiKeyDTO {
    * When to revoke the API key (time in seconds).
    */
   revoke_in?: number
+}
+
+/**
+ * The attributes to update in the API key with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateApiKeyWithIdDTO extends UpdateApiKeyDTO {
+  /**
+   * The ID of the API key to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the API keys matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateApiKeyWithSelectorDTO {
+  /**
+   * The filters specifying which API keys to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableApiKeyProps
+
+  /**
+   * The attributes to update in the API keys.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateApiKeyDTO
 }

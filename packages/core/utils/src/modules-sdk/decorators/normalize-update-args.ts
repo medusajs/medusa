@@ -1,5 +1,4 @@
 import { isString } from "../../common"
-import { validateUpdateSelector } from "../validate-update-selector"
 import { MedusaContextType } from "./context-parameter"
 
 const isContext = (value: any): boolean =>
@@ -10,10 +9,10 @@ const isContext = (value: any): boolean =>
  * `{ id, ...data }`, `{ selector, data }`, or an array of either as its only
  * argument, optionally followed by the shared context.
  *
- * Single objects are converted to the positional arguments. Arrays are passed
- * as the first argument with the shared context moved to its own position, and
- * the method is responsible for handling them, for example with
- * `normalizeBulkUpdateInput`.
+ * `{ id, ...data }` is converted to the positional arguments. Selector objects
+ * are wrapped in an array, and arrays are passed as the first argument with the
+ * shared context moved to its own position. The method is responsible for
+ * handling arrays, for example with `normalizeBulkUpdateInput`.
  *
  * It must be applied above `@InjectManager`, which reads the shared context
  * from its position.
@@ -50,10 +49,7 @@ export function NormalizeUpdateArgs(): MethodDecorator {
       }
 
       if ("selector" in input) {
-        const { selector, data } = input
-        validateUpdateSelector(selector)
-
-        return originalMethod.call(this, selector, data, sharedContext)
+        return originalMethod.call(this, [input], undefined, sharedContext)
       }
 
       if (isString(input.id)) {

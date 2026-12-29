@@ -11,6 +11,8 @@ import {
   RegionDTO,
   SoftDeleteReturn,
   UpdateRegionDTO,
+  UpdateRegionWithIdDTO,
+  UpdateRegionWithSelectorDTO,
   UpsertRegionDTO,
 } from "@medusajs/framework/types"
 import {
@@ -23,7 +25,9 @@ import {
   MedusaContext,
   MedusaError,
   MedusaService,
+  normalizeBulkUpdateInput,
   normalizeCurrencyCode,
+  NormalizeUpdateArgs,
   promiseAll,
   removeUndefined,
 } from "@medusajs/framework/utils"
@@ -217,20 +221,46 @@ export default class RegionModuleService
     sharedContext?: Context
   ): Promise<RegionDTO[]>
 
+  // @ts-expect-error
+  async updateRegions(
+    data: UpdateRegionWithIdDTO,
+    sharedContext?: Context
+  ): Promise<RegionDTO>
+  // @ts-expect-error
+  async updateRegions(
+    data: UpdateRegionWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<RegionDTO[]>
+  // @ts-expect-error
+  async updateRegions(
+    data: (UpdateRegionWithIdDTO | UpdateRegionWithSelectorDTO)[],
+    sharedContext?: Context
+  ): Promise<RegionDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateRegions(
-    idOrSelector: string | FilterableRegionProps,
+    idOrSelectorOrData:
+      | string
+      | FilterableRegionProps
+      | (UpdateRegionWithIdDTO | UpdateRegionWithSelectorDTO)[],
     data: UpdateRegionDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<RegionDTO | RegionDTO[]> {
     let normalizedInput: UpdateRegionInput[] = []
-    if (isString(idOrSelector)) {
-      normalizedInput = [{ id: idOrSelector, ...data }]
+    if (isString(idOrSelectorOrData)) {
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput = await normalizeBulkUpdateInput<UpdateRegionDTO>(
+        idOrSelectorOrData,
+        this.regionService_,
+        sharedContext
+      )
     } else {
       const regions = await this.regionService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -250,7 +280,7 @@ export default class RegionModuleService
       RegionDTO[] | RegionDTO
     >(updateResult)
 
-    return isString(idOrSelector) ? regions[0] : regions
+    return isString(idOrSelectorOrData) ? regions[0] : regions
   }
 
   @InjectTransactionManager()

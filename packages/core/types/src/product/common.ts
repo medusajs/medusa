@@ -1904,3 +1904,283 @@ export type ProductOptionProductValueUpdate = {
    */
   ranks?: Record<string, number>
 }
+
+/**
+ * The attributes to update in the product with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductWithIdDTO extends UpdateProductDTO {
+  /**
+   * The ID of the product to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the products matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductWithSelectorDTO {
+  /**
+   * The filters specifying which products to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableProductProps
+
+  /**
+   * The attributes to update in the products.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateProductDTO
+}
+
+/**
+ * The attributes to update in the product variant with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductVariantWithIdDTO extends UpdateProductVariantDTO {
+  /**
+   * The ID of the product variant to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the product variants matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductVariantWithSelectorDTO {
+  /**
+   * The filters specifying which product variants to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableProductVariantProps
+
+  /**
+   * The attributes to update in the product variants.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateProductVariantDTO
+}
+
+/**
+ * The attributes to update in the product tag with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductTagWithIdDTO extends UpdateProductTagDTO {
+  /**
+   * The ID of the product tag to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the product tags matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductTagWithSelectorDTO {
+  /**
+   * The filters specifying which product tags to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableProductTagProps
+
+  /**
+   * The attributes to update in the product tags.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateProductTagDTO
+}
+
+/**
+ * The attributes to update in the product type with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductTypeWithIdDTO extends UpdateProductTypeDTO {
+  /**
+   * The ID of the product type to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the product types matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductTypeWithSelectorDTO {
+  /**
+   * The filters specifying which product types to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableProductTypeProps
+
+  /**
+   * The attributes to update in the product types.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateProductTypeDTO
+}
+
+/**
+ * The attributes to update in the product option with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductOptionWithIdDTO extends UpdateProductOptionDTO {
+  /**
+   * The ID of the product option to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the product options matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductOptionWithSelectorDTO {
+  /**
+   * The filters specifying which product options to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableProductOptionProps
+
+  /**
+   * The attributes to update in the product options.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateProductOptionDTO
+}
+
+/**
+ * The attributes to update in the product option value with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductOptionValueWithIdDTO extends UpdateProductOptionValueDTO {
+  /**
+   * The ID of the product option value to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the product option values matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductOptionValueWithSelectorDTO {
+  /**
+   * The filters specifying which product option values to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableProductOptionValueProps
+
+  /**
+   * The attributes to update in the product option values.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateProductOptionValueDTO
+}
+
+/**
+ * The attributes to update in the product collection with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductCollectionWithIdDTO extends UpdateProductCollectionDTO {
+  /**
+   * The ID of the product collection to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the product collections matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductCollectionWithSelectorDTO {
+  /**
+   * The filters specifying which product collections to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableProductCollectionProps
+
+  /**
+   * The attributes to update in the product collections.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateProductCollectionDTO
+}
+
+/**
+ * The attributes to update in the product category with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductCategoryWithIdDTO extends UpdateProductCategoryDTO {
+  /**
+   * The ID of the product category to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the product categories matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateProductCategoryWithSelectorDTO {
+  /**
+   * The filters specifying which product categories to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableProductCategoryProps
+
+  /**
+   * The attributes to update in the product categories.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateProductCategoryDTO
+}

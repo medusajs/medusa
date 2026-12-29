@@ -1,5 +1,9 @@
 import { BigNumberInput } from "../totals"
-import { PaymentCollectionStatus, PaymentSessionStatus } from "./common"
+import {
+  FilterablePaymentCollectionProps,
+  PaymentCollectionStatus,
+  PaymentSessionStatus,
+} from "./common"
 import {
   PaymentAccountHolderDTO,
   PaymentCustomerDTO,
@@ -479,4 +483,39 @@ export interface DeletePaymentMethodDTO {
    * Necessary context data for the associated payment provider.
    */
   context?: PaymentProviderContext
+}
+
+/**
+ * The attributes to update in the payment collection with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdatePaymentCollectionWithIdDTO extends PaymentCollectionUpdatableFields {
+  /**
+   * The ID of the payment collection to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the payment collections matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdatePaymentCollectionWithSelectorDTO {
+  /**
+   * The filters specifying which payment collections to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterablePaymentCollectionProps
+
+  /**
+   * The attributes to update in the payment collections.
+   *
+   * @since 2.25.8
+   */
+  data: PaymentCollectionUpdatableFields
 }

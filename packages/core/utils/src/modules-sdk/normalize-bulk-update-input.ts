@@ -1,6 +1,5 @@
 import { Context } from "@medusajs/types"
 import { isString, MedusaError } from "../common"
-import { validateUpdateSelector } from "./validate-update-selector"
 
 type UpdateWithId<TData> = TData & { id: string }
 
@@ -40,7 +39,16 @@ export async function normalizeBulkUpdateInput<TData extends object>(
   for (const update of input) {
     if ("selector" in update) {
       const { selector, data } = update as UpdateWithSelector<TData>
-      validateUpdateSelector(selector)
+      if (
+        !selector ||
+        typeof selector !== "object" ||
+        Array.isArray(selector)
+      ) {
+        throw new MedusaError(
+          MedusaError.Types.INVALID_DATA,
+          `"selector" must be an object of filters. Pass an empty object to update all records.`
+        )
+      }
 
       const records = await service.list(selector, {}, sharedContext)
       records.forEach((record) => addUpdate(record.id, data))
