@@ -1,13 +1,10 @@
-import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import type {
-  IFileModuleService,
   IProductModuleService,
   MedusaContainer,
 } from "@medusajs/framework/types"
 import {
   ContainerRegistrationKeys,
   Modules,
-  PRODUCT_IMAGE_ASSET_REFERENCE,
   promiseAll,
 } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
@@ -18,10 +15,6 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
  * @since 2.25.8
  */
 export type AssetUrlChange = {
-  /**
-   * The ID of the asset.
-   */
-  asset_id: string
   /**
    * The URL that the asset had before the change.
    */
@@ -55,27 +48,27 @@ async function saveUrlCopies(
   { images, products, variants }: UrlCopies
 ): Promise<void> {
   const service = container.resolve<IProductModuleService>(Modules.PRODUCT)
+  const updates: Promise<unknown>[] = []
 
   if (images.length) {
-    await service.updateProductImages(images)
+    updates.push(service.updateProductImages(images))
   }
 
   if (products.length) {
-    await service.upsertProducts(products)
+    updates.push(service.upsertProducts(products))
   }
 
   if (variants.length) {
-    await service.upsertProductVariants(variants)
+    updates.push(service.upsertProductVariants(variants))
   }
+
+  await promiseAll(updates)
 }
 
 export const syncAssetUrlCopiesStepId = "sync-asset-url-copies"
 /**
  * This step applies changes in assets' URLs to the records that hold a copy of them: the product
- * images that reference the assets, and the thumbnails of the images' products and variants if
- * they're set to the previous URL.
- *
- * If the Product Module isn't installed, the step does nothing.
+ * images, product thumbnails, and product variant thumbnails that are set to a previous URL.
  *
  * @since 2.25.8
  *
@@ -83,7 +76,6 @@ export const syncAssetUrlCopiesStepId = "sync-asset-url-copies"
  * syncAssetUrlCopiesStep({
  *   changes: [
  *     {
- *       asset_id: "asset_123",
  *       previous_url: "https://bucket.example.com/shirt.png",
  *       url: "https://cdn.example.com/shirt.png"
  *     }
@@ -93,95 +85,59 @@ export const syncAssetUrlCopiesStepId = "sync-asset-url-copies"
 export const syncAssetUrlCopiesStep = createStep(
   syncAssetUrlCopiesStepId,
   async ({ changes }: SyncAssetUrlCopiesStepInput, { container }) => {
-    if (!changes.length || !MedusaModule.isInstalled(Modules.PRODUCT)) {
+    if (!changes.length) {
       return new StepResponse(void 0)
     }
 
-    const references = await container
-      .resolve<IFileModuleService>(Modules.FILE)
-      .listAssetReferences(
-        {
-          asset_id: changes.map((change) => change.asset_id),
-          reference: PRODUCT_IMAGE_ASSET_REFERENCE,
-        },
-        { select: ["id", "asset_id", "reference_id"], take: null }
-      )
-
-    if (!references.length) {
-      return new StepResponse(void 0)
-    }
-
+    const newUrls = new Map(changes.map((c) => [c.previous_url, c.url]))
+    const previousUrls = [...newUrls.keys()]
     const query = container.resolve(ContainerRegistrationKeys.QUERY)
-    const { data: images } = await query.graph({
-      entity: "product_image",
-      fields: ["id", "url", "product_id"],
-      filters: { id: references.map((r) => r.reference_id) },
-    })
-
-    const changesByAssetId = new Map(changes.map((c) => [c.asset_id, c]))
-    const changesByImageId = new Map(
-      references.map((r) => [r.reference_id, changesByAssetId.get(r.asset_id)!])
-    )
-
-    // A thumbnail only follows the assets of its own product's images.
-    const newUrlsByProductId = new Map<string, Map<string, string>>()
-    for (const image of images) {
-      const { previous_url, url } = changesByImageId.get(image.id)!
-      const newUrls = newUrlsByProductId.get(image.product_id!) ?? new Map()
-      newUrlsByProductId.set(image.product_id!, newUrls.set(previous_url, url))
-    }
-
-    const productIds = [...newUrlsByProductId.keys()]
 
     // Cart and order line items also copy the thumbnail, but as a record of what the
     // customer bought at the time, so theirs is intentionally left as is.
-    const [{ data: products }, variants] = await promiseAll([
+    const [images, products, variants] = await promiseAll([
+      query.graph({
+        entity: "product_image",
+        fields: ["id", "url"],
+        filters: { url: previousUrls },
+      }),
       query.graph({
         entity: "product",
         fields: ["id", "thumbnail"],
-        filters: { id: productIds },
+        filters: { thumbnail: previousUrls },
       }),
-      container
-        .resolve<IProductModuleService>(Modules.PRODUCT)
-        .listProductVariants(
-          {
-            product_id: productIds,
-            thumbnail: changes.map((change) => change.previous_url),
-          },
-          { select: ["id", "thumbnail", "product_id"], take: null }
-        ),
+      query.graph({
+        entity: "product_variant",
+        fields: ["id", "thumbnail"],
+        filters: { thumbnail: previousUrls },
+      }),
     ])
 
-    const updated: UrlCopies = { images: [], products: [], variants: [] }
-    const previous: UrlCopies = { images: [], products: [], variants: [] }
-
-    for (const { id, url } of images) {
-      updated.images.push({ id, url: changesByImageId.get(id)!.url })
-      previous.images.push({ id, url })
+    const previous: UrlCopies = {
+      images: images.data,
+      products: products.data,
+      variants: variants.data,
     }
-
-    for (const { id, thumbnail } of products) {
-      const url = newUrlsByProductId.get(id)?.get(thumbnail!)
-      if (url) {
-        updated.products.push({ id, thumbnail: url })
-        previous.products.push({ id, thumbnail: thumbnail! })
-      }
-    }
-
-    for (const { id, thumbnail, product_id } of variants) {
-      const url = newUrlsByProductId.get(product_id!)?.get(thumbnail!)
-      if (url) {
-        updated.variants.push({ id, thumbnail: url })
-        previous.variants.push({ id, thumbnail: thumbnail! })
-      }
-    }
+    const withNewThumbnail = ({
+      id,
+      thumbnail,
+    }: UrlCopies["products"][number]) => ({
+      id,
+      thumbnail: newUrls.get(thumbnail)!,
+    })
 
     try {
-      await saveUrlCopies(container, updated)
+      await saveUrlCopies(container, {
+        images: previous.images.map(({ id, url }) => ({
+          id,
+          url: newUrls.get(url)!,
+        })),
+        products: previous.products.map(withNewThumbnail),
+        variants: previous.variants.map(withNewThumbnail),
+      })
     } catch (error) {
-      // The compensation doesn't receive data when the step itself fails.
-      await saveUrlCopies(container, previous)
-      throw error
+      // Some of the records may have been updated, so the compensation restores them.
+      return StepResponse.permanentFailure(error.message, previous)
     }
 
     return new StepResponse(void 0, previous)

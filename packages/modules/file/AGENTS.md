@@ -65,7 +65,7 @@ Asset methods:
 
 - `retrieveAsset(id)`, `listAssets(filters)`, `listAndCountAssets(filters)`: read from the database only. `q` searches `filename` and `alt_text`
 - `updateAssets({ id, filename?, alt_text?, metadata? } | [])`: any other attribute is ignored. `filename` is a display name; the stored file isn't renamed
-- `relocateAssets({ id, url, file_id?, provider_id? } | [])`: the only way to change where an asset's file is. `file_id` and `provider_id` must be passed together. It only updates the row: it never calls the provider or checks the active one, and it doesn't update copies of the URL (such as `product_image.url`). Prefer `rewriteAssetUrlsWorkflow` (the URL changed) or `transferAssetsWorkflow` (move files to the active provider), which do
+- `relocateAssets({ id, url, file_id?, provider_id? } | [])`: the only way to change where an asset's file is. `file_id` and `provider_id` must be passed together. It only updates the row: it never calls the provider or checks the active one, and it doesn't update copies of the URL (such as `product_image.url`). Prefer `relocateAssetsWorkflow`, which does
 
 Asset reference methods (which records use an asset):
 
@@ -123,7 +123,7 @@ yarn migration:create      # after changing src/models; needs a local medusa-fil
 - `listFiles` / `listAndCountFiles` throw `INVALID_DATA` unless filtered by `id`; use `listAssets` to list by other filters. There is no way to enumerate files that have no asset.
 - `createFiles` does not validate MIME types or size (see the TODO in the service).
 - `getUploadFileUrls` throws if the provider lacks `getPresignedUploadUrl` or `filename` is missing.
-- Switching the provider keeps existing assets, but `deleteFiles` throws `NOT_ALLOWED` for files whose asset's `provider_id` isn't the active provider's, and deletes nothing if any of the passed files mismatch. Changing the provider's `id` in `medusa-config.ts` changes its registered ID too. Use `transferAssetsWorkflow` to move public assets to the active provider.
+- Switching the provider keeps existing assets, but `deleteFiles` throws `NOT_ALLOWED` for files whose asset's `provider_id` isn't the active provider's, and deletes nothing if any of the passed files mismatch. Changing the provider's `id` in `medusa-config.ts` changes its registered ID too. After you copy the files to the active provider's storage, use `relocateAssetsWorkflow` to assign the assets to it.
 - `deleteFiles` keeps the assets only if the provider's `delete` throws. If the process stops after the provider call, the assets remain and deleting again removes them. The S3 provider logs delete errors instead of throwing them, so the asset is removed even if the file wasn't.
 - The module can't know when a record that uses an asset is deleted. Whoever creates references must delete them with the record, or the asset can never be deleted.
 - Uploading a file whose key is already recorded for the provider throws, and the uploaded file is deleted, so the recorded asset is left without its file. The official providers generate unique keys; custom providers must too, or their callers must pass `track: false`.

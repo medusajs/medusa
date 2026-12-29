@@ -379,7 +379,7 @@ export interface IFileModuleService extends IModuleService {
    * copy the files to another File Module Provider. It only updates the assets: it doesn't move the files or check that they exist.
    *
    * Records that hold a copy of an asset's URL, such as product images, aren't updated. To update them too, use the
-   * `rewriteAssetUrlsWorkflow` or `transferAssetsWorkflow` instead.
+   * `relocateAssetsWorkflow` instead.
    *
    * @since 2.25.8
    *
@@ -403,7 +403,7 @@ export interface IFileModuleService extends IModuleService {
    * copy the file to another File Module Provider. It only updates the asset: it doesn't move the file or check that it exists.
    *
    * Records that hold a copy of the asset's URL, such as product images, aren't updated. To update them too, use the
-   * `rewriteAssetUrlsWorkflow` or `transferAssetsWorkflow` instead.
+   * `relocateAssetsWorkflow` instead.
    *
    * @since 2.25.8
    *

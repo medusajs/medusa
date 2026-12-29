@@ -136,7 +136,7 @@ Admin users can also unlink a record from a file in the Medusa Admin. This delet
 
 Medusa manages the references of product images for you.
 
-If the files' URLs change, or you copy the files to another provider, use the `rewriteAssetUrlsWorkflow` or `transferAssetsWorkflow` from `@medusajs/medusa/core-flows`. They also update the product images and thumbnails that use the assets. To update only the assets, use the `relocateAssets` method.
+If the files' URLs change, or you copy the files to another provider, use the `relocateAssetsWorkflow` from `@medusajs/medusa/core-flows`. It also updates the product images and thumbnails that use the assets' URLs. To update only the assets, use the `relocateAssets` method.
 
 ## Configuration
 

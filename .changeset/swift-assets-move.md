@@ -4,4 +4,4 @@
 "@medusajs/core-flows": patch
 ---
 
-feat(file,types,core-flows): add workflows to rewrite asset URLs and transfer assets between providers
+feat(file,types,core-flows): add a workflow to relocate assets
