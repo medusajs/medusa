@@ -185,8 +185,8 @@ medusaIntegrationTestRunner({
             fields: [
               "thumbnail",
               "images.url",
-              "images.assets.id",
-              "images.assets.url",
+              "images.asset.id",
+              "images.asset.url",
               "variants.title",
               "variants.thumbnail",
             ],
@@ -199,10 +199,13 @@ medusaIntegrationTestRunner({
           images: product.images
             .map((image) => ({
               url: image.url,
-              assets: image.assets.map(({ id, url }) => ({ id, url })),
+              asset: image.asset && {
+                id: image.asset.id,
+                url: image.asset.url,
+              },
             }))
             // The image that uses an asset first.
-            .sort((a, b) => b.assets.length - a.assets.length),
+            .sort((a, b) => Number(!!b.asset) - Number(!!a.asset)),
           variants: Object.fromEntries(
             product.variants.map((v) => [v.title, v.thumbnail])
           ),
@@ -212,8 +215,8 @@ medusaIntegrationTestRunner({
       const expectedUrls = (asset: AssetDTO, url: string) => ({
         thumbnail: url,
         images: [
-          { url, assets: [{ id: asset.id, url }] },
-          { url: "https://other.test/image.png", assets: [] },
+          { url, asset: { id: asset.id, url } },
+          { url: "https://other.test/image.png", asset: undefined },
         ],
         variants: { S: url, M: OTHER_THUMBNAIL },
       })
