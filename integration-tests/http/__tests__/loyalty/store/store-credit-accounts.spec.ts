@@ -249,6 +249,21 @@ medusaIntegrationTestRunner({
         )
       })
 
+      it("should return a 404 when no account has the code", async () => {
+        const { response } = await api
+          .post(
+            `/store/store-credit-accounts/claim`,
+            { code: "DOES-NOT-EXIST" },
+            storeHeaders
+          )
+          .catch((e) => e)
+
+        expect(response.status).toEqual(404)
+        expect(response.data.message).toEqual(
+          "Store credit account DOES-NOT-EXIST not found"
+        )
+      })
+
       describe("account of a gift card", () => {
         const oneDay = 24 * 60 * 60 * 1000
 
