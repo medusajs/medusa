@@ -11,6 +11,7 @@ type InjectedDependencies = {
 
 export default class FileProviderService {
   protected readonly fileProvider_: FileTypes.IFileProvider
+  protected readonly identifier_: string
 
   constructor(container: InjectedDependencies) {
     const fileProviderKeys = Object.keys(container).filter((k) =>
@@ -25,6 +26,9 @@ export default class FileProviderService {
     }
 
     this.fileProvider_ = container[fileProviderKeys[0]]
+    this.identifier_ = fileProviderKeys[0].slice(
+      FileProviderRegistrationPrefix.length
+    )
   }
 
   static getRegistrationIdentifier(
@@ -32,6 +36,13 @@ export default class FileProviderService {
     optionName?: string
   ) {
     return `${(providerClass as any).identifier}_${optionName}`
+  }
+
+  /**
+   * The ID that the provider is registered with, such as `s3_s3`.
+   */
+  getIdentifier(): string {
+    return this.identifier_
   }
 
   upload(

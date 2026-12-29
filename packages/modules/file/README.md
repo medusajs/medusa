@@ -86,6 +86,54 @@ module.exports = defineConfig({
 })
 ```
 
+### Assets
+
+The module records each uploaded file in its `Asset` data model, so that you can list files and find what uses them. The methods that manage files return the record in the `asset` property:
+
+```ts
+const fileModuleService = container.resolve(Modules.FILE)
+
+const { id, asset } = await fileModuleService.createFiles({
+  filename: "shirt.png",
+  mimeType: "image/png",
+  content, // base64 string
+  access: "public",
+  alt_text: "A red shirt",
+})
+
+const { url } = await fileModuleService.retrieveFile(id)
+
+const assets = await fileModuleService.listAssets({ mime_type: "image/png" })
+
+// Permanently deletes both the file and its record
+await fileModuleService.deleteFiles(id)
+```
+
+A file's `id` is its key in the provider's storage, which is the asset's `file_id`. To upload a temporary file without recording it, pass `track: false`. Files uploaded with a presigned URL or `getUploadStream` aren't recorded either.
+
+A file can only be deleted while the provider that stored it is the configured one. Otherwise, `deleteFiles` throws an error.
+
+To prevent deleting a file that's in use, create a reference to its asset from the record that uses it. `reference` is the snake-case name of the record's data model:
+
+```ts
+await fileModuleService.createAssetReferences({
+  asset_id: asset.id,
+  reference: "brand",
+  reference_id: "brand_123",
+})
+```
+
+`deleteFiles` throws an error while a file's asset has references. When the record stops using the asset or is deleted, you must delete its references:
+
+```ts
+await fileModuleService.deleteAssetReferences({
+  reference: "brand",
+  reference_id: "brand_123",
+})
+```
+
+Medusa manages the references of product images for you.
+
 ## Configuration
 
 | Option | Type | Description | Default |

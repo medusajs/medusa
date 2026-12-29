@@ -3,8 +3,23 @@ import { Readable } from "stream"
 import { FindConfig } from "../common"
 import { IModuleService } from "../modules-sdk"
 import { Context } from "../shared-context"
-import { FileDTO, FilterableFileProps, UploadFileUrlDTO } from "./common"
-import { CreateFileDTO, GetUploadFileUrlDTO } from "./mutations"
+import {
+  AssetDTO,
+  AssetReferenceCountDTO,
+  AssetReferenceCountFilters,
+  AssetReferenceDTO,
+  FileDTO,
+  FilterableAssetProps,
+  FilterableAssetReferenceProps,
+  FilterableFileProps,
+  UploadFileUrlDTO,
+} from "./common"
+import {
+  CreateAssetReferenceDTO,
+  CreateFileDTO,
+  GetUploadFileUrlDTO,
+  UpdateAssetDTO,
+} from "./mutations"
 import {
   IFileProvider,
   ProviderFileResultDTO,
@@ -25,11 +40,26 @@ export interface IFileModuleService extends IModuleService {
   getProvider(): IFileProvider
 
   /**
-   * This method uploads files to the designated file storage system.
+   * This method returns the ID that the configured File Module Provider is registered with. It's made up of
+   * the provider's identifier and the `id` set in `medusa-config.ts`. Compare it with an asset's `provider_id`
+   * to check whether the asset's file can be downloaded or deleted.
+   *
+   * @since 2.26.0
+   *
+   * @returns {string} The registered ID of the File Module Provider.
+   *
+   * @example
+   * const providerId = fileModuleService.getActiveProviderId() // "s3_s3"
+   */
+  getActiveProviderId(): string
+
+  /**
+   * This method uploads files to the designated file storage system, and records each of them as an asset unless its
+   * `track` property is `false`. If a file can't be uploaded or recorded, the uploaded files are deleted.
    *
    * @param {CreateFileDTO[]} data - The files to be created.
    * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
-   * @returns {Promise<FileDTO[]>} The created files.
+   * @returns {Promise<FileDTO[]>} The created files and their assets, in the same order as the passed data.
    *
    * @example
    * const [file] = await fileModuleService.createFiles([{
@@ -44,11 +74,12 @@ export interface IFileModuleService extends IModuleService {
   ): Promise<FileDTO[]>
 
   /**
-   * This method uploads a file to the designated file storage system.
+   * This method uploads a file to the designated file storage system, and records it as an asset unless its
+   * `track` property is `false`. If the file can't be recorded, it's deleted from the storage.
    *
    * @param {CreateFileDTO} data - The file to be created.
    * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
-   * @returns {Promise<FileDTO>} The created file.
+   * @returns {Promise<FileDTO>} The created file and its asset.
    *
    * @example
    * const file = await fileModuleService.createFiles({
@@ -98,7 +129,11 @@ export interface IFileModuleService extends IModuleService {
   ): Promise<UploadFileUrlDTO[]>
 
   /**
-   * This method deletes files by their IDs.
+   * This method permanently deletes files by their IDs, along with the assets that record them. Files that aren't recorded
+   * are only deleted from the storage.
+   *
+   * It throws an error, without deleting anything, if a file's asset has references or if it was stored by a File Module Provider
+   * other than the configured one. If the provider fails to delete the files, the assets are kept so that you can retry.
    *
    * @param {string[]} ids - The IDs of the files.
    * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
@@ -110,7 +145,11 @@ export interface IFileModuleService extends IModuleService {
   deleteFiles(ids: string[], sharedContext?: Context): Promise<void>
 
   /**
-   * This method deletes a file by its ID.
+   * This method permanently deletes a file by its ID, along with the asset that records it. A file that isn't recorded
+   * is only deleted from the storage.
+   *
+   * It throws an error, without deleting anything, if the file's asset has references or if it was stored by a File Module Provider
+   * other than the configured one. If the provider fails to delete the file, the asset is kept so that you can retry.
    *
    * @param {string} id - The ID of the file.
    * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
@@ -122,7 +161,10 @@ export interface IFileModuleService extends IModuleService {
   deleteFiles(id: string, sharedContext?: Context): Promise<void>
 
   /**
-   * This method retrieves a file with a downloadable URL by its ID.
+   * This method retrieves a file with a downloadable URL by its ID, along with the asset that records it.
+   *
+   * If the file's asset was stored by a File Module Provider other than the configured one, the URL is the asset's
+   * if it's public. Otherwise, an error is thrown.
    *
    * @param {string} id - The ID of the file.
    * @param {FindConfig<FileDTO>} config - The configurations determining how the file is retrieved. Its properties, such as `select` or `relations`, accept the
@@ -140,7 +182,11 @@ export interface IFileModuleService extends IModuleService {
   ): Promise<FileDTO>
 
   /**
-   * This method is used to list files. It only supports filtering by ID.
+   * This method is used to list files with downloadable URLs, along with the assets that record them. It only supports
+   * filtering by ID. To list files by other filters, use {@link listAssets}.
+   *
+   * If a file's asset was stored by a File Module Provider other than the configured one, the URL is the asset's
+   * if it's public. Otherwise, an error is thrown.
    *
    * @param {FilterableFileProps} filters - The filters to apply on the retrieved files.
    * @param {FindConfig<FileDTO>} config -
@@ -159,7 +205,11 @@ export interface IFileModuleService extends IModuleService {
   ): Promise<FileDTO[]>
 
   /**
-   * This method is used to list files and their count. It only supports filtering by ID.
+   * This method is used to list files with downloadable URLs and their count, along with the assets that record them. It only
+   * supports filtering by ID. To list files by other filters, use {@link listAndCountAssets}.
+   *
+   * If a file's asset was stored by a File Module Provider other than the configured one, the URL is the asset's
+   * if it's public. Otherwise, an error is thrown.
    *
    * @param {FilterableFileProps} filters - The filters to apply on the retrieved files.
    * @param {FindConfig<FileDTO>} config -
@@ -218,4 +268,261 @@ export interface IFileModuleService extends IModuleService {
     url: string
     fileKey: string
   }>
+
+  /**
+   * This method retrieves an asset by its ID.
+   *
+   * @since 2.26.0
+   *
+   * @param {string} id - The ID of the asset.
+   * @param {FindConfig<AssetDTO>} config - The configurations determining how the asset is retrieved. Its properties, such as `select` or `relations`, accept the
+   * attributes or relations associated with an asset.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<AssetDTO>} The retrieved asset.
+   *
+   * @example
+   * const asset = await fileModuleService.retrieveAsset("asset_123")
+   */
+  retrieveAsset(
+    id: string,
+    config?: FindConfig<AssetDTO>,
+    sharedContext?: Context
+  ): Promise<AssetDTO>
+
+  /**
+   * This method retrieves a list of assets based on optional filters and configuration.
+   *
+   * @since 2.26.0
+   *
+   * @param {FilterableAssetProps} filters - The filters to apply on the retrieved assets.
+   * @param {FindConfig<AssetDTO>} config - The configurations determining how the assets are retrieved. Its properties, such as `select` or `relations`, accept the
+   * attributes or relations associated with an asset.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<AssetDTO[]>} The list of assets.
+   *
+   * @example
+   * const assets = await fileModuleService.listAssets({
+   *   mime_type: "image/png",
+   * })
+   */
+  listAssets(
+    filters?: FilterableAssetProps,
+    config?: FindConfig<AssetDTO>,
+    sharedContext?: Context
+  ): Promise<AssetDTO[]>
+
+  /**
+   * This method retrieves a paginated list of assets along with the total count of available assets satisfying the provided filters.
+   *
+   * @since 2.26.0
+   *
+   * @param {FilterableAssetProps} filters - The filters to apply on the retrieved assets.
+   * @param {FindConfig<AssetDTO>} config - The configurations determining how the assets are retrieved. Its properties, such as `select` or `relations`, accept the
+   * attributes or relations associated with an asset.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<[AssetDTO[], number]>} The list of assets along with their total count.
+   *
+   * @example
+   * const [assets, count] = await fileModuleService.listAndCountAssets(
+   *   {},
+   *   { take: 20, skip: 0 }
+   * )
+   */
+  listAndCountAssets(
+    filters?: FilterableAssetProps,
+    config?: FindConfig<AssetDTO>,
+    sharedContext?: Context
+  ): Promise<[AssetDTO[], number]>
+
+  /**
+   * This method updates existing assets. Only the filename, alternative text, and metadata can be updated. Any other
+   * attribute is ignored.
+   *
+   * @since 2.26.0
+   *
+   * @param {UpdateAssetDTO[]} data - The attributes to update in the assets.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<AssetDTO[]>} The updated assets.
+   *
+   * @example
+   * const [asset] = await fileModuleService.updateAssets([{
+   *   id: "asset_123",
+   *   alt_text: "A blue shirt",
+   * }])
+   */
+  updateAssets(
+    data: UpdateAssetDTO[],
+    sharedContext?: Context
+  ): Promise<AssetDTO[]>
+
+  /**
+   * This method updates an existing asset. Only the filename, alternative text, and metadata can be updated. Any other
+   * attribute is ignored.
+   *
+   * @since 2.26.0
+   *
+   * @param {UpdateAssetDTO} data - The attributes to update in the asset.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<AssetDTO>} The updated asset.
+   *
+   * @example
+   * const asset = await fileModuleService.updateAssets({
+   *   id: "asset_123",
+   *   alt_text: "A blue shirt",
+   * })
+   */
+  updateAssets(data: UpdateAssetDTO, sharedContext?: Context): Promise<AssetDTO>
+
+  /**
+   * This method records that other records use assets, which prevents the assets from being deleted. If a reference already exists,
+   * the existing one is returned.
+   *
+   * The module doesn't know when the record that uses an asset is deleted. So, delete the record's references yourself
+   * using {@link deleteAssetReferences}.
+   *
+   * @since 2.26.0
+   *
+   * @param {CreateAssetReferenceDTO[]} data - The asset references to be created.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<AssetReferenceDTO[]>} The created or existing asset references, in the same order as the passed data.
+   *
+   * @example
+   * const [reference] = await fileModuleService.createAssetReferences([{
+   *   asset_id: "asset_123",
+   *   reference: "brand",
+   *   reference_id: "brand_123",
+   * }])
+   */
+  createAssetReferences(
+    data: CreateAssetReferenceDTO[],
+    sharedContext?: Context
+  ): Promise<AssetReferenceDTO[]>
+
+  /**
+   * This method records that another record uses an asset, which prevents the asset from being deleted. If the reference already exists,
+   * the existing one is returned.
+   *
+   * The module doesn't know when the record that uses the asset is deleted. So, delete the record's references yourself
+   * using {@link deleteAssetReferences}.
+   *
+   * @since 2.26.0
+   *
+   * @param {CreateAssetReferenceDTO} data - The asset reference to be created.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<AssetReferenceDTO>} The created or existing asset reference.
+   *
+   * @example
+   * const reference = await fileModuleService.createAssetReferences({
+   *   asset_id: "asset_123",
+   *   reference: "brand",
+   *   reference_id: "brand_123",
+   * })
+   */
+  createAssetReferences(
+    data: CreateAssetReferenceDTO,
+    sharedContext?: Context
+  ): Promise<AssetReferenceDTO>
+
+  /**
+   * This method retrieves a list of asset references based on optional filters and configuration.
+   *
+   * @since 2.26.0
+   *
+   * @param {FilterableAssetReferenceProps} filters - The filters to apply on the retrieved asset references.
+   * @param {FindConfig<AssetReferenceDTO>} config - The configurations determining how the asset references are retrieved. Its properties, such as `select` or `relations`, accept the
+   * attributes or relations associated with an asset reference.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<AssetReferenceDTO[]>} The list of asset references.
+   *
+   * @example
+   * const references = await fileModuleService.listAssetReferences({
+   *   reference: "brand",
+   *   reference_id: "brand_123",
+   * })
+   */
+  listAssetReferences(
+    filters?: FilterableAssetReferenceProps,
+    config?: FindConfig<AssetReferenceDTO>,
+    sharedContext?: Context
+  ): Promise<AssetReferenceDTO[]>
+
+  /**
+   * This method retrieves a paginated list of asset references along with the total count of available asset references satisfying the provided filters.
+   *
+   * @since 2.26.0
+   *
+   * @param {FilterableAssetReferenceProps} filters - The filters to apply on the retrieved asset references.
+   * @param {FindConfig<AssetReferenceDTO>} config - The configurations determining how the asset references are retrieved. Its properties, such as `select` or `relations`, accept the
+   * attributes or relations associated with an asset reference.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<[AssetReferenceDTO[], number]>} The list of asset references along with their total count.
+   *
+   * @example
+   * const [references, count] = await fileModuleService.listAndCountAssetReferences(
+   *   { asset_id: "asset_123" },
+   *   { take: 20, skip: 0 }
+   * )
+   */
+  listAndCountAssetReferences(
+    filters?: FilterableAssetReferenceProps,
+    config?: FindConfig<AssetReferenceDTO>,
+    sharedContext?: Context
+  ): Promise<[AssetReferenceDTO[], number]>
+
+  /**
+   * This method counts how many records of each data model use the specified assets. Data models that don't use an asset
+   * are omitted, so an asset without references has no counts.
+   *
+   * @since 2.26.0
+   *
+   * @param {AssetReferenceCountFilters} filters - The assets to count the references of.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<AssetReferenceCountDTO[]>} The number of references per asset and data model.
+   *
+   * @example
+   * const counts = await fileModuleService.listAssetReferenceCounts({
+   *   asset_id: ["asset_123", "asset_321"],
+   * })
+   * // [{ asset_id: "asset_123", reference: "product_image", count: 2 }]
+   */
+  listAssetReferenceCounts(
+    filters: AssetReferenceCountFilters,
+    sharedContext?: Context
+  ): Promise<AssetReferenceCountDTO[]>
+
+  /**
+   * This method permanently deletes asset references, either by their IDs or by filters. The assets aren't deleted. Call it when
+   * a record stops using its assets, or when the record is deleted. If there are no matching references, it does nothing.
+   *
+   * @since 2.26.0
+   *
+   * @param {string | string[] | FilterableAssetReferenceProps | FilterableAssetReferenceProps[]} idsOrSelector - The IDs of the asset references, or the filters that
+   * specify which ones to delete. If you pass multiple filters, the references that match any of them are deleted.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<void>} Resolves when the asset references are deleted successfully.
+   *
+   * @example
+   * To delete all references of a record:
+   *
+   * ```ts
+   * await fileModuleService.deleteAssetReferences({
+   *   reference: "brand",
+   *   reference_id: "brand_123",
+   * })
+   * ```
+   *
+   * To delete references by their IDs:
+   *
+   * ```ts
+   * await fileModuleService.deleteAssetReferences(["assetref_123"])
+   * ```
+   */
+  deleteAssetReferences(
+    idsOrSelector:
+      | string
+      | string[]
+      | FilterableAssetReferenceProps
+      | FilterableAssetReferenceProps[],
+    sharedContext?: Context
+  ): Promise<void>
 }
