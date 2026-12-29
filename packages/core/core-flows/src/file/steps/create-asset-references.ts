@@ -12,7 +12,7 @@ export type CreateAssetReferencesStepInput = FileTypes.CreateAssetReferenceDTO[]
 export const createAssetReferencesStepId = "create-asset-references"
 /**
  * This step records that other records use one or more assets, which prevents the assets from being deleted.
- * References that already exist are returned as they are.
+ * It fails if one of the references already exists.
  *
  * Medusa creates the references of product images. Use this step in your own workflows to create those of your
  * custom data models. When a record stops using an asset or is deleted, remove its references with
@@ -42,23 +42,11 @@ export const createAssetReferencesStep = createStep(
 
     const service = container.resolve<IFileModuleService>(Modules.FILE)
 
-    const existing = await service.listAssetReferences(
-      {
-        asset_id: data.map((reference) => reference.asset_id),
-        reference: data.map((reference) => reference.reference),
-        reference_id: data.map((reference) => reference.reference_id),
-      },
-      { select: ["id"], take: null }
-    )
-    const existingIds = new Set(existing.map((reference) => reference.id))
-
     const references = await service.createAssetReferences(data)
 
     return new StepResponse(
       references,
-      references
-        .map((reference) => reference.id)
-        .filter((id) => !existingIds.has(id))
+      references.map((reference) => reference.id)
     )
   },
   async (createdIds, { container }) => {

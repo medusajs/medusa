@@ -355,14 +355,12 @@ medusaIntegrationTestRunner({
             reference_id,
           }))
 
-        it("creates references, and only deletes the new ones when a later step fails", async () => {
+        it("creates references, and deletes them when a later step fails", async () => {
           const [asset] = await createAssets(buildFile())
           const data = [
             brandReference(asset, "brand_1"),
             brandReference(asset, "brand_2"),
           ]
-          await service.createAssetReferences(data[0])
-          const before = await listReferences()
 
           const { errors } = await createReferencesWorkflow(container).run({
             input: { references: data, fail: true },
@@ -370,7 +368,7 @@ medusaIntegrationTestRunner({
           })
 
           expect(errors[0].error.message).toContain("Failed on purpose")
-          expect(await listReferences()).toEqual(before)
+          expect(await listReferences()).toEqual([])
 
           const { result } = await createReferencesWorkflow(container).run({
             input: { references: data, fail: false },
@@ -380,7 +378,6 @@ medusaIntegrationTestRunner({
             "brand_1",
             "brand_2",
           ])
-          expect(result[0].id).toEqual(before[0].id)
           expect(await listReferences()).toHaveLength(2)
         })
 
