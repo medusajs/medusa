@@ -2,6 +2,7 @@ import { MedusaModule } from "@medusajs/framework/modules-sdk"
 import type { IFileModuleService } from "@medusajs/framework/types"
 import {
   ContainerRegistrationKeys,
+  deduplicate,
   Modules,
   PRODUCT_IMAGE_ASSET_REFERENCE,
   promiseAll,
@@ -82,10 +83,10 @@ export const syncProductImageAssetReferencesStep = createStep(
       filters: { product_id: data.product_ids },
     })
 
-    const imageIds = deduplicate(
-        ...images.map((image) => image.id),
-        ...(data.previous_image_ids ?? []),
-    )
+    const imageIds = deduplicate([
+      ...images.map((image) => image.id),
+      ...(data.previous_image_ids ?? []),
+    ])
 
     if (!imageIds.length) {
       return new StepResponse(void 0)
