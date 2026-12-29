@@ -197,6 +197,26 @@ medusaIntegrationTestRunner({
         expect(error.response.data.message).toContain("product:read")
       })
 
+      it("requires the product and variant read policies to list a variant's images", async () => {
+        const url = "/admin/products/prod_1/variants/variant_1/images"
+
+        const withoutPolicies = await api
+          .get(url, customerReaderHeaders)
+          .catch((e) => e)
+        expect(withoutPolicies.response.status).toEqual(403)
+
+        const withoutVariantRead = await api
+          .get(url, unscopedReaderHeaders)
+          .catch((e) => e)
+        expect(withoutVariantRead.response.status).toEqual(403)
+        expect(withoutVariantRead.response.data.message).toContain(
+          "product_variant:read"
+        )
+
+        const superAdmin = await api.get(url, adminHeaders)
+        expect(superAdmin.status).toEqual(200)
+      })
+
       it("lets an actor with no assignments read and update itself, but not other users", async () => {
         const me = await api.get("/admin/users/me", noRolesHeaders)
         expect(me.status).toEqual(200)

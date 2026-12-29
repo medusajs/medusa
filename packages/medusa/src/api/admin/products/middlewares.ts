@@ -33,6 +33,7 @@ import {
   AdminGetProductOptionsParams,
   AdminGetProductParams,
   AdminGetProductsParams,
+  AdminGetProductVariantImagesParams,
   AdminGetProductVariantParams,
   AdminImportProducts,
   AdminLinkProductOptions,
@@ -416,6 +417,26 @@ export const adminProductRoutesMiddlewares: MiddlewareRoute[] = [
         },
       ]),
       validateAndTransformBody(AdminBatchImageVariant),
+    ],
+  },
+  {
+    method: ["GET"],
+    matcher: "/admin/products/:id/variants/:variant_id/images",
+    middlewares: [
+      authorize([
+        {
+          resource: Entities.product_variant,
+          operation: PolicyOperation.read,
+        },
+        {
+          resource: Entities.product,
+          operation: PolicyOperation.read,
+        },
+      ]),
+      validateAndTransformQuery(
+        AdminGetProductVariantImagesParams,
+        QueryConfig.listVariantImageConfig
+      ),
     ],
   },
   {

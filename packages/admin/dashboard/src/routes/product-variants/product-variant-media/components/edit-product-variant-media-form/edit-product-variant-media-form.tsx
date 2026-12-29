@@ -1,5 +1,6 @@
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Plus, ThumbnailBadge } from "@medusajs/icons"
+import { HttpTypes } from "@medusajs/types"
 import { Button, Checkbox, clx, CommandBar, toast, Tooltip } from "@medusajs/ui"
 import { Fragment, useCallback, useState } from "react"
 import { useForm } from "react-hook-form"
@@ -32,37 +33,31 @@ type MediaSchemaType = z.infer<typeof MediaSchema>
  */
 type ProductVariantMediaViewProps = {
   variant: ExtendedVariant
+  variantImages: HttpTypes.AdminProductImage[]
 }
 
 export const EditProductVariantMediaForm = ({
   variant,
+  variantImages,
 }: ProductVariantMediaViewProps) => {
   const { t } = useTranslation()
   const { handleSuccess } = useRouteModal()
 
   const allProductImages = variant.product?.images || []
-  const allVariantImages = (variant.images || []).filter((image) =>
-    image.variants?.some((imageVariant) => imageVariant.id === variant.id)
-  )
-
-  const unassociatedImages = allProductImages.filter(
-    (image) =>
-      !image.variants?.some((imageVariant) => imageVariant.id === variant.id)
-  )
 
   const [selection, setSelection] = useState<Record<string, true>>({})
   const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
   const form = useForm<MediaSchemaType>({
     defaultValues: {
-      image_ids: allVariantImages.map((image) => image.id!),
+      image_ids: variantImages.map((image) => image.id!),
       thumbnail: variant.thumbnail,
     },
     resolver: zodResolver(MediaSchema),
   })
 
   const formImageIds = form.watch("image_ids")
-  const availableImages = unassociatedImages.filter(
+  const availableImages = allProductImages.filter(
     (image) => !formImageIds.includes(image.id!)
   )
 
@@ -77,7 +72,7 @@ export const EditProductVariantMediaForm = ({
   )
 
   const handleSubmit = form.handleSubmit(async (data) => {
-    const currentVariantImageIds = allVariantImages.map((image) => image.id!)
+    const currentVariantImageIds = variantImages.map((image) => image.id!)
     const newVariantImageIds = data.image_ids
 
     const imagesToAdd = newVariantImageIds.filter(
@@ -182,7 +177,7 @@ export const EditProductVariantMediaForm = ({
     variant.thumbnail &&
     Object.keys(selection).length === 1 &&
     selectedImageThumbnail ===
-      variant.images?.find((image) => image.id === Object.keys(selection)[0])
+      allProductImages.find((image) => image.id === Object.keys(selection)[0])
         ?.url
 
   return (
