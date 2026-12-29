@@ -1,1 +1,140 @@
-{}
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "지역 선택",
+      "chooseSalesChannelHint": "판매 채널 선택",
+      "selectSalesChannel": "판매 채널 선택",
+      "emailHint": "주문에 연결할 이메일을 입력하세요",
+      "emailDisabledTooltip": "고객을 선택한 경우 이메일을 변경할 수 없습니다",
+      "customerHint": "기존 고객을 선택하세요",
+      "selectCustomer": "고객 선택"
+    },
+    "validation": {
+      "customerOrEmailRequired": "고객 또는 이메일을 입력해야 합니다",
+      "shippingAddressRequired": "배송 주소가 필요합니다",
+      "billingAddressRequired": "청구 주소가 필요합니다"
+    },
+    "header": "임시 주문 #{{displayId}}",
+    "total": "합계",
+    "deleteDraftOrder": "임시 주문 삭제",
+    "convertToOrder": "주문으로 전환",
+    "convertWarning": "이 임시 주문을 주문으로 전환하려고 합니다. 이 작업은 취소할 수 없습니다.",
+    "convertSuccessToast": "임시 주문이 주문으로 전환되었습니다",
+    "jsonDescription": "임시 주문의 JSON 표현을 확인합니다.",
+    "loading": "임시 주문 데이터를 불러오는 중입니다. 잠시만 기다려 주세요...",
+    "numberInput": {
+      "decrease": "{{step}}만큼 감소",
+      "increase": "{{step}}만큼 증가"
+    },
+    "pendingEdit": {
+      "noChanges": "이 임시 주문에는 변경 사항이 없는 보류 중인 편집이 있습니다. 아래를 클릭하여 취소하거나, 메뉴 중 하나를 열어 변경을 시작하세요.",
+      "withChanges": "이 임시 주문에는 변경 사항이 있는 보류 중인 편집이 있습니다. 아래를 클릭하여 취소하거나, 계속 진행하여 편집을 완료하세요."
+    },
+    "edit": {
+      "requestError": "주문 편집 요청에 실패했습니다: {{message}}",
+      "confirmError": "주문 편집 확인에 실패했습니다: {{message}}"
+    },
+    "activity": {
+      "created": "임시 주문이 생성됨",
+      "transferred": "이전됨",
+      "transferredDescription": "임시 주문이 이전됨",
+      "customerUpdated": "고객이 업데이트됨",
+      "salesChannelUpdated": "판매 채널이 업데이트됨",
+      "items": {
+        "updated": "항목이 업데이트됨",
+        "added": "항목이 추가됨",
+        "removed": "항목이 제거됨",
+        "addedCount_other": "{{count}}개 항목을 추가함",
+        "removedCount_other": "{{count}}개 항목을 제거함"
+      },
+      "shipping": {
+        "updated": "배송 방법이 업데이트됨",
+        "added": "배송 방법이 추가됨",
+        "removed": "배송 방법이 제거됨",
+        "addedCount_other": "{{count}}개 배송 방법을 추가함",
+        "removedCount_other": "{{count}}개 배송 방법을 제거함"
+      },
+      "promotions": {
+        "updated": "프로모션이 업데이트됨",
+        "added": "프로모션이 추가됨",
+        "removed": "프로모션이 제거됨",
+        "addedCount_other": "{{count}}개 프로모션을 추가함",
+        "removedCount_other": "{{count}}개 프로모션을 제거함"
+      }
+    },
+    "addresses": {
+      "billing": "청구 주소",
+      "shippingHint": "배송에 사용되는 주소",
+      "billingHint": "청구에 사용되는 주소",
+      "sameAsShippingHint": "청구 및 배송에 같은 주소 사용",
+      "savedAddressesLabel": "저장된 주소",
+      "savedAddressesHint": "고객의 저장된 주소 중 하나를 선택하세요.",
+      "selectShippingAddress": "배송 주소 선택",
+      "selectBillingAddress": "청구 주소 선택",
+      "editShippingDescription": "임시 주문의 배송 주소를 편집합니다",
+      "editBillingDescription": "임시 주문의 청구 주소를 편집합니다"
+    },
+    "email": {
+      "description": "임시 주문의 이메일을 편집합니다"
+    },
+    "metadata": {
+      "description": "임시 주문에 메타데이터를 추가합니다."
+    },
+    "salesChannel": {
+      "description": "임시 주문이 연결된 판매 채널을 업데이트합니다"
+    },
+    "transferOwnership": {
+      "description": "이 임시 주문의 소유권을 새 고객에게 이전합니다",
+      "currentOwnerHint": "현재 이 임시 주문에 연결된 고객입니다.",
+      "newCustomerLabel": "새 고객",
+      "newCustomerHint": "이 임시 주문을 이전할 고객입니다."
+    },
+    "promotions": {
+      "edit": "프로모션 편집",
+      "applyLabel": "프로모션 적용",
+      "applyHint": "주문에 적용할 프로모션을 관리합니다."
+    },
+    "items": {
+      "edit": "항목 편집",
+      "editCustomItems": "사용자 지정 항목 편집",
+      "description": "임시 주문의 항목을 편집합니다",
+      "hint": "제품 카탈로그에서 항목을 선택하세요.",
+      "search": "항목 검색",
+      "emptyHeading": "이 주문에는 항목이 없습니다",
+      "emptyDescription": "항목을 추가하여 시작하세요.",
+      "notFoundHeading": "항목을 찾을 수 없음",
+      "notFoundDescription": "\"{{query}}\"에 대한 항목을 찾을 수 없습니다.",
+      "addVariantsHint": "주문에 추가할 제품 변형을 선택하세요.",
+      "update": "항목 업데이트",
+      "stock": "재고",
+      "available": "{{quantity}} 사용 가능",
+      "customItemDescription": "주문에 사용자 지정 항목을 추가합니다. 기존 제품과 연결되지 않은 새 항목 행이 추가됩니다.",
+      "titleHint": "항목의 제목을 입력하세요",
+      "unitPriceHint": "항목의 단가를 입력하세요",
+      "quantityHint": "항목의 수량을 입력하세요",
+      "add": "항목 추가"
+    },
+    "shipping": {
+      "edit": "배송 편집",
+      "add": "배송 추가",
+      "noItems": "이 임시 주문에는 현재 항목이 없습니다. 배송을 추가하기 전에 주문에 항목을 추가하세요.",
+      "hint": "주문의 항목에 사용할 배송 방법을 선택하세요.",
+      "action": "작업",
+      "addOption": "배송 옵션 추가",
+      "removeOption": "배송 옵션 제거",
+      "update": "업데이트",
+      "methodHint": "선택한 배송 프로필에 배송 방법을 추가합니다. 아래 미리보기에서 이 방법으로 배송될 항목을 확인할 수 있습니다.",
+      "itemsToShipLabel": "배송할 항목",
+      "itemsToShipHint": "선택한 배송 프로필의 항목입니다.",
+      "locationHint": "항목을 배송할 위치를 선택하세요.",
+      "selectLocation": "위치 선택",
+      "chooseLocationAndProfileFirst": "먼저 위치와 배송 프로필을 선택하세요.",
+      "chooseLocationFirst": "먼저 위치를 선택하세요.",
+      "chooseProfileFirst": "먼저 배송 프로필을 선택하세요.",
+      "optionHint": "사용할 배송 옵션을 선택하세요.",
+      "selectOption": "배송 옵션 선택",
+      "customAmountLabel": "사용자 지정 금액",
+      "customAmountHint": "배송 옵션의 사용자 지정 금액을 설정하세요."
+    }
+  }
+}

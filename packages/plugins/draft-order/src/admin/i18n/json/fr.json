@@ -1,1 +1,146 @@
-{}
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Sélectionner une région",
+      "chooseSalesChannelHint": "Choisir un canal de vente",
+      "selectSalesChannel": "Sélectionner un canal de vente",
+      "emailHint": "Saisissez un e-mail à associer à la commande",
+      "emailDisabledTooltip": "Vous ne pouvez pas modifier l'e-mail lorsqu'un client est sélectionné",
+      "customerHint": "Choisir un client existant",
+      "selectCustomer": "Sélectionner un client"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Un client ou un e-mail doit être fourni",
+      "shippingAddressRequired": "L'adresse de livraison est obligatoire",
+      "billingAddressRequired": "L'adresse de facturation est obligatoire"
+    },
+    "header": "Brouillon de commande #{{displayId}}",
+    "total": "Total",
+    "deleteDraftOrder": "Supprimer le brouillon de commande",
+    "convertToOrder": "Convertir en commande",
+    "convertWarning": "Vous êtes sur le point de convertir ce brouillon de commande en commande. Cette action ne peut pas être annulée.",
+    "convertSuccessToast": "Brouillon de commande converti en commande",
+    "jsonDescription": "Afficher la représentation JSON du brouillon de commande.",
+    "loading": "Chargement des données du brouillon de commande, veuillez patienter...",
+    "numberInput": {
+      "decrease": "Diminuer de {{step}}",
+      "increase": "Augmenter de {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Une modification en attente, sans changement, existe sur ce brouillon de commande. Cliquez ci-dessous pour l'annuler, ou ouvrez l'un des menus pour commencer à apporter des modifications.",
+      "withChanges": "Une modification en attente, avec des changements, existe sur ce brouillon de commande. Cliquez ci-dessous pour l'annuler, ou poursuivez la modification pour la finaliser."
+    },
+    "edit": {
+      "requestError": "Échec de la demande de modification de la commande : {{message}}",
+      "confirmError": "Échec de la confirmation de la modification de la commande : {{message}}"
+    },
+    "activity": {
+      "created": "Brouillon de commande créé",
+      "transferred": "Transféré",
+      "transferredDescription": "Brouillon de commande transféré",
+      "customerUpdated": "Client mis à jour",
+      "salesChannelUpdated": "Canal de vente mis à jour",
+      "items": {
+        "updated": "Articles mis à jour",
+        "added": "Articles ajoutés",
+        "removed": "Articles supprimés",
+        "addedCount_one": "{{count}} article ajouté",
+        "addedCount_other": "{{count}} articles ajoutés",
+        "removedCount_one": "{{count}} article supprimé",
+        "removedCount_other": "{{count}} articles supprimés"
+      },
+      "shipping": {
+        "updated": "Modes de livraison mis à jour",
+        "added": "Modes de livraison ajoutés",
+        "removed": "Modes de livraison supprimés",
+        "addedCount_one": "{{count}} mode de livraison ajouté",
+        "addedCount_other": "{{count}} modes de livraison ajoutés",
+        "removedCount_one": "{{count}} mode de livraison supprimé",
+        "removedCount_other": "{{count}} modes de livraison supprimés"
+      },
+      "promotions": {
+        "updated": "Promotions mises à jour",
+        "added": "Promotions ajoutées",
+        "removed": "Promotions supprimées",
+        "addedCount_one": "{{count}} promotion ajoutée",
+        "addedCount_other": "{{count}} promotions ajoutées",
+        "removedCount_one": "{{count}} promotion supprimée",
+        "removedCount_other": "{{count}} promotions supprimées"
+      }
+    },
+    "addresses": {
+      "billing": "Facturation",
+      "shippingHint": "Adresse utilisée pour la livraison",
+      "billingHint": "Adresse utilisée pour la facturation",
+      "sameAsShippingHint": "Utiliser la même adresse pour la facturation et la livraison",
+      "savedAddressesLabel": "Adresses enregistrées",
+      "savedAddressesHint": "Choisissez l'une des adresses enregistrées du client.",
+      "selectShippingAddress": "Sélectionner l'adresse de livraison",
+      "selectBillingAddress": "Sélectionner l'adresse de facturation",
+      "editShippingDescription": "Modifier l'adresse de livraison du brouillon de commande",
+      "editBillingDescription": "Modifier l'adresse de facturation du brouillon de commande"
+    },
+    "email": {
+      "description": "Modifier l'e-mail du brouillon de commande"
+    },
+    "metadata": {
+      "description": "Ajouter des métadonnées au brouillon de commande."
+    },
+    "salesChannel": {
+      "description": "Mettre à jour le canal de vente associé au brouillon de commande"
+    },
+    "transferOwnership": {
+      "description": "Transférer la propriété de ce brouillon de commande à un nouveau client",
+      "currentOwnerHint": "Le client actuellement associé à ce brouillon de commande.",
+      "newCustomerLabel": "Nouveau client",
+      "newCustomerHint": "Le client auquel transférer ce brouillon de commande."
+    },
+    "promotions": {
+      "edit": "Modifier les promotions",
+      "applyLabel": "Appliquer les promotions",
+      "applyHint": "Gérer les promotions à appliquer à la commande."
+    },
+    "items": {
+      "edit": "Modifier les articles",
+      "editCustomItems": "Modifier les articles personnalisés",
+      "description": "Modifier les articles du brouillon de commande",
+      "hint": "Choisissez des articles dans le catalogue produits.",
+      "search": "Rechercher des articles",
+      "emptyHeading": "Cette commande ne contient aucun article",
+      "emptyDescription": "Ajoutez des articles à la commande pour commencer.",
+      "notFoundHeading": "Aucun article trouvé",
+      "notFoundDescription": "Aucun article trouvé pour « {{query}} ».",
+      "addVariantsHint": "Choisissez les variantes de produit à ajouter à la commande.",
+      "update": "Mettre à jour les articles",
+      "stock": "Stock",
+      "available": "{{quantity}} disponible(s)",
+      "customItemDescription": "Ajoutez un article personnalisé à la commande. Cela crée une nouvelle ligne d'article non associée à un produit existant.",
+      "titleHint": "Saisissez le titre de l'article",
+      "unitPriceHint": "Saisissez le prix unitaire de l'article",
+      "quantityHint": "Saisissez la quantité de l'article",
+      "add": "Ajouter un article"
+    },
+    "shipping": {
+      "edit": "Modifier la livraison",
+      "add": "Ajouter une livraison",
+      "noItems": "Ce brouillon de commande ne contient actuellement aucun article. Ajoutez des articles à la commande avant d'ajouter une livraison.",
+      "hint": "Choisissez le ou les modes de livraison à utiliser pour les articles de la commande.",
+      "action": "Action",
+      "addOption": "Ajouter une option de livraison",
+      "removeOption": "Supprimer l'option de livraison",
+      "update": "Mettre à jour",
+      "methodHint": "Ajoutez un mode de livraison pour le profil de livraison sélectionné. Vous pouvez voir les articles qui seront expédiés avec ce mode dans l'aperçu ci-dessous.",
+      "itemsToShipLabel": "Articles à expédier",
+      "itemsToShipHint": "Articles avec le profil de livraison sélectionné.",
+      "locationHint": "Choisissez l'emplacement d'où expédier les articles.",
+      "selectLocation": "Sélectionner un emplacement",
+      "chooseLocationAndProfileFirst": "Choisissez d'abord un emplacement et un profil de livraison.",
+      "chooseLocationFirst": "Choisissez d'abord un emplacement.",
+      "chooseProfileFirst": "Choisissez d'abord un profil de livraison.",
+      "optionHint": "Choisissez l'option de livraison à utiliser.",
+      "selectOption": "Sélectionner une option de livraison",
+      "customAmountLabel": "Montant personnalisé",
+      "customAmountHint": "Définir un montant personnalisé pour l'option de livraison."
+    }
+  }
+}

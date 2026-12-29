@@ -1,1 +1,158 @@
-{}
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Pasirinkite regioną",
+      "chooseSalesChannelHint": "Pasirinkite pardavimo kanalą",
+      "selectSalesChannel": "Pasirinkite pardavimo kanalą",
+      "emailHint": "Įveskite el. paštą, kuris bus susietas su užsakymu",
+      "emailDisabledTooltip": "Negalite keisti el. pašto, kai pasirinktas klientas",
+      "customerHint": "Pasirinkite esamą klientą",
+      "selectCustomer": "Pasirinkite klientą"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Būtina nurodyti klientą arba el. paštą",
+      "shippingAddressRequired": "Būtinas siuntimo adresas",
+      "billingAddressRequired": "Būtinas sąskaitos adresas"
+    },
+    "header": "Užsakymo juodraštis #{{displayId}}",
+    "total": "Iš viso",
+    "deleteDraftOrder": "Ištrinti užsakymo juodraštį",
+    "convertToOrder": "Konvertuoti į užsakymą",
+    "convertWarning": "Ketinate konvertuoti šį užsakymo juodraštį į užsakymą. Šio veiksmo atšaukti negalima.",
+    "convertSuccessToast": "Užsakymo juodraštis konvertuotas į užsakymą",
+    "jsonDescription": "Peržiūrėkite užsakymo juodraščio JSON atvaizdavimą.",
+    "loading": "Kraunami užsakymo juodraščio duomenys, palaukite...",
+    "numberInput": {
+      "decrease": "Sumažinti per {{step}}",
+      "increase": "Padidinti per {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Šiam užsakymo juodraščiui yra laukiantis redagavimas be pakeitimų. Spustelėkite žemiau, kad jį atšauktumėte, arba atidarykite vieną iš meniu, kad pradėtumėte keisti.",
+      "withChanges": "Šiam užsakymo juodraščiui yra laukiantis redagavimas su pakeitimais. Spustelėkite žemiau, kad jį atšauktumėte, arba tęskite redagavimą, kad jį užbaigtumėte."
+    },
+    "edit": {
+      "requestError": "Nepavyko pateikti užsakymo redagavimo užklausos: {{message}}",
+      "confirmError": "Nepavyko patvirtinti užsakymo redagavimo: {{message}}"
+    },
+    "activity": {
+      "created": "Užsakymo juodraštis sukurtas",
+      "transferred": "Perduota",
+      "transferredDescription": "Užsakymo juodraštis perduotas",
+      "customerUpdated": "Klientas atnaujintas",
+      "salesChannelUpdated": "Pardavimo kanalas atnaujintas",
+      "items": {
+        "updated": "Prekės atnaujintos",
+        "added": "Prekės pridėtos",
+        "removed": "Prekės pašalintos",
+        "addedCount_one": "Pridėta {{count}} prekė",
+        "addedCount_few": "Pridėtos {{count}} prekės",
+        "addedCount_many": "Pridėta {{count}} prekės",
+        "addedCount_other": "Pridėta {{count}} prekių",
+        "removedCount_one": "Pašalinta {{count}} prekė",
+        "removedCount_few": "Pašalintos {{count}} prekės",
+        "removedCount_many": "Pašalinta {{count}} prekės",
+        "removedCount_other": "Pašalinta {{count}} prekių"
+      },
+      "shipping": {
+        "updated": "Siuntimo būdai atnaujinti",
+        "added": "Siuntimo būdai pridėti",
+        "removed": "Siuntimo būdai pašalinti",
+        "addedCount_one": "Pridėtas {{count}} siuntimo būdas",
+        "addedCount_few": "Pridėti {{count}} siuntimo būdai",
+        "addedCount_many": "Pridėta {{count}} siuntimo būdo",
+        "addedCount_other": "Pridėta {{count}} siuntimo būdų",
+        "removedCount_one": "Pašalintas {{count}} siuntimo būdas",
+        "removedCount_few": "Pašalinti {{count}} siuntimo būdai",
+        "removedCount_many": "Pašalinta {{count}} siuntimo būdo",
+        "removedCount_other": "Pašalinta {{count}} siuntimo būdų"
+      },
+      "promotions": {
+        "updated": "Akcijos atnaujintos",
+        "added": "Akcijos pridėtos",
+        "removed": "Akcijos pašalintos",
+        "addedCount_one": "Pridėta {{count}} akcija",
+        "addedCount_few": "Pridėtos {{count}} akcijos",
+        "addedCount_many": "Pridėta {{count}} akcijos",
+        "addedCount_other": "Pridėta {{count}} akcijų",
+        "removedCount_one": "Pašalinta {{count}} akcija",
+        "removedCount_few": "Pašalintos {{count}} akcijos",
+        "removedCount_many": "Pašalinta {{count}} akcijos",
+        "removedCount_other": "Pašalinta {{count}} akcijų"
+      }
+    },
+    "addresses": {
+      "billing": "Adresas sąskaitoms",
+      "shippingHint": "Adresas, naudojamas siuntimui",
+      "billingHint": "Adresas, naudojamas sąskaitoms",
+      "sameAsShippingHint": "Naudoti tą patį adresą sąskaitoms ir siuntimui",
+      "savedAddressesLabel": "Išsaugoti adresai",
+      "savedAddressesHint": "Pasirinkite vieną iš kliento išsaugotų adresų.",
+      "selectShippingAddress": "Pasirinkite siuntimo adresą",
+      "selectBillingAddress": "Pasirinkite sąskaitos adresą",
+      "editShippingDescription": "Redaguoti užsakymo juodraščio siuntimo adresą",
+      "editBillingDescription": "Redaguoti užsakymo juodraščio sąskaitos adresą"
+    },
+    "email": {
+      "description": "Redaguoti užsakymo juodraščio el. paštą"
+    },
+    "metadata": {
+      "description": "Pridėti metaduomenų prie užsakymo juodraščio."
+    },
+    "salesChannel": {
+      "description": "Atnaujinti, su kuriuo pardavimo kanalu susijęs šis užsakymo juodraštis"
+    },
+    "transferOwnership": {
+      "description": "Perduoti šio užsakymo juodraščio nuosavybę naujam klientui",
+      "currentOwnerHint": "Klientas, kuris šiuo metu susietas su šiuo užsakymo juodraščiu.",
+      "newCustomerLabel": "Naujas klientas",
+      "newCustomerHint": "Klientas, kuriam bus perduotas šis užsakymo juodraštis."
+    },
+    "promotions": {
+      "edit": "Redaguoti akcijas",
+      "applyLabel": "Taikyti akcijas",
+      "applyHint": "Tvarkykite akcijas, kurios turėtų būti taikomos užsakymui."
+    },
+    "items": {
+      "edit": "Redaguoti prekes",
+      "editCustomItems": "Redaguoti individualias prekes",
+      "description": "Redaguokite užsakymo juodraščio prekes",
+      "hint": "Pasirinkite prekes iš produktų katalogo.",
+      "search": "Ieškoti prekių",
+      "emptyHeading": "Šiame užsakyme prekių nėra",
+      "emptyDescription": "Pridėkite prekių į užsakymą, kad pradėtumėte.",
+      "notFoundHeading": "Prekių nerasta",
+      "notFoundDescription": "Prekių pagal \"{{query}}\" nerasta.",
+      "addVariantsHint": "Pasirinkite produkto variantus, kuriuos norite pridėti į užsakymą.",
+      "update": "Atnaujinti prekes",
+      "stock": "Atsargos",
+      "available": "{{quantity}} galima",
+      "customItemDescription": "Pridėkite individualią prekę į užsakymą. Tai pridės naują eilutės elementą, nesusietą su esamu produktu.",
+      "titleHint": "Įveskite prekės pavadinimą",
+      "unitPriceHint": "Įveskite prekės vieneto kainą",
+      "quantityHint": "Įveskite prekės kiekį",
+      "add": "Pridėti prekę"
+    },
+    "shipping": {
+      "edit": "Redaguoti siuntimą",
+      "add": "Pridėti siuntimą",
+      "noItems": "Šiam užsakymo juodraščiui šiuo metu nėra prekių. Prieš pridedant siuntimą, pridėkite prekių į užsakymą.",
+      "hint": "Pasirinkite, kuris siuntimo būdas (-ai) bus naudojamas užsakymo prekėms.",
+      "action": "Veiksmas",
+      "addOption": "Pridėti siuntimo parinktį",
+      "removeOption": "Pašalinti siuntimo parinktį",
+      "update": "Atnaujinti",
+      "methodHint": "Pridėkite siuntimo būdą pasirinktam siuntimo profiliui. Toliau pateiktoje peržiūroje galite matyti prekes, kurios bus siunčiamos šiuo būdu.",
+      "itemsToShipLabel": "Siunčiamos prekės",
+      "itemsToShipHint": "Prekės su pasirinktu siuntimo profiliu.",
+      "locationHint": "Pasirinkite, iš kur norite siųsti prekes.",
+      "selectLocation": "Pasirinkite vietą",
+      "chooseLocationAndProfileFirst": "Pirmiausia pasirinkite vietą ir siuntimo profilį.",
+      "chooseLocationFirst": "Pirmiausia pasirinkite vietą.",
+      "chooseProfileFirst": "Pirmiausia pasirinkite siuntimo profilį.",
+      "optionHint": "Pasirinkite naudojamą siuntimo parinktį.",
+      "selectOption": "Pasirinkite siuntimo parinktį",
+      "customAmountLabel": "Individuali suma",
+      "customAmountHint": "Nustatykite individualią sumą siuntimo parinkčiai."
+    }
+  }
+}

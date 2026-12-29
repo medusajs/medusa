@@ -1,1 +1,158 @@
-{}
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Выберите регион",
+      "chooseSalesChannelHint": "Выберите канал продаж",
+      "selectSalesChannel": "Выберите канал продаж",
+      "emailHint": "Введите email, который будет связан с заказом",
+      "emailDisabledTooltip": "Нельзя изменить email, когда выбран клиент",
+      "customerHint": "Выберите существующего клиента",
+      "selectCustomer": "Выберите клиента"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Необходимо указать клиента или email",
+      "shippingAddressRequired": "Требуется адрес доставки",
+      "billingAddressRequired": "Требуется платежный адрес"
+    },
+    "header": "Черновик заказа #{{displayId}}",
+    "total": "Итого",
+    "deleteDraftOrder": "Удалить черновик заказа",
+    "convertToOrder": "Преобразовать в заказ",
+    "convertWarning": "Вы собираетесь преобразовать этот черновик заказа в заказ. Это действие нельзя отменить.",
+    "convertSuccessToast": "Черновик заказа преобразован в заказ",
+    "jsonDescription": "Просмотр JSON-представления черновика заказа.",
+    "loading": "Загрузка данных черновика заказа, пожалуйста, подождите...",
+    "numberInput": {
+      "decrease": "Уменьшить на {{step}}",
+      "increase": "Увеличить на {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "У этого черновика заказа есть незавершенное изменение без правок. Нажмите ниже, чтобы отменить его, или откройте одно из меню, чтобы начать вносить изменения.",
+      "withChanges": "У этого черновика заказа есть незавершенное изменение с правками. Нажмите ниже, чтобы отменить его, или продолжите, чтобы завершить изменение."
+    },
+    "edit": {
+      "requestError": "Не удалось запросить изменение заказа: {{message}}",
+      "confirmError": "Не удалось подтвердить изменение заказа: {{message}}"
+    },
+    "activity": {
+      "created": "Черновик заказа создан",
+      "transferred": "Передан",
+      "transferredDescription": "Черновик заказа передан",
+      "customerUpdated": "Клиент обновлен",
+      "salesChannelUpdated": "Канал продаж обновлен",
+      "items": {
+        "updated": "Товары обновлены",
+        "added": "Товары добавлены",
+        "removed": "Товары удалены",
+        "addedCount_one": "Добавлено {{count}} товар",
+        "addedCount_few": "Добавлено {{count}} товара",
+        "addedCount_many": "Добавлено {{count}} товаров",
+        "addedCount_other": "Добавлено {{count}} товара",
+        "removedCount_one": "Удалено {{count}} товар",
+        "removedCount_few": "Удалено {{count}} товара",
+        "removedCount_many": "Удалено {{count}} товаров",
+        "removedCount_other": "Удалено {{count}} товара"
+      },
+      "shipping": {
+        "updated": "Способы доставки обновлены",
+        "added": "Способы доставки добавлены",
+        "removed": "Способы доставки удалены",
+        "addedCount_one": "Добавлено {{count}} способ доставки",
+        "addedCount_few": "Добавлено {{count}} способа доставки",
+        "addedCount_many": "Добавлено {{count}} способов доставки",
+        "addedCount_other": "Добавлено {{count}} способа доставки",
+        "removedCount_one": "Удалено {{count}} способ доставки",
+        "removedCount_few": "Удалено {{count}} способа доставки",
+        "removedCount_many": "Удалено {{count}} способов доставки",
+        "removedCount_other": "Удалено {{count}} способа доставки"
+      },
+      "promotions": {
+        "updated": "Акции обновлены",
+        "added": "Акции добавлены",
+        "removed": "Акции удалены",
+        "addedCount_one": "Добавлено {{count}} акция",
+        "addedCount_few": "Добавлено {{count}} акции",
+        "addedCount_many": "Добавлено {{count}} акций",
+        "addedCount_other": "Добавлено {{count}} акции",
+        "removedCount_one": "Удалено {{count}} акция",
+        "removedCount_few": "Удалено {{count}} акции",
+        "removedCount_many": "Удалено {{count}} акций",
+        "removedCount_other": "Удалено {{count}} акции"
+      }
+    },
+    "addresses": {
+      "billing": "Платежный адрес",
+      "shippingHint": "Адрес, используемый для доставки",
+      "billingHint": "Адрес для выставления счета",
+      "sameAsShippingHint": "Использовать один и тот же адрес для оплаты и доставки",
+      "savedAddressesLabel": "Сохраненные адреса",
+      "savedAddressesHint": "Выберите один из сохраненных адресов клиента.",
+      "selectShippingAddress": "Выберите адрес доставки",
+      "selectBillingAddress": "Выберите платежный адрес",
+      "editShippingDescription": "Изменить адрес доставки для черновика заказа",
+      "editBillingDescription": "Изменить платежный адрес для черновика заказа"
+    },
+    "email": {
+      "description": "Изменить email для черновика заказа"
+    },
+    "metadata": {
+      "description": "Добавить метаданные к черновику заказа."
+    },
+    "salesChannel": {
+      "description": "Изменить канал продаж, с которым связан черновик заказа"
+    },
+    "transferOwnership": {
+      "description": "Передать владение этим черновиком заказа новому клиенту",
+      "currentOwnerHint": "Клиент, который сейчас связан с этим черновиком заказа.",
+      "newCustomerLabel": "Новый клиент",
+      "newCustomerHint": "Клиент, которому будет передан этот черновик заказа."
+    },
+    "promotions": {
+      "edit": "Изменить акции",
+      "applyLabel": "Применить акции",
+      "applyHint": "Управляйте акциями, которые должны применяться к заказу."
+    },
+    "items": {
+      "edit": "Изменить товары",
+      "editCustomItems": "Изменить произвольные товары",
+      "description": "Изменить товары в черновике заказа",
+      "hint": "Выберите товары из каталога.",
+      "search": "Поиск товаров",
+      "emptyHeading": "В этом заказе нет товаров",
+      "emptyDescription": "Добавьте товары в заказ, чтобы начать.",
+      "notFoundHeading": "Товары не найдены",
+      "notFoundDescription": "Товары по запросу «{{query}}» не найдены.",
+      "addVariantsHint": "Выберите варианты товаров, которые нужно добавить в заказ.",
+      "update": "Обновить товары",
+      "stock": "Остаток",
+      "available": "{{quantity}} доступно",
+      "customItemDescription": "Добавьте произвольный товар в заказ. Будет добавлена новая позиция, не связанная с существующим товаром.",
+      "titleHint": "Введите название товара",
+      "unitPriceHint": "Введите цену товара за единицу",
+      "quantityHint": "Введите количество товара",
+      "add": "Добавить товар"
+    },
+    "shipping": {
+      "edit": "Изменить доставку",
+      "add": "Добавить доставку",
+      "noItems": "В этом черновике заказа пока нет товаров. Добавьте товары в заказ, прежде чем добавлять доставку.",
+      "hint": "Выберите способы доставки для товаров в заказе.",
+      "action": "Действие",
+      "addOption": "Добавить способ доставки",
+      "removeOption": "Удалить способ доставки",
+      "update": "Обновить",
+      "methodHint": "Добавьте способ доставки для выбранного профиля доставки. Товары, которые будут отправлены этим способом, видны в предпросмотре ниже.",
+      "itemsToShipLabel": "Товары для отправки",
+      "itemsToShipHint": "Товары с выбранным профилем доставки.",
+      "locationHint": "Выберите, откуда отправлять товары.",
+      "selectLocation": "Выберите локацию",
+      "chooseLocationAndProfileFirst": "Сначала выберите локацию и профиль доставки.",
+      "chooseLocationFirst": "Сначала выберите локацию.",
+      "chooseProfileFirst": "Сначала выберите профиль доставки.",
+      "optionHint": "Выберите способ доставки.",
+      "selectOption": "Выберите способ доставки",
+      "customAmountLabel": "Произвольная сумма",
+      "customAmountHint": "Установите произвольную сумму для способа доставки."
+    }
+  }
+}

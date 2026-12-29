@@ -1,1 +1,154 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "Créer une nouvelle carte cadeau",
+    "viewMore": "Voir plus",
+    "notFound": "Carte cadeau introuvable",
+    "giftCardProduct": "Produit carte cadeau",
+    "customGiftCard": "Carte cadeau personnalisée",
+    "creationDate": "Date de création",
+    "generalDetails": "Détails généraux",
+    "generalDetailsHint": "Renseignez les détails de la carte cadeau",
+    "notePlaceholder": "Ajouter une note sur cette carte cadeau",
+    "searchCurrency": "Rechercher une devise...",
+    "createSuccessToast": "La carte cadeau a été créée avec succès",
+    "orderNumber": "Commande #{{displayId}}",
+    "expiration": {
+      "label": "Date d'expiration",
+      "expiresAt": "Expire le",
+      "edit": "Modifier la date d'expiration",
+      "description": "Modifier la date d'expiration de la carte cadeau",
+      "none": "Aucune date d'expiration",
+      "set": "Définir la date d'expiration",
+      "required": "Veuillez sélectionner une date et une heure d'expiration",
+      "successToast": "La date d'expiration a été mise à jour avec succès"
+    },
+    "note": {
+      "edit": "Modifier la note",
+      "description": "Modifier la note de la carte cadeau"
+    },
+    "validation": {
+      "currencyRequired": "La devise est obligatoire"
+    },
+    "list": {
+      "empty": {
+        "heading": "Aucune carte cadeau trouvée",
+        "description": "Créez une carte cadeau pour commencer."
+      },
+      "filtered": {
+        "description": "Aucune carte cadeau ne correspond à vos critères de filtre."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Cartes cadeaux appliquées à cette commande",
+      "tooltip": "Une ligne de crédit « remboursement » tentera toujours d'abord d'appliquer le crédit au compte de crédit boutique du client. Si le client n'a pas de compte de crédit boutique, un nouveau sera créé.",
+      "emptyHeading": "Aucune carte cadeau",
+      "emptyDescription": "Aucune carte cadeau n'est associée à cette commande"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Produits cartes cadeaux",
+    "create": "Créer un produit carte cadeau",
+    "createDescription": "Créer un nouveau produit carte cadeau",
+    "edit": "Modifier le produit carte cadeau",
+    "editDescription": "Modifier le produit carte cadeau",
+    "generalDetailsHint": "Renseignez les détails du produit carte cadeau",
+    "titlePlaceholder": "Carte cadeau Medusa",
+    "subtitlePlaceholder": "Carte cadeau pour vos amis et votre famille",
+    "descriptionPlaceholder": "Faites plaisir à vos proches cette saison des fêtes avec la carte cadeau Medusa",
+    "deleteWarning": "Êtes-vous sûr de vouloir supprimer le produit carte cadeau {{title}} ?",
+    "removeWarning_one": "Êtes-vous sûr de vouloir retirer {{count}} produit carte cadeau de {{salesChannel}} ?",
+    "removeWarning_other": "Êtes-vous sûr de vouloir retirer {{count}} produits carte cadeau de {{salesChannel}} ?",
+    "removeSuccessToast": "Produit(s) carte cadeau retiré(s)",
+    "section": {
+      "emptyHeading": "Aucun produit carte cadeau",
+      "emptyDescription": "Il n'y a aucun produit carte cadeau à afficher. Créez-en un pour commencer."
+    },
+    "list": {
+      "empty": {
+        "heading": "Aucun produit carte cadeau trouvé",
+        "description": "Créez un nouveau produit carte cadeau pour commencer."
+      },
+      "filtered": {
+        "description": "Aucun produit carte cadeau ne correspond à vos critères de filtre."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Non configuré",
+      "availableIn": "Disponible dans {{available}} sur {{total}}"
+    },
+    "media": {
+      "title": "Médias du produit",
+      "edit": "Modifier les médias du produit",
+      "uploadHint": "Importer des images pour le produit carte cadeau"
+    },
+    "denominations": {
+      "label": "Dénominations",
+      "singular": "Dénomination",
+      "hint": "Les dénominations sont les différentes valeurs pouvant être sélectionnées pour le produit carte cadeau.",
+      "add": "Ajouter une dénomination",
+      "edit": "Modifier les dénominations",
+      "editDescription": "Modifier les dénominations de la carte cadeau",
+      "required": "Veuillez ajouter au moins une dénomination.",
+      "emptyHeading": "Aucune dénomination",
+      "emptyDescription": "Ajoutez une dénomination pour commencer",
+      "deleteWarning": "Êtes-vous sûr de vouloir supprimer la dénomination {{title}} ?",
+      "missingOption": "Le produit ne possède pas d'option « {{option}} » à laquelle ajouter des dénominations.",
+      "successToast": "Dénominations mises à jour avec succès",
+      "count_one": "{{count}} dénomination",
+      "count_other": "{{count}} dénominations"
+    }
+  },
+  "storeCredits": {
+    "domain": "Crédits boutique",
+    "accounts": "Comptes de crédit boutique",
+    "create": "Créer un compte de crédit boutique",
+    "createDescription": "Créer un nouveau compte de crédit boutique",
+    "createHint": "Créer un nouveau compte de crédit boutique pour un client",
+    "createSuccessToast": "Le compte de crédit boutique a été créé avec succès.",
+    "searchCustomer": "Rechercher un client...",
+    "loadingCustomers": "Chargement des clients...",
+    "noCustomers": "Aucun client trouvé",
+    "accountCode": "Code du compte",
+    "credits": "Crédits",
+    "debits": "Débits",
+    "currencyAccount": "Compte {{currency}}",
+    "credit": {
+      "title": "Créditer le compte de crédit boutique",
+      "description": "Créditer le compte de crédit boutique",
+      "action": "Créditer le compte"
+    },
+    "debit": {
+      "title": "Débiter le compte de crédit boutique",
+      "description": "Débiter le compte de crédit boutique",
+      "action": "Débiter le compte"
+    },
+    "validation": {
+      "currencyRequired": "Veuillez sélectionner une devise",
+      "amountPositive": "Le montant doit être supérieur à 0",
+      "amountExceedsBalance": "Le montant ne peut pas être supérieur au solde actuel"
+    },
+    "list": {
+      "empty": {
+        "heading": "Aucun compte de crédit boutique trouvé",
+        "description": "Créez un nouveau compte de crédit boutique pour commencer."
+      },
+      "filtered": {
+        "description": "Aucun compte de crédit boutique ne correspond à vos critères de filtre."
+      }
+    },
+    "transactions": {
+      "title": "Transactions",
+      "empty": {
+        "heading": "Aucune transaction trouvée"
+      },
+      "filtered": {
+        "description": "Aucune transaction ne correspond à vos critères de filtre."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Aucun compte de crédit boutique",
+      "emptyDescription": "Créez un compte pour créditer ce client",
+      "emptyDescriptionReadOnly": "Ce client ne possède aucun compte de crédit boutique"
+    }
+  }
+}

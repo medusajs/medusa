@@ -1,1 +1,154 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "Új ajándékkártya létrehozása",
+    "viewMore": "Továbbiak megtekintése",
+    "notFound": "Ajándékkártya nem található",
+    "giftCardProduct": "Ajándékkártya termék",
+    "customGiftCard": "Egyedi ajándékkártya",
+    "creationDate": "Létrehozás dátuma",
+    "generalDetails": "Általános adatok",
+    "generalDetailsHint": "Adjon meg részleteket az ajándékkártyáról",
+    "notePlaceholder": "Adjon megjegyzést ehhez az ajándékkártyához",
+    "searchCurrency": "Pénznem keresése...",
+    "createSuccessToast": "Az ajándékkártya sikeresen létrehozva",
+    "orderNumber": "Rendelés #{{displayId}}",
+    "expiration": {
+      "label": "Lejárati dátum",
+      "expiresAt": "Lejárat ideje",
+      "edit": "Lejárati dátum szerkesztése",
+      "description": "Szerkessze az ajándékkártya lejárati dátumát",
+      "none": "Nincs lejárati dátum",
+      "set": "Lejárati dátum beállítása",
+      "required": "Kérjük, válasszon lejárati dátumot és időpontot",
+      "successToast": "A lejárati dátum sikeresen frissítve"
+    },
+    "note": {
+      "edit": "Megjegyzés szerkesztése",
+      "description": "Szerkessze az ajándékkártya megjegyzését"
+    },
+    "validation": {
+      "currencyRequired": "A pénznem megadása kötelező"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nem található ajándékkártya",
+        "description": "Hozzon létre egy ajándékkártyát a kezdéshez."
+      },
+      "filtered": {
+        "description": "Nincs olyan ajándékkártya, amely megfelel a szűrési feltételeknek."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "A rendeléshez felhasznált ajándékkártyák",
+      "tooltip": "Az „üzleti kredit visszatérítés” jóváírást mindig először a vásárló üzleti kredit számlájára próbálja alkalmazni. Ha a vásárlónak nincs üzleti kredit számlája, a rendszer újat hoz létre.",
+      "emptyHeading": "Nincsenek ajándékkártyák",
+      "emptyDescription": "Ezen a rendelésen nincsenek ajándékkártyák"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Ajándékkártya termékek",
+    "create": "Ajándékkártya termék létrehozása",
+    "createDescription": "Új ajándékkártya termék létrehozása",
+    "edit": "Ajándékkártya termék szerkesztése",
+    "editDescription": "Szerkessze az ajándékkártya terméket",
+    "generalDetailsHint": "Adjon meg részleteket az ajándékkártya termékről",
+    "titlePlaceholder": "Medusa ajándékkártya",
+    "subtitlePlaceholder": "Ajándékkártya barátainak és családjának",
+    "descriptionPlaceholder": "Szerezzen örömet barátainak és családtagjainak az ünnepi szezonban a Medusa ajándékkártyával",
+    "deleteWarning": "Biztosan törli a(z) {{title}} ajándékkártya terméket?",
+    "removeWarning_one": "Biztosan eltávolítja a(z) {{count}} ajándékkártya terméket a(z) {{salesChannel}} csatornából?",
+    "removeWarning_other": "Biztosan eltávolítja a(z) {{count}} ajándékkártya terméket a(z) {{salesChannel}} csatornából?",
+    "removeSuccessToast": "Ajándékkártya termék(ek) eltávolítva",
+    "section": {
+      "emptyHeading": "Nincsenek ajándékkártya termékek",
+      "emptyDescription": "Nincs megjeleníthető ajándékkártya termék. Hozzon létre egyet a kezdéshez."
+    },
+    "list": {
+      "empty": {
+        "heading": "Nem található ajándékkártya termék",
+        "description": "Hozzon létre új ajándékkártya terméket a kezdéshez."
+      },
+      "filtered": {
+        "description": "Nincs olyan ajándékkártya termék, amely megfelel a szűrési feltételeknek."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Nincs beállítva",
+      "availableIn": "Elérhető {{total}} csatornából {{available}}-ben"
+    },
+    "media": {
+      "title": "Termékmédia",
+      "edit": "Termékmédia szerkesztése",
+      "uploadHint": "Töltsön fel képeket az ajándékkártya termékhez"
+    },
+    "denominations": {
+      "label": "Címletek",
+      "singular": "Címlet",
+      "hint": "A címletek az ajándékkártya termékhez választható értékek.",
+      "add": "Címlet hozzáadása",
+      "edit": "Címletek szerkesztése",
+      "editDescription": "Szerkessze az ajándékkártya címleteit",
+      "required": "Kérjük, adjon hozzá legalább egy címletet.",
+      "emptyHeading": "Nincsenek címletek",
+      "emptyDescription": "A kezdéshez adjon hozzá egy címletet",
+      "deleteWarning": "Biztosan törli a(z) {{title}} címletet?",
+      "missingOption": "A terméknek nincs „{{option}}” opciója, amelyhez címletet lehetne hozzáadni.",
+      "successToast": "A címletek sikeresen frissítve",
+      "count_one": "{{count}} címlet",
+      "count_other": "{{count}} címlet"
+    }
+  },
+  "storeCredits": {
+    "domain": "Üzleti kreditek",
+    "accounts": "Üzleti kredit számlák",
+    "create": "Üzleti kredit számla létrehozása",
+    "createDescription": "Új üzleti kredit számla létrehozása",
+    "createHint": "Új üzleti kredit számla létrehozása egy vásárló számára",
+    "createSuccessToast": "Az üzleti kredit számla sikeresen létrehozva.",
+    "searchCustomer": "Vásárló keresése...",
+    "loadingCustomers": "Vásárlók betöltése...",
+    "noCustomers": "Nem található vásárló",
+    "accountCode": "Számlakód",
+    "credits": "Jóváírások",
+    "debits": "Terhelések",
+    "currencyAccount": "{{currency}} számla",
+    "credit": {
+      "title": "Üzleti kredit számla jóváírása",
+      "description": "Írja jóvá az üzleti kredit számlát",
+      "action": "Számla jóváírása"
+    },
+    "debit": {
+      "title": "Üzleti kredit számla terhelése",
+      "description": "Terhelje meg az üzleti kredit számlát",
+      "action": "Számla terhelése"
+    },
+    "validation": {
+      "currencyRequired": "Kérjük, válasszon pénznemet",
+      "amountPositive": "Az összegnek nagyobbnak kell lennie 0-nál",
+      "amountExceedsBalance": "Az összeg nem lehet nagyobb a jelenlegi egyenlegnél"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nem található üzleti kredit számla",
+        "description": "Hozzon létre új üzleti kredit számlát a kezdéshez."
+      },
+      "filtered": {
+        "description": "Nincs olyan üzleti kredit számla, amely megfelel a szűrési feltételeknek."
+      }
+    },
+    "transactions": {
+      "title": "Tranzakciók",
+      "empty": {
+        "heading": "Nem található tranzakció"
+      },
+      "filtered": {
+        "description": "Nincs olyan tranzakció, amely megfelel a szűrési feltételeknek."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Nincsenek üzleti kredit számlák",
+      "emptyDescription": "Hozzon létre egy számlát, hogy jóváírhassa ennek a vásárlónak",
+      "emptyDescriptionReadOnly": "Ennek a vásárlónak nincsenek üzleti kredit számlái"
+    }
+  }
+}
