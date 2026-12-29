@@ -1,6 +1,6 @@
 openapi: 3.0.0
 info:
-  version: 2.25.6
+  version: 2.25.7
   title: Medusa Admin API
   license:
     name: MIT
