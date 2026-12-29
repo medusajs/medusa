@@ -12,6 +12,7 @@ import { useSegmentAnalytics } from "./providers/segment"
 import { usePostHogAnalytics } from "./providers/posthog"
 import { useReoDevAnalytics } from "./providers/reo-dev"
 import { usePathname } from "next/navigation"
+import { trackAiReferral } from "./ai-referral"
 
 export type ExtraData = {
   section?: string
@@ -67,6 +68,8 @@ export const AnalyticsProvider = ({
         posthog.group("organization", orgId)
       }
     }
+
+    trackAiReferral()
   }, [])
 
   const [eventsQueue, setEventsQueue] = useState<TrackedEvent[]>([])
