@@ -78,10 +78,10 @@ export const generatedEditDates = {
   "app/usage/compute/page.mdx": "2026-12-16T10:21:53.778Z",
   "app/security/data-protection/page.mdx": "2026-11-06T12:26:30.453Z",
   "app/migrate-self-hosted/page.mdx": "2026-11-27T07:41:04.960Z",
-  "app/security/page.mdx": "2026-11-24T07:53:15.475Z",
+  "app/security/page.mdx": "2026-12-29T12:36:21.183Z",
   "app/organizations/license/page.mdx": "2026-11-27T07:40:23.425Z",
   "app/organizations/roles/page.mdx": "2026-11-24T08:41:03.582Z",
-  "app/security/analytics/page.mdx": "2026-11-24T07:53:15.476Z",
+  "app/security/analytics/page.mdx": "2026-12-29T12:36:21.183Z",
   "app/organizations/audit-logs/page.mdx": "2026-11-27T07:40:23.425Z",
   "app/payments/accounts/page.mdx": "2026-12-23T15:05:20.689Z",
   "app/payments/environments/page.mdx": "2026-12-15T06:57:07.566Z",
@@ -108,5 +108,6 @@ export const generatedEditDates = {
   "app/storefront/troubleshooting/page.mdx": "2026-12-16T12:26:21.751Z",
   "app/ai-toolkit/agent-environments/page.mdx": "2026-12-23T08:08:43.113Z",
   "app/ai-toolkit/docs-mcp/page.mdx": "2026-12-23T07:48:33.344Z",
-  "app/ai-toolkit/page.mdx": "2026-12-23T08:29:19.081Z"
+  "app/ai-toolkit/page.mdx": "2026-12-23T08:29:19.081Z",
+  "app/security/troubleshooting/page.mdx": "2026-12-29T12:23:01.295Z"
 }
