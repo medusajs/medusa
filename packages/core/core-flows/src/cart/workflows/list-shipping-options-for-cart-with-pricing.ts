@@ -1,4 +1,5 @@
 import {
+  deduplicate,
   isDefined,
   QueryContext,
   ShippingOptionPriceType,
@@ -23,7 +24,10 @@ import { useQueryGraphStep, validatePresenceOfStep } from "../../common"
 import { useRemoteQueryStep } from "../../common/steps/use-remote-query"
 import { calculateShippingOptionsPricesStep } from "../../fulfillment"
 import { salesChannelStockLocationCacheTags } from "../../common/utils/fields"
-import { cartFieldsForCalculateShippingOptionsPrices } from "../utils/fields"
+import {
+  cartFieldsForCalculateShippingOptionsPrices,
+  cartFieldsForPricingContext,
+} from "../utils/fields"
 import { filterCartItemsByShippingProfile } from "../utils/filter-items-by-shipping-profile"
 import {
   shippingOptionsContextResult,
@@ -63,12 +67,10 @@ const flatRateFields = [
   "prices.price_rules.*",
 ]
 
-const cartFields = [
+const cartFields = deduplicate([
   ...cartFieldsForCalculateShippingOptionsPrices,
-  "sales_channel_id",
-  "item_total",
-  "total",
-]
+  ...cartFieldsForPricingContext,
+])
 
 const allowedCartTopLevelKeys = new Set(
   cartFields.map((field) => field.split(".")[0])
@@ -438,6 +440,9 @@ export const listShippingOptionsForCartWithPricingWorkflow = createWorkflow(
           (input.options ?? []).map(({ id, data }) => [id, data])
         )
 
+        // Providers may forward the context to third-party services.
+        const { customer: _customer, email: _email, ...providerCart } = cart
+
         return shippingOptionsCalculated.map(
           (so) =>
             ({
@@ -445,7 +450,7 @@ export const listShippingOptionsForCartWithPricingWorkflow = createWorkflow(
               optionData: so.data,
               context: {
                 ...setCalculatedShippingPricingContextResult,
-                ...cart,
+                ...providerCart,
                 items: filterCartItemsByShippingProfile(
                   cart.items,
                   so.shipping_profile_id

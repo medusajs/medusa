@@ -144,7 +144,8 @@ describe("listShippingOptionsForCartWithPricingWorkflow", () => {
           region_id: "reg_1",
           currency_code: "usd",
           items: [],
-          customer: { id: "cus_1" },
+          email: "customer@example.com",
+          customer: { id: "cus_1", groups: [{ id: "cusgrp_1" }] },
           metadata: { secret: true },
         },
       },
@@ -164,7 +165,14 @@ describe("listShippingOptionsForCartWithPricingWorkflow", () => {
       region_id: "reg_1",
       currency_code: "usd",
       items: [],
+      email: "customer@example.com",
+      customer: { id: "cus_1", groups: [{ id: "cusgrp_1" }] },
     })
+
+    const [{ context: providerContext }] =
+      calculateShippingOptionsPrices.mock.calls[0][0]
+    expect(providerContext).not.toHaveProperty("customer")
+    expect(providerContext).not.toHaveProperty("email")
   })
 
   it("should skip calculated query when only flat-rate options are returned", async () => {
