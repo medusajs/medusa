@@ -2,6 +2,7 @@ import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework";
 import { AdminOrder } from "@medusajs/framework/types";
 import {
   ContainerRegistrationKeys,
+  OrderStatus,
   OrderWorkflowEvents,
 } from "@medusajs/framework/utils";
 
@@ -21,6 +22,7 @@ export default async function createGiftCardHandler({
     filters: { id: orderId },
     fields: [
       "id",
+      "status",
       "currency_code",
       "items.id",
       "items.subtotal",
@@ -32,6 +34,10 @@ export default async function createGiftCardHandler({
       "tax_total",
     ],
   });
+
+  if (order.status === OrderStatus.CANCELED) {
+    return;
+  }
 
   const giftCardLineItems = (order as AdminOrder).items.filter(
     (item) => !!item.product?.is_giftcard

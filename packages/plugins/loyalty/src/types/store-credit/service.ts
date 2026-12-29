@@ -8,12 +8,14 @@ import {
 import {
   ModuleAccountStats,
   ModuleAccountTransaction,
+  ModuleClaimAccount,
   ModuleCreateStoreCreditAccount,
   ModuleCreditAccount,
   ModuleDebitAccount,
   ModuleRetrieveAccountStats,
   ModuleStoreCreditAccount,
   ModuleUpdateStoreCreditAccount,
+  ModuleVoidAccount,
 } from "./module";
 
 /**
@@ -386,6 +388,49 @@ export interface IStoreCreditModuleService extends IModuleService {
    */
   debitAccounts(
     data: ModuleDebitAccount[],
+    sharedContext?: Context
+  ): Promise<ModuleAccountTransaction[]>;
+
+  /**
+   * This method claims a store credit account by moving an amount from it to the claimant's store credit
+   * account. Both accounts are updated in the same database transaction.
+   *
+   * @param {ModuleClaimAccount} data - The accounts and the amount to claim.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ModuleAccountTransaction[]>} The created debit and credit transactions.
+   *
+   * @example
+   * const transactions = await storeCreditModuleService.claimAccount({
+   *   account_id: "sca_123",
+   *   claimant_account_id: "sca_456",
+   *   amount: 50,
+   * })
+   */
+  claimAccount(
+    data: ModuleClaimAccount,
+    sharedContext?: Context
+  ): Promise<ModuleAccountTransaction[]>;
+
+  /**
+   * This method voids one or more store credit accounts by debiting their remaining balance. If an account's
+   * balance was claimed by a customer, the claimed amount is debited from the customer's store credit account,
+   * up to that account's balance.
+   *
+   * @param {ModuleVoidAccount[]} data - The store credit accounts to void.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<ModuleAccountTransaction[]>} The created debit transactions.
+   *
+   * @example
+   * const transactions = await storeCreditModuleService.voidAccounts([
+   *   {
+   *     account_id: "sca_123",
+   *     reference: "order",
+   *     reference_id: "order_123",
+   *   },
+   * ])
+   */
+  voidAccounts(
+    data: ModuleVoidAccount[],
     sharedContext?: Context
   ): Promise<ModuleAccountTransaction[]>;
 

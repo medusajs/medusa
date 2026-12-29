@@ -10,8 +10,7 @@ import {
 import { CustomerDTO } from "@medusajs/framework/types";
 
 import { ModuleStoreCreditAccount } from "../../../types";
-import { debitAccountStep } from "../steps/debit-account";
-import { creditAccountStep } from "../steps/credit-account";
+import { claimAccountStep } from "../steps/claim-account";
 import { createStoreCreditAccountsStep } from "../steps/create-store-credit-accounts";
 import { validateGiftCardsNotExpiredStep } from "../../carts/workflows/confirm-cart-credit-lines";
 import { validatePresenceOfStep } from "../../common/steps/validate-presence-of";
@@ -280,23 +279,11 @@ export const claimStoreCreditAccountWorkflow = createWorkflow(
       targetStoreCreditAccount,
     });
 
-    debitAccountStep([
-      {
-        account_id: sourceStoreCreditAccount.id,
-        amount: balanceToTransfer,
-        reference: "store-credit",
-        reference_id: targetStoreCreditAccount.id,
-      },
-    ]);
-
-    creditAccountStep([
-      {
-        account_id: targetStoreCreditAccount.id,
-        amount: balanceToTransfer,
-        reference: "store-credit",
-        reference_id: sourceStoreCreditAccount.id,
-      },
-    ]);
+    claimAccountStep({
+      account_id: sourceStoreCreditAccount.id,
+      claimant_account_id: targetStoreCreditAccount.id,
+      amount: balanceToTransfer,
+    });
 
     return new WorkflowResponse(void 0);
   }
