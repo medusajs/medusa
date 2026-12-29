@@ -487,30 +487,6 @@ export const useBatchImageVariants = (
   })
 }
 
-export const useProductVariantImages = (
-  productId: string,
-  variantId: string,
-  query?: HttpTypes.AdminProductVariantImageListParams,
-  options?: Omit<
-    UseQueryOptions<
-      HttpTypes.AdminProductVariantImageListResponse,
-      FetchError,
-      HttpTypes.AdminProductVariantImageListResponse,
-      QueryKey
-    >,
-    "queryFn" | "queryKey"
-  >
-) => {
-  const { data, ...rest } = useQuery({
-    queryFn: () =>
-      sdk.admin.product.listVariantImages(productId, variantId, query),
-    queryKey: [...variantsQueryKeys.detail(variantId), "images", { query }],
-    ...options,
-  })
-
-  return { ...data, ...rest }
-}
-
 export const useBatchVariantImages = (
   productId: string,
   variantId: string,

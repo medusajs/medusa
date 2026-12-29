@@ -394,11 +394,6 @@ export const AdminBatchImageVariant = z.object({
 }) satisfies ZodType<HttpTypes.AdminBatchImageVariantRequest>
 export type AdminBatchImageVariantType = z.infer<typeof AdminBatchImageVariant>
 
-export const AdminGetProductVariantImagesParams = createFindParams({
-  offset: 0,
-  limit: 50,
-})
-
 export const AdminBatchVariantImages = z.object({
   add: z.array(z.string()).optional(),
   remove: z.array(z.string()).optional(),
