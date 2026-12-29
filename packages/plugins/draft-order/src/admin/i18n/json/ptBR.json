@@ -1,1 +1,146 @@
-{}
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Selecione a região",
+      "chooseSalesChannelHint": "Escolha o canal de vendas",
+      "selectSalesChannel": "Selecione o canal de vendas",
+      "emailHint": "Insira um e-mail para associar ao pedido",
+      "emailDisabledTooltip": "Não é possível alterar o e-mail quando um cliente está selecionado",
+      "customerHint": "Escolha um cliente existente",
+      "selectCustomer": "Selecione o cliente"
+    },
+    "validation": {
+      "customerOrEmailRequired": "É necessário informar um cliente ou um e-mail",
+      "shippingAddressRequired": "O endereço de envio é obrigatório",
+      "billingAddressRequired": "O endereço de cobrança é obrigatório"
+    },
+    "header": "Pedido em Rascunho #{{displayId}}",
+    "total": "Total",
+    "deleteDraftOrder": "Excluir pedido em rascunho",
+    "convertToOrder": "Converter em pedido",
+    "convertWarning": "Você está prestes a converter este pedido em rascunho em um pedido. Esta ação não pode ser desfeita.",
+    "convertSuccessToast": "Pedido em rascunho convertido em pedido",
+    "jsonDescription": "Veja a representação JSON do pedido em rascunho.",
+    "loading": "Carregando os dados do pedido em rascunho, aguarde...",
+    "numberInput": {
+      "decrease": "Diminuir em {{step}}",
+      "increase": "Aumentar em {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "Há uma edição pendente neste pedido em rascunho, sem alterações. Clique abaixo para cancelá-la ou abra um dos menus para começar a fazer alterações.",
+      "withChanges": "Há uma edição pendente neste pedido em rascunho, com alterações. Clique abaixo para cancelá-la ou continue para concluir a edição."
+    },
+    "edit": {
+      "requestError": "Falha ao solicitar a edição do pedido: {{message}}",
+      "confirmError": "Falha ao confirmar a edição do pedido: {{message}}"
+    },
+    "activity": {
+      "created": "Pedido em rascunho criado",
+      "transferred": "Transferido",
+      "transferredDescription": "Pedido em rascunho transferido",
+      "customerUpdated": "Cliente atualizado",
+      "salesChannelUpdated": "Canal de vendas atualizado",
+      "items": {
+        "updated": "Itens atualizados",
+        "added": "Itens adicionados",
+        "removed": "Itens removidos",
+        "addedCount_one": "{{count}} item adicionado",
+        "addedCount_other": "{{count}} itens adicionados",
+        "removedCount_one": "{{count}} item removido",
+        "removedCount_other": "{{count}} itens removidos"
+      },
+      "shipping": {
+        "updated": "Métodos de envio atualizados",
+        "added": "Métodos de envio adicionados",
+        "removed": "Métodos de envio removidos",
+        "addedCount_one": "{{count}} método de envio adicionado",
+        "addedCount_other": "{{count}} métodos de envio adicionados",
+        "removedCount_one": "{{count}} método de envio removido",
+        "removedCount_other": "{{count}} métodos de envio removidos"
+      },
+      "promotions": {
+        "updated": "Promoções atualizadas",
+        "added": "Promoções adicionadas",
+        "removed": "Promoções removidas",
+        "addedCount_one": "{{count}} promoção adicionada",
+        "addedCount_other": "{{count}} promoções adicionadas",
+        "removedCount_one": "{{count}} promoção removida",
+        "removedCount_other": "{{count}} promoções removidas"
+      }
+    },
+    "addresses": {
+      "billing": "Cobrança",
+      "shippingHint": "Endereço usado para envio",
+      "billingHint": "Endereço usado para cobrança",
+      "sameAsShippingHint": "Use o mesmo endereço para cobrança e envio",
+      "savedAddressesLabel": "Endereços salvos",
+      "savedAddressesHint": "Escolha um dos endereços salvos do cliente.",
+      "selectShippingAddress": "Selecione o endereço de envio",
+      "selectBillingAddress": "Selecione o endereço de cobrança",
+      "editShippingDescription": "Edite o endereço de envio do pedido em rascunho",
+      "editBillingDescription": "Edite o endereço de cobrança do pedido em rascunho"
+    },
+    "email": {
+      "description": "Edite o e-mail do pedido em rascunho"
+    },
+    "metadata": {
+      "description": "Adicione metadados ao pedido em rascunho."
+    },
+    "salesChannel": {
+      "description": "Atualize o canal de vendas ao qual o pedido em rascunho está associado"
+    },
+    "transferOwnership": {
+      "description": "Transfira a titularidade deste pedido em rascunho para um novo cliente",
+      "currentOwnerHint": "O cliente atualmente associado a este pedido em rascunho.",
+      "newCustomerLabel": "Novo cliente",
+      "newCustomerHint": "O cliente para o qual este pedido em rascunho será transferido."
+    },
+    "promotions": {
+      "edit": "Editar promoções",
+      "applyLabel": "Aplicar promoções",
+      "applyHint": "Gerencie as promoções que devem ser aplicadas ao pedido."
+    },
+    "items": {
+      "edit": "Editar itens",
+      "editCustomItems": "Editar itens personalizados",
+      "description": "Edite os itens do pedido em rascunho",
+      "hint": "Escolha itens do catálogo de produtos.",
+      "search": "Pesquisar itens",
+      "emptyHeading": "Não há itens neste pedido",
+      "emptyDescription": "Adicione itens ao pedido para começar.",
+      "notFoundHeading": "Nenhum item encontrado",
+      "notFoundDescription": "Nenhum item encontrado para \"{{query}}\".",
+      "addVariantsHint": "Escolha variantes de produto para adicionar ao pedido.",
+      "update": "Atualizar itens",
+      "stock": "Estoque",
+      "available": "{{quantity}} disponíveis",
+      "customItemDescription": "Adicione um item personalizado ao pedido. Isso criará uma nova linha de item que não está associada a um produto existente.",
+      "titleHint": "Insira o título do item",
+      "unitPriceHint": "Insira o preço unitário do item",
+      "quantityHint": "Insira a quantidade do item",
+      "add": "Adicionar item"
+    },
+    "shipping": {
+      "edit": "Editar envio",
+      "add": "Adicionar envio",
+      "noItems": "Este pedido em rascunho não possui itens no momento. Adicione itens ao pedido antes de adicionar o envio.",
+      "hint": "Escolha qual(is) método(s) de envio usar para os itens do pedido.",
+      "action": "Ação",
+      "addOption": "Adicionar opção de envio",
+      "removeOption": "Remover opção de envio",
+      "update": "Atualizar",
+      "methodHint": "Adicione um método de envio para o perfil de envio selecionado. Você pode ver os itens que serão enviados por este método na prévia abaixo.",
+      "itemsToShipLabel": "Itens a enviar",
+      "itemsToShipHint": "Itens com o perfil de envio selecionado.",
+      "locationHint": "Escolha de onde deseja enviar os itens.",
+      "selectLocation": "Selecione o local",
+      "chooseLocationAndProfileFirst": "Escolha primeiro um local e um perfil de envio.",
+      "chooseLocationFirst": "Escolha primeiro um local.",
+      "chooseProfileFirst": "Escolha primeiro um perfil de envio.",
+      "optionHint": "Escolha a opção de envio a ser usada.",
+      "selectOption": "Selecione a opção de envio",
+      "customAmountLabel": "Valor personalizado",
+      "customAmountHint": "Defina um valor personalizado para a opção de envio."
+    }
+  }
+}

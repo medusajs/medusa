@@ -1,1 +1,152 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "Tạo một thẻ quà tặng mới",
+    "viewMore": "Xem thêm",
+    "notFound": "Không tìm thấy thẻ quà tặng",
+    "giftCardProduct": "Sản phẩm thẻ quà tặng",
+    "customGiftCard": "Thẻ quà tặng tùy chỉnh",
+    "creationDate": "Ngày tạo",
+    "generalDetails": "Thông tin chung",
+    "generalDetailsHint": "Cung cấp thông tin chi tiết về thẻ quà tặng",
+    "notePlaceholder": "Thêm ghi chú về thẻ quà tặng này",
+    "searchCurrency": "Tìm kiếm đơn vị tiền tệ...",
+    "createSuccessToast": "Đã tạo thẻ quà tặng thành công",
+    "orderNumber": "Đơn hàng #{{displayId}}",
+    "expiration": {
+      "label": "Ngày hết hạn",
+      "expiresAt": "Hết hạn vào",
+      "edit": "Chỉnh sửa ngày hết hạn",
+      "description": "Chỉnh sửa ngày hết hạn của thẻ quà tặng",
+      "none": "Không có ngày hết hạn",
+      "set": "Đặt ngày hết hạn",
+      "required": "Vui lòng chọn ngày và giờ hết hạn",
+      "successToast": "Đã cập nhật ngày hết hạn thành công"
+    },
+    "note": {
+      "edit": "Chỉnh sửa ghi chú",
+      "description": "Chỉnh sửa ghi chú của thẻ quà tặng"
+    },
+    "validation": {
+      "currencyRequired": "Cần có đơn vị tiền tệ"
+    },
+    "list": {
+      "empty": {
+        "heading": "Không tìm thấy thẻ quà tặng nào",
+        "description": "Tạo một thẻ quà tặng để bắt đầu."
+      },
+      "filtered": {
+        "description": "Không có thẻ quà tặng nào khớp với bộ lọc của bạn."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Các thẻ quà tặng đã được áp dụng cho đơn hàng này",
+      "tooltip": "Một dòng tín dụng “hoàn tiền” sẽ luôn cố gắng áp dụng tín dụng vào tài khoản tín dụng cửa hàng của khách hàng trước. Nếu khách hàng chưa có tài khoản tín dụng cửa hàng, một tài khoản mới sẽ được tạo.",
+      "emptyHeading": "Chưa có thẻ quà tặng",
+      "emptyDescription": "Đơn hàng này chưa có thẻ quà tặng nào"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Sản phẩm thẻ quà tặng",
+    "create": "Tạo sản phẩm thẻ quà tặng",
+    "createDescription": "Tạo một sản phẩm thẻ quà tặng mới",
+    "edit": "Chỉnh sửa sản phẩm thẻ quà tặng",
+    "editDescription": "Chỉnh sửa sản phẩm thẻ quà tặng",
+    "generalDetailsHint": "Cung cấp thông tin chi tiết về sản phẩm thẻ quà tặng",
+    "titlePlaceholder": "Thẻ quà tặng Medusa",
+    "subtitlePlaceholder": "Thẻ quà tặng dành cho bạn bè & gia đình",
+    "descriptionPlaceholder": "Mang niềm vui đến bạn bè và gia đình trong mùa lễ này với Thẻ quà tặng Medusa",
+    "deleteWarning": "Bạn có chắc chắn muốn xóa sản phẩm thẻ quà tặng {{title}} không?",
+    "removeWarning_other": "Bạn có chắc chắn muốn xóa {{count}} sản phẩm thẻ quà tặng khỏi {{salesChannel}} không?",
+    "removeSuccessToast": "Đã xóa sản phẩm thẻ quà tặng",
+    "section": {
+      "emptyHeading": "Chưa có sản phẩm thẻ quà tặng",
+      "emptyDescription": "Chưa có sản phẩm thẻ quà tặng nào để hiển thị. Hãy tạo một sản phẩm để bắt đầu."
+    },
+    "list": {
+      "empty": {
+        "heading": "Không tìm thấy sản phẩm thẻ quà tặng nào",
+        "description": "Tạo một sản phẩm thẻ quà tặng mới để bắt đầu."
+      },
+      "filtered": {
+        "description": "Không có sản phẩm thẻ quà tặng nào khớp với bộ lọc của bạn."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Chưa cấu hình",
+      "availableIn": "Có sẵn trong {{available}} trên tổng số {{total}}"
+    },
+    "media": {
+      "title": "Hình ảnh sản phẩm",
+      "edit": "Chỉnh sửa hình ảnh sản phẩm",
+      "uploadHint": "Tải lên hình ảnh cho sản phẩm thẻ quà tặng"
+    },
+    "denominations": {
+      "label": "Mệnh giá",
+      "singular": "Mệnh giá",
+      "hint": "Mệnh giá là các giá trị khác nhau có thể được chọn cho sản phẩm thẻ quà tặng.",
+      "add": "Thêm mệnh giá",
+      "edit": "Chỉnh sửa mệnh giá",
+      "editDescription": "Chỉnh sửa các mệnh giá của thẻ quà tặng",
+      "required": "Vui lòng thêm ít nhất một mệnh giá.",
+      "emptyHeading": "Chưa có mệnh giá",
+      "emptyDescription": "Thêm một mệnh giá để bắt đầu",
+      "deleteWarning": "Bạn có chắc chắn muốn xóa mệnh giá {{title}} không?",
+      "missingOption": "Sản phẩm không có tùy chọn \"{{option}}\" để thêm mệnh giá.",
+      "successToast": "Đã cập nhật mệnh giá thành công",
+      "count_other": "{{count}} mệnh giá"
+    }
+  },
+  "storeCredits": {
+    "domain": "Tín dụng cửa hàng",
+    "accounts": "Tài khoản tín dụng cửa hàng",
+    "create": "Tạo tài khoản tín dụng cửa hàng",
+    "createDescription": "Tạo một tài khoản tín dụng cửa hàng mới",
+    "createHint": "Tạo một tài khoản tín dụng cửa hàng mới cho khách hàng",
+    "createSuccessToast": "Đã tạo tài khoản tín dụng cửa hàng thành công.",
+    "searchCustomer": "Tìm kiếm khách hàng...",
+    "loadingCustomers": "Đang tải khách hàng...",
+    "noCustomers": "Không tìm thấy khách hàng nào",
+    "accountCode": "Mã tài khoản",
+    "credits": "Ghi có",
+    "debits": "Ghi nợ",
+    "currencyAccount": "Tài khoản {{currency}}",
+    "credit": {
+      "title": "Ghi có tài khoản tín dụng cửa hàng",
+      "description": "Ghi có vào tài khoản tín dụng cửa hàng",
+      "action": "Ghi có tài khoản"
+    },
+    "debit": {
+      "title": "Ghi nợ tài khoản tín dụng cửa hàng",
+      "description": "Ghi nợ vào tài khoản tín dụng cửa hàng",
+      "action": "Ghi nợ tài khoản"
+    },
+    "validation": {
+      "currencyRequired": "Vui lòng chọn đơn vị tiền tệ",
+      "amountPositive": "Số tiền phải lớn hơn 0",
+      "amountExceedsBalance": "Số tiền không thể lớn hơn số dư hiện tại"
+    },
+    "list": {
+      "empty": {
+        "heading": "Không tìm thấy tài khoản tín dụng cửa hàng nào",
+        "description": "Tạo một tài khoản tín dụng cửa hàng mới để bắt đầu."
+      },
+      "filtered": {
+        "description": "Không có tài khoản tín dụng cửa hàng nào khớp với bộ lọc của bạn."
+      }
+    },
+    "transactions": {
+      "title": "Giao dịch",
+      "empty": {
+        "heading": "Không tìm thấy giao dịch nào"
+      },
+      "filtered": {
+        "description": "Không có giao dịch nào khớp với bộ lọc của bạn."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Chưa có tài khoản tín dụng cửa hàng",
+      "emptyDescription": "Tạo tài khoản để ghi có cho khách hàng này",
+      "emptyDescriptionReadOnly": "Khách hàng này chưa có tài khoản tín dụng cửa hàng nào"
+    }
+  }
+}

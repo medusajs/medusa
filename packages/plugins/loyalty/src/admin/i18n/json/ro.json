@@ -1,1 +1,156 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "Creați un card cadou nou",
+    "viewMore": "Vedeți mai multe",
+    "notFound": "Cardul cadou nu a fost găsit",
+    "giftCardProduct": "Produs card cadou",
+    "customGiftCard": "Card cadou personalizat",
+    "creationDate": "Data creării",
+    "generalDetails": "Detalii generale",
+    "generalDetailsHint": "Furnizați detalii despre cardul cadou",
+    "notePlaceholder": "Adăugați o notă despre acest card cadou",
+    "searchCurrency": "Căutați o monedă...",
+    "createSuccessToast": "Cardul cadou a fost creat cu succes",
+    "orderNumber": "Comanda #{{displayId}}",
+    "expiration": {
+      "label": "Data de expirare",
+      "expiresAt": "Expiră la",
+      "edit": "Editați data de expirare",
+      "description": "Editați data de expirare pentru cardul cadou",
+      "none": "Fără dată de expirare",
+      "set": "Setați data de expirare",
+      "required": "Selectați o dată și o oră de expirare",
+      "successToast": "Data de expirare a fost actualizată cu succes"
+    },
+    "note": {
+      "edit": "Editați nota",
+      "description": "Editați nota pentru cardul cadou"
+    },
+    "validation": {
+      "currencyRequired": "Moneda este obligatorie"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nu s-au găsit carduri cadou",
+        "description": "Creați un card cadou pentru a începe."
+      },
+      "filtered": {
+        "description": "Niciun card cadou nu corespunde criteriilor de filtrare."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Carduri cadou aplicate acestei comenzi",
+      "tooltip": "O linie de credit „restituire” va încerca întotdeauna să aplice creditul mai întâi în contul de credit magazin al clientului. Dacă clientul nu are un cont de credit magazin, va fi creat unul nou.",
+      "emptyHeading": "Niciun card cadou",
+      "emptyDescription": "Nu există carduri cadou pe această comandă"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Produse card cadou",
+    "create": "Creați produs card cadou",
+    "createDescription": "Creați un produs card cadou nou",
+    "edit": "Editați produsul card cadou",
+    "editDescription": "Editați produsul card cadou",
+    "generalDetailsHint": "Furnizați detalii despre produsul card cadou",
+    "titlePlaceholder": "Card cadou Medusa",
+    "subtitlePlaceholder": "Card cadou pentru prieteni și familie",
+    "descriptionPlaceholder": "Aduceți bucurie prietenilor și familiei dvs. în acest sezon de sărbători cu cardul cadou Medusa",
+    "deleteWarning": "Sunteți sigur că doriți să ștergeți produsul card cadou {{title}}?",
+    "removeWarning_one": "Sunteți sigur că doriți să eliminați {{count}} produs card cadou din {{salesChannel}}?",
+    "removeWarning_few": "Sunteți sigur că doriți să eliminați {{count}} produse card cadou din {{salesChannel}}?",
+    "removeWarning_other": "Sunteți sigur că doriți să eliminați {{count}} de produse card cadou din {{salesChannel}}?",
+    "removeSuccessToast": "Produs(e) card cadou eliminat(e)",
+    "section": {
+      "emptyHeading": "Niciun produs card cadou",
+      "emptyDescription": "Nu există produse card cadou de afișat. Creați unul pentru a începe."
+    },
+    "list": {
+      "empty": {
+        "heading": "Nu s-au găsit produse card cadou",
+        "description": "Creați un produs card cadou nou pentru a începe."
+      },
+      "filtered": {
+        "description": "Niciun produs card cadou nu corespunde criteriilor de filtrare."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Neconfigurat",
+      "availableIn": "Disponibil în {{available}} din {{total}}"
+    },
+    "media": {
+      "title": "Media produsului",
+      "edit": "Editați media produsului",
+      "uploadHint": "Încărcați imagini pentru produsul card cadou"
+    },
+    "denominations": {
+      "label": "Denominații",
+      "singular": "Denominație",
+      "hint": "Denominațiile sunt valorile diferite care pot fi selectate pentru produsul card cadou.",
+      "add": "Adăugați denominație",
+      "edit": "Editați denominațiile",
+      "editDescription": "Editați denominațiile cardului cadou",
+      "required": "Adăugați cel puțin o denominație.",
+      "emptyHeading": "Nicio denominație",
+      "emptyDescription": "Adăugați o denominație pentru a începe",
+      "deleteWarning": "Sunteți sigur că doriți să ștergeți denominația {{title}}?",
+      "missingOption": "Produsul nu are opțiunea „{{option}}” la care să adăugați denominații.",
+      "successToast": "Denominațiile au fost actualizate cu succes",
+      "count_one": "{{count}} denominație",
+      "count_few": "{{count}} denominații",
+      "count_other": "{{count}} de denominații"
+    }
+  },
+  "storeCredits": {
+    "domain": "Credite magazin",
+    "accounts": "Conturi de credit magazin",
+    "create": "Creați cont de credit magazin",
+    "createDescription": "Creați un cont de credit magazin nou",
+    "createHint": "Creați un cont de credit magazin nou pentru un client",
+    "createSuccessToast": "Contul de credit magazin a fost creat cu succes.",
+    "searchCustomer": "Căutați un client...",
+    "loadingCustomers": "Se încarcă clienții...",
+    "noCustomers": "Nu s-au găsit clienți",
+    "accountCode": "Cod cont",
+    "credits": "Credite",
+    "debits": "Debite",
+    "currencyAccount": "Cont {{currency}}",
+    "credit": {
+      "title": "Creditați contul de credit magazin",
+      "description": "Creditați contul de credit magazin",
+      "action": "Creditați contul"
+    },
+    "debit": {
+      "title": "Debitați contul de credit magazin",
+      "description": "Debitați contul de credit magazin",
+      "action": "Debitați contul"
+    },
+    "validation": {
+      "currencyRequired": "Selectați o monedă",
+      "amountPositive": "Suma trebuie să fie mai mare de 0",
+      "amountExceedsBalance": "Suma nu poate fi mai mare decât soldul curent"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nu s-au găsit conturi de credit magazin",
+        "description": "Creați un cont de credit magazin nou pentru a începe."
+      },
+      "filtered": {
+        "description": "Niciun cont de credit magazin nu corespunde criteriilor de filtrare."
+      }
+    },
+    "transactions": {
+      "title": "Tranzacții",
+      "empty": {
+        "heading": "Nu s-au găsit tranzacții"
+      },
+      "filtered": {
+        "description": "Nicio tranzacție nu corespunde criteriilor de filtrare."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Niciun cont de credit magazin",
+      "emptyDescription": "Creați un cont pentru a credita acest client",
+      "emptyDescriptionReadOnly": "Acest client nu are conturi de credit magazin"
+    }
+  }
+}

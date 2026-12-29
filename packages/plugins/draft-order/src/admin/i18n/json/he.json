@@ -1,1 +1,158 @@
-{}
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "בחר אזור",
+      "chooseSalesChannelHint": "בחר ערוץ מכירה",
+      "selectSalesChannel": "בחר ערוץ מכירה",
+      "emailHint": "הזן אימייל לשיוך להזמנה",
+      "emailDisabledTooltip": "לא ניתן לשנות את האימייל כאשר נבחר לקוח",
+      "customerHint": "בחר לקוח קיים",
+      "selectCustomer": "בחר לקוח"
+    },
+    "validation": {
+      "customerOrEmailRequired": "יש לספק לקוח או אימייל",
+      "shippingAddressRequired": "כתובת משלוח נדרשת",
+      "billingAddressRequired": "כתובת חיוב נדרשת"
+    },
+    "header": "טיוטת הזמנה #{{displayId}}",
+    "total": "סה\"כ",
+    "deleteDraftOrder": "מחק טיוטת הזמנה",
+    "convertToOrder": "המר להזמנה",
+    "convertWarning": "אתה עומד להמיר טיוטת הזמנה זו להזמנה. פעולה זו אינה ניתנת לביטול.",
+    "convertSuccessToast": "טיוטת ההזמנה הומרה להזמנה",
+    "jsonDescription": "הצג את הייצוג בפורמט JSON של טיוטת ההזמנה.",
+    "loading": "טוען נתונים עבור טיוטת ההזמנה, אנא המתן...",
+    "numberInput": {
+      "decrease": "הפחת ב-{{step}}",
+      "increase": "הגדל ב-{{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "קיימת עריכה ממתינה על טיוטת הזמנה זו ללא שינויים. לחץ למטה כדי לבטל אותה, או פתח אחד מהתפריטים כדי להתחיל לבצע שינויים.",
+      "withChanges": "קיימת עריכה ממתינה על טיוטת הזמנה זו עם שינויים. לחץ למטה כדי לבטל אותה, או המשך כדי להשלים את העריכה."
+    },
+    "edit": {
+      "requestError": "בקשת עריכת ההזמנה נכשלה: {{message}}",
+      "confirmError": "אישור עריכת ההזמנה נכשל: {{message}}"
+    },
+    "activity": {
+      "created": "טיוטת הזמנה נוצרה",
+      "transferred": "הועברה",
+      "transferredDescription": "טיוטת ההזמנה הועברה",
+      "customerUpdated": "הלקוח עודכן",
+      "salesChannelUpdated": "ערוץ המכירה עודכן",
+      "items": {
+        "updated": "הפריטים עודכנו",
+        "added": "הפריטים נוספו",
+        "removed": "הפריטים הוסרו",
+        "addedCount_one": "נוסף {{count}} פריט",
+        "addedCount_two": "נוספו {{count}} פריטים",
+        "addedCount_many": "נוספו {{count}} פריטים",
+        "addedCount_other": "נוספו {{count}} פריטים",
+        "removedCount_one": "הוסר {{count}} פריט",
+        "removedCount_two": "הוסרו {{count}} פריטים",
+        "removedCount_many": "הוסרו {{count}} פריטים",
+        "removedCount_other": "הוסרו {{count}} פריטים"
+      },
+      "shipping": {
+        "updated": "שיטות המשלוח עודכנו",
+        "added": "שיטות המשלוח נוספו",
+        "removed": "שיטות המשלוח הוסרו",
+        "addedCount_one": "נוספה {{count}} שיטת משלוח",
+        "addedCount_two": "נוספו {{count}} שיטות משלוח",
+        "addedCount_many": "נוספו {{count}} שיטות משלוח",
+        "addedCount_other": "נוספו {{count}} שיטות משלוח",
+        "removedCount_one": "הוסרה {{count}} שיטת משלוח",
+        "removedCount_two": "הוסרו {{count}} שיטות משלוח",
+        "removedCount_many": "הוסרו {{count}} שיטות משלוח",
+        "removedCount_other": "הוסרו {{count}} שיטות משלוח"
+      },
+      "promotions": {
+        "updated": "המבצעים עודכנו",
+        "added": "המבצעים נוספו",
+        "removed": "המבצעים הוסרו",
+        "addedCount_one": "נוסף {{count}} מבצע",
+        "addedCount_two": "נוספו {{count}} מבצעים",
+        "addedCount_many": "נוספו {{count}} מבצעים",
+        "addedCount_other": "נוספו {{count}} מבצעים",
+        "removedCount_one": "הוסר {{count}} מבצע",
+        "removedCount_two": "הוסרו {{count}} מבצעים",
+        "removedCount_many": "הוסרו {{count}} מבצעים",
+        "removedCount_other": "הוסרו {{count}} מבצעים"
+      }
+    },
+    "addresses": {
+      "billing": "חיוב",
+      "shippingHint": "כתובת המשמשת למשלוח",
+      "billingHint": "כתובת המשמשת לחיוב",
+      "sameAsShippingHint": "השתמש באותה כתובת לחיוב ולמשלוח",
+      "savedAddressesLabel": "כתובות שמורות",
+      "savedAddressesHint": "בחר אחת מכתובות הלקוח השמורות.",
+      "selectShippingAddress": "בחר כתובת משלוח",
+      "selectBillingAddress": "בחר כתובת חיוב",
+      "editShippingDescription": "ערוך את כתובת המשלוח של טיוטת ההזמנה",
+      "editBillingDescription": "ערוך את כתובת החיוב של טיוטת ההזמנה"
+    },
+    "email": {
+      "description": "ערוך את האימייל של טיוטת ההזמנה"
+    },
+    "metadata": {
+      "description": "הוסף מטא-נתונים לטיוטת ההזמנה."
+    },
+    "salesChannel": {
+      "description": "עדכן את ערוץ המכירה המשויך לטיוטת ההזמנה"
+    },
+    "transferOwnership": {
+      "description": "העבר את הבעלות על טיוטת הזמנה זו ללקוח חדש",
+      "currentOwnerHint": "הלקוח המשויך כעת לטיוטת הזמנה זו.",
+      "newCustomerLabel": "לקוח חדש",
+      "newCustomerHint": "הלקוח שאליו תועבר טיוטת הזמנה זו."
+    },
+    "promotions": {
+      "edit": "ערוך מבצעים",
+      "applyLabel": "החל מבצעים",
+      "applyHint": "נהל את המבצעים שצריכים להיות מוחלים על ההזמנה."
+    },
+    "items": {
+      "edit": "ערוך פריטים",
+      "editCustomItems": "ערוך פריטים מותאמים אישית",
+      "description": "ערוך את הפריטים בטיוטת ההזמנה",
+      "hint": "בחר פריטים מקטלוג המוצרים.",
+      "search": "חפש פריטים",
+      "emptyHeading": "אין פריטים בהזמנה זו",
+      "emptyDescription": "הוסף פריטים להזמנה כדי להתחיל.",
+      "notFoundHeading": "לא נמצאו פריטים",
+      "notFoundDescription": "לא נמצאו פריטים עבור \"{{query}}\".",
+      "addVariantsHint": "בחר וריאנטים של מוצר להוספה להזמנה.",
+      "update": "עדכן פריטים",
+      "stock": "מלאי",
+      "available": "{{quantity}} זמינים",
+      "customItemDescription": "הוסף פריט מותאם אישית להזמנה. פעולה זו תוסיף שורת פריט חדשה שאינה משויכת למוצר קיים.",
+      "titleHint": "הזן את שם הפריט",
+      "unitPriceHint": "הזן את מחיר היחידה של הפריט",
+      "quantityHint": "הזן את הכמות של הפריט",
+      "add": "הוסף פריט"
+    },
+    "shipping": {
+      "edit": "ערוך משלוח",
+      "add": "הוסף משלוח",
+      "noItems": "לטיוטת הזמנה זו אין כרגע פריטים. הוסף פריטים להזמנה לפני הוספת משלוח.",
+      "hint": "בחר את שיטות המשלוח שישמשו לפריטים בהזמנה.",
+      "action": "פעולה",
+      "addOption": "הוסף אפשרות משלוח",
+      "removeOption": "הסר אפשרות משלוח",
+      "update": "עדכן",
+      "methodHint": "הוסף שיטת משלוח עבור פרופיל המשלוח שנבחר. ניתן לראות את הפריטים שיישלחו בשיטה זו בתצוגה המקדימה למטה.",
+      "itemsToShipLabel": "פריטים למשלוח",
+      "itemsToShipHint": "פריטים עם פרופיל המשלוח שנבחר.",
+      "locationHint": "בחר את המיקום שממנו ישלחו הפריטים.",
+      "selectLocation": "בחר מיקום",
+      "chooseLocationAndProfileFirst": "בחר תחילה מיקום ופרופיל משלוח.",
+      "chooseLocationFirst": "בחר תחילה מיקום.",
+      "chooseProfileFirst": "בחר תחילה פרופיל משלוח.",
+      "optionHint": "בחר את אפשרות המשלוח לשימוש.",
+      "selectOption": "בחר אפשרות משלוח",
+      "customAmountLabel": "סכום מותאם אישית",
+      "customAmountHint": "הגדר סכום מותאם אישית עבור אפשרות המשלוח."
+    }
+  }
+}

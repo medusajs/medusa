@@ -1,1 +1,152 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "创建新礼品卡",
+    "viewMore": "查看更多",
+    "notFound": "未找到礼品卡",
+    "giftCardProduct": "礼品卡产品",
+    "customGiftCard": "自定义礼品卡",
+    "creationDate": "创建日期",
+    "generalDetails": "基本信息",
+    "generalDetailsHint": "填写礼品卡的详细信息",
+    "notePlaceholder": "添加关于此礼品卡的备注",
+    "searchCurrency": "搜索货币...",
+    "createSuccessToast": "礼品卡创建成功",
+    "orderNumber": "订单 #{{displayId}}",
+    "expiration": {
+      "label": "有效期",
+      "expiresAt": "到期时间",
+      "edit": "编辑有效期",
+      "description": "编辑礼品卡的有效期",
+      "none": "无有效期",
+      "set": "设置有效期",
+      "required": "请选择有效期的日期和时间",
+      "successToast": "有效期更新成功"
+    },
+    "note": {
+      "edit": "编辑备注",
+      "description": "编辑此礼品卡的备注"
+    },
+    "validation": {
+      "currencyRequired": "必须选择货币"
+    },
+    "list": {
+      "empty": {
+        "heading": "未找到礼品卡",
+        "description": "创建礼品卡以开始使用。"
+      },
+      "filtered": {
+        "description": "没有符合筛选条件的礼品卡。"
+      }
+    },
+    "orderWidget": {
+      "subtitle": "应用于此订单的礼品卡",
+      "tooltip": "“退款”形式的信用额度会始终优先尝试将额度存入客户的商店积分账户。如果客户没有商店积分账户，将自动创建一个新账户。",
+      "emptyHeading": "没有礼品卡",
+      "emptyDescription": "此订单上没有礼品卡"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "礼品卡产品",
+    "create": "创建礼品卡产品",
+    "createDescription": "创建新的礼品卡产品",
+    "edit": "编辑礼品卡产品",
+    "editDescription": "编辑礼品卡产品",
+    "generalDetailsHint": "填写礼品卡产品的详细信息",
+    "titlePlaceholder": "Medusa 礼品卡",
+    "subtitlePlaceholder": "送给亲朋好友的礼品卡",
+    "descriptionPlaceholder": "今年假期，用 Medusa 礼品卡为亲朋好友送上惊喜",
+    "deleteWarning": "确定要删除礼品卡产品 {{title}} 吗？",
+    "removeWarning_other": "确定要从 {{salesChannel}} 中移除 {{count}} 个礼品卡产品吗？",
+    "removeSuccessToast": "礼品卡产品已移除",
+    "section": {
+      "emptyHeading": "没有礼品卡产品",
+      "emptyDescription": "没有可显示的礼品卡产品。创建一个以开始使用。"
+    },
+    "list": {
+      "empty": {
+        "heading": "未找到礼品卡产品",
+        "description": "创建新的礼品卡产品以开始使用。"
+      },
+      "filtered": {
+        "description": "没有符合筛选条件的礼品卡产品。"
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "未配置",
+      "availableIn": "在 {{total}} 个销售渠道中有 {{available}} 个可用"
+    },
+    "media": {
+      "title": "产品媒体",
+      "edit": "编辑产品媒体",
+      "uploadHint": "为礼品卡产品上传图片"
+    },
+    "denominations": {
+      "label": "面额",
+      "singular": "面额",
+      "hint": "面额是可为礼品卡产品选择的不同金额。",
+      "add": "添加面额",
+      "edit": "编辑面额",
+      "editDescription": "编辑礼品卡面额",
+      "required": "请至少添加一个面额。",
+      "emptyHeading": "没有面额",
+      "emptyDescription": "添加面额以开始使用",
+      "deleteWarning": "确定要删除面额 {{title}} 吗？",
+      "missingOption": "该产品没有可添加面额的“{{option}}”选项。",
+      "successToast": "面额更新成功",
+      "count_other": "{{count}} 个面额"
+    }
+  },
+  "storeCredits": {
+    "domain": "商店积分",
+    "accounts": "商店积分账户",
+    "create": "创建商店积分账户",
+    "createDescription": "创建新的商店积分账户",
+    "createHint": "为客户创建新的商店积分账户",
+    "createSuccessToast": "商店积分账户创建成功。",
+    "searchCustomer": "搜索客户...",
+    "loadingCustomers": "正在加载客户...",
+    "noCustomers": "未找到客户",
+    "accountCode": "账户代码",
+    "credits": "入账",
+    "debits": "扣账",
+    "currencyAccount": "{{currency}} 账户",
+    "credit": {
+      "title": "为商店积分账户入账",
+      "description": "为商店积分账户入账",
+      "action": "为账户入账"
+    },
+    "debit": {
+      "title": "从商店积分账户扣款",
+      "description": "从商店积分账户扣款",
+      "action": "从账户扣款"
+    },
+    "validation": {
+      "currencyRequired": "请选择货币",
+      "amountPositive": "金额必须大于 0",
+      "amountExceedsBalance": "金额不能大于当前余额"
+    },
+    "list": {
+      "empty": {
+        "heading": "未找到商店积分账户",
+        "description": "创建新的商店积分账户以开始使用。"
+      },
+      "filtered": {
+        "description": "没有符合筛选条件的商店积分账户。"
+      }
+    },
+    "transactions": {
+      "title": "交易记录",
+      "empty": {
+        "heading": "未找到交易记录"
+      },
+      "filtered": {
+        "description": "没有符合筛选条件的交易记录。"
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "没有商店积分账户",
+      "emptyDescription": "创建账户以为此客户入账",
+      "emptyDescriptionReadOnly": "此客户没有商店积分账户"
+    }
+  }
+}

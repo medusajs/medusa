@@ -1,1 +1,154 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "Luo uusi lahjakortti",
+    "viewMore": "Näytä lisää",
+    "notFound": "Lahjakorttia ei löytynyt",
+    "giftCardProduct": "Lahjakorttituote",
+    "customGiftCard": "Mukautettu lahjakortti",
+    "creationDate": "Luontipäivä",
+    "generalDetails": "Yleiset tiedot",
+    "generalDetailsHint": "Anna lahjakortin tiedot",
+    "notePlaceholder": "Lisää muistiinpano tästä lahjakortista",
+    "searchCurrency": "Hae valuuttaa...",
+    "createSuccessToast": "Lahjakortti luotiin onnistuneesti",
+    "orderNumber": "Tilaus #{{displayId}}",
+    "expiration": {
+      "label": "Vanhenemispäivä",
+      "expiresAt": "Vanhenee",
+      "edit": "Muokkaa vanhenemispäivää",
+      "description": "Muokkaa lahjakortin vanhenemispäivää",
+      "none": "Ei vanhenemispäivää",
+      "set": "Aseta vanhenemispäivä",
+      "required": "Valitse vanhenemispäivä ja kellonaika",
+      "successToast": "Vanhenemispäivä päivitettiin onnistuneesti"
+    },
+    "note": {
+      "edit": "Muokkaa muistiinpanoa",
+      "description": "Muokkaa lahjakortin muistiinpanoa"
+    },
+    "validation": {
+      "currencyRequired": "Valuutta on pakollinen"
+    },
+    "list": {
+      "empty": {
+        "heading": "Lahjakortteja ei löytynyt",
+        "description": "Aloita luomalla lahjakortti."
+      },
+      "filtered": {
+        "description": "Yksikään lahjakortti ei vastaa suodatinehtojasi."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Tilaukseen käytetyt lahjakortit",
+      "tooltip": "Hyvitysrivi “refund” yrittää aina ensin hyvittää summan asiakkaan hyvityssaldotilille. Jos asiakkaalla ei ole hyvityssaldotiliä, sellainen luodaan.",
+      "emptyHeading": "Ei lahjakortteja",
+      "emptyDescription": "Tässä tilauksessa ei ole lahjakortteja"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Lahjakorttituotteet",
+    "create": "Luo lahjakorttituote",
+    "createDescription": "Luo uusi lahjakorttituote",
+    "edit": "Muokkaa lahjakorttituotetta",
+    "editDescription": "Muokkaa lahjakorttituotetta",
+    "generalDetailsHint": "Anna lahjakorttituotteen tiedot",
+    "titlePlaceholder": "Medusa Gift Card",
+    "subtitlePlaceholder": "Lahjakortti ystävillesi ja perheellesi",
+    "descriptionPlaceholder": "Tuo iloa ystävillesi ja perheellesi tänä joulukautena Medusa Gift Card -lahjakortilla",
+    "deleteWarning": "Haluatko varmasti poistaa lahjakorttituotteen {{title}}?",
+    "removeWarning_one": "Haluatko varmasti poistaa {{count}} lahjakorttituotteen myyntikanavasta {{salesChannel}}?",
+    "removeWarning_other": "Haluatko varmasti poistaa {{count}} lahjakorttituotetta myyntikanavasta {{salesChannel}}?",
+    "removeSuccessToast": "Lahjakorttituote(t) poistettu",
+    "section": {
+      "emptyHeading": "Ei lahjakorttituotteita",
+      "emptyDescription": "Näytettäviä lahjakorttituotteita ei ole. Luo yksi aloittaaksesi."
+    },
+    "list": {
+      "empty": {
+        "heading": "Lahjakorttituotteita ei löytynyt",
+        "description": "Aloita luomalla uusi lahjakorttituote."
+      },
+      "filtered": {
+        "description": "Yksikään lahjakorttituote ei vastaa suodatinehtojasi."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Ei määritetty",
+      "availableIn": "Saatavilla {{available}}/{{total}} myyntikanavassa"
+    },
+    "media": {
+      "title": "Tuotteen media",
+      "edit": "Muokkaa tuotteen mediaa",
+      "uploadHint": "Lataa lahjakorttituotteelle kuvia"
+    },
+    "denominations": {
+      "label": "Nimellisarvot",
+      "singular": "Nimellisarvo",
+      "hint": "Nimellisarvot ovat eri arvoja, joista lahjakorttituotteelle voidaan valita.",
+      "add": "Lisää nimellisarvo",
+      "edit": "Muokkaa nimellisarvoja",
+      "editDescription": "Muokkaa lahjakortin nimellisarvoja",
+      "required": "Lisää vähintään yksi nimellisarvo.",
+      "emptyHeading": "Ei nimellisarvoja",
+      "emptyDescription": "Aloita lisäämällä nimellisarvo",
+      "deleteWarning": "Haluatko varmasti poistaa nimellisarvon {{title}}?",
+      "missingOption": "Tuotteella ei ole \"{{option}}\"-valintaa, johon nimellisarvoja voisi lisätä.",
+      "successToast": "Nimellisarvot päivitettiin onnistuneesti",
+      "count_one": "{{count}} nimellisarvo",
+      "count_other": "{{count}} nimellisarvoa"
+    }
+  },
+  "storeCredits": {
+    "domain": "Hyvityssaldot",
+    "accounts": "Hyvityssaldotilit",
+    "create": "Luo hyvityssaldotili",
+    "createDescription": "Luo uusi hyvityssaldotili",
+    "createHint": "Luo uusi hyvityssaldotili asiakkaalle",
+    "createSuccessToast": "Hyvityssaldotili luotiin onnistuneesti.",
+    "searchCustomer": "Hae asiakasta...",
+    "loadingCustomers": "Ladataan asiakkaita...",
+    "noCustomers": "Asiakkaita ei löytynyt",
+    "accountCode": "Tilikoodi",
+    "credits": "Hyvitykset",
+    "debits": "Veloitukset",
+    "currencyAccount": "{{currency}}-tili",
+    "credit": {
+      "title": "Hyvitä hyvityssaldotili",
+      "description": "Hyvitä hyvityssaldotili",
+      "action": "Hyvitä tili"
+    },
+    "debit": {
+      "title": "Veloita hyvityssaldotili",
+      "description": "Veloita hyvityssaldotili",
+      "action": "Veloita tili"
+    },
+    "validation": {
+      "currencyRequired": "Valitse valuutta",
+      "amountPositive": "Summan on oltava suurempi kuin 0",
+      "amountExceedsBalance": "Summa ei voi olla suurempi kuin nykyinen saldo"
+    },
+    "list": {
+      "empty": {
+        "heading": "Hyvityssaldotilejä ei löytynyt",
+        "description": "Luo uusi hyvityssaldotili aloittaaksesi."
+      },
+      "filtered": {
+        "description": "Yksikään hyvityssaldotili ei vastaa suodatinehtojasi."
+      }
+    },
+    "transactions": {
+      "title": "Tapahtumat",
+      "empty": {
+        "heading": "Tapahtumia ei löytynyt"
+      },
+      "filtered": {
+        "description": "Yksikään tapahtuma ei vastaa suodatinehtojasi."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Ei hyvityssaldotilejä",
+      "emptyDescription": "Luo tili hyvittääksesi tätä asiakasta",
+      "emptyDescriptionReadOnly": "Tällä asiakkaalla ei ole hyvityssaldotilejä"
+    }
+  }
+}

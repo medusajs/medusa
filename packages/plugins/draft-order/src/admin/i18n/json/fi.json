@@ -1,1 +1,146 @@
-{}
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Valitse alue",
+      "chooseSalesChannelHint": "Valitse myyntikanava",
+      "selectSalesChannel": "Valitse myyntikanava",
+      "emailHint": "Anna tilaukseen liitettävä sähköpostiosoite",
+      "emailDisabledTooltip": "Sähköpostiosoitetta ei voi muuttaa, kun asiakas on valittuna",
+      "customerHint": "Valitse olemassa oleva asiakas",
+      "selectCustomer": "Valitse asiakas"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Asiakas tai sähköpostiosoite on annettava",
+      "shippingAddressRequired": "Toimitusosoite on pakollinen",
+      "billingAddressRequired": "Laskutusosoite on pakollinen"
+    },
+    "header": "Tilausluonnos #{{displayId}}",
+    "total": "Yhteensä",
+    "deleteDraftOrder": "Poista tilausluonnos",
+    "convertToOrder": "Muunna tilaukseksi",
+    "convertWarning": "Olet muuntamassa tämän tilausluonnoksen tilaukseksi. Tätä toimintoa ei voi peruuttaa.",
+    "convertSuccessToast": "Tilausluonnos muunnettiin tilaukseksi",
+    "jsonDescription": "Näytä tilausluonnoksen JSON-esitys.",
+    "loading": "Ladataan tilausluonnoksen tietoja, odota hetki...",
+    "numberInput": {
+      "decrease": "Vähennä {{step}} verran",
+      "increase": "Lisää {{step}} verran"
+    },
+    "pendingEdit": {
+      "noChanges": "Tilausluonnoksessa on odottava muokkaus ilman muutoksia. Peruuta se alla olevasta painikkeesta tai avaa jokin valikoista aloittaaksesi muutosten tekemisen.",
+      "withChanges": "Tilausluonnoksessa on odottava muokkaus, jossa on muutoksia. Peruuta se alla olevasta painikkeesta tai jatka muokkauksen viimeistelyä."
+    },
+    "edit": {
+      "requestError": "Tilausmuokkauksen pyytäminen epäonnistui: {{message}}",
+      "confirmError": "Tilausmuokkauksen vahvistaminen epäonnistui: {{message}}"
+    },
+    "activity": {
+      "created": "Tilausluonnos luotu",
+      "transferred": "Siirretty",
+      "transferredDescription": "Tilausluonnos siirretty",
+      "customerUpdated": "Asiakas päivitetty",
+      "salesChannelUpdated": "Myyntikanava päivitetty",
+      "items": {
+        "updated": "Tuotteet päivitetty",
+        "added": "Tuotteet lisätty",
+        "removed": "Tuotteet poistettu",
+        "addedCount_one": "Lisätty {{count}} tuote",
+        "addedCount_other": "Lisätty {{count}} tuotetta",
+        "removedCount_one": "Poistettu {{count}} tuote",
+        "removedCount_other": "Poistettu {{count}} tuotetta"
+      },
+      "shipping": {
+        "updated": "Toimitustavat päivitetty",
+        "added": "Toimitustavat lisätty",
+        "removed": "Toimitustavat poistettu",
+        "addedCount_one": "Lisätty {{count}} toimitustapa",
+        "addedCount_other": "Lisätty {{count}} toimitustapaa",
+        "removedCount_one": "Poistettu {{count}} toimitustapa",
+        "removedCount_other": "Poistettu {{count}} toimitustapaa"
+      },
+      "promotions": {
+        "updated": "Kampanjat päivitetty",
+        "added": "Kampanjat lisätty",
+        "removed": "Kampanjat poistettu",
+        "addedCount_one": "Lisätty {{count}} kampanja",
+        "addedCount_other": "Lisätty {{count}} kampanjaa",
+        "removedCount_one": "Poistettu {{count}} kampanja",
+        "removedCount_other": "Poistettu {{count}} kampanjaa"
+      }
+    },
+    "addresses": {
+      "billing": "Laskutus",
+      "shippingHint": "Toimitukseen käytettävä osoite",
+      "billingHint": "Laskutukseen käytettävä osoite",
+      "sameAsShippingHint": "Käytä samaa osoitetta laskutukseen ja toimitukseen",
+      "savedAddressesLabel": "Tallennetut osoitteet",
+      "savedAddressesHint": "Valitse yksi asiakkaan tallennetuista osoitteista.",
+      "selectShippingAddress": "Valitse toimitusosoite",
+      "selectBillingAddress": "Valitse laskutusosoite",
+      "editShippingDescription": "Muokkaa tilausluonnoksen toimitusosoitetta",
+      "editBillingDescription": "Muokkaa tilausluonnoksen laskutusosoitetta"
+    },
+    "email": {
+      "description": "Muokkaa tilausluonnoksen sähköpostiosoitetta"
+    },
+    "metadata": {
+      "description": "Lisää tilausluonnokseen metatietoja."
+    },
+    "salesChannel": {
+      "description": "Päivitä, mihin myyntikanavaan tilausluonnos liittyy"
+    },
+    "transferOwnership": {
+      "description": "Siirrä tämän tilausluonnoksen omistajuus uudelle asiakkaalle",
+      "currentOwnerHint": "Asiakas, joka on tällä hetkellä liitettynä tähän tilausluonnokseen.",
+      "newCustomerLabel": "Uusi asiakas",
+      "newCustomerHint": "Asiakas, jolle tämä tilausluonnos siirretään."
+    },
+    "promotions": {
+      "edit": "Muokkaa kampanjoita",
+      "applyLabel": "Sovella kampanjoita",
+      "applyHint": "Hallinnoi tilaukseen sovellettavia kampanjoita."
+    },
+    "items": {
+      "edit": "Muokkaa tuotteita",
+      "editCustomItems": "Muokkaa mukautettuja tuotteita",
+      "description": "Muokkaa tilausluonnoksen tuotteita",
+      "hint": "Valitse tuotteita tuoteluettelosta.",
+      "search": "Hae tuotteita",
+      "emptyHeading": "Tilauksessa ei ole tuotteita",
+      "emptyDescription": "Aloita lisäämällä tilaukseen tuotteita.",
+      "notFoundHeading": "Tuotteita ei löytynyt",
+      "notFoundDescription": "Hakusanalla \"{{query}}\" ei löytynyt tuotteita.",
+      "addVariantsHint": "Valitse tilaukseen lisättävät tuotevariantit.",
+      "update": "Päivitä tuotteet",
+      "stock": "Varasto",
+      "available": "{{quantity}} saatavilla",
+      "customItemDescription": "Lisää tilaukseen mukautettu tuote. Tämä lisää uuden rivin, joka ei ole yhteydessä olemassa olevaan tuotteeseen.",
+      "titleHint": "Anna tuotteen nimi",
+      "unitPriceHint": "Anna tuotteen yksikköhinta",
+      "quantityHint": "Anna tuotteen määrä",
+      "add": "Lisää tuote"
+    },
+    "shipping": {
+      "edit": "Muokkaa toimitusta",
+      "add": "Lisää toimitus",
+      "noItems": "Tilausluonnoksessa ei ole tällä hetkellä tuotteita. Lisää tuotteita tilaukseen ennen toimituksen lisäämistä.",
+      "hint": "Valitse, mitä toimitustapaa tai toimitustapoja käytetään tilauksen tuotteisiin.",
+      "action": "Toiminto",
+      "addOption": "Lisää toimitusvaihtoehto",
+      "removeOption": "Poista toimitusvaihtoehto",
+      "update": "Päivitä",
+      "methodHint": "Lisää toimitustapa valitulle toimitusprofiilille. Alla olevasta esikatselusta näet, mitkä tuotteet toimitetaan tällä tavalla.",
+      "itemsToShipLabel": "Toimitettavat tuotteet",
+      "itemsToShipHint": "Tuotteet, joilla on valittu toimitusprofiili.",
+      "locationHint": "Valitse, mistä sijainnista tuotteet toimitetaan.",
+      "selectLocation": "Valitse sijainti",
+      "chooseLocationAndProfileFirst": "Valitse ensin sijainti ja toimitusprofiili.",
+      "chooseLocationFirst": "Valitse ensin sijainti.",
+      "chooseProfileFirst": "Valitse ensin toimitusprofiili.",
+      "optionHint": "Valitse käytettävä toimitusvaihtoehto.",
+      "selectOption": "Valitse toimitusvaihtoehto",
+      "customAmountLabel": "Mukautettu summa",
+      "customAmountHint": "Aseta toimitusvaihtoehdolle mukautettu summa."
+    }
+  }
+}

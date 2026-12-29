@@ -1,1 +1,140 @@
-{}
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "地域を選択",
+      "chooseSalesChannelHint": "販売チャネルを選択",
+      "selectSalesChannel": "販売チャネルを選択",
+      "emailHint": "注文に関連付けるEメールを入力してください",
+      "emailDisabledTooltip": "顧客が選択されている場合、Eメールは変更できません",
+      "customerHint": "既存の顧客を選択してください",
+      "selectCustomer": "顧客を選択"
+    },
+    "validation": {
+      "customerOrEmailRequired": "顧客またはEメールのいずれかを指定する必要があります",
+      "shippingAddressRequired": "配送先住所は必須です",
+      "billingAddressRequired": "請求先住所は必須です"
+    },
+    "header": "下書き注文 #{{displayId}}",
+    "total": "合計",
+    "deleteDraftOrder": "下書き注文を削除",
+    "convertToOrder": "注文に変換",
+    "convertWarning": "この下書き注文を注文に変換しようとしています。この操作は元に戻せません。",
+    "convertSuccessToast": "下書き注文が注文に変換されました",
+    "jsonDescription": "下書き注文のJSON表現を表示します。",
+    "loading": "下書き注文のデータを読み込んでいます。しばらくお待ちください...",
+    "numberInput": {
+      "decrease": "{{step}}ずつ減らす",
+      "increase": "{{step}}ずつ増やす"
+    },
+    "pendingEdit": {
+      "noChanges": "この下書き注文には変更のない保留中の編集があります。下のボタンをクリックしてキャンセルするか、いずれかのメニューを開いて変更を開始してください。",
+      "withChanges": "この下書き注文には変更を含む保留中の編集があります。下のボタンをクリックしてキャンセルするか、編集を続けて完了してください。"
+    },
+    "edit": {
+      "requestError": "注文編集のリクエストに失敗しました: {{message}}",
+      "confirmError": "注文編集の確定に失敗しました: {{message}}"
+    },
+    "activity": {
+      "created": "下書き注文が作成されました",
+      "transferred": "移転済み",
+      "transferredDescription": "下書き注文が移転されました",
+      "customerUpdated": "顧客が更新されました",
+      "salesChannelUpdated": "販売チャネルが更新されました",
+      "items": {
+        "updated": "アイテムが更新されました",
+        "added": "アイテムが追加されました",
+        "removed": "アイテムが削除されました",
+        "addedCount_other": "{{count}}件のアイテムを追加しました",
+        "removedCount_other": "{{count}}件のアイテムを削除しました"
+      },
+      "shipping": {
+        "updated": "配送方法が更新されました",
+        "added": "配送方法が追加されました",
+        "removed": "配送方法が削除されました",
+        "addedCount_other": "{{count}}件の配送方法を追加しました",
+        "removedCount_other": "{{count}}件の配送方法を削除しました"
+      },
+      "promotions": {
+        "updated": "プロモーションが更新されました",
+        "added": "プロモーションが追加されました",
+        "removed": "プロモーションが削除されました",
+        "addedCount_other": "{{count}}件のプロモーションを追加しました",
+        "removedCount_other": "{{count}}件のプロモーションを削除しました"
+      }
+    },
+    "addresses": {
+      "billing": "請求先",
+      "shippingHint": "配送に使用する住所",
+      "billingHint": "請求に使用する住所",
+      "sameAsShippingHint": "請求と配送に同じ住所を使用する",
+      "savedAddressesLabel": "保存済みの住所",
+      "savedAddressesHint": "顧客の保存済み住所から1つを選択してください。",
+      "selectShippingAddress": "配送先住所を選択",
+      "selectBillingAddress": "請求先住所を選択",
+      "editShippingDescription": "下書き注文の配送先住所を編集",
+      "editBillingDescription": "下書き注文の請求先住所を編集"
+    },
+    "email": {
+      "description": "下書き注文のEメールを編集"
+    },
+    "metadata": {
+      "description": "下書き注文にメタデータを追加します。"
+    },
+    "salesChannel": {
+      "description": "下書き注文が関連付けられている販売チャネルを更新"
+    },
+    "transferOwnership": {
+      "description": "この下書き注文の所有権を新しい顧客に移転します",
+      "currentOwnerHint": "この下書き注文に現在関連付けられている顧客です。",
+      "newCustomerLabel": "新しい顧客",
+      "newCustomerHint": "この下書き注文を移転する先の顧客です。"
+    },
+    "promotions": {
+      "edit": "プロモーションを編集",
+      "applyLabel": "プロモーションを適用",
+      "applyHint": "注文に適用するプロモーションを管理します。"
+    },
+    "items": {
+      "edit": "アイテムを編集",
+      "editCustomItems": "カスタムアイテムを編集",
+      "description": "下書き注文のアイテムを編集",
+      "hint": "商品カタログからアイテムを選択してください。",
+      "search": "アイテムを検索",
+      "emptyHeading": "この注文にはアイテムがありません",
+      "emptyDescription": "注文にアイテムを追加して開始してください。",
+      "notFoundHeading": "アイテムが見つかりません",
+      "notFoundDescription": "「{{query}}」に一致するアイテムが見つかりません。",
+      "addVariantsHint": "注文に追加する商品バリアントを選択してください。",
+      "update": "アイテムを更新",
+      "stock": "在庫",
+      "available": "{{quantity}}件利用可能",
+      "customItemDescription": "注文にカスタムアイテムを追加します。既存の商品に関連付けられていない新しい明細行が追加されます。",
+      "titleHint": "アイテムのタイトルを入力してください",
+      "unitPriceHint": "アイテムの単価を入力してください",
+      "quantityHint": "アイテムの数量を入力してください",
+      "add": "アイテムを追加"
+    },
+    "shipping": {
+      "edit": "配送を編集",
+      "add": "配送を追加",
+      "noItems": "この下書き注文にはまだアイテムがありません。配送を追加する前に注文にアイテムを追加してください。",
+      "hint": "注文内のアイテムの発送に使用する配送方法を選択してください。",
+      "action": "操作",
+      "addOption": "配送オプションを追加",
+      "removeOption": "配送オプションを削除",
+      "update": "更新",
+      "methodHint": "選択した配送プロファイルの配送方法を追加します。この方法で発送されるアイテムは、下のプレビューで確認できます。",
+      "itemsToShipLabel": "発送するアイテム",
+      "itemsToShipHint": "選択した配送プロファイルのアイテムです。",
+      "locationHint": "アイテムの発送元を選択してください。",
+      "selectLocation": "拠点を選択",
+      "chooseLocationAndProfileFirst": "先に拠点と配送プロファイルを選択してください。",
+      "chooseLocationFirst": "先に拠点を選択してください。",
+      "chooseProfileFirst": "先に配送プロファイルを選択してください。",
+      "optionHint": "使用する配送オプションを選択してください。",
+      "selectOption": "配送オプションを選択",
+      "customAmountLabel": "カスタム金額",
+      "customAmountHint": "配送オプションのカスタム金額を設定します。"
+    }
+  }
+}

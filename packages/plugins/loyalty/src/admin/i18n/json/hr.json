@@ -1,1 +1,156 @@
-{}
+{
+  "giftCards": {
+    "createDescription": "Kreirajte novi poklon bon",
+    "viewMore": "Prikaži više",
+    "notFound": "Poklon bon nije pronađen",
+    "giftCardProduct": "Proizvod poklon bona",
+    "customGiftCard": "Prilagođeni poklon bon",
+    "creationDate": "Datum kreiranja",
+    "generalDetails": "Opći podaci",
+    "generalDetailsHint": "Unesite pojedinosti o poklon bonu",
+    "notePlaceholder": "Dodajte bilješku o ovom poklon bonu",
+    "searchCurrency": "Pretražite valute...",
+    "createSuccessToast": "Poklon bon je uspješno kreiran",
+    "orderNumber": "Narudžba #{{displayId}}",
+    "expiration": {
+      "label": "Datum isteka",
+      "expiresAt": "Ističe",
+      "edit": "Uredi datum isteka",
+      "description": "Uredite datum isteka poklon bona",
+      "none": "Bez datuma isteka",
+      "set": "Postavi datum isteka",
+      "required": "Odaberite datum i vrijeme isteka",
+      "successToast": "Datum isteka je uspješno ažuriran"
+    },
+    "note": {
+      "edit": "Uredi bilješku",
+      "description": "Uredite bilješku za poklon bon"
+    },
+    "validation": {
+      "currencyRequired": "Valuta je obvezna"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nema pronađenih poklon bonova",
+        "description": "Kreirajte poklon bon za početak."
+      },
+      "filtered": {
+        "description": "Nijedan poklon bon ne odgovara vašim filterima."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Poklon bonovi primijenjeni na ovu narudžbu",
+      "tooltip": "Kreditna stavka „povrat sredstava“ uvijek će pokušati primijeniti kredit na račun kredita trgovine kupca. Ako kupac nema račun kredita trgovine, bit će kreiran novi.",
+      "emptyHeading": "Nema poklon bonova",
+      "emptyDescription": "Na ovoj narudžbi nema poklon bonova"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Proizvodi poklon bona",
+    "create": "Kreiraj proizvod poklon bona",
+    "createDescription": "Kreirajte novi proizvod poklon bona",
+    "edit": "Uredi proizvod poklon bona",
+    "editDescription": "Uredite proizvod poklon bona",
+    "generalDetailsHint": "Unesite pojedinosti o proizvodu poklon bona",
+    "titlePlaceholder": "Medusa poklon bon",
+    "subtitlePlaceholder": "Poklon bon za vaše prijatelje i obitelj",
+    "descriptionPlaceholder": "Razveselite svoje prijatelje i obitelj ovih blagdana uz Medusa poklon bon",
+    "deleteWarning": "Jeste li sigurni da želite izbrisati proizvod s poklon bonom {{title}}?",
+    "removeWarning_one": "Jeste li sigurni da želite ukloniti {{count}} proizvod s poklon bonom iz prodajnog kanala {{salesChannel}}?",
+    "removeWarning_few": "Jeste li sigurni da želite ukloniti {{count}} proizvoda s poklon bonom iz prodajnog kanala {{salesChannel}}?",
+    "removeWarning_other": "Jeste li sigurni da želite ukloniti {{count}} proizvoda s poklon bonom iz prodajnog kanala {{salesChannel}}?",
+    "removeSuccessToast": "Proizvodi poklon bona su uklonjeni",
+    "section": {
+      "emptyHeading": "Nema proizvoda poklon bona",
+      "emptyDescription": "Nema proizvoda poklon bona za prikaz. Kreirajte jedan za početak."
+    },
+    "list": {
+      "empty": {
+        "heading": "Nisu pronađeni proizvodi poklon bona",
+        "description": "Kreirajte novi proizvod poklon bona za početak."
+      },
+      "filtered": {
+        "description": "Nijedan proizvod poklon bona ne odgovara vašim filterima."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Nije konfigurirano",
+      "availableIn": "Dostupno u {{available}} od {{total}}"
+    },
+    "media": {
+      "title": "Mediji proizvoda",
+      "edit": "Uredi medije proizvoda",
+      "uploadHint": "Prenesite slike za proizvod poklon bona"
+    },
+    "denominations": {
+      "label": "Denominacije",
+      "singular": "Denominacija",
+      "hint": "Denominacije su različite vrijednosti koje se mogu odabrati za proizvod poklon bona.",
+      "add": "Dodaj denominaciju",
+      "edit": "Uredi denominacije",
+      "editDescription": "Uredite denominacije poklon bona",
+      "required": "Dodajte barem jednu denominaciju.",
+      "emptyHeading": "Nema denominacija",
+      "emptyDescription": "Dodajte denominaciju za početak",
+      "deleteWarning": "Jeste li sigurni da želite izbrisati denominaciju {{title}}?",
+      "missingOption": "Proizvod nema opciju „{{option}}“ kojoj bi se mogle dodati denominacije.",
+      "successToast": "Denominacije su uspješno ažurirane",
+      "count_one": "{{count}} denominacija",
+      "count_few": "{{count}} denominacije",
+      "count_other": "{{count}} denominacija"
+    }
+  },
+  "storeCredits": {
+    "domain": "Krediti trgovine",
+    "accounts": "Računi kredita trgovine",
+    "create": "Kreiraj račun kredita trgovine",
+    "createDescription": "Kreirajte novi račun kredita trgovine",
+    "createHint": "Kreirajte novi račun kredita trgovine za kupca",
+    "createSuccessToast": "Račun kredita trgovine je uspješno kreiran.",
+    "searchCustomer": "Pretražite kupce...",
+    "loadingCustomers": "Učitavanje kupaca...",
+    "noCustomers": "Nema pronađenih kupaca",
+    "accountCode": "Šifra računa",
+    "credits": "Odobrenja",
+    "debits": "Zaduženja",
+    "currencyAccount": "Račun u valuti {{currency}}",
+    "credit": {
+      "title": "Odobri račun kredita trgovine",
+      "description": "Odobrite račun kredita trgovine",
+      "action": "Odobri račun"
+    },
+    "debit": {
+      "title": "Zaduži račun kredita trgovine",
+      "description": "Zadužite račun kredita trgovine",
+      "action": "Zaduži račun"
+    },
+    "validation": {
+      "currencyRequired": "Odaberite valutu",
+      "amountPositive": "Iznos mora biti veći od 0",
+      "amountExceedsBalance": "Iznos ne može biti veći od trenutnog salda"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nema pronađenih računa kredita trgovine",
+        "description": "Kreirajte novi račun kredita trgovine za početak."
+      },
+      "filtered": {
+        "description": "Nijedan račun kredita trgovine ne odgovara vašim filterima."
+      }
+    },
+    "transactions": {
+      "title": "Transakcije",
+      "empty": {
+        "heading": "Nema pronađenih transakcija"
+      },
+      "filtered": {
+        "description": "Nijedna transakcija ne odgovara vašim filterima."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Nema računa kredita trgovine",
+      "emptyDescription": "Kreirajte račun za odobravanje kredita ovom kupcu",
+      "emptyDescriptionReadOnly": "Ovaj kupac nema račune kredita trgovine"
+    }
+  }
+}
