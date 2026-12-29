@@ -365,7 +365,7 @@ When the RBAC Module is installed, Medusa checks an admin user's effective polic
 
 Medusa resolves the roles of the request's actor for the scope the request acts within, considering the assignments that are unscoped or scoped to it. Your application sets that scope in a middleware that runs before the route's access check. Medusa's own routes don't set a scope, and requests without one only consider the actor's unscoped assignments.
 
-Medusa also applies the policies to the fields a request asks for. If the actor can't read a related resource, Medusa removes the fields of that resource from the response instead of rejecting the request. This applies to routes that check permissions and whose query configuration specifies an entity. Learn more in the [Protect API Routes](../protect-routes/page.mdx#field-level-filtering) guide.
+Medusa also applies the policies to the fields a request asks for. If the actor can't read a related resource, Medusa removes the fields of that resource from the response instead of rejecting the request. However, if the request filters by a resource the actor can't read, Medusa rejects it. This applies to routes that check permissions and whose query configuration specifies an entity. Learn more in the [Protect API Routes](../protect-routes/page.mdx#field-level-filtering) guide.
 
 When the RBAC Module isn't installed, Medusa enforces no access control, and admin users have access to all resources and operations.
 

@@ -25637,6 +25637,8 @@ export const GET = async (
 
 Query then applies the filter using cross-module joins in the database, as long as the filter meets the [database filtering conditions](#query-in-memory-filtering-conditions).
 
+Starting from Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7), if you use the [RBAC Module](https://docs.medusajs.com/resources/enterprise/rbac/index.html.md) and the query configuration sets the `entity` property, the middleware checks that the user's role can read the data models on `relationPath`. If it can't, the request fails with a `Filter field brand_id is not valid` error. Learn more in the [Protect API Routes](https://docs.medusajs.com/resources/enterprise/rbac/protect-routes/index.html.md#filters-on-resources-the-actor-cant-read) guide.
+
 The `maybeApplyLinkFilter` middleware is deprecated starting from Medusa v2.22.7 and will be removed in the next minor release. Use `applyCrossModuleFilter` instead, which filters through cross-module joins without an extra query.
 
 
@@ -32549,7 +32551,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.25.5. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.5).
+Medusa's current version is v2.25.6. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.6).
 
 ## Medusa Versioning
 

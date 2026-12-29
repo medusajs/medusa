@@ -504,7 +504,7 @@ export const generatedEditDates = {
   "app/troubleshooting/query/not-assignable-type/page.mdx": "2026-10-09T07:56:42.960Z",
   "app/commerce-modules/payment/payment-provider/adyen/page.mdx": "2026-12-29T09:05:50.187Z",
   "app/enterprise/sso/page.mdx": "2026-12-15T12:08:06.540Z",
-  "app/enterprise/rbac/concepts/page.mdx": "2026-12-25T09:26:11.074Z",
+  "app/enterprise/rbac/concepts/page.mdx": "2026-12-29T09:17:34.791Z",
   "app/commerce-modules/product/guides/manage-with-admin-api/page.mdx": "2026-12-28T18:28:28.181Z",
   "app/enterprise/rbac/api-routes/page.mdx": "2026-12-18T14:11:36.734Z",
   "app/enterprise/rbac/page.mdx": "2026-12-17T09:28:45.760Z",
@@ -530,5 +530,6 @@ export const generatedEditDates = {
   "app/enterprise/rbac/admin-customizations/page.mdx": "2026-12-17T09:28:40.399Z",
   "app/enterprise/sso/provider-options/page.mdx": "2026-12-14T12:37:45.046Z",
   "app/medusa-cli/commands/bundle-analyze/page.mdx": "2026-12-18T10:03:10.252Z",
-  "app/lint/rules/loader-must-be-exported-in-module-definition/page.mdx": "2026-12-24T14:58:07.781Z"
+  "app/lint/rules/loader-must-be-exported-in-module-definition/page.mdx": "2026-12-24T14:58:07.781Z",
+  "app/enterprise/rbac/protect-routes/page.mdx": "2026-12-29T09:17:30.440Z"
 }
