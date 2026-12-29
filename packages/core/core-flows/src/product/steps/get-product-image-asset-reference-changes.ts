@@ -1,4 +1,7 @@
-import type { IFileModuleService } from "@medusajs/framework/types"
+import type {
+  CreateAssetReferenceDTO,
+  IFileModuleService,
+} from "@medusajs/framework/types"
 import {
   ContainerRegistrationKeys,
   deduplicate,
@@ -13,7 +16,7 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
  *
  * @since 2.25.8
  */
-export type SyncProductImageAssetReferencesStepInput = {
+export type GetProductImageAssetReferenceChangesStepInput = {
   /**
    * The IDs of the products.
    */
@@ -23,6 +26,22 @@ export type SyncProductImageAssetReferencesStepInput = {
    * that no longer exist are deleted.
    */
   previous_image_ids?: string[]
+}
+
+/**
+ * The changes to make to the asset references of product images.
+ *
+ * @since 2.25.8
+ */
+export type ProductImageAssetReferenceChanges = {
+  /**
+   * The asset references to create.
+   */
+  to_create: CreateAssetReferenceDTO[]
+  /**
+   * The IDs of the asset references to delete.
+   */
+  to_delete: string[]
 }
 
 // If multiple assets have the same URL, the oldest is used.
@@ -47,25 +66,33 @@ async function getAssetIdsByUrl(
   return new Map(assets.map((asset) => [asset.url, asset.id]))
 }
 
-export const syncProductImageAssetReferencesStepId =
-  "sync-product-image-asset-references"
+const NO_CHANGES: ProductImageAssetReferenceChanges = {
+  to_create: [],
+  to_delete: [],
+}
+
+export const getProductImageAssetReferenceChangesStepId =
+  "get-product-image-asset-reference-changes"
 /**
- * This step makes each image of the specified products reference the asset that has the same URL, and
- * deletes the references that no longer match. The assets and their files are never deleted.
+ * This step retrieves the asset references to create and delete so that each image of the specified products
+ * only references the asset that has the same URL. It doesn't make the changes.
  *
  * @since 2.25.8
  *
  * @example
- * syncProductImageAssetReferencesStep({
+ * const changes = getProductImageAssetReferenceChangesStep({
  *   product_ids: ["prod_123"],
  *   previous_image_ids: ["img_123"]
  * })
  */
-export const syncProductImageAssetReferencesStep = createStep(
-  syncProductImageAssetReferencesStepId,
-  async (data: SyncProductImageAssetReferencesStepInput, { container }) => {
+export const getProductImageAssetReferenceChangesStep = createStep(
+  getProductImageAssetReferenceChangesStepId,
+  async (
+    data: GetProductImageAssetReferenceChangesStepInput,
+    { container }
+  ) => {
     if (!data.product_ids.length && !data.previous_image_ids?.length) {
-      return new StepResponse(void 0)
+      return new StepResponse(NO_CHANGES)
     }
 
     const service = container.resolve<IFileModuleService>(Modules.FILE)
@@ -83,7 +110,7 @@ export const syncProductImageAssetReferencesStep = createStep(
     ])
 
     if (!imageIds.length) {
-      return new StepResponse(void 0)
+      return new StepResponse(NO_CHANGES)
     }
 
     const [assetIdsByUrl, currentReferences] = await promiseAll([
@@ -103,15 +130,7 @@ export const syncProductImageAssetReferencesStep = createStep(
     const referencedImageIds = new Set(
       currentReferences.filter(isCurrent).map((r) => r.reference_id)
     )
-    const deleted = currentReferences
-      .filter((reference) => !isCurrent(reference))
-      .map(({ id, asset_id, reference, reference_id }) => ({
-        id,
-        asset_id,
-        reference,
-        reference_id,
-      }))
-    const toCreate = [...assetIdsByImageId].flatMap(([imageId, asset_id]) =>
+    const to_create = [...assetIdsByImageId].flatMap(([imageId, asset_id]) =>
       asset_id && !referencedImageIds.has(imageId)
         ? [
             {
@@ -122,37 +141,10 @@ export const syncProductImageAssetReferencesStep = createStep(
           ]
         : []
     )
+    const to_delete = currentReferences
+      .filter((reference) => !isCurrent(reference))
+      .map(({ id }) => id)
 
-    const created = toCreate.length
-      ? await service.createAssetReferences(toCreate)
-      : []
-    const createdIds = created.map((reference) => reference.id)
-
-    if (deleted.length) {
-      try {
-        await service.deleteAssetReferences(deleted.map(({ id }) => id))
-      } catch (error) {
-        // The compensation doesn't receive data when the step itself fails.
-        await service.deleteAssetReferences(createdIds)
-        throw error
-      }
-    }
-
-    return new StepResponse(void 0, { createdIds, deleted })
-  },
-  async (changes, { container }) => {
-    if (!changes) {
-      return
-    }
-
-    const service = container.resolve<IFileModuleService>(Modules.FILE)
-
-    if (changes.createdIds.length) {
-      await service.deleteAssetReferences(changes.createdIds)
-    }
-
-    if (changes.deleted.length) {
-      await service.createAssetReferences(changes.deleted)
-    }
+    return new StepResponse({ to_create, to_delete })
   }
 )

@@ -22,8 +22,8 @@ import {
 import { createRemoteLinkStep, emitEventStep } from "../../common"
 import { associateProductsWithSalesChannelsStep } from "../../sales-channel"
 import { createProductsStep } from "../steps/create-products"
-import { syncProductImageAssetReferencesStep } from "../steps/sync-product-image-asset-references"
 import { createProductVariantsWorkflow } from "./create-product-variants"
+import { syncProductImageAssetReferencesWorkflow } from "./sync-product-image-asset-references"
 
 /**
  * The product's data to validate.
@@ -191,7 +191,9 @@ export const createProductsWorkflow = createWorkflow(
         .map((product) => product.id)
     )
 
-    syncProductImageAssetReferencesStep({ product_ids: productIdsWithImages })
+    syncProductImageAssetReferencesWorkflow.runAsStep({
+      input: { product_ids: productIdsWithImages },
+    })
 
     const salesChannelLinks = transform({ input, createdProducts }, (data) => {
       return data.createdProducts

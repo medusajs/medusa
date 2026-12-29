@@ -2662,6 +2662,33 @@ medusaIntegrationTestRunner({
             expect(await retrieveReferences(otherAsset.id)).toEqual([])
           })
 
+          it("removes the new reference if deleting the previous one fails", async () => {
+            const otherAsset = await createAsset()
+            const product = await createProductWithImages([{ url: asset.url }])
+            const referencesBefore = await retrieveReferences(asset.id)
+            const deleteSpy = jest
+              .spyOn(
+                getContainer().resolve(Modules.FILE),
+                "deleteAssetReferences"
+              )
+              .mockRejectedValueOnce(new Error("Deletion failed"))
+
+            const error = await updateImages(product.id, [
+              { id: product.images[0].id, url: otherAsset.url },
+            ]).catch((e) => e)
+            const deleteCalls = deleteSpy.mock.calls.length
+            deleteSpy.mockRestore()
+
+            expect(error.response.status).toEqual(500)
+            // The failed deletion, and the one that rolls back the new reference.
+            expect(deleteCalls).toEqual(2)
+            expect(await retrieveReferences(asset.id)).toEqual(referencesBefore)
+            expect(await retrieveReferences(otherAsset.id)).toEqual([])
+            expect(await retrieveImageAssets(product.id)).toEqual([
+              { url: asset.url, asset_id: asset.id },
+            ])
+          })
+
           it("keeps referencing assets when images are sent again by URL without IDs", async () => {
             const product = await createProductWithImages([
               { url: asset.url },

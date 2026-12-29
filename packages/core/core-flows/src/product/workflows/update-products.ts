@@ -27,9 +27,9 @@ import {
   useRemoteQueryStep,
 } from "../../common"
 import { upsertVariantPricesWorkflow } from "./upsert-variant-prices"
+import { syncProductImageAssetReferencesWorkflow } from "./sync-product-image-asset-references"
 import { createProductVariantsDefaultInventoryStep } from "../steps/create-product-variants-default-inventory"
 import { dismissProductVariantsInventoryStep } from "../steps/dismiss-product-variants-inventory"
-import { syncProductImageAssetReferencesStep } from "../steps/sync-product-image-asset-references"
 
 /**
  * Update products that match a specified selector, along with custom data that's passed to the workflow's hooks.
@@ -479,7 +479,9 @@ export const updateProductsWorkflow = createWorkflow(
         ),
       })
     )
-    syncProductImageAssetReferencesStep(imageAssetReferencesSync)
+    syncProductImageAssetReferencesWorkflow.runAsStep({
+      input: imageAssetReferencesSync,
+    })
 
     const { variantsToDismissInventory, variantsToCreateInventory } = transform(
       { input, updatedProducts },
