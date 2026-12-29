@@ -93,6 +93,7 @@ yarn test:integration                       # src/**/integration-tests/__tests__
 - `model.define({ name, tableName })` throws if `tableName` is missing; a `"schema.table"` name sets a Postgres schema.
 - Cascading delete from a `belongsTo` side throws `Child to parent cascades are not allowed`.
 - Generated service methods are wrapped with `@MedusaContext`, `@EmitEvents`, `@InjectManager` in that exact order (comment in `medusa-service.ts`). If you override one, re-apply `@InjectManager()` and `@MedusaContext()` yourself.
+- `@NormalizeUpdateArgs()` goes above `@InjectManager()` on `update*` overrides that take `(idOrSelector, data)`, so they also accept `{ id, ...data }`, `{ selector, data }`, and arrays of either. Handle the array case in the method with `normalizeBulkUpdateInput`.
 - `@InjectManager` / `@InjectTransactionManager` throw unless a parameter is flagged with `@MedusaContext()`, and they read the manager from `this.baseRepository_` by default.
 - `MedusaService` wires mutation-event subscribers only into container entries whose key ends in `Service` (internal services are registered as `<lowerCamelModel>Service`).
 - With a Medusa OIDC token (`MEDUSA_OIDC_TOKEN_FILE` or `MEDUSA_OIDC_TOKEN` set), `defineConfig` defaults the search endpoint to `https://search.medusajs.cloud`, the payments endpoint to `https://pay.medusajs.cloud` and the payment accounts to `default`. Those hostnames route by the token's region. The `MEDUSA_CLOUD_*` variables still win, so staging sets its own hostnames. Without a token nothing changes.
