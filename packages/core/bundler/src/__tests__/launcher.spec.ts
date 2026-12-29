@@ -190,6 +190,24 @@ describe("missing module hint", () => {
     expect(stackBefore).not.toContain(hint)
   })
 
+  it.each([false, true])(
+    "shows the hint once in the stack of Node's error (stack read before: %s)",
+    (readBefore) => {
+      // Plain Node: Jest's require throws errors of its own
+      const stack = execFileSync(process.execPath, [
+        "-e",
+        `${RUNTIME_MISSING_MODULE_HINT}
+        let error
+        try { require("some-missing-package") } catch (e) { error = e }
+        if (${readBefore}) error.stack
+        __medusaAddMissingModuleHint(error, "some-missing-package")
+        process.stdout.write(error.stack)`,
+      ]).toString()
+
+      expect(stack.match(/medusa build --bundle/g)).toHaveLength(1)
+    }
+  )
+
   it("adds the hint only once", () => {
     const error = notFound("some-optional-package")
     addHint(error, "some-optional-package")

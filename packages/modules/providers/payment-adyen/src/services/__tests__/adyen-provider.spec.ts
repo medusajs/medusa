@@ -416,6 +416,8 @@ describe("AdyenProviderService", () => {
       checkout.PaymentsApi.paymentsDetails.mockResolvedValue({
         resultCode: "Authorised",
         pspReference: "PSP_123",
+        merchantReference: SESSION_ID,
+        amount: { currency: "EUR", value: 1000 },
       })
 
       const challenged = await provider.authorizePayment({
@@ -445,6 +447,89 @@ describe("AdyenProviderService", () => {
         status: PaymentSessionStatus.AUTHORIZED,
         data: expect.objectContaining({ action: null }),
       })
+    })
+
+    it.each([
+      ["another payment's reference", { merchantReference: "payses_other" }],
+      ["no reference", {}],
+      [
+        "a different amount",
+        {
+          merchantReference: SESSION_ID,
+          amount: { currency: "EUR", value: 1 },
+        },
+      ],
+      [
+        "a different currency",
+        {
+          merchantReference: SESSION_ID,
+          amount: { currency: "USD", value: 1000 },
+        },
+      ],
+    ])(
+      "doesn't authorize the session with details for %s",
+      async (_, result) => {
+        const { provider, checkout } = createProvider()
+        checkout.PaymentsApi.paymentsDetails.mockResolvedValue({
+          resultCode: "Authorised",
+          pspReference: "PSP_OTHER",
+          ...result,
+        })
+
+        const error = await provider
+          .authorizePayment({
+            data: sessionData({
+              client: { details: { redirectResult: "abc" } },
+            }),
+          })
+          .catch((e) => e)
+
+        expect(error).toBeInstanceOf(MedusaError)
+        expect(error.type).toEqual(MedusaError.Types.NOT_ALLOWED)
+        expect(error.message).toEqual(
+          "The Adyen payment details don't belong to this payment session"
+        )
+      }
+    )
+
+    it.each([
+      ["ChallengeShopper", PaymentSessionStatus.REQUIRES_MORE],
+      ["Refused", PaymentSessionStatus.ERROR],
+    ])(
+      "accepts a %s details result without a reference",
+      async (resultCode, status) => {
+        const { provider, checkout } = createProvider()
+        checkout.PaymentsApi.paymentsDetails.mockResolvedValue({ resultCode })
+
+        const result = await provider.authorizePayment({
+          data: sessionData({
+            client: { details: { threeDSResult: "abc" } },
+          }),
+        })
+
+        expect(result.status).toEqual(status)
+        expect(result.data).toEqual(
+          expect.objectContaining({ result_code: resultCode })
+        )
+      }
+    )
+
+    it("rejects a details result that isn't authorized with another payment's reference", async () => {
+      const { provider, checkout } = createProvider()
+      checkout.PaymentsApi.paymentsDetails.mockResolvedValue({
+        resultCode: "ChallengeShopper",
+        merchantReference: "payses_other",
+      })
+
+      await expect(
+        provider.authorizePayment({
+          data: sessionData({
+            client: { details: { threeDSResult: "abc" } },
+          }),
+        })
+      ).rejects.toThrow(
+        "The Adyen payment details don't belong to this payment session"
+      )
     })
 
     it("returns an error status when the payment is refused", async () => {

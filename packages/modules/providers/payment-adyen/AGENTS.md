@@ -52,6 +52,7 @@ module.exports = defineConfig({
 ## Gotchas
 
 - `data.client` is written by the storefront, so amounts, currency, references, and the payment state are read only from provider-owned keys. `initiatePayment` sets all of them explicitly so data passed when initializing the session can't take their place.
+- `data.client.details` comes from the storefront, so `authorizePayment` throws `NOT_ALLOWED` when the `/payments/details` response's `merchantReference` isn't the session ID, or its `amount` isn't the session's amount and currency. Adyen's `merchantReference` is optional: a missing one is only rejected when the result is `Authorised`.
 - Adyen has no API to retrieve a payment, so `getPaymentStatus` and `retrievePayment` return the last stored state.
 - Captures, refunds, and cancellations are confirmed asynchronously by webhooks, but Medusa records them when it requests them. Failed captures and refunds (`CAPTURE_FAILED`, `REFUND_FAILED`) are only logged.
 - `CAPTURE` and `REFUND` webhooks return `NOT_SUPPORTED`, so captures and refunds made in the Customer Area aren't synced to Medusa.

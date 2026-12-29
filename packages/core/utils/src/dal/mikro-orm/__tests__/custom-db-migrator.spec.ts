@@ -67,11 +67,27 @@ describe("CustomDBMigrator", () => {
 
       const calls = driver.execute.mock.calls as unknown[][]
       expect(calls[0][0]).toEqual("SET LOCAL search_path TO my_schema")
-      expect(calls.map((call) => call[3])).toEqual(
-        calls.map(() => transaction)
-      )
+      expect(calls.map((call) => call[3])).toEqual(calls.map(() => transaction))
     }
   )
+
+  it("should run the migration class when the file exports something before it", async () => {
+    jest
+      .spyOn(Utils, "dynamicImport")
+      .mockImplementation(async (path: string) => ({
+        TABLE: "post",
+        ...require(path),
+      }))
+    const { migrator, driver } = createMigrator()
+
+    const handler = migrator.resolve({
+      path: migrationPath,
+      name: "Migration20260101000000",
+    })
+    await handler.up()
+
+    expect(driver.execute).toHaveBeenCalledTimes(1)
+  })
 
   it("should not set the search_path when no schema is configured", async () => {
     const { migrator, driver } = createMigrator()
