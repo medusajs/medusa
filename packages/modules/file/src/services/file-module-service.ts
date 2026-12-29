@@ -18,6 +18,7 @@ import type { Readable, Writable } from "stream"
 
 import {
   arrayDifference,
+  deduplicate,
   EmitEvents,
   InjectManager,
   InjectTransactionManager,
@@ -494,7 +495,7 @@ export default class FileModuleService
       return []
     }
 
-    const assetIds = [...new Set(data.map((reference) => reference.asset_id))]
+    const assetIds = deduplicate(data.map((reference) => reference.asset_id))
     const missingIds = arrayDifference(
       assetIds,
       await this.lockAssets_(assetIds, sharedContext)
@@ -510,8 +511,8 @@ export default class FileModuleService
     const references = await this.assetReferenceService_.list(
       {
         asset_id: assetIds,
-        reference: [...new Set(data.map(({ reference }) => reference))],
-        reference_id: [...new Set(data.map((r) => r.reference_id))],
+        reference: deduplicate(data.map(({ reference }) => reference)),
+        reference_id: deduplicate(data.map((r) => r.reference_id)),
       },
       {},
       sharedContext
