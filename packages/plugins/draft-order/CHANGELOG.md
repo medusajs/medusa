@@ -1,5 +1,21 @@
 # @medusajs/draft-order
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18558](https://github.com/medusajs/medusa/pull/18558) [`417bb9d`](https://github.com/medusajs/medusa/commit/417bb9d89b0abb0e440202b5f492d04258fc33a1) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(dashboard,draft-order,loyalty-plugin): translate the admin UI of the draft order and loyalty plugins, and export country helpers from the dashboard
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`c6bcf8c`](https://github.com/medusajs/medusa/commit/c6bcf8c2fe132e44e9dbe807e69e19f5361fca11), [`10f3844`](https://github.com/medusajs/medusa/commit/10f3844f0086cc24b40e4402827d2baf15b07c1a), [`78a5055`](https://github.com/medusajs/medusa/commit/78a50558a35cfa1bbb05323da76057a3a81ae795), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e), [`772d1c1`](https://github.com/medusajs/medusa/commit/772d1c1aba957c9bc0cd281c683f6592bbc47342), [`417bb9d`](https://github.com/medusajs/medusa/commit/417bb9d89b0abb0e440202b5f492d04258fc33a1)]:
+  - @medusajs/framework@2.25.7
+  - @medusajs/dashboard@2.25.7
+  - @medusajs/test-utils@2.25.7
+  - @medusajs/cli@2.25.7
+  - @medusajs/js-sdk@2.25.7
+  - @medusajs/admin-sdk@2.25.7
+  - @medusajs/icons@2.25.7
+  - @medusajs/ui@4.3.14
+
 ## 2.25.6
 
 ### Patch Changes

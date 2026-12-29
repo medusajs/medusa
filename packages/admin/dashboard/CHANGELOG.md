@@ -1,5 +1,25 @@
 # @medusajs/dashboard
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18625](https://github.com/medusajs/medusa/pull/18625) [`c6bcf8c`](https://github.com/medusajs/medusa/commit/c6bcf8c2fe132e44e9dbe807e69e19f5361fca11) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(dashboard): send an idempotency key with refunds so that retrying doesn't refund twice
+
+- [#18624](https://github.com/medusajs/medusa/pull/18624) [`10f3844`](https://github.com/medusajs/medusa/commit/10f3844f0086cc24b40e4402827d2baf15b07c1a) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - chore(dashboard): update motion to 15.0.3
+
+- [#18565](https://github.com/medusajs/medusa/pull/18565) [`78a5055`](https://github.com/medusajs/medusa/commit/78a50558a35cfa1bbb05323da76057a3a81ae795) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(types,rbac,link-modules,dashboard): govern carts and account holders with RBAC
+
+- [#18546](https://github.com/medusajs/medusa/pull/18546) [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework,dashboard): reject filters on relations the actor's role can't read
+
+- [#18558](https://github.com/medusajs/medusa/pull/18558) [`417bb9d`](https://github.com/medusajs/medusa/commit/417bb9d89b0abb0e440202b5f492d04258fc33a1) Thanks [@shahednasser](https://github.com/shahednasser)! - feat(dashboard,draft-order,loyalty-plugin): translate the admin UI of the draft order and loyalty plugins, and export country helpers from the dashboard
+
+- Updated dependencies []:
+  - @medusajs/js-sdk@2.25.7
+  - @medusajs/admin-shared@2.25.7
+  - @medusajs/icons@2.25.7
+  - @medusajs/ui@4.3.14
+
 ## 2.25.6
 
 ### Patch Changes
