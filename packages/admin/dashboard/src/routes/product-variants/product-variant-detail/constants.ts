@@ -6,7 +6,7 @@ import {
 } from "@medusajs/types"
 
 export const VARIANT_DETAIL_FIELDS =
-  "*inventory_items,*inventory_items.inventory,*inventory_items.inventory.location_levels,*options,*options.option,*prices,*prices.price_rules,+images.id,+images.url,+images.variants.id"
+  "*inventory_items,*inventory_items.inventory,*inventory_items.inventory.location_levels,*options,*options.option,*prices,*prices.price_rules,+images.id,+images.url"
 
 export type ExtendedVariantPrice = AdminPrice & {
   rules?: Record<string, unknown>
@@ -27,7 +27,11 @@ export type ExtendedVariant = Omit<AdminProductVariant, "images" | "prices"> & {
     required_quantity: number
   }[]
   prices: ExtendedVariantPrice[]
-  images?: (AdminProductImage & {
-    variants?: AdminProductVariant[]
-  })[]
+  images?: AdminProductImage[]
+}
+
+export const VARIANT_IMAGES_QUERY = {
+  fields: "id,url",
+  order: "rank",
+  limit: 9999,
 }
