@@ -27,7 +27,7 @@ export const deleteAssetReferencesWorkflowId = "delete-asset-references"
  * You can use this workflow within your customizations or your own custom workflows, allowing you to
  * unlink records from assets within your custom flows.
  *
- * @since 2.26.0
+ * @since 2.25.8
  *
  * @example
  * const { result } = await deleteAssetReferencesWorkflow(container)

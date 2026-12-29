@@ -17,7 +17,7 @@ export const updateAssetsStepId = "update-assets"
  * This step updates the filename, alternative text, or metadata of one or more assets. It
  * doesn't change the stored files.
  *
- * @since 2.26.0
+ * @since 2.25.8
  *
  * @example
  * const data = updateAssetsStep({

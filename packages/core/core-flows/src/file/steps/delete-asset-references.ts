@@ -10,7 +10,7 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
  * The asset references to delete, specified either by the records that use the assets
  * or by the references' IDs.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export type DeleteAssetReferencesStepInput =
   | {
@@ -41,7 +41,7 @@ export type DeleteAssetReferencesStepInput =
 /**
  * The details of a deleted asset reference.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export type DeletedAssetReference = CreateAssetReferenceDTO & {
   /**
@@ -62,7 +62,7 @@ export const deleteAssetReferencesStepId = "delete-asset-references"
  * The step returns the details of the references that it deleted. If the File Module isn't installed, the step
  * does nothing.
  *
- * @since 2.26.0
+ * @since 2.25.8
  *
  * @example
  * For example, if you have a custom `brand` data model whose logo is an asset, use the

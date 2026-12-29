@@ -24,7 +24,7 @@ export const updateAssetsWorkflowId = "update-assets"
  * You can use this workflow within your customizations or your own custom workflows, allowing you to
  * update assets within your custom flows.
  *
- * @since 2.26.0
+ * @since 2.25.8
  *
  * @example
  * const { result } = await updateAssetsWorkflow(container)

@@ -41,20 +41,20 @@ export type UploadFilesWorkflowInput = {
     /**
      * The alternative text that describes the file. It's stored in the file's asset.
      *
-     * @since 2.26.0
+     * @since 2.25.8
      */
     alt_text?: string | null
     /**
      * Custom data in key-value pairs. It's stored in the file's asset.
      *
-     * @since 2.26.0
+     * @since 2.25.8
      */
     metadata?: Record<string, unknown> | null
     /**
      * Whether to record the file as an asset. Defaults to `true`. Pass `false` for
      * temporary files.
      *
-     * @since 2.26.0
+     * @since 2.25.8
      */
     track?: boolean
   }[]

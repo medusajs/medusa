@@ -5,7 +5,7 @@ import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
 /**
  * The asset references to create.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export type CreateAssetReferencesStepInput = FileTypes.CreateAssetReferenceDTO[]
 
@@ -18,7 +18,7 @@ export const createAssetReferencesStepId = "create-asset-references"
  * custom data models. When a record stops using an asset or is deleted, remove its references with
  * {@link deleteAssetReferencesStep}.
  *
- * @since 2.26.0
+ * @since 2.25.8
  *
  * @example
  * For example, if you have a custom `brand` data model whose logo is an asset:

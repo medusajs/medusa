@@ -1294,7 +1294,7 @@ export const AssetReferenceWorkflowEvents = {
    * The payload has the reference's details, as it no longer exists. Listen to this event to update the record
    * that used the asset.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    * @eventPayload
    * ```ts
    * {
