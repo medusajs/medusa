@@ -103,7 +103,7 @@ export const generatedEditDates = {
   "app/learn/fundamentals/module-links/read-only/page.mdx": "2026-08-21T06:06:02.827Z",
   "app/learn/fundamentals/data-models/properties/page.mdx": "2026-11-06T12:14:46.893Z",
   "app/learn/fundamentals/api-routes/retrieve-custom-links/page.mdx": "2026-12-17T21:16:18.680Z",
-  "app/learn/fundamentals/workflows/errors/page.mdx": "2025-04-25T14:26:25.000Z",
+  "app/learn/fundamentals/workflows/errors/page.mdx": "2026-12-29T14:55:39.428Z",
   "app/learn/fundamentals/api-routes/override/page.mdx": "2025-12-22T12:56:06.558Z",
   "app/learn/fundamentals/generated-types/page.mdx": "2026-08-21T06:05:37.193Z",
   "app/learn/introduction/from-v1-to-v2/page.mdx": "2026-12-24T11:01:02.979Z",
