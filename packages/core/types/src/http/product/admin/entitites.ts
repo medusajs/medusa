@@ -91,7 +91,7 @@ export interface AdminProductImage extends BaseProductImage {
    *
    * It's only available when you request it in the `fields` query parameter.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    */
   assets?: AdminAsset[]
 }
