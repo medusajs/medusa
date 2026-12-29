@@ -1,5 +1,35 @@
 # @medusajs/ui
 
+## 4.3.14
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.25.7
+
+## 4.3.13
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.25.6
+
+## 4.3.12
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @medusajs/icons@2.25.5
+
+## 4.3.11
+
+### Patch Changes
+
+- [#18511](https://github.com/medusajs/medusa/pull/18511) [`d75885d`](https://github.com/medusajs/medusa/commit/d75885d65c2893703a874af8c8ca71c33244042c) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(ui,dashboard): add translations for hardcoded admin strings and UI accessible labels
+
+- Updated dependencies []:
+  - @medusajs/icons@2.25.4
+
 ## 4.3.10
 
 ### Patch Changes

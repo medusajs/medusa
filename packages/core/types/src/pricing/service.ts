@@ -27,6 +27,8 @@ import {
   UpdatePriceListPricesDTO,
   UpdatePriceRuleDTO,
   UpdatePriceSetDTO,
+  UpdatePriceSetWithIdDTO,
+  UpdatePriceSetWithSelectorDTO,
   UpsertPriceSetDTO,
 } from "./common"
 import {
@@ -34,6 +36,8 @@ import {
   FilterablePricePreferenceProps,
   PricePreferenceDTO,
   UpdatePricePreferenceDTO,
+  UpdatePricePreferenceWithIdDTO,
+  UpdatePricePreferenceWithSelectorDTO,
   UpsertPricePreferenceDTO,
 } from "./common/price-preference"
 
@@ -488,6 +492,76 @@ export interface IPricingModuleService extends IModuleService {
   updatePriceSets(
     selector: FilterablePriceSetProps,
     data: UpdatePriceSetDTO,
+    sharedContext?: Context
+  ): Promise<PriceSetDTO[]>
+
+  /**
+   * This method updates an existing price set, identified by the ID in the passed object.
+   *
+   * @param {UpdatePriceSetWithIdDTO} data - The ID of the price set and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<PriceSetDTO>} The updated price set.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const priceSet = await pricingModuleService.updatePriceSets({
+   *   id: "pset_123",
+   *   prices: [{ amount: 500, currency_code: "usd" }],
+   * })
+   */
+  updatePriceSets(
+    data: UpdatePriceSetWithIdDTO,
+    sharedContext?: Context
+  ): Promise<PriceSetDTO>
+
+  /**
+   * This method updates existing price sets matching the filters in the passed object.
+   *
+   * @param {UpdatePriceSetWithSelectorDTO} data - The filters specifying which price sets to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<PriceSetDTO[]>} The updated price sets.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const priceSets = await pricingModuleService.updatePriceSets({
+   *   selector: {
+   *     id: ["pset_123", "pset_321"],
+   *   },
+   *   data: {
+   *     prices: [{ amount: 500, currency_code: "usd" }],
+   *   },
+   * })
+   */
+  updatePriceSets(
+    data: UpdatePriceSetWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<PriceSetDTO[]>
+
+  /**
+   * This method updates multiple price sets, each with its own attributes.
+   *
+   * @param {(UpdatePriceSetWithIdDTO | UpdatePriceSetWithSelectorDTO)[]} data - The updates to perform. Each identifies price sets either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<PriceSetDTO[]>} The updated price sets.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const priceSets = await pricingModuleService.updatePriceSets([
+   *   {
+   *     id: "pset_123",
+   *     prices: [{ amount: 500, currency_code: "usd" }],
+   *   },
+   *   {
+   *     id: "pset_321",
+   *     prices: [{ amount: 600, currency_code: "usd" }],
+   *   },
+   * ])
+   */
+  updatePriceSets(
+    data: (UpdatePriceSetWithIdDTO | UpdatePriceSetWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<PriceSetDTO[]>
 
@@ -1787,6 +1861,78 @@ export interface IPricingModuleService extends IModuleService {
   updatePricePreferences(
     selector: FilterablePricePreferenceProps,
     data: UpdatePricePreferenceDTO,
+    sharedContext?: Context
+  ): Promise<PricePreferenceDTO[]>
+
+  /**
+   * This method updates an existing price preference, identified by the ID in the passed object.
+   *
+   * @param {UpdatePricePreferenceWithIdDTO} data - The ID of the price preference and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<PricePreferenceDTO>} The updated price preference.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const pricePreference = await pricingModuleService.updatePricePreferences({
+   *   id: "prpref_123",
+   *   is_tax_inclusive: true,
+   * })
+   */
+  updatePricePreferences(
+    data: UpdatePricePreferenceWithIdDTO,
+    sharedContext?: Context
+  ): Promise<PricePreferenceDTO>
+
+  /**
+   * This method updates existing price preferences matching the filters in the passed object.
+   *
+   * @param {UpdatePricePreferenceWithSelectorDTO} data - The filters specifying which price preferences to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<PricePreferenceDTO[]>} The updated price preferences.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const pricePreferences = await pricingModuleService.updatePricePreferences({
+   *   selector: {
+   *     id: ["prpref_123", "prpref_321"],
+   *   },
+   *   data: {
+   *     is_tax_inclusive: true,
+   *   },
+   * })
+   */
+  updatePricePreferences(
+    data: UpdatePricePreferenceWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<PricePreferenceDTO[]>
+
+  /**
+   * This method updates multiple price preferences, each with its own attributes.
+   *
+   * @param {(UpdatePricePreferenceWithIdDTO | UpdatePricePreferenceWithSelectorDTO)[]} data - The updates to perform. Each identifies price preferences either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<PricePreferenceDTO[]>} The updated price preferences.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const pricePreferences = await pricingModuleService.updatePricePreferences([
+   *   {
+   *     id: "prpref_123",
+   *     is_tax_inclusive: true,
+   *   },
+   *   {
+   *     id: "prpref_321",
+   *     is_tax_inclusive: true,
+   *   },
+   * ])
+   */
+  updatePricePreferences(
+    data: (
+      UpdatePricePreferenceWithIdDTO | UpdatePricePreferenceWithSelectorDTO
+    )[],
     sharedContext?: Context
   ): Promise<PricePreferenceDTO[]>
 

@@ -37,7 +37,9 @@ import {
   MedusaContext,
   MedusaError,
   ModulesSdkUtils,
+  normalizeBulkUpdateInput,
   normalizeCurrencyCode,
+  NormalizeUpdateArgs,
   OrderChangeStatus,
   OrderStatus,
   promiseAll,
@@ -4426,39 +4428,82 @@ export default class OrderModuleService
     sharedContext?: Context
   ): Promise<OrderReturnReasonDTO[]>
 
+  // @ts-expect-error
+  async updateReturnReasons(
+    data: OrderTypes.UpdateOrderReturnReasonWithIdDTO,
+    sharedContext?: Context
+  ): Promise<OrderReturnReasonDTO>
+  // @ts-expect-error
+  async updateReturnReasons(
+    data: OrderTypes.UpdateOrderReturnReasonWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<OrderReturnReasonDTO[]>
+  // @ts-expect-error
+  async updateReturnReasons(
+    data: (
+      | OrderTypes.UpdateOrderReturnReasonWithIdDTO
+      | OrderTypes.UpdateOrderReturnReasonWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<OrderReturnReasonDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateReturnReasons(
-    idOrSelector: string | FilterableOrderReturnReasonProps,
+    idOrSelectorOrData:
+      | string
+      | FilterableOrderReturnReasonProps
+      | (
+          | OrderTypes.UpdateOrderReturnReasonWithIdDTO
+          | OrderTypes.UpdateOrderReturnReasonWithSelectorDTO
+        )[],
     data: UpdateOrderReturnReasonDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<OrderReturnReasonDTO[] | OrderReturnReasonDTO> {
     const reasons = await this.updateReturnReasons_(
-      idOrSelector,
+      idOrSelectorOrData,
       data,
       sharedContext
     )
 
     return await this.baseRepository_.serialize<
       OrderReturnReasonDTO[] | OrderReturnReasonDTO
-    >(isString(idOrSelector) ? reasons[0] : reasons)
+    >(isString(idOrSelectorOrData) ? reasons[0] : reasons)
   }
 
   @InjectTransactionManager()
   private async updateReturnReasons_(
-    idOrSelector: string | FilterableOrderReturnReasonProps,
+    idOrSelectorOrData:
+      | string
+      | FilterableOrderReturnReasonProps
+      | (
+          | OrderTypes.UpdateOrderReturnReasonWithIdDTO
+          | OrderTypes.UpdateOrderReturnReasonWithSelectorDTO
+        )[],
     data: UpdateOrderReturnReasonDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<InferEntityType<typeof ReturnReason>[]> {
     let normalizedInput: UpdateReturnReasonDTO[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       // Check if the return reason exists in the first place
-      await this.returnReasonService_.retrieve(idOrSelector, {}, sharedContext)
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      await this.returnReasonService_.retrieve(
+        idOrSelectorOrData,
+        {},
+        sharedContext
+      )
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<OrderTypes.UpdateOrderReturnReasonDTO>(
+          idOrSelectorOrData,
+          this.returnReasonService_,
+          sharedContext
+        )
     } else {
       const reasons = await this.returnReasonService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )

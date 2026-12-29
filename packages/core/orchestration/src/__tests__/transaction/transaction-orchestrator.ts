@@ -2318,4 +2318,24 @@ describe("Transaction Orchestrator", () => {
       expect(transaction.getState()).toBe(TransactionState.REVERTED)
     })
   })
+
+  describe("Saving executions", () => {
+    it.each([
+      [{ durability: "full" as const }, true],
+      [{ durability: "summary" as const }, true],
+      [{ retentionTime: 60 }, true],
+      [{ durability: "none" as const, retentionTime: 60 }, false],
+      [{ store: false, retentionTime: 60 }, false],
+      [{ store: true, durability: "none" as const }, false],
+      [{ durability: "none" as const, idempotent: true }, true],
+    ])("with %j sets store to %s", (options, store) => {
+      const strategy = new TransactionOrchestrator({
+        id: "transaction-name",
+        definition: { next: { action: "action1" } },
+        options,
+      })
+
+      expect(!!strategy.getOptions().store).toBe(store)
+    })
+  })
 })

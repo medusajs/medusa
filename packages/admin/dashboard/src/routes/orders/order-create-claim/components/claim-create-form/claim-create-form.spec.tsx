@@ -8,6 +8,8 @@ import { ClaimCreateForm } from "./claim-create-form"
 
 const mocks = vi.hoisted(() => ({
   listVariants: vi.fn(),
+  useShippingOptions: vi.fn(() => ({ shipping_options: [] })),
+  canFilterByLocation: vi.fn(() => true),
 }))
 
 vi.mock("react-i18next", () => ({
@@ -25,7 +27,7 @@ vi.mock("../../../../../hooks/api/stock-locations", () => ({
 }))
 
 vi.mock("../../../../../hooks/api/shipping-options", () => ({
-  useShippingOptions: () => ({ shipping_options: [] }),
+  useShippingOptions: mocks.useShippingOptions,
 }))
 
 vi.mock("../../../../../hooks/api/claims", () => {
@@ -53,6 +55,7 @@ vi.mock("../../../../../hooks/api/returns", () => ({
 
 vi.mock("../../../../../hooks/use-resource-permissions", () => ({
   useOrderPermissions: () => ({ canUpdate: true }),
+  useCanFilterShippingOptionsByLocation: mocks.canFilterByLocation,
 }))
 
 vi.mock("../../../../../components/modals", () => {
@@ -151,27 +154,25 @@ const orderReturn = {
 
 describe("ClaimCreateForm inventory level warning", () => {
   beforeEach(() => {
-    mocks.listVariants.mockImplementation(
-      async ({ id }: { id?: string[] }) => {
-        if (!id?.length) {
-          return {
-            variants: [
-              {
-                id: "variant_other",
-                inventory: [{ location_levels: [] }],
-              },
-            ],
-          }
-        }
-
+    mocks.listVariants.mockImplementation(async ({ id }: { id?: string[] }) => {
+      if (!id?.length) {
         return {
-          variants: id.map((variantId) => ({
-            id: variantId,
-            inventory: [{ location_levels: [{ location_id: LOCATION_ID }] }],
-          })),
+          variants: [
+            {
+              id: "variant_other",
+              inventory: [{ location_levels: [] }],
+            },
+          ],
         }
       }
-    )
+
+      return {
+        variants: id.map((variantId) => ({
+          id: variantId,
+          inventory: [{ location_levels: [{ location_id: LOCATION_ID }] }],
+        })),
+      }
+    })
   })
 
   afterEach(() => {
@@ -212,4 +213,33 @@ describe("ClaimCreateForm inventory level warning", () => {
 
     expect(screen.queryByText("orders.returns.noInventoryLevel")).toBeNull()
   })
+
+  it.each([true, false])(
+    "should only offer return shipping when options can be filtered by location (%s)",
+    async (canFilterByLocation) => {
+      mocks.canFilterByLocation.mockReturnValue(canFilterByLocation)
+
+      render(
+        <ClaimCreateForm
+          order={order}
+          claim={claim}
+          preview={buildPreview([previewItem])}
+          orderReturn={orderReturn}
+        />
+      )
+
+      await waitFor(() => {
+        expect(mocks.useShippingOptions).toHaveBeenLastCalledWith(
+          expect.objectContaining({ stock_location_id: LOCATION_ID }),
+          { enabled: canFilterByLocation }
+        )
+      })
+
+      await screen.findByText(/orders.returns.locationHint/)
+
+      expect(!!screen.queryByText(/orders.returns.inboundShippingHint/)).toBe(
+        canFilterByLocation
+      )
+    }
+  )
 })

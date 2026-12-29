@@ -47,7 +47,7 @@
 
 ## Features
 
-- 74 rules under the `@medusajs/` prefix, such as `@medusajs/no-loops-in-workflow` and `@medusajs/route-file-naming`.
+- 75 rules under the `@medusajs/` prefix, such as `@medusajs/no-loops-in-workflow` and `@medusajs/route-file-naming`.
 - `recommended` preset: the default for Medusa applications. Its rules don't need type information.
 - `strict` preset: extends `recommended` with type-aware and cross-file rules. Requires a `tsconfig.json` that includes the linted files.
 - `modules` preset: service, module definition, and data model rules for packages that only provide a module or module provider.

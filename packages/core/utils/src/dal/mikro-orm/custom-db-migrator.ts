@@ -1,4 +1,3 @@
-import { Constructor } from "@medusajs/types"
 import { MikroORM, Utils } from "@medusajs/deps/mikro-orm/core"
 import {
   Migrator as BaseMigrator,
@@ -8,6 +7,7 @@ import {
 import { isFileDisabled, isFileSkipped } from "../../common/define-file-config"
 import { dynamicImport } from "../../common/dynamic-import"
 import { promiseAll } from "../../common/promise-all"
+import { getMigrationClass } from "./get-migration-class"
 
 export class CustomDBMigrator extends BaseMigrator {
   static register(orm: MikroORM): void {
@@ -30,9 +30,7 @@ export class CustomDBMigrator extends BaseMigrator {
     const $this = this as any
     const createMigrationHandler = async (method) => {
       const migration = await Utils.dynamicImport(params.path)
-      const MigrationClass = Object.values(
-        migration
-      )[0] as Constructor<Migration>
+      const MigrationClass = getMigrationClass(migration, params.path)
       const instance = new MigrationClass(
         $this.driver,
         $this.config

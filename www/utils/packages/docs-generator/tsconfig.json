@@ -6,6 +6,7 @@
     "moduleResolution": "node16",
     "outDir": "./dist", 
     "rootDir": "./src",
+    "declaration": true,
     "esModuleInterop": true,
     "strict": true,
     "skipLibCheck": true,

@@ -51,12 +51,16 @@ describe("compile", () => {
   it.each([
     [{}, {}, "none"],
     [{ idempotent: true }, {}, "summary"],
+    [{ store: true }, {}, "summary"],
     [{ retentionTimeMs: 10 }, {}, "summary"],
     [{ timeoutMs: 10 }, {}, "full"],
     [{}, { async: true }, "full"],
     [{}, { retryIntervalMs: 10 }, "full"],
     [{}, { timeoutMs: 10 }, "full"],
     [{ durability: "full" as const }, {}, "full"],
+    [{ durability: "none" as const, retentionTimeMs: 10 }, {}, "none"],
+    [{ durability: "none" as const, idempotent: true }, {}, "summary"],
+    [{ durability: "none" as const }, { async: true }, "full"],
   ])(
     "derives durability from %j and step %j",
     (options, stepOptions, expected) => {

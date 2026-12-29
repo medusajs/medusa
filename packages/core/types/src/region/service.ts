@@ -8,7 +8,13 @@ import {
   RegionCountryDTO,
   RegionDTO,
 } from "./common"
-import { CreateRegionDTO, UpdateRegionDTO, UpsertRegionDTO } from "./mutations"
+import {
+  CreateRegionDTO,
+  UpdateRegionDTO,
+  UpdateRegionWithIdDTO,
+  UpdateRegionWithSelectorDTO,
+  UpsertRegionDTO,
+} from "./mutations"
 
 /**
  * The main service interface for the Region Module.
@@ -141,6 +147,76 @@ export interface IRegionModuleService extends IModuleService {
   updateRegions(
     selector: FilterableRegionProps,
     data: UpdateRegionDTO,
+    sharedContext?: Context
+  ): Promise<RegionDTO[]>
+
+  /**
+   * This method updates an existing region, identified by the ID in the passed object.
+   *
+   * @param {UpdateRegionWithIdDTO} data - The ID of the region and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<RegionDTO>} The updated region.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const region = await regionModuleService.updateRegions({
+   *   id: "reg_123",
+   *   name: "New name",
+   * })
+   */
+  updateRegions(
+    data: UpdateRegionWithIdDTO,
+    sharedContext?: Context
+  ): Promise<RegionDTO>
+
+  /**
+   * This method updates existing regions matching the filters in the passed object.
+   *
+   * @param {UpdateRegionWithSelectorDTO} data - The filters specifying which regions to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<RegionDTO[]>} The updated regions.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const regions = await regionModuleService.updateRegions({
+   *   selector: {
+   *     id: ["reg_123", "reg_321"],
+   *   },
+   *   data: {
+   *     name: "New name",
+   *   },
+   * })
+   */
+  updateRegions(
+    data: UpdateRegionWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<RegionDTO[]>
+
+  /**
+   * This method updates multiple regions, each with its own attributes.
+   *
+   * @param {(UpdateRegionWithIdDTO | UpdateRegionWithSelectorDTO)[]} data - The updates to perform. Each identifies regions either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<RegionDTO[]>} The updated regions.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const regions = await regionModuleService.updateRegions([
+   *   {
+   *     id: "reg_123",
+   *     name: "New name",
+   *   },
+   *   {
+   *     id: "reg_321",
+   *     name: "Another name",
+   *   },
+   * ])
+   */
+  updateRegions(
+    data: (UpdateRegionWithIdDTO | UpdateRegionWithSelectorDTO)[],
     sharedContext?: Context
   ): Promise<RegionDTO[]>
 

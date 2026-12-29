@@ -51,6 +51,8 @@ import { MODULE_SCOPE } from "./types"
 
 const LinkModulePackage = MODULE_PACKAGE_NAMES[Modules.LINK]
 
+const SSL_NOT_SUPPORTED_REGEX = /server does not support SSL/i
+
 function getMigrationConnectionTimeout(): number {
   return process.env.MEDUSA_DB_MIGRATION_CONNECTION_TIMEOUT
     ? parseInt(process.env.MEDUSA_DB_MIGRATION_CONNECTION_TIMEOUT)
@@ -63,12 +65,28 @@ function getMigrationConnectionTimeout(): number {
  * database URL or an SSL handshake that never completes) hangs the migrator
  * indefinitely with no error. This fails fast with an actionable message
  * instead.
+ *
+ * The pool retries failed connections and only reports them through its
+ * `createFail` event, so the underlying error is read from there.
  */
 export async function verifyMigrationConnection(
   knex: ReturnType<typeof ModulesSdkUtils.createPgConnection>
 ): Promise<void> {
   const connectionTimeout = getMigrationConnectionTimeout()
+  const pool = knex.client?.pool
   let timeoutHandle: ReturnType<typeof setTimeout> | undefined
+  let lastConnectionError: Error | undefined
+  let onCreateFail: ((eventId: unknown, error: Error) => void) | undefined
+
+  const sslNotSupported = new Promise<never>((_, reject) => {
+    onCreateFail = (_eventId, error) => {
+      lastConnectionError = error
+      if (SSL_NOT_SUPPORTED_REGEX.test(error?.message)) {
+        reject(error)
+      }
+    }
+    pool?.on?.("createFail", onCreateFail)
+  })
 
   const timeout = new Promise<never>((_, reject) => {
     timeoutHandle = setTimeout(() => {
@@ -78,7 +96,11 @@ export async function verifyMigrationConnection(
           withDbTroubleshootingLink(
             `Could not connect to the database while running migrations. The connection timed out after ${
               connectionTimeout / 1000
-            } seconds, which usually indicates an incorrect database URL or an SSL configuration issue.`,
+            } seconds, which usually indicates an incorrect database URL or an SSL configuration issue.${
+              lastConnectionError
+                ? ` Last connection error: ${lastConnectionError.message}`
+                : ""
+            }`,
             DBTroubleshootingSection.MIGRATIONS
           )
         )
@@ -87,18 +109,22 @@ export async function verifyMigrationConnection(
   })
 
   try {
-    await Promise.race([knex.raw("SELECT 1"), timeout])
+    await Promise.race([knex.raw("SELECT 1"), timeout, sslNotSupported])
   } catch (error) {
     if (error instanceof MedusaError) {
       throw error
     }
+
+    const hint = SSL_NOT_SUPPORTED_REGEX.test(error?.message)
+      ? `Medusa uses SSL by default when the database host isn't localhost. To disable SSL, add "sslmode=disable" to the database URL's query parameters, or set "projectConfig.databaseDriverOptions.connection.ssl" to false in medusa-config.ts.`
+      : "This usually indicates an incorrect database URL or an SSL configuration issue."
 
     throw new MedusaError(
       MedusaError.Types.DB_ERROR,
       withDbTroubleshootingLink(
         `Could not connect to the database while running migrations: ${
           error?.message ?? error
-        }. This usually indicates an incorrect database URL or an SSL configuration issue.`,
+        }. ${hint}`,
         DBTroubleshootingSection.MIGRATIONS
       )
     )
@@ -106,6 +132,7 @@ export async function verifyMigrationConnection(
     if (timeoutHandle) {
       clearTimeout(timeoutHandle)
     }
+    pool?.removeListener?.("createFail", onCreateFail)
   }
 }
 

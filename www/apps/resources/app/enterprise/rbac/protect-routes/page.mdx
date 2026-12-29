@@ -342,6 +342,20 @@ Field-level filtering applies automatically when the RBAC Module is installed an
 - The route uses the `authorize` middleware before the `validateAndTransformQuery` middleware, as explained in the next section.
 - The query configuration passed to `validateAndTransformQuery` sets the `entity` property.
 
+### Filters on Resources the Actor Can't Read
+
+Unlike requested fields, Medusa rejects a request that filters by a related resource the actor can't read. Removing the filter would return records the request didn't ask for, so Medusa throws an `invalid_data` error with the message `Filter field <field> is not valid`.
+
+For example, a request to `/admin/vendors?products[id]=prod_123` from an actor without the `product:read` policy fails, even though the actor has the `vendor:read` policy. Operators such as `$and` or `$gt` aren't part of the checked path, so Medusa checks the resources inside them too.
+
+This check also applies to the [applyCrossModuleFilter](!docs!/learn/fundamentals/query#filter-by-linked-data-model-with-query-parameters) middleware. Medusa checks the resources on the middleware's `relationPath` and reports the query parameter's name in the error message.
+
+<Note>
+
+Rejecting filters on resources the actor can't read is available starting Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7).
+
+</Note>
+
 ### Register Query Config Middlewares After authorize
 
 The `validateAndTransformQuery` middleware reads `req.rbac_context.policies` to filter the fields the request asks for. Since `authorize` records the policies on the request, register `validateAndTransformQuery` after it in the same `middlewares` array:

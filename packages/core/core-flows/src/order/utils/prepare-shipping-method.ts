@@ -1,5 +1,18 @@
 import type { OrderChangeActionDTO } from "@medusajs/framework/types"
-import { isDefined } from "@medusajs/framework/utils"
+import { isDefined, MedusaError } from "@medusajs/framework/utils"
+
+export function getShippingOptionAmount(option) {
+  const amount = option.calculated_price?.calculated_amount ?? null
+
+  if (amount === null) {
+    throw new MedusaError(
+      MedusaError.Types.INVALID_DATA,
+      `Shipping option ${option.name} does not have a price for this order`
+    )
+  }
+
+  return amount
+}
 
 export function prepareShippingMethod(relatedEntityField?: string) {
   return function (data) {
@@ -11,7 +24,7 @@ export function prepareShippingMethod(relatedEntityField?: string) {
       shipping_option_id: option.id,
       amount: isCustomPrice
         ? data.customPrice
-        : option.calculated_price.calculated_amount,
+        : getShippingOptionAmount(option),
       is_custom_amount: isCustomPrice,
       is_tax_inclusive:
         !!option.calculated_price?.is_calculated_price_tax_inclusive,
@@ -53,7 +66,7 @@ export function prepareShippingMethodUpdate({
   const isCustomPrice = !isDefined(shippingOptions)
   const price = isCustomPrice
     ? data.custom_amount
-    : option.calculated_price.calculated_amount
+    : getShippingOptionAmount(option)
 
   const action = {
     id: originalAction.id,

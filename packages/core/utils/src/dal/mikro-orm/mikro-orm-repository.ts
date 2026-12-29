@@ -33,6 +33,7 @@ import {
 import { toMikroORMEntity } from "../../dml"
 import { buildQuery } from "../../modules-sdk/build-query"
 import { transactionWrapper } from "../utils"
+import { assertSafeQueryKeys } from "./assert-safe-query-keys"
 import { augmentFindOptionsWithCrossModuleJoins } from "./cross-module-query"
 import { dbErrorMapper } from "./db-error-mapper"
 import { mikroOrmSerializer } from "./mikro-orm-serializer"
@@ -222,6 +223,8 @@ export class MikroOrmBaseRepository<const T extends object = object>
       | DAL.FindOptions<T>["where"][],
     sharedContext: Context = {}
   ): Promise<[InferRepositoryReturnType<T>[], Record<string, unknown[]>]> {
+    assertSafeQueryKeys(filters)
+
     const entities = await this.find({ where: filters as any }, sharedContext)
     const date = new Date()
 
@@ -448,6 +451,15 @@ export function mikroOrmBaseRepositoryFactory<const T extends object>(
       filters: FindOptions<T>["where"],
       context?: Context
     ): Promise<string[] | Record<string, any>[]> {
+      if (isString(filters)) {
+        throw new MedusaError(
+          MedusaError.Types.INVALID_DATA,
+          "Delete filters can't be a string, as it's added to the query as raw SQL"
+        )
+      }
+
+      assertSafeQueryKeys(filters)
+
       const manager = this.getActiveManager<SqlEntityManager>(context)
 
       // Resolve the model's real primary key(s) so the RETURNING clause and the

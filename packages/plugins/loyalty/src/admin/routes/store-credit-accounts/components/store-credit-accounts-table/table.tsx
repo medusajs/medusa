@@ -1,6 +1,7 @@
 import { usePermissions } from "@medusajs/dashboard/hooks";
 import { Container } from "@medusajs/ui";
 import { Fragment } from "react";
+import { useTranslation } from "react-i18next";
 import { Outlet } from "react-router-dom";
 
 import { AdminStoreCreditAccount } from "../../../../../types";
@@ -13,6 +14,7 @@ import { useStoreCreditAccountsTableQuery } from "./query";
 const PAGE_SIZE = 10;
 
 export function StoreCreditAccountsTable() {
+  const { t } = useTranslation();
   const queryParams = useStoreCreditAccountsTableQuery({
     pageSize: PAGE_SIZE,
   });
@@ -43,24 +45,23 @@ export function StoreCreditAccountsTable() {
           pageSize={PAGE_SIZE}
           rowCount={count}
           enableSearch={false}
-          heading="Store Credit Accounts"
+          heading={t("storeCredits.accounts")}
           rowHref={(row: AdminStoreCreditAccount) => `${row.id}`}
           emptyState={{
             empty: {
-              heading: "No store credit accounts found",
-              description: "Create a new store credit account to get started.",
+              heading: t("storeCredits.list.empty.heading"),
+              description: t("storeCredits.list.empty.description"),
             },
             filtered: {
-              heading: "No results found",
-              description:
-                "No store credit accounts match your filter criteria.",
+              heading: t("general.noResultsTitle"),
+              description: t("storeCredits.list.filtered.description"),
             },
           }}
           actions={
             canCreate
               ? [
                   {
-                    label: "Create",
+                    label: t("actions.create"),
                     to: "/store-credit-accounts/create",
                   },
                 ]

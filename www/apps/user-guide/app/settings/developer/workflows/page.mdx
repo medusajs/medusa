@@ -35,6 +35,12 @@ When you execute a workflow, Medusa runs the steps in sequence to complete the t
 
 <PermissionsBadge permissions={["workflow_execution:read"]} />
 
+<Note type="warning">
+
+Workflow executions can include order and customer data, such as emails, addresses, and payment details. Users with the `workflow_execution:read` policy can view this data, even if they can't view orders or customers. Only grant this policy to users you trust with that data.
+
+</Note>
+
 To view workflow executions, go to Settings → Workflows. There, you'll find a list of custom and Medusa workflows that have been executed and are stored in the database. You can search through the list to find the one you're looking for.
 
 ![Workflow executions list](https://res.cloudinary.com/dza7lstvk/image/upload/v1740496862/User%20Guide/Screenshot_2025-02-25_at_5.16.30_PM_fjkbrc.png)

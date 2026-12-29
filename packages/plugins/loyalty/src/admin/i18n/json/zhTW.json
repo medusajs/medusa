@@ -1,0 +1,152 @@
+{
+  "giftCards": {
+    "createDescription": "建立新禮品卡",
+    "viewMore": "查看更多",
+    "notFound": "找不到禮品卡",
+    "giftCardProduct": "禮品卡商品",
+    "customGiftCard": "自訂禮品卡",
+    "creationDate": "建立日期",
+    "generalDetails": "一般詳細資料",
+    "generalDetailsHint": "提供禮品卡的詳細資料",
+    "notePlaceholder": "新增關於此禮品卡的備註",
+    "searchCurrency": "搜尋貨幣...",
+    "createSuccessToast": "禮品卡已成功建立",
+    "orderNumber": "訂單 #{{displayId}}",
+    "expiration": {
+      "label": "到期日期",
+      "expiresAt": "到期時間",
+      "edit": "編輯到期日期",
+      "description": "編輯禮品卡的到期日期",
+      "none": "無到期日",
+      "set": "設定到期日期",
+      "required": "請選擇到期日期和時間",
+      "successToast": "到期日期已成功更新"
+    },
+    "note": {
+      "edit": "編輯備註",
+      "description": "編輯禮品卡的備註"
+    },
+    "validation": {
+      "currencyRequired": "必須選擇貨幣"
+    },
+    "list": {
+      "empty": {
+        "heading": "找不到禮品卡",
+        "description": "建立禮品卡以開始使用。"
+      },
+      "filtered": {
+        "description": "沒有禮品卡符合您的篩選條件。"
+      }
+    },
+    "orderWidget": {
+      "subtitle": "已套用於此訂單的禮品卡",
+      "tooltip": "「退款」類型的貸項一律會先嘗試將額度套用至顧客的商店信用額度帳戶。若顧客沒有商店信用額度帳戶，系統會建立一個新帳戶。",
+      "emptyHeading": "沒有禮品卡",
+      "emptyDescription": "此訂單上沒有禮品卡"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "禮品卡商品",
+    "create": "建立禮品卡商品",
+    "createDescription": "建立新的禮品卡商品",
+    "edit": "編輯禮品卡商品",
+    "editDescription": "編輯禮品卡商品",
+    "generalDetailsHint": "提供禮品卡商品的詳細資料",
+    "titlePlaceholder": "Medusa 禮品卡",
+    "subtitlePlaceholder": "送給親朋好友的禮品卡",
+    "descriptionPlaceholder": "今年假期，以 Medusa 禮品卡為親朋好友帶來歡樂",
+    "deleteWarning": "您確定要刪除禮品卡商品 {{title}} 嗎？",
+    "removeWarning_other": "您確定要從 {{salesChannel}} 移除 {{count}} 個禮品卡商品嗎？",
+    "removeSuccessToast": "已移除禮品卡商品",
+    "section": {
+      "emptyHeading": "沒有禮品卡商品",
+      "emptyDescription": "沒有可顯示的禮品卡商品。建立一個以開始使用。"
+    },
+    "list": {
+      "empty": {
+        "heading": "找不到禮品卡商品",
+        "description": "建立新的禮品卡商品以開始使用。"
+      },
+      "filtered": {
+        "description": "沒有禮品卡商品符合您的篩選條件。"
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "未設定",
+      "availableIn": "在 {{total}} 個銷售管道中的 {{available}} 個可用"
+    },
+    "media": {
+      "title": "商品媒體",
+      "edit": "編輯商品媒體",
+      "uploadHint": "上傳禮品卡商品的圖片"
+    },
+    "denominations": {
+      "label": "面額",
+      "singular": "面額",
+      "hint": "面額是禮品卡商品可選擇的不同金額。",
+      "add": "新增面額",
+      "edit": "編輯面額",
+      "editDescription": "編輯禮品卡面額",
+      "required": "請至少新增一個面額。",
+      "emptyHeading": "沒有面額",
+      "emptyDescription": "新增面額以開始使用",
+      "deleteWarning": "您確定要刪除面額 {{title}} 嗎？",
+      "missingOption": "此商品沒有可新增面額的「{{option}}」選項。",
+      "successToast": "面額已成功更新",
+      "count_other": "{{count}} 個面額"
+    }
+  },
+  "storeCredits": {
+    "domain": "商店信用額度",
+    "accounts": "商店信用額度帳戶",
+    "create": "建立商店信用額度帳戶",
+    "createDescription": "建立新的商店信用額度帳戶",
+    "createHint": "為顧客建立新的商店信用額度帳戶",
+    "createSuccessToast": "商店信用額度帳戶已成功建立。",
+    "searchCustomer": "搜尋顧客...",
+    "loadingCustomers": "正在載入顧客...",
+    "noCustomers": "找不到顧客",
+    "accountCode": "帳戶代碼",
+    "credits": "貸項",
+    "debits": "借項",
+    "currencyAccount": "{{currency}} 帳戶",
+    "credit": {
+      "title": "為商店信用額度帳戶入帳",
+      "description": "為商店信用額度帳戶入帳",
+      "action": "為帳戶入帳"
+    },
+    "debit": {
+      "title": "為商店信用額度帳戶扣帳",
+      "description": "為商店信用額度帳戶扣帳",
+      "action": "為帳戶扣帳"
+    },
+    "validation": {
+      "currencyRequired": "請選擇貨幣",
+      "amountPositive": "金額必須大於 0",
+      "amountExceedsBalance": "金額不能大於目前餘額"
+    },
+    "list": {
+      "empty": {
+        "heading": "找不到商店信用額度帳戶",
+        "description": "建立新的商店信用額度帳戶以開始使用。"
+      },
+      "filtered": {
+        "description": "沒有商店信用額度帳戶符合您的篩選條件。"
+      }
+    },
+    "transactions": {
+      "title": "交易",
+      "empty": {
+        "heading": "找不到交易"
+      },
+      "filtered": {
+        "description": "沒有交易符合您的篩選條件。"
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "沒有商店信用額度帳戶",
+      "emptyDescription": "建立帳戶以為此顧客入帳",
+      "emptyDescriptionReadOnly": "此顧客沒有商店信用額度帳戶"
+    }
+  }
+}

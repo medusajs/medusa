@@ -20,7 +20,7 @@ moduleIntegrationTestRunner<IInventoryService>({
   injectedDependencies: {
     [Modules.EVENT_BUS]: new MockEventBusService(),
   },
-  testSuite: ({ service }) => {
+  testSuite: ({ MikroOrmWrapper, service }) => {
     describe("Inventory Module Service", () => {
       it(`should export the appropriate linkable configuration`, () => {
         const linkable = Module(Modules.INVENTORY, {
@@ -1174,6 +1174,43 @@ moduleIntegrationTestRunner<IInventoryService>({
             -1
           )
           expect(updatedLevel.stocked_quantity).toEqual(1!)
+        })
+
+        it("should apply every adjustment when adjusting the same level concurrently", async () => {
+          await Promise.all(
+            Array.from({ length: 10 }, (_, i) =>
+              service.adjustInventory(
+                inventoryItem.id,
+                "location-1",
+                i % 2 === 0 ? 3 : -1
+              )
+            )
+          )
+
+          const level = await service.retrieveInventoryLevelByItemAndLocation(
+            inventoryItem.id,
+            "location-1"
+          )
+          expect(level.stocked_quantity).toEqual(12)
+        })
+
+        it("should fail instead of waiting indefinitely when the level is locked", async () => {
+          await MikroOrmWrapper.forkManager().transactional(async (manager) => {
+            await manager.execute(
+              "SELECT id FROM inventory_level WHERE inventory_item_id = ? FOR UPDATE",
+              [inventoryItem.id]
+            )
+
+            await expect(
+              service.adjustInventory(inventoryItem.id, "location-1", 1)
+            ).rejects.toThrow("lock timeout")
+          })
+
+          const level = await service.retrieveInventoryLevelByItemAndLocation(
+            inventoryItem.id,
+            "location-1"
+          )
+          expect(level.stocked_quantity).toEqual(2)
         })
       })
 

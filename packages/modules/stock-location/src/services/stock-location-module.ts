@@ -13,6 +13,8 @@ import {
   StockLocationTypes,
   UpdateStockLocationAddressInput,
   UpdateStockLocationInput,
+  UpdateStockLocationWithIdInput,
+  UpdateStockLocationWithSelectorInput,
   UpsertStockLocationAddressInput,
   UpsertStockLocationInput,
 } from "@medusajs/framework/types"
@@ -24,6 +26,8 @@ import {
   MedusaContext,
   MedusaService,
   Modules,
+  normalizeBulkUpdateInput,
+  NormalizeUpdateArgs,
   promiseAll,
 } from "@medusajs/framework/utils"
 import { joinerConfig } from "../joiner-config"
@@ -191,32 +195,68 @@ export default class StockLocationModuleService
    * @param context
    * @returns The updated stock location.
    */
+  // @ts-expect-error
+  async updateStockLocations(
+    data: UpdateStockLocationWithIdInput,
+    sharedContext?: Context
+  ): Promise<StockLocationTypes.StockLocationDTO>
+  // @ts-expect-error
+  async updateStockLocations(
+    data: UpdateStockLocationWithSelectorInput,
+    sharedContext?: Context
+  ): Promise<StockLocationTypes.StockLocationDTO[]>
+  // @ts-expect-error
+  async updateStockLocations(
+    data: (
+      UpdateStockLocationWithIdInput | UpdateStockLocationWithSelectorInput
+    )[],
+    sharedContext?: Context
+  ): Promise<StockLocationTypes.StockLocationDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateStockLocations(
-    idOrSelector: string | FilterableStockLocationProps,
+    idOrSelectorOrData:
+      | string
+      | FilterableStockLocationProps
+      | (
+          UpdateStockLocationWithIdInput | UpdateStockLocationWithSelectorInput
+        )[],
     data: UpdateStockLocationInput | UpdateStockLocationInput[],
-    @MedusaContext() context: Context = {}
+    @MedusaContext() sharedContext: Context = {}
   ): Promise<
     StockLocationTypes.StockLocationDTO | StockLocationTypes.StockLocationDTO[]
   > {
     let normalizedInput:
       | (UpdateStockLocationInput & { id: string })[]
       | { data: any; selector: FilterableStockLocationProps } = []
-    if (isString(idOrSelector)) {
-      normalizedInput = [{ id: idOrSelector, ...data }]
+    if (isString(idOrSelectorOrData)) {
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<UpdateStockLocationInput>(
+          idOrSelectorOrData,
+          this.stockLocationService_,
+          sharedContext
+        )
     } else {
-      normalizedInput = { data, selector: idOrSelector }
+      normalizedInput = { data, selector: idOrSelectorOrData }
     }
-    const updated = await this.updateStockLocations_(normalizedInput, context)
+    const updated = await this.updateStockLocations_(
+      normalizedInput,
+      sharedContext
+    )
 
     const serialized = await this.baseRepository_.serialize<
       | StockLocationTypes.StockLocationDTO
       | StockLocationTypes.StockLocationDTO[]
     >(updated)
 
-    return Array.isArray(data) ? serialized : serialized[0]
+    return Array.isArray(data) || Array.isArray(idOrSelectorOrData)
+      ? serialized
+      : serialized[0]
   }
 
   @InjectTransactionManager()

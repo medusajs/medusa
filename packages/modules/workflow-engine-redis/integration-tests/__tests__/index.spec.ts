@@ -121,6 +121,35 @@ moduleIntegrationTestRunner<IWorkflowEngineService>({
       let query: RemoteQueryFunction
       let sharedContainer_: MedusaContainer
 
+      it.each([
+        ["fails", {}],
+        [
+          "continues past a failed step",
+          { maxRetries: 0, continueOnPermanentFailure: true },
+        ],
+      ])(
+        "should throw an Error instance when a workflow %s",
+        async (_, stepConfig) => {
+          const workflowId = "throws-error-instance-" + ulid()
+          const step = createStep(
+            { name: "failing-step", ...stepConfig },
+            async () => {
+              throw new Error("boom")
+            }
+          )
+          createWorkflow(workflowId, function () {
+            return new WorkflowResponse(step())
+          })
+
+          const error = await workflowOrcModule
+            .run(workflowId, { input: {} })
+            .catch((e) => e)
+
+          expect(String(error)).toBe("Error: boom")
+          expect(error.stack).toContain("failing-step")
+        }
+      )
+
       it(`should export the appropriate linkable configuration`, () => {
         const linkable = Module(Modules.WORKFLOW_ENGINE, {
           service: WorkflowsModuleService,

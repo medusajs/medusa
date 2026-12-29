@@ -447,6 +447,8 @@ export const productIndex = defineSearchIndex({
 
 A full seed or rebuild reads your data while your application keeps writing to it, so a record that changes mid-run can land in the index stale, or not at all. To close that gap, the Search Module runs `seed` a second time as soon as the run finishes, passing `catchup.since`, which is the time the run started.
 
+When the run fills a new version of the index and makes it active, the module runs the pass once more right after the swap, passing the time the previous pass started. This picks up the writes that reached the previous version until the swap. So, your `seed` function can run more than one catch-up pass for the same run.
+
 The pass must read the records updated at or after `catchup.since`, including the ones that were deleted, then write the changes to the index. `graphSeed` does all of that, so an index using it needs nothing else. Refer to [Handle the Catch-Up Pass](#handle-the-catch-up-pass) to handle it in a `seed` you write yourself.
 
 The module skips the pass for a [partial rebuild](../reindexing/page.mdx#seeding-on-demand), since a filtered run is already scoped to what the caller asked for.

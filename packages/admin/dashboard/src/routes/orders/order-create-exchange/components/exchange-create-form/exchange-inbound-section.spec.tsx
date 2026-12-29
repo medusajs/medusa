@@ -10,6 +10,8 @@ import { CreateExchangeSchemaType } from "./schema"
 
 const mocks = vi.hoisted(() => ({
   listVariants: vi.fn(),
+  useShippingOptions: vi.fn(() => ({ shipping_options: [] })),
+  canFilterByLocation: vi.fn(() => true),
 }))
 
 vi.mock("react-i18next", () => ({
@@ -24,7 +26,7 @@ vi.mock("../../../../../lib/client", () => ({
 
 vi.mock("../../../../../hooks/api", () => ({
   useStockLocations: () => ({ stock_locations: [] }),
-  useShippingOptions: () => ({ shipping_options: [] }),
+  useShippingOptions: mocks.useShippingOptions,
 }))
 
 vi.mock("../../../../../hooks/api/exchanges", () => {
@@ -40,6 +42,10 @@ vi.mock("../../../../../hooks/api/exchanges", () => {
 
 vi.mock("../../../../../hooks/api/returns", () => ({
   useUpdateReturn: () => ({ mutateAsync: vi.fn() }),
+}))
+
+vi.mock("../../../../../hooks/use-resource-permissions", () => ({
+  useCanFilterShippingOptionsByLocation: mocks.canFilterByLocation,
 }))
 
 vi.mock("../../../../../components/modals", () => {
@@ -136,27 +142,25 @@ const Harness = () => {
 
 describe("ExchangeInboundSection inventory level warning", () => {
   beforeEach(() => {
-    mocks.listVariants.mockImplementation(
-      async ({ id }: { id?: string[] }) => {
-        if (!id?.length) {
-          return {
-            variants: [
-              {
-                id: "variant_other",
-                inventory: [{ location_levels: [] }],
-              },
-            ],
-          }
-        }
-
+    mocks.listVariants.mockImplementation(async ({ id }: { id?: string[] }) => {
+      if (!id?.length) {
         return {
-          variants: id.map((variantId) => ({
-            id: variantId,
-            inventory: [{ location_levels: [{ location_id: LOCATION_ID }] }],
-          })),
+          variants: [
+            {
+              id: "variant_other",
+              inventory: [{ location_levels: [] }],
+            },
+          ],
         }
       }
-    )
+
+      return {
+        variants: id.map((variantId) => ({
+          id: variantId,
+          inventory: [{ location_levels: [{ location_id: LOCATION_ID }] }],
+        })),
+      }
+    })
   })
 
   afterEach(() => {
@@ -182,4 +186,26 @@ describe("ExchangeInboundSection inventory level warning", () => {
       expect(screen.queryByText("orders.returns.noInventoryLevel")).toBeNull()
     })
   })
+
+  it.each([true, false])(
+    "should only offer return shipping when options can be filtered by location (%s)",
+    async (canFilterByLocation) => {
+      mocks.canFilterByLocation.mockReturnValue(canFilterByLocation)
+
+      render(<Harness />)
+
+      await waitFor(() => {
+        expect(mocks.useShippingOptions).toHaveBeenLastCalledWith(
+          expect.objectContaining({ stock_location_id: LOCATION_ID }),
+          { enabled: canFilterByLocation }
+        )
+      })
+
+      await screen.findByText(/orders.returns.locationHint/)
+
+      expect(!!screen.queryByText(/orders.returns.inboundShippingHint/)).toBe(
+        canFilterByLocation
+      )
+    }
+  )
 })

@@ -48,7 +48,14 @@ export const PriceListDetails = () => {
               <PriceListGeneralSection priceList={price_list} />
             </LayoutComposer.Entry>
             <LayoutComposer.Entry id="PriceListProductSection">
-              <PermissionGuard permission="product:read">
+              <PermissionGuard
+                permissions={[
+                  "product:read",
+                  "product_variant:read",
+                  "price:read",
+                ]}
+                requireAll
+              >
                 {isViewConfigEnabled ? (
                   <ConfigurablePriceListProductSection priceList={price_list} />
                 ) : (

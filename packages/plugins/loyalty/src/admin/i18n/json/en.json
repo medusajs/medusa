@@ -1,0 +1,154 @@
+{
+  "giftCards": {
+    "createDescription": "Create a new gift card",
+    "viewMore": "View more",
+    "notFound": "Gift card not found",
+    "giftCardProduct": "Gift card product",
+    "customGiftCard": "Custom Gift Card",
+    "creationDate": "Creation date",
+    "generalDetails": "General details",
+    "generalDetailsHint": "Provide details about the gift card",
+    "notePlaceholder": "Add a note about this gift card",
+    "searchCurrency": "Search for a currency...",
+    "createSuccessToast": "Gift card was successfully created",
+    "orderNumber": "Order #{{displayId}}",
+    "expiration": {
+      "label": "Expiration date",
+      "expiresAt": "Expires at",
+      "edit": "Edit expiration date",
+      "description": "Edit the expiration date for the gift card",
+      "none": "No expiration date",
+      "set": "Set expiration date",
+      "required": "Please select an expiration date and time",
+      "successToast": "Expiration date updated successfully"
+    },
+    "note": {
+      "edit": "Edit note",
+      "description": "Edit the note for the gift card"
+    },
+    "validation": {
+      "currencyRequired": "Currency is required"
+    },
+    "list": {
+      "empty": {
+        "heading": "No gift cards found",
+        "description": "Create a gift card to get started."
+      },
+      "filtered": {
+        "description": "No gift cards match your filter criteria."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Gift cards that have been applied to this order",
+      "tooltip": "A credit line “refund” will always attempt to apply the credit to the customer's store credit account first. If the customer doesn't have a store credit account, a new one will be created.",
+      "emptyHeading": "No gift cards",
+      "emptyDescription": "There are no gift cards on this order"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Gift Card Products",
+    "create": "Create gift card product",
+    "createDescription": "Create a new gift card product",
+    "edit": "Edit gift card product",
+    "editDescription": "Edit the gift card product",
+    "generalDetailsHint": "Provide details about the gift card product",
+    "titlePlaceholder": "Medusa Gift Card",
+    "subtitlePlaceholder": "Gift Card for your friends & family",
+    "descriptionPlaceholder": "Bring joy to your friends and family this holiday season with the Medusa Gift Card",
+    "deleteWarning": "Are you sure you want to delete gift card product {{title}}?",
+    "removeWarning_one": "Are you sure you want to remove {{count}} gift card product from {{salesChannel}}?",
+    "removeWarning_other": "Are you sure you want to remove {{count}} gift card products from {{salesChannel}}?",
+    "removeSuccessToast": "Gift card product(s) removed",
+    "section": {
+      "emptyHeading": "No gift card products",
+      "emptyDescription": "There are no gift card products to show. Create one to get started."
+    },
+    "list": {
+      "empty": {
+        "heading": "No gift card products found",
+        "description": "Create a new gift card product to get started."
+      },
+      "filtered": {
+        "description": "No gift card products match your filter criteria."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Not configured",
+      "availableIn": "Available in {{available}} out of {{total}}"
+    },
+    "media": {
+      "title": "Product media",
+      "edit": "Edit product media",
+      "uploadHint": "Upload images for the gift card product"
+    },
+    "denominations": {
+      "label": "Denominations",
+      "singular": "Denomination",
+      "hint": "Denominations are the different values that can be selected for the gift card product.",
+      "add": "Add denomination",
+      "edit": "Edit denominations",
+      "editDescription": "Edit the gift card denominations",
+      "required": "Please add at least one denomination.",
+      "emptyHeading": "No denominations",
+      "emptyDescription": "Add a denomination to get started",
+      "deleteWarning": "Are you sure you want to delete denomination {{title}}?",
+      "missingOption": "The product has no \"{{option}}\" option to add denominations to.",
+      "successToast": "Denominations updated successfully",
+      "count_one": "{{count}} denomination",
+      "count_other": "{{count}} denominations"
+    }
+  },
+  "storeCredits": {
+    "domain": "Store Credits",
+    "accounts": "Store Credit Accounts",
+    "create": "Create store credit account",
+    "createDescription": "Create a new store credit account",
+    "createHint": "Create a new store credit account for a customer",
+    "createSuccessToast": "Store credit account was successfully created.",
+    "searchCustomer": "Search for a customer...",
+    "loadingCustomers": "Loading customers...",
+    "noCustomers": "No customers found",
+    "accountCode": "Account code",
+    "credits": "Credits",
+    "debits": "Debits",
+    "currencyAccount": "{{currency}} Account",
+    "credit": {
+      "title": "Credit store credit account",
+      "description": "Credit the store credit account",
+      "action": "Credit the account"
+    },
+    "debit": {
+      "title": "Debit store credit account",
+      "description": "Debit the store credit account",
+      "action": "Debit the account"
+    },
+    "validation": {
+      "currencyRequired": "Please select a currency",
+      "amountPositive": "Amount must be greater than 0",
+      "amountExceedsBalance": "Amount can't be greater than the current balance"
+    },
+    "list": {
+      "empty": {
+        "heading": "No store credit accounts found",
+        "description": "Create a new store credit account to get started."
+      },
+      "filtered": {
+        "description": "No store credit accounts match your filter criteria."
+      }
+    },
+    "transactions": {
+      "title": "Transactions",
+      "empty": {
+        "heading": "No transactions found"
+      },
+      "filtered": {
+        "description": "No transactions match your filter criteria."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "No store credit accounts",
+      "emptyDescription": "Create an account to credit this customer",
+      "emptyDescriptionReadOnly": "This customer has no store credit accounts"
+    }
+  }
+}

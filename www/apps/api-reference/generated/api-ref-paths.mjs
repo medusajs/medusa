@@ -802,6 +802,97 @@ export const apiRefPaths = {
           }
         }
       },
+      "events": {
+        "name": "Events",
+        "path": "/admin/events",
+        "schemaPath": null,
+        "operations": {
+          "GetEventsDeliveredId": {
+            "slug": "get-a-delivered-event",
+            "path": "/admin/events/get-a-delivered-event",
+            "oldHash": "events_geteventsdeliveredid",
+            "title": "Get a Delivered Event",
+            "method": "get"
+          },
+          "GetEventsDeliveredIdPayload": {
+            "slug": "get-a-delivered-events-payload",
+            "path": "/admin/events/get-a-delivered-events-payload",
+            "oldHash": "events_geteventsdeliveredidpayload",
+            "title": "Get a Delivered Event's Payload",
+            "method": "get"
+          },
+          "GetEventsFailedId": {
+            "slug": "get-a-failed-event",
+            "path": "/admin/events/get-a-failed-event",
+            "oldHash": "events_geteventsfailedid",
+            "title": "Get a Failed Event",
+            "method": "get"
+          },
+          "GetEventsFailedIdPayload": {
+            "slug": "get-a-failed-events-payload",
+            "path": "/admin/events/get-a-failed-events-payload",
+            "oldHash": "events_geteventsfailedidpayload",
+            "title": "Get a Failed Event's Payload",
+            "method": "get"
+          },
+          "GetEventsSummary": {
+            "slug": "get-events-summary",
+            "path": "/admin/events/get-events-summary",
+            "oldHash": "events_geteventssummary",
+            "title": "Get Events Summary",
+            "method": "get"
+          },
+          "GetEventsDelivered": {
+            "slug": "list-delivered-events",
+            "path": "/admin/events/list-delivered-events",
+            "oldHash": "events_geteventsdelivered",
+            "title": "List Delivered Events",
+            "method": "get"
+          },
+          "GetEventsSubscribers": {
+            "slug": "list-event-subscribers",
+            "path": "/admin/events/list-event-subscribers",
+            "oldHash": "events_geteventssubscribers",
+            "title": "List Event Subscribers",
+            "method": "get"
+          },
+          "GetEventsFailed": {
+            "slug": "list-failed-events",
+            "path": "/admin/events/list-failed-events",
+            "oldHash": "events_geteventsfailed",
+            "title": "List Failed Events",
+            "method": "get"
+          },
+          "GetEventsQueue": {
+            "slug": "list-queued-events",
+            "path": "/admin/events/list-queued-events",
+            "oldHash": "events_geteventsqueue",
+            "title": "List Queued Events",
+            "method": "get"
+          },
+          "PostEventsFailedDiscard": {
+            "slug": "discard-failed-events",
+            "path": "/admin/events/discard-failed-events",
+            "oldHash": "events_posteventsfaileddiscard",
+            "title": "Discard Failed Events",
+            "method": "post"
+          },
+          "PostEventsFailedRetryPreview": {
+            "slug": "preview-failed-events-retry",
+            "path": "/admin/events/preview-failed-events-retry",
+            "oldHash": "events_posteventsfailedretrypreview",
+            "title": "Preview Failed Events Retry",
+            "method": "post"
+          },
+          "PostEventsFailedRetry": {
+            "slug": "retry-failed-events",
+            "path": "/admin/events/retry-failed-events",
+            "oldHash": "events_posteventsfailedretry",
+            "title": "Retry Failed Events",
+            "method": "post"
+          }
+        }
+      },
       "exchanges": {
         "name": "Exchanges",
         "path": "/admin/exchanges",
@@ -4330,6 +4421,19 @@ export const apiRefRedirects = {
     "draft-orders_deletedraftordersideditshippingmethodsmethodmethod_id": "/admin/draft-orders/remove-shipping-method",
     "draft-orders_draftorder_schema": "/admin/draft-orders/schema",
     "draft-orders": "/admin/draft-orders",
+    "events_geteventsdeliveredid": "/admin/events/get-a-delivered-event",
+    "events_geteventsdeliveredidpayload": "/admin/events/get-a-delivered-events-payload",
+    "events_geteventsfailedid": "/admin/events/get-a-failed-event",
+    "events_geteventsfailedidpayload": "/admin/events/get-a-failed-events-payload",
+    "events_geteventssummary": "/admin/events/get-events-summary",
+    "events_geteventsdelivered": "/admin/events/list-delivered-events",
+    "events_geteventssubscribers": "/admin/events/list-event-subscribers",
+    "events_geteventsfailed": "/admin/events/list-failed-events",
+    "events_geteventsqueue": "/admin/events/list-queued-events",
+    "events_posteventsfaileddiscard": "/admin/events/discard-failed-events",
+    "events_posteventsfailedretrypreview": "/admin/events/preview-failed-events-retry",
+    "events_posteventsfailedretry": "/admin/events/retry-failed-events",
+    "events": "/admin/events",
     "exchanges_getexchangesid": "/admin/exchanges/get-an-exchange",
     "exchanges_getexchanges": "/admin/exchanges/list-exchanges",
     "exchanges_postexchangesidinboundshippingmethod": "/admin/exchanges/add-inbound-shipping",

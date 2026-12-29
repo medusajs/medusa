@@ -1,4 +1,4 @@
-import { access, rm } from "fs/promises"
+import fsPromises, { access, rm } from "fs/promises"
 import { join } from "path"
 import { createDatabase, dropDatabase } from "pg-god"
 
@@ -66,5 +66,32 @@ describe("Migrations - missing migrations directory", () => {
 
     expect(results).toEqual([])
     expect(await exists(migrationsPath)).toBe(false)
+  })
+
+  describe("when the directory is only served by a virtual file system", () => {
+    beforeEach(() => {
+      const realAccess = fsPromises.access
+      jest
+        .spyOn(fsPromises, "access")
+        .mockImplementation(async (path, mode) =>
+          path === migrationsPath ? undefined : await realAccess(path, mode)
+        )
+    })
+
+    afterEach(() => {
+      jest.restoreAllMocks()
+    })
+
+    it.each(["run", "revert"] as const)(
+      "should not create the directory on disk on %s",
+      async (method) => {
+        const migrations = new Migrations(await createConnection())
+        const results = await migrations[method]()
+        jest.restoreAllMocks()
+
+        expect(results).toEqual([])
+        expect(await exists(migrationsPath)).toBe(false)
+      }
+    )
   })
 })
