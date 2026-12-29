@@ -101,6 +101,6 @@ describe("claimStoreCreditAccountWorkflow", () => {
       message: "Store credit account DOES-NOT-EXIST not found",
     })
     expect(storeCreditModule.createStoreCreditAccounts).not.toHaveBeenCalled()
-    expect(storeCreditModule.creditAccounts).not.toHaveBeenCalled()
+    expect(storeCreditModule.claimAccount).not.toHaveBeenCalled()
   })
 })
