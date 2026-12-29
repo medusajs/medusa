@@ -16212,6 +16212,7 @@ __metadata:
     unist-builder: "npm:3.0.0"
     unist-util-visit: "npm:4.1.2"
     vfile-matter: "npm:^5.0.1"
+    vitest: "npm:^2.1.8"
   languageName: unknown
   linkType: soft
 
