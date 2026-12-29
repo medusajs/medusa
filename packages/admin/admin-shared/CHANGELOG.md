@@ -1,5 +1,7 @@
 # @medusajs/admin-shared
 
+## 2.25.7
+
 ## 2.25.6
 
 ## 2.25.5

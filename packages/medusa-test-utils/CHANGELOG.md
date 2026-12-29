@@ -1,5 +1,16 @@
 # Change Log
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18626](https://github.com/medusajs/medusa/pull/18626) [`772d1c1`](https://github.com/medusajs/medusa/commit/772d1c1aba957c9bc0cd281c683f6592bbc47342) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(test-utils): don't reuse connections killed by a database snapshot or restore
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`89a4493`](https://github.com/medusajs/medusa/commit/89a4493cdd5efa2b4bfc6cdcaa2bb641e84bbe9d), [`f0a5db3`](https://github.com/medusajs/medusa/commit/f0a5db39fb549e0f110bce41fac7495911eb282d), [`73a0e32`](https://github.com/medusajs/medusa/commit/73a0e328c0c176bb17806051f074f9afcebca78b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e), [`89a4493`](https://github.com/medusajs/medusa/commit/89a4493cdd5efa2b4bfc6cdcaa2bb641e84bbe9d), [`1c1fab3`](https://github.com/medusajs/medusa/commit/1c1fab34f40ee920195c11a26042c0c03c7b1f62)]:
+  - @medusajs/framework@2.25.7
+  - @medusajs/core-flows@2.25.7
+  - @medusajs/medusa@2.25.7
+
 ## 2.25.6
 
 ### Patch Changes

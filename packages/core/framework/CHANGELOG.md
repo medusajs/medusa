@@ -1,5 +1,23 @@
 # @medusajs/framework
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18619](https://github.com/medusajs/medusa/pull/18619) [`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b) Thanks [@sradevski](https://github.com/sradevski)! - fix(framework): record audit logs of unknown routes matched by a regular expression middleware
+
+- [#18546](https://github.com/medusajs/medusa/pull/18546) [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(framework,dashboard): reject filters on relations the actor's role can't read
+
+- Updated dependencies [[`c4a6c97`](https://github.com/medusajs/medusa/commit/c4a6c9734e7a6484a380e5cec9420907e930594d), [`78a5055`](https://github.com/medusajs/medusa/commit/78a50558a35cfa1bbb05323da76057a3a81ae795), [`f17c114`](https://github.com/medusajs/medusa/commit/f17c114c39508c3ad91db493ee7fe0b865405249)]:
+  - @medusajs/utils@2.25.7
+  - @medusajs/types@2.25.7
+  - @medusajs/cli@2.25.7
+  - @medusajs/modules-sdk@2.25.7
+  - @medusajs/orchestration@2.25.7
+  - @medusajs/workflows-sdk@2.25.7
+  - @medusajs/deps@2.25.7
+  - @medusajs/telemetry@2.25.7
+
 ## 2.25.6
 
 ### Patch Changes

@@ -1,5 +1,18 @@
 # @medusajs/core-flows
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18553](https://github.com/medusajs/medusa/pull/18553) [`89a4493`](https://github.com/medusajs/medusa/commit/89a4493cdd5efa2b4bfc6cdcaa2bb641e84bbe9d) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): return empty lists from skipped shipping option rule steps
+
+- [#18574](https://github.com/medusajs/medusa/pull/18574) [`f0a5db3`](https://github.com/medusajs/medusa/commit/f0a5db39fb549e0f110bce41fac7495911eb282d) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(core-flows): copy addresses passed by id instead of sharing them across carts
+
+- [#18589](https://github.com/medusajs/medusa/pull/18589) [`73a0e32`](https://github.com/medusajs/medusa/commit/73a0e328c0c176bb17806051f074f9afcebca78b) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(core-flows): fail exports when the upload stream errors under backpressure
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e)]:
+  - @medusajs/framework@2.25.7
+
 ## 2.25.6
 
 ### Patch Changes

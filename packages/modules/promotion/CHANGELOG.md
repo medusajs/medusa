@@ -1,5 +1,14 @@
 # @medusajs/promotion
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18583](https://github.com/medusajs/medusa/pull/18583) [`efe98e1`](https://github.com/medusajs/medusa/commit/efe98e1b67498180d21bf1740e6d6c69ee36d9fc) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(promotion): lock promotion and budget rows in revertUsage to prevent lost updates
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e)]:
+  - @medusajs/framework@2.25.7
+
 ## 2.25.6
 
 ### Patch Changes
