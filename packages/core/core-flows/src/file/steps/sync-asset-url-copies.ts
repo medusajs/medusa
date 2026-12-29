@@ -7,10 +7,10 @@ import type {
 import {
   ContainerRegistrationKeys,
   Modules,
+  PRODUCT_IMAGE_ASSET_REFERENCE,
   promiseAll,
 } from "@medusajs/framework/utils"
 import { createStep, StepResponse } from "@medusajs/framework/workflows-sdk"
-import { PRODUCT_IMAGE_ASSET_REFERENCE } from "../../product/utils/product-image-assets"
 
 /**
  * A change in an asset's URL.
