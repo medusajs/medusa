@@ -22326,6 +22326,90 @@ class BlogModuleService extends MedusaService({
 export default BlogModuleService
 ```
 
+### Override the Generated Update Method
+
+If you override a generated update method to add custom logic, it receives the arguments `(idOrSelector, data, sharedContext)`. So, callers can't use the other formats that the generated method accepts, such as `{ id, ...data }`, `{ selector, data }`, or an array of updates.
+
+To keep supporting these formats, use the `NormalizeUpdateArgs` decorator and the `normalizeBulkUpdateInput` utility from `@medusajs/framework/utils`:
+
+The `NormalizeUpdateArgs` decorator and the `normalizeBulkUpdateInput` utility are available since [Medusa v2.25.8](https://github.com/medusajs/medusa/releases/tag/v2.25.8).
+
+```ts title="src/modules/blog/service.ts"
+import {
+  EmitEvents,
+  InjectManager,
+  MedusaContext,
+  MedusaService,
+  normalizeBulkUpdateInput,
+  NormalizeUpdateArgs,
+} from "@medusajs/framework/utils"
+import { Context } from "@medusajs/framework/types"
+import Post from "./models/post"
+
+class BlogModuleService extends MedusaService({
+  Post,
+}){
+  protected postService_: any
+
+  constructor({ postService }) {
+    super(...arguments)
+    this.postService_ = postService
+  }
+
+  @NormalizeUpdateArgs()
+  @InjectManager()
+  @EmitEvents()
+  // @ts-expect-error
+  async updatePosts(
+    idOrSelectorOrData: string | Record<string, any> | any[],
+    data?: Record<string, any>,
+    @MedusaContext() sharedContext: Context = {}
+  ) {
+    let updates: Record<string, any>[] = []
+    if (typeof idOrSelectorOrData === "string") {
+      updates = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      updates = await normalizeBulkUpdateInput(
+        idOrSelectorOrData,
+        this.postService_,
+        sharedContext
+      )
+    } else {
+      const posts = await this.postService_.list(
+        idOrSelectorOrData,
+        {},
+        sharedContext
+      )
+      updates = posts.map((post) => ({ id: post.id, ...data }))
+    }
+
+    // TODO add custom logic, then update the posts
+    const posts = await this.postService_.update(
+      updates,
+      sharedContext
+    )
+
+    return typeof idOrSelectorOrData === "string"
+      ? posts[0]
+      : posts
+  }
+}
+
+export default BlogModuleService
+```
+
+The `NormalizeUpdateArgs` decorator converts the arguments passed to the method:
+
+- `{ id, ...data }` becomes `(id, data, sharedContext)`.
+- `{ selector, data }` becomes `(selector, data, sharedContext)`.
+- An array of updates stays as the first argument, and the decorator moves the shared context to the third argument.
+
+Apply the decorator above the `InjectManager` decorator, since `InjectManager` reads the shared context from its position in the arguments.
+
+The method still handles an array of updates itself. Pass the array to `normalizeBulkUpdateInput` with the data model's [internal service](#generated-internal-services) to resolve each update to an `{ id, ...data }` object. If multiple updates target the same record, the utility merges them, and later updates take precedence.
+
+The example resolves the generated internal service `postService` from the module's container. Learn more about resolving resources in your module's service in the [Module Container](https://docs.medusajs.com/learn/fundamentals/modules/container/index.html.md) chapter.
+
 ***
 
 ## Generated Internal Services
