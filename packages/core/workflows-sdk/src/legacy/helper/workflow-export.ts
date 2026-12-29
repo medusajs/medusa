@@ -14,6 +14,7 @@ import {
 } from "@medusajs/types"
 import {
   ContainerRegistrationKeys,
+  deserializeError,
   isPresent,
   MedusaContextType,
   Modules,
@@ -156,14 +157,16 @@ function createContextualWorkflowRunner<
       method === originalRegisterStepFailure &&
       transaction.getState() === TransactionState.REVERTED
 
-    let thrownError = null
+    let thrownError: unknown = null
 
     if (
       failedStatus.includes(transaction.getState()) &&
       !isCancelled &&
       !isRegisterStepFailure
     ) {
-      const firstError = errors?.[0]?.error ?? new Error("Unknown error")
+      const firstError = deserializeError(
+        errors?.[0]?.error ?? new Error("Unknown error")
+      )
 
       thrownError = firstError
 
