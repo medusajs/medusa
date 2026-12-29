@@ -128,7 +128,7 @@ export const generatedEditDates = {
   "app/learn/fundamentals/data-models/big-numbers/page.mdx": "2026-08-21T06:05:37.196Z",
   "app/learn/fundamentals/query/search/page.mdx": "2026-09-25T12:33:45.770Z",
   "app/learn/fundamentals/query/index-module/page.mdx": "2026-11-17T09:32:45.417Z",
-  "app/learn/fundamentals/query/page.mdx": "2026-11-04T10:09:15.668Z",
+  "app/learn/fundamentals/query/page.mdx": "2026-12-29T09:17:33.539Z",
   "app/learn/fundamentals/query/query-context/page.mdx": "2026-08-21T06:04:22.963Z",
   "app/learn/fundamentals/api-routes/allowed-fields/page.mdx": "2026-12-17T21:16:17.478Z",
   "app/learn/fundamentals/api-routes/disallowed-fields/page.mdx": "2026-12-10T18:50:22.845Z",

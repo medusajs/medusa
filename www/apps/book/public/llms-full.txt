@@ -25637,6 +25637,8 @@ export const GET = async (
 
 Query then applies the filter using cross-module joins in the database, as long as the filter meets the [database filtering conditions](#query-in-memory-filtering-conditions).
 
+Starting from Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7), if you use the [RBAC Module](https://docs.medusajs.com/resources/enterprise/rbac/index.html.md) and the query configuration sets the `entity` property, the middleware checks that the user's role can read the data models on `relationPath`. If it can't, the request fails with a `Filter field brand_id is not valid` error. Learn more in the [Protect API Routes](https://docs.medusajs.com/resources/enterprise/rbac/protect-routes/index.html.md#filters-on-resources-the-actor-cant-read) guide.
+
 The `maybeApplyLinkFilter` middleware is deprecated starting from Medusa v2.22.7 and will be removed in the next minor release. Use `applyCrossModuleFilter` instead, which filters through cross-module joins without an extra query.
 
 
@@ -32549,7 +32551,7 @@ MEDUSA_FF_ANALYTICS=false
 
 In this chapter, you'll learn about updating your Medusa application and packages.
 
-Medusa's current version is v2.25.5. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.5).
+Medusa's current version is v2.25.6. Read the [Release Notes](https://github.com/medusajs/medusa/releases/tag/v2.25.6).
 
 ## Medusa Versioning
 
@@ -39054,7 +39056,7 @@ In this document, you’ll learn about the concepts related to item fulfillment.
 
 A fulfillment is the shipping and delivery of one or more items to the customer. It’s represented by the [Fulfillment data model](https://docs.medusajs.com/resources/references/fulfillment/models/Fulfillment/index.html.md).
 
-A fulfillment can be created to fulfill orders, [returns](../../order/return/), [exchanges](https://docs.medusajs.com/resources/commerce-modules/order/exchange/index.html.md), and [claims](https://docs.medusajs.com/resources/commerce-modules/order/claim/index.html.md).
+A fulfillment can be created to fulfill orders, [returns](https://docs.medusajs.com/resources/commerce-modules/order/return/index.html.md), [exchanges](https://docs.medusajs.com/resources/commerce-modules/order/exchange/index.html.md), and [claims](https://docs.medusajs.com/resources/commerce-modules/order/claim/index.html.md).
 
 ***
 
@@ -40926,6 +40928,7 @@ A gift card with a `null` value for `expires_at` never expires. When `expires_at
 - **Adding to cart**: If a customer tries to apply an expired gift card code, the `addGiftCardToCartWorkflow` throws an error and the gift card is not added.
 - **Checkout**: When the customer places the order, the `confirmCartCreditLinesWorkflow` checks all gift cards applied to the cart. If any have expired since being applied, it throws an error before debiting balances.
 - **Cart refresh**: The `refreshCartGiftCardsWorkflow` silently drops expired gift cards from the cart so the cart can still be refreshed. Their credit lines and links are removed first.
+- **Claiming**: When a customer claims a gift card or its anonymous store credit account, the `claimStoreCreditAccountWorkflow` checks the gift cards linked to the account. If any have expired, it throws an error before transferring the balance to the customer's store credit account.
 
 ***
 
@@ -45680,7 +45683,7 @@ The Adyen Module Provider accepts the following properties in the payment sessio
 
 - `payment_method`: The `paymentMethod` object from Drop-in's state data.
 - `browser_info`: The `browserInfo` object from Drop-in's state data, which Adyen uses for 3D Secure authentication.
-- `details`: The `details` object that Drop-in returns after the customer completes an additional action.
+- `details`: The `details` object that Drop-in returns after the customer completes an additional action. The provider rejects the details with a `not_allowed` error if they belong to another payment, or if their amount or currency doesn't match the payment session's.
 - `origin`: (Optional) The origin URL of the storefront, used for native 3D Secure authentication.
 - `return_url`: (Optional) The URL to return the customer to after a redirect. If not passed, the provider uses the `returnUrl` module option.
 - `store_payment_method`: (Optional) Whether to save the customer's card for future payments, from Drop-in's `storePaymentMethod` state data. This only applies to customers with an account.
@@ -48516,6 +48519,8 @@ const { added, removed } =
 ```
 
 The `add` and `remove` arrays accept variant IDs.
+
+If you add an image to a variant that it's already associated with, Medusa keeps the existing association and doesn't create a duplicate. So you can safely retry a request or send the same `add` array more than once.
 
 In workflows, use the [batchVariantImagesWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/batchVariantImagesWorkflow/index.html.md) and [batchImageVariantsWorkflow](https://docs.medusajs.com/resources/references/medusa-workflows/batchImageVariantsWorkflow/index.html.md), which accept the same `add` and `remove` arrays along with a `variant_id` or `image_id`.
 
@@ -62876,6 +62881,8 @@ export const productIndex = defineSearchIndex({
 
 A full seed or rebuild reads your data while your application keeps writing to it, so a record that changes mid-run can land in the index stale, or not at all. To close that gap, the Search Module runs `seed` a second time as soon as the run finishes, passing `catchup.since`, which is the time the run started.
 
+When the run fills a new version of the index and makes it active, the module runs the pass once more right after the swap, passing the time the previous pass started. This picks up the writes that reached the previous version until the swap. So, your `seed` function can run more than one catch-up pass for the same run.
+
 The pass must read the records updated at or after `catchup.since`, including the ones that were deleted, then write the changes to the index. `graphSeed` does all of that, so an index using it needs nothing else. Refer to [Handle the Catch-Up Pass](#handle-the-catch-up-pass) to handle it in a `seed` you write yourself.
 
 The module skips the pass for a [partial rebuild](https://docs.medusajs.com/resources/infrastructure-modules/search/reindexing/index.html.md#seeding-on-demand), since a filtered run is already scoped to what the caller asked for.
@@ -65024,7 +65031,9 @@ A full seed run reads your data while your application keeps writing to it, so a
 
 To close that gap, the module runs `seed` a second time as soon as the run finishes, passing it `catchup.since`, which is the time the run started. A swap only makes the new index active once this pass finishes.
 
-The following diagram shows a full seed run and the catch-up pass that follows it:
+Until the swap, your application's live writes still reach the previous version of the index. So, after a swap, the module runs a second catch-up pass into the new version, passing it the time the first catch-up pass started. This keeps the changes made while the first pass ran or while the swap happened in the new version.
+
+The following diagram shows a full seed run that ends with a swap, and the catch-up passes around it:
 
 ```mermaid
 sequenceDiagram
@@ -65038,11 +65047,17 @@ sequenceDiagram
     M->>IDX: Write documents
     Note over DB: A record changes<br/>while the run is writing
     Note over M: Full seed run finishes
+    Note over M: First catch-up pass starts at t1
     M->>DB: Read records updated since t0
     DB-->>M: The changed record
     M->>IDX: Write the catch-up documents
     M->>IDX: Make this version active
+    M->>DB: Read records updated since t1
+    DB-->>M: Records changed before the swap
+    M->>IDX: Write the catch-up documents
 ```
+
+An in-place rebuild doesn't swap versions, so it only runs the first catch-up pass.
 
 `graphSeed` handles the pass for you. To handle it in a `seed` function you write yourself, refer to [Handle the Catch-Up Pass](https://docs.medusajs.com/resources/infrastructure-modules/search/index-definitions/index.html.md#handle-the-catch-up-pass).
 
@@ -149321,13 +149336,18 @@ These guides show how to build components that Medusa now exports. They're kept 
 
 These utilities are available since Medusa [v2.21.0](https://github.com/medusajs/medusa/releases/tag/v2.21.0).
 
-The `@medusajs/dashboard/lib` subpath exports the utilities that the Medusa Admin uses to display and compare addresses. Use them in your [admin extensions](https://docs.medusajs.com/learn/fundamentals/admin/index.html.md) to show an order's or customer's address the same way the Medusa Admin does.
+The `@medusajs/dashboard/lib` subpath exports the utilities that the Medusa Admin uses to display and compare addresses and countries. Use them in your [admin extensions](https://docs.medusajs.com/learn/fundamentals/admin/index.html.md) to show an order's or customer's address the same way the Medusa Admin does.
 
 ```tsx
 import {
   getFormattedAddress,
   getFormattedCountry,
   isSameAddress,
+  // Available since v2.25.7
+  countries,
+  formatLocaleCode,
+  getCountryByIso2,
+  getCountryDisplayName,
 } from "@medusajs/dashboard/lib"
 ```
 
@@ -149364,13 +149384,13 @@ const ShippingAddress = ({ order }) => {
 
 Returns a `string[]` of the address's lines. The array is empty when you don't pass an address.
 
-When the address has no `country` object, the utility resolves the country's display name from the `country_code`. If the code isn't a supported country, it falls back to the uppercase code.
+The utility shows the country's name in the admin user's language, using [getCountryDisplayName](#getcountrydisplayname). When the address has no `country` object, it resolves the name from the `country_code`. If the code isn't a supported country, it falls back to the uppercase code.
 
 ***
 
 ## getFormattedCountry
 
-Returns a country's display name from its ISO 2 code.
+Returns a country's display name from its ISO 2 code, in the admin user's language. It's equivalent to passing the code to [getCountryDisplayName](#getcountrydisplayname).
 
 ```tsx
 import { getFormattedCountry } from "@medusajs/dashboard/lib"
@@ -149380,11 +149400,11 @@ getFormattedCountry("us") // "United States"
 
 ### Parameters
 
-- countryCode: (\`string | null | undefined\`) The country's lowercase ISO 2 code.
+- countryCode: (\`string | null | undefined\`) The country's ISO 2 code. The casing doesn't matter.
 
 ### Returns
 
-Returns a `string` of the country's display name. It returns the passed code when the country isn't supported, and an empty string when you don't pass a code.
+Returns a `string` of the country's display name. It returns the uppercase code when the country isn't supported, and an empty string when you don't pass a code.
 
 ***
 
@@ -149409,6 +149429,118 @@ const isSame = isSameAddress(
 ### Returns
 
 Returns a `boolean` that is `true` when the compared fields match. It returns `false` when either address is missing.
+
+***
+
+## getCountryDisplayName
+
+This utility is available since Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7).
+
+Returns a country's name in the admin user's language. The Medusa Admin uses it wherever it shows a country, since a country's `display_name`, whether from the static `countries` list or the Medusa backend, is always in English.
+
+```tsx
+import { getCountryDisplayName } from "@medusajs/dashboard/lib"
+
+getCountryDisplayName("de") // "Germany" in English
+getCountryDisplayName(region.countries[0])
+```
+
+### Parameters
+
+- country: (\`string | object | null | undefined\`) The country's ISO 2 code, or an object that has the country's \`iso\_2\` and \`display\_name\`, such as a region's country.
+
+  - iso\_2: (\`string | null\`) The country's ISO 2 code. The casing doesn't matter.
+
+  - display\_name: (\`string | null\`) The country's display name, used as a fallback when the name can't be localized.
+
+### Returns
+
+Returns a `string` of the country's name. It resolves the name in the following order:
+
+1. The name localized to the admin user's language with the browser's `Intl.DisplayNames` API.
+2. The `display_name` of the passed object.
+3. The `display_name` of the matching country in the [countries](#countries) list.
+4. The uppercase ISO 2 code.
+
+When you don't pass an ISO 2 code, it returns the passed `display_name`, or an empty string.
+
+***
+
+## getCountryByIso2
+
+This utility is available since Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7).
+
+Returns a country from the [countries](#countries) list by its ISO 2 code.
+
+```tsx
+import { getCountryByIso2 } from "@medusajs/dashboard/lib"
+
+const country = getCountryByIso2("us")
+country?.iso_3 // "usa"
+```
+
+### Parameters
+
+- iso2: (\`string | null\`) The country's ISO 2 code. The casing doesn't matter.
+
+### Returns
+
+Returns the matching `StaticCountry` object, or `undefined` when you don't pass a code or the country isn't in the list.
+
+***
+
+## countries
+
+This utility is available since Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7).
+
+An array of the countries that the Medusa Admin supports, such as in its country selects. Each item is a `StaticCountry` object.
+
+```tsx
+import { countries } from "@medusajs/dashboard/lib"
+
+const options = countries.map((country) => ({
+  value: country.iso_2,
+  label: country.display_name,
+}))
+```
+
+The `display_name` of each country is in English. Use [getCountryDisplayName](#getcountrydisplayname) to show the name in the admin user's language.
+
+### StaticCountry Properties
+
+- iso\_2: (\`string\`) The country's lowercase ISO 2 code, such as \`us\`.
+- iso\_3: (\`string\`) The country's lowercase ISO 3 code, such as \`usa\`.
+- num\_code: (\`string\`) The country's numeric ISO code, such as \`840\`.
+- name: (\`string\`) The country's uppercase name, such as \`UNITED STATES\`.
+- display\_name: (\`string\`) The country's English display name, such as \`United States\`.
+
+***
+
+## formatLocaleCode
+
+This utility is available since Medusa [v2.25.7](https://github.com/medusajs/medusa/releases/tag/v2.25.7).
+
+Converts a Medusa Admin language code to a BCP 47 language tag. The Medusa Admin's language codes, such as `ptBR` or `zhCN`, don't separate the region with a hyphen, so the browser's `Intl` APIs don't accept them. Use this utility before passing the admin user's language to those APIs.
+
+```tsx
+import { formatLocaleCode } from "@medusajs/dashboard/lib"
+import { useTranslation } from "react-i18next"
+
+const LocalizedDate = ({ date }: { date: Date }) => {
+  const { i18n } = useTranslation()
+  const locale = formatLocaleCode(i18n.language)
+
+  return <span>{date.toLocaleDateString(locale)}</span>
+}
+```
+
+### Parameters
+
+- code: (\`string\`) The language code, such as \`ptBR\`.
+
+### Returns
+
+Returns a `string` of the language tag, such as `pt-BR`. It returns codes without a region, such as `en`, as is.
 
 
 # Form Validation Utilities - Admin Components
@@ -163740,7 +163872,7 @@ Medusa has a ready-to-use B2B starter that you can install and use. Refer to the
 
 In a B2B store, you provide different types of customers with relevant pricing, products, shopping experience, and more.
 
-Medusa’s Commerce Modules, including [Sales Channel](https://docs.medusajs.com/resources/commerce-modules/sales-channel/index.html.md), [Customer](../../commerce-modules/), and [Pricing](https://docs.medusajs.com/resources/commerce-modules/pricing/index.html.md) modules enable this setup out-of-the-box:
+Medusa’s Commerce Modules, including [Sales Channel](https://docs.medusajs.com/resources/commerce-modules/sales-channel/index.html.md), [Customer](https://docs.medusajs.com/resources/commerce-modules/customer/index.html.md), and [Pricing](https://docs.medusajs.com/resources/commerce-modules/pricing/index.html.md) modules enable this setup out-of-the-box:
 
 - **Sales Channel**: Use sales channels to set product availability per channel. In this case, create a B2B sales channel that includes only B2B products.
 - **Customer**: Use customer groups to organize your customers into different groups. Then, you can apply different prices for each group.
