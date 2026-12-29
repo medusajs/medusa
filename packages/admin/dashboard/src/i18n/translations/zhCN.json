@@ -46,6 +46,7 @@
     "details": "详情",
     "items_one": "{{count}} 项",
     "items_other": "{{count}} 项",
+    "values_one": "{{count}} 个值",
     "values_other": "{{count}} 个值",
     "countSelected": "已选择 {{count}} 项",
     "countOfTotalSelected": "已选择 {{count}}/{{total}} 项",
@@ -185,22 +186,16 @@
         "all": "所有区域",
         "customer": "客户",
         "customer_group": "客户群组",
-        "customerGroup": "客户组",
         "product": "产品",
         "product_variant": "产品变体",
         "inventory_item": "库存",
-        "productVariant": "产品变体",
-        "inventory": "库存",
         "reservation": "预订",
         "product_category": "分类",
         "product_collection": "产品系列",
-        "category": "分类",
-        "collection": "系列",
         "order": "订单",
         "promotion": "促销",
         "campaign": "活动",
         "price_list": "价格列表",
-        "priceList": "价格表",
         "user": "用户",
         "region": "地区",
         "tax_region": "税区",
@@ -212,15 +207,6 @@
         "shipping_profile": "配送方案",
         "publishable_api_key": "可发布 API 密钥",
         "secret_api_key": "私密 API 密钥",
-        "taxRegion": "税收地区",
-        "returnReason": "退货原因",
-        "salesChannel": "销售渠道",
-        "productType": "产品类型",
-        "productTag": "产品标签",
-        "location": "位置",
-        "shippingProfile": "配送方案",
-        "publishableApiKey": "可发布的API密钥",
-        "secretApiKey": "密钥API密钥",
         "command": "命令",
         "navigation": "导航"
       }
@@ -1108,7 +1094,7 @@
     },
     "groups": {
       "label": "客户群组",
-      "remove": "您确定要将客户从 {{name }}客户群组中移除吗？",
+      "remove": "您确定要将客户从“{{name}}”客户群组中移除吗？",
       "removeMany": "您确定要将客户从以下客户群组中移除：{{groups}}？",
       "alreadyAddedTooltip": "该客户已在此客户群组中。",
       "list": {
@@ -1592,6 +1578,7 @@
       "methodDescription": "选择与客户所选不同的配送方式",
       "error": {
         "wrongQuantity": "只有一件商品可供履行",
+        "wrongQuantity_one": "只有一个商品可用于履约",
         "wrongQuantity_other": "数量应该在 1 和 {{number}} 之间",
         "noItems": "没有要履行的商品。",
         "noShippingOption": "需要运输选项",
@@ -2302,9 +2289,7 @@
           "items": {
             "title": "促销将应用于哪些商品？",
             "description": "促销将应用于符合以下条件的商品。"
-          },
-          "title": "促销将应用于哪些商品？",
-          "description": "促销将应用于符合以下条件的商品。"
+          }
         },
         "buy-rules": {
           "title": "购物车需要满足什么条件才能解锁促销？",
@@ -2850,16 +2835,6 @@
       "tabs": {
         "details": "详情",
         "permissions": "权限"
-      },
-      "permissions": {
-        "empty": {
-          "heading": "暂无权限",
-          "description": "没有可选择的权限。"
-        },
-        "filtered": {
-          "heading": "无结果",
-          "description": "没有符合当前筛选条件的权限。"
-        }
       }
     },
     "edit": {
@@ -2869,11 +2844,9 @@
     "delete": {
       "title": "删除角色",
       "description": "您即将删除角色 {{name}}。此操作无法撤消。",
+      "descriptionWithUsers_one": "您即将删除角色 {{name}}。{{count}} 个用户拥有此角色，将失去其授予的访问权限。此操作无法撤消。",
       "descriptionWithUsers_other": "您即将删除角色 {{name}}。{{count}} 个用户拥有此角色，将失去其授予的访问权限。此操作无法撤消。",
       "successToast": "角色 {{name}} 已删除"
-    },
-    "fields": {
-      "permissions": "权限"
     },
     "actions": {
       "managePermissions": "管理权限"
@@ -2881,13 +2854,16 @@
     "users": {
       "alreadyAddedTooltip": "用户已拥有此角色。",
       "add": {
+        "successToast_one": "用户已成功添加到角色。",
         "successToast_other": "用户已成功添加到角色。",
         "list": {
           "noRecordsMessage": "请先创建用户。"
         }
       },
       "remove": {
+        "title_one": "移除用户",
         "title_other": "移除用户",
+        "description_one": "您即将从角色中移除 {{count}} 个用户。此操作无法撤消。",
         "description_other": "您即将从角色中移除 {{count}} 个用户。此操作无法撤消。"
       },
       "list": {
@@ -2897,14 +2873,6 @@
     "permissions": {
       "header": "管理权限",
       "hint": "选择此角色应包含的权限。",
-      "empty": {
-        "heading": "暂无权限",
-        "description": "没有可选择的权限。"
-      },
-      "filtered": {
-        "heading": "无结果",
-        "description": "没有符合当前筛选条件的权限。"
-      },
       "manage": {
         "successToast": "权限已成功更新。"
       },
@@ -2977,7 +2945,9 @@
         },
         "showKeys": "显示权限密钥",
         "clearAll": "清除全部",
+        "lockedBadge_one": "{{count}} 个已锁定",
         "lockedBadge_other": "{{count}} 个已锁定",
+        "lockedNote_one": "此组中 {{count}} 个权限无法从您的账户更改，因为您自己没有该权限。无访问权限、仅查看和完全访问适用于其余权限。",
         "lockedNote_other": "此组中 {{count}} 个权限无法从您的账户更改，因为您自己没有这些权限。无访问权限、仅查看和完全访问适用于其余权限。",
         "tooltips": {
           "cannotGrant": "您无法授予此权限，因为您的账户没有该权限。",
@@ -3030,6 +3000,7 @@
         "detail": {
           "heading": "权限",
           "count": "{{selected}}/{{total}} 个权限",
+          "countOnly_one": "{{count}} 个权限",
           "countOnly_other": "{{count}} 个权限",
           "granted": "已授予",
           "notGranted": "未授予",
@@ -3194,27 +3165,40 @@
       }
     },
     "retry": {
+      "title_one": "重试 {{count}} 个事件？",
       "title_other": "重试 {{count}} 个事件？",
+      "titleSome_one": "重试 {{count}} 个事件中的 {{retryable}} 个？",
       "titleSome_other": "重试 {{count}} 个事件中的 {{retryable}} 个？",
+      "titleNone_one": "此事件无法重试",
       "titleNone_other": "这些事件无法重试",
       "titleLoading": "重试事件？",
       "checking": "正在检查哪些事件可以重试。",
       "description": "已成功执行的订阅者不会再次运行。",
       "nothing": "没有剩余的失败事件可供重试。",
+      "staysLabel_one": "{{count}} 个事件将保持失败状态",
       "staysLabel_other": "{{count}} 个事件将保持失败状态",
+      "staysMissing_one": "失败的订阅者已不再注册。请重新注册后再重试。",
       "staysMissing_other": "失败的订阅者已不再注册。请重新注册后再重试。",
       "staysNoSubscriber": "没有剩余可运行的订阅者。",
+      "confirm_one": "重试 {{count}} 个事件",
       "confirm_other": "重试 {{count}} 个事件",
+      "success_one": "已重新排队 {{count}} 个事件",
       "success_other": "已重新排队 {{count}} 个事件",
+      "skipped_one": "{{count}} 个事件仍保持失败状态",
       "skipped_other": "{{count}} 个事件仍保持失败状态",
       "droppedLabel": "已移除的订阅者将无法处理",
+      "dropped_one": "此订阅者也已失败，但已不再注册。当其他订阅者成功后，它将永远不会处理这些事件。",
       "dropped_other": "这些订阅者也已失败，但已不再注册。当其他订阅者成功后，它们将永远不会处理这些事件。",
       "unverifiedLabel": "请确认订阅者仍然存在",
+      "unverified_one": "没有 ID 的订阅者导致其中 {{count}} 个事件失败，而此服务器不会注册它。如果您的工作进程也不注册它，它将永远无法处理该事件；若再没有其他订阅者，该事件将被删除。",
       "unverified_other": "没有 ID 的订阅者导致其中 {{count}} 个事件失败，而此服务器不会注册它们。如果您的工作进程也不注册它们，它们将永远无法处理这些事件；若再没有其他订阅者，这些事件将被删除。"
     },
     "discard": {
+      "title_one": "丢弃 {{count}} 个事件？",
       "title_other": "丢弃 {{count}} 个事件？",
+      "description_one": "该事件将被删除，其失败的订阅者将永远无法处理它。此操作无法撤消。",
       "description_other": "这些事件将被删除，其失败的订阅者将永远无法处理它们。此操作无法撤消。",
+      "success_one": "已丢弃 {{count}} 个事件",
       "success_other": "已丢弃 {{count}} 个事件"
     },
     "queue": {
@@ -3255,7 +3239,9 @@
       }
     },
     "delivered": {
+      "keptFor_one": "送达后保留 {{count}} 分钟。",
       "keptFor_other": "送达后保留 {{count}} 分钟。",
+      "subscribers_one": "{{count}} 个订阅者",
       "subscribers_other": "{{count}} 个订阅者",
       "empty": {
         "heading": "没有已送达的事件",
@@ -3288,6 +3274,7 @@
     "detail": {
       "cantRetry": {
         "label": "此事件无法重试",
+        "missing_one": "{{ids}} 失败，且已不再注册。请重新注册后再重试。",
         "missing_other": "{{ids}} 失败，且已不再注册。请重新注册后再重试。",
         "noSubscriber": "没有剩余可运行的订阅者。"
       },
@@ -3376,9 +3363,9 @@
     "disableTaxInclusivePricing": "禁用含税定价",
     "removeCurrencyWarning_one": "您即将从您的商店中移除 {{count}} 个货币。确保您已从所有价格中移除该货币。",
     "removeCurrencyWarning_other": "您即将从您的商店中移除 {{count}} 个货币。确保您已从所有价格中移除该货币。",
+    "removeLocaleWarning_one": "您即将从商店中移除 {{count}} 种语言。使用该语言的任何翻译都将被删除。",
     "removeLocaleWarning_other": "您即将从商店中移除 {{count}} 种语言。使用这些语言的任何翻译都将被删除。",
     "currencyAlreadyAdded": "该货币已添加到您的商店。",
-    "localeAlreadyAdded": "该语言已添加到您的商店。",
     "edit": {
       "header": "编辑商店"
     },
@@ -3852,6 +3839,7 @@
     "notice": {
       "failedTitle": "{{step}} 失败",
       "timedOutTitle": "{{step}} 已超时",
+      "revertFailedTitle_one": "{{count}} 个步骤无法回滚，数据可能不一致",
       "revertFailedTitle_other": "{{count}} 个步骤无法回滚，数据可能不一致",
       "revertFailedBody": "回滚 {{step}} 失败：{{message}}。请修复原因后重试回滚。",
       "failedBody": "执行已停止，且无法回滚。",
@@ -4094,8 +4082,8 @@
   "fields": {
     "actions": "操作",
     "amount": "金额",
-    "yes": "Yes",
-    "no": "No",
+    "yes": "是",
+    "no": "否",
     "field": "字段",
     "reference": "参考",
     "reference_id": "参考 ID",
