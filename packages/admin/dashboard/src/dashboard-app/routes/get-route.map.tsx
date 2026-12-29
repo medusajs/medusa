@@ -562,7 +562,14 @@ export function getRouteMap({
                       lazy: () =>
                         import("../../routes/orders/order-create-fulfillment"),
                       handle: {
-                        permissions: ["order:update", "fulfillment:create"],
+                        permissions: [
+                          "order:update",
+                          "fulfillment:create",
+                          "shipping_option:read",
+                          "service_zone:read",
+                          "fulfillment_set:read",
+                          "stock_location:read",
+                        ],
                       },
                     },
                     {
@@ -987,6 +994,8 @@ export function getRouteMap({
                         permissions: [
                           "price_list:update",
                           "product:read",
+                          "product_variant:read",
+                          "price:read",
                           "store:read",
                           "region:read",
                           "price_preference:read",
@@ -1815,6 +1824,77 @@ export function getRouteMap({
                       handle: {
                         breadcrumb: (
                           match: UIMatch<HttpTypes.AdminAuditLogResponse>
+                        ) => <Breadcrumb {...match} />,
+                      },
+                    }
+                  },
+                },
+              ],
+            },
+            {
+              path: "events",
+              errorElement: <ErrorBoundary />,
+              element: <RoutePermissionGuard />,
+              handle: {
+                breadcrumb: () => t("events.domain"),
+                permissions: "event:read",
+              },
+              children: [
+                {
+                  path: "",
+                  lazy: () => import("../../routes/events/event-list"),
+                  children: [
+                    {
+                      index: true,
+                      lazy: () =>
+                        import("../../routes/events/failed-event-list"),
+                    },
+                    {
+                      path: "queue",
+                      lazy: () =>
+                        import("../../routes/events/queued-event-list"),
+                    },
+                    {
+                      path: "delivered",
+                      lazy: () =>
+                        import("../../routes/events/delivered-event-list"),
+                    },
+                    {
+                      path: "subscribers",
+                      lazy: () =>
+                        import("../../routes/events/event-subscriber-list"),
+                    },
+                  ],
+                },
+                {
+                  path: "delivered/:id",
+                  lazy: async () => {
+                    const { Component, Breadcrumb, loader } =
+                      await import("../../routes/events/delivered-event-detail")
+
+                    return {
+                      Component,
+                      loader,
+                      handle: {
+                        breadcrumb: (
+                          match: UIMatch<HttpTypes.AdminDeliveredEventResponse>
+                        ) => <Breadcrumb {...match} />,
+                      },
+                    }
+                  },
+                },
+                {
+                  path: ":id",
+                  lazy: async () => {
+                    const { Component, Breadcrumb, loader } =
+                      await import("../../routes/events/failed-event-detail")
+
+                    return {
+                      Component,
+                      loader,
+                      handle: {
+                        breadcrumb: (
+                          match: UIMatch<HttpTypes.AdminFailedEventResponse>
                         ) => <Breadcrumb {...match} />,
                       },
                     }

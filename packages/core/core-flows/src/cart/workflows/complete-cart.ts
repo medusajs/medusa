@@ -356,7 +356,7 @@ export const completeCartWorkflowId = "complete-cart"
 export const completeCartWorkflow = createWorkflow(
   {
     name: completeCartWorkflowId,
-    store: true,
+    durability: "full",
     idempotent: false,
     retentionTime: THREE_DAYS,
   },

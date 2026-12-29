@@ -1,0 +1,154 @@
+{
+  "giftCards": {
+    "createDescription": "Skapa ett nytt presentkort",
+    "viewMore": "Visa mer",
+    "notFound": "Presentkortet hittades inte",
+    "giftCardProduct": "Presentkortsprodukt",
+    "customGiftCard": "Eget presentkort",
+    "creationDate": "Skapelsedatum",
+    "generalDetails": "Allmän information",
+    "generalDetailsHint": "Ange uppgifter om presentkortet",
+    "notePlaceholder": "Lägg till en anteckning om det här presentkortet",
+    "searchCurrency": "Sök efter valuta...",
+    "createSuccessToast": "Presentkortet har skapats",
+    "orderNumber": "Beställning #{{displayId}}",
+    "expiration": {
+      "label": "Utgångsdatum",
+      "expiresAt": "Går ut",
+      "edit": "Redigera utgångsdatum",
+      "description": "Redigera utgångsdatumet för presentkortet",
+      "none": "Inget utgångsdatum",
+      "set": "Ange utgångsdatum",
+      "required": "Välj ett utgångsdatum och en tid",
+      "successToast": "Utgångsdatumet har uppdaterats"
+    },
+    "note": {
+      "edit": "Redigera anteckning",
+      "description": "Redigera anteckningen för presentkortet"
+    },
+    "validation": {
+      "currencyRequired": "Valuta krävs"
+    },
+    "list": {
+      "empty": {
+        "heading": "Inga presentkort hittades",
+        "description": "Skapa ett presentkort för att komma igång."
+      },
+      "filtered": {
+        "description": "Inga presentkort matchar dina filterkriterier."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Presentkort som har använts på den här beställningen",
+      "tooltip": "En kreditrad ”återbetalning” försöker alltid tillgodoföra krediten på kundens butikskreditkonto först. Om kunden inte har något butikskreditkonto skapas ett nytt.",
+      "emptyHeading": "Inga presentkort",
+      "emptyDescription": "Det finns inga presentkort på den här beställningen"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Presentkortsprodukter",
+    "create": "Skapa presentkortsprodukt",
+    "createDescription": "Skapa en ny presentkortsprodukt",
+    "edit": "Redigera presentkortsprodukt",
+    "editDescription": "Redigera presentkortsprodukten",
+    "generalDetailsHint": "Ange uppgifter om presentkortsprodukten",
+    "titlePlaceholder": "Medusa presentkort",
+    "subtitlePlaceholder": "Presentkort till dina vänner och familj",
+    "descriptionPlaceholder": "Gläd dina vänner och familj under den här högtidssäsongen med Medusa presentkort",
+    "deleteWarning": "Är du säker på att du vill ta bort presentkortsprodukten {{title}}?",
+    "removeWarning_one": "Är du säker på att du vill ta bort {{count}} presentkortsprodukt från {{salesChannel}}?",
+    "removeWarning_other": "Är du säker på att du vill ta bort {{count}} presentkortsprodukter från {{salesChannel}}?",
+    "removeSuccessToast": "Presentkortsprodukter har tagits bort",
+    "section": {
+      "emptyHeading": "Inga presentkortsprodukter",
+      "emptyDescription": "Det finns inga presentkortsprodukter att visa. Skapa en för att komma igång."
+    },
+    "list": {
+      "empty": {
+        "heading": "Inga presentkortsprodukter hittades",
+        "description": "Skapa en ny presentkortsprodukt för att komma igång."
+      },
+      "filtered": {
+        "description": "Inga presentkortsprodukter matchar dina filterkriterier."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Inte konfigurerad",
+      "availableIn": "Tillgänglig i {{available}} av {{total}}"
+    },
+    "media": {
+      "title": "Produktmedia",
+      "edit": "Redigera produktmedia",
+      "uploadHint": "Ladda upp bilder för presentkortsprodukten"
+    },
+    "denominations": {
+      "label": "Valörer",
+      "singular": "Valör",
+      "hint": "Valörer är de olika belopp som kan väljas för presentkortsprodukten.",
+      "add": "Lägg till valör",
+      "edit": "Redigera valörer",
+      "editDescription": "Redigera presentkortets valörer",
+      "required": "Lägg till minst en valör.",
+      "emptyHeading": "Inga valörer",
+      "emptyDescription": "Lägg till en valör för att komma igång",
+      "deleteWarning": "Är du säker på att du vill ta bort valören {{title}}?",
+      "missingOption": "Produkten har inget \"{{option}}\"-alternativ att lägga till valörer till.",
+      "successToast": "Valörerna har uppdaterats",
+      "count_one": "{{count}} valör",
+      "count_other": "{{count}} valörer"
+    }
+  },
+  "storeCredits": {
+    "domain": "Butikskrediter",
+    "accounts": "Butikskreditkonton",
+    "create": "Skapa butikskreditkonto",
+    "createDescription": "Skapa ett nytt butikskreditkonto",
+    "createHint": "Skapa ett nytt butikskreditkonto för en kund",
+    "createSuccessToast": "Butikskreditkontot har skapats.",
+    "searchCustomer": "Sök efter en kund...",
+    "loadingCustomers": "Laddar kunder...",
+    "noCustomers": "Inga kunder hittades",
+    "accountCode": "Kontokod",
+    "credits": "Krediter",
+    "debits": "Debiteringar",
+    "currencyAccount": "{{currency}}-konto",
+    "credit": {
+      "title": "Kreditera butikskreditkonto",
+      "description": "Kreditera butikskreditkontot",
+      "action": "Kreditera kontot"
+    },
+    "debit": {
+      "title": "Debitera butikskreditkonto",
+      "description": "Debitera butikskreditkontot",
+      "action": "Debitera kontot"
+    },
+    "validation": {
+      "currencyRequired": "Välj en valuta",
+      "amountPositive": "Beloppet måste vara större än 0",
+      "amountExceedsBalance": "Beloppet kan inte vara större än det aktuella saldot"
+    },
+    "list": {
+      "empty": {
+        "heading": "Inga butikskreditkonton hittades",
+        "description": "Skapa ett nytt butikskreditkonto för att komma igång."
+      },
+      "filtered": {
+        "description": "Inga butikskreditkonton matchar dina filterkriterier."
+      }
+    },
+    "transactions": {
+      "title": "Transaktioner",
+      "empty": {
+        "heading": "Inga transaktioner hittades"
+      },
+      "filtered": {
+        "description": "Inga transaktioner matchar dina filterkriterier."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Inga butikskreditkonton",
+      "emptyDescription": "Skapa ett konto för att kreditera den här kunden",
+      "emptyDescriptionReadOnly": "Den här kunden har inga butikskreditkonton"
+    }
+  }
+}

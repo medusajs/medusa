@@ -371,7 +371,7 @@ The Adyen Module Provider accepts the following properties in the payment sessio
 
 - `payment_method`: The `paymentMethod` object from Drop-in's state data.
 - `browser_info`: The `browserInfo` object from Drop-in's state data, which Adyen uses for 3D Secure authentication.
-- `details`: The `details` object that Drop-in returns after the customer completes an additional action.
+- `details`: The `details` object that Drop-in returns after the customer completes an additional action. The provider rejects the details with a `not_allowed` error if they belong to another payment, or if their amount or currency doesn't match the payment session's.
 - `origin`: (Optional) The origin URL of the storefront, used for native 3D Secure authentication.
 - `return_url`: (Optional) The URL to return the customer to after a redirect. If not passed, the provider uses the `returnUrl` module option.
 - `store_payment_method`: (Optional) Whether to save the customer's card for future payments, from Drop-in's `storePaymentMethod` state data. This only applies to customers with an account.

@@ -1543,6 +1543,86 @@ medusaIntegrationTestRunner({
         expect(updatedCart.credit_lines).toEqual([])
       })
 
+      it("should remove the store credits of the previous customer when the cart is transferred", async () => {
+        const customerAccount = (
+          await api.post(
+            `/admin/store-credit-accounts`,
+            { currency_code: giftCard.currency_code, customer_id: customer.id },
+            adminHeaders
+          )
+        ).data.store_credit_account
+
+        await api.post(
+          `/admin/store-credit-accounts/${customerAccount.id}/credit`,
+          { amount: 150, note: "Crediting customers account" },
+          adminHeaders
+        )
+
+        await api.post(
+          `/store/carts/${cart.id}/store-credits`,
+          {},
+          storeHeadersWithAuth
+        )
+
+        const otherUser = await createAuthenticatedCustomer(api, storeHeaders, {
+          email: "other@customer.com",
+        })
+        const otherHeaders = {
+          headers: {
+            ...storeHeaders.headers,
+            Authorization: `Bearer ${otherUser.jwt}`,
+          },
+        }
+
+        const transferredCart = (
+          await api.post(
+            `/store/carts/${cart.id}/customer?fields=+credit_line_total,*credit_lines`,
+            {},
+            otherHeaders
+          )
+        ).data.cart
+
+        expect(transferredCart).toEqual(
+          expect.objectContaining({
+            customer_id: otherUser.customer.id,
+            credit_line_total: 0,
+            total: 800,
+            credit_lines: [],
+          })
+        )
+
+        await api.post(
+          `/store/payment-collections/${paymentCollection.id}/payment-sessions`,
+          { provider_id: "pp_system_default" },
+          otherHeaders
+        )
+
+        const { order } = (
+          await api.post(`/store/carts/${cart.id}/complete`, {}, otherHeaders)
+        ).data
+
+        expect(order).toEqual(
+          expect.objectContaining({
+            total: 800,
+            credit_line_total: 0,
+          })
+        )
+
+        const updatedAccount = (
+          await api.get(
+            `/admin/store-credit-accounts/${customerAccount.id}`,
+            adminHeaders
+          )
+        ).data.store_credit_account
+
+        expect(updatedAccount).toEqual(
+          expect.objectContaining({
+            balance: 150,
+            debits: 0,
+          })
+        )
+      })
+
       it("should remove the store credits from the cart when the amount is 0", async () => {
         const customerAccount = (
           await api.post(

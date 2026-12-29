@@ -30,6 +30,7 @@ import {
   validateCartStep,
 } from "../steps"
 import { validateSalesChannelStep } from "../steps/validate-sales-channel"
+import { copyCartAddress } from "../utils/copy-cart-address"
 import { refreshCartItemsWorkflow } from "./refresh-cart-items"
 
 /**
@@ -43,18 +44,23 @@ interface PrepareCartToUpdateStepInput {
   region: any
   customer: FindOrCreateCustomerOutputStepOutput
   salesChannel: { id: string } | null
-  cartToUpdate: { region?: { id?: string } | null }
+  cartToUpdate: {
+    region?: { id?: string } | null
+    shipping_address?: { id?: string } | null
+    billing_address?: { id?: string } | null
+  }
 }
 
 /**
  * This step builds the cart update payload: it resolves the currency and region
  * from the (possibly new) region, reconciles the shipping address against the
  * region's countries, and applies customer and sales channel changes. It throws
- * an error if the shipping address country isn't within the region.
+ * an error if the shipping address country isn't within the region. If an address
+ * ID isn't of the cart's own address, that address is copied to a new one.
  */
 export const prepareCartToUpdateStep = createStep(
   "prepare-cart-to-update",
-  async (data: PrepareCartToUpdateStepInput) => {
+  async (data: PrepareCartToUpdateStepInput, { container }) => {
     const { promo_codes, additional_data: _, ...updateCartData } = data.input
 
     const data_ = {
@@ -63,11 +69,27 @@ export const prepareCartToUpdateStep = createStep(
       region_id: data.region?.id, // This is either the region from the input or the region from the cart or null
     }
 
+    for (const field of ["shipping_address", "billing_address"] as const) {
+      const address = data.input[field]
+
+      if (!address || !("id" in address) || !address.id) {
+        continue
+      }
+
+      const { id, ...overrides } = address
+      if (id !== data.cartToUpdate[field]?.id) {
+        data_[field] = {
+          ...(await copyCartAddress(id, container)),
+          ...overrides,
+        }
+      }
+    }
+
     // When the region is updated, we do a few things:
     // - We need to make sure the provided shipping address country code is in the new region
     // - We clear the shipping address if the new region has more than one country
     const regionIsNew = data.region?.id !== data.cartToUpdate.region?.id
-    const shippingAddress = data.input.shipping_address
+    const shippingAddress = data_.shipping_address
 
     if (shippingAddress?.country_code && data.region.countries.length) {
       const countryCode = shippingAddress.country_code.toLowerCase()
@@ -195,6 +217,7 @@ export const updateCartWorkflow = createWorkflow(
         "sales_channel_id",
         "locale",
         "shipping_address.*",
+        "billing_address.id",
         "region.*",
         "region.countries.*",
       ],

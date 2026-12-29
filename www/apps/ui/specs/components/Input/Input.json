@@ -3,6 +3,33 @@
   "methods": [],
   "displayName": "Input",
   "props": {
+    "translations": {
+      "required": false,
+      "tsType": {
+        "name": "signature",
+        "type": "object",
+        "raw": "{\n  showPassword?: string\n  hidePassword?: string\n}",
+        "signature": {
+          "properties": [
+            {
+              "key": "showPassword",
+              "value": {
+                "name": "string",
+                "required": false
+              }
+            },
+            {
+              "key": "hidePassword",
+              "value": {
+                "name": "string",
+                "required": false
+              }
+            }
+          ]
+        }
+      },
+      "description": "An optional object of words to use in the input.\nUse this to override the default words, or translate them into another language."
+    },
     "size": {
       "defaultValue": {
         "value": "\"base\"",

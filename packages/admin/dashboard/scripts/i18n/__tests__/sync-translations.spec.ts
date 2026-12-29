@@ -2,6 +2,7 @@ import { describe, expect, test } from "vitest"
 
 import {
   findMissing,
+  findMissingInPackages,
   getPlaceholders,
   mergeLevel,
 } from "../sync-translations.js"
@@ -134,6 +135,26 @@ describe("findMissing", () => {
     expect(findMissing(en, locale, ["one", "other"])).toEqual({
       missing: { orders: { status: { pending: "Pending", paid: "Paid" } } },
       count: 2,
+    })
+  })
+})
+
+describe("findMissingInPackages", () => {
+  test("groups missing keys by package and leaves out complete packages", () => {
+    expect(
+      findMissingInPackages(
+        {
+          dashboard: { save: "Save" },
+          loyalty: { items_one: "Item", items_other: "Items" },
+        },
+        { dashboard: { save: "حفظ" }, loyalty: {} },
+        ["one", "two", "other"]
+      )
+    ).toEqual({
+      missing: {
+        loyalty: { items_one: "Item", items_two: "Items", items_other: "Items" },
+      },
+      count: 3,
     })
   })
 })

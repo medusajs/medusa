@@ -1,0 +1,158 @@
+{
+  "giftCards": {
+    "createDescription": "Vytvořit novou dárkovou kartu",
+    "viewMore": "Zobrazit více",
+    "notFound": "Dárková karta nenalezena",
+    "giftCardProduct": "Produkt dárkové karty",
+    "customGiftCard": "Vlastní dárková karta",
+    "creationDate": "Datum vytvoření",
+    "generalDetails": "Základní údaje",
+    "generalDetailsHint": "Zadejte podrobnosti o dárkové kartě",
+    "notePlaceholder": "Přidejte poznámku k této dárkové kartě",
+    "searchCurrency": "Hledat měnu...",
+    "createSuccessToast": "Dárková karta byla úspěšně vytvořena",
+    "orderNumber": "Objednávka č. {{displayId}}",
+    "expiration": {
+      "label": "Datum expirace",
+      "expiresAt": "Vyprší",
+      "edit": "Upravit datum expirace",
+      "description": "Upravit datum expirace dárkové karty",
+      "none": "Bez data expirace",
+      "set": "Nastavit datum expirace",
+      "required": "Vyberte datum a čas expirace",
+      "successToast": "Datum expirace bylo úspěšně aktualizováno"
+    },
+    "note": {
+      "edit": "Upravit poznámku",
+      "description": "Upravit poznámku k dárkové kartě"
+    },
+    "validation": {
+      "currencyRequired": "Měna je povinná"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nebyly nalezeny žádné dárkové karty",
+        "description": "Vytvořte dárkovou kartu a začněte."
+      },
+      "filtered": {
+        "description": "Žádné dárkové karty neodpovídají kritériím filtru."
+      }
+    },
+    "orderWidget": {
+      "subtitle": "Dárkové karty, které byly uplatněny na tuto objednávku",
+      "tooltip": "Kreditní linka „vrácení“ se vždy nejprve pokusí připsat kredit na účet kreditu obchodu zákazníka. Pokud zákazník účet kreditu obchodu nemá, vytvoří se nový.",
+      "emptyHeading": "Žádné dárkové karty",
+      "emptyDescription": "K této objednávce nejsou přiřazeny žádné dárkové karty"
+    }
+  },
+  "giftCardProducts": {
+    "domain": "Produkty dárkových karet",
+    "create": "Vytvořit produkt dárkové karty",
+    "createDescription": "Vytvořit nový produkt dárkové karty",
+    "edit": "Upravit produkt dárkové karty",
+    "editDescription": "Upravit produkt dárkové karty",
+    "generalDetailsHint": "Zadejte podrobnosti o produktu dárkové karty",
+    "titlePlaceholder": "Medusa Gift Card",
+    "subtitlePlaceholder": "Dárková karta pro přátele a rodinu",
+    "descriptionPlaceholder": "Přineste radost svým přátelům a rodině o letošních svátcích s Medusa Gift Card",
+    "deleteWarning": "Opravdu chcete smazat produkt dárkové karty {{title}}?",
+    "removeWarning_one": "Opravdu chcete odebrat {{count}} produkt dárkové karty z prodejního kanálu {{salesChannel}}?",
+    "removeWarning_few": "Opravdu chcete odebrat {{count}} produkty dárkových karet z prodejního kanálu {{salesChannel}}?",
+    "removeWarning_many": "Opravdu chcete odebrat {{count}} produktů dárkových karet z prodejního kanálu {{salesChannel}}?",
+    "removeWarning_other": "Opravdu chcete odebrat {{count}} produktů dárkových karet z prodejního kanálu {{salesChannel}}?",
+    "removeSuccessToast": "Produkty dárkových karet byly odebrány",
+    "section": {
+      "emptyHeading": "Žádné produkty dárkových karet",
+      "emptyDescription": "Nejsou k zobrazení žádné produkty dárkových karet. Vytvořte jeden a začněte."
+    },
+    "list": {
+      "empty": {
+        "heading": "Nebyly nalezeny žádné produkty dárkových karet",
+        "description": "Vytvořte nový produkt dárkové karty a začněte."
+      },
+      "filtered": {
+        "description": "Žádné produkty dárkových karet neodpovídají kritériím filtru."
+      }
+    },
+    "salesChannels": {
+      "notConfigured": "Nenakonfigurováno",
+      "availableIn": "Dostupné v {{available}} z {{total}} prodejních kanálů"
+    },
+    "media": {
+      "title": "Média produktu",
+      "edit": "Upravit média produktu",
+      "uploadHint": "Nahrajte obrázky pro produkt dárkové karty"
+    },
+    "denominations": {
+      "label": "Nominály",
+      "singular": "Nominál",
+      "hint": "Nominály jsou různé hodnoty, které lze u produktu dárkové karty vybrat.",
+      "add": "Přidat nominál",
+      "edit": "Upravit nominály",
+      "editDescription": "Upravit nominály dárkové karty",
+      "required": "Přidejte prosím alespoň jeden nominál.",
+      "emptyHeading": "Žádné nominály",
+      "emptyDescription": "Přidejte nominál a začněte",
+      "deleteWarning": "Opravdu chcete smazat nominál {{title}}?",
+      "missingOption": "Produkt nemá možnost \"{{option}}\", ke které by bylo možné nominály přidat.",
+      "successToast": "Nominály byly úspěšně aktualizovány",
+      "count_one": "{{count}} nominál",
+      "count_few": "{{count}} nominály",
+      "count_many": "{{count}} nominálů",
+      "count_other": "{{count}} nominálů"
+    }
+  },
+  "storeCredits": {
+    "domain": "Kredity obchodu",
+    "accounts": "Účty kreditů obchodu",
+    "create": "Vytvořit účet kreditu obchodu",
+    "createDescription": "Vytvořit nový účet kreditu obchodu",
+    "createHint": "Vytvořit nový účet kreditu obchodu pro zákazníka",
+    "createSuccessToast": "Účet kreditu obchodu byl úspěšně vytvořen.",
+    "searchCustomer": "Hledat zákazníka...",
+    "loadingCustomers": "Načítání zákazníků...",
+    "noCustomers": "Nebyli nalezeni žádní zákazníci",
+    "accountCode": "Kód účtu",
+    "credits": "Kredity",
+    "debits": "Debety",
+    "currencyAccount": "Účet v měně {{currency}}",
+    "credit": {
+      "title": "Připsat na účet kreditu obchodu",
+      "description": "Připsat na účet kreditu obchodu",
+      "action": "Připsat na účet"
+    },
+    "debit": {
+      "title": "Odepsat z účtu kreditu obchodu",
+      "description": "Odepsat z účtu kreditu obchodu",
+      "action": "Odepsat z účtu"
+    },
+    "validation": {
+      "currencyRequired": "Vyberte měnu",
+      "amountPositive": "Částka musí být větší než 0",
+      "amountExceedsBalance": "Částka nemůže být vyšší než aktuální zůstatek"
+    },
+    "list": {
+      "empty": {
+        "heading": "Nebyly nalezeny žádné účty kreditů obchodu",
+        "description": "Vytvořte nový účet kreditu obchodu a začněte."
+      },
+      "filtered": {
+        "description": "Žádné účty kreditů obchodu neodpovídají kritériím filtru."
+      }
+    },
+    "transactions": {
+      "title": "Transakce",
+      "empty": {
+        "heading": "Nebyly nalezeny žádné transakce"
+      },
+      "filtered": {
+        "description": "Žádné transakce neodpovídají kritériím filtru."
+      }
+    },
+    "customerWidget": {
+      "emptyHeading": "Žádné účty kreditů obchodu",
+      "emptyDescription": "Vytvořte účet pro připsání kreditu tomuto zákazníkovi",
+      "emptyDescriptionReadOnly": "Tento zákazník nemá žádné účty kreditů obchodu"
+    }
+  }
+}

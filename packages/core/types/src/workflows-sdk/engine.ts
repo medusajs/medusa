@@ -108,7 +108,9 @@ export type WorkflowConfigOptions = {
    */
   timeout?: number
   /**
-   * If true, the execution is stored.
+   * @deprecated Use `durability` instead: `"none"` for `false`, and `"summary"` or `"full"` for
+   * `true`, which picks `"full"` when a step has a compensation function.
+   * Ignored when `durability` is set.
    */
   store?: boolean
   /**
@@ -116,7 +118,7 @@ export type WorkflowConfigOptions = {
    */
   retentionTime?: number
   /**
-   * @deprecated Use `store` instead.
+   * @deprecated Use `durability` instead.
    */
   storeExecution?: boolean
   /**
@@ -129,8 +131,17 @@ export type WorkflowConfigOptions = {
    */
   schedule?: string | SchedulerOptions
   /**
-   * How much of the execution is saved: nothing, the start and the end, or
-   * every step. Derived from the other options when not set.
+   * How much of the execution is saved while it runs:
+   *
+   * - `none`: nothing, so `retentionTime` is ignored. Options that can't work
+   *   without saving the execution still save it: `idempotent`, `timeout`,
+   *   `schedule`, and async steps or steps with a timeout or retry interval.
+   * - `summary`: only its start and end.
+   * - `full`: every step, so an interrupted execution can resume or be
+   *   compensated.
+   *
+   * Derived from the other options when not set. Use `retentionTime` to keep
+   * the execution after it finishes.
    */
   durability?: "none" | "summary" | "full"
 }

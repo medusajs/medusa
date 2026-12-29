@@ -1,5 +1,6 @@
 import { Input, Text, Textarea } from "@medusajs/ui";
 import { UseFormReturn } from "react-hook-form";
+import { useTranslation } from "react-i18next";
 import { Form } from "../../../../../components/form";
 import { HandleInput } from "../../../../../components/handle-input";
 import { ProductCreateSchemaType } from "./types";
@@ -13,6 +14,7 @@ export const GiftCardProductCreateFormGeneral = ({
   form,
   children,
 }: GiftCardProductCreateFormGeneralProps) => {
+  const { t } = useTranslation();
   return (
     <div
       id="general"
@@ -20,10 +22,10 @@ export const GiftCardProductCreateFormGeneral = ({
     >
       <div>
         <Text className="txt-small-plus text-ui-fg-base" weight="plus">
-          General details
+          {t("giftCards.generalDetails")}
         </Text>
         <Text className="txt-small text-ui-fg-muted">
-          Provide details about the gift card product
+          {t("giftCardProducts.generalDetailsHint")}
         </Text>
       </div>
 
@@ -34,9 +36,14 @@ export const GiftCardProductCreateFormGeneral = ({
           render={({ field }) => {
             return (
               <Form.Item>
-                <Form.Label className="font-normal">Title</Form.Label>
+                <Form.Label className="font-normal">
+                  {t("fields.title")}
+                </Form.Label>
                 <Form.Control>
-                  <Input {...field} placeholder="Medusa Gift Card" />
+                  <Input
+                    {...field}
+                    placeholder={t("giftCardProducts.titlePlaceholder")}
+                  />
                 </Form.Control>
               </Form.Item>
             );
@@ -50,12 +57,12 @@ export const GiftCardProductCreateFormGeneral = ({
             return (
               <Form.Item>
                 <Form.Label className="font-normal" optional>
-                  Subtitle
+                  {t("fields.subtitle")}
                 </Form.Label>
                 <Form.Control>
                   <Input
                     {...field}
-                    placeholder="Gift Card for your friends & family"
+                    placeholder={t("giftCardProducts.subtitlePlaceholder")}
                   />
                 </Form.Control>
               </Form.Item>
@@ -70,7 +77,7 @@ export const GiftCardProductCreateFormGeneral = ({
             return (
               <Form.Item>
                 <Form.Label className="font-normal" optional>
-                  Handle
+                  {t("fields.handle")}
                 </Form.Label>
                 <Form.Control>
                   <HandleInput {...field} placeholder="medusa-gift-card" />
@@ -87,12 +94,12 @@ export const GiftCardProductCreateFormGeneral = ({
             return (
               <Form.Item>
                 <Form.Label className="font-normal" optional>
-                  Description
+                  {t("fields.description")}
                 </Form.Label>
                 <Form.Control>
                   <Textarea
                     {...field}
-                    placeholder="Bring joy to your friends and family this holiday season with the Medusa Gift Card"
+                    placeholder={t("giftCardProducts.descriptionPlaceholder")}
                   />
                 </Form.Control>
               </Form.Item>

@@ -1,0 +1,146 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Seleziona regione",
+      "chooseSalesChannelHint": "Scegli il canale di vendita",
+      "selectSalesChannel": "Seleziona canale di vendita",
+      "emailHint": "Inserisci un'email da associare all'ordine",
+      "emailDisabledTooltip": "Non puoi modificare l'email quando è selezionato un cliente",
+      "customerHint": "Scegli un cliente esistente",
+      "selectCustomer": "Seleziona cliente"
+    },
+    "validation": {
+      "customerOrEmailRequired": "È necessario fornire un cliente o un'email",
+      "shippingAddressRequired": "L'indirizzo di spedizione è obbligatorio",
+      "billingAddressRequired": "L'indirizzo di fatturazione è obbligatorio"
+    },
+    "header": "Ordine bozza #{{displayId}}",
+    "total": "Totale",
+    "deleteDraftOrder": "Elimina ordine bozza",
+    "convertToOrder": "Converti in ordine",
+    "convertWarning": "Stai per convertire questo ordine bozza in un ordine. Questa azione non può essere annullata.",
+    "convertSuccessToast": "Ordine bozza convertito in ordine",
+    "jsonDescription": "Visualizza la rappresentazione JSON dell'ordine bozza.",
+    "loading": "Caricamento dei dati dell'ordine bozza, attendi...",
+    "numberInput": {
+      "decrease": "Diminuisci di {{step}}",
+      "increase": "Aumenta di {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "C'è una modifica in sospeso su questo ordine bozza senza alcuna modifica. Fai clic qui sotto per annullarla, oppure apri uno dei menu per iniziare a fare modifiche.",
+      "withChanges": "C'è una modifica in sospeso su questo ordine bozza con delle modifiche. Fai clic qui sotto per annullarla, oppure continua per completare la modifica."
+    },
+    "edit": {
+      "requestError": "Impossibile richiedere la modifica dell'ordine: {{message}}",
+      "confirmError": "Impossibile confermare la modifica dell'ordine: {{message}}"
+    },
+    "activity": {
+      "created": "Ordine bozza creato",
+      "transferred": "Trasferito",
+      "transferredDescription": "Ordine bozza trasferito",
+      "customerUpdated": "Cliente aggiornato",
+      "salesChannelUpdated": "Canale di vendita aggiornato",
+      "items": {
+        "updated": "Articoli aggiornati",
+        "added": "Articoli aggiunti",
+        "removed": "Articoli rimossi",
+        "addedCount_one": "Aggiunto {{count}} articolo",
+        "addedCount_other": "Aggiunti {{count}} articoli",
+        "removedCount_one": "Rimosso {{count}} articolo",
+        "removedCount_other": "Rimossi {{count}} articoli"
+      },
+      "shipping": {
+        "updated": "Metodi di spedizione aggiornati",
+        "added": "Metodi di spedizione aggiunti",
+        "removed": "Metodi di spedizione rimossi",
+        "addedCount_one": "Aggiunto {{count}} metodo di spedizione",
+        "addedCount_other": "Aggiunti {{count}} metodi di spedizione",
+        "removedCount_one": "Rimosso {{count}} metodo di spedizione",
+        "removedCount_other": "Rimossi {{count}} metodi di spedizione"
+      },
+      "promotions": {
+        "updated": "Promozioni aggiornate",
+        "added": "Promozioni aggiunte",
+        "removed": "Promozioni rimosse",
+        "addedCount_one": "Aggiunta {{count}} promozione",
+        "addedCount_other": "Aggiunte {{count}} promozioni",
+        "removedCount_one": "Rimossa {{count}} promozione",
+        "removedCount_other": "Rimosse {{count}} promozioni"
+      }
+    },
+    "addresses": {
+      "billing": "Fatturazione",
+      "shippingHint": "Indirizzo usato per la spedizione",
+      "billingHint": "Indirizzo usato per la fatturazione",
+      "sameAsShippingHint": "Usa lo stesso indirizzo per fatturazione e spedizione",
+      "savedAddressesLabel": "Indirizzi salvati",
+      "savedAddressesHint": "Scegli uno degli indirizzi salvati del cliente.",
+      "selectShippingAddress": "Seleziona indirizzo di spedizione",
+      "selectBillingAddress": "Seleziona indirizzo di fatturazione",
+      "editShippingDescription": "Modifica l'indirizzo di spedizione dell'ordine bozza",
+      "editBillingDescription": "Modifica l'indirizzo di fatturazione dell'ordine bozza"
+    },
+    "email": {
+      "description": "Modifica l'email dell'ordine bozza"
+    },
+    "metadata": {
+      "description": "Aggiungi metadati all'ordine bozza."
+    },
+    "salesChannel": {
+      "description": "Aggiorna il canale di vendita associato all'ordine bozza"
+    },
+    "transferOwnership": {
+      "description": "Trasferisci la proprietà di questo ordine bozza a un nuovo cliente",
+      "currentOwnerHint": "Il cliente attualmente associato a questo ordine bozza.",
+      "newCustomerLabel": "Nuovo cliente",
+      "newCustomerHint": "Il cliente a cui trasferire questo ordine bozza."
+    },
+    "promotions": {
+      "edit": "Modifica promozioni",
+      "applyLabel": "Applica promozioni",
+      "applyHint": "Gestisci le promozioni da applicare all'ordine."
+    },
+    "items": {
+      "edit": "Modifica articoli",
+      "editCustomItems": "Modifica articoli personalizzati",
+      "description": "Modifica gli articoli nell'ordine bozza",
+      "hint": "Scegli gli articoli dal catalogo prodotti.",
+      "search": "Cerca articoli",
+      "emptyHeading": "Non ci sono articoli in questo ordine",
+      "emptyDescription": "Aggiungi articoli all'ordine per iniziare.",
+      "notFoundHeading": "Nessun articolo trovato",
+      "notFoundDescription": "Nessun articolo trovato per \"{{query}}\".",
+      "addVariantsHint": "Scegli le varianti di prodotto da aggiungere all'ordine.",
+      "update": "Aggiorna articoli",
+      "stock": "Stock",
+      "available": "{{quantity}} disponibili",
+      "customItemDescription": "Aggiungi un articolo personalizzato all'ordine. Verrà aggiunta una nuova riga non associata a un prodotto esistente.",
+      "titleHint": "Inserisci il titolo dell'articolo",
+      "unitPriceHint": "Inserisci il prezzo unitario dell'articolo",
+      "quantityHint": "Inserisci la quantità dell'articolo",
+      "add": "Aggiungi articolo"
+    },
+    "shipping": {
+      "edit": "Modifica spedizione",
+      "add": "Aggiungi spedizione",
+      "noItems": "Questo ordine bozza non ha articoli. Aggiungi articoli all'ordine prima di aggiungere la spedizione.",
+      "hint": "Scegli quale/i metodo/i di spedizione usare per gli articoli dell'ordine.",
+      "action": "Azione",
+      "addOption": "Aggiungi opzione di spedizione",
+      "removeOption": "Rimuovi opzione di spedizione",
+      "update": "Aggiorna",
+      "methodHint": "Aggiungi un metodo di spedizione per il profilo di spedizione selezionato. Puoi vedere gli articoli che verranno spediti con questo metodo nell'anteprima sottostante.",
+      "itemsToShipLabel": "Articoli da spedire",
+      "itemsToShipHint": "Articoli con il profilo di spedizione selezionato.",
+      "locationHint": "Scegli da quale posizione vuoi spedire gli articoli.",
+      "selectLocation": "Seleziona posizione",
+      "chooseLocationAndProfileFirst": "Scegli prima una posizione e un profilo di spedizione.",
+      "chooseLocationFirst": "Scegli prima una posizione.",
+      "chooseProfileFirst": "Scegli prima un profilo di spedizione.",
+      "optionHint": "Scegli l'opzione di spedizione da usare.",
+      "selectOption": "Seleziona opzione di spedizione",
+      "customAmountLabel": "Importo personalizzato",
+      "customAmountHint": "Imposta un importo personalizzato per l'opzione di spedizione."
+    }
+  }
+}

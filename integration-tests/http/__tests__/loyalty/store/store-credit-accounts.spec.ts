@@ -248,6 +248,63 @@ medusaIntegrationTestRunner({
           })
         )
       })
+
+      describe("account of a gift card", () => {
+        const oneDay = 24 * 60 * 60 * 1000
+
+        const claimGiftCardAccount = async (expiresAt: number) => {
+          const giftCard = (
+            await api.post(
+              `/admin/gift-cards`,
+              {
+                currency_code: currencyCode,
+                value: 50,
+                expires_at: new Date(expiresAt).toISOString(),
+              },
+              adminHeaders
+            )
+          ).data.gift_card
+
+          const { store_credit_account } = (
+            await api.get(
+              `/store/gift-cards/${giftCard.code}?fields=store_credit_account.code`,
+              storeHeaders
+            )
+          ).data.gift_card
+
+          return await api
+            .post(
+              `/store/store-credit-accounts/claim`,
+              { code: store_credit_account.code },
+              storeHeaders
+            )
+            .catch((e) => e.response)
+        }
+
+        const getBalance = async () => {
+          return (
+            await api.get(
+              `/admin/store-credit-accounts/${storeCreditAccount.id}`,
+              adminHeaders
+            )
+          ).data.store_credit_account.balance
+        }
+
+        it("should claim the account of a gift card that has not expired", async () => {
+          const response = await claimGiftCardAccount(Date.now() + oneDay)
+
+          expect(response.status).toEqual(200)
+          expect(await getBalance()).toEqual(50)
+        })
+
+        it("should not claim the account of a gift card that has expired", async () => {
+          const response = await claimGiftCardAccount(Date.now() - oneDay)
+
+          expect(await getBalance()).toEqual(0)
+          expect(response.status).toEqual(400)
+          expect(response.data.message).toMatch(/Gift card \(.+\) has expired/)
+        })
+      })
     })
   },
 })

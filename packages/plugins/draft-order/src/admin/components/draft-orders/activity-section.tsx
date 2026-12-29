@@ -1,4 +1,4 @@
-import { usePermissions } from "@medusajs/dashboard/hooks"
+import { useDate, usePermissions } from "@medusajs/dashboard/hooks"
 import { HttpTypes } from "@medusajs/types"
 import {
   Avatar,
@@ -9,11 +9,12 @@ import {
   Text,
   Tooltip,
 } from "@medusajs/ui"
+import type { TFunction } from "i18next"
 import { Collapsible } from "radix-ui"
 import { ReactNode, useMemo, useState } from "react"
+import { useTranslation } from "react-i18next"
 import { Link } from "react-router-dom"
 import { useUser } from "../../hooks/api/users"
-import { getFullDate, getRelativeDate } from "../../lib/utils/date-utils"
 
 interface ActivitySectionProps {
   order: HttpTypes.AdminOrder
@@ -21,15 +22,16 @@ interface ActivitySectionProps {
 }
 
 export const ActivitySection = ({ order, changes }: ActivitySectionProps) => {
+  const { t } = useTranslation()
   const activityItems = useMemo(
-    () => getActivityItems(order, changes),
-    [order, changes]
+    () => getActivityItems(order, changes, t),
+    [order, changes, t]
   )
 
   return (
     <Container className="overflow-hidden p-0">
       <div className="px-6 py-4">
-        <Heading>Activity</Heading>
+        <Heading>{t("orders.activity.header")}</Heading>
       </div>
       <ActivityItemList items={activityItems} />
     </Container>
@@ -77,6 +79,7 @@ interface CollapsibleActivityItemListProps {
 const CollapsibleActivityItemList = ({
   items,
 }: CollapsibleActivityItemListProps) => {
+  const { t } = useTranslation()
   const [open, setOpen] = useState(false)
 
   return (
@@ -88,9 +91,7 @@ const CollapsibleActivityItemList = ({
           </div>
           <Collapsible.Trigger className="text-ui-fg-muted hover:text-ui-fg-base focus:text-ui-fg-base m-0 p-0 pb-4 text-left outline-hidden transition-colors">
             <Text size="small" leading="compact" weight="plus">
-              {`Show ${items.length} more ${
-                items.length === 1 ? "activity" : "activities"
-              }`}
+              {t("orders.activity.showMoreActivities", { count: items.length })}
             </Text>
           </Collapsible.Trigger>
         </div>
@@ -119,7 +120,9 @@ interface ActivityItemProps {
 }
 
 const ActivityItem = ({ item, isFirst = false }: ActivityItemProps) => {
+  const { t } = useTranslation()
   const { hasPermission } = usePermissions()
+  const { getFullDate, getRelativeDate } = useDate()
   const isUserActor = !!item.userId?.startsWith("user_")
   const canReadUser = isUserActor && hasPermission("user:read")
 
@@ -166,7 +169,7 @@ const ActivityItem = ({ item, isFirst = false }: ActivityItemProps) => {
             {isUserLoaded ? (
               <Link to={`/settings/users/${user.id}`} className="w-fit">
                 <div className="flex w-fit items-center gap-x-1.5">
-                  <Text size="small">By</Text>
+                  <Text size="small">{t("fields.by")}</Text>
                   <Avatar
                     size="2xsmall"
                     fallback={[user.first_name, user.last_name]
@@ -181,7 +184,7 @@ const ActivityItem = ({ item, isFirst = false }: ActivityItemProps) => {
               </Link>
             ) : (
               <div className="flex items-center gap-x-1.5">
-                <Text size="small">By</Text>
+                <Text size="small">{t("fields.by")}</Text>
                 <Skeleton className="h-5 w-5 rounded-full" />
                 <Skeleton className="h-4 w-[75px]" />
               </div>
@@ -206,7 +209,8 @@ function renderContent(content: ReactNode) {
 }
 
 function getEditActivityItems(
-  change: HttpTypes.AdminOrderChange
+  change: HttpTypes.AdminOrderChange,
+  t: TFunction
 ): ActivityItem[] {
   const activityItems: ActivityItem[] = []
   const counts = {
@@ -269,67 +273,26 @@ function getEditActivityItems(
   ) => {
     if (added === 0 && removed === 0) return
 
-    const getText = (count: number, singular: string, plural: string) =>
-      count === 1 ? `${count} ${singular}` : `${count} ${plural}`
-
-    const addedText = getText(
-      added,
-      type === "items"
-        ? "item"
-        : type === "shipping"
-          ? "shipping method"
-          : "promotion",
-      type === "items"
-        ? "items"
-        : type === "shipping"
-          ? "shipping methods"
-          : "promotions"
-    )
-    const removedText = getText(
-      Math.abs(removed),
-      type === "items"
-        ? "item"
-        : type === "shipping"
-          ? "shipping method"
-          : "promotion",
-      type === "items"
-        ? "items"
-        : type === "shipping"
-          ? "shipping methods"
-          : "promotions"
-    )
+    const addedText = t(`draftOrders.activity.${type}.addedCount`, {
+      count: added,
+    })
+    const removedText = t(`draftOrders.activity.${type}.removedCount`, {
+      count: Math.abs(removed),
+    })
 
     const content =
       added && removed
-        ? `Added ${addedText}, removed ${removedText}`
+        ? `${addedText} · ${removedText}`
         : added
-          ? `Added ${addedText}`
-          : `Removed ${removedText}`
+          ? addedText
+          : removedText
 
     const label =
       added && removed
-        ? `${
-            type === "items"
-              ? "Items"
-              : type === "shipping"
-                ? "Shipping methods"
-                : "Promotions"
-          } updated`
+        ? t(`draftOrders.activity.${type}.updated`)
         : added
-          ? `${
-              type === "items"
-                ? "Items"
-                : type === "shipping"
-                  ? "Shipping methods"
-                  : "Promotions"
-            } added`
-          : `${
-              type === "items"
-                ? "Items"
-                : type === "shipping"
-                  ? "Shipping methods"
-                  : "Promotions"
-            } removed`
+          ? t(`draftOrders.activity.${type}.added`)
+          : t(`draftOrders.activity.${type}.removed`)
 
     activityItems.push({
       label,
@@ -354,15 +317,21 @@ function getEditActivityItems(
   return activityItems
 }
 
-function getTransferActivityItem(change: HttpTypes.AdminOrderChange) {
+function getTransferActivityItem(
+  change: HttpTypes.AdminOrderChange,
+  t: TFunction
+) {
   return {
-    label: "Transferred",
-    content: "Draft order transferred",
+    label: t("draftOrders.activity.transferred"),
+    content: t("draftOrders.activity.transferredDescription"),
     timestamp: new Date(change.created_at).toISOString(),
   }
 }
 
-function getUpdateOrderActivityItem(change: HttpTypes.AdminOrderChange) {
+function getUpdateOrderActivityItem(
+  change: HttpTypes.AdminOrderChange,
+  t: TFunction
+) {
   const { details } = change.actions?.[0] || {}
 
   if (!details) {
@@ -372,31 +341,31 @@ function getUpdateOrderActivityItem(change: HttpTypes.AdminOrderChange) {
   switch (details.type) {
     case "customer_id":
       return {
-        label: "Customer updated",
+        label: t("draftOrders.activity.customerUpdated"),
         timestamp: new Date(change.created_at).toISOString(),
         userId: change.confirmed_by,
       }
     case "sales_channel_id":
       return {
-        label: "Sales channel updated",
+        label: t("draftOrders.activity.salesChannelUpdated"),
         timestamp: new Date(change.created_at).toISOString(),
         userId: change.confirmed_by,
       }
     case "billing_address":
       return {
-        label: "Billing address updated",
+        label: t("orders.activity.events.update_order.billing_address"),
         timestamp: new Date(change.created_at).toISOString(),
         userId: change.confirmed_by,
       }
     case "shipping_address":
       return {
-        label: "Shipping address updated",
+        label: t("orders.activity.events.update_order.shipping_address"),
         timestamp: new Date(change.created_at).toISOString(),
         userId: change.confirmed_by,
       }
     case "email":
       return {
-        label: "Email updated",
+        label: t("orders.activity.events.update_order.email"),
         timestamp: new Date(change.created_at).toISOString(),
         userId: change.confirmed_by,
       }
@@ -408,14 +377,15 @@ function getUpdateOrderActivityItem(change: HttpTypes.AdminOrderChange) {
 
 function getActivityItems(
   order: HttpTypes.AdminOrder,
-  changes: HttpTypes.AdminOrderChange[]
+  changes: HttpTypes.AdminOrderChange[],
+  t: TFunction
 ) {
   const items: ActivityItem[] = []
 
   if (order.created_at) {
     items.push({
-      label: "Created",
-      content: "Draft order created",
+      label: t("fields.created"),
+      content: t("draftOrders.activity.created"),
       timestamp: new Date(order.created_at).toISOString(),
     })
   }
@@ -427,14 +397,14 @@ function getActivityItems(
 
     switch (change.change_type) {
       case "edit": {
-        items.push(...getEditActivityItems(change))
+        items.push(...getEditActivityItems(change, t))
         break
       }
       case "transfer":
-        items.push(getTransferActivityItem(change))
+        items.push(getTransferActivityItem(change, t))
         break
       case "update_order": {
-        const item = getUpdateOrderActivityItem(change)
+        const item = getUpdateOrderActivityItem(change, t)
 
         if (item) {
           items.push(item)

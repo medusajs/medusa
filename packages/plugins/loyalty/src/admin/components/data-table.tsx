@@ -17,6 +17,7 @@ import {
   useDataTable,
 } from "@medusajs/ui";
 import React, { ReactNode, useCallback, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 
 import { useQueryParams } from "../hooks/common/use-query-params";
@@ -104,6 +105,7 @@ export const DataTable = <TData extends DataTableRowData>({
   isLoading = false,
   layout = "auto",
 }: DataTableProps<TData>) => {
+  const { t } = useTranslation();
   const enableCommands = commands && commands.length > 0;
   const enableSorting = columns.some((column) => column.enableSorting);
   enablePagination = enablePagination && data.length > 0;
@@ -289,8 +291,12 @@ export const DataTable = <TData extends DataTableRowData>({
             </div>
           )}
           <div className="flex items-center justify-end gap-x-2 md:hidden">
-            {enableFiltering && <Primitive.FilterMenu tooltip="Filter" />}
-            {enableSorting && <Primitive.SortingMenu tooltip="Sort" />}
+            {enableFiltering && (
+              <Primitive.FilterMenu tooltip={t("filters.filterLabel")} />
+            )}
+            {enableSorting && (
+              <Primitive.SortingMenu tooltip={t("filters.sortLabel")} />
+            )}
             {actionMenu && <ActionMenu variant="primary" {...actionMenu} />}
             {!!actions?.length &&
               actions.map((action, index) => (
@@ -303,14 +309,18 @@ export const DataTable = <TData extends DataTableRowData>({
             <div className="w-full max-w-[160px] md:w-auto">
               <Primitive.Search
                 data-modal-id="modal-search-input"
-                placeholder="Search"
+                placeholder={t("filters.searchLabel")}
                 autoFocus={autoFocusSearch}
               />
             </div>
           )}
           <div className="hidden items-center gap-x-2 md:flex">
-            {enableFiltering && <Primitive.FilterMenu tooltip="Filter" />}
-            {enableSorting && <Primitive.SortingMenu tooltip="Sort" />}
+            {enableFiltering && (
+              <Primitive.FilterMenu tooltip={t("filters.filterLabel")} />
+            )}
+            {enableSorting && (
+              <Primitive.SortingMenu tooltip={t("filters.sortLabel")} />
+            )}
             {!!actions?.length &&
               actions.map((action, index) => (
                 <DataTableAction key={index} {...action} />
@@ -319,7 +329,17 @@ export const DataTable = <TData extends DataTableRowData>({
         </div>
       </Primitive.Toolbar>
       <Primitive.Table emptyState={emptyState} />
-      {enablePagination && <Primitive.Pagination />}
+      {enablePagination && (
+        <Primitive.Pagination
+          translations={{
+            of: t("general.of"),
+            results: t("general.results"),
+            pages: t("general.pages"),
+            prev: t("general.prev"),
+            next: t("general.next"),
+          }}
+        />
+      )}
       {enableCommands && (
         <Primitive.CommandBar selectedLabel={(count) => `${count} selected`} />
       )}

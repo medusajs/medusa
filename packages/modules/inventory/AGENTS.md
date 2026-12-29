@@ -55,5 +55,5 @@ yarn migration:create          # after any change in src/models
 - `location_levels` is stripped from `createInventoryItems` / `updateInventoryItems` input; create levels separately.
 - `createReservationItems` throws `NOT_FOUND` if the item is not stocked at the location and `NOT_ALLOWED` ("Not enough stock available") when `available_quantity` is less than the combined `quantity` of the non-backorder reservations for the same item and location in the call. `updateReservationItems` applies the same check to the combined quantity increase.
 - `updateInventoryLevels` addresses levels by `inventory_item_id` + `location_id`, not by `id`.
-- `adjustInventory` with an array runs each adjustment sequentially in its own transaction.
+- `adjustInventory` with an array runs each adjustment sequentially in its own transaction. Each adjustment locks the level row (`SELECT ... FOR UPDATE`) and re-reads it with `options: { refresh: true }` so concurrent adjustments don't lose updates. The lock wait is capped at 3 seconds (`SET LOCAL lock_timeout`), after which the adjustment fails; `adjustInventory_` throws `UNEXPECTED_STATE` outside a transaction.
 - Quantities are `bigNumber` columns; use `MathBN` / `BigNumber` from `@medusajs/framework/utils`, not JS arithmetic.

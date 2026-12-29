@@ -15,6 +15,8 @@ describe("resolveDeliveryOptions", () => {
       priority: EventPriority.DEFAULT,
       delayMs: 0,
       dedupId: null,
+      orderingKey: null,
+      deleteOnDelivery: false,
       invalid: [],
       clamped: [],
     })
@@ -26,6 +28,21 @@ describe("resolveDeliveryOptions", () => {
       clamped: ["delay"],
       invalid: [],
     })
+  })
+
+  it("lets a message be kept when its emit opts out, and the other way around", () => {
+    expect(
+      resolveDeliveryOptions(
+        { deleteOnDelivery: true },
+        { deleteOnDelivery: false }
+      )
+    ).toMatchObject({ deleteOnDelivery: false })
+    expect(
+      resolveDeliveryOptions({}, { deleteOnDelivery: true })
+    ).toMatchObject({
+      deleteOnDelivery: true,
+    })
+    expect(unsupportedOptions({ deleteOnDelivery: true })).toEqual([])
   })
 
   it("lets message options win over emit options, and those over module options", () => {
@@ -114,6 +131,27 @@ describe("resolveDeliveryOptions", () => {
     ).toBe("job:a")
     expect(resolveDeliveryOptions({ jobId: "" }).dedupId).toBeNull()
   })
+
+  it("reads the ordering key with the same precedence", () => {
+    expect(resolveDeliveryOptions(undefined, {}).orderingKey).toBeNull()
+    expect(
+      resolveDeliveryOptions(
+        undefined,
+        { orderingKey: "emit" },
+        { orderingKey: "message" }
+      ).orderingKey
+    ).toEqual("message")
+  })
+
+  it("reads a null ordering key as none, over a lower layer's key", () => {
+    const options = resolveDeliveryOptions(
+      undefined,
+      { orderingKey: "emit" },
+      { orderingKey: null }
+    )
+    expect(options.orderingKey).toBeNull()
+    expect(options.invalid).toEqual([])
+  })
 })
 
 describe("backoffDelayMs", () => {
@@ -143,6 +181,10 @@ describe("backoffDelayMs", () => {
 })
 
 describe("unsupportedOptions", () => {
+  it("accepts removeOnFail, which core sets for the Redis provider", () => {
+    expect(unsupportedOptions({ removeOnFail: true })).toEqual([])
+  })
+
   it("names the options this provider doesn't read", () => {
     expect(
       unsupportedOptions({

@@ -3,6 +3,7 @@ import { AST_NODE_TYPES, TSESTree } from "@typescript-eslint/utils"
 import { createRule } from "../../create-rule"
 import { toPosix } from "../../util/filename"
 import { isUnderApiDir } from "../../util/api-route"
+import { getFileReportLoc } from "../../util/report"
 
 type MessageIds =
   "singularFilename" | "wrongDirectory" | "missingDefineMiddlewares"
@@ -79,11 +80,14 @@ export const rule = createRule<[], MessageIds>({
         }
       },
 
-      "Program:exit"(program) {
+      "Program:exit"() {
         // Singular `middleware.{ts,js}` under api/ — always wrong name.
         if (isSingular && isUnderApiDir(filename)) {
           if (definesMiddlewares) {
-            context.report({ node: program, messageId: "singularFilename" })
+            context.report({
+              loc: getFileReportLoc(context.sourceCode),
+              messageId: "singularFilename",
+            })
           }
           return
         }
@@ -91,7 +95,10 @@ export const rule = createRule<[], MessageIds>({
         // Plural `middlewares.{ts,js}` in the wrong directory.
         if (isPlural && !canonical) {
           if (definesMiddlewares) {
-            context.report({ node: program, messageId: "wrongDirectory" })
+            context.report({
+              loc: getFileReportLoc(context.sourceCode),
+              messageId: "wrongDirectory",
+            })
           }
           return
         }
@@ -106,7 +113,7 @@ export const rule = createRule<[], MessageIds>({
             )
           ) {
             context.report({
-              node: defaultExport ?? program,
+              loc: defaultExport?.loc ?? getFileReportLoc(context.sourceCode),
               messageId: "missingDefineMiddlewares",
             })
           }

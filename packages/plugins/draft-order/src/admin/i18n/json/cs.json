@@ -1,0 +1,158 @@
+{
+  "draftOrders": {
+    "create": {
+      "selectRegion": "Vybrat region",
+      "chooseSalesChannelHint": "Vyberte prodejní kanál",
+      "selectSalesChannel": "Vybrat prodejní kanál",
+      "emailHint": "Zadejte e-mail, který se má k objednávce přiřadit",
+      "emailDisabledTooltip": "E-mail nelze změnit, pokud je vybrán zákazník",
+      "customerHint": "Vyberte existujícího zákazníka",
+      "selectCustomer": "Vybrat zákazníka"
+    },
+    "validation": {
+      "customerOrEmailRequired": "Je nutné zadat zákazníka nebo e-mail",
+      "shippingAddressRequired": "Doručovací adresa je povinná",
+      "billingAddressRequired": "Fakturační adresa je povinná"
+    },
+    "header": "Koncept objednávky č. {{displayId}}",
+    "total": "Celkem",
+    "deleteDraftOrder": "Smazat koncept objednávky",
+    "convertToOrder": "Převést na objednávku",
+    "convertWarning": "Chystáte se převést tento koncept objednávky na objednávku. Tuto akci nelze vrátit zpět.",
+    "convertSuccessToast": "Koncept objednávky byl převeden na objednávku",
+    "jsonDescription": "Zobrazit JSON podobu konceptu objednávky.",
+    "loading": "Načítání dat konceptu objednávky, prosím počkejte...",
+    "numberInput": {
+      "decrease": "Snížit o {{step}}",
+      "increase": "Zvýšit o {{step}}"
+    },
+    "pendingEdit": {
+      "noChanges": "U tohoto konceptu objednávky probíhá úprava bez změn. Kliknutím níže ji zrušíte, nebo otevřete některou z nabídek a začněte provádět změny.",
+      "withChanges": "U tohoto konceptu objednávky probíhá úprava se změnami. Kliknutím níže ji zrušíte, nebo pokračujte a úpravu dokončete."
+    },
+    "edit": {
+      "requestError": "Nepodařilo se požádat o úpravu objednávky: {{message}}",
+      "confirmError": "Nepodařilo se potvrdit úpravu objednávky: {{message}}"
+    },
+    "activity": {
+      "created": "Koncept objednávky vytvořen",
+      "transferred": "Převedeno",
+      "transferredDescription": "Koncept objednávky převeden",
+      "customerUpdated": "Zákazník aktualizován",
+      "salesChannelUpdated": "Prodejní kanál aktualizován",
+      "items": {
+        "updated": "Položky aktualizovány",
+        "added": "Položky přidány",
+        "removed": "Položky odebrány",
+        "addedCount_one": "Přidána {{count}} položka",
+        "addedCount_few": "Přidány {{count}} položky",
+        "addedCount_many": "Přidáno {{count}} položek",
+        "addedCount_other": "Přidáno {{count}} položek",
+        "removedCount_one": "Odebrána {{count}} položka",
+        "removedCount_few": "Odebrány {{count}} položky",
+        "removedCount_many": "Odebráno {{count}} položek",
+        "removedCount_other": "Odebráno {{count}} položek"
+      },
+      "shipping": {
+        "updated": "Způsoby dopravy aktualizovány",
+        "added": "Způsoby dopravy přidány",
+        "removed": "Způsoby dopravy odebrány",
+        "addedCount_one": "Přidán {{count}} způsob dopravy",
+        "addedCount_few": "Přidány {{count}} způsoby dopravy",
+        "addedCount_many": "Přidáno {{count}} způsobů dopravy",
+        "addedCount_other": "Přidáno {{count}} způsobů dopravy",
+        "removedCount_one": "Odebrán {{count}} způsob dopravy",
+        "removedCount_few": "Odebrány {{count}} způsoby dopravy",
+        "removedCount_many": "Odebráno {{count}} způsobů dopravy",
+        "removedCount_other": "Odebráno {{count}} způsobů dopravy"
+      },
+      "promotions": {
+        "updated": "Propagace aktualizovány",
+        "added": "Propagace přidány",
+        "removed": "Propagace odebrány",
+        "addedCount_one": "Přidána {{count}} propagace",
+        "addedCount_few": "Přidány {{count}} propagace",
+        "addedCount_many": "Přidáno {{count}} propagací",
+        "addedCount_other": "Přidáno {{count}} propagací",
+        "removedCount_one": "Odebrána {{count}} propagace",
+        "removedCount_few": "Odebrány {{count}} propagace",
+        "removedCount_many": "Odebráno {{count}} propagací",
+        "removedCount_other": "Odebráno {{count}} propagací"
+      }
+    },
+    "addresses": {
+      "billing": "Fakturace",
+      "shippingHint": "Adresa použitá pro dopravu",
+      "billingHint": "Adresa použitá pro fakturaci",
+      "sameAsShippingHint": "Použít stejnou adresu pro fakturaci i dopravu",
+      "savedAddressesLabel": "Uložené adresy",
+      "savedAddressesHint": "Vyberte jednu z uložených adres zákazníka.",
+      "selectShippingAddress": "Vybrat doručovací adresu",
+      "selectBillingAddress": "Vybrat fakturační adresu",
+      "editShippingDescription": "Upravit doručovací adresu konceptu objednávky",
+      "editBillingDescription": "Upravit fakturační adresu konceptu objednávky"
+    },
+    "email": {
+      "description": "Upravit e-mail konceptu objednávky"
+    },
+    "metadata": {
+      "description": "Přidat metadata ke konceptu objednávky."
+    },
+    "salesChannel": {
+      "description": "Aktualizovat prodejní kanál, se kterým je koncept objednávky spojen"
+    },
+    "transferOwnership": {
+      "description": "Převést vlastnictví tohoto konceptu objednávky na nového zákazníka",
+      "currentOwnerHint": "Zákazník, který je s tímto konceptem objednávky aktuálně spojen.",
+      "newCustomerLabel": "Nový zákazník",
+      "newCustomerHint": "Zákazník, na kterého se tento koncept objednávky převede."
+    },
+    "promotions": {
+      "edit": "Upravit propagace",
+      "applyLabel": "Použít propagace",
+      "applyHint": "Spravujte propagace, které mají být na objednávku použity."
+    },
+    "items": {
+      "edit": "Upravit položky",
+      "editCustomItems": "Upravit vlastní položky",
+      "description": "Upravit položky v konceptu objednávky",
+      "hint": "Vyberte položky z katalogu produktů.",
+      "search": "Hledat položky",
+      "emptyHeading": "V této objednávce nejsou žádné položky",
+      "emptyDescription": "Přidejte položky do objednávky a začněte.",
+      "notFoundHeading": "Nebyly nalezeny žádné položky",
+      "notFoundDescription": "Pro \"{{query}}\" nebyly nalezeny žádné položky.",
+      "addVariantsHint": "Vyberte varianty produktů, které chcete přidat do objednávky.",
+      "update": "Aktualizovat položky",
+      "stock": "Sklad",
+      "available": "Dostupné: {{quantity}}",
+      "customItemDescription": "Přidejte do objednávky vlastní položku. Vznikne nový řádek položky, který není spojen s existujícím produktem.",
+      "titleHint": "Zadejte název položky",
+      "unitPriceHint": "Zadejte jednotkovou cenu položky",
+      "quantityHint": "Zadejte množství položky",
+      "add": "Přidat položku"
+    },
+    "shipping": {
+      "edit": "Upravit dopravu",
+      "add": "Přidat dopravu",
+      "noItems": "Tento koncept objednávky zatím neobsahuje žádné položky. Před přidáním dopravy přidejte do objednávky položky.",
+      "hint": "Vyberte, které způsoby dopravy použít pro položky v objednávce.",
+      "action": "Akce",
+      "addOption": "Přidat možnost dopravy",
+      "removeOption": "Odebrat možnost dopravy",
+      "update": "Aktualizovat",
+      "methodHint": "Přidejte způsob dopravy pro vybraný profil dopravy. Položky, které se tímto způsobem odešlou, uvidíte v náhledu níže.",
+      "itemsToShipLabel": "Položky k odeslání",
+      "itemsToShipHint": "Položky s vybraným profilem dopravy.",
+      "locationHint": "Vyberte, odkud chcete položky odeslat.",
+      "selectLocation": "Vybrat lokaci",
+      "chooseLocationAndProfileFirst": "Nejprve vyberte lokaci a profil dopravy.",
+      "chooseLocationFirst": "Nejprve vyberte lokaci.",
+      "chooseProfileFirst": "Nejprve vyberte profil dopravy.",
+      "optionHint": "Vyberte možnost dopravy, která se má použít.",
+      "selectOption": "Vybrat možnost dopravy",
+      "customAmountLabel": "Vlastní částka",
+      "customAmountHint": "Nastavte vlastní částku pro možnost dopravy."
+    }
+  }
+}

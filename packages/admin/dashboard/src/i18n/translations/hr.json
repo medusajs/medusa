@@ -4,6 +4,8 @@
     "fullList": "Sve",
     "ascending": "Rastuće",
     "descending": "Opadajuće",
+    "showPassword": "Prikaži lozinku",
+    "hidePassword": "Sakrij lozinku",
     "add": "Dodaj",
     "start": "Započni",
     "end": "Kraj",
@@ -922,7 +924,7 @@
       "locations": "Lokacije",
       "attributes": "Atributi",
       "requiresShipping": "Potrebna dostava",
-      "requiresShippingHint": "Zahtijeva li ovaj artikal dostavu?",
+      "requiresShippingHint": "Zahtijeva li ovaj artikl dostavu?",
       "successToast": "Artikal je uspješno kreiran."
     },
     "reservation": {
@@ -1242,24 +1244,24 @@
       "newGuestOwnerDescription": "Adresa e-pošte neregistriranog kupca na kojeg se prenosi narudžba. Ako takav kupac ne postoji, izradit će se novi neregistrirani kupac."
     },
     "payment": {
-      "title": "Uplate",
-      "isReadyToBeCaptured": "Uplata <0/> spremna je za naplatu.",
-      "totalPaidByCustomer": "Ukupno plaćeno od strane kupca",
+      "title": "Plaćanja",
+      "isReadyToBeCaptured": "Plaćanje <0/> spremno je za naplatu.",
+      "totalPaidByCustomer": "Kupac je ukupno platio",
       "totalPending": "Preostalo za naplatu",
       "storeCreditRefund": "Povrat sredstava na kredit trgovine",
       "totalStoreCreditRefunds": "Ukupno vraćeno na kredit trgovine",
-      "capture": "Naplati uplatu",
+      "capture": "Naplati",
       "capture_short": "Naplati",
       "refund": "Povrat sredstava",
       "markAsPaid": "Označi kao plaćeno",
-      "statusLabel": "Status uplate",
-      "statusTitle": "Status uplate",
+      "statusLabel": "Status plaćanja",
+      "statusTitle": "Status plaćanja",
       "status": {
         "notPaid": "Nije plaćeno",
         "authorized": "Autorizirano",
         "partiallyAuthorized": "Djelomično autorizirano",
-        "awaiting": "Čekanje",
-        "pending": "Na čekanju",
+        "awaiting": "Čeka plaćanje",
+        "pending": "Čeka naplatu",
         "captured": "Naplaćeno",
         "partiallyRefunded": "Djelomično vraćeno",
         "partiallyCaptured": "Djelomično naplaćeno",
@@ -1267,16 +1269,16 @@
         "canceled": "Otkazano",
         "requiresAction": "Zahtijeva radnju"
       },
-      "capturePayment": "Uplata od {{amount}} bit će naplaćena.",
-      "capturePaymentSuccess": "Uplata od {{amount}} uspješno je naplaćena",
-      "markAsPaidPayment": "Uplata od {{amount}} će biti označena kao plaćena.",
-      "markAsPaidPaymentSuccess": "Uplata od {{amount}} uspješno označena kao plaćena",
+      "capturePayment": "Bit će naplaćeno {{amount}}.",
+      "capturePaymentSuccess": "Uspješno naplaćeno {{amount}}",
+      "markAsPaidPayment": "Iznos od {{amount}} bit će označen kao plaćen.",
+      "markAsPaidPaymentSuccess": "Iznos od {{amount}} uspješno je označen kao plaćen",
       "createRefund": "Kreiraj povrat sredstava",
       "refundPaymentSuccess": "Povrat sredstava u iznosu {{amount}} uspješno je izvršen",
       "createRefundWrongQuantity": "Količina treba biti broj između 1 i {{number}}",
       "refundAmount": "Povrat sredstava {{ amount }}",
       "paymentLink": "Kopiraj poveznicu za plaćanje za {{ amount }}",
-      "selectPaymentToRefund": "Odaberite uplatu za povrat sredstava",
+      "selectPaymentToRefund": "Odaberite plaćanje za povrat sredstava",
       "pendingAuthorization": "Plaćanje čeka autorizaciju pružatelja plaćanja.",
       "checkStatus": "Provjeri status",
       "checkStatusSuccess": "Plaćanje je uspješno autorizirano.",
@@ -1309,7 +1311,7 @@
         "confirmedSuccessfully": "Uređivanje narudžbe uspješno potvrđeno"
       },
       "validation": {
-        "quantityLowerThanFulfillment": "Ne može se postaviti količina manja ili jednaka otpremljenoj količini"
+        "quantityLowerThanFulfillment": "Ne može se postaviti količina manja ili jednaka spakiranoj količini"
       },
       "sendNotification": "Pošalji obavijest",
       "sendNotificationHint": "Obavijesti kupca o ovoj izmjeni narudžbe."
@@ -1339,7 +1341,7 @@
       "returnTotal": "Ukupno za povrat",
       "inboundTotal": "Ukupno ulazno",
       "estDifference": "Procijenjena razlika",
-      "outstandingAmount": "Neplaćeni iznos",
+      "outstandingAmount": "Nepodmireni iznos",
       "reason": "Razlog",
       "reasonHint": "Odaberite razlog zbog kojeg kupac želi vratiti artikle.",
       "note": "Napomena",
@@ -1492,51 +1494,51 @@
       }
     },
     "shipment": {
-      "title": "Označi isporuku kao poslanu",
+      "title": "Označi pošiljku kao otpremljenu",
       "trackingNumber": "Broj za praćenje",
       "trackingUrl": "URL za praćenje",
       "labelUrl": "URL oznake",
       "addTracking": "Dodaj broj za praćenje",
       "sendNotification": "Pošaljite obavijest",
       "sendNotificationHint": "Obavijestite kupca o ovoj pošiljci.",
-      "toastCreated": "Pošiljka uspješno kreirana."
+      "toastCreated": "Pošiljka označena kao otpremljena."
     },
     "fulfillment": {
-      "cancelWarning": "Spremate se otkazati otpremu. Ova radnja se ne može poništiti.",
-      "markAsDeliveredWarning": "Spremate se označiti otpremu kao isporučenu. Ova radnja se ne može poništiti.",
+      "cancelWarning": "Spremate se otkazati pošiljku. Ova radnja se ne može poništiti.",
+      "markAsDeliveredWarning": "Spremate se označiti pošiljku kao isporučenu. Ova radnja se ne može poništiti.",
       "differentOptionSelected": "Odabrana opcija dostave različita je od one koju je odabrao kupac.",
-      "disabledItemTooltip": "Odabrana opcija dostave ne omogućuje otpremu ovog artikla.",
-      "unfulfilledItems": "Artikli koji nisu otpremljeni",
+      "disabledItemTooltip": "Odabrana opcija dostave ne omogućuje pakiranje ovog artikla.",
+      "unfulfilledItems": "Nespakirani artikli",
       "statusLabel": "Status otpreme",
       "statusTitle": "Status otpreme",
-      "fulfillItems": "Otpremi artikle",
-      "awaitingFulfillmentBadge": "Čeka na otpremu",
+      "fulfillItems": "Spakiraj artikle",
+      "awaitingFulfillmentBadge": "Čeka pakiranje",
       "requiresShipping": "Potrebna dostava",
-      "number": "Otprema #{{number}}",
-      "itemsToFulfill": "Artikli za otpremu",
-      "create": "Kreiraj otpremu",
+      "number": "Pošiljka #{{number}}",
+      "itemsToFulfill": "Artikli za pakiranje",
+      "create": "Kreiraj pošiljku",
       "available": "Dostupno",
       "inStock": "Na skladištu",
       "markAsShipped": "Označi kao otpremljeno",
       "markAsPickedUp": "Označi kao preuzeto",
       "markAsDelivered": "Označi kao isporučeno",
-      "itemsToFulfillDesc": "Odaberite artikle i količine za otpremu",
-      "locationDescription": "Odaberite lokaciju s koje želite otpremiti artikle.",
-      "sendNotificationHint": "Obavijestite kupce o kreiranoj otpremi.",
+      "itemsToFulfillDesc": "Odaberite artikle i količine za pakiranje",
+      "locationDescription": "Odaberite lokaciju s koje želite spakirati artikle.",
+      "sendNotificationHint": "Obavijestite kupce o kreiranoj pošiljci.",
       "methodDescription": "Odaberite drugu opciju dostave od one koju je odabrao kupac",
       "error": {
-        "wrongQuantity": "Dostupan je samo jedan artikal za otpremu",
+        "wrongQuantity": "Dostupan je samo jedan artikl za pakiranje",
         "wrongQuantity_other": "Količina treba biti broj između 1 i {{number}}",
-        "noItems": "Nema artikala za otpremu.",
+        "noItems": "Nema artikala za pakiranje.",
         "noShippingOption": "Opcija dostave je obvezna",
         "noLocation": "Lokacija je obvezna",
-        "wrongQuantity_one": "Dostupan je samo jedan artikal za otpremu",
+        "wrongQuantity_one": "Dostupan je samo jedan artikl za pakiranje",
         "wrongQuantity_few": "Količina mora biti broj između 1 i {{number}}"
       },
       "status": {
-        "notFulfilled": "Nije otpremljeno",
-        "partiallyFulfilled": "Djelomično otpremljeno",
-        "fulfilled": "Otpremljeno",
+        "notFulfilled": "Nije spakirano",
+        "partiallyFulfilled": "Djelomično spakirano",
+        "fulfilled": "Spakirano",
         "partiallyShipped": "Djelomično otpremljeno",
         "shipped": "Otpremljeno",
         "delivered": "Isporučeno",
@@ -1544,17 +1546,17 @@
         "partiallyReturned": "Djelomično vraćeno",
         "returned": "Vraćeno",
         "canceled": "Otkazano",
-        "requiresAction": "Zahtijeva akciju",
+        "requiresAction": "Zahtijeva radnju",
         "awaitingPickup": "Čeka preuzimanje",
         "awaitingShipping": "Čeka otpremu",
         "awaitingDelivery": "Čeka dostavu"
       },
       "toast": {
-        "created": "Otprema uspješno kreirana",
-        "canceled": "Otprema uspješno otkazana",
-        "fulfillmentShipped": "Nemoguće otkazati već otpremljenu otpremu",
-        "fulfillmentDelivered": "Otprema označena kao isporučena",
-        "fulfillmentPickedUp": "Otprema označena kao preuzeta"
+        "created": "Pošiljka uspješno kreirana",
+        "canceled": "Pošiljka uspješno otkazana",
+        "fulfillmentShipped": "Nije moguće otkazati već otpremljenu pošiljku",
+        "fulfillmentDelivered": "Pošiljka označena kao isporučena",
+        "fulfillmentPickedUp": "Pošiljka označena kao preuzeta"
       },
       "trackingLabel": "Praćenje",
       "shippingFromLabel": "Dostava s",
@@ -1564,8 +1566,8 @@
     "refund": {
       "title": "Kreiraj povrat sredstava",
       "sendNotificationHint": "Obavijestite kupca o izvršenom povratu sredstava.",
-      "systemPayment": "Sustavska uplata",
-      "systemPaymentDesc": "Jedna ili više vaših uplata je sustavska uplata. Imajte na umu da Medusa ne upravlja naplatom ni povratom sredstava za takve uplate.",
+      "systemPayment": "Sustavsko plaćanje",
+      "systemPaymentDesc": "Jedno ili više vaših plaćanja je sustavsko plaćanje. Imajte na umu da Medusa ne upravlja naplatom ni povratom sredstava za takva plaćanja.",
       "error": {
         "amountToLarge": "Nije moguće vratiti više od originalnog iznosa narudžbe.",
         "amountNegative": "Iznos povrata mora biti pozitivan broj.",
@@ -1604,15 +1606,15 @@
           "title": "Narudžba otkazana"
         },
         "payment": {
-          "awaiting": "Čeka se uplata",
-          "captured": "Uplata naplaćena",
-          "canceled": "Uplata otkazana",
+          "awaiting": "Čeka plaćanje",
+          "captured": "Plaćanje naplaćeno",
+          "canceled": "Plaćanje otkazano",
           "refunded": "Sredstva vraćena"
         },
         "fulfillment": {
-          "created": "Artikli otpremljeni",
-          "canceled": "Otprema otkazana",
-          "shipped": "Artikli poslati",
+          "created": "Artikli spakirani",
+          "canceled": "Pošiljka otkazana",
+          "shipped": "Artikli otpremljeni",
           "delivered": "Artikli dostavljeni",
           "items_one": "{{count}} artikal",
           "items_other": "{{count}} artikala",
@@ -1673,7 +1675,7 @@
     "markAsPaid": {
       "label": "Označi kao plaćeno",
       "warningTitle": "Označi kao plaćeno",
-      "warningDescription": "Uskoro ćete označiti nacrt narudžbe kao plaćen. Ova radnja se ne može poništiti, a kasnije više neće biti moguće naplatiti uplatu."
+      "warningDescription": "Upravo ćete označiti nacrt narudžbe kao plaćen. Ova radnja se ne može poništiti, a kasnije više neće biti moguće izvršiti naplatu."
     },
     "status": {
       "open": "Otvoreno",
@@ -1883,7 +1885,7 @@
             },
             "calculated": {
               "label": "Izračunata cijena",
-              "hint": "Cijenu opcije dostave izračunava pružatelj otpreme pri naplati."
+              "hint": "Cijenu opcije dostave izračunava pružatelj otpreme pri plaćanju."
             }
           }
         },
@@ -2907,7 +2909,7 @@
       "editShippingOption": "Uredi opciju dostave",
       "fulfillmentMethod": "Način otpreme",
       "type": {
-        "outbound": "Isporuka",
+        "outbound": "Odlazna",
         "outboundHint": "Koristite ovu opciju ako kreirate opciju dostave za slanje proizvoda kupcu.",
         "return": "Povrat",
         "returnHint": "Koristite ovu opciju ako kreirate opciju dostave za povrat proizvoda od kupca."
@@ -3261,8 +3263,134 @@
     "progressLabel": "Napredak",
     "stepsCompletedLabel_one": "Dovršeno {{completed}} od {{count}} koraka",
     "stepsCompletedLabel_other": "Dovršeno {{completed}} od {{count}} koraka",
+    "views": {
+      "label": "Filtriraj prema napretku",
+      "all": "Sve",
+      "in_progress": "U tijeku",
+      "needs_attention": "Potrebna pozornost",
+      "finished": "Završeno"
+    },
+    "fields": {
+      "workflow": "Radni tijek",
+      "notableStep": "Trenutni ili neuspjeli korak",
+      "duration": "Trajanje",
+      "started": "Pokrenuto",
+      "startedBy": "Pokrenuo",
+      "runId": "ID izvršavanja",
+      "keptUntil": "Čuva se do"
+    },
+    "scheduledFor": "Zadatak, {{date}}",
+    "notFinished": "Nije završeno",
+    "noExpiry": "Bez datuma isteka",
+    "startedBy": {
+      "workflow": "Drugi radni tijek",
+      "job": "Raspored zadataka",
+      "code": "API ili kod"
+    },
+    "status": {
+      "pending": "Nije pokrenuto",
+      "running": "U tijeku",
+      "waiting": "Čeka",
+      "compensating": "Vraćanje u tijeku",
+      "succeeded": "Uspjelo",
+      "compensated": "Vraćeno",
+      "cancelled": "Otkazano",
+      "failed": "Vraćanje nije uspjelo"
+    },
+    "stepStatus": {
+      "pending": "Nije pokrenuto",
+      "running": "U tijeku",
+      "waiting": "Čeka",
+      "retry_scheduled": "Ponovno se pokušava",
+      "succeeded": "Uspjelo",
+      "skipped": "Preskočeno",
+      "failed": "Neuspjelo",
+      "timed_out": "Isteklo vrijeme",
+      "compensating": "Vraćanje u tijeku",
+      "compensated": "Vraćeno",
+      "compensation_failed": "Vraćanje nije uspjelo",
+      "not_reached": "Nije dosegnuto"
+    },
+    "run": {
+      "again": "Pokreni ponovno",
+      "title": "Pokrenuti {{name}}?",
+      "confirm": "Pokreni",
+      "againDescription": "Ovo pokreće novo izvršavanje s istim ulazom. Sve što radni tijek radi, poput stvaranja zapisa ili slanja e-pošte, ponovno će se dogoditi.",
+      "success": "{{name}} je pokrenut",
+      "failed": "{{name}} nije uspio"
+    },
+    "cancel": {
+      "action": "Otkaži izvršavanje",
+      "keep": "Nastavi izvršavanje",
+      "title": "Otkazati ovo izvršavanje?",
+      "description": "Koraci koji su već završeni vraćaju se tamo gdje to podržavaju. Izvršavanje se kasnije ne može nastaviti.",
+      "success": "Izvršavanje je otkazano",
+      "revertFailed": "Izvršavanje je otkazano, ali neke korake nije bilo moguće vratiti"
+    },
+    "notice": {
+      "failedTitle": "{{step}} nije uspio",
+      "timedOutTitle": "Isteklo je vrijeme za {{step}}",
+      "revertFailedTitle_one": "{{count}} korak nije bilo moguće vratiti, pa podaci možda nisu konzistentni",
+      "revertFailedTitle_few": "{{count}} koraka nije bilo moguće vratiti, pa podaci možda nisu konzistentni",
+      "revertFailedTitle_other": "{{count}} koraka nije bilo moguće vratiti, pa podaci možda nisu konzistentni",
+      "revertFailedBody": "Vraćanje koraka {{step}} nije uspjelo: {{message}}. Uklonite uzrok, pa ponovno pokrenite vraćanje.",
+      "failedBody": "Izvršavanje je stalo i nije ga bilo moguće vratiti.",
+      "retryRevert": "Pokušaj ponovno vraćanje",
+      "retryRevertSuccess": "Preostali koraci su vraćeni",
+      "retryRevertFailed": "Neki koraci i dalje nije bilo moguće vratiti",
+      "waitingTitle": "Čeka se odgovor na {{step}}",
+      "waitingBody": "Ovaj korak završava kada vaša aplikacija ili korisnik odgovori.",
+      "waitingDeadline": "Ako nitko ne odgovori do {{date}}, korak će isteći.",
+      "retryingTitle": "Ponovni pokušaj za {{step}}",
+      "retryingBody": "Pokušaj {{attempt}} nije uspio: {{message}}"
+    },
+    "completeStep": {
+      "action": "Završi korak",
+      "description": "Izvršavanje se nastavlja koracima koji slijede nakon ovoga. Ovu radnju nije moguće poništiti.",
+      "outputLabel": "Izlaz",
+      "outputHint": "JSON koji kasniji koraci primaju kao rezultat ovog koraka.",
+      "invalidJson": "Unesite ispravan JSON",
+      "success": "Korak je završen"
+    },
+    "failStep": {
+      "action": "Označi korak kao neuspio",
+      "title": "Označiti {{step}} kao neuspio?",
+      "description": "Ako korak nema preostalih pokušaja, izvršavanje ne uspijeva, a njegovi završeni koraci se vraćaju.",
+      "reason": "Ručno označeno kao neuspjelo iz administratorskog sučelja",
+      "success": "Korak je označen kao neuspio"
+    },
+    "steps": {
+      "title": "Koraci",
+      "step": "Korak",
+      "nested": "Ugniježđeno",
+      "async": "Asinkrono",
+      "selected": "Odabrani korak",
+      "attempts": "Pokušaji",
+      "timesOut": "Vrijeme isteka",
+      "maxRetries": "Ponovni pokušaji",
+      "revertible": "Može se vratiti",
+      "yes": "Da",
+      "no": "Ne",
+      "none": "Nema",
+      "nestedExecution": "Ugniježđeno izvršavanje",
+      "viewExecution": "Prikaži {{name}}",
+      "error": "Pogreška",
+      "revertError": "Pogreška pri vraćanju",
+      "output": "Izlaz",
+      "revertInput": "Ulaz za vraćanje"
+    },
+    "inputTitle": "Ulaz",
+    "resultTitle": "Rezultat",
     "list": {
-      "noRecordsMessage": "Još nema izvršenih workflowa."
+      "noRecordsMessage": "Još nema izvršenih workflowa.",
+      "empty": {
+        "heading": "Nema izvršavanja",
+        "description": "Ovdje se pojavljuju izvršavanja radnih tijekova koja se čuvaju nakon završetka."
+      },
+      "filtered": {
+        "heading": "Nema rezultata",
+        "description": "Nijedno izvršavanje ne odgovara trenutačnim filtrima."
+      }
     },
     "history": {
       "sectionTitle": "Povijest",
@@ -3498,7 +3626,7 @@
     "orders": "Narudžbe",
     "account": "Račun",
     "total": "Ukupno narudžbe",
-    "paidTotal": "Ukupno zabilježeno",
+    "paidTotal": "Ukupno plaćeno",
     "creditTotal": "Ukupno kreditne stavke",
     "totalExclTax": "Ukupno bez poreza",
     "subtotal": "Međuzbroj",
@@ -3563,7 +3691,7 @@
     "details": "Detalji",
     "label": "Naziv",
     "rate": "Stopa",
-    "requiresShipping": "Potreban je prijevoz",
+    "requiresShipping": "Potrebna dostava",
     "unitPrice": "Jedinična cijena",
     "startDate": "Datum početka",
     "endDate": "Datum završetka",
@@ -3602,6 +3730,16 @@
     "saveAsNew": "Spremi kao novi prikaz",
     "updateDefaultForEveryone": "Ažuriraj zadani prikaz za sve",
     "updateViewName": "Ažuriraj prikaz",
+    "saveDialog": {
+      "editTitle": "Uredi naziv prikaza",
+      "createDescription": "Spremite trenutačnu konfiguraciju kao novi prikaz",
+      "editDescription": "Promijenite naziv spremljenog prikaza",
+      "nameLabel": "Naziv prikaza",
+      "namePlaceholder": "Unesite naziv prikaza",
+      "nameRequired": "Naziv je obavezan",
+      "nameEmpty": "Naziv ne smije biti prazan",
+      "update": "Ažuriraj"
+    },
     "prompts": {
       "updateDefault": {
         "title": "Ažuriraj zadani prikaz",
@@ -4010,6 +4148,216 @@
       }
     }
   },
+  "events": {
+    "domain": "Događaji",
+    "subtitle": "Događaji koje je vaša aplikacija emitirala i pretplatnici koji ih obrađuju.",
+    "tabs": {
+      "failed": "Neuspjeli",
+      "queue": "Red",
+      "delivered": "Isporučeni",
+      "subscribers": "Pretplatnici"
+    },
+    "status": {
+      "failed": "Neuspjelo",
+      "delivered": "Isporučeno"
+    },
+    "unnamedSubscriber": "Pretplatnik bez naziva",
+    "notRegistered": "Nije registriran",
+    "attemptsOf": "{{attempts}} od {{max}}",
+    "fields": {
+      "event": "Događaj",
+      "eventId": "ID događaja",
+      "subscriber": "Pretplatnik",
+      "failedSubscriber": "Neuspjeli pretplatnik",
+      "handledBy": "Obradio",
+      "error": "Pogreška",
+      "createdAt": "Kreirano",
+      "failedAt": "Vrijeme neuspjeha",
+      "deliveredAt": "Vrijeme isporuke",
+      "attempts": "Pokušaji",
+      "failedAttempts": "Neuspjeli pokušaji",
+      "orderingKey": "Ključ redoslijeda",
+      "keptUntil": "Čuva se do",
+      "state": "Stanje",
+      "delivery": "Isporuka",
+      "listensTo": "Pretplaćen na",
+      "source": "Izvor",
+      "failedEvents": "Neuspjeli događaji"
+    },
+    "actions": {
+      "retry": "Pokušaj ponovno",
+      "retryAll": "Pokušaj ponovno sve neuspjele",
+      "retryMatching": "Pokušaj ponovno sve odgovarajuće",
+      "discard": "Odbaci",
+      "refresh": "Osvježi"
+    },
+    "failed": {
+      "empty": {
+        "heading": "Nema neuspjelih događaja",
+        "description": "Događaji koji trajno ne uspiju ovdje se čuvaju neko vrijeme kako biste mogli ukloniti uzrok i pokušati ih ponovno."
+      },
+      "filtered": {
+        "heading": "Nema rezultata",
+        "description": "Nijedan neuspjeli događaj ne odgovara trenutačnim kriterijima filtriranja."
+      }
+    },
+    "retry": {
+      "title_one": "Pokušati ponovno {{count}} događaj?",
+      "title_few": "Pokušati ponovno {{count}} događaja?",
+      "title_other": "Pokušati ponovno {{count}} događaja?",
+      "titleSome_one": "Pokušati ponovno {{retryable}} od {{count}} događaja?",
+      "titleSome_few": "Pokušati ponovno {{retryable}} od {{count}} događaja?",
+      "titleSome_other": "Pokušati ponovno {{retryable}} od {{count}} događaja?",
+      "titleNone_one": "Ovaj događaj ne može se ponovno pokušati",
+      "titleNone_few": "Ovi događaji ne mogu se ponovno pokušati",
+      "titleNone_other": "Ovi događaji ne mogu se ponovno pokušati",
+      "titleLoading": "Pokušati ponovno događaje?",
+      "checking": "Provjeravamo koji se događaji mogu ponovno pokušati.",
+      "description": "Pretplatnici koji su već uspjeli neće se ponovno pokrenuti.",
+      "nothing": "Nijedan neuspjeli događaj nije ostao za ponovni pokušaj.",
+      "staysLabel_one": "{{count}} događaj ostaje neuspjel",
+      "staysLabel_few": "{{count}} događaja ostaju neuspjela",
+      "staysLabel_other": "{{count}} događaja ostaje neuspjelo",
+      "staysMissing_one": "Pretplatnik koji je neuspio više nije registriran. Registrirajte ga ponovno da biste mogli pokušati ponovno.",
+      "staysMissing_few": "Pretplatnici koji su neuspjeli više nisu registrirani. Registrirajte ih ponovno da biste mogli pokušati ponovno.",
+      "staysMissing_other": "Pretplatnici koji su neuspjeli više nisu registrirani. Registrirajte ih ponovno da biste mogli pokušati ponovno.",
+      "staysNoSubscriber": "Nijedan pretplatnik nije ostao za izvršavanje.",
+      "confirm_one": "Pokušaj ponovno {{count}} događaj",
+      "confirm_few": "Pokušaj ponovno {{count}} događaja",
+      "confirm_other": "Pokušaj ponovno {{count}} događaja",
+      "success_one": "{{count}} događaj ponovno je stavljen u red",
+      "success_few": "{{count}} događaja ponovno su stavljena u red",
+      "success_other": "{{count}} događaja ponovno je stavljeno u red",
+      "skipped_one": "{{count}} događaj ostao je neuspjel",
+      "skipped_few": "{{count}} događaja ostala su neuspjela",
+      "skipped_other": "{{count}} događaja ostalo je neuspjelo",
+      "droppedLabel": "Uklonjeni pretplatnici ostaju bez obrade",
+      "dropped_one": "Ovaj pretplatnik također je neuspio, ali više nije registriran. Nakon što ostali uspiju, nikada neće obraditi ove događaje.",
+      "dropped_few": "Ovi pretplatnici također su neuspjeli, ali više nisu registrirani. Nakon što ostali uspiju, nikada neće obraditi ove događaje.",
+      "dropped_other": "Ovi pretplatnici također su neuspjeli, ali više nisu registrirani. Nakon što ostali uspiju, nikada neće obraditi ove događaje.",
+      "unverifiedLabel": "Provjerite postoji li pretplatnik i dalje",
+      "unverified_one": "Pretplatnik bez ID-a neuspio je u {{count}} od ovih događaja, a ovaj poslužitelj ga ne registrira. Ako ga ne registriraju ni vaši radnici, nikada neće obraditi događaj, koji se briše ako nijedan drugi pretplatnik nije ostao.",
+      "unverified_few": "Pretplatnici bez ID-a neuspjeli su u {{count}} od ovih događaja, a ovaj poslužitelj ih ne registrira. Ako ih ne registriraju ni vaši radnici, nikada neće obraditi događaje, koji se brišu ako nijedan drugi pretplatnik nije ostao.",
+      "unverified_other": "Pretplatnici bez ID-a neuspjeli su u {{count}} od ovih događaja, a ovaj poslužitelj ih ne registrira. Ako ih ne registriraju ni vaši radnici, nikada neće obraditi događaje, koji se brišu ako nijedan drugi pretplatnik nije ostao."
+    },
+    "discard": {
+      "title_one": "Odbaciti {{count}} događaj?",
+      "title_few": "Odbaciti {{count}} događaja?",
+      "title_other": "Odbaciti {{count}} događaja?",
+      "description_one": "Događaj se briše, a njegovi neuspjeli pretplatnici nikada ga neće obraditi. Ovu radnju nije moguće poništiti.",
+      "description_few": "Događaji se brišu, a njihovi neuspjeli pretplatnici nikada ih neće obraditi. Ovu radnju nije moguće poništiti.",
+      "description_other": "Događaji se brišu, a njihovi neuspjeli pretplatnici nikada ih neće obraditi. Ovu radnju nije moguće poništiti.",
+      "success_one": "{{count}} događaj je odbačen",
+      "success_few": "{{count}} događaja odbačena su",
+      "success_other": "{{count}} događaja odbačeno je"
+    },
+    "queue": {
+      "updatedAt": "Ažurirano {{time}}",
+      "summary": {
+        "ready": "Spremno za isporuku",
+        "readyDetail": "{{delivering}} u isporuci, {{ready}} spremno",
+        "scheduled": "Zakazano",
+        "scheduledDetail": "{{retrying}} u ponovnom pokušaju, {{scheduled}} u zadano vrijeme",
+        "blocked": "Blokirano ili zadržano",
+        "blockedDetail": "{{blocked}} iza njihova ključa, {{held}} u radnom tijeku",
+        "oldest": "Najstariji spremni događaj",
+        "oldestDetail": "Vrijeme od roka za isporuku"
+      },
+      "state": {
+        "delivering": "Isporučuje se",
+        "ready": "Spremno",
+        "retrying": "Ponovno se pokušava",
+        "scheduled": "Zakazano",
+        "blocked": "Blokirano",
+        "held": "Zadržano"
+      },
+      "delivery": {
+        "delivering": "Odmah",
+        "ready": "Sljedeći slobodni radnik",
+        "retrying": "Nakon odgode",
+        "scheduled": "U zadano vrijeme",
+        "blocked": "Nakon ranijeg događaja za ovaj ključ",
+        "held": "Kada radni tijek završi"
+      },
+      "empty": {
+        "heading": "Red je prazan",
+        "description": "Događaji se prikazuju ovdje dok svi njihovi pretplatnici ne obrade."
+      },
+      "filtered": {
+        "heading": "Nema rezultata",
+        "description": "Nijedan događaj u redu ne odgovara trenutačnim kriterijima filtriranja."
+      }
+    },
+    "delivered": {
+      "keptFor_one": "Čuva se {{count}} minutu nakon isporuke.",
+      "keptFor_few": "Čuva se {{count}} minute nakon isporuke.",
+      "keptFor_other": "Čuva se {{count}} minuta nakon isporuke.",
+      "subscribers_one": "{{count}} pretplatnik",
+      "subscribers_few": "{{count}} pretplatnika",
+      "subscribers_other": "{{count}} pretplatnika",
+      "empty": {
+        "heading": "Nema isporučenih događaja",
+        "description": "Događaji se ovdje čuvaju neko vrijeme nakon što ih pretplatnici obrade."
+      },
+      "off": {
+        "heading": "Isporučeni događaji se ne čuvaju",
+        "description": "Postavite opciju deliveredRetentionMinutes modula Postgres Event da biste ih vidjeli ovdje."
+      },
+      "filtered": {
+        "heading": "Nema rezultata",
+        "description": "Nijedan isporučeni događaj ne odgovara trenutačnim kriterijima filtriranja."
+      }
+    },
+    "subscribers": {
+      "subtitle": "Pretplatnici registrirani u vašoj aplikaciji, dodacima i modulima.",
+      "everyEvent": "Svi događaji",
+      "inProcess": "U istom procesu",
+      "inProcessHint": "Izvršava se na instanci koja emitira događaj. Ne stavlja se u red niti se ponovno pokušava.",
+      "notRegisteredHint": "Neuspjeli događaji navode ovog pretplatnika, ali ga vaša aplikacija više ne registrira.",
+      "empty": {
+        "heading": "Nema pretplatnika",
+        "description": "Pretplatnici koje dodate u aplikaciju pojavit će se ovdje."
+      },
+      "filtered": {
+        "heading": "Nema rezultata",
+        "description": "Nijedan pretplatnik ne odgovara vašem pretraživanju."
+      }
+    },
+    "detail": {
+      "cantRetry": {
+        "label": "Ovaj događaj ne može se ponovno pokušati",
+        "missing_one": "{{ids}} je neuspio i više nije registriran. Registrirajte ga ponovno da biste mogli pokušati ponovno.",
+        "missing_few": "{{ids}} su neuspjeli i više nisu registrirani. Registrirajte ih ponovno da biste mogli pokušati ponovno.",
+        "missing_other": "{{ids}} su neuspjeli i više nisu registrirani. Registrirajte ih ponovno da biste mogli pokušati ponovno.",
+        "noSubscriber": "Nijedan pretplatnik nije ostao za izvršavanje."
+      },
+      "subscriberStatus": {
+        "succeeded": "Uspjelo",
+        "failed": "Neuspjelo",
+        "unfinished": "Nije završeno",
+        "not_run": "Nije pokrenuto"
+      },
+      "wontRunAgain": "Neće se ponovno pokrenuti",
+      "failedBefore": "Neuspjelo u ranijem pokušaju:",
+      "notRegisteredHint": "Vaša aplikacija više ne registrira ovog pretplatnika.",
+      "noSubscribers": "Za ovaj događaj nije registriran nijedan pretplatnik.",
+      "stacksHidden": "Prikazuju se samo poruke o pogreškama. Nemate dopuštenje za pregled stack trace zapisa."
+    },
+    "payload": {
+      "header": "Payload",
+      "hidden": "Osjetljive vrijednosti su skrivene.",
+      "hiddenAudited": "Osjetljive vrijednosti su skrivene. Otkrivanje se bilježi u revizijskim zapisima.",
+      "revealed": "Prikazuje se cijeli payload.",
+      "forbidden": "Osjetljive vrijednosti su skrivene. Nemate dopuštenje za njihovo otkrivanje.",
+      "revealAction": "Otkrij",
+      "hideAction": "Sakrij"
+    },
+    "unsupported": {
+      "heading": "Ova sabirnica događaja ne čuva događaje",
+      "description": "Upotrijebite modul Postgres Event za pregled događaja u redu i za ponovni pokušaj neuspjelih događaja.",
+      "action": "Pročitajte vodič za postavljanje"
+    }
+  },
   "searchIndexes": {
     "domain": "Pretraživanje",
     "subtitle": "Pregledajte registrirane indekse pretraživanja i ponovno ih izgradite iz izvornih podataka.",
@@ -4113,12 +4461,14 @@
       "order_exchange": "Zamjene",
       "order_credit_line": "Kreditne linije narudžbe",
       "return": "Povrati",
+      "cart": "Košarice",
       "payment": "Plaćanja",
       "payment_collection": "Kolekcije plaćanja",
       "payment_method": "Načini plaćanja",
       "payment_session": "Sesije plaćanja",
       "refund": "Povrati sredstava",
       "capture": "Naplate",
+      "account_holder": "Nositelji računa za plaćanje",
       "price_preference": "Preferencije cijena",
       "price": "Cijene",
       "currency": "Valute",
@@ -4133,6 +4483,8 @@
       "service_zone": "Zone usluga",
       "file": "Datoteke",
       "audit_log": "Zapisnici revizije",
+      "event": "Događaji",
+      "event_payload": "Payloadi događaja",
       "notification": "Obavijesti",
       "workflow_execution": "Pokretanja Workflowa",
       "search_index": "Indeksi pretrage",

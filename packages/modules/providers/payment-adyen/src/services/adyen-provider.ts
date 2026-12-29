@@ -262,6 +262,27 @@ class AdyenProviderService extends AbstractPaymentProvider<AdyenOptions> {
           ),
         })
       )
+
+      // The storefront supplies the details, so they could be another payment's.
+      // Adyen's reference is optional, but a payment can't be authorized without it.
+      const isOtherPayment = response.merchantReference
+        ? response.merchantReference !== session.session_id
+        : response.resultCode === ResultCode.Authorised
+
+      if (
+        isOtherPayment ||
+        (response.amount &&
+          (response.amount.value !== session.amount ||
+            response.amount.currency !== session.currency))
+      ) {
+        this.logger_.warn(
+          `Adyen payment details for session ${session.session_id} returned payment ${response.pspReference} with reference ${response.merchantReference}`
+        )
+        throw new MedusaError(
+          MedusaError.Types.NOT_ALLOWED,
+          "The Adyen payment details don't belong to this payment session"
+        )
+      }
     } else if (client.payment_method) {
       const request = this.buildPaymentRequest(session, client)
 
