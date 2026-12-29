@@ -1,5 +1,16 @@
 # @medusajs/utils
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18602](https://github.com/medusajs/medusa/pull/18602) [`c4a6c97`](https://github.com/medusajs/medusa/commit/c4a6c9734e7a6484a380e5cec9420907e930594d) Thanks [@olivermrbl](https://github.com/olivermrbl)! - fix(utils): pick the migration class by type instead of by export position
+
+- [#18573](https://github.com/medusajs/medusa/pull/18573) [`f17c114`](https://github.com/medusajs/medusa/commit/f17c114c39508c3ad91db493ee7fe0b865405249) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(utils): refuse query keys and options that can run as raw SQL
+
+- Updated dependencies []:
+  - @medusajs/deps@2.25.7
+
 ## 2.25.6
 
 ### Patch Changes

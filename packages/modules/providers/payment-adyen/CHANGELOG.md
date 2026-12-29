@@ -1,5 +1,14 @@
 # @medusajs/payment-adyen
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18628](https://github.com/medusajs/medusa/pull/18628) [`0005c17`](https://github.com/medusajs/medusa/commit/0005c176600197e105ac23b1f3670ab5074ccd2a) Thanks [@medusa-os-bot](https://github.com/apps/medusa-os-bot)! - fix(payment-adyen): check that payment details results belong to the session
+
+- Updated dependencies [[`515b98f`](https://github.com/medusajs/medusa/commit/515b98f0811836d2be285149faf7f3c7e456686b), [`0ffc7a5`](https://github.com/medusajs/medusa/commit/0ffc7a592fd2d63f38f2b6b4678fb586bcb8fe9e)]:
+  - @medusajs/framework@2.25.7
+
 ## 2.25.6
 
 ### Patch Changes

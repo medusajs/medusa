@@ -1,5 +1,11 @@
 # @medusajs/types
 
+## 2.25.7
+
+### Patch Changes
+
+- [#18565](https://github.com/medusajs/medusa/pull/18565) [`78a5055`](https://github.com/medusajs/medusa/commit/78a50558a35cfa1bbb05323da76057a3a81ae795) Thanks [@shahednasser](https://github.com/shahednasser)! - fix(types,rbac,link-modules,dashboard): govern carts and account holders with RBAC
+
 ## 2.25.6
 
 ### Patch Changes
