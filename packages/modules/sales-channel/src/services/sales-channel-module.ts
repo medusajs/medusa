@@ -10,6 +10,8 @@ import {
   ModulesSdkTypes,
   SalesChannelDTO,
   UpdateSalesChannelDTO,
+  UpdateSalesChannelWithIdDTO,
+  UpdateSalesChannelWithSelectorDTO,
   UpsertSalesChannelDTO,
 } from "@medusajs/framework/types"
 import {
@@ -19,6 +21,8 @@ import {
   isString,
   MedusaContext,
   MedusaService,
+  normalizeBulkUpdateInput,
+  NormalizeUpdateArgs,
   promiseAll,
 } from "@medusajs/framework/utils"
 
@@ -104,20 +108,46 @@ export default class SalesChannelModuleService
     sharedContext?: Context
   ): Promise<SalesChannelDTO[]>
 
+  // @ts-expect-error
+  async updateSalesChannels(
+    data: UpdateSalesChannelWithIdDTO,
+    sharedContext?: Context
+  ): Promise<SalesChannelDTO>
+  // @ts-expect-error
+  async updateSalesChannels(
+    data: UpdateSalesChannelWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<SalesChannelDTO[]>
+  // @ts-expect-error
+  async updateSalesChannels(
+    data: (UpdateSalesChannelWithIdDTO | UpdateSalesChannelWithSelectorDTO)[],
+    sharedContext?: Context
+  ): Promise<SalesChannelDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateSalesChannels(
-    idOrSelector: string | FilterableSalesChannelProps,
+    idOrSelectorOrData:
+      | string
+      | FilterableSalesChannelProps
+      | (UpdateSalesChannelWithIdDTO | UpdateSalesChannelWithSelectorDTO)[],
     data: UpdateSalesChannelDTO | UpdateSalesChannelDTO[],
     @MedusaContext() sharedContext: Context = {}
   ): Promise<SalesChannelDTO | SalesChannelDTO[]> {
     let normalizedInput: UpdateSalesChanneInput[] = []
-    if (isString(idOrSelector)) {
-      normalizedInput = [{ id: idOrSelector, ...data }]
+    if (isString(idOrSelectorOrData)) {
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput = await normalizeBulkUpdateInput<UpdateSalesChannelDTO>(
+        idOrSelectorOrData,
+        this.salesChannelService_,
+        sharedContext
+      )
     } else {
       const channels = await this.salesChannelService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -134,7 +164,9 @@ export default class SalesChannelModuleService
     )
 
     return await this.baseRepository_.serialize<SalesChannelDTO[]>(
-      Array.isArray(data) ? result : result[0]
+      Array.isArray(data) || Array.isArray(idOrSelectorOrData)
+        ? result
+        : result[0]
     )
   }
 

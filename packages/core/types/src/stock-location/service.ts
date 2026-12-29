@@ -9,6 +9,8 @@ import {
   StockLocationAddressDTO,
   StockLocationDTO,
   UpdateStockLocationInput,
+  UpdateStockLocationWithIdInput,
+  UpdateStockLocationWithSelectorInput,
   UpsertStockLocationAddressInput,
   UpsertStockLocationInput,
 } from "./common"
@@ -287,6 +289,78 @@ export interface IStockLocationService extends IModuleService {
     selector: FilterableStockLocationProps,
     input: UpdateStockLocationInput,
     context?: Context
+  ): Promise<StockLocationDTO[]>
+
+  /**
+   * This method updates an existing stock location, identified by the ID in the passed object.
+   *
+   * @param {UpdateStockLocationWithIdInput} data - The ID of the stock location and the attributes to update in it.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<StockLocationDTO>} The updated stock location.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const stockLocation = await stockLocationModuleService.updateStockLocations({
+   *   id: "sloc_123",
+   *   name: "New name",
+   * })
+   */
+  updateStockLocations(
+    data: UpdateStockLocationWithIdInput,
+    sharedContext?: Context
+  ): Promise<StockLocationDTO>
+
+  /**
+   * This method updates existing stock locations matching the filters in the passed object.
+   *
+   * @param {UpdateStockLocationWithSelectorInput} data - The filters specifying which stock locations to update, and the attributes to update in them.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<StockLocationDTO[]>} The updated stock locations.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const stockLocations = await stockLocationModuleService.updateStockLocations({
+   *   selector: {
+   *     id: ["sloc_123", "sloc_321"],
+   *   },
+   *   data: {
+   *     name: "New name",
+   *   },
+   * })
+   */
+  updateStockLocations(
+    data: UpdateStockLocationWithSelectorInput,
+    sharedContext?: Context
+  ): Promise<StockLocationDTO[]>
+
+  /**
+   * This method updates multiple stock locations, each with its own attributes.
+   *
+   * @param {(UpdateStockLocationWithIdInput | UpdateStockLocationWithSelectorInput)[]} data - The updates to perform. Each identifies stock locations either by ID or by filters.
+   * @param {Context} sharedContext - A context used to share resources, such as transaction manager, between the application and the module.
+   * @returns {Promise<StockLocationDTO[]>} The updated stock locations.
+   *
+   * @since 2.25.8
+   *
+   * @example
+   * const stockLocations = await stockLocationModuleService.updateStockLocations([
+   *   {
+   *     id: "sloc_123",
+   *     name: "New name",
+   *   },
+   *   {
+   *     id: "sloc_321",
+   *     name: "Another name",
+   *   },
+   * ])
+   */
+  updateStockLocations(
+    data: (
+      UpdateStockLocationWithIdInput | UpdateStockLocationWithSelectorInput
+    )[],
+    sharedContext?: Context
   ): Promise<StockLocationDTO[]>
 
   /**

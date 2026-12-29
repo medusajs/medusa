@@ -1,3 +1,4 @@
+import { FilterableServiceZoneProps } from "../common"
 import {
   CreateCityGeoZoneDTO,
   CreateCountryGeoZoneDTO,
@@ -73,3 +74,38 @@ export interface UpdateServiceZoneDTO {
  * A service zone to be created or updated.
  */
 export interface UpsertServiceZoneDTO extends UpdateServiceZoneDTO {}
+
+/**
+ * The attributes to update in the service zone with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateServiceZoneWithIdDTO extends UpdateServiceZoneDTO {
+  /**
+   * The ID of the service zone to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the service zones matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateServiceZoneWithSelectorDTO {
+  /**
+   * The filters specifying which service zones to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableServiceZoneProps
+
+  /**
+   * The attributes to update in the service zones.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateServiceZoneDTO
+}

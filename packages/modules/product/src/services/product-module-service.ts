@@ -47,6 +47,8 @@ import {
   mergeMetadata,
   MessageAggregator,
   Modules,
+  normalizeBulkUpdateInput,
+  NormalizeUpdateArgs,
   partitionArray,
   ProductStatus,
   promiseAll,
@@ -715,22 +717,55 @@ export default class ProductModuleService
     sharedContext?: Context
   ): Promise<ProductTypes.ProductVariantDTO[]>
 
+  // @ts-expect-error
+  async updateProductVariants(
+    data: ProductTypes.UpdateProductVariantWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductVariantDTO>
+  // @ts-expect-error
+  async updateProductVariants(
+    data: ProductTypes.UpdateProductVariantWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductVariantDTO[]>
+  // @ts-expect-error
+  async updateProductVariants(
+    data: (
+      | ProductTypes.UpdateProductVariantWithIdDTO
+      | ProductTypes.UpdateProductVariantWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductVariantDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateProductVariants(
-    idOrSelector: string | ProductTypes.FilterableProductVariantProps,
+    idOrSelectorOrData:
+      | string
+      | ProductTypes.FilterableProductVariantProps
+      | (
+          | ProductTypes.UpdateProductVariantWithIdDTO
+          | ProductTypes.UpdateProductVariantWithSelectorDTO
+        )[],
     data: ProductTypes.UpdateProductVariantDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
     ProductTypes.ProductVariantDTO[] | ProductTypes.ProductVariantDTO
   > {
     let normalizedInput: UpdateProductVariantInput[] = []
-    if (isString(idOrSelector)) {
-      normalizedInput = [{ ...data, id: idOrSelector }]
+    if (isString(idOrSelectorOrData)) {
+      normalizedInput = [{ ...data, id: idOrSelectorOrData }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<ProductTypes.UpdateProductVariantDTO>(
+          idOrSelectorOrData,
+          this.productVariantService_,
+          sharedContext
+        )
     } else {
       const variants = await this.productVariantService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -747,7 +782,7 @@ export default class ProductModuleService
       ProductTypes.ProductVariantDTO[]
     >(variants)
 
-    return isString(idOrSelector) ? updatedVariants[0] : updatedVariants
+    return isString(idOrSelectorOrData) ? updatedVariants[0] : updatedVariants
   }
 
   @InjectTransactionManager()
@@ -944,22 +979,59 @@ export default class ProductModuleService
     sharedContext?: Context
   ): Promise<ProductTypes.ProductTagDTO[]>
 
+  // @ts-expect-error
+  async updateProductTags(
+    data: ProductTypes.UpdateProductTagWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductTagDTO>
+  // @ts-expect-error
+  async updateProductTags(
+    data: ProductTypes.UpdateProductTagWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductTagDTO[]>
+  // @ts-expect-error
+  async updateProductTags(
+    data: (
+      | ProductTypes.UpdateProductTagWithIdDTO
+      | ProductTypes.UpdateProductTagWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductTagDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateProductTags(
-    idOrSelector: string | ProductTypes.FilterableProductTagProps,
+    idOrSelectorOrData:
+      | string
+      | ProductTypes.FilterableProductTagProps
+      | (
+          | ProductTypes.UpdateProductTagWithIdDTO
+          | ProductTypes.UpdateProductTagWithSelectorDTO
+        )[],
     data: ProductTypes.UpdateProductTagDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<ProductTypes.ProductTagDTO[] | ProductTypes.ProductTagDTO> {
     let normalizedInput: UpdateTagInput[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       // Check if the tag exists in the first place
-      await this.productTagService_.retrieve(idOrSelector, {}, sharedContext)
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      await this.productTagService_.retrieve(
+        idOrSelectorOrData,
+        {},
+        sharedContext
+      )
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<ProductTypes.UpdateProductTagDTO>(
+          idOrSelectorOrData,
+          this.productTagService_,
+          sharedContext
+        )
     } else {
       const tags = await this.productTagService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -979,7 +1051,7 @@ export default class ProductModuleService
       ProductTypes.ProductTagDTO[]
     >(tags)
 
-    return isString(idOrSelector) ? updatedTags[0] : updatedTags
+    return isString(idOrSelectorOrData) ? updatedTags[0] : updatedTags
   }
 
   // @ts-expect-error
@@ -1078,22 +1150,59 @@ export default class ProductModuleService
     sharedContext?: Context
   ): Promise<ProductTypes.ProductTypeDTO[]>
 
+  // @ts-expect-error
+  async updateProductTypes(
+    data: ProductTypes.UpdateProductTypeWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductTypeDTO>
+  // @ts-expect-error
+  async updateProductTypes(
+    data: ProductTypes.UpdateProductTypeWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductTypeDTO[]>
+  // @ts-expect-error
+  async updateProductTypes(
+    data: (
+      | ProductTypes.UpdateProductTypeWithIdDTO
+      | ProductTypes.UpdateProductTypeWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductTypeDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateProductTypes(
-    idOrSelector: string | ProductTypes.FilterableProductTypeProps,
+    idOrSelectorOrData:
+      | string
+      | ProductTypes.FilterableProductTypeProps
+      | (
+          | ProductTypes.UpdateProductTypeWithIdDTO
+          | ProductTypes.UpdateProductTypeWithSelectorDTO
+        )[],
     data: ProductTypes.UpdateProductTypeDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<ProductTypes.ProductTypeDTO[] | ProductTypes.ProductTypeDTO> {
     let normalizedInput: UpdateTypeInput[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       // Check if the type exists in the first place
-      await this.productTypeService_.retrieve(idOrSelector, {}, sharedContext)
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      await this.productTypeService_.retrieve(
+        idOrSelectorOrData,
+        {},
+        sharedContext
+      )
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<ProductTypes.UpdateProductTypeDTO>(
+          idOrSelectorOrData,
+          this.productTypeService_,
+          sharedContext
+        )
     } else {
       const types = await this.productTypeService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -1113,7 +1222,7 @@ export default class ProductModuleService
       ProductTypes.ProductTypeDTO[]
     >(types)
 
-    return isString(idOrSelector) ? updatedTypes[0] : updatedTypes
+    return isString(idOrSelectorOrData) ? updatedTypes[0] : updatedTypes
   }
 
   // @ts-expect-error
@@ -1234,22 +1343,48 @@ export default class ProductModuleService
     sharedContext?: Context
   ): Promise<ProductTypes.ProductOptionDTO[]>
 
+  // @ts-expect-error
+  async updateProductOptions(
+    data: ProductTypes.UpdateProductOptionWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductOptionDTO>
+  // @ts-expect-error
+  async updateProductOptions(
+    data: ProductTypes.UpdateProductOptionWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductOptionDTO[]>
+  // @ts-expect-error
+  async updateProductOptions(
+    data: (
+      | ProductTypes.UpdateProductOptionWithIdDTO
+      | ProductTypes.UpdateProductOptionWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductOptionDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateProductOptions(
-    idOrSelector: string | ProductTypes.FilterableProductOptionProps,
+    idOrSelectorOrData:
+      | string
+      | ProductTypes.FilterableProductOptionProps
+      | (
+          | ProductTypes.UpdateProductOptionWithIdDTO
+          | ProductTypes.UpdateProductOptionWithSelectorDTO
+        )[],
     data: ProductTypes.UpdateProductOptionDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<ProductTypes.ProductOptionDTO[] | ProductTypes.ProductOptionDTO> {
     let normalizedInput: UpdateProductOptionInput[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       const option = await this.productOptionService_.retrieve(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
 
       if (data.is_exclusive && option.is_exclusive === false) {
         // disable changing global option to exclusive
@@ -1258,9 +1393,34 @@ export default class ProductModuleService
           `Cannot change product option: ${option.id} from global to exclusive.`
         )
       }
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<ProductTypes.UpdateProductOptionDTO>(
+          idOrSelectorOrData,
+          this.productOptionService_,
+          sharedContext
+        )
+
+      const exclusiveIds = normalizedInput
+        .filter((option) => option.is_exclusive)
+        .map((option) => option.id)
+      const [globalOption] = exclusiveIds.length
+        ? await this.productOptionService_.list(
+            { id: exclusiveIds, is_exclusive: false },
+            { take: 1 },
+            sharedContext
+          )
+        : []
+
+      if (globalOption) {
+        throw new MedusaError(
+          MedusaError.Types.INVALID_DATA,
+          `Cannot change product option: ${globalOption.id} from global to exclusive.`
+        )
+      }
     } else {
       const options = await this.productOptionService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -1286,7 +1446,7 @@ export default class ProductModuleService
       ProductTypes.ProductOptionDTO[]
     >(options)
 
-    return isString(idOrSelector) ? updatedOptions[0] : updatedOptions
+    return isString(idOrSelectorOrData) ? updatedOptions[0] : updatedOptions
   }
 
   @InjectTransactionManager()
@@ -2602,27 +2762,60 @@ export default class ProductModuleService
     sharedContext?: Context
   ): Promise<ProductTypes.ProductCollectionDTO[]>
 
+  // @ts-expect-error
+  async updateProductCollections(
+    data: ProductTypes.UpdateProductCollectionWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductCollectionDTO>
+  // @ts-expect-error
+  async updateProductCollections(
+    data: ProductTypes.UpdateProductCollectionWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductCollectionDTO[]>
+  // @ts-expect-error
+  async updateProductCollections(
+    data: (
+      | ProductTypes.UpdateProductCollectionWithIdDTO
+      | ProductTypes.UpdateProductCollectionWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductCollectionDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateProductCollections(
-    idOrSelector: string | ProductTypes.FilterableProductCollectionProps,
+    idOrSelectorOrData:
+      | string
+      | ProductTypes.FilterableProductCollectionProps
+      | (
+          | ProductTypes.UpdateProductCollectionWithIdDTO
+          | ProductTypes.UpdateProductCollectionWithSelectorDTO
+        )[],
     data: ProductTypes.UpdateProductCollectionDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
     ProductTypes.ProductCollectionDTO[] | ProductTypes.ProductCollectionDTO
   > {
     let normalizedInput: UpdateCollectionInput[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       await this.productCollectionService_.retrieve(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<ProductTypes.UpdateProductCollectionDTO>(
+          idOrSelectorOrData,
+          this.productCollectionService_,
+          sharedContext
+        )
     } else {
       const collections = await this.productCollectionService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -2642,7 +2835,9 @@ export default class ProductModuleService
       ProductTypes.ProductCollectionDTO[]
     >(collections)
 
-    return isString(idOrSelector) ? updatedCollections[0] : updatedCollections
+    return isString(idOrSelectorOrData)
+      ? updatedCollections[0]
+      : updatedCollections
   }
 
   @InjectTransactionManager()
@@ -2859,18 +3054,44 @@ export default class ProductModuleService
     sharedContext?: Context
   ): Promise<ProductTypes.ProductCategoryDTO[]>
 
+  // @ts-expect-error
+  async updateProductCategories(
+    data: ProductTypes.UpdateProductCategoryWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductCategoryDTO>
+  // @ts-expect-error
+  async updateProductCategories(
+    data: ProductTypes.UpdateProductCategoryWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductCategoryDTO[]>
+  // @ts-expect-error
+  async updateProductCategories(
+    data: (
+      | ProductTypes.UpdateProductCategoryWithIdDTO
+      | ProductTypes.UpdateProductCategoryWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductCategoryDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateProductCategories(
-    idOrSelector: string | ProductTypes.FilterableProductTypeProps,
+    idOrSelectorOrData:
+      | string
+      | ProductTypes.FilterableProductTypeProps
+      | (
+          | ProductTypes.UpdateProductCategoryWithIdDTO
+          | ProductTypes.UpdateProductCategoryWithSelectorDTO
+        )[],
     data: ProductTypes.UpdateProductCategoryDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
     ProductTypes.ProductCategoryDTO | ProductTypes.ProductCategoryDTO[]
   > {
     const categories = await this.updateProductCategories_(
-      idOrSelector,
+      idOrSelectorOrData,
       data,
       sharedContext
     )
@@ -2886,29 +3107,42 @@ export default class ProductModuleService
       sharedContext,
     })
 
-    return isString(idOrSelector)
+    return isString(idOrSelectorOrData)
       ? serializedCategories[0]
       : serializedCategories
   }
 
   @InjectTransactionManager()
   protected async updateProductCategories_(
-    idOrSelector: string | ProductTypes.FilterableProductTypeProps,
+    idOrSelectorOrData:
+      | string
+      | ProductTypes.FilterableProductTypeProps
+      | (
+          | ProductTypes.UpdateProductCategoryWithIdDTO
+          | ProductTypes.UpdateProductCategoryWithSelectorDTO
+        )[],
     data: ProductTypes.UpdateProductCategoryDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<InferEntityType<typeof ProductCategory>[]> {
     let normalizedInput: UpdateCategoryInput[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       // Check if the type exists in the first place
       await this.productCategoryService_.retrieve(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<ProductTypes.UpdateProductCategoryDTO>(
+          idOrSelectorOrData,
+          this.productCategoryService_,
+          sharedContext
+        )
     } else {
       const categories = await this.productCategoryService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -3046,23 +3280,56 @@ export default class ProductModuleService
     sharedContext?: Context
   ): Promise<ProductTypes.ProductDTO[]>
 
+  // @ts-expect-error
+  async updateProducts(
+    data: ProductTypes.UpdateProductWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductDTO>
+  // @ts-expect-error
+  async updateProducts(
+    data: ProductTypes.UpdateProductWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductDTO[]>
+  // @ts-expect-error
+  async updateProducts(
+    data: (
+      | ProductTypes.UpdateProductWithIdDTO
+      | ProductTypes.UpdateProductWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateProducts(
-    idOrSelector: string | ProductTypes.FilterableProductProps,
+    idOrSelectorOrData:
+      | string
+      | ProductTypes.FilterableProductProps
+      | (
+          | ProductTypes.UpdateProductWithIdDTO
+          | ProductTypes.UpdateProductWithSelectorDTO
+        )[],
     data: ProductTypes.UpdateProductDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<ProductTypes.ProductDTO[] | ProductTypes.ProductDTO> {
     let normalizedInput: UpdateProductInput[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       // This will throw if the product does not exist
-      await this.productService_.retrieve(idOrSelector, {}, sharedContext)
+      await this.productService_.retrieve(idOrSelectorOrData, {}, sharedContext)
 
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<ProductTypes.UpdateProductDTO>(
+          idOrSelectorOrData,
+          this.productService_,
+          sharedContext
+        )
     } else {
       const products = await this.productService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -3081,7 +3348,7 @@ export default class ProductModuleService
 
     await this.filterAndSortOptions(updatedProducts, sharedContext)
 
-    return isString(idOrSelector) ? updatedProducts[0] : updatedProducts
+    return isString(idOrSelectorOrData) ? updatedProducts[0] : updatedProducts
   }
 
   @InjectTransactionManager()
@@ -3459,11 +3726,37 @@ export default class ProductModuleService
     sharedContext?: Context
   ): Promise<ProductTypes.ProductOptionValueDTO[]>
 
+  // @ts-expect-error
+  async updateProductOptionValues(
+    data: ProductTypes.UpdateProductOptionValueWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductOptionValueDTO>
+  // @ts-expect-error
+  async updateProductOptionValues(
+    data: ProductTypes.UpdateProductOptionValueWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductOptionValueDTO[]>
+  // @ts-expect-error
+  async updateProductOptionValues(
+    data: (
+      | ProductTypes.UpdateProductOptionValueWithIdDTO
+      | ProductTypes.UpdateProductOptionValueWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ProductTypes.ProductOptionValueDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updateProductOptionValues(
-    idOrSelector: string | FilterableProductOptionValueProps,
+    idOrSelectorOrData:
+      | string
+      | FilterableProductOptionValueProps
+      | (
+          | ProductTypes.UpdateProductOptionValueWithIdDTO
+          | ProductTypes.UpdateProductOptionValueWithSelectorDTO
+        )[],
     data: ProductTypes.UpdateProductOptionValueDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<
@@ -3477,18 +3770,25 @@ export default class ProductModuleService
     let normalizedInput: ({
       id: string
     } & ProductTypes.UpdateProductOptionValueDTO)[] = []
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       // This will throw if the product option value does not exist
       await this.productOptionValueService_.retrieve(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
 
-      normalizedInput = [{ id: idOrSelector, ...data }]
+      normalizedInput = [{ id: idOrSelectorOrData, ...data }]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      normalizedInput =
+        await normalizeBulkUpdateInput<ProductTypes.UpdateProductOptionValueDTO>(
+          idOrSelectorOrData,
+          this.productOptionValueService_,
+          sharedContext
+        )
     } else {
       const productOptionValues = await this.productOptionValueService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -3529,7 +3829,7 @@ export default class ProductModuleService
       sharedContext.messageAggregator.clearMessages()
     }
 
-    return isString(idOrSelector)
+    return isString(idOrSelectorOrData)
       ? updatedProductOptionValues[0]
       : updatedProductOptionValues
   }

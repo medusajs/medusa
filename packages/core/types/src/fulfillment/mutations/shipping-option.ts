@@ -1,5 +1,9 @@
 import { CreateShippingOptionTypeDTO } from "./shipping-option-type"
-import { CartPropsForFulfillment, ShippingOptionPriceType } from "../common"
+import {
+  FilterableShippingOptionProps,
+  CartPropsForFulfillment,
+  ShippingOptionPriceType,
+} from "../common"
 import { CreateShippingOptionRuleDTO } from "./shipping-option-rule"
 import { StockLocationDTO } from "../../stock-location"
 
@@ -217,3 +221,38 @@ export interface CalculateShippingOptionPriceDTO {
  */
 export type CalculateShippingOptionPriceContext =
   CalculateShippingOptionPriceDTO["context"]
+
+/**
+ * The attributes to update in the shipping option with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateShippingOptionWithIdDTO extends UpdateShippingOptionDTO {
+  /**
+   * The ID of the shipping option to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the shipping options matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateShippingOptionWithSelectorDTO {
+  /**
+   * The filters specifying which shipping options to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableShippingOptionProps
+
+  /**
+   * The attributes to update in the shipping options.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateShippingOptionDTO
+}

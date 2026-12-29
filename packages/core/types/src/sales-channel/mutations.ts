@@ -1,3 +1,4 @@
+import { FilterableSalesChannelProps } from "./common"
 import { MetadataType } from "../common"
 
 /**
@@ -72,4 +73,39 @@ export interface UpsertSalesChannelDTO {
    * Holds custom data in key-value pairs.
    */
   metadata?: MetadataType
+}
+
+/**
+ * The attributes to update in the sales channel with the specified ID.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateSalesChannelWithIdDTO extends UpdateSalesChannelDTO {
+  /**
+   * The ID of the sales channel to update.
+   *
+   * @since 2.25.8
+   */
+  id: string
+}
+
+/**
+ * The attributes to update in the sales channels matching the specified filters.
+ *
+ * @since 2.25.8
+ */
+export interface UpdateSalesChannelWithSelectorDTO {
+  /**
+   * The filters specifying which sales channels to update.
+   *
+   * @since 2.25.8
+   */
+  selector: FilterableSalesChannelProps
+
+  /**
+   * The attributes to update in the sales channels.
+   *
+   * @since 2.25.8
+   */
+  data: UpdateSalesChannelDTO
 }

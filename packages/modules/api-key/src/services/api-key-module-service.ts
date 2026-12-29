@@ -21,6 +21,8 @@ import {
   MedusaContext,
   MedusaError,
   MedusaService,
+  normalizeBulkUpdateInput,
+  NormalizeUpdateArgs,
   promiseAll,
 } from "@medusajs/framework/utils"
 import { ApiKey } from "@models"
@@ -268,19 +270,51 @@ export class ApiKeyModuleService
     sharedContext?: Context
   ): Promise<ApiKeyTypes.ApiKeyDTO[]>
 
+  // @ts-expect-error
+  async updateApiKeys(
+    data: ApiKeyTypes.UpdateApiKeyWithIdDTO,
+    sharedContext?: Context
+  ): Promise<ApiKeyTypes.ApiKeyDTO>
+  // @ts-expect-error
+  async updateApiKeys(
+    data: ApiKeyTypes.UpdateApiKeyWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<ApiKeyTypes.ApiKeyDTO[]>
+  // @ts-expect-error
+  async updateApiKeys(
+    data: (
+      | ApiKeyTypes.UpdateApiKeyWithIdDTO
+      | ApiKeyTypes.UpdateApiKeyWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<ApiKeyTypes.ApiKeyDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   //@ts-expect-error
   async updateApiKeys(
-    idOrSelector: string | FilterableApiKeyProps,
+    idOrSelectorOrData:
+      | string
+      | FilterableApiKeyProps
+      | (
+          | ApiKeyTypes.UpdateApiKeyWithIdDTO
+          | ApiKeyTypes.UpdateApiKeyWithSelectorDTO
+        )[],
     data: ApiKeyTypes.UpdateApiKeyDTO,
     @MedusaContext() sharedContext: Context = {}
   ): Promise<ApiKeyTypes.ApiKeyDTO[] | ApiKeyTypes.ApiKeyDTO> {
-    let normalizedInput = await this.normalizeUpdateInput_<UpdateApiKeyInput>(
-      idOrSelector,
-      data,
-      sharedContext
-    )
+    let normalizedInput = Array.isArray(idOrSelectorOrData)
+      ? await normalizeBulkUpdateInput<ApiKeyTypes.UpdateApiKeyDTO>(
+          idOrSelectorOrData,
+          this.apiKeyService_,
+          sharedContext
+        )
+      : await this.normalizeUpdateInput_<UpdateApiKeyInput>(
+          idOrSelectorOrData,
+          data,
+          sharedContext
+        )
 
     const updatedApiKeys = await this.updateApiKeys_(
       normalizedInput,
@@ -293,7 +327,9 @@ export class ApiKeyModuleService
       populate: true,
     })
 
-    return isString(idOrSelector) ? serializedResponse[0] : serializedResponse
+    return isString(idOrSelectorOrData)
+      ? serializedResponse[0]
+      : serializedResponse
   }
 
   @InjectTransactionManager()

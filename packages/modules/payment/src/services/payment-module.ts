@@ -36,6 +36,8 @@ import {
   UpdateAccountHolderDTO,
   UpdateAccountHolderOutput,
   UpdatePaymentCollectionDTO,
+  UpdatePaymentCollectionWithIdDTO,
+  UpdatePaymentCollectionWithSelectorDTO,
   UpdatePaymentDTO,
   UpdatePaymentSessionDTO,
   UpsertPaymentCollectionDTO,
@@ -54,7 +56,9 @@ import {
   MedusaContext,
   MedusaError,
   ModulesSdkUtils,
+  normalizeBulkUpdateInput,
   normalizeCurrencyCode,
+  NormalizeUpdateArgs,
   PaymentCollectionStatus,
   PaymentSessionStatus,
   promiseAll,
@@ -247,29 +251,67 @@ export default class PaymentModuleService
     sharedContext?: Context
   ): Promise<PaymentCollectionDTO[]>
 
+  // @ts-expect-error
+  async updatePaymentCollections(
+    data: UpdatePaymentCollectionWithIdDTO,
+    sharedContext?: Context
+  ): Promise<PaymentCollectionDTO>
+  // @ts-expect-error
+  async updatePaymentCollections(
+    data: UpdatePaymentCollectionWithSelectorDTO,
+    sharedContext?: Context
+  ): Promise<PaymentCollectionDTO[]>
+  // @ts-expect-error
+  async updatePaymentCollections(
+    data: (
+      UpdatePaymentCollectionWithIdDTO | UpdatePaymentCollectionWithSelectorDTO
+    )[],
+    sharedContext?: Context
+  ): Promise<PaymentCollectionDTO[]>
+
+  @NormalizeUpdateArgs()
   @InjectManager()
   @EmitEvents()
   // @ts-expect-error
   async updatePaymentCollections(
-    idOrSelector: string | FilterablePaymentCollectionProps,
+    idOrSelectorOrData:
+      | string
+      | FilterablePaymentCollectionProps
+      | (
+          | UpdatePaymentCollectionWithIdDTO
+          | UpdatePaymentCollectionWithSelectorDTO
+        )[],
     data: PaymentCollectionUpdatableFields,
     @MedusaContext() sharedContext?: Context
   ): Promise<PaymentCollectionDTO | PaymentCollectionDTO[]> {
     let updateData: UpdatePaymentCollectionDTO[] = []
 
-    if (isString(idOrSelector)) {
+    if (isString(idOrSelectorOrData)) {
       updateData = [
         {
-          id: idOrSelector,
+          id: idOrSelectorOrData,
           ...data,
           ...(data.currency_code ? 
             { currency_code: normalizeCurrencyCode(data.currency_code) } :
             {}),
         },
       ]
+    } else if (Array.isArray(idOrSelectorOrData)) {
+      updateData = (
+        await normalizeBulkUpdateInput<PaymentCollectionUpdatableFields>(
+          idOrSelectorOrData,
+          this.paymentCollectionService_,
+          sharedContext
+        )
+      ).map((collection) => ({
+        ...collection,
+        ...(collection.currency_code
+          ? { currency_code: normalizeCurrencyCode(collection.currency_code) }
+          : {}),
+      }))
     } else {
       const collections = await this.paymentCollectionService_.list(
-        idOrSelector,
+        idOrSelectorOrData,
         {},
         sharedContext
       )
@@ -290,7 +332,9 @@ export default class PaymentModuleService
     )
 
     return await this.baseRepository_.serialize<PaymentCollectionDTO[]>(
-      Array.isArray(data) ? result : result[0]
+      Array.isArray(data) || Array.isArray(idOrSelectorOrData)
+        ? result
+        : result[0]
     )
   }
 
