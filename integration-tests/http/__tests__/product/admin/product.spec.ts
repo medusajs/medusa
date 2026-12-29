@@ -56,13 +56,13 @@ medusaIntegrationTestRunner({
         .resolve(ContainerRegistrationKeys.QUERY)
         .graph({
           entity: "product",
-          fields: ["images.id", "images.url", "images.assets.id"],
+          fields: ["images.id", "images.url", "images.asset.id"],
           filters: { id: productId },
         })
 
       return data[0].images.map((image) => ({
         url: image.url,
-        asset_ids: image.assets.map((asset) => asset.id),
+        asset_id: image.asset?.id,
       }))
     }
 
@@ -2588,8 +2588,8 @@ medusaIntegrationTestRunner({
 
             expect(product.thumbnail).toEqual(asset.url)
             expect(await retrieveImageAssets(product.id)).toEqual([
-              { url: asset.url, asset_ids: [asset.id] },
-              { url: externalUrl, asset_ids: [] },
+              { url: asset.url, asset_id: asset.id },
+              { url: externalUrl, asset_id: undefined },
             ])
             expect(await retrieveReferences(asset.id)).toEqual([
               {
@@ -2602,14 +2602,14 @@ medusaIntegrationTestRunner({
             ])
 
             const response = await api.get(
-              `/admin/products/${product.id}?fields=*images.assets`,
+              `/admin/products/${product.id}?fields=*images.asset`,
               adminHeaders
             )
             expect(
-              response.data.product.images.map((image) => image.assets)
+              response.data.product.images.map((image) => image.asset)
             ).toEqual([
-              [expect.objectContaining({ id: asset.id, url: asset.url })],
-              [],
+              expect.objectContaining({ id: asset.id, url: asset.url }),
+              undefined,
             ])
           })
 
@@ -2625,8 +2625,8 @@ medusaIntegrationTestRunner({
             ])
 
             expect(await retrieveImageAssets(product.id)).toEqual([
-              { url: asset.url, asset_ids: [asset.id] },
-              { url: otherAsset.url, asset_ids: [otherAsset.id] },
+              { url: asset.url, asset_id: asset.id },
+              { url: otherAsset.url, asset_id: otherAsset.id },
             ])
           })
 
@@ -2792,7 +2792,7 @@ medusaIntegrationTestRunner({
                 }))
               )
               expect(await retrieveImageAssets(product.id)).toEqual([
-                { url: asset.url, asset_ids: [asset.id] },
+                { url: asset.url, asset_id: asset.id },
               ])
             })
           })
@@ -3038,7 +3038,7 @@ medusaIntegrationTestRunner({
               )
               expect(await retrieveReferences(otherAsset.id)).toEqual([])
               expect(await retrieveImageAssets(baseProduct.id)).toEqual([
-                { url: asset.url, asset_ids: [asset.id] },
+                { url: asset.url, asset_id: asset.id },
               ])
             }
           })
