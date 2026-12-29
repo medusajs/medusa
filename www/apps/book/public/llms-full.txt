@@ -48494,6 +48494,25 @@ An image associated with one variant isn't returned for the product's other vari
 
 The Admin API's product routes return the variants' images and thumbnails by default.
 
+### List a Variant's Images
+
+Since Medusa v2.25.8, you can retrieve a paginated list of only the images associated with a variant. Use the `sdk.admin.product.listVariantImages` method, which sends a `GET` request to `/admin/products/:id/variants/:variant_id/images`:
+
+```ts
+const { images, count, limit, offset } =
+  await sdk.admin.product.listVariantImages(
+    "prod_123",
+    "variant_123",
+    {
+      fields: "id,url",
+      order: "rank",
+      limit: 20,
+    }
+  )
+```
+
+Unlike the variant's `images` field, this route doesn't return the product's general images. It accepts the `fields`, `order`, `limit`, and `offset` query parameters, and returns up to 50 images by default.
+
 In the storefront, the Store API's product routes return each variant's `thumbnail`, but not its images. To retrieve the variant images, pass `*variants.images` in the `fields` query parameter of the [List Products](https://docs.medusajs.com/api/store/products/list-products) or [Get Product](https://docs.medusajs.com/api/store/products/get-a-product) API routes:
 
 ```ts

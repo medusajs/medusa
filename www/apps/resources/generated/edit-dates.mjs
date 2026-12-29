@@ -505,7 +505,7 @@ export const generatedEditDates = {
   "app/commerce-modules/payment/payment-provider/adyen/page.mdx": "2026-12-29T09:05:50.187Z",
   "app/enterprise/sso/page.mdx": "2026-12-15T12:08:06.540Z",
   "app/enterprise/rbac/concepts/page.mdx": "2026-12-29T09:17:34.791Z",
-  "app/commerce-modules/product/guides/manage-with-admin-api/page.mdx": "2026-12-28T18:28:28.181Z",
+  "app/commerce-modules/product/guides/manage-with-admin-api/page.mdx": "2026-12-29T20:48:39.637Z",
   "app/enterprise/rbac/api-routes/page.mdx": "2026-12-18T14:11:36.734Z",
   "app/enterprise/rbac/page.mdx": "2026-12-17T09:28:45.760Z",
   "app/lint/rules/prefer-workflow-event-over-module-event/page.mdx": "2026-11-16T12:05:05.621Z",
