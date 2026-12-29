@@ -88,7 +88,7 @@ myWorkflow.hooks.productCreated(async ({ product }, { container }) => {
 }, async (compensateInput, { container }) => {})
 ```
 
-- One handler per hook: a second registration throws `Cannot define multiple hook handlers for the <name> hook`. Unconsumed hooks run as no-op steps.
+- One handler per hook: a second registration throws `Cannot define multiple hook handlers for the <name> hook`, naming the workflow and the files of both handlers. Unconsumed hooks run as no-op steps.
 - `createHook(name, input, { resultValidator })` + `hook.getResult()` lets a workflow read the handler's return value (validated with a Zod-like `parse`).
 - Docs: https://docs.medusajs.com/learn/fundamentals/workflows/workflow-hooks.md
 
