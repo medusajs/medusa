@@ -181,6 +181,6 @@ export interface AdminGetProductParams extends SelectParams {}
 /**
  * The pagination and field selection of the images linked to a product variant.
  *
- * @since 2.25.4
+ * @since 2.25.8
  */
 export interface AdminProductVariantImageListParams extends FindParams {}

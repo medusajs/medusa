@@ -6,7 +6,7 @@ import {
 import { HttpTypes } from "@medusajs/framework/types"
 
 /**
- * @since 2.25.4
+ * @since 2.25.8
  */
 export const GET = async (
   req: AuthenticatedMedusaRequest<HttpTypes.AdminProductVariantImageListParams>,

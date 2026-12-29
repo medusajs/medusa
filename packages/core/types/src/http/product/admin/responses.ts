@@ -148,7 +148,7 @@ export interface AdminBatchImageVariantResponse {
 }
 
 /**
- * @since 2.25.4
+ * @since 2.25.8
  */
 export type AdminProductVariantImageListResponse = PaginatedResponse<{
   /**

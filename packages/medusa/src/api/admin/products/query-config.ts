@@ -7,7 +7,6 @@ export enum Entities {
   product = "product",
   product_option = "product_option",
   product_variant = "product_variant",
-  product_image = "product_image",
   inventory_item = "inventory_item",
   price = "price",
 }
@@ -56,7 +55,9 @@ export const listVariantImageConfig = {
   defaults: defaultAdminProductImageFields,
   defaultLimit: 50,
   isList: true,
-  entity: Entities.product_image,
+  // Images have no RBAC policies of their own, so they're not in `Entities`.
+  // The route is guarded by the product and variant policies.
+  entity: "product_image",
 }
 
 /**

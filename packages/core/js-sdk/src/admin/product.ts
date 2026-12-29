@@ -971,7 +971,7 @@ export class Product {
    * which aren't linked to any variant, aren't included. It sends a request to the
    * `/admin/products/:id/variants/:variant_id/images` API route.
    *
-   * @since 2.25.4
+   * @since 2.25.8
    *
    * @param productId - The product's ID.
    * @param variantId - The variant's ID.
