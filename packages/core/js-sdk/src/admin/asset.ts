@@ -22,7 +22,7 @@ export class Asset {
    * @param headers - Headers to pass in the request.
    * @returns The paginated list of assets, and the ID of the configured File Module Provider.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @example
    * To retrieve the list of assets:
@@ -90,7 +90,7 @@ export class Asset {
    * @param headers - Headers to pass in the request.
    * @returns The asset's details, and the ID of the configured File Module Provider.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @example
    * sdk.admin.asset.retrieve("asset_123")
@@ -122,7 +122,7 @@ export class Asset {
    * @param headers - Headers to pass in the request.
    * @returns The asset's details, and the ID of the configured File Module Provider.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @example
    * sdk.admin.asset.update("asset_123", {
@@ -159,7 +159,7 @@ export class Asset {
    * @param headers - Headers to pass in the request.
    * @returns The paginated list of the asset's references.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @example
    * To retrieve the asset's references:
@@ -208,7 +208,7 @@ export class Asset {
    * @param headers - Headers to pass in the request.
    * @returns The deletion's details.
    *
-   * @since 2.26.0
+   * @since 2.25.8
    *
    * @example
    * sdk.admin.asset.deleteReference("asset_123", "assetref_123")

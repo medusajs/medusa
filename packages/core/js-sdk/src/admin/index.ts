@@ -105,7 +105,7 @@ export class Admin {
   public upload: Upload
   /**
    * @tags file
-   * @since 2.26.0
+   * @since 2.25.8
    */
   public asset: Asset
   /**

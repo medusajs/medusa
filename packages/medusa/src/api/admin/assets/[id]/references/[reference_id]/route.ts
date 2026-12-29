@@ -11,7 +11,7 @@ import { MedusaError } from "@medusajs/framework/utils"
  * The `reference_id` path parameter is the asset reference's own ID (`assetref_...`), not its `reference_id`
  * field, which is the ID of the record that uses the asset.
  *
- * @since 2.26.0
+ * @since 2.25.8
  */
 export const DELETE = async (
   req: AuthenticatedMedusaRequest,

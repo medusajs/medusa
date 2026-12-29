@@ -6,7 +6,7 @@ import { HttpTypes } from "@medusajs/framework/types"
 import { getActiveProviderId, refetchAssets } from "./helpers"
 
 /**
- * @since 2.26.0
+ * @since 2.25.8
  */
 export const GET = async (
   req: AuthenticatedMedusaRequest<HttpTypes.AdminAssetListParams>,
